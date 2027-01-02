@@ -53,7 +53,7 @@ export type DesktopConventions = {
   keys: KeySystem;
   /** The system shows the front app's menu at the top of the screen, which no app can leave out. */
   menuBar: boolean;
-  /** Closing the last window keeps Firstmate working, with an icon in the desktop's top bar that opens it again. */
+  /** Closing the last window keeps GM working, with an icon in the desktop's top bar that opens it again. */
   closeToIcon: boolean;
   /** Start at login writes the desktop's autostart entry rather than a native login item. */
   autostartEntry: boolean;
@@ -82,7 +82,7 @@ export function desktopConventions(platform: string): DesktopConventions {
  * argument its preload reads before the first paint, marked on the
  * document as `data-platform`.
  */
-export const PLATFORM_ARG = "--fm-platform=";
+export const PLATFORM_ARG = "--gm-platform=";
 export const PLATFORM_ATTRIBUTE = "data-platform";
 
 export function platformArgument(platform: string): string {
@@ -102,7 +102,7 @@ export function platformFromArgv(argv: readonly string[]): string | null {
  * The pages Apple keeps a setting on move between versions (the Reduced
  * motion panel's last line). No mark is an unknown version.
  */
-export const MAC_VERSION_ARG = "--fm-macos-version=";
+export const MAC_VERSION_ARG = "--gm-macos-version=";
 export const MAC_VERSION_ATTRIBUTE = "data-macos-version";
 
 /** The major version of a version as the system writes it ("26.1.0"); null for anything else. */

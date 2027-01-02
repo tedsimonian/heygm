@@ -60,8 +60,8 @@ test("the studio shows one question, then the facts, and each opens what it says
     });
 
     await test.step("a helper that needs you opens what it asks", async () => {
-      await page.locator('[data-crew-place="code"]').click();
-      await page.locator('[data-crew-closer-mate="studio-rain"]').click();
+      await page.locator('[data-studio-place="code"]').click();
+      await page.locator('[data-studio-closer-helper="studio-rain"]').click();
       await expect(page.locator("[data-response-card]").getByText(STUDIO.problem)).toBeVisible();
       await button(page, "Put aside").click();
       await expect(facts(page)).toBeVisible();

@@ -15,7 +15,7 @@ import * as m from "./i18n/messages.generated.ts";
 export const CARD_MAX_ANSWERS = 256;
 /** The values one answer may carry (a checkbox group, a multiple select). */
 export const CARD_MAX_ANSWER_VALUES = 256;
-/** A question's name, as a control's `name` or `inf.stage` gives it. */
+/** A question's name, as a control's `name` or `gm.stage` gives it. */
 export const CARD_ANSWER_NAME_MAX = 200;
 /**
  * One value or one label of an answer. The frame's reading is the shell's
@@ -30,29 +30,29 @@ export const CARD_ANSWER_TEXT_MAX = 16_384;
  * same bound. An engineering envelope for a full answer set, the same size
  * as the question definitions that ride the same click, not a measured
  * optimum. Past it the chrome refuses the click rather than cut the
- * captain's picks. A literal here because this module loads in plain Node.
+ * person's picks. A literal here because this module loads in plain Node.
  */
 export const CARD_ANSWERS_MAX_BYTES = 64 * 1024;
-/** What the captain sees when a footer click or a reply's answers exceed the bound. */
+/** What the person sees when a footer click or a reply's answers exceed the bound. */
 export const CARD_ANSWERS_TOO_LONG =
   "These answers are too long to send. Shorten them and try again.";
 /** What the core says when a footer click's answers exceed the bound. */
 export const CARD_ANSWERS_BOUND_REFUSAL = `The card's answers must be JSON no larger than ${servedNumber(CARD_ANSWERS_MAX_BYTES)} bytes.`;
 /**
- * The most the captain may write in a question's Something else field
- * (FI3-1002), and the bound on `written`. The field never cuts past it: it
+ * The most the person may write in a question's Something else field,
+ * and the bound on `written`. The field never cuts past it: it
  * counts, and holds the default until the words fit (outside issue #1505).
  */
 export const CARD_WRITTEN_MAX = 500;
 
 /**
- * The answer a card's one field rides a footer click as (INF-680; the
- * field and its Chat button, INF-924): the words the captain wrote under
+ * The answer a card's one field rides a footer click as (the
+ * field and its Chat button): the words the person wrote under
  * the card before he clicked a choice, marked written in. An author may not
  * name a control of its own this (`cardLint`).
  */
 export const ANYTHING_ELSE_ANSWER = "anything_else";
-/** What the card's one field says while it is empty (the captain's words, INF-924). */
+/** What the card's one field says while it is empty (the person's words). */
 export const CARD_REPLY_HINT = m.cardReplyHint();
 /**
  * The button at the right edge of a card's choices that sends the field as a
@@ -78,9 +78,9 @@ export const ANYTHING_ELSE_MAX_CHARS = CARD_REPLY_MAX_CHARS;
  * when at least one pick is an option, and absent on answers saved before
  * options were labelled by value), and
  * whether the pick differs from the state the author wrote. `json` marks a
- * snapshot staged with `inf.stage`, whose one value is JSON text. `written`
- * is what the captain wrote under the question's Something else row
- * (`data-inf-write-in`, FI3-1002): an answer of the captain's own, none of
+ * snapshot staged with `gm.stage`, whose one value is JSON text. `written`
+ * is what the person wrote under the question's Something else row
+ * (`data-gm-write-in`): an answer of the person's own, none of
  * the options, so `values` never holds that row and an answer with words
  * is always `changed`. The answers reach the author with a footer click or
  * an author-directed reply.
@@ -94,9 +94,9 @@ export const cardAnswerSchema = z.strictObject({
   // The Something else field holds itself to CARD_WRITTEN_MAX; the words
   // the card's field sends with a choice are the longest written there is.
   written: z.string().min(1).max(ANYTHING_ELSE_MAX_CHARS).optional(),
-  // A question the captain may skip and left untouched (INF-4425,
+  // A question the person may skip and left untouched (an earlier task,
   // `card-answer-skipped.md`): `values` and `labels` hold the Default the
-  // skip sent, as the card proposed it, never a pick of the captain's.
+  // skip sent, as the card proposed it, never a pick of the person's.
   skipped: z.literal(true).optional(),
 });
 export type CardAnswer = z.infer<typeof cardAnswerSchema>;
@@ -104,7 +104,7 @@ export const cardAnswersSchema = z.array(cardAnswerSchema).max(CARD_MAX_ANSWERS)
 
 /**
  * The answers with the card's field's words joined as one more answer, the
- * captain's own and so changed; words of only whitespace add nothing. A
+ * person's own and so changed; words of only whitespace add nothing. A
  * body control of the same name gives way to the field.
  */
 export function withAnythingElse(answers: readonly CardAnswer[], words: string): CardAnswer[] {
@@ -138,7 +138,7 @@ export const CARD_QUESTION_LABEL_MAX = 500;
 export const CARD_QUESTIONS_MAX_BYTES = 64 * 1024;
 
 /**
- * What a question a card body asks lets the captain give, read from its
+ * What a question a card body asks lets the person give, read from its
  * controls: one pick, a set of picks, words, or a value the body's own
  * script or a hidden field holds (`opaque`, never proof of a visible choice).
  */
@@ -211,8 +211,8 @@ export const cardQuestionSchema = z.strictObject({
   /** A visible question with its wording and every option read whole. */
   complete: z.boolean(),
   /**
-   * The question also offered a Something else row (`data-inf-write-in`,
-   * FI3-1002), which `options` leaves out: the captain could write an
+   * The question also offered a Something else row (`data-gm-write-in`,
+   * an earlier task), which `options` leaves out: the person could write an
    * answer of their own. Absent when it offered none.
    */
   writeIn: z.literal(true).optional(),
@@ -234,8 +234,8 @@ export const cardQuestionsGapSchema = z.enum(["no-fresh-reading", "too-large", "
 export type CardQuestionsGap = z.infer<typeof cardQuestionsGapSchema>;
 
 /**
- * What the shell says about a click beside it (`inf:cards:act`, `close` and
- * `reply`): the gesture's own id, minted when the captain clicked, and the
+ * What the shell says about a click beside it (`gm:cards:act`, `close` and
+ * `reply`): the gesture's own id, minted when the person clicked, and the
  * lifecycle and offer of the card it had mounted at that moment - read then,
  * never looked up again after an await. The core normally only records it
  * (docs/card-evidence.md); a durable action's confirmation or a merge with
@@ -245,7 +245,7 @@ export type CardQuestionsGap = z.infer<typeof cardQuestionsGapSchema>;
  * last draft when the frame could not answer, or no form at all.
  */
 /**
- * What pressed a card's button, as the window heard it (INF-4175): a pointer
+ * What pressed a card's button, as the window heard it: a pointer
  * and which (`mouse`, `pen` or `touch`); the focused button's own key
  * (`Enter` or `Space`); or a window command that presses it, by its key
  * (`key` with the `command` and the `keys` it had installed then, such as

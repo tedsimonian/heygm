@@ -26,7 +26,7 @@ vi.mock("../src/core/utilityQos", async (importOriginal) =>
  * with nothing sent when none of them fits.
  */
 const sha = (name: string) => createHash("sha1").update(name).digest("hex");
-const BRANCH = "fm/task-ab12cd34";
+const BRANCH = "heygm/task-ab12cd34";
 const OTHER = "feature/meter-on-time";
 const HEAD = sha("task head");
 const OTHER_HEAD = sha("other head");
@@ -98,7 +98,7 @@ describe("a merge card's click on GitHub", () => {
       body: "Why",
       headSha: OTHER_HEAD,
     });
-    const answer = await service.checkTool.checkForCrew(task.id, { pull: 151 });
+    const answer = await service.checkTool.checkForStudio(task.id, { pull: 151 });
     const review = tasks.get(task.id)?.delivery?.mergeReviews?.find((item) => !item.skips);
     if (!review) throw new Error(`no review stored: ${answer}`);
     const outcome = await service.reviews.mergeReview(task.id, review.id);
@@ -180,7 +180,7 @@ describe("a merge card's click on GitLab", () => {
   it("reviewed merge request: a project that does not allow squash merges without one", async () => {
     const { forge, service, task, tasks, wire } = await onGitLab();
     const opened = await forge.openChange({ branch: BRANCH, title: TITLE, body: "Why" });
-    const answer = await service.checkTool.checkForCrew(task.id, { pull: opened.number });
+    const answer = await service.checkTool.checkForStudio(task.id, { pull: opened.number });
     const review = tasks.get(task.id)?.delivery?.mergeReviews?.find((item) => !item.skips);
     if (!review) throw new Error(`no review stored: ${answer}`);
     const outcome = await service.reviews.mergeReview(task.id, review.id);

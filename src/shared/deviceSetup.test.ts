@@ -85,7 +85,7 @@ describe("the setup card's rows", () => {
   });
 
   it("count a subscription row done once the computer reports any account, whatever its allowance read", () => {
-    // A Claude login whose allowance macOS there would not let Firstmate read.
+    // A Claude login whose allowance macOS there would not let GM read.
     const unreadable = account("acct_claude", "anthropic-claude", { detail: "macOS asks first" });
     const rows = deviceSetupRows(facts({ signIns: said([unreadable]) }));
     expect(rows[0]).toMatchObject({ id: "subscription", done: true, state: "signed in to Claude" });

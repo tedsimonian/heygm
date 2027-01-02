@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { EMOTE_DURATION_MS, FirstmateMachine } from "./machine";
+import { EMOTE_DURATION_MS, GmMachine } from "./machine";
 
-// Behaviors here are the ones the captain verified live in the Lavish review
-// (firstmate/data/fm3000-character-animation-prototypes-s1/report.md):
+// Behaviors here are the ones the person verified live in the Lavish review
+// (gm/data/character-animation-prototypes-s1/report.md):
 // attention always wins, busy is a parameter rather than a state, emotes are
 // one-shot / guarded / directly interruptible.
 
 function machine(random: () => number = () => 0) {
-  return new FirstmateMachine(0, random);
+  return new GmMachine(0, random);
 }
 
-describe("FirstmateMachine base reconciliation", () => {
+describe("GmMachine base reconciliation", () => {
   it("walks the attention loop", () => {
     const m = machine();
     m.setInputs({ listening: true, busy: false }, 100);
@@ -55,7 +55,7 @@ describe("FirstmateMachine base reconciliation", () => {
   });
 });
 
-describe("FirstmateMachine emotes", () => {
+describe("GmMachine emotes", () => {
   it("fires from idle or working, never from listening or another emote", () => {
     const m = machine();
     expect(m.requestEmote("greet", 100)).toBe(true);
@@ -87,7 +87,7 @@ describe("FirstmateMachine emotes", () => {
     expect(m.update(200)).toMatchObject({ state: "listening" });
   });
 
-  // INF-790, the captain's ask: "keep the emote animation but change the
+  // The person's ask: "keep the emote animation but change the
   // color to indicate the working status, similar to how we handle the
   // 'listening' state".
   it("plays on in ember when a turn starts, then returns to working", () => {
@@ -100,7 +100,7 @@ describe("FirstmateMachine emotes", () => {
     expect(m.update(t)).toMatchObject({ state: "working" });
   });
 
-  // INF-790 answer "send": a message the captain sends leaves a playing emote
+  // An earlier task answer "send": a message the person sends leaves a playing emote
   // alone, and the emote ending inside the submit grace goes to working.
   it("plays on through a send, then anticipates working for the grace", () => {
     const m = machine();
@@ -126,8 +126,8 @@ describe("FirstmateMachine emotes", () => {
   });
 });
 
-describe("FirstmateMachine folding parameter", () => {
-  // INF-3011: a shortening is a look over working, so the canvas's name stays the state.
+describe("GmMachine folding parameter", () => {
+  // A shortening is a look over working, so the canvas's name stays the state.
   it("never changes the state: folding only rides the snapshot", () => {
     const m = machine();
     m.setInputs({ listening: false, busy: true }, 0);
@@ -142,11 +142,11 @@ describe("FirstmateMachine folding parameter", () => {
   });
 });
 
-describe("FirstmateMachine reply emotes (captain's board verdict, 2026-09-22)", () => {
+describe("GmMachine reply emotes (person's board verdict, 2026-09-22)", () => {
   const off = { listening: false, busy: false };
   const turn = { listening: false, busy: true };
 
-  it("holds a reply asked for during the Firstmate's turn and plays it as the turn ends", () => {
+  it("holds a reply asked for during the GM's turn and plays it as the turn ends", () => {
     const m = machine();
     m.setInputs(turn, 0);
     expect(m.requestEmote("nod", 100)).toBe(true);
@@ -167,7 +167,7 @@ describe("FirstmateMachine reply emotes (captain's board verdict, 2026-09-22)", 
     expect(m.update(900).state).toBe("tuck");
   });
 
-  it("drops the reply when the captain's attention is on the character as the turn ends", () => {
+  it("drops the reply when the person's attention is on the character as the turn ends", () => {
     const m = machine();
     m.setInputs(turn, 0);
     m.requestEmote("tick", 100);
@@ -222,7 +222,7 @@ describe("FirstmateMachine reply emotes (captain's board verdict, 2026-09-22)", 
   });
 });
 
-describe("FirstmateMachine last-card fidget (the captain's ask: close the last card, a random fidget)", () => {
+describe("GmMachine last-card fidget (the person's ask: close the last card, a random fidget)", () => {
   const off = { listening: false, busy: false };
   const covered = { listening: false, busy: false, hidden: true };
 
@@ -250,7 +250,7 @@ describe("FirstmateMachine last-card fidget (the captain's ask: close the last c
     expect(m.update(EMOTE_DURATION_MS.celebrate).state).toBe("fidget");
   });
 
-  it("plays nothing while the captain types, and attention drops a waiting one", () => {
+  it("plays nothing while the person types, and attention drops a waiting one", () => {
     const m = machine();
     m.setInputs({ listening: true, busy: false }, 0);
     expect(m.stageCleared(10)).toBe(false);
@@ -283,7 +283,7 @@ describe("FirstmateMachine last-card fidget (the captain's ask: close the last c
   });
 });
 
-describe("FirstmateMachine fidget", () => {
+describe("GmMachine fidget", () => {
   it("fidgets by itself after idling, and on a tap when it has nothing else to do", () => {
     const m = machine(() => 0.5);
     // The idle fidget timer is 9-16s; well past it, update self-fires.

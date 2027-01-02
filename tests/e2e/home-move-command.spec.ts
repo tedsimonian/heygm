@@ -3,9 +3,9 @@ import { dirname, join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { readHomeNumber } from "../../src/core/devices/homeNumber";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
-import { joinHome } from "../../src/core/helper/join";
-import { SESSION_AGENT_FILE } from "../../src/core/helper/runAgent";
 import { HOME_MOVE_WORDS } from "../../src/core/homeMove/words";
+import { joinHome } from "../../src/core/workMode/join";
+import { SESSION_AGENT_FILE } from "../../src/core/workMode/runAgent";
 import {
   RUN_LAST_STOP,
   RUN_UPDATED_EXIT,
@@ -19,7 +19,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { endCommands, run, runEnv } from "./commandRun";
 import { BUILDER, openDevices, selectDevice } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { appVersion, MACBOOK, moveNow } from "./homeMoveFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
 import { regionShot } from "./pictures";
@@ -27,7 +27,7 @@ import { pressKey } from "./windowKeys";
 import { writeWorkServiceManager } from "./workFixtures";
 
 const apps: LaunchedApp[] = [];
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 test.afterEach(async () => {
   for (const run of runs.splice(0)) await run.stop();
   for (const app of apps.splice(0).reverse()) await app.close().catch(() => {});
@@ -35,7 +35,7 @@ test.afterEach(async () => {
 });
 
 /**
- * The first mate started by a command, with its window beside it, as a Mac
+ * The GM started by a command, with its window beside it, as a Mac
  * runs it by default (docs/run.md, "The window opened beside it"), and a
  * computer that runs work joined to it, in reach. The command's service
  * manager is a stand-in that writes down what it was asked, and its data
@@ -79,7 +79,7 @@ async function commandHome(options: {
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -105,15 +105,15 @@ const windowEnded = (opened: LaunchedApp) =>
   new Promise<void>((resolve) => opened.app.process().once("exit", () => resolve()));
 
 /**
- * The captain's "let me move my home from macbook to mac mini", where the
- * MacBook's first mate is started by a command with its window beside it,
+ * The person's "let me move my home from macbook to mac mini", where the
+ * MacBook's GM is started by a command with its window beside it,
  * as a Mac runs it by default (docs/devices.md, "Every device follows";
  * docs/run.md). Promised result: Move now pressed in that window ends the
  * command for good, forgetting its background so nothing starts it again;
  * the command leaves the window a grant of a Mac of the new home at its
  * next number and starts this computer's work for it; the window starts
  * over and opens as a window of the new home, and the work mode that ran
- * on the new home's computer ends once the first mate took its work over
+ * on the new home's computer ends once the GM took its work over
  * (docs/devices.md, "The work already there"). Data: a scratch home with
  * the agent file Start at login keeps while it is off. Completion signal:
  * the window's Remote control reads in reach of the new home, and the work
@@ -121,7 +121,7 @@ const windowEnded = (opened: LaunchedApp) =>
  * Platform prerequisites: none beyond the command's own (Xvfb on Linux).
  * Shared resources: a loopback port for each launch and the work mode, each claimed.
  */
-test("a first mate started by a command moves from the window beside it: the command ends for good, and the window follows as a Mac of the new home", async () => {
+test("a GM started by a command moves from the window beside it: the command ends for good, and the window follows as a Mac of the new home", async () => {
   test.setTimeout(300_000);
   let mini: Promise<LaunchedApp> | null = null;
   const home = await commandHome({
@@ -166,7 +166,7 @@ test("a first mate started by a command moves from the window beside it: the com
 
   await test.step("the window opens as a window of the new home, and the work mode there ended", async () => {
     if (!mini) throw new Error("The work mode never started the GM.");
-    // The work mode's own run ends once the first mate took its work over.
+    // The work mode's own run ends once the GM took its work over.
     let ended: string | undefined;
     void home.run.ended.then((how) => {
       ended = how;
@@ -191,7 +191,7 @@ test("a first mate started by a command moves from the window beside it: the com
 });
 
 /**
- * The captain's answer on a destination that never answers: after a long
+ * The person's answer on a destination that never answers: after a long
  * wait, a confirmed Start my GM here again (docs/devices.md, "A
  * destination that never answers"), here from the window beside a command,
  * whose words pass the move's hold over the local door. Promised result:
@@ -199,10 +199,10 @@ test("a first mate started by a command moves from the window beside it: the com
  * holding words; once the destination has stayed out of reach through the
  * offer's wait, the confirmed start ends the command for its starter to
  * start again, in words of its own and never an update's, and the command
- * started again runs the first mate on its own record at the home number
+ * started again runs the GM on its own record at the home number
  * above the move's. Data: the offer's wait shortened to three seconds, as a
  * development run may, a destination that stops as it is told to start the
- * first mate, and a stand-in start entry, which this journey plays by
+ * GM, and a stand-in start entry, which this journey plays by
  * starting the command again. Completion signal: the command started again
  * runs with home number 3 and the window's notice goes.
  * Platform prerequisites: none beyond the command's own (Xvfb on Linux).
@@ -213,11 +213,11 @@ test("a destination that never answers: Start my GM here again from the window b
   const startEntry = join(scratchDir("heygm-home-move-entry-"), "start-entry");
   writeFileSync(startEntry, "a stand-in start entry\n");
   const commandEnv = { HEYGM_HOME_MOVE_OFFER_MS: "3000" };
-  let stopping: HelperRun | null = null;
+  let stopping: WorkModeRun | null = null;
   const home = await commandHome({
     commandEnv,
     windowEnv: { HEYGM_RUN_START_ENTRY: startEntry },
-    // The destination stops as it is told to start the first mate, and never answers.
+    // The destination stops as it is told to start the GM, and never answers.
     startHome: () => {
       if (stopping) void stopping.stop();
       return new Promise<boolean>(() => {});
@@ -269,9 +269,9 @@ test("a destination that never answers: Start my GM here again from the window b
     );
   });
 
-  await test.step("the command started again runs the first mate here, above the move's number", async () => {
+  await test.step("the command started again runs the GM here, above the move's number", async () => {
     expect(readHomeNumber(join(proDir, "devices"))).toBe(3);
-    expect(existsSync(join(proDir, "firstmate.db"))).toBe(true);
+    expect(existsSync(join(proDir, "gm.db"))).toBe(true);
     const ended = windowEnded(beside);
     const again = run(await runEnv(proDir, { ...MACBOOK, ...commandEnv }));
     await again.started();

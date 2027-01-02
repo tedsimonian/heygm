@@ -1,7 +1,7 @@
 import { parseAccountKey } from "../placed/accountKeys";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
-import type { CrewCore } from "./crewCore";
+import type { StudioCore } from "./studioCore";
 
 /**
  * Whether a resumed task's custom connection is gone where the task runs:
@@ -11,7 +11,7 @@ import type { CrewCore } from "./crewCore";
  * restart never reads as disconnected.
  */
 export async function customConnectionGone(
-  core: Pick<CrewCore, "options" | "facts">,
+  core: Pick<StudioCore, "options" | "facts">,
   record: Pick<TaskRecord, "id" | "accountId">,
 ): Promise<boolean> {
   const machine = core.facts.machineOf(record.id);

@@ -1,6 +1,6 @@
 import type { KnowledgeDirectionChanged, KnowledgeDirectionHeard } from "@shared/knowledge";
 import type { StandingDirections } from "../knowledge/directions";
-import { type CaptainOverrides, heardDirection } from "./captainOverrides";
+import { heardDirection, type PersonOverrides } from "./personOverrides";
 import type { ActionAuthority } from "./turnSources";
 
 /** The action's authority as a direction change's notice reads it (`ActionAuthority`). */
@@ -13,23 +13,23 @@ export type NoticeTurn = Pick<
 export type NoticeChange = { op: string; id?: string; text?: string; scope?: string };
 
 /**
- * What a direction change that cites no words of the captain's is told
- * first, when the turn carries some (INF-9366 finding 1, the captain's pick:
- * "Start a task now to build it"): its revision is not heard, so no crewmate
- * may use it as the captain's yes; a heard revision it replaced, so the yes
+ * What a direction change that cites no words of the person's is told
+ * first, when the turn carries some (the person's pick:
+ * "Start a task now to build it"): its revision is not heard, so no helper
+ * may use it as the person's yes; a heard revision it replaced, so the yes
  * that one gave has ended; and the citation this turn would pass. The change
- * still saves on the first mate's judgment, as built (docs/knowledge.md,
- * "Heard from the captain"); the notice refuses and decides nothing.
+ * still saves on the GM's judgment, as built (docs/knowledge.md,
+ * "Heard from the person"); the notice refuses and decides nothing.
  *
  * It is read before the change saves, so the heard mark it names ended is
  * the one the change replaced, and answered after, with the saved revision.
  * Nothing when the change cites words, or the turn carries none: a turn
- * woken by a report or a schedule has no words of the captain's to cite.
+ * woken by a report or a schedule has no words of the person's to cite.
  */
 export function unheardDirectionNotice(
   turn: NoticeTurn,
   change: NoticeChange & { from?: string; task?: string },
-  overrides: Pick<CaptainOverrides, "directionWords">,
+  overrides: Pick<PersonOverrides, "directionWords">,
   directions: Pick<StandingDirections, "resolveId" | "read"> | undefined,
 ): ((saved: KnowledgeDirectionChanged) => string) | undefined {
   if (change.from !== undefined || change.task !== undefined) return undefined;
@@ -64,8 +64,8 @@ export function unheardDirectionNotice(
   };
 }
 
-/** The notice's words, which only the first mate reads. */
-// i18n-exempt: served to the first mate, never shown to a person
+/** The notice's words, which only the GM reads. */
+// i18n-exempt: served to the GM, never shown to a person
 const NOTICE = {
   typed: "words the user typed",
   spoken: "words the user spoke on a call",
@@ -83,7 +83,7 @@ const NOTICE = {
   where: {
     turn: () => "from words the user typed",
     card: (heard) => `on card ${heard.card ?? ""}${heard.title ? ` ("${heard.title}")` : ""}`,
-    "crewmate-tab": (heard) => `in ${heard.task ?? "a task"}'s Helper tab`,
+    "helper-tab": (heard) => `in ${heard.task ?? "a task"}'s Helper tab`,
     standing: (heard) => `from ${heard.task ?? "a task"}'s standing reply`,
     window: () => "from the user's own change in the window",
   } satisfies Record<KnowledgeDirectionHeard["from"], (heard: KnowledgeDirectionHeard) => string>,

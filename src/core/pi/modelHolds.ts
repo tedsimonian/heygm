@@ -6,7 +6,7 @@
  * account serves its other models.
  *
  * A hold ends at `resetsAt`, when the store names another login, on the
- * captain's Try again (`AccountVault.tryPastSpent`), or when a reading shows
+ * person's Try again (`AccountVault.tryPastSpent`), or when a reading shows
  * more usage credits left than `creditsLeft`, the least the sensor read
  * since it was held (`creditsRose`). The functions edit the row in place and
  * answer whether it changed, so the vault saves and announces it.

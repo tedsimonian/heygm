@@ -18,9 +18,9 @@ import {
   windowsHandOverScript,
 } from "./windowsInstall";
 
-// INF-4258, as INF-5230's plan re-scoped INF-4243's piece 7: a Windows copy
+// As a plan re-scoped an earlier task: a Windows copy
 // downloads its channel's installer, refuses a SHA-256 mismatch, saves the
-// crew's work, runs the installer silently and starts again.
+// studio's work, runs the installer silently and starts again.
 
 const INSTALLER = "the new installer's bytes";
 const VERSION = "0.8.4-alpha.3";
@@ -57,7 +57,7 @@ function installer(
     afterInstall?: () => readonly string[] | null;
   } = {},
 ) {
-  const dataRoot = join(scratchDir("inf-windows-install-"), "data");
+  const dataRoot = join(scratchDir("gm-windows-install-"), "data");
   mkdirSync(dataRoot, { recursive: true });
   const order: string[] = [];
   const spawnImpl = vi.fn((..._args: unknown[]) => {
@@ -136,7 +136,7 @@ describe("the in-app Windows update", () => {
   });
 
   it("hands over the data folder the copy was opened on, to open it again there", async () => {
-    const openedOn = join(scratchDir("inf-windows-profile-"), "a person's other folder");
+    const openedOn = join(scratchDir("gm-windows-profile-"), "a person's other folder");
     const f = installer({ openedOn });
     await f.install(f.plan, f.saved);
     const [, , spawned] = f.spawnImpl.mock.calls[0] as [
@@ -161,7 +161,7 @@ describe("the in-app Windows update", () => {
   });
 
   it("hands over the work's entry start as it stands when it hands over, for the installer's end", async () => {
-    // INF-12171's plan, part 2 ("Give the Windows work its own copy, as on a
+    // A plan, part 2 ("Give the Windows work its own copy, as on a
     // Mac"): where PowerShell cannot answer, the installer stops the work's
     // copy by name too, and the hand-over then starts the work's entry again.
     const SCHTASKS = "C:\\Windows\\System32\\schtasks.exe";
@@ -189,7 +189,7 @@ describe("the in-app Windows update", () => {
         afterInstall: [SCHTASKS, "/Run", "/TN", "HeyGM work"],
       }),
     );
-    // Review INF-12312's F16: the start runs right after the installer ends,
+    // Review an earlier task's F16: the start runs right after the installer ends,
     // whatever it answered, before the copy opens again or the script exits.
     const lines = script.split("\n");
     const installed = lines.findIndex((line) => line.includes("$installer.WaitForExit()"));
@@ -320,7 +320,7 @@ describe("what the hand-over said of an update it did not finish", () => {
     writeFileSync(join(dataRoot, WINDOWS_HAND_OVER_RESULT), `\uFEFF${JSON.stringify(result)}`);
 
   it("is read once, by the copy it kept", () => {
-    const dataRoot = scratchDir("inf-windows-hand-over-");
+    const dataRoot = scratchDir("gm-windows-hand-over-");
     said(dataRoot, { outcome: "install-failed", from: RUNNING, to: VERSION });
     expect(takeWindowsHandOverResult(dataRoot, RUNNING)).toEqual({
       outcome: "install-failed",
@@ -332,7 +332,7 @@ describe("what the hand-over said of an update it did not finish", () => {
   });
 
   it("says when the channel this copy followed could not be put back", () => {
-    const dataRoot = scratchDir("inf-windows-hand-over-");
+    const dataRoot = scratchDir("gm-windows-hand-over-");
     said(dataRoot, { outcome: "shutdown-timeout", from: RUNNING, to: VERSION, channelKept: false });
     const result = takeWindowsHandOverResult(dataRoot, RUNNING);
     expect(result && windowsHandOverProblem(result)).toBe(
@@ -341,7 +341,7 @@ describe("what the hand-over said of an update it did not finish", () => {
   });
 
   it("says nothing to a copy installed since", () => {
-    const dataRoot = scratchDir("inf-windows-hand-over-");
+    const dataRoot = scratchDir("gm-windows-hand-over-");
     said(dataRoot, { outcome: "shutdown-timeout", from: RUNNING, to: VERSION });
     expect(takeWindowsHandOverResult(dataRoot, VERSION)).toBeNull();
     expect(existsSync(join(dataRoot, WINDOWS_HAND_OVER_RESULT))).toBe(false);

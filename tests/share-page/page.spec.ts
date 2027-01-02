@@ -3,7 +3,7 @@ import { card, catalog, decide, envelope, open, option, phone, share } from "./h
 import { SHARE_TEST } from "./server";
 
 /**
- * The page a shared link opens, as the captain asked on INF-14427: the card drawn as the app draws it, working at a
+ * The page a shared link opens, as the person asked on an earlier task: the card drawn as the app draws it, working at a
  * phone's and a desktop's width, votes on its options and buttons, and notes on its words, parts and picture places.
  */
 
@@ -56,13 +56,13 @@ test("a vote counts at once, shows the split only after voting, and can be taken
   const shared = await share(plan);
   const frame = await open(page, shared.url);
   const monthly = await option(frame, "pace", "monthly");
-  await expect(frame.locator("[data-inf-vote-under]").first()).toHaveText("No votes yet.");
+  await expect(frame.locator("[data-gm-vote-under]").first()).toHaveText("No votes yet.");
   await monthly.click();
   // The bot check passes in the stand-in, and the vote lands.
-  await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(1);
-  await expect(frame.locator("[data-inf-vote-count]").first()).toBeVisible();
+  await expect(frame.locator("[data-gm-vote-mine]")).toHaveCount(1);
+  await expect(frame.locator("[data-gm-vote-count]").first()).toBeVisible();
   // Names stay on the page: the line in the card's frame never says who.
-  await expect(frame.locator("[data-inf-vote-under]").first()).toContainText("Your vote counts.");
+  await expect(frame.locator("[data-gm-vote-under]").first()).toContainText("Your vote counts.");
   await picture(page, "voted");
   // Say why starts a note on the question itself.
   await frame.getByRole("button", { name: "Say why" }).first().click();
@@ -70,8 +70,8 @@ test("a vote counts at once, shows the split only after voting, and can be taken
     "1. How often does the list pick a new book?",
   );
   await frame.getByRole("button", { name: "Take it back" }).click();
-  await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(0);
-  await expect(frame.locator("[data-inf-vote-count]")).toHaveCount(0);
+  await expect(frame.locator("[data-gm-vote-mine]")).toHaveCount(0);
+  await expect(frame.locator("[data-gm-vote-count]")).toHaveCount(0);
   // A press on the card's button is a vote too, never an action.
   await page.getByRole("button", { name: "Approve and build" }).click();
   await expect(page.getByRole("button", { name: /Approve and build/ })).toHaveAttribute(
@@ -139,7 +139,7 @@ test("pointing at a part starts a note on it", async ({ page }) => {
 });
 
 /**
- * INF-15957, a fault found while making the note box a reply field: a part's quote is one line above the field, and a
+ * A fault found while making the note box a reply field: a part's quote is one line above the field, and a
  * long one ran the field and Post off the page's right edge.
  */
 test("a long part's quote keeps the note box inside the card", async ({ page }) => {
@@ -210,7 +210,7 @@ test("a link in the card asks first and shows its whole address", async ({ page 
 });
 
 /**
- * INF-15032: the page opens a stranger's link "never one on the viewer's own computer" (INF-14511), so an https
+ * The page opens a stranger's link "never one on the viewer's own computer", so an https
  * address on loopback is refused as plain http is, by name and by number, with no Open and no window.
  */
 test("a link to the viewer's own computer is refused over https too", async ({ context, page }) => {
@@ -336,7 +336,7 @@ function reading(first: Drawn, later: Drawn): "after" | "on a later line" | "bef
 }
 
 /**
- * INF-15133: a name typed with a right-to-left override (U+202E) turned its whole line around, so the
+ * A name typed with a right-to-left override (U+202E) turned its whole line around, so the
  * "(name not checked)" a viewer relies on read backwards, before the name. An isolate's end (U+2069) or a paragraph
  * separator (U+2029) in a name would end the isolate the page draws it in, and let an override after it out.
  */
@@ -362,7 +362,7 @@ for (const [holding, typed, drawnAs] of [
   });
 
 /**
- * INF-15133's "draws in its own isolate": a name keeps its own direction wherever the page names it, and the words
+ * An earlier task's "draws in its own isolate": a name keeps its own direction wherever the page names it, and the words
  * beside it keep theirs. Read right to left, the Hebrew "Sarah K." ends at its left, so its full stop is drawn left
  * of its letters.
  */
@@ -410,7 +410,7 @@ for (const [language, direction] of [
   });
 }
 
-/** The captain's "responsive so work well on both desktop and mobile browsers": nothing runs off the side at 390 px. */
+/** The person's "responsive so work well on both desktop and mobile browsers": nothing runs off the side at 390 px. */
 test("nothing runs off the side of a phone's width, even a long unbroken word", async ({
   page,
 }) => {
@@ -497,7 +497,7 @@ test("a failed bot check says so and counts nothing", async ({ page }) => {
   const frame = await open(page, shared.url);
   await (await option(frame, "pace", "monthly")).click();
   await expect(page.locator(".toast")).toHaveText(catalog("en")("shareVerifyFailed"));
-  await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(0);
+  await expect(frame.locator("[data-gm-vote-mine]")).toHaveCount(0);
 });
 
 /** Finding F13: a note the service refuses keeps its words in the box, so nothing typed is lost. */
@@ -540,7 +540,7 @@ test("after the author decides, notes and replies still post", async ({ page }) 
 });
 
 /**
- * INF-15957, the captain's ask: the note box "should be made similar to how a card reply works there for
+ * The person's ask: the note box "should be made similar to how a card reply works there for
  * familiarity". As the app's reply field, it is one line at rest and grows a line at a time to five, then scrolls;
  * Enter posts and Shift+Enter adds a line; Post lights once there are words, and the caret stays in the field.
  */
@@ -590,7 +590,7 @@ test("the note box works as a card's reply field does", async ({ page }) => {
 });
 
 /**
- * INF-15957: Enter posts, so an Enter pressed again before the service takes the note must not post it twice. The
+ * Enter posts, so an Enter pressed again before the service takes the note must not post it twice. The
  * service's echo of the note is held until the second press, so the words are still in the box when it lands.
  */
 test("a second Enter before the service takes a note posts it once", async ({ page }) => {
@@ -625,7 +625,7 @@ test("a second Enter before the service takes a note posts it once", async ({ pa
 });
 
 /**
- * INF-15957: on a touch screen the box answers as the phone apps' reply field does, since an on-screen keyboard has
+ * On a touch screen the box answers as the phone apps' reply field does, since an on-screen keyboard has
  * no Shift+Return: Return adds a line, Post sends, and Post shows no ⏎. Firefox emulates no touch screen.
  */
 test.describe("on a touch screen", () => {
@@ -652,7 +652,7 @@ test.describe("on a touch screen", () => {
   });
 
   /**
-   * INF-15957, a fault found while moving the note box into the card: on a phone the pill cut its placeholder, which
+   * A fault found while moving the note box into the card: on a phone the pill cut its placeholder, which
    * says everyone with the link sees a note, mid-word. An empty box is as tall as its placeholder's words, which a
    * phone's larger touch type lays out on two lines at 390 px once the page's own font has loaded. Here the font
    * lands after the box is drawn, as on a slow network, and WebKit announces no loadingdone for it.
@@ -746,7 +746,7 @@ async function selectInCard(
 }
 
 /**
- * INF-15957: the captain's reply on the first version, "the "point at" entry point is also different", puts Point at
+ * The person's reply on the first version, "the "point at" entry point is also different", puts Point at
  * in the card's head; their pick among the foot's designs, "Ballot, then note", lays out the foot under the card's
  * body: the card's buttons as a ballot's rows, the note box under them, then the name and Post at the row's end. Once
  * this browser voted, each row shows its count and a bar as long as its share of the votes.
@@ -790,7 +790,7 @@ test("the card's foot is a ballot, then the note box, and Point at sits in its h
 });
 
 /**
- * INF-15957, the captain's ask to make the page's notes work as the app's: selected words offer Copy and Annotate
+ * The person's ask to make the page's notes work as the app's: selected words offer Copy and Annotate
  * under them, as on a card in the app. Copy puts the words on the clipboard and reads Copied for a moment; the words
  * stay selected, so Annotate still starts a note on them.
  */
@@ -821,7 +821,7 @@ test("selected words offer Copy and Annotate, as on a card in the app", async ({
 });
 
 /**
- * INF-15957: the card's frame sends at most 240 characters of selected words, so Copy is offered only for words the
+ * The card's frame sends at most 240 characters of selected words, so Copy is offered only for words the
  * page has whole, and Annotate still starts a note on a longer selection.
  */
 test("Copy is left off for selected words longer than the card sends", async ({ page }) => {
@@ -837,7 +837,7 @@ test("Copy is left off for selected words longer than the card sends", async ({ 
 });
 
 /**
- * INF-15957, the captain's ask to unify the page with the app: once a card has notes they sit beside it in the same
+ * The person's ask to unify the page with the app: once a card has notes they sit beside it in the same
  * box, as a card's thread does, with the note box and the card's buttons under them. Collapse puts the box back in
  * the card's foot with the newest note above it, from the keyboard too, and a new note opens the notes again.
  */
@@ -886,7 +886,7 @@ test("notes sit beside the card as its thread and fold back into it", async ({ b
 });
 
 /**
- * INF-15957: a phone's width leaves no room beside the card, so, as a card's thread does on a narrow screen in the
+ * A phone's width leaves no room beside the card, so, as a card's thread does on a narrow screen in the
  * app, the card's head switches its body for its notes in place, and the note box stays at the card's foot. Someone
  * else's note never takes the card away from the person reading it.
  */
@@ -924,7 +924,7 @@ test("on a phone the card's head switches between the card and its notes", async
 });
 
 /**
- * INF-15957: in the app a card's button carries its field's words with the choice. Here a button is a vote, so its
+ * In the app a card's button carries its field's words with the choice. Here a button is a vote, so its
  * press votes and posts the box's words as a note.
  */
 test("a press on the card's button carries the box's words as a note", async ({ page }) => {
@@ -969,9 +969,9 @@ test("a question with too many options leaves the rest of the card voting", asyn
   const shared = await share(card);
   const frame = await open(page, shared.url);
   await frame.locator('label:has(input[value="weekly"])').click();
-  await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(1);
+  await expect(frame.locator("[data-gm-vote-mine]")).toHaveCount(1);
   // The select is drawn as a list of its first 64 options, which vote as rows do.
-  await expect(frame.locator("[data-inf-vote-option]")).toHaveCount(64);
-  await frame.locator('[data-inf-vote-option="o3"]').click();
-  await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(2);
+  await expect(frame.locator("[data-gm-vote-option]")).toHaveCount(64);
+  await frame.locator('[data-gm-vote-option="o3"]').click();
+  await expect(frame.locator("[data-gm-vote-mine]")).toHaveCount(2);
 });

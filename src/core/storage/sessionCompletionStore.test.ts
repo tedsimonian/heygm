@@ -1,5 +1,5 @@
 /**
- * INF-14726: the completion journal's database moved to a thread of its
+ * The completion journal's database moved to a thread of its
  * own, and a scan now keeps every line it read in one write there. The
  * rule, from docs/tool-repetition.md: a fact is handed on only once the
  * write that keeps it is done, in sequence order with no gap, and its row
@@ -53,7 +53,7 @@ const toolResults = (
   },
 });
 
-/** A crewmate's conversation as the Claude client writes it, in the four pieces a turn lands in. */
+/** A helper's conversation as the Claude client writes it, in the four pieces a turn lands in. */
 const PIECES = [
   [
     toolUse("a1", 0, [["toolu_c1", "Read", { file_path: "src/footer.tsx" }]]),

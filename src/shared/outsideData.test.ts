@@ -11,7 +11,7 @@ const AT = Date.parse("2026-12-15T10:00:00.000Z");
 const fence = (value: string) => ({ label: "reader-data", value, at: AT });
 
 /**
- * INF-6453: a person reads words an agent was handed between marks as the
+ * A person reads words an agent was handed between marks as the
  * words alone, in the lines and text the host put them in.
  */
 describe("withoutFences", () => {

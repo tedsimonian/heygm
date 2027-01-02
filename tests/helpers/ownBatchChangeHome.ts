@@ -30,7 +30,7 @@ import { type CheckedOut, insertTask, setup } from "./prCiHarness";
 
 export const REPO = "repo-meter";
 export const TASK = "ab12cd34";
-export const BRANCH = "fm/task-ab12cd34";
+export const BRANCH = "heygm/task-ab12cd34";
 export const HEAD = "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0";
 export const STORY: ChangePresentation = {
   version: 1,
@@ -79,7 +79,7 @@ export function home(
     forge?: BatchHostForge;
     /** The task's working copy, where a case reads its commits with git. */
     worktreeDir?: string;
-    /** The crewmate request a batch write is asked inside, and its wait's timer, as the app wires them. */
+    /** The helper request a batch write is asked inside, and its wait's timer, as the app wires them. */
     turns?: Pick<BatchesOptions, "request" | "schedule">;
   } = {},
 ) {
@@ -121,7 +121,7 @@ export function home(
     repos: at.repos,
     forgeFor: () => forge,
     now: tick,
-    // As the app reads it: the captain's standing approval covers the version, or the
+    // As the app reads it: the person's standing approval covers the version, or the
     // stand-in's own click for a change that has none on its record.
     approved: (taskId, version, repo) => {
       const kept = standingAuthorization(at.tasks.get(taskId)?.delivery);
@@ -186,11 +186,11 @@ export function home(
     open: () => batches.record(REPO).open,
     /** Another task's approved change, already in line. */
     other(taskId: string, title: string, head: string) {
-      insertTask(at.tasks, { id: taskId, repoId: REPO, branch: `fm/task-${taskId}` });
+      insertTask(at.tasks, { id: taskId, repoId: REPO, branch: `heygm/task-${taskId}` });
       approvals.set(taskId, head);
       batches.enqueue(REPO, {
         taskId,
-        branch: `fm/task-${taskId}`,
+        branch: `heygm/task-${taskId}`,
         head,
         title,
         body: "",
@@ -202,7 +202,7 @@ export function home(
 
 /**
  * The app's kept merge over the project's record (`createSettleOwners`), as the check
- * watch runs it once a change's checks settle; the cards it raised and the first mate's
+ * watch runs it once a change's checks settle; the cards it raised and the GM's
  * wakes. `autonomy` is whether the task merges on its own. A merged task's working copy
  * is retired with nothing to save, as a closed task's is.
  */
@@ -213,11 +213,11 @@ export function keptMerge(at: ReturnType<typeof home>, { autonomy = false } = {}
     now,
     tasks: at.tasks,
     cardStore,
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     broadcastThread: () => {},
@@ -253,7 +253,7 @@ export function keptMerge(at: ReturnType<typeof home>, { autonomy = false } = {}
     },
     pokeInbox: () => {},
     sweepGates: async () => {},
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
   };
   const { kept, settle } = createSettleOwners(host);

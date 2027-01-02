@@ -14,7 +14,7 @@ Empty groups are absent.
 Collapsed on a rail, the header says `N waiting · N could not start · N working · N idle`: the second part only while a task could not start, the last only while one is idle, and `0 waiting` is then said only on rest (`components/panel/Panel.prompt.md`, "The collapsed summary").
 Only Open task board stays beside the chevron then.
 
-Waiting on you means the task has a decision the person can reach now, or a step only the person can do whose card is up or that they put off (`waitingCardId`, `stepAsksCaptain`), never the broader `flags.needsYou`.
+Waiting on you means the task has a decision the person can reach now, or a step only the person can do whose card is up or that they put off (`waitingCardId`, `stepAsksPerson`), never the broader `flags.needsYou`.
 Hidden replies, notes, holds with no card and closed tasks make no waiting row, unless they have a minimized card.
 Count each task once, from the full board and not from the filtered list.
 A waiting part stands under Waiting on you while its parent and the other parts keep their place; do not repeat the parent there.

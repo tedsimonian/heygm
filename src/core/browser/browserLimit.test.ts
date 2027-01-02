@@ -127,13 +127,13 @@ describe("an open past a computer's own limit", () => {
 // The refusals a person sees word the count in every catalog language. A
 // translation names the computer that runs the task rather than this
 // computer, since a view of another computer renames only the English words.
-describe("the captain's Open again past a computer's own limit", () => {
+describe("the person's Open again past a computer's own limit", () => {
   afterEach(() => setCurrentLanguage("en"));
 
-  it("names the limit in words, in the captain's language", async () => {
+  it("names the limit in words, in the person's language", async () => {
     const { browsers } = harness({ max: taskBrowserLimit(LINUX_8GB_2) });
     await browsers.forTask("t1").navigate(PAGE);
-    browsers.stopByCaptain("t1");
+    browsers.stopByPerson("t1");
     await browsers.forTask("t2").navigate(PAGE);
     await browsers.forTask("t3").navigate(PAGE);
     expect(await browsers.reopen("t1")).toEqual({

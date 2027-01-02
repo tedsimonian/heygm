@@ -32,7 +32,7 @@ let takenByPointer: (() => void) | null = null;
 
 /**
  * A click made with the dictation key held, such as a ⌥-click on a card's
- * minus with right ⌥ (INF-4002), was the key's other use: what its press
+ * minus with right ⌥, was the key's other use: what its press
  * recorded is dropped, and its release starts nothing.
  */
 export function dictationKeyTakenByPointer(): void {

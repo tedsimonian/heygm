@@ -33,21 +33,21 @@ import {
 
 /**
  * Runbooks from a repository's own `.heygm/runbooks/` folder
- * (docs/project-files.md, "Runbooks"; INF-14675's approved plan, part 1).
+ * (docs/project-files.md, "Runbooks"; an approved plan, part 1).
  * The one writer of their saved switches and kept copies, under
  * `<userData>/project-runbooks/`.
  *
- * Nothing a repository brings serves before the captain's Add it on the
+ * Nothing a repository brings serves before the person's Add it on the
  * host's add card: a runbook a commit, a joining repository or a move
  * brings is offered, off. Add it copies the version its card showed into a
  * kept copy, and only kept copies serve. A later version replaces the kept
  * copy only when every commit that touched its folder landed through a
- * merge that counts as the captain's (`ProjectFileRules`' rule); any other waits for
+ * merge that counts as the person's (`ProjectFileRules`' rule); any other waits for
  * Apply while the kept copy serves. A copy serves only its own project, so
  * a move puts it back to offered, off, and a removed repository's copies go.
  */
 
-/** One runbook the captain added: the version its kept copy holds, its project and its switch. */
+/** One runbook the person added: the version its kept copy holds, its project and its switch. */
 const savedRunbookSchema = z.strictObject({
   repoId: z.string(),
   folder: z.string(),
@@ -58,7 +58,7 @@ const savedRunbookSchema = z.strictObject({
   tree: z.string(),
   on: z.boolean(),
   at: z.number(),
-  /** What the captain agreed to for each panel it lists, by its folder; a kept copy's panels never ask for more. */
+  /** What the person agreed to for each panel it lists, by its folder; a kept copy's panels never ask for more. */
   panels: z.record(z.string(), capabilitiesSchema).optional(),
 });
 type SavedRunbook = z.infer<typeof savedRunbookSchema>;
@@ -81,7 +81,7 @@ const savedSchema = z.strictObject({
 /** What the last read of a repository found in one runbook folder. */
 type Offer = {
   tree: string;
-  /** The read's own copy of the folder, which `crewPart` and the list read before it is added. */
+  /** The read's own copy of the folder, which `studioPart` and the list read before it is added. */
   dir: string;
 } & (
   | { manifest: CheckedProjectRunbook; panels: Record<string, CheckedProjectPanel> }
@@ -91,7 +91,7 @@ type Offer = {
 /** The last read of one repository, with the name it had then, for the line when it goes. */
 type RepoRead = { head: string; name: string; offers: Map<string, Offer> };
 
-/** A change to an added runbook's folder the captain did not merge, waiting for Apply. */
+/** A change to an added runbook's folder the person did not merge, waiting for Apply. */
 type Waiting = NonNullable<ProjectRunbookView["waiting"]> & { tree?: string };
 
 /** One project runbook that serves: its kept copy and the project it serves. */
@@ -368,7 +368,7 @@ export class ProjectRunbooks {
    * runbook folder, keeps a merged change to an added one, waits on any
    * other, and answers the faults of what it holds back. `approved` says
    * whether every commit since `from` touching `paths` landed through a
-   * merge that counts as the captain's.
+   * merge that counts as the person's.
    */
   async read(
     repo: { id: string; name: string; path: string },
@@ -461,7 +461,7 @@ export class ProjectRunbooks {
         this.waiting.delete(id);
         continue;
       }
-      // A version whose panels ask for more than agreed never applies by merge: Allow asks the captain.
+      // A version whose panels ask for more than agreed never applies by merge: Allow asks the person.
       const more = !panelsWithin(offer.panels, saved.panels);
       if (!more && (await approved(saved.commit, [folderPath(saved.folder)]))) {
         const kept = await this.keep(repo, saved.folder, offer.tree, saved.panels);
@@ -570,9 +570,9 @@ export class ProjectRunbooks {
   }
 
   /**
-   * The captain's switch, or the first mate's: off is a plain switch, and on
+   * The person's switch, or the GM's: off is a plain switch, and on
    * turns back on a runbook already added in this project; one never added
-   * puts up its add card, which only the captain's Add it answers. Answers
+   * puts up its add card, which only the person's Add it answers. Answers
    * whether it turned on now.
    */
   set(id: string, on: boolean): "on" | "off" | "asking" {
@@ -666,7 +666,7 @@ export class ProjectRunbooks {
   }
 
   /**
-   * The captain's Add it: keeps the version the card showed, at its commit,
+   * The person's Add it: keeps the version the card showed, at its commit,
    * and turns it on. A card whose runbook moved to another project, or
    * whose repository went, adds nothing.
    */
@@ -724,7 +724,7 @@ export class ProjectRunbooks {
     });
     this.waiting.delete(id);
     this.save();
-    // On their runbook's first turn-on its panels are set to its own project; the captain's later choice stands.
+    // On their runbook's first turn-on its panels are set to its own project; the person's later choice stands.
     for (const panel of Object.keys(kept.panels)) {
       const shown = projectRunbookPanelShownId(named.repoId, named.folder, panel);
       if (!earlier?.panels?.[panel] && shown) this.options.place?.(shown, project.id);
@@ -740,7 +740,7 @@ export class ProjectRunbooks {
     this.changed();
   }
 
-  /** The captain's Don't add. */
+  /** The person's Don't add. */
   decline(arg: string): void {
     const { id } = consentArg(arg);
     this.endAsk(id, "obsolete");
@@ -748,7 +748,7 @@ export class ProjectRunbooks {
   }
 
   /**
-   * The captain's Apply of a waiting change, at the commit Settings showed:
+   * The person's Apply of a waiting change, at the commit Settings showed:
    * the kept copy takes that version, or the runbook goes when its folder
    * was removed. Refused when the change moved since. The caller reads the
    * repository first.
@@ -810,7 +810,7 @@ export class ProjectRunbooks {
 
   /**
    * The panels the project runbooks that serve list, each within what the
-   * captain agreed to on its runbook's card, or mounting nothing when the
+   * person agreed to on its runbook's card, or mounting nothing when the
    * runbook was added before its panels were asked about.
    */
   panelEntries(allowed = true): RunbookPanelEntry[] {
@@ -859,7 +859,7 @@ export class ProjectRunbooks {
   }
 
   /**
-   * A runbook's files for a read by the first mate (`Runbooks.crewPart`): the
+   * A runbook's files for a read by the GM (`Runbooks.studioPart`): the
    * kept copy of an added one, or the last read's copy of one only offered.
    */
   folderOf(
@@ -886,8 +886,8 @@ export class ProjectRunbooks {
   }
 
   /**
-   * Every project runbook as Settings and the first mate list it: each one
-   * a read offered or the captain added, by project, then by folder.
+   * Every project runbook as Settings and the GM list it: each one
+   * a read offered or the person added, by project, then by folder.
    * `allowed` false: the administrator's `disableRepositorySkills` keeps
    * them all from serving.
    */

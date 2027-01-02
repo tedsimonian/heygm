@@ -2,15 +2,15 @@ import { z } from "zod";
 import { zodRefusal } from "./zodRefusal";
 
 /**
- * The plan a crewmate reports with a progress note (FI3-734, the captain's
+ * The plan a helper reports with a progress note (the person's
  * Build it on the steps-view preview): a short, high-level list of what the
  * task takes, each item declared done, current, next or skipped. The host
  * stores the list exactly as declared and reads nothing into the words;
- * every note that carries one replaces the whole list. The crewmate is asked
+ * every note that carries one replaces the whole list. The helper is asked
  * to keep it under eight items and may fold finished items into one to make
- * room. How long and how many is the crewmate's call: the host keeps every
+ * room. How long and how many is the helper's call: the host keeps every
  * word and every item, the record lists them whole, and the summary's line
- * cuts what it cannot hold (INF-484 move 5: clip and show, never refuse a
+ * cuts what it cannot hold (an earlier task move 5: clip and show, never refuse a
  * shape). Only what cannot be drawn at all - an item with no words, a state
  * outside the four - is refused.
  */
@@ -41,14 +41,14 @@ export const planItemsSchema = z.array(planItemSchema).min(1);
 export const taskPlanItemSchema = planItemSchema.extend({ since: z.number() });
 export type TaskPlanItem = z.infer<typeof taskPlanItemSchema>;
 
-/** The latest list a task's crewmate reported, and when. */
+/** The latest list a task's helper reported, and when. */
 export const taskPlanSchema = z.object({
   items: z.array(taskPlanItemSchema),
   at: z.number(),
 });
 export type TaskPlan = z.infer<typeof taskPlanSchema>;
 
-/** The whole list as a crewmate's note carries it; refused in words only when it cannot be drawn. */
+/** The whole list as a helper's note carries it; refused in words only when it cannot be drawn. */
 export function readPlanItems(raw: unknown): { items: PlanItem[] } | { refusal: string } {
   const parsed = planItemsSchema.safeParse(raw);
   if (parsed.success) {
@@ -104,7 +104,7 @@ export function foldPlan<T extends PlanItem>(
 }
 
 /**
- * The summary's line, cut to the dots it holds (INF-484 move 5): past
+ * The summary's line, cut to the dots it holds (an earlier task move 5): past
  * `PLAN_LINE_MAX` dots - counted after `foldPlan` - the items after the
  * current one fold into one last dot, their names on hover, while the record
  * still lists every item. The current item always keeps its dot. Folding one
@@ -121,8 +121,8 @@ export function clipPlanLine<T extends Pick<PlanItem, "state">>(
 }
 
 /**
- * The task's plan (FI3-734): the newest progress note that carried one,
- * read exactly as the crewmate declared it, each item with `since` - when it
+ * The task's plan: the newest progress note that carried one,
+ * read exactly as the helper declared it, each item with `since` - when it
  * first read its state in an unbroken run of notes, found by its label - so
  * a finished item shows when it finished. Null when no note ever carried one.
  */

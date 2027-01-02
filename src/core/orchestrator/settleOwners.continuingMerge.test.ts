@@ -1,21 +1,25 @@
 /**
- * Outside issue #2127: after the captain's Merge on a merge card that keeps
+ * Outside issue #2127: after the person's Merge on a merge card that keeps
  * the task open (after: continue), the app's next read of the merged pull
  * request took the app's own merge for one made outside the app, woke the
- * crewmate a second time and asked it for a merge card with after close,
+ * helper a second time and asked it for a merge card with after close,
  * which went up for a pull request already merged and decided nothing.
  * docs/forge.md: "A continuing merge, on the task's own branch or any other,
- * keeps the task and its working copy and wakes the crewmate once." A pull
- * request merged where the project lives keeps its wake (INF-3799).
- * Each case drives a real CrewSupervisor, its check watch and change
- * delivery through the crew harness (tests/helpers/crewHarness.ts); the kept
- * merge fixture (tests/helpers/crewHarnessGit.ts) is a real project folder.
+ * keeps the task and its working copy and wakes the helper once." A pull
+ * request merged where the project lives keeps its wake.
+ * Each case drives a real StudioSupervisor, its check watch and change
+ * delivery through the studio harness (tests/helpers/studioHarness.ts); the kept
+ * merge fixture (tests/helpers/studioHarnessGit.ts) is a real project folder.
  */
 
 import type { Card } from "@shared/cards";
 import { describe, expect, it, vi } from "vitest";
-import { completionBody, fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
-import { APPROVED, approved } from "../../../tests/helpers/crewHarnessGit";
+import {
+  completionBody,
+  fakeStudioTimersEachTest,
+  tick,
+} from "../../../tests/helpers/studioHarness";
+import { APPROVED, approved } from "../../../tests/helpers/studioHarnessGit";
 import { MERGE_CONTINUED_LEAD } from "./deliveryWakes";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -24,11 +28,11 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 type Harness = Awaited<ReturnType<typeof approved>>;
 
-/** The external-merge wake's words, as the crewmate reads them (`deliveryWakes.ts`). */
+/** The external-merge wake's words, as the helper reads them (`deliveryWakes.ts`). */
 const EXTERNAL_MERGE_LEAD = "The project's host confirms #7 merged";
 const ASKS_FOR_MERGE_CARD = "put up your merge card";
 
@@ -40,13 +44,13 @@ async function settle(times = 5): Promise<void> {
 }
 
 /**
- * The crewmate's merge card says the task continues after its merge; the
- * captain clicks Merge, and the crewmate's turn after the merge's one wake
+ * The helper's merge card says the task continues after its merge; the
+ * person clicks Merge, and the helper's turn after the merge's one wake
  * ends with no card.
  */
 async function continuingMerge(): Promise<Harness> {
   const h = await approved({ checkWatch: true });
-  await h.supervisor.steer.steerCrewmate(h.taskId, "offer the merge; more work follows");
+  await h.supervisor.steer.steerHelper(h.taskId, "offer the merge; more work follows");
   await h.specs[0]?.onCard?.({
     id: h.card.id,
     requiredActions: [],
@@ -54,21 +58,21 @@ async function continuingMerge(): Promise<Harness> {
     body: completionBody("<p>The PR is ready.</p><p>CI is green on the tested head.</p>"),
     actions: [{ id: "merge", default: true, effect: { kind: "merge", after: "continue" } }],
   });
-  h.crewmate.finishPrompt();
+  h.helper.finishPrompt();
   await tick();
   const card = h.cards().find((each) => each.taskId === h.taskId && isMergeCard(each));
   if (!card) throw new Error("The continuing merge card did not go up.");
   h.supervisor.cardActions.act(card.id, "merge");
   await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
   await vi.waitFor(() =>
-    expect(h.crewmate.promptCalls.some((call) => call.includes(MERGE_CONTINUED_LEAD))).toBe(true),
+    expect(h.helper.promptCalls.some((call) => call.includes(MERGE_CONTINUED_LEAD))).toBe(true),
   );
-  h.crewmate.finishPrompt();
+  h.helper.finishPrompt();
   await settle(3);
   return h;
 }
 
-/** The pull request merged where the project lives: no merge card was clicked (INF-3799). */
+/** The pull request merged where the project lives: no merge card was clicked. */
 async function mergedByHand(): Promise<Harness> {
   const h = await approved({ checkWatch: true });
   h.supervisor.cards.takeDown(h.card.id, "The helper withdrew it.");
@@ -80,7 +84,7 @@ async function mergedByHand(): Promise<Harness> {
 type Event = "read" | "check" | "turn";
 const EVENTS: readonly Event[] = ["read", "check", "turn"];
 
-/** What each later event does, as the app's tick, the crewmate's tool or its next turn does it. */
+/** What each later event does, as the app's tick, the helper's tool or its next turn does it. */
 async function play(h: Harness, event: Event, answers: string[]): Promise<void> {
   if (event === "read") {
     // The shared tick's read of the pull request, then the task lane's sweep
@@ -93,30 +97,30 @@ async function play(h: Harness, event: Event, answers: string[]): Promise<void> 
   } else if (event === "check") {
     answers.push(String(await h.declare({})));
   } else {
-    await h.supervisor.steer.steerCrewmate(h.taskId, "carry on with the remaining work");
+    await h.supervisor.steer.steerHelper(h.taskId, "carry on with the remaining work");
     await settle(2);
   }
   // A turn the event started, or the wake it delivered, ends.
-  h.crewmate.finishPrompt();
+  h.helper.finishPrompt();
   await settle(3);
 }
 
 function externalMergeWakes(h: Harness, since: number) {
   return {
     queued: h.inbox.wokenNames(h.taskId, "external-merge"),
-    told: h.crewmate.promptCalls.slice(since).filter((call) => call.includes(EXTERNAL_MERGE_LEAD)),
+    told: h.helper.promptCalls.slice(since).filter((call) => call.includes(EXTERNAL_MERGE_LEAD)),
   };
 }
 
 describe("a merge the app made that keeps the task open (#2127)", () => {
-  it("wakes the crewmate once, asks for a finished report instead of a second merge card, and closes as merged on that report", async () => {
+  it("wakes the helper once, asks for a finished report instead of a second merge card, and closes as merged on that report", async () => {
     const h = await continuingMerge();
-    const since = h.crewmate.promptCalls.length;
+    const since = h.helper.promptCalls.length;
 
     const answers: string[] = [];
     await play(h, "read", answers);
     expect(externalMergeWakes(h, since)).toEqual({ queued: [], told: [] });
-    expect(h.crewmate.promptCalls.slice(since)).toEqual([]);
+    expect(h.helper.promptCalls.slice(since)).toEqual([]);
     expect(h.tasks.get(h.taskId)?.status).toBe("active");
 
     await play(h, "check", answers);
@@ -126,27 +130,27 @@ describe("a merge the app made that keeps the task open (#2127)", () => {
     expect(answer).toContain("finished");
     expect(answer).not.toContain("outside the app");
 
-    // The first mate's close on the crewmate's finished report, as lab C of
+    // The GM's close on the helper's finished report, as lab C of
     // the reproduction drove it.
-    await h.supervisor.steer.steerCrewmate(h.taskId, "finish the follow-up work");
+    await h.supervisor.steer.steerHelper(h.taskId, "finish the follow-up work");
     await h.specs[0]?.onReport?.("All of the work is done.", undefined, { finished: true });
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await settle(3);
     await h.supervisor.settling.done.close(h.taskId, { why: "merged", deliveredIn: "#7" });
     await settle(3);
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "done", closedReason: "merged" });
   });
 
-  it("wakes the crewmate once after the continuing merge of a pull request on another branch it reviewed", async () => {
+  it("wakes the helper once after the continuing merge of a pull request on another branch it reviewed", async () => {
     const h = await approved({ referenced: true, checkWatch: true });
     h.supervisor.cardActions.act(h.card.id, "merge");
     await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
     await vi.waitFor(() =>
-      expect(h.crewmate.promptCalls.some((call) => call.includes(MERGE_CONTINUED_LEAD))).toBe(true),
+      expect(h.helper.promptCalls.some((call) => call.includes(MERGE_CONTINUED_LEAD))).toBe(true),
     );
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await settle(3);
-    const since = h.crewmate.promptCalls.length;
+    const since = h.helper.promptCalls.length;
     const answers: string[] = [];
     await play(h, "read", answers);
     await play(h, "check", answers);
@@ -157,7 +161,7 @@ describe("a merge the app made that keeps the task open (#2127)", () => {
 
   // Formal verification, bounded: every order of three later events after
   // each kind of merge, run on the real supervisor. The expected wakes come
-  // from the case alone: the app's merge woke the crewmate once already, and
+  // from the case alone: the app's merge woke the helper once already, and
   // a merge made where the project lives is told once, at the first read.
   const orders: Event[][] = EVENTS.flatMap((a) =>
     EVENTS.flatMap((b) => EVENTS.map((c) => [a, b, c])),
@@ -167,14 +171,14 @@ describe("a merge the app made that keeps the task open (#2127)", () => {
     "after the app's continuing merge, %s, %s, %s: no external-merge wake and no ask for a merge card",
     async (...order) => {
       const h = await continuingMerge();
-      const since = h.crewmate.promptCalls.length;
+      const since = h.helper.promptCalls.length;
       const answers: string[] = [];
       for (const event of order) await play(h, event, answers);
       expect(externalMergeWakes(h, since)).toEqual({ queued: [], told: [] });
-      for (const words of [...h.crewmate.promptCalls.slice(since), ...answers])
+      for (const words of [...h.helper.promptCalls.slice(since), ...answers])
         expect(words).not.toContain(ASKS_FOR_MERGE_CARD);
       expect(
-        h.crewmate.promptCalls.filter((call) => call.includes(MERGE_CONTINUED_LEAD)),
+        h.helper.promptCalls.filter((call) => call.includes(MERGE_CONTINUED_LEAD)),
       ).toHaveLength(1);
     },
   );
@@ -183,7 +187,7 @@ describe("a merge the app made that keeps the task open (#2127)", () => {
     "after a merge made where the project lives, %s, %s, %s: one external-merge wake once a read comes",
     async (...order) => {
       const h = await mergedByHand();
-      const since = h.crewmate.promptCalls.length;
+      const since = h.helper.promptCalls.length;
       const answers: string[] = [];
       for (const event of order) await play(h, event, answers);
       const expected = order.includes("read") ? 1 : 0;

@@ -1,8 +1,8 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { saidLine } from "@shared/i18n/said";
-import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
-import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
+import type { GmAgent } from "./orchestrator/gmAgent";
 import type { Scheduler } from "./orchestrator/scheduler";
+import type { StudioSupervisor } from "./orchestrator/studioSupervisor";
 import { TeamQueueLeft } from "./orchestrator/teamQueueLeft";
 import { listPanelFolders } from "./projectFiles/panelFolders";
 import type { ProjectPanels } from "./projectFiles/projectPanels";
@@ -35,10 +35,10 @@ export function startHomeProjects({
   devices: ConstructorParameters<typeof ProjectSetups>[0]["devices"];
   forgeFor: ConstructorParameters<typeof ProjectContributions>[0]["forgeFor"] &
     ConstructorParameters<typeof TeamQueueLeft>[0]["forgeFor"];
-  supervisor: Pick<CrewSupervisor, "cards" | "hostOps">;
-  broadcastEvent: (event: FmEvent) => void;
-  notify: (notice: Parameters<FirstmateAgent["notifyOp"]>[0]) => void;
-  /** Started after this; asked how many automations a move card says move with a project (INF-5005). */
+  supervisor: Pick<StudioSupervisor, "cards" | "hostOps">;
+  broadcastEvent: (event: GmEvent) => void;
+  notify: (notice: Parameters<GmAgent["notifyOp"]>[0]) => void;
+  /** Started after this; asked how many automations a move card says move with a project. */
   scheduler: () => Pick<Scheduler, "rules" | "fileRules">;
   projectRunbooks: Pick<ProjectRunbooks, "countOf">;
   projectPanels: Pick<ProjectPanels, "countOf">;
@@ -61,7 +61,7 @@ export function startHomeProjects({
     withdraw: (id, reason) => supervisor.cards.hostCards.withdrawHostCard(id, reason),
     note: (text, outcome) => {
       const line = typeof text === "string" ? { text } : saidLine(text);
-      broadcastEvent({ type: "firstmate_note", ...line });
+      broadcastEvent({ type: "gm_note", ...line });
       notify({ facts: { kind: "project-change", outcome, title: line.text } });
     },
   });
@@ -81,7 +81,7 @@ export function startHomeProjects({
     add: (offer, answers) => {
       void projectSetups.add(offer, answers).catch((error: unknown) => {
         broadcastEvent({
-          type: "firstmate_note",
+          type: "gm_note",
           text: `Could not add the project: ${error instanceof Error ? error.message : String(error)}`,
         });
       });

@@ -1,7 +1,7 @@
 import type { StayHold, StayTaker } from "./workStay";
 
 /**
- * The doors every actor on a task passes (docs/helper/stay-holder.md), each
+ * The doors every actor on a task passes (docs/work-mode/stay-holder.md), each
  * asked of the task's stay through `atDoor` alone.
  */
 export type StayDoor = "conversation" | "turn" | "switch" | "working-copy" | "line-claim" | "close";
@@ -128,7 +128,7 @@ export type StayDoorAnswer =
       words: string;
     };
 
-// i18n-exempt: words of the door answers below, read by a crewmate's or the first mate's command in English
+// i18n-exempt: words of the door answers below, read by a helper's or the GM's command in English
 const TAKER_WORDS: Record<StayTaker, string> = {
   move: "move to another computer",
   close: "close",
@@ -136,7 +136,7 @@ const TAKER_WORDS: Record<StayTaker, string> = {
 };
 
 /**
- * The one door check (docs/helper/stay-holder.md): what `actor`
+ * The one door check (docs/work-mode/stay-holder.md): what `actor`
  * meets at its door for `task`, whose stay stands as `hold`. Only an open
  * stay accepts work.
  */
@@ -149,7 +149,7 @@ export function atDoor(task: string, hold: StayHold, actor: StayActor): StayDoor
     return {
       kind: "refused",
       ...base,
-      // i18n-exempt: an answer a crewmate's or the first mate's command reads and the log keeps, in English
+      // i18n-exempt: an answer a helper's or the GM's command reads and the log keeps, in English
       words: `Refused: task ${task}'s stay ${hold.stay} ended when it closed, so ${row.what} was not done. Only a new start of the task opens it again.`,
     };
   const taker = TAKER_WORDS[hold.taker ?? "move"];
@@ -157,13 +157,13 @@ export function atDoor(task: string, hold: StayHold, actor: StayActor): StayDoor
     ? {
         kind: "wait",
         ...base,
-        // i18n-exempt: an answer a crewmate's or the first mate's command reads and the log keeps, in English
+        // i18n-exempt: an answer a helper's or the GM's command reads and the log keeps, in English
         words: `Task ${task}'s ${taker} holds its stay ${hold.stay}, so ${row.what} waits and goes on once the ${taker} ends.`,
       }
     : {
         kind: "refused",
         ...base,
-        // i18n-exempt: an answer a crewmate's or the first mate's command reads and the log keeps, in English
+        // i18n-exempt: an answer a helper's or the GM's command reads and the log keeps, in English
         words: `Refused: task ${task}'s ${taker} holds its stay ${hold.stay}, so ${row.what} was not done. Ask again once the ${taker} ends.`,
       };
 }

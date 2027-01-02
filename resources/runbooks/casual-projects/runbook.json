@@ -2,6 +2,6 @@
   "id": "casual-projects",
   "name": "Casual projects",
   "description": "How the GM sets up small projects for fun or personal use.",
-  "firstmate": "guide.md",
-  "firstmateWhen": "an ask for a toy, page or small app to use on its own, but not for a game."
+  "gm": "guide.md",
+  "gmWhen": "an ask for a toy, page or small app to use on its own, but not for a game."
 }

@@ -30,7 +30,7 @@ import { usePlacesHome } from "./useAnnotationHome";
 
 /**
  * The picture viewer over a card, with Point at (docs/card-threads.md,
- * "Pointing at a place"): the captain marks a place in the picture shown, and
+ * "Pointing at a place"): the person marks a place in the picture shown, and
  * the mark becomes a note in that card's queue, written in the same popover a
  * part's note is. The viewer draws; this decides whose note a mark is.
  *

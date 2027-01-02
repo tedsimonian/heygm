@@ -6,7 +6,7 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-9668, the intermittent timeout of tests/e2e/join-by-address.spec.ts's first launch beside
+ * The intermittent timeout of tests/e2e/join-by-address.spec.ts's first launch beside
  * the command its window started: the window's first answer from the shell came while that
  * command was still starting, and Paste its link and Join by its address stayed unavailable
  * until the welcome's next five-second ask, past the journey's five-second wait after it picked
@@ -23,7 +23,7 @@ test("once the command the window started welcomes it, both joins are offered be
   // fires early, so an ask the five-second timer makes comes at least that long after the first.
   const asks: { at: number; welcomed: boolean }[] = [];
   let welcomed = false;
-  bridge.answer("inf:devices:follow-added", () => {
+  bridge.answer("gm:devices:follow-added", () => {
     asks.push({ at: performance.now(), welcomed });
     return {
       followed: false,

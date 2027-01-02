@@ -17,11 +17,11 @@ import { openSize, openWindow } from "./window";
 /**
  * Which of Can run and Runs your GM are fixed in Settings -> Devices,
  * from the #341 plan: "A switch is fixed only where the part is missing: a
- * phone, ..., a join from before computers did both, and the first mate's
- * computer when no other computer could run the first mate."
+ * phone, ..., a join from before computers did both, and the GM's
+ * computer when no other computer could run the GM."
  */
 
-/** An iPhone that controls the first mate. */
+/** An iPhone that controls the GM. */
 const PHONE: DeviceView = {
   id: "phone",
   kind: "view",
@@ -47,12 +47,12 @@ function ability(id: string, role: string): HTMLElement | null {
 
 test("a phone or a computer that only controls keeps Can run and Runs fixed with its reason, and the home with nowhere to move keeps its own fixed", async () => {
   const bridge = fakeBridge(freshHome());
-  // Neither listed device could run the first mate, so the home has nowhere to move it.
-  bridge.answer("inf:devices:list", [VIEWER, PHONE]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
-  bridge.answer("inf:standby:list", { standbys: [] });
+  // Neither listed device could run the GM, so the home has nowhere to move it.
+  bridge.answer("gm:devices:list", [VIEWER, PHONE]);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("gm:standby:list", { standbys: [] });
   await openSize();
   await openWindow(bridge);
   await openDevices();

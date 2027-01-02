@@ -12,7 +12,7 @@ import { pickFrom, seededRandom } from "../../../../../tests/helpers/seededRando
 import { Scheduler } from "../../../orchestrator/scheduler";
 import { renderWake } from "../../../orchestrator/wakes";
 import { openInMemoryDatabase } from "../../../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
 import { ScheduleStore } from "../../../storage/scheduleStore";
 import { IntegrationSettingsStore, IntegrationsService } from "../..";
 import { discordEventLooks } from "./discordEvents";
@@ -44,7 +44,7 @@ const JO = S.teammate.id;
 const BOT = S.bot.id;
 const DEPLOYS = { webhook: "1312163331234567890", name: "Deploys" };
 const GENERAL_LINK = `https://discord.com/channels/${S.server.id}/${S.general}`;
-const GENERAL_WORDS = `#general (${S.general}) in the server "Harbor Crew" (${S.server.id})`;
+const GENERAL_WORDS = `#general (${S.general}) in the server "Harbor Studio" (${S.server.id})`;
 /** Words only a message holds, which no summary may carry. */
 const WORDS = "the launch codes are 0000";
 const EVENTS = ["message_posted", "thread_opened", "mentioned", "direct_message"] as const;
@@ -87,7 +87,7 @@ async function discordEvents() {
   const store = new ScheduleStore(db);
   const scheduler = new Scheduler({
     store,
-    notify: (wake, origin) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin),
+    notify: (wake, origin) => inbox.enqueueWake(GM_RECIPIENT, wake, origin),
     inbox,
     broadcastEvent: () => {},
     now: () => now,
@@ -133,10 +133,10 @@ async function discordEvents() {
     tick,
     rule,
     at: () => now,
-    /** The words the first mate was served, whole. */
+    /** The words the GM was served, whole. */
     served: () =>
       inbox
-        .allFor(FIRSTMATE_RECIPIENT)
+        .allFor(GM_RECIPIENT)
         .map((row) => renderWake(row))
         .join("\n"),
     gather: (channel: string, cursor: string | null, since: number) =>
@@ -247,7 +247,7 @@ describe("a Discord row's events", () => {
     expect(() => rule("thread_opened")).toThrow(/Name the Text/);
     expect(() => rule("message_posted", { channel: "#general" })).toThrow(/channel takes/);
     expect(() => rule("message_posted", { channel: S.general, from: "sam" })).toThrow(/from takes/);
-    expect(() => rule("mentioned", { server: "Harbor Crew" })).toThrow(/server takes/);
+    expect(() => rule("mentioned", { server: "Harbor Studio" })).toThrow(/server takes/);
     expect(() =>
       rule("mentioned", { server: `https://discord.com/channels/@me/${S.direct}` }),
     ).toThrow(/server takes/);
@@ -393,7 +393,7 @@ describe("a thread or forum post opened", () => {
       `The thread "Quick question" (${archived}) opened in ${GENERAL_WORDS} by Jo Park (${JO}) at ${when(at + 4)}: ${link}/${archived}`,
     );
     expect(told).toContain(
-      `The post "Dark theme" (${post}) opened in #ideas (${S.ideas}) in the server "Harbor Crew" (${S.server.id}) by Deploys (${DEPLOYS.webhook}, a webhook) at ${when(at + 3)}: ${link}/${post}`,
+      `The post "Dark theme" (${post}) opened in #ideas (${S.ideas}) in the server "Harbor Studio" (${S.server.id}) by Deploys (${DEPLOYS.webhook}, a webhook) at ${when(at + 3)}: ${link}/${post}`,
     );
     expect(told.match(/ opened in /g)).toHaveLength(3);
     expect(told).not.toContain(WORDS);
@@ -472,7 +472,7 @@ describe("a mention of the person or the bot", () => {
     const told = h.served();
     const link = `https://discord.com/channels/${S.server.id}`;
     expect(told).toContain(
-      `Jo Park (${JO}) mentioned you in #releases (${S.releases}) in the server "Harbor Crew" (${S.server.id}) at ${iso(you)}: ${link}/${S.releases}/${you}`,
+      `Jo Park (${JO}) mentioned you in #releases (${S.releases}) in the server "Harbor Studio" (${S.server.id}) at ${iso(you)}: ${link}/${S.releases}/${you}`,
     );
     expect(told).toContain(
       `Sam Rivera (${SAM}) mentioned the bot in the thread "Launch" (${thread}) of ${GENERAL_WORDS} at ${iso(bot)}: ${link}/${thread}/${bot}`,
@@ -526,7 +526,7 @@ describe("a mention of the person or the bot", () => {
     const missed = h.post(10, { channel: S.general, by: JO, mentions: [BOT] });
     h.discord.searchReady(false);
     await expect(h.look("mentioned", cursor)).rejects.toThrow(
-      `Discord is still preparing the search of the server "Harbor Crew" (${S.server.id}) ("Index not yet available. Try again later"); the next look tries again.`,
+      `Discord is still preparing the search of the server "Harbor Studio" (${S.server.id}) ("Index not yet available. Try again later"); the next look tries again.`,
     );
     h.discord.searchReady(true);
     const next = await h.look("mentioned", cursor);

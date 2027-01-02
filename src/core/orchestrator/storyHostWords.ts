@@ -6,14 +6,14 @@ import {
 import type { Forge } from "../forge";
 
 /** What each kind calls the two branches a change joins, in its one-open-change rule. */
-// i18n-exempt: a tool answer served to the crewmate, not shown to a person
+// i18n-exempt: a tool answer served to the helper, not shown to a person
 const BRANCH_PAIR_WORDS: Record<ChangeRequestKind, string> = {
   github: "head and base",
   gitlab: "source and target branch",
   bitbucket: "source and destination branch",
 };
 
-/** The host's own words in a crewmate's tool text: GitHub's pull request, GitLab's merge request. */
+/** The host's own words in a helper's tool text: GitHub's pull request, GitLab's merge request. */
 export function hostWords(forge: Forge): { place: string; change: string; oneOpen: string } {
   const place = forge.place ?? "the project's host";
   const kind = changeRequestKind(forge.kind) ?? "github";

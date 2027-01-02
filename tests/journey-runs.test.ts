@@ -10,7 +10,7 @@ import {
 } from "../scripts/journey-runs.ts";
 import { MAC_ONLY_TAG } from "./e2e/tags.ts";
 
-// INF-2259 approved hybrid process: ordinary selected proof counts as round
+// An earlier task approved hybrid process: ordinary selected proof counts as round
 // one, and directly edited selected journey files need only two more.
 // These are actual journey paths selected by the existing device/freeze route.
 const files = ["tests/e2e/devices.spec.ts", "tests/e2e/main-thread-freeze.spec.ts"];
@@ -45,7 +45,7 @@ describe("selected journey rounds", () => {
   });
 });
 
-// INF-4891: a Mac journey request ran its four files in one Playwright run,
+// A Mac journey request ran its four files in one Playwright run,
 // so the automatic placement journey, a serial desktop-lane file that reads
 // this computer's memory live, ran beside three application journeys' apps
 // and waited for memory too. A run of every lane keeps desktop apart and last.
@@ -74,7 +74,7 @@ describe("a round's runs by lane", () => {
   });
 });
 
-// INF-2340 (captain's route "alone-at-author"): the run-alone pass moved from
+// An earlier task (person's route "alone-at-author"): the run-alone pass moved from
 // main's full check to the proof of edited journeys, over the directly edited
 // selected files only, with the Mac's tag when the rounds keep only its tests.
 describe("the edited journeys' run-alone pass", () => {
@@ -101,7 +101,7 @@ describe("the edited journeys' run-alone pass", () => {
     ).toBeUndefined();
   });
 
-  // INF-4500's weekly audit, addition 3 (the captain's choice: "One Mac round
+  // An earlier task's weekly audit, addition 3 (the person's choice: "One Mac round
   // for each edited journey"): the secrets journey's edits passed Linux and
   // failed later on the Mac. A request names the edited journey and one that
   // only imports a changed file; the Mac runs every test of the edited one once.
@@ -127,7 +127,7 @@ describe("the edited journeys' run-alone pass", () => {
     ).toBeUndefined();
   });
 
-  // INF-6259's weekly audit, the captain's pick "Fix two journey request
+  // An earlier task's weekly audit, the person's pick "Fix two journey request
   // defects: ... a comparison base of main is accepted but fails every job":
   // a checkout holds main only as origin/main.
   it("reads a base named by its branch from where the project lives, and refuses one that names nothing", () => {

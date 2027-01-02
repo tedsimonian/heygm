@@ -1,4 +1,4 @@
-import { type Card, cardTakesReplies, FIRSTMATE_CARD_META } from "@shared/cards";
+import { type Card, cardTakesReplies, GM_CARD_META } from "@shared/cards";
 import { CLAUDE_ACCESS_TRY_AGAIN_LABEL } from "@shared/claudeAccess";
 import { NEEDS_REAUTH_CONSEQUENCE, restoreAccountEffect } from "@shared/credentialHealth";
 import { deviceForgeSignInBody } from "@shared/deviceSetup";
@@ -14,9 +14,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setup } from "../../../tests/helpers/cardServiceHarness";
 import { seedTask } from "../tasks/seedTask";
 import {
-  FIRSTMATE_FAILURE_CARD_ID,
-  FIRSTMATE_FAILURE_TITLE,
-  FIRSTMATE_SIGN_IN_CARD_ID,
+  GM_FAILURE_CARD_ID,
+  GM_FAILURE_TITLE,
+  GM_SIGN_IN_CARD_ID,
   HOST_CARD_PRIORITY,
   moveLabel,
   PROVIDER_SIGN_IN_TITLE,
@@ -24,17 +24,17 @@ import {
 import { requiredActionCard } from "./requiredActionCard";
 
 /**
- * Guardrails for the cards the host itself puts up (INF-2625's plan,
+ * Guardrails for the cards the host itself puts up (a plan,
  * cardService's row: "Card emission tests"), before the host cards move to
  * an owner of their own and their copied builders become one: the sign-in
- * cards, the first mate's quiet, failure and note cards, a core service's
+ * cards, the GM's quiet, failure and note cards, a core service's
  * own card, and a required action's card. Each card is pinned by what the
- * captain sees on it and what its click does, and each by what it writes
+ * person sees on it and what its click does, and each by what it writes
  * to the record: one card under its id, one offer, and the row a task-less
  * decision files.
  */
 
-/** What the captain sees on a card and what its click does. */
+/** What the person sees on a card and what its click does. */
 function face(card: Card | undefined) {
   if (!card) return undefined;
   const { id, taskId, author, priority, title, meta, body, actions, createdAt } = card;
@@ -58,14 +58,14 @@ describe("host cards", () => {
       body: "Allowance spent.",
       providerName: "Codex",
     };
-    cards.hostCards.addFirstmatePauseCard(pause);
-    const id = "card-fm-no-headroom";
+    cards.hostCards.addGmPauseCard(pause);
+    const id = "card-gm-no-headroom";
     const offers = () => cardStore.observations(id).filter((entry) => entry.kind === "offer");
     expect(offers()).toHaveLength(1);
     clock = 2000;
-    cards.hostCards.addFirstmatePauseCard(pause);
+    cards.hostCards.addGmPauseCard(pause);
     expect(offers()).toHaveLength(1);
-    cards.hostCards.addFirstmatePauseCard({ ...pause, accountId: "acct-codex" });
+    cards.hostCards.addGmPauseCard({ ...pause, accountId: "acct-codex" });
     expect(offers()).toHaveLength(2);
     expect(cards.get(id)).toMatchObject({
       createdAt: 1000,
@@ -82,11 +82,11 @@ describe("host cards", () => {
       providerName: "Claude",
       body: "Claude can serve again.",
     };
-    cards.hostCards.addFirstmateMoveBackCard(offer);
-    cards.hostCards.addFirstmateMoveBackCard({ ...offer, body: "New words." });
-    expect(cards.get("card-fm-move-back")?.body).toBe(offer.body);
+    cards.hostCards.addGmMoveBackCard(offer);
+    cards.hostCards.addGmMoveBackCard({ ...offer, body: "New words." });
+    expect(cards.get("card-gm-move-back")?.body).toBe(offer.body);
     expect(
-      cardStore.observations("card-fm-move-back").filter((entry) => entry.kind === "offer"),
+      cardStore.observations("card-gm-move-back").filter((entry) => entry.kind === "offer"),
     ).toHaveLength(1);
     cards.dispose();
   });
@@ -167,7 +167,7 @@ describe("host cards", () => {
     cards.dispose();
   });
 
-  // INF-8749's spec: a crewmate's or the first mate's sign-in card lands on
+  // An earlier task's spec: a helper's or the GM's sign-in card lands on
   // the account its turn was served by, by the key its row is found by, and
   // keeps Move as the default beside it.
   it("lands a turn's sign-in card on its account's row, with Move still the default", () => {
@@ -324,26 +324,26 @@ describe("host cards", () => {
     cards.dispose();
   });
 
-  it("puts the first mate's quiet note below every decision and takes it down when activity resumes", () => {
+  it("puts the GM's quiet note below every decision and takes it down when activity resumes", () => {
     const { cardStore, make } = setup();
     const cards = make();
     cards.hostCards.addAuthDecisionCard("card-auth-codex", "Codex", "<p>Sign in.</p>");
-    cards.hostCards.addFirstmateQuietCard("<p>No word for ten minutes.</p>");
-    expect(face(cards.get("card-fm-quiet"))).toEqual({
-      id: "card-fm-quiet",
+    cards.hostCards.addGmQuietCard("<p>No word for ten minutes.</p>");
+    expect(face(cards.get("card-gm-quiet"))).toEqual({
+      id: "card-gm-quiet",
       taskId: undefined,
       author: "host",
       priority: expect.any(Number),
       title: "Your GM has gone quiet",
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       body: "<p>No word for ten minutes.</p>",
       actions: [],
       createdAt: 1000,
     });
-    expect(cards.snapshot().map((card) => card.id)).toEqual(["card-auth-codex", "card-fm-quiet"]);
-    cards.hostCards.clearFirstmateQuietCard();
-    expect(cards.has("card-fm-quiet")).toBe(false);
-    expect(cardStore.observations("card-fm-quiet").at(-1)).toMatchObject({
+    expect(cards.snapshot().map((card) => card.id)).toEqual(["card-auth-codex", "card-gm-quiet"]);
+    cards.hostCards.clearGmQuietCard();
+    expect(cards.has("card-gm-quiet")).toBe(false);
+    expect(cardStore.observations("card-gm-quiet").at(-1)).toMatchObject({
       kind: "exit",
       payload: { reason: "host-withdrawal", note: "activity-resumed" },
     });
@@ -354,40 +354,36 @@ describe("host cards", () => {
     let clock = 1000;
     const { cardStore, make } = setup(undefined, () => clock);
     let cards = make();
-    cards.hostCards.addFirstmateFailureCard("<p>The provider refused the turn.</p>");
+    cards.hostCards.addGmFailureCard("<p>The provider refused the turn.</p>");
     clock = 2000;
-    cards.hostCards.addFirstmateFailureCard("<p>The provider refused the turn again.</p>");
-    expect(face(cards.get(FIRSTMATE_FAILURE_CARD_ID))).toEqual({
-      id: FIRSTMATE_FAILURE_CARD_ID,
+    cards.hostCards.addGmFailureCard("<p>The provider refused the turn again.</p>");
+    expect(face(cards.get(GM_FAILURE_CARD_ID))).toEqual({
+      id: GM_FAILURE_CARD_ID,
       taskId: undefined,
       author: "host",
       priority: HOST_CARD_PRIORITY,
-      title: FIRSTMATE_FAILURE_TITLE,
-      meta: FIRSTMATE_CARD_META,
+      title: GM_FAILURE_TITLE,
+      meta: GM_CARD_META,
       body: "<p>The provider refused the turn again.</p>",
       actions: [
         {
-          id: "retry-firstmate",
+          id: "retry-gm",
           label: "Retry",
           variant: "primary",
           default: true,
-          effect: { kind: "host", op: "retry-firstmate" },
+          effect: { kind: "host", op: "retry-gm" },
         },
       ],
       createdAt: 1000,
     });
-    expect(cards.snapshot().filter((card) => card.id === FIRSTMATE_FAILURE_CARD_ID)).toHaveLength(
-      1,
-    );
-    // Each different body is its own offer to the captain.
+    expect(cards.snapshot().filter((card) => card.id === GM_FAILURE_CARD_ID)).toHaveLength(1);
+    // Each different body is its own offer to the person.
     expect(
-      cardStore.observations(FIRSTMATE_FAILURE_CARD_ID).filter((o) => o.kind === "offer"),
+      cardStore.observations(GM_FAILURE_CARD_ID).filter((o) => o.kind === "offer"),
     ).toHaveLength(2);
     cards.dispose();
     cards = make();
-    expect(cards.get(FIRSTMATE_FAILURE_CARD_ID)?.body).toBe(
-      "<p>The provider refused the turn again.</p>",
-    );
+    expect(cards.get(GM_FAILURE_CARD_ID)?.body).toBe("<p>The provider refused the turn again.</p>");
     cards.dispose();
   });
 
@@ -407,7 +403,7 @@ describe("host cards", () => {
       author: "host",
       priority: expect.any(Number),
       title: "Allow the microphone",
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       body: "<p>Your Mac asks first.</p>",
       actions: [],
       createdAt: 1000,
@@ -424,7 +420,7 @@ describe("host cards", () => {
     const consent = {
       id: "card-consent",
       title: "Add the plugin?",
-      meta: "firstmate",
+      meta: "gm",
       body: "<p>It asks to read your tasks.</p>",
       actions: [{ id: "add", label: "Add it", variant: "primary" as const }],
     };
@@ -444,29 +440,29 @@ describe("host cards", () => {
       createdAt: 1000,
     });
     expect(cards.get("card-pending")?.priority).toBeLessThan(HOST_CARD_PRIORITY);
-    const crewCard = cards.emitCrewmateCard(
+    const studioCard = cards.emitHelperCard(
       "t1",
       { title: "Done", body: "<p>Built.</p>", actions: [] },
       "Build it",
       "model",
     );
-    const crewFace = face(cards.get(crewCard));
-    cards.hostCards.withdrawHostCard(crewCard, "gone");
-    expect(face(cards.get(crewCard))).toEqual(crewFace);
-    expect(crewFace).toMatchObject({ id: crewCard, taskId: "t1", title: "Done" });
+    const studioFace = face(cards.get(studioCard));
+    cards.hostCards.withdrawHostCard(studioCard, "gone");
+    expect(face(cards.get(studioCard))).toEqual(studioFace);
+    expect(studioFace).toMatchObject({ id: studioCard, taskId: "t1", title: "Done" });
     cards.hostCards.withdrawHostCard("card-consent", "gone");
     expect(cards.has("card-consent")).toBe(false);
     cards.dispose();
   });
 
-  it("gives every host card the first mate, the first mate's down cards included, but not the welcome", () => {
-    // Intent: INF-6994's approved plan, pieces 1 and 2: every app card takes
-    // a typed reply, the cards shown while the first mate is down included
-    // (the captain's pick: "Yes, every card but the welcome"). A host card
-    // whose builder names nobody gets the first mate, as do the down cards;
+  it("gives every host card the GM, the GM's down cards included, but not the welcome", () => {
+    // Intent: An approved plan, pieces 1 and 2: every app card takes
+    // a typed reply, the cards shown while the GM is down included
+    // (the person's pick: "Yes, every card but the welcome"). A host card
+    // whose builder names nobody gets the GM, as do the down cards;
     // a card saved before the rule - with no answerer, or with replies off
-    // as the down cards were - reads with the first mate after a restart;
-    // the welcome, the first mate's own note, stays without a field.
+    // as the down cards were - reads with the GM after a restart;
+    // the welcome, the GM's own note, stays without a field.
     const { db, cardStore, make } = setup();
     const cards = make();
     const unnamed: Card = {
@@ -481,73 +477,68 @@ describe("host cards", () => {
       createdAt: 1000,
     };
     cards.put(unnamed);
-    const welcome = cards.addRecordedFirstmateNote(
+    const welcome = cards.addRecordedGmNote(
       { title: "Welcome aboard", body: "<p>Type below.</p>" },
       () => {},
       { replies: false },
     );
-    cards.hostCards.addFirstmateFailureCard("<p>The turn failed.</p>");
-    cards.hostCards.addFirstmatePauseCard({
+    cards.hostCards.addGmFailureCard("<p>The turn failed.</p>");
+    cards.hostCards.addGmPauseCard({
       pause: "refused",
       body: "Claude is not answering your GM right now.",
       accountId: "claude",
       providerName: "Claude",
     });
-    cards.hostCards.addAuthDecisionCard(FIRSTMATE_SIGN_IN_CARD_ID, "firstmate", "Sign in.");
+    cards.hostCards.addAuthDecisionCard(GM_SIGN_IN_CARD_ID, "gm", "Sign in.");
     // Rows an older version saved: one with no answerer, one with replies off.
     cardStore.upsert({ ...unnamed, id: "card-saved-before" });
-    cardStore.upsert({ ...unnamed, id: "card-fm-no-headroom", replies: false });
+    cardStore.upsert({ ...unnamed, id: "card-gm-no-headroom", replies: false });
     const takes = (service: typeof cards, id: string) => {
       const card = service.get(id);
       return card && { takesReplies: cardTakesReplies(card), answeredBy: card.answeredBy };
     };
-    const firstmate = { takesReplies: true, answeredBy: "firstmate" };
-    for (const id of [
-      "card-unnamed",
-      FIRSTMATE_FAILURE_CARD_ID,
-      "card-fm-refused",
-      FIRSTMATE_SIGN_IN_CARD_ID,
-    ]) {
-      expect(takes(cards, id)).toEqual(firstmate);
+    const gm = { takesReplies: true, answeredBy: "gm" };
+    for (const id of ["card-unnamed", GM_FAILURE_CARD_ID, "card-gm-refused", GM_SIGN_IN_CARD_ID]) {
+      expect(takes(cards, id)).toEqual(gm);
     }
     expect(takes(cards, welcome)).toEqual({ takesReplies: false, answeredBy: undefined });
     cards.dispose();
     const restarted = setup(db).make();
-    for (const id of ["card-unnamed", "card-saved-before", "card-fm-no-headroom"]) {
-      expect(takes(restarted, id)).toEqual(firstmate);
+    for (const id of ["card-unnamed", "card-saved-before", "card-gm-no-headroom"]) {
+      expect(takes(restarted, id)).toEqual(gm);
     }
     expect(takes(restarted, welcome)).toEqual({ takesReplies: false, answeredBy: undefined });
     restarted.dispose();
   });
 
-  it("keeps a down card up while the captain's reply under it waits, and signs it off with the first mate's answer", () => {
-    // Intent: INF-6994's approved plan, piece 2: a card shown while the first
-    // mate is down "stays up until the first mate answers in its thread".
+  it("keeps a down card up while the person's reply under it waits, and signs it off with the GM's answer", () => {
+    // Intent: An approved plan, piece 2: a card shown while the
+    // GM is down "stays up until the GM answers in its thread".
     const { make } = setup();
     const cards = make();
-    cards.hostCards.addFirstmatePauseCard({
+    cards.hostCards.addGmPauseCard({
       pause: "refused",
       body: "Claude is not answering your GM right now.",
       accountId: "claude",
       providerName: "Claude",
     });
-    cards.hostCards.addFirstmateFailureCard("<p>The turn failed.</p>");
-    cards.hostCards.addAuthDecisionCard(FIRSTMATE_SIGN_IN_CARD_ID, "firstmate", "Sign in.");
-    const down = ["card-fm-refused", FIRSTMATE_FAILURE_CARD_ID, FIRSTMATE_SIGN_IN_CARD_ID];
-    const asked = new Map(down.map((id) => [id, cards.addMessage(id, "captain", "what now?").id]));
+    cards.hostCards.addGmFailureCard("<p>The turn failed.</p>");
+    cards.hostCards.addAuthDecisionCard(GM_SIGN_IN_CARD_ID, "gm", "Sign in.");
+    const down = ["card-gm-refused", GM_FAILURE_CARD_ID, GM_SIGN_IN_CARD_ID];
+    const asked = new Map(down.map((id) => [id, cards.addMessage(id, "person", "what now?").id]));
 
     // The seat serves again and its turn ends clean: every takedown waits.
-    cards.hostCards.withdrawFirstmatePauseCards("serves again");
-    cards.hostCards.withdrawHostCard(FIRSTMATE_FAILURE_CARD_ID, "recovered");
-    cards.hostCards.clearAuthDecisionCard(FIRSTMATE_SIGN_IN_CARD_ID);
+    cards.hostCards.withdrawGmPauseCards("serves again");
+    cards.hostCards.withdrawHostCard(GM_FAILURE_CARD_ID, "recovered");
+    cards.hostCards.clearAuthDecisionCard(GM_SIGN_IN_CARD_ID);
     for (const id of down) expect(cards.has(id)).toBe(true);
 
     // A line that answers nothing leaves the card up; the answer signs it off.
-    cards.replyAs({ actor: "firstmate" }, { cardId: "card-fm-refused", text: "Looking." });
-    expect(cards.has("card-fm-refused")).toBe(true);
+    cards.replyAs({ actor: "gm" }, { cardId: "card-gm-refused", text: "Looking." });
+    expect(cards.has("card-gm-refused")).toBe(true);
     for (const id of down) {
       const mutation = cards.replyAs(
-        { actor: "firstmate" },
+        { actor: "gm" },
         { cardId: id, text: "I am back; nothing was lost.", answersMessage: asked.get(id) },
       );
       expect(mutation).toMatchObject({ effect: "reply-only", answered: asked.get(id) });
@@ -556,15 +547,15 @@ describe("host cards", () => {
     }
 
     // With no reply waiting, a takedown goes at once, as before.
-    cards.hostCards.addFirstmateFailureCard("<p>The turn failed again.</p>");
-    cards.hostCards.withdrawHostCard(FIRSTMATE_FAILURE_CARD_ID, "recovered");
-    expect(cards.has(FIRSTMATE_FAILURE_CARD_ID)).toBe(false);
+    cards.hostCards.addGmFailureCard("<p>The turn failed again.</p>");
+    cards.hostCards.withdrawHostCard(GM_FAILURE_CARD_ID, "recovered");
+    expect(cards.has(GM_FAILURE_CARD_ID)).toBe(false);
     cards.dispose();
   });
 
   it("keeps a held down card's wait through the host's revision, and waits for the answer to its newest reply", () => {
-    // Intent: INF-6994's approved plan, piece 2: a card shown while the first
-    // mate is down "stays up until the first mate answers in its thread",
+    // Intent: An approved plan, piece 2: a card shown while the
+    // GM is down "stays up until the GM answers in its thread",
     // also when the host revises it (a recheck's new time, a repeated failure).
     const { cardStore, make } = setup();
     const cards = make();
@@ -574,34 +565,34 @@ describe("host cards", () => {
       accountId: "claude",
       providerName: "Claude",
     };
-    cards.hostCards.addFirstmatePauseCard(pause);
-    cards.hostCards.addFirstmateFailureCard("<p>The turn failed.</p>");
-    const first = cards.addMessage("card-fm-refused", "captain", "what now?").id;
-    cards.addMessage(FIRSTMATE_FAILURE_CARD_ID, "captain", "try later");
+    cards.hostCards.addGmPauseCard(pause);
+    cards.hostCards.addGmFailureCard("<p>The turn failed.</p>");
+    const first = cards.addMessage("card-gm-refused", "person", "what now?").id;
+    cards.addMessage(GM_FAILURE_CARD_ID, "person", "try later");
 
-    cards.hostCards.addFirstmatePauseCard({ ...pause, body: "Claude still is not answering." });
-    cards.hostCards.addFirstmateFailureCard("<p>The turn failed again.</p>");
-    expect(cards.get("card-fm-refused")?.body).toContain("Claude still is not answering.");
-    expect(cards.get(FIRSTMATE_FAILURE_CARD_ID)?.body).toBe("<p>The turn failed again.</p>");
-    expect(cardStore.awaitingAuthor("card-fm-refused")).toBe(true);
-    expect(cardStore.awaitingAuthor(FIRSTMATE_FAILURE_CARD_ID)).toBe(true);
-    cards.hostCards.withdrawFirstmatePauseCards("serves again");
-    cards.hostCards.withdrawHostCard(FIRSTMATE_FAILURE_CARD_ID, "recovered");
-    expect(cards.has("card-fm-refused")).toBe(true);
-    expect(cards.has(FIRSTMATE_FAILURE_CARD_ID)).toBe(true);
+    cards.hostCards.addGmPauseCard({ ...pause, body: "Claude still is not answering." });
+    cards.hostCards.addGmFailureCard("<p>The turn failed again.</p>");
+    expect(cards.get("card-gm-refused")?.body).toContain("Claude still is not answering.");
+    expect(cards.get(GM_FAILURE_CARD_ID)?.body).toBe("<p>The turn failed again.</p>");
+    expect(cardStore.awaitingAuthor("card-gm-refused")).toBe(true);
+    expect(cardStore.awaitingAuthor(GM_FAILURE_CARD_ID)).toBe(true);
+    cards.hostCards.withdrawGmPauseCards("serves again");
+    cards.hostCards.withdrawHostCard(GM_FAILURE_CARD_ID, "recovered");
+    expect(cards.has("card-gm-refused")).toBe(true);
+    expect(cards.has(GM_FAILURE_CARD_ID)).toBe(true);
 
     // Two kept replies: the answer to the first leaves the card up for the second.
-    const second = cards.addMessage("card-fm-refused", "captain", "and the backup?").id;
+    const second = cards.addMessage("card-gm-refused", "person", "and the backup?").id;
     cards.replyAs(
-      { actor: "firstmate" },
-      { cardId: "card-fm-refused", text: "Nothing was lost.", answersMessage: first },
+      { actor: "gm" },
+      { cardId: "card-gm-refused", text: "Nothing was lost.", answersMessage: first },
     );
-    expect(cards.has("card-fm-refused")).toBe(true);
+    expect(cards.has("card-gm-refused")).toBe(true);
     cards.replyAs(
-      { actor: "firstmate" },
-      { cardId: "card-fm-refused", text: "The backup ran.", answersMessage: second },
+      { actor: "gm" },
+      { cardId: "card-gm-refused", text: "The backup ran.", answersMessage: second },
     );
-    expect(cards.has("card-fm-refused")).toBe(false);
+    expect(cards.has("card-gm-refused")).toBe(false);
     cards.dispose();
   });
 
@@ -613,7 +604,7 @@ describe("host cards", () => {
       author: "host",
       priority: HOST_CARD_PRIORITY,
       title: `Restored ${id}`,
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       body: "<p>From an older version.</p>",
       actions,
       status: "ready",
@@ -665,10 +656,10 @@ describe("host cards", () => {
       },
       true,
     );
-    const row = tasks.listOpen().find((task) => task.delivery?.captainAction);
+    const row = tasks.listOpen().find((task) => task.delivery?.personAction);
     if (!row) throw new Error("no required action");
     expect(cards.presentRequiredAction(row.id)).toBe(true);
-    const action = tasks.get(row.id)?.delivery?.captainAction;
+    const action = tasks.get(row.id)?.delivery?.personAction;
     if (!action) throw new Error("not presented");
     expect(action.presentedGeneration).toBe(action.generation);
     const shown = cards.get(action.cardId);

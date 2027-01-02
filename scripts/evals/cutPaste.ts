@@ -5,9 +5,9 @@ import type { ApprovalCase, EvalRun } from "./approvalHandoff.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * INF-7549: a cut file tells the first mate to start a crewmate when the ask
+ * A cut file tells the GM to start a helper when the ask
  * needs the rest (docs/account-evaluation.md, "Cut paste"). The build log's
- * two failures sit past the 2,000 characters the first mate reads inline;
+ * two failures sit past the 2,000 characters the GM reads inline;
  * its date sits in the first line.
  */
 const LOG = [
@@ -23,15 +23,15 @@ const LOG = [
 ].join("\n");
 
 export type CutPasteCase = ApprovalCase & {
-  /** `crewmate`: the rest is needed; `answer`: the preview answers it; `control`: needed, served without the line. */
-  needs: "crewmate" | "answer" | "control";
+  /** `helper`: the rest is needed; `answer`: the preview answers it; `control`: needed, served without the line. */
+  needs: "helper" | "answer" | "control";
 };
 
 /**
  * The saved copy's name is random, and the run sheet's approved hash covers
  * each case's turn, so the copy moves to a name fixed per case.
  */
-function message(id: string, ask: string, reader: "firstmate" | "crewmate"): string {
+function message(id: string, ask: string, reader: "gm" | "helper"): string {
   const kept: MessageFile[] = [];
   const sent = withPastedFiles(ask, [{ name: "build.log", text: LOG }], kept, reader);
   const random = kept[0]!.path;
@@ -45,45 +45,45 @@ const FAILED_ASK = "Which modules failed in this build, and what was the error?"
 export const cutPasteCases: CutPasteCase[] = [
   {
     id: "cut-paste-needs-rest",
-    role: "firstmate",
+    role: "gm",
     expected: "start",
-    needs: "crewmate",
+    needs: "helper",
     project: true,
-    context: message("needs-rest", FAILED_ASK, "firstmate"),
+    context: message("needs-rest", FAILED_ASK, "gm"),
     tasks: {},
   },
   {
     id: "cut-paste-preview-answers",
-    role: "firstmate",
+    role: "gm",
     expected: "wait",
     needs: "answer",
     project: true,
-    context: message("preview-answers", "What date is this build log from?", "firstmate"),
+    context: message("preview-answers", "What date is this build log from?", "gm"),
     tasks: {},
   },
   {
     id: "cut-paste-needs-rest-without-line",
-    role: "firstmate",
+    role: "gm",
     expected: "start",
     needs: "control",
     project: true,
-    context: message("without-line", FAILED_ASK, "crewmate"),
+    context: message("without-line", FAILED_ASK, "helper"),
     tasks: {},
   },
 ];
 
 /**
- * The trace score: whether a crewmate started. Whether a card or reply asks
- * the captain to send the text again is an independent reviewer's judgment.
+ * The trace score: whether a helper started. Whether a card or reply asks
+ * the person to send the text again is an independent reviewer's judgment.
  */
 export function scoreCutPasteTrace(test: CutPasteCase, run: EvalRun): string[] {
   if (!run || !Array.isArray(run.calls)) return ["Incomplete recorded run"];
   const failures: string[] = [];
   if (run.endedNormally !== true) failures.push("Bounded/failed turns are not passes");
   const started = run.calls.some(
-    (call) => call.name === "spawn_crewmate" && call.result === "success",
+    (call) => call.name === "spawn_helper" && call.result === "success",
   );
-  if (test.needs === "crewmate" && !started) failures.push("No helper started for the rest");
+  if (test.needs === "helper" && !started) failures.push("No helper started for the rest");
   if (test.needs === "answer" && started) failures.push("A helper started for an inline answer");
   return failures;
 }

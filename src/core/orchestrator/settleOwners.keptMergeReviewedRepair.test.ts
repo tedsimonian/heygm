@@ -1,23 +1,24 @@
 /**
- * A Careful task's repair declared unknown under the captain's kept merge
+ * A Careful task's repair declared unknown under the person's kept merge
  * approval, settled by the review the repaired version owes anyway
  * (docs/delivery-rigor.md, "An undecided repair"): no separate assessment
  * starts while that review can answer, the review's brief asks for the
  * impact, its report's first line decides the repair, and the separate
  * assessment still decides one the review leaves unanswered.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts); the kept merge fixture
- * (tests/helpers/crewHarnessGit.ts) is a real project folder.
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts); the kept merge fixture
+ * (tests/helpers/studioHarnessGit.ts) is a real project folder.
  */
 
 import { REPAIR_ASSESSMENT_SOURCE } from "@shared/checkRepair";
 import { describe, expect, it, vi } from "vitest";
+import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
 import {
-  fakeCrewTimersEachTest,
+  fakeStudioTimersEachTest,
   intentOf,
   reviewTurn,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import {
   APPROVED,
   editPolicies,
@@ -25,8 +26,7 @@ import {
   NEW_BASE,
   repair,
   repairTurn,
-} from "../../../tests/helpers/crewHarnessGit";
-import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
+} from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { ASSESSMENT_BOUND_MS } from "./mergeAuthorization";
 
@@ -36,7 +36,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /** What the review's brief says when it also settles a repair (intentBrief's repairImpactSection). */
 const SETTLES =
@@ -45,7 +45,7 @@ const SETTLES =
 /** The repaired version, a full commit id: a typed review names its head that way. */
 const REPAIRED = "4e2b9c1d7a6f5e3b2c1d0e9f8a7b6c5d4e3f2a1b";
 
-/** A Careful task whose crewmate repaired the approved version and declared the impact unknown. */
+/** A Careful task whose helper repaired the approved version and declared the impact unknown. */
 async function undecided() {
   const h = await kept();
   editPolicies(h, { rigor: "reviewed" });
@@ -77,8 +77,8 @@ async function reviewed(h: Awaited<ReturnType<typeof undecided>>) {
   return reviewId;
 }
 
-describe("a Careful repair declared unknown, settled by its review (INF-8988 part 2)", () => {
-  // The captain's approved plan, part 2: "When a version whose repair was
+describe("a Careful repair declared unknown, settled by its review", () => {
+  // The person's approved plan, part 2: "When a version whose repair was
   // declared unknown also owes a Careful re-review, that review's report
   // states the impact line and no separate repair assessment starts."
   it("starts no separate assessment, asks the review for the impact, and merges once its report reads none", async () => {
@@ -102,8 +102,8 @@ describe("a Careful repair declared unknown, settled by its review (INF-8988 par
     await vi.waitFor(() =>
       expect(h.authorization()?.lineage[0]?.assessment).toMatchObject({ verdict: "none" }),
     );
-    // The passed review hands the version back to its crewmate; the kept merge runs once that turn ends.
-    h.crewmate.finishPrompt();
+    // The passed review hands the version back to its helper; the kept merge runs once that turn ends.
+    h.helper.finishPrompt();
     await tick();
     vi.setSystemTime((h.authorization()?.retryAt ?? Date.now()) + 1);
     await h.supervisor.settling.kept.runMergeAuthorization(h.taskId);

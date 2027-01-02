@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { type AbilityChoice, type DeviceAbility, turnInForm } from "./deviceAbilities";
 
 /**
- * + A computer's switches (INF-9920's spec, part 2: "turning off the only on
+ * + A computer's switches (an earlier task's spec, part 2: "turning off the only on
  * switch turns the other on"; docs/devices.md, "Choosing what it can do").
  */
 describe("the switches in + A computer's form", () => {

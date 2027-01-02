@@ -5,16 +5,16 @@ import type { CoreInvokeChannel, InvokeChannel } from "./ipc";
 type HostInvokeChannel = Exclude<InvokeChannel, CoreInvokeChannel>;
 
 /**
- * Why the first mate does not run a request or a setting itself, from a
+ * Why the GM does not run a request or a setting itself, from a
  * closed set (docs/primitives/app-actions.md, "What stays outside the
  * catalog"): a credential (a sign-in, key, secret value or joining link),
- * the captain's consent the app holds for their own click, an act that
+ * the person's consent the app holds for their own click, an act that
  * cannot be undone or ends running work (destructive), another computer's
- * own report or act, a recorded captain ruling, a request only the crew or a
- * panel's own code sends (crew-only), the window's own program on the
- * computer the captain is at, which the first mate's tools do not reach
+ * own report or act, a recorded person ruling, a request only the studio or a
+ * panel's own code sends (studio-only), the window's own program on the
+ * computer the person is at, which the GM's tools do not reach
  * (window), or a report, view stamp or conversation nobody chooses
- * (not-a-setting). The captain's click alone is no ground.
+ * (not-a-setting). The person's click alone is no ground.
  */
 export const EXCEPTION_GROUNDS = [
   "credential",
@@ -22,7 +22,7 @@ export const EXCEPTION_GROUNDS = [
   "destructive",
   "other-computer",
   "ruling",
-  "crew-only",
+  "studio-only",
   "window",
   "not-a-setting",
 ] as const;
@@ -30,15 +30,15 @@ export type ExceptionGround = (typeof EXCEPTION_GROUNDS)[number];
 /** One excuse: its ground, then why in words. */
 export type ActionException = readonly [ExceptionGround, string];
 
-/** A crewmate's tool callback, asked by the computer that holds its conversation (src/shared/work.ts). */
+/** A helper's tool callback, asked by the computer that holds its conversation (src/shared/work.ts). */
 // i18n-exempt: coverage reasons, read by the coverage check and its tests, never shown
 const WORK_REQUEST: ActionException = [
-  "crew-only",
-  "A crewmate's own work, asked by the computer that runs it; not an app setting",
+  "studio-only",
+  "A helper's own work, asked by the computer that runs it; not an app setting",
 ];
 
 // i18n-exempt: an inventory reason the channel parity test reads, never shown
-const CARD_CLICKS: ActionException = ["consent", "Captain card clicks"];
+const CARD_CLICKS: ActionException = ["consent", "Person card clicks"];
 
 // i18n-exempt: an inventory reason the channel parity test reads, never shown
 const PLAYTEST_CONSENT: ActionException = [
@@ -61,698 +61,698 @@ const STORY_WORDS: ActionException = [
 /** Operations which are not app settings, with the reason they stay outside the table. */
 // i18n-exempt: coverage reasons, read by the coverage check and its tests, never shown
 export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionException>> = {
-  "inf:models:reasoning:persistent:set": [
+  "gm:models:reasoning:persistent:set": [
     "ruling",
-    "The captain ruled that only they choose Persistent reasoning, in Settings or by naming it for one task",
+    "The person ruled that only they choose Persistent reasoning, in Settings or by naming it for one task",
   ],
-  "inf:secrets:entry": [
+  "gm:secrets:entry": [
     "credential",
-    "The captain's trusted secure entry; never a first mate operation or an agent-authored form",
+    "The person's trusted secure entry; never a GM operation or an agent-authored form",
   ],
-  "inf:secrets:enroll": [
+  "gm:secrets:enroll": [
     "credential",
     "A device offers its approval key; only a fresh confirmation on the home or an eligible controlling computer can enroll it",
   ],
-  "inf:secrets:enroll-confirm": [
+  "gm:secrets:enroll-confirm": [
     "credential",
     "Only the asking computer spends the pass after fresh confirmation; a signature is optional only for first setup or when neither the home nor an enrolled controlling computer can confirm",
   ],
-  "inf:secrets:decide": [
+  "gm:secrets:decide": [
     "consent",
-    "A device's signed decision on one exact use or on one shared card's exact signed list of uses, or its refusal; never a first mate operation",
+    "A device's signed decision on one exact use or on one shared card's exact signed list of uses, or its refusal; never a GM operation",
   ],
-  "inf:secrets:paired-copy": [
+  "gm:secrets:paired-copy": [
     "credential",
     "An enrolled computer signs one exact clipboard copy after Touch ID or Windows Hello; no agent or renderer receives the value",
   ],
-  "inf:secrets:keep": [
+  "gm:secrets:keep": [
     "credential",
-    "The captain's typed values on an ask card the app drew, sent with its one-time pass; never a first mate operation or an agent-authored form",
+    "The person's typed values on an ask card the app drew, sent with its one-time pass; never a GM operation or an agent-authored form",
   ],
-  "inf:secrets:bring": [
+  "gm:secrets:bring": [
     "credential",
-    "The captain's ticks on a bring card the app drew, sent with its one-time pass; it carries no value and is never a first mate operation",
+    "The person's ticks on a bring card the app drew, sent with its one-time pass; it carries no value and is never a GM operation",
   ],
-  "inf:auth:install-client": [
+  "gm:auth:install-client": [
     "consent",
     "Only the person's own Install on the named computer starts its vendor installer",
   ],
-  "inf:accounts:allowance-reader": [
+  "gm:accounts:allowance-reader": [
     "consent",
-    "Sets the command HeyGM runs every five minutes; only the person's own Save after seeing the whole command sets it, and the first mate may only open the sheet",
+    "Sets the command HeyGM runs every five minutes; only the person's own Save after seeing the whole command sets it, and the GM may only open the sheet",
   ],
-  "inf:settings:hooks:change": [
+  "gm:settings:hooks:change": [
     "consent",
-    "Turns a person's hook on to run at every crewmate call, or writes one; only the person's own Turn on after seeing the exact command and files sets it, and the first mate never turns one on",
+    "Turns a person's hook on to run at every helper call, or writes one; only the person's own Turn on after seeing the exact command and files sets it, and the GM never turns one on",
   ],
-  "inf:accounts:allowance-reader-check": [
+  "gm:accounts:allowance-reader-check": [
     "consent",
-    "Runs a command the person typed, once, on their Check now; the first mate never runs one",
+    "Runs a command the person typed, once, on their Check now; the GM never runs one",
   ],
-  "inf:quota:opened": [
+  "gm:quota:opened": [
     "not-a-setting",
     "The person opening Subscriptions, which reads an allowance read only on a press; the asked refresh-usage reads it all",
   ],
-  "inf:retention:kept-files:remove": [
+  "gm:retention:kept-files:remove": [
     "destructive",
-    "Deletes every kept working file for good, on the captain's Remove in Settings → GM and helpers",
+    "Deletes every kept working file for good, on the person's Remove in Settings → GM and helpers",
   ],
-  "inf:settings:usage-connection:save": [
+  "gm:settings:usage-connection:save": [
     "credential",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "The person's reporting connection carries header values typed into Settings and kept in Secrets; never a first mate operation, since no value may pass through an agent",
+    "The person's reporting connection carries header values typed into Settings and kept in Secrets; never a GM operation, since no value may pass through an agent",
   ],
-  "inf:settings:web-search:add": [
+  "gm:settings:web-search:add": [
     "credential",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Adds a search service with the key the person typed into Settings, kept in Secrets; never a first mate operation, since no key may pass through an agent",
+    "Adds a search service with the key the person typed into Settings, kept in Secrets; never a GM operation, since no key may pass through an agent",
   ],
-  "inf:settings:web-search:remove": [
+  "gm:settings:web-search:remove": [
     "destructive",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Removes a search service and forgets its kept key on the captain's click in Settings",
+    "Removes a search service and forgets its kept key on the person's click in Settings",
   ],
-  "inf:settings:usage-connection:remove": [
+  "gm:settings:usage-connection:remove": [
     "destructive",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Stops reporting and forgets the connection's kept headers on the captain's click in Settings",
+    "Stops reporting and forgets the connection's kept headers on the person's click in Settings",
   ],
-  "inf:devices:tailscale:logout": [
+  "gm:devices:tailscale:logout": [
     "consent",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Signs this computer's built-in Tailscale device out on the captain's click in Settings -> Devices",
+    "Signs this computer's built-in Tailscale device out on the person's click in Settings -> Devices",
   ],
-  "inf:converse": ["not-a-setting", "Conversation, not an app setting"],
-  "inf:conversation:take-back": ["not-a-setting", "Conversation, not an app setting"],
-  "inf:projects:suggest-tags": [
+  "gm:converse": ["not-a-setting", "Conversation, not an app setting"],
+  "gm:conversation:take-back": ["not-a-setting", "Conversation, not an app setting"],
+  "gm:projects:suggest-tags": [
     "not-a-setting",
-    "Conversation: the captain's Suggest tags press asks the first mate for tags, not an app setting",
+    "Conversation: the person's Suggest tags press asks the GM for tags, not an app setting",
   ],
-  "inf:game:start": [
+  "gm:game:start": [
     "not-a-setting",
     "The person starts their game's own plan, a file in that project (docs/game-path.md), not an app setting",
   ],
-  "inf:game:change": [
+  "gm:game:change": [
     "not-a-setting",
     "The person's own answers about their game, a file in that project (docs/game-path.md), not an app setting",
   ],
-  "inf:game:decide": [
+  "gm:game:decide": [
     "not-a-setting",
     "The person's own change to a decision about their game, a file in that project (docs/game-notebook.md), not an app setting",
   ],
-  "inf:game:remember": [
+  "gm:game:remember": [
     "not-a-setting",
     "The person's own choices for their next games, kept and forgotten on the path's own screen (docs/game-path.md), not an app setting",
   ],
-  "inf:game:first-version": [
+  "gm:game:first-version": [
     "not-a-setting",
     "The person asks for their game's first version, which starts a task (docs/game-path.md), not an app setting",
   ],
-  "inf:game:small-change": [
+  "gm:game:small-change": [
     "not-a-setting",
     "The person asks for a small change to their game, which starts a task (docs/game-path.md), not an app setting",
   ],
-  "inf:game:fix-note": [
+  "gm:game:fix-note": [
     "not-a-setting",
     "The person asks to fix what a player said about their game, which starts a task (docs/game-path.md), not an app setting",
   ],
-  "inf:game:round-answer": [
+  "gm:game:round-answer": [
     "not-a-setting",
     "The person answers the card about a round of building, which may start a task (docs/game-path.md), not an app setting",
   ],
-  "inf:game:mail-save": [
+  "gm:game:mail-save": [
     "not-a-setting",
     "The person chooses where their own game's player messages come from (docs/game-path.md), not an app setting",
   ],
-  "inf:game:mail-gather": [
+  "gm:game:mail-gather": [
     "not-a-setting",
     "The person gathers what players say about their game (docs/game-path.md), not an app setting",
   ],
-  "inf:game:play": [
+  "gm:game:play": [
     "not-a-setting",
     "The person opens their own game to play it (docs/game-path.md), not an app setting",
   ],
-  "inf:game:fresh-choices": [
+  "gm:game:fresh-choices": [
     "not-a-setting",
     "The person asks for new answers to one question about their game (docs/game-path.md), not an app setting",
   ],
-  "inf:game:add-picture": [
+  "gm:game:add-picture": [
     "not-a-setting",
     "A picture the person picks for their game, a file in that project (docs/game-path.md), not an app setting",
   ],
-  "inf:game:editor-save": [
+  "gm:game:editor-save": [
     "not-a-setting",
     "What the person saves on an editor of their game, files in that project (docs/game-editors.md), not an app setting",
   ],
-  "inf:repos:offer-folder": [
+  "gm:repos:offer-folder": [
     "consent",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "A folder the captain dropped on the message box puts up the project setup card; nothing is added until their Add project click there",
+    "A folder the person dropped on the message box puts up the project setup card; nothing is added until their Add project click there",
   ],
-  "inf:cards:act": CARD_CLICKS,
-  "inf:cards:close": CARD_CLICKS,
-  "inf:cards:note-done": CARD_CLICKS,
-  "inf:cards:show-past": [
+  "gm:cards:act": CARD_CLICKS,
+  "gm:cards:close": CARD_CLICKS,
+  "gm:cards:note-done": CARD_CLICKS,
+  "gm:cards:show-past": [
     "not-a-setting",
-    "Compatible closed-card gesture; the asked show-card action uses inf:cards:show for live and closed cards",
+    "Compatible closed-card gesture; the asked show-card action uses gm:cards:show for live and closed cards",
   ],
-  "inf:cards:open-page": [
+  "gm:cards:open-page": [
     "window",
-    "The captain's click on a card's page from its task's project; it opens the task's browser and sets nothing",
+    "The person's click on a card's page from its task's project; it opens the task's browser and sets nothing",
   ],
-  "inf:cards:reply": ["not-a-setting", "Conversation, not an app setting"],
-  // The captain's unsent picks, words and notes on a card, kept for every window until a press or reply sends them.
-  "inf:cards:draft": CARD_CLICKS,
-  "inf:playtest:judge": GAME_JUDGE,
-  "inf:playtest:look": PLAYTEST_CONSENT,
-  "inf:playtest:place": PLAYTEST_CONSENT,
-  "inf:playtest:answer": PLAYTEST_CONSENT,
-  "inf:playtest:forget": PLAYTEST_CONSENT,
+  "gm:cards:reply": ["not-a-setting", "Conversation, not an app setting"],
+  // The person's unsent picks, words and notes on a card, kept for every window until a press or reply sends them.
+  "gm:cards:draft": CARD_CLICKS,
+  "gm:playtest:judge": GAME_JUDGE,
+  "gm:playtest:look": PLAYTEST_CONSENT,
+  "gm:playtest:place": PLAYTEST_CONSENT,
+  "gm:playtest:answer": PLAYTEST_CONSENT,
+  "gm:playtest:forget": PLAYTEST_CONSENT,
   // docs/card-links.md: only the person's own Create link or Update link sends any part of a card.
-  "inf:card-links:create": [
+  "gm:card-links:create": [
     "consent",
     "The person's Create link, which publishes a card to whoever has its link; nothing else sends a card",
   ],
-  "inf:card-links:update": [
+  "gm:card-links:update": [
     "consent",
     "The person's Update link, which publishes a card's new version to whoever has its link",
   ],
-  "inf:card-links:end": [
+  "gm:card-links:end": [
     "destructive",
     "Ends a shared card's link; the service deletes its copy and the link stops opening",
   ],
-  "inf:card-link-input:remove": [
+  "gm:card-link-input:remove": [
     "destructive",
     "Removes a viewer's note and its replies from a shared card's page and from the app",
   ],
-  "inf:card-links:show-decision": [
+  "gm:card-links:show-decision": [
     "consent",
     "The person's choice to tell a shared card's viewers what they decided",
   ],
-  "inf:task:steer": [
+  "gm:task:steer": [
     "not-a-setting",
-    "The captain's own line in a task's Crewmate tab; conversation, not an app setting",
+    "The person's own line in a task's Helper tab; conversation, not an app setting",
   ],
-  "inf:task:interrupt": [
+  "gm:task:interrupt": [
     "consent",
-    "The captain's own key or click in a task's Crewmate tab; nothing is set",
+    "The person's own key or click in a task's Helper tab; nothing is set",
   ],
-  "inf:task:switch-model": [
+  "gm:task:switch-model": [
     "consent",
-    "The captain's own pick or Keep on a task record; the first mate switches with update_task",
+    "The person's own pick or Keep on a task record; the GM switches with update_task",
   ],
-  "inf:task:switch-effort": [
+  "gm:task:switch-effort": [
     "consent",
-    "The captain's own Change now or Keep on a task record; the first mate names an effort with update_task",
+    "The person's own Change now or Keep on a task record; the GM names an effort with update_task",
   ],
-  "inf:auth:prompt-reply": ["credential", "Sign-in interaction"],
-  "inf:auth:cancel": ["credential", "Sign-in cancellation"],
-  "inf:accounts:custom:connect": ["credential", "Sign-in preparation"],
-  "inf:accounts:custom:prepare": ["credential", "Sign-in preparation"],
-  "inf:accounts:custom:check": ["credential", "Sign-in check"],
-  "inf:accounts:custom:recheck": ["credential", "Sign-in check"],
-  "inf:accounts:custom:discover": ["credential", "Sign-in discovery"],
-  "inf:accounts:custom:cancel": ["credential", "Sign-in cancellation"],
-  "inf:forges:cancel": ["credential", "Sign-in cancellation"],
-  "inf:integrations:sign-in-again": [
+  "gm:auth:prompt-reply": ["credential", "Sign-in interaction"],
+  "gm:auth:cancel": ["credential", "Sign-in cancellation"],
+  "gm:accounts:custom:connect": ["credential", "Sign-in preparation"],
+  "gm:accounts:custom:prepare": ["credential", "Sign-in preparation"],
+  "gm:accounts:custom:check": ["credential", "Sign-in check"],
+  "gm:accounts:custom:recheck": ["credential", "Sign-in check"],
+  "gm:accounts:custom:discover": ["credential", "Sign-in discovery"],
+  "gm:accounts:custom:cancel": ["credential", "Sign-in cancellation"],
+  "gm:forges:cancel": ["credential", "Sign-in cancellation"],
+  "gm:integrations:sign-in-again": [
     "credential",
-    "Sign-in interaction: an MCP server's sign-in made again in the captain's browser from its row",
+    "Sign-in interaction: an MCP server's sign-in made again in the person's browser from its row",
   ],
-  "inf:integrations:sign-in-cancel": ["credential", "Sign-in cancellation"],
-  "inf:integrations:forget-place": [
+  "gm:integrations:sign-in-cancel": ["credential", "Sign-in cancellation"],
+  "gm:integrations:forget-place": [
     "consent",
-    "The captain's Remove on a place their Always allow here kept, in Settings; it takes back their own yes",
+    "The person's Remove on a place their Always allow here kept, in Settings; it takes back their own yes",
   ],
-  "inf:integrations:sign-in-page": [
+  "gm:integrations:sign-in-page": [
     "credential",
-    "Sign-in interaction: the waiting sign-in's page opened once more in the captain's browser",
+    "Sign-in interaction: the waiting sign-in's page opened once more in the person's browser",
   ],
-  "inf:integrations:sign-in-return": [
+  "gm:integrations:sign-in-return": [
     "credential",
-    "Sign-in interaction: the browser's return from the computer the captain is at, handed once to the waiting sign-in",
+    "Sign-in interaction: the browser's return from the computer the person is at, handed once to the waiting sign-in",
   ],
-  "inf:devices:stop": ["credential", "Closes the captain's own open link; nothing is set"],
-  "inf:devices:added-address:add": [
+  "gm:devices:stop": ["credential", "Closes the person's own open link; nothing is set"],
+  "gm:devices:added-address:add": [
     "other-computer",
-    "A paired window gives the address it reached its first mate at with that computer's key; only that window gives it",
+    "A paired window gives the address it reached its GM at with that computer's key; only that window gives it",
   ],
-  "inf:devices:push": [
+  "gm:devices:push": [
     "other-computer",
     "A paired phone handing where its cards are pushed; not an app setting, and only that phone hands it",
   ],
-  "inf:devices:fold": [
+  "gm:devices:fold": [
     "other-computer",
-    "A Mac's own window folds its second row into the one its work keeps, proved by that row's key; never a first mate operation",
+    "A Mac's own window folds its second row into the one its work keeps, proved by that row's key; never a GM operation",
   ],
-  "inf:devices:carry-on": [
+  "gm:devices:carry-on": [
     "consent",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
-    "The captain's own Carry its tasks on in Settings -> Devices, after its one question; the first mate moves a task off a computer out of reach with move_task's leave_behind on the captain's yes",
+    "The person's own Carry its tasks on in Settings -> Devices, after its one question; the GM moves a task off a computer out of reach with move_task's leave_behind on the person's yes",
   ],
-  "inf:devices:add": [
+  "gm:devices:add": [
     "credential",
-    `Adds a ${COMPUTER.one} over Remote Login on the captain's click in Settings; device-invite only offers the card, and the feed says each step`,
+    `Adds a ${COMPUTER.one} over Remote Login on the person's click in Settings; device-invite only offers the card, and the feed says each step`,
   ],
-  "inf:app:reset-prepare": [
+  "gm:app:reset-prepare": [
     "destructive",
-    "Reset HeyGM's own undoing before the wipe, asked only by the window's own program after the captain's click and the system's confirmation",
+    "Reset HeyGM's own undoing before the wipe, asked only by the window's own program after the person's click and the system's confirmation",
   ],
-  "inf:devices:home-at": [
+  "gm:devices:home-at": [
     "credential",
-    `Sets the first mate up on another ${COMPUTER.one} over the person's own SSH from the welcome screen, on their click, with their password once`,
+    `Sets the GM up on another ${COMPUTER.one} over the person's own SSH from the welcome screen, on their click, with their password once`,
   ],
-  "inf:devices:home-at-cancel": [
+  "gm:devices:home-at-cancel": [
     "consent",
     "The person's own Cancel on the welcome screen's setup on another computer",
   ],
-  "inf:admin-step:home": [
+  "gm:admin-step:home": [
     "consent",
     "Checks a current step for the controlling computer's own program and records the outcome after the person reviewed it; no agent may run it",
   ],
-  "inf:home-reset:start": [
+  "gm:home-reset:start": [
     "destructive",
-    "Resets this computer when a computer that controls its first mate asks, after the captain's click and that computer's own system confirmation; asked only by that computer's program, never a page, a phone or a command",
+    "Resets this computer when a computer that controls its GM asks, after the person's click and that computer's own system confirmation; asked only by that computer's program, never a page, a phone or a command",
   ],
-  "inf:devices:link-at": [
+  "gm:devices:link-at": [
     "credential",
-    `One step of joining another ${COMPUTER.one} by its address on the captain's click, asked only by the window's own program of the command it started; the link it answers never reaches a page or a command`,
+    `One step of joining another ${COMPUTER.one} by its address on the person's click, asked only by the window's own program of the command it started; the link it answers never reaches a page or a command`,
   ],
-  "inf:devices:update": [
+  "gm:devices:update": [
     "credential",
-    `Updates HeyGM on a ${COMPUTER.one} added by its address on the captain's click; device-update only offers the card, and the feed says each step`,
+    `Updates HeyGM on a ${COMPUTER.one} added by its address on the person's click; device-update only offers the card, and the feed says each step`,
   ],
-  "inf:devices:update-later": [
+  "gm:devices:update-later": [
     "consent",
-    `The captain's own Update later on a ${COMPUTER.one}'s row while its work is saved, which lets its update go; a model cannot choose it`,
+    `The person's own Update later on a ${COMPUTER.one}'s row while its work is saved, which lets its update go; a model cannot choose it`,
   ],
-  "inf:view:answer": [
+  "gm:view:answer": [
     "window",
-    "A window's own answer to what the first mate asked of it; the asked change is that line's",
+    "A window's own answer to what the GM asked of it; the asked change is that line's",
   ],
-  "inf:devices:work-setup": [
+  "gm:devices:work-setup": [
     "other-computer",
     `A ${COMPUTER.one}'s own window telling its home what it found of its background work at each welcomed connection; nothing is set`,
   ],
-  "inf:devices:app-follow": [
+  "gm:devices:app-follow": [
     "other-computer",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
     `The app open on another ${COMPUTER.one} telling its home how it catches up with the home's version; nothing is set`,
   ],
-  "inf:devices:update-app": [
+  "gm:devices:update-app": [
     "consent",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
-    `The captain's own Update app in Settings, asking the app open on another ${COMPUTER.one} to update to this one's version and start again; a model cannot grant it`,
+    `The person's own Update app in Settings, asking the app open on another ${COMPUTER.one} to update to this one's version and start again; a model cannot grant it`,
   ],
-  "inf:devices:change-address": [
+  "gm:devices:change-address": [
     "consent",
-    `Reaches a ${COMPUTER.one} added by its address at another address on the captain's click in Settings, once a look there finds the same computer`,
+    `Reaches a ${COMPUTER.one} added by its address at another address on the person's click in Settings, once a look there finds the same computer`,
   ],
-  "inf:home-move:start": [
+  "gm:home-move:start": [
     "destructive",
-    `Moves the first mate to a ${COMPUTER.one} on the captain's Move now in Settings; the Ready list says each step`,
+    `Moves the GM to a ${COMPUTER.one} on the person's Move now in Settings; the Ready list says each step`,
   ],
-  "inf:standby:keep-home": [
+  "gm:standby:keep-home": [
     "destructive",
-    `Keeps one of two homes that answer with one number on the captain's click in Settings; the other steps down to a ${COMPUTER.one} that keeps a copy`,
+    `Keeps one of two homes that answer with one number on the person's click in Settings; the other steps down to a ${COMPUTER.one} that keeps a copy`,
   ],
-  "inf:standby:other-home": [
+  "gm:standby:other-home": [
     "other-computer",
-    `A window that hears another home with this one's number tells this home, which holds every act that cannot be undone and asks the captain to keep one in Settings`,
+    `A window that hears another home with this one's number tells this home, which holds every act that cannot be undone and asks the person to keep one in Settings`,
   ],
-  "inf:standby:keep-secrets": [
+  "gm:standby:keep-secrets": [
     "credential",
-    `Asks a ${COMPUTER.one} that keeps a copy to keep the Secrets sealed with its own lock, on the captain's click in Settings; nothing is kept until the captain confirms there`,
+    `Asks a ${COMPUTER.one} that keeps a copy to keep the Secrets sealed with its own lock, on the person's click in Settings; nothing is kept until the person confirms there`,
   ],
-  "inf:home-move:look-for-space": [
+  "gm:home-move:look-for-space": [
     "consent",
-    `The captain's Look for space to free under the move's space line, their yes to a read-only look on that ${COMPUTER.one} on their plan's allowance; it tells the first mate, and a model cannot grant it`,
+    `The person's Look for space to free under the move's space line, their yes to a read-only look on that ${COMPUTER.one} on their plan's allowance; it tells the GM, and a model cannot grant it`,
   ],
-  "inf:home-move:start-here": [
+  "gm:home-move:start-here": [
     "destructive",
-    "Starts the first mate here again on the captain's confirmed click, after the computer it moved to stayed out of reach",
+    "Starts the GM here again on the person's confirmed click, after the computer it moved to stayed out of reach",
   ],
-  "inf:devices:sign-in": [
+  "gm:devices:sign-in": [
     "credential",
-    "Sign-in on a computer that runs work, started by the captain's click",
+    "Sign-in on a computer that runs work, started by the person's click",
   ],
-  "inf:devices:sign-in:answer": [
+  "gm:devices:sign-in:answer": [
     "credential",
-    "Sign-in interaction: what the captain typed goes to that computer once and is kept nowhere",
+    "Sign-in interaction: what the person typed goes to that computer once and is kept nowhere",
   ],
-  "inf:devices:sign-in:cancel": ["credential", "Sign-in cancellation"],
-  "inf:devices:sign-out": ["credential", "Signs a computer that runs work out of its own account"],
-  "inf:devices:forge-sign-in": [
+  "gm:devices:sign-in:cancel": ["credential", "Sign-in cancellation"],
+  "gm:devices:sign-out": ["credential", "Signs a computer that runs work out of its own account"],
+  "gm:devices:forge-sign-in": [
     "credential",
-    "GitHub sign-in on a computer that runs work, started by the captain's click in Settings",
+    "GitHub sign-in on a computer that runs work, started by the person's click in Settings",
   ],
-  "inf:devices:forge-sign-in-cli": [
+  "gm:devices:forge-sign-in-cli": [
     "credential",
-    "GitHub sign-in through a computer's own GitHub CLI, on the captain's click in Settings",
+    "GitHub sign-in through a computer's own GitHub CLI, on the person's click in Settings",
   ],
-  "inf:devices:forge-sign-in-key": [
+  "gm:devices:forge-sign-in-key": [
     "credential",
-    "GitLab or GitHub Enterprise key sign-in on a computer that runs work, on the captain's click in Settings; the key goes there once",
+    "GitLab or GitHub Enterprise key sign-in on a computer that runs work, on the person's click in Settings; the key goes there once",
   ],
-  "inf:devices:forge-sign-in-browser": [
+  "gm:devices:forge-sign-in-browser": [
     "credential",
-    "GitLab browser sign-in on a computer that runs work, started by the captain's click in Settings",
+    "GitLab browser sign-in on a computer that runs work, started by the person's click in Settings",
   ],
-  "inf:devices:forge-sign-out": [
+  "gm:devices:forge-sign-out": [
     "credential",
     "Signs a computer that runs work out of its own GitHub sign-in",
   ],
-  "inf:devices:custom:connect": [
+  "gm:devices:custom:connect": [
     "credential",
     "Sign-in preparation: the key, headers or token command go to that computer once; the command runs there and its output stays private",
   ],
-  "inf:devices:custom:check": ["credential", "Sign-in check on a computer that runs work"],
-  "inf:devices:custom:discover": ["credential", "Sign-in discovery on a computer that runs work"],
-  "inf:devices:custom:cancel": ["credential", "Sign-in cancellation"],
-  "inf:devices:custom:save": [
+  "gm:devices:custom:check": ["credential", "Sign-in check on a computer that runs work"],
+  "gm:devices:custom:discover": ["credential", "Sign-in discovery on a computer that runs work"],
+  "gm:devices:custom:cancel": ["credential", "Sign-in cancellation"],
+  "gm:devices:custom:save": [
     "credential",
     "Saves a custom API connection on a computer that runs work",
   ],
-  "inf:devices:custom:recheck": ["credential", "Sign-in check on a computer that runs work"],
-  "inf:settings:local-orchestrator:set": ["not-a-setting", "Development-only model control"],
-  "inf:tasks:opened": ["not-a-setting", "View stamp"],
-  "inf:task:pin": [
+  "gm:devices:custom:recheck": ["credential", "Sign-in check on a computer that runs work"],
+  "gm:settings:local-orchestrator:set": ["not-a-setting", "Development-only model control"],
+  "gm:tasks:opened": ["not-a-setting", "View stamp"],
+  "gm:task:pin": [
     "window",
-    "The captain's own pin in Tasks, on the task board or on the record; what the Tasks panel lists first, never an app setting",
+    "The person's own pin in Tasks, on the task board or on the record; what the Tasks panel lists first, never an app setting",
   ],
-  "inf:task:tags": [
+  "gm:task:tags": [
     "window",
-    "The captain's own Edit tags on a task's record; the first mate sets a task's tags with update_task, never an app setting",
+    "The person's own Edit tags on a task's record; the GM sets a task's tags with update_task, never an app setting",
   ],
-  "inf:browser:stop": ["window", "The captain's click in a task's browser view; nothing is set"],
-  "inf:browser:reopen": ["window", "The captain's click in a task's browser view; nothing is set"],
-  "inf:devices:stop-command": [
+  "gm:browser:stop": ["window", "The person's click in a task's browser view; nothing is set"],
+  "gm:browser:reopen": ["window", "The person's click in a task's browser view; nothing is set"],
+  "gm:devices:stop-command": [
     "window",
     "Stops only the command waiting on the task's live macOS question",
   ],
-  "inf:browser:take": ["window", "The captain's click in a task's browser view; nothing is set"],
-  "inf:browser:ask": [
+  "gm:browser:take": ["window", "The person's click in a task's browser view; nothing is set"],
+  "gm:browser:ask": [
     "consent",
-    "The captain's Allow once, Use passkey, Not now or Show Chrome window in a task's browser view, for that page until they return control; nothing is set",
+    "The person's Allow once, Use passkey, Not now or Show Chrome window in a task's browser view, for that page until they return control; nothing is set",
   ],
-  "inf:browser:return": ["window", "The captain's click in a task's browser view; nothing is set"],
-  "inf:browser:size": [
+  "gm:browser:return": ["window", "The person's click in a task's browser view; nothing is set"],
+  "gm:browser:size": [
     "window",
-    "The room the captain's maximized task browser view gives its page; nothing is set",
+    "The room the person's maximized task browser view gives its page; nothing is set",
   ],
-  "inf:browser:input": [
+  "gm:browser:input": [
     "window",
-    "The captain's own presses and typing in a task's browser while they have control; nothing is set",
+    "The person's own presses and typing in a task's browser while they have control; nothing is set",
   ],
-  "inf:update:install": [
+  "gm:update:install": [
     "consent",
-    "The captain's own update-and-restart consent in the update panel; a model cannot grant it",
+    "The person's own update-and-restart consent in the update panel; a model cannot grant it",
   ],
-  "inf:update:password-free-off": [
+  "gm:update:password-free-off": [
     "consent",
-    "The captain's own Turn off of updates with no password on the Version row; a model cannot choose it",
+    "The person's own Turn off of updates with no password on the Version row; a model cannot choose it",
   ],
-  "inf:update:later": [
+  "gm:update:later": [
     "consent",
-    "The captain's own Update later in the update panel, which lets an update go; a model cannot choose it",
+    "The person's own Update later in the update panel, which lets an update go; a model cannot choose it",
   ],
-  "inf:home-update:install": [
+  "gm:home-update:install": [
     "consent",
-    "The captain's own Update of the first mate's computer from a paired phone or Mac, after its confirmation; a model cannot grant it",
+    "The person's own Update of the GM's computer from a paired phone or Mac, after its confirmation; a model cannot grant it",
   ],
-  "inf:home-update:later": [
+  "gm:home-update:later": [
     "consent",
-    "The captain's own Update later of the first mate's computer from a paired phone or Mac; a model cannot choose it",
+    "The person's own Update later of the GM's computer from a paired phone or Mac; a model cannot choose it",
   ],
-  "inf:home-update:check": [
+  "gm:home-update:check": [
     "consent",
-    "The captain's own Check for updates of the first mate's computer from another computer, the first step of its Update; a model cannot press it",
+    "The person's own Check for updates of the GM's computer from another computer, the first step of its Update; a model cannot press it",
   ],
-  "inf:home-update:channel": [
+  "gm:home-update:channel": [
     "consent",
-    "The captain's own Update channel choice for the first mate's computer from another computer, which every computer then follows; a model cannot choose it",
+    "The person's own Update channel choice for the GM's computer from another computer, which every computer then follows; a model cannot choose it",
   ],
-  "inf:browser:sign-ins:automatic": [
+  "gm:browser:sign-ins:automatic": [
     "consent",
-    "The captain's separate grant or revocation of saved website account access; the first mate never changes it",
+    "The person's separate grant or revocation of saved website account access; the GM never changes it",
   ],
-  "inf:browser:sign-ins:remove": [
+  "gm:browser:sign-ins:remove": [
     "credential",
-    "The captain's own Remove of a saved website sign-in; the first mate never removes one",
+    "The person's own Remove of a saved website sign-in; the GM never removes one",
   ],
-  "inf:browser:sign-ins:remove-all": [
+  "gm:browser:sign-ins:remove-all": [
     "credential",
-    "The captain's own Remove all of a computer's website sign-ins; the first mate never removes them",
+    "The person's own Remove all of a computer's website sign-ins; the GM never removes them",
   ],
-  "inf:cards:seen": ["not-a-setting", "View stamp"],
-  "inf:cards:seen-update": ["not-a-setting", "View stamp"],
-  "inf:settings:sharing:viewed": ["not-a-setting", "View stamp"],
-  "inf:settings:own-list:remove": [
+  "gm:cards:seen": ["not-a-setting", "View stamp"],
+  "gm:cards:seen-update": ["not-a-setting", "View stamp"],
+  "gm:settings:sharing:viewed": ["not-a-setting", "View stamp"],
+  "gm:settings:own-list:remove": [
     "window",
-    "Remove beside Yours in Settings; the first mate removes through the ambient-own-style and own-theme lines, which save the list without it",
+    "Remove beside Yours in Settings; the GM removes through the ambient-own-style and own-theme lines, which save the list without it",
   ],
-  "inf:settings:own-list:join": [
+  "gm:settings:own-list:join": [
     "not-a-setting",
     "A paired computer's own styles and themes joining the one list once, on its first connect after the update; no control",
   ],
-  "inf:settings:sharing:phone": [
+  "gm:settings:sharing:phone": [
     "other-computer",
     "A paired phone handing its own usage events to Diagnostics; not an app setting",
   ],
-  "inf:settings:sharing:report": [
+  "gm:settings:sharing:report": [
     "other-computer",
     "A paired phone sending the report the person read and pressed Send on; not an app setting",
   ],
-  "inf:star:opened": [
+  "gm:star:opened": [
     "not-a-setting",
     "The stamp main keeps when the person opens the project's page; nothing is set",
   ],
-  "inf:app:first-run:crew-word": ["not-a-setting", "First-run view stamp"],
-  "inf:plugins:fetch": ["crew-only", "Panel internal operation"],
-  "inf:plugins:invoke": ["crew-only", "Panel internal operation"],
-  "inf:plugins:db": ["crew-only", "Panel internal operation"],
-  "inf:plugins:update": [
-    "crew-only",
-    "The captain's Update panel on a panel whose background work the app refused; it tells the first mate, which starts the update, and nothing is set",
+  "gm:app:first-run:studio-word": ["not-a-setting", "First-run view stamp"],
+  "gm:plugins:fetch": ["studio-only", "Panel internal operation"],
+  "gm:plugins:invoke": ["studio-only", "Panel internal operation"],
+  "gm:plugins:db": ["studio-only", "Panel internal operation"],
+  "gm:plugins:update": [
+    "studio-only",
+    "The person's Update panel on a panel whose background work the app refused; it tells the GM, which starts the update, and nothing is set",
   ],
-  "inf:settings:runbooks:apply": [
+  "gm:settings:runbooks:apply": [
     "consent",
-    "The captain's Apply of a change to a project runbook they did not merge, at the commit Settings showed: new words reaching the first mate and crew wait for their own click, never a first mate operation",
+    "The person's Apply of a change to a project runbook they did not merge, at the commit Settings showed: new words reaching the GM and studio wait for their own click, never a GM operation",
   ],
-  "inf:settings:project-panels:apply": [
+  "gm:settings:project-panels:apply": [
     "consent",
-    "The captain's Apply of a change to a project panel they did not merge, at the commit Settings showed: new code drawing in the window waits for their own click, never a first mate operation",
+    "The person's Apply of a change to a project panel they did not merge, at the commit Settings showed: new code drawing in the window waits for their own click, never a GM operation",
   ],
-  "inf:settings:project-panels:set": [
+  "gm:settings:project-panels:set": [
     "consent",
-    "The captain's switch on a panel from a project's own folder: turning it on grants a repository's code what its add card names, which only their click on that card gives",
+    "The person's switch on a panel from a project's own folder: turning it on grants a repository's code what its add card names, which only their click on that card gives",
   ],
-  "inf:plugins:allow": [
+  "gm:plugins:allow": [
     "consent",
     "The status mark's Allow on a project panel whose newer version asks for more: it puts up the add card, whose click alone grants the new reads",
   ],
-  "inf:settings:runbooks:add": [
+  "gm:settings:runbooks:add": [
     "consent",
-    "Settings → GM and helpers checks what the captain typed and puts up its add card, whose click alone adds it; the first mate asks the same through install_plugin",
+    "Settings → GM and helpers checks what the person typed and puts up its add card, whose click alone adds it; the GM asks the same through install_plugin",
   ],
-  "inf:settings:runbooks:remove": [
+  "gm:settings:runbooks:remove": [
     "destructive",
-    "Deletes an added runbook's files and its panels' saved data on the captain's Remove in Settings → GM and helpers; the first mate removes one through the runbook installer's remove action",
+    "Deletes an added runbook's files and its panels' saved data on the person's Remove in Settings → GM and helpers; the GM removes one through the runbook installer's remove action",
   ],
-  "inf:plugins:remove": [
+  "gm:plugins:remove": [
     "destructive",
-    "The captain's own Remove of a panel after its question deletes its files and saved data; the first mate removes one through personalize",
+    "The person's own Remove of a panel after its question deletes its files and saved data; the GM removes one through personalize",
   ],
-  "inf:plugins:pressed": [
+  "gm:plugins:pressed": [
     "consent",
-    "The captain's own press in a panel's page, as the window counts their gestures in a frame: it lets the panel start sound later, which only their press gives",
+    "The person's own press in a panel's page, as the window counts their gestures in a frame: it lets the panel start sound later, which only their press gives",
   ],
-  "inf:plugins:ask-firstmate": [
-    "crew-only",
-    "The captain's Ask the first mate on a panel whose reads keep failing; it tells the first mate, which looks into them, and nothing is set",
+  "gm:plugins:ask-gm": [
+    "studio-only",
+    "The person's Ask the GM on a panel whose reads keep failing; it tells the GM, which looks into them, and nothing is set",
   ],
-  "inf:plugins:integrations": [
-    "crew-only",
-    "A panel's own call on the captain's integrations; each action keeps its Settings rule, and the first mate reaches them through its own integration tools",
+  "gm:plugins:integrations": [
+    "studio-only",
+    "A panel's own call on the person's integrations; each action keeps its Settings rule, and the GM reaches them through its own integration tools",
   ],
-  "inf:plugins:settings:change": [
-    "crew-only",
-    "A panel's change of a setting it was granted, on the captain's press in it; it runs that setting's own catalog line as the captain",
+  "gm:plugins:settings:change": [
+    "studio-only",
+    "A panel's change of a setting it was granted, on the person's press in it; it runs that setting's own catalog line as the person",
   ],
-  "inf:plugins:personal:mounts": [
+  "gm:plugins:personal:mounts": [
     "window",
     "The window's own answer about which panels it drew, sent whenever it changes; nothing is set",
   ],
-  "inf:local-yes:answer": [
+  "gm:local-yes:answer": [
     "consent",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
-    "The person at this computer answering another device's ask in its window; only they may, never the crew",
+    "The person at this computer answering another device's ask in its window; only they may, never the studio",
   ],
-  "inf:local-yes:end": [
+  "gm:local-yes:end": [
     "consent",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
-    "The person at this computer ending the yeses it gave; only they may, never the crew",
+    "The person at this computer ending the yeses it gave; only they may, never the studio",
   ],
-  "inf:own-window:here": [
+  "gm:own-window:here": [
     "window",
-    "This computer's window saying it is open beside a first mate a command started; nothing is set",
+    "This computer's window saying it is open beside a GM a command started; nothing is set",
   ],
-  "inf:own-window:answer": [
+  "gm:own-window:answer": [
     "window",
-    "This computer's window answering what its first mate asked of it; nothing is set",
+    "This computer's window answering what its GM asked of it; nothing is set",
   ],
-  "inf:own-window:secret-copy": [
+  "gm:own-window:secret-copy": [
     "credential",
     "This computer's own window takes the value of a Copy value the person confirmed, once, to write it; no agent or renderer receives the value",
   ],
-  "inf:window:front": [
+  "gm:window:front": [
     "window",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
     "A window in a program of its own saying whether it is in front, which holds a phone's pushes; nothing is set",
   ],
-  "inf:window:someone-here": [
+  "gm:window:someone-here": [
     "window",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
     "A window in a program of its own saying whether someone is at its computer, which holds a phone's pushes; nothing is set",
   ],
-  "inf:own-window:focused": [
+  "gm:own-window:focused": [
     "window",
     "This computer's window coming to the front, which reads a stale allowance again; nothing is set",
   ],
-  "inf:voice:primed": [
+  "gm:voice:primed": [
     "window",
     "The window's own record of the first hold to talk, after the system was asked about the microphone",
   ],
-  "inf:settings:keys:set": [
+  "gm:settings:keys:set": [
     "window",
-    "The captain's own keys, changed in Keyboard settings; the first mate never changes a key",
+    "The person's own keys, changed in Keyboard settings; the GM never changes a key",
   ],
-  "inf:story:outline:save": STORY_WORDS,
-  "inf:story:page:save": STORY_WORDS,
-  "inf:story:page:remove": STORY_WORDS,
-  "inf:story:page:approve": [
+  "gm:story:outline:save": STORY_WORDS,
+  "gm:story:page:save": STORY_WORDS,
+  "gm:story:page:remove": STORY_WORDS,
+  "gm:story:page:approve": [
     "consent",
     "The person's own approval of a story page, which every helper then follows; an agent only suggests through the story tool",
   ],
-  "inf:story:suggestion:answer": [
+  "gm:story:suggestion:answer": [
     "consent",
     "The person's own answer to what AI suggested for their story; no agent accepts a suggestion",
   ],
-  "inf:story:on-purpose": [
+  "gm:story:on-purpose": [
     "consent",
     "The person's own word that two lines of their story do not clash; an agent cannot quiet a check",
   ],
-  "inf:story:write": [
+  "gm:story:write": [
     "window",
-    "Asks the writing model for a suggestion from the Story screen; the first mate suggests through its own story tool",
+    "Asks the writing model for a suggestion from the Story screen; the GM suggests through its own story tool",
   ],
-  "inf:story:check": [
+  "gm:story:check": [
     "window",
     "Asks the writing model to compare one page with the approved ones, for the Story screen to show; nothing is set",
   ],
-  "inf:story:sort": [
+  "gm:story:sort": [
     "window",
     "Asks the writing model what one page's words hold to keep true or to find, as suggestions the person answers on the Story screen",
   ],
-  "inf:story:taste": [
+  "gm:story:taste": [
     "window",
     "Asks the models the person ticked for the same short moment, so they can pick a writing voice without the names; nothing is set",
   ],
-  "inf:story:writer:set": [
+  "gm:story:writer:set": [
     "window",
     "The person's pick of whose voice helps write their story, made in Settings while they compare models",
   ],
-  "inf:settings:web-search:set": [
+  "gm:settings:web-search:set": [
     "consent",
-    "The captain's own yes to where the crew's searches go, an outside company among them; a model cannot grant it",
+    "The person's own yes to where the studio's searches go, an outside company among them; a model cannot grant it",
   ],
-  "inf:settings:paid-job-limit:set": [
+  "gm:settings:paid-job-limit:set": [
     "consent",
-    "The captain's own limit on what is spent with outside art and sound services before they are asked; a model cannot raise it",
+    "The person's own limit on what is spent with outside art and sound services before they are asked; a model cannot raise it",
   ],
-  "inf:settings:image-generation:set": [
+  "gm:settings:image-generation:set": [
     "consent",
-    "The captain's own yes to the crew making pictures on their Codex plan, sent to an outside company; a model cannot grant it",
+    "The person's own yes to the studio making pictures on their Codex plan, sent to an outside company; a model cannot grant it",
   ],
-  "inf:runbooks:folder": [
+  "gm:runbooks:folder": [
     "window",
-    "The captain's click on a runbook's folder button; it makes the folder ready and answers its path, and nothing is set",
+    "The person's click on a runbook's folder button; it makes the folder ready and answers its path, and nothing is set",
   ],
-  "inf:update:hold": [
+  "gm:update:hold": [
     "consent",
-    "The hold this computer's window keeps on the crew's saved work while it installs the captain's own update; a model cannot grant it",
+    "The hold this computer's window keeps on the studio's saved work while it installs the person's own update; a model cannot grant it",
   ],
-  "inf:work:card": WORK_REQUEST,
-  "inf:work:card-refused": WORK_REQUEST,
-  "inf:work:close-card": WORK_REQUEST,
-  "inf:work:followup": WORK_REQUEST,
-  "inf:work:start-program": WORK_REQUEST,
-  "inf:work:progress": WORK_REQUEST,
-  "inf:work:speed-note": WORK_REQUEST,
-  "inf:work:persistent-note": WORK_REQUEST,
-  "inf:work:report": WORK_REQUEST,
-  "inf:work:reply": WORK_REQUEST,
-  "inf:work:revise-required-action": WORK_REQUEST,
-  "inf:work:action-gate": WORK_REQUEST,
-  "inf:work:github-write": WORK_REQUEST,
-  "inf:work:prepare-change": WORK_REQUEST,
-  "inf:work:open-change": WORK_REQUEST,
-  "inf:work:show-merge-card": WORK_REQUEST,
-  "inf:work:check-change": WORK_REQUEST,
-  "inf:work:download-artifact": WORK_REQUEST,
-  "inf:work:record-knowledge": WORK_REQUEST,
-  "inf:work:use-integration": WORK_REQUEST,
-  "inf:work:reader-use-integration": WORK_REQUEST,
-  "inf:work:ask-integrations-ahead": WORK_REQUEST,
-  "inf:work:copy-file": WORK_REQUEST,
-  "inf:work:picture": WORK_REQUEST,
-  "inf:work:media": WORK_REQUEST,
-  "inf:work:handover-file": WORK_REQUEST,
-  "inf:work:typeface": WORK_REQUEST,
-  "inf:work:job-exit": WORK_REQUEST,
-  "inf:work:events": WORK_REQUEST,
-  "inf:work:browser": WORK_REQUEST,
-  "inf:work:browser-frame": WORK_REQUEST,
-  "inf:work:browser-event": WORK_REQUEST,
-  "inf:work:secret-use": WORK_REQUEST,
-  "inf:work:secret-take": WORK_REQUEST,
-  "inf:work:secret-ask": WORK_REQUEST,
-  "inf:work:web-search-usage": WORK_REQUEST,
-  "inf:work:image-usage": WORK_REQUEST,
-  "inf:work:secret-bring": WORK_REQUEST,
-  "inf:work:sign-in": [
+  "gm:work:card": WORK_REQUEST,
+  "gm:work:card-refused": WORK_REQUEST,
+  "gm:work:close-card": WORK_REQUEST,
+  "gm:work:followup": WORK_REQUEST,
+  "gm:work:start-program": WORK_REQUEST,
+  "gm:work:progress": WORK_REQUEST,
+  "gm:work:speed-note": WORK_REQUEST,
+  "gm:work:persistent-note": WORK_REQUEST,
+  "gm:work:report": WORK_REQUEST,
+  "gm:work:reply": WORK_REQUEST,
+  "gm:work:revise-required-action": WORK_REQUEST,
+  "gm:work:action-gate": WORK_REQUEST,
+  "gm:work:github-write": WORK_REQUEST,
+  "gm:work:prepare-change": WORK_REQUEST,
+  "gm:work:open-change": WORK_REQUEST,
+  "gm:work:show-merge-card": WORK_REQUEST,
+  "gm:work:check-change": WORK_REQUEST,
+  "gm:work:download-artifact": WORK_REQUEST,
+  "gm:work:record-knowledge": WORK_REQUEST,
+  "gm:work:use-integration": WORK_REQUEST,
+  "gm:work:reader-use-integration": WORK_REQUEST,
+  "gm:work:ask-integrations-ahead": WORK_REQUEST,
+  "gm:work:copy-file": WORK_REQUEST,
+  "gm:work:picture": WORK_REQUEST,
+  "gm:work:media": WORK_REQUEST,
+  "gm:work:handover-file": WORK_REQUEST,
+  "gm:work:typeface": WORK_REQUEST,
+  "gm:work:job-exit": WORK_REQUEST,
+  "gm:work:events": WORK_REQUEST,
+  "gm:work:browser": WORK_REQUEST,
+  "gm:work:browser-frame": WORK_REQUEST,
+  "gm:work:browser-event": WORK_REQUEST,
+  "gm:work:secret-use": WORK_REQUEST,
+  "gm:work:secret-take": WORK_REQUEST,
+  "gm:work:secret-ask": WORK_REQUEST,
+  "gm:work:web-search-usage": WORK_REQUEST,
+  "gm:work:image-usage": WORK_REQUEST,
+  "gm:work:secret-bring": WORK_REQUEST,
+  "gm:work:sign-in": [
     "other-computer",
     "A computer's own sign-in, told to its home; not an app setting",
   ],
-  "inf:work:sign-ins": [
+  "gm:work:sign-ins": [
     "other-computer",
     "A computer's own sign-ins, told to its home; not an app setting",
   ],
-  "inf:work:silent": [
+  "gm:work:silent": [
     "other-computer",
     "A computer's own server woken or restarted by its guard, told to its home; no one asks it in the app",
   ],
-  "inf:work:policy": [
+  "gm:work:policy": [
     "other-computer",
     "A computer's administrator policy, told to its home; no one changes it in the app",
   ],
-  "inf:call:start": [
+  "gm:call:start": [
     "window",
     "A call through this window's own microphone and speakers, which only the person at it starts",
   ],
-  "inf:call:audio": ["window", "The person's speech on a call, from this window's microphone"],
-  "inf:call:card": ["window", "The card in front of the person on a call, as this window shows it"],
-  "inf:call:moved": ["window", "What this window's run of a call's move on its card stack came to"],
-  "inf:call:output": [
+  "gm:call:audio": ["window", "The person's speech on a call, from this window's microphone"],
+  "gm:call:card": ["window", "The card in front of the person on a call, as this window shows it"],
+  "gm:call:moved": ["window", "What this window's run of a call's move on its card stack came to"],
+  "gm:call:output": [
     "window",
     "Where the phone that started a call plays the voice, as it reads its own sound",
   ],
-  "inf:call:end": ["window", "Hangs up the call this window started"],
-  "inf:settings:live-voice:set": [
+  "gm:call:end": ["window", "Hangs up the call this window started"],
+  "gm:settings:live-voice:set": [
     "consent",
     "Picks the model a call's speech goes to; only the person's own approval screen and test call keep a pick",
   ],
-  "inf:live-voice:key:set": ["credential", "Keeps the person's Gemini key in Secrets for calls"],
-  "inf:live-voice:key:remove": ["credential", "Forgets the Gemini key kept for calls"],
+  "gm:live-voice:key:set": ["credential", "Keeps the person's Gemini key in Secrets for calls"],
+  "gm:live-voice:key:remove": ["credential", "Forgets the Gemini key kept for calls"],
 };
 
 /** Field exceptions name state inside a claimed request that no action changes, with their ground. */
@@ -760,36 +760,36 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
 export const ACTION_FIELD_EXCEPTIONS: Partial<
   Record<CoreInvokeChannel, Record<string, ActionException>>
 > = {
-  "inf:integrations:add": {
+  "gm:integrations:add": {
     signIn: [
       "credential",
-      "Opens the server's sign-in in the captain's browser from Settings; the first mate's add never passes it, and integration-add hands the captain the form",
+      "Opens the server's sign-in in the person's browser from Settings; the GM's add never passes it, and integration-add hands the person the form",
     ],
     attempt: [
       "not-a-setting",
-      "The window's own name for its sign-in wait, so a refilled form ends only that wait; the first mate's add starts no sign-in",
+      "The window's own name for its sign-in wait, so a refilled form ends only that wait; the GM's add starts no sign-in",
     ],
     app: [
       "credential",
-      "The ID and secret of an app the captain registered at the server, typed into the MCP form for a browser sign-in; the first mate's add never passes it, and integration-add hands the captain the form",
+      "The ID and secret of an app the person registered at the server, typed into the MCP form for a browser sign-in; the GM's add never passes it, and integration-add hands the person the form",
     ],
     key: [
       "credential",
-      "The key of the captain's own account at the server, typed into a game tool's form; the first mate's add never passes it, and integration-add hands the captain the form",
+      "The key of the person's own account at the server, typed into a game tool's form; the GM's add never passes it, and integration-add hands the person the form",
     ],
   },
-  "inf:settings:appearance:set": {
+  "gm:settings:appearance:set": {
     usageWrapped: [
       "window",
       "The Wrapped picture's look, colors, name and order of numbers, picked in Usage's Wrapped view; it changes nothing but that picture",
     ],
     ambientOwnStyles: [
       "not-a-setting",
-      "The one list as the look carries it; the first mate's computer saves it only through inf:settings:own-list:set (ambient-own-style)",
+      "The one list as the look carries it; the GM's computer saves it only through gm:settings:own-list:set (ambient-own-style)",
     ],
     ownColorThemes: [
       "not-a-setting",
-      "The one list as the look carries it; the first mate's computer saves it only through inf:settings:own-list:set (own-theme)",
+      "The one list as the look carries it; the GM's computer saves it only through gm:settings:own-list:set (own-theme)",
     ],
     usageWrappedOpened: [
       "window",
@@ -797,10 +797,10 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     ],
     privateDetailsShown: [
       "consent",
-      "Whether the window draws emails, network addresses and keys in the open is the captain's own privacy choice, switched in Settings → Privacy and data, by command search or its key; the first mate never shows them",
+      "Whether the window draws emails, network addresses and keys in the open is the person's own privacy choice, switched in Settings → Privacy and data, by command search or its key; the GM never shows them",
     ],
   },
-  "inf:settings:layout:set": {
+  "gm:settings:layout:set": {
     keepStudioOpen: [
       "window",
       "Whether the message box and the panels always stand on the studio or open in its side place; it changes only what the window draws",
@@ -811,359 +811,361 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     ],
     moved: [
       "not-a-setting",
-      "The panel a drag in the window moved, which names the captain's own Activity line",
+      "The panel a drag in the window moved, which names the person's own Activity line",
     ],
     focusedProjectId: [
       "window",
-      "The window's project focus is the captain's pick in the top bar's pill or a project chip, and only a hint to the first mate (docs/project-focus.md)",
+      "The window's project focus is the person's pick in the top bar's pill or a project chip, and only a hint to the GM (docs/project-focus.md)",
     ],
   },
-  "inf:settings:routing:set": {
+  "gm:settings:routing:set": {
     dynamicRouting: [
       "not-a-setting",
       "Legacy field; the home ignores attempts to turn routing off",
     ],
   },
-  "inf:settings:decisions:set": {
+  "gm:settings:decisions:set": {
     version: ["not-a-setting", "Stored format version, not a control"],
     egress: ["consent", "Outbound consent: what a decision model may receive"],
   },
-  "inf:decisions:use:set": {
+  "gm:decisions:use:set": {
     approve: [
       "consent",
       "Turning a use on shows the answering model's approval again; decision-use-off only turns one off",
     ],
-    agreed: ["consent", "A use's disclosure the captain agreed to before it asks"],
+    agreed: ["consent", "A use's disclosure the person agreed to before it asks"],
   },
-  "inf:secrets:action": {
-    "kind=unlock": ["credential", "Unlocking Secrets takes the captain's own password"],
-    "kind=review-use": ["consent", "A use of a secret waits on the captain's own review"],
+  "gm:secrets:action": {
+    "kind=unlock": ["credential", "Unlocking Secrets takes the person's own password"],
+    "kind=review-use": ["consent", "A use of a secret waits on the person's own review"],
     "kind=cancel-use": [
       "consent",
-      "Withdrawing a use the captain reviewed is the captain's own answer",
+      "Withdrawing a use the person reviewed is the person's own answer",
     ],
-    "kind=save-rules": ["consent", "Which tasks may use which secret is the captain's consent"],
+    "kind=save-rules": ["consent", "Which tasks may use which secret is the person's consent"],
     "kind=forget": ["destructive", "Forgetting a secret deletes it"],
     "kind=end-allowance": [
       "consent",
-      "Which task's program may use a secret is the captain's consent",
+      "Which task's program may use a secret is the person's consent",
     ],
     "kind=always-on": [
       "consent",
-      "Letting the crew use a secret with no card is the captain's consent, under their own confirmation",
+      "Letting the studio use a secret with no card is the person's consent, under their own confirmation",
     ],
     "kind=always-off": [
       "consent",
-      "Asking again before each use is the captain's choice, confirmed on the secret's own row",
+      "Asking again before each use is the person's choice, confirmed on the secret's own row",
     ],
     "kind=delete-history": ["destructive", "Deleting the record of secret uses"],
     "kind=backup-recovery": ["credential", "A recovery backup holds the key to every secret"],
-    "kind=restore-recovery": ["credential", "Restoring takes the captain's recovery key"],
+    "kind=restore-recovery": ["credential", "Restoring takes the person's recovery key"],
     "kind=start-over": ["destructive", "Starting over deletes every secret"],
     "kind=forget-device": ["destructive", "Forgetting a computer ends its access to Secrets"],
-    "kind=ask-phone": ["credential", "The paired phone approves with the captain's own hand"],
-    "kind=cancel-phone": ["credential", "Withdraws a phone approval the captain started"],
-    "kind=answer": ["credential", "A pass code the captain types"],
+    "kind=ask-phone": ["credential", "The paired phone approves with the person's own hand"],
+    "kind=cancel-phone": ["credential", "Withdraws a phone approval the person started"],
+    "kind=answer": ["credential", "A pass code the person types"],
     "kind=copy": [
       "credential",
       "Copying a secret requires confirmation on the computer receiving it, and the value never reaches an agent",
     ],
     "kind=clear-copy": [
       "credential",
-      "Clears a value the captain copied with their own confirmation",
+      "Clears a value the person copied with their own confirmation",
     ],
     version: ["credential", "The record a copy is bound to"],
     revision: ["credential", "The record a copy is bound to"],
-    request: ["consent", "Names a use the captain reviews or withdraws"],
+    request: ["consent", "Names a use the person reviews or withdraws"],
     rules: ["consent", "Which tasks may use which secret"],
-    ref: ["destructive", "The secret a forget deletes, or whose crew use the captain switches"],
+    ref: ["destructive", "The secret a forget deletes, or whose studio use the person switches"],
     device: ["destructive", "The computer a forget ends"],
-    paired: ["credential", "The phone the captain approves on"],
-    pass: ["credential", "The pass code the captain types"],
-    password: ["credential", "The keyring password the captain types for a screenless home"],
+    paired: ["credential", "The phone the person approves on"],
+    pass: ["credential", "The pass code the person types"],
+    password: ["credential", "The keyring password the person types for a screenless home"],
     proof: [
       "consent",
-      "The approving Mac’s signature binds the captain’s confirmation to one removal",
+      "The approving Mac’s signature binds the person’s confirmation to one removal",
     ],
   },
-  "inf:devices:invite": {
+  "gm:devices:invite": {
     phone: [
       "credential",
-      "A phone's joining link is a credential the first mate never holds; device-invite offers computers",
+      "A phone's joining link is a credential the GM never holds; device-invite offers computers",
     ],
     at: [
       "credential",
-      "Where a joining link tells a device to dial; the link is a credential the first mate never sees",
+      "Where a joining link tells a device to dial; the link is a credential the GM never sees",
     ],
   },
 };
 
 /**
  * The window's own requests that change something (`surface: "host"`),
- * which the first mate's core never answers: each one's ground.
+ * which the GM's core never answers: each one's ground.
  */
 // i18n-exempt: coverage reasons, read by the coverage check and its tests, never shown
 export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionException>> = {
-  "inf:devices:join": [
+  "gm:devices:join": [
     "credential",
-    `Joins the first mate on another ${COMPUTER.one} with the link its person pasted; the link is a credential`,
+    `Joins the GM on another ${COMPUTER.one} with the link its person pasted; the link is a credential`,
   ],
-  "inf:admin-step:run": [
+  "gm:admin-step:run": [
     "credential",
     "Only the person can give sudo their administrator password for the command they just reviewed",
   ],
-  "inf:devices:join-at": [
+  "gm:devices:join-at": [
     "credential",
     `Asks a ${COMPUTER.one} at an address for a joining link over the person's own SSH, with their password once`,
   ],
-  "inf:devices:join-held": [
+  "gm:devices:join-held": [
     "credential",
     "Joins with, or forgets, the joining link the window holds",
   ],
-  "inf:devices:leave": [
+  "gm:devices:leave": [
     "destructive",
-    `${HERE.This} stops controlling one kept first mate, the shown one or the one named; leaving the shown one shows the one shown before it`,
+    `${HERE.This} stops controlling one kept GM, the shown one or the one named; leaving the shown one shows the one shown before it`,
   ],
-  "inf:devices:show-first-mate": [
+  "gm:devices:show-gm": [
     "window",
-    `Which first mate the window on this ${COMPUTER.one} shows; the first mate's tools do not reach that window`,
+    `Which GM the window on this ${COMPUTER.one} shows; the GM's tools do not reach that window`,
   ],
-  "inf:devices:secret-recovery": [
+  "gm:devices:secret-recovery": [
     "credential",
     "Only the approving computer's program signs the selected recovery operation and exchanges its private files",
   ],
-  "inf:devices:confirm-move": [
+  "gm:devices:confirm-move": [
     "credential",
     "The approving computer signs for one move of Secrets only after its own fresh confirmation",
   ],
-  "inf:devices:reach-at": [
+  "gm:devices:reach-at": [
     "window",
-    `The window of a ${COMPUTER.one} out of reach of its first mate dials another address from there; the first mate's tools do not reach that window`,
+    `The window of a ${COMPUTER.one} out of reach of its GM dials another address from there; the GM's tools do not reach that window`,
   ],
-  "inf:devices:set-up-work": [
+  "gm:devices:set-up-work": [
     "window",
-    `The window of a ${COMPUTER.one} sets up its own work half there; device-fix-work asks it from the first mate's computer`,
+    `The window of a ${COMPUTER.one} sets up its own work half there; device-fix-work asks it from the GM's computer`,
   ],
-  "inf:devices:local-tailscale:set": [
+  "gm:devices:local-tailscale:set": [
     "window",
     `Turns ${HERE.this}'s own built-in Tailscale device on or off from its window; device-tailscale asks for the home ${COMPUTER.one}'s`,
   ],
-  "inf:devices:local-tailscale:logout": [
+  "gm:devices:local-tailscale:logout": [
     "window",
     `Signs ${HERE.this}'s own built-in Tailscale device out of its Tailscale account from its window`,
   ],
-  "inf:devices:open-sharing": [
+  "gm:devices:open-sharing": [
     "window",
     `Opens the Sharing settings on the ${COMPUTER.one} whose window asked, to turn on Remote Login there`,
   ],
-  "inf:devices:control-from-here": [
+  "gm:devices:control-from-here": [
     "window",
-    `The window of a ${COMPUTER.one} whose Can control was turned back on follows that first mate, switching only itself`,
+    `The window of a ${COMPUTER.one} whose Can control was turned back on follows that GM, switching only itself`,
   ],
-  "inf:devices:follow-added": [
+  "gm:devices:follow-added": [
     "window",
-    `The window at a ${COMPUTER.one}'s first launch follows the first mate that added it, switching only itself`,
+    `The window at a ${COMPUTER.one}'s first launch follows the GM that added it, switching only itself`,
   ],
-  "inf:devices:take-over": [
+  "gm:devices:take-over": [
     "destructive",
-    `A ${COMPUTER.one} that keeps a copy becomes the first mate's computer, confirmed with Touch ID or the password`,
+    `A ${COMPUTER.one} that keeps a copy becomes the GM's computer, confirmed with Touch ID or the password`,
   ],
-  "inf:local-yes:work-answer": [
+  "gm:local-yes:work-answer": [
     "consent",
-    "The person at a work computer answering another device's ask in its own window; only they may, never the crew",
+    "The person at a work computer answering another device's ask in its own window; only they may, never the studio",
   ],
-  "inf:local-yes:work-end": [
+  "gm:local-yes:work-end": [
     "consent",
-    "The person at a work computer ending the yeses it gave; only they may, never the crew",
+    "The person at a work computer ending the yeses it gave; only they may, never the studio",
   ],
-  "inf:update:unsent": [
+  "gm:update:unsent": [
     "window",
     "A window telling its own app whether it holds words not yet sent, which holds that app's restart onto a newer version; nothing is set",
   ],
-  "inf:cards:save-file": [
+  "gm:cards:save-file": [
     "window",
     "Saves a card's file into Downloads on the computer whose window asked",
   ],
-  "inf:cards:save-picture": [
+  "gm:cards:save-picture": [
     "window",
     "Saves the picture or recording the picture viewer shows into Downloads on the computer whose window asked",
   ],
-  "inf:cards:view-file": [
+  "gm:cards:view-file": [
     "window",
-    "Opens a card's file in the file viewer of the window the captain pressed View in",
+    "Opens a card's file in the file viewer of the window the person pressed View in",
   ],
-  "inf:cards:view-close": ["window", "Closes the file viewer of the window the captain is at"],
-  "inf:plugins:view-kept-file": [
+  "gm:game:editor-run": [
     "window",
-    "Opens a file a panel kept in the file viewer of the window whose panel the captain pressed",
+    "Runs the game on the stage of the editor the person has open; nothing in the game is written",
   ],
-  "inf:plugins:save-kept-file": [
+  "gm:game:editor-run-close": ["window", "Takes the game off the stage of that editor"],
+  "gm:cards:view-close": ["window", "Closes the file viewer of the window the person is at"],
+  "gm:plugins:view-kept-file": [
+    "window",
+    "Opens a file a panel kept in the file viewer of the window whose panel the person pressed",
+  ],
+  "gm:plugins:save-kept-file": [
     "window",
     "Saves a file a panel kept into Downloads on the computer whose window asked",
   ],
-  "inf:cards:save-files": [
+  "gm:cards:save-files": [
     "window",
     "Saves a card's files into one new folder in Downloads on the computer whose window asked",
   ],
-  "inf:cards:save-task-files": [
+  "gm:cards:save-task-files": [
     "window",
     "Saves a task's card files into one new folder in Downloads on the computer whose window asked",
   ],
-  "inf:cards:open-task-folder": [
+  "gm:cards:open-task-folder": [
     "window",
     "Opens the folder Save all made for a task's files on the computer whose window asked",
   ],
-  "inf:cards:open-saved-file": [
+  "gm:cards:open-saved-file": [
     "window",
     "Opens a saved card file on the computer whose window asked",
   ],
-  "inf:secrets:export": [
+  "gm:secrets:export": [
     "credential",
     "Writes the Secrets' recovery file where the person chose; it holds what unlocks every secret",
   ],
-  "inf:devices:screen-sharing": [
+  "gm:devices:screen-sharing": [
     "window",
     "Opens Screen Sharing from the window the person is using",
   ],
-  "inf:app:open-external": [
+  "gm:app:open-external": [
     "window",
-    "Opens a page in the browser of the computer whose window asked; the first mate puts a link on a card",
+    "Opens a page in the browser of the computer whose window asked; the GM puts a link on a card",
   ],
-  "inf:app:open-kept-files": [
+  "gm:app:open-kept-files": [
     "window",
-    "Shows the Kept working files folder on the first mate's computer whose window asked",
+    "Shows the Kept working files folder on the GM's computer whose window asked",
   ],
-  "inf:app:open-runbook-folder": [
+  "gm:app:open-runbook-folder": [
     "window",
     "Shows a runbook's folder on the computer whose window asked",
   ],
-  "inf:app:start-here": [
+  "gm:app:start-here": [
     "destructive",
-    "Starts the app as this computer's own first mate after the command it followed stopped",
+    "Starts the app as this computer's own GM after the command it followed stopped",
   ],
-  "inf:app:start-details": [
+  "gm:app:start-details": [
     "window",
     "Copies startup details or opens a public issue draft only from the window's notice",
   ],
-  "inf:app:restart-command": [
+  "gm:app:restart-command": [
     "destructive",
-    "Ends by force and starts again the command whose first mate does not answer, the first mate's own run included",
+    "Ends by force and starts again the command whose GM does not answer, the GM's own run included",
   ],
-  "inf:app:stop-command": [
+  "gm:app:stop-command": [
     "destructive",
-    "Stops the first mate and crew a command started; the first mate runs inside what it would stop, and every crewmate stops mid-work",
+    "Stops the GM and studio a command started; the GM runs inside what it would stop, and every helper stops mid-work",
   ],
-  "inf:app:reset": [
+  "gm:app:reset": [
     "destructive",
-    "Wipes this computer's HeyGM back to a fresh install; only the captain's click in Settings and the system's own confirmation start it",
+    "Wipes this computer's HeyGM back to a fresh install; only the person's click in Settings and the system's own confirmation start it",
   ],
-  "inf:app:quit": [
+  "gm:app:quit": [
     "destructive",
-    "Ends the window's program, and the first mate with it where it runs there",
+    "Ends the window's program, and the GM with it where it runs there",
   ],
-  "inf:keyboard:run": [
+  "gm:keyboard:run": [
     "window",
     "A window command, such as the size keys, run in the window that asked; window-size sets the size itself",
   ],
-  "inf:keyboard:save": [
+  "gm:keyboard:save": [
     "window",
     "The keys installed in this computer's window, saved and installed whole there (docs/keyboard.md)",
   ],
-  "inf:keyboard:panels": ["window", "The panels' commands the window installs with the catalog's"],
-  "inf:keyboard:offer": [
+  "gm:keyboard:panels": ["window", "The panels' commands the window installs with the catalog's"],
+  "gm:keyboard:offer": [
     "window",
     "A key a panel's page offers, resolved only against a native press in that focused frame",
   ],
-  "inf:keyboard:send": [
+  "gm:keyboard:send": [
     "window",
     "A card question's send key, sent only against a native press in that focused frame",
   ],
-  "inf:keyboard:letter-ran": ["window", "The window confirms it ran a single-letter shortcut"],
-  "inf:keyboard:record": ["window", "Keyboard settings recording the person's own presses"],
-  "inf:window:control": ["window", "The window's own minimize, maximize and close buttons"],
-  "inf:window:browser-menu": [
+  "gm:keyboard:letter-ran": ["window", "The window confirms it ran a single-letter shortcut"],
+  "gm:keyboard:record": ["window", "Keyboard settings recording the person's own presses"],
+  "gm:window:control": ["window", "The window's own minimize, maximize and close buttons"],
+  "gm:window:browser-menu": [
     "window",
     "The window's own Copy, Paste and Select all for a right click on a task's page; only the person's pick acts",
   ],
-  "inf:window:copy": [
+  "gm:window:copy": [
     "window",
     "The card's Copy beside Annotate: the window's own copy command on the words the person selected",
   ],
-  "inf:overlay:settings:set": [
+  "gm:overlay:settings:set": [
     "window",
     "This computer's system-wide key for the card overlay, held by this computer's keyboard and set where the person presses it",
   ],
-  "inf:overlay:ready": ["window", "The card overlay's page drew its card, so its panel shows"],
-  "inf:overlay:hide": ["window", "The card overlay's page let go, so its panel goes"],
-  "inf:overlay:hand-back": [
+  "gm:overlay:ready": ["window", "The card overlay's page drew its card, so its panel shows"],
+  "gm:overlay:hide": ["window", "The card overlay's page let go, so its panel goes"],
+  "gm:overlay:hand-back": [
     "window",
     "The card overlay's message box handing the window's unsent message back as it goes",
   ],
-  "inf:composer:take-kept": [
+  "gm:composer:take-kept": [
     "window",
     "The window taking into its empty box the words the card overlay kept when no window lent its message",
   ],
-  "inf:composer:lent": [
+  "gm:composer:lent": [
     "window",
     "The window lending its unsent message to the card overlay as it opens",
   ],
-  "inf:composer:keep": [
+  "gm:composer:keep": [
     "window",
     "The window giving back the card overlay's words it could not take because words were typed in its box as they came",
   ],
-  "inf:overlay:wide": [
+  "gm:overlay:wide": [
     "window",
     "The card overlay's panel widening to the display while its card is made large, and back",
   ],
-  "inf:overlay:pointer": [
+  "gm:overlay:pointer": [
     "window",
     "Whether the pointer is over the overlay's card, so clicks elsewhere reach the app behind it",
   ],
-  "inf:call:share": [
+  "gm:call:share": [
     "window",
     "The page holding a call telling this program's other pages how it stands, so each draws it",
   ],
-  "inf:call:ask": [
+  "gm:call:ask": [
     "window",
     "A page asking the page that holds the call to mute, end it or know the card it shows, and the holder passing a voice move or browser hand-off to the page whose card is in front",
   ],
-  "inf:overlay:shape": [
+  "gm:overlay:shape": [
     "window",
     "On Windows, the boxes the overlay's page draws, so clicks beside them reach the app behind it",
   ],
-  "inf:app:choose-folder": [
-    "window",
-    "The system's folder picker on the computer the person is at",
-  ],
-  "inf:app:save-picture": [
+  "gm:app:choose-folder": ["window", "The system's folder picker on the computer the person is at"],
+  "gm:app:save-picture": [
     "window",
     "Wrapped's save sheet on the computer the person is at, and the picture written where they chose",
   ],
-  "inf:app:choose-file": [
+  "gm:app:choose-file": [
     "window",
     "The system's picker for one file on the computer the person is at",
   ],
-  "inf:files:choose": ["window", "The system's file picker on the computer the person is at"],
-  "inf:voice:mic-access": ["window", "Whether this computer lets the app use its microphone"],
-  "inf:cards:take-notified": [
+  "gm:files:choose": ["window", "The system's file picker on the computer the person is at"],
+  "gm:voice:mic-access": ["window", "Whether this computer lets the app use its microphone"],
+  "gm:cards:take-notified": [
     "window",
     "The card a click on this computer's notification asked to open",
   ],
-  "inf:voice:open-mic-settings": ["window", "Opens this computer's own microphone settings"],
-  "inf:voice:warm-up": ["window", "Loads this computer's voice model while the person talks"],
-  "inf:voice:window-failure": [
+  "gm:voice:open-mic-settings": ["window", "Opens this computer's own microphone settings"],
+  "gm:voice:warm-up": ["window", "Loads this computer's voice model while the person talks"],
+  "gm:voice:window-failure": [
     "window",
     "Keeps a failure of the window's own recognizer in the voice log",
   ],
-  "inf:voice:transcribe": [
+  "gm:voice:transcribe": [
     "window",
     "One recording of the person's voice and its words, held in memory only",
   ],
-  "inf:frames:mount": [
+  "gm:frames:mount": [
     "window",
     "The frame a card or panel draws in, served by the window's own program",
   ],
-  "inf:frames:unmount": ["window", "Takes back a frame the window served"],
+  "gm:frames:unmount": ["window", "Takes back a frame the window served"],
 };
 
 /**

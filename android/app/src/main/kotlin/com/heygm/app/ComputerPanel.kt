@@ -101,7 +101,7 @@ private fun SamplePanel(home: PhoneHome, session: PhoneSession) {
             PhoneButton(PhoneMessages.`phoneSampleLeave`(), tag = "computer-leave-sample", onClick = home::leaveSample)
         }
     }
-    // The sample's page says what this phone may do too; it offers no update and no Tailscale (INF-14041).
+    // The sample's page says what this phone may do too; it offers no update and no Tailscale.
     ThisPhoneLines(session)
 }
 
@@ -203,7 +203,7 @@ internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -
                 Spacer(Modifier.height(PhoneTheme.space3))
                 TakeOverSection(home, mac.name, standbys)
             }
-            // INF-14041: what this phone may do on the computer, then HeyGM on the computer and its update where it
+            // What this phone may do on the computer, then HeyGM on the computer and its update where it
             // answers them, then Tailscale in this app, which exists only to reach the computer.
             ThisPhoneLines(session)
             if (session.homeUpdates) {

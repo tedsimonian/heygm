@@ -7,7 +7,7 @@ import { acpPass, claudePass, gateAction, gateInput, piPass, runsAppCommand } fr
 import { actionKey } from "./actionOrder";
 
 /**
- * The gate's first step (INF-10838's brief: "Reads, edits inside the
+ * The gate's first step (an earlier task's brief: "Reads, edits inside the
  * working copy and the app's own tools run"), per runtime, on the shapes
  * each runtime really sends.
  */
@@ -36,7 +36,7 @@ describe("claudePass", () => {
   });
 });
 
-// INF-13677's approved plan, part `commands-words-less-output`: a Claude crewmate served commands
+// An approved plan, part `commands-words-less-output`: a Claude helper served commands
 // is told a bash call running only the app's tool commands needs no description, so the gate must
 // pass that call and key it from its command line alone, as it does a call that carries one.
 it("passes and keys a Claude task command the same with or without its description", () => {
@@ -54,15 +54,15 @@ it("passes and keys a Claude task command the same with or without its descripti
 });
 
 /**
- * Bounded check of INF-15280's brief: under a sandbox policy a Claude
- * crewmate's command tool carries the lines its shell would have run, so a
+ * Bounded check of an earlier task's brief: under a sandbox policy a Claude
+ * helper's command tool carries the lines its shell would have run, so a
  * line passes the gate's first step through the tool exactly as it would
  * through the shell, never more. Every line of one or two commands drawn
- * from nine a crewmate writes - the app's task commands, the integrations
- * command, a stop, a Firstmate 3000 name, a path to a command, a push and an
+ * from nine a helper writes - the app's task commands, the integrations
+ * command, a stop, a HeyGM name, a path to a command, a push and an
  * expansion - joined by `;`, `&&` or a pipe: 9 + 9 x 9 x 3 cases.
  */
-it("passes a line through the crewmate's command tool exactly as through its shell", () => {
+it("passes a line through the helper's command tool exactly as through its shell", () => {
   const tool = "mcp__heygm__app_command";
   const commands = [
     "heygm-task-axi progress --text 'Rebased onto main'",
@@ -70,7 +70,7 @@ it("passes a line through the crewmate's command tool exactly as through its she
     "heygm-browser-axi open https://example.com",
     "heygm-integrations-axi call github issues '{}'",
     "heygm-stops-axi add --label 'Dev server' 'pkill -f vite'",
-    "fm-task-axi progress --text 'Rebased'",
+    "heygm-task-axi progress --text 'Rebased'",
     "/opt/bin/heygm-task-axi progress --text 'Rebased'",
     "git push origin HEAD",
     "echo $HOME",
@@ -135,8 +135,8 @@ describe("runsAppCommand", () => {
     expect(runsAppCommand("curl https://example.com")).toBe(false);
   });
 
-  // INF-8232's plan, part 6: the integrations command passes to the one
-  // consent check, which applies the crew's mode to each write it asks.
+  // A plan, part 6: the integrations command passes to the one
+  // consent check, which applies the studio's mode to each write it asks.
   it("passes one bare integrations command, and no path, operator or substitution around it", () => {
     const call = `heygm-integrations-axi call GitHub write '{"method":"POST","path":"/repos/octo/meter/issues"}' --reason 'file the bug'`;
     expect(runsAppCommand(call)).toBe(true);
@@ -163,7 +163,7 @@ describe("the action key", () => {
     expect(actionKey(one)).not.toBe(actionKey(other));
   });
 
-  // INF-10838's brief: the captain's yes covers "that exact action, once".
+  // An earlier task's brief: the person's yes covers "that exact action, once".
   it("keys the same command said in other words as one call", () => {
     const one = gateAction("claude", "Bash", { command: "ls", description: "list" }, undefined);
     const two = gateAction(
@@ -189,7 +189,7 @@ describe("the action key", () => {
     expect(text).toMatch(/\[cut: \d+ characters\]$/);
   });
 
-  // The captain's choice on the review: "Read up to 100,000; longer commands wait for your yes".
+  // The person's choice on the review: "Read up to 100,000; longer commands wait for your yes".
   it("marks a call cut only when its whole input is longer than the reviewer reads", () => {
     const fits = gateAction("pi", "bash", { command: "x".repeat(99_000) }, undefined);
     const over = gateAction("pi", "bash", { command: "x".repeat(100_000) }, undefined);

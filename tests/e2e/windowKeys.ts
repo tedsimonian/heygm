@@ -221,7 +221,7 @@ export async function runFromSearch(
  *
  * `startsOver` is a launch whose window may start over while this reads,
  * such as a computer that hears on opening that it was removed and is its own
- * first mate again (docs/reset.md, "Computers out of reach"). The keys are
+ * GM again (docs/reset.md, "Computers out of reach"). The keys are
  * kept in the main process, so a read the new page replaced is made again on
  * that page, which finds the preset already there when the save landed first.
  * Any other launch fails on such a read, since its window has no reason to
@@ -425,7 +425,7 @@ async function holdsFocus(target: Locator, acrossFrames = false): Promise<boolea
  * a disabled or inert element does nothing. A control stays disabled until
  * what it shows has loaded, as Settings' Start at login does until its saved
  * setting is read, and the stage keeps a card inert until it appears: a task
- * record waits for its body to draw (INF-510).
+ * record waits for its body to draw.
  */
 async function canTakeFocus(target: Locator): Promise<boolean> {
   const handles: ElementHandle<Node>[] = [];
@@ -489,7 +489,7 @@ export async function focusOn(
   await takeTurn(target.page(), async () => {
     await untilFocusable(target);
     // Pointer activation in a hidden frame must not inherit keyboard
-    // modality from scripted focus (INF-1951's sequential Start journey).
+    // modality from scripted focus (an earlier task's sequential Start journey).
     if (options) {
       await target.evaluate((node, focus) => (node as HTMLElement).focus(focus), options);
     } else {
@@ -668,7 +668,7 @@ export function focusedRegion(page: Page): Promise<string | null> {
 
 /**
  * Starts recording each frame the window's own page puts focus on, the
- * shell's move or the captain's, and returns a read of their titles in
+ * shell's move or the person's, and returns a read of their titles in
  * order since then. One watch per page.
  */
 export async function watchFramesFocused(page: Page): Promise<() => Promise<string[]>> {

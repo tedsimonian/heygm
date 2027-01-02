@@ -101,7 +101,7 @@ internal fun TakeOverSection(home: PhoneHome, computer: String, standbys: List<P
             val answer = withContext(Dispatchers.IO) { link.takeOver(standby, id) }
             said[standby.deviceId] = answer.text
             if (answer.state != PhoneTakeOverOffer.Asked.Running) ask = null
-            // Once it started the first mate that computer keeps no copy: its answer is the last word here, and its row
+            // Once it started the GM that computer keeps no copy: its answer is the last word here, and its row
             // stays taking over until the phone finds the home there.
             if (answer.state == PhoneTakeOverOffer.Asked.Started) return
         } catch (error: CancellationException) {

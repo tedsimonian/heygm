@@ -1,0 +1,33 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "editors-stage",
+      "kind": "feature",
+      "area": "other",
+      "title": "See what you are changing, big",
+      "body": "Editors put the thing you picked on a big stage, in your game's own art, with the rest in a row under it and its numbers beside it. When your game opens as a page, the running game takes the picture's place. Change a number, press Play with your changes, and feel it before you save.",
+      "picture": {
+        "dark": "editors-stage-dark.webp",
+        "light": "editors-stage-light.webp",
+        "alt": "The Weapons editor: a big rifle on a stage, a pistol, a rifle and a shotgun in a row under it, and sliders for damage, shots per second and range beside it"
+      },
+      "noDocsSite": "The page on editors still tells the truth, and the website's own work takes its new pictures.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "sliders-right-to-left",
+      "kind": "fix",
+      "area": "other",
+      "title": "Sliders fill the right way in right-to-left languages",
+      "body": "In Arabic and other languages read from right to left, a slider's color now ends at its handle.",
+      "noPicture": "The color of a slider needs no picture.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

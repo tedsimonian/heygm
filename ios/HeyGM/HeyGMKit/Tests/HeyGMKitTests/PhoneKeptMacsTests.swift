@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-5265 (docs/ios.md, "Several computers"): the phone keeps every computer it joined, shows one at a time and moves
+/// An earlier task (docs/ios.md, "Several computers"): the phone keeps every computer it joined, shows one at a time and moves
 /// a phone that saved one computer to the list with no new join.
 struct PhoneKeptMacsTests {
     private let studio = JoinedMac(addresses: ["100.82.4.17:47120"], pin: "c2VwYXJhdGUtc3R1ZGlvLXBpbg", deviceID: "phone-on-studio", name: "Personal server")
@@ -34,7 +34,7 @@ struct PhoneKeptMacsTests {
         #expect(kept.shown == nil && kept.all.isEmpty)
     }
 
-    /// The captain's pick on INF-5265's review: the list is saved whole at once, and the one record a build before
+    /// The person's pick on a review: the list is saved whole at once, and the one record a build before
     /// saved is read as that computer, shown, with no new join.
     @Test func savesTheListWholeAndReadsTheOneRecordFromBefore() throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("kept-\(UUID().uuidString)")

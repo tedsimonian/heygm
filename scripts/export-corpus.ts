@@ -1,6 +1,6 @@
 /**
  * C4 - the dev-gated corpus export (PoC-2 capture; design record
- * `fm3000-poc1-finetune-pivot-board-s1/report.md` §A.1.3).
+ * `poc1-finetune-pivot-board-s1/report.md` §A.1.3).
  *
  * The one command that packages everything the app has already captured into
  * an eval/training corpus: the supervision decisions from the tables
@@ -54,7 +54,7 @@ import {
   OBSERVE_DISABLED_MESSAGE,
 } from "../src/core/observe/gate.ts";
 import { redactDeep, redactObserveText } from "../src/core/observe/redact.ts";
-import { FIRSTMATE_CONTRACT_VERSION } from "../src/core/prompts/contractVersion.ts";
+import { GM_CONTRACT_VERSION } from "../src/core/prompts/contractVersion.ts";
 import {
   cardVersionAt,
   chosenEffectOf,
@@ -130,14 +130,14 @@ export type SupervisionCardJoin = {
   };
   chosen_effect?: Record<string, unknown> | null;
   effect_source?: "declared" | "legacy-id" | null;
-  captain_contact?: "steer" | "settle" | "open" | "dismissed" | "withdrawn" | "none";
+  person_contact?: "steer" | "settle" | "open" | "dismissed" | "withdrawn" | "none";
   /** How the row says it ended (`cardRowEnding.ts`); null on a profile or row saved before that column. */
   resolved_how?: string | null;
   /** Who resolved it: the row's own `resolved_by`, else the record's actor-labelled timeline. */
   resolved_by?: string | null;
   revisions?: number;
   resolution?: "open" | "acted" | "dismissed" | "retired" | "unknown";
-  /** The captain-confirmed duplicate label (WI-14); null when unflagged. */
+  /** The person-confirmed duplicate label (WI-14); null when unflagged. */
   duplicate_of?: string | null;
   duplicate_note?: string | null;
   duplicate_at?: number | null;
@@ -159,7 +159,7 @@ export type SupervisionTaskJoin = {
    * stamp as `kind_source` - the policy rule that read it, the tier it asked
    * for, and the tier the ladder served. The dispatch dataset has carried
    * these since S2; they belong on a supervision record too, because whether
-   * a verdict should have reached the captain is not independent of what the
+   * a verdict should have reached the person is not independent of what the
    * work was taken to be, or of how strong a model was serving it. Null
    * throughout on a row routed before the shape existed.
    */
@@ -176,7 +176,7 @@ export type SupervisionRecord = {
   wake: string;
   wake_kind: string | null;
   /** What the supervision session actually filed. */
-  observed_verdict: "routine" | "captain";
+  observed_verdict: "routine" | "person";
   summary: string;
   steered: boolean | null;
   /** C1's provenance stamp. Null throughout on a pre-migration-15 row. */
@@ -191,10 +191,10 @@ export type SupervisionRecord = {
   label: {
     /**
      * The verdict the corpus trains toward. It is the observed one, except
-     * where C3's captain-confirmed miss says a routine call should have
-     * reached the captain - the one non-weak label in this dataset.
+     * where C3's person-confirmed miss says a routine call should have
+     * reached the person - the one non-weak label in this dataset.
      */
-    gold_verdict: "routine" | "captain";
+    gold_verdict: "routine" | "person";
     weak: boolean;
     confidence: "confirmed" | "corroborated" | "observed" | "contradicted";
     unknown: boolean;
@@ -361,9 +361,9 @@ function joinCard(cardId: string, at: number, tables: FleetTables): SupervisionC
  * Turn one outcome row plus its joins into a corpus record. The label rules
  * are the honest ones the design record asks for:
  *
- * - a captain-confirmed miss (C3) is the only *gold* label here: the captain
+ * - a person-confirmed miss (C3) is the only *gold* label here: the person
  *   said out loud that a routine call should have reached him;
- * - an escalation the captain acted on corroborates the `captain` verdict,
+ * - an escalation the person acted on corroborates the `person` verdict,
  *   and one he dismissed contradicts it (a decision card is dismissed only
  *   when it should not have been raised);
  * - everything else is observed - an absent join is absent evidence, never
@@ -371,13 +371,13 @@ function joinCard(cardId: string, at: number, tables: FleetTables): SupervisionC
  *   job, deliberately not this export's.
  */
 export function buildSupervisionRecord(row: OutcomeRow, tables: FleetTables): SupervisionRecord {
-  const observed = row.verdict === "captain" ? "captain" : "routine";
+  const observed = row.verdict === "person" ? "person" : "routine";
   const card = row.card_id ? joinCard(row.card_id, row.at, tables) : null;
   const missed = boolOrNull(row.missed_escalation);
   const evidence: string[] = [];
   let confidence: SupervisionRecord["label"]["confidence"] = "observed";
   let basis: SupervisionRecord["label"]["basis"] = "observation";
-  let gold: "routine" | "captain" = observed;
+  let gold: "routine" | "person" = observed;
   let weak = true;
   const missingCardVersion = Boolean(
     card?.found &&
@@ -385,11 +385,11 @@ export function buildSupervisionRecord(row: OutcomeRow, tables: FleetTables): Su
   );
 
   if (missed) {
-    gold = "captain";
+    gold = "person";
     weak = false;
     confidence = "confirmed";
     basis = "confirmed-miss";
-    evidence.push("captain confirmed this routine verdict was a missed escalation");
+    evidence.push("person confirmed this routine verdict was a missed escalation");
   } else if (card?.found) {
     basis = missingCardVersion ? "missing-card-version" : "card-resolution";
     const descriptionShape =
@@ -407,7 +407,7 @@ export function buildSupervisionRecord(row: OutcomeRow, tables: FleetTables): Su
     if (card.resolution === "acted") {
       confidence = "corroborated";
       evidence.push(
-        `escalation showed a ${descriptionShape}; its resolution-time ${resolutionShape} was answered with "${card.chosen_action}" (${card.captain_contact})`,
+        `escalation showed a ${descriptionShape}; its resolution-time ${resolutionShape} was answered with "${card.chosen_action}" (${card.person_contact})`,
       );
     } else if (card.resolution === "dismissed") {
       confidence = "contradicted";
@@ -416,7 +416,7 @@ export function buildSupervisionRecord(row: OutcomeRow, tables: FleetTables): Su
       );
     } else if (card.resolution === "retired") {
       evidence.push(
-        `escalation showed a ${descriptionShape}; the card was withdrawn ("${card.chosen_action}"), so the captain never answered it`,
+        `escalation showed a ${descriptionShape}; the card was withdrawn ("${card.chosen_action}"), so the person never answered it`,
       );
     } else if (card.resolution === "unknown") {
       evidence.push("escalation card has no persisted version covering its resolution");
@@ -425,10 +425,10 @@ export function buildSupervisionRecord(row: OutcomeRow, tables: FleetTables): Su
     }
   } else if (row.card_id && !card?.found) {
     evidence.push("card id recorded but no card row found");
-  } else if (observed === "captain") {
+  } else if (observed === "person") {
     evidence.push("escalated with no card join recorded");
   } else {
-    evidence.push("routine verdict, no captain contact by design");
+    evidence.push("routine verdict, no person contact by design");
   }
 
   const versioned = Boolean(row.model || row.prompt_sha || row.tools_sha);
@@ -539,7 +539,7 @@ export function readProvenanceEvents(dbPath: string): ProvenanceEventRecord[] {
  * Every task the host commissioned with a work shape, in the form the one
  * home of the routing numbers takes (`scripts/interaction-metrics.ts`). A
  * row without a shape was never routed by the policy - a pre-S2 dispatch,
- * or a task that is not crewmate work - and is left out rather than counted
+ * or a task that is not helper work - and is left out rather than counted
  * as an unknown tier.
  */
 export function routingDispatches(tables: FleetTables): ObservedDispatch[] {
@@ -603,7 +603,7 @@ export function routingDispatches(tables: FleetTables): ObservedDispatch[] {
 /**
  * Every task that settled with a completion card - one carrying a `settle
  * merge` effect. It is the DENOMINATOR of the evidence share: the contract's
- * five headings are read off the change's report (contract v3.6, captain
+ * five headings are read off the change's report (contract v3.6, person
  * lock 3 - they left the card's open body and stayed required in the report
  * and the PR body), and only a change that actually shipped is asked for one.
  */
@@ -644,7 +644,7 @@ export type RigorRollup = {
   reviewed_changes: number;
   cap_hits: number;
   /**
-   * How many overrides named each soft hold (INF-484 move 8): the count per
+   * How many overrides named each soft hold (an earlier task move 8): the count per
    * kind the weekly audit reads (docs/agents-reach.md). Its total is the
    * `hold_overrides` metric.
    */
@@ -652,7 +652,7 @@ export type RigorRollup = {
   /** The same overrides one by one, oldest first, so the audit can read each (docs/agents-reach.md). */
   overrides: OverrideEntry[];
   /**
-   * How many writes went with no card on a yes of the captain's the crewmate
+   * How many writes went with no card on a yes of the person's the helper
    * named, per hold kind each passed (docs/agents-reach.md): the weekly
    * audit reads them beside the overrides.
    */
@@ -677,21 +677,21 @@ export type OverrideEntry = {
 };
 
 /**
- * How the captain's words reached the override. Each of its two writers
- * stamps its own actor on the row: the captain's Merge anyway click
- * (`passChecksFromCard`) writes as the captain, and update_task override
- * (`declareOverride`), the first mate relaying the captain's words, writes
- * as the first mate. An override whose words are a heard direction of the
- * task's project (INF-7021) records that direction, whoever wrote it, so
- * the audit reads it apart from words the captain gave on the task. Any
+ * How the person's words reached the override. Each of its two writers
+ * stamps its own actor on the row: the person's Merge anyway click
+ * (`passChecksFromCard`) writes as the person, and update_task override
+ * (`declareOverride`), the GM relaying the person's words, writes
+ * as the GM. An override whose words are a heard direction of the
+ * task's project records that direction, whoever wrote it, so
+ * the audit reads it apart from words the person gave on the task. Any
  * other actor is no known route, so it reads null.
  */
 export type OverrideRoute = "merge-anyway" | "relayed-words" | "direction";
 
 function overrideRoute(actor: string, direction: string | null): OverrideRoute | null {
   if (direction) return "direction";
-  if (actor === "captain") return "merge-anyway";
-  if (actor === "firstmate") return "relayed-words";
+  if (actor === "person") return "merge-anyway";
+  if (actor === "gm") return "relayed-words";
   return null;
 }
 
@@ -807,7 +807,7 @@ export type CorpusExportOptions = {
   gate: DevObserveGateInput;
   dbPath?: string;
   sessionsDir?: string;
-  /** The Claude-served Firstmate sessions (`firstmate/claude/`, W1 S11). */
+  /** The Claude-served GM sessions (`gm/claude/`, W1 S11). */
   claudeSessionsDir?: string;
   sessionFiles?: string[];
   /** The supervision session's transcripts (G1). */
@@ -1027,7 +1027,7 @@ export function exportCorpus(options: CorpusExportOptions): CorpusExportResult {
         copied_entries: dispatchResult.copiedEntriesExcluded,
       },
     },
-    exporter_contract_version: FIRSTMATE_CONTRACT_VERSION,
+    exporter_contract_version: GM_CONTRACT_VERSION,
   };
 
   const outDir = resolve(options.outDir);
@@ -1192,10 +1192,10 @@ export function parseArgs(argv: string[]): CliArgs {
   if (!help && !outDir) throw new Error("--out <dir> is required");
   return {
     userData,
-    sessionsDir: sessionsDir ?? join(userData, "firstmate", "sessions"),
-    claudeSessionsDir: claudeSessionsDir ?? join(userData, "firstmate", "claude"),
+    sessionsDir: sessionsDir ?? join(userData, "gm", "sessions"),
+    claudeSessionsDir: claudeSessionsDir ?? join(userData, "gm", "claude"),
     supervisionSessionsDir: supervisionSessionsDir ?? join(userData, "supervision", "sessions"),
-    dbPath: dbPath ?? join(userData, "firstmate.db"),
+    dbPath: dbPath ?? join(userData, "gm.db"),
     sessionFiles,
     outDir: outDir ?? "",
     includeOps,
@@ -1210,16 +1210,16 @@ const USAGE = `Package the HeyGM capture into an eval/training corpus (PoC-2 C4)
 
   --user-data <dir>     app userData dir (default: the platform userData path,
                         or HEYGM_USER_DATA_DIR); an exported copy works too
-  --sessions <dir>      transcripts dir (default: <user-data>/firstmate/sessions)
+  --sessions <dir>      transcripts dir (default: <user-data>/gm/sessions)
   --claude-sessions <dir>
-                        Claude-served transcripts (default: <user-data>/firstmate/claude)
+                        Claude-served transcripts (default: <user-data>/gm/claude)
   --supervision-sessions <dir>
                         pre-S7c archives only (default: <user-data>/supervision/sessions)
-  --db <path>           firstmate.db (default: <user-data>/firstmate.db)
+  --db <path>           gm.db (default: <user-data>/gm.db)
   --session-file <path> one transcript; repeatable, overrides --sessions
   --out, -o <dir>       write supervision.jsonl, supervision-turns.jsonl,
                         decisions.jsonl, dispatch.jsonl, manifest.json here
-  --user-turns-only     drop [fm-op] operational wakes from the dispatch set
+  --user-turns-only     drop [gm-op] operational wakes from the dispatch set
   --human-supervision   also write human-supervision.jsonl (one episode per card
                         lifecycle), human-supervision-labels.jsonl and the
                         pictures they show, and freeze the pack: --out must be a

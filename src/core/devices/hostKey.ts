@@ -11,10 +11,10 @@ import { type SshProgram, sshEnv, systemSshTool } from "./ssh";
 
 /**
  * The other Mac's check line, read without signing in (docs/devices.md,
- * "Your yes on the check line"). `ssh -G` asks the captain's own SSH where
+ * "Your yes on the check line"). `ssh -G` asks the person's own SSH where
  * it would connect, so an alias still resolves, and `ssh-keyscan` reads the
  * key there, or on a Windows PC its own `ssh.exe`. An address the settings reach through a proxy (`ProxyCommand`
- * or `ProxyJump`) has no name `ssh-keyscan` can dial, so the captain's own
+ * or `ProxyJump`) has no name `ssh-keyscan` can dial, so the person's own
  * ssh reads the key through that proxy and stops at it. Neither writes SSH
  * settings, and neither offers a key or a password to that Mac. A failure
  * is a refusal, never a key to trust.
@@ -38,7 +38,7 @@ const OFFERED_FILE = "HEYGM_OFFERED_HOST_KEY";
 export type HostKeyRead = HostKey | { refusal: RemoteLoginRefusal; reach?: RemoteLoginReach };
 
 /**
- * The user the captain's own SSH signs in to `address` as, as its settings
+ * The user the person's own SSH signs in to `address` as, as its settings
  * resolve it, or null when it cannot tell; the password question names it.
  */
 export function signInUser(ssh: SshProgram, address: string): Promise<string | null> {
@@ -67,8 +67,8 @@ export function readHostKey(ssh: SshProgram, address: string): Promise<HostKeyRe
 }
 
 /**
- * This computer's own key at one of its addresses, as its first mate's
- * computer reads it there, with no sign-in (set up from your first mate's
+ * This computer's own key at one of its addresses, as its GM's
+ * computer reads it there, with no sign-in (set up from your GM's
  * computer, docs/view.md, "Joining"), or why it could not be read: nothing
  * answering on its own loopback is Remote Login off. Another address may
  * answer with another server's key, such as a private network's own SSH.
@@ -77,7 +77,7 @@ export function readOwnHostKey(host = "127.0.0.1", port = 22): Promise<HostKeyRe
   return scan(host, port);
 }
 
-/** Where the captain's own SSH would connect, without connecting. */
+/** Where the person's own SSH would connect, without connecting. */
 export function resolveDestination(
   ssh: SshProgram,
   address: string,
@@ -100,7 +100,7 @@ export function resolveDestination(
 }
 
 /**
- * The key a Mac behind a proxy answers with, read by the captain's own ssh
+ * The key a Mac behind a proxy answers with, read by the person's own ssh
  * through that proxy. No known host is read, so SSH asks the known-hosts
  * command, which writes down the key it was offered and vouches for none;
  * SSH then stops with "Host key verification failed" before it signs in to
@@ -216,7 +216,7 @@ function scan(host: string, port: number, signal?: AbortSignal): Promise<HostKey
     // A Mac never dials it itself, which its local network privacy would
     // ask. Its ssh-keyscan ends without a word when its wait reports the
     // refused connection as a hang-up rather than as something to read, as
-    // on GitHub's busy macOS 15 Mac (INF-6336), so the system's own ssh asks
+    // on GitHub's busy macOS 15 Mac, so the system's own ssh asks
     // again: it names a refused connection itself, and cannot tell a silent
     // port from one that sent no key either.
     if (hostPlatform() === "darwin") {

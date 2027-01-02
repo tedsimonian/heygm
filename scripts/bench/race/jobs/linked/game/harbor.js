@@ -13,7 +13,7 @@ export const DISHES = [
 export const GUESTS = [
   { id: "sailor", name: "Old sailor", patience: 6, tip: 1, wants: [{ dish: "squid", weight: 3 }, { dish: "plain", weight: 1 }] },
   { id: "student", name: "Hungry student", patience: 9, tip: 0, wants: [{ dish: "plain", weight: 5 }, { dish: "fire", weight: 2 }] },
-  { id: "captain", name: "Ferry captain", patience: 4, tip: 5, wants: [{ dish: "fire", weight: 1 }] },
+  { id: "person", name: "Ferry person", patience: 4, tip: 5, wants: [{ dish: "fire", weight: 1 }] },
 ];
 export const HAPPENINGS = [
   { id: "rain", name: "Rain", when: "day", every: 3, does: [{ do: "arrive", guest: "sailor" }, { do: "mood", by: -1 }] },

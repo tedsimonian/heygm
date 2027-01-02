@@ -68,7 +68,7 @@ const names = modelNames([
 ]);
 
 describe("the shared task facts", () => {
-  it("shows actual check failures without a separate readiness fact (INF-1555 F12)", () => {
+  it("shows actual check failures without a separate readiness fact (HGM-1555 F12)", () => {
     const facts = taskFactsOf(
       detail({
         delivery: {
@@ -89,10 +89,10 @@ describe("the shared task facts", () => {
       names,
     );
     expect(facts.delivery?.checks).toMatchObject({ dot: "failed", words: "1 failed · 1 running" });
-    expect(facts.delivery).not.toHaveProperty("crewVerdict");
+    expect(facts.delivery).not.toHaveProperty("studioVerdict");
   });
 
-  it("does not show an older check reading as current (INF-1555 F1/F12)", () => {
+  it("does not show an older check reading as current (HGM-1555 F1/F12)", () => {
     const facts = taskFactsOf(
       detail({
         delivery: {
@@ -114,14 +114,14 @@ describe("the shared task facts", () => {
     expect(facts.delivery?.checks).toMatchObject({
       dot: "idle",
       words: "not read for this version",
-      // The preview's one state says it too, never the older version's passed (INF-2538).
+      // The preview's one state says it too, never the older version's passed.
       state: "not read for this version",
       span: null,
     });
-    expect(facts.delivery).not.toHaveProperty("crewVerdict");
+    expect(facts.delivery).not.toHaveProperty("studioVerdict");
   });
 
-  // INF-1555 F14: a refused list is unknown, with its actual reason, not an endlessly running or passing reading.
+  // An earlier task F14: a refused list is unknown, with its actual reason, not an endlessly running or passing reading.
   it("shows a known unreadable-list reason with a warning even when the observed check passed", () => {
     const problem =
       "GitHub could not provide all check runs: Resource not accessible by integration";
@@ -147,7 +147,7 @@ describe("the shared task facts", () => {
     expect(facts.delivery?.checks?.words).toContain("cannot read all checks");
     expect(facts.delivery?.checks?.words).toContain(problem);
     expect(facts.delivery?.checks?.words).not.toBe("passed");
-    expect(facts.delivery).not.toHaveProperty("crewVerdict");
+    expect(facts.delivery).not.toHaveProperty("studioVerdict");
   });
 
   it("keeps one order, the fact strip's cells as the merge card names them, then why that model", () => {
@@ -188,13 +188,13 @@ describe("the shared task facts", () => {
       key: "SCR-3",
       status: { mark: "idle", word: "Idle", reason: "Waiting for checks" },
       title: "Speed up the first paint",
-      // Not the crewmate's own newest words: the opened pull request is newer.
+      // Not the helper's own newest words: the opened pull request is newer.
       now: { text: "Opened pull request #612.", at: now - 120_000 },
       plan: null,
       model: "Nano Banana Pro",
       tier: "medium",
       reasoning: { level: "off" },
-      // INF-1714, the captain's ruling: why the model moves under the record's
+      // The person's ruling: why the model moves under the record's
       // Why this model, and only a lower reasoning stays in the footnote.
       reason: null,
       why: {
@@ -219,7 +219,7 @@ describe("the shared task facts", () => {
           url: "https://github.com/demo/repo/pull/612",
         },
         // The merge card's words and dot for the same reading.
-        // How long they have run counts from the host's start, not the reading (INF-587).
+        // How long they have run counts from the host's start, not the reading.
         checks: {
           dot: "running",
           words: "running",
@@ -234,7 +234,7 @@ describe("the shared task facts", () => {
     });
   });
 
-  // The captain's approved plan for showing priority: the crew summary names
+  // The person's approved plan for showing priority: the studio summary names
   // a priority other than normal as the record does.
   it("names an urgent, high or low priority in the record's words, and none at normal", () => {
     expect(taskFactsOf(detail({ priority: 0 }), names).priority).toBe("Urgent");
@@ -261,10 +261,10 @@ describe("the shared task facts", () => {
     expect(taskFactsOf(detail({ activityLog: [] }), names).now).toBeNull();
   });
 
-  // INF-554's audit and the plan approved as INF-557: Now is the crewmate's own
+  // An earlier task's audit and the plan approved as an earlier task: Now is the helper's own
   // newest doing, never a message the app sent it, "compacted" or the start
   // line once it acted. The rows and words are the audit's own sample pairs.
-  describe("Now reads the crewmate's own newest doing (INF-557)", () => {
+  describe("Now reads the helper's own newest doing", () => {
     const brief = row(
       "progress",
       "Brief: steady two unit cases that fail only under CI load.",
@@ -347,8 +347,8 @@ describe("the shared task facts", () => {
 
     it("never reads a row another task wrote", () => {
       const other = {
-        ...row("merged", "INF-531, which this task waits for, merged pull request #160.", now),
-        from: { id: "t9", key: "INF-531" },
+        ...row("merged", "HGM-531, which this task waits for, merged pull request #160.", now),
+        from: { id: "t9", key: "HGM-531" },
       };
       expect(taskFactsOf(detail({ activityLog: [brief, other] }), names).now).toEqual({
         text: brief.text,
@@ -357,7 +357,7 @@ describe("the shared task facts", () => {
     });
   });
 
-  it("carries the plan the record read, held open until it answers (FI3-734)", () => {
+  it("carries the plan the record read, held open until it answers", () => {
     const { activityLog: _, plan: __, ...board } = detail();
     expect(taskFactsOf(board, names).plan).toBeUndefined();
     const plan = {
@@ -383,10 +383,10 @@ describe("the shared task facts", () => {
   it("has no readout before assignment, and names an unknown model by its bare id", () => {
     const unassigned = taskFactsOf(detail({ model: null }), names);
     expect(unassigned).toMatchObject({ model: null, tier: null, reasoning: null, reason: null });
-    expect(taskFactsOf(detail({ model: "fm-mock/mock-1" }), names).model).toBe("mock-1");
+    expect(taskFactsOf(detail({ model: "gm-mock/mock-1" }), names).model).toBe("mock-1");
   });
 
-  // INF-1714, the captain's pick A: the record's Why this model says what
+  // The person's pick A: the record's Why this model says what
   // decided between models, from the comparison saved with the choice.
   it("explains a band choice under Why this model, and a named model by its reason alone", () => {
     const choice: ModelChoice = {
@@ -399,13 +399,13 @@ describe("the shared task facts", () => {
           band: "conserve",
           percentRemaining: 20,
         },
-        { model: "fm-mock/mock-1", picked: false, band: "near_floor", percentRemaining: 4 },
+        { model: "gm-mock/mock-1", picked: false, band: "near_floor", percentRemaining: 4 },
       ],
     };
     const why = taskFactsOf(detail({ modelChoice: choice }), names).why;
     const choiceLine =
       "Nano Banana Pro had more allowance to spare than mock-1, which had 10% or less left.";
-    // INF-11730, the captain's drawing A: kind, then difficulty, then the
+    // The person's drawing A: kind, then difficulty, then the
     // model, the sentences kept as the drawing's accessible name.
     expect(why).toEqual({
       line: "Building from the plan in SCR-1",
@@ -433,7 +433,7 @@ describe("the shared task facts", () => {
             dimmed: false,
           },
           {
-            model: "fm-mock/mock-1",
+            model: "gm-mock/mock-1",
             picked: false,
             band: "near_floor",
             percentRemaining: 4,
@@ -468,11 +468,11 @@ describe("the shared task facts", () => {
   it("names a branch on a plain Git host, and the checks before any change", () => {
     expect(
       taskFactsOf(
-        detail({ delivery: { mode: "direct-pr", changeLabel: "fm/task-ab12", ci: "green" } }),
+        detail({ delivery: { mode: "direct-pr", changeLabel: "heygm/task-ab12", ci: "green" } }),
         names,
       ).delivery,
     ).toEqual({
-      change: { noun: "Branch", label: "fm/task-ab12", url: null },
+      change: { noun: "Branch", label: "heygm/task-ab12", url: null },
       checks: { dot: "ok", words: "passed", state: "passed", at: null, span: null },
       review: null,
     });
@@ -495,7 +495,7 @@ describe("the shared task facts", () => {
     ).toBeNull();
   });
 
-  // INF-2528, the captain's direction B: the hover preview says the checks
+  // The person's direction B: the hover preview says the checks
   // as one state with its time; the counts and a refusal's reason stay in
   // `words`, the task card's.
   it("says a read version's checks as one state beside its counts", () => {
@@ -541,7 +541,7 @@ describe("the shared task facts", () => {
     expect(refused?.state).not.toContain("GitHub refused");
   });
 
-  // INF-11418 fix 2: two approved changes read "1 running" for hours while
+  // Two approved changes read "1 running" for hours while
   // only the app's own batch check (heygm/queue) waited in line. The
   // reading is a pushed branch's whose own checks passed, as theirs were.
   it("says a change waiting for its batch waits, never that a check runs", () => {
@@ -627,22 +627,22 @@ describe("the shared task facts", () => {
     });
   });
 
-  // INF-6536 finding 3: a pass a takeover carries names the task that earned it.
+  // A pass a takeover carries names the task that earned it.
   it("names the task that earned a carried pass", () => {
     const delivery = {
       mode: "queue-pr" as const,
       reviewVerdict: "pass" as const,
       reviewSha: "4f1c2b9e8d7a6c5b4a39281706f5e4d3c2b1a098",
       reviewRisk: "low" as const,
-      reviewFrom: { taskId: "t0", key: "INF-6468", title: "Sort the Now panel", proof: true },
+      reviewFrom: { taskId: "t0", key: "HGM-6468", title: "Sort the Now panel", proof: true },
     };
     expect(taskFactsOf(detail({ delivery }), names).delivery?.review).toEqual({
       dot: "ok",
-      words: "passed in INF-6468 4f1c2b9 · risk low",
+      words: "passed in HGM-6468 4f1c2b9 · risk low",
     });
   });
 
-  // INF-3141 (the captain's direction 1): a screen that shows a review as
+  // An earlier task (the person's direction 1): a screen that shows a review as
   // passed shows the version it read, and flags a pass that the home says
   // does not cover the version on offer.
   it("names the version a pass read, and reads one that does not cover the version on offer as earlier", () => {
@@ -664,7 +664,7 @@ describe("the shared task facts", () => {
     ).toEqual({ dot: "warn", words: `${REVIEW_EARLIER_WORDS} 0123456 · risk low` });
   });
 
-  it("reads the task's own browser: the crewmate drives while its turn runs, then nobody does", () => {
+  it("reads the task's own browser: the helper drives while its turn runs, then nobody does", () => {
     const open = {
       state: "open" as const,
       site: "localhost:5173",
@@ -682,12 +682,12 @@ describe("the shared task facts", () => {
         }),
         names,
       ).browser,
-    ).toEqual({ site: "localhost:5173", words: "the helper is driving", driver: "crewmate" });
+    ).toEqual({ site: "localhost:5173", words: "the helper is driving", driver: "helper" });
     // Background work or a wait on the checks is not a turn: nobody uses the page.
     for (const workPosture of [
       { state: "active", reason: "job" },
       { state: "idle", reason: "checks" },
-      { state: "idle", reason: "captain" },
+      { state: "idle", reason: "person" },
     ] as const) {
       expect(taskFactsOf(detail({ browser: open, workPosture }), names).browser).toEqual({
         site: "localhost:5173",
@@ -696,11 +696,11 @@ describe("the shared task facts", () => {
       });
     }
     // A record read without a posture falls back to the activity.
-    expect(browserDriverOf({ activity: "starting", workPosture: undefined })).toBe("crewmate");
+    expect(browserDriverOf({ activity: "starting", workPosture: undefined })).toBe("helper");
     expect(browserDriverOf({ activity: "idle", workPosture: undefined })).toBe("nobody");
   });
 
-  it('says when the browser is in the captain\'s hands, whatever the turn (docs/task-browser.md, "Taking control")', () => {
+  it('says when the browser is in the person\'s hands, whatever the turn (docs/task-browser.md, "Taking control")', () => {
     const open = {
       state: "open" as const,
       site: "aurora.example",
@@ -711,7 +711,7 @@ describe("the shared task facts", () => {
       activity: "running" as const,
       workPosture: { state: "active" as const, reason: "turn" as const },
     };
-    const line = (control: "waiting" | "taking" | "captain") =>
+    const line = (control: "waiting" | "taking" | "person") =>
       taskFactsOf(detail({ browser: { ...open, control }, ...turn }), names).browser;
     expect(line("waiting")).toEqual({
       site: "aurora.example",
@@ -723,10 +723,10 @@ describe("the shared task facts", () => {
       words: "you are taking control",
       driver: "taking",
     });
-    expect(line("captain")).toEqual({
+    expect(line("person")).toEqual({
       site: "aurora.example",
       words: "you have control",
-      driver: "captain",
+      driver: "person",
     });
   });
 
@@ -738,14 +738,14 @@ describe("the shared task facts", () => {
       stopped: why,
       at: now,
     });
-    expect(taskFactsOf(detail({ browser: stopped("captain") }), names).browser).toEqual({
+    expect(taskFactsOf(detail({ browser: stopped("person") }), names).browser).toEqual({
       site: "localhost:5173",
       words: "you stopped it",
     });
     expect(taskFactsOf(detail({ browser: stopped("idle") }), names).browser?.words).toBe(
       "stopped after 30 minutes unused",
     );
-    expect(canOpenAgain(stopped("crewmate"))).toBe(true);
+    expect(canOpenAgain(stopped("helper"))).toBe(true);
     expect(canOpenAgain(stopped("task-closed"))).toBe(false);
   });
 });

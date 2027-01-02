@@ -1,9 +1,9 @@
 import { deviceRunsWork } from "@shared/devices";
-import { runsForAnotherFirstmate } from "@shared/sshConnection";
+import { runsForAnotherGm } from "@shared/sshConnection";
 import { branchWorkGoesInto } from "@shared/workingBranch";
 import { ANTIGRAVITY_CONTROL_PROFILE } from "../antigravity/antigravitySession";
 import type { HomeDevices } from "../devices/homeDevices";
-import { reachedByCaptainKey } from "../orchestrator/computerFacts";
+import { reachedByPersonKey } from "../orchestrator/computerFacts";
 import type { HomePersonalSet } from "../session/homePersonalSet";
 import type { SessionFactories } from "../session/session";
 import type { RepoRegistry } from "../workspace/repoRegistry";
@@ -62,9 +62,9 @@ export function startHomePlacedSessions({
     beforeKept: beforeAct,
     devices: workDevices,
     onThisMac: (deviceId) => devices.onThisMac(deviceId),
-    reachedByCaptainKey: (deviceId) => {
+    reachedByPersonKey: (deviceId) => {
       const device = deviceById(deviceId);
-      return !!device && reachedByCaptainKey(device, (address) => devices.ownKeyPlacedIn(address));
+      return !!device && reachedByPersonKey(device, (address) => devices.ownKeyPlacedIn(address));
     },
     browsers,
     leftRecordHome,
@@ -103,7 +103,7 @@ export function startHomePlacedSessions({
     refreshSignIns: (deviceId) => deviceSignIns.refresh(deviceId),
     catalogModels: quotaCatalogModels,
     selectors,
-    runsForAnotherFirstmate: (deviceId) => runsForAnotherFirstmate(sshConnections.state(deviceId)),
+    runsForAnotherGm: (deviceId) => runsForAnotherGm(sshConnections.state(deviceId)),
     reachOf,
     updatingOf: homeDevices.updatingOf,
     reachMoved: scheduleWorkPresentation,

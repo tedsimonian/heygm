@@ -20,7 +20,7 @@ import { openDatabase } from "../storage/db";
 import { FileReach, FileRefusal, isProtectedFile, protectedPlaces } from "./fileReach";
 
 /**
- * INF-15884: the files command refuses the sign-ins and keys a hand-over or
+ * The files command refuses the sign-ins and keys a hand-over or
  * a move sets aside under `moved-away/<move>/`, as it refuses them in their
  * own places, found after a scratch hand-over let it copy the work folder's
  * host sign-in from `moved-away/move-1/work/forges/`. The whole copy stays closed (docs/files.md).
@@ -47,16 +47,16 @@ function row(id: string, providerId: string, login: string) {
 }
 
 /**
- * One computer's data folder with the first mate's own record and the work
+ * One computer's data folder with the GM's own record and the work
  * folder of the service beside it, each sign-in where its writer keeps it.
  */
 function computer() {
   const root = realpathSync(scratchDir("heygm-moved-away-reach-"));
   const homeData = join(root, "userData");
   const workDir = join(homeData, "work");
-  // The first mate's record, which a move carries.
+  // The GM's record, which a move carries.
   openDatabase(homeData).close();
-  writeFileSync(join(mkdirAt(homeData, "crewmates", "t0", "evidence"), "after.png"), "png bytes");
+  writeFileSync(join(mkdirAt(homeData, "helpers", "t0", "evidence"), "after.png"), "png bytes");
   writeJson(join(homeData, "knowledge", "concepts.json"), []);
   loadOrCreateHomeIdentity(join(homeData, "devices"));
   writeJson(join(homeData, "devices", "devices.json"), { devices: [] });
@@ -71,7 +71,7 @@ function computer() {
     pins: {},
   });
   writeJson(join(homeData, "accounts", CLAUDE, "own-claude", "kept.json"), {});
-  writeJson(join(homeData, "forges", "github.com", "sign-in.json"), { from: "first mate" });
+  writeJson(join(homeData, "forges", "github.com", "sign-in.json"), { from: "GM" });
   writeFileSync(join(mkdirAt(homeData, "sign-in", "ssh-key"), "id_ed25519"), "key");
   writeJson(join(homeData, "sign-in", "host-trust.json"), {});
   writeJson(join(homeData, "web-sign-ins", "docs.example.com.json"), {});
@@ -118,7 +118,7 @@ function computer() {
   writeFileSync(join(workDir, "display.auth.4243.part"), "display key");
   writeJson(join(workDir, "chromium", "task-browser-chrome-kept", "Cookies.json"), {});
   writeJson(join(workDir, "web-sign-ins", "mail.example.com.json"), {});
-  // What an undone take of a leaving first mate's sign-ins found made again (`takeSignInsLeftHere`).
+  // What an undone take of a leaving GM's sign-ins found made again (`takeSignInsLeftHere`).
   writeJson(join(workDir, "sign-ins-made-since", "2-forges", "github.com", "sign-in.json"), {});
   const places = protectedPlaces({ userData: homeData, home: root });
   const reach = new FileReach({
@@ -157,8 +157,8 @@ function filesUnder(root: string): Map<string, string> {
 /** A refusal for another reason, such as an empty file, does not establish that the place is closed. */
 async function refused(reach: FileReach, path: string): Promise<boolean> {
   try {
-    const copy = await reach.answer("inf:files:snapshot", [{ path }]);
-    await reach.answer("inf:files:release", [{ id: copy.id }]);
+    const copy = await reach.answer("gm:files:snapshot", [{ path }]);
+    await reach.answer("gm:files:release", [{ id: copy.id }]);
     return false;
   } catch (error) {
     if (!(error instanceof FileRefusal)) throw error;
@@ -224,18 +224,18 @@ describe("the files command after something is set aside under moved-away", () =
     await expect(at.reach.list(join(at.homeData, MOVED_AWAY_DIR, MOVE, "work"))).rejects.toThrow(
       "never copies",
     );
-    for (const record of ["firstmate.db", join("crewmates", "t0", "evidence", "after.png")])
+    for (const record of ["gm.db", join("helpers", "t0", "evidence", "after.png")])
       expect([
         record,
         await refused(at.reach, join(at.homeData, MOVED_AWAY_DIR, MOVE, record)),
       ]).toEqual([record, true]);
   });
 
-  it("refuses the sign-ins the work half did not take once the first mate left", async () => {
+  it("refuses the sign-ins the work half did not take once the GM left", async () => {
     const at = computer();
     const before = await refusedFiles(at);
 
-    // As the computer the first mate left sets its record aside (`ShellHome.homeMoved`).
+    // As the computer the GM left sets its record aside (`ShellHome.homeMoved`).
     const record = setAsideRecord(at.homeData, MOVE, [HOME_MOVING, WAY_BACK_KEY]);
     const homeKey = ownHomePin(record);
     if (!homeKey) throw new Error("The set-aside home certificate does not read.");

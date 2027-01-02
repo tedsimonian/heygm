@@ -7,7 +7,7 @@ import { lastingYes } from "./integrationYeses";
 
 /**
  * Bounded check of rule R6 of the approved plan for one consent model
- * (part 1, carrying out the captain's INF-8231 gap 4 pick, "any kind
+ * (part 1, carrying out the person's an earlier task pick, "any kind
  * declares its place facts"): a removal, or a change to the container
  * itself, such as a repository's own settings, never gets a lasting yes,
  * whichever kind declares it. Every other change or send in a place keeps

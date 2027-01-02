@@ -29,9 +29,12 @@ A project's view (`projectViewSchema`, `src/shared/tasks.ts`) carries its tags i
   Edit and Add a tag open a form in the row's place with the name and which tasks qualify; Enter saves, and Escape or Cancel puts the row back.
   Remove turns its row into one question with Cancel focused, so Enter never removes.
   The form refuses an empty name, an empty description and a name the project already has in the person's own words before anything is sent.
-- **The first mate.**
-  The `project-tags` line of the action catalog (`src/shared/tagActions.ts`) sends the same request Settings sends, `inf:projects:tags`, on the captain's ask; its current value lists every project's tags with their descriptions and how many tasks carry each.
-  The `project-tag-check` line starts or stops Check existing tasks, `inf:projects:tag-check`, on the captain's ask; its current value is every project's check as `inf:projects:tag-checks` reads it.
+- **The GM.**
+  The `project-tags` line of the action catalog (`src/shared/tagActions.ts`) sends the same request Settings sends,
+  `gm:projects:tags`,
+  on the person's ask;
+  its current value lists every project's tags with their descriptions and how many tasks carry each.
+  The `project-tag-check` line starts or stops Check existing tasks, `gm:projects:tag-check`, on the person's ask; its current value is every project's check as `gm:projects:tag-checks` reads it.
 
 ## The tags a task carries
 
@@ -40,11 +43,11 @@ A project's view (`projectViewSchema`, `src/shared/tasks.ts`) carries its tags i
 
 Who set a tag is one of three setters (`tagSetterSchema`):
 
-- `captain`: a person, with Edit tags on the record.
-- `firstmate`: the first mate, with create_task's or update_task's `tags`.
+- `person`: a person, with Edit tags on the record.
+- `gm`: the GM, with create_task's or update_task's `tags`.
 - `decision`: the decision model.
 
-A tag a person or the first mate set or removed is theirs for good: the decision model never changes that row, and a row turned off by hand stays, so a tag removed by hand stays removed.
+A tag a person or the GM set or removed is theirs for good: the decision model never changes that row, and a row turned off by hand stays, so a tag removed by hand stays removed.
 A tag already in the asked state is left as it is and writes nothing.
 
 Each change to a task's tags writes one quiet `note` on its timeline for each direction, tags added or tags taken off, naming who did it ("You tagged this task bug."), with `news: false` and no feed line, so it raises no card and no Activity line.
@@ -65,9 +68,9 @@ Until any task carries a tag, building a row's view reads only one row of `task_
 
 - **The record.**
   The Info tab's Tags row follows Project once the project has tags or the task carries one: the tags it carries, then Edit tags, a menu of the project's tags with each ticked on or off (`RecordTags`, `src/renderer/src/cards/RecordTags.tsx`).
-  A tick saves at once, by `inf:task:tags` with every tag the task should carry, and leaves the menu open.
+  A tick saves at once, by `gm:task:tags` with every tag the task should carry, and leaves the menu open.
   Edit tags in command search (`task.edit-tags`) opens the same menu from the shown card or any of a task's tabs, turning its record to the Info tab first.
-- **The first mate.** create_task and update_task take `tags`, the project's tag names the task carries, exactly; an empty list clears them.
+- **The GM.** create_task and update_task take `tags`, the project's tag names the task carries, exactly; an empty list clears them.
   On update_task they apply after the call's other edits, so a move to another project comes first.
   The tasks tool lists a task's tags by name.
 
@@ -84,7 +87,15 @@ With no project in focus, other projects' tasks count and list under No tag.
 - **Group tasks.**
   Tasks' third header button, drawn while the panel is open, opens a menu of By status (the default), By tag and By priority; the choice is kept in the panel's store across restarts.
   By tag lists Pinned, one group per tag that has tasks, No tag, then Done · 7d (`gatheredNavGroupsOf`, `tagGroupsOf`); it has no Waiting on you group.
-  Tag groups start folded and keep each fold; inside one, rows rank by priority first, then waiting on you, working, queued and backlog, oldest first (INF-11097), read as in their own groups, and a task with two tags lists under both.
+  Tag groups start folded and keep each fold;
+  inside one,
+  rows rank by priority first,
+  then waiting on you,
+  working,
+  queued and backlog,
+  oldest first,
+  read as in their own groups,
+  and a task with two tags lists under both.
   A folded tag group draws a bar of one segment per task, waiting on you in blue and working in ember, that rests and presses as a folded parent task's bar does (`gatheredGroupBarOf`), and still lists its rows waiting on you under the bar (`foldedGatheredRowsOf`).
   By priority shares that machinery (`gatheredRowsOf`, `priorityGroupsOf`): Pinned, urgent, high, normal, low, then Done · 7d, each level listing every unfinished task at it once, urgent and high open until a press, each press kept (`openPriorityGroupsOf`); it needs no tags, so it is never dim.
   While a tag is pressed only its group shows, open; where no tags apply, By tag is dim with a line saying why and the list stays by status.
@@ -115,7 +126,7 @@ An answer that arrives after its task's project, title or goal changed is droppe
 A project with no tags owes nothing and is never asked about.
 
 `yes` turns the tag on, `no` leaves it off, and `unsure` keeps what the row held; each is kept with the description revision it read, so nothing is asked twice about the same task, tag and description.
-A row a person or the first mate set is never asked about or changed.
+A row a person or the GM set is never asked about or changed.
 A tag left without an answer stays owed: its task is asked again an hour later (`TAG_RETRY_MS`) or at the next start, with no card, no Activity line and no loop.
 A changed title or goal asks again only the tags the decision model set; a tag added later, or a new description, is asked only by Check existing tasks.
 
@@ -131,7 +142,7 @@ While the use is on, Check existing tasks follows: which tasks (open; open and d
 While a check runs, the same place counts the tasks checked of the tasks it set out to check, with Stop.
 After a tag is added or its description changed, the box offers to check that tag alone; Not now returns it to every tag.
 
-`inf:projects:tag-check` starts or stops a check, and `inf:projects:tag-checks` reads one project's view or every project with tags (`src/shared/tagCheck.ts`).
+`gm:projects:tag-check` starts or stops a check, and `gm:projects:tag-checks` reads one project's view or every project with tags (`src/shared/tagCheck.ts`).
 A check asks every task in its reach filed before it started that has a tag with no row, or a row the decision model set at another description or none.
 New tasks go first; the check takes the turns left.
 One check runs at a time across every project, kept in the `tag-check` settings row, so a restart resumes it; Stop keeps every answer recorded so far.
@@ -139,18 +150,26 @@ A finished check writes one Activity line naming its project and how many tasks 
 
 ## Suggesting tags
 
-While a project has no tags and no form is open, Suggest tags, a small primary button, leads Add a tag, with a quiet line under them: "Suggest tags asks your first mate, who answers on a card."
+While a project has no tags and no form is open, Suggest tags, a small primary button, leads Add a tag, with a quiet line under them: "Suggest tags asks your GM, who answers on a card."
 It is a Tab stop like any button and has no window command, since a person presses it once per project.
 While the main message refuses (`mainMessageRefusal`, `src/renderer/src/app/composer.ts`), the button is held and the quiet line says why.
 
-The press sends `inf:projects:suggest-tags` (`src/shared/tagSuggestion.ts`) with the project and the words "Suggest tags for <project>" in the person's language, and the window goes home, where the words show as the person's own message.
-Any window may press it, a view on another computer included, and the press counts as the captain's input like a message (`CAPTAIN_INPUT_CHANNELS`, `docs/devices.md`, "Where the captain is"); it names no project focus, since the note names the project.
+The press sends `gm:projects:suggest-tags` (`src/shared/tagSuggestion.ts`) with the project and the words "Suggest tags for <project>" in the person's language,
+and the window goes home,
+where the words show as the person's own message.
+Any window may press it,
+a view on another computer included,
+and the press counts as the person's input like a message (`PERSON_INPUT_CHANNELS`,
+`docs/devices.md`,
+"Where the person is");
+it names no project focus,
+since the note names the project.
 The home refuses an unknown or removed project, one that already has a tag, and a start before tagging is ready, answering the reason; the window says it under the button, and nothing is sent.
-The first mate's turn carries the words and one note, `[tag suggestion request]` (`tagSuggestionNote`, `src/core/orchestrator/tagSuggestionNote.ts`), which the press adds and the words never do.
+The GM's turn carries the words and one note, `[tag suggestion request]` (`tagSuggestionNote`, `src/core/orchestrator/tagSuggestionNote.ts`), which the press adds and the words never do.
 The note names the project; how many tasks each check reach holds, read by `TagWork.tasksIn`; whether Tag tasks automatically asks now and who answers; and the steps.
 The steps: list the open tasks with the tasks tool, and the done ones when fewer than 20 are open, and, since a list row carries a title and no goal or date, read a sample by key for goals and for which done tasks closed in the last 30 days; propose 8 to 14 tags, kind tags worded so a task fits at most one and part tags named the way the project names them, siblings together, each described with the nearest work that does not qualify and example task keys; put up one decision card with a box per tag and one question on which existing tasks to check; revise it by reply; on the click, add the ticked tags with `project-tags` and start `project-tag-check`.
-The first mate never tags a task itself, because a tag it sets is fixed for good.
-The note rides only that turn and its parked copy, which a failed turn serves again, so it costs the first mate's standing context nothing; Ask again on an unanswered message sends the words alone.
+The GM never tags a task itself, because a tag it sets is fixed for good.
+The note rides only that turn and its parked copy, which a failed turn serves again, so it costs the GM's standing context nothing; Ask again on an unanswered message sends the words alone.
 
 ## Saved data and older sides
 
@@ -159,5 +178,5 @@ A record opened at an older version has neither table, and both stores read noth
 An older window, view or phone never sends either request and reads neither `tags` field, so it draws no tags and behaves as before (`src/shared/contract-changes/project-tags.md`).
 Automatic tagging adds no table: it keeps two settings rows, `tag-auto-since` and `tag-check`, and the `revision` column the tags migration already wrote; two query indexes seek its reads (`src/core/storage/queryIndexes.ts`).
 An older window never sends the check requests and draws no Check existing tasks (`src/shared/contract-changes/tag-check.md`).
-An older window never sends Suggest tags; an older home answers an unknown channel, and the window says the first mate could not be asked (`src/shared/contract-changes/suggest-tags.md`).
+An older window never sends Suggest tags; an older home answers an unknown channel, and the window says the GM could not be asked (`src/shared/contract-changes/suggest-tags.md`).
 A phone that reads the fields from an older computer finds neither and draws no tag row or Tags row.

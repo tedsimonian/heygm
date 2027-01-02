@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { FIRSTMATE_CONTRACT_VERSION } from "@core/pi/piResources";
+import { GM_CONTRACT_VERSION } from "@core/pi/piResources";
 import { openDatabase } from "@core/storage/db";
 import { DecisionStore } from "@core/storage/decisionStore";
 import { SettingsStore } from "@core/storage/settingsStore";
@@ -144,8 +144,8 @@ describe("supervision-turn extractor - the historical-format sessions", () => {
         task_id: row.task_id,
         verdict: row.verdict,
       });
-      expect(record.crew_status.length).toBeGreaterThan(0);
-      expect(record.crew_status.every((call) => call.result !== null)).toBe(true);
+      expect(record.studio_status.length).toBeGreaterThan(0);
+      expect(record.studio_status.every((call) => call.result !== null)).toBe(true);
       expect(record.assistant.length).toBeGreaterThan(0);
       // Pre-R2 history is never re-badged with a contract it did not record.
       expect(record.contract).toBeNull();
@@ -157,8 +157,8 @@ describe("supervision-turn extractor - the historical-format sessions", () => {
     }
   });
 
-  it("joins fleet-captain-only's excerpted stored wakes as text-prefix, never as exact", () => {
-    const { records, rows } = exportFixture("fleet-captain-only");
+  it("joins fleet-person-only's excerpted stored wakes as text-prefix, never as exact", () => {
+    const { records, rows } = exportFixture("fleet-person-only");
     expect(rows).toHaveLength(18);
     expect(records).toHaveLength(18);
     expect(records.every((record) => record.join_basis === "text-prefix")).toBe(true);
@@ -257,7 +257,7 @@ function decision(input: {
   entryId: string | null;
   textSha256: string;
   toolCalls: { id: string; name: string }[];
-  verdict: "routine" | "captain" | null;
+  verdict: "routine" | "person" | null;
   outcomeId: number | null;
   handoffInboxId?: number | null;
   inboxId: number;
@@ -276,7 +276,7 @@ function decision(input: {
       thinkingLevel: null,
     },
     contract: {
-      version: FIRSTMATE_CONTRACT_VERSION,
+      version: GM_CONTRACT_VERSION,
       promptSha: input.actor === "host" ? null : "prompt-sha-sv",
       toolsSha: input.actor === "host" ? null : "tools-sha-sv",
     },
@@ -320,10 +320,10 @@ async function sha256(text: string): Promise<string> {
 }
 
 describe("supervision-turn extractor - R2 framed sessions and decisions", () => {
-  const WAKE = '[fm-op] helper 1 reported on task t-r2 "Fix flaky test": CI green.';
+  const WAKE = '[gm-op] helper 1 reported on task t-r2 "Fix flaky test": CI green.';
   // A report quoting the host's context label: only the frame tells the halves apart.
   const QUOTING =
-    '[fm-op] helper 1 reported on task t-old "Old work": log says\n\n[context] task t9 fine';
+    '[gm-op] helper 1 reported on task t-old "Old work": log says\n\n[context] task t9 fine';
   const LIVE_KEY = ["sk-ant-api03", "abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGH"].join("-");
 
   async function buildUserData(): Promise<{ userData: string; sessionFile: string }> {
@@ -347,7 +347,7 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
     const sessionFile = join(elsewhere, "2026-09-17T10-00-00-000Z_sv.jsonl");
 
     const framed = frameServedInput([
-      { kind: "wake", origin: "crewmate-report", body: `[wake] ${WAKE}` },
+      { kind: "wake", origin: "helper-report", body: `[wake] ${WAKE}` },
       {
         kind: "context",
         body: '[context] task t-r2 "Fix flaky test"; status idle; repo nimbus; delivery direct-pr; autonomy on\n[open cards] none\n\nHandle this per your operating procedure and finish with report_outcome (task_id t-r2).',
@@ -372,13 +372,13 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
       }),
       // A pre-R2 turn: unframed, joined by text.
       userEntry("h1", "m0", T0 - 30_000, historical),
-      callEntry("h2", "h1", T0 - 29_000, [{ id: "hc1", name: "crew_status", args: {} }]),
+      callEntry("h2", "h1", T0 - 29_000, [{ id: "hc1", name: "studio_status", args: {} }]),
       resultEntry(
         "h3",
         "h2",
         T0 - 28_900,
         "hc1",
-        "crew_status",
+        "studio_status",
         `[{"taskId":"t-old","lastReport":"token ${LIVE_KEY}"}]`,
       ),
       callEntry("h4", "h3", T0 - 28_000, [
@@ -399,20 +399,20 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
       callEntry("h6", "h5", T0 - 27_000, [], "Reported."),
       // The framed R2 turn.
       userEntry("f1", "h6", T0, framed.text),
-      callEntry("f2", "f1", T0 + 1000, [{ id: "fc1", name: "crew_status", args: {} }]),
+      callEntry("f2", "f1", T0 + 1000, [{ id: "fc1", name: "studio_status", args: {} }]),
       resultEntry(
         "f3",
         "f2",
         T0 + 1100,
         "fc1",
-        "crew_status",
+        "studio_status",
         '[{"taskId":"t-r2","status":"idle"}]',
       ),
       callEntry("f4", "f3", T0 + 2000, [
         {
           id: "fc2",
           name: "report_outcome",
-          args: { task_id: "t-r2", verdict: "captain", summary: "Ready to merge." },
+          args: { task_id: "t-r2", verdict: "person", summary: "Ready to merge." },
         },
       ]),
       resultEntry(
@@ -429,7 +429,7 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
         "u1",
         "f6",
         T0 + 60_000,
-        `[wake] [fm-op] helper 1 reported on task t-r2 "Fix flaky test": hm\n\n[context] task t-r2 "Fix flaky test"`,
+        `[wake] [gm-op] helper 1 reported on task t-r2 "Fix flaky test": hm\n\n[context] task t-r2 "Fix flaky test"`,
       ),
       callEntry("u2", "u1", T0 + 61_000, [], "Not sure."),
     ];
@@ -448,7 +448,7 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
       model: "gpt-5.6-luna",
       prompt_sha: "old-prompt",
       tools_sha: "old-tools",
-      wake_kind: "crewmate-report",
+      wake_kind: "helper-report",
       missed_escalation: 1,
       missed_note: "should have told me",
       missed_at: T0 + 100_000,
@@ -457,16 +457,16 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
       id: 2,
       task_id: "t-r2",
       wake: WAKE,
-      verdict: "captain",
+      verdict: "person",
       summary: "Ready to merge.",
       at: T0 + 2005,
       model: "gpt-5.6-luna",
       prompt_sha: "prompt-sha-sv",
       tools_sha: "names-sha",
-      wake_kind: "crewmate-report",
+      wake_kind: "helper-report",
     });
     // A pre-R2 host-sorted repeat: no model, and an earlier row triaged the same wake.
-    const repeatWake = '[fm-op] helper 1 reported on task t-repeat "Repeated update": done';
+    const repeatWake = '[gm-op] helper 1 reported on task t-repeat "Repeated update": done';
     insertOutcome(db, {
       id: 3,
       task_id: "t-repeat",
@@ -498,7 +498,7 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
     insertOutcome(db, {
       id: 6,
       task_id: "fleet",
-      wake: "[fm-op] fleet-wide notice",
+      wake: "[gm-op] fleet-wide notice",
       verdict: "routine",
       summary: "Nothing to do.",
       at: T0 - 20_000_000,
@@ -515,10 +515,10 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
         entryId: "f1",
         textSha256: await sha256(framed.text),
         toolCalls: [
-          { id: "fc1", name: "crew_status" },
+          { id: "fc1", name: "studio_status" },
           { id: "fc2", name: "report_outcome" },
         ],
-        verdict: "captain",
+        verdict: "person",
         outcomeId: 2,
         handoffInboxId: 77,
         inboxId: 31,
@@ -542,7 +542,7 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
     );
     tasks.turns.recordSteer("t-r2", {
       text: "rerun the suite",
-      actor: "captain",
+      actor: "person",
       outcome: "queued-next-turn",
       via: "card",
       decision: null,
@@ -574,7 +574,7 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
     expect(r2.served?.segments?.map((segment) => segment.kind)).toEqual(["wake", "context"]);
     expect(r2.served?.segments?.[0]).toEqual({
       kind: "wake",
-      origin: "crewmate-report",
+      origin: "helper-report",
       body: `[wake] ${WAKE}`,
     });
     expect(r2.served?.segments?.[1]?.origin).toBeUndefined();
@@ -585,22 +585,22 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
       text_sha_matches: true,
       unmatched_tool_call_ids: [],
     });
-    expect(r2.crew_status).toEqual([
+    expect(r2.studio_status).toEqual([
       {
         id: "fc1",
-        name: "crew_status",
+        name: "studio_status",
         args: {},
         result: { text: '[{"taskId":"t-r2","status":"idle"}]', isError: false, at: T0 + 1100 },
       },
     ]);
     expect(r2.report_outcome?.args).toEqual({
       task_id: "t-r2",
-      verdict: "captain",
+      verdict: "person",
       summary: "Ready to merge.",
     });
     expect(r2.assistant).toBe("Escalated.");
     expect(r2.contract).toEqual({
-      version: FIRSTMATE_CONTRACT_VERSION,
+      version: GM_CONTRACT_VERSION,
       prompt_sha: "prompt-sha-sv",
       tools_sha: "tools-sha-sv",
     });
@@ -731,9 +731,9 @@ describe("supervision-turn extractor - archive scope", () => {
       outcomeId = new DecisionStore(db).recordSort({
         taskId: "current-task",
         wake: "helper reported: checks passed",
-        verdict: "captain",
+        verdict: "person",
         summary: "The user can merge the change.",
-        rule: "captain",
+        rule: "person",
       });
     } finally {
       db.close();
@@ -748,7 +748,7 @@ describe("supervision-turn extractor - archive scope", () => {
         miss: expect.objectContaining({ reason: "outside-session-coverage" }),
         transcript: null,
         served: null,
-        row_provenance: expect.objectContaining({ model: "rule:captain" }),
+        row_provenance: expect.objectContaining({ model: "rule:person" }),
       }),
     ]);
     const corpus = join(dir, "current-corpus");
@@ -762,7 +762,7 @@ describe("supervision-turn extractor - archive scope", () => {
       records,
     );
     expect(readJsonl(join(corpus, "supervision.jsonl"))).toEqual([
-      expect.objectContaining({ outcome_id: outcomeId, observed_verdict: "captain" }),
+      expect.objectContaining({ outcome_id: outcomeId, observed_verdict: "person" }),
     ]);
     expect(existsSync(join(userData, "supervision"))).toBe(false);
   });

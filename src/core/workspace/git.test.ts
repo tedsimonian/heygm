@@ -12,7 +12,7 @@ import { git } from "./git";
 /**
  * The app's own git (git integration phase 2, `docs/forge.md` "The app's
  * own git"): every host git runs it when the build carries it, a
- * crewmate's shell finds it first on its search path through the compiled
+ * helper's shell finds it first on its search path through the compiled
  * launcher `scripts/git-launcher.c`, and a checkout without it runs the
  * system git.
  */
@@ -114,7 +114,7 @@ describe("the host's git calls", () => {
     expect(await git(repo, ["rev-parse", "--is-inside-work-tree"])).toBe("true");
   });
 
-  // INF-14066: git saves a refreshed index only while it holds index.lock,
+  // Git saves a refreshed index only while it holds index.lock,
   // and a person's commit made at that moment failed on the lock.
   it("read a folder's status without taking the lock a commit there needs", async () => {
     const repo = scratchDir("heygm-repo-");
@@ -138,7 +138,7 @@ describe("the host's git calls", () => {
 
 /**
  * A git the app stops - its time limit passed, or its caller aborted - ends
- * with every program it started (INF-3158). An http origin's remote helpers,
+ * with every program it started. An http origin's remote helpers,
  * `git remote-http` and the `git-remote-http` under it, outlived the git the
  * runner killed and held the host's connection until the host dropped it,
  * two more for every stopped attempt. The host here accepts and never
@@ -205,7 +205,7 @@ describe("a git that is stopped", () => {
   });
 });
 
-describe("a crewmate's shell", () => {
+describe("a helper's shell", () => {
   it("finds the app's git first, with every other program still behind it", () => {
     const app = standInApp();
     const resolved = resolveBundledGit(app, {});
@@ -294,7 +294,7 @@ describe.skipIf(!existsSync(join(vendored.dir, "bin", "git")))("the vendored git
     expect(await git(repo, ["log", "--format=%s"])).toBe("first");
   });
 
-  it("runs in a crewmate's shell whose search path holds no other git", () => {
+  it("runs in a helper's shell whose search path holds no other git", () => {
     const resolved = resolveBundledGit(
       { packaged: false, appDir: REPO_ROOT, resourcesDir: "" },
       {},

@@ -1,6 +1,6 @@
 import type { Dirent } from "node:fs";
 import { join } from "node:path";
-import { removeCrewSignIns } from "../antigravity/antigravityHomes";
+import { removeStudioSignIns } from "../antigravity/antigravityHomes";
 import { readdir } from "../plainFs";
 import { MOVED_AWAY_DIR } from "./record";
 
@@ -13,16 +13,16 @@ export type SetAsideTask = {
 };
 
 /**
- * Where a move's folder under `moved-away/` holds task folders: the first
- * mate's own (`setAsideRecord`), those made again before a move was undone
+ * Where a move's folder under `moved-away/` holds task folders: the
+ * GM's own (`setAsideRecord`), those made again before a move was undone
  * (`restoreAside`), the copy that gave way where both sides held one
  * (`handOverWork`), and what the work service held beside them
  * (`setWorkAside`), whole folders of tasks the record does not know included.
  */
 const TASK_PARENTS = [
-  ["crewmates"],
-  ["made-since", "crewmates"],
-  ["handed-over", "crewmates"],
+  ["helpers"],
+  ["made-since", "helpers"],
+  ["handed-over", "helpers"],
   ["work", "tasks"],
 ] as const;
 
@@ -62,5 +62,5 @@ export async function setAsideTasks(homeData: string): Promise<SetAsideTask[]> {
  */
 export async function removeSetAsideSignIns(homeData: string): Promise<void> {
   for (const { dir } of await setAsideTasks(homeData))
-    await removeCrewSignIns(join(dir, "sessions"));
+    await removeStudioSignIns(join(dir, "sessions"));
 }

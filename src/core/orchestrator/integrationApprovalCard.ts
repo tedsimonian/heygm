@@ -26,9 +26,9 @@ import { writeAskStrip } from "./requestStrips";
 export const APPROVAL_CARD_META = "Integration approval";
 
 /**
- * INF-950: only typed held-call facts, with the agent's reason explicitly
- * attributed. A crewmate's card sits on its task; the first mate's has no
- * task, so the row the host files for it holds the call (INF-1108).
+ * Only typed held-call facts, with the agent's reason explicitly
+ * attributed. A helper's card sits on its task; the GM's has no
+ * task, so the row the host files for it holds the call.
  */
 export function integrationApprovalCard(
   asked: IntegrationAsk | readonly IntegrationAsk[],
@@ -57,8 +57,8 @@ export function integrationApprovalCard(
     : panel
       ? `Your panel “${text(panel.title)}”`
       : "Your GM";
-  // Only a crewmate's ask that names its scope offers the rest of its task
-  // (INF-2993). The footer draws the default last, so listing it after
+  // Only a helper's ask that names its scope offers the rest of its task.
+  // The footer draws the default last, so listing it after
   // Always allow draws it between Only this time and Always allow.
   const scope = task && ask.by === undefined ? ask.scope : undefined;
   // Always allow keeps what `ask.always` says: a place, nothing, or the whole action.
@@ -71,7 +71,7 @@ export function integrationApprovalCard(
   const words = task ? "the helper's words" : panel ? "the panel's manifest" : "your GM's words";
   const place = placeOf(scope);
   // A kept github_write that offered words to make standing (docs/forge.md,
-  // "A write that asks"): the same send, and the words the first mate keeps.
+  // "A write that asks"): the same send, and the words the GM keeps.
   const standing = task && ask.by === undefined && !ask.once ? ask.standing : undefined;
   return {
     id: options.id ?? `integration-ask-${ask.id}`,
@@ -83,10 +83,10 @@ export function integrationApprovalCard(
         ? INTEGRATION_ASK_WORDS.removalTitle(ask.place)
         : INTEGRATION_ASK_WORDS.changeTitle(ask.place)
       : integrationApprovalTitle(ask.label ?? ask.action, ask.place),
-    // Whoever asked answers a reply under the card, and a crewmate's heads
-    // with its task; a panel cannot answer one, so the first mate does.
+    // Whoever asked answers a reply under the card, and a helper's heads
+    // with its task; a panel cannot answer one, so the GM does.
     meta: task ? task.title : APPROVAL_CARD_META,
-    answeredBy: task ? "crewmate" : "firstmate",
+    answeredBy: task ? "helper" : "gm",
     body:
       (scope
         ? scopedAskBody(ask, scope)
@@ -130,7 +130,7 @@ export function integrationApprovalCard(
   };
 }
 
-/** A button's label; Always allow reads Always allow here where it keeps a place (INF-7339 piece 2). */
+/** A button's label; Always allow reads Always allow here where it keeps a place. */
 function choiceLabel(choice: IntegrationApprovalChoice, always: IntegrationAsk["always"]): string {
   return choice === "always" && always === "place"
     ? INTEGRATION_ASK_WORDS.alwaysHere
@@ -139,11 +139,11 @@ function choiceLabel(choice: IntegrationApprovalChoice, always: IntegrationAsk["
 
 /** Why a card kept under Ask first offers Only this time alone. */
 function askFirstParagraph(): string {
-  return `<p class="inf-grants-note" data-inf-ask-first>${escapeCardText(INTEGRATION_ASK_WORDS.askFirst)}</p>`;
+  return `<p class="gm-grants-note" data-gm-ask-first>${escapeCardText(INTEGRATION_ASK_WORDS.askFirst)}</p>`;
 }
 
 /**
- * The first mate's or a panel's card: how far Always allow reaches. A place
+ * The GM's or a panel's card: how far Always allow reaches. A place
  * names itself; a call that takes no lasting yes says nothing, since the
  * card offers no Always allow.
  */
@@ -151,7 +151,7 @@ function alwaysParagraph(ask: IntegrationAsk): string {
   const text = escapeCardText;
   if (ask.always === "none") return "";
   if (ask.always === "place" && ask.scope)
-    return `<dl class="inf-asks-buttons" data-inf-ask-reach><dt>${text(INTEGRATION_ASK_WORDS.alwaysHere)}</dt><dd>${text(INTEGRATION_ASK_WORDS.alwaysPlaceLine(placeWords(ask.scope)))}</dd></dl>`;
+    return `<dl class="gm-asks-buttons" data-gm-ask-reach><dt>${text(INTEGRATION_ASK_WORDS.alwaysHere)}</dt><dd>${text(INTEGRATION_ASK_WORDS.alwaysPlaceLine(placeWords(ask.scope)))}</dd></dl>`;
   return `<p>Always allow lasts until you change it in Settings, replace the connection, or the action changes.</p>`;
 }
 
@@ -164,7 +164,7 @@ function alwaysParagraph(ask: IntegrationAsk): string {
  */
 function accountLine(ask: IntegrationAsk): string {
   return ask.account
-    ? `<p data-inf-ask-account>${withMono((account) => m.cardIntegrationAskAccount({ account }), ask.account)}</p>`
+    ? `<p data-gm-ask-account>${withMono((account) => m.cardIntegrationAskAccount({ account }), ask.account)}</p>`
     : "";
 }
 
@@ -172,24 +172,24 @@ function accountLine(ask: IntegrationAsk): string {
 function paidLine(asks: readonly IntegrationAsk[]): string {
   const paid = asks.find((ask) => ask.paid);
   return paid
-    ? `<p class="inf-grants-note" data-inf-ask-paid>${escapeCardText(m.cardIntegrationAskPaid({ place: paid.place }))}</p>`
+    ? `<p class="gm-grants-note" data-gm-ask-paid>${escapeCardText(m.cardIntegrationAskPaid({ place: paid.place }))}</p>`
     : "";
 }
 
 /**
  * The fold under a card's rows counting the asks on the cards waiting their
- * turn behind it, which come up once the captain answers it
+ * turn behind it, which come up once the person answers it
  * (`IntegrationAsks.showWaiting`); empty when none waits.
  */
 export function moreWaitingFold(more: number | undefined): string {
   if (!more) return "";
-  return `<details class="inf-asks-more" data-inf-asks-more="${more}"><summary>${escapeCardText(m.cardAsksMoreWaiting({ count: more }))}</summary><p>${escapeCardText(m.cardAsksMoreHow())}</p></details>`;
+  return `<details class="gm-asks-more" data-gm-asks-more="${more}"><summary>${escapeCardText(m.cardAsksMoreWaiting({ count: more }))}</summary><p>${escapeCardText(m.cardAsksMoreHow())}</p></details>`;
 }
 
 /**
- * A crewmate's ask that offers its task's yes (INF-7339 piece 1, the
- * captain's pick "Answer in the footer"): rows naming the project, the
- * request in plain words and the crewmate's reason, with the exact call
+ * A helper's ask that offers its task's yes (the
+ * person's pick "Answer in the footer"): rows naming the project, the
+ * request in plain words and the helper's reason, with the exact call
  * folded; then one line beside each yes saying how far it reaches, in the
  * order of a change card's keys (⌘1 to ⌘3), and one quiet line naming what the
  * task's yes leaves asking. No method or path text shows until the fold
@@ -220,18 +220,18 @@ function scopedAskBody(ask: IntegrationAsk, scope: SavedScope): string {
       );
   return [
     accountLine(ask),
-    '<dl class="inf-grants" data-inf-ask-facts>',
+    '<dl class="gm-grants" data-gm-ask-facts>',
     place?.container
-      ? `<dt>${text(words.project)}</dt><dd><span class="inf-mono">${text(place.container)}</span></dd>`
+      ? `<dt>${text(words.project)}</dt><dd><span class="gm-mono">${text(place.container)}</span></dd>`
       : "",
     `<dt>${text(words.request)}</dt><dd>${request}`,
-    `<details class="inf-grants-more" data-inf-ask-whole><summary>${text(words.whole)}</summary>`,
+    `<details class="gm-grants-more" data-gm-ask-whole><summary>${text(words.whole)}</summary>`,
     ask.description ? `<p>${text(ask.description)}</p>` : "",
     writeAskStrip(ask),
     "</details></dd>",
     ask.reason ? `<dt>${text(words.reason)}</dt><dd>${text(ask.reason)}</dd>` : "",
     "</dl>",
-    '<dl class="inf-asks-buttons" data-inf-ask-reach>',
+    '<dl class="gm-asks-buttons" data-gm-ask-reach>',
     `<dt>${text(integrationApprovalLabel("once"))}</dt><dd>${text(words.onceLine)}</dd>`,
     ...(ask.once ? ["</dl>", askFirstParagraph()] : [onceLater(ask, reach)]),
   ].join("");
@@ -250,7 +250,7 @@ function onceLater(ask: IntegrationAsk, reach: string): string {
         ? `<dt>${text(words.alwaysHere)}</dt><dd>${text(words.alwaysHereLine)}</dd>`
         : `<dt>${text(integrationApprovalLabel("always"))}</dt><dd>${text(words.alwaysLine)}</dd>`,
     "</dl>",
-    `<p class="inf-grants-note" data-inf-ask-still>${text(still)}</p>`,
+    `<p class="gm-grants-note" data-gm-ask-still>${text(still)}</p>`,
   ].join("");
 }
 
@@ -278,7 +278,7 @@ function stillAsks(scopes: readonly (SavedScope | undefined)[]): string {
  * A promise that what the yes leaves still asks, qualified on asks that
  * declare a place, the only ones whose yes a decision model screens against
  * (docs/integrations.md, "Inside a job you allowed"). The qualification names the switch it depends on, so a card
- * that waits while the captain turns Screen approval requests on or off stays
+ * that waits while the person turns Screen approval requests on or off stays
  * true either way.
  */
 export function screenedWords(still: string, scopes: readonly (SavedScope | undefined)[]): string {
@@ -294,7 +294,7 @@ export type ApprovalCardOptions = {
   /** How many asks wait on cards behind this one (`moreWaitingFold`). */
   more?: number;
   /**
-   * The captain's rule for the asked action now, as Settings shows it; a
+   * The person's rule for the asked action now, as Settings shows it; a
    * place's question about a send reads it (`integrationConfirmCard`).
    */
   actionRule?: IntegrationRule;
@@ -310,15 +310,15 @@ const FILL = "\u0000fill\u0000";
 export function withMono(sentence: (fill: string) => string, value: string): string {
   return escapeCardText(sentence(FILL))
     .split(FILL)
-    .join(`<span class="inf-mono">${escapeCardText(value)}</span>`);
+    .join(`<span class="gm-mono">${escapeCardText(value)}</span>`);
 }
 
 /**
- * One card for a crewmate's asks to one connection (INF-2993 piece 2): each
+ * One card for a helper's asks to one connection: each
  * ask that arrived while the card waited joined it as a row. A row leads
  * with its action and the exact input it runs, then the helper's reason;
  * its Allow box comes ticked, an unticked row is struck through, and the tally
- * under the rows counts both as the captain ticks (`.inf-asks` in the frame
+ * under the rows counts both as the person ticks (`.gm-asks` in the frame
  * stylesheet). A legend says what each button does to the rows.
  */
 function integrationApprovalsCard(
@@ -348,7 +348,7 @@ function integrationApprovalsCard(
     ).values(),
   ];
   // Always allow is offered only when it keeps the same size for every row:
-  // the whole action for each, or each row's own place (INF-7339 piece 2).
+  // the whole action for each, or each row's own place.
   const always = new Set(listed.map((ask) => ask.always));
   const lasting = !once && always.size === 1 && !always.has("none");
   const here = lasting && always.has("place");
@@ -357,17 +357,17 @@ function integrationApprovalsCard(
   );
   const rows = listed.map((ask, index) =>
     [
-      `<li class="inf-ask" data-inf-ask-row="${text(ask.id)}">`,
-      '<div class="inf-ask-head">',
-      `<span class="inf-ask-n">${index + 1}</span>`,
-      `<span class="inf-ask-name">${text(ask.label ?? ask.action)}</span>`,
+      `<li class="gm-ask" data-gm-ask-row="${text(ask.id)}">`,
+      '<div class="gm-ask-head">',
+      `<span class="gm-ask-n">${index + 1}</span>`,
+      `<span class="gm-ask-name">${text(ask.label ?? ask.action)}</span>`,
       options.joined?.has(ask.id)
-        ? `<span class="inf-ask-joined">${ASK_ROW_WORDS.joined}</span>`
+        ? `<span class="gm-ask-joined">${ASK_ROW_WORDS.joined}</span>`
         : "",
-      `<label class="inf-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${ASK_ROW_WORDS.allow}</label>`,
+      `<label class="gm-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${ASK_ROW_WORDS.allow}</label>`,
       "</div>",
       inputLines(ask.input),
-      ask.reason ? `<p class="inf-ask-why">${text(ask.reason)}</p>` : "",
+      ask.reason ? `<p class="gm-ask-why">${text(ask.reason)}</p>` : "",
       "</li>",
     ].join(""),
   );
@@ -384,15 +384,15 @@ function integrationApprovalsCard(
     priority: HOST_CARD_PRIORITY,
     title: integrationApprovalsTitle(listed.length, first.place),
     meta: task.title,
-    answeredBy: "crewmate",
+    answeredBy: "helper",
     body: [
       `<p>The helper on “${text(task.title)}” asks to run these on ${place}. ${effect} ${descriptions.map((description) => text(description)).join(" ")}</p>`,
       accountLine(first),
       paidLine(listed),
       `<p>Each row is one call: the input it runs, then the helper's reason. Every row comes ticked; untick ${ASK_ROW_WORDS.allow} on any you do not want to run.</p>`,
-      `<ol class="inf-asks">${rows.join("")}<li class="inf-asks-tally" data-of="${ASK_ROW_WORDS.of}" data-ticked="${ASK_ROW_WORDS.ticked}"></li></ol>`,
+      `<ol class="gm-asks">${rows.join("")}<li class="gm-asks-tally" data-of="${ASK_ROW_WORDS.of}" data-ticked="${ASK_ROW_WORDS.ticked}"></li></ol>`,
       moreWaitingFold(options.more),
-      '<dl class="inf-asks-buttons">',
+      '<dl class="gm-asks-buttons">',
       ...legend.map(
         ({ choice, words }) =>
           `<dt>${escapeCardText(choiceLabel(choice, here ? "place" : undefined))}</dt><dd>${words}</dd>`,
@@ -401,12 +401,12 @@ function integrationApprovalsCard(
       ...(once ? [askFirstParagraph()] : []),
       ...(scoped
         ? [
-            `<p class="inf-grants-note" data-inf-ask-still>${text(
+            `<p class="gm-grants-note" data-gm-ask-still>${text(
               stillAsks(listed.map((ask) => ask.scope)),
             )}</p>`,
           ]
         : []),
-      `<p class="inf-muted">Calls run oldest first, each once, with your ${place} sign-in.</p>`,
+      `<p class="gm-muted">Calls run oldest first, each once, with your ${place} sign-in.</p>`,
     ].join(""),
     actions: choices.map((choice) => ({
       id: choice,
@@ -431,17 +431,17 @@ export function inputLines(input: string): string {
   try {
     parsed = JSON.parse(input);
   } catch {
-    return `<pre class="inf-ask-input" data-inf-call-body>${text(input)}</pre>`;
+    return `<pre class="gm-ask-input" data-gm-call-body>${text(input)}</pre>`;
   }
   if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
     const fields = Object.entries(parsed as Record<string, unknown>);
     if (fields.length > 0)
-      return `<dl class="inf-ask-input" data-inf-call-body>${fields
+      return `<dl class="gm-ask-input" data-gm-call-body>${fields
         .map(
           ([name, value]) =>
             `<dt>${text(name)}</dt><dd>${text(typeof value === "string" ? value : JSON.stringify(value))}</dd>`,
         )
         .join("")}</dl>`;
   }
-  return `<pre class="inf-ask-input" data-inf-call-body>${text(JSON.stringify(parsed))}</pre>`;
+  return `<pre class="gm-ask-input" data-gm-call-body>${text(JSON.stringify(parsed))}</pre>`;
 }

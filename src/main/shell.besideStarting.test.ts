@@ -33,20 +33,20 @@ describe("the window that starts the command as it opens", () => {
       readyMs: 60_000,
     });
     await at.shell.start();
-    const sent = at.shell.dispatch("inf:converse", ["Fix the login page"]);
+    const sent = at.shell.dispatch("gm:converse", ["Fix the login page"]);
     start.answer(true);
     at.command.records = { running: true, run: JOINED, lastStop: null };
     await command.open().settled();
-    expect(await sent).toEqual({ run: "inf:converse" });
-    expect(command.asked("inf:converse")).toEqual([["Fix the login page"]]);
+    expect(await sent).toEqual({ run: "gm:converse" });
+    expect(command.asked("gm:converse")).toEqual([["Fix the login page"]]);
     expect(at.starter.stop).not.toHaveBeenCalled();
     expect(at.relaunch).not.toHaveBeenCalled();
     expect(at.startCore).not.toHaveBeenCalled();
   });
 
   // docs/run.md, "The window starts it": where the command cannot start, the window lets the
-  // agent go and runs its first mate itself.
-  it("lets the agent go and starts again with its own first mate when the command could not start", async () => {
+  // agent go and runs its GM itself.
+  it("lets the agent go and starts again with its own GM when the command could not start", async () => {
     const command = commandRun();
     const start = pendingStart();
     const at = besideShell(command.doorDir, {

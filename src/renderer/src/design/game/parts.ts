@@ -1,6 +1,14 @@
-import type { Json } from "@shared/editors/data";
+import type { Json, JsonObject } from "@shared/editors/data";
 import { formatNumber } from "@shared/i18n/format";
-import { type CSSProperties, createContext, useEffect, useState } from "react";
+import {
+  type CSSProperties,
+  createContext,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { motionToken } from "../motion";
 
 /**
  * What every game part shares (design skill, `components/game`): it draws the
@@ -126,4 +134,38 @@ export function roundStep(wanted: number): number {
   const power = 10 ** Math.floor(Math.log10(Math.max(wanted, 1e-9)));
   const times = wanted / power;
   return (times <= 1 ? 1 : times <= 2 ? 2 : times <= 5 ? 5 : 10) * power;
+}
+
+/** A number that runs to its next value, so the eye sees which way it went; at once under reduced motion. */
+export function useRolled(to: number, drawn: RefObject<Element | null>): number {
+  const [now, setNow] = useState(to);
+  const at = useRef(to);
+  useEffect(() => {
+    const from = at.current;
+    const lasts = drawn.current ? motionToken(drawn.current, "--dur-quick") : 0;
+    const show = (next: number) => {
+      at.current = next;
+      setNow(next);
+    };
+    if (lasts <= 0 || !Number.isFinite(from) || !Number.isFinite(to) || from === to)
+      return show(to);
+    const began = performance.now();
+    let frame = requestAnimationFrame(function step() {
+      const done = Math.min(1, (performance.now() - began) / lasts);
+      show(done === 1 ? to : from + (to - from) * (1 - (1 - done) ** 3));
+      if (done < 1) frame = requestAnimationFrame(step);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [to, drawn]);
+  return now;
+}
+
+const PICTURE_FILE = /^[^:?#]+\.(png|jpe?g|webp|gif|svg|avif)$/i;
+/** The key that holds each record's picture: the one the editor names, or the first that reads like a picture's path. */
+export function pictureKey(records: readonly JsonObject[], named?: string): string {
+  if (named) return named;
+  for (const record of records.slice(0, 20))
+    for (const [key, held] of Object.entries(record))
+      if (typeof held === "string" && !key.includes("/") && PICTURE_FILE.test(held)) return key;
+  return "";
 }

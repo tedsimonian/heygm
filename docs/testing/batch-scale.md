@@ -9,7 +9,7 @@ The real batch code runs over real git with 40 changes in a held batch and 15,
 then 60,
 more approved while a pass runs.
 It fails when any of the three counts grows faster than the line,
-and when a pass starts ahead of a crewmate's write asked behind those arrivals.
+and when a pass starts ahead of a helper's write asked behind those arrivals.
 
 Three waiting changes clash with a held change at both sizes:
 practice compares each clashing change with every change ahead of it,

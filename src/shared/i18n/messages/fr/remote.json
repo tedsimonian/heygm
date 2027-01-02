@@ -84,7 +84,7 @@
   "remoteLoginNothingChangedThere": "Rien n’a changé là-bas.",
   "remoteLoginNothingChangedThereAskAgain": "Rien n’a changé là-bas. Redemandez.",
   "remoteLoginNothingThere": "{device} n’avait rien de votre GM à retirer.",
-  "remoteLoginOtherFirstMateNext": "Retirez-le de ce GM, puis redemandez.",
+  "remoteLoginOtherGmNext": "Retirez-le de ce GM, puis redemandez.",
   "remoteLoginOtherSystem": "HeyGM ne peut pas fonctionner sur le système de {address}.",
   "remoteLoginOtherSystemNext": "Il exécute du travail sur les Mac, et sur les ordinateurs Linux à puce x64 ou ARM64. Rien n’a changé là-bas.",
   "remoteLoginOutOfReach": "{name} est hors de portée ; {computer} ne peut donc pas le mettre à jour maintenant.",

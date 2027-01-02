@@ -264,7 +264,7 @@ describe("who a sign-in is (the health read)", () => {
   });
 
   // SCR-2867's approved plan, part account-address: with no Commits as and
-  // no Git settings, crew commits carry the private address GitHub issues
+  // no Git settings, studio commits carry the private address GitHub issues
   // the account, named by its display name, else its login. The readings
   // are GitHub's public answer for octocat; the address is GitHub's
   // documented ID+USERNAME@users.noreply.<host> form.
@@ -340,11 +340,5 @@ describe("the endpoint", () => {
     expect(githubOAuthBaseUrl({ packaged: false, env })).toBe("http://127.0.0.1:9");
     expect(githubOAuthBaseUrl({ packaged: true, env })).toBe(GITHUB_OAUTH_URL);
     expect(githubOAuthBaseUrl({ packaged: false, env: {} })).toBe("https://github.com");
-  });
-
-  it("reads the override under the older FM3000_ name too", () => {
-    const env = { FM3000_GITHUB_OAUTH_URL: "http://127.0.0.1:9/" };
-    expect(githubOAuthBaseUrl({ packaged: false, env })).toBe("http://127.0.0.1:9");
-    expect(githubOAuthBaseUrl({ packaged: true, env })).toBe(GITHUB_OAUTH_URL);
   });
 });

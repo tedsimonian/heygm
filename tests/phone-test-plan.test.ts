@@ -68,7 +68,7 @@ import {
 import { scratchDir } from "./helpers/scratchDirs";
 import { pickFrom, seededRandom } from "./helpers/seededRandom";
 
-// INF-662 piece 1 (the captain's "Approve and build"): one build serves the iPhone and the
+// An earlier task (the person's "Approve and build"): one build serves the iPhone and the
 // iPad at once, so each device's copy of the built test plan must name its own test home.
 // The fixture is Xcode 26.4's actual plan for this scheme, read as JSON, trimmed to the
 // fields this reads and the targets' names.
@@ -87,7 +87,7 @@ describe("the phone check's built test plan", () => {
       delete without[target].EnvironmentVariables.PHONE_TEST_HOME;
     expect(() => testHomeKeys(without)).toThrow(/no PHONE_TEST_HOME/);
   });
-  // INF-11497: the iPhone and iPad stalls of TestFlight runs 48508254089 and 48521035203 came while XCTest's automatic
+  // The iPhone and iPad stalls of TestFlight runs 48508254089 and 48521035203 came while XCTest's automatic
   // screen recording ran through the host's SimRenderServer. The test home has the shape `startPhoneHome` serves.
   it("writes each target's test home, budgets and site visit, and turns XCTest's automatic screen capture off", () => {
     const home = "http://127.0.0.1:51573/3f0c9e2a7d4b4c61a8e5f1b2c3d4e5f60718293a4b5c6d7e";
@@ -115,15 +115,15 @@ describe("the phone check's built test plan", () => {
   });
 });
 
-// INF-662 piece 2 (the captain's "Both at once, journey in parts"): the journey's four parts run
+// An earlier task (the person's "Both at once, journey in parts"): the journey's four parts run
 // side by side, each from its own simulator, and every check the single journey made stays.
 // The scheme's compiled test names, recorded with test-without-building -enumerate-tests; this inventory names tests,
-// not a toolchain pin. INF-2625 retired testCards, testJoinAndRecover and testTalkAndTasks; INF-4326 moved the weak-link
+// not a toolchain pin. An earlier task retired testCards, testJoinAndRecover and testTalkAndTasks; an earlier task moved the weak-link
 // checks out of the app's build into a test target of the phone's package.
 const everyTest: string[] = JSON.parse(
   readFileSync("tests/fixtures/phone-test-plan/xcode-27.1-tests.json", "utf8"),
 );
-// INF-4326: every test of the parts on the Mac, from `swift test list` of the phone's package, as XCTest names them.
+// Every test of the parts on the Mac, from `swift test list` of the phone's package, as XCTest names them.
 const macTests = readFileSync("tests/fixtures/phone-test-plan/swift-test-list.txt", "utf8")
   .split("\n")
   .filter(Boolean)
@@ -145,12 +145,12 @@ const partsRunning = (test: string) =>
 describe("the phone journey's parts", () => {
   it("run every test the build has exactly once, each journey test in its own part", () => {
     expect(everyTest.length).toBeGreaterThan(PHONE_PARTS.length);
-    // INF-4241: the phone check's own tool tests run in no part, only in the tool selection.
+    // The phone check's own tool tests run in no part, only in the tool selection.
     const tool = (test: string) => chosen(partSelection("rest", "tools"), test);
     for (const test of everyTest) expect(partsRunning(test), test).toHaveLength(tool(test) ? 0 : 1);
     expect(everyTest.filter(tool).length).toBeGreaterThan(0);
     for (const part of onDevices) expect(partsRunning(partIdentifier(part))).toEqual([part.name]);
-    // INF-2989: the weak link checks run in their own part, every one of them and only there; INF-4326: on the Mac,
+    // The weak link checks run in their own part, every one of them and only there; an earlier task: on the Mac,
     // chosen from the package's tests by the part's own filter, and none of them left in the app's build.
     const weakLink = macTests.filter((test) =>
       test.startsWith("PhoneWeakLinkTests/PhoneWeakLinkTests/"),
@@ -168,7 +168,7 @@ describe("the phone journey's parts", () => {
       partsRunning("HeyGMTests/RecoveryTests/testMissingCertificateReusesTheStoredKey"),
     ).toEqual(["rest"]);
   });
-  // INF-2625's phone guard: a part names a test the build has, so no part selects nothing.
+  // An earlier task's phone guard: a part names a test the build has, so no part selects nothing.
   it("name only tests the build has", () => {
     for (const part of PHONE_PARTS) {
       const identifier = partIdentifier(part);
@@ -180,7 +180,7 @@ describe("the phone journey's parts", () => {
       ).not.toHaveLength(0);
     }
   });
-  // INF-2625's phone guard: XCTest passes a selection that matched no test, so the gate reads that the
+  // An earlier task's phone guard: XCTest passes a selection that matched no test, so the gate reads that the
   // part's own test started. The log is the iPhone's join-read part in the 0.8.0 phone release check.
   it("start their own journey test, read from XCTest's own lines", () => {
     const joinRead = readFileSync(
@@ -193,7 +193,7 @@ describe("the phone journey's parts", () => {
     expect(
       partTestStarted("join-read", joinRead.replaceAll("PhoneJourney", "PhoneJourneyParts")),
     ).toBe(false);
-    // INF-2989: a part that runs a whole class reads the class's own "Test Suite ... started" line. INF-4326: the log
+    // A part that runs a whole class reads the class's own "Test Suite ... started" line. the log
     // is the weak link class's own swift test run on a Mac, its lines as the gate reads them.
     const weakLink = readFileSync(
       "tests/fixtures/phone-test-plan/weak-link-swift-test.log",
@@ -210,7 +210,7 @@ describe("the phone journey's parts", () => {
       /No phone journey part is named everything/,
     );
   });
-  // INF-4241 piece 6 (the captain's direction B, "a full iPhone pass, a short Duo pass at its four sizes and a short
+  // An earlier task (the person's direction B, "a full iPhone pass, a short Duo pass at its four sizes and a short
   // iPad pass"): every part runs on the iPhone, and the iPad runs only the parts whose row names it, each with the
   // reason the iPad alone shows what it checks.
   it("runs every part on the iPhone and only the parts about the iPad on the iPad", () => {
@@ -227,9 +227,9 @@ describe("the phone journey's parts", () => {
     expect(partsRunning("HeyGMUITests/PhoneJourney/testSomethingNew")).toEqual(["rest"]);
     expect(partsRunning("HeyGMUITests/PhoneSettingsJourney/testSettings")).toEqual(["rest"]);
   });
-  // INF-1438: each part in the table's start order, on the slower iPad first.
-  // INF-2052: the parts that choose a photo run last on each device, so a held library photo holds no part before them.
-  // INF-4241 piece 6: a part runs on the iPad only when its row names the iPad.
+  // Each part in the table's start order, on the slower iPad first.
+  // The parts that choose a photo run last on each device, so a held library photo holds no part before them.
+  // A part runs on the iPad only when its row names the iPad.
   it("starts each part on the iPad, then the iPhone, the parts that choose a photo last", () => {
     expect(phoneJobs(["iphone", "ipad"]).map(({ device, part }) => `${device} ${part}`)).toEqual(
       PHONE_PARTS.flatMap((part) => [
@@ -268,7 +268,7 @@ describe("running the parts side by side", () => {
     expect(most).toBe(3);
     expect(ran.sort()).toEqual(jobs.map(({ device, part }) => `${device} ${part}`).sort());
   });
-  // INF-1343 (the captain's "Stop a failing pull request check at its first failed part").
+  // An earlier task (the person's "Stop a failing pull request check at its first failed part").
   it("stops the running parts and starts no other once a part fails, when asked to", async () => {
     const started: string[] = [];
     const stopped: string[] = [];
@@ -302,7 +302,7 @@ describe("running the parts side by side", () => {
   });
 });
 
-// INF-1438 (the captain's "Start each simulated device once per phone check, not once per part"): a
+// An earlier task (the person's "Start each simulated device once per phone check, not once per part"): a
 // device's parts run one after the other on the one simulator its lane starts, the lanes side by side.
 describe("running each device's parts on one started device", () => {
   type Job = { device: PhoneDevice; part: string };
@@ -362,7 +362,7 @@ describe("running each device's parts on one started device", () => {
       ["ipad", "iphone"].flatMap((device) => jobs.filter((job) => job.device === device).map(name)),
     );
   });
-  // INF-1343 (the captain's "Stop a failing pull request check at its first failed part").
+  // An earlier task (the person's "Stop a failing pull request check at its first failed part").
   it("stops every lane at its running part and starts no other once a part fails, when asked to", async () => {
     const started: string[] = [];
     const stopped: string[] = [];
@@ -423,15 +423,15 @@ describe("running each device's parts on one started device", () => {
   });
 });
 
-// INF-4241 piece 3 (INF-4308, the captain's "Build on two at once"): a Mac with room runs several simulated devices
+// An earlier task (the person's "Build on two at once"): a Mac with room runs several simulated devices
 // of one device from one build, each started once, sharing the device's parts by their recorded times.
 describe("several simulated devices of one device", () => {
   const GiB = 1024 ** 3;
   const recorded = partTimes(readFileSync(PHONE_PART_TIMES, "utf8"))!;
   it("runs as many as the Mac's processors and memory hold, and always one", () => {
-    // INF-4308's reading of a compute Mac VM (sysctl hw.ncpu and hw.memsize), where two passed and three swapped.
+    // An earlier task's reading of a compute Mac VM (sysctl hw.ncpu and hw.memsize), where two passed and three swapped.
     expect(phoneLanes({ processors: 10, memoryBytes: 9_663_676_416 })).toBe(2);
-    // The rented Mac's VM gives a job 5 cores and 10,240 MB; INF-2101's 4-core VMs could not hold two.
+    // The rented Mac's VM gives a job 5 cores and 10,240 MB; an earlier task's 4-core VMs could not hold two.
     expect(phoneLanes({ processors: 5, memoryBytes: 10_240 * 1024 ** 2 })).toBe(1);
     expect(phoneLanes({ processors: 4, memoryBytes: 16 * GiB })).toBe(1);
     expect(phoneLanes({ processors: 2, memoryBytes: 2 * GiB })).toBe(1);
@@ -488,7 +488,7 @@ describe("several simulated devices of one device", () => {
       { device: "ipad", number: 1 },
     ]);
   });
-  // INF-4241 piece 8: the every-device gate on a Mac that runs two simulators at once ran the iPad's and the Duo's
+  // The every-device gate on a Mac that runs two simulators at once ran the iPad's and the Duo's
   // lanes first, so the iPhone's whole pass waited for the iPad's to end and the job neared its time limit.
   it("starts the device with the most work per lane first when there are fewer simulators than devices", () => {
     const jobs = phonePasses(["ipad", "duo", "iphone"], {
@@ -540,7 +540,7 @@ describe("several simulated devices of one device", () => {
   });
 });
 
-// INF-6407: on a compute Mac VM of 10 cores and 9 GiB, an iPhone Duo beside another simulated device slowed both, and
+// On a compute Mac VM of 10 cores and 9 GiB, an iPhone Duo beside another simulated device slowed both, and
 // the iPad's panels part ran past its allowance beside the Duo's start and its fold part.
 describe("an iPhone Duo on a Mac of two places", () => {
   const recorded = partTimes(readFileSync(PHONE_PART_TIMES, "utf8"))!;
@@ -668,8 +668,8 @@ describe("an iPhone Duo on a Mac of two places", () => {
   });
 });
 
-// INF-1083: timeouts stay on in both modes; grading keeps Xcode's own allowances.
-// INF-2052: a photo added during Photos' background migration held the first part's app install for 1 to 13 minutes.
+// Timeouts stay on in both modes; grading keeps Xcode's own allowances.
+// A photo added during Photos' background migration held the first part's app install for 1 to 13 minutes.
 describe("a device's Photos in two stages", () => {
   const stages = () => {
     const steps: string[] = [];
@@ -742,7 +742,7 @@ describe("a device's Photos in two stages", () => {
 });
 
 describe("the native test's outer deadline", () => {
-  // INF-5387's plan, piece 1: an ordinary test's allowance is its part's deadline, in whole seconds.
+  // A plan, piece 1: an ordinary test's allowance is its part's deadline, in whole seconds.
   it("gives ordinary tests their part's deadline, leaves graded allowances to Xcode, and collects no diagnostics", () => {
     expect(phoneExecutionArguments(false, 960_611 / 1000)).toEqual([
       "-test-timeouts-enabled",
@@ -763,7 +763,7 @@ describe("the native test's outer deadline", () => {
   });
 });
 
-// INF-12060: once every test a part selected has ended, its xcodebuild has a minute more (`PHONE_WRAP_UP_BUDGET_MS`).
+// Once every test a part selected has ended, its xcodebuild has a minute more (`PHONE_WRAP_UP_BUDGET_MS`).
 // The first log is the iPhone panels-files part whose simulator froze in run 48717586309: after its failure xcodebuild
 // printed its own lines and then nothing for eight minutes. The second is the iPhone cards-swipe part failing on purpose
 // in run 48669516378, whose test program xcodebuild started again before it ended 6.1 seconds after the failure. Each
@@ -867,11 +867,11 @@ describe("the end of a part's selected tests", () => {
   });
 });
 
-// INF-1083: the native clock proof is not a grading of unrelated UI recovery latency.
+// The native clock proof is not a grading of unrelated UI recovery latency.
 describe("the native clock proof selection", () => {
   it("selects only the existing native clock class on request, leaving ordinary parts unchanged", () => {
     expect(partSelection("rest", "waits")).toEqual(["-only-testing:HeyGMUITests/PhoneWaitsTests"]);
-    // INF-4326: a part on the Mac is no target of the app's build, so the rest part skips only the device parts. It
+    // A part on the Mac is no target of the app's build, so the rest part skips only the device parts. It
     // skips the App Store pictures' store test too, which only the sample part's pass at the store's sizes runs.
     const rest = partSelection("rest");
     expect(rest).toHaveLength(
@@ -945,9 +945,9 @@ describe("an edited tool test in a pass of the rest part", () => {
   });
 });
 
-// INF-1541 piece 1 (the captain's choice "The test code skips Apple's animation wait and checks each target itself"):
+// An earlier task (the person's choice "The test code skips Apple's animation wait and checks each target itself"):
 // the gate fails a journey part whose log never says it skipped XCTest's animation wait, and counts every animation
-// wait XCTest still ran out. The first lines are INF-1538's stalled iPhone talk part, as its log printed them.
+// wait XCTest still ran out. The first lines are an earlier task's stalled iPhone talk part, as its log printed them.
 const stalled = `    t =    68.22s Setting device orientation to Landscape Left
     t =    68.22s     Device orientation changed to Landscape Left
     t =    68.30s     Interface orientation changed to Landscape Right
@@ -975,8 +975,8 @@ describe("a part's animation waits", () => {
   });
 });
 
-// INF-2582 direction A (the captain's "A: wait once and trim the soak" and "iPhone only; iPad waits
-// for the release check") and INF-2732 (the captain's "run each edited phone part three times on the
+// An earlier task (the person's "A: wait once and trim the soak" and "iPhone only; iPad waits
+// for the release check") and HGM-2732 (the person's "run each edited phone part three times on the
 // iPhone and once on the iPad"): one gate runs every pass on the devices it started, so a request
 // waits for a phone Mac once. The selection is the shape the chooser gives a change that edits the
 // talk-tasks test and reaches join-read and rest.
@@ -1047,14 +1047,14 @@ describe("every pass in one gate", () => {
   });
 });
 
-// INF-827: a full gate keeps each part's minutes on each device as part-times.json, which phone.yml
-// uploads in each device's phone logs (docs/testing.md, "Actions artifact retention"); since INF-2582 the
-// release check runs a full gate of one device on each phone Mac. INF-3243: a shadowed flag kept every
+// A full gate keeps each part's minutes on each device as part-times.json, which phone.yml
+// uploads in each device's phone logs (docs/testing.md, "Actions artifact retention"); since an earlier task the
+// release check runs a full gate of one device on each phone Mac. A shadowed flag kept every
 // gate from writing it. The plan is the one scripts/test-phone.ts builds for a gate that names no part,
 // run through the gate's own lanes on a stand-in device that times each pass as the gate does.
-// INF-5387's plan, piece 2 (the captain's "how can we make them last <30m at max"): a manual request's passes are
+// A plan, piece 2 (the person's "how can we make them last <30m at max"): a manual request's passes are
 // dealt into jobs of at most the job budget's recorded minutes, each on its own phone Mac, read by the gate from its
-// plan. The times are the recorded part times the chooser deals by. INF-5546: a job counts a start for each device past
+// plan. The times are the recorded part times the chooser deals by. A job counts a start for each device past
 // its first, since a phone Mac with one simulator starts a device only after the last one's parts.
 describe("dealing a request's passes into jobs", () => {
   const recorded = JSON.parse(readFileSync(PHONE_PART_TIMES, "utf8")) as PhonePassTimes;
@@ -1247,9 +1247,9 @@ describe("a gate's end", () => {
     expect(existsSync(kept(evidence))).toBe(false);
   });
 
-  // INF-7175: the phone release's check of every part is dealt into jobs that each run only some parts (INF-7079's
+  // The phone release's check of every part is dealt into jobs that each run only some parts (an earlier task's
   // fix 5), so no job's gate writes part-times.json; each gate keeps its passes' own minutes, and the join gives back
-  // the record its one job wrote. The minutes are the recorded part times the chooser deals by. INF-7181: nor does any
+  // the record its one job wrote. The minutes are the recorded part times the chooser deals by. Nor does any
   // job's gate write part-work.json, which scripts/phone-work.json's amounts are raised from; each keeps its passes'
   // work too, and the work is each part's recorded amount, a part on the Mac reading none.
   const recorded = JSON.parse(readFileSync(PHONE_PART_TIMES, "utf8")) as PhonePassTimes;
@@ -1359,7 +1359,7 @@ describe("a gate's end", () => {
     expect(partialWork.missing.toSorted()).toEqual(lost);
   });
 
-  // INF-7181: found by the seeded check below, case 3 of seed 7181. A part whose first pass in the gate's order read no
+  // Found by the seeded check below, case 3 of seed 7181. A part whose first pass in the gate's order read no
   // work, the iPad's rest pass failing before its tests, comes in the one gate's part-work.json where its first pass
   // that read some does, the iPhone's, and so in the joined one.
   it("joins a part whose first pass read no work where the one gate lists it", () => {
@@ -1384,7 +1384,7 @@ describe("a gate's end", () => {
     );
   });
 
-  // INF-7181, formal verification: the joined part-times.json and part-work.json are exactly the files one gate of the
+  // Formal verification: the joined part-times.json and part-work.json are exactly the files one gate of the
   // same passes writes, whatever the devices, the dealing, each pass's outcome and work, and the order the jobs'
   // records arrive in; and a job whose records never arrived, or a pass stopped or never started, leaves both out,
   // naming exactly those passes. Each case's dealing is random rather than the chooser's, so it reaches dealings the
@@ -1506,7 +1506,7 @@ describe("a gate's end", () => {
     }
   });
 
-  // INF-4496's fix 2 (the captain's "Let a passing phone retry clear the failed run it retried, so nobody
+  // An earlier task (the person's "Let a passing phone retry clear the failed run it retried, so nobody
   // reruns the whole failed job"): a rerun of the failed job runs only what earlier attempts did not pass.
   it("reruns only the passes an earlier attempt of the run failed, stopped or never started", async () => {
     const record = join(scratchDir("heygm-phone-passes-"), "phone-passes", "passes.json");
@@ -1529,7 +1529,7 @@ describe("a gate's end", () => {
   });
 });
 
-// INF-4326 (INF-4241's guard, the captain's "a guard that counts screen reads and launches per part, never seconds"):
+// An earlier task (an earlier task's guard, the person's "a guard that counts screen reads and launches per part, never seconds"):
 // each pass counts its work from XCTest's own activity lines, and every gate names a part past its recorded amount in
 // scripts/phone-work.json. The log is the iPhone's relaunch-first part in phone run 43667234857, one pair: the fresh
 // launch, then the dark and the light relaunch (a part main has since dropped; the log is still XCTest's own lines),
@@ -1617,7 +1617,7 @@ it("repeats exact tests on iPhone and requires each selected test to have starte
     repeats: ["weak-link"],
     repeatTests: { "weak-link": tests },
   });
-  // The screenless weak-link suite runs on the iPhone alone (INF-4241 piece 6).
+  // The screenless weak-link suite runs on the iPhone alone.
   expect(jobs.filter(({ round }) => round === 1)).toEqual([
     { part: "weak-link", device: "iphone", round: 1 },
   ]);
@@ -1627,7 +1627,7 @@ it("repeats exact tests on iPhone and requires each selected test to have starte
   expect(phoneTestSelection("weak-link", tests)).toEqual(
     tests.map((test) => `-only-testing:${test}`),
   );
-  // INF-4326: on the Mac, swift test runs exactly the selected test of the weak link class.
+  // On the Mac, swift test runs exactly the selected test of the weak link class.
   const [, filter] = macTestFilter("weak-link", tests);
   expect(started.filter((test) => new RegExp(filter!).test(test.replace("/", ".")))).toEqual(tests);
   expect(() => macTestFilter("cards-form")).toThrow(/runs on a device/);
@@ -1644,7 +1644,7 @@ it("repeats exact tests on iPhone and requires each selected test to have starte
   expect(phoneSelectionRunsJourney("rest")).toBe(true);
 });
 
-// INF-16773's fix 2 (the captain's "a change to the words fixture runs the Swift word test alone, with no app build or
+// An earlier task (the person's "a change to the words fixture runs the Swift word test alone, with no app build or
 // simulator part"): the package test job's filter runs exactly the word tests, and the gate fails a filter that started
 // none. The output is a real `swift test` run of that filter on a Mac (Swift 6.4, Swift Testing), cut to its test lines;
 // a misnamed filter's run printed no test line and still exited 0.

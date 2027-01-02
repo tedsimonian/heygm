@@ -4,26 +4,26 @@ import { secretAskBody, secretAskTitle } from "./askCard";
 import { secretAskHow } from "./askHow";
 import type { WaitingSecretAsk } from "./asks";
 
-// Intent: INF-5516's plan with the captain's write-in ("allow freeform
+// Intent: A plan with the person's write-in ("allow freeform
 // content for the 'how to get it' part ... should not mandate a single form
 // for every case"): the asker designs its how-to, and the card draws any
 // layout made of text, lists, tables, details and links, while a script, a
 // style, a field, an unsafe link or a link hiding its address is refused in
 // words the asker can act on. Fixtures: the Bitbucket token steps from the
-// captain's screenshot of today's card, and a table of Stripe places.
+// person's screenshot of today's card, and a table of Stripe places.
 
 const BITBUCKET = [
   "<ol>",
   '<li>Open <a href="https://bitbucket.org/account/settings/api-tokens/">bitbucket.org/account/settings/api-tokens</a> and choose <strong>Create API token with scopes</strong>.</li>',
   "<li>Name it <code>HeyGM</code> and pick an expiry.</li>",
-  '<li>Tick these scopes:<ul class="inf-grid"><li><code>read:repository:bitbucket</code></li><li><code>read:pullrequest:bitbucket</code></li><li><code>write:pullrequest:bitbucket</code></li></ul></li>',
+  '<li>Tick these scopes:<ul class="gm-grid"><li><code>read:repository:bitbucket</code></li><li><code>read:pullrequest:bitbucket</code></li><li><code>write:pullrequest:bitbucket</code></li></ul></li>',
   "<li>Copy the token: Bitbucket shows it only once.</li>",
   "</ol>",
   "<details><summary>Why these scopes</summary><p>Reading and commenting on pull requests, nothing more.</p></details>",
 ].join("");
 
 const STRIPE_TABLE =
-  '<table><thead><tr><th>Place</th><th>Where</th></tr></thead><tbody><tr><td>Test</td><td><a href="https://dashboard.stripe.com/test/apikeys">dashboard.stripe.com/test/apikeys</a></td></tr></tbody></table><p class="inf-muted">Press <kbd>Reveal</kbd>, then copy.</p>';
+  '<table><thead><tr><th>Place</th><th>Where</th></tr></thead><tbody><tr><td>Test</td><td><a href="https://dashboard.stripe.com/test/apikeys">dashboard.stripe.com/test/apikeys</a></td></tr></tbody></table><p class="gm-muted">Press <kbd>Reveal</kbd>, then copy.</p>';
 
 function drawn(fragment: string): string {
   const how = secretAskHow(fragment);
@@ -68,7 +68,7 @@ describe("an asker's how-to", () => {
     ["a button", "<button>Save</button>", "<button>"],
     ["an inline style", '<p style="color:red">Red</p>', "style"],
     ["a handler", '<p onclick="x()">Press</p>', "onclick"],
-    ["a data hook", '<p data-inf-action="merge">Merge</p>', "data-inf-action"],
+    ["a data hook", '<p data-gm-action="merge">Merge</p>', "data-gm-action"],
     ["a class of its own", '<p class="secret-ask-elsewhere">Shown</p>', "secret-ask-elsewhere"],
     ["a number that is not one", '<table><tr><td colspan="1;x">One</td></tr></table>', "colspan"],
     // The card numbers each list's steps itself, from one: a list resumed elsewhere would draw the wrong numbers.

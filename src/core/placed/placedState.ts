@@ -1,6 +1,6 @@
 import type { ServedRunbook } from "@shared/runbooks";
 import type { PlacedRosterTask, PlacedSpec } from "@shared/work";
-import { type AppPaths, crewmatePlacedDir, crewmateSessionsDir } from "../paths";
+import { type AppPaths, helperPlacedDir, helperSessionsDir } from "../paths";
 import { errorText } from "../personal/errorText";
 import type { TaskRetentionFields } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
@@ -70,7 +70,7 @@ export type Placed = {
   through: number;
   /**
    * Where the place came from: `disk`, read from `state.json`, which may be
-   * an earlier conversation's (INF-14979); `count`, taken up from that
+   * an earlier conversation's; `count`, taken up from that
    * computer's count (`PlacedSessions.takeCount`) with no event taken
    * since, across a restart too (`PlacedLedger.keepCounted`); `events`, an
    * event taken here since either.
@@ -126,7 +126,7 @@ export type Placed = {
   /** What its session was opened with, to open it there again after that computer restarts. */
   spec: PlacedSpec | undefined;
   /**
-   * The computer's newest answer about this conversation (INF-2332): whether
+   * The computer's newest answer about this conversation: whether
    * its live session works, and how many events it had counted then. It is
    * compared once the home has taken exactly that many, then dropped.
    * `earlier` marks an answer that found the home's place an earlier
@@ -136,7 +136,7 @@ export type Placed = {
   /**
    * An open asked there while its conversation worked: that computer kept
    * the conversation as it was, so the home asks again once the turn ends
-   * here (INF-2332).
+   * here.
    */
   reopenOwed: boolean;
   /**
@@ -231,7 +231,7 @@ export function ledgerOfStay(
   log: (line: string) => void,
   held: PlacedLedger | undefined,
 ): PlacedLedger {
-  const dir = crewmatePlacedDir(home.paths, task);
+  const dir = helperPlacedDir(home.paths, task);
   const ledger = new PlacedLedger(dir);
   if (stay === 0 || ledger.stay() === stay) return ledger;
   const ended = ledger.stay();
@@ -313,7 +313,7 @@ export function loadPlaced(
           placed.spec?.binding.backend === "claude" &&
           (placed.openCalls.size > 0 || placed.record.awaitsAnyResult(placed.endedCalls)),
       },
-      crewmateSessionsDir(home.paths, task),
+      helperSessionsDir(home.paths, task),
     ),
     spec: undefined,
   };

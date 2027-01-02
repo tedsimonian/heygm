@@ -44,7 +44,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * INF-14048's approved plan, after a user forgot which screenshot an unsent message held: a tap on a photo waiting in the
+ * An approved plan, after a user forgot which screenshot an unsent message held: a tap on a photo waiting in the
  * message box, a card's field or a task's steer box opens it full screen, and only the cross on its corner removes it.
  * The viewer pages that box's photos and takes the shown one out, and the chip opens with Enter or Space and closes with Escape.
  */
@@ -207,7 +207,7 @@ class WaitingPhotosTest : PhoneScreenFixture() {
         compose.onNodeWithTag("tab-tasks").performClick()
         compose.onNodeWithTag("tasks-list").performScrollToNode(hasTestTag("task-$id"))
         compose.onNodeWithTag("task-$id").performClick()
-        compose.onNodeWithTag("record-tab-crewmate").performClick()
+        compose.onNodeWithTag("record-tab-helper").performClick()
         until { computer.answer(); shown("steer-box") == 1 }
         for (count in 1..2) {
             copyAScreenshot()

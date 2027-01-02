@@ -6,7 +6,7 @@ import {
   phoneProcessTable,
 } from "./helpers/phoneStacks";
 
-// INF-1941: the iPad request and process metadata from run 41045456509's
+// The iPad request and process metadata from run 41045456509's
 // simulator log and samples. The old capture's simctl lookup missed this stall.
 const request =
   '2026-10-30 11:24:16.392 I  HeyGM[7375:a2b8] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7375)>[uuid:B9E19B0F-2393-451A-904D-9EDC8483465B]; "(null)">';
@@ -36,7 +36,7 @@ const launcher: PhoneProcess = {
 const owner = { simulator, manager, launcher };
 const services = `${manager.pid}\t0\tcom.apple.runningboardd\n${app.pid}\t0\tUIKitApplication:com.heygm.heygm[1b65][rb-legacy]\n`;
 
-describe("INF-1936 carries INF-1941's host-only simulator ownership checks", () => {
+describe("HGM-1936 carries HGM-1941's host-only simulator ownership checks", () => {
   it("reads only the known host PIDs during capture and returns the owned app and services", async () => {
     const processes = vi.fn(async () => [app, manager, launcher]);
     expect(await phoneLaunchProcesses(owner, app.pid, processes)).toEqual([app, manager, launcher]);
@@ -78,7 +78,7 @@ describe("INF-1936 carries INF-1941's host-only simulator ownership checks", () 
   });
 
   it("arms from the real host reading where launchd_sim has no path", async () => {
-    // INF-1941: run 41051139970's iPad 8--bin-ps.log. The probe refused
+    // Run 41051139970's iPad 8--bin-ps.log. The probe refused
     // this actual comm value and collected no stack, even though the journey passed.
     const reading = phoneProcessTable(` 5844     1 Fri Oct 30 12:09:38 2026     launchd_sim
  5857  5844 Fri Oct 30 12:09:38 2026     /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.vlaBv1/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/runningboardd`);

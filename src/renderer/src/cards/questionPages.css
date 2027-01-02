@@ -1,5 +1,5 @@
 /* A card that asks one question at a time (docs/card-authoring.md, "One question at a time"). */
-.fm-pages-head {
+.gm-pages-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -7,55 +7,55 @@
   color: var(--fg-2);
   font-size: var(--text-sm);
 }
-.fm-pages-head strong {
+.gm-pages-head strong {
   color: var(--fg-1);
   font-family: var(--font-title);
   font-size: var(--text-xl);
   font-weight: 600;
 }
-.fm-pages-blocks {
+.gm-pages-blocks {
   flex: 1;
   display: flex;
   gap: 4px;
   min-width: 120px;
 }
-.fm-pages-blocks i {
+.gm-pages-blocks i {
   flex: 1;
   height: 10px;
   border-radius: var(--radius-xs, 2px);
   background: var(--bg-3);
 }
-.fm-pages-blocks i[data-on] {
+.gm-pages-blocks i[data-on] {
   background: var(--fg-3);
 }
-.fm-pages-blocks i[data-on="now"] {
+.gm-pages-blocks i[data-on="now"] {
   background: var(--fg-1);
 }
-.fm-pages-foot {
+.gm-pages-foot {
   display: grid;
   gap: var(--space-2);
 }
 /* The question and its drawings stay in sight above a long answer. */
-.fm-pages-foot .fm-game-text {
+.gm-pages-foot .gm-game-text {
   max-height: 112px;
 }
-.fm-pages-foot p {
+.gm-pages-foot p {
   margin: 0;
 }
-.fm-pages-row {
+.gm-pages-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
 }
-.fm-pages-grow {
+.gm-pages-grow {
   flex: 1;
 }
-.fm-pages-said {
+.gm-pages-said {
   color: var(--fg-2);
   font-size: var(--text-sm);
 }
-.fm-pages-hidden {
+.gm-pages-hidden {
   position: absolute;
   width: 1px;
   height: 1px;

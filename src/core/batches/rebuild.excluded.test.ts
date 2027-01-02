@@ -45,7 +45,7 @@ function required<T>(value: T | undefined): T {
   return value;
 }
 
-// Intent: approved INF-9122 part 1 requires exact-delta reconciliation across membership moves,
+// Intent: approved in an earlier task requires exact-delta reconciliation across membership moves,
 // with historical bases preserved and no admission from revoked or stale reads.
 async function excluded(
   replays = new Map<string, StackReplay>(),
@@ -253,17 +253,17 @@ describe("reconciling an already-directed exclusion", () => {
     run(work, "fetch", "--quiet", "origin");
     const moved = await home.move([home.parent]);
     run(work, "fetch", "--quiet", "origin");
-    run(work, "checkout", "--quiet", "-B", "fm/due", home.first.head);
+    run(work, "checkout", "--quiet", "-B", "heygm/due", home.first.head);
     run(work, "merge", "--quiet", "-m", "wip: bring it up to date", moved.head);
     write(work, "src/due.ts", "export const due = 30;\n");
     run(work, "add", "-A");
     run(work, "commit", "-m", "wip: due");
-    run(work, "push", "origin", "HEAD:refs/heads/fm/due");
+    run(work, "push", "origin", "HEAD:refs/heads/heygm/due");
     const due: BatchChange = {
       taskId: "report-due",
       title: "feat(report): say when an invoice is due",
       body: "",
-      branch: "fm/due",
+      branch: "heygm/due",
       head: run(work, "rev-parse", "HEAD"),
       at: 6_000,
       approval: "report-due",
@@ -582,9 +582,9 @@ describe("reconciling an already-directed exclusion", () => {
     expect(home.record().open?.members.map(({ taskId }) => taskId)).toEqual([home.report.taskId]);
   });
 
-  // Intent: INF-10199's fix 1, which the captain picked: a rebuilt change whose carrier left the
+  // Intent: Which the person picked: a rebuilt change whose carrier left the
   // batch is carried onto the batch's new version by itself when its own difference still
-  // combines, and its crewmate is not told to rebuild.
+  // combines, and its helper is not told to rebuild.
   it("carries an invalidated carrier whose own difference still combines back in line with no wake", async () => {
     const home = await excluded();
     run(home.at.work, "fetch", "origin", home.branch);
@@ -615,11 +615,11 @@ describe("reconciling an already-directed exclusion", () => {
     expect(home.record().open?.members.map(({ taskId }) => taskId)).toEqual([home.report.taskId]);
   });
 
-  // Intent: INF-10669's approved plan, from the captain's pick "a clash only in files a project
+  // Intent: An approved plan, from the person's pick "a clash only in files a project
   // marks generated no longer leaves a change out": the excluded candidate's try against the
   // moved batch reads a clash as the combine does, so in a project whose batches regenerate, a
   // rebuilt change whose own difference clashes only in a marked file goes back in line and its
-  // crewmate is not told to rebuild.
+  // helper is not told to rebuild.
   it("carries an invalidated carrier whose own difference clashes only in a generated file back in line once the batches regenerate", async () => {
     const home = await excluded(new Map(), (at) => {
       write(at.work, ".gitattributes", "src/parser.ts linguist-generated\n");
@@ -724,7 +724,7 @@ describe("reconciling an already-directed exclusion", () => {
         validation: "Compared the two parser trees.",
       };
       const saved = () => required(tasks.get(taskId)?.delivery?.mergeAuthorization);
-      const answer = await service.checkTool.checkForCrew(taskId, { conflictRepair });
+      const answer = await service.checkTool.checkForStudio(taskId, { conflictRepair });
       expect(answer).toContain(`rebuild on ${home.first.head} is no longer needed`);
       expect(candidateHead(saved())).toBe(head);
       await home.scheduler.revise(home.repo.id, late);
@@ -734,14 +734,14 @@ describe("reconciling an already-directed exclusion", () => {
       expect(standing(home.record(), late.taskId, late.head)).toBeUndefined();
       if (place === "line") {
         home.save(home.repo.id, toldRebuild(home.record(), home.blocked, AT).record);
-        expect(await service.checkTool.checkForCrew(taskId, { conflictRepair })).toContain(
+        expect(await service.checkTool.checkForStudio(taskId, { conflictRepair })).toContain(
           `rebuild on ${home.first.head} is no longer needed`,
         );
         expect(candidateHead(saved())).toBe(head);
       }
       // A fresh click at the same head does not inherit the old click's retired-target restriction.
       seedDelivery(tasks, taskId, { mergeAuthorization: { ...kept, id: "fresh-click" } });
-      const fresh = await service.checkTool.checkForCrew(taskId, { conflictRepair });
+      const fresh = await service.checkTool.checkForStudio(taskId, { conflictRepair });
       // The batch whose checks run still carries the approved version, so there the repair waits
       // for that batch (docs/forge.md, "A repair while its batch runs").
       if (place === "batch") {

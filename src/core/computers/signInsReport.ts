@@ -1,5 +1,4 @@
 import type { AccountView } from "@shared/accounts";
-import type { CrewSpeed } from "@shared/crewSpeed";
 import type { ForgesView } from "@shared/forges";
 import { backendForProvider, type ProviderView, speedOfferFor } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
@@ -13,6 +12,7 @@ import {
   SERVED_MODELS_MAX,
   servedForHome,
 } from "@shared/signIns";
+import type { StudioSpeed } from "@shared/studioSpeed";
 import { claudeReasoningCapabilities } from "../claude/reasoning";
 import type { ServedModels } from "../models/servedModels";
 import type { AccountVault } from "../pi/accountVault";
@@ -41,12 +41,12 @@ export type SignInsSource = {
   servedProvider?: (providerId: string) => boolean;
   /** An account's own list at its last read; the report keeps a Codex or Grok account's, which the home's rail narrows by. */
   accountList?: (accountId: string) => readonly string[] | undefined;
-  speedCapabilities?: (accountId: string, id: string) => readonly CrewSpeed[] | undefined;
+  speedCapabilities?: (accountId: string, id: string) => readonly StudioSpeed[] | undefined;
   speedExpiresAt?: (accountId: string, id: string) => number | undefined;
   /** Until when an account's list names Persistent for the model (`ServedModels.persistentUntil`). */
   persistentUntil?: (accountId: string, id: string) => number | undefined;
-  /** The speed an account's model last served a faster crew request, while fresh (`ServedModels.servedSpeed`). */
-  servedSpeed?: (accountId: string, id: string) => { speed: CrewSpeed; at: number } | undefined;
+  /** The speed an account's model last served a faster studio request, while fresh (`ServedModels.servedSpeed`). */
+  servedSpeed?: (accountId: string, id: string) => { speed: StudioSpeed; at: number } | undefined;
   /** Whether an account's list is one a departure may read (`listRead`); absent, none is. */
   listRead?: (accountId: string, providerId: string) => boolean;
   /** Each account refused for its limit while this run lasts (`OwnAllowance.refusedForLimit`). */
@@ -57,7 +57,7 @@ export type SignInsSource = {
 
 /**
  * One computer's sign-ins in the one shape every computer reports them in
- * (docs/helper.md, "A new feature"): a computer that runs work sends it to
+ * (docs/work-mode.md, "A new feature"): a computer that runs work sends it to
  * its home, and the home builds the same shape of itself through the
  * computer port (`./computers.ts`), so a rule reads both the same way. Its
  * account facts are the ones the home's own account choice reads

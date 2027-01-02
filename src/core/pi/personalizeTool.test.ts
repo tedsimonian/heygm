@@ -1,5 +1,5 @@
 import { rmSync } from "node:fs";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { PersonalExtensionView, PersonalSnapshot } from "@shared/personal/manifest";
 import { DEFAULT_LAYOUT, type Layout } from "@shared/preferences";
 import { type AppPanelGates, runbookGatesOf } from "@shared/surfaces";
@@ -68,13 +68,13 @@ afterEach(() => {
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
-function setup(options: { personal?: PersonalSnapshot; captainTurn?: boolean } = {}) {
+function setup(options: { personal?: PersonalSnapshot; personTurn?: boolean } = {}) {
   const settings = new SettingsStore(openInMemoryDatabase());
   const pushes: unknown[] = [];
   const preferences = new ShellPreferencesService(settings, (channel, payload) => {
     pushes.push({ channel, payload });
   });
-  const events: FmEvent[] = [];
+  const events: GmEvent[] = [];
   const removed: string[] = [];
   const workspace = scratchDir("heygm-personalize-");
   dirs.push(workspace);
@@ -98,7 +98,7 @@ function setup(options: { personal?: PersonalSnapshot; captainTurn?: boolean } =
       },
       personalWorkspaceDir: workspace,
       gates: () => STABLE,
-      isCaptainTurn: () => options.captainTurn ?? true,
+      isPersonTurn: () => options.personTurn ?? true,
       broadcastEvent: (event) => events.push(event),
     }),
   ) as unknown as ToolHandle;
@@ -107,7 +107,7 @@ function setup(options: { personal?: PersonalSnapshot; captainTurn?: boolean } =
   return { tool, run, settings, preferences, events, pushes, removed, workspace };
 }
 
-const feed = (events: FmEvent[]) =>
+const feed = (events: GmEvent[]) =>
   events.filter((event) => event.type === "personalized").map((event) => event.text);
 
 describe("retired personalization actions", () => {
@@ -139,9 +139,9 @@ describe("personalize", () => {
   /**
    * With the host-owned switch off (Step 5) the core serves no personal
    * surface, so an id that names one is not a typo - and a refusal that
-   * called it one would send the Firstmate looking for a different name.
+   * called it one would send the GM looking for a different name.
    */
-  it("refuses a surface id while the captain's panels are off, naming manual removal", async () => {
+  it("refuses a surface id while the person's panels are off, naming manual removal", async () => {
     const { run, preferences } = setup();
     preferences.setPersonalPanels(false, "safe-mode");
     const refusal = await run({ action: "remove", surface: "tokyo-clock" });
@@ -152,7 +152,7 @@ describe("personalize", () => {
     expect(refusal).toContain(
       "remove one from the list below Your panels in Settings → Look and sound → Keep a list open",
     );
-    // An app panel is still nameable: the switch is about the captain's own.
+    // An app panel is still nameable: the switch is about the person's own.
     expect(await run({ action: "remove", surface: "now" })).toContain("hidden rather than removed");
   });
 
@@ -185,7 +185,7 @@ describe("personalize", () => {
   });
 
   it("names a runbook's panel as its runbook's and leaves its removal to the runbook's switch", async () => {
-    // Intent: the captain's ask that runbooks can include panels; such a panel
+    // Intent: the person's ask that runbooks can include panels; such a panel
     // goes when its runbook is turned off, never through an uninstall by panel id.
     const desk = {
       ...extension("desk-reading", "Reading"),
@@ -212,9 +212,9 @@ describe("personalize", () => {
     );
   });
 
-  it("keeps remove to the captain's own turn without changing theme", async () => {
+  it("keeps remove to the person's own turn without changing theme", async () => {
     const { run, removed, settings } = setup({
-      captainTurn: false,
+      personTurn: false,
       personal: { extensions: [extension("open-prs", "Open PRs")] },
     });
     expect(await run({ action: "remove", surface: "open-prs" })).toContain(
@@ -279,7 +279,7 @@ describe("the your-surfaces section", () => {
     ]);
   });
   it("lists the app panels and the personal panels up to the cap", () => {
-    // The second of the captain's panels is named after the app's Activity,
+    // The second of the person's panels is named after the app's Activity,
     // so the window refused it while the app's own Activity is drawn.
     const many: PersonalSnapshot = {
       extensions: Array.from({ length: SURFACES_CONTEXT_LIMIT + 2 }, (_, index) =>
@@ -288,8 +288,7 @@ describe("the your-surfaces section", () => {
           : extension(`panel-${index}`, `Panel ${index}`),
       ),
     };
-    const clash =
-      'side-panel: "activity" from "personal-activity" is already registered by "firstmate"';
+    const clash = 'side-panel: "activity" from "personal-activity" is already registered by "gm"';
     const lines = renderSurfacesSection(
       {
         appearance: { theme: "light" },
@@ -342,8 +341,8 @@ describe("the your-surfaces section", () => {
     expect(lines[0]).toBe(
       "your surfaces (app_change panel and personalize remove act on these ids; theme: light):",
     );
-    // Each state is the window's word (INF-607); the layout's hidden stands without one.
-    // Each place is the panel's in its slot (INF-2344), so the first mate can say above or below.
+    // Each state is the window's word; the layout's hidden stands without one.
+    // Each place is the panel's in its slot, so the GM can say above or below.
     expect(lines).toContain('- activity "Activity": left rail, bottom, 1 of 2; drawn, collapsed');
     expect(lines).toContain('- now "Tasks": right rail, bottom, 1 of 1; hidden');
     expect(lines).toContain('- create-panel "Create your own panel": left rail, top; drawn');
@@ -359,8 +358,8 @@ describe("the your-surfaces section", () => {
   });
 
   it("says which panels a short rail folded for room or gathered into its More row, apart from drawn ones", () => {
-    // INF-711: the window's answer names the rail's room ladder, so the
-    // first mate can say where a panel went instead of calling it drawn.
+    // The window's answer names the rail's room ladder, so the
+    // GM can say where a panel went instead of calling it drawn.
     const clocks: PersonalSnapshot = {
       extensions: ["Tokyo", "Paris", "Sydney"].map((title, index) =>
         extension(`clock-${index}`, title),
@@ -393,9 +392,9 @@ describe("the your-surfaces section", () => {
     );
   });
 
-  // INF-2470: the first mate's surfaces context says which panels are paused,
-  // so it can answer about one without the captain pressing Update panel.
-  it("says which of the captain's panels have their background work paused", () => {
+  // The GM's surfaces context says which panels are paused,
+  // so it can answer about one without the person pressing Update panel.
+  it("says which of the person's panels have their background work paused", () => {
     const lines = renderSurfacesSection(
       {
         appearance: { theme: "dark" },
@@ -418,14 +417,14 @@ describe("the your-surfaces section", () => {
     );
   });
 
-  // INF-2344: the first mate reads the same arrangement the rails draw, in
+  // The GM reads the same arrangement the rails draw, in
   // its order, with each panel's place in its slot.
   it("derives every surface's slot and place from the layout, in the layout's order", () => {
     const where = (layout: Layout) =>
       listSurfaces(layout, { extensions: [extension("open-prs", "Open PRs")] }, STABLE).map(
         (surface) => [surface.id, surface.kind, surface.placement, surface.place, surface.of],
       );
-    // Before an arrangement is saved, a placement the captain chose still decides.
+    // Before an arrangement is saved, a placement the person chose still decides.
     expect(
       where({
         collapsedPanels: {},
@@ -505,10 +504,10 @@ describe("the your-surfaces section", () => {
   });
   /**
    * The host-owned switch (Step 5). The context has to SAY the panels are
-   * off, or the Firstmate reads an empty list as "the captain has none" and
+   * off, or the GM reads an empty list as "the person has none" and
    * builds another one that will not show.
    */
-  it("says the captain's panels are off, and why, and that the switch is not its to throw", () => {
+  it("says the person's panels are off, and why, and that the switch is not its to throw", () => {
     const lines = renderSurfacesSection(
       {
         appearance: { theme: "dark" },
@@ -529,7 +528,7 @@ describe("the your-surfaces section", () => {
       {
         appearance: { theme: "dark" },
         layout: DEFAULT_LAYOUT,
-        panels: { enabled: false, offReason: "captain" },
+        panels: { enabled: false, offReason: "person" },
       },
       { extensions: [] },
       STABLE,

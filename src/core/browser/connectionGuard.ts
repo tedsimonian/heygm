@@ -26,12 +26,12 @@ import { isLoopbackHost } from "./destinations";
  * between a check and a connection, never reaches this Mac's network. A tunnel then carries the
  * page's own TLS, end to end, which the guard neither reads nor ends.
  *
- * A name on the captain's private sites list (`listed`, docs/task-browser.md,
+ * A name on the person's private sites list (`listed`, docs/task-browser.md,
  * "Private sites") may also reach its answers on a private network, never
  * one no allowance reaches (`neverReachable`), and only such a name may ask
  * for a plain http page, which the guard carries to the address it checked.
  * The one other plain http page it carries is a public website's host and
- * port the captain allowed with Open over http (`insecure`), and only to that
+ * port the person allowed with Open over http (`insecure`), and only to that
  * name's public answers.
  *
  * An engine that cannot keep this Mac's loopback off its proxy for every
@@ -53,7 +53,7 @@ import { isLoopbackHost } from "./destinations";
  * be its first connection off this Mac.
  */
 
-/** Why the guard did not carry a connection, as the crewmate is told. */
+/** Why the guard did not carry a connection, as the helper is told. */
 export type GuardRefusalKind = "private" | "unresolved" | "unreachable";
 export type GuardAnswer = { address: string; kind: AddressKind };
 /**
@@ -65,7 +65,7 @@ export type GuardRefusal = {
   host: string;
   kind: GuardRefusalKind;
   answers: readonly GuardAnswer[];
-  /** The name is on the captain's private sites list, so its private answers were admitted too. */
+  /** The name is on the person's private sites list, so its private answers were admitted too. */
   listed?: true;
   /**
    * An unreachable name whose every dialed address this computer's
@@ -84,7 +84,7 @@ export type ConnectionGuardOptions = {
   onRefused: (refusal: GuardRefusal) => void;
   /** The system's resolver when absent. */
   lookup?: GuardLookup;
-  /** Whether a name is on the captain's private sites list, read at each connection; none is when absent. */
+  /** Whether a name is on the person's private sites list, read at each connection; none is when absent. */
   listed?: (host: string) => boolean;
   /**
    * Whether its browser may reach a host and port on this Mac's loopback,
@@ -93,7 +93,7 @@ export type ConnectionGuardOptions = {
    */
   local?: (host: string, port: number) => boolean;
   /**
-   * Whether the captain allowed a public website's host and port over plain
+   * Whether the person allowed a public website's host and port over plain
    * http in its browser with Open over http (docs/task-browser.md, "Open over
    * http"), as `URL` writes the host, read at each request; none is when
    * absent. Such a request reaches the name's public answers alone.
@@ -351,7 +351,7 @@ export async function startConnectionGuard(
    * A plain http request, which a page's session sends its proxy whole: only
    * for a name on the private sites list, carried to the address the guard
    * checked, or for a host and port on this Mac's loopback its browser
-   * registered, or for a public website's host and port the captain allowed
+   * registered, or for a public website's host and port the person allowed
    * with Open over http, carried to that name's public answers alone. Every
    * other one is refused, since a public website is otherwise reached over
    * https alone.
@@ -376,7 +376,7 @@ export async function startConnectionGuard(
     const host = written.replace(/^\[(.*)\]$/, "$1");
     const port = Number(url?.port || 80);
     const listed = isLoopbackHost(written) || (!isIP(host) && options.listed?.(host) === true);
-    // The captain's allowance reaches a public website alone: its name's private answers are never dialed.
+    // The person's allowance reaches a public website alone: its name's private answers are never dialed.
     const allowed = !listed && options.insecure?.(written, port) === true;
     if (url?.protocol !== "http:" || !(listed || allowed)) {
       response.writeHead(403, { connection: "close" });

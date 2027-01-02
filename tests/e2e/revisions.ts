@@ -1,5 +1,5 @@
 /**
- * INF-2394: fixture ownership follows the product reader.
+ * Fixture ownership follows the product reader.
  * @journey-area src/core/orchestrator/cardService.ts
  * @journey-area src/core/orchestrator/cardEmit.ts
  * @journey-area src/core/orchestrator/cardEvidence.ts
@@ -34,11 +34,11 @@ export function seedRevisionCard(
     now: () => Date.now(),
     tasks,
     cardStore,
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
   });
@@ -54,12 +54,12 @@ export function seedRevisionCard(
     body: base,
     actions: [],
   };
-  const id = service.addFirstmateCard(initial);
-  const asked = service.addMessage(id, "captain", "Check the connected account before starting.");
-  // The captain's line waits on the Firstmate, so each revision answers it,
-  // naming it: only a line that names the captain's message answers it.
-  const revise = (card: Parameters<typeof service.addFirstmateCard>[0]) =>
-    service.addFirstmateCard({ ...card, reply: "Done.", answersMessage: asked.id });
+  const id = service.addGmCard(initial);
+  const asked = service.addMessage(id, "person", "Check the connected account before starting.");
+  // The person's line waits on the GM, so each revision answers it,
+  // naming it: only a line that names the person's message answers it.
+  const revise = (card: Parameters<typeof service.addGmCard>[0]) =>
+    service.addGmCard({ ...card, reply: "Done.", answersMessage: asked.id });
   const account = base.replace(REVISION_ACCOUNT_BEFORE, REVISION_ACCOUNT_AFTER);
   if (!options.simple) revise({ ...initial, body: account });
   const checks = account.replace(
@@ -81,7 +81,7 @@ export function seedRevisionCard(
       ...initial,
       body: `${checks}<script>document.body.dataset.previewReady='yes'</script>`,
     });
-  service.closeOut({ kind: "firstmate" }, "turn-end");
+  service.closeOut({ kind: "gm" }, "turn-end");
   service.dispose();
   db.close();
   return { userDataDir, id };
@@ -94,4 +94,4 @@ export const revisionFrame = (page: Page) => cardBody(page, REVISION_TITLE);
 export const cardScroller = (page: Page) =>
   page.locator("[data-stage-entry='shown'] [data-card-body]");
 export const revisionTarget = (page: Page) =>
-  revisionFrame(page).locator("[data-inf-revision-highlight]");
+  revisionFrame(page).locator("[data-gm-revision-highlight]");

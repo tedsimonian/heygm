@@ -1,17 +1,17 @@
-import type { MacMemoryPressure } from "@shared/resources";
+import type { MemoryPressure } from "@shared/resources";
 import koffi from "koffi";
 
 /**
  * The Mac memory facts `vm_stat` and `sysctl` print, read from the same
  * kernel interfaces without starting either program, since starting them
  * with every sample was a measured share of the background program's CPU at
- * rest (INF-16323). Every call runs on Koffi's worker threads, never the main
+ * rest. Every call runs on Koffi's worker threads, never the main
  * thread. A read that fails or does not pass its checks answers nothing, so
  * the caller starts that field's command.
  */
 export type MacNativeMemory = {
   pages(): Promise<MacPageBytes | null>;
-  pressure(): Promise<MacMemoryPressure | null>;
+  pressure(): Promise<MemoryPressure | null>;
   swapUsedBytes(): Promise<number | undefined>;
 };
 
@@ -239,7 +239,7 @@ export function nativeMemoryFrom(native: MacMemoryCalls, arch: string): MacNativ
  * `kern.memorystatus_vm_pressure_level`: 1 normal, 2 warning, 4 critical.
  * Any other positive level is not normal, so inactive memory does not count.
  */
-export function macPressureFromLevel(level: number): MacMemoryPressure | null {
+export function macPressureFromLevel(level: number): MemoryPressure | null {
   if (level === 1) return "normal";
   if (level === 2) return "warning";
   if (Number.isInteger(level) && level > 0) return "critical";

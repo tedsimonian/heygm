@@ -37,7 +37,7 @@ export class CardThreadStore {
 
   /**
    * One message onto a card's thread (cards-as-threads phase 1, migration
-   * 38): the captain's reply, the author's prose answer, or the host's own
+   * 38): the person's reply, the author's prose answer, or the host's own
    * line when the author revised the head instead of answering. Appending
    * never touches the card row - a reply resolves nothing.
    */
@@ -45,18 +45,18 @@ export class CardThreadStore {
     cardId: string;
     who: CardMessageWho;
     text: string;
-    /** Original captain caption before attachment/settings decoration; unknown on older rows. */
-    captainText?: string;
-    /** The kept copies of the pictures a captain's line sent (`keepImages`). */
+    /** Original person caption before attachment/settings decoration; unknown on older rows. */
+    personText?: string;
+    /** The kept copies of the pictures a person's line sent (`keepImages`). */
     attachments?: AttachmentRef[];
-    /** The text files a captain's line sent, kept as its message keeps them (`MessageFile`). */
+    /** The text files a person's line sent, kept as its message keeps them (`MessageFile`). */
     files?: MessageFile[];
     at?: number;
     revision?: CardRevisionLinks;
     notes?: CardNote[];
     /** Who wrote it, when that is not the card's own author (major 15). */
     contributor?: CardContributor;
-    /** The captain message this line answers and ends. */
+    /** The person message this line answers and ends. */
     answersMessage?: number;
     /** A dated note on a closed card. */
     clarification?: true;
@@ -66,16 +66,16 @@ export class CardThreadStore {
     said?: Said;
   }): CardMessage {
     const at = input.at ?? Date.now();
-    const original = input.who === "captain" && input.captainText !== undefined;
+    const original = input.who === "person" && input.personText !== undefined;
     const kept =
-      input.who === "captain" && input.attachments?.length ? input.attachments : undefined;
-    const files = input.who === "captain" && input.files?.length ? input.files : undefined;
-    // The captain's line his own command sent says so (INF-3898 piece 2).
-    const through = input.who === "captain" ? throughNow() : undefined;
+      input.who === "person" && input.attachments?.length ? input.attachments : undefined;
+    const files = input.who === "person" && input.files?.length ? input.files : undefined;
+    // The person's line his own command sent says so.
+    const through = input.who === "person" ? throughNow() : undefined;
     const result = this.db
       .prepare(
         `INSERT INTO card_messages
-          (card_id, who, text, at, revision_json, contributor_json, answers_message, clarification, response_id, notes_json, through, said_json${original ? ", captain_text" : ""}${kept ? ", attachments_json" : ""}${files ? ", files_json" : ""})
+          (card_id, who, text, at, revision_json, contributor_json, answers_message, clarification, response_id, notes_json, through, said_json${original ? ", person_text" : ""}${kept ? ", attachments_json" : ""}${files ? ", files_json" : ""})
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?${original ? ", ?" : ""}${kept ? ", ?" : ""}${files ? ", ?" : ""})`,
       )
       .run(
@@ -91,7 +91,7 @@ export class CardThreadStore {
         input.notes?.length ? JSON.stringify(cardNotesSchema.parse(input.notes)) : null,
         through ?? null,
         input.said ? JSON.stringify(saidSchema.parse(input.said)) : null,
-        ...(original ? [input.captainText] : []),
+        ...(original ? [input.personText] : []),
         ...(kept ? [JSON.stringify(z.array(attachmentRefSchema).parse(kept))] : []),
         ...(files ? [JSON.stringify(sentFilesOf(files))] : []),
       );
@@ -111,10 +111,10 @@ export class CardThreadStore {
       ...(input.said ? { said: input.said } : {}),
       ...(kept ? { sent: sentPicturesOf({ kind: "card-message", id }, kept) } : {}),
     };
-    return withWords(message, original ? input.captainText : undefined, files);
+    return withWords(message, original ? input.personText : undefined, files);
   }
 
-  /** The first line that answered a captain message, sought by its index. */
+  /** The first line that answered a person message, sought by its index. */
   answerTo(cardId: string, messageId: number): CardMessage | undefined {
     const row = this.db
       .prepare(
@@ -126,16 +126,16 @@ export class CardThreadStore {
   }
 
   /**
-   * The card's newest captain line that asks its author something, the
-   * question its answer hold is about. A /feedback line is the first mate's
+   * The card's newest person line that asks its author something, the
+   * question its answer hold is about. A /feedback line is the GM's
    * feedback request and owes the author nothing (docs/feedback.md), so it
-   * is passed over, read from the words the captain typed.
+   * is passed over, read from the words the person typed.
    */
-  newestCaptainMessage(cardId: string): CardMessage | undefined {
+  newestPersonMessage(cardId: string): CardMessage | undefined {
     const rows = this.db
       .prepare(
-        `SELECT ${MESSAGE_COLUMNS}, COALESCE(m.captain_text, m.text) AS typed FROM card_messages m
-         WHERE m.card_id = ? AND m.who = 'captain' ORDER BY m.id DESC`,
+        `SELECT ${MESSAGE_COLUMNS}, COALESCE(m.person_text, m.text) AS typed FROM card_messages m
+         WHERE m.card_id = ? AND m.who = 'person' ORDER BY m.id DESC`,
       )
       .iterate(cardId) as IterableIterator<MessageRow & { typed: string }>;
     for (const row of rows) {
@@ -161,7 +161,7 @@ export class CardThreadStore {
   recordContribution(input: {
     operationId: string;
     cardId: string;
-    actor: "crewmate" | "firstmate";
+    actor: "helper" | "gm";
     taskId?: string;
     reason?: string;
     at: number;
@@ -195,7 +195,7 @@ export class CardThreadStore {
   }
 
   /**
-   * A card's thread, oldest first. A captain's reply carries the settings
+   * A card's thread, oldest first. A person's reply carries the settings
    * it was sent with beside his words (`CardMessage.answers`).
    */
   messages(cardId: string): CardMessage[] {
@@ -240,7 +240,7 @@ export class CardThreadStore {
 
   /**
    * How many messages every card with a thread holds, and its newest - the
-   * one query the Firstmate's context section is rendered from, so it never
+   * one query the GM's context section is rendered from, so it never
    * walks the table card by card. Newest thread first, capped by `limit`,
    * because the section that reads it is bounded anyway. Only threads with
    * a message since `since` are counted, sought by time, so the read does
@@ -291,7 +291,7 @@ export class CardThreadStore {
 
   /**
    * Seek earlier source-owner messages newest first, stopping when the caller
-   * has its bounded context. Captain text is never reconstructed from an
+   * has its bounded context. Person text is never reconstructed from an
    * attachment-decorated message; undefined means the original is unknown.
    * The frozen inclusive cursor excludes the reply and every later message.
    */
@@ -301,35 +301,35 @@ export class CardThreadStore {
   ): Generator<{ id: number; who: CardMessageWho; text: string | undefined }> {
     const rows = this.db
       .prepare(
-        `SELECT id, who, text, captain_text FROM card_messages
+        `SELECT id, who, text, person_text FROM card_messages
          WHERE card_id = ? AND id <= ? ORDER BY id DESC`,
       )
       .iterate(cardId, cursor) as Iterable<{
       id: number;
       who: CardMessageWho;
       text: string;
-      captain_text: string | null;
+      person_text: string | null;
     }>;
     for (const row of rows) {
       yield {
         id: row.id,
         who: row.who,
-        text: row.who === "captain" ? (row.captain_text ?? undefined) : row.text,
+        text: row.who === "person" ? (row.person_text ?? undefined) : row.text,
       };
     }
   }
 
   /**
-   * What the captain typed in one thread line, before the files, settings and picture line its
+   * What the person typed in one thread line, before the files, settings and picture line its
    * row adds; undefined for a row saved before the caption was.
    */
-  captainCaption(cardId: string, messageId: number): string | undefined {
+  personCaption(cardId: string, messageId: number): string | undefined {
     const row = this.db
       .prepare(
         // i18n-exempt: SQL, never shown
-        "SELECT captain_text FROM card_messages WHERE card_id = ? AND id = ? AND who = 'captain'",
+        "SELECT person_text FROM card_messages WHERE card_id = ? AND id = ? AND who = 'person'",
       )
-      .get(cardId, messageId) as { captain_text: string | null } | undefined;
-    return row?.captain_text ?? undefined;
+      .get(cardId, messageId) as { person_text: string | null } | undefined;
+    return row?.person_text ?? undefined;
   }
 }

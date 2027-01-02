@@ -57,7 +57,7 @@ for (const theme of ["dark"] as const) {
         presence: await window.heygm.presence.get(),
       }));
 
-      await refuseNext(app, "inf:settings:notifications:set", false, REFUSAL, true);
+      await refuseNext(app, "gm:settings:notifications:set", false, REFUSAL, true);
       await notify.getByRole("switch").click();
       await expect(notify.getByRole("switch")).toBeDisabled();
       await releaseSave(app);
@@ -68,8 +68,8 @@ for (const theme of ["dark"] as const) {
       );
       await page.screenshot({ path: test.info().outputPath(`notifications-${theme}.png`) });
       const notificationsFailure = await notify.getByRole("alert").textContent();
-      await refuseNext(app, "inf:settings:notifications:set");
-      await refuseNext(app, "inf:settings:notifications:get");
+      await refuseNext(app, "gm:settings:notifications:set");
+      await refuseNext(app, "gm:settings:notifications:get");
       await notify.getByRole("switch").click();
       await assertRefusal(notify.getByRole("alert"));
       await expect(notify.getByRole("alert")).not.toHaveText(notificationsFailure ?? "");
@@ -81,7 +81,7 @@ for (const theme of ["dark"] as const) {
       await expect(notify.getByRole("alert")).toHaveCount(0);
       expect(await page.evaluate(() => window.heygm.settings.getNotifications())).toBe(false);
 
-      await refuseNext(app, "inf:presence:set");
+      await refuseNext(app, "gm:presence:set");
       await login.getByRole("switch").click();
       await assertRefusal(login.getByRole("alert"), REFUSAL);
       await expect(login.getByRole("switch")).not.toBeChecked();
@@ -211,7 +211,7 @@ for (const theme of ["dark"] as const) {
       await expect(row).toBeVisible();
       const panel = await openModelPanel(page, low, selected.label);
       const alwaysUse = alwaysUseSwitch(panel, selected.label);
-      await refuseNext(app, "inf:settings:routing:set", false, REFUSAL, true);
+      await refuseNext(app, "gm:settings:routing:set", false, REFUSAL, true);
       await alwaysUse.click();
       await expect(alwaysUse).toBeDisabled();
       await releaseSave(app);
@@ -230,7 +230,7 @@ for (const theme of ["dark"] as const) {
       await expect(routing).toHaveCount(0);
 
       const slotFeedback = settingsFeedback(page, "model-slots");
-      await refuseNext(app, "inf:models:slots:set");
+      await refuseNext(app, "gm:models:slots:set");
       await setLevelInPanel(panel, selected.label, "high", true);
       await assertRefusal(slotFeedback, REFUSAL);
       await expect(high.locator(`[data-model-row="${key}"]`)).toHaveCount(0);
@@ -247,7 +247,7 @@ for (const theme of ["dark"] as const) {
 
       // Both reset entry points have their own confirmation but share recovery.
       for (const providerOnly of [false, true]) {
-        await refuseNext(app, "inf:models:slots:reset");
+        await refuseNext(app, "gm:models:slots:reset");
         if (providerOnly) {
           await openSettingsPlace(page, "accounts");
           await page
@@ -278,7 +278,7 @@ for (const theme of ["dark"] as const) {
           .getByRole("button", { name: `Answer decisions with ${selected.label}`, exact: true })
           .click();
       };
-      await refuseNext(app, "inf:settings:decisions:set");
+      await refuseNext(app, "gm:settings:decisions:set");
       await chooseSpecific();
       await assertRefusal(decisionFeedback, REFUSAL);
       expect((await page.evaluate(() => window.heygm.models.decisions())).settings).toEqual(
@@ -303,8 +303,8 @@ for (const theme of ["dark"] as const) {
         await keyField.fill(KEY);
         await page.getByRole("button", { name: "Turn on", exact: true }).click();
       };
-      // A refused key keeps the dialog open and says so inside it (INF-10279).
-      await refuseNext(app, "inf:decisions:key:set");
+      // A refused key keeps the dialog open and says so inside it.
+      await refuseNext(app, "gm:decisions:key:set");
       await turnOn();
       const keyProblem = page.getByRole("dialog").locator("[data-decision-key-problem]");
       await assertRefusal(keyProblem, REFUSAL);
@@ -314,7 +314,7 @@ for (const theme of ["dark"] as const) {
       await expect(keyField).toBeVisible();
       await page.screenshot({ path: test.info().outputPath(`decision-key-${theme}.png`) });
       // A kept key whose pick is refused closes the dialog and says so beside the Decisions list.
-      await refuseNext(app, "inf:settings:decisions:set");
+      await refuseNext(app, "gm:settings:decisions:set");
       await turnOn();
       await expect(keyField).toHaveCount(0);
       await assertRefusal(decisionFeedback, REFUSAL);
@@ -331,7 +331,7 @@ for (const theme of ["dark"] as const) {
         .toEqual({ kind: "native", id: native.id });
       await expect(decisionFeedback).toHaveCount(0);
 
-      await refuseNext(app, "inf:decisions:key:remove");
+      await refuseNext(app, "gm:decisions:key:remove");
       await decisions
         .getByRole("button", { name: m.settingsDecisionsKeyActions({ vendor: native.vendor }) })
         .click();
@@ -390,7 +390,7 @@ test("appearance refusals show the saved look again and say why beside the choic
     const bodyTheme = () => page.evaluate(() => document.body.dataset.theme);
 
     // The choice shows at once; refused, the window takes the saved theme again.
-    await refuseNext(app, "inf:settings:appearance:set", false, REFUSAL, true);
+    await refuseNext(app, "gm:settings:appearance:set", false, REFUSAL, true);
     await light.check();
     await expect.poll(bodyTheme).toBe("light");
     await releaseSave(app);
@@ -413,7 +413,7 @@ test("appearance refusals show the saved look again and say why beside the choic
     // to what is saved: a pick still unanswered keeps the saved zoom. The
     // check reads the pill right after its click, as the window-picture
     // journeys' size choice does, so a pill that waited for the answer fails.
-    await refuseNext(app, "inf:settings:appearance:set", false, REFUSAL, true);
+    await refuseNext(app, "gm:settings:appearance:set", false, REFUSAL, true);
     await size.getByRole("radio", { name: "110%", exact: true }).check();
     expect(await zoom()).toBe(1);
     await releaseSave(app);
@@ -425,7 +425,7 @@ test("appearance refusals show the saved look again and say why beside the choic
     // The unit is a look choice too, told where it is chosen.
     await openSettingsPlace(page, "used");
     const unit = page.getByRole("radiogroup", { name: "Show usage as", exact: true });
-    await refuseNext(app, "inf:settings:appearance:set");
+    await refuseNext(app, "gm:settings:appearance:set");
     await unit.getByRole("radio", { name: "Tokens", exact: true }).click();
     await assertRefusal(settingsFeedback(page, "usage-unit"), REFUSAL);
     await expect(unit.getByRole("radio", { name: "Estimated $", exact: true })).toBeChecked();

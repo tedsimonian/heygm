@@ -34,7 +34,7 @@ struct PhoneCardPane: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     let card: PhoneCard
     let session: ReadOnlySession
-    /// INF-3460: the row's kept bodies; none for a past card, which stands alone.
+    /// The row's kept bodies; none for a past card, which stands alone.
     let bodies: PhoneCardBodies?
     /// The card's side, its field and its queued notes (`PhoneCardDesk`).
     @Bindable var desk: PhoneCardDesk
@@ -46,19 +46,19 @@ struct PhoneCardPane: View {
     let onRead: () -> Void
     let onHide: () -> Void
     let onSent: () -> Void
-    /// INF-3110: the card the row shows; a card beside it is drawn ahead and takes no touches, keys or focus.
+    /// The card the row shows; a card beside it is drawn ahead and takes no touches, keys or focus.
     let shown: Bool
     /// The card is shown, settled and on screen: a card drawn behind another tab or sliding past is not yet read.
     let visible: Bool
     let replyLeaves: Bool
     let row: PhoneCardRow
     let onTask: (String) -> Void
-    /// Opens the task record's Crewmate tab, by the task's id and key.
-    let onCrewmate: (String, String) -> Void
+    /// Opens the task record's Helper tab, by the task's id and key.
+    let onHelper: (String, String) -> Void
     let onDraft: (String) -> Void
     @State var surfaceHeight: CGFloat = 0
-    /// INF-16612: the card version whose working row showed, whose room the foot keeps while that version shows.
-    /// INF-4239 piece 4: what is typed into an ask's masked fields, by field; emptied once kept or the card goes.
+    /// The card version whose working row showed, whose room the foot keeps while that version shows.
+    /// What is typed into an ask's masked fields, by field; emptied once kept or the card goes.
     @State var secretValues: [String: String] = [:]
     @FocusState var secretFocus: String?
     /// A bring card's ticks, by its Bring button's pass, and the row under the keyboard's ring (`PhoneCardBring.swift`).
@@ -74,13 +74,13 @@ struct PhoneCardPane: View {
     @State var footHeight: CGFloat = 0
     @State var footMeasured: CGFloat = 0
     @State var host: CardWebHost
-    /// INF-1524: a settle card's fact strip, drawn read-only beside its choices once the body has split it off.
+    /// A settle card's fact strip, drawn read-only beside its choices once the body has split it off.
     @State var factsHost: CardWebHost?
     @State var problem: String?
-    /// INF-1919, the captain's pick: the thread lives on the card's back, and the card turns over to show it.
-    /// INF-2565: the side, the read count and the face's offer are the stage's, so a revision never turns the card.
+    /// The person's pick: the thread lives on the card's back, and the card turns over to show it.
+    /// The side, the read count and the face's offer are the stage's, so a revision never turns the card.
     var side: PhoneCardSide { get { desk.side } nonmutating set { desk.side = newValue } }
-    /// INF-9611: bridges this pane with the deck controller when Swipe to decide is on.
+    /// Bridges this pane with the deck controller when Swipe to decide is on.
     var deckBridge: PhoneDeckBridge? = nil
     /// The call's voice's reach into the shown card; nil on a card beside it.
     var voice: PhoneVoiceHooks? = nil
@@ -103,7 +103,7 @@ struct PhoneCardPane: View {
     @State var backMounted = false
     /// The side whose field takes the focus once a turn draws it.
     @State var pendingFocus: CardSide?
-    /// How many of the thread's messages the captain has seen on the back; nil until the thread is first read.
+    /// How many of the thread's messages the person has seen on the back; nil until the thread is first read.
     var readCount: Int? {
         get { side.readCount }
         nonmutating set { side.readCount = newValue }
@@ -115,10 +115,10 @@ struct PhoneCardPane: View {
     /// The "You asked" line is open; held here because a taller head moves into or out of the scroller.
     @State var askedOpen = false
     @State var retry = 0
-    /// INF-1524: the choice pressed and still on its way, which shows its pending mark.
+    /// The choice pressed and still on its way, which shows its pending mark.
     @State var pending: String?
     @State var discardOffer: PhoneSwipeCardVersion?
-    /// INF-16705: Review carefully on someone else's pull request whose author's record covers this version asks first.
+    /// Review carefully on someone else's pull request whose author's record covers this version asks first.
     @State var carefulOffer: PhoneSwipeCardVersion?
     /// Counts each layout of a question on the card's face (showsWhole).
     @State var questionLaidOut = 0
@@ -126,11 +126,11 @@ struct PhoneCardPane: View {
     @State var libraryOpen = false
     @State var look = PhonePhotoLook()
     @State var cameraOpen = false
-    /// INF-3296's phone piece: Point at is on, so a tap on a part of the body picks it.
+    /// An earlier task's phone piece: Point at is on, so a tap on a part of the body picks it.
     @State var pointAt = false
-    /// The part or words being noted, which the note editor under it shows (INF-3746, the captain's direction B).
+    /// The part or words being noted, which the note editor under it shows (the person's direction B).
     @State var pick: PhoneNotePick?
-    /// The note editor's comment holds the focus, which counts as the card's own text box (INF-3468).
+    /// The note editor's comment holds the focus, which counts as the card's own text box.
     @FocusState var noteFocus: Bool
     /// The note editor's height, and where it sits in the pane while it takes the pinned foot of a card on an iPhone on
     /// its side.
@@ -153,12 +153,12 @@ struct PhoneCardPane: View {
     @FocusState var replyFocus: CardSide?
     /// A quote from the link went into the reply while From the link covered the card.
     @State var quoteFocus = false
-    /// INF-2568: where the face's field sits in the pane, read in the pane's own space before the lift moves it.
+    /// Where the face's field sits in the pane, read in the pane's own space before the lift moves it.
     @State var faceReplyFrame: CGRect?
     /// Counts the moments the face's scroller follows its focused field's caret: the field taking the focus or growing,
     /// and the keyboard shortening the scroller.
     @State var replyGrew = 0
-    /// INF-3468: where the face's field sits in the card's scrolled content, its height, and the room the scroller shows,
+    /// Where the face's field sits in the card's scrolled content, its height, and the room the scroller shows,
     /// which say where the field comes to rest while it types in a card whose whole frame scrolls.
     @State var replyInContent: CGRect?
     @State var replyHeight: CGFloat = 0
@@ -176,17 +176,17 @@ struct PhoneCardPane: View {
 
     init(card: PhoneCard, session: ReadOnlySession, bodies: PhoneCardBodies?, desk: PhoneCardDesk,
          onSeen: @escaping () -> Void, onRead: @escaping () -> Void, onHide: @escaping () -> Void, onSent: @escaping () -> Void, shown: Bool, visible: Bool, replyLeaves: Bool,
-         row: PhoneCardRow, onTask: @escaping (String) -> Void, onCrewmate: @escaping (String, String) -> Void,
+         row: PhoneCardRow, onTask: @escaping (String) -> Void, onHelper: @escaping (String, String) -> Void,
          onDraft: @escaping (String) -> Void,
          deckBridge: PhoneDeckBridge? = nil, voice: PhoneVoiceHooks? = nil) {
         self.card = card; self.session = session; self.desk = desk
         self.onSeen = onSeen; self.onRead = onRead; self.onHide = onHide; self.onSent = onSent
         self.shown = shown; self.visible = visible; self.replyLeaves = replyLeaves
-        self.row = row; self.onTask = onTask; self.onCrewmate = onCrewmate; self.onDraft = onDraft
+        self.row = row; self.onTask = onTask; self.onHelper = onHelper; self.onDraft = onDraft
         self.bodies = bodies
         self.deckBridge = deckBridge
         self.voice = voice
-        // INF-3460: a card the row kept loaded beside the shown one arrives with its body already drawn.
+        // A card the row kept loaded beside the shown one arrives with its body already drawn.
         // The draft is read only to make a body, so a pick on it never draws the view that makes this pane.
         let made = { Self.bodyHost(card, session, card.isPast ? card.value["answers"] : session.cardDrafts.fill(card.id)) }
         _host = State(initialValue: bodies?.body(card, make: made) ?? made())
@@ -200,7 +200,7 @@ struct PhoneCardPane: View {
         // so a card never links some keys and leaves others as text.
         let keys = (session.board?.tasks ?? []).map(\.key)
         let host = CardWebHost(card: card, session: session, fill: fill, keys: keys, heightLag: heightLag)
-        // INF-5445 piece 2: every body, the ones loaded beside the shown card included, reads its answers into the card's
+        // Every body, the ones loaded beside the shown card included, reads its answers into the card's
         // draft and takes another screen's picks while it is open.
         if !card.isPast {
             host.onReading = { session.cardDrafts.read(card.id, answers: $0["answers"]) }
@@ -216,7 +216,7 @@ struct PhoneCardPane: View {
     static func messages(_ card: PhoneCard, _ session: ReadOnlySession) -> [PhoneJSON] {
         if card.isPast { return card.value["messages"].list }
         let thread = session.thread(card.id)?["messages"].list ?? []
-        // INF-3071: a card its author ended carries the computer's app line, as on the Mac, among the
+        // A card its author ended carries the computer's app line, as on the Mac, among the
         // messages by when it ended, so a line written after it, naming the work a reply started, reads under it.
         guard let line = card.endedLine else { return thread }
         let at = card.value["ended"]["at"]
@@ -227,11 +227,11 @@ struct PhoneCardPane: View {
     var messages: [PhoneJSON] { Self.messages(card, session) }
     /// What the face draws; a revision that changes it gives the card a new offer.
     var offer: String { card.offerID ?? card.body }
-    /// INF-2565, the captain: "at most we should show an indicator near the "< card" button to show there's an update".
+    /// The person: "at most we should show an indicator near the "< card" button to show there's an update".
     var updatedBehind: Bool { showsBack && side.faceOffer != nil && side.faceOffer != offer }
     var reachable: Bool { session.contact == "in-reach" }
     var replyWords: String { reply.trimmingCharacters(in: .whitespacesAndNewlines) }
-    /// INF-5448's plan, the captain's Approve and build ("Dim in place and take no press until you stop typing"): the reply
+    /// A plan, the person's Approve and build ("Dim in place and take no press until you stop typing"): the reply
     /// types while its field has the keyboard and holds words or a photo. The choices and a note's Done or Got it then draw
     /// quiet in place, and a tap on one only puts the keyboard down, so a tap meant for send never decides the card.
     var replyTyping: Bool {
@@ -249,21 +249,21 @@ struct PhoneCardPane: View {
         reply.utf16.count <= PhoneLimits.reply && (!replyWords.isEmpty || !photos.isEmpty || !notes.isEmpty)
     }
     var takesReply: Bool { card.takesReplies && !card.isPast }
-    /// INF-5608 piece 2: whether the card's buttons carry the field's photos and notes, or wait; a past card sends none.
+    /// Whether the card's buttons carry the field's photos and notes, or wait; a past card sends none.
     var carry: PhoneChoiceCarry {
         card.isPast ? .nothing : .reading(photos: photos.count, notes: notes.count, homeTakes: session.homeTakesChoiceAttachments)
     }
-    /// INF-3296's phone piece: the card's reply takes notes on its body, by the home's own say.
+    /// An earlier task's phone piece: the card's reply takes notes on its body, by the home's own say.
     var takesNotes: Bool { takesReply && session.cardNotes && host.failure == nil }
     /// The task the card is about, which leads its head as its door to the task's record.
-    /// A first mate card is its own (INF-2714) and leads with no task's key.
+    /// A GM card is its own and leads with no task's key.
     var task: PhoneCardTask? { PhoneCardTask.taskID(card).flatMap(session.cardTask) }
-    var working: Bool { card.working(firstmateBusy: session.firstmateBusy, taskActivity: task?.activity) }
+    var working: Bool { card.working(gmBusy: session.gmBusy, taskActivity: task?.activity) }
     var asking: Bool { !card.isPast && (host.reading["of"].numeric ?? 0) > 0 }
-    /// A closing choice waits until every required question has an answer (the captain's Q2 A on the Mac).
+    /// A closing choice waits until every required question has an answer (the person's Q2 A on the Mac).
     var unanswered: Bool { asking && (host.reading["answered"].numeric ?? 0) < (host.reading["of"].numeric ?? 0) }
 
-    /// INF-2553, the captain's pick: an iPhone on its side has no room for the notice pill, so the words about a change
+    /// The person's pick: an iPhone on its side has no room for the notice pill, so the words about a change
     /// taken back on this card stay on its own line until its next change, as a refused change's did before.
     var line: String? { problem ?? side.refused ?? (phoneOnItsSide(verticalSize) ? session.takenBack[card.id] : nil) }
 
@@ -275,11 +275,11 @@ struct PhoneCardPane: View {
     /// The author's messages that came while the card showed its face.
     var unread: Int {
         guard !showsBack, let readCount else { return 0 }
-        return messages.dropFirst(readCount).filter { $0["who"].text != "captain" }.count
+        return messages.dropFirst(readCount).filter { $0["who"].text != "person" }.count
     }
-    /// The captain's share (INF-6269): the choices stay at the card's foot only while the top bar and they take at most a
+    /// The person's share: the choices stay at the card's foot only while the top bar and they take at most a
     /// quarter of the room the stage offers, so the body keeps three quarters; otherwise they come after the body. Half,
-    /// INF-6136's share, pinned most long cards on an upright iPhone once the head shrank to its one-line bar. One share
+    /// An earlier task's share, pinned most long cards on an upright iPhone once the head shrank to its one-line bar. One share
     /// covers every device and orientation because it reads the stage's own room, never which device this is.
     static let pinShare: CGFloat = 0.25
     @State var pinsFrame = true
@@ -289,7 +289,7 @@ struct PhoneCardPane: View {
     /// Moving the choices can change what they measure, and while a rotation animates both places are drawn at once, so
     /// the frame changes its shape at most once for each stage, bar and foot height and never animates the move, or the
     /// two could trade places on every frame and never rest; a new real measurement, such as a taller foot, shapes it again.
-    /// INF-1524: the reply field (and INF-6136 a secret ask's) sits in the pinned foot; moving the foot makes a new field,
+    /// The reply field (and an earlier task a secret ask's) sits in the pinned foot; moving the foot makes a new field,
     /// so the keyboard its focus raises, which shortens the stage, never reshapes the frame; the shape settles once it closes.
     func shapeFrame() {
         guard paneHeight > 0, replyFocus == nil, secretFocus == nil, pick == nil else { return }
@@ -302,7 +302,7 @@ struct PhoneCardPane: View {
         withTransaction(moved) { pinsFrame = pins }
     }
 
-    /// INF-6136: the bar stays on an upright phone or with the choices at the foot; else the whole card scrolls (docs/ios.md).
+    /// The bar stays on an upright phone or with the choices at the foot; else the whole card scrolls (docs/ios.md).
     var barStays: Bool { pinsFrame || !phoneOnItsSide(verticalSize) }
 
     /// The face's height from its parts: the bar when it stays, the scroller at its content's height up to the room the
@@ -325,7 +325,7 @@ struct PhoneCardPane: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { barHeight = $0 }
     }
 
-    /// INF-6136: only the face's measure reaches the frame's shape; the blanks drawn while the back shows or turns never do.
+    /// Only the face's measure reaches the frame's shape; the blanks drawn while the back shows or turns never do.
     var measuredFoot: some View {
         foot.fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
@@ -345,16 +345,16 @@ struct PhoneCardPane: View {
         .overlay {
             if shown && !voiceOver { journeySignals }
         }
-        // INF-3106 direction B: a pull down that starts anywhere on the card, its head included, puts the keyboard away.
+        // A pull down that starts anywhere on the card, its head included, puts the keyboard away.
         .simultaneousGesture(DragGesture(minimumDistance: 16).onEnded { value in
             if messageContext.keyboardUp && value.translation.height > 30
                 && value.translation.height > abs(value.translation.width) { dismissPhoneKeyboard() }
         })
-        // INF-3110: every card in the row leans about its own foot; INF-3460: the one the finger took leans furthest.
+        // Every card in the row leans about its own foot; an earlier task: the one the finger took leans furthest.
         .modifier(PhoneCardRowLean(row: row, card: card.id))
         .coordinateSpace(.named(Self.paneSpace))
         .offset(y: -lift)
-        // INF-2568: the pane is the room the stage offers, never the card's own height, so a card taller than the room the
+        // The pane is the room the stage offers, never the card's own height, so a card taller than the room the
         // keyboard leaves stays inside it rather than pushing the pager and the message box down behind the keyboard.
         .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
         .clipShape(PhonePaneClip(clips: (showsBack ? backHeight : surfaceHeight) > paneHeight + 0.5))
@@ -365,8 +365,8 @@ struct PhoneCardPane: View {
         .onChange(of: secretFocus == nil) { _, unfocused in if unfocused { shapeFrame() } }
         .onChange(of: pick == nil) { _, closed in if closed { shapeFrame() } }
         // Only the shown card speaks for the reply's focus; one that slides aside lets its field go.
-        // INF-3427: a text box in the body that holds the keyboard counts as the card's own field here too.
-        // INF-3746: the note editor's comment counts too, so the pager and the message box step aside for it.
+        // A text box in the body that holds the keyboard counts as the card's own field here too.
+        // The note editor's comment counts too, so the pager and the message box step aside for it.
         .onChange(of: shown && (replyFocus != nil || noteFocus || host.typing), initial: shown) { was, focused in
             if shown || was { messageContext.replyFocused = focused }
         }
@@ -382,7 +382,7 @@ struct PhoneCardPane: View {
             if shown && host.typing { messageContext.bodyTyping = false }
             if replyFocus != nil && !card.isPast { session.cardDrafts.typing(card.id, false) }
         }
-        // INF-3460: a body the row kept loaded beside the shown card has drawn already, so a card opened from the count's
+        // A body the row kept loaded beside the shown card has drawn already, so a card opened from the count's
         // menu shows drawn and its first drawing never comes to mark it read.
         .onAppear { connectHost(); if let facts = host.facts { showFacts(facts) }; markSeen() }
         .onChange(of: host.facts) { _, facts in if let facts { showFacts(facts) } }
@@ -417,7 +417,7 @@ struct PhoneCardPane: View {
         .onChange(of: card.currentUpdateID) { _, _ in connectHost(); markSeen() }
         .onChange(of: shown ? PhoneSwipeCardVersion(card) : nil) { _, _ in discardOffer = nil; carefulOffer = nil }
         .onChange(of: showsBack) { _, _ in discardOffer = nil; carefulOffer = nil }
-        // INF-1919: a reply that lands while the face shows lights the latest line and never turns the card.
+        // A reply that lands while the face shows lights the latest line and never turns the card.
         .onChange(of: card.isPast || session.thread(card.id) != nil, initial: true) { _, read in
             if read && readCount == nil { readCount = messages.count }
         }
@@ -427,8 +427,8 @@ struct PhoneCardPane: View {
             turn(to: back)
         }
         .onChange(of: voice != nil && shown, initial: true) { _, offered in if offered { offerVoice() } }
-        // INF-3107: a picture or diagram opens full screen, where it can be read at its own size; a recording keeps its sheet.
-        // INF-3887: a proof log opens in its reader, a sheet as a recording's is.
+        // A picture or diagram opens full screen, where it can be read at its own size; a recording keeps its sheet.
+        // A proof log opens in its reader, a sheet as a recording's is.
         .sheet(isPresented: Binding(get: { ["demo", "log"].contains(host.presentation?["type"].text ?? "") },
                                     set: { if !$0 { host.presentation = nil } })) {
             if let presentation = host.presentation {
@@ -440,7 +440,7 @@ struct PhoneCardPane: View {
                                               set: { if !$0 { host.presentation = nil } })) {
             if let presentation = host.presentation { CardMediaView(presentation: presentation, session: session) }
         }
-        // INF-3881: a part that opens live, such as the map, opens in a cover of its own, which hands its place back on Done.
+        // A part that opens live, such as the map, opens in a cover of its own, which hands its place back on Done.
         .fullScreenCover(isPresented: Binding(get: { host.expansion != nil }, set: { if !$0 { host.expansion = nil } })) {
             if let request = host.expansion { CardDiagramCover(host: host, request: request, session: session) }
         }
@@ -468,15 +468,15 @@ struct PhoneCardPane: View {
     var turnAngle: Double { flipped ? 180 : 0 }
 
     static let paneSpace = "card-pane"
-    /// INF-3468: the face's field with the margin under it, and the foot of the card's scrolled content.
+    /// The face's field with the margin under it, and the foot of the card's scrolled content.
     static let replyRest = "card-reply-rest"
     static let contentEnd = "card-content-end"
     static let noteReveal = "card-note-reveal"
-    /// INF-3746: the part an open note points at, and the note editor with the margin under it.
+    /// The part an open note points at, and the note editor with the margin under it.
     static let notePart = "card-note-part"
     static let noteRest = "card-note-rest"
     static let contentSpace = "card-content"
-    /// INF-3468, the captain's pick: a typing reply comes to rest with the card's choices showing under it where the
+    /// The person's pick: a typing reply comes to rest with the card's choices showing under it where the
     /// field, the choices and the card's foot fit in the room; otherwise with the margin under it.
     var typingOverflows: Bool {
         ((replyFocus == .face && !pinsFrame) || (messageContext.keyboardUp && messageContext.replyFocused))
@@ -490,26 +490,26 @@ struct PhoneCardPane: View {
         return end - field.minY <= scrollRoom && end - field.maxY >= PhoneTyping.margin
     }
 
-    /// INF-2568: how far the face rises in its pane while its pinned reply types and the card stands taller than the room
+    /// How far the face rises in its pane while its pinned reply types and the card stands taller than the room
     /// the keyboard leaves. It rises as far as shows the card's foot, the choices under the field, but never so far that
     /// the field's top leaves the pane, and always far enough that the field's foot, where the caret types, stays in it.
     /// The head the rise hides comes back as the keyboard closes.
-    /// INF-3746: the note editor in the foot of a card on an iPhone on its side rises the same way while its comment types.
+    /// The note editor in the foot of a card on an iPhone on its side rises the same way while its comment types.
     var lift: CGFloat {
         let typing = replyFocus == .face ? faceReplyFrame : noteFocus && pick != nil && noteInFoot ? noteFootFrame : nil
         guard pinsFrame, paneHeight > 0, let field = typing else { return 0 }
         let overflow = surfaceHeight - paneHeight
         guard overflow > 0 else { return 0 }
-        // INF-3468: where the choices do not show, the field keeps the margin above the card's foot.
+        // Where the choices do not show, the field keeps the margin above the card's foot.
         return min(max(min(overflow, field.minY), field.maxY + PhoneTyping.margin - paneHeight, 0), overflow)
     }
 
     func followCaret() { if replyFocus == .face { replyGrew += 1 } }
 
-    /// INF-3746, the captain: "pay attention to keeping the focused text input in viewport not scrolled away".
+    /// The person: "pay attention to keeping the focused text input in viewport not scrolled away".
     func followNote() { if pick != nil && shown { noteGrew += 1 } }
 
-    /// The captain's direction B falls back to the card's foot on an iPhone on its side, where the keyboard leaves no
+    /// The person's direction B falls back to the card's foot on an iPhone on its side, where the keyboard leaves no
     /// room for a panel under the part.
     var noteInFoot: Bool { phoneOnItsSide(verticalSize) }
 
@@ -530,18 +530,18 @@ struct PhoneCardPane: View {
         #if targetEnvironment(simulator)
         if PhoneCardMotion.enabled { journeyMotion.scrolling = phase != .idle }
         #endif
-        // INF-7482: the pane re-runs its whole body when this changes, 3 to 8 ms at every scroll start and stop, so it
+        // an earlier task: the pane re-runs its whole body when this changes, 3 to 8 ms at every scroll start and stop, so it
         // is written only when the bounce it holds changes.
         let bounces = Self.bouncesUntilRest(after: phase, keyboardUp: messageContext.keyboardUp, bouncing: bouncesUntilRest)
         if bounces != bouncesUntilRest { bouncesUntilRest = bounces }
-        // INF-2568, the captain: "scrolling a card should dismiss the keyboard if keyboard is up".
+        // The person: "scrolling a card should dismiss the keyboard if keyboard is up".
         if phase == .interacting && messageContext.keyboardUp { dismissPhoneKeyboard() }
         if shown {
             messageContext.readerScrolls = phase == .tracking || phase == .interacting || phase == .decelerating
         }
     }
 
-    /// INF-2737: a scroller only starts a drag when its content overflows or it bounces, so while the keyboard is up a
+    /// A scroller only starts a drag when its content overflows or it bounces, so while the keyboard is up a
     /// card or thread that fits whole above it bounces too, and a flick on it starts the scroll that closes the keyboard.
     /// It bounces on until that scroll settles, after the keyboard has gone; with the keyboard down, one that fits holds still.
     var bounce: ScrollBounceBehavior { messageContext.keyboardUp || bouncesUntilRest ? .always : .basedOnSize }
@@ -552,14 +552,14 @@ struct PhoneCardPane: View {
         phase != .idle && (keyboardUp || bouncing)
     }
 
-    /// The latest line and Card turn the card over, carrying a typing captain's focus to the other side's field; a send
+    /// The latest line and Card turn the card over, carrying a typing person's focus to the other side's field; a send
     /// turns it too, but drops the keyboard, as it did before, so the whole card shows above where the keyboard was.
     func turnOver(back: Bool) {
         if replyFocus != nil { pendingFocus = back ? .back : .face; replyFocus = pendingFocus }
         turned = back
     }
 
-    /// The shown card hands a call's voice its scroller and its minus, which run as the captain's own scroll and minus do.
+    /// The shown card hands a call's voice its scroller and its minus, which run as the person's own scroll and minus do.
     func offerVoice() {
         guard let voice else { return }
         voice.card = card.id
@@ -597,7 +597,7 @@ struct PhoneCardPane: View {
     /// The card's face: everything a choice needs, with the thread's latest line at its foot.
     var front: some View {
         let shape = PhoneCardShape(bottomInset: edgeRise)
-        // INF-944 items 1 and 2, the Mac's shape, with INF-6136's top bar: the one-line bar stays in the frame, and the
+        // The Mac's shape, with an earlier task's top bar: the one-line bar stays in the frame, and the
         // rest of the head and the body scroll under it in this one native scroller, the choices at the frame's foot when
         // they fit (shapeFrame). The body's web view never scrolls on its own.
         return VStack(alignment: .leading, spacing: 0) {
@@ -612,7 +612,7 @@ struct PhoneCardPane: View {
                         if hasFoot && !pinsFrame { PhoneCardFoot(pane: self) }
                         Color.clear.frame(height: 0).id(Self.contentEnd)
                             .background { PhoneWordsHoldFinder(hold: frontHold).accessibilityHidden(true) }
-                        // INF-3468: the reply, or a text box at the body's foot, sits a little less than the margin above
+                        // The reply, or a text box at the body's foot, sits a little less than the margin above
                         // the end of the card's content, so while a card's box types in a card that runs past its scroller,
                         // the content runs the margin further and the box can rest with the margin under it. A card that
                         // shows whole keeps still, its head in view.
@@ -628,7 +628,7 @@ struct PhoneCardPane: View {
                 .contentShape(Rectangle())
                 .contentMargins(.bottom, tucked && messageContext.chromeEndRoom ? endZone : 0, for: .scrollContent)
                 .scrollPosition($voicePosition)
-                // The captain's full-screen cards: the top bar's leaving or return moves the stage's top, and the side
+                // The person's full-screen cards: the top bar's leaving or return moves the stage's top, and the side
                 // that shows scrolls by as much frame by frame, under a finger, in a coast or at rest, so the words being
                 // read keep their place while the edges move (`PhoneWordsHold`). A thread resting at its foot keeps the
                 // foot by itself. The hold runs a tenth of a second past the move's own curve, so its last frame lands.
@@ -641,7 +641,7 @@ struct PhoneCardPane: View {
                         messageContext.chromeSettled()
                     }
                 }
-                // The captain's full-screen cards: each reading of the shown card's words feeds the chrome's rule.
+                // The person's full-screen cards: each reading of the shown card's words feeds the chrome's rule.
                 .onScrollGeometryChange(for: [Double].self) { geometry in
                     [geometry.fromTop, geometry.travel]
                 } action: { _, reading in
@@ -656,7 +656,7 @@ struct PhoneCardPane: View {
                 .accessibilityIdentifier("card-scroll")
                 .scrollDismissesKeyboard(.interactively)
                 .onScrollPhaseChange { _, phase in scrolled(phase) }
-                // INF-2568: SwiftUI scrolls a field into view as it takes the focus, but only its top line, and not as it
+                // SwiftUI scrolls a field into view as it takes the focus, but only its top line, and not as it
                 // grows or as the keyboard shortens the scroller, so a reply inside the scroller keeps its foot, where the
                 // caret types, in view.
                 // The room is what shows: the scroller runs under the top bar, which its insets leave out.
@@ -667,7 +667,7 @@ struct PhoneCardPane: View {
                 }
                 .onChange(of: replyFocus) { followCaret() }
                 .onChange(of: noteFocus) { followNote() }
-                // INF-3746: an open note shows its part, then its editor, whose comment always wins the room: a scroll of
+                // An open note shows its part, then its editor, whose comment always wins the room: a scroll of
                 // the least distance to each, so a part taller than the room keeps its last lines above the editor.
                 .onChange(of: noteGrew) {
                     scroller.scrollTo(Self.notePart, anchor: nil)
@@ -682,7 +682,7 @@ struct PhoneCardPane: View {
                 }
             }
             if hasFoot && pinsFrame {
-                // The captain's full-screen cards: while the chrome is hidden, or the message box holds the keyboard,
+                // The person's full-screen cards: while the chrome is hidden, or the message box holds the keyboard,
                 // the foot stands below the card's edge, out of the flow, and rides back in with the end zone's last
                 // lines; it stays in the tree, so a draft in its reply field stays.
                 let away = tucked && (messageContext.chromeHidden || messageContext.composerFocused)
@@ -709,12 +709,12 @@ struct PhoneCardPane: View {
                     .accessibilityHidden(true).offset(y: PhoneTheme.space2)
             }
         }
-        // INF-1524 piece 1: the Mac's raised surface, its edge and shadow outside the clipped content.
+        // The Mac's raised surface, its edge and shadow outside the clipped content.
         .phoneCardSurface(bottomInset: edgeRise)
         // card-frame while its choices stay at its foot; else the scroller's name, which journeys read as choices that scroll.
         .accessibilityElement(children: .contain).accessibilityIdentifier(pinsFrame ? "card-frame" : "card-scroll")
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { surfaceHeight = $0 }
-        // INF-3296's phone piece: the body lights what Point at, the queue and the open note say.
+        // An earlier task's phone piece: the body lights what Point at, the queue and the open note say.
         .onChange(of: noteState) { host.annotates = takesNotes && shown; syncNotes() }
         // The edges beside the shown card stand at its height. A page turn only makes a built side card the shown one, its
         // height unchanged, so the card that becomes shown sets them too, not only a change of its height. SwiftUI runs this
@@ -724,7 +724,7 @@ struct PhoneCardPane: View {
     }
     var noteState: [PhoneJSON] { [.bool(pointAt), .array(notes), pick?.note ?? .null, .bool(takesNotes)] }
 
-    /// INF-1919, the card's back: Card turns it over again, then the thread's count and the face's own minus, the
+    /// The card's back: Card turns it over again, then the thread's count and the face's own minus, the
     /// card's title in one muted line, the messages as the face drew them before, and the same field and choices at its
     /// foot. It stands as tall as the face at least, and grows with its thread up to the stage's height.
     var back: some View {
@@ -756,7 +756,7 @@ struct PhoneCardPane: View {
                     Text(PhoneCardWords.threadCount(messages.count).uppercased()).font(PhoneFont.micro)
                         .foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("thread-count")
                     reportButton(.back)
-                    // The captain's ask: a card showing its thread still offers its minus, and its size control too.
+                    // The person's ask: a card showing its thread still offers its minus, and its size control too.
                     PhoneCardSizeButton()
                     putAsideButton(.back)
                 }
@@ -764,7 +764,7 @@ struct PhoneCardPane: View {
                     .padding(.bottom, PhoneTheme.space2).accessibilityIdentifier("thread-title")
             }
             .padding(.leading, PhoneTheme.space3).padding(.trailing, PhoneTheme.space4)
-            // INF-3106 direction B: a tap on the thread's head puts the keyboard away; Card still turns the card over.
+            // A tap on the thread's head puts the keyboard away; Card still turns the card over.
             .contentShape(Rectangle())
             .onTapGesture { if messageContext.keyboardUp { dismissPhoneKeyboard() } }
             .fixedSize(horizontal: false, vertical: true)
@@ -784,7 +784,7 @@ struct PhoneCardPane: View {
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { backFootHeight = $0 }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        // INF-2568: a back taller than the room the keyboard leaves keeps its foot, with the field, in view.
+        // A back taller than the room the keyboard leaves keeps its foot, with the field, in view.
         .frame(height: height.isFinite && height > 0 ? height : nil, alignment: .bottom)
         .clipShape(shape)
         .phoneCardSurface()
@@ -792,7 +792,7 @@ struct PhoneCardPane: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { backHeight = $0 }
     }
 
-    /// The back's foot: the field and, by the captain's pick, the choices, so a reply and a choice are made here too.
+    /// The back's foot: the field and, by the person's pick, the choices, so a reply and a choice are made here too.
     var backFoot: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             if let problem { Text(problem).foregroundStyle(PhoneTheme.warning) }
@@ -805,7 +805,7 @@ struct PhoneCardPane: View {
         .overlay(alignment: .top) { Rectangle().fill(PhoneTheme.line).frame(height: 1) }
     }
 
-    /// INF-1919, the Mac's collapsed-thread row at the face's foot: who wrote last in their color and the newest words
+    /// The Mac's collapsed-thread row at the face's foot: who wrote last in their color and the newest words
     /// on one line, then working while the author is at work, the replies new since the back last showed, with a dot
     /// on the chevron, or how many messages there are. A tap, or Command-backslash, turns the card over.
     var latestLine: some View {
@@ -842,7 +842,7 @@ struct PhoneCardPane: View {
             if card.isPast {
                 Text(ending).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("past-ending")
             }
-            // INF-3149, the captain's direction C: what happens after the merge scrolls with the body. The Mac's
+            // The person's direction C: what happens after the merge scrolls with the body. The Mac's
             // stepsWaitForMerge: a merge button, or the risk only a merge card carries, which it keeps once its buttons
             // go (the app merging on its own, a past card).
             let merges = card.value["risk"] != .null || card.actions.contains { action in
@@ -850,8 +850,8 @@ struct PhoneCardPane: View {
                 return effect["kind"].text == "merge" || effect["kind"].text == "request_merge"
                     || (effect["kind"].text == "settle" && effect["mode"].text == "merge")
             }
-            let afterMerge = PhoneAfterMerge(actions: card.captainSteps(merges: merges), steps: card.value["afterMerge"].list, merges: merges)
-            // The Mac's afterMergeParts: a card that merges nothing leads its body with the steps only the captain can do.
+            let afterMerge = PhoneAfterMerge(actions: card.personSteps(merges: merges), steps: card.value["afterMerge"].list, merges: merges)
+            // The Mac's afterMergeParts: a card that merges nothing leads its body with the steps only the person can do.
             if !merges { afterMerge }
             if let failure = host.failure {
                 Text(failure).foregroundStyle(PhoneTheme.secondary)
@@ -868,7 +868,7 @@ struct PhoneCardPane: View {
             } else {
                 ZStack(alignment: .top) {
                     CardWebView(host: host).frame(height: host.height).id(retry)
-                        // INF-3296's phone piece: where a note revealed from the thread sits, for the scroller to bring in.
+                        // An earlier task's phone piece: where a note revealed from the thread sits, for the scroller to bring in.
                         .overlay(alignment: .top) {
                             if let revealedNote {
                                 Color.clear.frame(height: max(1, revealedNote.height)).id(Self.noteReveal)
@@ -879,14 +879,14 @@ struct PhoneCardPane: View {
                                     .padding(.top, pick.box.minY).allowsHitTesting(false).accessibilityHidden(true)
                             }
                         }
-                    // INF-3746, the captain's direction B: the note editor under the lit part, inside the card at the reply
+                    // The person's direction B: the note editor under the lit part, inside the card at the reply
                     // box's width, over the lines below it; the body runs on under it when the part is near its end.
                     if let pick, shown, !noteInFoot {
                         noteEditor.padding(.top, pick.box.maxY + PhoneTheme.space2)
                     }
                 }
             }
-            // INF-8391, the captain's "it should be close to the bottom": a merge card's strip follows the change's own
+            // The person's "it should be close to the bottom": a merge card's strip follows the change's own
             // account, as the Mac's ends its body.
             if merges { afterMerge }
             if let notice = host.notice { Text(notice).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("card-notice") }
@@ -896,7 +896,7 @@ struct PhoneCardPane: View {
             if !card.isPast, CardSound.shared.clip?.cardID == card.id {
                 CardSoundStrip(sound: CardSound.shared)
             }
-            // A card's files, open or past, each with Open, from its latest version (INF-9315 part 1).
+            // A card's files, open or past, each with Open, from its latest version.
             if case let files = PhoneCardFile.list(card.value["files"]), !files.isEmpty {
                 PhoneCardFileRows(cardID: card.id, files: files, session: session)
             }
@@ -917,7 +917,7 @@ struct PhoneCardPane: View {
     }
 }
 
-/// INF-1919: one face of a card that turns over about its upright axis. Each face shows for its half of the turn, so
+/// One face of a card that turns over about its upright axis. Each face shows for its half of the turn, so
 /// the face never draws mirrored, and the hidden face takes no touches and stays out of the accessibility tree.
 private struct PhoneCardTurn: ViewModifier, Animatable {
     var angle: Double

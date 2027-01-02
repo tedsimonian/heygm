@@ -80,7 +80,7 @@ export function integrationKeys(
     answer: (label: string | undefined) => {
       answer = label;
     },
-    /** Every kept entry's metadata, the crew's hidden ones included; never a value. */
+    /** Every kept entry's metadata, the studio's hidden ones included; never a value. */
     entries: async () => {
       await settings.view();
       return owner ? owner.metadata() : [];

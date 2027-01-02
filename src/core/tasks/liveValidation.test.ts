@@ -22,14 +22,14 @@ import {
   scenario,
 } from "../../../tests/helpers/keyboardCloseValidation";
 import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
-import { pipelineAttestationSection } from "../forge/pipelineAttestation";
+import { carefulRecordSection } from "../forge/carefulRecord";
 import { presentationMarkdownText } from "../forge/presentationText";
 import { validationCard, validationMarkdown } from "../forge/presentationValidation";
 import { decideValidation, recordValidation, validationCodeClearance } from "./liveValidation";
 
-// INF-125's accepted plan: proof is exact-version, while a captain's exception covers the unchanged gap.
+// An accepted plan: proof is exact-version, while a person's exception covers the unchanged gap.
 describe("Careful's accepted live-validation contract", () => {
-  it("INF-125: code clearance cannot survive new evidence or an unreviewed scenario revision", () => {
+  it("code clearance cannot survive new evidence or an unreviewed scenario revision", () => {
     const cleared = review(plan());
     expect(validationCodeClearance(cleared, head)?.code).toBe("clear");
     const observed = run(cleared);
@@ -71,8 +71,8 @@ describe("Careful's accepted live-validation contract", () => {
     expect(run(newEvidence, head, false, "run-2").runs).toHaveLength(2);
   });
 
-  // INF-3717 piece 1: a refusal names the one part of acceptance missing
-  // and who supplies it, so a crewmate stops preparing the story again.
+  // A refusal names the one part of acceptance missing
+  // and who supplies it, so a helper stops preparing the story again.
   it("names which part of acceptance is missing and who supplies it", () => {
     const missing = (state: LiveValidation) => acceptedValidation(state, head).missing;
     const planned = plan();
@@ -98,7 +98,7 @@ describe("Careful's accepted live-validation contract", () => {
     expect(
       missing(review(observed, head, { coverage: "missing", omitted: ["Frame isolation."] })),
     ).toContain("found coverage incomplete (omitted: Frame isolation.)");
-    // INF-3472's stall: the proof read said go while the run said otherwise.
+    // An earlier task's stall: the proof read said go while the run said otherwise.
     const differs = review(observed);
     differs.reviews = differs.reviews.map((item) => ({ ...item, verdict: "inconclusive" }));
     expect(missing(differs)).toBe(
@@ -107,9 +107,9 @@ describe("Careful's accepted live-validation contract", () => {
     expect(acceptedValidation(review(observed), head)).not.toHaveProperty("missing");
   });
 
-  // INF-1824 (the captain's answer to its question 5): an accepted gap ends
+  // An earlier task (the person's answer to its question 5): an accepted gap ends
   // only when that check runs and fails, or leaves the list of checks.
-  it("keeps captain permission separate and carries an accepted gap through rewording, later versions and restart", () => {
+  it("keeps person permission separate and carries an accepted gap through rewording, later versions and restart", () => {
     const missing = review(askGap(run(plan(), head, true)));
     expect(acceptedValidation(missing, head).ready).toBe(false);
     const permitted = approve(missing, "no-device");
@@ -172,10 +172,10 @@ describe("Careful's accepted live-validation contract", () => {
     expect(removed.permissions[0]?.state).toBe("expired");
   });
 
-  // INF-3664: on INF-3617 a reviewer re-read a run whose only gap the
-  // captain had accepted and recorded go; acceptance needs the run's and the
+  // On an earlier task a reviewer re-read a run whose only gap the
+  // person had accepted and recorded go; acceptance needs the run's and the
   // review's verdicts to match, so the change stalled before its merge card.
-  it("INF-3664: a review records only a verdict its run can carry, so an accepted gap's proof read stays inconclusive", () => {
+  it("a review records only a verdict its run can carry, so an accepted gap's proof read stays inconclusive", () => {
     const permitted = approve(askGap(run(plan(), head, true)), "no-device");
     expect(() => review(permitted, head, { verdict: "go" })).toThrow(
       "Live validation refused: Go requires completed live proof for every required scenario, but this run lacks live proof for 1 required scenario: keyboard-close. Record verdict inconclusive until every required scenario has completed live proof. Run 1's own record rules out go, so a review of it cannot record it either; record the verdict that run can carry. The user's accepted gap for keyboard-close leaves that proof missing, so the run and its review stay inconclusive; the host shows the gap as Proceeding without live proof.",
@@ -186,7 +186,7 @@ describe("Careful's accepted live-validation contract", () => {
       ready: true,
       label: "Proceeding without live proof",
     });
-    // Before the captain answers, the refusal names no exception.
+    // Before the person answers, the refusal names no exception.
     const asked = askGap(run(plan(), head, true));
     expect(() => review(asked, head, { verdict: "go" })).toThrow(
       /^(?!.*accepted gap).*rules out go/,
@@ -229,12 +229,12 @@ describe("Careful's accepted live-validation contract", () => {
     expect(review(replanned, head, { verdict: "go" }).reviews.at(-1)?.verdict).toBe("go");
   });
 
-  // INF-3883: on INF-3771 the proof read cleared the code and matched the
+  // On an earlier task the proof read cleared the code and matched the
   // run's inconclusive verdict, but recorded coverage missing with the
   // accepted gap's check omitted, so the merge card and the story's table
   // were refused and the builder was told to cover a gap it could not ask
   // about again.
-  it("INF-3883: a proof read that lists only the accepted gap's check as omitted lets the change proceed", () => {
+  it("a proof read that lists only the accepted gap's check as omitted lets the change proceed", () => {
     const permitted = approve(askGap(run(plan(), head, true)), "no-device");
     const missing = {
       coverage: "missing",
@@ -247,12 +247,12 @@ describe("Careful's accepted live-validation contract", () => {
       ready: true,
       label: "Proceeding without live proof",
     });
-    // An omission the captain did not accept still sends the builder back.
+    // An omission the person did not accept still sends the builder back.
     const unaccepted = review(permitted, head, {
       ...missing,
       omitted: [scenario.id, "focus-recovery"],
     });
-    expect(acceptedValidation(unaccepted, head)).toMatchObject({ ready: false, by: "crewmate" });
+    expect(acceptedValidation(unaccepted, head)).toMatchObject({ ready: false, by: "helper" });
     expect(acceptedValidation(unaccepted, head).missing).toContain(
       "(omitted: keyboard-close; focus-recovery)",
     );
@@ -260,7 +260,7 @@ describe("Careful's accepted live-validation contract", () => {
     expect(
       acceptedValidation(review(permitted, head, { ...missing, omitted: [] }), head).ready,
     ).toBe(false);
-    // Before the captain answers, the same omission still holds.
+    // Before the person answers, the same omission still holds.
     const asked = askGap(run(plan(), head, true));
     expect(
       acceptedValidation(review(asked, head, { ...missing, omitted: [scenario.id] }), head).ready,
@@ -488,7 +488,7 @@ describe("Careful's accepted live-validation contract", () => {
     expect(() => recordValidation(unknown, { kind: "request", request: repeated }, ctx)).toThrow(
       "reconcile",
     );
-    // INF-16179: the same write asked again while the first stands approved puts up no second card.
+    // The same write asked again while the first stands approved puts up no second card.
     expect(() => recordValidation(granted, { kind: "request", request: repeated }, ctx)).toThrow(
       "already approved shared-record",
     );
@@ -555,7 +555,7 @@ describe("Careful's accepted live-validation contract", () => {
   });
 
   it("keeps old proof readable without presenting it as the current version's result", () => {
-    // INF-125: an exact-version result must not describe a changed version as demonstrated.
+    // An exact-version result must not describe a changed version as demonstrated.
     const state = review(run(plan()));
     const current = liveValidationSummary(state, head, false)!;
     const changed = liveValidationSummary(state, later, false)!;
@@ -597,7 +597,7 @@ describe("Careful's accepted live-validation contract", () => {
     ).toBe("requested");
   });
 
-  it("INF-1875: the typed review is the verdict, so it cannot contradict its findings, and keeps findings and risk", () => {
+  it("the typed review is the verdict, so it cannot contradict its findings, and keeps findings and risk", () => {
     const state = run(plan());
     const blocking = {
       id: "F1",
@@ -637,10 +637,10 @@ describe("Careful's accepted live-validation contract", () => {
     expect(review(state, head, { code: "blocked" }).reviews.at(-1)?.code).toBe("blocked");
   });
 
-  // INF-2672, the captain's direction A: "review the code first, prove once, and the reviewer
+  // The person's direction A: "review the code first, prove once, and the reviewer
   // reads that proof once"; a wording-only commit "keeps the proof already run; the reviewer
   // confirms it reaches no scenario".
-  it("INF-2672: a wording commit keeps the proof a review at its version judged, and a version no review judged does not", () => {
+  it("a wording commit keeps the proof a review at its version judged, and a version no review judged does not", () => {
     const proved = review(run(plan()));
     expect(acceptedValidation(proved, later).ready).toBe(false);
     const kept = review(proved, later);
@@ -659,8 +659,8 @@ describe("Careful's accepted live-validation contract", () => {
     expect(acceptedValidation(reached, later).ready).toBe(false);
   });
 
-  it("INF-2672: INF-1892's seven review rounds record one proof run and one proof read, not seven of each", () => {
-    // INF-1892 took six findings rounds - two code fixes, then docs, comments, docs and
+  it("HGM-1892's seven review rounds record one proof run and one proof read, not seven of each", () => {
+    // An earlier task took six findings rounds - two code fixes, then docs, comments, docs and
     // design wording - before its pass; each made a new version.
     const versions = ["1", "2", "3", "4", "5", "6", "7"].map((digit) => digit.repeat(40));
     const blocking = {
@@ -733,7 +733,7 @@ describe("public validation table", () => {
     expect(markdown).not.toContain("builder-proof.mp4");
     expect(card).toContain("Passed live");
     expect(card).toContain("The keyboard action and focus recovery");
-    expect(pipelineAttestationSection(head, summary)).toContain(
+    expect(carefulRecordSection(head, summary)).toContain(
       '"live_validation":{"verdict":"go","live":1,"total":1}',
     );
   });
@@ -751,7 +751,7 @@ describe("public validation table", () => {
     expect(summary.label).toBe("Awaiting live validation");
     expect(summary.rows).toEqual([]);
     expect(validationMarkdown(summary)).not.toContain("| Scenario |");
-    expect(pipelineAttestationSection(head, summary)).not.toContain('"live_validation"');
+    expect(carefulRecordSection(head, summary)).not.toContain('"live_validation"');
   });
   it("does not turn an accepted gap into a pass", () => {
     const gap = askGap(run(plan(), head, true));
@@ -806,15 +806,15 @@ describe("public validation table", () => {
   });
 });
 
-// INF-11899 part F (the captain's approved plan): plan live proof the checks
-// can reach and judge it once. On INF-10458 seven runs, each restating all
+// An earlier task (the person's approved plan): plan live proof the checks
+// can reach and judge it once. On an earlier task seven runs, each restating all
 // seven scenarios, went to proof reads that could only say inconclusive.
 describe("reachable live proof", () => {
   it("a run with an unobserved required scenario and no gap request starts no proof read", () => {
     const held = run(plan(), head, true);
     expect(proofReadHold(held)?.scenarios).toEqual([scenario.id]);
     expect(proofReadHold(held)?.words).toContain("carriedFrom 1");
-    expect(acceptedValidation(held, head)).toMatchObject({ ready: false, by: "crewmate" });
+    expect(acceptedValidation(held, head)).toMatchObject({ ready: false, by: "helper" });
     expect(proofAwaitingReader(held, head)).toBeUndefined();
     const asked = askGap(held);
     expect(proofReadHold(asked)).toBeUndefined();

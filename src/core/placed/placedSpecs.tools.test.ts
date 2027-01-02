@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { withToolsNow } from "./placedSpecs";
 
 /**
- * Real crewmate tool names: three the supervisor binds itself and the two
+ * Real helper tool names: three the supervisor binds itself and the two
  * served beside them only where the instructions name them, the routed
  * search (docs/web-search.md) and pictures (docs/image-generation.md).
  */
@@ -14,11 +14,11 @@ const SUBSETS = Array.from({ length: 2 ** NAMES.length }, (_, mask) =>
   NAMES.filter((_, bit) => mask & (1 << bit)),
 );
 
-// INF-14677's goal: a reopen of the app never drops the picture tool and
-// brings it back, so no Claude crewmate starts over for that alone. Bounded
+// An earlier task's goal: a reopen of the app never drops the picture tool and
+// brings it back, so no Claude helper starts over for that alone. Bounded
 // check over every pair of tool sets drawn from five names, and no reading
 // now: a conversation reopened there keeps exactly the served-beside tools it
-// opened with and takes every other tool from what its crewmate binds now.
+// opened with and takes every other tool from what its helper binds now.
 it("keeps the served-beside tools a conversation opened with and takes the rest from now", () => {
   let cases = 0;
   for (const opened of SUBSETS) {

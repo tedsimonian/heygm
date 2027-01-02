@@ -27,20 +27,20 @@ import type { TaskProtocolOptions } from "./taskProtocolOptions";
 import { TaskService } from "./taskService";
 import {
   areaOfRecord,
-  crewFilingOrigin,
   graphFor,
   type LiveFacts,
+  studioFilingOrigin,
   tiersOf,
   viewOf,
 } from "./taskView";
 
 /**
  * One record's detail as the task protocol reads it (`TaskProtocol.detail`,
- * `taskProtocol.ts`; `inf:tasks:detail`): the row's view and everything the
+ * `taskProtocol.ts`; `gm:tasks:detail`): the row's view and everything the
  * record card shows beside it - its events and the other tasks' events that
  * concern it, its cards, asks, plan, closing, problem and hold. Read from
  * SQLite and the live host facts at each read, from the graph around the
- * record and the rows it names, never the whole history (INF-939).
+ * record and the rows it names, never the whole history.
  */
 
 export function taskDetailOf(
@@ -54,7 +54,7 @@ export function taskDetailOf(
   // The graph around the record and the rows it names - those its
   // concerning events were written by or name, those its standing waits
   // name, and the task of the card its gate names - never the whole
-  // history (INF-939).
+  // history.
   const concerning = tasks.concerning(id);
   const named = new Set<string>();
   for (const event of concerning) {
@@ -68,12 +68,12 @@ export function taskDetailOf(
     : undefined;
   if (gateTask) named.add(gateTask);
   // Its parts, in filing order: the record lists each as its Tasks row
-  // reads it (INF-6805's plan, item 1).
+  // reads it (a plan, item 1).
   const partRows = tasks.graph.children(id);
   // Its status word, and each part's, follows the open work beneath it as
-  // its board row's does (INF-6805's plan, piece 2): every row beneath its
+  // its board row's does (a plan, piece 2): every row beneath its
   // parts is read, down to the deepest, since a finished one at any depth
-  // passes up the open work under it (INF-13436's plan).
+  // passes up the open work under it (a plan).
   const deeper: TaskRecord[] = [];
   const seen = new Set([id, ...partRows.map((part) => part.id)]);
   const reach = [...partRows];
@@ -110,7 +110,7 @@ export function taskDetailOf(
   const view = moved.get(id) ?? own;
   const parts = read.map((part) => moved.get(part.id) ?? part);
   const partsUnderFinished = openWorkUnderFinished(parts, under);
-  const origin = crewFilingOrigin(record, graph);
+  const origin = studioFilingOrigin(record, graph);
   const timeline = tasks.timeline(id);
   const why = timeline.find((event) => typeof event.data?.why === "string")?.data?.why;
   const events: TaskEventView[] = timeline
@@ -207,7 +207,7 @@ export function taskDetailOf(
     for (const row of proof.rows) row.evidence = options.validationEvidence(id, row.evidence);
   }
   // Every pull request on the task, from the changes its record keeps,
-  // listed only on the record's read (INF-2490).
+  // listed only on the record's read.
   const pullRequests = taskPullRequestsOf(tasks.changesFor(id), finishingChange(options, record));
   // The record keeps a reader's words marked for the agents that read it; the person reads them bare.
   // The row leaves the goal and most of the delivery to this read (`board-rows-slim`).
@@ -293,7 +293,7 @@ export function taskDetailOf(
 }
 
 /**
- * The change whose merge closes the task (INF-2490, INF-2744): the current
+ * The change whose merge closes the task: the current
  * change, when the task's open merge card for it declared that its merge
  * closes the task. None otherwise.
  */
@@ -325,7 +325,7 @@ function finishingChange(
  * The outcome as the record reads it. An answer given on a card is kept as
  * that card's body - a standalone note's question (`FileQuestionInput`), or
  * the body a revised note recorded (`recordAnswer`) - and the record paints
- * text, so it reads the card's words (FI3-904); its Cards row keeps the card.
+ * text, so it reads the card's words; its Cards row keeps the card.
  */
 function readableOutcome(record: TaskRecord, timeline: readonly TaskEvent[]): string | null {
   const outcome = record.outcome;
@@ -338,7 +338,7 @@ function readableOutcome(record: TaskRecord, timeline: readonly TaskEvent[]): st
   return onCard ? cardWords(outcome) : outcome;
 }
 
-/** The ids of the cards a timeline names, raised or resolved: a Firstmate decision's card has no task id of its own. */
+/** The ids of the cards a timeline names, raised or resolved: a GM decision's card has no task id of its own. */
 function cardIdsOf(timeline: readonly TaskEvent[]): string[] {
   const ids = new Set<string>();
   for (const event of timeline) {
@@ -351,7 +351,7 @@ function cardIdsOf(timeline: readonly TaskEvent[]): string[] {
 /**
  * A `decided` event is capture machinery (R2): it rides the export and the
  * offline readers, never a client surface - the record pane stays the
- * captain's history of the work, not of the agents' bookkeeping.
+ * person's history of the work, not of the agents' bookkeeping.
  */
 export function isProvenanceOnly(event: TaskEvent): boolean {
   return event.kind === "decided";
@@ -361,7 +361,7 @@ export function isProvenanceOnly(event: TaskEvent): boolean {
  * How a closed row closed: its closing event's time, and the words recorded
  * with it beyond the reason's own word - a drop's reason (`dropped - <why>`,
  * as `dropWithChildren` writes it) or a supersede's line. Work carried on
- * reads where its work stands now (INF-1825): carried on by the task at the
+ * reads where its work stands now: carried on by the task at the
  * end of its replacements while that runs, done through it once it is done.
  * Null while open.
  */
@@ -376,8 +376,8 @@ function closingOf(
   );
   const at = close?.at ?? record.closedAt;
   if (at == null) return null;
-  // A close as done's facts, and whether the captain's word asked it
-  // (INF-3169's plan, piece 3): the record lists them in its Delivered row.
+  // A close as done's facts, and whether the person's word asked it
+  // (a plan, piece 3): the record lists them in its Delivered row.
   const facts = deliveryFactsOf(close?.data ?? undefined).map(({ basis, text, said }) => ({
     basis,
     text,
@@ -397,7 +397,7 @@ function closingOf(
   return { at, note, ...done };
 }
 
-/** Where the work of a task closed as carried on stands, in the record's words (INF-1825). */
+/** Where the work of a task closed as carried on stands, in the record's words. */
 export function carriedOnWords(
   carried: NonNullable<ReturnType<TaskService["graph"]["carriedOn"]>>,
 ): string {
@@ -412,7 +412,7 @@ export function carriedOnWords(
  * for - a premium ask, or a stronger-model retry's rung - is that ask's
  * wait (`requiresReasoningWait`), with the gate's cause when no allowance
  * reset can end it (`TaskGate.cause`); any other gate on queued work is one
- * Firstmate set with start_after. The captain's own gate says nothing here.
+ * GM set with start_after. The person's own gate says nothing here.
  */
 function holdOf(record: TaskRecord): TaskHold | undefined {
   const gate = liveGate(record);
@@ -444,17 +444,17 @@ function problemOf(events: readonly TaskEventView[], record: TaskRecord): string
   const last = events.findLast((event) => event.kind === "failed" || event.kind === "interrupted");
   if (!last) return null;
   if (last.kind === "interrupted") return "Its turn was stopped before it finished.";
-  // Who heard it, as its Activity line says (`taskFeedLine`): only a crewmate's
+  // Who heard it, as its Activity line says (`taskFeedLine`): only a helper's
   // turn or merge leaves a failure on a task that lives on.
-  const crewmate = last.data?.fatal === false || Boolean(record.assignee);
-  const words = failureProblem(last.data, last.text, crewmate);
+  const helper = last.data?.fatal === false || Boolean(record.assignee);
+  const words = failureProblem(last.data, last.text, helper);
   return `${words.charAt(0).toUpperCase()}${words.slice(1)}.`;
 }
 
 /**
  * An event's data as a view reads it: the kept picture copies a steer sent,
  * and those a card choice carried, stay in the core, which serves each
- * picture through `inf:pictures:sent`; so do the reads a steer's row was
+ * picture through `gm:pictures:sent`; so do the reads a steer's row was
  * noted by, which only the core's transcript reads.
  */
 function viewData(data: Record<string, unknown> | null): Record<string, unknown> | null {

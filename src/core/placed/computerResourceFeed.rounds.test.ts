@@ -11,13 +11,13 @@ import { keptLoadRunInEvent, keptLoadRunOf } from "../tasks/keptLoadRuns";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { ComputerLoads } from "./computerLoads";
-import { ComputerResourceFeed, crewAtWork } from "./computerResourceFeed";
+import { ComputerResourceFeed, studioAtWork } from "./computerResourceFeed";
 
-// INF-13791's diagnosis of alpha.193's stalls: a heavy run that ended was kept
+// An earlier task's diagnosis of alpha.193's stalls: a heavy run that ended was kept
 // on its task inside the resource feed's two-second round, the task record's
 // change listener reached the feed before that round set its next timer and
 // started a round of its own, and the first round then set a second timer over
-// it. Each such note added a loop for good: on a Mac mini running crew work all
+// it. Each such note added a loop for good: on a Mac mini running studio work all
 // day the feed grew from 8 loops a round to about 2,600.
 //
 // The fixture is the home's own wiring (`homeDevices.ts`): the real task
@@ -42,7 +42,7 @@ const PUSH_MS = 0.4;
 const tasks = new TaskService({ db: openInMemoryDatabase(), strict: true });
 let seeded = 0;
 
-const crewWork = () =>
+const studioWork = () =>
   seedTask(tasks, {
     id: `task-${++seeded}`,
     title: "Fix the ledger totals",
@@ -50,8 +50,8 @@ const crewWork = () =>
     status: "running",
   });
 
-/** A task that only waits on the captain, keeping nothing going. */
-const waitingOnCaptain = () =>
+/** A task that only waits on the person, keeping nothing going. */
+const waitingOnPerson = () =>
   seedTask(tasks, {
     id: `task-${++seeded}`,
     title: "Fix the ledger totals",
@@ -60,10 +60,10 @@ const waitingOnCaptain = () =>
     outcome: "Fixed the rounding in the ledger totals; the merge card is up.",
   });
 
-/** The home with crew work at its start, or at rest with one task waiting on the captain. */
+/** The home with studio work at its start, or at rest with one task waiting on the person. */
 function home(atWork = true) {
-  const work = atWork ? [crewWork()] : [];
-  const first = work[0] ?? waitingOnCaptain();
+  const work = atWork ? [studioWork()] : [];
+  const first = work[0] ?? waitingOnPerson();
   if (!first) throw new Error("No helper work was seeded");
   let ended: LoadEndedRun[] = [];
   const loads = new ComputerLoads({
@@ -132,7 +132,7 @@ function home(atWork = true) {
       return () => {};
     },
     working: () =>
-      crewAtWork({ workDevices: () => tasks.workingDevices() }, { active: false }, loads),
+      studioAtWork({ workDevices: () => tasks.workingDevices() }, { active: false }, loads),
     load: (computerId) => loads.read(computerId),
     refreshLoad: (computerId) => loads.refresh(computerId),
     setTimer: (run, ms) => {
@@ -200,7 +200,7 @@ function home(atWork = true) {
         tasks.close(task.id, { status: "dropped", reason: "cancelled", actor: "host" });
     },
     workStarts: () => {
-      work.push(crewWork());
+      work.push(studioWork());
     },
     working: () => work.length > 0,
     kept: () => tasks.timeline(first.id).filter((event) => keptLoadRunInEvent(event)).length,
@@ -238,13 +238,13 @@ describe("a task change heard inside a resource round", () => {
   });
 });
 
-// The rules, whatever order its ten steps come in. INF-13791's, that rounds
+// The rules, whatever order its ten steps come in. An earlier task's, that rounds
 // stay at one loop per two seconds: the feed never has more than one round
-// waiting, and has one while crew work or a window asks for readings.
-// INF-16323's approved plan (part idle-info), that a task record's Use cell
-// alone may wait four: while crew work goes on or a full-rate reader asks, a
+// waiting, and has one while studio work or a window asks for readings.
+// An approved plan (part idle-info), that a task record's Use cell
+// alone may wait four: while studio work goes on or a full-rate reader asks, a
 // round follows within two seconds, and while only a Use cell asks, within
-// four. INF-16779's, from a lab trial on a Mac where two rounds in a minute
+// four. An earlier task's, from a lab trial on a Mac where two rounds in a minute
 // took no sample, finding the last one 1,999.3 and 1,999.1 ms old: every round
 // the timer starts that goes on asks every listed computer no sample began on
 // since the round was due.
@@ -271,9 +271,9 @@ const STEPS = [
   "window-reads",
   /** A task record's Use cell reads them. */
   "use-reads",
-  /** The crew work ends: its tasks close. */
+  /** The studio work ends: its tasks close. */
   "work-ends",
-  /** New crew work starts. */
+  /** New studio work starts. */
   "work-starts",
 ] as const;
 type Step = (typeof STEPS)[number];
@@ -347,7 +347,7 @@ async function check(sequence: readonly Step[], atWork: boolean): Promise<void> 
 
 // Split by the first two steps, so each test checks 111 sequences from each
 // start well within the unit cohort's own time limit (docs/test-cohorts.md).
-// Both starts: from crew work a slow wait takes three steps to set (a Use
+// Both starts: from studio work a slow wait takes three steps to set (a Use
 // cell's read, the work's end and a round), and a full-rate ask and a round
 // after it take five, past the bound, while at rest a Use cell's read sets
 // one at once.

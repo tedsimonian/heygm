@@ -2,7 +2,7 @@ import XCTest
 
 /// The take-over part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-4207 piece 9 (decision 9): with the home out of reach, Settings' Your computer page lists the computer that keeps a
+    /// An earlier task (decision 9): with the home out of reach, Settings' Your computer page lists the computer that keeps a
     /// copy with what Take over rests on there, and Take over, confirmed with Face ID, takes over there; the phone then
     /// follows the home at number 2 with no new code, and refuses number 1 coming back and a second home at number 2.
     /// Data: the test home's real record, copied to a computer that keeps a copy beside it (tests/helpers/phoneTakeOver.ts),

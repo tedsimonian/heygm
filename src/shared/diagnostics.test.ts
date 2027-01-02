@@ -55,7 +55,7 @@ describe("the allowlist", () => {
     }
   });
 
-  it("is exactly the event set the captain asked for, field by field", () => {
+  it("is exactly the event set the person asked for, field by field", () => {
     const shape = Object.fromEntries(
       DIAGNOSTIC_EVENT_NAMES.map((name) => [
         name,
@@ -72,9 +72,9 @@ describe("the allowlist", () => {
     const phones = ["iphone", "ipad", "android_phone", "android_tablet"];
     expect(shape).toEqual({
       app_launch: {},
-      main_agent_turn_end: { trigger: ["captain", "operation"] },
+      main_agent_turn_end: { trigger: ["person", "operation"] },
       main_agent_turn_failed: {
-        trigger: ["captain", "operation"],
+        trigger: ["person", "operation"],
         reason: ["sign_in", "time_limit", "provider", "no_session", "error"],
       },
       ftue_first_launch: {},
@@ -97,10 +97,10 @@ describe("the allowlist", () => {
           "superseded",
         ],
       },
-      // INF-16627, the captain's choice "Yes: a Diagnostics event per share,
+      // The person's choice "Yes: a Diagnostics event per share,
       // under its install ID": a share counted with nothing of the card.
       card_link_created: {},
-      // INF-2631: a phone's events, handed to its computer; the Android
+      // A phone's events, handed to its computer; the Android
       // kinds are the android-contract part's "Android phone kinds".
       ios_launch: { device: phones },
       ios_opened: { device: phones },
@@ -108,15 +108,15 @@ describe("the allowlist", () => {
       ios_ftue_first_message: { device: phones },
       ios_message_sent: { device: phones },
       ios_card_answered: { device: phones },
-      // INF-10376's goal: "The settled level goes to anonymous diagnostics where diagnostics are on".
+      // An earlier task's goal: "The settled level goes to anonymous diagnostics where diagnostics are on".
       ios_scene_level: { device: phones, level: ["full", "light", "lean"] },
-      // INF-14415, the captain's choice "Privately to HeyGM contributors, typed
+      // The person's choice "Privately to HeyGM contributors, typed
       // facts only, no words": a phone's report of a model's words.
       output_reported: {
         device: phones,
         reason: ["offensive", "sexual", "violent", "other"],
         place: ["card", "reply"],
-        writer: ["firstmate", "crewmate"],
+        writer: ["gm", "helper"],
         provider: [
           "openai_codex",
           "xai",
@@ -140,7 +140,7 @@ describe("diagnosticDataViolation", () => {
     expect(diagnosticDataViolation("app_launch", { version: "0.1.0" })).toBeNull();
     expect(
       diagnosticDataViolation("main_agent_turn_end", {
-        trigger: "captain",
+        trigger: "person",
         version: "1.2.3-beta.1",
       }),
     ).toBeNull();
@@ -149,11 +149,11 @@ describe("diagnosticDataViolation", () => {
   it("refuses free text, unknown fields, unknown events and a missing or odd version", () => {
     const refused: [string, unknown][] = [
       ["main_agent_turn_end", { trigger: "fix the login bug in acme-web", version: "0.1.0" }],
-      ["main_agent_turn_end", { trigger: "captain", version: "0.1.0", prompt: "hello" }],
+      ["main_agent_turn_end", { trigger: "person", version: "0.1.0", prompt: "hello" }],
       ["main_agent_turn_end", { version: "0.1.0" }],
-      ["main_agent_turn_end", { trigger: "captain" }],
-      ["main_agent_turn_end", { trigger: "captain", version: "Kun's MacBook" }],
-      ["main_agent_turn_end", { trigger: ["captain"], version: "0.1.0" }],
+      ["main_agent_turn_end", { trigger: "person" }],
+      ["main_agent_turn_end", { trigger: "person", version: "Kun's MacBook" }],
+      ["main_agent_turn_end", { trigger: ["person"], version: "0.1.0" }],
       ["app_launch", { version: "0.1.0", id: "3f2b8c1e-5a4d-4e7f-9b21-0c6d8e4f1a27" }],
       ["app_launch", { version: "0.1.0", hostname: "kuns-mac.local" }],
       ["conversation", { version: "0.1.0" }],

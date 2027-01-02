@@ -6,11 +6,11 @@ import type { Scenario, ScenarioAnswer } from "../mockProvider";
 import { calledTool, providerMessages, sinceLastUser } from "../providerRequest";
 
 /**
- * A crewmate changes one GitHub project through the app's sign-in (INF-7339
+ * A helper changes one GitHub project through the app's sign-in (an earlier task
  * piece 1, `integration-place-allow.spec.ts`): a brief carrying this marker
  * calls GitHub's `write` once for each of these, in order, each in its own
- * shell. A call kept for the captain makes it report that it waits on the
- * card; the captain's answer, or a call that ran, moves it to the next. After
+ * shell. A call kept for the person makes it report that it waits on the
+ * card; the person's answer, or a call that ran, moves it to the next. After
  * the last it reports what it heard after the prefix.
  */
 export const GITHUB_PLACE_MARKER = "add the meter notes to meterlab through GitHub";
@@ -36,8 +36,8 @@ export const GITHUB_PLACE_CALLS = [
 ] as const;
 
 /**
- * Always allow here (INF-7339 piece 2, `integration-place-always.spec.ts`):
- * one task files the readings, and the captain keeps its place; a second
+ * Always allow here (`integration-place-always.spec.ts`):
+ * one task files the readings, and the person keeps its place; a second
  * task then changes the same project, another project, and removes a comment
  * in the first.
  */
@@ -83,11 +83,11 @@ function issued(body: string, call: GitHubCall): boolean {
   return new RegExp(`${call.path}\\\\*"`).test(body);
 }
 
-/** A crewmate whose brief carries `marker` makes `calls` in order, as the file's head says. */
+/** A helper whose brief carries `marker` makes `calls` in order, as the file's head says. */
 function githubWrites(marker: string, reason: string, calls: readonly GitHubCall[]): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream }) => {
-      if (isFirstmate || !wantsStream || !body.includes(marker)) return undefined;
+    ({ body, isGm, wantsStream }) => {
+      if (isGm || !wantsStream || !body.includes(marker)) return undefined;
       const current = sinceLastUser(body);
       if (calledTool(current.tail, "report")) return { text: "Waiting for the user." };
       const next = (heard: string): ScenarioAnswer => {
@@ -100,11 +100,11 @@ function githubWrites(marker: string, reason: string, calls: readonly GitHubCall
       };
       const answered =
         current.user.includes(WRITE_ANSWERED_LEAD) ||
-        current.user.startsWith("[fm-op] the user's click on ask");
+        current.user.startsWith("[gm-op] the user's click on ask");
       if (answered && !calledTool(current.tail, "bash")) return next(current.user);
       if (!calledTool(body, "bash")) return next("");
       // The shell can answer before the app does: read its kept answer with the
-      // bare command, as the Notes scenarios do (INF-3046).
+      // bare command, as the Notes scenarios do.
       const shell = browserShellMessages(providerMessages(body));
       if (shell.pending) return { text: "The integrations command is still running." };
       const answer = shell.readings.findLast((message) => message.role === "tool")?.text ?? "";
@@ -119,7 +119,7 @@ function githubWrites(marker: string, reason: string, calls: readonly GitHubCall
               args: {
                 text: "The app is asking for this action.",
                 summary: "The app is asking for this action.",
-                waiting_on_captain: {
+                waiting_on_person: {
                   reason: "Choose whether the action may run",
                   card_id: `integration-ask-${ask}`,
                 },
@@ -132,8 +132,8 @@ function githubWrites(marker: string, reason: string, calls: readonly GitHubCall
 }
 
 /**
- * The crew's mode on an integration call (INF-8232's plan, part 6,
- * `integration-crew-mode.spec.ts`): a crewmate reads one issue on GitHub,
+ * The studio's mode on an integration call (a plan, part 6,
+ * `integration-studio-mode.spec.ts`): a helper reads one issue on GitHub,
  * then files one, each through the integrations command.
  */
 export const GITHUB_MODE_MARKER =
@@ -163,25 +163,25 @@ export const githubLaterCalls = githubWrites(
   GITHUB_LATER_REASON,
   GITHUB_LATER_CALLS,
 );
-export const githubCrewMode = githubWrites(
+export const githubStudioMode = githubWrites(
   GITHUB_MODE_MARKER,
   GITHUB_MODE_REASON,
   GITHUB_MODE_CALLS,
 );
 
 /**
- * The same write through the `github_write` tool (INF-8232's plan, part 6:
- * "The same holds for github_write's kept writes"): a crewmate whose brief
+ * The same write through the `github_write` tool (a plan, part 6:
+ * "The same holds for github_write's kept writes"): a helper whose brief
  * carries this marker files one issue with `github_write` and its reason,
  * reports that it waits on the card it was given, and reports again once the
- * captain's click is answered.
+ * person's click is answered.
  */
 export const GITHUB_TOOL_MODE_MARKER = "file the meter readings with the GitHub write tool";
 export const GITHUB_TOOL_MODE_REPORT = "The GitHub write tool answered.";
-export const githubToolCrewMode: Scenario =
+export const githubToolStudioMode: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(GITHUB_TOOL_MODE_MARKER)) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(GITHUB_TOOL_MODE_MARKER)) return undefined;
     const [, write] = GITHUB_MODE_CALLS;
     const { user, results, tail } = sinceLastUser(body);
     if (calledTool(tail, "report")) return { text: "Waiting for the user." };
@@ -199,7 +199,7 @@ export const githubToolCrewMode: Scenario =
             summary: "The issue waits on the app's approval card.",
             ...(ask
               ? {
-                  waiting_on_captain: {
+                  waiting_on_person: {
                     reason: "Choose whether the issue may be filed",
                     card_id: `integration-ask-${ask}`,
                   },

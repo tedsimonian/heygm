@@ -17,8 +17,8 @@ export const savedResetLines = {
   "account-use-reset": {
     area: "intelligence",
     tier: "own-words",
-    change: "inf:accounts:use-saved-reset",
-    current: "inf:accounts:list",
+    change: "gm:accounts:use-saved-reset",
+    current: "gm:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       deviceId: z.string().min(1).max(64).optional(),
@@ -33,8 +33,8 @@ export const savedResetLines = {
   "account-use-saved-resets": {
     area: "intelligence",
     tier: "own-words",
-    change: "inf:accounts:use-saved-resets",
-    current: "inf:accounts:list",
+    change: "gm:accounts:use-saved-resets",
+    current: "gm:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       on: z.boolean(),

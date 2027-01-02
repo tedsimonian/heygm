@@ -2,8 +2,8 @@ import XCTest
 
 /// The panels part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-3830 piece 2, the captain's entry=tab and layout=column: the computer's panels on a fourth tab, opened with
-    /// Command-4, each drawn under its title, with no owner word on the captain's own. Data: the test home's real core serves the fixture panel
+    /// The person's entry=tab and layout=column: the computer's panels on a fourth tab, opened with
+    /// Command-4, each drawn under its title, with no owner word on the person's own. Data: the test home's real core serves the fixture panel
     /// (tests/fixtures/phone-panels/phone-tally), its built files and the panel library this checkout builds; the panel reads
     /// the board and the computer's music, shows its store's tally and adds one through its background work; a second fixture
     /// (tests/fixtures/phone-panels/phone-shy) decides for itself whether it shows. Completion: the tab is absent with no
@@ -11,12 +11,12 @@ extension PhoneJourney {
     /// on the computer, runs one press exactly once, stays folded across a relaunch, shows the computer's stop as a dot on the title's line whose details hold Retry,
     /// and, as on the desktop, starts no sound before its first tap, which the computer keeps as its press, so its page after
     /// the relaunch may start sound with no tap while its note on Home still may not (docs/live-prototype-security.md, "Sound"),
-    /// starts a message and opens Settings from its own presses, and the tab leaves once the panel is gone. INF-6295: with a rule saved on the test home's real core (`panel-automation-on`),
+    /// starts a message and opens Settings from its own presses, and the tab leaves once the panel is gone. With a rule saved on the test home's real core (`panel-automation-on`),
     /// the app's own Automation panel joins the tab with no owner word and the rule's name, the Tasks and Activity panels
     /// stay out, an iPad on its side draws it from the sidebar's Panels choice, and the tab leaves once the rule is deleted.
-    /// INF-4350: a text box in the panel's note on Home, typed in upright and beside an iPad's sidebar, keeps the note
-    /// between the bar and the keyboard (`verifyPanelCardTyping`); INF-6926: on an iPhone on its side too, its title row
-    /// scrolling away with the note's page, and INF-14160: typed on its side first, so the part's first keyboard, and iOS's
+    /// A text box in the panel's note on Home, typed in upright and beside an iPad's sidebar, keeps the note
+    /// between the bar and the keyboard (`verifyPanelCardTyping`); an earlier task: on an iPhone on its side too, its title row
+    /// scrolling away with the note's page, and an earlier task: typed on its side first, so the part's first keyboard, and iOS's
     /// typing guide when it shows, opens there.
     func testPanelsTab() async throws {
         try await launchFresh()
@@ -38,7 +38,7 @@ extension PhoneJourney {
         XCTAssertFalse(app.webViews.staticTexts["Tally 0"].exists, "The panel's code did not run")
         picture("panels-could-not-open")
 
-        // With the library the build made, a fresh launch draws the panel under its title; the captain's own carries no owner word.
+        // With the library the build made, a fresh launch draws the panel under its title; the person's own carries no owner word.
         _ = try await home("panel-library-restore")
         app.terminate(); try await launchPhoneApp(app)
         reach("Live", timeout: 20)
@@ -47,7 +47,7 @@ extension PhoneJourney {
         XCTAssertTrue(header.label.contains("TALLY"), "Its title: \(header.label)")
         // The owner word would sit in its own fold button beside the title, so look for it in any element.
         XCTAssertFalse(app.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@", "yours")).firstMatch.exists,
-                       "The captain's own panel names no owner")
+                       "The person's own panel names no owner")
         let tally = { (count: Int) in self.app.webViews.staticTexts["Tally \(count)"] }
         XCTAssertTrue(tally(0).waitForPresence(timeout: 60), app.debugDescription)
         XCTAssertTrue(app.webViews.staticTexts["Sound refused"].waitForPresence(timeout: 20),
@@ -115,7 +115,7 @@ extension PhoneJourney {
             tapOnPhone(choice, repeatDiscarded: false)
             XCTAssertTrue(tally(42).waitForPresence(timeout: 60), app.debugDescription)
             picture("panels-ipad-sidebar")
-            // INF-4350: beside the sidebar, the note the panel raised still shows on Home, and its text box types there.
+            // Beside the sidebar, the note the panel raised still shows on Home, and its text box types there.
             try await verifyPanelCardTyping("beside the sidebar", card: "panel-card-phone-tally-card-1")
             XCUIDevice.shared.orientation = .portrait
             XCTAssertTrue(panelsTab.waitForPresence(timeout: 20), app.debugDescription)
@@ -146,7 +146,7 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == true"), object: app.buttons["tab-home"], timeout: 10),
                        .completed, "Home shows once Panels leaves")
 
-        // The captain's answer W3 (c), with no other panel, after the library steps so its page reads only the library
+        // The person's answer W3 (c), with no other panel, after the library steps so its page reads only the library
         // the build made: a panel that decides for itself runs out of sight, and the tab counts it only once it says it
         // shows. Its own code says so when the computer writes its store, and the tab leaves when it says not.
         _ = try await home("panel-shy-seed")
@@ -162,7 +162,7 @@ extension PhoneJourney {
         XCTAssertTrue(panelsTab.waitForAbsence(timeout: 30), "The tab leaves once its only panel says it does not show")
         _ = try await home("panel-shy-remove")
 
-        // docs/runbooks.md, "Panels": a runbook of the captain's own that is on shows its panel here too, under the
+        // docs/runbooks.md, "Panels": a runbook of the person's own that is on shows its panel here too, under the
         // runbook's name, and turned off on the computer, its panel and the tab leave.
         _ = try await home("panel-runbook-on")
         XCTAssertTrue(panelsTab.waitForPresence(timeout: 30), app.debugDescription)
@@ -174,7 +174,7 @@ extension PhoneJourney {
         _ = try await home("panel-runbook-off")
         XCTAssertTrue(panelsTab.waitForAbsence(timeout: 30), "The tab leaves once the runbook is off")
 
-        // INF-6295: the app's own panels the computer shows join the tab, drawn from its own panel code, with no owner
+        // The app's own panels the computer shows join the tab, drawn from its own panel code, with no owner
         // word; Tasks and Activity stay their own tabs. A saved rule opens the Automation panel there, and the board's
         // tasks and the feed's lines open no Tasks or Activity panel here.
         _ = try await home("panel-automation-on")
@@ -216,11 +216,11 @@ extension PhoneJourney {
         XCTAssertTrue(header.waitForPresence(timeout: 20), app.debugDescription)
     }
 
-    /// Part 2 of the plan for the Batches panel's controls on the phone: the captain asked why the Batches panel on
+    /// Part 2 of the plan for the Batches panel's controls on the phone: the person asked why the Batches panel on
     /// their phone shows no Start or Pause buttons, and answered "Yes: start, stop, queue, drop and pin from a panel, on
     /// your tap" for task moves. Data: the test home's real core with a batched project whose approved change waits in
     /// line and the Batches runbook on (`panel-batches-seed`), and the desk fixture (tests/fixtures/phone-panels/phone-desk),
-    /// granted the computer's notifications setting and task moves, with one task waiting for the captain's word.
+    /// granted the computer's notifications setting and task moves, with one task waiting for the person's word.
     /// Completion: the Batches panel draws Start now and Pause; a tap on Pause makes the computer's record read paused,
     /// names the panel on Activity and shows Resume; a tap on Resume clears it. The desk's change asked as it opened, with
     /// no tap, is answered the desktop's words and leaves notifications on; its tap queues the task, and the task's record names
@@ -231,7 +231,7 @@ extension PhoneJourney {
         try await pressPhoneKey("4", modifiers: .command, in: app)
         XCTAssertTrue(app.buttons["panel-header-phone-desk"].waitForPresence(timeout: 30), app.debugDescription)
 
-        // No change goes from a panel's page without the captain's own tap: the computer refuses nothing it never heard.
+        // No change goes from a panel's page without the person's own tap: the computer refuses nothing it never heard.
         XCTAssertTrue(app.webViews.staticTexts["Settings granted"].waitForPresence(timeout: 60), app.debugDescription)
         let unasked = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Unasked: ")).firstMatch
         XCTAssertTrue(unasked.waitForPresence(timeout: 20), app.debugDescription)
@@ -319,14 +319,14 @@ extension PhoneJourney {
         XCTAssertTrue(app.buttons["panel-header-phone-tally"].waitForAbsence(timeout: 20), "The added panels leave the page")
     }
 
-    /// INF-3830 piece 3, done when "A panel's title-row buttons draw beside its fold and work", "A card a panel puts up
+    /// Done when "A panel's title-row buttons draw beside its fold and work", "A card a panel puts up
     /// shows on Home, and its buttons work" and "A panel's tap on a task opens that task's record on the phone". Data: the
     /// test home's real core serves the fixture panel (tests/fixtures/phone-panels/phone-tally) with its note card view,
-    /// a title-row button that puts the note up and one that asks the panel, and the test home's seeded task. INF-4241 runs it inside the panels part, on the panel that part drew, rather than
+    /// a title-row button that puts the note up and one that asks the panel, and the test home's seeded task. An earlier task runs it inside the panels part, on the panel that part drew, rather than
     /// in a part of its own with its own launch and join. Completion:
     /// the asking button reaches the panel's own code once a press and leaves with its body when folded; the note shows
     /// on Home from the button and from the panel's own press, follows a write on the computer to its panel's store while
-    /// it shows (INF-4339), counts a second press as a revision and leaves on Hide; the card's tap opens the seeded task's
+    /// it shows, counts a second press as a revision and leaves on Hide; the card's tap opens the seeded task's
     /// record on Tasks, and the panel's opens the task.
     private func verifyPanelCards(header: XCUIElement) async throws {
         // The title row: the note button and the asking button beside the fold; a press of the asking one reaches the
@@ -357,14 +357,14 @@ extension PhoneJourney {
         // The note in light and dark, as the release note's picture pair shows it.
         try await appearances("panel-card-home", showing: app.staticTexts["panel-card-title"])
 
-        // INF-4339: the card's page hears the computer's pushes while it shows, as its panel's page does, so a write on
+        // The card's page hears the computer's pushes while it shows, as its panel's page does, so a write on
         // the computer to the store it reads reaches it without the card being put up again.
         XCTAssertTrue(app.webViews.staticTexts["Noted 0"].waitForPresence(timeout: 20), app.debugDescription)
         _ = try await home("panel-note")
         XCTAssertTrue(app.webViews.staticTexts["Noted 1"].waitForPresence(timeout: 20), app.debugDescription)
         XCTAssertTrue(app.webViews.staticTexts["Put up 1 times"].exists, "The same card, not put up again: \(app.debugDescription)")
         picture("panel-card-hears-push")
-        // INF-14160: on an iPhone the note's first keyboard opens on its side, where iOS can show its typing guide on a
+        // On an iPhone the note's first keyboard opens on its side, where iOS can show its typing guide on a
         // simulator's keyboard; the guide's Continue grows the keys and lifts WebKit's form bar with no keyboard notice.
         if phoneTurnedLayout(app) == .onItsSide {
             turnForProbe(.landscapeLeft)
@@ -405,7 +405,7 @@ extension PhoneJourney {
         XCTAssertTrue(close.waitForAbsence(timeout: 10), app.debugDescription)
     }
 
-    /// INF-6926: on an iPhone on its side the note's page is taller than its card, so its box starts at the card's foot, part
+    /// On an iPhone on its side the note's page is taller than its card, so its box starts at the card's foot, part
     /// of it under the card's edge, where a tap meets the card's margin instead; the page scrolls the box up toward the
     /// card's middle, as a person does before tapping it, and stops at its end.
     func scrollPanelCardField(card: String) {
@@ -418,12 +418,12 @@ extension PhoneJourney {
         waitForSteadyTarget(field)
     }
 
-    /// INF-4350: a text box in a panel's own card on Home, typed in with the keyboard up, keeps the card's title below the
+    /// A text box in a panel's own card on Home, typed in with the keyboard up, keeps the card's title below the
     /// bar and the box above the keyboard, with the pager and the message box stepped aside as for a computer card's text
-    /// box (INF-3468); once the keyboard closes they come back, the message box above the keyboard's place. It fails when
+    /// box; once the keyboard closes they come back, the message box above the keyboard's place. It fails when
     /// the card cannot shrink to the room the keyboard leaves, as Home's column then lets it overflow centred, its title
     /// under the bar and the message box under the keyboard. `card` names the card's surface (`panel-card-<panel>-<card>`),
-    /// whose box is "A reply to the note". INF-6926, `titleScrolls`: on an iPhone on its side the title row scrolls with the
+    /// whose box is "A reply to the note". `titleScrolls`: on an iPhone on its side the title row scrolls with the
     /// page, as a computer card's bar does there, since about 23 points between the bar and the keyboard's drawn top hold
     /// neither it nor the 43-point box; typing, the card reaches the keyboard and the box fills the room with its middle,
     /// where its words type, in the room's middle. It fails when the title stands across the bar's foot and the box misses
@@ -476,7 +476,7 @@ extension PhoneJourney {
         let composer = screen.first("phone-composer")
         let f = look.field
         var problems: [String] = []
-        // INF-6926, `titleScrolls`: the title row scrolls with the page under the bar, where the card is cut, so it is wholly
+        // `titleScrolls`: the title row scrolls with the page under the bar, where the card is cut, so it is wholly
         // below the bar's foot, wholly above it or scrolled out of the reading, never across that foot, where it stood
         // under the bar before.
         if title.isNull {
@@ -505,7 +505,7 @@ extension PhoneJourney {
                 if f.minY > top + 0.5 || f.maxY < foot - 0.5 || f.midY < top || f.midY > foot {
                     problems.append(String(format: "the room is %.0f pt, shorter than the box, and the box does not fill it with its middle inside", foot - top))
                 }
-                // INF-6926: the box's words type on its middle line, which the card's scroller centres in the room.
+                // The box's words type on its middle line, which the card's scroller centres in the room.
                 if abs(f.midY - (top + foot) / 2) > 3 {
                     problems.append(String(format: "the box's middle, where its words type, is %.0f pt from the room's middle", f.midY - (top + foot) / 2))
                 }
@@ -517,7 +517,7 @@ extension PhoneJourney {
                 problems.append("the box is not wholly inside the card's room above the keyboard")
             }
         }
-        // INF-3468, the captain: "hide pager and everything below the card (the main chat input etc) to make more space.
+        // The person: "hide pager and everything below the card (the main chat input etc) to make more space.
         // they come back when the keyboard gets collapsed".
         let aside = screen.first("phone-composer-aside") != nil, pager = screen.first("card-pager") != nil
         if keyboardExpected {
@@ -539,8 +539,8 @@ extension PhoneJourney {
         if !problems.isEmpty { failures.append(line) }
     }
 
-    /// INF-6295's piece B, the captain's "Build them now as a second piece": `point.draft` and `point.openSettings` work
-    /// on the phone for every panel, the captain's own included. Data: the fixture panel's two presses, a draft's words and
+    /// The person's "Build them now as a second piece": `point.draft` and `point.openSettings` work
+    /// on the phone for every panel, the person's own included. Data: the fixture panel's two presses, a draft's words and
     /// Settings' Automation, on the test home's real core. Completion: the draft's words wait unsent in Home's message box,
     /// and Settings opens on Automation, its section's own page with Back.
     private func verifyPanelDraftAndSettings() async throws {
@@ -567,7 +567,7 @@ extension PhoneJourney {
         tapOnPhone(app.buttons["close-phone-settings"])
         XCTAssertTrue(app.buttons["close-phone-settings"].waitForAbsence(timeout: 10), app.debugDescription)
 
-        // INF-14041: the phone has no General or Devices, so the desktop's General opens About and Devices the computer's page.
+        // The phone has no General or Devices, so the desktop's General opens About and Devices the computer's page.
         try await openPanelSettings("Open General")
         XCTAssertTrue(app.staticTexts["app-version"].waitForPresence(timeout: 20), "General opens About: \(app.debugDescription)")
         XCTAssertFalse(phoneSettingsSides.exists, "Settings opens on About, not its list")
@@ -590,7 +590,7 @@ extension PhoneJourney {
         XCTAssertTrue(app.buttons["phone-settings-back"].waitForPresence(timeout: 20), app.debugDescription)
     }
 
-    /// INF-10410: a phone that comes back to a computer whose connection started again reads everything again instead
+    /// A phone that comes back to a computer whose connection started again reads everything again instead
     /// of hearing what it missed, and a panel's store changes come only as those updates. The drawn panel still shows the
     /// tally the computer wrote while the phone was away (41, over the 42 the press left), with no further write.
     /// Completion: the home read the board again (a re-read, not a replay) and the panel shows Tally 41; a press brings

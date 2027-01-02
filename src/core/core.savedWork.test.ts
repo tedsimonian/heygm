@@ -18,9 +18,9 @@ import { catalogRefreshesSettled } from "./pi/modelRuntime";
 import { openDatabase } from "./storage/db";
 import { seedTask } from "./tasks/seedTask";
 import { TaskService } from "./tasks/taskService";
-import { git } from "./workspace/git";
+import { cleanupsSettled, git } from "./workspace/git";
 import { seedProject } from "./workspace/seedProject";
-import { awayCopyRefFor, keptRefFor, OLDER_KEPT_REF_PREFIX } from "./workspace/workspaceService";
+import { awayCopyRefFor, keptRefFor } from "./workspace/workspaceService";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -72,7 +72,7 @@ async function projectWith(dir: string, saves: readonly string[]): Promise<Map<s
   return commits;
 }
 
-/** The project as a move of the first mate that carried only branches and tags left it on the new computer. */
+/** The project as a move of the GM that carried only branches and tags left it on the new computer. */
 async function movedTo(to: string, from: string): Promise<void> {
   const bundle = join(scratchDir("heygm-saved-work-move-"), "project.bundle");
   await git(from, ["bundle", "create", bundle, "--all"]);
@@ -88,7 +88,7 @@ async function movedTo(to: string, from: string): Promise<void> {
   await git(to, ["remote", "remove", "origin"]);
 }
 
-// INF-13489, for INF-13480's finding: after a move of the first mate that
+// For an earlier task's finding: after a move of the GM that
 // carried only branches and tags, a task could not start from a closed task's
 // work, though its commit was there. A launch makes those refs again.
 it("makes the saved-work refs a move left behind again at launch, and never moves one that is there", async () => {
@@ -97,7 +97,7 @@ it("makes the saved-work refs a move left behind again at launch, and never move
   userDataDir = scratchDir("heygm-saved-work-");
   quotaDir = quotaFixture("heygm-saved-work-quota-");
   process.env.PI_OFFLINE = "1";
-  const older = `${OLDER_KEPT_REF_PREFIX}older`;
+  const older = keptRefFor("older");
   const away = awayCopyRefFor("twice", 7);
   const shopSaves = await projectWith(join(before, "shop"), [
     keptRefFor("twice"),
@@ -198,7 +198,7 @@ const cleaningUp = async (repo: string): Promise<string[]> =>
     .split("\n")
     .filter((lock) => existsSync(lock));
 
-// INF-13489: a launch fetches and fast-forwards a project's folder and commits
+// A launch fetches and fast-forwards a project's folder and commits
 // files of its own, git cleans up after each, and a cleanup deletes what no ref
 // named for two weeks. The launch starts none until the saves are named again.
 it("names a moved project's old saves before any cleanup its launch would start", async () => {
@@ -216,6 +216,8 @@ it("names a moved project's old saves before any cleanup its launch would start"
   for (const [name, value] of [
     ["remote.origin.url", origin],
     ["remote.origin.fetch", "+refs/heads/*:refs/remotes/origin/*"],
+    // A person can turn the cleanup off for every project (`git config --global`).
+    ["maintenance.auto", "true"],
     ["fetch.unpackLimit", "1"],
     ["gc.autoPackLimit", "1"],
     // Git 2.54's default one drops old history on a schedule of its own.
@@ -223,7 +225,7 @@ it("names a moved project's old saves before any cleanup its launch would start"
     // Git's own cleanup after a command the app runs here, such as the
     // launch's fast-forward, stays inside that command: one that detaches
     // drops its maintenance lock (git 2.53) before its gc takes `gc.pid`, so
-    // for a moment no lock says a gc is about to start (INF-14733).
+    // for a moment no lock says a gc is about to start.
     ["gc.autoDetach", "false"],
   ] as const)
     await git(shop, ["config", name, value]);
@@ -252,6 +254,8 @@ it("names a moved project's old saves before any cleanup its launch would start"
   db.exec("DROP INDEX task_events_saved_work");
   db.close();
 
+  // A cleanup of this setup's own gits is none of the launch's.
+  await cleanupsSettled();
   const trace = join(root, "trace.json");
   vi.stubEnv("GIT_TRACE2_EVENT", trace);
   core = await startCore(fakeHost(userDataDir).host);
@@ -274,9 +278,9 @@ it("names a moved project's old saves before any cleanup its launch would start"
     },
     { timeout: 20_000, interval: 250 },
   );
-  // One pack is the cleanup's repack done, not the cleanup: it keeps its lock
-  // through the prune after, and the test's own gc refuses to start beside it
-  // (INF-14733). Nothing from here adds a pack, so a cleanup that starts later
+  // One pack is the cleanup's packing done, not the cleanup: it keeps its lock
+  // a moment longer, and the test's own gc refuses to start beside it.
+  // Nothing from here adds a pack, so a cleanup that starts later
   // finds nothing to do and takes no lock the gc needs.
   await vi.waitFor(async () => expect(await cleaningUp(shop)).toEqual([]), {
     timeout: 20_000,

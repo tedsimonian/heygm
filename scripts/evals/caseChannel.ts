@@ -5,7 +5,6 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { AXI_ADDRESS_ENV, AXI_BASH_ENV, AXI_KEY_ENV, AXI_VERSION_ENV } from "../../src/core/axi/channel.ts";
-import { ownTaskCommand } from "../../src/core/axi/names.ts";
 import { AXI_KEY_HEADER } from "../../src/core/axi/protocol.ts";
 import type { TaskShell } from "../../src/core/session/session.ts";
 
@@ -16,7 +15,7 @@ import type { TaskShell } from "../../src/core/session/session.ts";
  */
 
 /**
- * The variables that tie a shell to a task of a running app, which a crewmate's shell carries
+ * The variables that tie a shell to a task of a running app, which a helper's shell carries
  * (`AxiChannel.grant`), under their HeyGM names and the older ones the launcher still reads.
  */
 const TASK_CHANNEL_ENV = [
@@ -24,16 +23,13 @@ const TASK_CHANNEL_ENV = [
   AXI_KEY_ENV,
   AXI_VERSION_ENV,
   AXI_BASH_ENV,
-  "FM3000_AXI_ADDRESS",
-  "FM3000_AXI_KEY",
-  "FM3000_AXI_VERSION",
 ];
 
 /**
  * Leave the task channel of the shell that started the evaluation, and the person's own door to
  * the app, for the length of a live run: every program the run starts, an evaluated model's own
  * shell among them, inherits this process's environment, so a task command it runs would
- * otherwise reach the real app as the crewmate that started the run, and the person's
+ * otherwise reach the real app as the helper that started the run, and the person's
  * `heygm-axi` would reach it as the person. The launcher reads the door from the data folder
  * `HEYGM_DATA` names, so it is pointed at a folder that never holds one. Returns what puts
  * the environment back.
@@ -51,7 +47,7 @@ export function leaveTaskShell(out: string, env: NodeJS.ProcessEnv = process.env
   };
 }
 
-/** The app's own launchers, which the case's shell runs as a crewmate's shell runs them. */
+/** The app's own launchers, which the case's shell runs as a helper's shell runs them. */
 export const AXI_BIN = fileURLToPath(new URL("../../resources/axi-bin", import.meta.url));
 
 /** What one task command printed and its exit code, as the channel answers it. */
@@ -99,7 +95,7 @@ export async function openCaseChannel(dir: string, version: string, run: CaseCom
     }
     const form = new URLSearchParams(Buffer.concat(chunks).toString("utf8"));
     try {
-      return await run(ownTaskCommand(form.get("tool") ?? ""), form.getAll("arg"), form.get("cwd") ?? "");
+      return await run(form.get("tool") ?? "", form.getAll("arg"), form.get("cwd") ?? "");
     } catch (error) {
       return refused(error instanceof Error ? error.message : String(error), "FAILED");
     }

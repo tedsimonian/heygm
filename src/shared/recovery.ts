@@ -1,15 +1,15 @@
 import { z } from "zod";
 import { HOLD_KINDS, HOLDS, type HoldKind } from "./holds";
 
-/** INF-1550: declarations are facts, never a host reading of report prose. */
+/** Declarations are facts, never a host reading of report prose. */
 export const workWaitSchema = z.object({
   owner: z.string().trim().min(1).optional(),
   end: z.string().trim().min(1).optional(),
   observation: z.string().trim().min(1),
   cheapestWay: z.string().trim().min(1),
   /**
-   * Its owner is a person outside the captain and crew, or an event such a
-   * person causes (INF-7344's plan): with an owner named, the task lists under
+   * Its owner is a person outside the person and studio, or an event such a
+   * person causes (a plan): with an owner named, the task lists under
    * "waiting on others" while this report stands.
    */
   outside: z.boolean().optional(),
@@ -29,9 +29,9 @@ export const recoveryWaySchema = z.object({
 export type RecoveryWay = z.infer<typeof recoveryWaySchema>;
 
 /**
- * A way as a home reads it from another build or a saved report (R6 of INF-1644): a hold or
- * approach this build does not know stays as words and needs the captain, so a registry change
- * never refuses a report. The crewmate's own tool keeps the closed sets.
+ * A way as a home reads it from another build or a saved report (R6 of an earlier task): a hold or
+ * approach this build does not know stays as words and needs the person, so a registry change
+ * never refuses a report. The helper's own tool keeps the closed sets.
  */
 export const keptRecoveryWaySchema = recoveryWaySchema.extend({
   approach: z.string().trim().min(1).optional(),
@@ -50,7 +50,7 @@ export function recoveryConsent<Hold extends string, Approach extends string>(
 ) {
   const basis = Object.hasOwn(HOLDS, hold) ? HOLDS[hold as string as HoldKind].restsOn : undefined;
   const way: Approach | "pass-hold" = approach ?? "pass-hold";
-  // A sign-in is an outside fact, but only the captain can supply it.
+  // A sign-in is an outside fact, but only the person can supply it.
   return {
     hold,
     basis,

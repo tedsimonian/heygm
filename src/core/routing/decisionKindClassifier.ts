@@ -82,7 +82,7 @@ export const KIND_CRITERIA: Record<string, string> = {
 const KIND_INSTRUCTIONS = `${RETRIEVAL_BOUNDARY} Which kind of software work is this? Judge the work by what it asks for, not by how hard it sounds, and not by how it is to be carried out: a note that the work should be planned first, tested, or kept to a minimal diff says how to work, never what kind of work it is. For non-retrieval work spanning two kinds, answer with the one that dominates the effort: an answer that asks for a plan or a design is plan; a change that asks for a fix once the cause is known is fix. When you cannot tell, abstain rather than guessing.`;
 
 /**
- * The kind question, one per deliverable (INF-1430 piece 1): each offers
+ * The kind question, one per deliverable: each offers
  * only its branch's kinds, so a native model's distribution and the
  * adapter's parse both stay inside the branch the host derived, and a word
  * from the other branch is unparsed rather than a verdict. The adapter
@@ -94,7 +94,7 @@ const KIND_INSTRUCTIONS = `${RETRIEVAL_BOUNDARY} Which kind of software work is 
  * It teaches the kinds and nothing else: no tiers, no models, no mention of
  * cost. A decision model must not know what its answer buys, or it would
  * start judging the tier, which is exactly what the redesign took away from
- * the Firstmate.
+ * the GM.
  */
 export const KIND_QUESTIONS: Record<
   Exclude<Deliverable, "operation"> | "undeclared",
@@ -171,7 +171,7 @@ export function kindState(input: KindInput): DecisionState {
   };
 }
 
-/** The adapter's single user message: S3's, with the deliverable and its kinds (INF-1430). */
+/** The adapter's single user message: S3's, with the deliverable and its kinds. */
 export function buildClassifierPrompt(input: KindInput): string {
   const lines = [
     "[work]",

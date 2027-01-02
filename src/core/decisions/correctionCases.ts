@@ -12,14 +12,14 @@ import type { KnowledgeDirectionHeard, KnowledgeDirectionRow } from "@shared/kno
 import { z } from "zod";
 import { seatTool } from "../axi/appToolWords";
 import { EVERYWHERE_SCOPE, PRIVATE_SCOPE } from "../knowledge/access";
-import { FIRSTMATE_CARD_PREFIX } from "../orchestrator/cardEmit";
+import { GM_CARD_PREFIX } from "../orchestrator/cardEmit";
 import { escapeCardText } from "../orchestrator/cardText";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import { shipsNothing } from "../orchestrator/directionsUntilTask";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import { STABLE_CARD_ID_MAX } from "../pi/cardTool";
 import type { EmittedCardInput } from "../session/tools";
 import type { CardStore } from "../storage/cardStore";
-import { FIRSTMATE_RECIPIENT, type InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, type InboxStore } from "../storage/inboxStore";
 import type { TaskService } from "../tasks/taskService";
 import type { CorrectionConsumer } from "./correctionConsumer";
 import { CORRECTION_CASES } from "./correctionConsumer";
@@ -54,10 +54,10 @@ export class CorrectionCases {
       inbox: InboxStore;
       cards: CardStore;
       tasks: TaskService;
-      supervisor: CrewSupervisor;
+      supervisor: StudioSupervisor;
       now: () => number;
       project: (id: string) => { id: string; name: string } | undefined;
-      /** A new direction's id, short as the first mate's own (`StandingDirections.newId`). */
+      /** A new direction's id, short as the GM's own (`StandingDirections.newId`). */
       newDirectionId: () => string;
       direction: (id: string) =>
         | {
@@ -74,20 +74,20 @@ export class CorrectionCases {
       /**
        * The kept directions that apply to one project's work, or every kept
        * direction when the case names no project: what inspect lists so the
-       * first mate can offer new wording for one instead of a second rule.
+       * GM can offer new wording for one instead of a second rule.
        */
       keptDirections: (
         projectId: string | undefined,
       ) => KnowledgeDirectionRow[] | { state: "unavailable"; reason: string };
     },
   ) {}
-  /** A reach an offer can name: a registered project, everywhere, or First mate only. */
+  /** A reach an offer can name: a registered project, everywhere, or GM only. */
   private reaches(scope: string): boolean {
     return this.reachOf(scope) !== undefined;
   }
   private reachOf(scope: string): KeepReach | undefined {
     if (scope === EVERYWHERE_SCOPE) return { kind: "everywhere" };
-    if (scope === PRIVATE_SCOPE) return { kind: "first-mate" };
+    if (scope === PRIVATE_SCOPE) return { kind: "gm" };
     const project = this.options.project(scope);
     return project ? { kind: "project", name: project.name } : undefined;
   }
@@ -110,7 +110,7 @@ export class CorrectionCases {
   }
   private finish(id: number): void {
     const notices = this.options.inbox
-      .allFor(FIRSTMATE_RECIPIENT)
+      .allFor(GM_RECIPIENT)
       .filter((row) => row.facts?.kind === "correction-review" && row.facts.inputId === id);
     this.options.inbox.ack([id, ...notices.map((row) => row.id)]);
   }
@@ -121,7 +121,7 @@ export class CorrectionCases {
     const offers = [found.input.offer, ...(found.input.previousOffers ?? [])];
     const { how, action } = resolved;
     const chose = how === "chose";
-    if (chose && actor === "captain" && offers.some((offer) => pressed(offer, action))) {
+    if (chose && actor === "person" && offers.some((offer) => pressed(offer, action))) {
       const shown = offers.find((offer) => offer.cardOfferId === offerId);
       // The pressed Keep's own reach is what the case saves from here on.
       const chosen = shown ? pressed(shown, action) : undefined;
@@ -129,7 +129,7 @@ export class CorrectionCases {
         // A Keep on wording no offer recorded, such as a card revised outside
         // `offer`, can never be read back against it. Unless a written keep
         // request already holds the operation, the card resolves like any
-        // first-mate card, whose choice reaches the first mate, and the case ends.
+        // gm card, whose choice reaches the GM, and the case ends.
         if (found.input.explicitSourceId) return true;
         this.finish(found.id);
         return false;
@@ -150,7 +150,7 @@ export class CorrectionCases {
       const latest = input.offer
         ? this.options.cards
             .observations(input.offer.cardId)
-            .findLast((entry) => this.options.cards.captainInput(entry.id) !== undefined)
+            .findLast((entry) => this.options.cards.personInput(entry.id) !== undefined)
         : undefined;
       const { previousOffers: _history, ...shown } = input;
       const projectId = this.projectOf(input.source);
@@ -186,7 +186,7 @@ export class CorrectionCases {
           })),
         latestWrittenSource: latest
           ? {
-              ...this.options.cards.captainInput(latest.id),
+              ...this.options.cards.personInput(latest.id),
               ...(latest.kind === "message_ref" ? { messageId: latest.payload.messageId } : {}),
             }
           : undefined,
@@ -205,14 +205,14 @@ export class CorrectionCases {
         );
       if (why && why.length > CARD_REPLY_MAX_CHARS)
         throw new Error(`A reply is at most ${CARD_REPLY_MAX_CHARS} characters.`);
-      // The captain chose Keep, and their Keep took the offer off the stack:
+      // The person chose Keep, and their Keep took the offer off the stack:
       // the reason goes where the kept confirmation goes, and into the feed.
       if (chosen && why && input.offer) {
         this.tell(input, input.offer.cardId, why);
         const own = this.options.tasks.capture.openCardTaskFor(input.offer.cardId);
         if (own)
           this.options.tasks.note(own.id, why, {
-            actor: "firstmate",
+            actor: "gm",
             news: true,
             feed: true,
             data: { feedLine: true },
@@ -228,9 +228,9 @@ export class CorrectionCases {
     }
     if (request.op === "recover") {
       if (request.explicitSourceId) {
-        const written = this.options.cards.captainInput(request.explicitSourceId);
+        const written = this.options.cards.personInput(request.explicitSourceId);
         if (!written?.text || written.cardId !== input.offer?.cardId)
-          throw new Error("Name the actual captain-written request on this offer.");
+          throw new Error("Name the actual person-written request on this offer.");
         input.explicitSourceId = request.explicitSourceId;
         this.save(request.inputId, input);
         this.queueSelected(request.inputId, input, request.explicitSourceId);
@@ -283,10 +283,10 @@ export class CorrectionCases {
       );
     const cardId =
       input.offer?.cardId ??
-      `${FIRSTMATE_CARD_PREFIX}${createHash("sha256")
+      `${GM_CARD_PREFIX}${createHash("sha256")
         .update(input.source.key)
         .digest("hex")
-        .slice(0, STABLE_CARD_ID_MAX - FIRSTMATE_CARD_PREFIX.length)}`;
+        .slice(0, STABLE_CARD_ID_MAX - GM_CARD_PREFIX.length)}`;
     const offer = {
       cardId,
       directionId:
@@ -302,8 +302,8 @@ export class CorrectionCases {
       ...(untilTask ? { until: { taskId: untilTask.id, key: untilTask.key } } : {}),
     };
     const quote =
-      typeof input.state.facts.latest_captain_reply === "string"
-        ? input.state.facts.latest_captain_reply
+      typeof input.state.facts.latest_person_reply === "string"
+        ? input.state.facts.latest_person_reply
         : "";
     const sourceTask = input.source.taskId
       ? this.options.tasks.get(input.source.taskId)
@@ -351,7 +351,7 @@ export class CorrectionCases {
     };
     this.options.inbox.transaction(() => {
       if (this.options.cards.chosenAction(cardId) !== undefined) this.options.cards.reopen(cardId);
-      const actualId = this.options.supervisor.cards.addFirstmateCard(card);
+      const actualId = this.options.supervisor.cards.addGmCard(card);
       if (actualId !== cardId)
         throw new Error("The offer's stable card identity was not preserved.");
       const published = this.options.cards.get(cardId);
@@ -369,7 +369,7 @@ export class CorrectionCases {
           title: card.title,
           cardId,
         });
-      else this.options.tasks.placement.setGate(own.id, { kind: "captain", ref: cardId });
+      else this.options.tasks.placement.setGate(own.id, { kind: "person", ref: cardId });
     });
     return {
       status: "offered",
@@ -398,13 +398,13 @@ export class CorrectionCases {
         this.recover(id, input);
   }
   /**
-   * Ask the first mate to save the captain's choice, once per chosen offer.
+   * Ask the GM to save the person's choice, once per chosen offer.
    * The retry is the one more ask after a turn on the first ended without the
    * save landing: a new fact, with its own facts and name, and never a third.
    */
   private queueSelected(id: number, input: CorrectionInput, selected: string, retry = false): void {
     this.options.inbox.enqueueWake(
-      FIRSTMATE_RECIPIENT,
+      GM_RECIPIENT,
       {
         facts: {
           kind: "correction-review",
@@ -419,11 +419,11 @@ export class CorrectionCases {
       input.source.key,
     );
   }
-  /** An ask to save this case still waits on the first mate, or its turn holds it. */
+  /** An ask to save this case still waits on the GM, or its turn holds it. */
   private asking(id: number): boolean {
     return [
-      ...this.options.inbox.allFor(FIRSTMATE_RECIPIENT),
-      ...this.options.inbox.inFlight(FIRSTMATE_RECIPIENT),
+      ...this.options.inbox.allFor(GM_RECIPIENT),
+      ...this.options.inbox.inFlight(GM_RECIPIENT),
     ].some(
       (row) =>
         row.facts?.kind === "correction-review" &&
@@ -440,7 +440,7 @@ export class CorrectionCases {
       : actual?.retired !== true && actual?.revision === offer.expectedRevision;
   }
   /**
-   * What the captain's click on an open case's offer card lets a direction
+   * What the person's click on an open case's offer card lets a direction
    * save cite as heard: the reach of the Keep pressed, or null for a click
    * that is no Keep; undefined when no open case offers on this card.
    */
@@ -456,14 +456,14 @@ export class CorrectionCases {
   }
   /**
    * The Settings purge (D-13): every pending check and case goes with the
-   * captain's words it holds. A chosen offer's operation has no gate naming
+   * person's words it holds. A chosen offer's operation has no gate naming
    * its card, so that card's evidence goes here too.
    */
   purge(): void {
     const pending = this.pending();
     const reviews = [
-      ...this.options.inbox.allFor(FIRSTMATE_RECIPIENT),
-      ...this.options.inbox.inFlight(FIRSTMATE_RECIPIENT),
+      ...this.options.inbox.allFor(GM_RECIPIENT),
+      ...this.options.inbox.inFlight(GM_RECIPIENT),
     ].filter((row) => row.facts?.kind === "correction-review");
     this.options.inbox.ack(reviews.map((row) => row.id));
     this.options.consumer.purge();
@@ -472,7 +472,7 @@ export class CorrectionCases {
     );
   }
   /**
-   * What became of an instruction the captain chose to keep, said on its
+   * What became of an instruction the person chose to keep, said on its
    * offer card and where their reply was: that card, or its task's record,
    * where `line` says it (the app's own words as a fact).
    */
@@ -482,12 +482,12 @@ export class CorrectionCases {
     text: string,
     line: string | Said = text,
   ): void {
-    this.options.supervisor.cards.addMessage(offerCardId, "firstmate", text);
+    this.options.supervisor.cards.addMessage(offerCardId, "gm", text);
     if (input.source.cardId && input.source.cardId !== offerCardId)
-      this.options.supervisor.cards.addMessage(input.source.cardId, "firstmate", text);
+      this.options.supervisor.cards.addMessage(input.source.cardId, "gm", text);
     else if (input.source.taskId)
       this.options.tasks.note(input.source.taskId, line, {
-        actor: "firstmate",
+        actor: "gm",
         feed: false,
         news: false,
       });
@@ -496,13 +496,13 @@ export class CorrectionCases {
   private withdrawOffer(input: CorrectionInput, reason: string, line: Said): void {
     if (!input.offer) return;
     if (this.options.supervisor.cards.has(input.offer.cardId))
-      this.options.supervisor.cards.close(input.offer.cardId, { kind: "firstmate" }, reason);
+      this.options.supervisor.cards.close(input.offer.cardId, { kind: "gm" }, reason);
     const own = this.options.tasks.capture.openCardTaskFor(input.offer.cardId);
     if (own)
       this.options.tasks.close(own.id, {
         status: "done",
         reason: "answered",
-        actor: "firstmate",
+        actor: "gm",
         said: line,
         feed: false,
       });
@@ -522,13 +522,13 @@ export class CorrectionCases {
       .findLast(
         (entry) =>
           entry.kind === "action" &&
-          entry.actor === "captain" &&
+          entry.actor === "person" &&
           entry.payload.closes &&
           offers.some((shown) => pressed(shown, entry.payload.actionId)),
       );
     const choice = input.choiceOfferId ?? closing?.offerId;
     const shown = offers.find((entry) => entry.cardOfferId === choice);
-    // The Keep the captain pressed names the reach the save must read back at.
+    // The Keep the person pressed names the reach the save must read back at.
     const chosen = shown
       ? (pressed(
           shown,
@@ -537,7 +537,7 @@ export class CorrectionCases {
         ) ?? shown)
       : undefined;
     const explicit = input.explicitSourceId
-      ? this.options.cards.captainInput(input.explicitSourceId)
+      ? this.options.cards.personInput(input.explicitSourceId)
       : undefined;
     const explicitlyRequested = Boolean(explicit?.text && explicit.cardId === offer.cardId);
     if ((!choice || !chosen) && !explicitlyRequested)
@@ -583,7 +583,7 @@ export class CorrectionCases {
         expectedRevision: actual.revision,
         cardId: offer.cardId,
         ...(offer.until || untilDiffers ? { until: untilAnswer } : {}),
-        // i18n-exempt: tool answer served to the first mate, never shown to a person
+        // i18n-exempt: tool answer served to the GM, never shown to a person
         message: untilDiffers
           ? offer.until
             ? `Revision ${actual.revision} was saved without the offer's until, so the direction would never retire. Revise it with ${seatTool("app_change")} direction using expectedRevision ${actual.revision}, until {task: "${offer.until.key}"} and from "${offer.cardId}".`
@@ -619,7 +619,7 @@ export class CorrectionCases {
               offer.keepActionId,
               offer.keepActionId,
               undefined,
-              "firstmate",
+              "gm",
             );
         }
         const row = this.options.tasks.capture.openCardTaskFor(offer.cardId);
@@ -627,7 +627,7 @@ export class CorrectionCases {
           this.options.tasks.close(row.id, {
             status: "done",
             reason: "answered",
-            actor: "firstmate",
+            actor: "gm",
             said: said("recordClosedHostDirectionSaved"),
             feed: false,
           });
@@ -693,7 +693,7 @@ export class CorrectionCases {
           },
           once,
         },
-        { actor: "firstmate", via: "tool", decision: null, cardId: offer.cardId },
+        { actor: "gm", via: "tool", decision: null, cardId: offer.cardId },
       );
       sent.push(id);
     }
@@ -737,7 +737,7 @@ export class CorrectionCases {
           );
         if (result.status === "kept")
           this.options.inbox.enqueueWake(
-            FIRSTMATE_RECIPIENT,
+            GM_RECIPIENT,
             {
               facts: { kind: "correction-review", inputId: id, source: input.source, saved: true },
               once: "correction-guidance",
@@ -781,7 +781,7 @@ const filled = (sentence: string, html: string) =>
   escapeCardText(sentence).replace(escapeCardText(SLOT), () => html);
 
 /**
- * The Keep card's body, in the captain's language. A replacement holds the
+ * The Keep card's body, in the person's language. A replacement holds the
  * current and proposed wording in the old and new wording figure, which every
  * reader draws with its labels and marks (docs/card-authoring.md, "Old and new
  * wording"); the proposed wording is what Keep saves, so it is written exactly
@@ -798,10 +798,10 @@ function offerBody(offer: {
   const words = CORRECTION_OFFER_WORDS;
   const key = offer.taskKey ? escapeCardText(offer.taskKey) : "";
   const source = offer.taskKey
-    ? filled(words.fromTask(SLOT), `<a href="#" data-inf-task="${key}">${key}</a>`)
+    ? filled(words.fromTask(SLOT), `<a href="#" data-gm-task="${key}">${key}</a>`)
     : escapeCardText(words.fromConversation);
   const untilLink = offer.until
-    ? `<a href="#" data-inf-task="${escapeCardText(offer.until.key)}">${escapeCardText(offer.until.key)}</a>`
+    ? `<a href="#" data-gm-task="${escapeCardText(offer.until.key)}">${escapeCardText(offer.until.key)}</a>`
     : "";
   const until = !offer.until
     ? ""
@@ -814,7 +814,7 @@ function offerBody(offer: {
   const wording =
     offer.current === undefined
       ? `<blockquote style="white-space:pre-wrap">${escapeCardText(offer.proposed)}</blockquote>`
-      : `<figure data-inf-wording><blockquote data-inf-before>${escapeCardText(offer.current)}</blockquote><blockquote data-inf-after>${escapeCardText(offer.proposed)}</blockquote></figure>`;
+      : `<figure data-gm-wording><blockquote data-gm-before>${escapeCardText(offer.current)}</blockquote><blockquote data-gm-after>${escapeCardText(offer.proposed)}</blockquote></figure>`;
   return (
     `<p>${
       offer.reach.kind === "project"

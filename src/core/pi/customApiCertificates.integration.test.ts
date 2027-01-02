@@ -121,7 +121,7 @@ it("reviews bounded public CA identities and refuses keys, leaf certificates, du
   const view = reviewCustomApiCertificates(ca);
   expect(view).toHaveLength(1);
   expect(view[0]).toMatchObject({
-    subject: "CN=Firstmate synthetic CA",
+    subject: "CN=GM synthetic CA",
     fingerprint: expect.stringMatching(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/),
   });
   for (const material of [
@@ -178,7 +178,7 @@ it("keeps actual TLS trust scoped with normal hostname, chain and expiry validat
   );
 });
 
-// INF-674: Node rejects a certificate whose signature the approved CA does not
+// Node rejects a certificate whose signature the approved CA does not
 // verify with CERT_SIGNATURE_FAILURE; the person is told the certificate could
 // not be verified, never that the server could not be reached.
 it("refuses a certificate the approved CA did not sign as a certificate failure", async () => {
@@ -216,8 +216,8 @@ it("public material can restart under the same approval, removal/replacement cha
   await expect(client(base).request("models")).rejects.toMatchObject({ category: "certificate" });
 });
 
-// Outside issue #352, claim 1 (reproduced in INF-9893, built as part
-// certificate-refusals of INF-9929's plan): a refused CA file comes back with
+// Outside issue #352, claim 1 (reproduced in an earlier task, built as part
+// certificate-refusals of a plan): a refused CA file comes back with
 // why as a closed reason; the files people export - DER, UTF-16, OpenSSL's
 // attribute lines, comments - give their CA; and a bundle's server
 // certificate, old CA or second copy is left out, named, and never trusted.

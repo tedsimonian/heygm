@@ -3,12 +3,12 @@ import type { Scenario } from "../mockProvider";
 import { sinceLastUser, spawnedTaskOf } from "../providerRequest";
 
 /**
- * FI3-250's hermetic replay, not a claim that a live model obeys: the
- * captain's words (`DEPENDENCY_WAIT_PROMPT`, then the key of the work to
- * wait on) have the Firstmate start a crewmate and link that work as its
- * blocker; the crewmate reports the wait. The work it waits on carries
+ * An earlier task's hermetic replay, not a claim that a live model obeys: the
+ * person's words (`DEPENDENCY_WAIT_PROMPT`, then the key of the work to
+ * wait on) have the GM start a helper and link that work as its
+ * blocker; the helper reports the wait. The work it waits on carries
  * `DEPENDENCY_WAIT_MARKER` in its title, so the host's steer when that work
- * closes names it, and the resumed crewmate reports what the steer said.
+ * closes names it, and the resumed helper reports what the steer said.
  */
 export const DEPENDENCY_WAIT_PROMPT = "exercise a dependency wait";
 export const DEPENDENCY_WAIT_MARKER = "shared fixture fix";
@@ -18,17 +18,17 @@ export const DEPENDENCY_RESUMED_REPORT = "Resumed after the wait ended:";
 
 function dependencyWaitMove(
   body: string,
-  firstmate: boolean,
+  gm: boolean,
 ): { calls: ScriptedCall[] } | { text: string } | undefined {
   const { user, results } = sinceLastUser(body);
-  if (firstmate) {
+  if (gm) {
     if (!user.includes("[user]") || !user.includes(DEPENDENCY_WAIT_PROMPT)) return undefined;
     const owner = user.split(DEPENDENCY_WAIT_PROMPT)[1]?.match(/[A-Z0-9]+-\d+/)?.[0] ?? "missing";
     if (results.length === 0)
       return {
         calls: [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: {
               title: DEPENDENCY_WAIT_TITLE,
               goal: `Ship the gauge once ${owner} lands.`,
@@ -70,5 +70,5 @@ function dependencyWaitMove(
 
 export const dependencyWait: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) =>
-    wantsStream ? dependencyWaitMove(body, isFirstmate) : undefined;
+  ({ body, isGm, wantsStream }) =>
+    wantsStream ? dependencyWaitMove(body, isGm) : undefined;

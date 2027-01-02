@@ -7,8 +7,8 @@ import { openInMemoryDatabase } from "./storage/db";
 import { SettingsStore } from "./storage/settingsStore";
 
 /**
- * INF-10175's goal: the Web search list shows a switch for Codex and for
- * Claude while that plan is connected. A crewmate on a computer that runs
+ * An earlier task's goal: the Web search list shows a switch for Codex and for
+ * Claude while that plan is connected. A helper on a computer that runs
  * work searches with that computer's own account (docs/web-search.md, "Where
  * it runs"), so an account held only there shows its row too, and the person
  * can turn it off.

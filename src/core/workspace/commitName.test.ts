@@ -14,13 +14,13 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 /**
- * INF-6779's approved plan, part 1: a crew commit carries the name the
+ * An approved plan, part 1: a studio commit carries the name the
  * computer's saved git settings give, and a command that passes a stand-in
  * name with `-c` cannot replace it. SCR-2867's approved plan, part
  * account-address, puts a connection's Commits as above those settings and
  * the account's private address below them, and HeyGM last.
  */
-describe("a crewmate session's commit name", () => {
+describe("a helper session's commit name", () => {
   let home: string;
   let repo: string;
 
@@ -51,9 +51,9 @@ describe("a crewmate session's commit name", () => {
         "-C",
         repo,
         "-c",
-        "user.name=Crewmate",
+        "user.name=Helper",
         "-c",
-        "user.email=crew@heygm.invalid",
+        "user.email=studio@heygm.invalid",
         "-c",
         "commit.gpgsign=false",
         "commit",
@@ -119,7 +119,7 @@ describe("a crewmate session's commit name", () => {
     expect(await commitWithStandIn(saved())).toBe(fallback);
   });
 
-  // SCR-2867's approved plan, part account-address: a crew commit on a
+  // SCR-2867's approved plan, part account-address: a studio commit on a
   // task whose project lives on GitHub carries, highest first, the
   // connection's Commits as, Git's settings, the signed-in account's private
   // address, then HeyGM. Bounded check: every one of the 2^3
@@ -198,15 +198,15 @@ describe("a crewmate session's commit name", () => {
     );
   });
 
-  // An app started from a crewmate's shell inherits that shell's pair; the
+  // An app started from a helper's shell inherits that shell's pair; the
   // plan reads the name from saved settings alone.
   it("resolves the saved name, not one the app inherited", async () => {
     writeFileSync(
       join(home, ".gitconfig"),
       "[user]\n\tname = Ada Lovelace\n\temail = ada@example.com\n",
     );
-    vi.stubEnv("GIT_AUTHOR_NAME", "Crewmate");
-    vi.stubEnv("GIT_AUTHOR_EMAIL", "crew@heygm.invalid");
+    vi.stubEnv("GIT_AUTHOR_NAME", "Helper");
+    vi.stubEnv("GIT_AUTHOR_EMAIL", "studio@heygm.invalid");
 
     expect(await resolveCommitName(repo)).toEqual({
       name: "Ada Lovelace",

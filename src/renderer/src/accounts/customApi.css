@@ -1,4 +1,4 @@
-.fm-custom-api {
+.gm-custom-api {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -10,67 +10,67 @@
   border-radius: var(--radius-m);
   min-width: 0;
 }
-.fm-custom-api h3 {
+.gm-custom-api h3 {
   margin: 0;
   color: var(--fg-1);
   font-size: var(--text-md);
   font-weight: 500;
 }
-.fm-custom-api p {
+.gm-custom-api p {
   margin: 0;
 }
-.fm-custom-api label {
+.gm-custom-api label {
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
-.fm-custom-hint {
+.gm-custom-hint {
   font-size: var(--text-sm);
   color: var(--fg-3);
 }
-.fm-custom-hint b {
+.gm-custom-hint b {
   font-weight: 500;
   color: var(--fg-2);
 }
-.fm-custom-body {
+.gm-custom-body {
   display: contents;
 }
-.fm-custom-field {
+.gm-custom-field {
   display: grid;
   gap: var(--space-1);
   min-width: 0;
   align-content: start;
 }
-.fm-custom-field-head {
+.gm-custom-field-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   min-width: 0;
 }
-.fm-custom-field-error {
+.gm-custom-field-error {
   font-size: var(--text-sm);
   color: var(--danger);
   overflow-wrap: anywhere;
 }
-.fm-custom-field-error:is([data-custom-reasoning-refused], [data-custom-cache-refused]) {
+.gm-custom-field-error:is([data-custom-reasoning-refused], [data-custom-cache-refused]) {
   grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-2);
 }
-.fm-custom-two {
+.gm-custom-two {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: var(--space-2);
 }
-.fm-custom-keyrow {
+.gm-custom-keyrow {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--space-2);
 }
-.fm-custom-link {
+.gm-custom-link {
   border: none;
   padding: 0;
   background: none;
@@ -80,14 +80,14 @@
   cursor: pointer;
   border-radius: var(--radius-s);
 }
-.fm-custom-link:hover:not(:disabled) {
+.gm-custom-link:hover:not(:disabled) {
   text-decoration: underline;
 }
-.fm-custom-link:disabled {
+.gm-custom-link:disabled {
   opacity: 0.5;
   cursor: default;
 }
-.fm-custom-api select {
+.gm-custom-api select {
   width: 100%;
 }
 /*
@@ -95,31 +95,31 @@
  * fields draw their fill and text from these tokens inline, so they are
  * changed here rather than overridden.
  */
-.fm-custom-api input:read-only:not([type="checkbox"]),
-.fm-custom-api fieldset:disabled input:not([type="checkbox"]),
-.fm-custom-api select:disabled {
+.gm-custom-api input:read-only:not([type="checkbox"]),
+.gm-custom-api fieldset:disabled input:not([type="checkbox"]),
+.gm-custom-api select:disabled {
   --surface-input: transparent;
   --fg-1: var(--fg-2);
   background: var(--surface-input);
   color: var(--fg-1);
 }
-.fm-custom-api input:focus-visible,
-.fm-custom-conn input:focus-visible,
-.fm-custom-api summary:focus-visible,
-.fm-custom-link:focus-visible,
-.fm-custom-pick:focus-visible {
+.gm-custom-api input:focus-visible,
+.gm-custom-conn input:focus-visible,
+.gm-custom-api summary:focus-visible,
+.gm-custom-link:focus-visible,
+.gm-custom-pick:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
-.fm-custom-choice {
+.gm-custom-choice {
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
 }
-.fm-custom-choice input {
+.gm-custom-choice input {
   margin-top: 1px;
 }
-.fm-custom-http {
+.gm-custom-http {
   border: 1px solid var(--warn);
   background: var(--warn-dim);
   border-radius: var(--radius-s);
@@ -127,10 +127,10 @@
   display: grid;
   gap: var(--space-1);
 }
-.fm-custom-http[data-invalid] {
+.gm-custom-http[data-invalid] {
   border-color: var(--danger);
 }
-.fm-custom-box {
+.gm-custom-box {
   border: 1px solid var(--line-1);
   border-radius: var(--radius-s);
   padding: var(--space-3);
@@ -139,55 +139,55 @@
   display: grid;
   gap: var(--space-2);
 }
-.fm-custom-box legend {
+.gm-custom-box legend {
   color: var(--fg-1);
   font-weight: 500;
   font-size: var(--text-sm);
 }
-.fm-custom-certificates {
+.gm-custom-certificates {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
   gap: var(--space-2);
 }
-.fm-custom-headers {
+.gm-custom-headers {
   display: grid;
   gap: var(--space-2);
 }
-.fm-custom-headers summary {
+.gm-custom-headers summary {
   font-size: var(--text-sm);
   color: var(--fg-2);
   cursor: pointer;
   border-radius: var(--radius-s);
 }
-.fm-custom-header {
+.gm-custom-header {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: var(--space-2);
   margin-block: var(--space-1);
 }
-.fm-custom-header-actions {
+.gm-custom-header-actions {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: var(--space-2);
 }
-.fm-custom-models {
+.gm-custom-models {
   display: grid;
   gap: var(--space-2);
 }
-.fm-custom-models-head {
+.gm-custom-models-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
 }
-.fm-custom-models-title {
+.gm-custom-models-title {
   color: var(--fg-1);
   font-weight: 500;
 }
-.fm-custom-avail {
+.gm-custom-avail {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
@@ -196,10 +196,10 @@
   border: 1px dashed var(--line-2);
   border-radius: var(--radius-s);
 }
-.fm-custom-avail p {
+.gm-custom-avail p {
   width: 100%;
 }
-.fm-custom-pick {
+.gm-custom-pick {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--fg-1);
@@ -209,48 +209,48 @@
   padding: 2px var(--space-2);
   cursor: pointer;
 }
-.fm-custom-pick:hover:not(:disabled) {
+.gm-custom-pick:hover:not(:disabled) {
   background: var(--bg-3);
 }
-.fm-custom-pick:disabled {
+.gm-custom-pick:disabled {
   color: var(--fg-3);
   cursor: default;
 }
 /* Words beside a model ID read as words, not as part of the ID. */
-.fm-custom-pick-note {
+.gm-custom-pick-note {
   font-family: var(--font-ui);
 }
-.fm-custom-rows {
+.gm-custom-rows {
   display: grid;
   gap: var(--space-1);
 }
-.fm-custom-cols,
-.fm-custom-row {
+.gm-custom-cols,
+.gm-custom-row {
   display: grid;
   grid-template-columns: 12px minmax(0, 1fr) 104px 104px 28px;
   gap: var(--space-2);
   align-items: center;
 }
-.fm-custom-cols {
+.gm-custom-cols {
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
-.fm-custom-row input,
-.fm-custom-row select {
+.gm-custom-row input,
+.gm-custom-row select {
   height: calc(var(--space-6) + var(--space-2));
 }
-.fm-custom-row-dot {
+.gm-custom-row-dot {
   display: grid;
   place-items: center;
 }
-.fm-custom-row-error {
+.gm-custom-row-error {
   grid-column: 2 / -1;
 }
-.fm-custom-sizes-offer {
+.gm-custom-sizes-offer {
   grid-column: 2 / 5;
   margin: 0;
 }
-.fm-custom-summary {
+.gm-custom-summary {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -258,44 +258,44 @@
   font-size: var(--text-sm);
   color: var(--danger);
 }
-.fm-custom-summary p {
+.gm-custom-summary p {
   width: 100%;
 }
-.fm-custom-foot {
+.gm-custom-foot {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   flex-wrap: wrap;
   padding-top: var(--space-1);
 }
-.fm-custom-foot > :first-child {
+.gm-custom-foot > :first-child {
   flex: 1;
   min-width: 200px;
 }
 /* Under Save, at its end: how many models Save will check. */
-.fm-custom-save-plan {
+.gm-custom-save-plan {
   margin: 0;
   text-align: end;
 }
-.fm-custom-choices {
+.gm-custom-choices {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
-.fm-custom-mono {
+.gm-custom-mono {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   overflow-wrap: anywhere;
 }
 
-.fm-custom-list {
+.gm-custom-list {
   display: grid;
   gap: var(--space-3);
 }
-.fm-custom-list:not(:empty) {
+.gm-custom-list:not(:empty) {
   margin-top: var(--space-3);
 }
-.fm-custom-conn {
+.gm-custom-conn {
   display: grid;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
@@ -306,60 +306,60 @@
   border-radius: var(--radius-m);
   min-width: 0;
 }
-.fm-custom-conn p {
+.gm-custom-conn p {
   margin: 0;
 }
 /* The Connection file row: which file this computer reads, and how its newest read went. */
-.fm-custom-file {
+.gm-custom-file {
   display: grid;
   gap: var(--space-1);
   padding: 0 var(--space-4);
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
-.fm-custom-file-line {
+.gm-custom-file-line {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   min-width: 0;
 }
-.fm-custom-file-title {
+.gm-custom-file-title {
   color: var(--fg-3);
   white-space: nowrap;
 }
-.fm-custom-file-path {
+.gm-custom-file-path {
   min-width: 0;
   font-size: var(--text-xs);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.fm-custom-file-typed {
+.gm-custom-file-typed {
   display: flex;
   flex: 1;
   gap: var(--space-2);
   min-width: 0;
 }
-.fm-custom-file .fm-custom-hint {
+.gm-custom-file .gm-custom-hint {
   margin: 0;
 }
-.fm-custom-conn-head {
+.gm-custom-conn-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-3);
 }
-.fm-custom-conn-head h3 {
+.gm-custom-conn-head h3 {
   margin: 0;
   font-size: var(--text-base);
   font-weight: 500;
   color: var(--fg-1);
 }
-.fm-custom-address {
+.gm-custom-address {
   color: var(--fg-2);
   min-width: 0;
 }
-.fm-custom-tag {
+.gm-custom-tag {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   border-radius: var(--radius-pill);
@@ -368,58 +368,58 @@
   color: var(--fg-3);
   white-space: nowrap;
 }
-.fm-custom-tag[data-tone="ok"] {
+.gm-custom-tag[data-tone="ok"] {
   color: var(--ok);
   border-color: var(--ok);
 }
-.fm-custom-tag[data-tone="warn"] {
+.gm-custom-tag[data-tone="warn"] {
   color: var(--warn);
   border-color: var(--warn);
 }
 /* What a connection's allowance reader read (docs/custom-api.md, "An allowance reader"). */
-.fm-custom-allowance {
+.gm-custom-allowance {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px var(--space-4);
 }
-.fm-custom-allowance-note {
+.gm-custom-allowance-note {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--fg-3);
 }
-.fm-custom-allowance-note[data-tone="danger"] {
+.gm-custom-allowance-note[data-tone="danger"] {
   color: var(--danger);
 }
-.fm-custom-allowance-note[data-tone="warn"] {
+.gm-custom-allowance-note[data-tone="warn"] {
   color: var(--warn);
 }
-.fm-custom-allowance-note[data-tone="ok"] {
+.gm-custom-allowance-note[data-tone="ok"] {
   color: var(--ok);
 }
 /* A pay-per-use row's month (docs/usage.md): its Add prices reads as part of the line. */
-.fm-spend-link {
+.gm-spend-link {
   font-family: inherit;
   font-size: inherit;
 }
-.fm-custom-acts {
+.gm-custom-acts {
   margin-inline-start: auto;
   display: flex;
   gap: var(--space-1);
 }
 /* One Use action per computer in reach: unwrapped, the row would widen the card's one grid
    column past its border and push Edit, Disconnect and the model status out of sight. */
-.fm-custom-acts[data-custom-use-there] {
+.gm-custom-acts[data-custom-use-there] {
   flex-wrap: wrap;
 }
-.fm-custom-lrow {
+.gm-custom-lrow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(120px, max-content) 110px;
   gap: var(--space-2);
   align-items: center;
   min-height: 28px;
 }
-.fm-custom-lcols {
+.gm-custom-lcols {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-label);
@@ -428,50 +428,50 @@
   padding-bottom: var(--space-1);
   min-height: 0;
 }
-.fm-custom-model-id {
+.gm-custom-model-id {
   color: var(--fg-1);
 }
 /* A model's own facts sit beside its id, so the status column keeps one width on every line. */
-.fm-custom-model-cell {
+.gm-custom-model-cell {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   min-width: 0;
 }
-.fm-custom-status {
+.gm-custom-status {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
 }
-.fm-custom-lrow .fm-custom-choice {
+.gm-custom-lrow .gm-custom-choice {
   align-items: center;
   cursor: pointer;
 }
-.fm-custom-lrow .fm-custom-choice input {
+.gm-custom-lrow .gm-custom-choice input {
   margin: 0;
 }
 /* A choice off for a reason stays a Tab stop (aria-disabled) and looks as a disabled one does. */
-.fm-custom-lrow .fm-custom-choice:has(input:disabled, input[aria-disabled="true"]) {
+.gm-custom-lrow .gm-custom-choice:has(input:disabled, input[aria-disabled="true"]) {
   color: var(--fg-3);
   cursor: not-allowed;
 }
-.fm-custom-lrow .fm-custom-choice input[aria-disabled="true"] {
+.gm-custom-lrow .gm-custom-choice input[aria-disabled="true"] {
   opacity: 0.4;
 }
-.fm-custom-lock {
+.gm-custom-lock {
   color: var(--fg-3);
 }
-.fm-custom-disconnect {
+.gm-custom-disconnect {
   display: grid;
   gap: var(--space-2);
   padding-top: var(--space-2);
   border-top: 1px solid var(--line-1);
 }
-.fm-custom-disconnect .fm-custom-acts {
+.gm-custom-disconnect .gm-custom-acts {
   margin-inline-start: 0;
 }
 
-.fm-custom-overlay {
+.gm-custom-overlay {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -482,41 +482,41 @@
   background: color-mix(in srgb, var(--bg-0) 80%, transparent);
   backdrop-filter: var(--blur-overlay);
 }
-.fm-custom-dialog {
+.gm-custom-dialog {
   width: min(600px, 100%);
   max-height: calc(100dvh - 2 * var(--space-4));
   overflow-y: auto;
   text-align: start;
   border-radius: var(--radius-m);
 }
-.fm-custom-dialog > .fm-custom-api {
+.gm-custom-dialog > .gm-custom-api {
   background: var(--bg-2);
   box-shadow: var(--shadow-2);
 }
 
-.fm-custom-capabilities {
+.gm-custom-capabilities {
   grid-column: 2 / 5;
   display: grid;
   grid-template-columns: subgrid;
   gap: var(--space-2);
 }
-.fm-custom-capabilities > .fm-custom-field:first-child {
+.gm-custom-capabilities > .gm-custom-field:first-child {
   grid-column: 1 / 3;
 }
-.fm-custom-capabilities .fm-custom-hint {
+.gm-custom-capabilities .gm-custom-hint {
   grid-column: 1 / -1;
 }
 
-.fm-custom-price {
+.gm-custom-price {
   grid-column: 2 / 5;
 }
-.fm-custom-price-body {
+.gm-custom-price-body {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-2);
   margin-block-start: var(--space-2);
 }
-.fm-custom-price summary {
+.gm-custom-price summary {
   inline-size: fit-content;
   font-size: var(--text-sm);
   color: var(--fg-2);
@@ -524,16 +524,16 @@
   border-radius: var(--radius-s);
 }
 /* The row sizes its text fields; the switch keeps its own size. */
-.fm-custom-row .fm-custom-price-free input {
+.gm-custom-row .gm-custom-price-free input {
   height: auto;
 }
-.fm-custom-price-name,
-.fm-custom-price-free,
-.fm-custom-price .fm-custom-hint {
+.gm-custom-price-name,
+.gm-custom-price-free,
+.gm-custom-price .gm-custom-hint {
   grid-column: 1 / -1;
 }
 
-.fm-custom-command-approval pre {
+.gm-custom-command-approval pre {
   margin: var(--space-2) 0;
   color: var(--fg-1);
   font-family: var(--font-mono);
@@ -542,28 +542,28 @@
   overflow-wrap: anywhere;
 }
 
-.fm-custom-tag[data-tone="danger"] {
+.gm-custom-tag[data-tone="danger"] {
   color: var(--danger);
   border-color: var(--danger);
 }
 /* The listed models' filter, its count and Add N shown, on one line above the picks. */
-.fm-custom-pick-tools {
+.gm-custom-pick-tools {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   width: 100%;
 }
-.fm-custom-pick-tools > :first-child {
+.gm-custom-pick-tools > :first-child {
   flex: 1 1 180px;
   min-width: 0;
 }
-.fm-custom-pick-count {
+.gm-custom-pick-count {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--fg-3);
 }
-.fm-custom-pick[aria-pressed="true"] {
+.gm-custom-pick[aria-pressed="true"] {
   color: var(--fg-2);
   border-color: var(--accent);
 }

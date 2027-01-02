@@ -15,7 +15,7 @@ import {
 } from "../../../tests/helpers/remoteLoginHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE } from "../../../tests/helpers/sshServer";
-import { STAND_IN_APP, standInFirstmate } from "../../../tests/helpers/standInFirstmate";
+import { STAND_IN_APP, standInGm } from "../../../tests/helpers/standInGm";
 import type { FarBuilds } from "./farBuilds";
 import { type HomeReach, homeAt } from "./homeAt";
 import { DevicePairing } from "./pairing";
@@ -24,12 +24,12 @@ import type { DeviceSetupEvent, Look } from "./remoteLogin";
 import type { SshProgram } from "./ssh";
 
 /**
- * INF-6207's approved plan, part 2: the welcome screen's Another computer
- * sets the first mate up on that computer over SSH - its key line first,
+ * An approved plan, part 2: the welcome screen's Another computer
+ * sets the GM up on that computer over SSH - its key line first,
  * the person's own SSH, its system, the copy kept in that account's
  * Applications folder, then the copy's own `start-at-boot`. The other
  * computer is a real SSH server on loopback with an account folder of its
- * own, and the copy is the stand-in Firstmate, which writes down how it was
+ * own, and the copy is the stand-in GM, which writes down how it was
  * started.
  */
 
@@ -38,7 +38,7 @@ vi.setConfig({ testTimeout: 15_000 });
 
 afterEach(closeEach);
 
-/** A Linux computer starts the first mate at every restart only with systemd. */
+/** A Linux computer starts the GM at every restart only with systemd. */
 const SYSTEMD = process.platform !== "linux" || existsSync("/run/systemd/system");
 
 async function setUp(boot = 0, hears?: (event: DeviceSetupEvent) => void) {
@@ -48,7 +48,7 @@ async function setUp(boot = 0, hears?: (event: DeviceSetupEvent) => void) {
   const bundle =
     boot === 0
       ? standInBundle(record)
-      : standInFirstmate(record, THEIR_UID, { joined: "at-login", updated: "running", boot });
+      : standInGm(record, THEIR_UID, { joined: "at-login", updated: "running", boot });
   const at = await home({
     ssh: sshd.ssh({ remote: them.env }),
     bundle,
@@ -57,97 +57,94 @@ async function setUp(boot = 0, hears?: (event: DeviceSetupEvent) => void) {
   return { sshd, them, record, at };
 }
 
-describe.runIf(SSH_SERVER_AVAILABLE && SYSTEMD)(
-  "setting the first mate up on another computer",
-  () => {
-    it("asks the key line first, then keeps the copy in that account's Applications and starts it at boot", async () => {
-      const { sshd, them, record, at } = await setUp();
-      const asked = await at.remote.homeAt(sshd.address);
-      if (!("asks" in asked) || asked.asks !== "confirm") throw new Error("No key line.");
-      // Nothing reached that account before the yes.
-      expect(existsSync(record)).toBe(false);
+describe.runIf(SSH_SERVER_AVAILABLE && SYSTEMD)("setting the GM up on another computer", () => {
+  it("asks the key line first, then keeps the copy in that account's Applications and starts it at boot", async () => {
+    const { sshd, them, record, at } = await setUp();
+    const asked = await at.remote.homeAt(sshd.address);
+    if (!("asks" in asked) || asked.asks !== "confirm") throw new Error("No key line.");
+    // Nothing reached that account before the yes.
+    expect(existsSync(record)).toBe(false);
 
-      const answer = await at.remote.homeAt(sshd.address, { confirm: asked.line });
-      expect(answer).toMatchObject({
-        started: true,
-        address: sshd.address,
-        name: "Mac mini",
-        lingerOff: expect.any(Boolean),
-        waitsForLogin: expect.any(Boolean),
-        private: expect.any(Boolean),
-      });
-      expect(readFileSync(record, "utf8")).toBe("started: start-at-boot\n");
-      expect(existsSync(join(them.home, "Applications", STAND_IN_APP))).toBe(true);
-      expect(at.lines()).toEqual([
-        remoteLoginWords.reaching(sshd.address),
-        remoteLoginWords.settingUp("Mac mini"),
-        remoteLoginWords.starting("Mac mini"),
-      ]);
-      // It started a first mate there; it added no computer here.
-      expect(at.pairing.list()).toEqual([]);
+    const answer = await at.remote.homeAt(sshd.address, { confirm: asked.line });
+    expect(answer).toMatchObject({
+      started: true,
+      address: sshd.address,
+      name: "Mac mini",
+      lingerOff: expect.any(Boolean),
+      waitsForLogin: expect.any(Boolean),
+      private: expect.any(Boolean),
     });
+    expect(readFileSync(record, "utf8")).toBe("started: start-at-boot\n");
+    expect(existsSync(join(them.home, "Applications", STAND_IN_APP))).toBe(true);
+    expect(at.lines()).toEqual([
+      remoteLoginWords.reaching(sshd.address),
+      remoteLoginWords.settingUp("Mac mini"),
+      remoteLoginWords.starting("Mac mini"),
+    ]);
+    // It started a GM there; it added no computer here.
+    expect(at.pairing.list()).toEqual([]);
+  });
 
-    it("stops at the start step when the copy's start-at-boot fails, naming that computer", async () => {
-      const { sshd, record, at } = await setUp(1);
-      const asked = await at.remote.homeAt(sshd.address);
-      if (!("asks" in asked) || asked.asks !== "confirm") throw new Error("No key line.");
-      expect(await at.remote.homeAt(sshd.address, { confirm: asked.line })).toEqual({
-        refused: "not-started",
-        step: "start",
-        name: "Mac mini",
-      });
-      expect(readFileSync(record, "utf8")).toBe("started: start-at-boot\n");
+  it("stops at the start step when the copy's start-at-boot fails, naming that computer", async () => {
+    const { sshd, record, at } = await setUp(1);
+    const asked = await at.remote.homeAt(sshd.address);
+    if (!("asks" in asked) || asked.asks !== "confirm") throw new Error("No key line.");
+    expect(await at.remote.homeAt(sshd.address, { confirm: asked.line })).toEqual({
+      refused: "not-started",
+      step: "start",
+      name: "Mac mini",
     });
+    expect(readFileSync(record, "utf8")).toBe("started: start-at-boot\n");
+  });
 
-    it("stops at the next step after Cancel, and deletes the copy it sent before anything started", async () => {
-      let cancel = () => {};
-      let cancelled = false;
-      const { sshd, them, record, at } = await setUp(0, (event) => {
-        // Cancel pressed once the copy is under way.
-        if (cancelled || event.copy?.state !== "preparing") return;
-        cancelled = true;
-        cancel();
-      });
-      cancel = () => at.remote.cancelHomeAt(sshd.address);
-      const asked = await at.remote.homeAt(sshd.address);
-      if (!("asks" in asked) || asked.asks !== "confirm") throw new Error("No key line.");
-      expect(await at.remote.homeAt(sshd.address, { confirm: asked.line })).toEqual({
-        refused: "cancelled",
-        step: "send",
-        name: "Mac mini",
-      });
-      expect(cancelled).toBe(true);
-      expect(existsSync(join(them.home, "Applications", STAND_IN_APP))).toBe(false);
-      expect(existsSync(record)).toBe(false);
+  it("stops at the next step after Cancel, and deletes the copy it sent before anything started", async () => {
+    let cancel = () => {};
+    let cancelled = false;
+    const { sshd, them, record, at } = await setUp(0, (event) => {
+      // Cancel pressed once the copy is under way.
+      if (cancelled || event.copy?.state !== "preparing") return;
+      cancelled = true;
+      cancel();
     });
+    cancel = () => at.remote.cancelHomeAt(sshd.address);
+    const asked = await at.remote.homeAt(sshd.address);
+    if (!("asks" in asked) || asked.asks !== "confirm") throw new Error("No key line.");
+    expect(await at.remote.homeAt(sshd.address, { confirm: asked.line })).toEqual({
+      refused: "cancelled",
+      step: "send",
+      name: "Mac mini",
+    });
+    expect(cancelled).toBe(true);
+    expect(existsSync(join(them.home, "Applications", STAND_IN_APP))).toBe(false);
+    expect(existsSync(record)).toBe(false);
+  });
 
-    it("offers to connect where HeyGM already runs for that account, sending nothing", async () => {
-      const sshd = await server();
-      const data = join(scratchDir("heygm-far-home-"), "data");
-      const pairing = new DevicePairing({ dir: join(data, "devices"), interfaces: () => ({}) });
-      pairings.push(pairing);
-      doors.push(
-        await PhoneDoor.open({
-          dir: join(data, PHONE_DOOR_FOLDER),
-          invite: () => pairing.invite({ kind: "mac" }),
-          listening: async () => {},
-        }),
-      );
-      const them = otherUser({ HEYGM_USER_DATA_DIR: data });
-      const record = join(scratchDir("heygm-home-record-"), "started");
-      const at = await home({ ssh: sshd.ssh({ remote: them.env }), bundle: standInBundle(record) });
-      const asked = await at.remote.homeAt(sshd.address);
-      if (!("asks" in asked) || asked.asks !== "confirm") throw new Error("No key line.");
-      expect(await at.remote.homeAt(sshd.address, { confirm: asked.line })).toEqual({
-        asks: "runs",
-        address: sshd.address,
-        name: "Mac mini",
-      });
-      expect(existsSync(record)).toBe(false);
-      expect(existsSync(join(them.home, "Applications"))).toBe(false);
+  it("offers to connect where HeyGM already runs for that account, sending nothing", async () => {
+    const sshd = await server();
+    const data = join(scratchDir("heygm-far-home-"), "data");
+    const pairing = new DevicePairing({ dir: join(data, "devices"), interfaces: () => ({}) });
+    pairings.push(pairing);
+    doors.push(
+      await PhoneDoor.open({
+        dir: join(data, PHONE_DOOR_FOLDER),
+        invite: () => pairing.invite({ kind: "mac" }),
+        listening: async () => {},
+      }),
+    );
+    const them = otherUser({ HEYGM_USER_DATA_DIR: data });
+    const record = join(scratchDir("heygm-home-record-"), "started");
+    const at = await home({ ssh: sshd.ssh({ remote: them.env }), bundle: standInBundle(record) });
+    const asked = await at.remote.homeAt(sshd.address);
+    if (!("asks" in asked) || asked.asks !== "confirm") throw new Error("No key line.");
+    expect(await at.remote.homeAt(sshd.address, { confirm: asked.line })).toEqual({
+      asks: "runs",
+      address: sshd.address,
+      name: "Mac mini",
     });
-  },
-);
+    expect(existsSync(record)).toBe(false);
+    expect(existsSync(join(them.home, "Applications"))).toBe(false);
+  });
+});
 
 describe.runIf(SSH_SERVER_AVAILABLE && !SYSTEMD)("on a Linux computer without systemd", () => {
   it("stops at checking its system, before sending anything", async () => {
@@ -165,7 +162,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && !SYSTEMD)("on a Linux computer without sy
 
 /**
  * A root sign-in to a Linux computer, from review findings on this setup:
- * the account made for the first mate, its system checked again as that
+ * the account made for the GM, its system checked again as that
  * account, the Ubuntu package installed over root's sign-in, and an SSH
  * drop named with its step and port. The other computer is a stand-in ssh
  * that answers the fixed scripts as a Linux server would; the look and the
@@ -292,7 +289,7 @@ describe("a root sign-in on a Linux computer", () => {
     expect(remembered.get(ACCOUNT)).toEqual(remembered.get(ROOT));
   });
 
-  // INF-9050 part 3 (arm64-devices): Ubuntu setup over SSH passes the far computer's chip.
+  // An earlier task (arm64-devices): Ubuntu setup over SSH passes the far computer's chip.
   it("passes arm64 to the Ubuntu package install on an aarch64 server", async () => {
     const { reach, installs } = reachFor(
       {
@@ -336,7 +333,7 @@ describe("a root sign-in on a Linux computer", () => {
     expect(installs).toEqual([]);
   });
 
-  it("stops where an account runs work for another first mate, or its closed window joined one", async () => {
+  it("stops where an account runs work for another GM, or its closed window joined one", async () => {
     const other = "ssh-ed25519 AAAAother";
     const { reach, installs } = reachFor(
       {

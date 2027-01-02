@@ -10,7 +10,7 @@ import "../../src/renderer/src/settings/devices.css";
 /**
  * Get the app on the phone panel (`src/shared/contract-changes/android-system.md`;
  * design skill components/devices/PhoneView): the plan's android-contract part
- * offers Google Play beside the App Store, and the captain chose to show it
+ * offers Google Play beside the App Store, and the person chose to show it
  * only once the listing is live, so this draws the panel with a listing
  * address passed in.
  */

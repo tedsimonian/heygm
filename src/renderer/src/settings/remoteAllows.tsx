@@ -4,7 +4,7 @@ import { remoteAllowsLine } from "@shared/remoteAccessWords";
 /** The organization's list above the devices, when it limits them. */
 export function RemoteAllowsNotice({ allows }: { allows: readonly RemoteKind[] }) {
   return (
-    <div className="fm-devices-say" data-devices-remote-policy="" role="status">
+    <div className="gm-devices-say" data-devices-remote-policy="" role="status">
       {remoteAllowsLine(allows)}
     </div>
   );

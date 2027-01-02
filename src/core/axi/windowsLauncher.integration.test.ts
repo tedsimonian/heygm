@@ -1,5 +1,6 @@
-import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
 import { join, resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -10,14 +11,14 @@ vi.setConfig({ testTimeout: 15_000 });
 
 const AXI_BIN = resolve(__dirname, "../../../resources/axi-bin");
 const WIN_LAUNCH = join(AXI_BIN, "heygm-win-launch");
-const CREW_SHELL = join(AXI_BIN, "heygm-crew-shell");
+const STUDIO_SHELL = join(AXI_BIN, "heygm-studio-shell");
 
 // On Windows the `.cmd` launchers run both scripts in Git Bash, so these cases do too.
 const windows = process.platform === "win32";
 const BASH = windows ? (windowsBash() ?? "bash") : "/bin/bash";
 const SH = windows ? BASH : "/bin/sh";
 
-const CREW_COMMANDS = [
+const STUDIO_COMMANDS = [
   "heygm-browser-axi",
   "heygm-card-axi",
   "heygm-change-axi",
@@ -111,15 +112,15 @@ function parseWithWinLaunch(cmdline: string, tool = "heygm-integrations-axi", se
   };
 }
 
-describe("Windows task command launchers (INF-9314 part 2)", () => {
-  it("ships identical .cmd launchers for every crew command and none for captain commands", () => {
-    const first = readFileSync(join(AXI_BIN, `${CREW_COMMANDS[0]}.cmd`), "utf8");
+describe("Windows task command launchers", () => {
+  it("ships identical .cmd launchers for every studio command and none for person commands", () => {
+    const first = readFileSync(join(AXI_BIN, `${STUDIO_COMMANDS[0]}.cmd`), "utf8");
     expect(first).toContain("\r\n");
     expect(first).toContain(":from_cmdline\r\n");
     expect(first).toMatch(
-      /:from_cmdline\r\n"[^"\r\n]+" "[^"\r\n]+heygm-crew-shell" --exec "[^"\r\n]+heygm-win-launch"\r\nexit %ERRORLEVEL%\r\n$/,
+      /:from_cmdline\r\n"[^"\r\n]+" "[^"\r\n]+heygm-studio-shell" --exec "[^"\r\n]+heygm-win-launch"\r\nexit %ERRORLEVEL%\r\n$/,
     );
-    for (const name of CREW_COMMANDS) {
+    for (const name of STUDIO_COMMANDS) {
       const cmdPath = join(AXI_BIN, `${name}.cmd`);
       expect(existsSync(cmdPath), `${name}.cmd must exist`).toBe(true);
       expect(readFileSync(cmdPath, "utf8"), `${name}.cmd must match`).toBe(first);
@@ -129,15 +130,15 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
   });
 
   /**
-   * Formal verification (bounded check): no captain command, unknown name, or
+   * Formal verification (bounded check): no person command, unknown name, or
    * path traversal is ever accepted by `heygm-win-launch`.
    */
-  it("refuses captain commands and every tool name outside the crew allowlist", () => {
+  it("refuses person commands and every tool name outside the studio allowlist", () => {
     const rejected = [
       "",
       "heygm-axi",
       "heygm-inbox-axi",
-      "heygm-crew-shell",
+      "heygm-studio-shell",
       "heygm-load-run",
       "heygm-win-launch",
       "heygm-unknown-axi",
@@ -293,7 +294,7 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
     let refusedCount = 0;
     let unicodeQuoteCount = 0;
     for (let c = 0; c < cases; c++) {
-      const tool = pick(CREW_COMMANDS);
+      const tool = pick(STUDIO_COMMANDS);
       const self =
         c % 3 === 0
           ? `C:\\axi-bin\\${tool}.cmd`
@@ -374,8 +375,8 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
     expect(unicodeQuoteCount).toBeGreaterThan(0);
   });
 
-  it("executes target script through heygm-crew-shell --exec without shell-expanding metacharacters", () => {
-    const dir = scratchDir("heygm-crew-shell-exec-");
+  it("executes target script through heygm-studio-shell --exec without shell-expanding metacharacters", () => {
+    const dir = scratchDir("heygm-studio-shell-exec-");
     const marker = join(dir, "pwned");
     const target = join(dir, "echo-argv.sh");
     // Print each received argument NUL-delimited to prove zero expansion.
@@ -390,7 +391,7 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
       `{"a":1,"b":"x & y | z; touch ${marker}"}`,
       "hello 'single' \"double\" world",
     ];
-    const result = spawnSync(SH, [CREW_SHELL, "--exec", target, ...dangerous], {
+    const result = spawnSync(SH, [STUDIO_SHELL, "--exec", target, ...dangerous], {
       env: { PATH: process.env.PATH ?? "/usr/bin:/bin" },
       encoding: "utf8",
     });
@@ -399,4 +400,70 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
     const received = result.stdout === "" ? [] : result.stdout.slice(0, -1).split("\0");
     expect(received).toEqual(dangerous);
   });
+
+  // Issue #2312. Git Bash's curl turns each argument into the ANSI code page
+  // before the app saves it. On a Western European code page only ó becomes
+  // U+FFFD; the other Polish letters lose their marks and never contain
+  // U+FFFD, so the saved field has to equal the whole argument. That conversion
+  // does not happen on Linux, so this case runs on Windows only.
+  it.skipIf(!windows)(
+    "saves a non-ASCII command argument as the whole string (#2312)",
+    async () => {
+      const phrase = "Zażółć gęślą jaźń. Привет. 你好. ’ “ ” —";
+      const dir = scratchDir("axi-letters-");
+      const keyFile = join(dir, "key");
+      writeFileSync(keyFile, "x-heygm-axi-key: abc\n");
+      let saved = "";
+      const server = createServer((request, response) => {
+        const chunks: Buffer[] = [];
+        request.on("data", (chunk: Buffer) => chunks.push(chunk));
+        request.on("end", () => {
+          saved = Buffer.concat(chunks).toString("utf8");
+          response.writeHead(200, { "content-type": "text/plain; charset=utf-8" });
+          response.end("0\nsaved\n");
+        });
+      });
+      await new Promise<void>((resolveListen) => {
+        server.listen(0, "127.0.0.1", () => resolveListen());
+      });
+      try {
+        const address = server.address();
+        if (address === null || typeof address === "string") throw new Error("no port");
+        const result = await new Promise<{ status: number | null; stderr: string; stdout: string }>(
+          (resolveRun, reject) => {
+            // Git Bash keeps $0's last slash as the name boundary. A Windows
+            // backslash makes the whole path the name, and the launcher refuses it.
+            const launcher = join(AXI_BIN, "heygm-task-axi").replaceAll("\\", "/");
+            const child = spawn(SH, [launcher, "progress", "--text", phrase], {
+              env: {
+                ...process.env,
+                HEYGM_AXI_ADDRESS: `127.0.0.1:${address.port}`,
+                HEYGM_AXI_KEY: keyFile,
+                HEYGM_AXI_VERSION: "test",
+              },
+              windowsHide: true,
+            });
+            const out: Buffer[] = [];
+            const err: Buffer[] = [];
+            child.stdout.on("data", (chunk: Buffer) => out.push(chunk));
+            child.stderr.on("data", (chunk: Buffer) => err.push(chunk));
+            child.on("error", reject);
+            child.on("close", (status) => {
+              resolveRun({
+                status,
+                stdout: Buffer.concat(out).toString("utf8"),
+                stderr: Buffer.concat(err).toString("utf8"),
+              });
+            });
+          },
+        );
+        expect(result.status, `${result.stderr}\n${result.stdout}`).toBe(0);
+        expect(new URLSearchParams(saved).getAll("arg")).toEqual(["progress", "--text", phrase]);
+      } finally {
+        await new Promise<void>((resolveClose) => {
+          server.close(() => resolveClose());
+        });
+      }
+    },
+  );
 });

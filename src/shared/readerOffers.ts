@@ -18,7 +18,7 @@ const offerId = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const messageKey = z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/);
 
 /**
- * One choice a runbook's offer row gives the captain: its words are message
+ * One choice a runbook's offer row gives the person: its words are message
  * keys in the runbook's own `messages` files. The effect is read as words so
  * the offer reader can name an unknown one (`readReaderOffers`).
  */
@@ -27,7 +27,7 @@ export const readerOfferChoiceSchema = z.strictObject({
   label: messageKey,
   help: messageKey,
   effect: z.string(),
-  /** The captain's From now on may keep this choice as an automation's standing answer. */
+  /** The person's From now on may keep this choice as an automation's standing answer. */
   stands: z.literal(true).optional(),
   /** The choice a row comes picked with; exactly one per offer. */
   picked: z.literal(true).optional(),
@@ -74,9 +74,9 @@ export type ReaderOfferWords = {
 
 /**
  * What a reader's offer row keeps of its offer when it is kept for the
- * captain: the choices and words the card draws and the click acts on, and
+ * person: the choices and words the card draws and the click acts on, and
  * the brief and shape it files. A runbook changed or turned off while the
- * row waits never changes what the captain's click does.
+ * row waits never changes what the person's click does.
  */
 export type ReaderOfferRow = {
   /** The offer's id, which standing answers and the reader's steers name. */

@@ -79,22 +79,22 @@ it("collects every spec once, isolates app boundaries and serializes voice, pain
     "devices-command.spec.ts",
     "devices-address.spec.ts",
     "devices-ssh.spec.ts",
-    // INF-1129 controls CPU input, but live memory remains; no parallel-lane qualification yet.
+    // An earlier task controls CPU input, but live memory remains; no parallel-lane qualification yet.
     "automatic-placement.spec.ts",
-    // INF-741: a tile's summary lets go when its window loses focus, which another
+    // A tile's summary lets go when its window loses focus, which another
     // window can take on Linux's shared screen.
     "task-board.spec.ts",
     // Its packaged launch ignores the per-test connection-port override.
     "integrations-google.spec.ts",
   ];
   const applicationFiles = [
-    // INF-9124: the tag journeys share workers, never their app data or service stand-ins.
+    // The tag journeys share workers, never their app data or service stand-ins.
     "suggest-tags.spec.ts",
     "task-tag-check.spec.ts",
     "task-tags.spec.ts",
-    // INF-1258: the captain asked to move the reviewed recent journeys into parallel.
+    // The person asked to move the reviewed recent journeys into parallel.
     "copilot-sign-in.spec.ts",
-    "crew-board-delta.spec.ts",
+    "studio-board-delta.spec.ts",
     "integrations-inbox.spec.ts",
     "macos-privacy.spec.ts",
     "move-task.spec.ts",
@@ -109,7 +109,7 @@ it("collects every spec once, isolates app boundaries and serializes voice, pain
     "task-browser-form-reload.spec.ts",
     "task-browser-sign-ins.spec.ts",
     "task-browser-user-agent.spec.ts",
-    "waiting-crewmate.spec.ts",
+    "waiting-helper.spec.ts",
     "phase0-guardrails.spec.ts",
     "card-containment.spec.ts",
     "card-effect-gate.spec.ts",
@@ -120,7 +120,7 @@ it("collects every spec once, isolates app boundaries and serializes voice, pain
     "personal-panels-hardening.spec.ts",
     "settle-effects.spec.ts",
     "rigor-reviewed.spec.ts",
-    "phase2-crewmate.spec.ts",
+    "phase2-helper.spec.ts",
     // The work mode's journey, split in five by owner, keeps its lane.
     "run-work.spec.ts",
     "run-work-command.spec.ts",
@@ -133,7 +133,7 @@ it("collects every spec once, isolates app boundaries and serializes voice, pain
     "task-browser-handoff.spec.ts",
     "task-browser-saved-sign-ins.spec.ts",
     "task-browser-view.spec.ts",
-    // INF-741: reviewed and run under the parallel lanes' load.
+    // Reviewed and run under the parallel lanes' load.
     "phase4-cards.spec.ts",
     "personal-panels.spec.ts",
     "phase7-shellops.spec.ts",
@@ -146,7 +146,7 @@ it("collects every spec once, isolates app boundaries and serializes voice, pain
       file,
     ).toBe(true);
   }
-  // INF-2987: the journey groups split each lane's files as Playwright assigns them.
+  // The journey groups split each lane's files as Playwright assigns them.
   const filesIn = (lanes: string[]) =>
     [
       ...new Set(
@@ -278,7 +278,7 @@ it("reports every failure and still runs later tests and the desktop lane", () =
   expect(desktop?.start).toBeGreaterThanOrEqual(lastApplication);
 }, 60_000);
 
-// INF-2480 and INF-2641's mac-filter: main's Mac lane runs only the tests tagged
+// Earlier tasks' mac-filter: main's Mac lane runs only the tests tagged
 // MAC_ONLY_TAG. The command line's --grep skips the desktop lane, the others'
 // teardown, which ran every untagged journey too; the config's tag reaches
 // every lane, and desktop still runs after the parallel lanes.

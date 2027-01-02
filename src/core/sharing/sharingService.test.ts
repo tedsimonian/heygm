@@ -11,12 +11,12 @@ import type { TelemetryClient } from "../telemetry";
 import { seedProject } from "../workspace/seedProject";
 import {
   CONTRIBUTION_PREVIEW_LIMIT,
-  crewMilestoneFor,
   DIAGNOSTICS_PENDING_CAP,
   DIAGNOSTICS_RETRY_MS,
   DIAGNOSTICS_SENT_KEEP,
   SharingService,
   type SharingServiceOptions,
+  studioMilestoneFor,
 } from "./sharingService";
 
 /**
@@ -66,8 +66,8 @@ function decision(id: string, endedAt: number, taskIds: string[]): DecisionRecor
     startedAt: endedAt - 1,
     endedAt,
     producer: {
-      actor: "firstmate",
-      role: "firstmate",
+      actor: "gm",
+      role: "gm",
       model: { provider: "openai", id: "gpt-test" },
       accountId: "account-1",
       thinkingLevel: "low",
@@ -108,15 +108,15 @@ function setup(overrides: Partial<SharingServiceOptions> = {}) {
   });
   const settings = new SettingsStore(db);
   const raw = new RecordingClient();
-  const pushes: PushPayload<"inf:sharing">[] = [];
+  const pushes: PushPayload<"gm:sharing">[] = [];
   let minted = 0;
   const service = new SharingService({
     settings,
     emit: (channel, payload) => {
-      if (channel === "inf:sharing") pushes.push(payload as PushPayload<"inf:sharing">);
+      if (channel === "gm:sharing") pushes.push(payload as PushPayload<"gm:sharing">);
     },
     raw,
-    telemetryConfig: { websiteID: "site-1", app: "firstmate-3000", version: "1.2.3" },
+    telemetryConfig: { websiteID: "site-1", app: "heygm", version: "1.2.3" },
     destination: "a.example.com",
     decisions: {
       list: (since, limit) => tasks.decisionBacklog(since, limit),
@@ -144,7 +144,7 @@ function relaunch(settings: SettingsStore, raw: RecordingClient): SharingService
     settings,
     emit: () => {},
     raw,
-    telemetryConfig: { websiteID: "site-1", app: "firstmate-3000", version: "1.2.3" },
+    telemetryConfig: { websiteID: "site-1", app: "heygm", version: "1.2.3" },
     destination: "a.example.com",
     decisions: { list: () => [], count: () => 0 },
     now: () => 10_001,
@@ -182,8 +182,8 @@ describe("SharingService - diagnostics", () => {
       payload: {
         website: "site-1",
         hostname: "app",
-        title: "Firstmate 3000",
-        url: "app://firstmate-3000/app_launch",
+        title: "HeyGM",
+        url: "app://heygm/app_launch",
         name: "app_launch",
         data: { version: "1.2.3" },
         timestamp: 10,
@@ -207,7 +207,7 @@ describe("SharingService - diagnostics", () => {
     expect(service.preview().diagnostics.pending).toEqual([]);
 
     tick();
-    service.record({ name: "main_agent_turn_end", data: { trigger: "captain" } });
+    service.record({ name: "main_agent_turn_end", data: { trigger: "person" } });
     service.record({
       name: "main_agent_turn_failed",
       data: { trigger: "operation", reason: "provider" },
@@ -216,7 +216,7 @@ describe("SharingService - diagnostics", () => {
     expect(raw.sent.slice(2).map(payloadOf)).toEqual([
       expect.objectContaining({
         name: "main_agent_turn_end",
-        data: { trigger: "captain", version: "1.2.3" },
+        data: { trigger: "person", version: "1.2.3" },
         id: installId(1),
       }),
       expect.objectContaining({
@@ -274,7 +274,7 @@ describe("SharingService - diagnostics", () => {
       pending: [],
     });
     service.markViewed("diagnostics");
-    service.record({ name: "main_agent_turn_end", data: { trigger: "captain" } });
+    service.record({ name: "main_agent_turn_end", data: { trigger: "person" } });
     await drain();
     expect(raw.sent).toEqual([]);
     expect(service.preview().diagnostics.pending).toEqual([]);
@@ -283,7 +283,7 @@ describe("SharingService - diagnostics", () => {
     service.setSwitch("diagnostics", true);
     expect(service.get().diagnostics.installId).toBe(installId(2));
     // Shown once already: on again sends without a second showing.
-    service.record({ name: "main_agent_turn_end", data: { trigger: "captain" } });
+    service.record({ name: "main_agent_turn_end", data: { trigger: "person" } });
     await drain();
     expect(raw.sent.map((body) => payloadOf(body).id)).toEqual([installId(2)]);
   });
@@ -328,8 +328,8 @@ describe("SharingService - diagnostics", () => {
         installId: installId(9),
         pending: [
           { at: 1, name: "conversation", data: { text: "hello" } },
-          { at: 2, name: "main_agent_turn_end", data: { trigger: "captain", prompt: "hi" } },
-          { at: 3, name: "main_agent_turn_end", data: { trigger: "captain" } },
+          { at: 2, name: "main_agent_turn_end", data: { trigger: "person", prompt: "hi" } },
+          { at: 3, name: "main_agent_turn_end", data: { trigger: "person" } },
         ],
       },
     });
@@ -379,7 +379,7 @@ describe("SharingService - diagnostics", () => {
     const { service, raw } = setup({ destination: null });
     service.start();
     service.markViewed("diagnostics");
-    service.record({ name: "main_agent_turn_end", data: { trigger: "captain" } });
+    service.record({ name: "main_agent_turn_end", data: { trigger: "person" } });
     await drain();
     expect(raw.sent).toEqual([]);
     expect(service.get().diagnostics).toMatchObject({ enabled: true, sentAt: null, pending: [] });
@@ -390,7 +390,7 @@ describe("SharingService - diagnostics", () => {
     const { service } = setup();
     service.start();
     for (let index = 0; index < DIAGNOSTICS_PENDING_CAP + 5; index += 1) {
-      service.record({ name: "main_agent_turn_end", data: { trigger: "captain" } });
+      service.record({ name: "main_agent_turn_end", data: { trigger: "person" } });
     }
     expect(service.get().diagnostics.pending).toHaveLength(DIAGNOSTICS_PENDING_CAP);
     // The first-run beginning is what stays.
@@ -419,7 +419,7 @@ describe("SharingService - diagnostics", () => {
 });
 
 /**
- * INF-2631, the captain's "Approve and build" on a phone's usage events
+ * The person's "Approve and build" on a phone's usage events
  * going through its computer, gated on the computer's own switch: hostname
  * ios, title HeyGM, the phone's own install ID, kept on the computer.
  */
@@ -497,7 +497,7 @@ describe("SharingService - a phone's events", () => {
     ).toBe(false);
   });
 
-  // The Android crew scene's goal (INF-10376): "The settled level goes to anonymous diagnostics where diagnostics are on".
+  // The Android studio scene's goal: "The settled level goes to anonymous diagnostics where diagnostics are on".
   it("the Android scene's settled level goes out with only its kind, level and version", async () => {
     const { service, raw } = setup();
     service.start();
@@ -687,7 +687,7 @@ describe("SharingService - an administrator's policy", () => {
     lock(true);
     service.start();
     service.markViewed("diagnostics");
-    service.record({ name: "main_agent_turn_end", data: { trigger: "captain" } });
+    service.record({ name: "main_agent_turn_end", data: { trigger: "person" } });
     service.recordPhone(PHONE, launch, "0.1.0", 10_000);
     await drain();
     expect(raw.sent).toEqual([]);
@@ -729,7 +729,7 @@ describe("SharingService - an administrator's policy", () => {
     expect(service.setSwitch("diagnostics", false).diagnosticsLocked).toBe(true);
     expect(settings.getSharing().diagnostics).toMatchObject({ enabled: false, installId: null });
     lock(false);
-    service.record({ name: "main_agent_turn_end", data: { trigger: "captain" } });
+    service.record({ name: "main_agent_turn_end", data: { trigger: "person" } });
     await drain();
     expect(raw.sent.length).toBe(sentBefore);
     expect(service.get().diagnostics).toMatchObject({ enabled: false, installId: null });
@@ -744,7 +744,7 @@ describe("SharingService - an administrator's policy", () => {
     lock(true);
     lock(false);
     expect(service.get().diagnostics).toMatchObject({ enabled: true, installId: installId(2) });
-    service.record({ name: "main_agent_turn_end", data: { trigger: "captain" } });
+    service.record({ name: "main_agent_turn_end", data: { trigger: "person" } });
     await drain();
     expect(payloadOf(raw.sent.at(-1)).id).toBe(installId(2));
   });
@@ -769,19 +769,19 @@ describe("SharingService - an administrator's policy", () => {
   });
 });
 
-describe("crewMilestoneFor", () => {
-  it("reads the crew's first-run steps off the events a task change already broadcasts", () => {
+describe("studioMilestoneFor", () => {
+  it("reads the studio's first-run steps off the events a task change already broadcasts", () => {
     expect(
-      crewMilestoneFor({
+      studioMilestoneFor({
         type: "task_started",
         taskId: "t1",
         title: "Fix the login bug",
         machineId: "local",
-        crewmate: "helper 1",
+        helper: "helper 1",
       }),
     ).toEqual({ name: "ftue_first_spawn_started", data: {} });
     expect(
-      crewMilestoneFor({ type: "task_report", taskId: "t1", title: "x", crewmate: "c" }),
+      studioMilestoneFor({ type: "task_report", taskId: "t1", title: "x", helper: "c" }),
     ).toEqual({ name: "ftue_first_spawn_succeeded", data: {} });
     const closed = {
       type: "task_changed" as const,
@@ -794,17 +794,17 @@ describe("crewMilestoneFor", () => {
       closedReason: "discarded" as const,
       seq: 4,
     };
-    expect(crewMilestoneFor(closed)).toEqual({
+    expect(studioMilestoneFor(closed)).toEqual({
       name: "ftue_first_disposal",
       data: { outcome: "discarded" },
     });
-    // Not a crewmate's task, not a transition, not a close: no step.
-    expect(crewMilestoneFor({ ...closed, kind: "question" })).toBeNull();
-    expect(crewMilestoneFor({ ...closed, from: "dropped" })).toBeNull();
+    // Not a helper's task, not a transition, not a close: no step.
+    expect(studioMilestoneFor({ ...closed, kind: "question" })).toBeNull();
+    expect(studioMilestoneFor({ ...closed, from: "dropped" })).toBeNull();
     expect(
-      crewMilestoneFor({ ...closed, status: "active", closedReason: null, from: "open" }),
+      studioMilestoneFor({ ...closed, status: "active", closedReason: null, from: "open" }),
     ).toBeNull();
-    expect(crewMilestoneFor({ type: "user_turn", text: "hello" })).toBeNull();
+    expect(studioMilestoneFor({ type: "user_turn", text: "hello" })).toBeNull();
   });
 });
 

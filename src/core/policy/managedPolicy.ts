@@ -133,7 +133,7 @@ export type PolicyAddressOptions = {
  * before anything starts, then kept current - each change applied at once,
  * whichever way it goes. The one owner every computer builds
  * (`createManagedPolicy`), from the home's `createServices` and a computer
- * that runs work's `startHelper` alike (docs/helper.md, "A new feature").
+ * that runs work's `startWorkMode` alike (docs/work-mode.md, "A new feature").
  */
 export class ManagedPolicyOwner {
   private policy: ManagedPolicy;

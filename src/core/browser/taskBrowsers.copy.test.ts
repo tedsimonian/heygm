@@ -5,12 +5,12 @@ import { WebSignIns } from "./webSignIns";
 
 /**
  * Copying from a task's browser (docs/task-browser.md, "Copy"), against the
- * stand-in host. The captain's words: "currently i can't copy some text from
+ * stand-in host. The person's words: "currently i can't copy some text from
  * within a task browser to my desktop". A site's own copy button may write
- * the clipboard from the captain's Take control until Return control, and
- * never while the crewmate drives (the page guard's own refusal is checked
+ * the clipboard from the person's Take control until Return control, and
+ * never while the helper drives (the page guard's own refusal is checked
  * in a real Chromium by tests/browser/page-guard-hold.test.ts); and what the
- * page copies comes back to the captain's window when that window is on
+ * page copies comes back to the person's window when that window is on
  * another computer. The host's real guard, grants and clipboard are driven
  * on both engines by the task's recorded harness.
  */
@@ -35,8 +35,8 @@ describe('a site\'s copy button (docs/task-browser.md, "Copy")', () => {
     expect(page.copies).toBe(false);
   });
 
-  // A page held only through its opener's take would refuse the captain's copy.
-  it("may write on a page a site opens while the captain holds the browser, until Return control", async () => {
+  // A page held only through its opener's take would refuse the person's copy.
+  it("may write on a page a site opens while the person holds the browser, until Return control", async () => {
     const { browsers, page, handle } = await open();
     await browsers.takeControl("t1", handle);
     const opened = openPopup(page, `${URL}opened`) as FakePage;
@@ -45,7 +45,7 @@ describe('a site\'s copy button (docs/task-browser.md, "Copy")', () => {
     expect(opened.copies).toBe(false);
   });
 
-  it("may not write on a page a site opens while the crewmate drives", async () => {
+  it("may not write on a page a site opens while the helper drives", async () => {
     const { page } = await open();
     const opened = openPopup(page, `${URL}opened`) as FakePage;
     expect(opened.copies).toBe(false);
@@ -72,9 +72,9 @@ describe('a site\'s copy button (docs/task-browser.md, "Copy")', () => {
 });
 
 describe('a copy for a window on another computer (docs/task-browser.md, "Copy")', () => {
-  it("asks the page for its copy and answers it when the captain's window is elsewhere", async () => {
+  it("asks the page for its copy and answers it when the person's window is elsewhere", async () => {
     const { browsers, page, handle } = await open();
-    browsers.captainAt("t1", false);
+    browsers.personAt("t1", false);
     await browsers.takeControl("t1", handle);
     page.inputAnswer = { copied: "the words he copied" };
     const copy = {
@@ -86,7 +86,7 @@ describe('a copy for a window on another computer (docs/task-browser.md, "Copy")
       modifiers: 4,
       command: "copy",
     } as const;
-    expect(await browsers.captainInput("t1", copy)).toEqual({
+    expect(await browsers.personInput("t1", copy)).toEqual({
       ok: true,
       copied: "the words he copied",
     });
@@ -95,9 +95,9 @@ describe('a copy for a window on another computer (docs/task-browser.md, "Copy")
 
   it("leaves the copy on this computer's clipboard when his window is here", async () => {
     const { browsers, page, handle } = await open();
-    browsers.captainAt("t1", true);
+    browsers.personAt("t1", true);
     await browsers.takeControl("t1", handle);
-    await browsers.captainInput("t1", {
+    await browsers.personInput("t1", {
       kind: "pointer",
       type: "up",
       x: 10,
@@ -114,7 +114,7 @@ describe('a copy for a window on another computer (docs/task-browser.md, "Copy")
     await browsers.takeControl("t1", handle);
     page.inputAnswer = { menu: true };
     expect(
-      await browsers.captainInput("t1", {
+      await browsers.personInput("t1", {
         kind: "pointer",
         type: "up",
         x: 10,

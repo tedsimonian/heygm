@@ -1,22 +1,22 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { Card } from "@shared/cards";
-import { appPathsFor, crewmateCardPicturesDir } from "../../src/core/paths";
+import { appPathsFor, helperCardPicturesDir } from "../../src/core/paths";
 import { cardPictureRoot, verifyCardImages } from "../../src/core/pi/cardImages";
 import { CardStore } from "../../src/core/storage/cardStore";
 import type { AppDatabase } from "../../src/core/storage/db";
 import { encodePng } from "../e2e/pictureFixtures";
 
 /**
- * Card pictures in a seeded home, as a crewmate's card puts them there: the
- * crewmate writes real files into its working copy and names each in its
+ * Card pictures in a seeded home, as a helper's card puts them there: the
+ * helper writes real files into its working copy and names each in its
  * body, and the core verifies them, keeps its own copies under the task and
  * rewrites each `<img>` to name its copy with the size it read
  * (`verifyCardImages`). The seeds of the browser tests that read a card's
  * pictures share it (./browserHomes/).
  */
 
-/** A picture a test's card shows: where the crewmate writes it, its words and its size. */
+/** A picture a test's card shows: where the helper writes it, its words and its size. */
 export type SeedPicture = { path: string; alt: string; width: number; height: number };
 
 /** The leading band is red and the trailing band blue, so a crop shows in a picture of it. */
@@ -50,7 +50,7 @@ export async function storeCardWithPictures(
     mkdirSync(dirname(at), { recursive: true });
     writeFileSync(at, file.bytes);
   }
-  const picturesDir = crewmateCardPicturesDir(appPathsFor(userDataDir), card.taskId ?? "");
+  const picturesDir = helperCardPicturesDir(appPathsFor(userDataDir), card.taskId ?? "");
   mkdirSync(picturesDir, { recursive: true });
   const root = cardPictureRoot({ taskId: card.taskId, cwd: worktree, picturesDir });
   const verified = await verifyCardImages(card.body, root);

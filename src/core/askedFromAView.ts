@@ -58,7 +58,7 @@ export function askingView(): string | undefined {
 }
 
 /**
- * The paired view whose request this work began with, in a captain actor's
+ * The paired view whose request this work began with, in a person actor's
  * fields (`ActionActor`), or undefined for this computer's own window. A
  * view whose device went unnamed still answers, with no `view`.
  */

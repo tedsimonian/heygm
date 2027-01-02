@@ -8,7 +8,7 @@ import { ForgeAllowanceSpent, ForgeError } from "../../forge";
 import { GitHubForge } from "./githubForge";
 
 /**
- * INF-16087: GitHub refuses a call for its secondary limit with a 403 or
+ * GitHub refuses a call for its secondary limit with a 403 or
  * 429 while calls are left, so the app typed it as a permission refusal or
  * a refused call, and a run watch that met one ended at once as unreadable.
  * GitHub's rate-limit page says to wait for its retry-after, otherwise
@@ -43,7 +43,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe("GitHub's rate-limit refusals (INF-16087)", () => {
+describe("GitHub's rate-limit refusals", () => {
   it("types the secondary limit with calls left as a wait of a minute, not a permission refusal", async () => {
     const caught = await refusal(forgeAnswering(403, SECONDARY_HEADERS, SECONDARY_BODY));
     expect(caught).toBeInstanceOf(ForgeAllowanceSpent);

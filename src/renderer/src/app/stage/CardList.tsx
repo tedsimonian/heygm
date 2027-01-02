@@ -1,5 +1,5 @@
 import { CARD_LEAVE, wordedNoteDone } from "@shared/cardLeave";
-import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
+import { type Card, cardPresentation, gmOwnCard } from "@shared/cards";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { type KeyboardEvent, useId, useLayoutEffect, useRef, useState } from "react";
@@ -80,8 +80,7 @@ function heldHeading(entry: StackEntry): Omit<RowFacts, "chip" | "projects"> {
   });
   if (entry.recordTaskId) return of(m.uiCardTaskRecord(), entry.recordTaskId);
   if (entry.browserTaskId) return of(m.cardBrowserWord(), entry.browserTaskId);
-  if (entry.crewmateTaskId)
-    return of(helperTitle(task(entry.crewmateTaskId)), entry.crewmateTaskId);
+  if (entry.helperTaskId) return of(helperTitle(task(entry.helperTaskId)), entry.helperTaskId);
   if (entry.restartLock)
     return of(m.secretsRestartTitle({ computer: entry.restartLock.computer }), undefined);
   if (entry.panelCard) return of(panelCardTitle(entry.panelCard), undefined);
@@ -108,7 +107,7 @@ const icon = (path: React.ReactNode) => (
 
 export type RowMark = "working" | "unread" | "none";
 
-/** Which dot a row's left cell draws (INF-9455): working wins over unread. */
+/** Which dot a row's left cell draws: working wins over unread. */
 export function rowMark(working: boolean, unread: boolean): RowMark {
   if (working) return "working";
   if (unread) return "unread";
@@ -181,7 +180,7 @@ export function CardList({
     row?.scrollIntoView({ block: "nearest" });
   }, [litIndex]);
 
-  // ↓ and ↑ go round past either end, as the pager's arrows do (INF-4541),
+  // ↓ and ↑ go round past either end, as the pager's arrows do,
   // so neither they nor a key given Move down or Move up, which presses
   // them, dead-ends on the first or last row.
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -346,7 +345,7 @@ type RowFacts = {
   /** What the card is; a plain card (a note) says nothing. */
   chip: { label: string; tone: BadgeTone } | null;
   key: string;
-  /** A first mate card's projects' keys, read before its key (#311). */
+  /** A GM card's projects' keys, read before its key (#311). */
   projects?: readonly string[];
   title: string;
   /** The task it shows, for its priority mark; none for a card about no task. */
@@ -354,28 +353,26 @@ type RowFacts = {
 };
 
 /**
- * What a card's row says: its kind, its task's key or the first mate after
+ * What a card's row says: its kind, its task's key or the GM after
  * the projects it is about, and its own title.
  */
 function useCardRow(card: Card): RowFacts {
   const task = useCardTask(card);
-  const firstmate = firstmateOwnCard(card);
+  const gm = gmOwnCard(card);
   const kind = card.ended ? "ended" : cardPresentation(card);
   return {
     chip: kind === "note" ? null : cardKindChip(kind),
-    key: firstmate ? m.crewmateFirstmate() : (task?.key ?? ""),
-    ...(firstmate && card.projects
-      ? { projects: card.projects.map((project) => project.key) }
-      : {}),
+    key: gm ? m.helperGm() : (task?.key ?? ""),
+    ...(gm && card.projects ? { projects: card.projects.map((project) => project.key) } : {}),
     title: card.title,
-    about: firstmate ? undefined : (task ?? undefined),
+    about: gm ? undefined : (task ?? undefined),
   };
 }
 
 /**
  * A row's key as text (a row is one control): a task's key in its split
- * look, or a first mate card's projects in the project part's look, as its
- * head reads them (`CardProjectParts`), then First mate.
+ * look, or a GM card's projects in the project part's look, as its
+ * head reads them (`CardProjectParts`), then GM.
  */
 function RowKey({ facts }: { facts: Pick<RowFacts, "key" | "projects"> }) {
   if (!facts.projects) return <TaskKeyText>{facts.key}</TaskKeyText>;
@@ -409,10 +406,10 @@ function RowPriority({ facts }: { facts: Pick<RowFacts, "about"> }) {
   );
 }
 
-/** The key column's least width: `INF-9854` and First mate fit it, so a usual list's titles stay put. */
+/** The key column's least width: `HGM-9854` and GM fit it, so a usual list's titles stay put. */
 const KEY_WIDTH = 72;
 
-/** The words a first mate card's row puts before First mate, as its head does (#311). */
+/** The words a GM card's row puts before GM, as its head does (#311). */
 function projectsLead(projects: readonly string[]): string {
   const shown = projects.slice(0, HEAD_PROJECTS_SHOWN);
   const more = projects.length - shown.length;
@@ -427,7 +424,7 @@ const CHIP_WIDTH = 104;
 /**
  * The surface's columns, which every row takes as a subgrid: the key column
  * is as wide as the widest key of the rows drawn, measured in whatever font
- * and script draws it, so a first mate row's projects and First mate stay
+ * and script draws it, so a GM row's projects and GM stay
  * whole and every title starts in line. A folded card put aside draws no row,
  * so it widens nothing. With the 12 px gap after it, the first track is a
  * row's 16 px start; the last, after its gap, is its 12 px end. A subgrid

@@ -13,7 +13,7 @@ import {
   SECRET_COPY_SECONDS,
   SECRET_COPY_WORDS,
   SECRET_QUESTION_WORDS,
-  SECRETS_CREW_OFF_WORDS,
+  SECRETS_STUDIO_OFF_WORDS,
   SECRETS_WORDS,
   type SecretAction,
   type SecretApprovals,
@@ -30,8 +30,8 @@ import {
   type SecretsInstall,
   type SecretsView,
   secretProgramName,
-  secretsCrewOff,
   secretsRestartWords,
+  secretsStudioOff,
 } from "@shared/secrets";
 import type {
   PlacedSecretAskAnswer,
@@ -148,21 +148,21 @@ export type SecretsSettingsOptions = {
    */
   settled?: (task: string, receipt: EndedUseReceipt, restarted?: boolean) => void;
   /**
-   * A requester told its use waits on the captain hears once when the
-   * approved program starts, so it no longer waits on the captain for it.
-   * A crew program's use also carries `consent`: the card the captain allowed
-   * it on and the crewmate's reason, which the task keeps as the captain's
+   * A requester told its use waits on the person hears once when the
+   * approved program starts, so it no longer waits on the person for it.
+   * A studio program's use also carries `consent`: the card the person allowed
+   * it on and the helper's reason, which the task keeps as the person's
    * yes for the check that reason names, apart from the secret's own
    * permission (docs/secrets.md, "One yes for a check and its key").
    */
   started?: (task: string, request: string, consent?: SecretUseConsent) => void;
   /** A task's title, so the approval card says which task asks and the page which task last used a secret. */
   taskTitle?: (task: string) => string | undefined;
-  /** Where the asks waiting for the captain are kept across a restart (`SecretAskBook`); none keeps them in memory. */
+  /** Where the asks waiting for the person are kept across a restart (`SecretAskBook`); none keeps them in memory. */
   asksFile?: string;
   /**
    * An ask ended (docs/secrets.md, "Asking to keep a secret"): its asker, a
-   * task or the first mate (null), hears once through its inbox, never a value.
+   * task or the GM (null), hears once through its inbox, never a value.
    */
   asked?: (task: string | null, ended: SecretAskEnded) => void;
   /** The connections a kept secret can be handed to; absent until integrations stand. */
@@ -171,7 +171,7 @@ export type SecretsSettingsOptions = {
   listening?: (connection: string) => string[];
   /**
    * A give ended (docs/secrets.md, "Handing a kept secret to a connection"):
-   * its asker, a task or the first mate (null), hears once, never a value.
+   * its asker, a task or the GM (null), hears once, never a value.
    */
   gave?: (task: string | null, ended: SecretGiveEnded) => void;
   /** An allowed give that left the connection as it was, which the feed says by name. */
@@ -192,7 +192,7 @@ export type SecretsSettingsOptions = {
   /** An enrolled computer may come online after the card was drawn. */
   approvingComputer?: (paired: string) => boolean;
   /**
-   * Whether a paired device is a computer that controls this first mate and
+   * Whether a paired device is a computer that controls this GM and
    * sets up approving devices for it (`SecretEnrollments`): never a phone or a
    * computer that only runs work.
    */
@@ -508,7 +508,7 @@ export class SecretsSettings {
   }
 
   /**
-   * The tasks whose uses wait on a use card, which each wait on the captain
+   * The tasks whose uses wait on a use card, which each wait on the person
    * while it is up: a card several tasks share names none of them as its own.
    */
   tasksOnCard(card: string): string[] {
@@ -524,11 +524,11 @@ export class SecretsSettings {
    * A window's startup and reconnect read needs neither the list nor history.
    * Like `resumeUses`, it opens silently through `ready`, which rereads a locked store.
    */
-  async windowStatus(): Promise<{ crewOff: boolean; restartLock?: RestartLock }> {
+  async windowStatus(): Promise<{ studioOff: boolean; restartLock?: RestartLock }> {
     const owner = await this.ready().catch(() => undefined);
     const availability = (await owner?.protected.status().catch(() => null)) ?? "unavailable";
-    const crewOff = owner
-      ? secretsCrewOff({ availability, allows: await secretAllowsWhere(owner.protected) })
+    const studioOff = owner
+      ? secretsStudioOff({ availability, allows: await secretAllowsWhere(owner.protected) })
       : false;
     if (this.lockedStart && (availability === "locked" || availability === "unavailable")) {
       const { homeName } = this.options;
@@ -539,12 +539,12 @@ export class SecretsSettings {
       if (this.lockedStart) {
         const computer = homeName?.() ?? HOME.the;
         return {
-          crewOff,
+          studioOff,
           restartLock: { id: this.lockedStart, computer, takesPassword, ...(seal ? { seal } : {}) },
         };
       }
     }
-    return { crewOff };
+    return { studioOff };
   }
 
   async view(): Promise<SecretsView> {
@@ -575,9 +575,9 @@ export class SecretsSettings {
     // What the store lacks before Secrets can keep anything (`ProtectedSecrets.setup`).
     const setup = await owner.protected.setup(availability);
     const allows = await secretAllowsWhere(owner.protected);
-    // Only the crew-off notice on a package install names its way out by it.
+    // Only the studio-off notice on a package install names its way out by it.
     const desktop =
-      this.options.install === "package" && secretsCrewOff({ availability, allows })
+      this.options.install === "package" && secretsStudioOff({ availability, allows })
         ? await this.options.desktop?.().catch(() => undefined)
         : undefined;
     const noPassword = allows !== "here" && (await owner.protected.lacksPassword());
@@ -753,7 +753,7 @@ export class SecretsSettings {
 
   /**
    * Only secure Settings entry invokes this; the value is not stored in cards, receipts or history.
-   * Every entry saved here joins the one catalog every crewmate's command lists; listing grants no use.
+   * Every entry saved here joins the one catalog every helper's command lists; listing grants no use.
    */
   async put(input: SecretEntryInput): Promise<SecretsView> {
     const value = Buffer.from(input.value);
@@ -766,10 +766,10 @@ export class SecretsSettings {
       if (elsewhere && owner?.protected.availability === "uninitialized")
         this.message = this.onlyThere();
       else if (!owner) this.message = SECRETS_WORDS.disabled;
-      // A new secret the crew could never use is not kept (docs/secrets.md,
+      // A new secret the studio could never use is not kept (docs/secrets.md,
       // "On a computer that cannot confirm you"); replacing one still is.
       else if (!replacing && (await secretAllowsWhere(owner.protected)) === "nowhere")
-        this.message = SECRETS_CREW_OFF_WORDS.refused;
+        this.message = SECRETS_STUDIO_OFF_WORDS.refused;
       else {
         const metadata = await owner.protected.metadata();
         // An app sign-in is replaced only by signing in again where it was made.
@@ -992,7 +992,7 @@ export class SecretsSettings {
               (one.consumer !== undefined &&
                 this.appServices.namedFor(one.consumer)?.includes(one.ref) === false)),
         );
-        // A window on another computer names the first mate's, where the secret is kept.
+        // A window on another computer names the GM's, where the secret is kept.
         const there = fromAnotherWindow() ? (this.options.homeName?.() ?? HOME.the) : undefined;
         const { updated, held } = entry
           ? this.holders(entries, entry.ref, entry.version)
@@ -1131,10 +1131,10 @@ export class SecretsSettings {
   }
 
   /**
-   * Sets one of the captain's own secrets to Always allowed (docs/secrets.md,
+   * Sets one of the person's own secrets to Always allowed (docs/secrets.md,
    * "Always allowed"), via local confirmation or a signed offer: never while
    * the administrator's policy turns the setting off, and only for a secret
-   * the crew can use. The caller has checked the window. `asksFirst` is a
+   * the studio can use. The caller has checked the window. `asksFirst` is a
    * press on the secret's row, whose question states the risk before the
    * system confirms; Add secret's form stated it when it was chosen there.
    */
@@ -1210,7 +1210,7 @@ export class SecretsSettings {
     return this.remoteDecisions.approvals(input.device);
   }
 
-  /** A computer that controls this one confirmed a setup there (`inf:secrets:enroll-confirm`). */
+  /** A computer that controls this one confirmed a setup there (`gm:secrets:enroll-confirm`). */
   confirmEnrollment(input: SecretEnrollConfirmInput): Promise<{ saved: boolean }> {
     return this.enrollments.confirm(input.pass, input.proof);
   }
@@ -1232,7 +1232,7 @@ export class SecretsSettings {
   }
 
   /**
-   * A task closed (INF-7339's plan, piece 4): each use still waiting that only
+   * A task closed (a plan, piece 4): each use still waiting that only
    * closed tasks asked for ends, and every allowance the task held ends.
    * Every task's close reaches here, and each change signal means something
    * in Secrets changed, which its readers act on; a close that ended nothing
@@ -1256,7 +1256,7 @@ export class SecretsSettings {
     if (ended) this.options.changed();
   }
 
-  /** One question of the app's own on a host card, each answer run when the captain picks it. */
+  /** One question of the app's own on a host card, each answer run when the person picks it. */
   offer(
     group: string,
     title: string,
@@ -1277,8 +1277,8 @@ export class SecretsSettings {
   }
 
   /**
-   * One task's command. Discovery is global: every crewmate lists the same
-   * catalog of secrets the captain added, metadata only, and listing grants
+   * One task's command. Discovery is global: every helper lists the same
+   * catalog of secrets the person added, metadata only, and listing grants
    * no use. The task names its own receipts and inbox, never authority.
    */
   commandFor(context: { task: string }): SecretsCommand {
@@ -1288,7 +1288,7 @@ export class SecretsSettings {
           this.requesters.names(receipt.request, context.task),
         ),
       list: async () => (await this.ready())?.protected.list() ?? [],
-      // The crew's pre-check: the same checks a request meets, with no card or record.
+      // The studio's pre-check: the same checks a request meets, with no card or record.
       check: async (input: UseCheckInput): Promise<UseCheck> => {
         const owner = await this.ready();
         if (!owner) return { problem: "unavailable" };
@@ -1364,7 +1364,7 @@ export class SecretsSettings {
    * ("Handing a kept secret to a connection"): the same ask as
    * one from here, keyed by the task, raised on this computer's own card. The
    * task is the work route's own, never the request's words, and whether the
-   * captain kept it reaches that task's inbox once.
+   * person kept it reaches that task's inbox once.
    */
   async askElsewhere(task: string, input: PlacedSecretAskInput): Promise<PlacedSecretAskAnswer> {
     if (input.op === "cancel") return { withdrawn: this.cancelAsk(task, input.id) };
@@ -1380,7 +1380,7 @@ export class SecretsSettings {
     return { ask: await this.askToKeep(task, ask) };
   }
 
-  firstMateAsks() {
+  gmAsks() {
     return {
       restartLocked: () => !!this.lockedStart,
       ask: (input: SecretAskInput) => this.askToKeep(null, input),

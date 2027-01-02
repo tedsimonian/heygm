@@ -21,12 +21,12 @@ export type InstructionsContext = {
 };
 
 /**
- * What an Antigravity crewmate on Windows is told about its shell
+ * What an Antigravity helper on Windows is told about its shell
  * (docs/antigravity-client.md, "Instructions"): the program runs commands in
  * PowerShell there (PowerShell 7 when installed, else Windows PowerShell 5.1),
  * not bash, and the task commands' Windows launchers run in PowerShell by name.
  */
-// i18n-exempt: served to the crewmate's model, never shown
+// i18n-exempt: served to the helper's model, never shown
 export const ANTIGRAVITY_WINDOWS_SHELL =
   "On Windows, your shell commands run in PowerShell (PowerShell 7 when installed, otherwise Windows PowerShell 5.1), not bash. HeyGM's task commands (such as heygm-load-axi, heygm-stops-axi, heygm-secrets-axi, heygm-files-axi and heygm-integrations-axi) run there by name. When calling a task command from PowerShell, pass compact JSON (no spaces outside JSON strings, using \\u0022 for a quote inside a JSON string), use single quotes inside plain words, wrap a spaceless word holding & | < > in double quotes inside single quotes (as '\"R&D\"'), and pass untrusted text through a file where the command takes one (such as heygm-feedback-axi draft --body-file). If your task has a browser, quote its refs such as '@g1:e5' or write them without @ (g1:e5), because PowerShell reads a bare @ref as splatting.";
 
@@ -35,7 +35,7 @@ export const ANTIGRAVITY_WINDOWS_SHELL =
  * served text, the working copy's own instruction file, read now, the
  * person's own instructions under the personal opt-in, and the skills -
  * the working copy's, the person's under the opt-in, then the runbook
- * skills none of them names (FI3-789, as Pi and Claude serve them).
+ * skills none of them names (as Pi and Claude serve them).
  */
 export function antigravityInstructionsText(c: InstructionsContext): string | undefined {
   const parts = [c.spec.instructions.base];
@@ -47,7 +47,7 @@ export function antigravityInstructionsText(c: InstructionsContext): string | un
   const project = projectInstructions(c.spec.cwd);
   if (project) {
     parts.push(
-      // i18n-exempt: served to the crewmate's model, never shown
+      // i18n-exempt: served to the helper's model, never shown
       `The working copy's own instructions, from ${project.path}:\n<project_instructions>\n${project.content}\n</project_instructions>`,
     );
   }
@@ -77,11 +77,11 @@ export function antigravityInstructionsText(c: InstructionsContext): string | un
   }
   if (lines.length > 0) {
     parts.push(
-      // i18n-exempt: served to the crewmate's model, never shown
+      // i18n-exempt: served to the helper's model, never shown
       `Your skills: when your work matches a skill's description, read its SKILL.md with your file tool before you go on, and follow it.\n${lines.join("\n")}`,
     );
   }
-  // i18n-exempt: served to the crewmate's model, never shown
+  // i18n-exempt: served to the helper's model, never shown
   return `The task's instructions follow. They hold for every turn until new ones arrive.\n<instructions>\n${parts.join("\n\n")}\n</instructions>`;
 }
 

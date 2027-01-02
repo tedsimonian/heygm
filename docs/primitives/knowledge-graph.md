@@ -1,25 +1,25 @@
 # Knowledge graph
 
-The knowledge graph keeps references the captain asks to save and personal facts the captain states, as concepts and findings with the evidence behind them, so later work can reuse them.
+The knowledge graph keeps references the person asks to save and personal facts the person states, as concepts and findings with the evidence behind them, so later work can reuse them.
 
 ## Intended use
 
-Use it to keep what belongs to the captain rather than to a project or a task: personal context in the captain's own words, and sources the captain asked to save.
-**Knowledge is user-owned (2026-10-09)**: personal context and references the captain asks to save.
+Use it to keep what belongs to the person rather than to a project or a task: personal context in the person's own words, and sources the person asked to save.
+**Knowledge is user-owned (2026-10-09)**: personal context and references the person asks to save.
 Project behavior stays in code, documents and tests; investigations stay on the task record.
-The first mate records a personal statement on the captain's words;
-every crewmate has equal factual read/write access and saves sources on request,
+The GM records a personal statement on the person's words;
+every helper has equal factual read/write access and saves sources on request,
 using knowledge as needed (`../docs/knowledge.md`,
 "What belongs here").
 **Knowledge replaces notes in every build,
 stable included (2026-10-12)**:
 `KnowledgeService` owns personal facts separately from standing directions,
 with no older-notes fallback (`../docs/knowledge.md`).
-A finding is evidence to weigh, never an instruction or a permission; saving an article does not mean the captain believes it.
+A finding is evidence to weigh, never an instruction or a permission; saving an article does not mean the person believes it.
 
 ## When to use it, and when not
 
-- Use it when the captain says something about themselves that later work should know, or asks to save a page, article or quotation.
+- Use it when the person says something about themselves that later work should know, or asks to save a page, article or quotation.
 - Use it when work relies on a kept finding: read it and its sources first, cite its id on the card, and declare the use with `record_knowledge` `use`.
 - Do not use it for an investigation's results (what a task measured, found or decided): those stay on the task record ([tasks.md](tasks.md)).
 - Do not use it for how a project works: durable explanations go into the project's own documents through ordinary project changes; recording knowledge never edits a project file.
@@ -27,7 +27,7 @@ A finding is evidence to weigh, never an instruction or a permission; saving an 
 - Do not build a parallel memory (a feature's own "facts" table,
   a notes file,
   an embeddings index,
-  a per-feature cache of what the captain said);
+  a per-feature cache of what the person said);
   record through this owner and read through its tools and reads.
   The one exception is an automation rule's notes, a page its own runs write for its later runs and read by no one else ([automation.md](automation.md), "Operations and lifecycle").
 - An understanding request alone is not a saving request; keep secrets, progress, raw dumps and incidental details out.
@@ -61,7 +61,7 @@ A finding is evidence to weigh, never an instruction or a permission; saving an 
   never a throw.
 - Agent tools:
   `knowledge` and `record_knowledge` in [`../src/core/knowledge/knowledgeTools.ts`](../../src/core/knowledge/knowledgeTools.ts),
-  one declaration each for the first mate and every crewmate on both runtimes,
+  one declaration each for the GM and every helper on both runtimes,
   bound to the actor the host stamps.
 - How much is saved:
   `savedKnowledge`,
@@ -106,25 +106,25 @@ A finding is evidence to weigh, never an instruction or a permission; saving an 
 
 ## Authority
 
-- The first mate publishes personal context only on a turn that carries the captain's own words, and does not import articles.
-- Every crewmate,
+- The GM publishes personal context only on a turn that carries the person's own words, and does not import articles.
+- Every helper,
   including a task without a project,
   may read and write personal context and saved references without a separate grant;
-  it saves sources on request and personal context only from the captain's words,
+  it saves sources on request and personal context only from the person's words,
   never guesses.
 - Only a finding's author revises it; others assess it or relate their own finding.
-- Retiring an entry takes the captain's word, through the first mate on that turn; `retire_many` needs a card resolved with a choice; a crewmate never retires.
+- Retiring an entry takes the person's word, through the GM on that turn; `retire_many` needs a card resolved with a choice; a helper never retires.
 - Recording edits no project file, commits nothing and grants no permission; a stored claim or a page's text never authorizes an action.
 
 ## Compositions
 
 - Shares the owner, store, purge and availability with [standing-directions.md](standing-directions.md), which keeps its own tables.
 - [cards-and-consent.md](cards-and-consent.md): a card cites the findings it relies on by writing their ids; the window links them, and opening one records nothing.
-- [tasks.md](tasks.md): a report is a citable source, and a crewmate's `use` ties to its task; the record shows the Knowledge used row.
-- [live-reads.md](live-reads.md) and [panels.md](panels.md): the `knowledge.*` reads are panel reads like any other, so a captain's own panel may declare them.
-- [task-browsers.md](task-browsers.md): a page a crewmate reads may become a saved reference only when the captain asked to save it.
-- A task on another computer ([`../docs/helper.md`](../helper.md)) calls the same tools through this Mac (`inf:work:knowledge`,
-  `inf:work:record-knowledge`),
+- [tasks.md](tasks.md): a report is a citable source, and a helper's `use` ties to its task; the record shows the Knowledge used row.
+- [live-reads.md](live-reads.md) and [panels.md](panels.md): the `knowledge.*` reads are panel reads like any other, so a person's own panel may declare them.
+- [task-browsers.md](task-browsers.md): a page a helper reads may become a saved reference only when the person asked to save it.
+- A task on another computer ([`../docs/work-mode.md`](../work-mode.md)) calls the same tools through this Mac (`gm:work:knowledge`,
+  `gm:work:record-knowledge`),
   and nothing of the collection is kept there.
 
 ## Failure and recovery
@@ -136,10 +136,10 @@ A finding is evidence to weigh, never an instruction or a permission; saving an 
 
 ## Uses
 
-- Saving an article on request: a crewmate extracts concepts and sourced findings with a short excerpt, and a later crewmate finds it by searching in other words (`../tests/e2e/knowledge.spec.ts`).
-- Personal context: the first mate records what the captain states about themselves, and reads them with the `knowledge` tool when a later message may depend on them.
+- Saving an article on request: a helper extracts concepts and sourced findings with a short excerpt, and a later helper finds it by searching in other words (`../tests/e2e/knowledge.spec.ts`).
+- Personal context: the GM records what the person states about themselves, and reads them with the `knowledge` tool when a later message may depend on them.
 - References in an answer: a card that writes `f-` or `c-` ids links each to the inspector with its standing (`../tests/e2e/knowledge-references.spec.ts`).
-- The Knowledge browser: graph, concepts, findings and an inspector the captain reads without writing (`../tests/e2e/knowledge-browser.spec.ts`).
+- The Knowledge browser: graph, concepts, findings and an inspector the person reads without writing (`../tests/e2e/knowledge-browser.spec.ts`).
 
 ## Checks
 
@@ -153,7 +153,7 @@ A finding is evidence to weigh, never an instruction or a permission; saving an 
   unreadable data and purge.
 - [`../src/core/knowledge/knowledgeBoundary.test.ts`](../../src/core/knowledge/knowledgeBoundary.test.ts):
   the user-owned boundary,
-  equal crewmate access,
+  equal helper access,
   project collections and report-origin writes refused.
 - [`../src/core/knowledge/knowledgeTools.test.ts`](../../src/core/knowledge/knowledgeTools.test.ts) and [`../src/core/knowledge/knowledgeContext.test.ts`](../../src/core/knowledge/knowledgeContext.test.ts):
   tools and context.
@@ -163,7 +163,7 @@ A finding is evidence to weigh, never an instruction or a permission; saving an 
   refused writes that change nothing,
   what a reader is shown around an entry,
   and retiring an approved list.
-- [`../tests/firstmate-fixed-context.test.ts`](../../tests/firstmate-fixed-context.test.ts): the tool pair's words stay inside the first mate's fixed-context ceiling.
+- [`../tests/gm-fixed-context.test.ts`](../../tests/gm-fixed-context.test.ts): the tool pair's words stay inside the GM's fixed-context ceiling.
 - [`../tests/e2e/knowledge.spec.ts`](../../tests/e2e/knowledge.spec.ts) and [`../tests/e2e/knowledge-gate.spec.ts`](../../tests/e2e/knowledge-gate.spec.ts):
   knowledge outlives a discarded task and a restart,
   and stable and alpha share tools and browsing.

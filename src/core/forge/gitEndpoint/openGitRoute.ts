@@ -7,7 +7,7 @@ import type { KeyOwner } from "./keys";
 
 /**
  * The sign-in that serves this key's owner's request for a repository on
- * this host: the one function the endpoint asks (`docs/forge.md`, "Crew git
+ * this host: the one function the endpoint asks (`docs/forge.md`, "Studio git
  * through the app", "Several accounts on one host"). A request a project
  * makes is sent with that project's account or not sent (`accountFor`
  * names the project; `signInServingProject` picks its sign-in), never with

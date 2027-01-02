@@ -27,11 +27,11 @@ import type { OfferAnswers } from "../orchestrator/offerAnswers";
  *   another account with room whose Use on allows its project
  *   (`ClaudeRunoutMoves`); work with nowhere to go by itself waits there
  *   until the reset, and when another Claude account its project may use
- *   has allowance, one card offers to move it, and the captain's click is
+ *   has allowance, one card offers to move it, and the person's click is
  *   the move. The card names that account and only the work it may take.
  *   It goes when the account serves again or nothing waits on it.
  *
- * Each is offered once per episode in this process: a card the captain put
+ * Each is offered once per episode in this process: a card the person put
  * away is not raised again until its condition ends and comes back. The one
  * exception is the sign-in card: the card is the only way to that sign-in,
  * so a sign-in that leaves the account on the Terminal's login raises it
@@ -45,7 +45,7 @@ import type { OfferAnswers } from "../orchestrator/offerAnswers";
 /**
  * A started task waiting on a spent account, with its project. `stopped`
  * says its lane holds a turn the account stopped or keeps from starting
- * (`CrewFacts.servesTurn`); without it the task is idle there, and the
+ * (`StudioFacts.servesTurn`); without it the task is idle there, and the
  * switch card says it only moves along with the click.
  */
 export type WaitingTask = { id: string; title: string; project: string | null; stopped?: boolean };
@@ -72,7 +72,7 @@ export type ClaudeAccountCardsOptions = {
    */
   waitingOn: (accountId: string) => WaitingTask[];
   /**
-   * The account that would take `project`'s work if the captain moved it
+   * The account that would take `project`'s work if the person moved it
    * (`AccountSelector.roomElsewhere`).
    */
   roomElsewhere: (
@@ -101,7 +101,7 @@ export type ClaudeAccountCardsOptions = {
     raiseHostCard: (card: Omit<Card, "author" | "priority" | "status" | "createdAt">) => unknown;
     withdrawHostCard: (id: string, reason: string) => void;
   };
-  /** Persistent offer-decline record at the home (`OfferAnswers`, INF-9313 part 2). */
+  /** Persistent offer-decline record at the home (`OfferAnswers`). */
   offerAnswers?: Pick<OfferAnswers, "isDeclined" | "clear">;
   /**
    * What that computer's start did when it moved its saved Antigravity setup
@@ -321,7 +321,7 @@ export class ClaudeAccountCards {
   ): void {
     const oneActive = providerId !== undefined && isOneActiveProvider(providerId);
     const isSpent = this.options.spent(from);
-    // A Keep waiting no holds until that account's allowance answers again (INF-9313 part 2).
+    // A Keep waiting no holds until that account's allowance answers again.
     if (!isSpent) this.options.offerAnswers?.clear("claude-switch", from);
     // For a one-active provider with an active account (no-active providers are
     // handled by syncNoActiveProviderSwitch), a spent or paused account with

@@ -4,11 +4,11 @@ import { join } from "node:path";
 import type { CheckedOut as CheckedOutReading } from "@shared/workCopies";
 import { describe, expect, it, vi } from "vitest";
 import { BatchHostForge } from "../../../tests/helpers/batchHost";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
 import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
 import { HEAD, home, REPO, STORY } from "../../../tests/helpers/ownBatchChangeHome";
 import { insertTask } from "../../../tests/helpers/prCiHarness";
 import { standingApproval } from "../../../tests/helpers/settleHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { ForgeBranchMissing } from "../forge";
 import type { CompletionOffer, TaskRecord } from "../storage/taskRecords";
@@ -17,10 +17,10 @@ import { currentCarefulApproval, recordCarefulApproval } from "./carefulRepair";
 import { BATCH_OPEN_WORDS } from "./changePublication";
 import { REBUILD_WORDS } from "./changeRebuild";
 
-// Intent: INF-11899's approved part I, an app change: "When a builder rebuilds a task on a
-// new branch, make that branch the task's change." On INF-10458 the rebuild moved to a new
-// branch while the task's change stayed on the old one: the first mate's card read that
-// branch's 12 failed checks as the task's, and the captain's wrap-up sent the builder into a
+// Intent: An app change: "When a builder rebuilds a task on a
+// new branch, make that branch the task's change." On an earlier task the rebuild moved to a new
+// branch while the task's change stayed on the old one: the GM's card read that
+// branch's 12 failed checks as the task's, and the person's wrap-up sent the builder into a
 // rebase it did not need. Its tests: "after the move, check readings and the task row read
 // the new branch; the old branch's failures no longer show as the task's".
 //
@@ -37,7 +37,7 @@ const OLD = "heygm/managed-switch-stop-every-remote-connection-d71d";
 const NEW = "heygm/managed-remote-access-narrow-d71d";
 const OLD_HEAD = "6cc2fd6a1b2c3d4e5f60718293a4b5c6d7e8f901";
 const ORIGIN = "https://github.com/acme/meter.git";
-/** The twelve checks that failed on the old branch's last push, as INF-10458's card read them. */
+/** The twelve checks that failed on the old branch's last push, as an earlier task's card read them. */
 const OLD_FAILURES = Array.from({ length: 12 }, (_, index) => `journeys-linux-${index + 1}`);
 
 /** GitHub holding both of the task's pushed branches, each at its own version. */
@@ -130,12 +130,12 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
 
       // Before the declaration the reading is of the old branch, and says the working copy
       // has another branch checked out.
-      const before = await at.service.checkTool.checkForCrew(ID);
+      const before = await at.service.checkTool.checkForStudio(ID);
       expect(before).toContain(OLD_FAILURES[0]);
       expect(before).toContain(REBUILD_WORDS.elsewhere(NEW, OLD));
       expect(at.tasks.get(ID)?.delivery?.headSha).toBe(OLD_HEAD);
 
-      const answer = await at.service.checkTool.checkForCrew(ID, {
+      const answer = await at.service.checkTool.checkForStudio(ID, {
         rebuild: { branch: NEW, evidence },
       });
 
@@ -172,7 +172,7 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
   it("confirms its story on the new branch and joins its batch from it", async () => {
     const at = rebuilt({ checkedOut: { branch: NEW, head: HEAD, dirty: false } });
     insertTask(at.tasks, { id: ID, repoId: REPO, branch: OLD, deviceId: "mini" });
-    const moved = await at.service.checkTool.checkForCrew(ID, {
+    const moved = await at.service.checkTool.checkForStudio(ID, {
       rebuild: { branch: NEW, evidence },
     });
     expect(moved.split("\n")[0]).toBe(REBUILD_WORDS.moved(OLD, OLD_HEAD, NEW));
@@ -209,7 +209,7 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
       revisions: [{ ...STORY, taskId: ID, head: OLD_HEAD }],
       receipts: [],
     }));
-    await at.service.checkTool.checkForCrew(ID, { rebuild: { branch: NEW, evidence } });
+    await at.service.checkTool.checkForStudio(ID, { rebuild: { branch: NEW, evidence } });
     expect(at.tasks.delivery.changePresentation(ID)).toBeUndefined();
     expect(at.tasks.delivery.changePresentation(ID, OLD)?.revisions[0]?.head).toBe(OLD_HEAD);
   });
@@ -222,7 +222,7 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
       prNumber: 27,
       prUrl: "https://github.com/acme/meter/pull/27",
     });
-    const moved = await at.service.checkTool.checkForCrew(ID, {
+    const moved = await at.service.checkTool.checkForStudio(ID, {
       rebuild: { branch: NEW, evidence },
     });
     expect(moved.split("\n")[0]).toBe(REBUILD_WORDS.moved(OLD, OLD_HEAD, NEW));
@@ -246,7 +246,7 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
       expected: string,
     ) => {
       const before = at.tasks.get(ID);
-      expect(await at.service.checkTool.checkForCrew(ID, { rebuild: { branch, evidence } })).toBe(
+      expect(await at.service.checkTool.checkForStudio(ID, { rebuild: { branch, evidence } })).toBe(
         expected,
       );
       expect(at.tasks.get(ID)?.branch).toBe(OLD);
@@ -272,13 +272,13 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
       await refusedWith(at, NEW, REBUILD_WORDS.another(NEW));
     });
 
-    it("while the captain's merge approval stands on the old branch", async () => {
+    it("while the person's merge approval stands on the old branch", async () => {
       const at = rebuilt({ checkedOut: { branch: NEW, head: HEAD, dirty: false } });
       insertTask(at.tasks, { id: ID, repoId: REPO, branch: OLD, deviceId: "mini" });
       at.tasks.delivery.recordPermissionRecords(ID, {
         mergeAuthorization: standingApproval(),
       });
-      await refusedWith(at, NEW, REBUILD_WORDS.approved(OLD, "captain"));
+      await refusedWith(at, NEW, REBUILD_WORDS.approved(OLD, "person"));
     });
 
     it("while a Careful merge approval stands on the old branch", async () => {
@@ -384,7 +384,7 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
       expect(folder.git("branch", "--show-current")).toBe(NEW);
     };
 
-    it("when the captain's approval arrives while the computer moves the mark, putting the mark back", async () => {
+    it("when the person's approval arrives while the computer moves the mark, putting the mark back", async () => {
       const folder = markedCopy();
       try {
         let at: ReturnType<typeof rebuilt> | undefined;
@@ -400,8 +400,8 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
         });
         insertTask(at.tasks, { id: ID, repoId: REPO, branch: OLD, deviceId: "mini" });
         expect(
-          await at.service.checkTool.checkForCrew(ID, { rebuild: { branch: NEW, evidence } }),
-        ).toBe(REBUILD_WORDS.approved(OLD, "captain"));
+          await at.service.checkTool.checkForStudio(ID, { rebuild: { branch: NEW, evidence } }),
+        ).toBe(REBUILD_WORDS.approved(OLD, "person"));
         expect(at.tasks.get(ID)?.branch).toBe(OLD);
         expect(at.adopted).toEqual([`${ID} ${OLD} -> ${NEW}`, `${ID} ${NEW} -> ${OLD} (restore)`]);
         markedOld(folder);
@@ -438,9 +438,9 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
       });
       insertTask(at.tasks, { id: ID, repoId: REPO, branch: OLD, deviceId: "mini" });
       expect(
-        await at.service.checkTool.checkForCrew(ID, { rebuild: { branch: NEW, evidence } }),
+        await at.service.checkTool.checkForStudio(ID, { rebuild: { branch: NEW, evidence } }),
       ).toBe(
-        `${REBUILD_WORDS.approved(OLD, "captain").replace(/ Nothing moved\.$/, "")} ${REBUILD_WORDS.notRestored(OLD, NEW, "The computer is out of reach.")}`,
+        `${REBUILD_WORDS.approved(OLD, "person").replace(/ Nothing moved\.$/, "")} ${REBUILD_WORDS.notRestored(OLD, NEW, "The computer is out of reach.")}`,
       );
       expect(at.tasks.get(ID)?.branch).toBe(OLD);
     });
@@ -450,7 +450,7 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
       insertTask(at.tasks, { id: ID, repoId: REPO, branch: OLD, deviceId: "mini" });
       const before = at.tasks.get(ID)?.delivery;
       expect(
-        await at.service.checkTool.checkForCrew(ID, {
+        await at.service.checkTool.checkForStudio(ID, {
           rebuild: { branch: NEW, evidence },
           pull: 12,
         }),

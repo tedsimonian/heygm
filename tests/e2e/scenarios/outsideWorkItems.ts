@@ -7,14 +7,14 @@ import type { Scenario } from "../mockProvider";
 import { calledTool, providerMessages, sinceLastUser } from "../providerRequest";
 
 /**
- * Outside work items (docs/runbooks.md, "Outside work items"): the first mate
+ * Outside work items (docs/runbooks.md, "Outside work items"): the GM
  * files the task that tells an outside item how the work ended, waiting on the
- * work, and that task's crewmate replies on the item and closes it once the
+ * work, and that task's helper replies on the item and closes it once the
  * work merged and shipped.
  *
  * Two items: an issue on GitHub that strangers can write to, told by an unsafe
- * data reader through `github_write`, and a ticket in the captain's Notes
- * tracker, an MCP server, told by a crewmate that is no reader through the
+ * data reader through `github_write`, and a ticket in the person's Notes
+ * tracker, an MCP server, told by a helper that is no reader through the
  * integrations command in its shell.
  */
 
@@ -28,10 +28,10 @@ export const OUTSIDE_FIX = {
 
 /** The issue's address on GitHub, the one open issue the stand-in holds. */
 export const OUTSIDE_ISSUE_URL = `https://github.com/octo/meterlab/issues/${STUB_OPEN_ISSUE}`;
-// e2e-typed-words: the captain's own words that start the first mate's filing
+// e2e-typed-words: the person's own words that start the GM's filing
 export const OUTSIDE_ISSUE_ASK = "tell the cold start issue how its fix ended";
 export const OUTSIDE_ISSUE_TITLE = "Tell the cold start issue how its fix ended";
-/** The waiting task's goal, which its brief carries and its scripted crewmate answers. */
+/** The waiting task's goal, which its brief carries and its scripted helper answers. */
 export const OUTSIDE_ISSUE_GOAL = `Reply on ${OUTSIDE_ISSUE_URL} with what changed and the tag that ships it, and close it, once the cold start fix ships.`;
 export const OUTSIDE_ISSUE_REPLY =
   "Fixed in 1.4.0 (https://github.com/octo/meterlab/releases/tag/v1.4.0): the meter now reads on a cold start.";
@@ -49,8 +49,8 @@ export const OUTSIDE_ISSUE_WRITES: GithubWriteInput[] = [
   },
 ];
 
-/** The ticket in the captain's Notes tracker. */
-// e2e-typed-words: the captain's own words that start the first mate's filing
+/** The ticket in the person's Notes tracker. */
+// e2e-typed-words: the person's own words that start the GM's filing
 export const OUTSIDE_TICKET_ASK = "tell the cold start ticket in my notes how its fix ended";
 export const OUTSIDE_TICKET_TITLE = "Tell the cold start ticket how its fix ended";
 export const OUTSIDE_TICKET_GOAL =
@@ -58,20 +58,20 @@ export const OUTSIDE_TICKET_GOAL =
 export const OUTSIDE_TICKET_NOTE =
   "Cold start ticket: fixed in 1.4.0, the meter now reads on a cold start.";
 export const OUTSIDE_TICKET_REASON = "Tell the cold start ticket that its fix shipped in 1.4.0.";
-/** What each crewmate's report opens with, so its outcome carries what it heard. */
+/** What each helper's report opens with, so its outcome carries what it heard. */
 export const OUTSIDE_ANSWERED = "Told the item: ";
 
 /**
- * The first mate files each item's waiting task, in one create_task call, on
- * the captain's words. Its moment is the merge, which the runbook's guide
+ * The GM files each item's waiting task, in one create_task call, on
+ * the person's words. Its moment is the merge, which the runbook's guide
  * picks for a project that makes no tags, as meterlab makes none; a
  * side-effect task that waits on work and names no moment is refused
  * (docs/task-graph.md, "A side-effect task").
  */
-export const outsideWorkItemsFirstmate: Scenario =
+export const outsideWorkItemsGm: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (!isGm || !wantsStream) return undefined;
     const { user, results } = sinceLastUser(body);
     const issue = user.includes(OUTSIDE_ISSUE_ASK);
     if (!issue && !user.includes(OUTSIDE_TICKET_ASK)) return undefined;
@@ -110,10 +110,10 @@ export const outsideWorkItemsFirstmate: Scenario =
   };
 
 /** The issue's waiting task: an unsafe data reader that reads the issue, replies and closes it. */
-export const outsideIssueCrew: Scenario =
+export const outsideIssueStudio: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(OUTSIDE_ISSUE_GOAL)) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(OUTSIDE_ISSUE_GOAL)) return undefined;
     const { user, results, tail } = sinceLastUser(body);
     if (calledTool(tail, "report")) return { text: "The writes wait on the user." };
     if (user.includes(WRITE_ANSWERED_LEAD))
@@ -151,18 +151,18 @@ export const outsideIssueCrew: Scenario =
   };
 
 /**
- * The ticket's waiting task: a crewmate that is no reader, adding its note through
+ * The ticket's waiting task: a helper that is no reader, adding its note through
  * the integrations command, whose card the app raises under the Notes rule.
  */
-export const outsideTicketCrew: Scenario =
+export const outsideTicketStudio: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(OUTSIDE_TICKET_GOAL)) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(OUTSIDE_TICKET_GOAL)) return undefined;
     const current = sinceLastUser(body);
     if (calledTool(current.tail, "report")) return { text: "Waiting for the user." };
     if (
       current.user.includes(WRITE_ANSWERED_LEAD) ||
-      current.user.startsWith("[fm-op] the user's click on ask")
+      current.user.startsWith("[gm-op] the user's click on ask")
     )
       return { calls: [{ name: "report", args: { text: `${OUTSIDE_ANSWERED}${current.user}` } }] };
     if (!calledTool(body, "bash"))
@@ -191,7 +191,7 @@ export const outsideTicketCrew: Scenario =
             args: {
               text: "The app is asking for the note.",
               summary: "The app is asking for the note.",
-              waiting_on_captain: {
+              waiting_on_person: {
                 reason: "Choose whether the note may be added",
                 card_id: `integration-ask-${ask}`,
               },

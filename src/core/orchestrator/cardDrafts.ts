@@ -20,13 +20,13 @@ import type { AppDatabase } from "../storage/db";
  * app writes Recommend defaults' picks as a card arrives, is revised or
  * comes back (`prefill`) and empties the field's words and notes with a
  * reply (`replied`); each
- * change goes to every window as a live frame (`inf:cards:draft`), never
+ * change goes to every window as a live frame (`gm:cards:draft`), never
  * through the journal. The table's triggers delete a card's draft in the
  * same write that resolves or removes the card, and a change for a card
  * that is no longer open is refused, so a deleted draft never comes back.
  * No agent, published view, card evidence or export reads a draft: a pick
- * sends nothing until the captain presses a button. A call's voice reads and
- * changes the draft of the card in front as the captain's own hand would
+ * sends nothing until the person presses a button. A call's voice reads and
+ * changes the draft of the card in front as the person's own hand would
  * (`of`, docs/live-voice.md "Answering the card in front").
  */
 
@@ -166,7 +166,7 @@ export class CardDrafts {
   }
 
   /**
-   * What the captain left on an open card as it is put off, read before the
+   * What the person left on an open card as it is put off, read before the
    * write that resolves it deletes the draft: undefined when it holds
    * nothing (docs/card-authoring.md, "Not until").
    */
@@ -186,11 +186,11 @@ export class CardDrafts {
 
   /**
    * A put-off card came back under a new opening (`PutOffs` raising it):
-   * what the captain left on it becomes the new opening's draft, at one new
+   * what the person left on it becomes the new opening's draft, at one new
    * revision. It goes in whatever the opening already holds, a Recommend
-   * defaults pick the raise made included, since the captain's picks
+   * defaults pick the raise made included, since the person's picks
    * outrank the app's; the app's own last pick of a question it overwrites
-   * goes, so the question reads as the captain's. Refused like a window's
+   * goes, so the question reads as the person's. Refused like a window's
    * change for a card that is no longer open or opened anew since.
    */
   giveBack(cardId: string, lifecycle: string | undefined, kept: KeptCardDraft): CardDraftChanged {
@@ -227,7 +227,7 @@ export class CardDrafts {
    * again. A question the app picked that no longer has a recommendation
    * goes back to no pick (an answer with no values). Each pick the app
    * makes is kept beside the draft (`APP`, which no window reads), so a
-   * window's change to another answer stays the captain's. Untouched
+   * window's change to another answer stays the person's. Untouched
    * compares values, not who wrote them: a question set back to the app's
    * last pick reads as untouched and takes the next recommendation, which
    * also keeps the app's pick when a window briefly reads a revised card

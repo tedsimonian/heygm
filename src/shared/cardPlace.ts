@@ -2,24 +2,24 @@ import { z } from "zod";
 import { cardSchema } from "./cards";
 
 /**
- * Where a card stands for the captain (docs/card-threads.md, "Where a card
+ * Where a card stands for the person (docs/card-threads.md, "Where a card
  * is"): one typed place for every open card, and for an ended card the
  * stack still draws, read once from the card service and served in the same
- * words by every reader, so none calls a card on the captain's stack when
+ * words by every reader, so none calls a card on the person's stack when
  * the stack does not draw it.
  *
  * - `on_stack`: the stack draws it;
- * - `aside`: the captain put it aside;
+ * - `aside`: the person put it aside;
  * - `waiting`: held off the stack for a merge, a writer's close-out or its
- *   author's answer to the captain's reply;
+ *   author's answer to the person's reply;
  * - `inside`: drawn as a row of an automation card (docs/automation.md,
  *   "A run's card"), so it stands wherever that card stands;
- * - `ended`: closed by its author while the captain had seen it, drawn
- *   marked ended until the captain closes it.
+ * - `ended`: closed by its author while the person had seen it, drawn
+ *   marked ended until the person closes it.
  */
 export const cardWriterSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("firstmate") }),
-  z.object({ kind: z.literal("crewmate"), taskId: z.string() }),
+  z.object({ kind: z.literal("gm") }),
+  z.object({ kind: z.literal("helper"), taskId: z.string() }),
   z.object({ kind: z.literal("author") }),
 ]);
 export type CardWriter = z.infer<typeof cardWriterSchema>;
@@ -57,7 +57,7 @@ export const cardPlaceEntrySchema = z.object({ id: z.string(), place: cardPlaceS
 export type CardPlaceEntry = z.infer<typeof cardPlaceEntrySchema>;
 
 /**
- * Every open or ended card's place (`inf:cards:places`), and the rows an
+ * Every open or ended card's place (`gm:cards:places`), and the rows an
  * automation card draws, which the views' stack leaves out, as the stage
  * shows them.
  */
@@ -73,29 +73,29 @@ function deciding(place: CardPlace): OwnCardPlace | { place: "ended" } {
 }
 
 /**
- * The captain can see it: on the stack, a row of a card on the stack, or
+ * The person can see it: on the stack, a row of a card on the stack, or
  * ended, which the stack draws marked ended until they close it.
  */
-export function shownToCaptain(place: CardPlace | undefined): boolean {
+export function shownToPerson(place: CardPlace | undefined): boolean {
   if (place === undefined) return false;
   const decided = deciding(place).place;
   return decided === "on_stack" || decided === "ended";
 }
 
 /**
- * The card keeps the captain's turn unless it waits off the stack for
+ * The card keeps the person's turn unless it waits off the stack for
  * someone else, directly or as a row of a waiting card: a put-aside card
- * keeps its turn without being on screen (INF-1879). No place (a card the
+ * keeps its turn without being on screen. No place (a card the
  * record closed) and an ended card change nothing, so the caller's own
  * gate decides, as before places were read.
  */
-export function keepsCaptainTurn(place: CardPlace | undefined): boolean {
+export function keepsPersonTurn(place: CardPlace | undefined): boolean {
   return !place || deciding(place).place !== "waiting";
 }
 
-/** A wait's words after "held off the captain's stack until"; `key` names a task by its key. */
+/** A wait's words after "held off the person's stack until"; `key` names a task by its key. */
 function waitWords(wait: CardWait, key: (taskId: string) => string): string {
-  // i18n-exempt: served to the first mate, the crew and the command, as their reads are; never drawn in a view
+  // i18n-exempt: served to the GM, the studio and the command, as their reads are; never drawn in a view
   switch (wait.for) {
     case "merge":
       return "its task's merge has a result, as a story note of a task that merges on its own";
@@ -103,9 +103,9 @@ function waitWords(wait: CardWait, key: (taskId: string) => string): string {
       return "its author answers the user's reply";
     case "close-out":
       switch (wait.writer.kind) {
-        case "firstmate":
+        case "gm":
           return "the GM's turn ends";
-        case "crewmate":
+        case "helper":
           return `the helper on ${key(wait.writer.taskId)} reports or its turn ends`;
         case "author":
           return "its author's work ends";
@@ -114,7 +114,7 @@ function waitWords(wait: CardWait, key: (taskId: string) => string): string {
 }
 
 function ownWords(place: OwnCardPlace, key: (taskId: string) => string): string {
-  // i18n-exempt: served to the first mate, the crew and the command, as their reads are; never drawn in a view
+  // i18n-exempt: served to the GM, the studio and the command, as their reads are; never drawn in a view
   switch (place.place) {
     case "on_stack":
       return "on the user's stack, where they can see it";
@@ -126,11 +126,11 @@ function ownWords(place: OwnCardPlace, key: (taskId: string) => string): string 
 }
 
 /**
- * The one wording of a place, led by its name, for the first mate, the crew
+ * The one wording of a place, led by its name, for the GM, the studio
  * and `heygm-axi`; `key` names a task by its key.
  */
 export function cardPlaceWords(place: CardPlace, key: (taskId: string) => string): string {
-  // i18n-exempt: served to the first mate, the crew and the command, as their reads are; never drawn in a view
+  // i18n-exempt: served to the GM, the studio and the command, as their reads are; never drawn in a view
   switch (place.place) {
     case "inside":
       return `inside ${place.holder}: a row of that automation card, shown only inside it, and that card is ${ownWords(place.holderPlace, key)}`;
@@ -143,7 +143,7 @@ export function cardPlaceWords(place: CardPlace, key: (taskId: string) => string
 
 /** A place's short label for a list's column: its name, and a row's holder and the holder's place. */
 export function cardPlaceLabel(place: CardPlace): string {
-  // i18n-exempt: served to the first mate, the crew and the command, as their reads are; never drawn in a view
+  // i18n-exempt: served to the GM, the studio and the command, as their reads are; never drawn in a view
   return place.place === "inside"
     ? `inside ${place.holder} (${place.holderPlace.place})`
     : place.place;

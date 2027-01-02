@@ -19,7 +19,7 @@ export function options(root: string, backend: "pi" | "claude" = "pi"): Options 
   const role = {
     accountId: "disposable",
     accountLabel: "Disposable account",
-    provider: backend === "pi" ? "fm-mock" : "anthropic-claude",
+    provider: backend === "pi" ? "gm-mock" : "anthropic-claude",
     model: backend === "pi" ? "mock-1" : "claude-opus-5-5",
     backend,
   };
@@ -52,14 +52,14 @@ export function options(root: string, backend: "pi" | "claude" = "pi"): Options 
   return {
     version: "hermetic-proof",
     sourceHash: "hermetic-proof",
-    roles: { firstmate: role, builder: role },
+    roles: { gm: role, builder: role },
     out: join(root, "out"),
     userData,
   };
 }
 /**
- * The disposable Claude account's own folder, in the boxed HOME: the folder a stand-in crewmate's
- * client runs in, passed as the run's `crewFolder`.
+ * The disposable Claude account's own folder, in the boxed HOME: the folder a stand-in helper's
+ * client runs in, passed as the run's `studioFolder`.
  */
 export function disposableClaudeFolder(root: string): string {
   return claudeAccountFolder(join(root, "home"), "disposable");
@@ -93,15 +93,15 @@ export function disposablePiAccounts(opts: Options, port: number): void {
   mkdirSync(join(profile, "accounts"), { recursive: true });
   mkdirSync(join(profile, "auth"), { recursive: true });
   const models = JSON.parse(mockModelsJson(port));
-  models.providers.openrouter = models.providers["fm-mock"];
-  delete models.providers["fm-mock"];
+  models.providers.openrouter = models.providers["gm-mock"];
+  delete models.providers["gm-mock"];
   writeFileSync(join(profile, "auth", "models.json"), JSON.stringify(models));
   writeFileSync(
     join(profile, "accounts", "registry.json"),
     JSON.stringify({
       version: 1,
       pins: {},
-      accounts: ["firstmate", "builder"].map((role) => ({
+      accounts: ["gm", "builder"].map((role) => ({
         id: role,
         providerId: "openrouter",
         kind: "api_key",
@@ -113,7 +113,7 @@ export function disposablePiAccounts(opts: Options, port: number): void {
   );
   opts.roles = accountModels(
     profile,
-    { accountId: "firstmate", provider: "openrouter", model: "mock-1" },
+    { accountId: "gm", provider: "openrouter", model: "mock-1" },
     { accountId: "builder", provider: "openrouter", model: "mock-1" },
   );
 }

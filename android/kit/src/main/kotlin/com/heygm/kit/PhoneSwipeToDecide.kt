@@ -8,7 +8,7 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * Swipe to decide (INF-9611's approved plan, docs/ios.md "Cards on the phone"; docs/android.md "Swipe to decide"): a
+ * Swipe to decide (an approved plan, docs/ios.md "Cards on the phone"; docs/android.md "Swipe to decide"): a
  * switch of this phone's own, off by default, kept in the app's preferences and never sent to the computer.
  */
 object PhoneSwipeToDecide {
@@ -19,7 +19,7 @@ object PhoneSwipeToDecide {
     fun save(on: Boolean, saved: PhoneSaved) = saved.write(KEY, if (on) "true" else null)
 }
 
-/** The motion and timing of INF-9611's submitted `swipe-settings`, in dp where the iPhone's are points. */
+/** The motion and timing of an earlier task's submitted `swipe-settings`, in dp where the iPhone's are points. */
 object PhoneSwipeDecideMotion {
     const val LEAN_DEG = 8.0
     const val DECIDE_SHARE = 0.40
@@ -51,7 +51,7 @@ object PhoneSwipeDecideMotion {
 }
 
 /**
- * INF-10660's bookmark: the choice's label on a tab behind the card's edge the card moves away from, sliding out as the
+ * An earlier task's bookmark: the choice's label on a tab behind the card's edge the card moves away from, sliding out as the
  * card travels so the label stays on screen through the throw.
  */
 object PhoneSwipeBookmark {
@@ -97,7 +97,7 @@ object PhoneSwipeBookmark {
 /**
  * The side a throw heads toward. The main side is the one the card's main button sits on: the right in a left-to-right
  * layout and the left in a right-to-left one. A throw is read from the finger's own travel on screen, and the card moves
- * with the finger in both directions (the iPhone's INF-10796 is its own bug, not a rule).
+ * with the finger in both directions (the iPhone's an earlier task is its own bug, not a rule).
  */
 enum class PhoneSwipeSide {
     TowardMain, TowardOther;
@@ -290,7 +290,7 @@ data class PhoneSwipeCardVersion(
 }
 
 /**
- * The 4-second Undo hold on a thrown choice or menu pick, the iPhone's `PhoneSwipeHold`. INF-9611's second rule: a held
+ * The 4-second Undo hold on a thrown choice or menu pick, the iPhone's `PhoneSwipeHold`. An earlier task's second rule: a held
  * choice is sent at most once, and never after Undo, after its card changed or closed, or after the phone lost its
  * computer.
  */
@@ -307,7 +307,7 @@ class PhoneSwipeHold<P> {
     var current: Entry<P>? = null
         private set
     /**
-     * INF-11143: the cards whose choice went to be sent and that the stack still holds, left out of the deck until the
+     * The cards whose choice went to be sent and that the stack still holds, left out of the deck until the
      * stack drops them or their send settles, so a sent card never shows again for a frame.
      */
     var leaving: Set<String> = emptySet()
@@ -375,9 +375,9 @@ class PhoneSwipeHold<P> {
 }
 
 /**
- * INF-11143: Swipe to decide's one deck order. The cards drawn under the shown one are those after it in stack order,
+ * Swipe to decide's one deck order. The cards drawn under the shown one are those after it in stack order,
  * going round, less the hidden ones, and the card that comes up when the shown one leaves is the one drawn under it;
- * an unread card elsewhere waits for "N new" (the captain's answer to the plan's next-card question).
+ * an unread card elsewhere waits for "N new" (the person's answer to the plan's next-card question).
  */
 object PhoneCardDeckOrder {
     fun underneath(shown: String, ids: List<String>, hidden: Set<String> = emptySet(), depth: Int = 2): List<String> =
@@ -409,7 +409,7 @@ object PhoneCardDeckOrder {
 }
 
 /**
- * INF-11143: the deck's throws and tapped fly-offs in flight, each by its token. Undo, a chevron, the count's menu,
+ * The deck's throws and tapped fly-offs in flight, each by its token. Undo, a chevron, the count's menu,
  * the switch going off and the shown card closing cancel it, and a flight that lands cancelled does nothing.
  */
 class PhoneSwipeFlights {
@@ -433,7 +433,7 @@ class PhoneSwipeFlights {
     }
 }
 
-/** INF-11143: why a throw resists on a card that cannot take a press now, for the reason pill. */
+/** Why a throw resists on a card that cannot take a press now, for the reason pill. */
 enum class PhoneSwipeWait {
     OutOfReach, Sending, Loading;
 

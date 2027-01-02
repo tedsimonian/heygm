@@ -7,7 +7,7 @@ import { hostEnv } from "../hostEnv";
 import { type FreezeLine, FreezeRecorder } from "./freezeRecorder";
 import { armWatchdog } from "./watchdog";
 
-// INF-17894: "Make each main-thread freeze record say how long that thread was
+// "Make each main-thread freeze record say how long that thread was
 // ready to run but not running." These run the real threads against the real
 // system; readyTime.test.ts holds the arithmetic and the unavailable answers.
 

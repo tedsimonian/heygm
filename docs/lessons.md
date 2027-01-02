@@ -1,7 +1,10 @@
 # Lessons
 
 A learner studies a subject (chess, fractions) across days through one lesson card at a time.
-The app adds no subject or skill type: a teacher crewmate follows the lessons guide, `resources/runbooks/lessons/skills/lessons`, which the enabled Lessons runbook serves as a crew skill (`docs/runbooks.md`).
+The app adds no subject or skill type:
+a teacher helper follows the lessons guide,
+`resources/runbooks/lessons/skills/lessons`,
+which the enabled Lessons runbook serves as a studio skill (`docs/runbooks.md`).
 This Mac user is one learner, so `lessons/` holds one learner.
 
 ## Subject, skill and round
@@ -14,15 +17,20 @@ This Mac user is one learner, so `lessons/` holds one learner.
 
 ## The task
 
-The Lessons runbook asks the first mate to declare `ongoing: true` and `intelligence: high` on spawn or create, including a named-model dispatch.
+The Lessons runbook asks the GM to declare `ongoing: true` and `intelligence: high` on spawn or create, including a named-model dispatch.
 There is no lesson work kind: an undeclared kind keeps the ordinary classifier path.
 R11 reads the declared intelligence below named-model, premium and escalation choices (`docs/routing.md`).
 The task is ordinary personal-workspace change work, so a card choice does not close it.
-The runbook tells the first mate to relay the lesson skill and learner records in the brief, one task per subject.
-The workspace's generic instructions ask the crewmate to open the skill its brief names, and panel checks apply only when it changes a panel.
-For ongoing personal work every finished turn is committed, with the report as the message or `ongoing work turn` when there is none, without closing the task or waking the first mate for routine progress.
-A commit that fails is the one exception: it wakes the first mate with git's words, as on any personal task (`docs/personal-panels.md`, "Report, commit, close").
-A report that asks the first mate for something, or declares the work finished, routes as any other report once its commit lands; the first mate closes a finished subject with `settle_task` done, why `finished`, which keeps the files (INF-1677).
+The runbook tells the GM to relay the lesson skill and learner records in the brief, one task per subject.
+The workspace's generic instructions ask the helper to open the skill its brief names, and panel checks apply only when it changes a panel.
+For ongoing personal work every finished turn is committed, with the report as the message or `ongoing work turn` when there is none, without closing the task or waking the GM for routine progress.
+A commit that fails is the one exception: it wakes the GM with git's words, as on any personal task (`docs/personal-panels.md`, "Report, commit, close").
+A report that asks the GM for something,
+or declares the work finished,
+routes as any other report once its commit lands;
+the GM closes a finished subject with `settle_task` done,
+why `finished`,
+which keeps the files.
 `lessons/` is a record folder: it holds no `panel.tsx` or `server.ts`, so a panel build never loads, stamps, lints, places or copies it (`isPanel`, `src/core/personal/liveWorkspace.ts`).
 An active task that builds in place and has a recorded conversation survives a restart; boot recovery returns to the queue only an active task with neither a working copy nor a conversation (`TaskService.releaseUnstartedDispatches`).
 
@@ -65,7 +73,7 @@ A card the learner answered never comes back with buttons (`docs/card-threads.md
 The round's own script checks each answer against a key the teacher wrote, so the learner answering starts no model turn.
 It shows progress dots and an item count, a drawn board or number line, a feedback line, a hint button with one-step hints, a worked example after two misses and a finish screen with the first-try result and one next practice goal.
 The quiz part moves the right answer through every position and never twice in a row; the teacher writes choices of about equal length.
-It stages a compact `round` summary with `inf.stage`, which the footer choice carries to the teacher: items, first try, misses and hints.
+It stages a compact `round` summary with `gm.stage`, which the footer choice carries to the teacher: items, first try, misses and hints.
 The footer is `Next round` and `Stop for today`; the first card of a subject asks the learner's goal, in a field named `goal`.
 `Stop for today` leaves a welcome-back card on the stack: the goal and skill chips marked learned, practising or next, with `Start today's lesson` and `Stop these lessons`.
 It stays until chosen and the task stays open, so a restart brings it back with no nudge or stall card.

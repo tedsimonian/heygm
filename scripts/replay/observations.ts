@@ -81,19 +81,19 @@ export class CardObserver {
     return this.effectLabelMap ?? new Map();
   }
 
-  /** The change-stakes labels (INF-13270). */
+  /** The change-stakes labels. */
   private stakesLabels(): Map<string, boolean> {
     this.readLabels();
     return this.stakesLabelMap ?? new Map();
   }
 
-  /** The orientation and next-step labels (INF-16227). */
+  /** The orientation and next-step labels. */
   private orientLabels(): { oriented: Map<string, boolean>; nextStep: Map<string, boolean> } {
     this.readLabels();
     return this.orientLabelMaps ?? { oriented: new Map(), nextStep: new Map() };
   }
 
-  /** The section-question and task-verb labels (INF-2715). */
+  /** The section-question and task-verb labels. */
   private decisionLabels(): { sections: Map<string, boolean>; taskWords: Map<string, boolean> } {
     this.readLabels();
     return {
@@ -121,13 +121,13 @@ export class CardObserver {
       title,
       body,
       createdAt: numberColumn(row, "created_at") ?? 0,
-      author: id.startsWith("card-fm-")
-        ? "firstmate"
-        : this.crewCardIds.has(id)
-          ? "crewmate"
+      author: id.startsWith("card-gm-")
+        ? "gm"
+        : this.studioCardIds.has(id)
+          ? "helper"
           : "host",
       // The body as the frame renders it: since the sanitizer was removed
-      // (captain decision, 2026-09-15) nothing stands between the two.
+      // (person decision, 2026-09-15) nothing stands between the two.
       visual: /<(table|svg|figure|canvas)\b/i.test(body),
       resolvedAt,
       resolution:
@@ -169,14 +169,14 @@ export class CardObserver {
   constructor(
     /** The hand-scored labels (`ReplaySources.plainLabels`); null scores every card as unknown. */
     private readonly labelsFile: string | null,
-    /** The cards crewmates showed; a `card-fm-` card is the Firstmate's and any other the host's. */
-    private readonly crewCardIds: ReadonlySet<string>,
+    /** The cards helpers showed; a `card-gm-` card is the GM's and any other the host's. */
+    private readonly studioCardIds: ReadonlySet<string>,
   ) {}
 }
 
 /**
  * The work this replay commissioned, as the record holds it (S5). A row
- * carries a shape the real `CrewSupervisor` computed; a seeded pre-session
+ * carries a shape the real `StudioSupervisor` computed; a seeded pre-session
  * row keeps the shape it was recorded with, and is not a dispatch of this
  * replay either way. The served tier comes from
  * the ledger's routing rows, which are empty here: a replay has no live catalog
@@ -199,7 +199,7 @@ export function observedDispatches(
     .all() as { task_id: string; resets: number }[]) {
     resets.set(row.task_id, row.resets);
   }
-  // The captain's overrides this replay recorded (INF-484 move 8).
+  // The person's overrides this replay recorded (an earlier task move 8).
   const overrides = new Map<string, string[][]>();
   for (const row of replay.db
     .prepare(
@@ -213,7 +213,7 @@ export function observedDispatches(
   // Whether a change SETTLED at all still reads off its completion card -
   // the newest one that could, because a revision replaces the reading its
   // earlier version gave - but the evidence contract is now read on the
-  // report (contract v3.6, captain lock 3): the five headings left the
+  // report (contract v3.6, person lock 3): the five headings left the
   // card's open body and stayed required in the report and the PR body,
   // so grading the card would grade a rule the lint no longer applies.
   const settled = new Set<string>();

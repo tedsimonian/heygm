@@ -24,7 +24,7 @@ import {
   preparePolicyOnlyRoute,
 } from "../../../tests/helpers/policyOnlyRouting";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import { appPathsFor } from "../paths";
 import type { Router } from "../routing/router";
 import type { ModelSession, SessionEvent, SessionFactory } from "../session/session";
@@ -37,7 +37,7 @@ import { TaskService } from "../tasks/taskService";
 import { RepoRegistry } from "../workspace/repoRegistry";
 import type { WorkspaceService } from "../workspace/workspaceService";
 import { ClaudeCostReports } from "./claudeCostReports";
-import { createNormalizerState, fmEventsFromClaudeMessage } from "./claudeEvents";
+import { createNormalizerState, gmEventsFromClaudeMessage } from "./claudeEvents";
 import {
   CLAUDE_MODEL_PROVIDER,
   type ClaudeSessionDeps,
@@ -49,7 +49,7 @@ import { hasActiveSession, resetStoreLeasesForTest } from "./claudeStoreLease";
 import { createClaudeSessionFactory } from "./session";
 
 /**
- * The crewmate's coding session against the REAL client, hermetically: the
+ * The helper's coding session against the REAL client, hermetically: the
  * SDK's own co-released client, boxed by the e2e stub
  * (`tests/e2e/mockClaudeClient.ts` turn mode: a throwaway config dir, a
  * dummy subscription token, a Keychain shim) and pointed at a local stub of
@@ -64,7 +64,7 @@ import { createClaudeSessionFactory } from "./session";
  * the finished command (`task_notification`), says `running`, runs the
  * turn, and says `idle` - the same signals that bracket a prompt's turn, so
  * the session reports a continuation from them rather than guessing at
- * activity. The steer and settle rules the crewmate shares with the seat
+ * activity. The steer and settle rules the helper shares with the seat
  * run on this client in the session contract's suite
  * (`claudeSession.contract.integration.test.ts`).
  *
@@ -82,7 +82,7 @@ vi.setConfig({ testTimeout: 15_000 });
 
 const MODEL = "claude-haiku-4-5";
 
-/** The crewmate's instruction; it also tells the app's requests from the client's own. */
+/** The helper's instruction; it also tells the app's requests from the client's own. */
 const INSTRUCTION = "You are a helper counting rivets for the continuation measurement.";
 
 /** What the model starts in the background: a short sleep in the worktree. */
@@ -237,7 +237,7 @@ describe("the client's own turns, measured on the real client", () => {
     const membership: number[] = [];
     const normalizer = createNormalizerState();
     for await (const message of run) {
-      const normalized = fmEventsFromClaudeMessage(message, "boxed", normalizer);
+      const normalized = gmEventsFromClaudeMessage(message, "boxed", normalizer);
       if (normalized.backgroundJobs !== undefined) membership.push(normalized.backgroundJobs);
       const record = message as { type?: string; subtype?: string; state?: string };
       if (record.type === "result") said.push("result");
@@ -262,7 +262,7 @@ describe("the client's own turns, measured on the real client", () => {
     expect(latestUserTurn(api.requests[first + 2])).toContain("background");
   });
 
-  // INF-17878's approved plan: a crewmate waiting on its own run hears a wake at once, and the
+  // An approved plan: a helper waiting on its own run hears a wake at once, and the
   // run goes on to its own end.
   it("reads a steer while its foreground command still runs, once the command moves to the background", async () => {
     const b = box();
@@ -387,17 +387,17 @@ describe("the client's own turns, measured on the real client", () => {
 });
 
 /**
- * The host over the boxed client: a real supervisor whose crewmates run on
+ * The host over the boxed client: a real supervisor whose helpers run on
  * the box's Claude factory in the box's worktree, and the real usage ledger
  * in a fresh database. The workspace is faked; nothing here is about git.
  */
-function crewOn(b: ReturnType<typeof box>, limit?: number, onUsage?: () => void) {
-  const paths = appPathsFor(scratchDir("heygm-claude-crew-"));
+function studioOn(b: ReturnType<typeof box>, limit?: number, onUsage?: () => void) {
+  const paths = appPathsFor(scratchDir("heygm-claude-studio-"));
   const db = freshDatabase();
   const tasks = new TaskService({ db, strict: true });
   const inbox = new InboxStore(db);
   const usage = new UsageStore(db);
-  /** Every session the crew opened on the box's client, so a case can wait for one to close. */
+  /** Every session the studio opened on the box's client, so a case can wait for one to close. */
   const opened: ModelSession[] = [];
   const claude: SessionFactory = {
     ...b.factory,
@@ -417,7 +417,7 @@ function crewOn(b: ReturnType<typeof box>, limit?: number, onUsage?: () => void)
     createTaskWorktree: async (taskId: string) => ({
       taskId,
       cwd: b.cwd,
-      branch: `fm/task-${taskId}`,
+      branch: `heygm/task-${taskId}`,
       repoDir: paths.defaultWorkspaceDir,
     }),
     installDependencies: async () => ({ outcome: "skipped" as const }),
@@ -425,7 +425,7 @@ function crewOn(b: ReturnType<typeof box>, limit?: number, onUsage?: () => void)
     removeTaskWorktree: async () => {},
     taskWorkStatus: async () => ({ dirty: false, unlandedCommits: 0 }),
   } as unknown as WorkspaceService;
-  const supervisor = new CrewSupervisor({
+  const supervisor = new StudioSupervisor({
     sessions: { pi: fakeSessionFactory("pi"), claude },
     bind: async () => ({ backend: "claude", accountId: "acct_claude" }),
     router: {
@@ -471,25 +471,25 @@ function crewOn(b: ReturnType<typeof box>, limit?: number, onUsage?: () => void)
   return { supervisor, tasks, inbox, rows, toolAnnounced, opened };
 }
 
-describe("a crewmate's turn a close cuts, on the real client", () => {
-  // The host's own crewmate prompt, told from the client's housekeeping by
+describe("a helper's turn a close cuts, on the real client", () => {
+  // The host's own helper prompt, told from the client's housekeeping by
   // the tools it carries.
-  let crewApi: StubApi;
+  let studioApi: StubApi;
 
   beforeAll(async () => {
-    crewApi = await startStubApi();
+    studioApi = await startStubApi();
   });
 
   afterAll(async () => {
-    await crewApi.close();
+    await studioApi.close();
   });
 
-  /** Every crew a case started: a failed case still lets its client go before its HOME does. */
-  const crews: { crew: ReturnType<typeof crewOn>; configDir: string }[] = [];
+  /** Every studio a case started: a failed case still lets its client go before its HOME does. */
+  const studios: { studio: ReturnType<typeof studioOn>; configDir: string }[] = [];
 
   afterEach(async () => {
-    for (const { crew, configDir } of crews.splice(0)) {
-      await crew.supervisor.disposeAll();
+    for (const { studio, configDir } of studios.splice(0)) {
+      await studio.supervisor.disposeAll();
       await vi.waitFor(() => expect(hasActiveSession(configDir)).toBe(false), {
         timeout: 5_000,
       });
@@ -502,7 +502,7 @@ describe("a crewmate's turn a close cuts, on the real client", () => {
     const priceReceived = new Promise<void>((resolve) => {
       received = resolve;
     });
-    const b = box(crewApi, {
+    const b = box(studioApi, {
       costReportingAllowed: async () => true,
       costReports: {
         subscribe: (id, report) =>
@@ -512,9 +512,9 @@ describe("a crewmate's turn a close cuts, on the real client", () => {
           }),
       },
     });
-    const first = crewApi.requests.length;
+    const first = studioApi.requests.length;
     let held: { request: StubRequest; res: ServerResponse } | undefined;
-    crewApi.answer((request, res) => {
+    studioApi.answer((request, res) => {
       if (request.n - first !== 1) {
         held = { request, res };
         return;
@@ -544,25 +544,27 @@ describe("a crewmate's turn a close cuts, on the real client", () => {
       finishAnthropicStream(res, "tool_use", 7);
     });
     const outstandingAtRecording: number[] = [];
-    const crew = crewOn(b, 0.00005, () => outstandingAtRecording.push(crewApi.openRequests()));
-    crews.push({ crew, configDir: b.configDir });
-    const { taskId } = await crew.supervisor.intake.commission({
+    const studio = studioOn(b, 0.00005, () =>
+      outstandingAtRecording.push(studioApi.openRequests()),
+    );
+    studios.push({ studio, configDir: b.configDir });
+    const { taskId } = await studio.supervisor.intake.commission({
       title: "Count the rivets within the spending limit",
       intent: { goal: "Count the rivets on the hatch.", userWords: "count the rivets" },
     });
     await vi.waitFor(() => expect(held).toBeDefined(), { timeout: 5_000 });
     // A delivered price is queued, not a turn_end in the middle of work.
     await priceReceived;
-    expect(crew.rows(taskId)).toEqual([]);
-    expect(crew.supervisor.costLimits.heldBy(taskId)).toBeUndefined();
+    expect(studio.rows(taskId)).toEqual([]);
+    expect(studio.supervisor.costLimits.heldBy(taskId)).toBeUndefined();
     if (!held) throw new Error("the next inference never arrived");
     beginAnthropicStream(held.res, 42, held.request.n);
     // The next main message_start flushes the predecessor's queued price.
-    await vi.waitFor(() => expect(crew.supervisor.costLimits.heldBy(taskId)).toBeDefined(), {
+    await vi.waitFor(() => expect(studio.supervisor.costLimits.heldBy(taskId)).toBeDefined(), {
       timeout: 10_000,
     });
     expect(outstandingAtRecording[0]).toBeGreaterThan(0);
-    const before = crew.rows(taskId);
+    const before = studio.rows(taskId);
     expect(before).toEqual([
       {
         provider: CLAUDE_MODEL_PROVIDER,
@@ -572,18 +574,18 @@ describe("a crewmate's turn a close cuts, on the real client", () => {
         cost: expect.any(Number),
       },
     ]);
-    expect(crew.supervisor.costLimits.heldBy(taskId)?.spentUsd).toBe(before[0]?.cost);
-    await crew.supervisor.disposeAll();
+    expect(studio.supervisor.costLimits.heldBy(taskId)?.spentUsd).toBe(before[0]?.cost);
+    await studio.supervisor.disposeAll();
     await vi.waitFor(() => expect(hasActiveSession(b.configDir)).toBe(false));
-    expect(crew.rows(taskId)).toEqual(before);
+    expect(studio.rows(taskId)).toEqual(before);
     console.log(
       "Local cost hold evidence",
-      JSON.stringify({ before, after: crew.rows(taskId), outstandingAtRecording }),
+      JSON.stringify({ before, after: studio.rows(taskId), outstandingAtRecording }),
     );
   });
 
   it("a failed local receiver leaves the real Claude prompt and its terminal usage working (approved fallback)", async () => {
-    const b = box(crewApi, {
+    const b = box(studioApi, {
       costReportingAllowed: async () => true,
       costReports: {
         subscribe: async () => {
@@ -591,7 +593,7 @@ describe("a crewmate's turn a close cuts, on the real client", () => {
         },
       },
     });
-    crewApi.answer((request, res) => answerText(request, res, "Forty rivets."));
+    studioApi.answer((request, res) => answerText(request, res, "Forty rivets."));
     const session = await b.factory.open(b.spec);
     const events: SessionEvent[] = [];
     session.subscribe((event) => events.push(event));
@@ -610,7 +612,7 @@ describe("a crewmate's turn a close cuts, on the real client", () => {
   });
 
   /**
-   * A crewmate mid-turn: every request the model answers runs one long
+   * A helper mid-turn: every request the model answers runs one long
    * command in the foreground, so what cuts the turn lands while it works.
    * A tool_start only announces the command: the client can emit it before
    * the request's trailing usage, and an interrupt then reports zero spend.
@@ -620,10 +622,10 @@ describe("a crewmate's turn a close cuts, on the real client", () => {
    * result that follows the interrupt.
    */
   async function midTurn(command = (ready: string) => `printf ready > ${ready}; sleep 30`) {
-    const b = box(crewApi);
+    const b = box(studioApi);
     const ready = "rivet-gauge-ready";
     let finishRequest!: () => void;
-    crewApi.answer((request, res) => {
+    studioApi.answer((request, res) => {
       beginAnthropicStream(res, 42, request.n);
       writeAnthropicToolUse(res, 0, {
         id: `toolu_${request.n}`,
@@ -635,20 +637,20 @@ describe("a crewmate's turn a close cuts, on the real client", () => {
       });
       finishRequest = () => finishAnthropicStream(res, "tool_use", 7);
     });
-    const crew = crewOn(b);
-    crews.push({ crew, configDir: b.configDir });
-    const { taskId } = await crew.supervisor.intake.commission({
+    const studio = studioOn(b);
+    studios.push({ studio, configDir: b.configDir });
+    const { taskId } = await studio.supervisor.intake.commission({
       title: "Count the rivets",
       intent: { goal: "Count the rivets on the hatch.", userWords: "count the rivets" },
     });
-    await crew.toolAnnounced;
+    await studio.toolAnnounced;
     expect(existsSync(join(b.cwd, ready))).toBe(false);
     finishRequest();
     await vi.waitFor(() => expect(existsSync(join(b.cwd, ready))).toBe(true), {
       timeout: 5_000,
     });
-    expect(crew.rows(taskId)).toEqual([]);
-    return { b, crew, taskId };
+    expect(studio.rows(taskId)).toEqual([]);
+    return { b, studio, taskId };
   }
 
   /** The one row the cut turn is owed: the stub's usage, priced by the client. */
@@ -661,56 +663,56 @@ describe("a crewmate's turn a close cuts, on the real client", () => {
   };
 
   it("still reaches the usage ledger, exactly once, after the close returned", async () => {
-    const { b, crew, taskId } = await midTurn();
+    const { b, studio, taskId } = await midTurn();
 
     // The settle path an answered card, a discard or a parent's close takes.
-    await crew.supervisor.settling.closing.closeTask(taskId, {
+    await studio.supervisor.settling.closing.closeTask(taskId, {
       status: "done",
       reason: "answered",
-      actor: "captain",
+      actor: "person",
     });
-    expect(crew.tasks.get(taskId)?.status).toBe("done");
+    expect(studio.tasks.get(taskId)?.status).toBe("done");
 
     // The session is gone once the cut turn settled and the client exited.
     await vi.waitFor(() => expect(hasActiveSession(b.configDir)).toBe(false), {
       timeout: 5_000,
     });
-    const rows = crew.rows(taskId);
+    const rows = studio.rows(taskId);
     expect(rows).toEqual([cutTurnRow]);
     expect(rows[0]?.cost).toBeGreaterThan(0);
   });
 
   it("is kept by a quit, which waits for the cut turn and leaves the task to resume", async () => {
-    const { b, crew, taskId } = await midTurn();
+    const { b, studio, taskId } = await midTurn();
 
-    await crew.supervisor.disposeAll();
-    const rows = crew.rows(taskId);
+    await studio.supervisor.disposeAll();
+    const rows = studio.rows(taskId);
     expect(rows).toEqual([cutTurnRow]);
     expect(rows[0]?.cost).toBeGreaterThan(0);
-    expect(crew.tasks.get(taskId)?.status).toBe("active");
+    expect(studio.tasks.get(taskId)?.status).toBe("active");
 
     // The quit waits for the cut turn's result, which carries its usage, but
     // for the session's close only up to its bound (`QUIT_SETTLE_MS`): the
     // client exits after its input closes, and on a loaded machine that exit
     // can come after the quit returned. The store is free once the session
     // the quit let go of has closed.
-    expect(crew.opened).toHaveLength(1);
-    await crew.opened[0]?.closed();
+    expect(studio.opened).toHaveLength(1);
+    await studio.opened[0]?.closed();
     expect(hasActiveSession(b.configDir)).toBe(false);
   });
 
-  // INF-12196: at its limit the update's save cuts the turn whose call still
+  // At its limit the update's save cuts the turn whose call still
   // runs, and the update goes on; the turn carries on after the restart. The
   // watch stands in for checks a branch never runs.
   it("is cut at the save's limit with its call still running, keeping its carry-on row", async () => {
     const beats = "rivet-gauge-beats";
-    const { b, crew, taskId } = await midTurn(
+    const { b, studio, taskId } = await midTurn(
       (ready) => `printf ready > ${ready}; while true; do echo beat >> ${beats}; sleep 0.2; done`,
     );
     const beat = () =>
       existsSync(join(b.cwd, beats)) ? readFileSync(join(b.cwd, beats), "utf8").length : 0;
     const waiting: string[][] = [];
-    const saved = await crew.supervisor.updates.saveForUpdate({
+    const saved = await studio.supervisor.updates.saveForUpdate({
       waiting: (tasks) => waiting.push(tasks),
       limitMs: 500,
     });
@@ -720,10 +722,10 @@ describe("a crewmate's turn a close cuts, on the real client", () => {
     const atCut = beat();
     await new Promise((resolve) => setTimeout(resolve, 1_000));
     expect(beat() - atCut).toBeLessThanOrEqual("beat\n".length);
-    expect(crew.inbox.allFor(taskId).map((row) => row.facts)).toEqual([
+    expect(studio.inbox.allFor(taskId).map((row) => row.facts)).toEqual([
       { kind: "turn-resumed", stopped: "update" },
     ]);
-    expect(crew.supervisor.updates.resumingAfterUpdate()).toEqual(["Count the rivets"]);
-    expect(crew.tasks.get(taskId)?.status).toBe("active");
+    expect(studio.supervisor.updates.resumingAfterUpdate()).toEqual(["Count the rivets"]);
+    expect(studio.tasks.get(taskId)?.status).toBe("active");
   });
 });

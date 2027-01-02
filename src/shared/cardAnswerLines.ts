@@ -2,16 +2,16 @@ import type { CardNote } from "./cardNotes";
 import { type CardAnswer, cardMessageText } from "./cards";
 
 /**
- * The captain's answers to a card body's own questions, one line each, in
- * the words every reader gets them in - the author's wake, the Firstmate's
+ * The person's answers to a card body's own questions, one line each, in
+ * the words every reader gets them in - the author's wake, the GM's
  * resolutions line, a build brief grounded in the card (contract 4.22). A
  * picked option reads as the text of the `<label>` bound to it with its
  * value beside it; an option with none reads as its value alone; a staged
- * snapshot stays JSON. What the captain wrote under Something else follows
+ * snapshot stays JSON. What the person wrote under Something else follows
  * the picks as `written in: "…"`. Whether each differs from what the card
  * proposed is the bridge's typed fact, never read off the words.
  *
- * A question the captain may skip and left untouched (INF-4425) sends its
+ * A question the person may skip and left untouched sends its
  * Default, and the bridge marks that answer `skipped`: its line names the
  * option it sent, `- width: skipped, default "Wide" (wide), as proposed`.
  */
@@ -32,12 +32,12 @@ export function cardAnswerLines(answers: readonly CardAnswer[]): string[] {
 
 /**
  * The line above a reply's settings in what its author reads: the settings
- * are context for the captain's words, never permission.
+ * are context for the person's words, never permission.
  */
 export const REPLY_SETTINGS_HEAD = "Current settings (context, not permission):";
 
 /**
- * A captain's reply as its author reads it: his words, then the settings
+ * A person's reply as its author reads it: his words, then the settings
  * and answers the card sent with them. The thread keeps the two apart
  * (`CardMessage.answers`); every agent reader joins them here.
  */
@@ -48,7 +48,7 @@ export function replyWithSettings(text: string, answers?: readonly CardAnswer[])
 }
 
 /**
- * A captain's reply under a card as the first mate receives it: their words,
+ * A person's reply under a card as the GM receives it: their words,
  * the Pointed at block for their notes, then the card's settings. The ask
  * saves it once; a read that marks the card's words in it writes it again
  * from the card's thread line (`servedAskLines`), so both go through here.

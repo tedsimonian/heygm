@@ -3,14 +3,14 @@ import { describe, expect, it } from "vitest";
 import { askingAhead as fixture } from "../../../tests/helpers/askAheadService";
 
 /**
- * Asking ahead (INF-7339 piece 3, the plan's "Done when"): a crewmate names
+ * Asking ahead (the plan's "Done when"): a helper names
  * the calls its job needs before it makes them; nothing runs, and the
- * captain's Allow for this task keeps one yes per row it leaves ticked.
+ * person's Allow for this task keeps one yes per row it leaves ticked.
  */
 const rowsOf = (answer: { data?: Record<string, unknown> }) =>
   answer.data?.rows as { state: string; ask?: string; covers?: string; why?: string }[];
 
-describe("asking ahead (INF-7339 piece 3)", () => {
+describe("asking ahead", () => {
   it("keeps three rows on the task's card without running any, and the yes on two runs their calls with no card while the third still asks", async () => {
     const f = fixture();
     const answer = await f.ahead([

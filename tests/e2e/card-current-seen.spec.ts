@@ -10,7 +10,7 @@ import { windowShot } from "./pictures";
 import { showCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
-// INF-2022 / INF-2020: two real desktop views of one owner, isolated homes and mock subscriptions.
+// Two real desktop views of one owner, isolated homes and mock subscriptions.
 // A reading clears news after delivery, not membership or the other window's selection.
 const titles = ["Sampler result", "Latency findings", "Reconnection findings"];
 const badge = (page: Page) => page.getByRole("status").filter({ hasText: /^\d+ new$/ });
@@ -30,7 +30,7 @@ test("two desktop views share drawn-update sightings while retaining their own s
       id: `card-findings-${index}`,
       taskId: "findings",
       title,
-      author: "crewmate",
+      author: "helper",
       meta: "Check latency",
       body: `<p>${title}: the findings remain available until you close or put aside this card.</p>`,
       actions: [],

@@ -1,10 +1,10 @@
 {
   "name": "core",
-  "about": "Everything the app does with no window: the first mate, the crew, models, projects and saved state. A link stands for a value import or a use its why names, so a part that imports only another part's types may have no link to it, even when it calls an object of those types handed in at start.",
+  "about": "Everything the app does with no window: the GM, the studio, models, projects and saved state. A link stands for a value import or a use its why names, so a part that imports only another part's types may have no link to it, even when it calls an object of those types handed in at start.",
   "groups": [
     {
-      "name": "First mate and crew",
-      "why": "Runs the first mate's turns, the crew's tasks and what they read"
+      "name": "GM and studio",
+      "why": "Runs the GM's turns, the studio's tasks and what they read"
     },
     {
       "name": "Models and accounts",
@@ -15,8 +15,8 @@
       "why": "The person's projects, where they live and how changes merge"
     },
     {
-      "name": "A crewmate's reach",
-      "why": "What a crewmate reaches from its shell beyond its working copy"
+      "name": "A helper's reach",
+      "why": "What a helper reaches from its shell beyond its working copy"
     },
     {
       "name": "Other computers",
@@ -39,67 +39,67 @@
     {
       "name": "orchestrator",
       "path": "src/core/orchestrator",
-      "about": "The first mate's turns, the crew supervisor, cards, merges and wakes",
-      "group": "First mate and crew"
+      "about": "The GM's turns, the studio supervisor, cards, merges and wakes",
+      "group": "GM and studio"
     },
     {
       "name": "session",
       "path": "src/core/session",
       "about": "One model session for every role, with its tools and bounds",
-      "group": "First mate and crew"
+      "group": "GM and studio"
     },
     {
       "name": "tasks",
       "path": "src/core/tasks",
       "about": "The task record: graph, starts, closes, deliveries and timelines",
-      "group": "First mate and crew"
+      "group": "GM and studio"
     },
     {
       "name": "program",
       "path": "src/core/program",
       "about": "Runs a program's script and files its parts as tasks",
-      "group": "First mate and crew"
+      "group": "GM and studio"
     },
     {
       "name": "decisions",
       "path": "src/core/decisions",
       "about": "Typed questions to a small model, and corrections",
-      "group": "First mate and crew"
+      "group": "GM and studio"
     },
     {
       "name": "prompts",
       "path": "src/core/prompts",
       "about": "The served text and its contract revisions",
-      "group": "First mate and crew"
+      "group": "GM and studio"
     },
     {
       "name": "runbooks",
       "path": "src/core/runbooks",
       "about": "Reads runbooks and serves their sections",
-      "group": "First mate and crew"
+      "group": "GM and studio"
     },
     {
       "name": "knowledge",
       "path": "src/core/knowledge",
       "about": "Concepts, findings, sources and standing directions",
-      "group": "First mate and crew"
+      "group": "GM and studio"
     },
     {
       "name": "dispatcher",
       "path": "src/core/dispatcher",
       "about": "Answers each view's requests, card media and the record of settled runs",
-      "group": "First mate and crew"
+      "group": "GM and studio"
     },
     {
       "name": "jobs",
       "path": "src/core/jobs",
-      "about": "A crewmate's background commands and their exit wakes",
-      "group": "First mate and crew"
+      "about": "A helper's background commands and their exit wakes",
+      "group": "GM and studio"
     },
     {
       "name": "pi",
       "path": "src/core/pi",
-      "about": "Sessions through Pi: the crew's tools, accounts and card checks",
+      "about": "Sessions through Pi: the studio's tools, accounts and card checks",
       "group": "Models and accounts"
     },
     {
@@ -117,7 +117,7 @@
     {
       "name": "antigravity",
       "path": "src/core/antigravity",
-      "about": "Crewmates and the first mate through the installed Antigravity program",
+      "about": "Helpers and the GM through the installed Antigravity program",
       "group": "Models and accounts"
     },
     {
@@ -165,38 +165,38 @@
     {
       "name": "axi",
       "path": "src/core/axi",
-      "about": "The task channel behind a crewmate's commands, and the first mate's command tool",
-      "group": "A crewmate's reach"
+      "about": "The task channel behind a helper's commands, and the GM's command tool",
+      "group": "A helper's reach"
     },
     {
       "name": "browser",
       "path": "src/core/browser",
       "about": "A task's browser and the sites it may reach",
-      "group": "A crewmate's reach"
+      "group": "A helper's reach"
     },
     {
       "name": "web",
       "path": "src/core/web",
       "about": "Reads a public web page as text, signed out, for an unsafe data reader",
-      "group": "A crewmate's reach"
+      "group": "A helper's reach"
     },
     {
       "name": "files",
       "path": "src/core/files",
       "about": "Copies files between the person's computers",
-      "group": "A crewmate's reach"
+      "group": "A helper's reach"
     },
     {
       "name": "integrations",
       "path": "src/core/integrations",
       "about": "Services outside the projects, and their sign-ins",
-      "group": "A crewmate's reach"
+      "group": "A helper's reach"
     },
     {
       "name": "secrets",
       "path": "src/core/secrets",
       "about": "Approved uses of the person's secrets",
-      "group": "A crewmate's reach"
+      "group": "A helper's reach"
     },
     {
       "name": "devices",
@@ -211,8 +211,8 @@
       "group": "Other computers"
     },
     {
-      "name": "helper",
-      "path": "src/core/helper",
+      "name": "workMode",
+      "path": "src/core/workMode",
       "about": "A computer that runs work, with no window",
       "group": "Other computers"
     },
@@ -231,13 +231,13 @@
     {
       "name": "homeMove",
       "path": "src/core/homeMove",
-      "about": "Moving the live first mate to another computer",
+      "about": "Moving the live GM to another computer",
       "group": "Other computers"
     },
     {
       "name": "standby",
       "path": "src/core/standby",
-      "about": "Keeping a live copy of the first mate's record on other computers",
+      "about": "Keeping a live copy of the GM's record on other computers",
       "group": "Other computers"
     },
     {
@@ -255,13 +255,13 @@
     {
       "name": "recordReads",
       "path": "src/core/recordReads",
-      "about": "Task searches, crewmates' turns and usage sums in a read-only process",
+      "about": "Task searches, helpers' turns and usage sums in a read-only process",
       "group": "Saved state"
     },
     {
       "name": "folderMove",
       "path": "src/core/folderMove",
-      "about": "The one-time move of the data folder",
+      "about": "Rewriting saved paths when a data folder moves",
       "group": "Saved state"
     },
     {
@@ -321,7 +321,7 @@
     {
       "name": "privacy",
       "path": "src/core/privacy",
-      "about": "Watches macOS's questions about other apps' data and stops a crewmate's program that opens the microphone",
+      "about": "Watches macOS's questions about other apps' data and stops a helper's program that opens the microphone",
       "group": "The app's upkeep"
     },
     {
@@ -333,7 +333,7 @@
     {
       "name": "selfSource",
       "path": "src/core/selfSource",
-      "about": "The app's own source, for the crew to read",
+      "about": "The app's own source, for the studio to read",
       "group": "The app's upkeep"
     },
     {
@@ -351,7 +351,7 @@
     {
       "name": "cardLinks",
       "path": "src/core/cardLinks",
-      "about": "Cards shared as links: the Share panel's copy, sealing, the first mate's fingerprint and the open links"
+      "about": "Cards shared as links: the Share panel's copy, sealing, the GM's fingerprint and the open links"
     },
     {
       "name": "usageReport",
@@ -390,7 +390,7 @@
     {
       "name": "task commands",
       "path": "resources/axi-bin",
-      "about": "The commands on a crewmate's search path"
+      "about": "The commands on a helper's search path"
     },
     {
       "name": "model providers",
@@ -467,7 +467,7 @@
     {
       "from": "quota",
       "to": "axi",
-      "why": "names the first mate's tools in an allowance reader offer"
+      "why": "names the GM's tools in an allowance reader offer"
     },
     {
       "from": "computers",
@@ -495,7 +495,7 @@
       "why": "reads which contract changes a computer lists"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "computers",
       "why": "builds its sign-ins report and refuses to remove unkept work"
     },
@@ -517,7 +517,12 @@
     {
       "from": "workspace",
       "to": "axi",
-      "why": "names the first mate's tools in a project refusal"
+      "why": "names the GM's tools in a project refusal"
+    },
+    {
+      "from": "workspace",
+      "to": "workMode",
+      "why": "tells whether a cleanup's lock was left by a process that is gone"
     },
     {
       "from": "computers",
@@ -562,7 +567,7 @@
     {
       "from": "axi",
       "to": "placed",
-      "why": "says why a load waits in line, reads who asked the captain's command and keeps a crew shell's group"
+      "why": "says why a load waits in line, reads who asked the person's command and keeps a studio shell's group"
     },
     {
       "from": "axi",
@@ -572,7 +577,7 @@
     {
       "from": "orchestrator",
       "to": "axi",
-      "why": "grants a session's bound app tools to the task channel, serves the first mate its command tool, reads each runtime's commands switch and names app tools through the words helper"
+      "why": "grants a session's bound app tools to the task channel, serves the GM its command tool, reads each runtime's commands switch and names app tools through the words helper"
     },
     {
       "from": "storage",
@@ -602,7 +607,7 @@
     {
       "from": "claude",
       "to": "axi",
-      "why": "names the program its client runs each shell command through, and serves a crewmate the app's command tool under a sandbox policy"
+      "why": "names the program its client runs each shell command through, and serves a helper the app's command tool under a sandbox policy"
     },
     {
       "from": "claude",
@@ -622,7 +627,7 @@
     {
       "from": "claude",
       "to": "pi",
-      "why": "serves the crew's task tools to Claude"
+      "why": "serves the studio's task tools to Claude"
     },
     {
       "from": "claude",
@@ -657,7 +662,7 @@
     {
       "from": "decisions",
       "to": "axi",
-      "why": "names the first mate's tools in a correction's case"
+      "why": "names the GM's tools in a correction's case"
     },
     {
       "from": "orchestrator",
@@ -692,11 +697,11 @@
     {
       "from": "devices",
       "to": "axi",
-      "why": "names the first mate's tools in a pairing refusal"
+      "why": "names the GM's tools in a pairing refusal"
     },
     {
       "from": "devices",
-      "to": "helper",
+      "to": "workMode",
       "why": "launches and updates a computer that runs work"
     },
     {
@@ -707,7 +712,7 @@
     {
       "from": "devices",
       "to": "orchestrator",
-      "why": "keeps the host's clock, checks a time zone for work hours and tells the first mate how its card's add ended"
+      "why": "keeps the host's clock, checks a time zone for work hours and tells the GM how its card's add ended"
     },
     {
       "from": "devices",
@@ -756,7 +761,7 @@
     },
     {
       "from": "folderMove",
-      "to": "helper",
+      "to": "workMode",
       "why": "waits for the folder's holder"
     },
     {
@@ -785,14 +790,14 @@
       "why": "combines and pushes with git and keeps each project's batch"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "accounts",
       "why": "serves account health to its home"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "axi",
-      "why": "runs the task channel there and serves a crewmate its bridged app tools as commands when the home asks"
+      "why": "runs the task channel there and serves a helper its bridged app tools as commands when the home asks"
     },
     {
       "from": "placed",
@@ -800,109 +805,109 @@
       "why": "names bridged app tools in the words of the task whose call it answers"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "browser",
       "why": "runs task browsers there"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "claude",
       "why": "runs Claude sessions and sign-ins there"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "connection",
       "why": "speaks the home's contract"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "devices",
       "why": "dials and joins its home, fetches a copy on trial, or installs its package with root's steps"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "files",
       "why": "answers file orders there"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "folderMove",
       "why": "moves its data folder"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "forge",
       "why": "keeps sign-ins where projects live and opens its own git endpoint"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "integrations",
       "why": "rewrites a conversation's outside data"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "jobs",
-      "why": "runs crewmates' background commands"
+      "why": "runs helpers' background commands"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "models",
       "why": "keeps the accounts it holds"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "orchestrator",
-      "why": "resumes crewmate conversations"
+      "why": "resumes helper conversations"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "pi",
       "why": "runs Pi sessions and sign-ins there"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "placed",
       "why": "measures its load and disk space, can pause a disk writer offline, answers placement facts and stays awake while its turns and background runs continue"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "quota",
       "why": "reads allowances there"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "selfSource",
       "why": "serves the app's source facts"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "session",
       "why": "hosts sessions and their tools"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "storage",
       "why": "checks the data folder's lock and starts Windows' own PowerShell with its own modules"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "tasks",
       "why": "keeps a task's folders, evidence and stops"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "update",
       "why": "reads how Linux installed it"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "workspace",
       "why": "keeps working copies and git bundles"
     },
     {
       "from": "integrations",
       "to": "axi",
-      "why": "checks the task channel's key and names the first mate's tools in wakes"
+      "why": "checks the task channel's key and names the GM's tools in wakes"
     },
     {
       "from": "integrations",
@@ -922,7 +927,7 @@
     {
       "from": "integrations",
       "to": "storage",
-      "why": "scrubs saved outside data and names the first mate's calls as the usage ledger does"
+      "why": "scrubs saved outside data and names the GM's calls as the usage ledger does"
     },
     {
       "from": "integrations",
@@ -952,7 +957,7 @@
     {
       "from": "knowledge",
       "to": "axi",
-      "why": "names bridged crewmate tools in brief text and the first mate's in context and refusals"
+      "why": "names bridged helper tools in brief text and the GM's in context and refusals"
     },
     {
       "from": "knowledge",
@@ -1027,7 +1032,7 @@
     {
       "from": "orchestrator",
       "to": "jobs",
-      "why": "wakes a crewmate when its job exits"
+      "why": "wakes a helper when its job exits"
     },
     {
       "from": "orchestrator",
@@ -1072,17 +1077,17 @@
     {
       "from": "orchestrator",
       "to": "quota",
-      "why": "reads the first mate's allowance"
+      "why": "reads the GM's allowance"
     },
     {
       "from": "orchestrator",
       "to": "routing",
-      "why": "routes crewmates and classifies kinds"
+      "why": "routes helpers and classifies kinds"
     },
     {
       "from": "orchestrator",
       "to": "runbooks",
-      "why": "serves runbook sections to the crew"
+      "why": "serves runbook sections to the studio"
     },
     {
       "from": "orchestrator",
@@ -1147,7 +1152,7 @@
     {
       "from": "pi",
       "to": "integrations",
-      "why": "tells the crew about integrations"
+      "why": "tells the studio about integrations"
     },
     {
       "from": "pi",
@@ -1157,7 +1162,7 @@
     {
       "from": "pi",
       "to": "orchestrator",
-      "why": "words holds, briefs and schedules for the crew's tools"
+      "why": "words holds, briefs and schedules for the studio's tools"
     },
     {
       "from": "pi",
@@ -1177,12 +1182,12 @@
     {
       "from": "pi",
       "to": "runbooks",
-      "why": "serves care guidance and runbook skills, and reads a runbook's crew part for the first mate"
+      "why": "serves care guidance and runbook skills, and reads a runbook's studio part for the GM"
     },
     {
       "from": "pi",
       "to": "secrets",
-      "why": "tells the crew about secrets"
+      "why": "tells the studio about secrets"
     },
     {
       "from": "pi",
@@ -1202,7 +1207,7 @@
     {
       "from": "pi",
       "to": "workspace",
-      "why": "reads a change's files from a version, and a project's folder for the first mate"
+      "why": "reads a change's files from a version, and a project's folder for the GM"
     },
     {
       "from": "placed",
@@ -1221,7 +1226,7 @@
     },
     {
       "from": "placed",
-      "to": "helper",
+      "to": "workMode",
       "why": "reads whether git is there"
     },
     {
@@ -1237,12 +1242,12 @@
     {
       "from": "placed",
       "to": "the system",
-      "why": "reads file change service footprint, asks macOS to authorize a sampled restart, and installs and reads the opt-in root job that restarts it, on Linux reads what the kernel and systemd-oomd did in each task's memory group, and on Windows holds crew shells in one named job under a memory limit, reopened after a restart, and reads its refusals"
+      "why": "reads file change service footprint, asks macOS to authorize a sampled restart, and installs and reads the opt-in root job that restarts it, on Linux reads what the kernel and systemd-oomd did in each task's memory group, and on Windows holds studio shells in one named job under a memory limit, reopened after a restart, and reads its refusals"
     },
     {
       "from": "placed",
       "to": "orchestrator",
-      "why": "wakes the first mate about resource warnings and disk pauses, resumes crewmates and works out on its calendar when work hours open"
+      "why": "wakes the GM about resource warnings and disk pauses, resumes helpers and works out on its calendar when work hours open"
     },
     {
       "from": "placed",
@@ -1272,7 +1277,7 @@
     {
       "from": "placed",
       "to": "storage",
-      "why": "reads timelines and session calls, keeps resource warnings from repeating, and saves the one wake a moved task's crewmate is owed"
+      "why": "reads timelines and session calls, keeps resource warnings from repeating, and saves the one wake a moved task's helper is owed"
     },
     {
       "from": "placed",
@@ -1342,7 +1347,7 @@
     {
       "from": "recordReads",
       "to": "storage",
-      "why": "searches tasks, sums usage and reads crewmates' turns"
+      "why": "searches tasks, sums usage and reads helpers' turns"
     },
     {
       "from": "routing",
@@ -1431,7 +1436,7 @@
     },
     {
       "from": "storage",
-      "to": "helper",
+      "to": "workMode",
       "why": "checks a lock's holder"
     },
     {
@@ -1452,7 +1457,7 @@
     {
       "from": "tasks",
       "to": "axi",
-      "why": "names task commands in transcripts, and app tools in the crew's and the first mate's refusals"
+      "why": "names task commands in transcripts, and app tools in the studio's and the GM's refusals"
     },
     {
       "from": "forge",
@@ -1467,7 +1472,7 @@
     {
       "from": "pi",
       "to": "axi",
-      "why": "names app tools in the crew's and the first mate's prompts, tool descriptions and refusals"
+      "why": "names app tools in the studio's and the GM's prompts, tool descriptions and refusals"
     },
     {
       "from": "prompts",
@@ -1477,7 +1482,7 @@
     {
       "from": "runbooks",
       "to": "axi",
-      "why": "renders bridged app tool mentions in crew runbooks and skills"
+      "why": "renders bridged app tool mentions in studio runbooks and skills"
     },
     {
       "from": "session",
@@ -1635,7 +1640,7 @@
       "why": "samples a stuck main thread's native stack with macOS's own tool, and reads whether a stalled one is ready to run, the computer's memory and the process's priority"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "shared",
       "why": "reads device and provider shapes"
     },
@@ -1687,7 +1692,7 @@
     {
       "from": "personal",
       "to": "pi",
-      "why": "builds a panel's setting change as the first mate's"
+      "why": "builds a panel's setting change as the GM's"
     },
     {
       "from": "personal",
@@ -1742,7 +1747,7 @@
     {
       "from": "quota",
       "to": "prompts",
-      "why": "formats local reset times in the first mate’s quota digest"
+      "why": "formats local reset times in the GM’s quota digest"
     },
     {
       "from": "quota",
@@ -1842,12 +1847,12 @@
     {
       "from": "tasks",
       "to": "integrations",
-      "why": "names the captain's own command in activity lines"
+      "why": "names the person's own command in activity lines"
     },
     {
       "from": "tasks",
       "to": "pi",
-      "why": "reads crew tools, kept validation evidence and Git Bash"
+      "why": "reads studio tools, kept validation evidence and Git Bash"
     },
     {
       "from": "tasks",
@@ -1901,17 +1906,12 @@
     },
     {
       "from": "main",
-      "to": "folderMove",
-      "why": "runs the one-time move"
-    },
-    {
-      "from": "main",
       "to": "freeze",
       "why": "arms the freeze watchdog"
     },
     {
       "from": "main",
-      "to": "helper",
+      "to": "workMode",
       "why": "starts work mode and the login item"
     },
     {
@@ -1942,7 +1942,7 @@
     {
       "from": "axi",
       "to": "task commands",
-      "why": "puts their folder, handed in at start, on a crewmate's search path"
+      "why": "puts their folder, handed in at start, on a helper's search path"
     },
     {
       "from": "axi",
@@ -1962,17 +1962,17 @@
     {
       "from": "axi",
       "to": "storage",
-      "why": "names the Claude seat's tool server for a crewmate's command tool"
+      "why": "names the Claude seat's tool server for a helper's command tool"
     },
     {
       "from": "axi",
       "to": "session",
-      "why": "checks an app tool's arguments against its schema and pages the first mate's command answers"
+      "why": "checks an app tool's arguments against its schema and pages the GM's command answers"
     },
     {
       "from": "task commands",
       "to": "axi",
-      "why": "send each command, and each crew shell's number, over the task channel"
+      "why": "send each command, and each studio shell's number, over the task channel"
     },
     {
       "from": "workspace",
@@ -2027,7 +2027,7 @@
     {
       "from": "git",
       "to": "forge",
-      "why": "sends crew and app fetches and pushes through the git endpoint"
+      "why": "sends studio and app fetches and pushes through the git endpoint"
     },
     {
       "from": "forge",
@@ -2042,7 +2042,7 @@
     {
       "from": "forge",
       "to": "session",
-      "why": "ties downloads and uploads to the crewmate request's limit"
+      "why": "ties downloads and uploads to the helper request's limit"
     },
     {
       "from": "integrations",
@@ -2195,12 +2195,12 @@
       "why": "speaks the contract with them"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "other computers",
       "why": "answers its home"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "package registry",
       "why": "installs the packages of a build of the home's source"
     },
@@ -2217,7 +2217,7 @@
     {
       "from": "placed",
       "to": "devices",
-      "why": "reads where the captain's window stands and saves a computer before an update"
+      "why": "reads where the person's window stands and saves a computer before an update"
     },
     {
       "from": "placed",
@@ -2267,7 +2267,7 @@
     {
       "from": "session",
       "to": "integrations",
-      "why": "names the captain's own command"
+      "why": "names the person's own command"
     },
     {
       "from": "session",
@@ -2302,7 +2302,7 @@
     {
       "from": "privacy",
       "to": "the system",
-      "why": "reads the Mac privacy log, stops a verified waiting process on request and stops a crewmate's program that opens the microphone"
+      "why": "reads the Mac privacy log, stops a verified waiting process on request and stops a helper's program that opens the microphone"
     },
     {
       "from": "homeMove",
@@ -2317,7 +2317,7 @@
     {
       "from": "homeMove",
       "to": "claude",
-      "why": "moves the first mate's Claude conversations, and finds those it left"
+      "why": "moves the GM's Claude conversations, and finds those it left"
     },
     {
       "from": "homeMove",
@@ -2332,12 +2332,12 @@
     {
       "from": "dispatcher",
       "to": "homeMove",
-      "why": "serves the Ready list and the captain's click"
+      "why": "serves the Ready list and the person's click"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "homeMove",
-      "why": "answers the move's orders, starts the first mate, and takes the sign-ins a first mate that moved away left"
+      "why": "answers the move's orders, starts the GM, and takes the sign-ins a GM that moved away left"
     },
     {
       "from": "main",
@@ -2392,15 +2392,15 @@
     {
       "from": "dispatcher",
       "to": "standby",
-      "why": "serves where each copy stands and the captain's choice"
+      "why": "serves where each copy stands and the person's choice"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "standby",
       "why": "keeps the copy and reaches the other copies on a computer that runs work"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "codex",
       "why": "uses its own accounts' saved resets"
     },
@@ -2432,7 +2432,7 @@
     {
       "from": "dispatcher",
       "to": "reset",
-      "why": "answers how many tasks a reset stops, undoes the first mate's side and leaves a controlling computer that asked for the reset paired"
+      "why": "answers how many tasks a reset stops, undoes the GM's side and leaves a controlling computer that asked for the reset paired"
     },
     {
       "from": "storage",
@@ -2457,7 +2457,7 @@
     {
       "from": "usageReport",
       "to": "tasks",
-      "why": "finds a crewmate's session files as its Crewmate tab does"
+      "why": "finds a helper's session files as its Helper tab does"
     },
     {
       "from": "usageReport",
@@ -2495,14 +2495,14 @@
       "why": "hears each failed turn and each shell command of the sessions this computer's own factories open"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "usageReport",
       "why": "sends that computer's own errors, heartbeat, and its browsers' and sessions' audit events to its managed collector"
     },
     {
       "from": "antigravity",
       "to": "session",
-      "why": "opens crewmate and first mate sessions to the one session contract"
+      "why": "opens helper and GM sessions to the one session contract"
     },
     {
       "from": "antigravity",
@@ -2522,12 +2522,12 @@
     {
       "from": "antigravity",
       "to": "Antigravity program",
-      "why": "runs crewmate and first mate conversations, serves them the app's tools, and asks what models it offers with no conversation"
+      "why": "runs helper and GM conversations, serves them the app's tools, and asks what models it offers with no conversation"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "antigravity",
-      "why": "opens Gemini crewmate sessions on its own sign-in"
+      "why": "opens Gemini helper sessions on its own sign-in"
     },
     {
       "from": "accounts",
@@ -2592,7 +2592,7 @@
     {
       "from": "antigravity",
       "to": "placed",
-      "why": "ends what an allowance read left running on Windows through its job, and names its crewmate's program as the task's"
+      "why": "ends what an allowance read left running on Windows through its job, and names its helper's program as the task's"
     },
     {
       "from": "antigravity",
@@ -2682,7 +2682,7 @@
     {
       "from": "policy",
       "to": "integrations",
-      "why": "passes the integrations command, whose writes the one consent check holds to the crew's mode"
+      "why": "passes the integrations command, whose writes the one consent check holds to the studio's mode"
     },
     {
       "from": "policy",
@@ -2702,7 +2702,7 @@
     {
       "from": "policy",
       "to": "placed",
-      "why": "tells whether a loopback caller is the crew's"
+      "why": "tells whether a loopback caller is the studio's"
     },
     {
       "from": "policy",
@@ -2750,17 +2750,17 @@
       "why": "reads this computer's id"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "policy",
       "why": "reads and follows its own policy before reaching its home, says its policy to the home, and holds its home's orders for its person's yes"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "routing",
       "why": "chooses accounts for its conversations"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "secrets",
       "why": "runs secret uses and brings on its computer"
     },
@@ -2817,11 +2817,11 @@
     {
       "from": "homeMove",
       "to": "policy",
-      "why": "refuses moving the first mate when remote access is restricted"
+      "why": "refuses moving the GM when remote access is restricted"
     },
     {
       "from": "homeMove",
-      "to": "helper",
+      "to": "workMode",
       "why": "reads and writes what was set up outside the data folder"
     },
     {
@@ -2972,7 +2972,7 @@
     {
       "from": "orchestrator",
       "to": "claude",
-      "why": "names Claude models and reads how long an answer its first mate takes whole"
+      "why": "names Claude models and reads how long an answer its GM takes whole"
     },
     {
       "from": "orchestrator",
@@ -2982,7 +2982,7 @@
     {
       "from": "orchestrator",
       "to": "files",
-      "why": "keeps the crew's tools out of protected places"
+      "why": "keeps the studio's tools out of protected places"
     },
     {
       "from": "orchestrator",
@@ -3012,7 +3012,7 @@
     {
       "from": "cardLinks",
       "to": "storage",
-      "why": "keeps open links and the fingerprint in the first mate's database"
+      "why": "keeps open links and the fingerprint in the GM's database"
     },
     {
       "from": "cardLinks",
@@ -3100,12 +3100,12 @@
       "why": "searches closed work and reads a task's turns and rows ahead"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "terminalStep",
       "why": "opens a named terminal step on a work computer"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "privacy",
       "why": "starts the microphone watch on a Mac that runs work"
     },
@@ -3151,7 +3151,7 @@
     },
     {
       "from": "silence",
-      "to": "helper",
+      "to": "workMode",
       "why": "starts a program outside a Windows task"
     },
     {
@@ -3170,7 +3170,7 @@
       "why": "tells a home that knows the request"
     },
     {
-      "from": "helper",
+      "from": "workMode",
       "to": "silence",
       "why": "starts the guard beside a run"
     },
@@ -3182,7 +3182,7 @@
     {
       "from": "main",
       "to": "silence",
-      "why": "starts the guard beside the first mate's run"
+      "why": "starts the guard beside the GM's run"
     }
   ],
   "machines": [
@@ -3232,7 +3232,7 @@
         {
           "from": "unconfirmed",
           "to": "administrator prompt",
-          "why": "the captain chooses to try again on the affected Mac",
+          "why": "the person chooses to try again on the affected Mac",
           "by": "orchestrator"
         },
         {
@@ -3262,7 +3262,7 @@
         {
           "from": "offered",
           "to": "running over SSH",
-          "why": "a controlling window confirms the one-time command for the current process on the first mate’s Mac",
+          "why": "a controlling window confirms the one-time command for the current process on the GM’s Mac",
           "by": "terminalStep"
         },
         {
@@ -3341,7 +3341,7 @@
         }
       ],
       "opens": {
-        "active": "a crewmate's turn"
+        "active": "a helper's turn"
       }
     },
     {
@@ -3383,9 +3383,9 @@
       ]
     },
     {
-      "name": "a crewmate's turn",
+      "name": "a helper's turn",
       "in": "orchestrator",
-      "about": "Where one crewmate's conversation stands",
+      "about": "Where one helper's conversation stands",
       "states": ["opening", "preparing", "prompt", "continuation", "idle", "stopped"],
       "moves": [
         {
@@ -3459,7 +3459,7 @@
     {
       "name": "a card on the stage",
       "in": "orchestrator",
-      "about": "Where a card stands between its author and the captain",
+      "about": "Where a card stands between its author and the person",
       "states": ["held", "shown", "awaiting answer", "aside", "resolved", "put off", "ended"],
       "moves": [
         {
@@ -3471,13 +3471,13 @@
         {
           "from": "shown",
           "to": "held",
-          "why": "the captain presses Critique on its plan",
+          "why": "the person presses Critique on its plan",
           "by": "orchestrator"
         },
         {
           "from": "shown",
           "to": "awaiting answer",
-          "why": "the captain replies",
+          "why": "the person replies",
           "by": "orchestrator"
         },
         {
@@ -3489,13 +3489,13 @@
         {
           "from": "awaiting answer",
           "to": "held",
-          "why": "a merge card is answered while its crewmate works on it or its new version is checked",
+          "why": "a merge card is answered while its helper works on it or its new version is checked",
           "by": "orchestrator"
         },
         {
           "from": "shown",
           "to": "aside",
-          "why": "the captain puts it away",
+          "why": "the person puts it away",
           "by": "orchestrator"
         },
         {
@@ -3513,7 +3513,7 @@
         {
           "from": "shown",
           "to": "ended",
-          "why": "withdrawn after the captain saw it",
+          "why": "withdrawn after the person saw it",
           "by": "orchestrator"
         },
         {
@@ -3525,13 +3525,13 @@
         {
           "from": "shown",
           "to": "put off",
-          "why": "the captain picks a Not until choice",
+          "why": "the person picks a Not until choice",
           "by": "orchestrator"
         },
         {
           "from": "put off",
           "to": "shown",
-          "why": "its Automation rule runs, or the captain asks",
+          "why": "its Automation rule runs, or the person asks",
           "by": "orchestrator"
         },
         {
@@ -3543,9 +3543,9 @@
       ]
     },
     {
-      "name": "a captain's message",
+      "name": "a person's message",
       "in": "orchestrator",
-      "about": "Whether an action took effect after the first mate read a captain's message",
+      "about": "Whether an action took effect after the GM read a person's message",
       "states": ["pending", "held", "retrying", "covered", "unresolved"],
       "moves": [
         {
@@ -3601,7 +3601,7 @@
     {
       "name": "a kept merge approval",
       "in": "orchestrator",
-      "about": "The captain's merge click, kept while checks finish",
+      "about": "The person's merge click, kept while checks finish",
       "states": ["standing", "consumed", "revoked", "invalidated", "superseded"],
       "moves": [
         {
@@ -3645,7 +3645,7 @@
         {
           "from": "initial review",
           "to": "approved change",
-          "why": "the captain approves merging this change after review and proof",
+          "why": "the person approves merging this change after review and proof",
           "by": "orchestrator"
         },
         {
@@ -3687,7 +3687,7 @@
         {
           "from": "identified repair",
           "to": "history only",
-          "why": "the captain withdraws approval or changes the scope",
+          "why": "the person withdraws approval or changes the scope",
           "by": "orchestrator"
         }
       ]
@@ -3695,7 +3695,7 @@
     {
       "name": "a plan's critique",
       "in": "orchestrator",
-      "about": "A second model's read of a ready plan card, started by the captain's Critique press",
+      "about": "A second model's read of a ready plan card, started by the person's Critique press",
       "states": ["running", "done", "not run"],
       "moves": [
         {
@@ -3864,7 +3864,7 @@
         {
           "from": "merging",
           "to": "merging",
-          "why": "the host fails the merge with an error the app treats as passing, so the next pass sends it again, and half an hour after its checks passed the first mate hears it once",
+          "why": "the host fails the merge with an error the app treats as passing, so the next pass sends it again, and half an hour after its checks passed the GM hears it once",
           "by": "batches"
         },
         {
@@ -3998,7 +3998,7 @@
     {
       "name": "a home move",
       "in": "homeMove",
-      "about": "One move of the first mate to another computer, which the captain starts in Settings",
+      "about": "One move of the GM to another computer, which the person starts in Settings",
       "states": ["copying", "tasks", "stopping", "arriving", "moved", "failed", "cancelled"],
       "moves": [
         {
@@ -4022,13 +4022,13 @@
         {
           "from": "tasks",
           "to": "cancelled",
-          "why": "the captain cancels",
+          "why": "the person cancels",
           "by": "dispatcher"
         },
         {
           "from": "copying",
           "to": "cancelled",
-          "why": "the captain cancels",
+          "why": "the person cancels",
           "by": "dispatcher"
         },
         {
@@ -4052,7 +4052,7 @@
         {
           "from": "stopping",
           "to": "failed",
-          "why": "the stop failed, and the first mate starts here again",
+          "why": "the stop failed, and the GM starts here again",
           "by": "homeMove"
         },
         {
@@ -4064,7 +4064,7 @@
         {
           "from": "arriving",
           "to": "failed",
-          "why": "the new home refused, and the first mate starts here again",
+          "why": "the new home refused, and the GM starts here again",
           "by": "helper"
         }
       ]
@@ -4072,7 +4072,7 @@
     {
       "name": "a copy",
       "in": "standby",
-      "about": "One computer's copy of the record, which the captain names in Settings, Devices",
+      "about": "One computer's copy of the record, which the person names in Settings, Devices",
       "states": ["copying", "in-sync", "catching-up", "away", "needs-update"],
       "moves": [
         {
@@ -4178,13 +4178,13 @@
         {
           "from": "two homes",
           "to": "home",
-          "why": "the captain keeps this one, which takes the next number",
+          "why": "the person keeps this one, which takes the next number",
           "by": "dispatcher"
         },
         {
           "from": "two homes",
           "to": "stepped down",
-          "why": "the captain keeps the other",
+          "why": "the person keeps the other",
           "by": "dispatcher"
         }
       ]

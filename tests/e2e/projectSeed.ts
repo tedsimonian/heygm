@@ -1,5 +1,5 @@
 /**
- * INF-2394: fixture ownership follows the product reader.
+ * Fixture ownership follows the product reader.
  * @journey-area src/core/workspace/
  */
 import { execFileSync } from "node:child_process";
@@ -9,7 +9,7 @@ import type { AppDatabase } from "../../src/core/storage/db";
 
 /**
  * A journey whose tasks name a fixed project id seeds its project through
- * the same `seedProject` unit tests use (INF-2417's "project row by raw SQL"
+ * the same `seedProject` unit tests use (an earlier task's "project row by raw SQL"
  * repair): it saves the row through the registry's one row writer,
  * `saveNewRepo`, so the row a journey reads is the one the registry saves
  * when a person adds the same project. It runs no git; a hosted project's
@@ -22,7 +22,7 @@ export { seedProject } from "../../src/core/workspace/seedProject";
  * scratch git folder, and the folder knows origin's default branch the way a
  * clone does. Without that, every merge's folder refresh is refused and
  * files a "Bring the folder up to date" task the journey never asked for
- * (INF-549, docs/task-record.md "A folder a merge left behind").
+ * (docs/task-record.md "A folder a merge left behind").
  */
 export function seedHostedOrigins(db: AppDatabase, userDataDir: string): void {
   const rows = db.prepare("SELECT path, origin FROM repos WHERE origin IS NOT NULL").all() as {

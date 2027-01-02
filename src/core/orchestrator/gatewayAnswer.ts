@@ -16,15 +16,15 @@ const CREDENTIAL_QUERY = new Set(["token", "access_token"]);
 
 /**
  * Field names GitHub uses for a credential in an answer's body. A private
- * repository's answer carries `temp_clone_token`, which clones it (INF-652).
+ * repository's answer carries `temp_clone_token`, which clones it.
  * An empty one, as a public repository's answer has, holds nothing and stays.
  */
 const CREDENTIAL_FIELDS = new Set(["temp_clone_token"]);
 
-// i18n-exempt: a note in the gateway answer served to the crewmate
+// i18n-exempt: a note in the gateway answer served to the helper
 export const DOWNLOAD_TOKEN_NOTE = "Download tokens were removed from links.";
 
-// i18n-exempt: a note in the gateway answer served to the crewmate
+// i18n-exempt: a note in the gateway answer served to the helper
 export const CLONE_TOKEN_NOTE = "Temporary clone tokens were removed.";
 
 /**
@@ -73,18 +73,18 @@ export function rendered(
   }
   const notes = [
     ...said,
-    // i18n-exempt: a note in the gateway answer served to the crewmate
+    // i18n-exempt: a note in the gateway answer served to the helper
     response.status === 404 ? "404 can also mean the sign-in cannot see the route." : undefined,
-    // i18n-exempt: a note in the gateway answer served to the crewmate
+    // i18n-exempt: a note in the gateway answer served to the helper
     response.status === 403 && response.rateLimit?.remaining === 0
       ? "The hourly allowance is spent; retry after the reset time."
       : undefined,
     // Bitbucket answers a spent hourly allowance with a 429.
-    // i18n-exempt: a note in the gateway answer served to the crewmate
+    // i18n-exempt: a note in the gateway answer served to the helper
     response.status === 429 ? "The hourly allowance is spent; retry later." : undefined,
     removed.links ? DOWNLOAD_TOKEN_NOTE : undefined,
     removed.fields ? CLONE_TOKEN_NOTE : undefined,
-    // i18n-exempt: a note in the gateway answer served to the crewmate
+    // i18n-exempt: a note in the gateway answer served to the helper
     unmatched.length > 0 ? `Nothing in the answer matched ${unmatched.join(", ")}.` : undefined,
   ].filter((note) => note !== undefined);
   const text = JSON.stringify(

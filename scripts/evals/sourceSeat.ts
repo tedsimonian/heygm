@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { ModelSession, SessionEvent } from "../../src/core/session/session.ts";
 
-/** Keep the disposable first mate inside the source turn while the account runner calls its tools.
+/** Keep the disposable GM inside the source turn while the account runner calls its tools.
  * Without a read witness on that turn a native filing cannot keep the click or report as its origin. */
 export function sourceSeat() {
   let listener: ((event: SessionEvent) => void) | undefined;

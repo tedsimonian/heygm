@@ -58,7 +58,7 @@ The app's own scripts - the bridge, the vote script and the one that keeps a pre
 It finds the card's questions (radio groups, checkbox groups and selects), tells the page about them, and turns a press on an option into a vote message; the option itself changes only when the page's next state says so.
 The page draws each question's state into the card: a share bar and a count beside each option, which option is this browser's, and a line under the question.
 
-A person sees how a question's votes split only once they voted on it; before that, only how many voted (the captain's answer "After they vote" on question 3).
+A person sees how a question's votes split only once they voted on it; before that, only how many voted (the person's answer "After they vote" on question 3).
 Pressing an option votes for it; pressing it again takes the vote back.
 Once the author decides, voting closes and everyone sees the author's words when they chose to show them; a person who voted on a question still sees its split, and one who did not sees how many voted.
 Notes, replies and places on pictures stay open until the link ends.
@@ -144,22 +144,36 @@ The share service counts new links and viewers, tied to no one (its own `docs/sh
 The page's read of the card carries `Share-First-Open: 1` only when this browser kept no key for the link (`keptViewerKey`, `src/share-page/viewer.ts`), so a browser counts once per link until its storage is cleared.
 The page makes and keeps the key only once the card opens, so a link that is gone or damaged leaves nothing in the browser, and its next open still counts.
 A browser that keeps nothing counts on every visit, and a private window, another browser and the author's own browser each count too.
-With Diagnostics on, the first mate's computer also records `card_link_created` each time Create link makes a link, whichever window or phone pressed it (`CardLinksDeps.created`), with only the app version and the install ID (`docs/sharing.md`, "The events"): never the link, its fingerprint, its length or anything of the card.
+With Diagnostics on,
+the GM's computer also records `card_link_created` each time Create link makes a link,
+whichever window or phone pressed it (`CardLinksDeps.created`),
+with only the app version and the install ID (`docs/sharing.md`,
+"The events"):
+never the link,
+its fingerprint,
+its length or anything of the card.
 A press for a card that already has a link, a refused press and Update link record nothing.
-The service keeps each link's creation time beside its fingerprint's digest, so a `card_link_created` could be lined up with a link by time; that trade lets shares count per install, the unit active first mates are counted in.
+The service keeps each link's creation time beside its fingerprint's digest,
+so a `card_link_created` could be lined up with a link by time;
+that trade lets shares count per install,
+the unit active GMs are counted in.
 
 ## Sharing from the app
 
 Share sits in a card's ⋯ menu, after Find in this card, between Point at and Maximize in its corner, on open and past cards alike, and the `cards.share` command, ⇧⌘S (Ctrl+Shift+S on Linux and Windows) or chosen by name, does the same for the shown card; when the share service takes no links, or the card offers no Share, it opens the card's menu instead, whose disabled row says why.
 Either opens the Share panel; only the panel's Create link, and Update link on a card already shared, send any part of a card.
-The first mate's computer builds and seals the copy and talks to the share service (`CardLinks`, `src/core/cardLinks/cardLinks.ts`), whichever window asked; a window on another computer sends only the card's id, the author's choices and the card stylesheet it draws with.
+The GM's computer builds and seals the copy and talks to the share service (`CardLinks`,
+`src/core/cardLinks/cardLinks.ts`),
+whichever window asked;
+a window on another computer sends only the card's id,
+the author's choices and the card stylesheet it draws with.
 Sends go one at a time, so two windows pressing at once make one link.
 
 ### Which cards offer Share
 
 A card offers Share unless the app raised it, or a button of it signs in, pays, opens a secret or grants a consent: a write request, a sign-in or private-site opening, a browser hand-off, a required action, a consent its task keeps on it, or a host step in `UNSHAREABLE_HOST_OPS` (`cardShareable`, `src/shared/cardLinks.ts`).
 The menu holds no Share while the administrator's `disableCardSharing` is on (docs/managed-policy.md), only Find in this card; while the share service says it takes no links, the menu holds one disabled row saying so in place of Share.
-A past card's buttons reach the window without their effects, so the first mate's computer judges a past card from its kept card as the menu opens.
+A past card's buttons reach the window without their effects, so the GM's computer judges a past card from its kept card as the menu opens.
 Sharing opens to alpha builds before stable builds: `GET /v1/status` answering `{ "open": true }` opens it to a build whose version is an alpha (`isAlphaVersion`), and a stable build also needs `"stable": true` in the same answer, so the service opens it to stable builds without a new release; `"open": false` closes it to every build (`ShareServiceClient.open`).
 The menu asks the service whether it is open only as it opens, for Find or for Share alike, at most once in ten minutes (`GET /v1/status`, which carries nothing of the card), so a person who never opens a card's menu sends nothing; ⌘F finds without opening it.
 
@@ -174,7 +188,7 @@ The panel shows, top to bottom:
    The frame's bridge reports the selected words as it reports a note's words in the app (`annotate`), and the panel reads nothing else from the frame.
    The page's wrapper is one marked part around the whole page, so words selected anywhere, the title and a plain-text card's words included, are reported.
    Tab or Enter on selected words moves focus to Hide selected words, and clearing the selection (`selection-cleared`) leaves nothing to hide.
-3. Private details found, each hidden until the author shows it: file paths, the names of the first mate's computers and of their user, email addresses and network addresses.
+3. Private details found, each hidden until the author shows it: file paths, the names of the GM's computers and of their user, email addresses and network addresses.
    Keys and tokens are found by the formats the app knows (`KEY_FORMATS`, `src/shared/keyFormats.ts`) and are never shown.
    A file path or a local network name is hidden whole even when part of it reads as a key; the panel lists it with that part as `•••••`, and showing it leaves that part hidden.
    Where a path starts and ends, and which signs its folders' names may hold, is in `docs/private-details.md`, "Where a path starts" and "Where a path ends".
@@ -209,10 +223,14 @@ After Create link the panel offers Copy link, End link, Show what I decide, and 
 
 The envelope is checked against `sharedCardSchema` and sealed with a new 32-byte link key before it leaves.
 
-### The first mate's fingerprint
+### The GM's fingerprint
 
 The service limits links per sharer by a fingerprint, never by an account.
-On the first share the app derives it one way, HKDF-SHA256 over the private half of the home's identity key (`devices/home-key.pem`, made then if missing, opening no connection), and keeps it in `firstmate.db` (`src/core/cardLinks/fingerprint.ts`).
+On the first share the app derives it one way,
+HKDF-SHA256 over the private half of the home's identity key (`devices/home-key.pem`,
+made then if missing,
+opening no connection),
+and keeps it in `gm.db` (`src/core/cardLinks/fingerprint.ts`).
 The saved one wins; a missing one is derived again, so losing either the key or the saved fingerprint alone never changes it.
 
 ### The allowance
@@ -225,7 +243,7 @@ The app keeps the newest answer's word beside its share fingerprint (`CardLinkSt
 While that word is null and the first week is over, Create link holds no count, and the Share panel and the phones' Share sheets say the links in use without a limit (`CardLinkAllowance.unlimited`).
 A number, an answer without the field or a refusal for too many open links puts the app's own 10 back; any other refusal, or a service that cannot be reached, says nothing about the count and changes nothing.
 The days a link may last and the first week stay the same either way.
-Because only a new link's answer lifts the count, a first mate already at 10 open links ends one before it learns that it has none.
+Because only a new link's answer lifts the count, a GM already at 10 open links ends one before it learns that it has none.
 
 ### Update, decide and end
 
@@ -241,7 +259,7 @@ End link deletes the copy, votes and notes from the service; a link the service 
 Settings → General lists every open link under Card links, below Sharing, with Copy link and End link.
 Reset HeyGM ends every open link first, and its question says how many; a link the service cannot be reached to end lasts until its days pass.
 Purge task data ends the links of the cards it removes.
-The links, their owner keys and link keys are kept in `firstmate.db` (docs/saved-data-compatibility.md, "Card links"); a link past its days is forgotten.
+The links, their owner keys and link keys are kept in `gm.db` (docs/saved-data-compatibility.md, "Card links"); a link past its days is forgotten.
 
 ### What came in from the link
 
@@ -252,12 +270,12 @@ It works on open and past cards and in every window; `cards.link-input` opens it
 
 The app keeps an owner socket open for each link, made when the link is made, on start, when the computer wakes and after a dropped connection, and reads the service as the link's owner, `GET /v1/links/:id/items`, each time the socket connects and after each message on it (`src/core/cardLinks/cardLinkInput.ts`).
 The socket's keep-alive is the bare text `ping`, which the service answers without waking the link; neither its `pong` nor an error causes a read.
-It opens the notes with the link's key and keeps what came in, in three tables in `firstmate.db` that `cardLinkInputStore.ts` alone writes; after the link ends, what came in stays until the card is purged.
+It opens the notes with the link's key and keeps what came in, in three tables in `gm.db` that `cardLinkInputStore.ts` alone writes; after the link ends, what came in stays until the card is purged.
 A vote matches its option by question name and option value, so after Update link a vote on a kept option still counts; the rest sit under "On an earlier version".
 A vote's voter name comes from the same browser's notes, and a note's name always reads "(name not checked)".
 
 Viewers' words are strangers' words.
-They are drawn as plain text, never as markup, and reach only the windows: no prompt, search, report or record the first mate or a crewmate reads holds them (`cardLinkInput.reach.bounded.test.ts`).
+They are drawn as plain text, never as markup, and reach only the windows: no prompt, search, report or record the GM or a helper reads holds them (`cardLinkInput.reach.bounded.test.ts`).
 Use in my reply quotes one note into the card's unsent reply, or the main message box for a past card: a line naming the viewer, then every line of the note behind `> `, so a line break in a note cannot write an unmarked line; only the person sends it.
 A typed name loses its line breaks and direction controls, so its "(name not checked)" stays beside it.
 New input changes counts and raises no card and no notification.
@@ -265,8 +283,12 @@ Remove deletes a note and its replies from the page and the app.
 
 ### Sharing from a phone
 
-The iPhone, iPad and Android apps offer the same Share in a card's ⋯ menu in its top bar, and the same count beside it on a shared card, while the first mate's computer lists the `card-links` and `card-link-input` contract changes (docs/ios.md, docs/android.md).
-The phone asks the same channels a window on another computer does and holds no key: the first mate's computer builds the preview, seals the copy, talks to the share service and reads what came in.
+The iPhone,
+iPad and Android apps offer the same Share in a card's ⋯ menu in its top bar,
+and the same count beside it on a shared card,
+while the GM's computer lists the `card-links` and `card-link-input` contract changes (docs/ios.md,
+docs/android.md).
+The phone asks the same channels a window on another computer does and holds no key: the GM's computer builds the preview, seals the copy, talks to the share service and reads what came in.
 The Share sheet shows the panel's parts in its order; the finished page is drawn by the phone's card host (`phoneCard.preview`, `ios/HeyGM/CardRuntime/cardHost.ts`) from the same markup as the panel's frame (`sharePreviewPage`), and the look it sends is that host's card stylesheet.
 Link lasts lists the panel's lengths, those past the first week's allowance held off with the day they open (`PhoneCardLinks.dayLengths` in each phone kit): on the iPhone and iPad a menu whose open lengths are a picker and whose later ones are buttons held off, since a menu picker holds off no single choice, and on Android chips held off.
 Create link then opens the phone's own share sheet with the link's address; opening a link inside the apps is not offered.

@@ -1,14 +1,14 @@
 /**
  * The bound on one panel picture (`captureDockedPanel`): every step that
  * waits on Chromium shares one deadline, and the step still waiting when it
- * passes names itself in the refusal, so a crewmate hears why there is no
+ * passes names itself in the refusal, so a helper hears why there is no
  * picture instead of waiting with no end (outside issue #1111).
  */
 
 /** The steps of one picture that wait on Chromium, as the refusal names them. */
 export type CaptureStep = "read" | "load" | "fonts" | "draw";
 
-// i18n-exempt: served to the crewmate's capture_panel result, which model-served text keeps in English.
+// i18n-exempt: served to the helper's capture_panel result, which model-served text keeps in English.
 const STEP_WORDS: Record<CaptureStep, string> = {
   read: "the window never answered a read of the panel",
   load: "the hidden copy of the panel never finished loading",
@@ -26,7 +26,7 @@ const STEP_WORDS: Record<CaptureStep, string> = {
 export const CAPTURE_WAIT_MS = 20_000;
 
 export function captureStopped(step: CaptureStep, waitMs: number): string {
-  // i18n-exempt: served to the crewmate's capture_panel result, which model-served text keeps in English.
+  // i18n-exempt: served to the helper's capture_panel result, which model-served text keeps in English.
   return `the window stopped waiting after ${Math.round(waitMs / 1000)} seconds: ${STEP_WORDS[step]}`;
 }
 
@@ -36,7 +36,7 @@ export class CaptureDeadline {
   constructor(
     private readonly waitMs = CAPTURE_WAIT_MS,
     private readonly now: () => number = Date.now,
-    /** The caller's stop, such as the crewmate's turn being stopped: it ends the step waiting then. */
+    /** The caller's stop, such as the helper's turn being stopped: it ends the step waiting then. */
     private readonly signal?: AbortSignal,
   ) {
     this.ends = now() + waitMs;

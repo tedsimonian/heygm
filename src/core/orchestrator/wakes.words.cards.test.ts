@@ -1,6 +1,6 @@
 /**
  * The words of the wake a card button the app could not carry out sends the
- * first mate, byte for byte (`tests/helpers/wakeWords.ts` says why;
+ * GM, byte for byte (`tests/helpers/wakeWords.ts` says why;
  * docs/delivery-rigor.md, "Raising care from a merge card").
  */
 import {
@@ -18,14 +18,14 @@ const CASES: WordsCases<CardActionWakeKind> = {
         facts: {
           kind: "card-action-undone",
           card: { id: "card-ready-7", title: "Ready to merge" },
-          task: { id: TASK.id, key: "INF-3865", title: TASK.title },
+          task: { id: TASK.id, key: "HGM-3865", title: TASK.title },
           label: "Review first",
           undone: "start-review",
           reason: "there are no commits on its branch to review yet.",
         },
       },
       words:
-        '[fm-op] The user pressed "Review first" on card "Ready to merge" (card-ready-7) for task INF-3865 "Restructure the wakes file", and the app could not start the review the button asks for; the task\'s new rigor is recorded, and no review of it is open. The reason: there are no commits on its branch to review yet. Carry out what the user\'s click asked for with your own tools, or tell the user on a card what stops it.',
+        '[gm-op] The user pressed "Review first" on card "Ready to merge" (card-ready-7) for task HGM-3865 "Restructure the wakes file", and the app could not start the review the button asks for; the task\'s new rigor is recorded, and no review of it is open. The reason: there are no commits on its branch to review yet. Carry out what the user\'s click asked for with your own tools, or tell the user on a card what stops it.',
     },
     {
       name: "the rigor it sets was refused",
@@ -33,14 +33,14 @@ const CASES: WordsCases<CardActionWakeKind> = {
         facts: {
           kind: "card-action-undone",
           card: { id: "card-ready-7", title: "Ready to merge" },
-          task: { id: TASK.id, key: "INF-3865", title: TASK.title },
+          task: { id: TASK.id, key: "HGM-3865", title: TASK.title },
           label: "Review first",
           undone: "set-rigor",
-          reason: "INF-3865 is already done.",
+          reason: "HGM-3865 is already done.",
         },
       },
       words:
-        '[fm-op] The user pressed "Review first" on card "Ready to merge" (card-ready-7) for task INF-3865 "Restructure the wakes file", and the app could not record the rigor the button sets, so the task\'s rigor and review are unchanged. The reason: INF-3865 is already done. Carry out what the user\'s click asked for with your own tools, or tell the user on a card what stops it.',
+        '[gm-op] The user pressed "Review first" on card "Ready to merge" (card-ready-7) for task HGM-3865 "Restructure the wakes file", and the app could not record the rigor the button sets, so the task\'s rigor and review are unchanged. The reason: HGM-3865 is already done. Carry out what the user\'s click asked for with your own tools, or tell the user on a card what stops it.',
     },
   ],
 };

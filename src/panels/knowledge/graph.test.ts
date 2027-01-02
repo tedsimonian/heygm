@@ -21,7 +21,7 @@ import {
 
 /**
  * The knowledge graph's camera and layout (the design skill's
- * `components/knowledge/KnowledgeBrowser`, "The camera"): the captain's
+ * `components/knowledge/KnowledgeBrowser`, "The camera"): the person's
  * approved orbit - a drag to the right moves the camera right, the buttons
  * and Shift with the arrows move it the same way, either button orbits -
  * held as signs and as real projected places, and a layout that is the

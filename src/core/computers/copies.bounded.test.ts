@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { copiesThere, THERE } from "../../../tests/helpers/copiesThere";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { WorkingCopies } from "../helper/workingCopies";
 import { appPathsFor } from "../paths";
+import { WorkingCopies } from "../workMode/workingCopies";
 import { git } from "../workspace/git";
 import { holdsUnmergedWork } from "../workspace/unmergedWork";
 import { keptRefFor, type TaskWorkspace, WorkspaceService } from "../workspace/workspaceService";
@@ -12,7 +12,7 @@ import { type ComputerCopiesSide, retireCopy } from "./copies";
 import { homeCopies } from "./homeCopies";
 
 /**
- * The rule (docs/helper.md, "One rule on every computer"): removing a
+ * The rule (docs/work-mode.md, "One rule on every computer"): removing a
  * task's working copy at its close or in a leftover pass, at the home or on
  * a computer that runs work, deletes no uncommitted edit and no commit that
  * has not merged and is not kept at the home. A task branch whose folder a
@@ -124,9 +124,9 @@ async function commitAll(dir: string, message: string): Promise<string> {
   await git(dir, ["add", "-A"]);
   await git(dir, [
     "-c",
-    "user.name=Crewmate",
+    "user.name=Helper",
     "-c",
-    "user.email=crew@localhost",
+    "user.email=studio@localhost",
     "commit",
     "-q",
     "-m",

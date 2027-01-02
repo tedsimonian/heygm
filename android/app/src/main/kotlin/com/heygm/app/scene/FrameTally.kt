@@ -2,7 +2,7 @@ package com.heygm.app.scene
 
 /**
  * The frames the scene drew over one window of time: how many, how many were late, and how long their work took. The
- * renderer logs each window (`CrewScene`), which the emulator tiers read to hold the scene to its frame budget
+ * renderer logs each window (`StudioScene`), which the emulator tiers read to hold the scene to its frame budget
  * (docs/android.md, "Emulator tiers"). Pure, with no Android types.
  */
 class FrameTally {

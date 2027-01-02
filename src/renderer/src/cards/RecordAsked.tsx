@@ -2,7 +2,7 @@ import { taskFactsOf } from "@shared/taskFacts";
 import type { TaskDetail } from "@shared/tasks";
 import { useState } from "react";
 import { useModelNames } from "../app/useModelNames";
-import { useProjectFact } from "../character/crew/useCrewBoard";
+import { useProjectFact } from "../character/studio/useStudioBoard";
 import { TaskFactRows } from "../design/core/TaskFacts";
 import { RecordGoal } from "./RecordHead";
 import { RecordTags } from "./RecordTags";
@@ -24,7 +24,7 @@ export function RecordAsked({
   const facts = taskFactsOf(detail, useModelNames());
   const game = useProjectFact(detail.projectId, detail.repo?.name);
   return (
-    <div className="fm-record-facts">
+    <div className="gm-record-facts">
       <TaskFactRows
         facts={{ ...facts, now: null, plan: null }}
         lead={<RecordGoal detail={detail} open={open} onToggle={setOpen} />}

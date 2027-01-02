@@ -8,7 +8,7 @@ A click is a POINTING gesture - bring something to the front, open a record - ne
 
 **FeedLine** - one line of a chromeless log: a semantic kind dot at the far left, the text (`--text-sm`, `--fg-2`, ellipsized on overflow), and relative age in dim mono (`--text-xs`, `--fg-3`) at the right.
 The age never breaks: its column is 32px, and grows to a language's longer age (`59 Min.`, `maintenant`), which the text gives way to.
-The dot carries the only color: `--fg-3` by default, `--fg-2` for information, `--ok` / `--warn` / `--danger` for real state and `--captain` for the person's own activity.
+The dot carries the only color: `--fg-3` by default, `--fg-2` for information, `--ok` / `--warn` / `--danger` for real state and `--person` for the person's own activity.
 A line about a task leads with its key in dim mono.
 Stack oldest to newest, newest at the bottom; no container or background.
 
@@ -74,7 +74,7 @@ A panel that stops answering altogether is torn down to "This panel stopped resp
 **The status mark.**
 What the host knows about one of the person's panels that its code cannot say - background work stopped or paused, reads that keep failing, an integration call waiting on the person or turned down, a newer version that asks for more - is one 6 px `StatusDot` right after the title, vertically centered on it, open or folded; nothing is drawn above the panel's body.
 Its press area is 20 px, with the header's own gap between the name and the dot.
-Its tone is `warn` for stopped or failing, `captain` for what waits on them, and `idle` for paused or declined.
+Its tone is `warn` for stopped or failing, `person` for what waits on them, and `idle` for paused or declined.
 Rest or Tab focus shows the most urgent line in the app's rest label ("Background reads failing since 9:05 AM"), in the order stopped, failing, waiting on the person, paused, asking for more, declined.
 A press, Enter or Space opens its details as a popover under it, the `UpdatePanel` look: `--bg-2`, a 1 px `--line-1` border, `--radius-m`, `--shadow-2`, 340 px wide, one section per thing to say, most urgent first, each its host sentence at `--text-sm` / `--fg-2` and one `secondary` `sm` Button.
 A failing read's newest answer sits under its sentence in mono `--text-xs`, after a 2 px `--line-2` rule; once asked, the button is off and "The GM is looking into it." stands beside it.

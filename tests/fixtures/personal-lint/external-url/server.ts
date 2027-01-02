@@ -1,4 +1,4 @@
-import type { PanelServerContext } from "@firstmate/contracts";
+import type { PanelServerContext } from "@heygm/contracts";
 
 export const actions = {
   async refresh(_args: unknown, context: PanelServerContext) {

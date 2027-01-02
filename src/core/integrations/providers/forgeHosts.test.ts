@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { forgeHostIntegration } from "./forgeHosts";
 
 /**
- * Whether a forge server's sign-in is here, for a first launch that may follow its first mate's
- * computer (docs/view.md, "Following along"; the review of INF-5409): read from the store's own
+ * Whether a forge server's sign-in is here, for a first launch that may follow its GM's
+ * computer (docs/view.md, "Following along"; the review of an earlier task): read from the store's own
  * listing, never a view that opens each token-bearing file.
  */
 describe("forgeHostIntegration saved", () => {

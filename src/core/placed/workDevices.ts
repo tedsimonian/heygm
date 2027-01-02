@@ -13,7 +13,7 @@ import { contractChange, listsChange } from "../connection/contractChanges";
 import { STAY_NUMBERS, stampStay } from "./stays";
 
 /** The channels of the orders a task's working copy takes (src/shared/work.ts). */
-const WORKING_COPY_ORDER = "inf:working-copy:";
+const WORKING_COPY_ORDER = "gm:working-copy:";
 
 /** The task an order's arguments name, when they name one. */
 function orderTask(args: unknown): string | undefined {
@@ -25,16 +25,16 @@ function orderTask(args: unknown): string | undefined {
 
 /**
  * A working copy there confirms the project's approved address before each
- * crewmate turn (`PlacedCopies.followProject`), which a computer can do only
- * once its hello lists this change (docs/helper.md, "Waiting for its update").
+ * helper turn (`PlacedCopies.followProject`), which a computer can do only
+ * once its hello lists this change (docs/work-mode.md, "Waiting for its update").
  */
 export const FOLLOWS_PROJECT_ADDRESS = contractChange("placed-project-address");
 
 /**
  * The core's way to the computers that run work for this home
- * (docs/helper.md, "Holding a conversation"): the connection's `ask` and
+ * (docs/work-mode.md, "Holding a conversation"): the connection's `ask` and
  * `onWorkDevice`, held in one place the core's parts read, with which Macs
- * that control this Firstmate are connected now (`onViewDevice`), which
+ * that control this GM are connected now (`onViewDevice`), which
  * Settings -> Devices says (docs/devices.md, "Settings -> Devices"). The
  * connection starts after the core, so the shell attaches it here once it
  * listens and the window opened; until then every ask is refused as out of
@@ -88,7 +88,7 @@ export class WorkDevices {
    * (`stays.ts`), named on every order to a computer that lists
    * `stay-numbers.md`; without it, no order names one. `door` is the
    * working copy door of the task an order names (`working-copy-order`,
-   * docs/helper/stay-holder.md); without it, every order goes.
+   * docs/work-mode/stay-holder.md); without it, every order goes.
    */
   constructor(
     private readonly options: {
@@ -160,8 +160,8 @@ export class WorkDevices {
   }
 
   /**
-   * Asks a computer one `inf:session:copy` order once every earlier one to
-   * it, for any record it holds, has its answer or failed (docs/helper.md,
+   * Asks a computer one `gm:session:copy` order once every earlier one to
+   * it, for any record it holds, has its answer or failed (docs/work-mode.md,
    * "The record's copy"). A computer answers every order it gets at once,
    * and its own ping waits behind those answers on its upload, so a return
    * that copied each held record together cut a slow link that drained
@@ -170,15 +170,13 @@ export class WorkDevices {
    */
   askCopy(
     deviceId: string,
-    order: () =>
-      | WorkOrderRequest<"inf:session:copy">
-      | Promise<WorkOrderRequest<"inf:session:copy">>,
-  ): Promise<WorkOrderResponse<"inf:session:copy">> {
+    order: () => WorkOrderRequest<"gm:session:copy"> | Promise<WorkOrderRequest<"gm:session:copy">>,
+  ): Promise<WorkOrderResponse<"gm:session:copy">> {
     const before = this.copyLanes.get(deviceId) ?? Promise.resolve();
     const run = before.then(
       async () =>
-        this.ask(deviceId, "inf:session:copy", await order()) as Promise<
-          WorkOrderResponse<"inf:session:copy">
+        this.ask(deviceId, "gm:session:copy", await order()) as Promise<
+          WorkOrderResponse<"gm:session:copy">
         >,
     );
     const settled = run.then(
@@ -234,9 +232,9 @@ export class WorkDevices {
   }
 
   /**
-   * Refuses every change a device asks while the first mate moves away, with
-   * `why`, or takes them again with null (docs/devices.md, "Moving the first
-   * mate"). A connection attached later holds from its start.
+   * Refuses every change a device asks while the GM moves away, with
+   * `why`, or takes them again with null (docs/devices.md, "Moving the
+   * GM"). A connection attached later holds from its start.
    */
   hold(why: string | null): void {
     this.holding = why;
@@ -244,19 +242,19 @@ export class WorkDevices {
   }
 
   /**
-   * Tells every connected device where the first mate moved; resolves once
+   * Tells every connected device where the GM moved; resolves once
    * each frame is on its way, within a bound.
    */
   async tellMoved(payload: unknown): Promise<void> {
     await this.link?.moved?.(payload);
   }
 
-  /** Tells every connected device this computer is going to sleep (`inf:home:goodbye`). */
+  /** Tells every connected device this computer is going to sleep (`gm:home:goodbye`). */
   async tellGoodbye(): Promise<void> {
     await this.link?.goodbye?.();
   }
 
-  /** Tells every connected device where this home's copies would answer (`inf:home:routes`). */
+  /** Tells every connected device where this home's copies would answer (`gm:home:routes`). */
   async tellRoutes(): Promise<void> {
     await this.link?.routes?.();
   }
@@ -271,7 +269,7 @@ export class WorkDevices {
     return this.reached.has(deviceId);
   }
 
-  /** Hears each Mac that controls this Firstmate connect and go, across attaches; answers its own unsubscribe. */
+  /** Hears each Mac that controls this GM connect and go, across attaches; answers its own unsubscribe. */
   onViewDevice(listener: (contact: ViewDeviceContact) => void): () => void {
     this.viewListeners.add(listener);
     return () => {
@@ -301,7 +299,7 @@ export class WorkDevices {
     return this.link?.phoneSupports?.(device, change) ?? false;
   }
 
-  /** The Mac that controls this Firstmate is connected now: Firstmate is open on it. */
+  /** The Mac that controls this GM is connected now: GM is open on it. */
   controlling(deviceId: string): boolean {
     return this.viewing.has(deviceId);
   }
@@ -326,7 +324,7 @@ export class WorkDevices {
 
   /**
    * Whether the connected computer's hello did not list the change a
-   * crewmate turn there may need (`FOLLOWS_PROJECT_ADDRESS`,
+   * helper turn there may need (`FOLLOWS_PROJECT_ADDRESS`,
    * `ComputerBehindError`), so a task started there would only wait for its
    * update; false while none of its connections is up, which says nothing of
    * its version.
@@ -337,7 +335,7 @@ export class WorkDevices {
   }
 
   /**
-   * Hears each piece of Firstmate this home sends a computer on its list, by
+   * Hears each piece of GM this home sends a computer on its list, by
    * that computer's id and the piece's bytes, across attaches; answers its
    * own unsubscribe.
    */

@@ -8,27 +8,27 @@ import { readWindowsLoopbackOwners } from "./windowsProcesses";
 
 /**
  * Who asked over a loopback connection this app accepted, as the system
- * lists it (docs/axi-commands.md, "Never the crew's"): the program holding
- * the connection's other end, and whether it is the crew's. It is when this
+ * lists it (docs/axi-commands.md, "Never the studio's"): the program holding
+ * the connection's other end, and whether it is the studio's. It is when this
  * app started it, directly or through programs it started, or when it is in
- * the process group a crewmate shell started while that shell's task is
+ * the process group a helper shell started while that shell's task is
  * open. On Windows a group is the job the app put that shell in, which
  * every program it starts stays in after it ends, a heavy run's programs
  * included, though the run leads a job of its own inside it. Only process numbers,
  * parents and groups are read; no name, argument or environment of any
  * program is read into the app.
  *
- * A program a crewmate shell left running, with `&` or nohup, has a parent
+ * A program a helper shell left running, with `&` or nohup, has a parent
  * the app never was once the shell ends, and is still in the shell's group.
  * One that starts a group of its own, as setsid and tmux do, or one the
- * system or another app started, reads as not the crew's.
+ * system or another app started, reads as not the studio's.
  */
 
 export type LoopbackEnds = { clientPort: number; serverPort: number };
 
 /** What the reading says, or why there is none: a system it cannot read, or a failed read. */
 export type CallerReading =
-  | { status: "checked"; crew: boolean }
+  | { status: "checked"; studio: boolean }
   | { status: "unsupported" | "unreadable" };
 
 /** A loopback address and port as lsof and the kernel's table name it. */
@@ -105,7 +105,7 @@ async function procPeers(ends: LoopbackEnds): Promise<number[] | null> {
 }
 
 /**
- * The crewmate shell whose group a program is in, while its task is open
+ * The helper shell whose group a program is in, while its task is open
  * (`shells`). The system numbers a group after the shell that leads it; a
  * living program leading a group with that number is the shell itself, or
  * one that took the number after the shell ended, whose group is another:
@@ -115,7 +115,7 @@ async function procPeers(ends: LoopbackEnds): Promise<number[] | null> {
  * birth the app kept for that job decides instead; a program in a job the app
  * made inside it, as a heavy run's programs are, is in it too.
  */
-export function crewShellOf(
+export function studioShellOf(
   row: ProcessReading,
   byPid: ReadonlyMap<number, ProcessReading>,
   shells: (group: number) => ShellGroup | undefined,
@@ -138,15 +138,15 @@ export function crewShellOf(
   return same ? shell : undefined;
 }
 
-/** Whether a program is in a crewmate shell's group (`crewShellOf`). */
-export function inCrewShell(...of: Parameters<typeof crewShellOf>): boolean {
-  return crewShellOf(...of) !== undefined;
+/** Whether a program is in a helper shell's group (`studioShellOf`). */
+export function inStudioShell(...of: Parameters<typeof studioShellOf>): boolean {
+  return studioShellOf(...of) !== undefined;
 }
 
 /**
  * Who holds the client end of a loopback connection, and whether it is the
- * crew's: started by the app (`appPid`, this process unless named), or in a
- * crewmate shell's group while its task is open (`shells`). A program
+ * studio's: started by the app (`appPid`, this process unless named), or in a
+ * helper shell's group while its task is open (`shells`). A program
  * holding no end, or one gone from the table before it was read, is
  * unreadable.
  */
@@ -173,10 +173,10 @@ export async function loopbackCaller(
   const { shells } = options;
   const answers = peers.map((pid) => {
     const row = byPid.get(pid);
-    if (row && shells && inCrewShell(row, byPid, shells)) return true;
+    if (row && shells && inStudioShell(row, byPid, shells)) return true;
     return descendsFrom(pid, appPid, byPid);
   });
-  if (answers.includes(true)) return { status: "checked", crew: true };
+  if (answers.includes(true)) return { status: "checked", studio: true };
   if (answers.includes(undefined)) return { status: "unreadable" };
-  return { status: "checked", crew: false };
+  return { status: "checked", studio: false };
 }

@@ -8,7 +8,6 @@ import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
-import { waitForFirstmateIdle } from "./crew";
 import { seedRepo } from "./githubStub";
 import { launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
@@ -22,9 +21,10 @@ import {
   operationTask,
 } from "./scenarios/operationTask";
 import { starterFor } from "./starters";
+import { waitForGmIdle } from "./studio";
 import { usageSummary } from "./usage";
 
-// INF-1430 piece 2: the effect, report, requested tier, tool boundary and durable close.
+// The effect, report, requested tier, tool boundary and durable close.
 // Disposable folder and scripted model; no accounts, devices or shared services.
 test("an operation makes its named effect and closes finished from reported evidence", async () => {
   const userDataDir = scratchDir("heygm-operation-");
@@ -133,7 +133,7 @@ test("an operation makes its named effect and closes finished from reported evid
         (t: { name?: string; function?: { name: string } }) => t.name ?? t.function?.name,
       );
       for (const name of ["prepare_change", "open_change"]) expect(names).not.toContain(name);
-      // INF-2253: INF-2146 approved workflow-run diagnoses and rerun reservations,
+      // An earlier task approved workflow-run diagnoses and rerun reservations,
       // not publishing or merging; runDiagnosis and settleFolderWork own those refusals.
       expect(names).toContain("check_change");
       expect(names).toContain("github_write");
@@ -146,7 +146,7 @@ test("an operation makes its named effect and closes finished from reported evid
         .flatMap((p) => p.kinds)
         .some((k) => k.kind === "operation" && k.amount.records > 0),
     ).toBe(true);
-    await waitForFirstmateIdle(launched.page);
+    await waitForGmIdle(launched.page);
     await promptInput(launched.page).fill(`${OPERATION_CLOSE}: operation task ${task.id}`);
     await promptInput(launched.page).press("Enter");
     await expect

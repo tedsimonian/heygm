@@ -103,30 +103,30 @@ export function NearbyList({
   const at = Math.min(stop, Math.max(macs.length - 1, 0));
   const [notAllowed, allowIt] = nearbyMacsWords.notAllowed;
   return (
-    <div className="fm-devices-nearby" data-device-nearby={nearby.state}>
-      <div className="fm-devices-nearby-label" id="device-nearby-label">
+    <div className="gm-devices-nearby" data-device-nearby={nearby.state}>
+      <div className="gm-devices-nearby-label" id="device-nearby-label">
         {nearbyMacsWords.label}
       </div>
       {nearby.state === "not-allowed" && (
         <div role="status" data-device-nearby-not-allowed="">
-          <div className="fm-devices-aside-say" data-tone="warn">
+          <div className="gm-devices-aside-say" data-tone="warn">
             {notAllowed}
           </div>
-          <div className="fm-devices-aside-say">{allowIt}</div>
+          <div className="gm-devices-aside-say">{allowIt}</div>
         </div>
       )}
       {nearby.state === "failed" && macs.length === 0 && (
-        <div className="fm-devices-aside-say" role="status">
+        <div className="gm-devices-aside-say" role="status">
           {nearbyMacsWords.failed}
         </div>
       )}
       {nearby.state === "looking" && macs.length === 0 && (
-        <div className="fm-devices-aside-say" data-device-nearby-looking="">
+        <div className="gm-devices-aside-say" data-device-nearby-looking="">
           {thisDesktop().mac ? nearbyMacsWords.looking : nearbyMacsWords.lookingSsh}
         </div>
       )}
       {macs.length > 0 && (
-        <ul ref={list} className="fm-devices-nearby-list" aria-labelledby="device-nearby-label">
+        <ul ref={list} className="gm-devices-nearby-list" aria-labelledby="device-nearby-label">
           {macs.map((mac, index) => {
             const address = addressOf(mac);
             const onList = nearbyOnList(mac, devices);
@@ -134,7 +134,7 @@ export function NearbyList({
               <li key={`${mac.at} ${mac.name}`}>
                 <button
                   type="button"
-                  className="fm-devices-nearby-row"
+                  className="gm-devices-nearby-row"
                   data-device-nearby-mac={mac.at}
                   tabIndex={index === at ? 0 : -1}
                   onFocus={() => setStop(index)}
@@ -153,10 +153,10 @@ export function NearbyList({
                     if (row) focusWithRing(row);
                   }}
                 >
-                  <span className="fm-devices-nearby-name">{mac.name}</span>
-                  <span className="fm-devices-nearby-address">{address}</span>
+                  <span className="gm-devices-nearby-name">{mac.name}</span>
+                  <span className="gm-devices-nearby-address">{address}</span>
                   {onList && (
-                    <span className="fm-devices-state" data-device-nearby-on-list="">
+                    <span className="gm-devices-state" data-device-nearby-on-list="">
                       {nearbyMacsWords.onList}
                     </span>
                   )}

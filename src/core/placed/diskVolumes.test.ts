@@ -29,7 +29,7 @@ vi.mock("node:timers", async (importOriginal) => ({
 }));
 
 /**
- * INF-9323's approved plan, part disk-once-per-volume: free space is read once per volume, a
+ * An approved plan, part disk-once-per-volume: free space is read once per volume, a
  * missing folder is remembered, and between 30-second rechecks only a folder not yet placed on a
  * volume starts discovery.
  * These cases read a real folder tree. Discovery is the app's killable process in production;
@@ -131,7 +131,7 @@ describe("reading free space once per volume", () => {
     throw new Error("The reader never completed a round");
   }
 
-  // INF-10094: a known volume is read again on one kept thread, so a round at rest starts none.
+  // A known volume is read again on one kept thread, so a round at rest starts none.
   it("40 open tasks on one volume start no discovery after the first round and one read a round", async () => {
     // Each round's deadline is held too, so every round waits for its own reads. On real time a busy
     // runner's late answers cross rounds: a discovery answering past the first round's deadline
@@ -251,7 +251,7 @@ describe("reading free space once per volume", () => {
   });
 
   /**
-   * INF-9469 keeps the phone test home off the host disk with a discovery that answers every
+   * An earlier task keeps the phone test home off the host disk with a discovery that answers every
    * folder missing. Its 30-second rechecks went to a thread that read the host disk, and the
    * phone home then never let its process end, so every phone part passed and timed out.
    */

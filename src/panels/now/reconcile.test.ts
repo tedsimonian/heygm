@@ -4,7 +4,7 @@ import { reconcileBoard, reconcileRows, sameValue } from "./reconcile";
 import { rowsOf } from "./rows";
 
 /**
- * INF-2105, on INF-2078's accepted plan ("every row stays in the page; only
+ * On an accepted plan ("every row stays in the page; only
  * the redraw and the measuring are narrowed to what changed"): a pushed
  * board, which crosses the bridge as a new copy, keeps the panel's own
  * object for every task and project the change never touched, so the
@@ -15,7 +15,7 @@ import { rowsOf } from "./rows";
 function task(overrides: Partial<PanelTaskRow> = {}): PanelTaskRow {
   return {
     id: "t1",
-    key: "FI3-12",
+    key: "PI3-12",
     projectId: "proj-r1",
     parentId: null,
     kind: "work",
@@ -45,9 +45,9 @@ function task(overrides: Partial<PanelTaskRow> = {}): PanelTaskRow {
 function project(overrides: Partial<PanelProject> = {}): PanelProject {
   return {
     id: "proj-r1",
-    key: "FI3",
-    name: "firstmate-3000",
-    repo: { name: "firstmate-3000" },
+    key: "PI3",
+    name: "heygm",
+    repo: { name: "heygm" },
     archived: false,
     counts: { needsYou: 0, waitingOnYou: 0, open: 1, active: 0, doneRecent: 0 },
     ...overrides,
@@ -64,7 +64,7 @@ describe("reconciling a pushed board against the one the panel holds", () => {
     seq: 1,
     at: 1,
     projects: [project()],
-    tasks: [task(), task({ id: "t2", key: "FI3-13" }), task({ id: "t3", key: "FI3-14" })],
+    tasks: [task(), task({ id: "t2", key: "PI3-13" }), task({ id: "t3", key: "PI3-14" })],
   };
 
   it("takes the first board as it is", () => {
@@ -90,7 +90,7 @@ describe("reconciling a pushed board against the one the panel holds", () => {
 
   it("keeps the rows around an added, removed or moved one", () => {
     const added = pushed(held, {
-      tasks: [...structuredClone(held.tasks), task({ id: "t4", key: "FI3-15" })],
+      tasks: [...structuredClone(held.tasks), task({ id: "t4", key: "PI3-15" })],
     });
     const withAdded = reconcileBoard(held, added);
     for (const [index, row] of held.tasks.entries()) expect(withAdded.tasks[index]).toBe(row);
@@ -123,26 +123,26 @@ describe("reconciling a pushed board against the one the panel holds", () => {
     const kept = reconcileBoard(held, next);
     expect(kept.tasks[2]).toBe(next.tasks[2]);
     const withBlocker = pushed(held);
-    (withBlocker.tasks[2] as PanelTaskRow).blockedBy = ["FI3-12"];
+    (withBlocker.tasks[2] as PanelTaskRow).blockedBy = ["PI3-12"];
     expect(reconcileBoard(held, withBlocker).tasks[2]).toBe(withBlocker.tasks[2]);
   });
 });
 
-it("keeps an unchanged group's full row list across crew writes (INF-2221)", () => {
-  // The unchanged latency bar and INF-2078's accepted all-rows choice:
+it("keeps an unchanged group's full row list across studio writes", () => {
+  // The unchanged latency bar and an earlier task's accepted all-rows choice:
   // changing Working must not rebuild Landed's elements, while changes to
   // its data, order or membership must still reach the rendered list.
   const working = task({ activity: "running", status: "active" });
   const earlier = task({
     id: "earlier",
-    key: "FI3-13",
+    key: "PI3-13",
     status: "done",
     closedReason: "merged",
     closedAt: 1,
   });
   const latest = task({
     id: "latest",
-    key: "FI3-14",
+    key: "PI3-14",
     status: "done",
     closedReason: "merged",
     closedAt: 2,

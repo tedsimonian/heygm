@@ -1,22 +1,22 @@
 /**
- * Formal verification (bounded check, INF-17214, from the task's goal:
- * "Several changes before the crewmate reads them arrive as one notice with
+ * Formal verification (bounded check, an earlier task, from the task's goal:
+ * "Several changes before the helper reads them arrive as one notice with
  * the latest level; a change back to the level it already knows sends nothing").
- * Rule: "Whenever a started task's crewmate takes a turn, it is told of its
+ * Rule: "Whenever a started task's helper takes a turn, it is told of its
  * task's priority exactly when that differs from the level it last read: one
  * new notice, from that level to the current one. When they are the same it
  * is told nothing, but for the last notice it read in a turn that did not
  * end well, which gets its retry; and a change of priority never ends a
  * lane's crash hold, whatever the order of changes, turns, reads, failures,
  * restarts and crashes."
- * Conditions: the crewmate has read a notice once its conversation took the
+ * Conditions: the helper has read a notice once its conversation took the
  * words in, however that turn ends; one the lane set aside after its last try
  * goes again at the next change; one set aside after it was read gets no
  * further retry.
  *
  * Every order of 6 steps runs over the real `InboxStore`, the real
  * `HeldWords` and the notice's own code, the last two driven the way
- * `CrewTurns.runTurn` and `endTurn` do; each shorter order is the start of
+ * `StudioTurns.runTurn` and `endTurn` do; each shorter order is the start of
  * one, and what a turn would carry is read after every step between turns.
  * What is owed comes from the rule alone: the oracle keeps the level
  * last read, the current one and the words read, and never reads a row.
@@ -84,7 +84,7 @@ describe("the priority notice, every order of six steps", () => {
   const inbox = new InboxStore(db, { now: () => 1_000 });
   afterAll(() => db.close());
 
-  /** The notices a delivery would hand over now, folded as `CrewFacts.deliverableRows` does first. */
+  /** The notices a delivery would hand over now, folded as `StudioFacts.deliverableRows` does first. */
   const waiting = (task: string, now: Level) => {
     foldPriorityNotices(inbox, task, now);
     return withoutOlderNotices(inbox, task, inbox.pending(task, Number.MAX_SAFE_INTEGER)).filter(
@@ -108,7 +108,7 @@ describe("the priority notice, every order of six steps", () => {
       names: START,
       read: false,
     };
-    /** What a turn that starts now carries, beside what it owes the crewmate. */
+    /** What a turn that starts now carries, beside what it owes the helper. */
     const next = () => {
       const rows = waiting(task, now);
       const holds = held.of(task, String(conversation));
@@ -182,7 +182,7 @@ describe("the priority notice, every order of six steps", () => {
     return undefined;
   }
 
-  it("tells the crewmate one new notice when the priority differs from the level it read, else none", () => {
+  it("tells the helper one new notice when the priority differs from the level it read, else none", () => {
     const mismatches: string[] = [];
     let count = 0;
     for (const order of orders(START, "none", [])) {

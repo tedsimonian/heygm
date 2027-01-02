@@ -3,11 +3,11 @@ import { dirname, join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { bundleForElectron, electronBinary } from "../../../tests/helpers/electronBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { PlacedTasks } from "../helper/placedTasks";
+import { PlacedTasks } from "../workMode/placedTasks";
 import { TEMP_DIR_NAME, TEMP_MARKER_NAME } from "./taskTemp";
 
 /**
- * INF-1594: a crewmate's clone in its temporary folder holds
+ * A helper's clone in its temporary folder holds
  * `node_modules/electron`, whose `default_app.asar` Electron's own file reads
  * show as a folder on a made-up device. The close-time removal read that as
  * a mounted volume and kept the folder for good, and the in-process delete

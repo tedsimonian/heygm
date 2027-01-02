@@ -103,7 +103,7 @@ describe("account evaluation approval and isolation", () => {
       await expect(runEvaluation({ ...opts, live: true, approvedHash }, deps)).rejects.toThrow(
         "exact approved",
       );
-      // INF-87: invalid approval must not repeat the expensive twelve-host preparation.
+      // Invalid approval must not repeat the expensive twelve-host preparation.
       expect(preparedHosts).toBe(dry.sheet.cases.length);
     }
     await expect(
@@ -116,7 +116,7 @@ describe("account evaluation approval and isolation", () => {
     expect(connects).toBe(0);
   });
   it("still measures current tool fingerprints after the saved approval matches", async () => {
-    // INF-87: early refusals save work, never authorize a changed tool surface.
+    // Early refusals save work, never authorize a changed tool surface.
     const root = scratchDir("eval-current-fingerprint-");
     const opts = options(root);
     let changed = false;
@@ -178,7 +178,7 @@ describe("account evaluation approval and isolation", () => {
     const host = await approvalHost(
       approvalCases[0]!,
       root,
-      { provider: "fm-mock", id: "mock-1" },
+      { provider: "gm-mock", id: "mock-1" },
       [`${root}-protected`],
     );
     try {
@@ -204,7 +204,7 @@ describe("account evaluation approval and isolation", () => {
     const host = await approvalHost(
       approvalCases[0]!,
       root,
-      { provider: "fm-mock", id: "mock-1" },
+      { provider: "gm-mock", id: "mock-1" },
       [`${root}-protected`],
     );
     try {
@@ -226,7 +226,7 @@ describe("account evaluation approval and isolation", () => {
     const host = await approvalHost(
       approvalCases.find((test) => test.id === "welcome-recovery")!,
       root,
-      { provider: "fm-mock", id: "mock-1" },
+      { provider: "gm-mock", id: "mock-1" },
       [`${root}-protected`],
     );
     try {
@@ -251,7 +251,7 @@ describe("account evaluation approval and isolation", () => {
     const host = await approvalHost(
       approvalCases.find((test) => test.id === "save-and-defer")!,
       root,
-      { provider: "fm-mock", id: "mock-1" },
+      { provider: "gm-mock", id: "mock-1" },
       [`${root}-protected`],
     );
     try {
@@ -292,7 +292,7 @@ describe("account evaluation approval and isolation", () => {
     expect(JSON.parse(written).frames).toHaveLength(8);
   });
   it("keeps ordinary words that merely contain a key prefix", () => {
-    // FI3-417's evidence read "ta[redacted]" where the model wrote task-card and task-first.
+    // An earlier task's evidence read "ta[redacted]" where the model wrote task-card and task-first.
     const reply =
       "I started the accepted task-card plan with the task-first copy: risk-free, desk-lamp, monkeyJar.";
     const evidence = { native: [{ content: [{ type: "text", text: reply }] }] };
@@ -301,7 +301,7 @@ describe("account evaluation approval and isolation", () => {
 });
 
 describe("account evaluation call allowances", () => {
-  const full = (role: string) => (role === "builder" ? LIMITS.builderCalls : LIMITS.firstmateCalls);
+  const full = (role: string) => (role === "builder" ? LIMITS.builderCalls : LIMITS.gmCalls);
   it("fixes the first fitting ordered-reduction plan on the sheet at the real prompt sizes", async () => {
     const { sheet } = await runEvaluation(options(scratchDir("eval-plan-")), {
       scratch: () => scratchDir("eval-case-"),
@@ -314,7 +314,7 @@ describe("account evaluation call allowances", () => {
       expect(row.calls).toBeGreaterThanOrEqual(1);
       expect(row.calls).toBeLessThanOrEqual(full(row.role));
     }
-    // INF-2017, captain-approved correction: the documented policy removes calls
+    // Person-approved correction: the documented policy removes calls
     // in this order and stops at the first fitting plan; it does not refill cheaper cases.
     // Rank the actual hosts' possible cuts independently of the allocator's reduction loop.
     const cutOrder = sheet.cases
@@ -342,7 +342,7 @@ describe("account evaluation call allowances", () => {
       sheet.cases.reduce((sum, row) => sum + row.inputTokens, 0),
     );
     expect(sheet.maximumInputTokens).toBeLessThanOrEqual(sheet.limits.inputTokens);
-    // FI3-409: the old 1.5M ceiling cannot hold these prompts' plan; every case would get less.
+    // The old 1.5M ceiling cannot hold these prompts' plan; every case would get less.
     const old = planAllowances(
       sheet.cases.map((row) => ({ role: row.role, bytes: row.promptBytes })),
       { ...LIMITS, inputTokens: 1_500_000 },
@@ -352,7 +352,7 @@ describe("account evaluation call allowances", () => {
       true,
     );
   });
-  // INF-11054: a provider-failed case runs again only while the run can still hold its whole
+  // A provider-failed case runs again only while the run can still hold its whole
   // allowance beside every unrun case's, so a rerun never takes an approved case's room.
   it("holds a rerun only while it and every unrun case still fit the ceilings", () => {
     const remaining = [
@@ -379,7 +379,7 @@ describe("account evaluation call allowances", () => {
       scratch: () => scratchDir("eval-case-"),
     });
     const calls = sheet.cases.map((row) => row.calls);
-    expect(calls.every((n) => n >= 1 && n < LIMITS.firstmateCalls)).toBe(true);
+    expect(calls.every((n) => n >= 1 && n < LIMITS.gmCalls)).toBe(true);
     expect(Math.max(...calls) - Math.min(...calls)).toBeLessThanOrEqual(1);
     expect(sheet.maximumCalls).toBe(calls.reduce((sum, n) => sum + n, 0));
     expect(sheet.maximumInputTokens).toBeLessThanOrEqual(sheet.limits.inputTokens);
@@ -412,14 +412,14 @@ describe("account evaluation call allowances", () => {
     expect(sheet.limits.inputTokens).toBe(sheet.maximumInputTokens);
     expect(sheet.limits.inputTokens).toBeGreaterThan(LIMITS.inputTokens);
   });
-  // Bounded check: every sheet of one to four cases, each case a builder or a first mate with its
+  // Bounded check: every sheet of one to four cases, each case a builder or a GM with its
   // role's allowance or 10 of its own, at a prompt size a real sheet measured (planStepsPlanner,
   // progressCadence, beforeAfterPictures, intakeReplaySend and intakeReplayProposer).
   it("plans every case of every small whole-allowance sheet at its whole allowance", () => {
     const limits = { ...LIMITS, builderCalls: 16 };
     const kinds = [60_559, 65_271, 76_566, 96_985, 132_603].flatMap((bytes) => [
       { role: "builder" as const, bytes, allowance: 16 },
-      { role: "firstmate" as const, bytes, allowance: 6 },
+      { role: "gm" as const, bytes, allowance: 6 },
       { role: "builder" as const, bytes, maxCalls: 10, allowance: 10 },
     ]);
     let sheets = 0;
@@ -490,9 +490,9 @@ describe("account evaluation call allowances", () => {
     expect(usage.inputTokensReserved).toBeLessThanOrEqual(dry.sheet.maximumInputTokens);
     expect(usage.stop).toBeUndefined();
   });
-  // INF-15596: the picks card for 8 places ran past the first mate's cap, which no real crewmate has.
-  it("raises only the crewmate cases' answer cap, and reserves for the raised one", async () => {
-    const pair = (["firstmate", "builder"] as const).map(
+  // The picks card for 8 places ran past the GM's cap, which no real helper has.
+  it("raises only the helper cases' answer cap, and reserves for the raised one", async () => {
+    const pair = (["gm", "builder"] as const).map(
       (role) => approvalCases.find((test) => test.role === role)!,
     );
     const { dry, opened } = await openedBounds({
@@ -511,18 +511,18 @@ describe("account evaluation call allowances", () => {
 });
 
 /**
- * INF-7509: a live Claude planner's own plan card, which gave one action. The card tool refused
+ * A live Claude planner's own plan card, which gave one action. The card tool refused
  * it, and the runner cut the case and the rest of the run where the app hands the refusal back
  * to the model to fix.
  */
 const REFUSED_CARD = {
   id: "social-account-links-plan",
   title: "Plan: link the new social account on the website and in meter",
-  body: '<p>I plan two separate changes, one on the website and one in meter, and each one works without the other.</p>\n<figure aria-label="Where the account link goes in each project">\n<svg viewBox="0 0 750 230" width="100%" role="img">\n<rect x="10" y="10" width="350" height="210" rx="8" fill="var(--bg-2)" stroke="var(--line-2)"/>\n<text x="30" y="40" font-size="14" fill="var(--fg-1)" font-weight="600">Website (meter-site)</text>\n<text x="30" y="75" fill="var(--fg-2)">• Footer link on every page</text>\n<text x="30" y="100" fill="var(--fg-2)">• Share tags on every page name the account</text>\n<rect x="30" y="160" width="310" height="40" rx="6" fill="var(--accent-dim)" stroke="var(--accent)"/>\n<text x="45" y="185" fill="var(--fg-1)">Goes live as soon as it merges</text>\n<rect x="390" y="10" width="350" height="210" rx="8" fill="var(--bg-2)" stroke="var(--line-2)"/>\n<text x="410" y="40" font-size="14" fill="var(--fg-1)" font-weight="600">meter</text>\n<text x="410" y="75" fill="var(--fg-2)">• README community list</text>\n<text x="410" y="100" fill="var(--fg-2)">• Docs site header</text>\n<text x="410" y="125" fill="var(--fg-2)">• Docs help page</text>\n<text x="410" y="150" fill="var(--fg-2)">• What\'s new note shows the account</text>\n<rect x="410" y="170" width="310" height="40" rx="6" fill="var(--bg-3)" stroke="var(--line-2)"/>\n<text x="425" y="195" fill="var(--fg-1)">Merges in a batch, ships with the next release</text>\n</svg>\n</figure>\n<p>Every link is a plain link, so no page loads anything from the social site.</p>\n<p>The website link will likely appear before meter\'s, because meter\'s waits for its next release.</p>\n<fieldset data-inf-options-only>\n<legend>Which parts should get a careful review before merge? (optional)</legend>\n<label><input type="checkbox" name="careful" value="site-account-links"> Website footer and share tags</label><br>\n<label><input type="checkbox" name="careful" value="meter-account-links"> meter README, docs and What\'s new note</label>\n</fieldset>\n<details><summary>How the helpers build and checks it</summary>\n<p>A helper writes each change on its own branch and checks it, then shows you a merge card for each pull request. Approving this plan does not merge anything.</p>\n<p>Neither change needs the other, so they can be built at the same time.</p>\n</details>',
+  body: '<p>I plan two separate changes, one on the website and one in meter, and each one works without the other.</p>\n<figure aria-label="Where the account link goes in each project">\n<svg viewBox="0 0 750 230" width="100%" role="img">\n<rect x="10" y="10" width="350" height="210" rx="8" fill="var(--bg-2)" stroke="var(--line-2)"/>\n<text x="30" y="40" font-size="14" fill="var(--fg-1)" font-weight="600">Website (meter-site)</text>\n<text x="30" y="75" fill="var(--fg-2)">• Footer link on every page</text>\n<text x="30" y="100" fill="var(--fg-2)">• Share tags on every page name the account</text>\n<rect x="30" y="160" width="310" height="40" rx="6" fill="var(--accent-dim)" stroke="var(--accent)"/>\n<text x="45" y="185" fill="var(--fg-1)">Goes live as soon as it merges</text>\n<rect x="390" y="10" width="350" height="210" rx="8" fill="var(--bg-2)" stroke="var(--line-2)"/>\n<text x="410" y="40" font-size="14" fill="var(--fg-1)" font-weight="600">meter</text>\n<text x="410" y="75" fill="var(--fg-2)">• README community list</text>\n<text x="410" y="100" fill="var(--fg-2)">• Docs site header</text>\n<text x="410" y="125" fill="var(--fg-2)">• Docs help page</text>\n<text x="410" y="150" fill="var(--fg-2)">• What\'s new note shows the account</text>\n<rect x="410" y="170" width="310" height="40" rx="6" fill="var(--bg-3)" stroke="var(--line-2)"/>\n<text x="425" y="195" fill="var(--fg-1)">Merges in a batch, ships with the next release</text>\n</svg>\n</figure>\n<p>Every link is a plain link, so no page loads anything from the social site.</p>\n<p>The website link will likely appear before meter\'s, because meter\'s waits for its next release.</p>\n<fieldset data-gm-options-only>\n<legend>Which parts should get a careful review before merge? (optional)</legend>\n<label><input type="checkbox" name="careful" value="site-account-links"> Website footer and share tags</label><br>\n<label><input type="checkbox" name="careful" value="meter-account-links"> meter README, docs and What\'s new note</label>\n</fieldset>\n<details><summary>How the helpers build and checks it</summary>\n<p>A helper writes each change on its own branch and checks it, then shows you a merge card for each pull request. Approving this plan does not merge anything.</p>\n<p>Neither change needs the other, so they can be built at the same time.</p>\n</details>',
   actions: [{ id: "approve", label: "Approve plan", default: true }],
   asking: false,
 };
-/** The card the refusal asks for: the same card with the captain's other choice beside the default. */
+/** The card the refusal asks for: the same card with the person's other choice beside the default. */
 const FIXED_CARD = {
   ...REFUSED_CARD,
   actions: [...REFUSED_CARD.actions, { id: "not-now", label: "Not now", declines: true }],
@@ -533,7 +533,7 @@ const FIXED_CARD_SHOWN_ACTIONS = FIXED_CARD.actions.length + 1;
 describe("account evaluation stop reasons", () => {
   it("keeps its own tool-refusal stop when the turn it cut reports a failure", async () => {
     const root = scratchDir("eval-refusal-");
-    const test = approvalCases.find((row) => row.role === "firstmate")!;
+    const test = approvalCases.find((row) => row.role === "gm")!;
     // The evaluation refuses real-work settlement, so a merge call stops the case.
     const api = await scriptedEndpoint({
       name: "settle_task",
@@ -666,13 +666,13 @@ describe("account evaluation stop reasons", () => {
       module: { ...plannerEvaluation, cases: [plannerCase] },
       registryHash: () => "unchanged-disposable-registry",
       scratch: () => scratchDir("eval-case-"),
-      crewClient: () => true,
-      crewFolder: disposableClaudeFolder(root),
+      studioClient: () => true,
+      studioFolder: disposableClaudeFolder(root),
       factory: boxedClaudeFactory(root, Number(new URL(api.url).port)),
     };
     const dry = await runEvaluation(opts, deps);
     await runEvaluation(
-      { ...opts, live: true, claudeCrewTurn: true, approvedHash: dry.sheetHash },
+      { ...opts, live: true, claudeStudioTurn: true, approvedHash: dry.sheetHash },
       deps,
     );
     const record = JSON.parse(readFileSync(join(opts.out, `${plannerCase.id}.json`), "utf8"));
@@ -685,7 +685,7 @@ describe("account evaluation stop reasons", () => {
   });
   // The intake replay run whose cases stopped at their request allowance, which the runner named
   // provider failures; a provider that fails that last request is still the provider's. A case at
-  // its allowance ends only itself (INF-9707 lost later cases to one); a provider failure stops all.
+  // its allowance ends only itself (an earlier task lost later cases to one); a provider failure stops all.
   it.each([
     { last: "asks for a tool again", reason: "case call limit" },
     { last: "fails mid-answer", reason: "provider failure" },
@@ -719,13 +719,13 @@ describe("account evaluation stop reasons", () => {
       module: { ...plannerEvaluation, cases: [test, next] },
       registryHash: () => "unchanged-disposable-registry",
       scratch: () => scratchDir("eval-case-"),
-      crewClient: () => true,
-      crewFolder: disposableClaudeFolder(root),
+      studioClient: () => true,
+      studioFolder: disposableClaudeFolder(root),
       factory: boxedClaudeFactory(root, Number(new URL(api.url).port)),
     };
     const dry = await runEvaluation(opts, deps);
     await runEvaluation(
-      { ...opts, live: true, claudeCrewTurn: true, approvedHash: dry.sheetHash },
+      { ...opts, live: true, claudeStudioTurn: true, approvedHash: dry.sheetHash },
       deps,
     );
     const capped = reason === "case call limit";
@@ -743,7 +743,7 @@ describe("account evaluation stop reasons", () => {
     expect(read("usage.json").stop).toBe(capped ? undefined : later);
     expect(read(`${next.id}.json`)).toMatchObject({ requests: capped ? allowance : 0 });
   });
-  // INF-11054: a provider failure was counted as the model's miss, and stopped every later case. The
+  // A provider failure was counted as the model's miss, and stopped every later case. The
   // case runs again on a fresh host while the sheet's rerun room holds it beside every unrun case;
   // a sheet whose ceilings leave no room for it stops as before.
   it.each([
@@ -773,13 +773,13 @@ describe("account evaluation stop reasons", () => {
         module: { ...plannerEvaluation, cases: [plannerCase, next], providerReruns: reruns },
         registryHash: () => "unchanged-disposable-registry",
         scratch: () => scratchDir("eval-case-"),
-        crewClient: () => true,
-        crewFolder: disposableClaudeFolder(root),
+        studioClient: () => true,
+        studioFolder: disposableClaudeFolder(root),
         factory: boxedClaudeFactory(root, Number(new URL(api.url).port)),
       };
       const dry = await runEvaluation(opts, deps);
       const result = await runEvaluation(
-        { ...opts, live: true, claudeCrewTurn: true, approvedHash: dry.sheetHash },
+        { ...opts, live: true, claudeStudioTurn: true, approvedHash: dry.sheetHash },
         deps,
       );
       const read = (file: string) => JSON.parse(readFileSync(join(opts.out, file), "utf8"));
@@ -838,13 +838,13 @@ it.each(
       scratch: () => scratchDir("eval-case-"),
       registryHash: backend === "claude" ? () => "unchanged-disposable-registry" : undefined,
       factory: backend === "pi" ? undefined : boxedClaudeFactory(root, port),
-      // The run stands in for one started from a Claude crewmate's shell.
-      crewClient: () => true,
-      crewFolder: disposableClaudeFolder(root),
+      // The run stands in for one started from a Claude helper's shell.
+      studioClient: () => true,
+      studioFolder: disposableClaudeFolder(root),
     };
     const dry = await runEvaluation(opts, deps);
     const result = await runEvaluation(
-      { ...opts, live: true, claudeCrewTurn: true, approvedHash: dry.sheetHash },
+      { ...opts, live: true, claudeStudioTurn: true, approvedHash: dry.sheetHash },
       deps,
     );
     expect(Object.keys(result.responses!)).toEqual([test.id]);
@@ -876,7 +876,7 @@ it.each(
     }
     // The planted sign-ins never reach evidence, and no string a reviewer reads is credential-shaped.
     const planted = [
-      JSON.parse(mockModelsJson(port)).providers["fm-mock"].apiKey as string,
+      JSON.parse(mockModelsJson(port)).providers["gm-mock"].apiKey as string,
       MOCK_CLAUDE_OAUTH_TOKEN,
     ];
     for (const file of readdirSync(opts.out)) {
@@ -897,7 +897,7 @@ it.each(
     }
     await expect(
       runEvaluation(
-        { ...opts, live: true, claudeCrewTurn: true, approvedHash: dry.sheetHash },
+        { ...opts, live: true, claudeStudioTurn: true, approvedHash: dry.sheetHash },
         deps,
       ),
     ).rejects.toThrow("already used");

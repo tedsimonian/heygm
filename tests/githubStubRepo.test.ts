@@ -10,7 +10,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 // own repository of it, and the real GitHubForge against the GitHub stand-in on a local port.
 
 /**
- * INF-14059: a journey whose project folder stands in for GitHub's repository can lose a merge.
+ * A journey whose project folder stands in for GitHub's repository can lose a merge.
  * The app's folder refresh after one merge runs git in the folder as GitHub merges the next, and
  * git refuses a merge there while another process holds the folder's index lock.
  */
@@ -39,9 +39,9 @@ afterEach(async () => {
   await github.close();
 });
 
-/** A crewmate's change on its own branch from main, pushed and opened. */
+/** A helper's change on its own branch from main, pushed and opened. */
 async function change(part: string) {
-  const branch = `fm/task-${part}`;
+  const branch = `heygm/task-${part}`;
   git("switch", "--quiet", "-c", branch, "main");
   writeFileSync(join(repoDir, `${part}.txt`), `${part}\n`);
   git("add", ".");

@@ -42,7 +42,7 @@ vi.mock("../core/platform", async (importOriginal) => ({
   hostPlatform: () => platform.current,
 }));
 // The command itself never ends here, so the work mode never exits the test.
-vi.mock("@core/helper/cli", () => ({ runCli: vi.fn(() => new Promise(() => {})) }));
+vi.mock("@core/workMode/cli", () => ({ runCli: vi.fn(() => new Promise(() => {})) }));
 vi.mock("./workContext", () => ({
   workContext: vi.fn(() => ({
     place: { dataDir: "/nowhere/work" },
@@ -70,7 +70,7 @@ import { STOP_SIGNALS } from "./stopSignals";
 import { prepareWorkMode, runWorkMode } from "./work";
 
 /**
- * A crewmate on another computer attaches a valid H.264 demo (INF-124).
+ * A helper on another computer attaches a valid H.264 demo.
  * The work mode must register the frame scheme when its module loads, before
  * the app is ready, or the media probe reports that this player cannot play
  * the recording's format.
@@ -111,11 +111,11 @@ afterEach(() => {
 });
 
 /**
- * A reporter's MacBook does crew work for their other Mac: it joined that home
+ * A reporter's MacBook does studio work for their other Mac: it joined that home
  * at its window's first launch, so its work runs the app they click, and macOS
- * hands their click in the Dock or Finder to that work, which opened nothing
- * (INF-4776). The work now opens the app's window beside itself, as the
- * home's own background command does (INF-4118).
+ * hands their click in the Dock or Finder to that work, which opened nothing.
+ * The work now opens the app's window beside itself, as the
+ * home's own background command does.
  * Data: the installed app's executable, which a Mac joined at its first launch
  * runs, and the copy a home's first update keeps in the work folder's `app/`.
  */
@@ -158,11 +158,11 @@ it.each([
 /**
  * A Ubuntu computer's work service stopped at each start saying "HeyGM
  * needs Xvfb", though its package had installed Xvfb, which would not start
- * there (INF-8200, from INF-8182's WSLg computer). Where Xvfb would not
+ * there (from an earlier task's WSLg computer). Where Xvfb would not
  * start, the words now say so and give Xvfb's own reason; where there is no
  * Xvfb, they still say to install it.
  * Data: the fatal error Ubuntu 24.04's Xvfb wrote with no xkbcomp to compile
- * its keymap, in INF-8501's journal.
+ * its keymap, in an earlier task's journal.
  */
 it.each([
   {

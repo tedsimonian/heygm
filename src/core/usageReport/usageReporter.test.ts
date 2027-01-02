@@ -3,7 +3,7 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { DEFAULT_COST_LIMIT } from "@shared/costLimit";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   decodeOtlp,
@@ -28,7 +28,7 @@ import type { UsageReportDestination } from "./usageReporter";
 import type { OtlpSignal } from "./usageReportFormats";
 
 /**
- * INF-6587's approved plan, piece 2: HeyGM's own usage report, in one
+ * An approved plan, piece 2: HeyGM's own usage report, in one
  * format per destination, read from the ledger rows `UsageStore.record`
  * writes. The collector is a real local HTTP server reading what arrives.
  */
@@ -101,7 +101,7 @@ function home(
     startPolicy: "on-request",
     shape: { kind: "fix" },
   });
-  let hear: (event: FmEvent) => void = () => {};
+  let hear: (event: GmEvent) => void = () => {};
   const words = new SessionWords(sessionFiles);
   const usage = homeUsage(db, {
     appLimit: () => DEFAULT_COST_LIMIT,
@@ -114,10 +114,10 @@ function home(
     turnWords: (taskId, since, until) => words.between(taskId, since, until),
     ...(keepReport ? { keepReport } : {}),
   });
-  return { usage, hear: (event: FmEvent) => hear(event) };
+  return { usage, hear: (event: GmEvent) => hear(event) };
 }
 
-/** A Codex crewmate call as Pi reports it: listed prices split by category. */
+/** A Codex helper call as Pi reports it: listed prices split by category. */
 const CODEX_CALL = {
   taskId: "task-1",
   accountId: "acct-codex",
@@ -133,10 +133,10 @@ const CODEX_CALL = {
 };
 
 /** A Pi session's id as it names its conversation file. */
-const CREW_SESSION = "019b1f7e-3c2a-7d41-9a8e-5f0c2b6d4e13";
+const STUDIO_SESSION = "019b1f7e-3c2a-7d41-9a8e-5f0c2b6d4e13";
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
-/** A Claude crewmate result as the normalizer reports it: each served model's own share. */
+/** A Claude helper result as the normalizer reports it: each served model's own share. */
 const CLAUDE_CALL = {
   taskId: "task-1",
   accountId: "acct-claude",
@@ -218,7 +218,7 @@ describe("UsageReporter", () => {
         {
           model: "gpt-5.5",
           provider: "openai-codex",
-          "heygm.role": "crewmate",
+          "heygm.role": "helper",
           "heygm.work_kind": "fix",
         },
         0.0123,
@@ -270,9 +270,9 @@ describe("UsageReporter", () => {
     const gateway = (id: string, usageOf: Record<string, unknown>) => ({
       taskId: "task-1",
       accountId: "acct-gateway",
-      model: { provider: "fm-custom-0123456789abcdef", id },
+      model: { provider: "gm-custom-0123456789abcdef", id },
       usage: { costSource: "listed-prices" as const, ...usageOf },
-      sessionId: CREW_SESSION,
+      sessionId: STUDIO_SESSION,
     });
     hear({ type: "assistant_delta", taskId: "task-1", text: "Reading the file." });
     usage.recordUsage(
@@ -300,7 +300,7 @@ describe("UsageReporter", () => {
       gateway("qwen3:4b", { input: 900, output: 120, effort: "default", providerName: "openai" }),
     );
     // A request no heard turn or session made, such as a model question.
-    usage.recordUsage({ ...CODEX_CALL, taskId: "firstmate" });
+    usage.recordUsage({ ...CODEX_CALL, taskId: "gm" });
     await usage.usageReporter.flush();
 
     const events = received
@@ -311,7 +311,7 @@ describe("UsageReporter", () => {
       event.model,
       event.provider,
       event.effort,
-      event["session.id"] === CREW_SESSION,
+      event["session.id"] === STUDIO_SESSION,
     ]);
     expect(named).toEqual([
       ["claude-opus-5-5", "anthropic", "xhigh", true],
@@ -347,7 +347,7 @@ describe("UsageReporter", () => {
       ["max", 0.0009],
       [undefined, 0.0123],
     ]);
-    expect(JSON.stringify(received)).not.toContain("fm-custom-");
+    expect(JSON.stringify(received)).not.toContain("gm-custom-");
   });
 
   // The Provider name field's hint: usage reports name the model's provider as stated, in the
@@ -358,7 +358,7 @@ describe("UsageReporter", () => {
     usage.recordUsage({
       taskId: "task-1",
       accountId: "acct-gateway",
-      model: { provider: "fm-custom-0123456789abcdef", id: "deepseek/deepseek-v4-pro" },
+      model: { provider: "gm-custom-0123456789abcdef", id: "deepseek/deepseek-v4-pro" },
       usage: {
         costSource: "listed-prices" as const,
         input: 3200,
@@ -367,7 +367,7 @@ describe("UsageReporter", () => {
         effort: "max",
         providerName: "baseten",
       },
-      sessionId: CREW_SESSION,
+      sessionId: STUDIO_SESSION,
     });
     await usage.usageReporter.flush();
 
@@ -382,7 +382,7 @@ describe("UsageReporter", () => {
       ...tokens.histogram.dataPoints.map((point: any) => attrs(point)["gen_ai.provider.name"]),
       ...spans.map((span: any) => attrs(span)["gen_ai.provider.name"]),
     ]).toEqual(["baseten", "baseten", "baseten", "baseten"]);
-    expect(JSON.stringify(received)).not.toContain("fm-custom-");
+    expect(JSON.stringify(received)).not.toContain("gm-custom-");
   });
 
   it("reports all work, Claude's included, in the standard names with one trace per settled turn", async () => {
@@ -414,7 +414,7 @@ describe("UsageReporter", () => {
     hear({
       type: "task_changed",
       taskId: "task-1",
-      key: "INF-1",
+      key: "HGM-1",
       kind: "work",
       status: "active",
       from: "active",
@@ -422,7 +422,7 @@ describe("UsageReporter", () => {
       closedReason: null,
       seq: 1,
     });
-    usage.recordUsage({ ...CLAUDE_CALL, taskId: "firstmate" });
+    usage.recordUsage({ ...CLAUDE_CALL, taskId: "gm" });
     await usage.usageReporter.flush();
 
     const metrics = metricsOf(received, "/tool/v1/metrics");
@@ -434,8 +434,8 @@ describe("UsageReporter", () => {
         point.asDouble,
       ]),
     ).toEqual([
-      ["openai-codex", "crewmate", 0.0123],
-      ["anthropic-claude", "firstmate", 0.41],
+      ["openai-codex", "helper", 0.0123],
+      ["anthropic-claude", "gm", 0.41],
     ]);
     const tokens = metrics.find((metric: any) => metric.name === "gen_ai.client.token.usage");
     expect(
@@ -461,11 +461,11 @@ describe("UsageReporter", () => {
     const spans = received
       .filter((entry) => entry.path === "/tool/v1/traces")
       .flatMap((entry) => entry.body.resourceSpans[0].scopeSpans[0].spans);
-    const turn = spans.find((span: any) => span.name === "invoke_agent crewmate");
+    const turn = spans.find((span: any) => span.name === "invoke_agent helper");
     expect(attrs(turn)).toEqual({
       "gen_ai.operation.name": "invoke_agent",
-      "gen_ai.agent.name": "crewmate",
-      "heygm.role": "crewmate",
+      "gen_ai.agent.name": "helper",
+      "heygm.role": "helper",
       "heygm.work_kind": "fix",
     });
     for (const name of ["execute_tool read", "chat gpt-5.5", "execute_tool edit"]) {
@@ -477,7 +477,7 @@ describe("UsageReporter", () => {
       "chat gpt-5.5",
       "execute_tool edit",
       "execute_tool read",
-      "invoke_agent crewmate",
+      "invoke_agent helper",
     ]);
     expect(JSON.stringify(received)).not.toContain("Reading the file.");
     expect(JSON.stringify(received)).not.toContain("Fix the login timeout");
@@ -606,14 +606,14 @@ describe("UsageReporter", () => {
 });
 
 /**
- * INF-6587's approved plan, piece 3: with the content switch on, a turn
+ * An approved plan, piece 3: with the content switch on, a turn
  * carries its prompts, outputs and tool arguments from HeyGM's own
  * session records, and only to the destination whose switch it is. The
- * record is a crewmate's Pi session file.
+ * record is a helper's Pi session file.
  */
 describe("a turn's prompts and replies", () => {
-  /** One crewmate turn: a prompt, a reply that reads a file, then a closing reply. */
-  function crewTurn(dir: string, start: number): string {
+  /** One helper turn: a prompt, a reply that reads a file, then a closing reply. */
+  function studioTurn(dir: string, start: number): string {
     const line = (offset: number, id: string, message: Record<string, unknown>) => ({
       type: "message",
       id,
@@ -673,12 +673,12 @@ describe("a turn's prompts and replies", () => {
         destination(url, "standard", "tool"),
         { ...destination(url, "standard", "mine"), words: true },
       ],
-      (taskId) => (taskId === "task-1" ? [crewTurn(sessions, start)] : []),
+      (taskId) => (taskId === "task-1" ? [studioTurn(sessions, start)] : []),
     );
     hear({
       type: "task_changed",
       taskId: "task-1",
-      key: "INF-1",
+      key: "HGM-1",
       kind: "work",
       status: "active",
       from: "open",
@@ -701,7 +701,7 @@ describe("a turn's prompts and replies", () => {
     hear({
       type: "task_changed",
       taskId: "task-1",
-      key: "INF-1",
+      key: "HGM-1",
       kind: "work",
       status: "active",
       from: "active",
@@ -712,12 +712,12 @@ describe("a turn's prompts and replies", () => {
     await usage.usageReporter.flush();
 
     const turnOf = (prefix: string) =>
-      spansAt(received, prefix).filter((span) => span.name === "invoke_agent crewmate");
+      spansAt(received, prefix).filter((span) => span.name === "invoke_agent helper");
     expect(turnOf("/tool/").map(attrs)).toEqual([
       {
         "gen_ai.operation.name": "invoke_agent",
-        "gen_ai.agent.name": "crewmate",
-        "heygm.role": "crewmate",
+        "gen_ai.agent.name": "helper",
+        "heygm.role": "helper",
         "heygm.work_kind": "fix",
       },
     ]);
@@ -767,12 +767,12 @@ describe("a turn's prompts and replies", () => {
     const sessions = scratchDir("heygm-usage-words-");
     const { usage, hear } = home(
       () => [{ ...destination(url, "claude-code", "mine"), words: true }],
-      () => [crewTurn(sessions, start)],
+      () => [studioTurn(sessions, start)],
     );
     hear({
       type: "task_changed",
       taskId: "task-1",
-      key: "INF-1",
+      key: "HGM-1",
       kind: "work",
       status: "active",
       from: "open",
@@ -790,12 +790,12 @@ describe("a turn's prompts and replies", () => {
       toolName: "read",
       isError: false,
     });
-    usage.recordUsage({ ...CODEX_CALL, sessionId: CREW_SESSION });
+    usage.recordUsage({ ...CODEX_CALL, sessionId: STUDIO_SESSION });
     vi.setSystemTime(start + 500);
     hear({
       type: "task_changed",
       taskId: "task-1",
-      key: "INF-1",
+      key: "HGM-1",
       kind: "work",
       status: "active",
       from: "active",
@@ -815,9 +815,9 @@ describe("a turn's prompts and replies", () => {
     expect(request?.[0]).toBe("claude_code.api_request");
     expect(request?.[1]["prompt.id"]).toMatch(UUID_V4);
     const grouping = {
-      "session.id": CREW_SESSION,
+      "session.id": STUDIO_SESSION,
       "prompt.id": request?.[1]["prompt.id"],
-      "heygm.role": "crewmate",
+      "heygm.role": "helper",
       "heygm.work_kind": "fix",
     };
     expect(words).toEqual([
@@ -902,7 +902,7 @@ describe("the company's Claude Code setup as a destination", () => {
     for (const entry of received) {
       expect(entry.headers.authorization).toBe("Bearer your-token");
       expect(entry.headers["x-team-token"]).toBe("from-helper");
-      // INF-10595's plan, question 2: a setup that asks for http/protobuf gets protobuf.
+      // A plan, question 2: a setup that asks for http/protobuf gets protobuf.
       expect(entry.headers["content-type"]).toBe("application/x-protobuf");
     }
     expect(namesAt(received, "/otel")).toEqual([
@@ -929,7 +929,7 @@ describe("the company's Claude Code setup as a destination", () => {
   });
 
   it("sends each signal in the protocol the setup names for it, gRPC included", async () => {
-    // INF-10595: a company collector over gRPC got none of the crew's other work.
+    // A company collector over gRPC got none of the studio's other work.
     const { url, received } = await collector();
     grpcServer = await grpcCollectorStandIn();
     const source = companyDestination({
@@ -1005,7 +1005,7 @@ describe("the company's Claude Code setup as a destination", () => {
   });
 
   it("takes the certificate files each signal's setup names, and names every model's work in Usage", async () => {
-    // INF-6710: a collector that needs certificates gets every provider's work, as Claude's own records reach it.
+    // A collector that needs certificates gets every provider's work, as Claude's own records reach it.
     const needsCertificate = companyReportingFrom({
       CLAUDE_CODE_ENABLE_TELEMETRY: "1",
       OTEL_LOGS_EXPORTER: "otlp",
@@ -1156,7 +1156,7 @@ describe("the company's Claude Code setup as a destination", () => {
       managed: true,
     });
     expect(await sourceWith(undefined, companySetup(url)).reporting()).toEqual({ host });
-    // INF-10595: a setup over gRPC takes every model's work too, so its line says so.
+    // A setup over gRPC takes every model's work too, so its line says so.
     expect(await sourceWith(undefined, grpcOnly).reporting()).toEqual({ host });
     const managedGrpc = companyReportingFrom({
       CLAUDE_CODE_ENABLE_TELEMETRY: "1",

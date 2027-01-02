@@ -32,10 +32,10 @@ export function cardReviewOf(
 }
 
 /**
- * Whether the author's record covers `offered`, under the rule the crew's own
+ * Whether the author's record covers `offered`, under the rule the studio's own
  * reviews follow (`reviewCoversHead`): the version it names, or one whose
- * files are the same file for file (`reviewSameFilesAt`). The crew's own
- * carry and change readings belong to the crew's review, so they never stretch
+ * files are the same file for file (`reviewSameFilesAt`). The studio's own
+ * carry and change readings belong to the studio's review, so they never stretch
  * the author's record.
  */
 export function authorRecordCovers(
@@ -50,8 +50,8 @@ export function authorRecordCovers(
 
 /**
  * Someone else's pull request the card is about, or undefined for the
- * captain's own and for one whose author the app cannot tell apart from the
- * captain's sign-ins (`pullIsTheirs`). `offered` is the version on offer,
+ * person's own and for one whose author the app cannot tell apart from the
+ * person's sign-ins (`pullIsTheirs`). `offered` is the version on offer,
  * the review's own when the delivery names none.
  */
 export function theirChangeOf(
@@ -78,37 +78,37 @@ export function theirChangeOf(
   };
 }
 
-/** How the crew's own review stands at the version on offer, as the strip reads it. */
-export type CrewReviewStanding = "none" | "covers" | "earlier" | "other";
-/** How the author's record stands at the version on offer; `none` for the captain's own pull request. */
+/** How the studio's own review stands at the version on offer, as the strip reads it. */
+export type StudioReviewStanding = "none" | "covers" | "earlier" | "other";
+/** How the author's record stands at the version on offer; `none` for the person's own pull request. */
 export type AuthorRecordStanding = "none" | "covers" | "earlier";
 
 /**
- * What fills a fact strip's Review slot, first that holds (INF-16705's
- * plan): the crew's own review covering the version, or any verdict of the
- * crew's that is not a pass, since the crew's finding is never hidden; the
- * author's record covering it; the crew's pass at another version; the
- * author's record at an earlier version; the crew's review while it runs;
+ * What fills a fact strip's Review slot, first that holds (an earlier task's
+ * plan): the studio's own review covering the version, or any verdict of the
+ * studio's that is not a pass, since the studio's finding is never hidden; the
+ * author's record covering it; the studio's pass at another version; the
+ * author's record at an earlier version; the studio's review while it runs;
  * for someone else's pull request, "none recorded"; else nothing.
  */
 export type ReviewSlot =
-  | "crew"
+  | "studio"
   | "record"
-  | "crew-earlier"
+  | "studio-earlier"
   | "record-earlier"
   | "open"
   | "none-recorded"
   | "empty";
 
 export function reviewSlot(input: {
-  crew: CrewReviewStanding;
+  studio: StudioReviewStanding;
   record: AuthorRecordStanding;
   open: boolean;
   theirs: boolean;
 }): ReviewSlot {
-  if (input.crew === "covers" || input.crew === "other") return "crew";
+  if (input.studio === "covers" || input.studio === "other") return "studio";
   if (input.theirs && input.record === "covers") return "record";
-  if (input.crew === "earlier") return "crew-earlier";
+  if (input.studio === "earlier") return "studio-earlier";
   if (input.theirs && input.record === "earlier") return "record-earlier";
   if (input.open) return "open";
   return input.theirs ? "none-recorded" : "empty";

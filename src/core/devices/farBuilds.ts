@@ -13,10 +13,10 @@ import {
 } from "./publishedBuilds";
 
 /**
- * Which Firstmate another computer gets from this one (docs/devices.md,
+ * Which GM another computer gets from this one (docs/devices.md,
  * "HeyGM for another system"): this computer's own, when that computer
  * runs the same system and chip - a Mac's universal bundle for any Mac, an
- * AppImage for Linux on its chip - or else the Firstmate published for that
+ * AppImage for Linux on its chip - or else the GM published for that
  * system at this computer's version, checked against its SHA-256
  * (`PublishedBuilds`). A Mac may first download that published version itself,
  * with this home's bundle kept as the immediate fallback.
@@ -220,7 +220,7 @@ export function sendCopy(
   sent?: (bytes: number) => void,
 ): Promise<void> {
   const { stream, ended, stop } = copyStream(build);
-  // SSH may stop reading long before tar fills its output pipe (INF-320).
+  // SSH may stop reading long before tar fills its output pipe.
   const closed = () => stop();
   sink.once("close", closed);
   sink.once("error", closed);

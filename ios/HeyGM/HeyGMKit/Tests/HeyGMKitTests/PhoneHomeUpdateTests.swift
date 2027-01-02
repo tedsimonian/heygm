@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-4012's direction 1, the captain's "1 and 2 together": the phone sees the computer's own update and presses
+/// The person's "1 and 2 together": the phone sees the computer's own update and presses
 /// Update or Update later, even while it only reads across a version split.
 struct PhoneHomeUpdateTests {
     private let offered = PhoneHomeUpdate(version: "0.7.2-alpha.585", offered: "0.7.2-alpha.590", step: "offered",
@@ -25,7 +25,7 @@ struct PhoneHomeUpdateTests {
         #expect(update.followers == [.init(name: "MacBook Pro", step: "same"), .init(name: "Studio PC", step: "behind", byHand: true)])
     }
 
-    /// INF-14651's plan, part 2: the line reads "Version … is available. Checked 3h ago." under the message box and on
+    /// A plan, part 2: the line reads "Version … is available. Checked 3h ago." under the message box and on
     /// the computer's row alike.
     @Test func saysWhenTheComputerLastChecked() {
         var checked = offered
@@ -63,12 +63,12 @@ struct PhoneHomeUpdateTests {
         let saving = PhoneHomeUpdate(version: "0.7.2-alpha.585", offered: "0.7.2-alpha.590", step: "saving",
                                      waitingFor: ["Fix the footer", "Plan the release"])
         #expect(saving.offersLater && !saving.offersUpdate && saving.aboutToRestart && saving.underWay)
-        // The captain's choice on the saving line: a count, with the names in a closed list on the computer's row.
+        // The person's choice on the saving line: a count, with the names in a closed list on the computer's row.
         #expect(saving.line(name: "Mac mini", checks: true, now: 0)
             == "Saving work on Mac mini. Waiting for 2 running tasks to finish what they are running.")
     }
 
-    /// The captain's "this gigantic text blob is bad UX": the open lines carry counts, the computers that follow and
+    /// The person's "this gigantic text blob is bad UX": the open lines carry counts, the computers that follow and
     /// that nothing undoes it, and the names wait for the closed list.
     @Test func confirmsAgainstTheWorkItStops() {
         var update = offered
@@ -86,7 +86,7 @@ struct PhoneHomeUpdateTests {
         #expect(confirm.tasks == ["Fix the footer", "Plan the release"] && confirm.listed == 3)
         let idle = PhoneHomeUpdate(version: "0.7.2-alpha.585", offered: "0.7.2-alpha.590", step: "offered").confirm(name: "Mac mini")
         #expect(idle.lines == [
-            "No crewmate is running work there now.",
+            "No helper is running work there now.",
             "If the new version does not start, someone needs to be at Mac mini. It cannot be undone from here.",
         ])
         #expect(idle.listed == 0)
@@ -114,10 +114,10 @@ struct PhoneHomeUpdateTests {
 
     /// Update, Update later and Check for updates, with no arguments, are the changes a reading-only phone sends beside plain words.
     @MainActor @Test func sendsTheUpdateAsksWhileReading() {
-        #expect(ReadOnlySession.homeUpdateAsk("inf:home-update:install", []))
-        #expect(ReadOnlySession.homeUpdateAsk("inf:home-update:later", []))
-        #expect(ReadOnlySession.homeUpdateAsk("inf:home-update:check", []))
-        #expect(!ReadOnlySession.homeUpdateAsk("inf:home-update:install", ["0.7.2-alpha.590"]))
-        #expect(!ReadOnlySession.homeUpdateAsk("inf:update:install", []))
+        #expect(ReadOnlySession.homeUpdateAsk("gm:home-update:install", []))
+        #expect(ReadOnlySession.homeUpdateAsk("gm:home-update:later", []))
+        #expect(ReadOnlySession.homeUpdateAsk("gm:home-update:check", []))
+        #expect(!ReadOnlySession.homeUpdateAsk("gm:home-update:install", ["0.7.2-alpha.590"]))
+        #expect(!ReadOnlySession.homeUpdateAsk("gm:update:install", []))
     }
 }

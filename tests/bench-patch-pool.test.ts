@@ -9,7 +9,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 
 /**
  * The benchmark tooling's two halves that touch real programs
- * (scripts/bench): the patch a crewmate's worktree holds against the task's
+ * (scripts/bench): the patch a helper's worktree holds against the task's
  * base commit, replayed with `git apply` on a copy of the base the way the
  * task image's `/app` and the verifier replay it; and the task index read
  * from DeepSWE's `task.toml` files through Python's tomllib.
@@ -116,7 +116,7 @@ describe("the worktree patch", () => {
     const root = scratchDir("heygm-bench-patch-");
     const { repo, app, base } = baseAndApp(root);
     const linked = join(root, "linked");
-    git(repo, "worktree", "add", "--quiet", "-b", "crew", linked);
+    git(repo, "worktree", "add", "--quiet", "-b", "studio", linked);
     writeFileSync(join(linked, "edit.txt"), "from the linked worktree\n");
     applyTo(app, base, worktreePatch(linked, base));
     expect(readFileSync(join(app, "edit.txt"), "utf8")).toBe("from the linked worktree\n");

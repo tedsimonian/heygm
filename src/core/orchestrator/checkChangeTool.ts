@@ -32,9 +32,9 @@ import {
   type ChangeContext,
   type ChangeDeliveryOptions,
   type CheckedChange,
-  crewSignInText,
   type Located,
   projectOf,
+  studioSignInText,
 } from "./changeContext";
 import { checkedOutBranch, LOCAL_BRANCH_WORDS } from "./changePublication";
 import { declareRebuild, REBUILD_WORDS } from "./changeRebuild";
@@ -105,7 +105,7 @@ export const BATCH_DECLARATION_WORDS = {
     "Recorded: this task's change is the held batch's fix, and its approved version already waits in line, so it joins the held batch now behind the changes already there, and changes approved meanwhile wait for the next batch. The batch is combined again and its checks run again; show no new merge card for this version.",
   // i18n-exempt: a tool answer served to the agent, not shown to a person
   fixNext: (approved: boolean) =>
-    `Recorded: this task's change is the held batch's fix. The held version passed its checks and waits only for a rule of the default branch or for the merges its project allows, so it merges as it is once they let it, and this task's change goes to the next batch. ${approved ? "Its approved version already waits in line: show no new merge card for this version." : `Push it, confirm its story with ${appTool("open_change")} and show its merge card as usual.`} If a check fails at the held version first, the approved fix joins the held batch instead. If the rule itself needs this change, such as a required review that asks for it, ask the GM with ${appTool("report")} needs_firstmate to try the held batch again once this change is approved: that combines the batch again with its approved fix.`,
+    `Recorded: this task's change is the held batch's fix. The held version passed its checks and waits only for a rule of the default branch or for the merges its project allows, so it merges as it is once they let it, and this task's change goes to the next batch. ${approved ? "Its approved version already waits in line: show no new merge card for this version." : `Push it, confirm its story with ${appTool("open_change")} and show its merge card as usual.`} If a check fails at the held version first, the approved fix joins the held batch instead. If the rule itself needs this change, such as a required review that asks for it, ask the GM with ${appTool("report")} needs_gm to try the held batch again once this change is approved: that combines the batch again with its approved fix.`,
   fixAndSentBack: (count: number) =>
     `Sent back ${count === 1 ? "one change" : `${count} changes`}: each lost its approval and its helper was told the reason. Recorded: this task's change is the held batch's fix, and the batch stays held at its version, combining nothing, until it is approved. Push it, confirm its story with ${appTool("open_change")} and show its merge card as usual, unless its approved version already waits in line: then it joins at once. Once its story is confirmed, the batch runs its checks at its held version plus the fix, without the changes sent back; approved at that version once they passed, the batch merges as it is. Otherwise the batch is combined again with the fix and the remaining changes alone, and its checks run again; changes waiting in line go up in the next batch.`,
   sentBack: (count: number) =>
@@ -138,13 +138,13 @@ const DECLARATIONS = [
   "repair",
   "rerun",
   "conflictRepair",
-  "captainGuidance",
+  "personGuidance",
 ] as const;
 
 /**
- * The crewmate's check_change (git integration PR 1.2): the same reading
+ * The helper's check_change (git integration PR 1.2): the same reading
  * check_pr_ci takes and records - so the fact strip and check watch see
- * it - in words for the crewmate, with the declarations the crew sends
+ * it - in words for the helper, with the declarations the studio sends
  * beside it and the merge reviews it prepares.
  */
 export class CheckChangeTool {
@@ -159,11 +159,11 @@ export class CheckChangeTool {
   }
 
   /**
-   * The crewmate's check_change: the reading in the crewmate's words. A
-   * missing sign-in is the captain's to fix: the crewmate reports it, never
+   * The helper's check_change: the reading in the helper's words. A
+   * missing sign-in is the person's to fix: the helper reports it, never
    * signs in itself.
    */
-  async checkForCrew(taskId: string, input: CheckChangeInput = {}): Promise<string> {
+  async checkForStudio(taskId: string, input: CheckChangeInput = {}): Promise<string> {
     // An answer to the project's held batch is the repair's own declaration:
     // read it before change and pull so a declaration sent beside pull,
     // skipRules, another declaration, absentChecks, or a non-current change is
@@ -199,10 +199,10 @@ export class CheckChangeTool {
       if ("refused" in rebuilt) return rebuilt.refused;
       // Work that merges locally has no checks to read.
       if (rebuilt.local) return rebuilt.moved;
-      return [rebuilt.moved, await this.checkForCrew(taskId)].join("\n");
+      return [rebuilt.moved, await this.checkForStudio(taskId)].join("\n");
     }
-    // The reading names the change it is of (INF-1873): one of this task's
-    // own changes (INF-2490). Naming another pull request's change makes it
+    // The reading names the change it is of: one of this task's
+    // own changes. Naming another pull request's change makes it
     // the current one, as naming its number does.
     if (input.change !== undefined) {
       const changes = this.options.tasks.changesFor(taskId.trim());
@@ -277,7 +277,7 @@ export class CheckChangeTool {
       return "Merge review refused: skipRules goes with pull, the pull request's number.";
     }
     // An absence declaration with no pull named is for this task's own pull
-    // request (INF-1955): read against it, stored or refused in words,
+    // request: read against it, stored or refused in words,
     // never dropped.
     if (input.absentChecks) {
       const beside = DECLARATIONS.filter((field) => input[field] !== undefined);
@@ -285,24 +285,24 @@ export class CheckChangeTool {
         return `Absence declaration refused: send absentChecks on its own, not beside ${beside.join(", ")}.`;
       return this.declareOwnAbsence(taskId, input.absentChecks);
     }
-    const { conflictRepair: declaredRepair, captainGuidance, ...checkInput } = input;
+    const { conflictRepair: declaredRepair, personGuidance, ...checkInput } = input;
     let declared = "";
-    // The captain's guidance is declared first: it may ride beside a repair.
-    if (captainGuidance) {
+    // The person's guidance is declared first: it may ride beside a repair.
+    if (personGuidance) {
       const located = this.context.locate(taskId);
       if ("said" in located) return located.said;
       const declaration = declareMergeGuidance(
         this.options.tasks,
         located.record.id,
-        captainGuidance,
+        personGuidance,
         this.context.now(),
       );
       if (!declaration.read) return declaration.text;
       declared = declaration.text;
       // Words that changed the work take the change out of its batch at once; words that left
       // it as it was let its batch, which kept it, look again now (docs/forge.md, "Words to a
-      // change's crewmate").
-      if (captainGuidance.impact === "changed-work")
+      // change's helper").
+      if (personGuidance.impact === "changed-work")
         this.options.guidanceChangedWork?.(located.record.id);
       else {
         const target = this.options.tasks.get(located.record.id)?.delivery?.mergeAuthorization
@@ -372,11 +372,11 @@ export class CheckChangeTool {
           head.trim() !== conflictRepair.toHead.trim() ||
           !this.recordDetachedRepair(record.id, approval, conflictRepair, facts)
         )
-          // i18n-exempt: tool refusal served only to the crewmate
+          // i18n-exempt: tool refusal served only to the helper
           return "Repair declaration refused: the declaration does not identify the current local repair.";
-        // i18n-exempt: tool guidance served only to the crewmate
+        // i18n-exempt: tool guidance served only to the helper
         if (conflictRepair.impact === "unknown") return detachedAssessmentWords;
-        // i18n-exempt: tool guidance served only to the crewmate
+        // i18n-exempt: tool guidance served only to the helper
         return "Local repair recorded for review history only. No merge permission carries. Run the local gate and show a new merge card.";
       }
       // The heads are read where the lineage is, once the branch is home.
@@ -389,7 +389,7 @@ export class CheckChangeTool {
       if (unfetched)
         return [
           declared,
-          // i18n-exempt: tool refusal served only to the crewmate
+          // i18n-exempt: tool refusal served only to the helper
           `Repair declaration refused: ${declaredRepair.toHead.trim()} is not a commit in this project's folder here, and fetching ${unfetched} from where the project lives failed. Declare it again once that pull request shows ${declaredRepair.toHead.trim()}; report it if the fetch keeps failing.`,
         ]
           .filter(Boolean)
@@ -397,7 +397,7 @@ export class CheckChangeTool {
       const whole = await wholeRepairHeads(located.dir, declaredRepair);
       if ("refused" in whole) return [declared, whole.refused].filter(Boolean).join("\n");
       const conflictRepair = whole.repair;
-      // The repair is of the approval whose version it starts from (INF-2746).
+      // The repair is of the approval whose version it starts from.
       standInFront(
         this.options.tasks,
         located.record.id,
@@ -466,15 +466,15 @@ export class CheckChangeTool {
       const requiresAttestation =
         atTarget && record.delivery?.presentation?.pipelineRecord === true;
       const currentRecord = this.options.tasks.get(record.id);
-      // i18n-exempt: tool refusal served only to the crewmate
+      // i18n-exempt: tool refusal served only to the helper
       if (!currentRecord) return "Repair declaration refused: task not found.";
       const keptNow = standingAuthorization(currentRecord.delivery);
       if (keptNow?.id !== keptBefore?.id || keptNow?.generation !== keptBefore?.generation)
-        // i18n-exempt: tool refusal served only to the crewmate
+        // i18n-exempt: tool refusal served only to the helper
         return "Repair declaration refused: the merge approval changed while the host read the repair.";
       const sameCareful = currentCarefulApproval(currentRecord)?.offerId === careful?.offerId;
       if (careful && sameCareful && !atTarget && conflictRepair.impact !== "changed-work")
-        // i18n-exempt: tool refusal served only to the crewmate
+        // i18n-exempt: tool refusal served only to the helper
         return `Repair declaration refused: the host could not verify the repaired head and its base at the approved destination: ${baseRefusal ?? "toHead must be the head pushed there."}`;
       if (careful && sameCareful && requiresAttestation) {
         requireRepairAttestation(
@@ -483,7 +483,7 @@ export class CheckChangeTool {
           careful,
           conflictRepair.toHead.trim(),
         );
-        // i18n-exempt: delivery guidance served only to the crewmate
+        // i18n-exempt: delivery guidance served only to the helper
         declared = [
           declared,
           "This project’s current-version Careful attestation requires review and accepted proof of this repair.",
@@ -499,10 +499,10 @@ export class CheckChangeTool {
       ) {
         if (conflictRepair.impact === "unknown")
           return [declared, detachedAssessmentWords].filter(Boolean).join("\n");
-        const read = await this.checks.run(record.id, "crewmate");
+        const read = await this.checks.run(record.id, "helper");
         return [
           declared,
-          // i18n-exempt: tool guidance served only to the crewmate
+          // i18n-exempt: tool guidance served only to the helper
           "Repair recorded for review history only. No kept merge approval stands. Drive checks green and offer the repaired version on a new merge card.",
           read.text,
         ]
@@ -537,12 +537,12 @@ export class CheckChangeTool {
       if (!declaration.read) return declaration.text;
       declared = [declared, declaration.text].filter(Boolean).join("\n");
     }
-    const run = await this.checks.run(taskId, "crewmate");
-    const reading = run.signIn ? crewSignInText(run.signIn) : run.text;
-    // The approval's state rides the crewmate's reading, so the head a
+    const run = await this.checks.run(taskId, "helper");
+    const reading = run.signIn ? studioSignInText(run.signIn) : run.text;
+    // The approval's state rides the helper's reading, so the head a
     // repair starts from is never a guess. Once the pull request it would
     // merge reads merged outside the app, nothing is left for it to merge,
-    // repair or hold (INF-4161): the reading's merged words say what follows.
+    // repair or hold: the reading's merged words say what follows.
     const kept = standingAuthorization(this.options.tasks.get(taskId.trim())?.delivery);
     const mergedUnder =
       run.merged !== undefined && run.merged.pull.number === kept?.target.prNumber;
@@ -553,7 +553,7 @@ export class CheckChangeTool {
   }
 
   /**
-   * INF-10458: a builder rebuilt its work on a new branch, and the readings
+   * A builder rebuilt its work on a new branch, and the readings
    * went on naming the old branch's failures as the task's. A reading of the
    * own change says so when the working copy has another branch checked out.
    */
@@ -585,8 +585,8 @@ export class CheckChangeTool {
   }
 
   /**
-   * The crew's absence declaration for this task's own pull request, sent
-   * with no pull named (INF-1955): matched to the pull request the task's
+   * The studio's absence declaration for this task's own pull request, sent
+   * with no pull named: matched to the pull request the task's
    * branch holds where the project lives, by its number, branch and the
    * declared version, and stored on an owned merge review exactly as one
    * named with pull is. A declaration the record cannot match is refused
@@ -606,7 +606,7 @@ export class CheckChangeTool {
       change = await this.context.openRequest(forge, record, branch);
     } catch (caught) {
       if (isSignInForgeFailure(caught))
-        return crewSignInText(this.context.signInFact(forge, record.repoId));
+        return studioSignInText(this.context.signInFact(forge, record.repoId));
       const message = caught instanceof Error ? caught.message : String(caught);
       return `Absence declaration refused: could not read this task's pull request. ${message}`;
     }
@@ -629,11 +629,11 @@ export class CheckChangeTool {
   }
 
   /**
-   * The project part of the crew's own absence declaration (docs/forge.md,
+   * The project part of the studio's own absence declaration (docs/forge.md,
    * "A project with no checks"): once this version's declaration is stored
    * and no check ran at it, the task's project keeps the record that it runs
    * no checks, naming this task, the version and the evidence. The host
-   * carries what the crew declared; it never infers it from missing
+   * carries what the studio declared; it never infers it from missing
    * workflows.
    */
   private declareProjectAbsence(
@@ -692,7 +692,7 @@ export class CheckChangeTool {
       return BATCH_DECLARATION_WORDS.one;
     if (batch.fix === false && back.length === 0 && !passed) {
       const refused = await batches.withdrawFix(repoId, record.id);
-      // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
+      // i18n-exempt: served to a helper, never shown to a person (docs/i18n.md, "What stays English")
       if (refused) return `Batch declaration refused: ${refused}`;
       this.options.tasks.note(
         record.id,
@@ -854,7 +854,7 @@ export class CheckChangeTool {
       head = await forge.branchHead(branch);
     } catch (caught) {
       if (isSignInForgeFailure(caught))
-        return crewSignInText(this.context.signInFact(forge, record.repoId));
+        return studioSignInText(this.context.signInFact(forge, record.repoId));
       const message = caught instanceof Error ? caught.message : String(caught);
       return `Absence declaration refused: could not read this task's pushed branch. ${message}`;
     }
@@ -863,7 +863,7 @@ export class CheckChangeTool {
     this.options.tasks.delivery.recordChangeEvidence(record.id, {
       branchAbsence: { branch, headSha: head, evidence, localGate },
     });
-    const checks = await this.checks.run(record.id, "crewmate");
+    const checks = await this.checks.run(record.id, "helper");
     return [
       checks.text,
       "Absence evidence stored for this version. A merge offer expresses the helpers' judgment; this evidence grants no merge permission.",
@@ -871,7 +871,7 @@ export class CheckChangeTool {
   }
 }
 
-// i18n-exempt: tool guidance served only to the crewmate
+// i18n-exempt: tool guidance served only to the helper
 const detachedAssessmentWords =
   "Recorded for review history only. End your turn for one independent impact assessment. Do not redeclare this repair. This grants no merge permission.";
 
@@ -897,7 +897,7 @@ const COMMIT_ID = /^[0-9a-f]{4,64}$/;
 const REPAIR_HEADS = ["fromHead", "toHead", "newBase"] as const;
 
 /**
- * The repair declaration with each head the crewmate wrote as a commit id,
+ * The repair declaration with each head the helper wrote as a commit id,
  * short or whole, written as the whole id of the one commit it names in the
  * project's repository `dir`. Every later comparison - the approval's newest
  * head, the branch head a kept merge reads, a batch's versions - is between
@@ -917,7 +917,7 @@ export async function wholeRepairHeads(
     if (!COMMIT_ID.test(id)) continue;
     const commits = await commitsNamed(dir, id).catch(() => []);
     if (commits.length > 1)
-      // i18n-exempt: tool refusal served only to the crewmate
+      // i18n-exempt: tool refusal served only to the helper
       return {
         refused: `Repair declaration refused: ${field} ${id} names ${commits.length} commits in this project's repository (${commits.slice(0, 3).join(", ")}${commits.length > 3 ? ", ..." : ""}). Declare it by its whole commit id.`,
       };
@@ -945,7 +945,7 @@ async function commitsNamed(dir: string, prefix: string): Promise<string[]> {
 
 /**
  * A repair declaration's closed facts, read with git in the project's own
- * repository - a crewmate's working copy shares its commits. Every read is
+ * repository - a helper's working copy shares its commits. Every read is
  * against the ORIGINAL approved head, so drift across repairs adds up.
  */
 export async function lineageFacts(dir: string, question: LineageQuestion): Promise<LineageFacts> {

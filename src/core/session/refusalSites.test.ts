@@ -16,8 +16,8 @@ import { PersonalExtensions } from "../personal/personalExtensions";
 import { actionRequest } from "../pi/appTools";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { stageChangePresentation } from "../pi/changePresentation";
-import { REPORT_TOOL } from "../pi/crewmateTaskTools";
 import { OPEN_CHANGE_TOOL } from "../pi/forgeTools";
+import { REPORT_TOOL } from "../pi/helperTaskTools";
 import { createScheduleTools } from "../pi/scheduleTools";
 import { openInMemoryDatabase } from "../storage/db";
 import { parsePlanChanges } from "../tasks/planChain";
@@ -26,7 +26,7 @@ import { TaskService } from "../tasks/taskService";
 import { bindTool } from "./tools";
 
 /**
- * INF-9094 part p2-schema-translator: owner tests stating the exact
+ * An earlier task part p2-schema-translator: owner tests stating the exact
  * translated refusal sentence at each reworded agent-facing schema site.
  */
 describe("reworded agent-facing schema refusal sites", () => {
@@ -84,8 +84,8 @@ describe("reworded agent-facing schema refusal sites", () => {
     const rawArgs = ["", { limit: 0 }];
     const parsed = tupleSchema.safeParse(rawArgs);
     if (parsed.success) throw new Error("expected parse failure");
-    expect(commandDoorRefusal(parsed.error, "inf:tasks:list", rawArgs)).toBe(
-      "inf:tasks:list: argument 1 is empty, and it needs non-empty text. argument 2.limit is 0, and at least 1 pass.",
+    expect(commandDoorRefusal(parsed.error, "gm:tasks:list", rawArgs)).toBe(
+      "gm:tasks:list: argument 1 is empty, and it needs non-empty text. argument 2.limit is 0, and at least 1 pass.",
     );
   });
 
@@ -105,7 +105,7 @@ describe("reworded agent-facing schema refusal sites", () => {
     const result = parsePlanChanges([{ id: "Bad_ID", goal: "x".repeat(2005) }]);
     expect(result).toEqual({
       refused:
-        'changes[0].id is "Bad_ID", and it must be letters, digits and hyphens, such as "INF-123". changes[0].goal is 2,005 characters, and at most 2,000 characters pass.',
+        'changes[0].id is "Bad_ID", and it must be letters, digits and hyphens, such as "HGM-123". changes[0].goal is 2,005 characters, and at most 2,000 characters pass.',
     });
   });
 
@@ -240,7 +240,7 @@ describe("reworded agent-facing schema refusal sites", () => {
   it("ReportIntake renames response fields to request_id/response_id and translates work_wait and recovery_ways", async () => {
     const intake = new ReportIntake(
       {
-        tasks: { get: () => ({ id: "t-1", key: "INF-1" }) },
+        tasks: { get: () => ({ id: "t-1", key: "HGM-1" }) },
         inbox: { responseRequest: () => undefined, savedResponse: () => undefined },
       } as never,
       {
@@ -311,7 +311,7 @@ describe("reworded agent-facing schema refusal sites", () => {
       { cardId: "card-1", offerId: "offer-1", actions: [action] },
       true,
     );
-    const row = tasks.listOpen().find((entry) => entry.delivery?.captainAction);
+    const row = tasks.listOpen().find((entry) => entry.delivery?.personAction);
     if (!row) throw new Error("expected required action row");
     const result = tasks.delivery.reviseRequiredAction(row.id, {
       source: "src-1",
@@ -322,7 +322,7 @@ describe("reworded agent-facing schema refusal sites", () => {
       operationId: "op-1",
       sameAction: true,
       presented: true,
-      by: { actor: "crewmate", taskId: "helper", label: "helper" },
+      by: { actor: "helper", taskId: "helper", label: "helper" },
     });
     expect(result).toMatchObject({
       effect: "refused",
@@ -332,7 +332,7 @@ describe("reworded agent-facing schema refusal sites", () => {
   });
 
   it("IntegrationsService translates invalid action input with zodRefusal", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-int-refusal-"));
+    const dir = mkdtempSync(join(tmpdir(), "gm-int-refusal-"));
     try {
       const service = new IntegrationsService({
         root: dir,
@@ -385,7 +385,7 @@ describe("reworded agent-facing schema refusal sites", () => {
   });
 
   it("PersonalExtensions translates querySql and readManifest schema faults with zodRefusal", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-personal-refusal-"));
+    const dir = mkdtempSync(join(tmpdir(), "gm-personal-refusal-"));
     try {
       const panelDir = join(dir, "clock");
       mkdirSync(panelDir, { recursive: true });

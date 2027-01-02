@@ -9,7 +9,7 @@ import { type HookRunContext, runHook } from "./hookRunner";
 import { hookInput, matches, postAnswer, preAnswer, type WireCall, wireCall } from "./hookWire";
 
 /**
- * The hooks at one crewmate call (docs/hooks.md, "Answers"): the
+ * The hooks at one helper call (docs/hooks.md, "Answers"): the
  * organization's hooks run first, then the person's, each set at once, as
  * Claude Code runs a set. Before a call, any stop wins over an ask, and an
  * ask over nothing; a hook that could not finish stops the call, and an
@@ -18,8 +18,8 @@ import { hookInput, matches, postAnswer, preAnswer, type WireCall, wireCall } fr
  * each hook's added words join it.
  */
 
-/** What a crewmate's runtime needs to run its task's hooks at a call. */
-export type CrewHooks = {
+/** What a helper's runtime needs to run its task's hooks at a call. */
+export type StudioHooks = {
   /**
    * The hooks that run now: the organization's, which run whether or not
    * Hooks is on, and the person's turned-on hooks, none while Hooks is off.
@@ -47,13 +47,13 @@ export type PostHooks = {
 
 const NONE: PreHooks = { notes: [] };
 
-function covering(hooks: CrewHooks, event: HookRun["event"], tool: string): HookRun[] {
+function covering(hooks: StudioHooks, event: HookRun["event"], tool: string): HookRun[] {
   return hooks.runs().filter((hook) => hook.event === event && matches(hook.matcher, tool));
 }
 
 /** Run the hooks before a call, on the call as Claude Code names it. */
 export async function beforeCall(
-  hooks: CrewHooks | undefined,
+  hooks: StudioHooks | undefined,
   runtime: GateRuntime,
   cwd: string,
   tool: string,
@@ -103,7 +103,7 @@ export async function beforeCall(
 
 /** Run the hooks after a call, with what the call answered. */
 export async function afterCall(
-  hooks: CrewHooks | undefined,
+  hooks: StudioHooks | undefined,
   runtime: GateRuntime,
   cwd: string,
   tool: string,
@@ -167,7 +167,7 @@ export async function afterCall(
 }
 
 function wireInput(
-  hooks: CrewHooks,
+  hooks: StudioHooks,
   event: HookRun["event"],
   call: WireCall,
   cwd: string,
@@ -186,31 +186,31 @@ function wireInput(
 
 /**
  * The words of hooks that let a call go on with another non-zero exit
- * (docs/hooks.md, "Answers"): the crewmate reads them with the call's
+ * (docs/hooks.md, "Answers"): the helper reads them with the call's
  * result, or with the gate's stop.
  */
 export function beforeWords(notes: readonly string[]): string | undefined {
   if (notes.length === 0) return undefined;
-  // i18n-exempt: served to the crewmate's model, never shown
+  // i18n-exempt: served to the helper's model, never shown
   return notes.map((note) => `A hook said before this call: ${note}`).join("\n");
 }
 
 /**
- * The words a crewmate's result carries after a call whose hook failed it or
+ * The words a helper's result carries after a call whose hook failed it or
  * added words, after the words its before-call hooks gave.
  */
 export function afterWords(after: PostHooks, before: readonly string[] = []): string | undefined {
   const lines: string[] = [];
   const said = beforeWords(before);
   if (said) lines.push(said);
-  // i18n-exempt: served to the crewmate's model, never shown
+  // i18n-exempt: served to the helper's model, never shown
   if (after.fail)
     lines.push(
       `${after.fail.organization ? "A hook the user's organization set" : "A hook the user turned on"} failed this call's result after it ran, so treat the call as failed: ${after.fail.words}`,
     );
-  // i18n-exempt: served to the crewmate's model, never shown
+  // i18n-exempt: served to the helper's model, never shown
   for (const words of after.context) lines.push(`A hook added: ${words}`);
-  // i18n-exempt: served to the crewmate's model, never shown
+  // i18n-exempt: served to the helper's model, never shown
   for (const note of after.notes) lines.push(`A hook said: ${note}`);
   return lines.length > 0 ? lines.join("\n") : undefined;
 }

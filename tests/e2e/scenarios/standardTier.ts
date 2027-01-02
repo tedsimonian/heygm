@@ -1,17 +1,17 @@
 import type { ScriptedCardAction } from "../../helpers/scriptedCalls";
 import {
-  CAPTAIN_DECIDES,
-  MOCK_STANDARD_CARD_BODY,
-  MOCK_STANDARD_DRAWN_BODY,
-  MOCK_STANDARD_MERGE_ONLY_ACTIONS,
-  MOCK_STANDARD_REPORT,
-} from "../crewCards";
-import {
   type Scenario,
   STANDARD_TIER_HOST_BUTTONS_MARKER,
   STANDARD_TIER_PROMPT_MARKER,
 } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
+import {
+  MOCK_STANDARD_CARD_BODY,
+  MOCK_STANDARD_DRAWN_BODY,
+  MOCK_STANDARD_MERGE_ONLY_ACTIONS,
+  MOCK_STANDARD_REPORT,
+  PERSON_DECIDES,
+} from "../studioCards";
 
 export const STANDARD_TIER_MISSING_HEADING_MARKER = "ship at the standard tier missing a heading";
 
@@ -22,7 +22,7 @@ const MOCK_STANDARD_CARD_ACTIONS: ScriptedCardAction[] = [
     id: "merge",
     label: "Add it to the game",
     default: true,
-    effect: { kind: "merge", after: "close", asks_first: CAPTAIN_DECIDES },
+    effect: { kind: "merge", after: "close", asks_first: PERSON_DECIDES },
   },
   { id: "discard", label: "Discard", danger: true, effect: { kind: "settle", mode: "discard" } },
 ];
@@ -31,14 +31,10 @@ export const MOCK_STANDARD_HOST_BUTTONS_CARD_TITLE = "The meter test is steady, 
 
 export const standardTier: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (isGm || !wantsStream) return undefined;
     // Exercise the real corrective refusal, then publish the correction.
-    if (
-      !isFirstmate &&
-      latestUserTail.includes(STANDARD_TIER_MISSING_HEADING_MARKER) &&
-      wantsStream
-    ) {
+    if (!isGm && latestUserTail.includes(STANDARD_TIER_MISSING_HEADING_MARKER) && wantsStream) {
       const results = sinceLastUser(body).results;
       if (results.length === 0) {
         return {
@@ -75,7 +71,7 @@ export const standardTier: Scenario =
     // declared merge under an invented label, a body that draws its
     // answer rather than repeating the record, and the report that still
     // carries the five headings.
-    if (!isFirstmate && latestUserTail.includes(STANDARD_TIER_HOST_BUTTONS_MARKER) && wantsStream) {
+    if (!isGm && latestUserTail.includes(STANDARD_TIER_HOST_BUTTONS_MARKER) && wantsStream) {
       if (!hasToolResults) {
         return {
           calls: [
@@ -93,11 +89,11 @@ export const standardTier: Scenario =
       }
       return { text: "done" };
     }
-    // The standard-tier crewmate (delivery rigor phase 1): its completion
+    // The standard-tier helper (delivery rigor phase 1): its completion
     // card carries the five headings as sections and its report is the
     // same five headings in prose, in one turn; the follow-up leg closes
-    // briefly, so the explicit report is the one Firstmate hears.
-    if (!isFirstmate && latestUserTail.includes(STANDARD_TIER_PROMPT_MARKER) && wantsStream) {
+    // briefly, so the explicit report is the one GM hears.
+    if (!isGm && latestUserTail.includes(STANDARD_TIER_PROMPT_MARKER) && wantsStream) {
       if (!hasToolResults) {
         return {
           calls: [

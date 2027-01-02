@@ -6,7 +6,7 @@ import { NO_PARTS_REQUEST_TITLES } from "./phone-last-pass.ts";
 import { checkJobFailures, type RunJob } from "./phone-request-jobs.ts";
 
 /**
- * Fix 4 of the Dec 22 daily velocity review (the captain's pick "Repo rule: phone requests refuse a repeat whole
+ * Fix 4 of the Dec 22 daily velocity review (the person's pick "Repo rule: phone requests refuse a repeat whole
  * request after a failure"): on a `tmp/` branch, a phone or Android request of no named parts is refused when the
  * branch's newest such request failed in its check jobs, since a retry after a repair names only the failed part and
  * device, and one with nothing to repair reruns the failed jobs (docs/testing.md, "A retry after a failed phone
@@ -79,7 +79,7 @@ export async function repeatRefusal(
 }
 
 /**
- * Fix 3 of the Dec 23 daily velocity review (the captain's pick "Repo rule: refuse a same-head whole phone request on
+ * Fix 3 of the Dec 23 daily velocity review (the person's pick "Repo rule: refuse a same-head whole phone request on
  * any branch"): on every branch but main, a whole request is refused when an earlier whole request of the branch at
  * the same version (`head`) with the same inputs passed or failed in a check job, since a pass is already that
  * version's proof and a failure is retried by rerunning its failed jobs (docs/testing.md, "A retry after a failed

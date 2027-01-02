@@ -1,4 +1,4 @@
-import type { PanelProps } from "@firstmate/contracts";
+import type { PanelProps } from "@heygm/contracts";
 // @ts-expect-error - the point: an npm package the host must refuse by name.
 import debounce from "lodash";
 

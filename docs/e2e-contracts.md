@@ -6,8 +6,8 @@ Native Keychain proof instead names a disposable store explicitly in `claudeKeyc
 
 ## Truthful fixtures
 
-How this project's stand-ins stay truthful (scout `fm3000-e2e-rigidity-s2`, section 7).
-A stand-in for something outside the app (GitHub, a provider, the first mate's model, the Claude client) is a coherent version of that thing, not a shortcut the product happens to accept today.
+How this project's stand-ins stay truthful (scout `e2e-rigidity-s2`, section 7).
+A stand-in for something outside the app (GitHub, a provider, the GM's model, the Claude client) is a coherent version of that thing, not a shortcut the product happens to accept today.
 A real guard that grows stronger then meets the same valid input it meets in use.
 
 - **A happy path satisfies the real input contract.**
@@ -15,22 +15,37 @@ A real guard that grows stronger then meets the same valid input it meets in use
   The GitHub stand-in and the save-point helpers below keep that for forge and personal work.
 - **A stand-in is tested through its real producer and consumer.**
   `tests/githubStub.test.ts` drives the stand-in through the app's own forge.
-  `tests/mockProvider.test.ts` drives the HTTP mock with requests the product rendered (`captainCardChoice`) and asserts the tool call it answers with, the task it names, or the refusal.
+  `tests/mockProvider.test.ts` drives the HTTP mock with requests the product rendered (`personCardChoice`) and asserts the tool call it answers with, the task it names, or the refusal.
   Neither asserts a source token or a snapshot of the fixture's code.
 - **A scripted tool call is typed against the live tools.**
-  Every call a stand-in model makes (`ScriptedCall`, `tests/helpers/scriptedCalls.ts`: the mock provider, `scriptFirstmateTurn`, the Ollama fixture through `nativeCall`, the Claude seat harness) takes its name and arguments from the tools the app actually serves - the first mate's as `FirstmateAgent` builds them, `CREWMATE_TOOLS`, the coding builtins - and an `app_change` value from its action-catalog line.
+  Every call a stand-in model makes (`ScriptedCall`,
+  `tests/helpers/scriptedCalls.ts`:
+  the mock provider,
+  `scriptGmTurn`,
+  the Ollama fixture through `nativeCall`,
+  the Claude seat harness) takes its name and arguments from the tools the app actually serves - the GM's as `GmAgent` builds them,
+  `HELPER_TOOLS`,
+  the coding builtins - and an `app_change` value from its action-catalog line.
   A retired tool, argument or action fails `pnpm typecheck` in the PR checks, not only the Mac e2e run.
   Write a call where the type reaches it (a typed array, `satisfies ScriptedCall`), never as a widened `{ name: string }`.
-  A scenario names the first mate's tools whichever way its build serves them (`docs/axi-commands.md`, "The first mate's commands"): where a request offers the command tool, the mock provider sends a scripted first mate call as that tool's command, `calledTool` counts a command as a call of the tool it runs, `providerToolCalls` reads it as that call with its arguments, and `firstmateToolNames` reads the tools the instructions list (`tests/e2e/providerRequest.ts`; `tests/mockProvider.readers.test.ts`).
+  A scenario names the GM's tools whichever way its build serves them (`docs/axi-commands.md`,
+  "The GM's commands"):
+  where a request offers the command tool,
+  the mock provider sends a scripted GM call as that tool's command,
+  `calledTool` counts a command as a call of the tool it runs,
+  `providerToolCalls` reads it as that call with its arguments,
+  and `gmToolNames` reads the tools the instructions list (`tests/e2e/providerRequest.ts`;
+  `tests/mockProvider.readers.test.ts`).
 - **A deliberately invalid input is its own named refusal test.**
   A wrong or missing title, a head this Mac lacks, a moved head and failing checks each have a case in `settle-effects.spec.ts` and `tests/githubStub.test.ts`, never an accidentally malformed happy path.
 - **A request the script does not recognize fails in a way that names it.**
-  A scripted first mate turn that never matches prints the inputs the first mate was served instead, rather than vanishing behind a downstream timeout.
+  A scripted GM turn that never matches prints the inputs the GM was served instead, rather than vanishing behind a downstream timeout.
 - A change to a contract a fixture produces or consumes changes the fixture in the same PR, and the fixture's own test and the journeys that use it are among the tests that change runs.
 
 ## A signed-in Claude home
 
-INF-2394 measure 1 gives the Claude stand-in one owner for a signed-in home: `signedInClaudeHome` in `tests/e2e/mockClaudeClient.ts` writes both the client's marker and the credential file the product reads.
+An earlier task measure 1 gives the Claude stand-in one owner for a signed-in home:
+`signedInClaudeHome` in `tests/e2e/mockClaudeClient.ts` writes both the client's marker and the credential file the product reads.
 A connected-account journey calls `launchSignedInClaude(accountId, options)` in `tests/e2e/claudeAccount.ts`, which prepares the home, runs the journey's remaining preparation, launches and asserts the account through `expectClaudeConnected`.
 The wrapper closes the app if that prerequisite fails.
 A Claude seat relaunch preserves the credential a journey changed instead of replacing it with a fresh sign-in.
@@ -42,7 +57,7 @@ The exception names a mutation the journey proves, never an ordinary sign-in see
 
 ## Filesystem fixture owners
 
-INF-2394 measure 4 keeps filesystem-shaped stand-ins in imported owners, not in a journey's launch callback or another copy of a saved-file envelope.
+An earlier task measure 4 keeps filesystem-shaped stand-ins in imported owners, not in a journey's launch callback or another copy of a saved-file envelope.
 An owner declares the product reader it stands in for with `@journey-area src/path/` in a documentation comment; a trailing slash names a directory and otherwise the path names one file.
 The declaration is the same one the journey selector reads, so moving a product reader also reaches the stand-in's callers.
 `prepareHome` takes an imported declared owner or a call to its factory, including when a journey composes its token, identity or expiry inputs.
@@ -54,7 +69,7 @@ The journey still owns its scenario values, enabled accounts, timestamps, author
 | Claude tokens, account identity, model-list replies, renewal/login client scripts and client settings | `tests/e2e/mockClaudeClient.ts` |
 | Shell startup, clone redirection and personal home resources | `tests/e2e/homeFixtures.ts` |
 | Finished quota snapshot and model-catalog files | `tests/e2e/quotaFixtures.ts` |
-| Crew session placement and transcript serialization | `tests/e2e/transcriptFixtures.ts` |
+| Studio session placement and transcript serialization | `tests/e2e/transcriptFixtures.ts` |
 | Personal workspace placement and panel fixtures | `tests/e2e/personalFixtures.ts` |
 | Predecessor/future profile formats, retired stores and installer markers | `tests/e2e/savedDataFixtures.ts` |
 | A paired computer reached from elsewhere | `tests/e2e/deviceFixtures.ts` |
@@ -62,7 +77,7 @@ The journey still owns its scenario values, enabled accounts, timestamps, author
 | Closed tasks' working files kept apart | `tests/e2e/keptFilesFixtures.ts` |
 | Isolated service-manager behavior, retained sign-in sentinels, a taken-back join's note and a join held part way | `tests/e2e/workFixtures.ts` |
 
-The existing fixture helpers for Claude seats, GitHub, GitLab, knowledge, older profiles, project origins, card revisions, usage and crew rosters also declare their product readers.
+The existing fixture helpers for Claude seats, GitHub, GitLab, knowledge, older profiles, project origins, card revisions, usage and studio rosters also declare their product readers.
 `e2e-fixture-owner` in `scripts/lint-e2e-frames.ts` checks journey files and their helpers, not unit files.
 It refuses a home/user-data byte writer, copier, link, rename, deletion or metadata mutation outside a declared owner, and an exported seed/mock helper without an owner declaration.
 It also refuses a quota `snapshot.json` written outside a declared owner, wherever its folder lives: a journey passes its reading, and its catalog when it needs one, to `seedQuotaFixture`, which checks both against the reader's schemas.
@@ -89,7 +104,7 @@ This guard catches accidental observer writes directly, rather than waiting for 
 - Decode the HTTP JSON, then the served context segment, then TOON (`tests/e2e/providerRequest.ts`).
   Never match escaped context bytes in a request body.
   `latestContext` folds every context the request carries, in order, the way the model reads a complete context and then its changes; the result is authoritative, including an empty board.
-- Assert the decoded crew entries and backlog counts; unstarted work is read with a `tasks` call, as the first mate reads it.
+- Assert the decoded studio entries and backlog counts; unstarted work is read with a `tasks` call, as the GM reads it.
   Keep the database, UI, workspace-removal and request-delivery assertions.
 - A feed report is the first sentence, capped at 120 characters.
   The full report opens from its line in the task record's Activity.
@@ -114,13 +129,17 @@ Personal workspace reports remain unmodified in the task record; the save point 
 A journey asserts what the save point promises (`tests/e2e/savePoints.ts`): exactly one new save point, touching the intended files and carrying the report, with nothing left unsaved.
 The exact subject belongs to the unit tests that compose it (`panelInstructions.test.ts`, `liveWorkspace.test.ts`, `personalExtensions.test.ts`), never to a journey.
 
-## Scripted first mate turns
+## Scripted GM turns
 
 The served frame carries each segment's kind, origin and body, never a card choice's typed facts, so the mock never recovers a choice from its words.
-A spec that needs the first mate to answer a known input scripts it ahead: it reads the card and its action off `window.heygm.cards.list()`, renders the expected segment with `captainCardChoice` (the product's own `renderWake` and `frameServedInput`, `tests/e2e/providerRequest.ts`), and registers it with the calls to answer with (`scriptFirstmateTurn`).
+A spec that needs the GM to answer a known input scripts it ahead:
+it reads the card and its action off `window.heygm.cards.list()`,
+renders the expected segment with `personCardChoice` (the product's own `renderWake` and `frameServedInput`,
+`tests/e2e/providerRequest.ts`),
+and registers it with the calls to answer with (`scriptGmTurn`).
 The mock decodes each request's newest served input in every dialect it serves (`latestServedTurn`: chat completions, Anthropic messages, Responses input) and answers only a segment equal in kind, origin and body.
-History, a same-titled card on another task, and a wake that carries the captain's words never match.
-The outcome is the spec's checkpoint (`armed`, `answered`, `closed`), and a miss prints the inputs the first mate was served instead.
+History, a same-titled card on another task, and a wake that carries the person's words never match.
+The outcome is the spec's checkpoint (`armed`, `answered`, `closed`), and a miss prints the inputs the GM was served instead.
 A rewording of the wake needs no test edit.
 The Careful journey's cap-card retry (`rigor-reviewed.spec.ts`) is the first user; the mock's other branches still match `latestUserTail`.
 A behavior a few journeys share across many turns is a scenario the journey names at launch instead (`docs/testing.md`, "A journey's own scenarios").
@@ -149,9 +168,13 @@ During each open it holds back the drawing reports of the body frame that mounts
 `pressRow` focuses the Tasks panel and clicks a row with no `pointerdown`, so the window hears no press begin: a journey that presses another Tasks row with it right after waits for `shownEntry` to reach full opacity, or the card can take the focus `pressRow` gave the Tasks panel before its click counts, and no record opens (`tests/e2e/now-panel.spec.ts`).
 A row's card takes that focus only once the Tasks panel's page has answered as well, which can come after the card reads as shown at full opacity.
 A journey's own `focus()` and a window key the app takes begin no press, so a journey that moves focus or presses a key after `pressRow` first waits for `shownEntry` to hold the focus, or the card's focus lands after the journey's and takes it away (`tests/e2e/card-leave.spec.ts`).
-A press that begins with its `pointerdown` keeps that focus, as the captain's does (`tests/e2e/row-press-card-appears.spec.ts`).
+A press that begins with its `pointerdown` keeps that focus, as the person's does (`tests/e2e/row-press-card-appears.spec.ts`).
 In a serial file the next test's press is right after too, so a test that brings a card forward ends once it has appeared (`tests/e2e/record-controls.spec.ts`).
-`clickInBody` is a focus and a click, not a full pointer press: where the target acts on `pointerdown` as well, such as a Tasks row that closes its summary on `pointerdown` and opens its record on the click, the journey dispatches `pointerdown` before it (`tests/e2e/crew-hover.spec.ts`).
+`clickInBody` is a focus and a click,
+not a full pointer press:
+where the target acts on `pointerdown` as well,
+such as a Tasks row that closes its summary on `pointerdown` and opens its record on the click,
+the journey dispatches `pointerdown` before it (`tests/e2e/studio-hover.spec.ts`).
 A dispatched pointer event never moves Chromium's native pointer, so a journey keeps a target's entry and exit in one stream.
 After a native hover onto a key, a dispatched `pointerover` elsewhere leaves the native pointer on that key, and its next native hover sends only `pointermove`, never the `pointerover` that opens a summary; `tests/e2e/card-task-keys.spec.ts` dispatches both, and keeps one sliding journey for native entry across the frame boundary.
 Playwright emulates a focused window for the hidden window's main frame alone, and a card's or a panel's frame in a process of its own can then miss that focus: its `document.hasFocus()` stays false, so neither the shell nor the frame's script can put the keyboard in it.
@@ -218,7 +241,10 @@ A `pressKey` there releases the key at once, and a release still on its way when
 A key whose command ends the app, as Try again on the screen shown when HeyGM could not start does, goes through `pressKeyEndingApp(app, target, key)`: the app can quit before the release reaches its window, which fails a plain press with "has been closed", so the helper lets only that failure pass and returns once the app's process ended (`tests/e2e/reset-screens.spec.ts`).
 For a pointer activation dispatched inside a hidden frame, `focusOn(target, { focusVisible: false, preventScroll: true })` preserves pointer modality without revealing the target; the journey then dispatches its in-frame click.
 Hover alone does not change Chromium's focus-visible modality, so scripted default focus is not evidence of pointer focus.
-A `fill` moves focus the same way, so a window key a journey presses after filling a field inside a frame (`pressWindowKey`) waits on `focusOn(field)` first: a key that reaches the window before it hears focus moved finds the window's focus where it was before, and command search opened then gives focus back there (INF-1132).
+A `fill` moves focus the same way,
+so a window key a journey presses after filling a field inside a frame (`pressWindowKey`) waits on `focusOn(field)` first:
+a key that reaches the window before it hears focus moved finds the window's focus where it was before,
+and command search opened then gives focus back there.
 `focus()` on an inert element does nothing, and the stage keeps a card inert until it appears, as a task record does until its body draws (`docs/renderer.md`), so both first wait until neither the target nor a frame around it is inert.
 `focus()` on a disabled control does nothing either, and a control stays disabled while its value loads, as Settings' Start at login does until its saved setting is read, so both also wait until the target is enabled.
 They take their turn on the page's one input queue (`takeTurn`, `tests/e2e/inputQueue.ts`), the queue `expandDock` and `clickInBody` use, so a dock expanded in the background never overlaps them.
@@ -252,13 +278,20 @@ A journey launched with `launchSecrets` reads and writes the saved data through 
 That holds because the app keeps no statement open across turns: every `iterate()` over the saved data ends within the call that started it.
 A probe that touches only Electron's own objects, such as a window's size, needs no turn.
 
-The inspector answers a probe only when the turn it interrupted ends, and the inspector of Electron 43's V8 (15.0) holds the probe's result only weakly until then: a full garbage collection later in that turn freed it, and the probe, which had run, failed with "Resulting promise was garbage collected" (INF-12509; V8 15.2 holds it strongly).
+The inspector answers a probe only when the turn it interrupted ends,
+and the inspector of Electron 43's V8 (15.0) holds the probe's result only weakly until then:
+a full garbage collection later in that turn freed it,
+and the probe,
+which had run,
+failed with "Resulting promise was garbage collected" (V8 15.2 holds it strongly).
 So `patches/playwright-core@1.62.1.patch` wraps every call into Electron's main process, `evaluate`, `evaluateHandle` and a handle's own calls alike, so the main process keeps the result until the inspector's reaction to it has run, and lets it go right after; calls into a page are left as Playwright makes them.
 `tests/e2e/main-process-answers.spec.ts` ends each main-process turn with a full collection and expects every one of forty reads answered.
 The upgrade to an Electron whose V8 is 15.2 or later removes that hunk.
 
 The inspector also runs a probe inside the async context of the JavaScript it interrupted.
-A probe that arrives while the first mate's computer answers a paired window's request gets that request's `AsyncLocalStorage` stores, so `askingWindow()` names that window, and a read of the Secrets view returns that window's question and status line (INF-14054).
+A probe that arrives while the GM's computer answers a paired window's request gets that request's `AsyncLocalStorage` stores,
+so `askingWindow()` names that window,
+and a read of the Secrets view returns that window's question and status line.
 `onTurn` alone does not prevent this, since the turn it schedules gets the same context.
 So the same wrapper runs each call in the context a test entry installed under `Symbol.for("heygm.probeContext")`, where one did.
 `launchSecrets`'s entry installs an `AsyncLocalStorage.snapshot()` taken before the app answers any request, so each of its probes reads as that computer's own window.
@@ -277,14 +310,22 @@ So a spec reads every multi-word text it expects from the module that owns it, a
 
 The `e2e-typed-words` rule (`tests/lint/e2eTypedWords.ts`, run by `scripts/lint-e2e-frames.ts` in `pnpm check`) refuses, anywhere under `tests/e2e/`, a `toContainText` or `toHaveText` whose expected value carries a typed literal of three or more words (a string, the typed text of a template around its holes, a regular expression, or an item of an array of them); a fixture constant, a variable bound to a literal, whose words the product also types (its own three words or more found in a string, template or JSX text under `src/`, or a run of four or more of the product's words found inside it); and a contract or protocol version typed as a number.
 It is lexical: words passed through a helper's argument, an object's property or a lookup by text inside a region (`row.getByText`, a role's name) are not seen, and a clean lint is not proof that a spec reads its words from their owner; a page-wide lookup by words is the next section's rule.
-Words that are not a copy say why with `// e2e-typed-words: <why>` in their statement or on the line above it: a check whose subject is the build itself, such as the policy a card's frame runs under, which states it independently ("Independent oracles" in `docs/testing.md`), or a fixture's own words that only share a phrase with the product's, such as the captain's words that start a scripted spawn.
+Words that are not a copy say why with `// e2e-typed-words: <why>` in their statement or on the line above it:
+a check whose subject is the build itself,
+such as the policy a card's frame runs under,
+which states it independently ("Independent oracles" in `docs/testing.md`),
+or a fixture's own words that only share a phrase with the product's,
+such as the person's words that start a scripted spawn.
 `tests/browser/observe-frame.test.ts` runs the real `observe.frame.js`, a frame program served as text that exports nothing, so its text assertions are where that program's words are pinned, as `record.frame.test.ts` pins the record's; the rule reads only `tests/e2e/`, so it leaves them alone.
 A frame program's words a journey reads elsewhere either carry that reason or move to a `data-*` hook the program paints, as the record's card lines did (`data-record-card-state`).
 
 ## Find by place, not by words
 
 A card's title shows in more than one place: on the card, in the last turn's reply above the message box (`docs/composer.md`, "The last turn"), in a task record's card line, and in the drawing the stage holds while the next card gets ready.
-A page-wide lookup by those words matches whichever of them is there, so a journey that waited for a card by its title passed on the reply while the card had not come up, or failed on two matches once the card had: the reply bubbles alone broke several journeys in a day (FI3-1113).
+A page-wide lookup by those words matches whichever of them is there,
+so a journey that waited for a card by its title passed on the reply while the card had not come up,
+or failed on two matches once the card had:
+the reply bubbles alone broke several journeys in a day.
 So a spec finds a thing by its place, and reads words only inside it.
 
 - **A card** is `shownCard(page, title)` (`tests/e2e/stack.ts`), the shown entry's region named by its title; `showCard` pages to it, and `expectNoCard(page, title)` returns once no open card has that title, read from the core's stack (`cards.list`) and the stage.
@@ -298,7 +339,7 @@ A check whose subject is the words themselves, such as a word that must never re
 
 ## Waits run on the load clock
 
-A journey's waits measure the time the journey got to run, not the time that passed (INF-1083, the captain's choice "a deadline counts only the time the test gets to run, capped at 20 times its budget").
+A journey's waits measure the time the journey got to run, not the time that passed (the person's choice "a deadline counts only the time the test gets to run, capped at 20 times its budget").
 On a busy Mac the runner, the app and its helpers can all stop for a minute at a time, and a wall-clock wait then fails work that was never slow.
 `tests/helpers/budgets.ts` starts the load clock in each Playwright test worker on an ordinary run; `playwright.config.ts` imports it, and each worker reloads that config.
 The clock ticks every 25 ms and counts each gap between ticks up to two ticks, so a stopped process's clock stops with it, and it counts only the share of processors left when the one-minute load per processor is above 1.
@@ -341,20 +382,36 @@ Do not add retries or sleeps without demonstrating a timing cause.
 A spec that launches with `claudeTurns: true` (and a mock provider) runs real Claude turns.
 The default stub (`tests/e2e/mockClaudeClient.ts`) then hands every SDK session that runs turns to the SDK's own co-released client from `node_modules`, never the client the machine has installed.
 A session runs turns when it names a session (`--session-id=`, `--resume=`) or a model; the catalog read names neither, so it stays stubbed with `--version` and `auth *`.
-`tests/e2e/claude-crew-turn.spec.ts` is the first spec on it: a Claude crewmate's `emit_card` becomes a card, and a steer lands mid-turn.
+`tests/e2e/claude-studio-turn.spec.ts` is the first spec on it: a Claude helper's `emit_card` becomes a card, and a steer lands mid-turn.
 
 - **The box.**
-  The client runs with `CLAUDE_CONFIG_DIR`, `TMPDIR` and `CLAUDE_CODE_TMPDIR` inside the run's throwaway HOME - the account's own folder when the app names one, else that HOME's `.claude`, and a folder outside HOME is refused; the client keeps its own scratch in `/tmp/claude-<uid>` unless `CLAUDE_CODE_TMPDIR` names another folder, and never removes it, so the box keeps a `CLAUDE_CODE_TMPDIR` the app names inside that HOME, as a crewmate's task's temporary folder, and otherwise names its own - the dummy `MOCK_CLAUDE_API_KEY`, `ANTHROPIC_BASE_URL` at the mock provider, nonessential traffic and the updater off, and a Keychain shim first on its `PATH`.
+  The client runs with `CLAUDE_CONFIG_DIR`,
+  `TMPDIR` and `CLAUDE_CODE_TMPDIR` inside the run's throwaway HOME - the account's own folder when the app names one,
+  else that HOME's `.claude`,
+  and a folder outside HOME is refused;
+  the client keeps its own scratch in `/tmp/claude-<uid>` unless `CLAUDE_CODE_TMPDIR` names another folder,
+  and never removes it,
+  so the box keeps a `CLAUDE_CODE_TMPDIR` the app names inside that HOME,
+  as a helper's task's temporary folder,
+  and otherwise names its own - the dummy `MOCK_CLAUDE_API_KEY`,
+  `ANTHROPIC_BASE_URL` at the mock provider,
+  nonessential traffic and the updater off,
+  and a Keychain shim first on its `PATH`.
   Neither the client nor the app inherits the session that ran the tests: the e2e global setup drops its `CLAUDECODE`, `AI_AGENT`, `CLAUDE_*` and `ANTHROPIC_*`, and `tests/e2e/launch.ts` builds the app's environment without them (`tests/helpers/runnerSession.ts`).
-  A run from a Claude crewmate therefore hands the client no messaging socket, token, session id or effort, and the client's entrypoint and SDK version are the SDK's own, as in CI; every `CLAUDE_*` it sees is the app's or the box's.
+  A run from a Claude helper therefore hands the client no messaging socket,
+  token,
+  session id or effort,
+  and the client's entrypoint and SDK version are the SDK's own,
+  as in CI;
+  every `CLAUDE_*` it sees is the app's or the box's.
   The shim records each lookup and answers "not found" (exit 44).
   With `credential: "settings"` the box hands the client neither the dummy key nor `ANTHROPIC_BASE_URL`, so only the session's own settings can name a token command and an address (`claudeAccess.integration.test.ts`).
   A set `CLAUDE_CONFIG_DIR` already suffixes the Keychain service name (`docs/claude-client.md`).
   The spec asserts both: every lookup names a suffixed service (measured on client 2.1.234: `Claude Code-<hash>` and `Claude Code-credentials-<hash>`), and every request carries the dummy key and no `authorization` header.
   The bundled binary runs windowless on macOS, so the plan's hand-written protocol fallback was not needed.
-  A boxed crewmate is offered only the client's own agents, `claude` ("FleetView's default when no agent name is typed") among them.
+  A boxed helper is offered only the client's own agents, `claude` ("FleetView's default when no agent name is typed") among them.
   The app's `settingSources: []` keeps out every agent definition in the box's HOME, the working copy and the folders above it.
-  `src/core/claude/claudeCrewAgents.integration.test.ts` plants one in each place; none reaches the model, and with the client's own agents off the crewmate is offered none.
+  `src/core/claude/claudeStudioAgents.integration.test.ts` plants one in each place; none reaches the model, and with the client's own agents off the helper is offered none.
   The client always reads one folder the box cannot move, the machine's managed Claude folder (`/Library/Application Support/ClaudeCode` on macOS, `/etc/claude-code` on Linux); on a machine with agents there, that test fails and names them.
   `credential: "subscription"` swaps the key for a dummy subscription token (`MOCK_CLAUDE_OAUTH_TOKEN`), with which the client pushes plan readings a key never gets, and `maxRetries` sets its retries; the Claude seat's integration test uses both.
 - **Reuse only executable preparation.**
@@ -374,42 +431,61 @@ A session runs turns when it names a session (`--session-id=`, `--resume=`) or a
   The mock provider serves a scripted call under `mcp__heygm__<name>` when the request declares the tool that way, so one marker drives a Pi turn and a Claude turn.
   A scripted `bash` goes out as the client's own `Bash` where the request declares that tool.
   The client returns tool results as `tool_result` blocks in a user message, often beside a `<system-reminder>` note of its own; the mock reads such a message as a step of the running turn, so a script that counts its steps (`sinceLastUser`) drives both backends.
-  `settle-effects.spec.ts` runs the kept-merge journey this way on a Pi crewmate and on a Claude one.
+  `settle-effects.spec.ts` runs the kept-merge journey this way on a Pi helper and on a Claude one.
   Every Anthropic answer carries its own message id and tool-use ids.
   The client drops a response that repeats an earlier `toolu_` id and then re-sends the same request in a loop.
 - **Mid-turn is a fact, not a race.**
-  The Claude crewmate's next step is held open (`heldRequests()`).
-  The spec steers only while it is held, and releases it (`releaseHeldCrew`, a progress note) only once the client's own transcript shows the steer queued (`claudeQueued`) - an order, never a clock.
+  The Claude helper's next step is held open (`heldRequests()`).
+  The spec steers only while it is held, and releases it (`releaseHeldStudio`, a progress note) only once the client's own transcript shows the steer queued (`claudeQueued`) - an order, never a clock.
   The steer rides `next`, so it arrives in the same request as the held step's tool result, as the seat's does.
-- **The crew specs keep the first mate on Pi.**
+- **The studio specs keep the GM on Pi.**
   With a Claude account connected, the starter map slots only Claude's models, and a `models.json` provider cannot take a slot.
-  So `claudeCrew.ts` connects an OpenRouter key pointed at the mock, slots one of its models and pins the first mate to it, as the captain would.
-  A crewmate runs on Claude when its commission pins the Claude crew model, as a title carrying `CLAUDE_CREW_PROMPT_MARKER` (`tests/e2e/crewScripts.ts`) or `CLAUDE_CREWMATE_MARKER` makes the mock first mate do (`tests/e2e/mockProvider.ts`); the latter leaves the rest of the title to pick the crewmate's script, so one journey runs on Pi and on Claude alike.
+  So `claudeStudio.ts` connects an OpenRouter key pointed at the mock, slots one of its models and pins the GM to it, as the person would.
+  A helper runs on Claude when its commission pins the Claude studio model,
+  as a title carrying `CLAUDE_STUDIO_PROMPT_MARKER` (`tests/e2e/studioScripts.ts`) or `CLAUDE_HELPER_MARKER` makes the mock GM do (`tests/e2e/mockProvider.ts`);
+  the latter leaves the rest of the title to pick the helper's script,
+  so one journey runs on Pi and on Claude alike.
   The window re-reads the first-run gate only on a quota push, so the helper asks for one after the slot change.
   A userData without accounts is a first launch, so a spec may seed a project row there before calling the helper.
-  The crew's app also runs as `NO_CLAUDE_LOGIN_USER`, and its store is signed in with the plain-file credential on every platform.
-  A crewmate's client holds the store between prompts until it has waited one minute and exits (`docs/claude-client.md`, "A waiting client lets go"), so the app's minute status read cannot always ask the client and reads the store's own files instead.
-  Without that file the read falls through to the Keychain, and where it finds no login the crew's account reads as signed out: the next Claude crewmate opens on Pi's default model and fails with "No API key found", which reads as "sign in again".
-- **The first mate on Claude** (W1 S12, `tests/e2e/claudeSeat.ts`): the captain pins a Claude model, and every first mate turn runs on the boxed client with a dummy subscription token (so the client reads the plan-window headers a person's login would) and no retries.
+  The studio's app also runs as `NO_CLAUDE_LOGIN_USER`, and its store is signed in with the plain-file credential on every platform.
+  A helper's client holds the store between prompts until it has waited one minute and exits (`docs/claude-client.md`,
+  "A waiting client lets go"),
+  so the app's minute status read cannot always ask the client and reads the store's own files instead.
+  Without that file the read falls through to the Keychain,
+  and where it finds no login the studio's account reads as signed out:
+  the next Claude helper opens on Pi's default model and fails with "No API key found",
+  which reads as "sign in again".
+- **The GM on Claude** (W1 S12,
+  `tests/e2e/claudeSeat.ts`):
+  the person pins a Claude model,
+  and every GM turn runs on the boxed client with a dummy subscription token (so the client reads the plan-window headers a person's login would) and no retries.
   The app itself runs as `NO_CLAUDE_LOGIN_USER`: the macOS Keychain names the machine's Claude login by service and `$USER`, so under a user no login was saved for, every sign-in and allowance lookup of the app's own finds nothing - no value is read, no permission asked - and a spec may press Connect or Sign in for Claude.
   The store is signed in with the plain-file credential.
   The mock provider cuts the seat off per class (`cutClaudeSeat`: the vendor's 401, a 429 with `rejected` plan-window headers and a reset, the 403 organisation refusal).
   A lost sign-in's 401 meets every request the boxed client signs, the reply check on the seat's own account included, since a reply served on that login would read as the provider accepting it again and end the pause (`docs/quota.md`).
-  The mock provider also holds a first mate step open for a steer (`FM_SEAT_HOLD_MARKER`, `releaseHeldFirstmate`): the spec releases it only once the client's own transcript shows the steer queued - an order, never a clock.
-  The card answering the steer names both captain messages the turn holds, the look and the steer, as one answer to several messages does, so neither is left to the answer check's retry and its missed-message notice.
+  The mock provider also holds a GM step open for a steer (`GM_SEAT_HOLD_MARKER`,
+  `releaseHeldGm`):
+  the spec releases it only once the client's own transcript shows the steer queued - an order,
+  never a clock.
+  The card answering the steer names both person messages the turn holds,
+  the look and the steer,
+  as one answer to several messages does,
+  so neither is left to the answer check's retry and its missed-message notice.
   A Codex account beside it signs in with a dummy token shaped like Codex's (its claims name a ChatGPT account) and the app's `models.json` points Codex at the mock, which answers Codex's own dialect (`POST .../codex/responses`, server-sent Responses events, the zstd-compressed body read plain; the client's WebSocket attempt meets no upgrade and falls back) - so a move to Codex, and one back to Claude, run end to end.
 
 ## A helper in the test process
 
-A journey that runs another Mac's helper inside the Playwright worker imports `startHelper` from `tests/e2e/helperRun.ts`, never from `src/core/helper/run.ts`.
+A journey that runs another Mac's helper inside the Playwright worker imports `startWorkMode` from `tests/e2e/helperRun.ts`, never from `src/core/workMode/run.ts`.
 The helper loads its sign-ins and conversations code with the first order that needs it, and Playwright compiles code first loaded during a test on the worker's own thread without keeping the compile for the next run.
-Loaded then, the compile froze the test's clock for seconds inside a timed wait on a busy runner (INF-615); `helperRun.ts` loads both as the spec file loads, before any test's clock starts.
+Loaded then, the compile froze the test's clock for seconds inside a timed wait on a busy runner; `helperRun.ts` loads both as the spec file loads, before any test's clock starts.
 
 ## Notes moved from AGENTS.md
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- E2E runs are hermetic and windowless: `tests/e2e/launch.ts` gives each app a throwaway userData and HOME (`HEYGM_USER_DATA_DIR` keeps the window hidden - captain directive; `HEYGM_HIDE_WINDOW=1` does the same for an unpackaged launch without one) and passes that same directory as `--user-data-dir`.
+- E2E runs are hermetic and windowless:
+  `tests/e2e/launch.ts` gives each app a throwaway userData and HOME (`HEYGM_USER_DATA_DIR` keeps the window hidden - person directive;
+  `HEYGM_HIDE_WINDOW=1` does the same for an unpackaged launch without one) and passes that same directory as `--user-data-dir`.
   Playwright's electron loader calls `app.whenReady()` before the main script's `setPath`, so without the switch every parallel electron shares `~/Library/Application Support/Electron` and a peer can SIGTERM a process that has not opened its singleton socket yet (verify run 35928921757, `first-launch.spec.ts`).
   Those temp dirs are removed when the Playwright worker exits (`close()` keeps them: a relaunch reads the same userData after quit).
   `close()` asks the app to quit and waits for its process to end; the quit itself takes milliseconds, and the rest is Chromium's own shutdown, which a loaded Mac can stretch to seconds (`docs/architecture.md`, the sharp edges).
@@ -428,10 +504,27 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Together they put speech in the helper on every computer the suite runs on, so dictation is offered under a virtual screen on Linux arm64 too, whose library lists no graphics provider and would leave the answer to the window's own adapter.
   A spec names `absent` in `env` to see dictation hide, and a check with the real model on disk passes `useAppVoiceHelper` to run the app's own helper on this computer's library (`voice-freeze.check`).
   A voice journey presses the dictation key and reads its words through `tests/e2e/dictation.ts`: right ⌥ on a Mac and right Ctrl on Linux, from `desktopConventions`.
-  `HEYGM_MEMORY_PRESSURE=normal` stands in macOS's memory pressure level, so a loaded Mac running the suite never wakes a journey's first mate about its own memory, which with no signed-in model puts up a sign-in card the journey never asked for (INF-2108); a spec names another level in `env`.
-  The journey runner's setup (`tests/e2e/globalSetup.ts`) names it too for a work computer's helper a spec runs in its own process, so that helper's resources are stand-ins as well: it starts no crew groups, which on a Linux runner would set the runner's own crew slice (`startCrewWatch`, `tests/e2e-worker-crew-groups.test.ts`).
-  `HEYGM_DISK_FREE_GIB=200` stands in every disk's free space, in the launched app and, through `tests/e2e/globalSetup.ts`, in a work computer's helper a spec runs in its own process, so a nearly full computer running the suite never puts a Disk low line among the Activity lines a journey counts, nor wakes its first mate about the disk; a spec names another amount in `env`.
-  `HEYGM_COMPUTER_SIZE=16gb/8` stands in the computer's memory and processors, so every runner runs the four task browsers a 16 GB computer does, where a small runner's own size would allow one or two (`docs/task-browser.md`, "What a crewmate has"); a spec names another size in `env`.
+  `HEYGM_MEMORY_PRESSURE=normal` stands in the computer's memory pressure level,
+  so a loaded computer running the suite never wakes a journey's GM about its own memory,
+  which with no signed-in model puts up a sign-in card the journey never asked for;
+  a spec names another level in `env`.
+  The journey runner's setup (`tests/e2e/globalSetup.ts`) names it too for a work computer's helper a spec runs in its own process,
+  so that helper's resources are stand-ins as well:
+  it starts no studio groups,
+  which on a Linux runner would set the runner's own studio slice (`startStudioWatch`,
+  `tests/e2e-worker-studio-groups.test.ts`).
+  `HEYGM_DISK_FREE_GIB=200` stands in every disk's free space,
+  in the launched app and,
+  through `tests/e2e/globalSetup.ts`,
+  in a work computer's helper a spec runs in its own process,
+  so a nearly full computer running the suite never puts a Disk low line among the Activity lines a journey counts,
+  nor wakes its GM about the disk;
+  a spec names another amount in `env`.
+  `HEYGM_COMPUTER_SIZE=16gb/8` stands in the computer's memory and processors,
+  so every runner runs the four task browsers a 16 GB computer does,
+  where a small runner's own size would allow one or two (`docs/task-browser.md`,
+  "What a helper has");
+  a spec names another size in `env`.
   Quota fixtures ride `HEYGM_QUOTA_FIXTURE_DIR`.
   A seeded Grok API key's allowance read goes to a local port nothing listens on (`HEYGM_GROK_KEY_URL`), never to xAI; a spec that serves that read names its own stub in `env` (`quota-live-sensor.spec.ts`, `docs/quota.md`).
   So does a seeded Kimi Code or Grok subscription sign-in's (`HEYGM_GROK_USAGE_URL`,
@@ -442,7 +535,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   `tests/helpers/closedRun.ts`:
   the unit setup,
   the journey runner's setup (`tests/e2e/globalSetup.ts`) and `hermeticEnv` each call `closedRunEnv` and add nothing of their own,
-  so a work computer's helper a spec runs in its own process is closed the same way as the launched app (INF-16544).
+  so a work computer's helper a spec runs in its own process is closed the same way as the launched app.
   A network fence (`tests/helpers/networkFence.cjs`,
   loaded through `NODE_OPTIONS=--require`,
   in a packaged launch's entry too) refuses Node's `net`,

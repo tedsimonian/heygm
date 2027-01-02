@@ -8,13 +8,13 @@ import {
   agyNotEnabled,
   agyTokens,
 } from "../src/core/antigravity/toolBudget";
-import { CREWMATE_TOOLS } from "../src/core/pi/crewmateTaskTools";
+import { HELPER_TOOLS } from "../src/core/pi/helperTaskTools";
 import { type BoundTool, bindTools } from "../src/core/session/tools";
-import { crewmateToolDelegate } from "./helpers/crewmateToolDelegate";
-import { firstmateTools } from "./helpers/firstmateTools";
+import { gmTools } from "./helpers/gmTools";
+import { helperToolDelegate } from "./helpers/helperToolDelegate";
 
 /**
- * Intent: issue #324 and the captain's words on INF-9197, "we should make it
+ * Intent: issue #324 and the person's words on an earlier task, "we should make it
  * so that we can NEVER silently drop a tool when we're exceeding budget".
  * Antigravity cuts the largest of the app's tools once its customization
  * budget (20,000 of its tokens, shared with the person's own skills) is
@@ -31,15 +31,15 @@ function servedBy(tools: readonly BoundTool[]) {
 }
 
 describe("Antigravity's tool budget", () => {
-  it("serves every crewmate tool well under the budget, cutting none", () => {
-    const served = servedBy(bindTools(CREWMATE_TOOLS, crewmateToolDelegate()));
-    expect(served.map((tool) => tool.name)).toEqual(CREWMATE_TOOLS.map((tool) => tool.name));
+  it("serves every helper tool well under the budget, cutting none", () => {
+    const served = servedBy(bindTools(HELPER_TOOLS, helperToolDelegate()));
+    expect(served.map((tool) => tool.name)).toEqual(HELPER_TOOLS.map((tool) => tool.name));
     expect(agyListTokens(served)).toBeLessThanOrEqual(CEILING);
     expect(agyCut(served)).toEqual([]);
   });
 
-  it("serves the first mate's tools well under the budget, cutting none", async () => {
-    const served = servedBy(await firstmateTools());
+  it("serves the GM's tools well under the budget, cutting none", async () => {
+    const served = servedBy(await gmTools());
     expect(agyListTokens(served)).toBeLessThanOrEqual(CEILING);
     expect(agyCut(served)).toEqual([]);
   });
@@ -64,8 +64,8 @@ describe("Antigravity's tool budget", () => {
   });
 
   it.each([
-    ["a helper's", async () => bindTools(CREWMATE_TOOLS, crewmateToolDelegate())],
-    ["the GM's", firstmateTools],
+    ["a helper's", async () => bindTools(HELPER_TOOLS, helperToolDelegate())],
+    ["the GM's", gmTools],
   ])(
     "keeps every field description it takes out of %s schemas, in the instructions' field guide",
     async (_, list) => {
@@ -94,7 +94,7 @@ describe("Antigravity's tool budget", () => {
   );
 
   it("keeps a description from every place a schema can hold one: a whole input, any-name fields, all-of parts, tuple items and definitions", () => {
-    // Intent: review finding f-firstmate-field-guide-unguarded on INF-9194:
+    // Intent: review finding f-gm-field-guide-unguarded on an earlier task:
     // a note the served schema drops must still reach the field guide.
     const parameters = {
       type: "object",

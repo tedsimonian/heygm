@@ -1,6 +1,6 @@
 /**
- * The honest retry's wakes: a crewmate's turn failing at its provider,
- * still failing, answering again, and a provider cutting the crew off and
+ * The honest retry's wakes: a helper's turn failing at its provider,
+ * still failing, answering again, and a provider cutting the studio off and
  * coming back.
  *
  * The wake envelope, `renderWake` and `WAKE_WORDS`, the map of every
@@ -14,7 +14,7 @@ import { seatTool } from "../axi/appToolWords";
 import { formatServedLocalTime } from "../prompts/timeZone";
 import type { KindWords, TypedWake, WakeFacts, WakeTask } from "./wakes";
 
-/** What a spent allowance's wake says of one task it pauses (`CrewRenewals.spentMove`). */
+/** What a spent allowance's wake says of one task it pauses (`StudioRenewals.spentMove`). */
 export type SpentMove = {
   /** The task's key, which update_task takes. */
   key: string;
@@ -22,10 +22,10 @@ export type SpentMove = {
   level?: Slot;
   /** The model `unstick` move carries it on with now; absent when no model at its level can take it. */
   moveTo?: string;
-  /** The captain chose Wait on the card for this allowance at the task's level. */
-  captainWaits?: true;
-  /** The model the captain named for the task, which a move leaves. */
-  captainModel?: string;
+  /** The person chose Wait on the card for this allowance at the task's level. */
+  personWaits?: true;
+  /** The model the person named for the task, which a move leaves. */
+  personModel?: string;
 };
 
 /** The facts of the honest retry's and the cut-off wakes. */
@@ -37,12 +37,12 @@ export type OutageFacts =
       /** The honest retry: an outage's first provider failure on a lane with guidance. */
       kind: "outage-failed";
       task: WakeTask;
-      crewmate: string;
+      helper: string;
       /** The provider's error, already capped for a wake. */
       error: string;
       /** The server's own reason beside `error` (`serverReasonWords`). */
       serverReason?: string;
-      /** The headline of the report the turn made before it failed, kept on the record (INF-3165). */
+      /** The headline of the report the turn made before it failed, kept on the record. */
       keptReport?: string;
       /** For a provider refusal: the other open tasks on the same account (`sameAccountWords`). */
       sameAccount?: WakeTask[];
@@ -58,9 +58,9 @@ export type OutageFacts =
       /** The honest retry: the lane is still failing fifteen minutes into its outage. */
       kind: "outage-still-down";
       task: WakeTask;
-      /** The live crewmate's name; absent when no runtime holds the task. */
-      crewmate?: string;
-      /** The task's key (or id), naming the crewmate when no runtime does. */
+      /** The live helper's name; absent when no runtime holds the task. */
+      helper?: string;
+      /** The task's key (or id), naming the helper when no runtime does. */
       key: string;
       /** When the outage began: its lane's earliest `failing_since`. */
       since: number;
@@ -71,11 +71,11 @@ export type OutageFacts =
       /**
        * Stuck at its provider (docs/inbox.md, "Stuck at its provider"): the
        * same refusal `refusals` times in a row, so the host stopped
-       * retrying and keeps the guidance until the first mate answers.
+       * retrying and keeps the guidance until the GM answers.
        */
       kind: "provider-stuck";
       task: WakeTask;
-      crewmate: string;
+      helper: string;
       /** The task's key, which update_task takes. */
       key: string;
       /** The provider's words, already capped for a wake. */
@@ -87,7 +87,7 @@ export type OutageFacts =
       refusals: number;
       /** The model the app would move it to, when one serves; absent when no move can work. */
       moveTo?: string;
-      /** The provider that refused it, as the captain names it. */
+      /** The provider that refused it, as the person names it. */
       provider?: string;
     }
   | {
@@ -95,38 +95,38 @@ export type OutageFacts =
        * Held after the app stopped under its turn (docs/inbox.md, "A turn
        * the app stops under twice"): `crashes` unexpected ends in a row while
        * its turn ran, so the host stopped running it and keeps the guidance
-       * until the first mate answers. Once per hold.
+       * until the GM answers. Once per hold.
        */
       kind: "crash-held";
       task: WakeTask;
-      /** The live crewmate's name; absent when no runtime holds the task, as at boot. */
-      crewmate?: string;
+      /** The live helper's name; absent when no runtime holds the task, as at boot. */
+      helper?: string;
       /** The task's key, which update_task takes. */
       key: string;
       /** When the lane was held. */
       since: number;
       crashes: number;
-      /** The computer that runs work it ran on, as the captain names it; absent for this one. */
+      /** The computer that runs work it ran on, as the person names it; absent for this one. */
       computer?: string;
       /** The model the app would move it to, when one serves; absent when no move can work. */
       moveTo?: string;
-      /** The provider it is on, as the captain names it. */
+      /** The provider it is on, as the person names it. */
       provider?: string;
     }
   | {
       /** The honest retry: the provider answered after two or more failures. */
       kind: "outage-recovered";
       task: WakeTask;
-      crewmate: string;
+      helper: string;
       failures: number;
     }
   | {
       /**
        * A typed cut-off stands on an account (the cut-off contract): the
-       * crewmates on it wait, their guidance kept. Once per cut-off.
+       * helpers on it wait, their guidance kept. Once per cut-off.
        */
       kind: "provider-cut-off";
-      /** The provider as the captain names it (the catalog's name). */
+      /** The provider as the person names it (the catalog's name). */
       provider: string;
       class: CutOffClass;
       /** When the cut-off began, epoch ms: what makes two cut-offs two facts. */
@@ -161,19 +161,19 @@ export type OutageFacts =
       /**
        * A computer's lost connection to the provider is over (docs/inbox.md,
        * "A computer that cannot reach the provider"): a turn there went
-       * through. Once per outage, for every crewmate that failed during it.
+       * through. Once per outage, for every helper that failed during it.
        */
       kind: "connection-back";
       /** The task whose turn went through. */
       task: WakeTask;
-      crewmate: string;
-      /** The computer, as the captain names it; the first mate's own reads "this computer". */
+      helper: string;
+      /** The computer, as the person names it; the GM's own reads "this computer". */
       computer?: string;
       /** The other tasks that failed during the outage whose kept guidance goes out now. */
       wentOn: WakeTask[];
     }
   | {
-      /** The cut-off the Firstmate heard about ended: the account serves again. */
+      /** The cut-off the GM heard about ended: the account serves again. */
       kind: "provider-back";
       provider: string;
       /** When the cut-off it ends began, epoch ms. */
@@ -186,13 +186,13 @@ export type OutageFacts =
 
 /** The computer a lost connection stands on, and the other open tasks there. */
 export type SameComputer = {
-  /** The computer, as the captain names it; the first mate's own reads "this computer". */
+  /** The computer, as the person names it; the GM's own reads "this computer". */
   computer?: string;
   tasks: WakeTask[];
 };
 
 export function outageFailedWake(
-  task: WakeTask & { crewmate: string },
+  task: WakeTask & { helper: string },
   error: string,
   keptReport?: string,
   sameAccount?: readonly WakeTask[],
@@ -203,7 +203,7 @@ export function outageFailedWake(
     facts: {
       kind: "outage-failed",
       task: { id: task.id, title: task.title },
-      crewmate: task.crewmate,
+      helper: task.helper,
       error,
       ...(serverReason ? { serverReason } : {}),
       ...(keptReport ? { keptReport } : {}),
@@ -215,7 +215,7 @@ export function outageFailedWake(
 }
 
 export function connectionBackWake(
-  task: WakeTask & { crewmate: string },
+  task: WakeTask & { helper: string },
   computer: string | undefined,
   wentOn: readonly WakeTask[],
 ): TypedWake {
@@ -223,16 +223,16 @@ export function connectionBackWake(
     facts: {
       kind: "connection-back",
       task: { id: task.id, title: task.title },
-      crewmate: task.crewmate,
+      helper: task.helper,
       ...(computer ? { computer } : {}),
       wentOn: wentOn.map(({ id, title }) => ({ id, title })),
     },
   };
 }
 
-/** The computer a lost connection's wakes name: the first mate's own reads as this one. */
+/** The computer a lost connection's wakes name: the GM's own reads as this one. */
 function computerWords(computer: string | undefined): string {
-  // i18n-exempt: served to the first mate, never shown to a person
+  // i18n-exempt: served to the GM, never shown to a person
   return computer ?? "this computer";
 }
 
@@ -247,11 +247,11 @@ export function sameComputerWords(sameComputer: SameComputer | undefined): strin
   const where = computerWords(sameComputer.computer);
   const others =
     sameComputer.tasks.length > 0
-      ? // i18n-exempt: served to the first mate, never shown to a person
+      ? // i18n-exempt: served to the GM, never shown to a person
         `The other open helpers there wait on it too: ${tasksText(sameComputer.tasks)}.`
-      : // i18n-exempt: served to the first mate, never shown to a person
+      : // i18n-exempt: served to the GM, never shown to a person
         "No other open helper runs there.";
-  // i18n-exempt: served to the first mate, never shown to a person
+  // i18n-exempt: served to the GM, never shown to a person
   return ` ${capitalized(where)} could not reach the provider. ${others} Until a turn there goes through, a helper's turn there that fails to reach the provider wakes you no more, and each failure stays on its task's timeline; the first turn there that goes through wakes you once, naming the helpers that go on.`;
 }
 
@@ -261,12 +261,12 @@ function capitalized(words: string): string {
 
 /**
  * The server's own reason for a refused request, quoted beside the failure's
- * words (docs/custom-api.md, "P1: guarded transport"): the first mate reads
+ * words (docs/custom-api.md, "P1: guarded transport"): the GM reads
  * what to change, such as thinking bound to an earlier conversation. Empty
  * when the server gave none.
  */
 export function serverReasonWords(serverReason: string | undefined): string {
-  // i18n-exempt: served to the first mate, never shown to a person
+  // i18n-exempt: served to the GM, never shown to a person
   return serverReason ? ` The server's reason: "${serverReason}".` : "";
 }
 
@@ -274,7 +274,7 @@ export function serverReasonWords(serverReason: string | undefined): string {
  * What a provider refusal's wake says of the account it met (docs/inbox.md,
  * "The same refusal on one account"): the other open tasks on it, that a
  * refusal in the same words there wakes nobody again, and what an account
- * refusal asks of the first mate. Empty for a failure that is no refusal.
+ * refusal asks of the GM. Empty for a failure that is no refusal.
  */
 export function sameAccountWords(sameAccount: readonly WakeTask[] | undefined): string {
   if (!sameAccount) return "";
@@ -286,8 +286,8 @@ export function sameAccountWords(sameAccount: readonly WakeTask[] | undefined): 
 }
 
 /**
- * What a failed turn's wake says of the report it made before it failed
- * (INF-3165): kept on the record, not counted, and named to the crewmate
+ * What a failed turn's wake says of the report it made before it failed:
+ * kept on the record, not counted, and named to the helper
  * on its next turn. Empty when it made none.
  */
 export function keptReportWords(keptReport: string | undefined): string {
@@ -302,7 +302,7 @@ export function stillDownOnce(since: number): string {
 }
 
 export function stillDownWake(
-  task: WakeTask & { key: string; crewmate?: string },
+  task: WakeTask & { key: string; helper?: string },
   outage: { since: number; failures: number },
   now: number,
 ): TypedWake {
@@ -310,7 +310,7 @@ export function stillDownWake(
     facts: {
       kind: "outage-still-down",
       task: { id: task.id, title: task.title },
-      ...(task.crewmate ? { crewmate: task.crewmate } : {}),
+      ...(task.helper ? { helper: task.helper } : {}),
       key: task.key,
       since: outage.since,
       downMs: now - outage.since,
@@ -321,7 +321,7 @@ export function stillDownWake(
 }
 
 export function stuckWake(
-  task: WakeTask & { key: string; crewmate: string },
+  task: WakeTask & { key: string; helper: string },
   stuck: {
     error: string;
     serverReason?: string;
@@ -335,7 +335,7 @@ export function stuckWake(
     facts: {
       kind: "provider-stuck",
       task: { id: task.id, title: task.title },
-      crewmate: task.crewmate,
+      helper: task.helper,
       key: task.key,
       error: stuck.error,
       ...(stuck.serverReason ? { serverReason: stuck.serverReason } : {}),
@@ -351,7 +351,7 @@ export function stuckWake(
  * The words every `crash-held` wake carries, which say what held the lane;
  * a journey finds the wake by them.
  */
-// i18n-exempt: served to the first mate, never shown to a person
+// i18n-exempt: served to the GM, never shown to a person
 export const CRASH_HELD_WORDS = "stopped unexpectedly twice in a row while its turn ran";
 
 /** The name the crash-held wake goes out once for: the hold, by when it began. */
@@ -360,14 +360,14 @@ export function crashHeldOnce(since: number): string {
 }
 
 export function crashHeldWake(
-  task: WakeTask & { key: string; crewmate?: string },
+  task: WakeTask & { key: string; helper?: string },
   held: { since: number; crashes: number; computer?: string; moveTo?: string; provider?: string },
 ): TypedWake {
   return {
     facts: {
       kind: "crash-held",
       task: { id: task.id, title: task.title },
-      ...(task.crewmate ? { crewmate: task.crewmate } : {}),
+      ...(task.helper ? { helper: task.helper } : {}),
       key: task.key,
       since: held.since,
       crashes: held.crashes,
@@ -379,12 +379,12 @@ export function crashHeldWake(
   };
 }
 
-export function recoveredWake(task: WakeTask & { crewmate: string }, failures: number): TypedWake {
+export function recoveredWake(task: WakeTask & { helper: string }, failures: number): TypedWake {
   return {
     facts: {
       kind: "outage-recovered",
       task: { id: task.id, title: task.title },
-      crewmate: task.crewmate,
+      helper: task.helper,
       failures,
     },
   };
@@ -484,14 +484,14 @@ export function providerBackWake(
 }
 
 /**
- * The tasks on a spent account that move by themselves: the first mate
+ * The tasks on a spent account that move by themselves: the GM
  * hears that they go on elsewhere, so it files no follow-up for them.
  */
 function movingWords(facts: Pick<CutOffFacts, "provider" | "moving">): string {
   const moving = facts.moving ?? [];
   if (moving.length === 0) return "";
   const one = moving.length === 1;
-  // i18n-exempt: served to the first mate, never shown to a person
+  // i18n-exempt: served to the GM, never shown to a person
   return ` ${one ? "This task moves by itself" : "These tasks move by themselves"} when ${one ? "its" : "each"} turn ends, with ${one ? "its" : "their"} conversation, to another ${facts.provider} account its project may use, with room, and ${one ? "its" : "each"} timeline names the move: ${tasksText(moving)}. Spawn no follow-up for ${one ? "it" : "them"}.`;
 }
 
@@ -504,14 +504,14 @@ function pausedText(tasks: CutOffFacts["tasks"]): string {
   return tasks
     .map((task) => {
       if (!task.key) return tasksText([task]);
-      // i18n-exempt: served to the first mate, never shown to a person
+      // i18n-exempt: served to the GM, never shown to a person
       const notes = [
         `${task.key}${task.level ? `, ${task.level} work` : ""}`,
         task.moveTo
           ? `unstick move carries it on with ${task.moveTo}`
           : "no model found that can take it now",
-        ...(task.captainWaits ? ["the user chose Wait on this allowance's card"] : []),
-        ...(task.captainModel ? [`the user named its model, ${task.captainModel}`] : []),
+        ...(task.personWaits ? ["the user chose Wait on this allowance's card"] : []),
+        ...(task.personModel ? [`the user named its model, ${task.personModel}`] : []),
       ];
       return `${tasksText([task])} (${notes.join("; ")})`;
     })
@@ -519,15 +519,15 @@ function pausedText(tasks: CutOffFacts["tasks"]): string {
 }
 
 /**
- * What the first mate can do for the crewmates a cut-off pauses. A spent
+ * What the GM can do for the helpers a cut-off pauses. A spent
  * allowance comes back by itself, so its words give the goal and what weighs
- * on it, and leave to the first mate how long a wait is too long.
+ * on it, and leave to the GM how long a wait is too long.
  */
 function pausedWays(cutOff: CutOffClass): string {
   if (cutOff !== "no_headroom")
-    // i18n-exempt: served to the first mate, never shown to a person
+    // i18n-exempt: served to the GM, never shown to a person
     return "Nothing moves a helper to another model on its own: to go on sooner, spawn a follow-up on another model.";
-  // i18n-exempt: served to the first mate, never shown to a person
+  // i18n-exempt: served to the GM, never shown to a person
   return `Nothing moves a helper to another model on its own; that is yours to weigh, task by task, and the goal is that its work goes on. When the wait is long for that work and a model is named for it, ${seatTool("update_task")} its key unstick move carries it on in place, at its level, with its branch, working copy and record. When the reset is near, waiting can cost less than a change of model, which may start its conversation over. The user's own choices come first: a standing direction to wait, or their Wait on the card for this allowance, already answers for the task, so it waits and you do not ask them again. Ask them first when a direction says to ask, or when the wait is long and they named the task's model. A task with no model named here waits for the reset.`;
 }
 
@@ -537,23 +537,23 @@ export function cutOffOpening(
   facts: Pick<CutOffFacts, "class" | "provider" | "model" | "limit">,
 ): string {
   if (facts.model && facts.limit !== undefined)
-    // i18n-exempt: served to the first mate, never shown to a person
+    // i18n-exempt: served to the GM, never shown to a person
     return `${facts.provider}'s own limit for its ${facts.limit} group, which ${facts.model} is in, is used up, so the helpers on that group's models are paused while its other models serve`;
   return facts.model
-    ? // i18n-exempt: served to the first mate, never shown to a person
+    ? // i18n-exempt: served to the GM, never shown to a person
       `${facts.provider} needs usage credits for ${facts.model}, and they are used up, so the helpers on that model are paused while its other models serve`
     : `${cutOffCause(facts)}, so the helpers on it are paused`;
 }
 
 export function providerBackOpening(provider: string, model?: string): string {
   return model
-    ? // i18n-exempt: served to the first mate, never shown to a person
+    ? // i18n-exempt: served to the GM, never shown to a person
       `${backAgain(provider, model)}, so the helpers paused on it go on`
     : `${provider} is answering again, so the helpers paused on it go on`;
 }
 
 function backAgain(provider: string, model: string): string {
-  // i18n-exempt: served to the first mate, never shown to a person
+  // i18n-exempt: served to the GM, never shown to a person
   return `${provider} serves ${model} again`;
 }
 
@@ -573,7 +573,7 @@ function resetText(facts: Pick<CutOffFacts, "resetsAt" | "waitMs">, timeZone?: s
   if (facts.resetsAt === undefined) return "";
   const away =
     facts.waitMs !== undefined ? `, ${formatDurationShort(facts.waitMs)} after this notice` : "";
-  // i18n-exempt: served to the first mate, never shown to a person
+  // i18n-exempt: served to the GM, never shown to a person
   return ` at ${formatServedLocalTime(facts.resetsAt, timeZone)}${away}`;
 }
 
@@ -590,49 +590,49 @@ function cutOffWayBack(facts: CutOffFacts, timeZone?: string): string {
       return "until the user signs in again";
     case "no_headroom":
       if (facts.model)
-        // i18n-exempt: served to the first mate, never shown to a person
+        // i18n-exempt: served to the GM, never shown to a person
         return `until a reading shows ${facts.limit !== undefined ? "room in that limit" : "usage credits"} again or it resets${resetText(facts, timeZone)}`;
       return `before it resets${resetText(facts, timeZone)}`;
   }
 }
 
 export const OUTAGE_WORDS: KindWords<OutageFacts> = {
-  // i18n-exempt: served to the first mate, never shown to a person
+  // i18n-exempt: served to the GM, never shown to a person
   "claude-disconnected": ({ label, moving, remaining }) =>
-    `[fm-op] The user disconnected the Claude account ${label} on purpose. Do not ask them to sign back in.` +
+    `[gm-op] The user disconnected the Claude account ${label} on purpose. Do not ask them to sign back in.` +
     (moving.length
       ? ` The host moved or queued these tasks for another allowed Claude account and retries any interrupted turn automatically: ${moving.join(", ")}. Do not resend their guidance.`
       : "") +
     (remaining.length
       ? ` These tasks did not move: ${remaining.join(", ")}. Check which accounts their projects can use.`
       : ""),
-  // i18n-exempt: served to the first mate, never shown to a person
+  // i18n-exempt: served to the GM, never shown to a person
   "outage-failed": (facts) =>
-    `[fm-op] ${facts.crewmate}'s turn on task ${facts.task.id} "${facts.task.title}" failed at the provider: ${facts.error}.${serverReasonWords(facts.serverReason)}${keptReportWords(facts.keptReport)}${sameAccountWords(facts.sameAccount)}${sameComputerWords(facts.sameComputer)} Nothing was set aside: the host keeps its guidance and retries it on its own, backing off to every 15 minutes, so do not resend it. ${facts.spentAllowance ? "Its plan's allowance ran out and comes back when it resets, so you will hear when it answers again, not while it waits." : "You will hear when it answers again, and if it is still failing in 15 minutes."} You can still steer or interrupt it.`,
+    `[gm-op] ${facts.helper}'s turn on task ${facts.task.id} "${facts.task.title}" failed at the provider: ${facts.error}.${serverReasonWords(facts.serverReason)}${keptReportWords(facts.keptReport)}${sameAccountWords(facts.sameAccount)}${sameComputerWords(facts.sameComputer)} Nothing was set aside: the host keeps its guidance and retries it on its own, backing off to every 15 minutes, so do not resend it. ${facts.spentAllowance ? "Its plan's allowance ran out and comes back when it resets, so you will hear when it answers again, not while it waits." : "You will hear when it answers again, and if it is still failing in 15 minutes."} You can still steer or interrupt it.`,
   "outage-still-down": (facts) =>
-    `[fm-op] ${facts.crewmate ?? `the helper on ${facts.key}`} on task ${facts.task.id} "${facts.task.title}" is still failing at the provider after ${Math.round(facts.downMs / 60_000)} minutes and ${facts.failures} tries. Its guidance is kept and retried every 15 minutes until the provider answers; nothing is lost. You can steer or interrupt it, or wait.`,
+    `[gm-op] ${facts.helper ?? `the helper on ${facts.key}`} on task ${facts.task.id} "${facts.task.title}" is still failing at the provider after ${Math.round(facts.downMs / 60_000)} minutes and ${facts.failures} tries. Its guidance is kept and retried every 15 minutes until the provider answers; nothing is lost. You can steer or interrupt it, or wait.`,
   "provider-stuck": (facts) =>
-    `[fm-op] ${facts.crewmate} on task ${facts.task.id} "${facts.task.title}" is stuck at its provider: the provider refused its request the same way ${facts.refusals} times in a row since ${new Date(facts.since).toISOString()}: ${facts.error}.${serverReasonWords(facts.serverReason)} The host stopped retrying and keeps its guidance; nothing is lost. Answer it one way: ${seatTool("steer_crewmate")} with new words; ${seatTool("update_task")} task ${facts.key} unstick restart, to continue in a fresh conversation from its brief and record${facts.moveTo ? `; or ${seatTool("update_task")} task ${facts.key} unstick move, to move it to ${facts.moveTo}${facts.provider ? ` off ${facts.provider}` : ""}` : ""}. If the answer meets the same refusal, you hear at once. Until you answer it counts as idle.`,
-  // i18n-exempt: served to the first mate, never shown to a person
+    `[gm-op] ${facts.helper} on task ${facts.task.id} "${facts.task.title}" is stuck at its provider: the provider refused its request the same way ${facts.refusals} times in a row since ${new Date(facts.since).toISOString()}: ${facts.error}.${serverReasonWords(facts.serverReason)} The host stopped retrying and keeps its guidance; nothing is lost. Answer it one way: ${seatTool("steer_helper")} with new words; ${seatTool("update_task")} task ${facts.key} unstick restart, to continue in a fresh conversation from its brief and record${facts.moveTo ? `; or ${seatTool("update_task")} task ${facts.key} unstick move, to move it to ${facts.moveTo}${facts.provider ? ` off ${facts.provider}` : ""}` : ""}. If the answer meets the same refusal, you hear at once. Until you answer it counts as idle.`,
+  // i18n-exempt: served to the GM, never shown to a person
   "crash-held": (facts) =>
-    `[fm-op] ${facts.crewmate ?? `The helper on ${facts.key}`} on task ${facts.task.id} "${facts.task.title}" is held: ${facts.computer ?? "the app"} ${CRASH_HELD_WORDS}, so its turn may be what takes it down, such as a build or test that uses up the computer's memory. The host stopped running that turn and keeps its guidance; nothing is lost, and the other helpers carry on. Answer it one way: ${seatTool("steer_crewmate")} with new words that avoid what brought it down; ${seatTool("update_task")} task ${facts.key} unstick restart, to continue in a fresh conversation from its brief and record${facts.moveTo ? `; or ${seatTool("update_task")} task ${facts.key} unstick move, to move it to ${facts.moveTo}${facts.provider ? ` off ${facts.provider}` : ""}` : ""}. If ${facts.computer ?? "the app"} stops under its turn again before a turn ends, you hear again. Until you answer it counts as idle.`,
+    `[gm-op] ${facts.helper ?? `The helper on ${facts.key}`} on task ${facts.task.id} "${facts.task.title}" is held: ${facts.computer ?? "the app"} ${CRASH_HELD_WORDS}, so its turn may be what takes it down, such as a build or test that uses up the computer's memory. The host stopped running that turn and keeps its guidance; nothing is lost, and the other helpers carry on. Answer it one way: ${seatTool("steer_helper")} with new words that avoid what brought it down; ${seatTool("update_task")} task ${facts.key} unstick restart, to continue in a fresh conversation from its brief and record${facts.moveTo ? `; or ${seatTool("update_task")} task ${facts.key} unstick move, to move it to ${facts.moveTo}${facts.provider ? ` off ${facts.provider}` : ""}` : ""}. If ${facts.computer ?? "the app"} stops under its turn again before a turn ends, you hear again. Until you answer it counts as idle.`,
   "outage-recovered": (facts) =>
-    `[fm-op] ${facts.crewmate} on task ${facts.task.id} "${facts.task.title}" is answering again after ${facts.failures} failed tries at the provider; its guidance went through.`,
-  // i18n-exempt: served to the first mate, never shown to a person
+    `[gm-op] ${facts.helper} on task ${facts.task.id} "${facts.task.title}" is answering again after ${facts.failures} failed tries at the provider; its guidance went through.`,
+  // i18n-exempt: served to the GM, never shown to a person
   "connection-back": (facts) =>
-    `[fm-op] ${facts.crewmate} on task ${facts.task.id} "${facts.task.title}" reached the provider again from ${computerWords(facts.computer)}, so its lost connection is over.${
+    `[gm-op] ${facts.helper} on task ${facts.task.id} "${facts.task.title}" reached the provider again from ${computerWords(facts.computer)}, so its lost connection is over.${
       facts.wentOn.length > 0
-        ? // i18n-exempt: served to the first mate, never shown to a person
+        ? // i18n-exempt: served to the GM, never shown to a person
           ` The kept guidance of the other helpers that failed there goes out now: ${tasksText(facts.wentOn)}.`
         : ""
     }${facts.wentOn.length > 0 ? " Their own recoveries wake you no more." : ""} A failure to reach the provider there wakes you again.`,
   "provider-cut-off": (facts, _wake, options) =>
     (facts.tasks.length > 0 || !facts.moving?.length
-      ? `[fm-op] ${cutOffOpening(facts)}: ${pausedText(facts.tasks)}. Their guidance is kept, and nothing is sent to ${facts.model ?? facts.provider} ${cutOffWayBack(facts, options?.timeZone)}; you will hear when it answers again. ${pausedWays(facts.class)}`
-      : `[fm-op] ${cutOffCause(facts)}.`) + movingWords(facts),
+      ? `[gm-op] ${cutOffOpening(facts)}: ${pausedText(facts.tasks)}. Their guidance is kept, and nothing is sent to ${facts.model ?? facts.provider} ${cutOffWayBack(facts, options?.timeZone)}; you will hear when it answers again. ${pausedWays(facts.class)}`
+      : `[gm-op] ${cutOffCause(facts)}.`) + movingWords(facts),
   "provider-back": (facts) =>
     facts.tasks.length > 0
-      ? `[fm-op] ${providerBackOpening(facts.provider, facts.model)}: ${tasksText(facts.tasks)}. Their kept guidance goes out now.`
-      : // i18n-exempt: served to the first mate, never shown to a person
-        `[fm-op] ${facts.model ? backAgain(facts.provider, facts.model) : `${facts.provider} is answering again`}; no helper is left waiting on it.`,
+      ? `[gm-op] ${providerBackOpening(facts.provider, facts.model)}: ${tasksText(facts.tasks)}. Their kept guidance goes out now.`
+      : // i18n-exempt: served to the GM, never shown to a person
+        `[gm-op] ${facts.model ? backAgain(facts.provider, facts.model) : `${facts.provider} is answering again`}; no helper is left waiting on it.`,
 };

@@ -1,4 +1,4 @@
-import { APP_IDENTITIES, OWN_IDENTITY } from "@shared/codeNames";
+import { APP_IDENTITY } from "@shared/codeNames";
 import { compareSemver, isEarlyVersion, isStableVersion } from "@shared/semver";
 import type { UpdateChannel } from "@shared/updateChannel";
 import { RELEASE_USER_DATA_FOLDER } from "@shared/userDataFolders";
@@ -13,7 +13,6 @@ import {
   buildUpdateTarget,
   channelVersionProblem,
   downloadUrlProblem,
-  FIRSTMATE_TAP,
   HEYGM_TAP,
   parseUpdateTargets,
   TAP,
@@ -35,23 +34,23 @@ import {
  * in one tap commit after the download was fetched back and verified.
  */
 
-export { BUILDS_FILE, FIRSTMATE_TAP, HEYGM_TAP, TAP, UPDATE_TARGETS_FILE };
+export { BUILDS_FILE, HEYGM_TAP, TAP, UPDATE_TARGETS_FILE };
 
-export const BUNDLE_ID = APP_IDENTITIES[OWN_IDENTITY].bundleId;
+export const BUNDLE_ID = APP_IDENTITY.bundleId;
 
-export const APP_BUNDLE = `${APP_IDENTITIES[OWN_IDENTITY].app.release}.app`;
+export const APP_BUNDLE = `${APP_IDENTITY.app.release}.app`;
 
 /**
  * HeyGM's website, every cask's homepage on both taps - and every Linux
  * package's (`docs/linux-packages.md`), whose templates the release contract
- * holds to this - never a repository: the captain's site address
- * (FI3-1780's question 4, INF-12). Homebrew's style wants the slash.
+ * holds to this - never a repository: the person's site address
+ * (an earlier task's question 4). Homebrew's style wants the slash.
  */
 export const HOMEPAGE = "https://heygm.invalid/";
 
 const CASK_NAMES: Record<UpdateChannel, string> = {
-  stable: APP_IDENTITIES[OWN_IDENTITY].app.release,
-  alpha: `${APP_IDENTITIES[OWN_IDENTITY].app.release} Alpha`,
+  stable: APP_IDENTITY.app.release,
+  alpha: `${APP_IDENTITY.app.release} Alpha`,
 };
 
 const SHA256 = /^[0-9a-f]{64}$/;
@@ -91,16 +90,9 @@ export function caskArtifactProblem(
  */
 export const MARKER_HOME_PATH = `Library/Application Support/${RELEASE_USER_DATA_FOLDER}/${UPDATE_CHANNEL_MARKER}`;
 
-/**
- * The marker's exact bytes for a channel. A cask of Firstmate 3000's tap
- * says the installation came through the old cask (`TapNames.throughOldCask`).
- */
-export function markerContent(channel: UpdateChannel, tap: TapNames = TAP): string {
-  const marker: UpdateChannelMarker = {
-    schemaVersion: 1,
-    channel,
-    ...(tap.throughOldCask ? { cameThroughOldCask: true } : {}),
-  };
+/** The marker's exact bytes for a channel. */
+export function markerContent(channel: UpdateChannel): string {
+  const marker: UpdateChannelMarker = { schemaVersion: 1, channel };
   return `${JSON.stringify(marker)}\n`;
 }
 
@@ -200,11 +192,6 @@ function heredocLine(line: string): string {
  * artifact, and an alpha cask carrying a stable version still writes alpha.
  * The caveats are the alpha notice, then the channel paragraph, which names
  * the stable cask only when the tap names a stable target (`stableTarget`).
- *
- * On Firstmate 3000's tap (`FIRSTMATE_TAP`) the same cask, under its old
- * token, installs HeyGM for the people who installed Firstmate 3000:
- * Homebrew quits and removes the older app by the bundle its installed cask
- * names, and the marker says the installation came through the old cask.
  */
 export function renderCask(
   channel: UpdateChannel,
@@ -221,7 +208,7 @@ export function renderCask(
   const urlTemplate = artifact.downloadUrl.split(artifact.version).join("#{version}");
   const other: UpdateChannel = channel === "stable" ? "alpha" : "stable";
   const caveats = [...fold(notice, 76), "", ...channelCaveats(channel, tap, stableTarget)];
-  const marker = markerContent(channel, tap);
+  const marker = markerContent(channel);
   return [
     `cask ${rubyString(token)} do`,
     `  version ${rubyString(artifact.version)}`,
@@ -737,8 +724,7 @@ export const LAST_UNPROTECTED_STABLE = "0.1.24";
  * the alpha channel always has a stable to return to that refuses work it
  * cannot open. A rehearsal reports this and carries on.
  *
- * HeyGM's own tap starts with no targets file, after Firstmate 3000's
- * stables on the older tap (the HeyGM rename). `archivedStable`, the
+ * HeyGM's own tap starts with no targets file. `archivedStable`, the
  * newest stable the record of past releases names
  * (`release-notes/archive.json`), stands in for its stable there: every
  * stable the tap will carry numbers above it, so when it is a protected

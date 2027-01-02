@@ -11,7 +11,7 @@ import type { DevicePairing } from "./devices/pairing";
 import type { LetterTaken } from "./devices/pairingPushRecords";
 
 /**
- * Letters (docs/phone-push.md, "Letters"; INF-5275's plan, piece 2): a phone
+ * Letters (docs/phone-push.md, "Letters"; a plan, piece 2): a phone
  * keeps several computers but shows one at a time, so a computer it is not
  * showing cannot hear a renewed grant or a new push address from it. The
  * phone leaves each computer a sealed letter at the relay instead, in a box

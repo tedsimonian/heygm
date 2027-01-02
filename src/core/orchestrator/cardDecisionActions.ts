@@ -6,16 +6,16 @@ import {
   cardConsents,
   recommendedPicks,
 } from "./automaticChoice";
-import type { WakeChoice } from "./captainWakes";
 import type { CardInteractionEvidence } from "./cardEvidence";
-import { forCrewmate } from "./cardSubmissionValue";
-import type { CrewCore } from "./crewCore";
-import { SUPERVISOR_STEER } from "./crewRuntime";
+import { forHelper } from "./cardSubmissionValue";
+import type { WakeChoice } from "./personWakes";
 import { reviewedTaskOf } from "./reviewCard";
+import type { StudioCore } from "./studioCore";
+import { SUPERVISOR_STEER } from "./studioRuntime";
 
 export class CardDecisionActions {
   constructor(
-    private readonly core: CrewCore,
+    private readonly core: StudioCore,
     private readonly reviewChoice: (
       card: Card,
       reviewId: string,
@@ -25,10 +25,10 @@ export class CardDecisionActions {
   ) {}
 
   /**
-   * Under Recommend defaults, a crewmate's card that was revised or came
-   * back after the captain's reply takes its newest recommendation in each
+   * Under Recommend defaults, a helper's card that was revised or came
+   * back after the person's reply takes its newest recommendation in each
    * question that still holds no pick or the app's last pick untouched
-   * (`CardDrafts.prefill`); one the captain changed keeps their pick. A
+   * (`CardDrafts.prefill`); one the person changed keeps their pick. A
    * card that no longer qualifies, or a setting that no longer recommends,
    * takes back the app's untouched picks.
    */
@@ -40,7 +40,7 @@ export class CardDecisionActions {
     this.core.options.prefillCard?.(card.id, card.lifecycleId, picks ?? []);
   }
 
-  /** The typed facts a Decision cards setting decides a crewmate's card by. */
+  /** The typed facts a Decision cards setting decides a helper's card by. */
   private decisionFacts(card: Card): AutomaticChoiceFacts | undefined {
     if (!card.taskId || !onStage(card) || card.status !== "ready") return undefined;
     const tasks = this.core.options.tasks;
@@ -63,14 +63,14 @@ export class CardDecisionActions {
   }
 
   /**
-   * The app's own part in a crewmate's decision card as it first reaches
+   * The app's own part in a helper's decision card as it first reaches
    * the stage (docs/fleet.md, "Decision cards"). In a project or task set
    * to Decide automatically, the card's default action and every proposed
    * answer, through the same resolution as a click, recorded as the host's,
-   * never the captain's. Under Recommend defaults, the proposed answers are
-   * picked in the card's draft and the card waits for the captain's press.
+   * never the person's. Under Recommend defaults, the proposed answers are
+   * picked in the card's draft and the card waits for the person's press.
    * `automaticChoice` and `recommendedPicks` decide from typed facts alone;
-   * a card they refuse stays for the captain, unpicked. Returns whether it
+   * a card they refuse stays for the person, unpicked. Returns whether it
    * chose.
    */
   chooseAutomatically(cardId: string): boolean {
@@ -114,16 +114,16 @@ export class CardDecisionActions {
           {
             facts: {
               kind: "card-choice",
-              to: "crewmate",
+              to: "helper",
               card: { title: card.title, id: card.id },
-              choice: forCrewmate(choice),
+              choice: forHelper(choice),
               automatic,
             },
           },
           { ...SUPERVISOR_STEER, cardId: card.id },
         )
         .catch((caught: unknown) => {
-          console.warn("[crew] automatic choice not delivered:", caught);
+          console.warn("[studio] automatic choice not delivered:", caught);
         });
     this.core.cards.put({
       ...automaticChoiceNote(card, chosen, facts.setting.source),

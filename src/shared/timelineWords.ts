@@ -37,12 +37,12 @@ export function timelineConversationSaid(began: string, alreadyObserved = false)
 export function timelineActorWords(actor: TimelineActor | null): string {
   if (!actor) return m.timelineActorUnknown();
   switch (actor.kind) {
-    case "captain":
-      return m.timelineActorCaptain();
-    case "firstmate":
-      return m.timelineActorFirstmate();
-    case "crewmate":
-      return m.timelineActorCrewmate();
+    case "person":
+      return m.timelineActorPerson();
+    case "gm":
+      return m.timelineActorGm();
+    case "helper":
+      return m.timelineActorHelper();
     case "supervisor":
     case "host":
       return m.timelineActorApp();

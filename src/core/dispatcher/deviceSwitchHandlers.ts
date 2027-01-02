@@ -6,11 +6,11 @@ import { setDeviceAbility, setDeviceScheduler } from "../devices/abilityChanges"
 type DeviceSwitchHandlers = {
   [C in Extract<
     CoreInvokeChannel,
-    | "inf:devices:hours"
-    | "inf:devices:own-name"
-    | "inf:devices:set-ability"
-    | "inf:devices:set-hours"
-    | "inf:devices:set-scheduler"
+    | "gm:devices:hours"
+    | "gm:devices:own-name"
+    | "gm:devices:set-ability"
+    | "gm:devices:set-hours"
+    | "gm:devices:set-scheduler"
   >]: (...args: InvokeRequest<C>) => Promise<InvokeResponse<C>> | InvokeResponse<C>;
 };
 
@@ -22,7 +22,7 @@ type DeviceSwitchHandlers = {
  */
 export function deviceSwitchHandlers(services: CoreServices): DeviceSwitchHandlers {
   return {
-    "inf:devices:own-name": () => {
+    "gm:devices:own-name": () => {
       const names = services.devices.names.ownNames(services.ownComputerName);
       const awake = services.ownAwakeLine();
       const workHours = services.devices.hours.of(null);
@@ -33,14 +33,14 @@ export function deviceSwitchHandlers(services: CoreServices): DeviceSwitchHandle
         scheduler: services.loadScheduler.isOn(null),
       };
     },
-    "inf:devices:hours": () => {
+    "gm:devices:hours": () => {
       const own = services.devices.hours.of(null);
       return { ...(own ? { own } : {}), devices: services.computers.list() };
     },
-    "inf:devices:set-ability": (deviceId, ability, on) =>
+    "gm:devices:set-ability": (deviceId, ability, on) =>
       setDeviceAbility(services, deviceId, ability, on, askingView()),
-    "inf:devices:set-hours": (target, hours) => services.devices.setHours(target, hours),
-    "inf:devices:set-scheduler": (computerId, on, startWaiting) =>
+    "gm:devices:set-hours": (target, hours) => services.devices.setHours(target, hours),
+    "gm:devices:set-scheduler": (computerId, on, startWaiting) =>
       setDeviceScheduler(services, computerId, on, startWaiting === true, askingView()),
   };
 }

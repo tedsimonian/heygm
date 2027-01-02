@@ -5,15 +5,15 @@ import { expect, test } from "vitest";
 import { commands } from "vitest/browser";
 
 /**
- * A past card's body (FI3-579 piece 2) through the real bridge script and
+ * A past card's body through the real bridge script and
  * the real frame document, in a sandboxed frame as the window draws it: the
  * saved answers come back, every control is disabled, the saved figure
  * still draws, and a body that adds controls or tries to act cannot make the
  * host hear an action. The test plays the host the way FrameController does:
  * it answers `ready` with the `form` and `initialize` messages and records
- * every message the frame posts. The body keeps Firstmate 3000's hooks
- * (`data-fm-*`), as a card saved before the HeyGM rename does, and
- * still answers (FI3-1780 step 8).
+ * every message the frame posts. The body keeps HeyGM's hooks
+ * (`data-inf-*`), as a card saved before the HeyGM rename does, and
+ * still answers.
  */
 
 const BODY = `
@@ -26,20 +26,20 @@ const BODY = `
       <legend>1. Which direction?</legend>
       <label><input type="radio" name="direction" value="A"> A. The record remembers</label>
       <label><input type="radio" name="direction" value="B"> B. A card history</label>
-      <label><input type="radio" name="direction" value="other" data-fm-write-in> Something else</label>
+      <label><input type="radio" name="direction" value="other" data-inf-write-in> Something else</label>
     </fieldset>
     <fieldset>
       <legend>2. Which pace?</legend>
       <label><input type="radio" name="pace" value="slow"> Slow</label>
-      <label><input type="radio" name="pace" value="other" data-fm-write-in> Something else</label>
+      <label><input type="radio" name="pace" value="other" data-inf-write-in> Something else</label>
     </fieldset>
     <label>Notes <input type="text" name="notes" value="authored"></label>
-    <button type="button" data-fm-action="approve">Approve and build</button>
+    <button type="button" data-inf-action="approve">Approve and build</button>
   </form>
   <div id="slot"></div>`;
 
 const LATE_CONTROLS =
-  "setTimeout(function(){document.getElementById('slot').innerHTML='<button id=late type=button data-fm-action=late>Late</button><input id=extra name=extra>'},50);";
+  "setTimeout(function(){document.getElementById('slot').innerHTML='<button id=late type=button data-inf-action=late>Late</button><input id=extra name=extra>'},50);";
 
 const ANSWERS = [
   { name: "direction", values: ["B"], labels: ["B. A card history"], changed: true },
@@ -89,7 +89,7 @@ function shown(): Promise<Shown> {
         A: radio("direction", "A"),
         B: radio("direction", "B"),
         paceWriteIn:
-          document.querySelector<HTMLInputElement>('input[name="pace"][data-fm-write-in]')
+          document.querySelector<HTMLInputElement>('input[name="pace"][data-inf-write-in]')
             ?.checked ?? false,
       },
       notes: document.querySelector<HTMLInputElement>('input[name="notes"]')?.value ?? "",
@@ -129,11 +129,11 @@ test("a past card's body fills the saved answers, disables every control and kee
     heard.push(data);
     if (data.type === "ready") {
       frame.contentWindow?.postMessage(
-        { fm: FRAME_BRIDGE_VERSION, type: "form", fill: ANSWERS, readOnly: true },
+        { gm: FRAME_BRIDGE_VERSION, type: "form", fill: ANSWERS, readOnly: true },
         "*",
       );
       frame.contentWindow?.postMessage(
-        { fm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
+        { gm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
         "*",
       );
     }

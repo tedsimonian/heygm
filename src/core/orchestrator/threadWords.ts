@@ -5,18 +5,18 @@
  */
 
 /**
- * The feed's one line for a reply the captain sent under a crewmate's card;
- * the card stays shown with its thread while that crewmate answers.
+ * The feed's one line for a reply the person sent under a helper's card;
+ * the card stays shown with its thread while that helper answers.
  */
-export function askedUnderCardLine(crewmate: string, title: string): string {
-  return `You asked ${crewmate} under "${title}"`;
+export function askedUnderCardLine(helper: string, title: string): string {
+  return `You asked ${helper} under "${title}"`;
 }
 
 /**
- * The one line the feed shows for a line the captain typed in a task's
- * Crewmate tab (docs/task-card-tabs.md, "Typing"); his words stay on the
+ * The one line the feed shows for a line the person typed in a task's
+ * Helper tab (docs/task-card-tabs.md, "Typing"); his words stay on the
  * task's own record.
  */
-export function toldInCrewmateTabLine(crewmate: string, title: string): string {
-  return `You told ${crewmate} on "${title}"`;
+export function toldInHelperTabLine(helper: string, title: string): string {
+  return `You told ${helper} on "${title}"`;
 }

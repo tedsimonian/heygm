@@ -16,8 +16,8 @@ import {
 } from ".";
 
 /**
- * INF-775's q5, as the captain chose it: an action that changes something
- * outside asks on a card and runs once on the captain's click. The stand-in kind is
+ * An earlier task's q5, as the person chose it: an action that changes something
+ * outside asks on a card and runs once on the person's click. The stand-in kind is
  * an API that records every request it gets.
  */
 
@@ -88,7 +88,7 @@ function linear(base: string): IntegrationBinding {
 }
 
 async function fixture() {
-  const dir = join(scratchDir("fm-integration-asks-"), "integrations");
+  const dir = join(scratchDir("gm-integration-asks-"), "integrations");
   const api = await standIn();
   const db = openInMemoryDatabase();
   cleanup.push(() => {
@@ -114,11 +114,11 @@ async function fixture() {
 }
 
 describe("integration asks", () => {
-  it("keeps a change on the task as an ask that runs once on the captain's click, and refuses the first mate's", async () => {
+  it("keeps a change on the task as an ask that runs once on the person's click, and refuses the GM's", async () => {
     const { api, tasks, integrations } = await fixture();
 
-    const firstmate = await integrations.call(
-      { kind: "firstmate" },
+    const gm = await integrations.call(
+      { kind: "gm" },
       "linear",
       "create",
       {
@@ -126,8 +126,8 @@ describe("integration asks", () => {
       },
       "To perform the task’s requested action.",
     );
-    expect(firstmate.refused).toBe("refused");
-    expect(firstmate.text).toContain("Start a helper whose brief names the call");
+    expect(gm.refused).toBe("refused");
+    expect(gm.text).toContain("Start a helper whose brief names the call");
 
     const kept = await integrations
       .forTask("task-1")
@@ -148,7 +148,7 @@ describe("integration asks", () => {
       input: JSON.stringify({ title: "Crash on open" }),
     });
     expect(kept.text).toContain(`The app raised its approval card for ask ${ask?.id}`);
-    // Kept is not run, so it answers as a refusal (the captain's INF-824 choice).
+    // Kept is not run, so it answers as a refusal (the person's an earlier task choice).
     expect(kept.refused).toBe("refused");
     const strip = ask ? writeAskStrip(ask) : "";
     expect(strip).toContain("Your click runs this on Linear, once");

@@ -48,7 +48,7 @@ export type AndroidPartRow = {
    * with their allowance readings, two projects, recorded usage and four automations (`tests/helpers/phoneSettings.ts`).
    */
   settings?: boolean;
-  /** The part calls the first mate, so the runner starts its home with a live voice model picked (`tests/helpers/phoneCall.ts`). */
+  /** The part calls the GM, so the runner starts its home with a live voice model picked (`tests/helpers/phoneCall.ts`). */
   call?: boolean;
 } & (
   | { devices?: undefined; onlyOn?: undefined }
@@ -149,7 +149,7 @@ export const ANDROID_PARTS = [
   // A choice carrying a note and a photo, and the message box's compose, send and take back, share `TalkJourney` too.
   { name: "cards-carried", test: "com.heygm.app.journeys.CardsCarriedJourney", iphone: "cards-carried", owns: [TALK_JOURNEY] },
   { name: "talk-compose", test: "com.heygm.app.journeys.TalkComposeJourney", iphone: "talk-compose", owns: [TALK_JOURNEY], devices: ["tablet"], why: "the composer sits beside the wide layout's sidebar, and the tablet has its own photo picker" },
-  // A call with the first mate (docs/live-voice.md, "From a phone"), whose home answers with the stand-in voice.
+  // A call with the GM (docs/live-voice.md, "From a phone"), whose home answers with the stand-in voice.
   { name: "call", test: "com.heygm.app.journeys.CallJourney", iphone: "call", call: true, owns: [TALK_JOURNEY], devices: ["tablet"], why: "the call's row sits in the message box beside the wide layout's sidebar, where the box stays in sight on every tab" },
   { name: "project-filter", test: "com.heygm.app.journeys.ProjectFilterJourney", iphone: "project-filter", devices: ["tablet"], why: "on a tablet Tasks narrow under the focus row beside the wide layout's sidebar" },
   { name: "project-filter-cards", test: "com.heygm.app.journeys.ProjectFilterCardsJourney", iphone: "project-filter-cards" },
@@ -157,7 +157,7 @@ export const ANDROID_PARTS = [
   { name: "talk-drafts", test: "com.heygm.app.journeys.TalkDraftsJourney", iphone: "talk-drafts" },
   { name: "scene-drift", test: "com.heygm.app.journeys.SceneDriftJourney", iphone: "scene-drift" },
   { name: "languages", test: "com.heygm.app.journeys.LanguagesJourney", iphone: "languages", owns: [TALK_JOURNEY, SETTINGS_SCRIPT] },
-  { name: "rest", test: "com.heygm.app.journeys.CharacterAndPastChoicesJourney", iphone: "rest", owns: [TALK_JOURNEY, SETTINGS_SCRIPT], devices: ["tablet"], why: "the tablet's own photo picker, and the crew scene, its crewmates and Appearance drawn beside the wide layout's sidebar" },
+  { name: "rest", test: "com.heygm.app.journeys.CharacterAndPastChoicesJourney", iphone: "rest", owns: [TALK_JOURNEY, SETTINGS_SCRIPT], devices: ["tablet"], why: "the tablet's own photo picker, and the studio scene, its helpers and Appearance drawn beside the wide layout's sidebar" },
   // The session and its socket on real slow links, outages and silences: minutes of waiting, so a part of its own.
   { name: "weak-link", test: "com.heygm.kit.PhoneWeakLinkTest", iphone: "weak-link", kit: true },
   // Google in Settings (docs/android.md, "Google in Settings"): the sign-in's setup, notice, caught and pasted returns,
@@ -183,10 +183,10 @@ export const ANDROID_PARTS = [
   { name: "keyboard-ways-out", test: "com.heygm.app.journeys.KeyboardWaysOutJourney", iphone: "keyboard-ways-out", owns: [KEYBOARD_PROBE, CARD_BODY] },
   { name: "body-field", test: "com.heygm.app.journeys.BodyFieldJourney", iphone: "body-field", owns: [KEYBOARD_PROBE, CARD_BODY] },
   { name: "keyboard-scrolling", test: "com.heygm.app.journeys.KeyboardScrollingJourney", iphone: "keyboard-scrolling", owns: [KEYBOARD_PROBE, CARD_BODY], devices: ["tablet"], why: "the tablet's keyboard takes about half its wide window, and a flick of the card above it must close the keyboard" },
-  // The crew scene on every shape (docs/android.md, "Emulator tiers"): the busy scene runs for most of a minute on each
+  // The studio scene on every shape (docs/android.md, "Emulator tiers"): the busy scene runs for most of a minute on each
   // tier's screen and refresh rate and must hold the level its tier names. An Android-only device check; it runs on
   // the tiers alone, since the base emulator is no tier.
-  { name: "scene-tier", test: "com.heygm.app.journeys.SceneTierJourney", devices: ["phone-low", "phone-mid", "phone-high", "foldable", "tablet"], why: "each tier's memory, screen size and refresh rate set the level the crew scene holds, and no other shape shows one", onlyOn: true },
+  { name: "scene-tier", test: "com.heygm.app.journeys.SceneTierJourney", devices: ["phone-low", "phone-mid", "phone-high", "foldable", "tablet"], why: "each tier's memory, screen size and refresh rate set the level the studio scene holds, and no other shape shows one", onlyOn: true },
   // The emulator's fold, half fold and unfold, driven from a journey through the runner's device control.
   { name: "fold", test: "com.heygm.app.journeys.FoldJourney", iphone: "fold", owns: [KEYBOARD_PROBE, CARD_BODY, SETTINGS_SCRIPT], devices: ["foldable"], why: "only the foldable opens like a book, closes and half folds, which move Home between the sidebar at the fold, one column and the card above the fold", onlyOn: true },
   { name: "fold-control", test: "com.heygm.app.journeys.FoldControlJourney", devices: ["foldable"], why: "only the foldable folds, and the runner's device control must put it in each pose the fold parts later need", onlyOn: true },

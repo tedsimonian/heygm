@@ -1,6 +1,6 @@
 /**
- * A crewmate's conversation is measured against its model's context window
- * before each prompt is sent (issue #703: a crewmate's conversation grew to
+ * A helper's conversation is measured against its model's context window
+ * before each prompt is sent (issue #703: a helper's conversation grew to
  * 154 MB and each turn built a request of about 145 million characters,
  * which ran the app out of memory). The expected behavior is the approved
  * fix's (docs/inbox.md, "The honest retry"): a prompt that fits is sent as
@@ -8,7 +8,7 @@
  * conversation ends the turn as the context-limit failure with no request
  * sent; and a conversation that alone already passes the window is not
  * compacted either, since that summary request would carry all of it. Real
- * Pi coding sessions, as a crewmate opens them, against a loopback provider
+ * Pi coding sessions, as a helper opens them, against a loopback provider
  * that keeps every request it receives.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -27,7 +27,7 @@ import { catalogRefreshesSettled, createModelRuntime } from "./modelRuntime";
 import { createPiSessionFactory } from "./session";
 import type { ModelRuntime } from "./types";
 
-const PROVIDER = "fm-window";
+const PROVIDER = "gm-window";
 /** A model with a small window, and one with room enough to grow a conversation past it. */
 const SMALL = { provider: PROVIDER, id: "small", window: 40_000 };
 const LARGE = { provider: PROVIDER, id: "large", window: 1_000_000 };

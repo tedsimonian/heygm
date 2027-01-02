@@ -4,7 +4,6 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { CREATE_PANEL_DRAFT, CREATE_PANEL_SLOT_ID } from "../../src/shared/createPanelSlot";
 import { scratchDir } from "../helpers/scratchDirs";
-import { MOCK_PANEL_ID, MOCK_PANEL_TITLE } from "./crewScripts";
 import { type LaunchedApp, launchApp } from "./launch";
 import { startMockProvider } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -14,11 +13,12 @@ import {
   MOCK_ANSWER_ACTION_LABEL,
 } from "./scenarios/answerTask";
 import { PERSONAL_REMOVE_PROMPT_MARKER, personalPanels } from "./scenarios/personalPanels";
+import { MOCK_PANEL_ID, MOCK_PANEL_TITLE } from "./studioScripts";
 import { regionAfter } from "./windowKeys";
 
 /**
  * The create-your-own-panel slot (docs/first-launch.md): once three of the
- * captain's crewmates have finished their tasks, an empty slot at the top
+ * person's helpers have finished their tasks, an empty slot at the top
  * of the left rail invites a panel of their own. Its click starts the ask
  * in the message box; the panel built from it lands where the slot was, and
  * the slot leaves while that panel exists. The rule's facts are
@@ -31,18 +31,18 @@ const slot = (page: Page) => page.locator("[data-create-panel-slot]");
 /** The window has read the first-run record, so an absent slot is a decision, not a wait. */
 async function firstRunRead(page: Page): Promise<number | null> {
   return page.evaluate(() =>
-    window.heygm.app.firstRun().then((record) => record.thirdCrewmateDoneAt ?? null),
+    window.heygm.app.firstRun().then((record) => record.thirdHelperDoneAt ?? null),
   );
 }
 
-function withFinishedCrewmates(count: number): string {
+function withFinishedHelpers(count: number): string {
   const userDataDir = scratchDir("heygm-create-panel-slot-");
   const db = openDatabase(userDataDir);
   try {
     const tasks = new TaskService({ db, strict: true });
     for (let n = 1; n <= count; n++) {
       seedTask(tasks, { id: `done-work-${n}`, title: `Finished work ${n}`, status: "completed" });
-      tasks.close(`done-work-${n}`, { status: "done", reason: "merged", actor: "captain" });
+      tasks.close(`done-work-${n}`, { status: "done", reason: "merged", actor: "person" });
     }
   } finally {
     db.close();
@@ -50,11 +50,11 @@ function withFinishedCrewmates(count: number): string {
   return userDataDir;
 }
 
-test("a profile shows no slot until its third crewmate finishes, which brings it at once", async () => {
+test("a profile shows no slot until its third helper finishes, which brings it at once", async () => {
   test.setTimeout(2 * 60_000);
   const launched = await launchApp({
     scenarios: [personalPanels, answerTask],
-    userDataDir: withFinishedCrewmates(2),
+    userDataDir: withFinishedHelpers(2),
     withMockProvider: true,
   });
   try {
@@ -62,8 +62,8 @@ test("a profile shows no slot until its third crewmate finishes, which brings it
     await expect(page.locator('[data-side-panel="activity"]')).toBeVisible();
     expect(await firstRunRead(page)).toBeNull();
     await expect(slot(page)).toHaveCount(0);
-    // A plain message is answered by the Firstmate and filed as a question
-    // closed done: no crewmate worked on it, so it does not count.
+    // A plain message is answered by the GM and filed as a question
+    // closed done: no helper worked on it, so it does not count.
     const input = promptInput(page);
     await input.click();
     await input.fill("hello there");
@@ -76,7 +76,7 @@ test("a profile shows no slot until its third crewmate finishes, which brings it
       .toBe(true);
     expect(await firstRunRead(page)).toBeNull();
     await expect(slot(page)).toHaveCount(0);
-    // A third crewmate finishes - its answer chosen on its card - and the
+    // A third helper finishes - its answer chosen on its card - and the
     // slot comes without a relaunch.
     await input.click();
     await input.fill(`${ANSWER_TASK_PROMPT_MARKER} why the meter idles`);
@@ -92,10 +92,10 @@ test("a profile shows no slot until its third crewmate finishes, which brings it
   }
 });
 
-test("after three finished crewmates the slot starts the ask, leaves for the panel it built, and comes back until its Hide", async () => {
+test("after three finished helpers the slot starts the ask, leaves for the panel it built, and comes back until its Hide", async () => {
   // One story: each step starts where the last left the slot and the panel.
   test.setTimeout(4 * 60_000);
-  const userDataDir = withFinishedCrewmates(3);
+  const userDataDir = withFinishedHelpers(3);
   const mockProvider = await startMockProvider({ scenarios: [personalPanels, answerTask] });
   let live: LaunchedApp = await launchApp({ userDataDir, reuseMockProvider: mockProvider });
   const panel = () => live.page.locator(`[data-side-panel="${MOCK_PANEL_ID}"]`);
@@ -106,7 +106,7 @@ test("after three finished crewmates the slot starts the ask, leaves for the pan
     expect(await firstRunRead(live.page)).not.toBeNull();
   };
   try {
-    await test.step("a profile whose crewmates already finished three tasks sees the slot at the top of the left rail", async () => {
+    await test.step("a profile whose helpers already finished three tasks sees the slot at the top of the left rail", async () => {
       const { page } = live;
       await expect(slot(page)).toBeVisible();
     });
@@ -136,7 +136,7 @@ test("after three finished crewmates the slot starts the ask, leaves for the pan
       await page.keyboard.press("Enter");
       await expect(panel()).toBeVisible({ timeout: 45_000 });
       await expect(slot(page)).toHaveCount(0);
-      // The crewmate reports and its task closes: the running dot goes.
+      // The helper reports and its task closes: the running dot goes.
       await expect(panel().locator("[data-side-panel-running]")).toHaveCount(0, {
         timeout: 30_000,
       });

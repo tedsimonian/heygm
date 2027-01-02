@@ -74,9 +74,9 @@ function problemOf({ matcher, hook }: Flat, bad: boolean): OrganizationHookProbl
   return undefined;
 }
 
-/** Why an organization's hook stops its calls, in the words the crewmate reads. */
+/** Why an organization's hook stops its calls, in the words the helper reads. */
 function refusal(problem: OrganizationHookProblem): string {
-  // i18n-exempt: served to the crewmate's model, never shown
+  // i18n-exempt: served to the helper's model, never shown
   const why: Record<OrganizationHookProblem, string> = {
     "no-command": "it names no command",
     "not-absolute": "a program or script it runs is not an absolute path",
@@ -85,13 +85,13 @@ function refusal(problem: OrganizationHookProblem): string {
     timeout: "its time limit is not between 1 second and 10 minutes",
     args: "it names arguments apart from its command",
   };
-  // i18n-exempt: served to the crewmate's model, never shown
+  // i18n-exempt: served to the helper's model, never shown
   return `the organization's policy writes it in a way HeyGM cannot run: ${why[problem]}`;
 }
 
 function nameOf(command: string): string {
   const cut = command.length > 400 ? `${command.slice(0, 399)}…` : command;
-  // i18n-exempt: served to the crewmate model and the first mate with the gate's line.
+  // i18n-exempt: served to the helper model and the GM with the gate's line.
   return `Organization policy: ${cut}`;
 }
 

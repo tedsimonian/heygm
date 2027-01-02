@@ -66,7 +66,7 @@ A browser the click started is the person's own: its control button is `Close th
 **Taking control.**
 `Use it myself` is the only way the page becomes the person's: never a click on the page, a sign-in, Hide, a card closing or a timer.
 The helper's new browser commands refuse from that click on, and the one it is running finishes first.
-Then the row tints violet, the person's own color (`--captain-dim` behind the whole row, a `captain` dot in `Give it back`).
+Then the row tints violet, the person's own color (`--person-dim` behind the whole row, a `person` dot in `Give it back`).
 While the person has it, the page takes the person's pointer, wheel and keys: a click on it puts the keyboard there, its cursor is the pointer's own, and Escape, Tab and every other key go to the page rather than the app, while the app's own window commands stay the app's.
 The system's editing keys reach the page as its editing commands - select all, undo, redo, cut, copy and paste - so the person pastes on the page itself.
 Nothing the person types is shown, logged or kept, and the helper sees none of it.
@@ -75,7 +75,7 @@ Command search includes `Take or return browser control`, which presses the same
 
 **Returning control.**
 `Give it back` hands back with one press, without another confirmation; Hide and Escape never do.
-While the person has a helper's browser, a `--captain-dim` block under the chrome, at least 44 px tall, says in `--text-sm` `--fg-1`, wrapping at narrow widths, `The art guy cannot see this page now. Once you give it back, the art guy can read and use this page, and pages you signed in to.` Below it stand up to two lines in `--text-xs` `--fg-2`, 28 px more each:
+While the person has a helper's browser, a `--person-dim` block under the chrome, at least 44 px tall, says in `--text-sm` `--fg-1`, wrapping at narrow widths, `The art guy cannot see this page now. Once you give it back, the art guy can read and use this page, and pages you signed in to.` Below it stand up to two lines in `--text-xs` `--fg-2`, 28 px more each:
 
 - In the kept profile, the site's rule for later tasks: the legend `Your aurora.example sign-in stays on this computer. Later tasks:`, then two radios, `Use it without asking` (first, and checked for a site not yet listed) and `Ask me each time`, `--space-3` apart, each radio in `--accent` and `--space-1` from its words, the chosen one's words in `--fg-1`.
   A site already listed starts at its rule there, and a small ghost `Manage` button follows, which opens Signed-in sites in Settings.
@@ -200,7 +200,7 @@ The caption says what this browser holds of the person's: `temporary · none of 
 | No one uses it: the helper's turn has ended and its browser stays open | `idle` dot · `Use it myself` (secondary) · site; read-only | the page, still |
 | Paused for the person's help: the helper's card asked | ember row · `warn` dot · `Use it myself` (primary) · site · its reason; read-only | the page, still |
 | Taking control: the helper's command finishing | `busy` dot · `the art guy finishes one last step…` · site | the page |
-| The person has it | violet row · `captain` dot · `Give it back` (primary) · site; typable | the sharing notice and its lines, then the page, taking the person's input |
+| The person has it | violet row · `person` dot · `Give it back` (primary) · site; typable | the sharing notice and its lines, then the page, taking the person's input |
 | Returned | `busy` dot · `Use it myself` (secondary) · site · `fresh look at the page`; read-only | the page |
 | Stopped | no browser row: the card's top names the task, with Hide in its corner | one centred sentence of why, a second line, Open again and its caption; no foot line |
 | Unavailable | as Stopped | why it cannot open now, Open again still offered |

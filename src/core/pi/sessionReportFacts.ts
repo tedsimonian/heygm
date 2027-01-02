@@ -1,6 +1,6 @@
 import type { AssistantMessage } from "@earendil-works/pi-ai";
 import type { AgentSession } from "@earendil-works/pi-coding-agent";
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import type { SessionEvent } from "../session/session";
 import { customReportedProvider } from "./customCompaction";
 import { type WireEffort, wireEffort } from "./piCardWriter";
@@ -27,7 +27,7 @@ export function keepSentEffort(
 export function withReportFacts(
   event: SessionEvent,
   raw: unknown,
-  effortOf: (reply: AssistantMessage) => FmUsage["effort"],
+  effortOf: (reply: AssistantMessage) => GmUsage["effort"],
   model: { provider: string; id: string } | undefined,
 ): SessionEvent {
   if (event.type !== "turn_end" && event.type !== "tool_end") return event;

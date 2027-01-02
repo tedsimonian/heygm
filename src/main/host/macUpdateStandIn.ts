@@ -10,7 +10,7 @@ import { settingFrom } from "@shared/envSettings";
  * it, the download finishes at once, after as many failed ones as
  * `HEYGM_MAC_UPDATE_STAND_IN_FAILS` names, and the install, where a release would
  * quit and replace the copy, replaces nothing and never answers, so the
- * real update controller, the crew's save and every request around them run
+ * real update controller, the studio's save and every request around them run
  * as a release's would (tests/e2e/home-update.spec.ts,
  * tests/e2e/app-follows-home.spec.ts). The copy carries a disk image's
  * receipt unless `HEYGM_MAC_UPDATE_STAND_IN_RECEIPT` names another,

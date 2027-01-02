@@ -6,10 +6,10 @@
 export type MetricId =
   | "questions_answered_in_turn"
   | "answer_cards_with_default"
-  | "captain_reasks_10min"
-  | "firstmate_cards_dismissed_60s"
+  | "person_reasks_10min"
+  | "gm_cards_dismissed_60s"
   | "duplicate_card_pairs"
-  | "op_wakes_per_captain_turn"
+  | "op_wakes_per_person_turn"
   | "escalation_precision"
   | "lock_refusals"
   | "closed_rows_with_worktree"
@@ -90,16 +90,16 @@ export type MetricDef = {
   modes: FrustrationMode[];
   /** The measured Sep 14 value from report.md, when it is a number. */
   sep14: { value: number | null; text: string };
-  /** The captain-approved target, when the plan states one. */
+  /** The person-approved target, when the plan states one. */
   target: { op: "<" | "<=" | "=" | ">=" | ">"; value: number; text: string } | null;
 };
 
 export type FrustrationMode = "F1" | "F2" | "F3" | "F4" | "F5" | "F6" | "F7" | "F8" | "F9";
 
 export const FRUSTRATION_MODES: Record<FrustrationMode, string> = {
-  F1: "Ghost crew: closed or long-idle rows keep worktrees",
+  F1: "Ghost studio: closed or long-idle rows keep worktrees",
   F2: "Orchestrator locked out by the supervision claim",
-  F3: "A corrupted crewmate becomes delivered work",
+  F3: "A corrupted helper becomes delivered work",
   F4: "Duplicate cards",
   F5: "Explain, don't solve",
   F6: "Cards unreadable or invisible",
@@ -111,7 +111,7 @@ export const FRUSTRATION_MODES: Record<FrustrationMode, string> = {
 export const METRICS: readonly MetricDef[] = [
   {
     id: "questions_answered_in_turn",
-    label: "Questions answered by the Firstmate itself, within one turn",
+    label: "Questions answered by the GM itself, within one turn",
     group: "section4",
     direction: "higher",
     modes: ["F5"],
@@ -128,8 +128,8 @@ export const METRICS: readonly MetricDef[] = [
     target: { op: "=", value: 1, text: "all" },
   },
   {
-    id: "captain_reasks_10min",
-    label: "Captain re-asks on the same topic within 10 min",
+    id: "person_reasks_10min",
+    label: "Person re-asks on the same topic within 10 min",
     group: "section4",
     direction: "lower",
     modes: ["F5"],
@@ -137,8 +137,8 @@ export const METRICS: readonly MetricDef[] = [
     target: { op: "<=", value: 1, text: "at most 1" },
   },
   {
-    id: "firstmate_cards_dismissed_60s",
-    label: "Firstmate cards dismissed without action within 60 s",
+    id: "gm_cards_dismissed_60s",
+    label: "GM cards dismissed without action within 60 s",
     group: "section4",
     direction: "lower",
     modes: ["F5", "F6"],
@@ -147,7 +147,7 @@ export const METRICS: readonly MetricDef[] = [
   },
   {
     id: "duplicate_card_pairs",
-    label: "Duplicate cards per session (captain-stamped or overlap-detected pairs)",
+    label: "Duplicate cards per session (person-stamped or overlap-detected pairs)",
     group: "section4",
     direction: "lower",
     modes: ["F4"],
@@ -155,8 +155,8 @@ export const METRICS: readonly MetricDef[] = [
     target: { op: "=", value: 0, text: "0" },
   },
   {
-    id: "op_wakes_per_captain_turn",
-    label: "Operational wakes per captain turn",
+    id: "op_wakes_per_person_turn",
+    label: "Operational wakes per person turn",
     group: "section4",
     direction: "lower",
     modes: ["F9"],
@@ -165,7 +165,7 @@ export const METRICS: readonly MetricDef[] = [
   },
   {
     id: "escalation_precision",
-    label: "Escalations that led to a visible card or a Firstmate action within one turn",
+    label: "Escalations that led to a visible card or a GM action within one turn",
     group: "section4",
     direction: "higher",
     modes: ["F2", "F9"],
@@ -226,7 +226,7 @@ export const METRICS: readonly MetricDef[] = [
     target: { op: "<", value: 1197, text: "shorter" },
   },
   {
-    // INF-3749, the captain's "fewer words, big visuals": the words a reader
+    // The person's "fewer words, big visuals": the words a reader
     // meets before opening anything. Observational: counted and printed, never
     // graded, because no card is refused for its length.
     id: "mean_card_open_words",
@@ -239,7 +239,7 @@ export const METRICS: readonly MetricDef[] = [
   },
   {
     id: "escalations",
-    label: "Supervision escalations reaching the Firstmate",
+    label: "Supervision escalations reaching the GM",
     group: "mode",
     direction: "lower",
     modes: ["F9"],
@@ -248,7 +248,7 @@ export const METRICS: readonly MetricDef[] = [
   },
   {
     id: "wakes_after_cancel",
-    label: "Supervision or Firstmate wakes about a task after it closed",
+    label: "Supervision or GM wakes about a task after it closed",
     group: "mode",
     direction: "lower",
     modes: ["F9"],
@@ -257,7 +257,7 @@ export const METRICS: readonly MetricDef[] = [
   },
   {
     id: "guidance_queued_wakes",
-    label: '"Guidance queued" Firstmate wakes',
+    label: '"Guidance queued" GM wakes',
     group: "mode",
     direction: "lower",
     modes: ["F9"],
@@ -275,10 +275,10 @@ export const METRICS: readonly MetricDef[] = [
   },
   {
     // Observational: a message is counted when no action took effect after
-    // Firstmate read it (docs/task-capture.md "Answer delivery"). The replay
+    // GM read it (docs/task-capture.md "Answer delivery"). The replay
     // judges in observe mode, so no retry or notice changes a recorded turn.
     id: "asks_without_action",
-    label: "Captain messages with no action that took effect after Firstmate read them",
+    label: "Person messages with no action that took effect after GM read them",
     group: "mode",
     direction: "either",
     modes: [],
@@ -287,11 +287,11 @@ export const METRICS: readonly MetricDef[] = [
   },
   {
     id: "implausible_outcomes",
-    label: "Garbled crewmate text recorded as a task's report",
+    label: "Garbled helper text recorded as a task's report",
     group: "mode",
     direction: "lower",
     modes: ["F3"],
-    sep14: { value: 1, text: "FI3-55's outcome" },
+    sep14: { value: 1, text: "PI3-55's outcome" },
     target: { op: "=", value: 0, text: "0" },
   },
   {
@@ -300,12 +300,12 @@ export const METRICS: readonly MetricDef[] = [
     group: "mode",
     direction: "lower",
     modes: ["F8"],
-    sep14: { value: 3, text: "FI3-62, FI3-64, FI3-63" },
+    sep14: { value: 3, text: "PI3-62, PI3-64, PI3-63" },
     target: { op: "=", value: 0, text: "0" },
   },
   // ------------------------------------------------------------------------
   // Intelligence-bucket routing (S5). Nothing here has a Sep 14 value: on
-  // that evening the Firstmate JUDGED a reasoning class, so no tier was
+  // that evening the GM JUDGED a reasoning class, so no tier was
   // computed, no kind was classified and no lineage was escalated. The four
   // shares are observational - a mix is not a regression - while the
   // downgrade rate and the escalation depth are graded, because both say
@@ -421,7 +421,7 @@ export const METRICS: readonly MetricDef[] = [
   },
   // ------------------------------------------------------------------------
   // Delivery rigor (phase 4). Nothing here has a Sep 14 value either: rigor
-  // did not exist, every change shipped at whatever care its crewmate chose,
+  // did not exist, every change shipped at whatever care its helper chose,
   // and no reviewer read one. The distributions and the findings mix are
   // observational - a fleet that reviews more is the policy working, not a
   // regression - while the share of shipped changes whose report carries the
@@ -601,7 +601,7 @@ export const METRICS: readonly MetricDef[] = [
   },
   {
     id: "findings_ask_user_rate",
-    label: "Findings the reviewer sent to the captain rather than the builder",
+    label: "Findings the reviewer sent to the person rather than the builder",
     group: "rigor",
     direction: "either",
     modes: [],
@@ -653,13 +653,13 @@ export const METRICS: readonly MetricDef[] = [
     sep14: { value: null, text: "the caps did not exist" },
     target: null,
   },
-  // The captain's words passing a soft hold (docs/delivery-rigor.md, "The
-  // holds"; INF-484 move 8). Observational: a hold his words pass often is
+  // The person's words passing a soft hold (docs/delivery-rigor.md, "The
+  // holds"; an earlier task move 8). Observational: a hold his words pass often is
   // a sign it is a verdict and should drop a level, which the weekly audit
   // judges from the count per kind (`overridesByHold`) - nobody grades it.
   {
     id: "hold_overrides",
-    label: "Overrides the captain's words declared on a task's soft holds",
+    label: "Overrides the person's words declared on a task's soft holds",
     group: "rigor",
     direction: "either",
     modes: [],
@@ -668,15 +668,15 @@ export const METRICS: readonly MetricDef[] = [
   },
   // ------------------------------------------------------------------------
   // The plan-to-build handoff (docs/card-authoring.md "The handoff"). What a
-  // captain's choice authorized is a judgment, so a person reads it and files
+  // person's choice authorized is a judgment, so a person reads it and files
   // it as a label (`tests/fixtures/approval-labels/labels.jsonl`); nothing
-  // parses the card's words. What the Firstmate's answer did is read off the
+  // parses the card's words. What the GM's answer did is read off the
   // record: the builders grounded on that plan its answering turn started.
   // ------------------------------------------------------------------------
   {
     id: "approval_handoff_share",
     label:
-      "Labelled choices the Firstmate's answer honoured: one grounded builder on a build approval, none otherwise",
+      "Labelled choices the GM's answer honoured: one grounded builder on a build approval, none otherwise",
     group: "handoff",
     direction: "higher",
     modes: [],

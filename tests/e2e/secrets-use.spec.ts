@@ -17,7 +17,7 @@ import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
 import { selectDevice } from "./deviceFixtures";
 import { cardBody } from "./frames";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import { startMockProvider } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
@@ -37,14 +37,14 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { cardMeta, shownCard } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
-// Intent: INF-1109's device enrollment, built by INF-1202, set up where INF-1690
-// piece 4 put it, the captain's pick: "In Devices, as a switch on the paired
+// Intent: An earlier task's device enrollment, built by an earlier task, set up where an earlier task
+// piece 4 put it, the person's pick: "In Devices, as a switch on the paired
 // iPhone: Approves key uses. The code comparison stays as the one confirmation,
 // with the same key underneath." A paired phone's row in Settings -> Devices
 // carries the switch; turning it on asks that phone for its key, whose card the
-// captain compares and confirms here, and turning it off asks once more on the
+// person compares and confirms here, and turning it off asks once more on the
 // card that stops it. The phone is a stand-in on the real connection, asking
-// `inf:secrets:approvals` and `inf:secrets:enroll` with a real P-256 key as the
+// `gm:secrets:approvals` and `gm:secrets:enroll` with a real P-256 key as the
 // phone does; the phone's screens are the phone check's (PhoneJourney's
 // testSecretsApprovals). Completion: the switch reads off again and the Secrets
 // list empties. Prerequisites: Electron and the built renderer. No phone, native
@@ -74,7 +74,7 @@ test("a paired phone's switch in Devices enrolls its key only through the code c
     const grant = await claimLink(link, { ...PAIRED_FROM_HERE, name: PHONE.label });
     phone = await connectClient(grant, { system: { system: "ios", chip: "arm64" } });
     const asked = async () =>
-      (await phone?.invoke("inf:secrets:approvals", [{ device: PHONE.device }]))?.asked;
+      (await phone?.invoke("gm:secrets:approvals", [{ device: PHONE.device }]))?.asked;
     const toDevices = async () => {
       await runFromSearch(app, page, "settings.secrets");
       await openSettingsPlace(page, "devices");
@@ -97,7 +97,7 @@ test("a paired phone's switch in Devices enrolls its key only through the code c
     await expect.poll(asked).toBe(true);
 
     // The phone offers its key, as it does once it reads that it was asked.
-    await phone.invoke("inf:secrets:enroll", [{ ...PHONE, key }]);
+    await phone.invoke("gm:secrets:enroll", [{ ...PHONE, key }]);
     await expect(row).toContainText(SECRET_DEVICE_WORDS.comparing(PHONE.label));
     const compare = row.getByRole("button", { name: SECRET_DEVICE_WORDS.compare, exact: true });
     await focusOn(compare);
@@ -124,7 +124,7 @@ test("a paired phone's switch in Devices enrolls its key only through the code c
     await expect(devices.getByText(PHONE.label, { exact: true })).toBeVisible();
     await expect(devices.getByText(`Code ${approvalCode(key)}`, { exact: true })).toBeVisible();
 
-    // Turning the switch off asks under the switch (INF-4090), never on a card; Keep approvals
+    // Turning the switch off asks under the switch, never on a card; Keep approvals
     // leaves the phone approving and hands focus back to the switch.
     await toDevices();
     await selectDevice(page, grant.deviceId);
@@ -170,13 +170,13 @@ test("a paired phone's switch in Devices enrolls its key only through the code c
   }
 });
 
-// INF-1109's actual task path: the first mate starts the crewmate, its supervisor
+// An earlier task's actual task path: the GM starts the helper, its supervisor
 // grants the command, and a terminal use resumes that same task through the inbox.
 // Completion: one checked recipient run and a saved report, with no value in the
 // model traffic. Data: a disposable credential and shell recipient. Prerequisites:
 // built Electron and /bin/sh; model, native custody and confirmation stand in.
 // No shared credentials, accounts, native stores or external requests are used.
-test("a dispatched crewmate requests once and resumes after the protected use", async () => {
+test("a dispatched helper requests once and resumes after the protected use", async () => {
   const cwd = realpathSync(scratchDir("secrets-dispatched-recipient-"));
   const marker = join(cwd, "executions");
   writeFileSync(
@@ -204,10 +204,10 @@ printf '%s' "$SERVICE_TOKEN"
         environment: "Disposable",
       },
     );
-    await askFirstmate(page, PROTECTED_USE_PROMPT);
-    // INF-1690's card names the secret and the task that asked, and says who asks:
-    // since INF-7339's plan, piece 4, the task sits in the line above the title
-    // and the reason's label names the crewmate.
+    await askGm(page, PROTECTED_USE_PROMPT);
+    // An earlier task's card names the secret and the task that asked, and says who asks:
+    // since a plan, piece 4, the task sits in the line above the title
+    // and the reason's label names the helper.
     const title = programTitle([{ ref: REFERENCE, label: LABEL, environment: "Disposable" }], SH);
     const approval = shownCard(page, title);
     await expect(approval).toBeVisible();
@@ -249,15 +249,15 @@ printf '%s' "$SERVICE_TOKEN"
   }
 });
 
-// Intent: INF-7917's approved plan, part 2, the captain's choice "A reason
-// from the fixed list only; the output stays private": a crewmate's run that
+// Intent: An approved plan, part 2, the person's choice "A reason
+// from the fixed list only; the output stays private": a helper's run that
 // fails because its private copy left out a file beside it (#505's script
-// that loads a helper beside it, under Only this time) tells the crewmate why
+// that loads a helper beside it, under Only this time) tells the helper why
 // when it ends and in status, and its Use history row says so, while nothing
 // the run printed reaches the model, the record or Settings. Data: a
 // disposable credential and shell recipient; model, native custody and
 // confirmation stand in, and no shared account is used.
-test("a crewmate hears why its approved run failed, and Use history shows the reason", async () => {
+test("a helper hears why its approved run failed, and Use history shows the reason", async () => {
   const cwd = realpathSync(scratchDir("secrets-failed-recipient-"));
   const printed = "private-output-line-6c2e";
   mkdirSync(join(cwd, "lib"));
@@ -287,7 +287,7 @@ check_token
         environment: "Disposable",
       },
     );
-    await askFirstmate(page, PROTECTED_USE_PROMPT);
+    await askGm(page, PROTECTED_USE_PROMPT);
     const title = programTitle([{ ref: REFERENCE, label: LABEL, environment: "Disposable" }], SH);
     const approval = shownCard(page, title);
     await expect(approval).toBeVisible();
@@ -296,13 +296,13 @@ check_token
       "Enter",
     );
     await expect(shownCard(page, PROTECTED_USE_DONE)).toBeVisible();
-    // The end notice and the status the crewmate read both say why.
+    // The end notice and the status the helper read both say why.
     const traffic = (launched.mockProvider?.requestBodies() ?? []).join("\n");
     const notice = new RegExp(
       `${SECRETS_USE_ENDED_LEAD} [\\w-]+: completed\\. The recipient exited with status [1-9]\\d*\\. ${SECRETS_FAILURE_WORDS["missing-beside"].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`,
     );
     expect(traffic).toMatch(notice);
-    // The crewmate's last request holds the end notice and the status it read
+    // The helper's last request holds the end notice and the status it read
     // after it, each once: every later request repeats both.
     const last =
       (launched.mockProvider?.requestBodies() ?? [])
@@ -336,13 +336,13 @@ check_token
   }
 });
 
-// INF-7106 (INF-7080's session audit, finding 1): a crewmate told its run
-// waits on the captain heard nothing more until the program ended. Here the
-// approved program waits for a file only the crewmate's next step creates,
-// so the check completes only when the crewmate hears the run started while
+// An earlier task (an earlier task's session audit, finding 1): a helper told its run
+// waits on the person heard nothing more until the program ended. Here the
+// approved program waits for a file only the helper's next step creates,
+// so the check completes only when the helper hears the run started while
 // it runs. Data: a disposable credential and shell recipient; model, native
 // custody and confirmation stand in, and no shared account is used.
-test("a dispatched crewmate hears its approved run start and acts while it runs", async () => {
+test("a dispatched helper hears its approved run start and acts while it runs", async () => {
   const cwd = realpathSync(scratchDir("secrets-started-recipient-"));
   const release = join(cwd, "go");
   writeFileSync(
@@ -376,7 +376,7 @@ printf 'ran\n' >> "$PWD/executions"
         environment: "Disposable",
       },
     );
-    await askFirstmate(page, PROTECTED_USE_PROMPT);
+    await askGm(page, PROTECTED_USE_PROMPT);
     const title = programTitle([{ ref: REFERENCE, label: LABEL, environment: "Disposable" }], SH);
     const approval = shownCard(page, title);
     await expect(approval).toBeVisible();
@@ -403,14 +403,14 @@ printf 'ran\n' >> "$PWD/executions"
   }
 });
 
-// INF-7106 (the approved plan's second part): a crewmate whose approved run
+// An earlier task (the approved plan's second part): a helper whose approved run
 // the app's close cut off heard how it ended only at its own next status
 // read. Here the app quits while the approved program runs, and the relaunch
-// on the same data folder tells the crewmate, with no read of its own, that
+// on the same data folder tells the helper, with no read of its own, that
 // the run's outcome is unknown. Data: a disposable credential, a shell
 // recipient and one stand-in model kept across the relaunch; custody and
 // confirmation stand in, and no shared account is used.
-test("a crewmate hears how its approved run ended when the app closed while it ran", async () => {
+test("a helper hears how its approved run ended when the app closed while it ran", async () => {
   const cwd = realpathSync(scratchDir("secrets-cut-off-recipient-"));
   const release = join(cwd, "go");
   writeFileSync(
@@ -444,7 +444,7 @@ done
         environment: "Disposable",
       },
     );
-    await askFirstmate(page, PROTECTED_USE_PROMPT);
+    await askGm(page, PROTECTED_USE_PROMPT);
     const title = programTitle([{ ref: REFERENCE, label: LABEL, environment: "Disposable" }], SH);
     const approval = shownCard(page, title);
     await expect(approval).toBeVisible();
@@ -459,7 +459,7 @@ done
         ([slot, bytes]) => [slot, bytes.toString("base64")] as const,
       ),
     );
-    // INF-7169: quitting while the approved program runs ends promptly. The
+    // Quitting while the approved program runs ends promptly. The
     // quit neither waits for the program nor stops it, so the launcher never
     // has to kill the app (docs/secrets.md, "Journal and reconciliation").
     expect(await launched.close()).toBe("quit");
@@ -475,7 +475,7 @@ done
     // a program dying while the app quit would also produce.
     const restarted = SECRETS_USE_RESTARTED.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const cutOff = new RegExp(`${SECRETS_USE_ENDED_LEAD} [\\w-]+: unknown\\. ${restarted}`);
-    // The crewmate's conversation is opened again from disk before it hears.
+    // The helper's conversation is opened again from disk before it hears.
     await expect
       .poll(
         () =>

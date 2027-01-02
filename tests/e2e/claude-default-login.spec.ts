@@ -51,7 +51,7 @@ test("a missing Claude login keeps the gate up and offers Sign in, never a sign-
     env: { HEYGM_CLAUDE_CLI: writeMockClaudeClient(join(userDataDir, "bin")) },
   });
   try {
-    // Claude can run the Firstmate (W1), but not a login that is not signed
+    // Claude can run the GM (W1), but not a login that is not signed
     // in: the first-launch gate stays up, and its Claude chip says it cannot.
     const gate = app.page.locator("[data-first-run-gate]");
     await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
@@ -99,18 +99,18 @@ test("Connect Claude on a machine with no account is the first-run chip", async 
     await expect(claudeChips).not.toHaveCount(0);
     for (const chip of await claudeChips.all())
       await expect(chip).toHaveAccessibleName("Connect Claude");
-    // Claude can run the Firstmate, but not without a login: picking a
+    // Claude can run the GM, but not without a login: picking a
     // Claude model says so, and pins nothing.
     const refusal = await app.page.evaluate(
       (id) =>
         window.heygm.settings
-          .setFirstmateModel({ provider: "anthropic-claude", id })
+          .setGmModel({ provider: "anthropic-claude", id })
           .then(() => null)
           .catch((error: Error) => error.message),
       starterFor("anthropic-claude", "medium"),
     );
     expect(refusal).toContain("Claude is not connected.");
-    const model = await app.page.evaluate(() => window.heygm.settings.getFirstmateModel());
+    const model = await app.page.evaluate(() => window.heygm.settings.getGmModel());
     expect(model?.provider).not.toBe("anthropic-claude");
   } finally {
     await app.close();

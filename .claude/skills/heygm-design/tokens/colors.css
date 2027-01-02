@@ -31,8 +31,8 @@
   --warn-dim:rgba(255, 200, 61, 0.14);
   --danger:#ffb0a3;    /* red, what failed or is lost */
   --danger-dim:rgba(255, 176, 163, 0.14);
-  --captain:#e0b8f0;   /* violet, the person's own activity */
-  --captain-dim:rgba(224, 184, 240, 0.14);
+  --person:#e0b8f0;   /* violet, the person's own activity */
+  --person-dim:rgba(224, 184, 240, 0.14);
   --idle:#8d8494;      /* resting helpers, inactive */
   /* model levels: On demand, Hard, Normal and Simple, in that order (copy/Vocabulary.prompt.md) */
   --slot-premium:#ff9dab;
@@ -80,8 +80,8 @@
   --warn-dim:rgba(138, 90, 0, 0.12);
   --danger:#b3261a;
   --danger-dim:rgba(179, 38, 26, 0.1);
-  --captain:#7a3f96;
-  --captain-dim:rgba(122, 63, 150, 0.1);
+  --person:#7a3f96;
+  --person-dim:rgba(122, 63, 150, 0.1);
   --idle:#8f8492;
   --slot-premium:#b83a56;
   --slot-high:#9a6500;

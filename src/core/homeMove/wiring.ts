@@ -56,9 +56,9 @@ import { moveSecretsHost } from "./secrets";
 import { askSignInsAgain, forgeAccountId } from "./signInAgain";
 
 /**
- * Stops everything the first mate does but its connection to its devices,
- * for the move's last copy (docs/devices.md, "Moving the first mate"): no
- * timer, turn, crewmate or program it started writes the record from here.
+ * Stops everything the GM does but its connection to its devices,
+ * for the move's last copy (docs/devices.md, "Moving the GM"): no
+ * timer, turn, helper or program it started writes the record from here.
  * The rest goes with the process, which the move ends.
  */
 async function quiesce(services: CoreServices, stopCopies: () => void): Promise<void> {
@@ -71,8 +71,8 @@ async function quiesce(services: CoreServices, stopCopies: () => void): Promise<
   services.stopWorkPresentation();
   services.stopAsks();
   services.scheduler.stop();
-  const firstmate = services.firstmate.dispose();
-  const crew = services.supervisor.disposeAll();
+  const gm = services.gm.dispose();
+  const studio = services.supervisor.disposeAll();
   const placedCopies = services.placed.stopCopies();
   (services.browserData ?? services.browsers)?.closeAll();
   services.taskCommands?.close();
@@ -84,12 +84,12 @@ async function quiesce(services: CoreServices, stopCopies: () => void): Promise<
   services.sql.dispose();
   services.automaticPlacement.dispose();
   const records = services.recordReader.dispose();
-  await Promise.all([firstmate, crew, placedCopies, records, usageSent, panels]);
-  // After the last turn and crewmate, which may still close a task as they
+  await Promise.all([gm, studio, placedCopies, records, usageSent, panels]);
+  // After the last turn and helper, which may still close a task as they
   // end: each close's sweep records the jobs it kept as this computer's,
   // which the stop then names under the entry it makes.
   await services.leftovers.allSettled();
-  // After the crew too, whose last callbacks may still keep an answer.
+  // After the studio too, whose last callbacks may still keep an answer.
   await services.placed.answersWritten();
   services.stopGitRoute();
 }
@@ -137,13 +137,13 @@ export function askSignInsAgainAt(
     );
   ask();
   subscribe((channel) => {
-    if (channel === "inf:quota" || channel === "inf:forges") ask();
+    if (channel === "gm:quota" || channel === "gm:forges") ask();
   });
 }
 
 /**
  * Your other devices the move asks to check its new computer (`devicesReach`): computers that run work by
- * `inf:home:dial`, and windows and phones by the home's own window ask, each listing its own change.
+ * `gm:home:dial`, and windows and phones by the home's own window ask, each listing its own change.
  */
 export function devicesReachHost(
   services: Pick<CoreServices, "computers" | "workDevices">,
@@ -153,7 +153,7 @@ export function devicesReachHost(
     (change: string) =>
     async (deviceId: string, name: string, dialAsk: HomeDialAsk): Promise<unknown> =>
       (
-        await viewWindows?.ask({ deviceId, name }, "inf:devices:reach", [dialAsk], undefined, {
+        await viewWindows?.ask({ deviceId, name }, "gm:devices:reach", [dialAsk], undefined, {
           change,
           waitMs: DEVICE_REACH_WAIT_MS,
         })
@@ -195,7 +195,7 @@ export function outgoingHomeMove(
   emit: CoreEventSink,
   onHomeMoved: (handOver: HomeHandOver | null) => void,
   stopCopies: () => void = () => {},
-  /** The windows this home asks, by the same asks the first mate's own go through. */
+  /** The windows this home asks, by the same asks the GM's own go through. */
   viewWindows?: Pick<ViewWindows, "ask">,
 ): OutgoingHomeMove {
   const userData = services.paths.userData;
@@ -216,7 +216,7 @@ export function outgoingHomeMove(
     computer: (deviceId) => {
       const device = services.computers.list().find((each) => each.id === deviceId);
       // Named as its row in Settings, Devices names it. This computer's own
-      // work service, beside the first mate after a join that failed, is no
+      // work service, beside the GM after a join that failed, is no
       // computer to move to.
       return device && device.id !== serviceBeside(userData, (id) => services.devices.keyPinOf(id))
         ? {
@@ -322,9 +322,9 @@ export function outgoingHomeMove(
       }
       return found;
     },
-    moveTask: (taskId, to) => services.supervisor.moves.requestComputerMove(taskId, to, "captain"),
+    moveTask: (taskId, to) => services.supervisor.moves.requestComputerMove(taskId, to, "person"),
     cancelTask: (taskId) => {
-      void services.supervisor.moves.cancelComputerMove(taskId, "captain");
+      void services.supervisor.moves.cancelComputerMove(taskId, "person");
     },
     projects: () => {
       const projects = services.repos
@@ -356,7 +356,7 @@ export function outgoingHomeMove(
             : signIn.name,
       }));
     },
-    firstMateProvider: () => services.settings.getFirstmateModel()?.provider ?? null,
+    gmProvider: () => services.settings.getGmModel()?.provider ?? null,
     signInsThere: async (deviceId) => {
       const there = await services.deviceSignIns.signInsOf(deviceId);
       if (!there) return null;
@@ -412,7 +412,7 @@ export function outgoingHomeMove(
             (
               await viewWindows.ask(
                 { deviceId: paired, name: deviceLabel(controller) },
-                "inf:devices:confirm-move",
+                "gm:devices:confirm-move",
                 [challenge],
                 undefined,
                 { change: MOVE_FROM_A_VIEW },
@@ -461,10 +461,10 @@ export function outgoingHomeMove(
     tellMoved: (moved) => services.workDevices.tellMoved(moved),
     onMoved: (handOver) => onHomeMoved(handOver),
     onStopped: () => onHomeMoved(null),
-    emit: (progress) => emit("inf:home-move:progress", progress),
+    emit: (progress) => emit("gm:home-move:progress", progress),
     stagingDir: homeMoveStaging(userData),
     cleanupOffered: () => services.runbooks.offers().has(CLEANUP_LOOK_OFFER),
     askLook: (look) =>
-      services.firstmate.notifyOp({ facts: { kind: "move-space-asked", ...look } }, "agent"),
+      services.gm.notifyOp({ facts: { kind: "move-space-asked", ...look } }, "agent"),
   });
 }

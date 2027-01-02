@@ -2,7 +2,7 @@ import type { TagCheckReach } from "@shared/tagCheck";
 import { seatWords } from "../axi/appToolWords";
 
 /**
- * The facts a Suggest tags press carries into the first mate's turn
+ * The facts a Suggest tags press carries into the GM's turn
  * (docs/task-tags.md, "Suggesting tags"), read when the home took the
  * press: which project, how many tasks each check reach holds, and whether
  * Tag tasks automatically asks now and who answers.
@@ -20,7 +20,7 @@ export type TagSuggestionFacts = {
 };
 
 /** The note's opening words, which a scripted stand-in reads to know the press sent the turn. */
-// i18n-exempt: a marker served only to the first mate
+// i18n-exempt: a marker served only to the GM
 export const TAG_SUGGESTION_MARKER = "[tag suggestion request]";
 
 /**
@@ -29,13 +29,13 @@ export const TAG_SUGGESTION_MARKER = "[tag suggestion request]";
  * home of the steps, so they cost nothing until someone presses it.
  */
 export function tagSuggestionNote(facts: TagSuggestionFacts): string {
-  // i18n-exempt: served only to the first mate, which reads English
+  // i18n-exempt: served only to the GM, which reads English
   const who = facts.answerer ?? "the user's own models";
-  // i18n-exempt: served only to the first mate, which reads English
+  // i18n-exempt: served only to the GM, which reads English
   const check = facts.auto
     ? `Tag tasks automatically is on, answered by ${who}. Check existing tasks would make one decision model request per task: open tasks ${facts.reaches.open}; open and done in the last 7 days ${facts.reaches.week}; every task ${facts.reaches.all}.`
     : "Tag tasks automatically is off, so new tasks get no tags on their own and nothing can check existing tasks: say so on the card and leave the check question out.";
-  // i18n-exempt: served only to the first mate, which reads English
+  // i18n-exempt: served only to the GM, which reads English
   return [
     `${TAG_SUGGESTION_MARKER} The user pressed Suggest tags for project ${facts.name} (key ${facts.key}, id ${facts.projectId}), which has no tags. ${check}`,
     `1. List the project's open tasks with ${seatWords("the tasks tool")}, and its done tasks too when fewer than 20 are open. A list row gives a task's title, not its goal or dates, so propose from the titles and read a sample of tasks by key for their goals, keeping done tasks a key read shows closed in the last 30 days.`,

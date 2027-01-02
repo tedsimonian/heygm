@@ -4,7 +4,7 @@ import { cutText, cutTextEnd } from "@shared/textCut";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { newestClientTranscript, seatSessionFiles } from "../claude/claudeTranscript";
 import { redactDeep, redactObserveText } from "../observe/redact";
-import { type AppPaths, crewmateSessionsDir } from "../paths";
+import { type AppPaths, helperSessionsDir } from "../paths";
 import {
   CLIENT_INTERRUPT_NOTICE,
   CLIENT_NOTICE,
@@ -14,8 +14,8 @@ import {
   sessionOffsetAfter,
   timeOf,
 } from "../storage/sessionReader";
-import { FIRSTMATE_USAGE_TASK_ID } from "../storage/usageStore";
-import { crewSessionFiles } from "../tasks/crewTranscript";
+import { GM_USAGE_TASK_ID } from "../storage/usageStore";
+import { studioSessionFiles } from "../tasks/studioTranscript";
 
 type JsonRecord = Record<string, unknown>;
 
@@ -106,8 +106,8 @@ export class SessionWords {
 }
 
 /**
- * The app's own records of a task's turns: a crewmate's as its Crewmate tab
- * reads them, and the first mate's from its seat's records, with its Claude
+ * The app's own records of a task's turns: a helper's as its Helper tab
+ * reads them, and the GM's from its seat's records, with its Claude
  * seat's own transcript where that holds more.
  */
 export function appSessionWords<Task>(
@@ -116,16 +116,16 @@ export function appSessionWords<Task>(
   transcriptOf: (task: Task) => { path: string | null },
 ): SessionWords {
   return new SessionWords((taskId, since) => {
-    if (taskId === FIRSTMATE_USAGE_TASK_ID)
+    if (taskId === GM_USAGE_TASK_ID)
       return [
-        ...sessionFilesIn(paths.firstmateSessionsDir),
-        ...seatSessionFiles(paths.firstmateClaudeDir, since, (sessionId) =>
-          newestClientTranscript(defaultClaudeConfigDir(), paths.firstmateHomeDir, sessionId),
+        ...sessionFilesIn(paths.gmSessionsDir),
+        ...seatSessionFiles(paths.gmClaudeDir, since, (sessionId) =>
+          newestClientTranscript(defaultClaudeConfigDir(), paths.gmHomeDir, sessionId),
         ),
       ];
     const task = taskOf(taskId);
-    return crewSessionFiles(
-      crewmateSessionsDir(paths, taskId),
+    return studioSessionFiles(
+      helperSessionsDir(paths, taskId),
       task ? transcriptOf(task).path : null,
     );
   });

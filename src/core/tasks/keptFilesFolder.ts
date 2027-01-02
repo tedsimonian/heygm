@@ -13,7 +13,7 @@ import { z } from "zod";
 import { lstat, mkdir, rename, rm } from "../plainFs";
 import { HANDOVER_IN_DIR_NAME } from "./handoverFiles";
 import { NEVER_KEPT_PARTS, sizeOf, trashParts } from "./taskLeftovers";
-import { OLDER_TEMP_MARKER_NAME, TEMP_DIR_NAME, TEMP_MARKER_NAME } from "./taskTemp";
+import { TEMP_DIR_NAME, TEMP_MARKER_NAME } from "./taskTemp";
 
 /**
  * The Kept working files folder's layout, which its one owner on every
@@ -38,7 +38,7 @@ export const keptEntrySchema = z.object({
   /**
    * The home's clock when the first of these files moved here since the
    * person's last Remove, which a later Remove compares with (`keptBy`).
-   * Absent from entries the first mate's computer kept before it recorded
+   * Absent from entries the GM's computer kept before it recorded
    * any Remove's time.
    */
   keptAt: z.number().optional(),
@@ -185,11 +185,7 @@ export async function keepParts(options: {
 }): Promise<{ keptFiles: string[]; removedFiles: string[]; bytes: number; removedBytes: number }> {
   const { folder, names, trash } = options;
   const never = names.filter(
-    (name) =>
-      NEVER_KEPT_PARTS.has(name) ||
-      options.derived?.has(name) ||
-      name === TEMP_MARKER_NAME ||
-      name === OLDER_TEMP_MARKER_NAME,
+    (name) => NEVER_KEPT_PARTS.has(name) || options.derived?.has(name) || name === TEMP_MARKER_NAME,
   );
   const keep = names.filter((name) => !never.includes(name));
   const removedBytes = await trashParts(

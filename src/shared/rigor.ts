@@ -1,9 +1,9 @@
 import { z } from "zod";
 
 /**
- * Delivery rigor: how carefully a crewmate ships (captain-approved tiers,
+ * Delivery rigor: how carefully a helper ships (person-approved tiers,
  * 2026-09-19; `docs/delivery-rigor.md` is the one home). Three tiers,
- * derived by the HOST at dispatch - never judged by the Firstmate, the same
+ * derived by the HOST at dispatch - never judged by the GM, the same
  * way the intelligence tier is computed from the work's shape and never
  * judged (routing S2). This module is the shared vocabulary and the pure
  * derivation; the supervisor stamps the answer on the work's shape
@@ -15,11 +15,11 @@ export type Rigor = z.infer<typeof rigorSchema>;
 
 /**
  * Everything the derivation is made from. Each field is a fact the host
- * holds at dispatch: whether the work is gated, the captain's own words on
+ * holds at dispatch: whether the work is gated, the person's own words on
  * care (`rigor_ask`), and a rigor the repository itself declares: the one
  * its own applied `.heygm/settings.json` sets, else `repos.rigor`
  * (migration 36 - set by talking through `app_change project-settings`;
- * null = derive). Nothing else moves the rigor (captain ruling,
+ * null = derive). Nothing else moves the rigor (person ruling,
  * 2026-09-19): not the intelligence tier, not the kind, and not an
  * escalation - rejecting a result routes a stronger model, never more
  * ceremony.
@@ -46,18 +46,18 @@ export type RigorDecision = {
 };
 
 /**
- * The derivation, in the captain's order (revised ruling, 2026-09-19): the
+ * The derivation, in the person's order (revised ruling, 2026-09-19): the
  * first rule that applies wins.
  *
  *   1. nothing at all when the work is not gated;
- *   2. the captain's ask, in words;
+ *   2. the person's ask, in words;
  *   3. the repository's own standing rigor, set by talking
  *      (`app_change project-settings rigor`);
  *   4. standard - every repository's default, whatever its posture.
  *
  * The posture never lowers it: on local-only work `reviewed`'s review comes
  * before the local merge, as it comes before the push on a pull request
- * (the captain's choice on INF-7174).
+ * (the person's choice on an earlier task).
  */
 export function rigorFor(input: RigorInput): RigorDecision {
   if (!input.gated) {
@@ -74,9 +74,9 @@ export function rigorFor(input: RigorInput): RigorDecision {
 
 /**
  * The evidence contract's five headings, in the order a standard or reviewed
- * change carries them in its REPORT and its PR body (the crewmate prompt and
+ * change carries them in its REPORT and its PR body (the helper prompt and
  * `renderRigorSection` ask for exactly this). Phase 3 also asked for them in
- * the completion card's open body; captain lock 3 of 2026-09-19 took that
+ * the completion card's open body; person lock 3 of 2026-09-19 took that
  * back, so no lint reads them any more and `scoreRigor` counts them on the
  * report.
  */
@@ -126,13 +126,13 @@ export function carriesEvidenceHeadings(headings: string[]): boolean {
 }
 
 /**
- * The evidence headings in a crewmate's REPORT (contract v3.6, captain lock
+ * The evidence headings in a helper's REPORT (contract v3.6, person lock
  * 3 of 2026-09-19). The five headings left the completion card's open body -
  * the card was the third copy of a record the report and the PR body already
  * carried, and the lint asking for it is what made the app's most common
  * card a document - and stayed required where they always mattered. So the
  * rigor numbers read them here: a report is plain text, so a heading is a
- * LINE that is the heading and nothing else, however the crewmate marked it
+ * LINE that is the heading and nothing else, however the helper marked it
  * up (`## Verified`, `**Verified**`, `Verified:`, or the bare word). A
  * sentence that merely mentions one is not a heading, which is the whole
  * reason this is a line rule rather than a search.
@@ -208,14 +208,14 @@ export type FindingAction = z.infer<typeof findingActionSchema>;
 
 /**
  * One finding a reviewer substantiated, as the typed review record carries
- * it (INF-1875): what it is, how much it matters, where it sits and what
+ * it: what it is, how much it matters, where it sits and what
  * should be done about it. The record is the verdict; the host never reads
  * a finding off a line of the report.
  */
 /**
- * One typed finding (INF-1875). The brief says what each severity and action
- * means; a nested description never reaches a Claude crewmate and would
- * only spend the crewmate's fixed context.
+ * One typed finding. The brief says what each severity and action
+ * means; a nested description never reaches a Claude helper and would
+ * only spend the helper's fixed context.
  */
 export const reviewFindingSchema = z.object({
   id: z.string().trim().min(1).max(64),
@@ -238,9 +238,9 @@ export function renderFinding(finding: ReviewFinding): string {
 }
 
 /**
- * Whether a set of findings holds the merge (the no-mistakes blocking
- * rule, captain-approved 2026-09-19): an error or warning severity blocks,
- * and so does an ask-user action at any severity - the captain has a
+ * Whether a set of findings holds the merge
+ * (person-approved 2026-09-19): an error or warning severity blocks,
+ * and so does an ask-user action at any severity - the person has a
  * question to answer. Info findings with no ask never block.
  */
 export function findingsBlock(
@@ -255,12 +255,12 @@ export function findingsBlock(
 }
 
 /**
- * The review verdict a typed review record declares (INF-1875): the code
+ * The review verdict a typed review record declares: the code
  * judgment is the verdict - clear is a pass - and nothing is parsed off the
  * report's words. The record cannot contradict itself: the writer refuses
  * clear code beside a finding that blocks, and code findings none of
  * which block (`recordValidation`), so info findings ride a clear review
- * and never block (the no-mistakes rule).
+ * and never block.
  */
 export const REVIEW_VERDICT_OF_CODE = {
   clear: "pass",

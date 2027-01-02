@@ -9,7 +9,7 @@ import { NoticeStrip } from "./NoticeStrip";
 import { useShellStore } from "./store";
 
 /**
- * Why this computer's work for the first mate it joined does not run
+ * Why this computer's work for the GM it joined does not run
  * (docs/view.md, "A Mac that runs work"; design skill
  * `components/devices/DevicesTab`, "A Mac that has not finished setting
  * up"): under the input of a window that controls another computer and runs

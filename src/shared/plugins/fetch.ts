@@ -3,12 +3,12 @@ import { z } from "zod";
 /**
  * The mediated fetch verb's wire shapes (D6, proposal section 5.3): what a
  * frame may ask the host to send on its behalf, and what comes back. These
- * are the request/response halves of `inf.fetch`, and of the core channel
+ * are the request/response halves of `gm.fetch`, and of the core channel
  * that carries it - one definition for both ends.
  *
  * The core refuses every call (`src/core/plugins/mediatedFetch.ts`): the
  * per-plugin hosts and keys are retired, and a panel reaches a service
- * outside the captain's projects through an integration. The shapes stay
+ * outside the person's projects through an integration. The shapes stay
  * until a major contract change removes the channel and the verb.
  */
 

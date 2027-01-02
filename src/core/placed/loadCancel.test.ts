@@ -6,13 +6,13 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { LoadLine } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// INF-10198 finding 2, the captain's pick to build it: crewmates stopped their own heavy runs
+// The person's pick to build it: helpers stopped their own heavy runs
 // with pkill on command text and ended other tasks' runs. Two rules follow from it, each
 // checked here on the real LoadLine with its process table and group signals stood in:
 // only the task that owns a run can cancel it or see it, and a cancelled run keeps no place
 // in the line whatever order its group's end, the sampler's pass and its wrapper's held
 // claim come in (docs/heavy-runs.md, "Cancelling a run").
-// Fixture: recorded Mac ps rows, a crewmate's wrapper (parent 4210) leading each run's group,
+// Fixture: recorded Mac ps rows, a helper's wrapper (parent 4210) leading each run's group,
 // and the 14-processor reading with 9.5 idle, so a 4-processor run starts and 6-processor
 // runs wait behind it.
 

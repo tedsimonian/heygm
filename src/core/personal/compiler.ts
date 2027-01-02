@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, realpath, stat, writeFile } from "node:fs/promises";
 import { builtinModules, createRequire } from "node:module";
 import { basename, dirname, extname, isAbsolute, join, relative, resolve } from "node:path";
-import { ownHostModule } from "@shared/codeNames";
 import {
   type HostModuleKey,
   PERSONAL_CONTRACTS_MODULE,
@@ -33,7 +32,7 @@ import type TypeScript from "typescript";
  * - nothing else: no npm package, no host path, no file that leaves the
  *   extension directory (through `..` or a symlink), no dynamic `import()`.
  *
- * Every panel runs in the frame realm (INF-2205 piece C: the captain's own,
+ * Every panel runs in the frame realm (the person's own,
  * the ones he added and the app's own alike), so host modules are rewritten
  * to the lib the shell serves at `app-frame://lib/<key>.mjs`, each of which
  * default-exports a namespace; a named import becomes a destructuring of
@@ -46,7 +45,7 @@ import type TypeScript from "typescript";
  * the same allowlist and the same hash, so a panel and its cards are one
  * version and a panel added from elsewhere has its cards pinned with it.
  *
- * A panel may bring its own stylesheet (FI3-1014 piece 6): a local
+ * A panel may bring its own stylesheet: a local
  * `import styles from "./board.css"` is admitted as TEXT - the file becomes
  * a module whose default export is its contents (`board.css.mjs`), which
  * the panel puts in a `<style>` of its own - so a stylesheet is a file of
@@ -368,16 +367,14 @@ async function rewriteImports(input: RewriteInput): Promise<{ output: string; lo
       });
       continue;
     }
-    // Another spelling's name for a host module is the same module (`@heygm/ui`).
-    const named = ownHostModule(specifier);
-    if (named === PERSONAL_CONTRACTS_MODULE) {
+    if (specifier === PERSONAL_CONTRACTS_MODULE) {
       refuse(`${where} imports "${specifier}" as a value; it is type-only (use \`import type\`)`);
     }
     if (input.kind === "server") {
       if (specifier.startsWith("node:") || builtinModules.includes(specifier)) continue;
       refuse(`${where} imports "${specifier}", which a server module cannot use (${allowed})`);
     }
-    const key = (PERSONAL_HOST_MODULES as Record<string, HostModuleKey | undefined>)[named];
+    const key = (PERSONAL_HOST_MODULES as Record<string, HostModuleKey | undefined>)[specifier];
     if (!key) {
       refuse(`${where} imports "${specifier}", which a panel cannot use (${allowed})`);
     }
@@ -385,7 +382,7 @@ async function rewriteImports(input: RewriteInput): Promise<{ output: string; lo
       refuse(`${where} re-exports "${specifier}"; import it and export your own names`);
     }
     const importNode = node as TypeScript.ImportDeclaration;
-    const local = `__fm_host${hostImportIndex++}`;
+    const local = `__gm_host${hostImportIndex++}`;
     const url = frameLibHostModuleUrl(key as HostModuleKey);
     const lines = [`import ${local} from ${JSON.stringify(url)};`];
     const clause = importNode.importClause;
@@ -483,7 +480,7 @@ function contentHash(kind: PersonalModuleKind, modules: readonly GraphModule[]):
   hash.update(`${kind}\0`);
   // A panel's output points its host imports at the frame realm's lib, so
   // it is a version of its own, apart from the in-window output a panel of
-  // the captain's had before every panel drew in a frame.
+  // the person's had before every panel drew in a frame.
   if (kind === "panel") hash.update("frame\0");
   for (const module of modules) {
     hash.update(`${module.relative}\0${module.source}\0`);

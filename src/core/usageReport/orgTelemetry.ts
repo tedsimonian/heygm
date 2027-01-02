@@ -9,7 +9,7 @@ import {
   type AuditEvent,
 } from "@shared/auditEvents";
 import { isAuthFailureMessage, isOutOfCreditsRefusal } from "@shared/authFailure";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { MANAGED_POLICY_KEYS, type ManagedPolicy, POLICY_KEY_RULES } from "@shared/managedPolicy";
 import { cutText } from "@shared/textCut";
 import type { UsageReporting, UsageReportingRefusalReason, UsageWorkKind } from "@shared/usage";
@@ -88,7 +88,7 @@ export type OrgTelemetryOptions = {
   policy(): ManagedPolicy;
   /** The run note's answer: the previous run here ended without stopping in order. */
   lastRunEndedUnexpectedly: boolean;
-  /** Who a session's owner works for: the first mate, a crewmate or other. */
+  /** Who a session's owner works for: the GM, a helper or other. */
   roleOf(owner: string): UsageRole;
   /** A task's saved kind of work, where this computer keeps the task's record. */
   workKindOf(owner: string): UsageWorkKind | null;
@@ -117,7 +117,7 @@ export type OrgTelemetryOptions = {
  * Code setup; and the report's own batches to that setup, kept on disk until
  * the collector takes them. Built once on every computer by
  * `createOrgTelemetry`, which the home's `homeOrgTelemetry` and the work
- * mode's `startHelper` both call.
+ * mode's `startWorkMode` both call.
  */
 export class OrgTelemetry {
   readonly spool: ManagedSpool;
@@ -180,7 +180,7 @@ export class OrgTelemetry {
   }
 
   /** A broadcast event: a task that ends failed where this computer keeps its record. */
-  heard(event: FmEvent): void {
+  heard(event: GmEvent): void {
     if (event.type !== "task_finished" || event.status !== "failed") return;
     this.addError({
       source: "task",
@@ -360,7 +360,7 @@ export class OrgTelemetry {
         kind: turnFailureKind(event, model?.provider),
         role: this.options.roleOf(owner),
         workKind: this.options.workKindOf(owner),
-        ...(this.options.roleOf(owner) === "firstmate" ? {} : { task: this.taskOf(owner) }),
+        ...(this.options.roleOf(owner) === "gm" ? {} : { task: this.taskOf(owner) }),
         harness,
         ...(model ? { provider: model.provider, model: model.id } : {}),
         message: event.error,
@@ -608,7 +608,7 @@ export class OrgTelemetry {
  * reading their words.
  */
 export function turnFailureKind(
-  event: Extract<FmEvent, { type: "turn_failed" }>,
+  event: Extract<GmEvent, { type: "turn_failed" }>,
   provider: string | undefined,
 ): string {
   if (event.cutOff) return event.cutOff.class;

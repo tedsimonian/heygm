@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { APP_IDENTITIES, OWN_IDENTITY } from "@shared/codeNames";
+import { APP_IDENTITY } from "@shared/codeNames";
 import { DEFAULT_BINDINGS } from "@shared/keyboard";
 import { DEFAULT_SAVED_KEYMAP, resolveBindings } from "@shared/keymap";
 import type { Menu, MenuItemConstructorOptions } from "electron";
@@ -91,7 +91,7 @@ describe("the Help menu", () => {
     expect(shell).toHaveBeenCalledWith("whats-new.show");
   });
 
-  // The captain's INF-6172 answer: Send Feedback in the Help menu starts /feedback.
+  // The person's an earlier task answer: Send Feedback in the Help menu starts /feedback.
   it("tells the page to start /feedback from Send Feedback", () => {
     const { shell, menuActions } = actions(false);
     const [, feedback] = submenu(
@@ -132,7 +132,7 @@ describe("the Help menu", () => {
   });
 });
 
-// The captain's INF-2670 answer: Check for Updates… under About, running the
+// The person's an earlier task answer: Check for Updates… under About, running the
 // same command as command search, greyed out on a copy that cannot check.
 describe("Check for Updates…", () => {
   const checkItem = (menuActions: AppMenuActions) =>
@@ -228,7 +228,7 @@ describe("Electron's own menu, named as macOS names the app", () => {
     ],
   } as unknown as Menu;
 
-  it.each(Object.values(APP_IDENTITIES[OWN_IDENTITY].app))(
+  it.each(Object.values(APP_IDENTITY.app))(
     "reads %s in the app menu's title, About, Hide and Quit, and changes nothing else",
     (name) => {
       const menu = namedMenuTemplate(electronMenu, { electron: packageName, app: name });

@@ -13,8 +13,8 @@ import { type ActionWrite, type ApiWrite, cover, type OutsideCaller } from "./ou
 
 /**
  * Bounded check of the one consent check (part 2 of the approved plan for
- * one consent model, INF-8232): `cover` alone decides whether an outside
- * write goes without the captain's click. Each `it` names the plan's rule
+ * one consent model): `cover` alone decides whether an outside
+ * write goes without the person's click. Each `it` names the plan's rule
  * it owns; R6 is owned by lastingYes.bounded.test.ts, and R3's merge and
  * default-branch parts and R7 by sentOnce.bounded.test.ts, beside this file.
  *
@@ -24,26 +24,26 @@ import { type ActionWrite, type ApiWrite, cover, type OutsideCaller } from "./ou
  * R4: a typed yes covers a write only when its sign-in, action, place, the
  *     action's description and its rule mark all match the yes; the
  *     Settings rule covers the whole action, so its place does not matter.
- * R5: a yes in words passes only the writes the captain's answer A allows:
+ * R5: a yes in words passes only the writes the person's answer A allows:
  *     on the task's own project or through the github.com sign-in.
  * Ask first for answers: a task that only answers sends no change on a yes
  *     kept for any task (the Settings rule, the group rule, Always allow
  *     here), and no model may place it in a job; its reads, a place that
- *     asks the captain itself and Allow for this task are unchanged.
+ *     asks the person itself and Allow for this task are unchanged.
  * R8 (part 3): a yes from the action gate passes no write named with it.
  * And the split part 3 closes: one write to another repository that goes
  * on a place yes as an action call now asks through that same connection
  * as an API write. R2 is owned by oneCard.bounded.test.ts, which drives
- * both tools. Every crewmate here works under Full access;
- * mode.bounded.test.ts owns what the crew's mode changes (R9, step 3).
+ * both tools. Every helper here works under Full access;
+ * mode.bounded.test.ts owns what the studio's mode changes (R9, step 3).
  */
 
 const EFFECTS = ["reads", "changes", "sends"] as const;
 const BOOLS = [false, true] as const;
 
-/** Every caller of an action call: the first mate, a panel, a crewmate, one that only answers, a reader's crewmate. */
+/** Every caller of an action call: the GM, a panel, a helper, one that only answers, a reader's helper. */
 const ACTION_CALLERS: OutsideCaller[] = [
-  { kind: "firstmate" },
+  { kind: "gm" },
   { kind: "panel" },
   { kind: "task", taskId: "t-1", reader: false, mode: "full" },
   { kind: "task", taskId: "t-1", reader: false, mode: "full", answers: true },
@@ -98,7 +98,7 @@ describe("one check for an action call", () => {
                     });
                     const reader = caller.kind === "task" && caller.reader;
                     if (reader) {
-                      // Only a read the captain Always allowed themselves runs, on a place that does not pass it on.
+                      // Only a read the person Always allowed themselves runs, on a place that does not pass it on.
                       const runs = effect === "reads" && !passesOn && rule;
                       expect(answer, label).toEqual(
                         runs ? { goes: "reader" } : { asks: true, screen: false },
@@ -110,7 +110,7 @@ describe("one check for an action call", () => {
                       ).toEqual([]);
                       continue;
                     }
-                    // Allow for this task covers only its own task's crewmate.
+                    // Allow for this task covers only its own task's helper.
                     // A change from a task that only answers never goes on a yes kept for any task.
                     const askFirst =
                       caller.kind === "task" && caller.answers === true && effect !== "reads";
@@ -345,7 +345,7 @@ describe("one check over the kept typed yeses", () => {
     at: IntegrationActionSpec,
     input: unknown,
   ): ActionWrite["yeses"] {
-    // GitHub's binding declares no place that asks the captain itself.
+    // GitHub's binding declares no place that asks the person itself.
     const row = { ref, binding: {}, connection: { actions: [at] } };
     return {
       rule: () => yeses.ruleAllows(ref, at),
@@ -362,7 +362,7 @@ describe("one check over the kept typed yeses", () => {
 
   /**
    * The yeses kept for one place through their one writer: Always allow
-   * here, and Allow for this task as the captain's click keeps it.
+   * here, and Allow for this task as the person's click keeps it.
    */
   function kept() {
     const store = new IntegrationSettingsStore(scratchDir("heygm-cover-yeses-"));
@@ -435,7 +435,7 @@ describe("one check over the kept typed yeses", () => {
                 sameMark,
               });
               cases++;
-              expect(cover(request, { kind: "firstmate" }), label).toEqual(
+              expect(cover(request, { kind: "gm" }), label).toEqual(
                 all ? { goes: "place" } : { asks: true, screen: false },
               );
               // With the place forgotten, only the task's own yes is left to cover it.
@@ -593,7 +593,7 @@ describe("an Off action and every typed yes", () => {
         keep: (_taskId, ask) => {
           kept.set(ask.id, ask);
         },
-        keepForFirstmate: (ask) => {
+        keepForGm: (ask) => {
           kept.set(ask.id, ask);
           return `integration-ask-${ask.id}`;
         },
@@ -623,7 +623,7 @@ describe("an Off action and every typed yes", () => {
     };
     const calls = {
       task: () => integrations.forTask("t-1").call("GitHub", "write", input, undefined, reason),
-      firstmate: () => integrations.call({ kind: "firstmate" }, "GitHub", "write", input, reason),
+      gm: () => integrations.call({ kind: "gm" }, "GitHub", "write", input, reason),
       panel: () =>
         integrations
           .forPanel({
@@ -649,10 +649,10 @@ describe("an Off action and every typed yes", () => {
   it("R3: an Off action runs for no caller, whichever typed yeses were kept for it", async () => {
     let cases = 0;
     for (let held = 0; held < 2 ** FORMS.length; held++)
-      for (const caller of ["task", "firstmate", "panel"] as const) {
+      for (const caller of ["task", "gm", "panel"] as const) {
         const f = service();
         const has = (form: (typeof FORMS)[number]) => (held & (1 << FORMS.indexOf(form))) !== 0;
-        // Each yes is kept through the captain's own click, as the app keeps it.
+        // Each yes is kept through the person's own click, as the app keeps it.
         if (has("task")) {
           await f.calls.task();
           await f.integrations.sendAsk("t-1", f.latest(), "task");
@@ -673,7 +673,7 @@ describe("an Off action and every typed yes", () => {
         }
         if (has("rule")) f.integrations.setRule("github", "write", true);
         const label = JSON.stringify({ caller, held: FORMS.filter(has) });
-        // Before the switch, the yeses kept let the call run: the rule and a place for anyone, the task yes for its crewmate.
+        // Before the switch, the yeses kept let the call run: the rule and a place for anyone, the task yes for its helper.
         const covers = has("rule") || has("place") || (has("task") && caller === "task");
         const ranBefore = f.writes.length;
         await f.calls[caller]();
@@ -696,7 +696,7 @@ describe("an Off action and every typed yes", () => {
 
 /**
  * Bounded check of group rules (docs/integrations.md, "Group rules"; the
- * captain's answers on the group-rules plan: Changes sets reads and changes
+ * person's answers on the group-rules plan: Changes sets reads and changes
  * and leaves destructive tools and sends on their own rule, and a tool the
  * server adds later takes its group's rule at once).
  *
@@ -791,7 +791,7 @@ describe("a group press and its standing rule", () => {
             if (start & (1 << i)) f.service.setRule("mcp-tracker", spec.name, true);
           });
           const before = f.rules();
-          // Worked out from the captain's answers, not from the code.
+          // Worked out from the person's answers, not from the code.
           const sets = kinds.map((kind) => EFFECT_OF[kind] === press.effect && kind !== "destroy");
           const refused = (press.allowed && press.effect === "sends") || !sets.some(Boolean);
           const label = JSON.stringify({ kinds, start, press });
@@ -817,13 +817,13 @@ describe("a group press and its standing rule", () => {
   });
 
   /*
-   * G2's rule, from the captain's answer "Yes: it takes its group's rule at
+   * G2's rule, from the person's answer "Yes: it takes its group's rule at
    * once" and the plan's "a reworded tool asks again": a tool the server
    * adds takes its group's standing rule, Always allowed or asking, at once
    * and keeps it until a press on its own group or its own line sets it, so
    * a press on another group changes nothing for it; never when destructive
    * or a send; and a tool that was there at a press asks once reworded,
-   * while one following its group keeps following (the captain's answer on
+   * while one following its group keeps following (the person's answer on
    * the review of group rules: "Leave it as built").
    */
   it("G2: after any two presses, a tool added before or after the second follows its group only when allowed and not destructive or a send, and a reworded tool asks", () => {

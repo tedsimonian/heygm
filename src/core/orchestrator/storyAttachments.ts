@@ -97,7 +97,7 @@ export class StoryAttachments {
         state: "sending",
       };
       this.keepReceipt(story, branch, at, receipt);
-      noteStep(`uploading media ${index + 1} of ${assets.length} to ${words.place}`); // i18n-exempt: a step served to the crew
+      noteStep(`uploading media ${index + 1} of ${assets.length} to ${words.place}`); // i18n-exempt: a step served to the studio
       try {
         const uploaded = await forge.attachments.upload(destination, {
           bytes,

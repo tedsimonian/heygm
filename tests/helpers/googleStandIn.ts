@@ -1,5 +1,5 @@
 /**
- * A stand-in Google for the Google integration's tests (INF-784): Google's
+ * A stand-in Google for the Google integration's tests: Google's
  * sign-in for an installed app (the consent page, the token endpoint with
  * PKCE, renewal and revocation), Gmail's profile, which the sign-in reads
  * the account from, an attached file's bytes from Gmail's own API, and

@@ -1,28 +1,28 @@
 /**
  * Whose land a local merge's receipt names, and that every land the app
- * makes counts as the captain's merge for project files: only a land the
- * captain's merge card click sent names him (INF-14971), and the app's land
- * under autonomy and the first mate's count the same as his click
- * (INF-14974, the captain's words: "Autonomy merges should count the same as
+ * makes counts as the person's merge for project files: only a land the
+ * person's merge card click sent names him, and the app's land
+ * under autonomy and the GM's count the same as his click
+ * (the person's words: "Autonomy merges should count the same as
  * merges I clicked myself"; docs/project-files.md, "Which text runs"). A
  * project that lives only on the computer, its task's branch two commits
- * ahead, landed through the real settle over real git: by the captain's
+ * ahead, landed through the real settle over real git: by the person's
  * merge card press, by the app under the project's autonomy, and by the
- * first mate's own settle.
+ * GM's own settle.
  */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
-import { captainMergeCommits } from "../projectFiles/captainMerges";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
+import { personMergeCommits } from "../projectFiles/personMerges";
 import { ChangeStore } from "../storage/changeStore";
 import type { SettleOutcome } from "./settleHost";
 
@@ -30,7 +30,7 @@ import type { SettleOutcome } from "./settleHost";
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 vi.setConfig({ testTimeout: 10_000 });
 
 function git(dir: string, ...args: string[]): string {
@@ -41,10 +41,10 @@ function git(dir: string, ...args: string[]): string {
   ).trim();
 }
 
-/** A local-only task whose crewmate committed a settings change and then another file, its turn over. */
+/** A local-only task whose helper committed a settings change and then another file, its turn over. */
 async function twoCommitsAhead(autonomy: boolean) {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate, { realWorkspace: true });
+  const helper = fakeHelper();
+  const h = setup(helper, { realWorkspace: true });
   const project = gitRepo("tides");
   const { repo } = await h.repos.setup({ kind: "adopt", path: project.dir, name: "tides" });
   h.repos.configure(repo.id, { delivery: "local-only", rigor: "quick" });
@@ -67,7 +67,7 @@ async function twoCommitsAhead(autonomy: boolean) {
   git(worktree, "add", "-A");
   git(worktree, "commit", "-q", "-m", "docs: chart the tides");
   const head = git(worktree, "rev-parse", "HEAD");
-  crewmate.finishPrompt();
+  helper.finishPrompt();
   await tick();
   return { h, repoId: repo.id, taskId, dir: project.dir, from, head };
 }
@@ -115,8 +115,8 @@ describe("a local land's receipt", () => {
       const changes = new ChangeStore(lab.h.db).list();
       const receipt = changes.find((change) => change.taskId === lab.taskId)?.receipt;
       expect(receipt).toMatchObject({ outcome: "merged", sha: lab.head, from: lab.from });
-      expect(receipt?.by).toBe(clicked ? "captain" : undefined);
-      expect(captainMergeCommits(changes, lab.repoId)).toEqual([{ sha: lab.head, from: lab.from }]);
+      expect(receipt?.by).toBe(clicked ? "person" : undefined);
+      expect(personMergeCommits(changes, lab.repoId)).toEqual([{ sha: lab.head, from: lab.from }]);
     },
   );
 });

@@ -12,8 +12,8 @@ import { StandbyStream } from "./stream";
  * Outside request #2057: Kept running lists every kept job under the
  * computer it runs on. The record of kept jobs names the jobs the home runs
  * itself as its own, which a computer taking over from its copy does not
- * run, so only a move carries it (docs/leftover-programs.md, "A first
- * mate's move").
+ * run, so only a move carries it (docs/leftover-programs.md, "A
+ * GM's move").
  */
 it("leaves the record of kept jobs out of a copy, in its full copy and as it changes", async () => {
   const userData = scratchDir("heygm-kept-copy-home-");
@@ -22,10 +22,10 @@ it("leaves the record of kept jobs out of a copy, in its full copy and as it cha
   onTestFinished(() => {
     db.close();
   });
-  const task = join(userData, "crewmates", "t1");
+  const task = join(userData, "helpers", "t1");
   mkdirSync(task, { recursive: true });
   writeFileSync(join(task, "transcript.jsonl"), '{"line":1}\n');
-  const jobs = keptJobsAt(join(userData, "crewmates"));
+  const jobs = keptJobsAt(join(userData, "helpers"));
   const keep = (id: string, label: string) =>
     jobs.record(
       [
@@ -48,7 +48,7 @@ it("leaves the record of kept jobs out of a copy, in its full copy and as it cha
     userData,
     claudeDir: null,
     stagingDir: join(scratchDir("heygm-kept-copy-staging-"), "standby-stream"),
-    pagesDatabases: () => [{ path: "firstmate.db", connection: () => db }],
+    pagesDatabases: () => [{ path: "gm.db", connection: () => db }],
     // As over the connection: the order and its answer cross as JSON.
     ask: async (_deviceId, channel, args) =>
       JSON.parse(
@@ -75,14 +75,14 @@ it("leaves the record of kept jobs out of a copy, in its full copy and as it cha
   stream.start();
   stream.name("mac-mini", true);
   await inSync();
-  expect(holds("crewmates", "t1", "transcript.jsonl")).toBe(true);
+  expect(holds("helpers", "t1", "transcript.jsonl")).toBe(true);
   expect(holds("kept", "jobs.json")).toBe(false);
 
   keep("t2", "weekly sync");
   writeFileSync(join(task, "card.html"), "<p>after the keep</p>");
   await stream.rescan();
   stream.flush();
-  await vi.waitFor(() => expect(holds("crewmates", "t1", "card.html")).toBe(true), {
+  await vi.waitFor(() => expect(holds("helpers", "t1", "card.html")).toBe(true), {
     timeout: 8_000,
   });
   await inSync();

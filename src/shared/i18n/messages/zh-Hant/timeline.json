@@ -1,9 +1,9 @@
 {
   "timelineActorApp": "由程式記錄",
-  "timelineActorCaptain": "由你記錄",
   "timelineActorCardScript": "由卡片的指令碼記錄",
-  "timelineActorCrewmate": "由助手記錄",
-  "timelineActorFirstmate": "由 GM 記錄",
+  "timelineActorGm": "由 GM 記錄",
+  "timelineActorHelper": "由助手記錄",
+  "timelineActorPerson": "由你記錄",
   "timelineActorUnknown": "作者不明",
   "timelineBriefRevised": "任務說明已修訂。",
   "timelineCardChoiceRecommended": "{label}（建議）",

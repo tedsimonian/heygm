@@ -13,10 +13,10 @@ import type { SavedHooks } from "@shared/hooks";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { ResolveClaudeSettings } from "../claude/claudeAccess";
 import { HomeHooks, HooksRefused } from "./homeHooks";
-import { afterCall, beforeCall, type CrewHooks } from "./hookStep";
+import { afterCall, beforeCall, type StudioHooks } from "./hookStep";
 
 /**
- * INF-11292's approved plan, part personal-hooks: "Only a kept copy of the
+ * An approved plan, part personal-hooks: "Only a kept copy of the
  * approved command and files runs; a changed source shows Changed and the
  * approved copy runs until turned on again", "nothing runs until Turn on",
  * and the wire's answers: "exit 2 or deny stops with no yes", "a hook that
@@ -32,7 +32,7 @@ let work: string;
 let saved: SavedHooks;
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), "inf-hooks-"));
+  root = mkdtempSync(join(tmpdir(), "gm-hooks-"));
   home = join(root, "home");
   work = join(root, "work");
   mkdirSync(join(home, ".claude", "hooks"), { recursive: true });
@@ -76,7 +76,7 @@ function store(hooks: unknown): HomeHooks {
   });
 }
 
-function crewHooks(hooks: HomeHooks): CrewHooks {
+function studioHooks(hooks: HomeHooks): StudioHooks {
   return {
     runs: () => hooks.runsFor(null),
     context: { copies: hooks.copies(), owner: "task-1" },
@@ -121,7 +121,9 @@ describe("a person's hook", () => {
     expect(rows.find((row) => row.hook.event === "Stop")?.hook.notRun).toBe("event");
     expect(rows.find((row) => row.hook.event === "PostToolUse")?.hook.notRun).toBe("type");
     // Listed, never turned on: the call goes on to the gate.
-    const ran = await beforeCall(crewHooks(hooks), "pi", work, "bash", { command: "rm -rf build" });
+    const ran = await beforeCall(studioHooks(hooks), "pi", work, "bash", {
+      command: "rm -rf build",
+    });
     expect(ran.stop).toBeUndefined();
   });
 
@@ -146,8 +148,8 @@ describe("a person's hook", () => {
   });
 
   // Only kept copies run: a user hook naming a file from the project's
-  // folder would run what the crewmate's working copy holds, which the
-  // crewmate writes. Claude Code's own documented form is the case here.
+  // folder would run what the helper's working copy holds, which the
+  // helper writes. Claude Code's own documented form is the case here.
   it("lists a user hook naming a project file as not run, since no copy of it can be kept", async () => {
     const hooks = store({
       PostToolUse: [
@@ -218,15 +220,15 @@ describe("a person's hook", () => {
       PreToolUse: [{ matcher: "Bash", hooks: [{ type: "command", command: guard }] }],
     });
     await turnOnFirst(hooks);
-    const stopped = await beforeCall(crewHooks(hooks), "pi", work, "bash", {
+    const stopped = await beforeCall(studioHooks(hooks), "pi", work, "bash", {
       command: "rm -rf build",
     });
     expect(stopped.stop?.answer).toBe("deny");
     expect(stopped.stop?.words).toContain("no bulk deletes");
-    const passed = await beforeCall(crewHooks(hooks), "pi", work, "bash", { command: "ls" });
+    const passed = await beforeCall(studioHooks(hooks), "pi", work, "bash", { command: "ls" });
     expect(passed.stop).toBeUndefined();
     // Its matcher names Bash: a file read is not its call.
-    const read = await beforeCall(crewHooks(hooks), "pi", work, "read", { path: "rm -rf" });
+    const read = await beforeCall(studioHooks(hooks), "pi", work, "read", { path: "rm -rf" });
     expect(read.stop).toBeUndefined();
   });
 
@@ -236,7 +238,7 @@ describe("a person's hook", () => {
       PreToolUse: [{ matcher: "", hooks: [{ type: "command", command: where }] }],
     });
     await turnOnFirst(hooks);
-    const ran = await beforeCall(crewHooks(hooks), "claude", work, "Read", { file_path: "a" });
+    const ran = await beforeCall(studioHooks(hooks), "claude", work, "Read", { file_path: "a" });
     const real = realpathSync(work);
     expect(ran.stop?.words).toContain(`${real}|${work}`);
   });
@@ -250,7 +252,9 @@ describe("a person's hook", () => {
       PreToolUse: [{ matcher: "Bash", hooks: [{ type: "command", command: ask }] }],
     });
     await turnOnFirst(hooks);
-    const asked = await beforeCall(crewHooks(hooks), "claude", work, "Bash", { command: "deploy" });
+    const asked = await beforeCall(studioHooks(hooks), "claude", work, "Bash", {
+      command: "deploy",
+    });
     expect(asked.stop).toMatchObject({ answer: "ask" });
     expect(asked.stop?.words).toContain("deploys need a person");
 
@@ -262,7 +266,7 @@ describe("a person's hook", () => {
       PreToolUse: [{ matcher: "Bash", hooks: [{ type: "command", command: deny }] }],
     });
     await turnOnFirst(denying);
-    const denied = await beforeCall(crewHooks(denying), "claude", work, "Bash", {
+    const denied = await beforeCall(studioHooks(denying), "claude", work, "Bash", {
       command: "git push --force",
     });
     expect(denied.stop?.answer).toBe("deny");
@@ -276,7 +280,7 @@ describe("a person's hook", () => {
     });
     await turnOnFirst(hooks);
     const started = Date.now();
-    const ran = await beforeCall(crewHooks(hooks), "claude", work, "Bash", { command: "ls" });
+    const ran = await beforeCall(studioHooks(hooks), "claude", work, "Bash", { command: "ls" });
     expect(ran.stop?.answer).toBe("deny");
     expect(ran.stop?.words).toContain("time limit");
     expect(Date.now() - started).toBeLessThan(4_000);
@@ -288,8 +292,8 @@ describe("a person's hook", () => {
       PreToolUse: [{ matcher: "Bash", hooks: [{ type: "command", command: guard }] }],
     });
     await turnOnFirst(hooks);
-    const elsewhere: CrewHooks = {
-      ...crewHooks(hooks),
+    const elsewhere: StudioHooks = {
+      ...studioHooks(hooks),
       context: { copies: join(root, "none"), owner: "t" },
     };
     const ran = await beforeCall(elsewhere, "claude", work, "Bash", { command: "ls" });
@@ -308,7 +312,7 @@ describe("a person's hook", () => {
     const [row] = (await hooks.view()).rows;
     expect(row?.state).toBe("changed");
     expect(row?.approved?.files[0]?.sha256).not.toBe(row?.hook.files[0]?.sha256);
-    const kept = await beforeCall(crewHooks(hooks), "pi", work, "bash", {
+    const kept = await beforeCall(studioHooks(hooks), "pi", work, "bash", {
       command: "rm -rf build",
     });
     expect(kept.stop?.answer).toBe("deny");
@@ -316,7 +320,9 @@ describe("a person's hook", () => {
     if (!row) throw new Error("no row");
     await hooks.change({ kind: "on", id: row.hook.id, fingerprint: row.hook.fingerprint });
     expect((await hooks.view()).rows[0]?.state).toBe("on");
-    const now = await beforeCall(crewHooks(hooks), "pi", work, "bash", { command: "rm -rf build" });
+    const now = await beforeCall(studioHooks(hooks), "pi", work, "bash", {
+      command: "rm -rf build",
+    });
     expect(now.stop).toBeUndefined();
   });
 
@@ -361,7 +367,7 @@ describe("a person's hook", () => {
     });
     await turnOnFirst(hooks);
     const after = await afterCall(
-      crewHooks(hooks),
+      studioHooks(hooks),
       "pi",
       work,
       "edit",

@@ -14,11 +14,11 @@ import {
 const LOOK_MS = 1_000;
 
 /**
- * The yes of the work this computer runs for another first mate, as its
+ * The yes of the work this computer runs for another GM, as its
  * window reads and answers it (docs/managed-policy.md, "A yes on this
  * computer"). The work runs in a program of its own, which alone writes
  * `local-yes.json` in its folder: the window reads that file again as it
- * changes, and answers through the run's door, which refuses the crew's
+ * changes, and answers through the run's door, which refuses the studio's
  * programs and takes this window's program, which the run did not start.
  */
 export class WorkLocalYes {

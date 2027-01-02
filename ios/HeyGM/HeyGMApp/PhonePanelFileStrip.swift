@@ -2,7 +2,7 @@ import HeyGMKit
 import QuickLook
 import SwiftUI
 
-/// A file the captain's own panel showed with `files.show` (docs/ios.md, "Files a panel shows"), under the panel's page on
+/// A file the person's own panel showed with `files.show` (docs/ios.md, "Files a panel shows"), under the panel's page on
 /// the Panels tab or its card on Home: from the press, a line waiting for the computer and Cancel; while the computer
 /// sends it, a card file row's line, progress bar and Cancel; once it arrived whole, the system viewer, whose Share
 /// hands it on and whose close removes the copy; if it stopped, why on a line under the file's name and size, or under

@@ -21,7 +21,7 @@ import {
 } from "./rails";
 import { pressKey } from "./windowKeys";
 
-/** INF-1761 / approved INF-1759 A: full recorded words beside every line and the collapsed header.
+/** An earlier task / approved in an earlier task A: full recorded words beside every line and the collapsed header.
  * Real TaskService records and feed reads; completion is the drawn summary and preserved key journey.
  * Hidden desktop, isolated HOME/data, no accounts or shared data. Pointer routing owns the desktop lane.
  */

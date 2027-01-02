@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Card, CardAnswer } from "@shared/cards";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { inLanguage } from "@shared/i18n/current";
 import { wordedCardText, wordSaidMarks } from "@shared/i18n/said";
 import {
@@ -30,7 +30,7 @@ import {
 } from "./projectSetups";
 
 /**
- * The first mate's adopt proposal for a folder (docs/fleet.md, "A folder that
+ * The GM's adopt proposal for a folder (docs/fleet.md, "A folder that
  * is not there"): a relative path reads from the home folder, and a folder
  * that is not there is refused with the folders of a similar name and the
  * Choose folder card to ask on, before anything is checked or carded.
@@ -141,7 +141,7 @@ describe("the setup card for a folder that brings runbooks", () => {
     ).not.toContain("Its files bring");
   });
 
-  // INF-14675's approved plan, part 2: the same card counts the panels its `.heygm/panels/` brings.
+  // An approved plan, part 2: the same card counts the panels its `.heygm/panels/` brings.
   it("counts the panels it brings beside its runbooks", async () => {
     const body = await bodyWith(
       async () => 2,
@@ -204,8 +204,8 @@ describe("the setup card for a folder a removed project left", () => {
           : { kind, path: folder },
       );
       const body = bodies[0] ?? "";
-      expect(body).toContain(`<span class="inf-fact-v inf-mono">${folder}</span>`);
-      expect(body).toContain(`<span class="inf-fact-v inf-mono">${origin}</span>`);
+      expect(body).toContain(`<span class="gm-fact-v gm-mono">${folder}</span>`);
+      expect(body).toContain(`<span class="gm-fact-v gm-mono">${origin}</span>`);
       expect(body).toContain("Linked where it is");
       expect(body).not.toContain("Cloned into your projects folder");
       expect(body).toContain(
@@ -217,10 +217,10 @@ describe("the setup card for a folder a removed project left", () => {
 });
 
 /**
- * Batch project-setup (INF-9424 part 1; docs/fleet.md, "Asking the first mate
+ * Batch project-setup (docs/fleet.md, "Asking the GM
  * to add a project"): 2 to 24 projects on one card, each row ticked by default
  * and opening to today's five settings, independent per-row execution on Add
- * projects, and one wake telling the first mate every row's outcome.
+ * projects, and one wake telling the GM every row's outcome.
  */
 describe("batch project-setup proposals", () => {
   type RaisedCard = Omit<Card, "author" | "priority" | "status" | "createdAt">;
@@ -245,7 +245,7 @@ describe("batch project-setup proposals", () => {
   ) => {
     const cards: RaisedCard[] = [];
     const wakes: ProjectSetupFacts[] = [];
-    const notes: FmEvent[] = [];
+    const notes: GmEvent[] = [];
     const setups = new ProjectSetups({
       repos: {
         check: checkFn,
@@ -317,7 +317,7 @@ describe("batch project-setup proposals", () => {
     const first = await setups.propose({
       kind: "batch",
       projects: [
-        { kind: "adopt", path: alphaDir, rigor: "reviewed", note: "From firstmate no-mistakes" },
+        { kind: "adopt", path: alphaDir, rigor: "reviewed", note: "From gm reviewed" },
         { kind: "adopt", path: betaDir, delivery: "local-only", autonomy: true },
       ],
       work: "bring over the queued work",
@@ -334,12 +334,12 @@ describe("batch project-setup proposals", () => {
     );
     expect(card.title).toBe("Add 2 projects?");
     expect(card.actions.map((a) => a.label)).toEqual(["Add projects", "Not now"]);
-    expect(card.body).toContain("data-inf-card-words");
+    expect(card.body).toContain("data-gm-card-words");
     expect(card.body).toContain("projectsMoveNotNow");
     expect(card.body).toContain("projectsSetupBatchSuggested");
     expect(card.body).toContain(`name="include" value="${alphaToken}" checked`);
     expect(card.body).toContain(`name="include" value="${betaToken}" checked`);
-    expect(card.body).toContain("From firstmate no-mistakes");
+    expect(card.body).toContain("From gm reviewed");
     expect(card.body).toContain(`name="${batchSetupField(alphaToken, SETUP_CARD_FIELDS.landing)}"`);
     expect(card.body).toContain(`name="${batchSetupField(alphaToken, SETUP_CARD_FIELDS.runsOn)}"`);
     expect(card.body).toContain(
@@ -391,7 +391,7 @@ describe("batch project-setup proposals", () => {
       expect(card.body).toContain(`name="${alphaCareField}"`);
     }
 
-    // Captain's picks recorded on the first card keep only alpha ticked with rigor quick.
+    // Person's picks recorded on the first card keep only alpha ticked with rigor quick.
     const firstAnswers: CardAnswer[] = [
       { name: SETUP_CARD_FIELDS.include, values: [alphaToken], changed: true },
       { name: alphaCareField, values: ["quick"], changed: true },
@@ -402,7 +402,7 @@ describe("batch project-setup proposals", () => {
     const configured: { id: string; patch: Record<string, unknown> }[] = [];
     const addedNames: string[] = [];
     setups.bindDispatch((async (channel: string, args: unknown[]) => {
-      if (channel === "inf:repos:setup") {
+      if (channel === "gm:repos:setup") {
         const spec = args[0] as Extract<RepoSetupSpec, { kind: "init" }>;
         addedNames.push(spec.name);
         return {
@@ -410,7 +410,7 @@ describe("batch project-setup proposals", () => {
           repo: repoView(`r-${spec.name}`, spec.name, `/tmp/${spec.name}`, null),
         };
       }
-      if (channel === "inf:repos:configure") {
+      if (channel === "gm:repos:configure") {
         const [id, patch] = args as [string, Record<string, unknown>];
         configured.push({ id, patch });
         return { ...repoView(id, id.slice(2), `/tmp/${id}`, null), ...patch };
@@ -513,7 +513,7 @@ describe("batch project-setup proposals", () => {
     if (addArg?.kind !== "host") throw new Error("expected host effect");
 
     setups.bindDispatch((async (channel: string, args: unknown[]) => {
-      if (channel === "inf:repos:setup") {
+      if (channel === "gm:repos:setup") {
         const spec = args[0] as RepoSetupSpec;
         if (spec.kind === "clone") {
           const refusal = signInRefusal({ host: "github.com", name: "GitHub" });
@@ -570,7 +570,7 @@ describe("batch project-setup proposals", () => {
    * Formal verification (bounded check, sizes 2 and 3, 5^2 + 5^3 = 150 cases):
    * Rule: When a batch setup card is accepted, every ticked row is processed in
    * order, no unticked row is ever passed to setup, a row's setup or setting
-   * failure never stops later ticked rows, and the first mate hears exactly one
+   * failure never stops later ticked rows, and the GM hears exactly one
    * wake carrying every row's outcome in order.
    */
   it("bounded check: batch add respects per-row ticks, isolates failures, and wakes once across all 150 cases (sizes 2..3)", async () => {
@@ -606,7 +606,7 @@ describe("batch project-setup proposals", () => {
         const setupOrder: string[] = [];
         const configuredByIdx = new Map<number, Record<string, unknown>>();
         setups.bindDispatch((async (channel: string, args: unknown[]) => {
-          if (channel === "inf:repos:setup") {
+          if (channel === "gm:repos:setup") {
             const spec = args[0] as Extract<RepoSetupSpec, { kind: "init" }>;
             setupOrder.push(spec.name);
             const idx = Number(spec.name.slice(1));
@@ -615,7 +615,7 @@ describe("batch project-setup proposals", () => {
             const repo = repoView(`r-${idx}`, spec.name, `/tmp/${spec.name}`, null);
             return { created: st !== "already", repo };
           }
-          if (channel === "inf:repos:configure") {
+          if (channel === "gm:repos:configure") {
             const [id, patch] = args as [string, Record<string, unknown>];
             const idx = Number(id.slice(2));
             configuredByIdx.set(idx, patch);
@@ -769,7 +769,7 @@ describe("batch project-setup proposals", () => {
   });
 
   // Issue #613: a project-setup clone that fails with Not signed in to a forge
-  // resumes once with the captain's chosen settings and work when that host's
+  // resumes once with the person's chosen settings and work when that host's
   // sign-in becomes ready.
   describe("resuming project-setup clones after forge sign-in", () => {
     it("keeps chosen settings and work on a sign-in refusal and retries once when that host signs in", async () => {
@@ -791,7 +791,7 @@ describe("batch project-setup proposals", () => {
       let setupCalls = 0;
       let configuredPatch: Record<string, unknown> | undefined;
       setups.bindDispatch((async (channel: string, args: unknown[]) => {
-        if (channel === "inf:repos:setup") {
+        if (channel === "gm:repos:setup") {
           setupCalls++;
           if (setupCalls === 1) {
             const refusal = signInRefusal({ host: "github.com", name: "GitHub" });
@@ -802,7 +802,7 @@ describe("batch project-setup proposals", () => {
             repo: repoView("r-alori", "alori", "/tmp/alori", "https://github.com/octo/alori.git"),
           };
         }
-        if (channel === "inf:repos:configure") {
+        if (channel === "gm:repos:configure") {
           configuredPatch = args[1] as Record<string, unknown>;
           return {
             ...repoView("r-alori", "alori", "/tmp/alori", "https://github.com/octo/alori.git"),
@@ -824,7 +824,7 @@ describe("batch project-setup proposals", () => {
       expect(await setups.resumeAfterSignIn("gitlab.com")).toBe(0);
       expect(setupCalls).toBe(1);
 
-      // github.com signing in retries once with the captain's chosen settings and work.
+      // github.com signing in retries once with the person's chosen settings and work.
       expect(await setups.resumeAfterSignIn("github.com")).toBe(1);
       expect(setupCalls).toBe(2);
       expect(configuredPatch).toEqual({ autonomy: true, rigor: "reviewed" });
@@ -872,7 +872,7 @@ describe("batch project-setup proposals", () => {
 
       let setupCalls = 0;
       setups.bindDispatch((async (channel: string) => {
-        if (channel === "inf:repos:setup") {
+        if (channel === "gm:repos:setup") {
           setupCalls++;
           const refusal = signInRefusal({ host: "github.com", name: "GitHub" });
           throw new SignInRequiredError(refusal.text, refusal);
@@ -884,7 +884,7 @@ describe("batch project-setup proposals", () => {
       expect(setupCalls).toBe(1);
       expect(wakes).toHaveLength(1);
 
-      // Captain linked the local folder in the meantime.
+      // Person linked the local folder in the meantime.
       addedElsewhere = true;
       expect(await setups.resumeAfterSignIn("github.com")).toBe(0);
       expect(setupCalls).toBe(1);
@@ -892,7 +892,7 @@ describe("batch project-setup proposals", () => {
     });
 
     it("clears a waiting clone landing when a second add on the same offer chooses the link landing", async () => {
-      const folder = scratchDir("inf-setup-link-");
+      const folder = scratchDir("gm-setup-link-");
       const { setups, cards, wakes } = makeHarness(async () => ({
         name: "alori",
         origin: "https://github.com/octo/alori.git",
@@ -910,7 +910,7 @@ describe("batch project-setup proposals", () => {
 
       const setupKinds: string[] = [];
       setups.bindDispatch((async (channel: string, args: unknown[]) => {
-        if (channel === "inf:repos:setup") {
+        if (channel === "gm:repos:setup") {
           const spec = args[0] as RepoSetupSpec;
           setupKinds.push(spec.kind);
           if (spec.kind === "clone") {
@@ -962,7 +962,7 @@ describe("batch project-setup proposals", () => {
 
       const setupSpecs: string[] = [];
       setups.bindDispatch((async (channel: string, args: unknown[]) => {
-        if (channel === "inf:repos:setup") {
+        if (channel === "gm:repos:setup") {
           const spec = args[0] as RepoSetupSpec;
           setupSpecs.push(spec.kind);
           if (spec.kind === "clone") {
@@ -1017,7 +1017,7 @@ describe("batch project-setup proposals", () => {
       let signedIn = false;
       const setupNames: string[] = [];
       setups.bindDispatch((async (channel: string, args: unknown[]) => {
-        if (channel === "inf:repos:setup") {
+        if (channel === "gm:repos:setup") {
           const spec = args[0] as RepoSetupSpec;
           const name = spec.kind === "clone" ? (spec.name ?? "cloned") : "local";
           setupNames.push(name);
@@ -1129,7 +1129,7 @@ describe("batch project-setup proposals", () => {
                   let phase: "first" | "second-add" | "resume" = "first";
                   let lastPatch: Record<string, unknown> | undefined;
                   setups.bindDispatch((async (channel: string, args: unknown[]) => {
-                    if (channel === "inf:repos:setup") {
+                    if (channel === "gm:repos:setup") {
                       const spec = args[0] as RepoSetupSpec;
                       if (spec.kind === "init") {
                         return {
@@ -1170,7 +1170,7 @@ describe("batch project-setup proposals", () => {
                         ),
                       };
                     }
-                    if (channel === "inf:repos:configure") {
+                    if (channel === "gm:repos:configure") {
                       lastPatch = args[1] as Record<string, unknown>;
                       return {
                         ...repoView(
@@ -1248,11 +1248,11 @@ describe("batch project-setup proposals", () => {
 });
 
 /**
- * Work-first single setup card (INF-9573 part 2, source: user feedback that
+ * Work-first single setup card (source: user feedback that
  * the first setup card showed settings before the work): when a single-project
  * proposal carries `work` (including a batch falling back to one project), the
  * title names the work, the lead sentence says Start adds the project and a
- * crewmate begins, the facts row stays, the five settings fold under one
+ * helper begins, the facts row stays, the five settings fold under one
  * Suggested settings line, and the primary button reads Start. A proposal
  * without `work`, or a batch with 2+ projects, keeps its existing card.
  */
@@ -1441,7 +1441,7 @@ describe("work-first single setup card", () => {
 });
 
 /**
- * The setup card's Where changes go row (docs/fleet.md, "Asking the first mate
+ * The setup card's Where changes go row (docs/fleet.md, "Asking the GM
  * to add a project"): it offers the deliveries Settings would offer the
  * project, so batched pull requests appear only where its host takes a batch
  * pull request and a runbook offers them, which is exactly when a batched
@@ -1566,7 +1566,7 @@ describe("the setup card's Where changes go row", () => {
     },
   );
 
-  it("saves batched pull requests when the captain picks them on the card", async () => {
+  it("saves batched pull requests when the person picks them on the card", async () => {
     const { setups, cards } = proposer({ batchesOffered: true });
     await setups.propose({ kind: "clone", origin: "https://github.com/octo/meter.git" });
     const card = cards[0];
@@ -1592,13 +1592,13 @@ describe("the setup card's Where changes go row", () => {
         rigor: "standard",
         runsOn: null,
       };
-      if (channel === "inf:repos:setup") return { created: true, repo };
-      if (channel === "inf:repos:configure") {
+      if (channel === "gm:repos:setup") return { created: true, repo };
+      if (channel === "gm:repos:configure") {
         const patch = args[1] as Record<string, unknown>;
         configured.push(patch);
         return { ...repo, ...patch };
       }
-      if (channel === "inf:devices:runs-on") return repo;
+      if (channel === "gm:devices:runs-on") return repo;
       throw new Error(`unexpected ${channel}`);
     }) as CoreDispatch);
     await setups.add(effect.arg, [

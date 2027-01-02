@@ -59,7 +59,7 @@ function thread() {
       {
         id: 1,
         cardId: "annotation-card",
-        who: "captain",
+        who: "person",
         text: ANNOTATION_WORDS,
         at: 1,
         notes: [note],
@@ -89,7 +89,7 @@ describe("annotation compatibility", () => {
     expect(result.cards[0]?.messages[0]?.text).toContain(ANNOTATION_COMMENT);
     expect(threadLinesFor([value], { sharing: true, annotations: false })).toEqual(result.cards);
   });
-  it("keeps the command's mark only for a view that lists the change (INF-3898 piece 2)", () => {
+  it("keeps the command's mark only for a view that lists the change", () => {
     const value = thread(),
       message = value.messages[0];
     if (!message) throw new Error("missing reply");
@@ -102,7 +102,7 @@ describe("annotation compatibility", () => {
       "through",
     );
   });
-  it("leaves a skip's mark out of answers for a view that does not list it (INF-4425)", () => {
+  it("leaves a skip's mark out of answers for a view that does not list it", () => {
     const value = thread(),
       message = value.messages[0];
     if (!message) throw new Error("missing reply");
@@ -162,14 +162,14 @@ describe("annotation compatibility", () => {
   });
 });
 
-// INF-5531 piece 1 (`card-live-reads.md`): an older desktop view reads a card
-// strictly, so it is sent the card without the reads its crewmate declared,
+// An earlier task (`card-live-reads.md`): an older desktop view reads a card
+// strictly, so it is sent the card without the reads its helper declared,
 // and draws it without live data; a view that lists the change keeps them.
 describe("live reads compatibility", () => {
   const card = cardSchema.parse({
     id: "card-t1-allowance",
     taskId: "t1",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: "Allowance this week",
     meta: "now",
@@ -189,7 +189,7 @@ describe("live reads compatibility", () => {
     through: true,
     skipped: true,
     places: true,
-    answeredByCrewmate: true,
+    answeredByHelper: true,
     sent: true,
     planSteps: true,
   };
@@ -204,8 +204,8 @@ describe("live reads compatibility", () => {
   it("does the same to a pushed card list", () => {
     const entry = {
       seq: 1,
-      channel: "inf:cards",
-      frame: JSON.stringify({ t: "push", seq: 1, channel: "inf:cards", payload: [card] }),
+      channel: "gm:cards",
+      frame: JSON.stringify({ t: "push", seq: 1, channel: "gm:cards", payload: [card] }),
     };
     const sent = (liveReads: boolean) =>
       JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, liveReads })).payload;
@@ -215,10 +215,10 @@ describe("live reads compatibility", () => {
   });
 });
 
-// INF-6265 piece 1 (`card-answered-by-crewmate.md`): an older desktop view
+// An earlier task (`card-answered-by-helper.md`): an older desktop view
 // reads who answers a card as a closed set, so it is sent the app's own card
-// for a crewmate's ask without that answerer, and draws it with no reply row.
-describe("crewmate answerer compatibility", () => {
+// for a helper's ask without that answerer, and draws it with no reply row.
+describe("helper answerer compatibility", () => {
   const card = cardSchema.parse({
     id: "secret-ask-t1-0",
     taskId: "t1",
@@ -241,7 +241,7 @@ describe("crewmate answerer compatibility", () => {
     ],
     status: "ready",
     createdAt: 1,
-    answeredBy: "crewmate",
+    answeredBy: "helper",
   });
   const reads = {
     updates: true,
@@ -256,41 +256,41 @@ describe("crewmate answerer compatibility", () => {
     sent: true,
     planSteps: true,
   };
-  const olderCardSchema = cardSchema.extend({ answeredBy: z.literal("firstmate").optional() });
+  const olderCardSchema = cardSchema.extend({ answeredBy: z.literal("gm").optional() });
 
-  it("leaves a crewmate answerer out of a snapshot for a view without the change", () => {
-    const older = legacyCardSnapshot([card], { ...reads, answeredByCrewmate: false }) as unknown[];
+  it("leaves a helper answerer out of a snapshot for a view without the change", () => {
+    const older = legacyCardSnapshot([card], { ...reads, answeredByHelper: false }) as unknown[];
     const { answeredBy: _answeredBy, ...rest } = card;
     expect(olderCardSchema.parse(older[0])).toEqual(rest);
-    expect(legacyCardSnapshot([card], { ...reads, answeredByCrewmate: true })).toEqual([card]);
+    expect(legacyCardSnapshot([card], { ...reads, answeredByHelper: true })).toEqual([card]);
   });
 
-  it("keeps the first mate as answerer for that view", () => {
+  it("keeps the GM as answerer for that view", () => {
     const stall = {
       ...card,
       id: "card-stall-t1",
       title: "Tidy the docs has stopped",
       actions: [{ id: "restart", label: "Start it again", default: true }],
-      answeredBy: "firstmate" as const,
+      answeredBy: "gm" as const,
     };
-    expect(legacyCardSnapshot([stall], { ...reads, answeredByCrewmate: false })).toEqual([stall]);
+    expect(legacyCardSnapshot([stall], { ...reads, answeredByHelper: false })).toEqual([stall]);
   });
 
-  it("leaves the first mate out as answerer of its own secret ask for that view", () => {
-    const own = { ...card, id: "secret-ask-firstmate-0", answeredBy: "firstmate" as const };
-    const older = legacyCardSnapshot([own], { ...reads, answeredByCrewmate: false }) as unknown[];
+  it("leaves the GM out as answerer of its own secret ask for that view", () => {
+    const own = { ...card, id: "secret-ask-gm-0", answeredBy: "gm" as const };
+    const older = legacyCardSnapshot([own], { ...reads, answeredByHelper: false }) as unknown[];
     expect(older[0]).not.toHaveProperty("answeredBy");
-    expect(legacyCardSnapshot([own], { ...reads, answeredByCrewmate: true })).toEqual([own]);
+    expect(legacyCardSnapshot([own], { ...reads, answeredByHelper: true })).toEqual([own]);
   });
 
   it("does the same to a pushed card list", () => {
     const entry = {
       seq: 1,
-      channel: "inf:cards",
-      frame: JSON.stringify({ t: "push", seq: 1, channel: "inf:cards", payload: [card] }),
+      channel: "gm:cards",
+      frame: JSON.stringify({ t: "push", seq: 1, channel: "gm:cards", payload: [card] }),
     };
-    const sent = (answeredByCrewmate: boolean) =>
-      JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, answeredByCrewmate })).payload;
+    const sent = (answeredByHelper: boolean) =>
+      JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, answeredByHelper })).payload;
     expect(sent(false)[0]).not.toHaveProperty("answeredBy");
     expect(sent(true)).toEqual([card]);
   });
@@ -301,10 +301,10 @@ describe("crewmate answerer compatibility", () => {
   it("strips cardId and downgrades replied asked lines for views without card-asked-replied", () => {
     const repliedCard = cardSchema.parse({
       id: "card-replied-origin",
-      author: "crewmate",
+      author: "helper",
       priority: 10,
       title: "Updated the draft",
-      meta: "crewmate",
+      meta: "helper",
       body: "<p>Done.</p>",
       actions: [],
       status: "ready",
@@ -319,10 +319,10 @@ describe("crewmate answerer compatibility", () => {
     });
     const choseCard = cardSchema.parse({
       id: "card-chose-origin",
-      author: "crewmate",
+      author: "helper",
       priority: 10,
       title: "Published the draft",
-      meta: "crewmate",
+      meta: "helper",
       body: "<p>Done.</p>",
       actions: [],
       status: "ready",
@@ -338,7 +338,7 @@ describe("crewmate answerer compatibility", () => {
     });
     const fullReads = {
       ...reads,
-      answeredByCrewmate: true,
+      answeredByHelper: true,
       fseventsd: true,
       fseventsdAutomatic: true,
       askedReplied: true,
@@ -375,11 +375,11 @@ describe("crewmate answerer compatibility", () => {
 
     const entry = {
       seq: 1,
-      channel: "inf:cards",
+      channel: "gm:cards",
       frame: JSON.stringify({
         t: "push",
         seq: 1,
-        channel: "inf:cards",
+        channel: "gm:cards",
         payload: [repliedCard, choseCard],
       }),
     };
@@ -403,19 +403,19 @@ describe("crewmate answerer compatibility", () => {
 });
 
 /**
- * INF-5608's plan, item 11: a past card names what its closing choice carried, and a reader
+ * A plan, item 11: a past card names what its closing choice carried, and a reader
  * whose hello does not list `choice-attachments` reads past cards strictly, so it gets the
  * card without that field.
  */
 describe("what a past card's closing choice carried", () => {
   const past = pastCardSchema.parse({
     id: "layout-card",
-    author: "crewmate",
+    author: "helper",
     title: "Which layout should the settings page use",
-    meta: "crewmate",
+    meta: "helper",
     body: "<p>Keep the current layout, or move to two columns.</p>",
     actions: [{ id: "two", label: "Two columns", default: true }],
-    ending: { how: "chose", at: 1, actionId: "two", label: "Two columns", by: "captain" },
+    ending: { how: "chose", at: 1, actionId: "two", label: "Two columns", by: "person" },
     answers: [],
     carried: {
       notes: [
@@ -434,20 +434,20 @@ describe("what a past card's closing choice carried", () => {
   });
 
   it("reaches a reader that lists the change whole", () => {
-    expect(pastCardFor("inf:cards:past", past, [CHOICE_ATTACHMENTS])).toEqual(past);
+    expect(pastCardFor("gm:cards:past", past, [CHOICE_ATTACHMENTS])).toEqual(past);
   });
 
   it("leaves the carried items out for an older reader, on each reply that holds a past card", () => {
     const { carried: _carried, ...older } = past;
-    for (const channel of ["inf:cards:show", "inf:cards:past", "inf:cards:show-past"]) {
+    for (const channel of ["gm:cards:show", "gm:cards:past", "gm:cards:show-past"]) {
       expect(pastCardFor(channel, past, [])).toEqual(older);
     }
-    expect(pastCardFor("inf:cards:past", null, undefined)).toBeNull();
+    expect(pastCardFor("gm:cards:past", null, undefined)).toBeNull();
   });
 });
 
 /**
- * INF-7602: a past card carries its task's key so a joined window never reads the task's whole
+ * A past card carries its task's key so a joined window never reads the task's whole
  * detail for its PAST strip; a reader whose hello does not list `past-card-task-key` reads past
  * cards strictly, so it gets the card without that field.
  */
@@ -456,40 +456,40 @@ describe("a past card's task key", () => {
     id: "layout-card",
     taskId: "t1",
     taskKey: "SCR-7833",
-    author: "crewmate",
+    author: "helper",
     title: "Which layout should the settings page use",
-    meta: "crewmate",
+    meta: "helper",
     body: "<p>Keep the current layout, or move to two columns.</p>",
     actions: [{ id: "two", label: "Two columns", default: true }],
-    ending: { how: "chose", at: 1, actionId: "two", label: "Two columns", by: "captain" },
+    ending: { how: "chose", at: 1, actionId: "two", label: "Two columns", by: "person" },
     answers: [],
     messages: [],
   });
 
   it("reaches a reader that lists the change", () => {
-    expect(pastCardFor("inf:cards:past", past, ["past-card-task-key"])).toEqual(past);
+    expect(pastCardFor("gm:cards:past", past, ["past-card-task-key"])).toEqual(past);
   });
 
   it("leaves the key out for an older reader, on each reply that holds a past card", () => {
     const { taskKey: _taskKey, ...older } = past;
-    for (const channel of ["inf:cards:show", "inf:cards:past", "inf:cards:show-past"]) {
+    for (const channel of ["gm:cards:show", "gm:cards:past", "gm:cards:show-past"]) {
       expect(pastCardFor(channel, past, [CHOICE_ATTACHMENTS])).toEqual(older);
     }
   });
 });
 
 /**
- * INF-9315 part 1 (`past-card-files.md`): a past card carries its latest version's files for the
- * captain; an older desktop reads past cards strictly, so it gets the card without `files` when
+ * An earlier task (`past-card-files.md`): a past card carries its latest version's files for the
+ * person; an older desktop reads past cards strictly, so it gets the card without `files` when
  * its hello does not list `past-card-files`.
  */
 describe("a past card's files", () => {
   const past = pastCardSchema.parse({
     id: "letter-card",
     taskId: "t1",
-    author: "crewmate",
+    author: "helper",
     title: "The letter to the landlord is ready",
-    meta: "crewmate",
+    meta: "helper",
     body: "<p>Save the letter, then send it from your own mail.</p>",
     actions: [],
     files: [
@@ -501,24 +501,24 @@ describe("a past card's files", () => {
         path: "/cards/t1-0123456789abcdef0123456789abcdef.file",
       },
     ],
-    ending: { how: "chose", at: 1, label: "Got it", by: "captain" },
+    ending: { how: "chose", at: 1, label: "Got it", by: "person" },
     answers: [],
     messages: [],
   });
 
   it("reaches a reader that lists the change", () => {
-    expect(pastCardFor("inf:cards:past", past, ["past-card-files"])).toEqual(past);
+    expect(pastCardFor("gm:cards:past", past, ["past-card-files"])).toEqual(past);
   });
 
   it("leaves files out for an older reader, on each reply that holds a past card", () => {
     const { files: _files, ...older } = past;
-    for (const channel of ["inf:cards:show", "inf:cards:past", "inf:cards:show-past"]) {
+    for (const channel of ["gm:cards:show", "gm:cards:past", "gm:cards:show-past"]) {
       expect(pastCardFor(channel, past, [CHOICE_ATTACHMENTS, "past-card-task-key"])).toEqual(older);
     }
   });
 });
 
-// INF-7521's approved plan, part 1 (`sent-pictures.md`): a captain's line and
+// An approved plan, part 1 (`sent-pictures.md`): a person's line and
 // a past card's choice carry the pictures they sent, which an older desktop's
 // strict decoder cannot read, so a view that does not list the change gets
 // both without them; one that lists it keeps them.
@@ -542,7 +542,7 @@ describe("sent pictures compatibility", () => {
     skipped: true,
     places: true,
     liveReads: true,
-    answeredByCrewmate: true,
+    answeredByHelper: true,
     planSteps: true,
   };
 
@@ -561,7 +561,7 @@ describe("sent pictures compatibility", () => {
   });
 
   it("does the same to a pushed thread, the answer to a reply included", () => {
-    for (const channel of ["inf:cards:thread", "inf:cards:reply"]) {
+    for (const channel of ["gm:cards:thread", "gm:cards:reply"]) {
       const entry = {
         seq: 1,
         channel,
@@ -577,12 +577,12 @@ describe("sent pictures compatibility", () => {
   it("leaves a past card's carried pictures' record out for a view that lists only choice-attachments", () => {
     const past = pastCardSchema.parse({
       id: "annotation-card",
-      author: "crewmate",
+      author: "helper",
       title: "Which layout",
       meta: "now",
       body: "<p>Pick one.</p>",
       actions: [],
-      ending: { how: "chose", at: 2, actionId: "two", label: "Two columns", by: "captain" },
+      ending: { how: "chose", at: 2, actionId: "two", label: "Two columns", by: "person" },
       answers: [],
       carried: {
         pictures: ["IMG_2041.png"],
@@ -593,21 +593,21 @@ describe("sent pictures compatibility", () => {
     const olderPast = pastCardSchema.extend({
       carried: pastCardSchema.shape.carried.unwrap().omit({ sent: true }).optional(),
     });
-    const older = pastCardFor("inf:cards:past", past, [CHOICE_ATTACHMENTS]);
+    const older = pastCardFor("gm:cards:past", past, [CHOICE_ATTACHMENTS]);
     expect(olderPast.parse(older)).toEqual({ ...past, carried: { pictures: ["IMG_2041.png"] } });
-    expect(pastCardFor("inf:cards:past", past, [CHOICE_ATTACHMENTS, SENT_PICTURES])).toEqual(past);
-    expect(pastCardFor("inf:cards:past", past, [])).not.toHaveProperty("carried");
+    expect(pastCardFor("gm:cards:past", past, [CHOICE_ATTACHMENTS, SENT_PICTURES])).toEqual(past);
+    expect(pastCardFor("gm:cards:past", past, [])).not.toHaveProperty("carried");
   });
 });
 
-// INF-7850's merge-card-files part (`merge-card-files.md`): an older desktop
+// An earlier task's merge-card-files part (`merge-card-files.md`): an older desktop
 // view reads a card's file strictly, so a merge card's file reaches it without
 // the words its row says beside the version; a view that lists the change keeps them.
 describe("merge card file origins", () => {
   const card = cardSchema.parse({
     id: "card-t1-merge",
     taskId: "t1",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: "fix: the meter reads on time",
     meta: "now",
@@ -621,7 +621,7 @@ describe("merge card file origins", () => {
         name: "meter-guide.md",
         bytes: 812,
         sha256: "a".repeat(64),
-        path: `/home/crew/t1/cards/t1-${"a".repeat(32)}.file`,
+        path: `/home/studio/t1/cards/t1-${"a".repeat(32)}.file`,
         origin: "change",
       },
     ],
@@ -635,7 +635,7 @@ describe("merge card file origins", () => {
     skipped: true,
     places: true,
     liveReads: true,
-    answeredByCrewmate: true,
+    answeredByHelper: true,
     sent: true,
     planSteps: true,
   };
@@ -651,7 +651,7 @@ describe("merge card file origins", () => {
   });
 });
 
-// INF-7521's approved plan, part 2 (`sent-files.md`): a captain's line that
+// An approved plan, part 2 (`sent-files.md`): a person's line that
 // sent a text file carries it by name and size and their words apart from its
 // preview, which an older desktop's strict decoder cannot read, so a view that
 // does not list the change gets the line as it was, its preview in its text.
@@ -688,7 +688,7 @@ describe("sent files compatibility", () => {
   });
 
   it("does the same to a pushed thread", () => {
-    const channel = "inf:cards:thread";
+    const channel = "gm:cards:thread";
     const entry = {
       seq: 1,
       channel,
@@ -703,7 +703,7 @@ describe("sent files compatibility", () => {
       skipped: true,
       places: true,
       liveReads: true,
-      answeredByCrewmate: true,
+      answeredByHelper: true,
       sent: true,
       fileOrigins: true,
     };
@@ -717,12 +717,12 @@ describe("sent files compatibility", () => {
   it("leaves a past card's carried files out for a view without the change", () => {
     const past = pastCardSchema.parse({
       id: "log-card",
-      author: "crewmate",
+      author: "helper",
       title: "Which step is slow",
       meta: "now",
       body: "<p>Paste the log.</p>",
       actions: [],
-      ending: { how: "chose", at: 2, actionId: "look", label: "Look into it", by: "captain" },
+      ending: { how: "chose", at: 2, actionId: "look", label: "Look into it", by: "person" },
       answers: [],
       carried: { files: [{ name: "pasted-text.txt", bytes: 4712, pasted: true }] },
       messages: [],
@@ -730,14 +730,14 @@ describe("sent files compatibility", () => {
     const olderPast = pastCardSchema.extend({
       carried: pastCardSchema.shape.carried.unwrap().omit({ files: true }).strict().optional(),
     });
-    const older = pastCardFor("inf:cards:past", past, [CHOICE_ATTACHMENTS, SENT_PICTURES]);
+    const older = pastCardFor("gm:cards:past", past, [CHOICE_ATTACHMENTS, SENT_PICTURES]);
     expect(olderPast.parse(older)).toEqual({ ...past, carried: {} });
     const reads = [CHOICE_ATTACHMENTS, SENT_PICTURES, SENT_FILES];
-    expect(pastCardFor("inf:cards:past", past, reads)).toEqual(past);
+    expect(pastCardFor("gm:cards:past", past, reads)).toEqual(past);
   });
 });
 
-// INF-16972 (`thread-line-said.md`): a revision's thread line is saved in
+// An earlier task (`thread-line-said.md`): a revision's thread line is saved in
 // English beside the fact it was worded from, which an older desktop's strict
 // decoder cannot read and a phone does not word, so a view that does not list
 // the change gets the line worded in the home's language, as it was saved.
@@ -782,7 +782,7 @@ describe("thread line fact compatibility", () => {
 
   it("does the same to a pushed thread", () => {
     setCurrentLanguage("de");
-    const channel = "inf:cards:thread";
+    const channel = "gm:cards:thread";
     const entry = {
       seq: 1,
       channel,
@@ -799,7 +799,7 @@ describe("thread line fact compatibility", () => {
       skipped: true,
       places: true,
       liveReads: true,
-      answeredByCrewmate: true,
+      answeredByHelper: true,
       sent: true,
       sentFiles: true,
       revisionSaid: true,
@@ -812,7 +812,7 @@ describe("thread line fact compatibility", () => {
   });
 });
 
-// INF-10468 (`revision-link-said.md`): a change link the app named carries the
+// An earlier task (`revision-link-said.md`): a change link the app named carries the
 // fact its English label was worded from, which an older desktop's strict
 // decoder cannot read, so a view that does not list the change gets each
 // link as it was, its English label alone.
@@ -824,7 +824,7 @@ describe("change link fact compatibility", () => {
     title: "Review the project checks",
     body,
     actions: [],
-    author: "firstmate",
+    author: "gm",
     status: "ready",
     meta: "",
     priority: 1,
@@ -932,7 +932,7 @@ describe("change link fact compatibility", () => {
       skipped: true,
       places: true,
       liveReads: true,
-      answeredByCrewmate: true,
+      answeredByHelper: true,
       sent: true,
       sentFiles: true,
       lineSaid: true,
@@ -952,16 +952,16 @@ describe("change link fact compatibility", () => {
   });
 });
 
-// INF-7986's approved plan moves a plan card's steps for the captain into its
+// An approved plan moves a plan card's steps for the person into its
 // body, beside its chart (`plan-steps-in-body.md`); an older desktop or phone
 // still draws them above the body itself, so it must read them only once.
 describe("plan steps compatibility", () => {
   const panel =
-    '<section class="inf-plan-steps" data-inf-plan-steps><p class="inf-plan-steps-k">Steps only you can do</p><ul><li><strong>Make the GitHub release tag</strong></li></ul></section>';
+    '<section class="gm-plan-steps" data-gm-plan-steps><p class="gm-plan-steps-k">Steps only you can do</p><ul><li><strong>Make the GitHub release tag</strong></li></ul></section>';
   const card = cardSchema.parse({
     id: "card-t1-plan",
     taskId: "t1",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: "Plan the export",
     meta: "now",
@@ -992,13 +992,13 @@ describe("plan steps compatibility", () => {
     skipped: true,
     places: true,
     liveReads: true,
-    answeredByCrewmate: true,
+    answeredByHelper: true,
     sent: true,
   };
   const entry = {
     seq: 1,
-    channel: "inf:cards",
-    frame: JSON.stringify({ t: "push", seq: 1, channel: "inf:cards", payload: [card] }),
+    channel: "gm:cards",
+    frame: JSON.stringify({ t: "push", seq: 1, channel: "gm:cards", payload: [card] }),
   };
   const sent = (planSteps: boolean) =>
     JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, planSteps })).payload;
@@ -1017,7 +1017,7 @@ describe("plan steps compatibility", () => {
 
   it("sends an older view a shown or past plan card without the host's steps", () => {
     const every = ["choice-attachments", "sent-pictures", "past-card-task-key"];
-    for (const channel of ["inf:cards:show", "inf:cards:past", "inf:cards:show-past"]) {
+    for (const channel of ["gm:cards:show", "gm:cards:past", "gm:cards:show-past"]) {
       const older = pastCardFor(channel, card, every) as { body: string };
       expect(older.body).toBe(
         "<p>Two parts, then the release.</p><details><summary>Why</summary></details>",
@@ -1072,7 +1072,7 @@ describe("automatic fseventsd restart compatibility", () => {
     skipped: true,
     places: true,
     liveReads: true,
-    answeredByCrewmate: true,
+    answeredByHelper: true,
     sent: true,
     planSteps: true,
   };
@@ -1100,13 +1100,13 @@ describe("what a card file's bytes said it is", () => {
     name: "boiler-service-report.pdf",
     bytes: 32_118,
     sha256: "b".repeat(64),
-    path: `/home/crew/t1/cards/t1-${"b".repeat(32)}.file`,
+    path: `/home/studio/t1/cards/t1-${"b".repeat(32)}.file`,
     kind: "pdf",
   };
   const card = cardSchema.parse({
     id: "card-t1-visit",
     taskId: "t1",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: "The boiler visit's papers and recordings",
     meta: "now",
@@ -1126,7 +1126,7 @@ describe("what a card file's bytes said it is", () => {
     skipped: true,
     places: true,
     liveReads: true,
-    answeredByCrewmate: true,
+    answeredByHelper: true,
     sent: true,
     planSteps: true,
   };
@@ -1135,8 +1135,8 @@ describe("what a card file's bytes said it is", () => {
   it("leaves the kind out of a pushed card for a view without the change and keeps it for one with it", () => {
     const entry = {
       seq: 1,
-      channel: "inf:cards",
-      frame: JSON.stringify({ t: "push", seq: 1, channel: "inf:cards", payload: [card] }),
+      channel: "gm:cards",
+      frame: JSON.stringify({ t: "push", seq: 1, channel: "gm:cards", payload: [card] }),
     };
     const sent = (fileKinds: boolean) =>
       JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, fileKinds })).payload;
@@ -1148,11 +1148,11 @@ describe("what a card file's bytes said it is", () => {
   });
 
   it("leaves it out of a task's cards in a pushed task detail", () => {
-    const detail = { task: { key: "INF-1" }, cards: [card], past: [{ ...card, files: [report] }] };
+    const detail = { task: { key: "HGM-1" }, cards: [card], past: [{ ...card, files: [report] }] };
     const entry = {
       seq: 2,
-      channel: "inf:tasks:detail",
-      frame: JSON.stringify({ t: "push", seq: 2, channel: "inf:tasks:detail", payload: detail }),
+      channel: "gm:tasks:detail",
+      frame: JSON.stringify({ t: "push", seq: 2, channel: "gm:tasks:detail", payload: detail }),
     };
     const older = JSON.parse(
       cardPushFor(entry, OWN_SPELLING, { ...reads, fileKinds: false }),
@@ -1173,8 +1173,8 @@ describe("what a card file's bytes said it is", () => {
 // home sends it such a note without the mark rather than a card it refuses.
 describe("app note compatibility", () => {
   const note = cardSchema.parse({
-    id: "firstmate-card-12-4f9a2c",
-    author: "firstmate",
+    id: "gm-card-12-4f9a2c",
+    author: "gm",
     priority: 31,
     title: "What’s new in stable 9.9.9",
     meta: "now",
@@ -1194,7 +1194,7 @@ describe("app note compatibility", () => {
     skipped: true,
     places: true,
     liveReads: true,
-    answeredByCrewmate: true,
+    answeredByHelper: true,
     sent: true,
     planSteps: true,
   };
@@ -1206,8 +1206,8 @@ describe("app note compatibility", () => {
     expect(legacyCardSnapshot([note], { ...reads, appNote: true })).toEqual([note]);
     const entry = {
       seq: 1,
-      channel: "inf:cards",
-      frame: JSON.stringify({ t: "push", seq: 1, channel: "inf:cards", payload: [note] }),
+      channel: "gm:cards",
+      frame: JSON.stringify({ t: "push", seq: 1, channel: "gm:cards", payload: [note] }),
     };
     const pushed = (appNote: boolean) =>
       JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, appNote })).payload;

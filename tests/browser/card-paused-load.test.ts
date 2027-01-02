@@ -5,7 +5,7 @@ import { buildFrameDocument } from "@shared/plugins/frameDocument";
 import { expect, test } from "vitest";
 
 /**
- * A card body reads the same wherever its loading pauses (INF-17315, a bug
+ * A card body reads the same wherever its loading pauses (a bug
  * found under issue #699): every word shows, and each address, task key and
  * knowledge reference links whole. The bridge once rewrote links while the
  * browser was still reading the body, so a pause between a too-long link's tag
@@ -22,23 +22,23 @@ const TOO_LONG = `https://e.test/${"a".repeat(FRAME_LINK_HREF_MAX)}`;
 
 const BODY = [
   "<p>Open https://openrouter.ai/settings/keys and sign in, as f-k3m9p2 says.</p>",
-  "<p>INF-1234 follows INF-12, tracked at https://acme.atlassian.net/browse/INF-12.</p>",
+  "<p>HGM-1234 follows HGM-12, tracked at https://acme.atlassian.net/browse/HGM-12.</p>",
   `<p><a href="${TOO_LONG}">Open the <b>long</b> report</a> or <a href="https://example.com/short">the short one</a>.</p>`,
 ].join("\n");
 
-/** The body as it reads once loaded, with INF-12 the one recorded task and f-k3m9p2 the one entry. */
+/** The body as it reads once loaded, with an earlier task the one recorded task and f-k3m9p2 the one entry. */
 const LOADED = {
   words: [
     "Open https://openrouter.ai/settings/keys and sign in, as f-k3m9p2 says.",
-    "INF-1234 follows INF-12, tracked at https://acme.atlassian.net/browse/INF-12.",
+    "HGM-1234 follows HGM-12, tracked at https://acme.atlassian.net/browse/HGM-12.",
     "Open the long report or the short one.",
   ],
   links: [
     "https://openrouter.ai/settings/keys: https://openrouter.ai/settings/keys",
     "f-k3m9p2: f-k3m9p2",
-    "INF-12: INF",
-    "INF-12: -12",
-    "https://acme.atlassian.net/browse/INF-12: https://acme.atlassian.net/browse/INF-12",
+    "HGM-12: HGM",
+    "HGM-12: -12",
+    "https://acme.atlassian.net/browse/HGM-12: https://acme.atlassian.net/browse/HGM-12",
     "https://example.com/short: the short one",
   ],
   opened: [] as string[],
@@ -73,7 +73,7 @@ async function load(pauses: number[]): Promise<typeof LOADED> {
       };
       addEventListener("message", hear);
     });
-  const send = (message: object) => view.postMessage({ fm: FRAME_BRIDGE_VERSION, ...message }, "*");
+  const send = (message: object) => view.postMessage({ gm: FRAME_BRIDGE_VERSION, ...message }, "*");
   // A pause lasts until the frame answers, so all it does between two pieces is done.
   const pause = () => {
     const answered = said("pong");
@@ -92,7 +92,7 @@ async function load(pauses: number[]): Promise<typeof LOADED> {
   body.write(SOURCE.slice(0, START));
   await ready;
   send({ type: "keys", pictures: true, escape: false, addresses: true });
-  send({ type: "tasks", keys: ["INF-12"] });
+  send({ type: "tasks", keys: ["HGM-12"] });
   send({ type: "entries", entries: [{ id: "f-k3m9p2", label: "Sign in first", tone: "ok" }] });
   // The frame knows what to link before the body starts, as when the host answers ahead of a slow body.
   await pause();
@@ -113,8 +113,8 @@ async function load(pauses: number[]): Promise<typeof LOADED> {
   const read = {
     words: (body.body.textContent ?? "").trim().split("\n"),
     links: [...body.querySelectorAll("a")].map((link) => {
-      const { infTask, infEntry } = link.dataset;
-      return `${link.getAttribute("href") ?? infTask ?? infEntry}: ${link.textContent}`;
+      const { gmTask, gmEntry } = link.dataset;
+      return `${link.getAttribute("href") ?? gmTask ?? gmEntry}: ${link.textContent}`;
     }),
     opened,
   };

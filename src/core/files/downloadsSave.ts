@@ -10,9 +10,9 @@ import {
 } from "@shared/cardFiles";
 
 /**
- * Saves a card's file for the captain into Downloads on the computer whose
+ * Saves a card's file for the person into Downloads on the computer whose
  * window he clicked Save in (docs/card-authoring.md, "Files for the
- * captain"). The window's own process runs it, reading the file a piece at
+ * person"). The window's own process runs it, reading the file a piece at
  * a time from wherever its kept copy is; the bytes land in a hidden part
  * file, are checked against the card's sha256, and only then take a name.
  * It never writes over another file: a file already there under the name
@@ -87,7 +87,7 @@ async function claimName(
 
 export async function saveIntoDownloads(options: {
   folder: string;
-  /** One piece of the file from an offset (`inf:cards:file`). */
+  /** One piece of the file from an offset (`gm:cards:file`). */
   read: (offset: number) => Promise<CardFilePiece>;
   mark?: (path: string) => Promise<void>;
 }): Promise<CardFileSaved> {
@@ -184,7 +184,7 @@ export type SaveAllFile = { id: string; read: (offset: number) => Promise<CardFi
 
 /**
  * Save all on a card's files (docs/card-authoring.md, "Files for the
- * captain"): every file into one new folder in Downloads, named for the
+ * person"): every file into one new folder in Downloads, named for the
  * task, taking `name (2)` and on when a folder or file of that name is
  * there, so it never writes into an existing folder. Each file is saved and
  * checked as a single Save is; one that cannot be saved is named with why,

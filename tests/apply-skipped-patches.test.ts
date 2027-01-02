@@ -8,7 +8,7 @@ import { npmRegistryStandIn, type Published, pnpmInstall } from "./helpers/npmRe
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * INF-13173: a worktree installed before playwright-core's patch changed got
+ * A worktree installed before playwright-core's patch changed got
  * the new patch's playwright-core as published from pnpm's next install,
  * since the project reaches it only through the unchanged @playwright/test.
  * Playwright's runner then ended every test at once as passed, its body never

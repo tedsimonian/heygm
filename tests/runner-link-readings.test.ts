@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { readRenewals, serviceNames } from "../scripts/runner-link-readings";
 
-// INF-2805: an alpha's update check passed every step, and GitHub still ended the job
+// An alpha's update check passed every step, and GitHub still ended the job
 // as lost at 05:18:45, when the ten-minute lease from the runner's last renewal ran
 // out; the runner's own log was deleted with its virtual Mac. The job now reads that
 // log while it can still report. The lines are the runner's own trace format and

@@ -8,7 +8,7 @@ import { pastePictures, promptInput } from "./prompt";
 import { MAC_ONLY_TAG } from "./tags";
 
 /**
- * The multi-line composer (fm3000-multiline-input-s1, PR 2; docs/composer.md).
+ * The multi-line composer (multiline-input-s1, PR 2; docs/composer.md).
  * Each test drives the real field and reads what reached the provider: a
  * long paste rides the turn as a chip whose full text the core writes to a
  * file, and on a Mac the shell keys edit the draft. The keys, short pastes,
@@ -29,7 +29,7 @@ test.afterAll(async () => {
   await launched.close();
 });
 
-/** The captain's words in each request that reached the provider, as sent. */
+/** The person's words in each request that reached the provider, as sent. */
 function sentTexts(): string[] {
   return (launched.mockProvider?.requestBodies() ?? []).flatMap((body) => {
     if (!body.trimStart().startsWith("{")) return [];
@@ -104,7 +104,7 @@ test("a long paste sends as a removable file with exact full text and recalls it
   await pasteText(page, log);
   const chip = page.locator("[data-voice-input-paste]");
   await expect(chip).toHaveCount(1);
-  const evidence = process.env.FM_PASTE_EVIDENCE;
+  const evidence = process.env.GM_PASTE_EVIDENCE;
   if (evidence) await page.screenshot({ path: join(evidence, "composer-file.png") });
   await input.press("Enter");
   await expect(chip).toHaveCount(0);

@@ -78,7 +78,7 @@ export type AxiParseOptions = {
  * No double quotes inside: Windows PowerShell 5.1 builds a `.cmd` launcher's
  * command line without escaping them, so the launcher splits the value there.
  */
-// i18n-exempt: served to the crew in English
+// i18n-exempt: served to the studio in English
 const PROGRAM_AFTER_DASH_HELP =
   "Quote a flag's value that has spaces as one word, with no double quotes inside it, such as 'Deploy the website', and put only the program and its arguments after --";
 
@@ -88,7 +88,7 @@ export const REFUSAL_QUOTE_MAX_CHARACTERS = 80;
 function clipped(value: string, write: (text: string) => string): string {
   const chars = [...value];
   if (chars.length <= REFUSAL_QUOTE_MAX_CHARACTERS) return write(value);
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   return `${write(chars.slice(0, REFUSAL_QUOTE_MAX_CHARACTERS).join(""))}... (${chars.length} characters)`;
 }
 
@@ -131,7 +131,7 @@ export function parseAxiArguments(
     if (!arg.startsWith("-")) {
       if (options.programAfterDash)
         invalid(
-          // i18n-exempt: served to the crew in English
+          // i18n-exempt: served to the studio in English
           args.includes("--", i + 1)
             ? `Stray word before --: ${quoteArgument(arg)}. Only flags and their values go before --.`
             : `Missing -- before ${quoteArgument(arg)}: the program and its arguments go after --.`,
@@ -144,20 +144,20 @@ export function parseAxiArguments(
     const flagName = resolve(eq > 2 ? arg.slice(0, eq) : arg);
     const inlineValue = eq > 2 ? arg.slice(eq + 1) : undefined;
     const kind = Object.hasOwn(flags, flagName) ? flags[flagName] : undefined;
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     if (!kind) invalid(`Unknown flag: ${clipped(flagName, (text) => text)}`, listed);
     if (kind !== "values" && Object.hasOwn(result.flags, flagName))
       invalid(`Repeated flag: ${flagName}`, helpFor(flagName));
     if (kind === "switch") {
       if (inlineValue !== undefined)
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         invalid(`Switch flag ${flagName} does not take a value`, helpFor(flagName));
       result.flags[flagName] = true;
     } else if (kind === "boolean") {
       const next = args[i + 1];
       if (inlineValue !== undefined) {
         if (inlineValue !== "true" && inlineValue !== "false")
-          // i18n-exempt: served to the crew in English
+          // i18n-exempt: served to the studio in English
           invalid(`Flag ${flagName} takes true, false or no value`, helpFor(flagName));
         result.flags[flagName] = inlineValue === "true";
       } else if (next === "true" || next === "false") {
@@ -183,7 +183,7 @@ export function parseAxiArguments(
   }
   if (options.programAfterDash && result.positional.length === 0)
     invalid(
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       "No program: name the program and its arguments after --.",
       listed,
     );
@@ -208,7 +208,7 @@ function distance(a: string, b: string): number {
 
 /**
  * The answer to a command the tool does not have: its real commands, the
- * closest one and what the bare command shows. Crewmates guessed `list` on
+ * closest one and what the bare command shows. Helpers guessed `list` on
  * a tool whose bare command lists, and the SDK's default answer named only
  * `--help`.
  */
@@ -221,7 +221,7 @@ export function unknownCommandAnswer<Context>(tool: TaskAxiCli<Context>, command
       score: name.startsWith(typed) || typed.startsWith(name) ? 0 : distance(typed, name),
     }))
     .sort((a, b) => a.score - b.score)[0]?.name;
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   const help = [
     names.length > 0
       ? `Commands: ${names.join(", ")}`
@@ -230,13 +230,13 @@ export function unknownCommandAnswer<Context>(tool: TaskAxiCli<Context>, command
     `\`${tool.name}\` alone shows ${tool.bare}`,
     `\`${tool.name} --help\` describes each command`,
   ];
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   return `${encode({ error: `Unknown command: ${command}`, code: "VALIDATION_ERROR", help })}\n`;
 }
 
 /** The answer to `<cmd> --help`. */
 export function toolHelpAnswer<Context>(tool: TaskAxiCli<Context>): string {
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   return `${encode({
     tool: tool.name,
     description: tool.description,
@@ -358,7 +358,7 @@ export async function answerTaskAxiCommand<Context>(
 /**
  * A whole command line of `tool`, answered in the app's own process with the
  * words and exit code `runTaskAxiCli` prints, for a seat with no shell or no
- * channel whose commands run there (`crewCommandTool.ts`). It follows
+ * channel whose commands run there (`studioCommandTool.ts`). It follows
  * axi-sdk-js's dispatcher without reaching it, since that writes
  * `process.exitCode`: the bare command's home view, help, the version, a
  * leading flag, an unknown command and each listed one. The home view's

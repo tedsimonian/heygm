@@ -7,7 +7,7 @@ import type { CoreDispatch } from "../dispatcher";
 import type { PhoneCatchUp } from "./catchUpLog";
 
 /**
- * INF-6817's approved plan, piece 1, the captain's "Approve and build": the
+ * An approved plan, piece 1, the person's "Approve and build": the
  * home weighs each device's re-read by the shape it actually reads. A phone's
  * re-read reads the board without its closed rows, so a phone is never sent a
  * replay heavier than that; a computer's window keeps the weight it had, and a
@@ -27,7 +27,7 @@ function record() {
     });
     f.tick();
     if (i > 3) {
-      f.tasks.close(`t-${i}`, { status: "done", reason: "landed", actor: "captain" });
+      f.tasks.close(`t-${i}`, { status: "done", reason: "landed", actor: "person" });
       f.tick();
     }
   }
@@ -36,13 +36,13 @@ function record() {
 
 function weighingHome(f: ReturnType<typeof record>) {
   const dispatch = (async (channel, rawArgs) => {
-    if (channel === "inf:cards:list") return [];
-    if (channel === "inf:feed:recent")
-      return [{ kind: "info", text: "INF-6817 planned the catch-up", at: 2000 }];
-    if (channel === "inf:tasks:board") return f.protocol.board((rawArgs as [TaskBoardRead?])[0]);
-    if (channel === "inf:conversation:last-turn") return null;
-    if (channel === "inf:conversation:state") return { busy: false };
-    if (channel === "inf:computers:presence") return [];
+    if (channel === "gm:cards:list") return [];
+    if (channel === "gm:feed:recent")
+      return [{ kind: "info", text: "HGM-6817 planned the catch-up", at: 2000 }];
+    if (channel === "gm:tasks:board") return f.protocol.board((rawArgs as [TaskBoardRead?])[0]);
+    if (channel === "gm:conversation:last-turn") return null;
+    if (channel === "gm:conversation:state") return { busy: false };
+    if (channel === "gm:computers:presence") return [];
     throw new Error(`Unexpected request ${channel}`);
   }) as CoreDispatch;
   const lines: PhoneCatchUp[] = [];
@@ -67,26 +67,26 @@ function weighingHome(f: ReturnType<typeof record>) {
 
 const PHONE = { system: { system: "ios" }, appVersion: "0.21.0" } as const;
 const FIRST_READS = [
-  "inf:cards:list",
-  "inf:feed:recent",
-  "inf:conversation:last-turn",
-  "inf:conversation:state",
-  "inf:computers:presence",
+  "gm:cards:list",
+  "gm:feed:recent",
+  "gm:conversation:last-turn",
+  "gm:conversation:state",
+  "gm:computers:presence",
 ] as const;
 
 /** A phone's reload as the phone asks it (`initialReads`, `refresh`): the board last, without its closed rows. */
 async function phoneReloads(phone: ConnectionClient) {
   for (const channel of FIRST_READS) await phone.invoke(channel, []);
-  await phone.invoke("inf:tasks:board", [{ closed: false }]);
+  await phone.invoke("gm:tasks:board", [{ closed: false }]);
 }
 
 /** A computer's window that reads the whole board, as one does once its Tasks shows Done or a search. */
 async function windowReloads(window: ConnectionClient) {
   for (const channel of FIRST_READS) await window.invoke(channel, []);
-  await window.invoke("inf:tasks:board", []);
+  await window.invoke("gm:tasks:board", []);
 }
 
-/** First mate reply lines missed while away, each a numbered push. */
+/** GM reply lines missed while away, each a numbered push. */
 function missReplies(emit: (text: string) => void, count: number) {
   for (let i = 0; i < count; i++)
     emit(`Reply line ${i}: the phone's re-read reads the board without its closed rows.`);
@@ -117,7 +117,7 @@ describe("weighing each device's re-read by the shape it reads", () => {
 
     // About half the whole board in reply lines: heavier than the phone's re-read, lighter than the window's.
     missReplies(
-      (text) => at.events.emit("inf:event", { type: "firstmate_reply", text }),
+      (text) => at.events.emit("gm:event", { type: "gm_reply", text }),
       Math.ceil(whole / 2 / 150),
     );
 
@@ -145,13 +145,13 @@ describe("weighing each device's re-read by the shape it reads", () => {
 
     const phone = await connectClient(grant, PHONE);
     await phoneReloads(phone);
-    at.events.emit("inf:tasks", f.protocol.board());
-    await phone.push((push) => push.channel === "inf:tasks");
+    at.events.emit("gm:tasks", f.protocol.board());
+    await phone.push((push) => push.channel === "gm:tasks");
     const cursor = phone.cursor();
     await phone.close();
 
     missReplies(
-      (text) => at.events.emit("inf:event", { type: "firstmate_reply", text }),
+      (text) => at.events.emit("gm:event", { type: "gm_reply", text }),
       Math.ceil(whole / 2 / 150),
     );
 

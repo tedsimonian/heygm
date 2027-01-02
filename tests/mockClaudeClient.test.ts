@@ -113,7 +113,7 @@ function setup(
   return { dir, home, stub, env, recorded };
 }
 
-/** INF-2394 measure 1: the one seed must satisfy both the client and the product's real store reader. */
+/** An earlier task measure 1: the one seed must satisfy both the client and the product's real store reader. */
 describe("a signed-in Claude home", () => {
   it("is signed in through both consumers, with private files and no real Keychain", async () => {
     const home = scratchDir("heygm-claude-home-");
@@ -160,7 +160,7 @@ describe("a signed-in Claude home", () => {
   });
 });
 
-/** INF-2394 measure 4: moved quota stand-ins keep client-owned renewal and identity behavior. */
+/** An earlier task measure 4: moved quota stand-ins keep client-owned renewal and identity behavior. */
 describe("owned quota-client fixtures", () => {
   afterEach(() => vi.unstubAllEnvs());
 
@@ -189,7 +189,7 @@ describe("owned quota-client fixtures", () => {
     )(home);
     writeRenewingClaudeClient(bin, client, requests);
     const wrapper = join(bin, "renewing-claude.mjs");
-    // The status command reads; only the usage read renews (plan INF-8652, piece 2).
+    // The status command reads; only the usage read renews (plan an earlier task).
     const status = await runStub(wrapper, ["auth", "status", "--json"], {
       HOME: home,
       PATH: process.env.PATH,
@@ -363,11 +363,11 @@ describe("the e2e Claude stub in turn mode", () => {
     expect(mockClaudeKeychainLookups(home)).toEqual(["literal-lookup"]);
   });
 
-  // Intent: INF-13003's finding 2, approved: a crewmate's client keeps its scratch in its task's
+  // Intent: Approved: a helper's client keeps its scratch in its task's
   // temporary folder, so a boxed run must hand that folder through, and never one outside HOME.
   it("keeps the client's scratch folder the app names inside HOME, never one outside it", async () => {
     const { home, stub, env, recorded } = setup();
-    const taskTemp = join(home, "app", "crewmates", "task-1", "temp");
+    const taskTemp = join(home, "app", "helpers", "task-1", "temp");
     expect((await runStub(stub, SESSION_ARGS, { ...env, CLAUDE_CODE_TMPDIR: taskTemp })).code).toBe(
       7,
     );

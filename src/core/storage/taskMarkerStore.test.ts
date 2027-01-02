@@ -8,7 +8,7 @@ import { migration as addTaskMarkers } from "./migration-steps/task-markers";
 import { MIGRATIONS } from "./migrations";
 
 /**
- * The task_markers table (INF-16593's approved plan, part task-markers): one
+ * The task_markers table (an approved plan, part task-markers): one
  * migration adds it to an existing record, one row per task and marker, an
  * index that seeks a marker to its tasks, and nothing left behind when a
  * task's row goes.
@@ -29,7 +29,7 @@ describe("the task markers table", () => {
       const tasks = new TaskService({ db, strict: true });
       expect(tasks.get("aaaa0001")?.title).toBe("Count long presses once");
       expect(tasks.markersOf("aaaa0001")).toEqual([]);
-      tasks.replaceMarkers("aaaa0001", ["item:2065"], "crewmate");
+      tasks.replaceMarkers("aaaa0001", ["item:2065"], "helper");
       expect(tasks.markersOf("aaaa0001")).toEqual(["item:2065"]);
       expect(
         db
@@ -47,7 +47,7 @@ describe("the task markers table", () => {
     const db = freshDatabase();
     const tasks = new TaskService({ db, strict: true });
     seedTask(tasks, { id: "aaaa0001", title: "Count long presses once", status: "queued" });
-    tasks.replaceMarkers("aaaa0001", ["item:2065", "item:2065", "sweep:2026-12"], "crewmate");
+    tasks.replaceMarkers("aaaa0001", ["item:2065", "item:2065", "sweep:2026-12"], "helper");
     expect(tasks.markersOf("aaaa0001")).toEqual(["item:2065", "sweep:2026-12"]);
 
     const plan = db
@@ -63,8 +63,8 @@ describe("the task markers table", () => {
     const tasks = new TaskService({ db, strict: true });
     seedTask(tasks, { id: "aaaa0001", title: "Count long presses once", status: "queued" });
     seedTask(tasks, { id: "bbbb0002", title: "Count every press once", status: "queued" });
-    tasks.replaceMarkers("aaaa0001", ["item:2065"], "crewmate");
-    tasks.replaceMarkers("bbbb0002", ["item:2066"], "firstmate");
+    tasks.replaceMarkers("aaaa0001", ["item:2065"], "helper");
+    tasks.replaceMarkers("bbbb0002", ["item:2066"], "gm");
 
     tasks.archive.discardFailedSpawn("aaaa0001");
     const rows = () => db.prepare("SELECT task_id, marker FROM task_markers").all();

@@ -1,7 +1,7 @@
 import { RISK_DIMENSIONS, RISK_LABELS, type RiskDimension } from "@shared/risk";
 
 /**
- * The risk radar's geometry (FI3-1127's plan, round 8; design skill
+ * The risk radar's geometry (a plan, round 8; design skill
  * ResponseCard "The risk chart"): a box as tall as the headline, Why and
  * What changed with one line each, as wide as its axis labels need, the
  * rings shrunk to leave every label's room on the outer ring whether it

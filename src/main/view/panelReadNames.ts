@@ -5,8 +5,8 @@ export const PANEL_READ_NAMES = contractChange("panel-read-names");
 
 /** Where each of the two reads carries its panel argument. */
 const PANEL_ARGUMENT: Readonly<Record<string, number>> = {
-  "inf:feed:recent": 0,
-  "inf:tasks:detail": 1,
+  "gm:feed:recent": 0,
+  "gm:tasks:detail": 1,
 };
 
 /**

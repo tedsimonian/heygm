@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 /**
- * Staying awake while work runs (docs/helper.md, "Staying awake while it
- * works"): while a crewmate's turn or background run continues on a computer,
+ * Staying awake while work runs (docs/work-mode.md, "Staying awake while it
+ * works"): while a helper's turn or background run continues on a computer,
  * HeyGM keeps that computer from idle sleep when its rule allows. The
  * display may still sleep, and a closed lid still sleeps the computer. The
  * hold asks to stop idle sleep alone; that page names the Linux desktops
@@ -78,7 +78,7 @@ export type AwakeReading = z.infer<typeof awakeReadingSchema>;
  * (`computer-awake.md`); the answer is that computer's power and whether it
  * can hold. A computer that never heard one follows `USUAL_AWAKE_RULE`.
  */
-export const AWAKE_ORDER = "inf:computer:awake";
+export const AWAKE_ORDER = "gm:computer:awake";
 
 export const awakeOrders = {
   [AWAKE_ORDER]: {

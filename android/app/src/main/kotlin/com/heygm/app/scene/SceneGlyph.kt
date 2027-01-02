@@ -13,14 +13,14 @@ data class SceneOrbit(
      */
     var galaxy: Double = 0.0, var along: Double = 0.5, var spiral: Double = 0.0, var reach: Double = 0.0,
     /**
-     * The massive fleet's crew web (PhoneCrewWeb): how far this place has come into it, eased, its light's place on the
+     * The massive fleet's studio web (PhoneStudioWeb): how far this place has come into it, eased, its light's place on the
      * halo's plane in scene px, drifting, and the halo's turn, radians.
      */
-    var web: Double = 0.0, var webPlace: PhoneCrewWeb.Place? = null, var webTurn: Double = 0.0,
+    var web: Double = 0.0, var webPlace: PhoneStudioWeb.Place? = null, var webTurn: Double = 0.0,
 )
 
 /**
- * One crewmate as the scene draws it this frame. The roster fills one per crewmate; the fidgets' crew moves (warp,
+ * One helper as the scene draws it this frame. The roster fills one per helper; the fidgets' studio moves (warp,
  * supernova, meteors) change the drawn frame's copy only.
  */
 class SceneGlyph(
@@ -33,7 +33,7 @@ class SceneGlyph(
     /** Its place on the orbits; a program part drawn on its ring has none. */
     var orbit: SceneOrbit? = null
 
-    /** The group it sits in: `home` is the first mate's own ring. */
+    /** The group it sits in: `home` is the GM's own ring. */
     var group = "home"
     var depth = 0.5; var spin = 0.0; var alpha = 1.0; var unfold = 1.0; var work = 0.0; var flicker = 0.0; var nudge = 0.0
     var unknown = false; var programPart = false
@@ -42,8 +42,8 @@ class SceneGlyph(
     var wait = 0.0; var job = 0.0
     var batch = false; var batchRunning = false
 
-    /** Waiting on the captain: its eased blend and when the wait began, the breath's phase. */
-    var captain = 0.0; var captainSince = 0.0
+    /** Waiting on the person: its eased blend and when the wait began, the breath's phase. */
+    var person = 0.0; var personSince = 0.0
 
     /** A warp's change of size and its light trail (CharacterWarp.ride), on the drawn frame only. */
     var scale = 1.0; var streak: List<Pt> = emptyList()
@@ -57,7 +57,7 @@ class SceneGlyph(
     /** A fixed star's eased blend, 0 when it is not pinned, and its glint's twinkle, 0 on a settled frame. */
     var star = 0.0; var twinkle = 0.0
 
-    /** How far its formation has come into the massive fleet's crew web, 0 outside it, and the light a link wiring up left on it. */
+    /** How far its formation has come into the massive fleet's studio web, 0 outside it, and the light a link wiring up left on it. */
     var web = 0.0; var webFlash = 0.0
 
     /**
@@ -72,16 +72,16 @@ class SceneGlyph(
         it.orbit = orbit?.copy(); it.group = group
         it.depth = depth; it.spin = spin; it.alpha = alpha; it.unfold = unfold; it.work = work; it.flicker = flicker; it.nudge = nudge
         it.unknown = unknown; it.programPart = programPart; it.wait = wait; it.job = job; it.batch = batch; it.batchRunning = batchRunning
-        it.captain = captain; it.captainSince = captainSince; it.scale = scale; it.streak = streak; it.flash = flash
+        it.person = person; it.personSince = personSince; it.scale = scale; it.streak = streak; it.flash = flash
         it.star = star; it.twinkle = twinkle; it.px = px; it.web = web; it.webFlash = webFlash
     }
 
     companion object {
-        /** The glyph's size before the depth cue for a crewmate of computer `computerId`, which holds `crewCount` tasks. */
-        fun px(computerId: String, crewCount: Int, programPart: Boolean): Double {
+        /** The glyph's size before the depth cue for a helper of computer `computerId`, which holds `studioCount` tasks. */
+        fun px(computerId: String, studioCount: Int, programPart: Boolean): Double {
             val ring = CharacterCatalog.shared.ring
-            if (computerId != "home") return if (crewCount > ring["crowdedCrew"]!!) ring["crowdedGlyphPx"]!! else ring["remoteGlyphPx"]!!
-            return if (programPart) CharacterCatalog.shared.program["crewGapPx"]!! else ring["glyphPx"]!!
+            if (computerId != "home") return if (studioCount > ring["crowdedStudio"]!!) ring["crowdedGlyphPx"]!! else ring["remoteGlyphPx"]!!
+            return if (programPart) CharacterCatalog.shared.program["studioGapPx"]!! else ring["glyphPx"]!!
         }
     }
 }
@@ -89,7 +89,7 @@ class SceneGlyph(
 /** The desktop's growing ring (orbitalPlanes.ts planeRadius), shared by the roster and the fixed stars. */
 object SceneRings {
     /**
-     * The innermost open orbit grows a notch with every crewmate up to its cap, and every orbit outside it holds at its
+     * The innermost open orbit grows a notch with every helper up to its cap, and every orbit outside it holds at its
      * cap. Desktop scene pixels.
      */
     fun desktopRadius(plane: Int, counts: List<Int>): Double {

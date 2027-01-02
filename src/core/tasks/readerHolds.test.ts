@@ -4,9 +4,9 @@ import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
 // The approved reader plan's rule 1A rests on this record: the first time an
-// unsafe data reader holds something of the captain's, the host notes when
+// unsafe data reader holds something of the person's, the host notes when
 // and what, and that first note stands.
-describe("an unsafe data reader's record of holding something of the captain's", () => {
+describe("an unsafe data reader's record of holding something of the person's", () => {
   it("keeps the first mark across a reopen, and a later mark changes nothing", () => {
     let now = 50_000;
     const db = openInMemoryDatabase();

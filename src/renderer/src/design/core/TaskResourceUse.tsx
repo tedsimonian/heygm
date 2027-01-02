@@ -7,7 +7,7 @@ import {
   taskResourceWords,
 } from "@shared/resources";
 import { Fragment, useEffect, useState } from "react";
-import { useHereAs } from "../../devices/useFirstMatePlace";
+import { useHereAs } from "../../devices/useGmPlace";
 import { resourcePushes } from "../../plugins/reads/appExecutor";
 import { RecordCell } from "./TaskFacts";
 
@@ -18,7 +18,7 @@ import { RecordCell } from "./TaskFacts";
  */
 export function TaskResourceUse({ taskId }: { taskId: string }) {
   const [view, setView] = useState<ComputerResourcesView>();
-  // The first mate's own computer, named from one that controls it.
+  // The GM's own computer, named from one that controls it.
   const here = useHereAs();
   useEffect(() => {
     let live = true;
@@ -29,7 +29,7 @@ export function TaskResourceUse({ taskId }: { taskId: string }) {
     });
     const read = () => {
       const requested = ++generation;
-      // The Use cell's own read: while it is all that asks and no crew work
+      // The Use cell's own read: while it is all that asks and no studio work
       // goes on, the home refreshes every four seconds (`task-use-readings.md`).
       void window.heygm.devices
         .resourcesForUse()
@@ -81,8 +81,8 @@ export function TaskResourceUse({ taskId }: { taskId: string }) {
     : sampled
       ? m.uiTaskResourceUseEmpty()
       : m.uiTaskResourceUseUnavailable();
-  // Cells in the record's row of facts, beside Runs on (INF-2261, the
-  // captain's pick: "A Use cell beside Runs on, dim mono"), and the run the
+  // Cells in the record's row of facts, beside Runs on (the
+  // person's pick: "A Use cell beside Runs on, dim mono"), and the run the
   // load line holds for the task beside it.
   return (
     <>

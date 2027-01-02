@@ -2,10 +2,10 @@ import type { WorkInvokeChannel } from "@shared/ipc";
 import { workRequests } from "@shared/work";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { PlacedTasks } from "../helper/placedTasks";
-import { type TaskAsks, toolCallbacks } from "../helper/toolCallbacks";
 import { answerCall, type CallbackReach, type CallingTask } from "../placed/placedCallbacks";
-import type { CrewmateToolDelegate } from "./tools";
+import { PlacedTasks } from "../workMode/placedTasks";
+import { type TaskAsks, toolCallbacks } from "../workMode/toolCallbacks";
+import type { HelperToolDelegate } from "./tools";
 
 const TASK = "task-crossing";
 const EVERY_CHANGE = [
@@ -21,7 +21,7 @@ const EVERY_CHANGE = [
  * parsed by its declared schema as the connection parses it, then answered
  * by the home's own `answerCall` with the home's callbacks.
  */
-function crossing(home: Partial<CrewmateToolDelegate>, homeChanges: readonly string[]) {
+function crossing(home: Partial<HelperToolDelegate>, homeChanges: readonly string[]) {
   const asked: WorkInvokeChannel[] = [];
   const placed = {
     task: TASK,
@@ -49,8 +49,8 @@ function crossing(home: Partial<CrewmateToolDelegate>, homeChanges: readonly str
   };
 }
 
-describe("a crewmate tool on a computer that runs work", () => {
-  // INF-8661's plan, part 8: file_followup carries issue and startAs, so the
+describe("a helper tool on a computer that runs work", () => {
+  // A plan, part 8: file_followup carries issue and startAs, so the
   // home, not the wire, decides whether a task may give them.
   it("brings a follow-up's issue and how it starts to the home's file_followup", async () => {
     const heard: unknown[] = [];
@@ -58,7 +58,7 @@ describe("a crewmate tool on a computer that runs work", () => {
       {
         onFollowup: (input) => {
           heard.push(input);
-          return "Filed INF-9120.";
+          return "Filed HGM-9120.";
         },
       },
       EVERY_CHANGE,
@@ -71,23 +71,23 @@ describe("a crewmate tool on a computer that runs work", () => {
       startAs: "reproduce" as const,
     };
 
-    expect(await computer.onFollowup?.(followup)).toBe("Filed INF-9120.");
+    expect(await computer.onFollowup?.(followup)).toBe("Filed HGM-9120.");
     expect(heard).toEqual([followup]);
   });
 
-  // INF-13224's plan, part task-short-title: a follow-up or program filed on a
-  // computer that runs work keeps the short title its crewmate wrote.
+  // A plan, part task-short-title: a follow-up or program filed on a
+  // computer that runs work keeps the short title its helper wrote.
   it("brings a follow-up's and a program's short title to the home", async () => {
     const heard: unknown[] = [];
     const { computer } = crossing(
       {
         onFollowup: (input) => {
           heard.push(input);
-          return "Filed INF-9121.";
+          return "Filed HGM-9121.";
         },
         onStartProgram: (input) => {
           heard.push(input);
-          return "Started program INF-9122.";
+          return "Started program HGM-9122.";
         },
       },
       EVERY_CHANGE,
@@ -106,8 +106,8 @@ describe("a crewmate tool on a computer that runs work", () => {
       bound: 1,
     };
 
-    expect(await computer.onFollowup?.(followup)).toBe("Filed INF-9121.");
-    expect(await computer.onStartProgram?.(program)).toBe("Started program INF-9122.");
+    expect(await computer.onFollowup?.(followup)).toBe("Filed HGM-9121.");
+    expect(await computer.onStartProgram?.(program)).toBe("Started program HGM-9122.");
     expect(heard).toEqual([followup, program]);
   });
 
@@ -127,11 +127,11 @@ describe("a crewmate tool on a computer that runs work", () => {
 
     expect(
       await computer.onReport?.("Blocked on the schema migration.", "Waits on the migration", {
-        waitsOn: ["INF-8802"],
+        waitsOn: ["HGM-8802"],
       }),
     ).toBe("Report kept.");
     expect(heard).toEqual([
-      ["Blocked on the schema migration.", "Waits on the migration", { waitsOn: ["INF-8802"] }],
+      ["Blocked on the schema migration.", "Waits on the migration", { waitsOn: ["HGM-8802"] }],
     ]);
   });
 
@@ -148,14 +148,14 @@ describe("a crewmate tool on a computer that runs work", () => {
       EVERY_CHANGE,
     );
 
-    expect(await computer.onQueryTasks?.({ key: "INF-8730", tag: "^desktop-v" })).toEqual({
+    expect(await computer.onQueryTasks?.({ key: "HGM-8730", tag: "^desktop-v" })).toEqual({
       rows: [],
       total: 0,
     });
-    expect(heard).toEqual([{ key: "INF-8730", tag: "^desktop-v" }]);
+    expect(heard).toEqual([{ key: "HGM-8730", tag: "^desktop-v" }]);
   });
 
-  // INF-9156: the side_effect filter crosses whole, so the home lists only waiting tasks.
+  // The side_effect filter crosses whole, so the home lists only waiting tasks.
   it("brings a tasks query's side_effect filter to the home's tasks", async () => {
     const heard: unknown[] = [];
     const { computer } = crossing(
@@ -172,7 +172,7 @@ describe("a crewmate tool on a computer that runs work", () => {
     expect(heard).toEqual([{ status: "open", side_effect: true }]);
   });
 
-  // INF-16593's plan, part task-markers: a follow-up's markers and the tasks
+  // A plan, part task-markers: a follow-up's markers and the tasks
   // tool's marker filters cross whole, so the home files and lists by them.
   it("brings a follow-up's markers and a tasks query's marker filters to the home", async () => {
     const heard: unknown[] = [];
@@ -180,7 +180,7 @@ describe("a crewmate tool on a computer that runs work", () => {
       {
         onFollowup: (input) => {
           heard.push(input);
-          return "Filed INF-16702.";
+          return "Filed HGM-16702.";
         },
         onQueryTasks: (input) => {
           heard.push(input);
@@ -205,7 +205,7 @@ describe("a crewmate tool on a computer that runs work", () => {
     ]);
   });
 
-  // docs/helper.md, "A crewmate tool there": a binding's members cross by
+  // docs/work-mode.md, "A helper tool there": a binding's members cross by
   // their dotted slot, and the home calls each on its own binding.
   it("brings a knowledge read and record to the home's knowledge binding, each on that binding", async () => {
     class HomeKnowledge {
@@ -221,7 +221,7 @@ describe("a crewmate tool on a computer that runs work", () => {
     }
     const knowledge = new HomeKnowledge();
     const { computer, asked } = crossing({ knowledge }, EVERY_CHANGE);
-    const search = { action: "search" as const, query: "release cadence", scope: "captain" };
+    const search = { action: "search" as const, query: "release cadence", scope: "person" };
     const finding = {
       action: "publish" as const,
       requestId: "rk-5d1c",
@@ -235,7 +235,7 @@ describe("a crewmate tool on a computer that runs work", () => {
       "c-17 Release cadence: an alpha every weekday.",
     );
     expect(await computer.knowledge?.record(finding)).toBe("Published f-204.");
-    expect(asked).toEqual(["inf:work:knowledge", "inf:work:record-knowledge"]);
+    expect(asked).toEqual(["gm:work:knowledge", "gm:work:record-knowledge"]);
     expect(knowledge.heard).toEqual([
       ["read", search],
       ["record", finding],
@@ -302,9 +302,9 @@ describe("a crewmate tool on a computer that runs work", () => {
       "Part 2 of 3: Safari 18 blocks third-party cookies by default.",
     );
     expect(asked).toEqual([
-      "inf:work:reader-integrations",
-      "inf:work:reader-use-integration",
-      "inf:work:web-read",
+      "gm:work:reader-integrations",
+      "gm:work:reader-use-integration",
+      "gm:work:web-read",
     ]);
     expect(heard).toEqual([
       ["integrations", { name: "linear" }],
@@ -335,11 +335,11 @@ describe("a crewmate tool on a computer that runs work", () => {
     ).toBe(
       "Refused: the computer where your GM lives runs an older HeyGM that does not take this follow-up's issue or offer. Nothing was filed.",
     );
-    expect(await computer.onReport?.("Blocked.", undefined, { waitsOn: ["INF-8802"] })).toBe(
+    expect(await computer.onReport?.("Blocked.", undefined, { waitsOn: ["HGM-8802"] })).toBe(
       "Refused: the computer where your GM lives runs an older HeyGM that cannot keep a report's waits_on. Nothing was reported; report again without waits_on and name the tasks in your text.",
     );
     await expect(
-      Promise.resolve().then(() => computer.onQueryTasks?.({ key: "INF-8730", tag: "^desktop-v" })),
+      Promise.resolve().then(() => computer.onQueryTasks?.({ key: "HGM-8730", tag: "^desktop-v" })),
     ).rejects.toThrow(
       "the computer where your GM lives runs an older HeyGM that cannot filter first_tag by tag.",
     );
@@ -368,6 +368,6 @@ describe("a crewmate tool on a computer that runs work", () => {
     expect(await computer.onFollowup?.({ title: "Reproduce", goal: "Done", why: "Issue" })).toBe(
       "Filed.",
     );
-    expect(asked).toEqual(["inf:work:followup"]);
+    expect(asked).toEqual(["gm:work:followup"]);
   });
 });

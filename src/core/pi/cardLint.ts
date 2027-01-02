@@ -28,7 +28,7 @@ import type { Rigor } from "@shared/rigor";
 import { tradeoffProblem } from "@shared/tradeoffChart";
 import { ElementType, parseDocument } from "htmlparser2";
 import { seatTool, seatWords } from "../axi/appToolWords";
-import { languageCompletionHeadings } from "../prompts/captainLanguage";
+import { languageCompletionHeadings } from "../prompts/personLanguage";
 import type { EmittedCard } from "./cardTool";
 import { oldNameRefusal } from "./personWords";
 
@@ -41,9 +41,9 @@ import { oldNameRefusal } from "./personWords";
  * revises.
  *
  * A rule here refuses only what the host may hard-code (docs/principles.md,
- * "Build the agent's reach, never its verdicts"; INF-484 move 5): a typed
+ * "Build the agent's reach, never its verdicts"; an earlier task move 5): a typed
  * fact it holds, consent for an effect, a physical limit, or a product fact
- * the captain ruled. How a card is worded, how long it runs, how it opens,
+ * the person ruled. How a card is worded, how long it runs, how it opens,
  * where its evidence sits and what its buttons are called are the author's
  * verdicts: the contract states them as goals and nothing here refuses them.
  * Each rule, by its kind:
@@ -53,7 +53,7 @@ import { oldNameRefusal } from "./personWords";
  * - product fact: figure text draws at 11 px or more in the usual card;
  * - typed fact: a body that arrived entity-escaped (`&lt;p&gt;` for `<p>`)
  *   is named as such, because it would render as literal tags - the Sep 15
- *   Claude crewmates that sent one were told they had "3 sentences" instead
+ *   Claude helpers that sent one were told they had "3 sentences" instead
  *   and rewrote correct content four times (contract v2.0);
  * - consent: an action never carries the host's own effect, and one that
  *   reads like a merge declares the settle it claims;
@@ -62,8 +62,8 @@ import { oldNameRefusal } from "./personWords";
  * - consent: a decision that is not a preview asks a required radio,
  *   checkbox or select question unpicked, its recommendation only marked
  *   (contract 4.56), and ends each question with options with a Something
- *   else row unless it marks the options as the only answers (FI3-1002);
- * - the Firstmate's own rules and the crewmate's, each named by its kind
+ *   else row unless it marks the options as the only answers;
+ * - the GM's own rules and the helper's, each named by its kind
  *   where it is defined below.
  *
  * The lint asks for SHAPE, never for the absence of words: the v1 progress
@@ -76,26 +76,26 @@ import { oldNameRefusal } from "./personWords";
  * a body is rendered verbatim and the frame is what contains it, so nothing
  * here is load-bearing for security.
  *
- * What INF-484 move 5 retired as verdicts (E16, INF-365, counted the
+ * What an earlier task move 5 retired as verdicts (E16, an earlier task, counted the
  * refusals they cost): the title that must not lead with a SHA, the
  * decision's leading paragraph and the evidence after it, headings on a body
  * past 1,200 characters, the calm voice's ban on "!" and emoji, and a ready
  * plan's three button labels.
  *
- * What this lint no longer asks for, at contract v3.6 (captain lock 3 of
+ * What this lint no longer asks for, at contract v3.6 (person lock 3 of
  * 2026-09-19 on the visual-density audit, 4.4b row 4): the five evidence
  * headings in a completion card's OPEN BODY. They were the third copy of a
- * record the crewmate's report and the PR body already carry, and requiring
+ * record the helper's report and the PR body already carry, and requiring
  * them in the card is what made the app's most common card a text document.
  * They stay required where they belong - the report and the PR body - by the
- * crewmate prompt and `renderRigorSection`, and `scoreRigor` counts them
+ * helper prompt and `renderRigorSection`, and `scoreRigor` counts them
  * there (`reportEvidenceHeadings` in `@shared/rigor`).
  *
- * `lintCardShape` applies at BOTH boundaries (the crewmate's emit_card and
- * the Firstmate's). The settle-needs-a-task check, attach-first, and the
- * carded-task refusal (WI-12) are the Firstmate's alone:
- * `lintFirstmateCard`. The CI gate (G-1) and the PR-link rule went with the
- * Firstmate's merge-card branch (captain ruling D3): the crewmate's
+ * `lintCardShape` applies at BOTH boundaries (the helper's emit_card and
+ * the GM's). The settle-needs-a-task check, attach-first, and the
+ * carded-task refusal (WI-12) are the GM's alone:
+ * `lintGmCard`. The CI gate (G-1) and the PR-link rule went with the
+ * GM's merge-card branch (person ruling D3): the helper's
  * completion card is the one merge decision, and the host renders the
  * PR link and CI state on it itself.
  */
@@ -126,7 +126,7 @@ function fakeSettleRefusal(actions: EmittedCard["actions"]): string | undefined 
 }
 
 /**
- * Consent (#3161): a card sent both the captain's answers and their Not now
+ * Consent (#3161): a card sent both the person's answers and their Not now
  * into a discard, so either press ended the task. Read from the declared
  * effects and the body's named fields alone, never from a label: a discard on
  * two buttons leaves no way past it, one on the button marked `declines` runs
@@ -139,7 +139,7 @@ export function discardRefusal(card: Pick<ShapedCard, "body" | "actions">): stri
   if (!discard) return undefined;
   // i18n-exempt: a refusal served to the authoring model alone, which stays English
   const passes =
-    "Give the buttons that send answers or say no no effect, so the click returns to you, and put settle discard on one button of its own that is neither, only when you are asking the captain to drop the task's work; the app asks them once more before it runs.";
+    "Give the buttons that send answers or say no no effect, so the click returns to you, and put settle discard on one button of its own that is neither, only when you are asking the person to drop the task's work; the app asks them once more before it runs.";
   if (discards.length > 1) {
     // i18n-exempt: a refusal served to the authoring model alone, which stays English
     return `${discards.length} actions carry settle discard (${discards
@@ -161,17 +161,17 @@ export function discardRefusal(card: Pick<ShapedCard, "body" | "actions">): stri
  * A product fact (D-9): how many actions a decision gives (CARD_MECHANICS:
  * "A decision gives 2 or 3 actions"). One is no choice - the app's Decline
  * (`withAppDecline`) is a way to say no, not an alternative, and it is
- * added after this count - and four are a menu. FI3-409's live check showed one with a radio question and a lone
+ * added after this count - and four are a menu. An earlier task's live check showed one with a radio question and a lone
  * "Save this answer" going up because nothing counted. The lint reads the
- * card the captain gets: a crewmate's completion decision is counted after
+ * card the person gets: a helper's completion decision is counted after
  * the host writes its merge and discard pair.
  */
 const DECISION_ACTIONS_MIN = 2;
 const DECISION_ACTIONS_MAX = 3;
 
 function decisionActionsRefusal(all: EmittedCard["actions"]): string | undefined {
-  // The host's Review first rides beside its merge and discard
-  // (INF-562), and its Critique beside a ready plan's choices (#426): each
+  // The host's Review first rides beside its merge and discard,
+  // and its Critique beside a ready plan's choices (#426): each
   // is the app's offer, never a choice the author counts.
   const actions = all.filter((action) => !action.care && !action.critique);
   const count = actions.length;
@@ -204,8 +204,8 @@ function escapedBodyRefusal(body: string): string | undefined {
 }
 
 /**
- * Consent (docs/secrets.md, "Asking to keep a secret"; INF-4239): a
- * password field on an agent's own card would carry what the captain types
+ * Consent (docs/secrets.md, "Asking to keep a secret"): a
+ * password field on an agent's own card would carry what the person types
  * back as the card's answer, into the agent's wake, the card's thread and
  * the task record. HeyGM's own ask draws that field outside the card's
  * page instead, so an agent card that holds one is refused and pointed to
@@ -240,7 +240,7 @@ function passwordFieldRefusal(body: string): string | undefined {
  * 1 px border, 20 px body padding each side and 4 px frame padding each side. Draw-at-true-size
  * measures the 11 px floor here, not at the 350 px column a card gets with a
  * thread beside it. A narrower card shrinks labels with the drawing, and that
- * shrink is accepted: the emitter cannot know the captain's window. */
+ * shrink is accepted: the emitter cannot know the person's window. */
 const USUAL_FIGURE_WIDTH = 750;
 const MIN_RENDERED_TYPE = 11;
 
@@ -323,7 +323,7 @@ function figureTypeRefusal(body: string): string | undefined {
 
 /**
  * Consent: a required choice question that arrives answered (contract 4.56;
- * FI3-517 direction A), and where its answer is written: a radio or checkbox
+ * an earlier task), and where its answer is written: a radio or checkbox
  * written `checked`, or a select whose opening option has a value.
  */
 export type PreansweredQuestion = {
@@ -340,7 +340,7 @@ export type PreansweredQuestion = {
 
 /**
  * Every required choice question in a body that arrives answered. The
- * captain could send one with the default before reading its options, so
+ * person could send one with the default before reading its options, so
  * the author leaves it unpicked and marks its recommendation instead.
  * Grouping and `required` read the way the frame bridge reads them: by
  * name, a disabled control is no question, and one required control makes
@@ -402,10 +402,10 @@ export function preansweredQuestions(body: string): PreansweredQuestion[] {
 }
 
 /**
- * A radio, checkbox or select question a card asks, as the captain's answer
+ * A radio, checkbox or select question a card asks, as the person's answer
  * names it: its control name, the values of its options, and the words of
  * the fieldset legend it sits in (empty when none). A Something else row
- * (`data-inf-write-in`) and a select's empty Choose option are no options:
+ * (`data-gm-write-in`) and a select's empty Choose option are no options:
  * one card can end a question with the row and another mark it options-only.
  */
 export type CardChoiceQuestion = { name: string; legend: string; values: string[] };
@@ -439,14 +439,14 @@ export function cardChoiceQuestions(body: string): CardChoiceQuestion[] {
         add(
           name,
           legend,
-          attrs["data-inf-write-in"] === undefined ? (attrs.value ?? "on") : undefined,
+          attrs["data-gm-write-in"] === undefined ? (attrs.value ?? "on") : undefined,
         );
         continue;
       }
       if (tag === "select" && name && attrs.disabled === undefined) {
         add(name, legend, undefined);
         for (const { option } of selectOptions(node))
-          if (option.attribs?.["data-inf-write-in"] === undefined)
+          if (option.attribs?.["data-gm-write-in"] === undefined)
             add(name, legend, optionValue(option));
         continue;
       }
@@ -464,11 +464,11 @@ export function cardChoiceQuestions(body: string): CardChoiceQuestion[] {
 /**
  * The answers a card proposes for every question it asks, as the frame
  * bridge reads a skipped question's Default (`frameFormScript.ts`,
- * `answerOf`): the options marked `data-inf-recommended`, else those
+ * `answerOf`): the options marked `data-gm-recommended`, else those
  * written checked or selected, else a single-row select's first valued
  * option; a text field's prefilled words; a hidden field's value. A
  * Something else row is never proposed. Undefined when a required question
- * proposes nothing, since no one but the captain can answer it; an optional
+ * proposes nothing, since no one but the person can answer it; an optional
  * question that proposes nothing sends no answer. Every answer is
  * `changed: false`: it is the card's proposal, never anyone's pick.
  */
@@ -586,13 +586,13 @@ export const PREANSWERED_WORDS = "arrives already answered";
 function preansweredRefusal(body: string): string | undefined {
   const first = preansweredQuestions(body)[0];
   if (!first) return undefined;
-  return `the required question "${first.name}" ${PREANSWERED_WORDS} (${first.answered}), so the user could send it before reading the options; leave radio, checkbox and select questions unpicked - a select opens on an empty <option value="">Choose</option> - and put data-inf-recommended on the input or option you recommend.`;
+  return `the required question "${first.name}" ${PREANSWERED_WORDS} (${first.answered}), so the user could send it before reading the options; leave radio, checkbox and select questions unpicked - a select opens on an empty <option value="">Choose</option> - and put data-gm-recommended on the input or option you recommend.`;
 }
 
 /**
- * Every radio or select question in a body that the captain may skip and
- * that marks no option (INF-4425): not required, arriving unanswered, with
- * no `data-inf-recommended` on any of its options. A skip sends the marked
+ * Every radio or select question in a body that the person may skip and
+ * that marks no option: not required, arriving unanswered, with
+ * no `data-gm-recommended` on any of its options. A skip sends the marked
  * option, so a question with none would send nothing the author can act on.
  * Grouping and `required` read the way the frame bridge reads them: by
  * name, a disabled control is no question, and one required control makes
@@ -614,22 +614,22 @@ export const UNMARKED_SKIP_WORDS = "may be skipped but marks no option";
 function unmarkedSkipRefusal(body: string): string | undefined {
   const first = unmarkedSkippableQuestions(body)[0];
   if (!first) return undefined;
-  return `the question "${first.name}" ${UNMARKED_SKIP_WORDS}, so a skip would send nothing; put data-inf-recommended on the option you would act on if the user skips it - the app shows it as Default and a skip sends it - or, when you need the user's own answer, add required to the question.`;
+  return `the question "${first.name}" ${UNMARKED_SKIP_WORDS}, so a skip would send nothing; put data-gm-recommended on the option you would act on if the user skips it - the app shows it as Default and a skip sends it - or, when you need the user's own answer, add required to the question.`;
 }
 
 /**
- * Consent: the mark on a question's Something else row (FI3-1002), as a
+ * Consent: the mark on a question's Something else row, as a
  * refusal names it. Every hook is read in either spelling (`hasHook`), so a
- * card a crewmate on the other side of the HeyGM rename writes passes
+ * card a helper writes in the other spelling passes
  * too.
  */
-const WRITE_IN_MARK = "data-inf-write-in";
+const WRITE_IN_MARK = "data-gm-write-in";
 /** The mark on a question's fieldset or select whose options are the only answers. */
-const OPTIONS_ONLY_MARK = "data-inf-options-only";
+const OPTIONS_ONLY_MARK = "data-gm-options-only";
 
 /**
- * A choice question that gives the captain no way to write an answer that
- * is none of its options (FI3-1002, the captain's way B): no Something else
+ * A choice question that gives the person no way to write an answer that
+ * is none of its options (the person's way B): no Something else
  * row, and no mark saying its options are the only answers. `at` is the
  * body offset just past its last row - the label around its last radio or
  * checkbox, or its select's last option - where a row would go; -1 when the
@@ -639,7 +639,7 @@ export type WriteInGap = { name: string; control: "radio" | "checkbox" | "select
 
 /**
  * Every choice question in a body that offers options with no Something
- * else row (`data-inf-write-in`) and no `data-inf-options-only` on its
+ * else row (`data-gm-write-in`) and no `data-gm-options-only` on its
  * fieldset or select. A radio group and a dropdown with an option need one,
  * and so does a group of two or more checkboxes; a lone checkbox is a
  * switch, and text fields need none. Grouping reads the way the frame
@@ -721,7 +721,7 @@ export const ANYTHING_ELSE_TAKEN_WORDS = "is the answer of the app's own field";
 
 /**
  * Whether a body names a control, or stages a setting, `anything_else`: the
- * answer the app's own field rides the footer click as (INF-680, INF-924),
+ * answer the app's own field rides the footer click as,
  * so an author's own would collide with it.
  */
 function anythingElseRefusal(body: string): string | undefined {
@@ -742,13 +742,13 @@ function anythingElseRefusal(body: string): string | undefined {
     }
   };
   walk(document.children as unknown as DomNode[]);
-  const staged = new RegExp(`inf\\.stage\\(\\s*["'\`]${ANYTHING_ELSE_ANSWER}["'\`]`).test(body);
+  const staged = new RegExp(`gm\\.stage\\(\\s*["'\`]${ANYTHING_ELSE_ANSWER}["'\`]`).test(body);
   if (!named && !staged) return undefined;
   return `the name "${ANYTHING_ELSE_ANSWER}" ${ANYTHING_ELSE_TAKEN_WORDS}, which the app draws above the buttons and sends with the button the user clicks; rename your control or setting, or drop it if it only asked for further comments.`;
 }
 
 /**
- * A product fact: the bridge draws a `figure[data-inf-compare]` as one Before
+ * A product fact: the bridge draws a `figure[data-gm-compare]` as one Before
  * and After picture only when it holds exactly two pictures and no
  * recording (./frameCompareScript.ts in src/shared/plugins), so a marked
  * figure of any other count would stay two loose pictures the author meant
@@ -795,7 +795,7 @@ function unpairedCompare(body: string): number | undefined {
 
 export function unpairedCompareRefusal(pictures: number): string {
   // i18n-exempt: a refusal served to the authoring model alone, which stays English
-  return `a <figure data-inf-compare> holds ${pictures} ${pictures === 1 ? "picture" : "pictures"}, a recording or another marked figure, so the app cannot draw it as one Before and After picture; put exactly two <img> in it, Before first and After second, and nothing else but a <figcaption>, or drop data-inf-compare.`;
+  return `a <figure data-gm-compare> holds ${pictures} ${pictures === 1 ? "picture" : "pictures"}, a recording or another marked figure, so the app cannot draw it as one Before and After picture; put exactly two <img> in it, Before first and After second, and nothing else but a <figcaption>, or drop data-gm-compare.`;
 }
 
 /**
@@ -804,7 +804,7 @@ export function unpairedCompareRefusal(pictures: number): string {
  */
 export function lintCardShape(card: ShapedCard): string | undefined {
   // Consent: the host's own effect is the agent-down cards' and no agent's:
-  // an agent that wants the captain in Settings declares open.
+  // an agent that wants the person in Settings declares open.
   const hostEffect = card.actions.find((action) => action.effect?.kind === "host");
   if (hostEffect) {
     return `action "${hostEffect.id}" carries a host effect, which only the app's own cards may; declare settle or open, or no effect for a choice that returns to you.`;
@@ -859,8 +859,8 @@ export function lintCardShape(card: ShapedCard): string | undefined {
   const unpaired = unpairedCompare(card.body);
   if (unpaired !== undefined) return unpairedCompareRefusal(unpaired);
   // A named control is a question on every card, whatever its shape
-  // (INF-8777's approved plan): a preview keeps its own settings out of these
-  // rules by leaving them unnamed and staging them with inf.stage, or by
+  // (an approved plan): a preview keeps its own settings out of these
+  // rules by leaving them unnamed and staging them with gm.stage, or by
   // carrying them in a hidden field, which no rule below reads.
   const escaped = escapedBodyRefusal(card.body);
   if (escaped) return escaped;
@@ -893,44 +893,44 @@ export type CardLintContext = {
    */
   taskClosed?: (taskId: string) => boolean;
   /**
-   * The task's newest open card its crewmate emitted (WI-12). Absent = the
+   * The task's newest open card its helper emitted (WI-12). Absent = the
    * boundary cannot see the stack.
    */
-  openCrewmateCard?: (taskId: string) => { id: string; title: string } | undefined;
-  /** Whether a resolved card id is an open Firstmate card on the task (a revision). */
-  isOpenFirstmateCard?: (cardId: string, taskId: string) => boolean;
+  openHelperCard?: (taskId: string) => { id: string; title: string } | undefined;
+  /** Whether a resolved card id is an open GM card on the task (a revision). */
+  isOpenGmCard?: (cardId: string, taskId: string) => boolean;
   /**
    * Whether a resolved card id is an open card already on the task, such as
-   * the app's required-action card: revising it keeps its task (INF-2714).
+   * the app's required-action card: revising it keeps its task.
    */
   openCardOnTask?: (cardId: string, taskId: string) => boolean;
   /**
-   * Whether the task's own crewmate is still the one that emits its
-   * completion card (contract v3.6, captain lock 3; audit 4.4b row 9).
-   * Absent = the boundary cannot see the crew, so the rule does not apply.
+   * Whether the task's own helper is still the one that emits its
+   * completion card (contract v3.6, person lock 3; audit 4.4b row 9).
+   * Absent = the boundary cannot see the studio, so the rule does not apply.
    */
-  crewmateOwesCompletion?: (taskId: string) => boolean;
+  helperOwesCompletion?: (taskId: string) => boolean;
   /**
-   * Whether the running turn read a message the captain typed in the main
-   * message box, not under a card (INF-8950 finding 5). Absent = the
+   * Whether the running turn read a message the person typed in the main
+   * message box, not under a card. Absent = the
    * boundary cannot see the turn, so no card answers a message.
    */
   readTypedMessage?: () => boolean;
 };
 
 /**
- * A typed fact: a note of the first mate's is its own card (INF-2714, the
- * captain's direction A): it names the tasks it is about in its words and
+ * A typed fact: a note of the GM's is its own card (the
+ * person's direction A): it names the tasks it is about in its words and
  * `related`, never as its task, so its head, its asked line and the
- * question's life stay the first mate's. A review relay keeps its task.
+ * question's life stay the GM's. A review relay keeps its task.
  */
 export const NOTE_NAMES_TASK_REFUSAL =
   "a note is your own card: drop task_id, name the tasks it is about in its words and pass their ids or keys in related. task_id is for a decision whose buttons act on that task, or with review_task_id when relaying a review's findings.";
 
 /** A typed fact: a related task must name a record. */
 export function unknownRelatedRefusal(ref: string): string {
-  // i18n-exempt: served to the first mate in English
-  return `unknown related task "${ref}"; use a task id or key from the about line, the context's helpers or open cards, ${seatTool("crew_status")}, or ${seatWords("the tasks tool")}.`;
+  // i18n-exempt: served to the GM in English
+  return `unknown related task "${ref}"; use a task id or key from the about line, the context's helpers or open cards, ${seatTool("studio_status")}, or ${seatWords("the tasks tool")}.`;
 }
 
 /**
@@ -954,68 +954,67 @@ export function settleNeedsTaskRefusal(
 }
 
 /**
- * Consent, held as a ceiling: the merge-card refusal (contract v3.6, captain
+ * Consent, held as a ceiling: the merge-card refusal (contract v3.6, person
  * lock 3 on the visual-density audit, 4.4b row 9). "Never author a merge
- * card for a crewmate's task" has been a captain ruling since v2.0 and prose
+ * card for a helper's task" has been a person ruling since v2.0 and prose
  * did not hold it: on 2026-09-19, after each of four reviews passed, the
- * Firstmate steered the crewmate to emit its completion card AND emitted its
- * own merge card in the same turn, so the captain got two merge cards per
- * task and the Firstmate closed three of its own as duplicates. WI-12 only caught the case where the crewmate's
- * card was already on screen; here the Firstmate got there first, which is
- * why this reads the crew rather than the stack. A task whose crewmate has
+ * GM steered the helper to emit its completion card AND emitted its
+ * own merge card in the same turn, so the person got two merge cards per
+ * task and the GM closed three of its own as duplicates. WI-12 only caught the case where the helper's
+ * card was already on screen; here the GM got there first, which is
+ * why this reads the studio rather than the stack. A task whose helper has
  * already emitted its completion card is not covered: a settle refusal's ways
- * out are a legitimate Firstmate card, and by then the completion card exists.
+ * out are a legitimate GM card, and by then the completion card exists.
  */
-export function crewmateOwesCompletionRefusal(taskId: string): string {
-  return `task ${taskId} still has its own helper, and a helper's merge card is the one merge decision for each of its pull requests: steer it with ${seatTool("steer_crewmate")} to emit that card (or revise it), instead of carrying a merge effect yourself.`;
+export function helperOwesCompletionRefusal(taskId: string): string {
+  return `task ${taskId} still has its own helper, and a helper's merge card is the one merge decision for each of its pull requests: steer it with ${seatTool("steer_helper")} to emit that card (or revise it), instead of carrying a merge effect yourself.`;
 }
 
 /**
- * A ceiling: the WI-12 steer-not-answer refusal - the crewmate's card is
- * revised, not re-answered. It compensates for a first mate that answered a
- * crewmate's card beside it, and is marked as one so a later audit can ask
+ * A ceiling: the WI-12 steer-not-answer refusal - the helper's card is
+ * revised, not re-answered. It compensates for a GM that answered a
+ * helper's card beside it, and is marked as one so a later audit can ask
  * whether the instruction now holds without it. A card that answers a
- * message the captain typed in the main message box is not that: their
- * question went to the first mate, not to the crewmate's card, and an answer
- * pushed into that card's thread went unseen twice on 2026-12-03 (INF-8950
+ * message the person typed in the main message box is not that: their
+ * question went to the GM, not to the helper's card, and an answer
+ * pushed into that card's thread went unseen twice on 2026-12-03 (an earlier task
  * finding 5). `typed` names the way through when the turn read such a
  * message, so the retry passes the one value that lets it through. That way
- * comes first: told last, after "write on that card", a first mate joined
- * the two and wrote its answer on the crewmate's card with answering true,
- * which a line there ignores, so the captain's thread got a stray comment
- * (INF-16917).
+ * comes first: told last, after "write on that card", a GM joined
+ * the two and wrote its answer on the helper's card with answering true,
+ * which a line there ignores, so the person's thread got a stray comment.
  */
 export function steerNotAnswerRefusal(
   taskId: string,
   card: { id: string; title: string },
   typed = false,
 ): string {
-  // i18n-exempt: a refusal served to the first mate model alone, which stays English
+  // i18n-exempt: a refusal served to the GM model alone, which stays English
   const onScreen = `task ${taskId} already has its helper's card "${card.title}" (${card.id}) on screen`;
-  // i18n-exempt: a refusal served to the first mate model alone, which stays English
-  const steer = `Steer the helper with ${seatTool("steer_crewmate")} when the work is its to do.`;
+  // i18n-exempt: a refusal served to the GM model alone, which stays English
+  const steer = `Steer the helper with ${seatTool("steer_helper")} when the work is its to do.`;
   if (typed) {
-    // i18n-exempt: a refusal served to the first mate model alone, which stays English
+    // i18n-exempt: a refusal served to the GM model alone, which stays English
     return `${onScreen}. When this card answers the message the user typed to you, send it again with answering true: a line on that card does not answer that message. Otherwise write on that card instead of a second one beside it: read it with ${seatTool("tasks")} card, then ${seatTool("emit_card")} with id ${card.id}, with its expected_revision to revise it or with reply alone to write in its thread. ${steer}`;
   }
-  // i18n-exempt: a refusal served to the first mate model alone, which stays English
+  // i18n-exempt: a refusal served to the GM model alone, which stays English
   return `${onScreen}: write on that card instead of a second one beside it. Read it with ${seatTool("tasks")} card, then ${seatTool("emit_card")} with id ${card.id}: with its expected_revision to revise it, or with reply alone to answer in its thread. ${steer}`;
 }
 
 /**
- * Lint one Firstmate card. Returns the corrective refusal text, or
+ * Lint one GM card. Returns the corrective refusal text, or
  * undefined when the card passes. Order: attach-first (with the
  * closed-task choice refusal), the carded-task refusal, and the
  * settle-needs-a-task check (the decision-integrity rules), then the shared
  * shape rules.
  */
-export function lintFirstmateCard(card: EmittedCard, context: CardLintContext): string | undefined {
+export function lintGmCard(card: EmittedCard, context: CardLintContext): string | undefined {
   // Attach first (task-system P1): a task_id must name a record. A note is
-  // the first mate's own card and names no task, apart from a review relay
-  // (INF-2714); its tasks ride `related`, each of which must name a record.
+  // the GM's own card and names no task, apart from a review relay;
+  // its tasks ride `related`, each of which must name a record.
   if (card.taskId && context.taskExists && !context.taskExists(card.taskId)) {
-    // i18n-exempt: served to the first mate in English
-    return `unknown task_id "${card.taskId}"; use a task id from the about line, the context's helpers or open cards, ${seatTool("crew_status")}, or ${seatWords("the tasks tool")}.`;
+    // i18n-exempt: served to the GM in English
+    return `unknown task_id "${card.taskId}"; use a task id from the about line, the context's helpers or open cards, ${seatTool("studio_status")}, or ${seatWords("the tasks tool")}.`;
   }
   if (
     card.actions.length === 0 &&
@@ -1032,8 +1031,8 @@ export function lintFirstmateCard(card: EmittedCard, context: CardLintContext): 
   if (card.taskId && card.actions.length > 0 && context.taskClosed?.(card.taskId)) {
     return closedTaskChoiceRefusal(card.taskId);
   }
-  // Consent: opening a task's browser with the captain in control is its
-  // crewmate's request alone (docs/task-browser.md, "Asking for help").
+  // Consent: opening a task's browser with the person in control is its
+  // helper's request alone (docs/task-browser.md, "Asking for help").
   const browserOpen = card.actions.find(
     (action) => action.effect?.kind === "open" && action.effect.target === "browser",
   );
@@ -1041,29 +1040,29 @@ export function lintFirstmateCard(card: EmittedCard, context: CardLintContext): 
     return `action "${browserOpen.id}" opens a task's browser, which only that task's helper may ask the user to take over; declare open on settings, subscriptions or projects, or no effect.`;
   }
 
-  // WI-12 steer-not-answer: a task whose crewmate already carded it gets
+  // WI-12 steer-not-answer: a task whose helper already carded it gets
   // that card written on, not a second answer beside it. A revision of the
-  // Firstmate's own open card on the task is not an answer, and a write on
-  // the crewmate's own card never reaches this lint (docs/card-threads.md,
+  // GM's own open card on the task is not an answer, and a write on
+  // the helper's own card never reaches this lint (docs/card-threads.md,
   // "Shared cards").
-  // A card names its tasks in `related` too (INF-2714), so each of those is
+  // A card names its tasks in `related` too, so each of those is
   // read the same way as its own task. A card declared answering in a turn
-  // that read a message the captain typed in the main message box answers
-  // that message, so it passes (INF-8950 finding 5).
+  // that read a message the person typed in the main message box answers
+  // that message, so it passes.
   const typed = context.readTypedMessage?.() === true;
   const answersTyped = typed && card.answering === true;
   const spokenOf = [...new Set([card.taskId, ...(card.relatedTaskIds ?? [])])].filter(
     (taskId): taskId is string => Boolean(taskId),
   );
-  for (const taskId of context.openCrewmateCard ? spokenOf : []) {
-    const crewCard = context.openCrewmateCard?.(taskId);
+  for (const taskId of context.openHelperCard ? spokenOf : []) {
+    const studioCard = context.openHelperCard?.(taskId);
     // A revision is read against the card's own task when it has one, so a
-    // card on A that names B stays revisable once B's crewmate carded it.
+    // card on A that names B stays revisable once B's helper carded it.
     const revising =
       card.id !== undefined &&
-      context.isOpenFirstmateCard?.(context.resolveCardId(card.id), card.taskId ?? taskId) === true;
-    if (crewCard && !revising && !answersTyped)
-      return steerNotAnswerRefusal(taskId, crewCard, typed);
+      context.isOpenGmCard?.(context.resolveCardId(card.id), card.taskId ?? taskId) === true;
+    if (studioCard && !revising && !answersTyped)
+      return steerNotAnswerRefusal(taskId, studioCard, typed);
   }
 
   // A settle effect is dispatched by the host against the card's task_id:
@@ -1071,13 +1070,13 @@ export function lintFirstmateCard(card: EmittedCard, context: CardLintContext): 
   const settleRefusal = settleNeedsTaskRefusal(card);
   if (settleRefusal) return settleRefusal;
 
-  // The merge decision belongs to the crewmate that did the work (v3.6).
+  // The merge decision belongs to the helper that did the work (v3.6).
   if (
     card.taskId &&
     card.actions.some((action) => mergeEffectOf(action) !== undefined) &&
-    context.crewmateOwesCompletion?.(card.taskId) === true
+    context.helperOwesCompletion?.(card.taskId) === true
   ) {
-    return crewmateOwesCompletionRefusal(card.taskId);
+    return helperOwesCompletionRefusal(card.taskId);
   }
 
   return lintCardShape(card) ?? oldNameRefusal(`${card.title} ${card.body}`);
@@ -1129,12 +1128,12 @@ function readPictureDeclaration(body: string): PictureDeclaration {
 
 /** Consent: the one refusal for a merge card that shows no picture and states no reason. */
 export const COMPLETION_PICTURES_REFUSAL =
-  "the merge card shows no pictures: put at least one result picture under After and, for each existing view it changed, its picture under Before or its Before and After pictures together under After in one <figure data-inf-compare>; mark a figure data-inf-new when the view is new, so it needs no Before picture; or, when a person sees nothing different, state why in one sentence in an element marked data-inf-no-picture.";
+  "the merge card shows no pictures: put at least one result picture under After and, for each existing view it changed, its picture under Before or its Before and After pictures together under After in one <figure data-gm-compare>; mark a figure data-gm-new when the view is new, so it needs no Before picture; or, when a person sees nothing different, state why in one sentence in an element marked data-gm-no-picture.";
 
 /**
  * A physical limit: the elements the New tag cannot be drawn on - the card
- * stylesheet draws it as `[data-inf-new]::before`, and these generate no
- * `::before` box in the app's Chromium (measured in the card frame, FI3-770).
+ * stylesheet draws it as `[data-gm-new]::before`, and these generate no
+ * `::before` box in the app's Chromium (measured in the card frame).
  */
 const NO_NEW_TAG = new Set(["img", "svg", "video", "canvas", "iframe", "object", "embed", "input"]);
 
@@ -1155,26 +1154,26 @@ function untaggedNewMark(body: string): string | undefined {
 }
 
 export function untaggedNewMarkRefusal(element: string): string {
-  return `data-inf-new is on the <${element}> itself, which cannot draw the New tag, so the new view would read as missing its Before picture; put data-inf-new on the <figure> that holds the <${element}> instead.`;
+  return `data-gm-new is on the <${element}> itself, which cannot draw the New tag, so the new view would read as missing its Before picture; put data-gm-new on the <figure> that holds the <${element}> instead.`;
 }
 
 /**
- * Lint one crewmate card (WI-11): the shared shape rules. A crewmate's card
+ * Lint one helper card (WI-11): the shared shape rules. A helper's card
  * is about its own task by construction, so the settle check needs no task
- * here; a crewmate babysits its own CI before it offers a merge, and the
+ * here; a helper babysits its own CI before it offers a merge, and the
  * host writes the CI state and its own holds on the card. The evidence
- * contract left this boundary at v3.6 (captain lock 3): the five headings
+ * contract left this boundary at v3.6 (person lock 3): the five headings
  * are the report's and the PR body's, not the card's; v4.37 adds only the
  * completion card's own four-heading outline, and v4.69 asks its After
  * section for a picture (or a stated reason) and its Before for the pictures
- * of the views that already existed - consent, since the captain's merge
+ * of the views that already existed - consent, since the person's merge
  * click rests on them. The picture check reads only what the body declares,
  * never the change, never which view a picture shows, and never how many
- * there are above one; a Quick-care task is exempt. On every crewmate card,
- * at every rigor level, a data-inf-new mark sits only where the New tag can
+ * there are above one; a Quick-care task is exempt. On every helper card,
+ * at every rigor level, a data-gm-new mark sits only where the New tag can
  * be drawn: a picture marked itself would show no tag.
  */
-export function lintCrewmateCard(
+export function lintHelperCard(
   card: ShapedCard,
   options: { rigor?: Rigor; tieredStory?: boolean } = {},
 ): string | undefined {
@@ -1197,8 +1196,8 @@ export function lintCrewmateCard(
   let cursor = 0;
   const outline = options.tieredStory ? TIERED_STORY_HEADINGS : COMPLETION_CARD_HEADINGS;
   // The host writes a saved story's outline itself, in English; a free-form
-  // merge card may head its sections in the captain's language instead
-  // (INF-3674), as the catalog words them for the language the app speaks.
+  // merge card may head its sections in the person's language instead,
+  // as the catalog words them for the language the app speaks.
   const inLanguage = options.tieredStory ? undefined : languageCompletionHeadings();
   for (const [index, heading] of outline.entries()) {
     const translated = inLanguage?.[index];

@@ -69,7 +69,7 @@ export function TabStrip({
       ref={list}
       role="tablist"
       aria-label={label}
-      className="fm-tab-strip"
+      className="gm-tab-strip"
       onKeyDown={onKeyDown}
     >
       {tabs.map((tab) => {
@@ -84,15 +84,15 @@ export function TabStrip({
             aria-controls={panelId(tab.id)}
             {...(tab.marked ? { "aria-label": tab.marked } : {})}
             tabIndex={selected ? 0 : -1}
-            className="fm-tab-strip-tab"
+            className="gm-tab-strip-tab"
             {...{ [`data-${data}`]: tab.id }}
             data-marked={tab.marked ? "" : undefined}
             onClick={() => {
               if (!selected) onChoose(tab.id);
             }}
           >
-            <span className="fm-tab-strip-words">{tab.label}</span>
-            {tab.marked ? <span className="fm-tab-strip-mark" aria-hidden="true" /> : null}
+            <span className="gm-tab-strip-words">{tab.label}</span>
+            {tab.marked ? <span className="gm-tab-strip-mark" aria-hidden="true" /> : null}
           </button>
         );
       })}

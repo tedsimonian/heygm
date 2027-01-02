@@ -3,7 +3,7 @@ import { z } from "zod";
 /**
  * A merge card section (docs/forge.md, "A section"; docs/runbooks.md, "Card
  * sections"): a title, a place on the card and a body. A runbook declares
- * one in its own files and the crewmate gives its data, or the crewmate
+ * one in its own files and the helper gives its data, or the helper
  * writes one freely; the home fills a declared one when it saves the story,
  * and the saved story keeps the filled card HTML and pull request Markdown.
  */
@@ -28,7 +28,7 @@ export type CardSectionPlace = (typeof CARD_SECTION_PLACES)[number];
  * Checked and inside How it was checked the app holds no words of its own:
  * its default sections stand there (`resources/card-sections`), Live
  * validation at 20 and the checked facts at 30 under Checked, and the
- * crewmate's lines at 50 inside the fold.
+ * helper's lines at 50 inside the fold.
  */
 export const CARD_SECTION_APP_ORDER = {
   content: 50,
@@ -37,9 +37,9 @@ export const CARD_SECTION_APP_ORDER = {
 /**
  * What the host draws a section from (`from`), a closed list: its
  * validation record, or the story's own checked facts or verification
- * lines, which the crewmate gives as the story's `checked` and
+ * lines, which the helper gives as the story's `checked` and
  * `verification`. The host gives such a section's data each time it draws
- * the card or the pull request, and a crewmate never gives it as a
+ * the card or the pull request, and a helper never gives it as a
  * section. Each one's section id is its own name, so a runbook replaces
  * the app's default section by declaring that id (docs/forge.md, "A
  * section").
@@ -49,15 +49,15 @@ export type CardSectionRecord = (typeof CARD_SECTION_RECORDS)[number];
 
 /**
  * Where each record's data comes from, as a refusal names it to the
- * crewmate: the checked facts and verification lines are the story's own
- * fields, which the crewmate gives there.
+ * helper: the checked facts and verification lines are the story's own
+ * fields, which the helper gives there.
  */
 export const CARD_SECTION_RECORD_WORDS: Record<CardSectionRecord, string> = {
-  // i18n-exempt: part of a refusal served to the crewmate
+  // i18n-exempt: part of a refusal served to the helper
   "live-validation": "its own live-validation record",
-  // i18n-exempt: part of a refusal served to the crewmate
+  // i18n-exempt: part of a refusal served to the helper
   checked: "the story's own checked facts, which you give as the story's checked field",
-  // i18n-exempt: part of a refusal served to the crewmate
+  // i18n-exempt: part of a refusal served to the helper
   verification:
     "the story's own verification lines, which you give as the story's verification field",
 };
@@ -77,7 +77,7 @@ const order = z.number().int().min(0).max(1000);
 /** A section's data travels as JSON and is saved with the story, so it stays small. */
 const SECTION_DATA_MAX = 20_000;
 const sectionData = z.json().refine((data) => JSON.stringify(data).length <= SECTION_DATA_MAX, {
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   message: "A section's data is at most 20,000 characters of JSON.",
 });
 
@@ -88,9 +88,9 @@ export const cardSectionDeclarationSchema = z
     title: sectionTitle,
     place: z.enum(CARD_SECTION_PLACES),
     order: order.optional(),
-    /** The host record the data comes from, in place of the crewmate (`CARD_SECTION_RECORDS`). */
+    /** The host record the data comes from, in place of the helper (`CARD_SECTION_RECORDS`). */
     from: z.enum(CARD_SECTION_RECORDS).optional(),
-    /** A JSON Schema file the data must match: the crewmate's, or the host's for a section drawn from a record. */
+    /** A JSON Schema file the data must match: the helper's, or the host's for a section drawn from a record. */
     schema: z.string().min(1),
     /** The card template, filled with each value escaped as HTML text. */
     card: z.string().min(1),
@@ -132,16 +132,16 @@ export const cardSectionDeclarationSchema = z
   });
 export type CardSectionDeclaration = z.infer<typeof cardSectionDeclarationSchema>;
 
-/** What a crew section asks every story to give: a section id, or ids any one of which answers it. */
+/** What a studio section asks every story to give: a section id, or ids any one of which answers it. */
 export const cardSectionAskSchema = z.union([sectionId, z.array(sectionId).min(1).max(8)]);
 export type CardSectionAsk = z.infer<typeof cardSectionAskSchema>;
 
-/** A declared section as the crewmate gives it: the id an on runbook declares and its data. */
+/** A declared section as the helper gives it: the id an on runbook declares and its data. */
 const declaredSectionSchema = z.strictObject({ id: sectionId, data: sectionData });
 
 const pullRequestLines = z.array(z.string().trim().min(1).max(1000)).min(1).max(20);
 
-/** The crewmate's own section: an HTML file read as a free-form part is, and the lines the pull request carries. */
+/** The helper's own section: an HTML file read as a free-form part is, and the lines the pull request carries. */
 export type FreeSectionDraft = {
   title: string;
   place: CardSectionPlace;
@@ -178,33 +178,33 @@ export const cardSectionDraftSchema = z
     if (declared.length && free.length)
       context.addIssue({
         code: "custom",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         message: `A section is {id, data} or your own {title, place, order?, body, text}, never both; this one gives ${[...declared, ...free].join(", ")}.`,
       });
     else if (declared.length && declared.length !== DECLARED_FIELDS.length)
       context.addIssue({
         code: "custom",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         message: "A declared section gives both id and data.",
       });
     else if (!declared.length && given(FREE_FIELDS).length !== FREE_FIELDS.length)
       context.addIssue({
         code: "custom",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         message: "Your own section gives title, place, body and text.",
       });
     else if (section.data !== undefined && JSON.stringify(section.data).length > SECTION_DATA_MAX)
       context.addIssue({
         code: "custom",
         path: ["data"],
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         message: "A section's data is at most 20,000 characters of JSON.",
       });
   }) as unknown as z.ZodType<CardSectionDraft, CardSectionDraft>;
 
 const cardMarkup = z.string().max(60_000);
 
-/** A free section staged where the crewmate runs: its body read, checked and its pictures kept. */
+/** A free section staged where the helper runs: its body read, checked and its pictures kept. */
 export const stagedFreeSectionSchema = z.strictObject({
   title: sectionTitle,
   place: z.enum(CARD_SECTION_PLACES),
@@ -227,7 +227,7 @@ const languageWords = z
  * the card markup the home draws from it.
  */
 export const savedCardSectionSchema = z.strictObject({
-  /** The declared section's id; absent for the crewmate's own. */
+  /** The declared section's id; absent for the helper's own. */
   id: sectionId.optional(),
   title: sectionTitle,
   place: z.enum(CARD_SECTION_PLACES),

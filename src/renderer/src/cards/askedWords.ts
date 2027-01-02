@@ -3,7 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { clock } from "./revisedLine";
 
 /**
- * The line under a card's title (INF-1610, INF-2326; design skill
+ * The line under a card's title (design skill
  * ResponseCard, "The You asked line"), in a plain module a spec can load:
  * the label saying where the card's work came from and when, and the words
  * under it.
@@ -36,9 +36,9 @@ export function throughWords(through: number | undefined): string {
 
 /**
  * The label: "You asked · 9:10 AM", "Run by an automation · 3:00 AM", a
- * click's naming the card it was on (INF-2744): "You chose on “Ship the
+ * click's naming the card it was on: "You chose on “Ship the
  * fix” · 9:10 AM", with
- * "· through N tasks" when the source is on another task, or "From INF-2081"
+ * "· through N tasks" when the source is on another task, or "From HGM-2081"
  * for the nearest task the work came from.
  */
 export function askedLabel(
@@ -57,7 +57,7 @@ export function askedLabel(
 }
 
 /**
- * Whether the words are the captain's own and sit in the grey bubble: a
+ * Whether the words are the person's own and sit in the grey bubble: a
  * message, or a click with its button's words. An automation's name and a
  * task's title are not their words, so they sit without it.
  */
@@ -65,7 +65,7 @@ export function askedInBubble(asked: Pick<CardAsked, "kind">): boolean {
   return asked.kind !== "automation" && asked.kind !== "from";
 }
 
-/** The words the line shows: a click's button words, then what the captain wrote with it. */
+/** The words the line shows: a click's button words, then what the person wrote with it. */
 export function askedText(asked: Pick<CardAsked, "kind" | "text" | "choice">): string {
   if (asked.kind !== "chose") return asked.text;
   const written = asked.text.trim();
@@ -84,7 +84,7 @@ export const ASKED_SHOW_LESS = m.cardAskedShowLess();
 export const ASKED_PICTURE_WORDS = m.cardAskedPicture();
 
 /**
- * The captain's words in the bubble, without added quotation marks, or
+ * The person's words in the bubble, without added quotation marks, or
  * "A picture" for a message with no words. Folded, the lines of a long
  * message run together so the start of every paragraph has room.
  */

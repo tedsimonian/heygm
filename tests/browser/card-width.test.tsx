@@ -7,11 +7,11 @@ import { showCard } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * Card width (the captain's Q5 to Q7 A of 2026-09-28; docs/card-authoring.md
- * "Card width"), moved from `tests/e2e/card-width.spec.ts`: the captain's
+ * Card width (the person's Q5 to Q7 A of 2026-09-28; docs/card-authoring.md
+ * "Card width"), moved from `tests/e2e/card-width.spec.ts`: the person's
  * drag resizes a card and holds while it is up, the keyboard widens it too,
  * and a double click gives back the width the host decided. The widths
- * themselves are `cardGeometry.test.ts`'s. One window with the crewmate's
+ * themselves are `cardGeometry.test.ts`'s. One window with the helper's
  * four notes and the activity dock open, so the wide card folds it.
  */
 
@@ -96,13 +96,13 @@ async function expandDock(dock: string, title: string): Promise<void> {
   await expect.poll(() => panel()?.hasAttribute("data-side-panel-collapsed")).toBe(false);
 }
 
-test("the captain's drag resizes a card and holds while it is up", async () => {
+test("the person's drag resizes a card and holds while it is up", async () => {
   const bridge = fakeBridge(subscribed(await seededHome({ notes: NOTES })));
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  // The core keeps the layout the window sends, here the dock the captain opens.
-  bridge.answer("inf:settings:layout:set", (layout) => layout);
+  bridge.answer("gm:cards:seen-update", { ok: true });
+  // The core keeps the layout the window sends, here the dock the person opens.
+  bridge.answer("gm:settings:layout:set", (layout) => layout);
   // The activity dock's frame asks whether the main process runs; here it does.
-  bridge.answer("inf:frames:alive", { ok: true });
+  bridge.answer("gm:frames:alive", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => one('[data-card-pager][data-pager-count="4"]')).not.toBeNull();

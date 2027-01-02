@@ -3,7 +3,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// The captain's full-screen cards (`docs/ios.md`, "Reading a card nearly full screen"): on an upright iPhone the
+/// The person's full-screen cards (`docs/ios.md`, "Reading a card nearly full screen"): on an upright iPhone the
 /// pager's pill stands at the left of the bottom row with the message box after it, and once reading steps the row aside
 /// the card runs to 8 points above the screen's edge while the row stands past it. The frames come from the shipped
 /// layout drawn at an iPhone 16 Pro's 393 by 852 points, its room the screen less the 59-point top and 34-point bottom

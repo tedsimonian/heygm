@@ -77,7 +77,7 @@ function strip(reading: ReturnType<typeof attachmentReading>): Node {
 }
 
 describe('a card\'s live attachment (docs/task-browser.md, "From a card")', () => {
-  it("names the site and who drives the card's browser, with the crewmate's label as its one button", () => {
+  it("names the site and who drives the card's browser, with the helper's label as its one button", () => {
     const root = strip(attachmentReading(ATTACHMENT, detail(OPEN)));
     const box = marked(root, "data-card-attachment");
     expect(box?.attribs?.["data-card-attachment"]).toBe("browser");
@@ -86,7 +86,7 @@ describe('a card\'s live attachment (docs/task-browser.md, "From a card")', () =
     expect(textOf(strip(attachmentReading(ATTACHMENT, detail(OPEN, true))))).toContain(
       "localhost:5173 · the helper is driving",
     );
-    // One host button, the crewmate's words on it, and nothing a body script could name.
+    // One host button, the helper's words on it, and nothing a body script could name.
     expect(buttons(root).map(textOf)).toEqual(["Try it"]);
     expect(
       renderToStaticMarkup(
@@ -96,7 +96,7 @@ describe('a card\'s live attachment (docs/task-browser.md, "From a card")', () =
           onOpen={() => {}}
         />,
       ),
-    ).not.toContain("data-inf-action");
+    ).not.toContain("data-gm-action");
   });
 
   it("says what stopped the card's browser while it is still the task's", () => {
@@ -108,7 +108,7 @@ describe('a card\'s live attachment (docs/task-browser.md, "From a card")', () =
     );
   });
 
-  it("says the card's browser has stopped once a newer one took its place or Firstmate quit", () => {
+  it("says the card's browser has stopped once a newer one took its place or GM quit", () => {
     const newer = attachmentReading(ATTACHMENT, detail({ ...OPEN, generation: 3 }));
     expect(newer.standing).toBe("replaced");
     const afterQuit = attachmentReading(ATTACHMENT, detail({ ...OPEN, session: "run-2" }));
@@ -125,7 +125,7 @@ describe('a card\'s live attachment (docs/task-browser.md, "From a card")', () =
 
   it("draws a request card's strip as attention while it waits, his violet while he drives, then plain, never with a door beside the card's own action (docs/task-browser.md, \"Asking for help\")", () => {
     const request: LiveAttachment = { ...ATTACHMENT, label: "Open browser", handoff: true };
-    const box = (control?: "waiting" | "captain") => {
+    const box = (control?: "waiting" | "person") => {
       const reading = attachmentReading(
         request,
         detail(control ? { ...OPEN, control } : OPEN, true),
@@ -147,21 +147,21 @@ describe('a card\'s live attachment (docs/task-browser.md, "From a card")', () =
       line: "localhost:5173 · paused for your help",
     });
     expect(box("waiting").style).toContain("var(--warn-dim)");
-    expect(box("captain")).toMatchObject({
-      handoff: "captain",
+    expect(box("person")).toMatchObject({
+      handoff: "person",
       line: "localhost:5173 · you have control",
     });
-    expect(box("captain").style).toContain("var(--captain-dim)");
+    expect(box("person").style).toContain("var(--person-dim)");
     // Returned, the request is done and the strip is the ordinary one.
     expect(box()).toMatchObject({
       handoff: "done",
       line: "localhost:5173 · the helper is driving",
     });
     expect(box().style).not.toContain("-dim");
-    // The captain's words on INF-155's sign-in card: "there are two "open
+    // The person's words on an earlier task's sign-in card: "there are two "open
     // browser" buttons here, so it's confusing". The card's own action is
     // the one way in, whoever holds the browser.
-    for (const control of ["waiting", "captain", undefined] as const) {
+    for (const control of ["waiting", "person", undefined] as const) {
       expect(box(control).buttons).toEqual([]);
     }
     // A card that asked nothing is never tinted, whoever holds its browser, and keeps its door.
@@ -191,7 +191,7 @@ describe('a card\'s live attachment (docs/task-browser.md, "From a card")', () =
     expect(pressReopens(record(OPEN), false)).toBe(false);
     expect(pressReopens(record({ ...stopped, stopped: "task-closed" }), false)).toBe(false);
     expect(pressReopens(record(stopped, "done"), false)).toBe(false);
-    // Changes on the first mate's computer are off, or the record has not answered.
+    // Changes on the GM's computer are off, or the record has not answered.
     expect(pressReopens(record(stopped), true)).toBe(false);
     expect(pressReopens(null, false)).toBe(false);
   });

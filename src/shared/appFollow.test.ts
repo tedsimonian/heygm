@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { appFollowLine } from "./appFollow";
 import * as m from "./i18n/messages.generated";
 
-// The captain's rule: the home updates first on a click, and the other computers then
+// The person's rule: the home updates first on a click, and the other computers then
 // catch up. A copy whose package manager offers a newer version than the home's would
 // install past the home if updated there, so its row never says to.
 describe("the Devices row of an app that waits for the home's update first", () => {
@@ -13,7 +13,7 @@ describe("the Devices row of an app that waits for the home's update first", () 
   });
 });
 
-// The captain's "why would it not go through by itself?": the row says what the app there said
+// The person's "why would it not go through by itself?": the row says what the app there said
 // stopped it, as its card does, not only that it did not update.
 describe("the Devices row of an app whose update did not go through", () => {
   it("adds the app's own words after saying it could not update", () => {

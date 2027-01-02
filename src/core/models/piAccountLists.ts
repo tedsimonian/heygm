@@ -1,5 +1,4 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import type { CrewSpeed } from "@shared/crewSpeed";
 import * as m from "@shared/i18n/messages.generated";
 import { CODEX_CLIENT_VERSION_PATTERN } from "@shared/modelSlots";
 import {
@@ -10,6 +9,7 @@ import {
 } from "@shared/providers";
 import { isNewerVersion } from "@shared/semver";
 import type { ComputerSignIns } from "@shared/signIns";
+import type { StudioSpeed } from "@shared/studioSpeed";
 import { isOfferedAntigravityModel } from "../antigravity/acpReading";
 import type { ManagedAuth } from "../quota/auth";
 import {
@@ -29,7 +29,7 @@ import type { CatalogReader, CatalogReadResult, ServedModel } from "./servedMode
  *
  * It is a FILTER, never a source: Pi cannot run an id it has no definition
  * for, so an id only this list names adds nothing. And it sits behind a
- * safety rail (the captain's decision A, 2026-09-23): neither answer can be
+ * safety rail (the person's decision A, 2026-09-23): neither answer can be
  * checked against a live account from here, so an answer that omits any
  * starter or kept id Pi can serve is treated as unrecognised - no filter,
  * silent fallback - rather than trusted to remove a default. The rail lives
@@ -106,7 +106,7 @@ export type PiListReaderOptions = {
 };
 
 /**
- * The safety rail (captain's decision A, 2026-09-23): an account list is
+ * The safety rail (person's decision A, 2026-09-23): an account list is
  * trusted to remove models only when it names every protected id - each
  * starter row and each model the user kept - that Pi can serve for the
  * account. One missing is read as an answer we do not understand, so the
@@ -196,10 +196,10 @@ export function withoutComingSoon(signIns: ComputerSignIns | null): ComputerSign
 
 /**
  * What a computer that runs work serves, narrowed as this Mac narrows its
- * own (docs/helper.md, "Its own sign-ins"): that computer reports Pi's
+ * own (docs/work-mode.md, "Its own sign-ins"): that computer reports Pi's
  * catalog for each Codex or Grok account with the ids the account's own
  * list named there (`accountList`), and this Mac, which holds the models
- * the captain kept, judges the list with the same rail and the same
+ * the person kept, judges the list with the same rail and the same
  * protected ids before it narrows anything. Antigravity rows are also
  * filtered by `isOfferedAntigravityModel` so an older work computer that
  * still reports hidden models shows none here.
@@ -285,10 +285,10 @@ export function parseCodexModelList(body: unknown): ServedModel[] | undefined {
     const id = typeof row?.slug === "string" ? row.slug : undefined;
     if (!id) return undefined;
     const tiers = row?.service_tiers;
-    const speeds: CrewSpeed[] | undefined = Array.isArray(tiers)
+    const speeds: StudioSpeed[] | undefined = Array.isArray(tiers)
       ? [
           "standard",
-          ...tiers.flatMap((tier): CrewSpeed[] => {
+          ...tiers.flatMap((tier): StudioSpeed[] => {
             const value = asRecord(tier)?.id;
             return value === "ultrafast"
               ? ["ultrafast"]

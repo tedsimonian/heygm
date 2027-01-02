@@ -174,7 +174,7 @@ describe("the board delta (task-system P5)", () => {
     expect(delta.seq).toBe(2);
   });
 
-  // INF-2078: the core keeps a row's view between pushes, so a row the
+  // The core keeps a row's view between pushes, so a row the
   // change did not reach is the same object on both boards, and the diff
   // of a 3,400-row board must not pay to serialize every row to learn that.
   it("knows a row kept by identity without reading it, and the edges by their array", () => {
@@ -372,7 +372,7 @@ describe("whether a board delta may move a shown record", () => {
   });
 });
 
-// Intent: as above; every crewmate's model request ends a turn, and a shown
+// Intent: as above; every helper's model request ends a turn, and a shown
 // record re-read for each one, whichever task answered, though its family
 // spend counts only it and the tasks under it.
 describe("whether a model response may move a shown record", () => {
@@ -380,7 +380,7 @@ describe("whether a model response may move a shown record", () => {
   const done = view("q", 3, { parentId: "r", status: "done" });
   const underDone = view("g", 4, { parentId: "q" });
   // "d" sits under the open part "p" and no record lists it.
-  const responders = ["r", "p", "q", "g", "d", "x", "firstmate"];
+  const responders = ["r", "p", "q", "g", "d", "x", "gm"];
   const shapes: [string, { parts?: TaskView[]; partsUnderFinished?: TaskView[] }, string[]][] = [
     ["an open part", { parts: [open, done] }, responders],
     [

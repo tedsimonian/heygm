@@ -2,13 +2,13 @@ import { randomUUID } from "node:crypto";
 import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewmate, intentOf, setup, workComputer } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeHelper, intentOf, setup, workComputer } from "../../../tests/helpers/studioHarness";
 import { asAView } from "../askedFromAView";
 import { initAttachmentsDir, keepFiles } from "../attachments";
 import { prepareComposerTurn } from "../composerTurn";
-import { CaptainPlaces } from "../devices/captainPlaces";
-import { ATTACHED_FILE_FIRSTMATE_HINT, withoutFirstmateHint } from "../overflow";
+import { PersonPlaces } from "../devices/personPlaces";
+import { ATTACHED_FILE_GM_HINT, withoutGmHint } from "../overflow";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { AskStore } from "../storage/askStore";
 import { openDatabase } from "../storage/db";
@@ -18,13 +18,13 @@ import { TaskEventStore } from "../storage/taskEventStore";
 import { TaskService } from "../tasks/taskService";
 import { AskCapture, type TurnOrigin } from "./askCapture";
 import { keepCarried } from "./cardSubmissionValue";
-import { CrewBrief } from "./crewBrief";
 import { HANDOVER_UPDATE_REFUSAL, handOverFiles } from "./pictureHandover";
+import { StudioBrief } from "./studioBrief";
 import { turnOriginOf } from "./turnOrigins";
 import { renderWake, withAttachmentsKept, withHandedNamed } from "./wakes";
 
-describe("any file attached to a message (INF-8893 part 1)", () => {
-  it("prepareComposerTurn keeps private copies, adds [attached file: name, size] + firstmate hint without local path, and keeps receipt clean", () => {
+describe("any file attached to a message", () => {
+  it("prepareComposerTurn keeps private copies, adds [attached file: name, size] + gm hint without local path, and keeps receipt clean", () => {
     const dir = scratchDir("heygm-any-file-turn-");
     initAttachmentsDir(join(dir, "attachments"));
     const pdf = Buffer.from("%PDF-1.7\n%sample-bytes-12345");
@@ -35,10 +35,10 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
     expect(turn.messageFiles).toHaveLength(1);
     expect(turn.messageFiles[0]?.kind).toBe("file");
     expect(turn.text).toContain(`[attached file: report.pdf, ${pdf.length} B]`);
-    expect(turn.text).toContain(ATTACHED_FILE_FIRSTMATE_HINT);
+    expect(turn.text).toContain(ATTACHED_FILE_GM_HINT);
     expect(turn.text).not.toContain(turn.messageFiles[0]?.path ?? "missing");
     expect(turn.receipt).toBe("Summarize this PDF");
-    expect(withoutFirstmateHint(turn.text)).not.toContain(ATTACHED_FILE_FIRSTMATE_HINT);
+    expect(withoutGmHint(turn.text)).not.toContain(ATTACHED_FILE_GM_HINT);
   });
 
   it("AskStore keeps kind 'file' in images_json, skips it in picturesOf, and exposes it in messageFiles and Files you sent", () => {
@@ -72,14 +72,14 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
         answerCardId: null,
         acceptedAt: null,
         answeredAt: null,
-        crewmateAskedAt: null,
+        helperAskedAt: null,
       });
       const row = asks.get("ask-file-1");
       expect(row?.images).toEqual([]);
       expect(row?.attachments).toEqual([]);
       expect(row?.messageFiles).toEqual([kept]);
       const rawJson = (
-        db.prepare("SELECT images_json FROM captain_asks WHERE id = ?").get("ask-file-1") as {
+        db.prepare("SELECT images_json FROM person_asks WHERE id = ?").get("ask-file-1") as {
           images_json: string | null;
         }
       ).images_json;
@@ -100,10 +100,10 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
     expect(carried.record.keptFiles).toHaveLength(1);
     expect(carried.record.keptFiles?.[0]?.kind).toBe("file");
     expect(carried.record.files).toContain(`[attached file: deck.pdf, ${deckBytes.length} B]`);
-    expect(carried.record.files).toContain(ATTACHED_FILE_FIRSTMATE_HINT);
+    expect(carried.record.files).toContain(ATTACHED_FILE_GM_HINT);
   });
 
-  it("CrewBrief delivers kind 'file' copies with name, size, and path, reports gone copies plainly, and refuses computers that cannot receive handed files", async () => {
+  it("StudioBrief delivers kind 'file' copies with name, size, and path, reports gone copies plainly, and refuses computers that cannot receive handed files", async () => {
     const dir = scratchDir("heygm-any-file-brief-");
     initAttachmentsDir(join(dir, "attachments"));
     const budgetBytes = Buffer.from("%PDF-1.7\x00\x02\x03");
@@ -113,18 +113,18 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
     if (!kept) throw new Error("no kept");
     const delivered: Array<{ path: string; name: string; sha256: string }> = [];
     const makeBrief = (machine: string, takesHandover = true) =>
-      new CrewBrief(
+      new StudioBrief(
         {
           tasks: {
             get: () => undefined,
             graph: { discoveredOrigins: () => [], replacedPredecessors: () => [] },
             capture: { pictures: () => [], messageFiles: () => [] },
-          } as unknown as ConstructorParameters<typeof CrewBrief>[0]["tasks"],
+          } as unknown as ConstructorParameters<typeof StudioBrief>[0]["tasks"],
           machines: {
             sourceFile: true,
             takesHandover: () => takesHandover,
-          } as unknown as ConstructorParameters<typeof CrewBrief>[0]["machines"],
-        } as ConstructorParameters<typeof CrewBrief>[0],
+          } as unknown as ConstructorParameters<typeof StudioBrief>[0]["machines"],
+        } as ConstructorParameters<typeof StudioBrief>[0],
         {
           cards: {} as never,
           machineOf: () => machine,
@@ -231,7 +231,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
         answerCardId: null,
         acceptedAt: null,
         answeredAt: null,
-        crewmateAskedAt: null,
+        helperAskedAt: null,
       };
       const asks = new AskStore(db);
       const events = new TaskEventStore(db);
@@ -241,7 +241,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
       events.insert({
         taskId: task.id,
         at: 1_000,
-        actor: "captain",
+        actor: "person",
         kind: "ask",
         ref: "ask-ok",
         text: "Accepted ask",
@@ -249,7 +249,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
       events.insert({
         taskId: task.id,
         at: 1_001,
-        actor: "captain",
+        actor: "person",
         kind: "ask",
         ref: "ask-refused",
         text: "Refused ask",
@@ -258,7 +258,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
       events.insert({
         taskId: task.id,
         at: 1_002,
-        actor: "captain",
+        actor: "person",
         kind: "card_resolved",
         ref: "card-1",
         text: "Approved",
@@ -271,7 +271,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
     }
   });
 
-  it("carries kept files from a first-mate card-choice or answer-closed wake into AskCapture.actionFiles", () => {
+  it("carries kept files from a gm card-choice or answer-closed wake into AskCapture.actionFiles", () => {
     const dir = scratchDir("heygm-any-file-choice-origin-");
     initAttachmentsDir(join(dir, "attachments"));
     const db = openDatabase(join(dir, "db"));
@@ -285,7 +285,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
       });
       const baseRow = {
         v: 1 as const,
-        recipient: "firstmate",
+        recipient: "gm",
         ref: null,
         text: "",
         createdAt: 1_000,
@@ -306,12 +306,12 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
         {
           ...baseRow,
           id: 1,
-          origin: "captain",
+          origin: "person",
           facts: {
             kind: "card-choice",
-            to: "firstmate",
+            to: "gm",
             source: "chrome",
-            card: { id: "card-fm-a", title: "Pick an option" },
+            card: { id: "card-gm-a", title: "Pick an option" },
             choice: { id: "go", label: "Go", carried: carriedA.record },
           },
         } satisfies InboxRow,
@@ -327,10 +327,10 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
             handoff: {
               version: 1,
               event: "answer_task_closed",
-              task: { id: "t-plan", key: "INF-1", title: "Plan" },
+              task: { id: "t-plan", key: "HGM-1", title: "Plan" },
               card: { id: "card-plan-b", title: "Approve plan" },
               choice: { id: "approve", label: "Approve", effect: null },
-              close: { status: "done", reason: "answered", actor: "captain" },
+              close: { status: "done", reason: "answered", actor: "person" },
             },
             carried: carriedB.record,
           },
@@ -348,7 +348,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
 
       let read: TurnOrigin[] = originA ? [originA] : [];
       const capture = new AskCapture(tasks, undefined, () => read);
-      // Solo first-mate card-choice wake: actionFiles() carries its kept files for steer,
+      // Solo gm card-choice wake: actionFiles() carries its kept files for steer,
       // and startOrigin() carries keptFiles onto the task's saved origin for immediate or queued starts.
       expect(capture.current()).toBeUndefined();
       expect(capture.actionFiles()).toEqual(carriedA.record.keptFiles);
@@ -357,7 +357,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
 
       // A task started from that choice that waits in the queue or resumes after relaunch
       // has no in-memory message.files; its saved origin still gives TaskCapture.messageFiles
-      // and CrewBrief.briefPictures the kept copy.
+      // and StudioBrief.briefPictures the kept copy.
       const queuedTask = tasks.create({
         id: randomUUID(),
         title: "Queued choice task",
@@ -414,7 +414,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
         "[attached file: logs.tar.gz, 42.0 MB, stays on MacBook Pro: /Users/me/Downloads/logs.tar.gz]",
       );
       expect(turn.text).toContain("its brief tells it how to copy the file");
-      expect(withoutFirstmateHint(turn.text)).not.toContain("you cannot open attached files");
+      expect(withoutGmHint(turn.text)).not.toContain("you cannot open attached files");
 
       const askId = randomUUID();
       asks.insert({
@@ -437,7 +437,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
         answerCardId: null,
         acceptedAt: null,
         answeredAt: null,
-        crewmateAskedAt: null,
+        helperAskedAt: null,
       });
       const readBack = asks.get(askId);
       expect(readBack?.messageFiles).toEqual([
@@ -453,7 +453,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
       ]);
       // Skipped by picturesOf, shown in Files you sent.
       expect(readBack?.attachments).toEqual([]);
-      const raw = db.prepare("SELECT images_json FROM captain_asks WHERE id = ?").get(askId) as {
+      const raw = db.prepare("SELECT images_json FROM person_asks WHERE id = ?").get(askId) as {
         images_json: string | null;
       };
       expect(askFiles(raw.images_json)).toEqual([{ name: "logs.tar.gz", bytes: bigBytes }]);
@@ -494,14 +494,14 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
       });
       tasks.capture.saveOrigin(task.id, {
         kind: "chose",
-        cardId: "card-fm-ref",
+        cardId: "card-gm-ref",
         card: "Pick",
         choice: "Go",
         keptFiles: carried.record.keptFiles,
       });
       expect(tasks.capture.messageFiles(task.id)).toEqual(carried.record.keptFiles);
 
-      // AskCapture.actionFiles() preserves kind "reference" from asks and card-choice origins for steer_crewmate.
+      // AskCapture.actionFiles() preserves kind "reference" from asks and card-choice origins for steer_helper.
       const captureFromAsk = new AskCapture(tasks);
       expect(captureFromAsk.withAsk(askId, () => captureFromAsk.actionFiles())).toEqual(
         turn.messageFiles,
@@ -510,12 +510,12 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
         {
           origin: {
             kind: "chose",
-            cardId: "card-fm-ref",
+            cardId: "card-gm-ref",
             card: "Pick",
             choice: "Go",
             keptFiles: carried.record.keptFiles,
           },
-          refs: ["card-fm-ref"],
+          refs: ["card-gm-ref"],
         },
       ]);
       expect(captureFromChoice.actionFiles()).toEqual(carried.record.keptFiles);
@@ -524,9 +524,9 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
     }
   });
 
-  it("CaptainPlaces.sourceComputer stamps home, chosen homeName, and authenticated paired views", () => {
+  it("PersonPlaces.sourceComputer stamps home, chosen homeName, and authenticated paired views", () => {
     let homeName: string | undefined;
-    const places = new CaptainPlaces({
+    const places = new PersonPlaces({
       devices: () => [{ id: "dev-mbp", name: "MacBook Pro", system: "macos" }],
       homeName: () => homeName,
       now: () => 1_000,
@@ -543,7 +543,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
     });
   });
 
-  it("CrewSteer.steerCrewmate delivers heygm-files-axi get across computers and direct-read on the same computer", async () => {
+  it("StudioSteer.steerHelper delivers heygm-files-axi get across computers and direct-read on the same computer", async () => {
     const sha256 = "b".repeat(64);
     const ref = {
       kind: "reference" as const,
@@ -556,38 +556,38 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
     };
 
     // Cross-computer steer: task placed on a paired work computer ("mini-device").
-    const remoteCrewmate = fakeCrewmate();
-    const remote = setup(remoteCrewmate, {
+    const remoteHelper = fakeHelper();
+    const remote = setup(remoteHelper, {
       machines: workComputer("mini-device", "Studio Mac mini", {}),
     });
     const { taskId: remoteTaskId } = await remote.supervisor.intake.commission({
       title: "Analyze remote archive",
       intent: intentOf("analyze the remote archive"),
     });
-    await vi.waitFor(() => expect(remoteCrewmate.promptCalls).toHaveLength(1));
+    await vi.waitFor(() => expect(remoteHelper.promptCalls).toHaveLength(1));
     remote.tasks.placement.setDevice(remoteTaskId, "mini-device");
-    await remote.supervisor.steer.steerCrewmate(remoteTaskId, "Use this archive", "firstmate", {
+    await remote.supervisor.steer.steerHelper(remoteTaskId, "Use this archive", "gm", {
       attachedFiles: [ref],
     });
-    expect(remoteCrewmate.steer).toHaveBeenCalledTimes(1);
-    const remoteMsg = remoteCrewmate.steer.mock.calls[0]?.[0] ?? "";
+    expect(remoteHelper.steer).toHaveBeenCalledTimes(1);
+    const remoteMsg = remoteHelper.steer.mock.calls[0]?.[0] ?? "";
     expect(remoteMsg).toContain("heygm-files-axi get home:/Users/me/dataset.tar");
     expect(remoteMsg).toContain(`expected sha256 ${sha256}`);
     expect(remoteMsg).toContain("out of reach");
 
     // Same-computer steer: task placed on the home computer (LOCAL_MACHINE_ID).
-    const localCrewmate = fakeCrewmate();
-    const local = setup(localCrewmate);
+    const localHelper = fakeHelper();
+    const local = setup(localHelper);
     const { taskId: localTaskId } = await local.supervisor.intake.commission({
       title: "Analyze local archive",
       intent: intentOf("analyze the local archive"),
     });
-    await vi.waitFor(() => expect(localCrewmate.promptCalls).toHaveLength(1));
-    await local.supervisor.steer.steerCrewmate(localTaskId, "Use this archive", "firstmate", {
+    await vi.waitFor(() => expect(localHelper.promptCalls).toHaveLength(1));
+    await local.supervisor.steer.steerHelper(localTaskId, "Use this archive", "gm", {
       attachedFiles: [ref],
     });
-    expect(localCrewmate.steer).toHaveBeenCalledTimes(1);
-    const localMsg = localCrewmate.steer.mock.calls[0]?.[0] ?? "";
+    expect(localHelper.steer).toHaveBeenCalledTimes(1);
+    const localMsg = localHelper.steer.mock.calls[0]?.[0] ?? "";
     expect(localMsg).toContain("stays on this computer (home) at /Users/me/dataset.tar");
     expect(localMsg).toContain("Read it there directly with your own tools");
     expect(localMsg).toContain(`expected sha256 ${sha256}`);

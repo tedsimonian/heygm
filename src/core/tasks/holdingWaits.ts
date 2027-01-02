@@ -6,11 +6,11 @@ import { liveBlocker as isLive, taskHolds } from "./taskHolds";
 /**
  * What a task's Blocked by names: the waits that hold it now, one rule for
  * the board (`TaskProtocol`, which the stage's arrows read) and the tasks
- * reader the crew and the first mate query (`taskQuery.ts`), INF-999.
+ * reader the studio and the GM query (`taskQuery.ts`), an earlier task.
  *
  * - Open work: every live blocker, since each holds its start.
  * - Active work: every live blocker, since each holds its merge until that
- *   work closes (INF-3167, the captain's choice A), unless the captain's
+ *   work closes (the person's choice A), unless the person's
  *   words passed that hold (the recorded override, `overridePasses`); and
  *   the live work its standing baseline wait names.
  * - Closed work: nothing.
@@ -42,7 +42,7 @@ export function holdingWaits(input: {
 const isDeliveryChild = (task: TaskRecord) => task.shape?.kind_source?.startsWith("host:") ?? false;
 
 /**
- * When each wait that holds a task now was recorded, by blocker key (INF-38):
+ * When each wait that holds a task now was recorded, by blocker key:
  * the `blocks` edge's own time and the declaration time of a standing
  * baseline wait that names the same task. Several sources take the
  * earliest, and only when every one is dated; a blocker with any undated

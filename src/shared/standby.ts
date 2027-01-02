@@ -14,12 +14,12 @@ import { phoneStandbysSchema } from "./standbyPhone";
 import { PLACED_COPY_CHUNK_BYTES } from "./work";
 
 /**
- * Keeping a copy of the first mate's record on other computers
- * (docs/devices.md, "Keeping a copy on another computer"): the captain names
+ * Keeping a copy of the GM's record on other computers
+ * (docs/devices.md, "Keeping a copy on another computer"): the person names
  * any number of computers that run work to keep a copy. Each takes one full
  * copy, then every change right after the home saves it, in one numbered
  * stream; the home never waits for one. A computer that keeps a copy holds
- * it in its work folder and never opens it as a first mate.
+ * it in its work folder and never opens it as a GM.
  *
  * The contract change that carries it is `standby-copy`
  * (`src/shared/contract-changes/standby-copy.md`): the orders below, asked
@@ -32,19 +32,19 @@ export const STANDBY_CHANGE = "standby-copy";
 /**
  * The contract change that lets a copy take over as the home
  * (`src/shared/contract-changes/standby-take-over.md`, docs/devices.md
- * "Taking over"): the hello's `addresses`, the `inf:standby:home` order, the
- * welcome's `standbys` and `takeOver`, and the `inf:home:goodbye` frame.
+ * "Taking over"): the hello's `addresses`, the `gm:standby:home` order, the
+ * welcome's `standbys` and `takeOver`, and the `gm:home:goodbye` frame.
  */
 export const STANDBY_TAKE_OVER_CHANGE = "standby-take-over";
 
 /**
- * A full copy's files crossing in packs (`inf:standby:pack`,
+ * A full copy's files crossing in packs (`gm:standby:pack`,
  * `src/shared/contract-changes/standby-copy-packs.md`): asked only of a
- * computer whose hello lists it; one from before takes `inf:standby:piece`.
+ * computer whose hello lists it; one from before takes `gm:standby:piece`.
  */
 export const STANDBY_COPY_PACKS_CHANGE = "standby-copy-packs";
 
-/** Where a first mate on one computer would answer: its own addresses, at most as many as a link names. */
+/** Where a GM on one computer would answer: its own addresses, at most as many as a link names. */
 export const standbyAddressesSchema = z.array(dialAddressSchema).max(PAIRING_LINK_ALSO_MAX + 1);
 
 const sha256Schema = z.string().regex(/^[0-9a-f]{64}$/);
@@ -58,7 +58,7 @@ const PIECE_DATA_CHARS = Math.ceil(PLACED_COPY_CHUNK_BYTES / 3) * 4;
  */
 export const streamIdSchema = z.string().uuid();
 
-/** Where a computer's copy is: the rest of what taking over needs is the Ready list's (`inf:home:ready`). */
+/** Where a computer's copy is: the rest of what taking over needs is the Ready list's (`gm:home:ready`). */
 export const standbyHelloSchema = z.object({
   /** The stream its copy follows and the last change it holds; null with no copy. */
   stream: streamIdSchema.nullable(),
@@ -75,7 +75,7 @@ export const standbyHelloSchema = z.object({
     .max(PAIRING_LINK_ALSO_MAX + 1)
     .optional(),
   /**
-   * Where a first mate on this computer would answer, should it take over
+   * Where a GM on this computer would answer, should it take over
    * (`standby-take-over`); absent from a computer from before.
    */
   addresses: standbyAddressesSchema.optional(),
@@ -135,23 +135,23 @@ export const standbyFileSchema = z.object({
 });
 export type StandbyFile = z.infer<typeof standbyFileSchema>;
 
-/** How many files one `inf:standby:lacks` or `inf:standby:full` order names at most. */
+/** How many files one `gm:standby:lacks` or `gm:standby:full` order names at most. */
 export const STANDBY_FILES_PER_ORDER = FILES_PER_ORDER;
 
-export const STANDBY_HELLO_ORDER = "inf:standby:hello";
-export const STANDBY_PIECE_ORDER = "inf:standby:piece";
-export const STANDBY_PACK_ORDER = "inf:standby:pack";
-export const STANDBY_LACKS_ORDER = "inf:standby:lacks";
-export const STANDBY_FULL_ORDER = "inf:standby:full";
-export const STANDBY_APPLY_ORDER = "inf:standby:apply";
-export const STANDBY_DROP_ORDER = "inf:standby:drop";
-export const STANDBY_LOCK_ORDER = "inf:standby:lock";
+export const STANDBY_HELLO_ORDER = "gm:standby:hello";
+export const STANDBY_PIECE_ORDER = "gm:standby:piece";
+export const STANDBY_PACK_ORDER = "gm:standby:pack";
+export const STANDBY_LACKS_ORDER = "gm:standby:lacks";
+export const STANDBY_FULL_ORDER = "gm:standby:full";
+export const STANDBY_APPLY_ORDER = "gm:standby:apply";
+export const STANDBY_DROP_ORDER = "gm:standby:drop";
+export const STANDBY_LOCK_ORDER = "gm:standby:lock";
 
 /**
  * Secrets kept sealed on a computer that keeps a copy (docs/devices.md,
  * "Secrets on a computer that keeps a copy"): the contract change's name
  * (`src/shared/contract-changes/standby-secrets.md`). A home asks
- * `inf:standby:lock` only of a computer whose hello lists it.
+ * `gm:standby:lock` only of a computer whose hello lists it.
  */
 export const STANDBY_SECRETS_CHANGE = "standby-secrets";
 
@@ -159,15 +159,15 @@ export const STANDBY_SECRETS_CHANGE = "standby-secrets";
  * A lock's ML-KEM-768 half beside its X25519 one (docs/devices.md, "The
  * post-quantum half"): the contract change's name
  * (`src/shared/contract-changes/standby-secrets-hybrid.md`). A home asks a
- * hybrid or upgrade `inf:standby:lock`, and a hybrid `inf:home:lock`, only of
+ * hybrid or upgrade `gm:standby:lock`, and a hybrid `gm:home:lock`, only of
  * a computer whose hello lists it.
  */
 export const STANDBY_SECRETS_HYBRID_CHANGE = "standby-secrets-hybrid";
 
 /**
- * Where a computer's lock for the first mate's secrets stands, for one ask of
+ * Where a computer's lock for the GM's secrets stands, for one ask of
  * the home's: `asking` while its own system confirmation waits for the
- * captain, `kept` once confirmed with its lock's public key, `refused` when
+ * person, `kept` once confirmed with its lock's public key, `refused` when
  * the confirmation was cancelled or failed, `unavailable` where that computer
  * keeps no lock (no keychain, or no way to confirm the person there), and
  * `none` for an ask it does not know, as after a restart.
@@ -184,7 +184,7 @@ export const standbyLockSchema = z.object({
   pq: z.string().min(1).max(LOCK_HALF_KEY_CHARS).optional(),
 });
 export type StandbyLock = z.infer<typeof standbyLockSchema>;
-export const STANDBY_HOME_ORDER = "inf:standby:home";
+export const STANDBY_HOME_ORDER = "gm:standby:home";
 
 /**
  * One copy as the home last saw it, which a computer taking over shows
@@ -202,7 +202,7 @@ export type StandbyHeard = z.infer<typeof standbyHeardSchema>;
 
 /**
  * What taking over needs that the record itself does not hold
- * (`inf:standby:home`): the home's name and folders, which the record's
+ * (`gm:standby:home`): the home's name and folders, which the record's
  * saved paths name, each project and where it lives, the sign-ins the new
  * home asks for again, the home's number, every copy as the home sees it,
  * and the device the old home becomes once it is back.
@@ -356,7 +356,7 @@ export const standbyOrders = {
     }),
   },
   /**
-   * The home's ask for this computer's lock on the first mate's secrets
+   * The home's ask for this computer's lock on the GM's secrets
    * (`standby-secrets`): `ask` true starts this computer's own system
    * confirmation for `request`, once, and answers at once; false reads how
    * that ask stands. Only a confirmed ask answers the lock's public half.
@@ -377,7 +377,7 @@ export const standbyOrders = {
     ]),
     response: standbyLockSchema,
   },
-  /** The captain stopped keeping a copy there: the copy goes. */
+  /** The person stopped keeping a copy there: the copy goes. */
   [STANDBY_DROP_ORDER]: {
     effect: "change",
     request: z.tuple([]),
@@ -415,8 +415,8 @@ export const standbyViewSchema = z.object({
   /** When the copy is from: the last moment it held every change it has. */
   copyAt: z.number().int().nonnegative().nullable(),
   /**
-   * The first mate's secrets there: `kept` sealed to its own lock, `asking`
-   * while it waits for the captain to confirm there, `none` otherwise.
+   * The GM's secrets there: `kept` sealed to its own lock, `asking`
+   * while it waits for the person to confirm there, `none` otherwise.
    * Absent from a home from before (`standby-secrets`).
    */
   secrets: z.enum(["none", "asking", "kept"]).optional(),
@@ -428,7 +428,7 @@ export const standbyViewsSchema = z.object({
   /**
    * Another home answers with this home's number (docs/devices.md, "Two
    * homes with one number"): acts that cannot be undone wait until the
-   * captain keeps one. A home from before never says it.
+   * person keeps one. A home from before never says it.
    */
   twoHomes: z
     .object({ deviceId: z.string().min(1).max(64), name: z.string().min(1).max(160) })
@@ -440,7 +440,7 @@ export type StandbyViews = z.infer<typeof standbyViewsSchema>;
  * A home a window heard beside the one it follows, with the same number and
  * another takeover (docs/devices.md, "Two homes with one number"): its name,
  * number, takeover and where it answered. The window tells each home of the
- * other (`inf:standby:other-home`), so both wait and ask even when they
+ * other (`gm:standby:other-home`), so both wait and ask even when they
  * cannot reach each other.
  */
 export const otherHomeSchema = z.strictObject({
@@ -460,7 +460,7 @@ export const standbyReadySchema = z.object({
   name: z.string().min(1).max(160),
   gaps: z.array(homeMoveGapSchema).max(64),
   /**
-   * The sign-ins this first mate uses that the computer has none of its own
+   * The sign-ins this GM uses that the computer has none of its own
    * for, each one the home's window can start there: a provider's in
    * Settings, Subscriptions, a host's where projects live in Settings,
    * Integrations. Absent from a home from before (`standby-secrets`).
@@ -472,7 +472,7 @@ export type StandbyReady = z.infer<typeof standbyReadySchema>;
 /**
  * Which takeover made a home (`devices/take-over.json` in its record, and
  * `takeOver` in every welcome): two homes with one number and another
- * takeover are two first mates, which stop and ask (docs/devices.md,
+ * takeover are two GMs, which stop and ask (docs/devices.md,
  * "Taking over").
  */
 export const standbyTakeOverSchema = z.object({
@@ -491,7 +491,7 @@ export type StandbyTakeOver = z.infer<typeof standbyTakeOverSchema>;
 
 /**
  * The window's ask to take over, written in the work folder for the work
- * running there (`TAKE_OVER_ASK`), after the captain confirmed it with
+ * running there (`TAKE_OVER_ASK`), after the person confirmed it with
  * Touch ID or the password.
  */
 export const takeOverAskSchema = z.object({
@@ -515,7 +515,7 @@ export type TakeOverAnswer = z.infer<typeof takeOverAnswerSchema>;
  * (`standby-take-over`), so Take over says the home said goodbye; a device
  * from before ignores it.
  */
-export const HOME_GOODBYE_LIVE = "inf:home:goodbye";
+export const HOME_GOODBYE_LIVE = "gm:home:goodbye";
 
 /**
  * The live frame a home sends every device when where its copies would
@@ -523,7 +523,7 @@ export const HOME_GOODBYE_LIVE = "inf:home:goodbye";
  * so a device connected before a copy was kept dials it when the home is out
  * of reach. A device from before ignores it.
  */
-export const HOME_ROUTES_LIVE = "inf:home:routes";
+export const HOME_ROUTES_LIVE = "gm:home:routes";
 
 export const homeRoutesSchema = z.object({
   addresses: z.array(dialAddressSchema),

@@ -15,7 +15,7 @@ import { virtualMacSwitches } from "../tests/e2e/virtualMac.ts";
 import { assertInstallerEnvironment, installerAppEnvironment, installerServerEnvironment } from "./installer-environment.ts";
 import { CHROMIUM_LOG_SWITCHES, describeProcesses, keepAppRecords, keepNoPageEvidence, lingering, readAppProcesses, removeScratchHome, startedPage } from "./installer-app.ts";
 
-// INF-1900 direction D: the release's update check. A disposable Mac installs the
+// The release's update check. A disposable Mac installs the
 // version alpha subscribers have now, from its public disk image, and updates it
 // through a local copy of the alpha feed, and the release's own signed zip
 // (UPDATE_TARGET_ZIP) must replace it.
@@ -28,7 +28,7 @@ const targetZip = resolve(process.env.UPDATE_TARGET_ZIP);
 const work = join(process.env.RUNNER_TEMP, "update-from-alpha");
 const fixtures = join(work, "feed");
 const home = join(work, "home");
-const data = join(home, "Library/Application Support", userDataFolderOf("inf", "release"));
+const data = join(home, "Library/Application Support", userDataFolderOf("gm", "release"));
 const installed = "/Applications/HeyGM.app";
 const draft = { path: join(data, "personal-workspace", "installation-guide.md"), text: "Keep the introduction and the annotated installation notes.\n" };
 assert(!existsSync(installed), "The disposable Mac must have no HeyGM installation");
@@ -237,7 +237,7 @@ try {
   } finally { sampling = false; await sampler; }
   await expect.poll(() => spawnSync("/usr/bin/pgrep", ["-f", processPattern]).status, { timeout: 60_000 }).toBe(0);
   record("Native signed replacement", `The installed bundle now contains ${target} and the app restarted on its own.`);
-  // A restarted copy stopped early in its start once left the next launch with no page (INF-2949).
+  // A restarted copy stopped early in its start once left the next launch with no page.
   try { await expect.poll(() => startedPage(readAppProcesses(installed)), { timeout: 60_000, message: "The restarted app must start its page" }).toBe(true); }
   catch (error) { await noPage("Restarted app with no page", { label: "restarted" }); throw error; }
   record("Restarted page", `The restarted ${target} started its page before the check stopped it.`);
@@ -250,10 +250,10 @@ try {
   assert.equal(run("/usr/bin/xattr", ["-p", ownership.attribute, join(installed, ownership.path)]), ownership.direct);
   run("/usr/bin/codesign", ["--verify", "--deep", "--strict", installed], { timeout: WHOLE_APP_COMMAND_MS });
   assert.equal(runningWork.closedAtVersion, from, "The live reply must stop before the replacement");
-  assert(runningWork.messageSurvived(data), "The captain's message must survive the update");
+  assert(runningWork.messageSurvived(data), "The person's message must survive the update");
   assert.equal(readFileSync(draft.path, "utf8"), draft.text, "The personal draft must survive the update");
   await page.screenshot({ path: join(evidence, "installed-app.png") });
-  record("Saved work after the update", `${target} runs with a valid signature, direct ownership and Alpha; the live reply stopped at ${from}, and the captain's message and the draft survived.`);
+  record("Saved work after the update", `${target} runs with a valid signature, direct ownership and Alpha; the live reply stopped at ${from}, and the person's message and the draft survived.`);
 } catch (error) {
   verificationFailed = true;
   try { record("Verification failure", error.stack ?? String(error)); }

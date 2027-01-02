@@ -41,7 +41,7 @@ afterEach(async () => {
 /** A home on loopback: the real connection and pairing, with a core that answers the work request. */
 async function home() {
   const dispatch = (async (channel) => {
-    if (channel === "inf:app:healthcheck")
+    if (channel === "gm:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -49,7 +49,7 @@ async function home() {
         protocolVersion: PROTOCOL_VERSION,
         capabilities: [...HOME_CAPABILITIES],
       };
-    if (channel === "inf:work:progress") return { text: "Noted." };
+    if (channel === "gm:work:progress") return { text: "Noted." };
     throw new Error(`Rejected ${channel}: malformed request`);
   }) as CoreDispatch;
   const pairing = new DevicePairing({
@@ -171,7 +171,7 @@ describe("a device's dial carried by a relay", () => {
       const client = await connectClient(grant, { dial: { relay: program } });
       expect(client.welcome).toMatchObject({ t: "welcome", takesWork: true });
       await expect(
-        client.invoke("inf:work:progress", [{ task: "t1", callId: "c1", text: "Started." }]),
+        client.invoke("gm:work:progress", [{ task: "t1", callId: "c1", text: "Started." }]),
       ).resolves.toEqual({ text: "Noted." });
       await client.close();
     });

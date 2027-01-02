@@ -38,7 +38,7 @@ Each job in `jobs/` has the person's words (`ask.txt`) and the game they start f
      --task <task-dir> --repo <copy> --base <commit> --bridge "sh -c" --check true --out <new-dir>
    ```
 
-   Give one AI the GM's text (`seat.ts text <seat-dir> gm`) and let it act with `seat.ts gm`. When a helper starts, do the same with `seat.ts text <seat-dir> crew` and `seat.ts crew`. The app's instructions, commands and refusals are the real ones.
+   Give one AI the GM's text (`seat.ts text <seat-dir> gm`) and let it act with `seat.ts gm`. When a helper starts, do the same with `seat.ts text <seat-dir> studio` and `seat.ts studio`. The app's instructions, commands and refusals are the real ones.
 3. **Checks:** `node scripts/bench/race/check.cjs fix|save|new <game-dir> [pictures-dir]` plays the game in a browser and prints what passed. It needs the `playwright` package on `NODE_PATH`. Neither side is told about it.
 4. **Votes:** two judges who do not know who made what, each with the order swapped. A tie is allowed. Position changes votes most when two answers are close (https://arxiv.org/abs/2406.07791).
 
@@ -197,7 +197,7 @@ What this does not show: AI people type fluent answers and lose nothing without 
 
 ### 2026-12-27, adding to a finished game, with and without the person's saved answers
 
-Three finished games from the table above (Odile, Tomasz, Bashir) each got one request for something new, such as a boss mode. An AI that had not seen the change wrote the requests and eight marks a game: three on the new part working, five on it keeping to what the person had said when the game was first made. Three helpers built each request: plain AI with the game alone, HeyGM as it was (`concept.md` and the other pages), and HeyGM with `game/vision.md` and the line about it in `crew.md`. One judge a game, Claude Opus, played all three without knowing the sides.
+Three finished games from the table above (Odile, Tomasz, Bashir) each got one request for something new, such as a boss mode. An AI that had not seen the change wrote the requests and eight marks a game: three on the new part working, five on it keeping to what the person had said when the game was first made. Three helpers built each request: plain AI with the game alone, HeyGM as it was (`concept.md` and the other pages), and HeyGM with `game/vision.md` and the line about it in `studio.md`. One judge a game, Claude Opus, played all three without knowing the sides.
 
 | Game | Plain AI | HeyGM before | With `vision.md` | Judge's order |
 |---|---|---|---|---|
@@ -362,3 +362,23 @@ The line, in `game/engine.md`: "read the official manual of the installed versio
 **Loss: 16% more tokens (333 against 286) for no better work.** All six games passed the checks, and plain AI won 4 of 6 votes. So the line does not go in, and the page no longer promises what it said.
 
 What this does not show: one run a side, so a gap of a few points is luck; engines with an editor of their own; rare engines with little written about them. The helpers could look up documentation online, and nobody counted which ones did. A helper without that reach may need the line more.
+
+### 2027-01-02, guides for crash reports and for updates, with and without
+
+Two guides for a game that people already play: one makes the game report its own crashes, the other covers updates, going back a version and patch notes for each store. AIs that had not seen them wrote the jobs, with ten hidden marks each. Claude Sonnet did every job twice, once plain and once told to open the guide first. Claude Opus judged without knowing the sides. The marks for staying were written before any run. Tokens are thousands above an empty helper's.
+
+| Job | Plain AI, of 20 | With the guide | Judge | Tokens, plain | Tokens, guide |
+|---|---|---|---|---|---|
+| 1. Sort 40 crash reports and repair the game | 20 | 20 | plain, small | 45 | 64 |
+| 1. Make a first browser game report its crashes | 12 | 18 | guide, clear | 38 | 58 |
+| 1. Repair an update that damages saves | 16 | 18 | guide, small | 37 | 45 |
+| 1. Plan a first update on four stores | 17 | 19 | guide, small | 47 | 47 |
+| 2. Make a LÖVE game report its crashes | 13 | 13 | plain, small | 44 | 65 |
+| 2. Find out why a browser game freezes | 20 | 19 | plain, clear | 42 | 54 |
+| 2. Get an update with a new save format ready | 15 | 17 | guide, small | 39 | 49 |
+| 2. Save a broken update on three stores | 17 | 13 | plain, clear | 32 | 32 |
+
+Between the rounds the crash guide lost its part on reading reports, which had gained nothing, and the update guide got more store facts.
+
+**Loss for both.** In round two the crash guide had 32 points to plain AI's 33, for 38% more tokens, and lost both votes. The update guide had 30 to 32, for 13% more, and won one of two. A second judge was planned for round two and left out, because no likely score could still save either guide. One run a side, so a gap of a few points is luck.
+The crash guide's advice to ask the player first made games kinder to their players and brought fewer reports: both round two judges preferred the game that asked at the moment of the crash, or sent a report without a name by itself.

@@ -9,14 +9,14 @@ import { answerStack, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-14504, filed while building INF-14372: the approval card of a kept
+ * Filed while building an earlier task: the approval card of a kept
  * GitHub write that offers Yes, and make it standing beside Only this time,
  * Allow for this task, Always allow here and Not now wrapped four of its
  * five labels onto two lines each at the card's usual width. The goal: it
  * draws every button label on one line there, as the four-action card does
  * (design skill ResponseCard footer rule). Data: the host's own approval
  * card for a side-effect task's reply on its project's issue, with and
- * without the words its crewmate offered to make standing.
+ * without the words its helper offered to make standing.
  */
 
 const INPUT = {
@@ -26,7 +26,7 @@ const INPUT = {
   standing: "Post replies that thank reporters and name the release on meterlab's issues",
 };
 
-/** A footer button as the captain sees it: its label, how many lines the label takes, and its box. */
+/** A footer button as the person sees it: its label, how many lines the label takes, and its box. */
 type Drawn = { label: string; lines: number; box: DOMRect; isDefault: boolean; chat: boolean };
 
 function drawnButtons(): Drawn[] {
@@ -113,7 +113,7 @@ const rightEdge = () =>
 
 /**
  * Narrows the shown card one key step at a time on its right edge, as the
- * captain's keyboard does, down to its narrowest, and checks the footer at
+ * person's keyboard does, down to its narrowest, and checks the footer at
  * each width: every button there fits its row alone.
  */
 async function expectAtEveryWidth(offered: Card) {
@@ -132,23 +132,23 @@ test("the approval card with Yes, and make it standing draws all five labels on 
   const home = subscribed(await seededHome(INPUT));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  const cards = home["inf:cards:list"] as Card[];
+  const cards = home["gm:cards:list"] as Card[];
   const standing = cards.find((each) => each.actions.length === 5) as Card;
   const plain = cards.find((each) => each.actions.length === 4) as Card;
   await openSize();
   await openWindow(bridge);
 
   // Section: at the usual width the five-action card keeps every label whole, wrapping its buttons rather than their words.
-  bridge.push("inf:cards", [standing]);
+  bridge.push("gm:cards", [standing]);
   const five = await footerOf(standing);
   expect(surfaceWidth(), "the card's usual width").toBeCloseTo(CARD_SIZES.wide, 0);
   expectFooterRule(standing, five, "at the usual width");
 
-  // Section: narrowed by the captain's keyboard, it keeps them whole at every width.
+  // Section: narrowed by the person's keyboard, it keeps them whole at every width.
   await expectAtEveryWidth(standing);
 
   // Section: the four-action card, the same card without the standing yes, draws the same way.
-  bridge.push("inf:cards", [plain]);
+  bridge.push("gm:cards", [plain]);
   const four = await footerOf(plain);
   expect(surfaceWidth(), "the card's usual width").toBeCloseTo(CARD_SIZES.wide, 0);
   expectFooterRule(plain, four, "at the usual width");

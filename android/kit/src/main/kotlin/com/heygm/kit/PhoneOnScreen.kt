@@ -2,7 +2,7 @@ package com.heygm.kit
 
 /**
  * Whether the app is on screen, counted from its window's starts and stops, and the joined computer's session that
- * follows it (INF-1528). Android can start a window made again, such as a relaunch over the shown one, before the old
+ * follows it. Android can start a window made again, such as a relaunch over the shown one, before the old
  * one stops, so only the last stop sends the session away, where it keeps its connection for
  * `PhoneSession.AWAY_KEEP_MS`. Used on the session's thread.
  */

@@ -4,20 +4,20 @@ import { arrive, EMPTY, EU, EU_ROW, US, waitingOnEu } from "./mcpRefill";
 
 /**
  * A card refilled the MCP form for another server, but the first server's
- * browser came back before the cancel reached its sign-in (INF-8837): the
+ * browser came back before the cancel reached its sign-in: the
  * first server is added, and the new form keeps its fields and its Connect.
  */
 
 test("the replaced form's sign-in coming back leaves the new form open", async () => {
   const { bridge, form, settle, clear } = await waitingOnEu();
   // The first server's browser came back before the cancel reached it.
-  bridge.answer("inf:integrations:sign-in-cancel", () => clear());
+  bridge.answer("gm:integrations:sign-in-cancel", () => clear());
 
   arrive(US);
   await expect.element(form.getByRole("button", { name: "Connect", exact: true })).toBeVisible();
   const added = { ...EMPTY, integrations: [EU_ROW] };
   settle.add({ id: EU_ROW.id, view: added });
-  bridge.push("inf:integrations", added);
+  bridge.push("gm:integrations", added);
   // The first server's row is drawn once its add came back.
   await expect.element(page.getByText(EU.name, { exact: true })).toBeVisible();
   const fields = [

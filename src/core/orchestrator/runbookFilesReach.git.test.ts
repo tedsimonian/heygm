@@ -4,15 +4,15 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   reviewTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { Runbooks } from "../runbooks/runbooks";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -24,7 +24,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // A case on a real working copy starts about 200 git programs, as reviews.version.test.ts's do.
 vi.setConfig({ testTimeout: 15_000 });
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const ROOT = join(process.cwd(), "resources/runbooks");
 const SECTION = readFileSync(join(ROOT, "clean-ui/review.md"), "utf8").trim();
@@ -51,24 +51,36 @@ const service = [
   ...["api/orders.go", "api/users.go", "store/orders.go", "store/users.go", "deploy/api.yaml"],
 ];
 
-async function started(on: boolean, files: string[], crewmates = [fakeCrewmate()]) {
+async function started(
+  on: boolean,
+  files: string[],
+  helpers = [fakeHelper()],
+  delivery: "direct-pr" | "local-only" = "direct-pr",
+) {
   const repo = gitRepo();
   commit(repo.dir, files);
-  const builder = fakeCrewmate();
+  const builder = fakeHelper();
   const states = { "clean-ui": on };
   const h = setup(builder, {
     realWorkspace: true,
-    crewmates,
+    helpers,
     runbooks: new Runbooks(ROOT, {
       getRunbookStates: () => states,
       setRunbookStates: () => {},
     }),
   });
   const { repo: view } = await h.repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
-  h.repos.configure(view.id, { delivery: "direct-pr" });
+  h.repos.configure(view.id, { delivery });
   const { taskId, started: start } = await h.supervisor.intake.commission({
     title: "Load the orders",
-    intent: intentOf("load the orders"),
+    // A plan the GM skipped makes a local change a small job, and a
+    // note of its own keeps it from a plain model.
+    ...(delivery === "local-only"
+      ? {
+          intent: { ...intentOf("load the orders"), deliveryNote: "Keep the order ids." },
+          shape: { skipped_plan_because: "One small change." },
+        }
+      : { intent: intentOf("load the orders") }),
     repoId: view.id,
   });
   await start;
@@ -78,7 +90,7 @@ async function started(on: boolean, files: string[], crewmates = [fakeCrewmate()
   return { ...h, repo, view, builder, taskId, spec, states };
 }
 
-// Intent: INF-17678's approved plan, "Projects without a match are served nothing", and
+// Intent: An approved plan, "Projects without a match are served nothing", and
 // "a later round that first touches a screen gets it too".
 describe("a runbook that names files, through the host's own start and review", () => {
   it("serves a project with no screens the same prompt and skills with Clean UI on and off", async () => {
@@ -99,7 +111,7 @@ describe("a runbook that names files, through the host's own start and review", 
     }
   });
 
-  it("offers a crewmate the skill once its project holds a screen", async () => {
+  it("offers a helper the skill once its project holds a screen", async () => {
     const h = await started(true, [...service, "web/App.tsx"]);
     try {
       expect(h.spec.runbookSkills?.map(({ name }) => name)).toContain("clean-ui");
@@ -109,8 +121,19 @@ describe("a runbook that names files, through the host's own start and review", 
     }
   });
 
+  // Seen on Windows with a real model: Review first on a small job named the
+  // careful-change skill, which that job could not open.
+  it("offers a small job the Careful skill its care notice names, and no other", async () => {
+    const h = await started(true, [...service, "web/App.tsx"], undefined, "local-only");
+    try {
+      expect(h.spec.runbookSkills?.map(({ name }) => name)).toEqual(["careful-change"]);
+    } finally {
+      h.repo.dispose();
+    }
+  });
+
   it("hands a review the section in the round that first touches a screen, and not again", async () => {
-    const reviewer = fakeCrewmate();
+    const reviewer = fakeHelper();
     const h = await started(true, [...service, "web/App.tsx"], [reviewer]);
     try {
       const worktree = h.tasks.get(h.taskId)?.worktreeDir;
@@ -139,7 +162,7 @@ describe("a runbook that names files, through the host's own start and review", 
           findings: [{ id: "f", severity: "warning", text: "Fix it.", action: "auto-fix" }],
         });
         commit(worktree, [file], `round ${count}\n`);
-        await h.supervisor.steer.steerCrewmate(reviewId, "Review the newer version.");
+        await h.supervisor.steer.steerHelper(reviewId, "Review the newer version.");
         await vi.waitFor(() => expect(reviewer.promptCalls).toHaveLength(count));
         return reviewer.promptCalls[count - 1] ?? "";
       };

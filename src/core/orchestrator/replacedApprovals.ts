@@ -4,12 +4,12 @@ import { type HostKindAt, samePullTarget } from "./mergeAuthorization";
 /**
  * The approvals the app took that ended because the work changed
  * (`invalidated`), the one in front included: each names the story note still
- * held for its change (`MergeAuthorization.replaced`, INF-17474). None once
- * the merge is the captain's again, since the app then approves none of them.
+ * held for its change (`MergeAuthorization.replaced`). None once
+ * the merge is the person's again, since the app then approves none of them.
  */
 export function endedByNewWork(top: MergeAuthorization | undefined): MergeAuthorization[] {
   if (!top || top.holds || top.status === "revoked") return [];
-  const front = top.status === "invalidated" && top.issuer !== "captain" ? [top] : [];
+  const front = top.status === "invalidated" && top.issuer !== "person" ? [top] : [];
   return [...front, ...(top.replaced ?? [])];
 }
 

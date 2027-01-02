@@ -29,6 +29,14 @@ export const APP_MODEL_SCHEME = "app-model";
  */
 export const APP_FRAME_SCHEME = "app-frame";
 
+/**
+ * The scheme a game's own page runs at inside its editor (src/main/frames/
+ * gameRuns.ts). It is apart from `app-frame:` because a game may fetch its own
+ * files, and no card or panel may fetch anything. Each run is an origin of its
+ * own, so the page reaches neither the app nor another game.
+ */
+export const APP_GAME_SCHEME = "app-game";
+
 export const PRODUCTION_CSP =
   "default-src 'none'; " +
   `script-src 'self' 'wasm-unsafe-eval' '${FRAME_BRIDGE_SHA256}' '${FRAME_VOTE_AUTHOR_SHA256}'; ` +
@@ -41,7 +49,7 @@ export const PRODUCTION_CSP =
   // written out because that module imports this one) and nothing else.
   `media-src 'self' ${APP_FRAME_SCHEME}://media; ` +
   "worker-src 'self' blob:; " +
-  `frame-src 'self' ${APP_FRAME_SCHEME}:`;
+  `frame-src 'self' ${APP_FRAME_SCHEME}: ${APP_GAME_SCHEME}:`;
 
 /**
  * Dev builds load from the Vite dev server: react fast-refresh injects an

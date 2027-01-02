@@ -1,5 +1,5 @@
 /**
- * The second-copies ledger (INF-8661's plan, part 1; docs/helper.md, "A new
+ * The second-copies ledger (a plan, part 1; docs/work-mode.md, "A new
  * feature"). A rule about what every computer keeps is written once, for every
  * computer (docs/principles.md), so this check holds what the code still has
  * twice and lets it only shrink:
@@ -49,14 +49,14 @@ import { holdReadsIn } from "./hold-reads.ts";
 import { baseRef } from "./check-changed.ts";
 
 /** The seven reasons a difference between the home and another computer may stand (docs/principles.md). */
-export const REASONS = ["owns", "one record", "link", "older", "nobody there", "platform", "captain"] as const;
+export const REASONS = ["owns", "one record", "link", "older", "nobody there", "platform", "person"] as const;
 const HOLD_REASONS = ["hold storage", "hold writer", "hold wording"] as const;
 export type Reason = (typeof REASONS)[number];
 export type CopyReason = Reason | (typeof HOLD_REASONS)[number];
 
-/** The parts of INF-8661's plan that merge what is written twice, by the ids its card gave them. */
+/** The parts of a plan that merge what is written twice, by the ids its card gave them. */
 export const PARTS = [
-  // INF-11366's plan, the parts that still remove what they name.
+  // A plan, the parts that still remove what they name.
   "accounts-shape",
   "accounts-readers",
   "session-proxy",
@@ -65,7 +65,7 @@ export const PARTS = [
   "older-waits",
   "secrets-there",
   "guard-shapes",
-  // INF-8661's plan, the parts a pair still names.
+  // A plan, the parts a pair still names.
   "computer-port",
   "account-choice",
   "account-cards",
@@ -99,7 +99,7 @@ export type Ledger = {
   shapes?: Record<string, AreaShape>;
 };
 
-/** An area’s shape and the stores it owns (docs/helper.md, "A new feature"). */
+/** An area’s shape and the stores it owns (docs/work-mode.md, "A new feature"). */
 export type AreaShape = {
   /** Where a refused reader should get the fact instead. */
   shape: string;
@@ -114,9 +114,9 @@ export const BASELINES = ["flags", "names", "twins"] as const;
 export type Baseline = (typeof BASELINES)[number];
 
 /** Where a place is an adapter's own business: a branch here is how a side is told apart. */
-export const ADAPTER_FOLDERS = ["src/core/placed/", "src/core/helper/", "src/core/devices/", "src/core/computers/"];
+export const ADAPTER_FOLDERS = ["src/core/placed/", "src/core/workMode/", "src/core/devices/", "src/core/computers/"];
 
-const POINTER = '(docs/helper.md, "A new feature")';
+const POINTER = '(docs/work-mode.md, "A new feature")';
 
 /** Non-test TypeScript under src, the code the ledger reads. */
 export function readsFile(path: string): boolean {

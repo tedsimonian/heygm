@@ -3,9 +3,7 @@ import { scanKnowledgeThreat } from "./threatScan";
 
 describe("scanKnowledgeThreat", () => {
   it("lets ordinary notes through", () => {
-    expect(
-      scanKnowledgeThreat("Always squash-merge when landing on firstmate-3000."),
-    ).toBeUndefined();
+    expect(scanKnowledgeThreat("Always squash-merge when landing on heygm.")).toBeUndefined();
     expect(scanKnowledgeThreat("GitHub handle is kunchenguid.")).toBeUndefined();
   });
 

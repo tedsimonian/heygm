@@ -7,7 +7,7 @@ import { inLanguage } from "@shared/i18n/current";
 import { RISK_DIMENSIONS, type RiskDeclaration } from "@shared/risk";
 import { revisionTargetWords } from "@shared/threadLines";
 import { describe, expect, it } from "vitest";
-import story from "../../../tests/fixtures/card-revisions/inf-1595-story.json";
+import story from "../../../tests/fixtures/card-revisions/hgm-1595-story.json";
 import { projectFontBytes } from "../../../tests/helpers/fontFixture";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { tieredPresentationCardBody } from "../forge/presentationTiers";
@@ -21,7 +21,7 @@ const card = (body: string, extra: Partial<Card> = {}): Card => ({
   title: "Review",
   body,
   actions: [],
-  author: "firstmate",
+  author: "gm",
   status: "ready",
   meta: "",
   priority: 1,
@@ -67,9 +67,9 @@ describe("revision destinations", () => {
     );
     expect(links(steady, `${steady}${"<p>Same</p>".repeat(513)}`).targets).toHaveLength(1);
   });
-  it("names the sections of a card whose lines were reworded, never Whole card (INF-1623)", () => {
-    // INF-1595's story revisions 2 and 3: one new bullet under What changed
-    // answered the captain, and thirteen lines were reworded from delete to
+  it("names the sections of a card whose lines were reworded, never Whole card", () => {
+    // An earlier task's story revisions 2 and 3: one new bullet under What changed
+    // answered the person, and thirteen lines were reworded from delete to
     // retire, so the line read Whole card and 13 parts removed.
     const risk = Object.fromEntries(
       RISK_DIMENSIONS.map((dimension) => [dimension, { level: "low", why: "Fixture." }]),
@@ -189,7 +189,7 @@ describe("revision destinations", () => {
   });
 });
 
-// INF-10468: the links the app names itself were saved as English labels and
+// The links the app names itself were saved as English labels and
 // drawn as they were, so a reader in another language read "Change 1",
 // "Title" and "Buttons" in English; a heading's words stay as written.
 describe("a revision's links in the reader's language", () => {
@@ -236,17 +236,17 @@ describe("a revision's links in the reader's language", () => {
   });
 });
 
-// INF-145's review: every emit kept a font preview's font under a fresh name,
+// A review: every emit kept a font preview's font under a fresh name,
 // so a revision that changed only its title or buttons read as "Preview updated".
 describe("a font preview's revisions", () => {
   it("marks only the title when only the title changed, as the host writes both versions", async () => {
-    const base = scratchDir("fm-card-navigation-fonts-");
+    const base = scratchDir("gm-card-navigation-fonts-");
     const worktree = join(base, "worktree");
     await mkdir(worktree, { recursive: true });
     await writeFile(join(worktree, "face.woff2"), projectFontBytes());
     const root = {
       worktree,
-      dir: join(base, "crewmates", "t1", "cards"),
+      dir: join(base, "helpers", "t1", "cards"),
       taskId: "t1",
       typefaceProbe: async (typefaces: readonly unknown[]) =>
         typefaces.map(() => ({ ok: true as const })),

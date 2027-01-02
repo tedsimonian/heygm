@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { envelope, notes, open, option, share } from "./helpers";
 
 /**
- * The captain's "multiplayer" (INF-14427): two people on one link at once see each other's votes and notes live,
+ * The person's "multiplayer": two people on one link at once see each other's votes and notes live,
  * and a person who has not voted on a question sees only how many voted (question 3, "After they vote").
  */
 test("two browsers vote and write at once and see each other", async ({ browser }) => {
@@ -12,13 +12,13 @@ test("two browsers vote and write at once and see each other", async ({ browser 
   const first = await one.newPage();
   const second = await two.newPage();
   const [a, b] = await Promise.all([open(first, shared.url), open(second, shared.url)]);
-  const under = (frame: typeof a) => frame.locator("[data-inf-vote-under]").first();
+  const under = (frame: typeof a) => frame.locator("[data-gm-vote-under]").first();
 
   await (await option(a, "pace", "monthly")).click();
   await expect(under(a)).toContainText("Your vote counts.");
   // The second browser has not voted: a count, never the split.
   await expect(under(b)).toHaveText("1 vote so far. Vote to see how it went.");
-  await expect(b.locator("[data-inf-vote-count]")).toHaveCount(0);
+  await expect(b.locator("[data-gm-vote-count]")).toHaveCount(0);
 
   await Promise.all([
     option(b, "pace", "weekly").then((title) => title.click()),
@@ -31,8 +31,8 @@ test("two browsers vote and write at once and see each other", async ({ browser 
   ]);
   await expect(under(b)).toContainText("Your vote counts.");
   // Both now see the split: one each.
-  await expect(a.locator("[data-inf-vote-count]")).toHaveText(["1", "1", "0", "0"]);
-  await expect(b.locator("[data-inf-vote-count]")).toHaveText(["1", "1", "0", "0"]);
+  await expect(a.locator("[data-gm-vote-count]")).toHaveText(["1", "1", "0", "0"]);
+  await expect(b.locator("[data-gm-vote-count]")).toHaveText(["1", "1", "0", "0"]);
   await expect((await notes(second)).locator(".note")).toContainText("Monthly gives time to read.");
   await one.close();
   await two.close();
@@ -50,12 +50,12 @@ test("several answers count apart and a vote taken back leaves both browsers' sp
     two.newPage().then((page) => open(page, shared.url)),
   ]);
   const kinds = (frame: typeof a) => frame.locator('fieldset:has(input[name="kinds"])');
-  const counts = (frame: typeof a) => kinds(frame).locator("[data-inf-vote-count]");
+  const counts = (frame: typeof a) => kinds(frame).locator("[data-gm-vote-count]");
 
   await (await option(a, "kinds", "fiction")).click();
-  await expect(kinds(a).locator("[data-inf-vote-mine]")).toHaveCount(1);
+  await expect(kinds(a).locator("[data-gm-vote-mine]")).toHaveCount(1);
   await (await option(a, "kinds", "work")).click();
-  await expect(kinds(a).locator("[data-inf-vote-mine]")).toHaveCount(2);
+  await expect(kinds(a).locator("[data-gm-vote-mine]")).toHaveCount(2);
   await (await option(b, "kinds", "fiction")).click();
   // Fiction, books about work, essays, something else.
   await expect(counts(a)).toHaveText(["2", "1", "0", "0"]);
@@ -63,9 +63,9 @@ test("several answers count apart and a vote taken back leaves both browsers' sp
 
   // The question's line sits just after its fieldset and names it.
   await a
-    .locator('[data-inf-vote-act][data-inf-vote-name="kinds"]', { hasText: "Take it back" })
+    .locator('[data-gm-vote-act][data-gm-vote-name="kinds"]', { hasText: "Take it back" })
     .click();
-  await expect(kinds(a).locator("[data-inf-vote-mine]")).toHaveCount(0);
+  await expect(kinds(a).locator("[data-gm-vote-mine]")).toHaveCount(0);
   await expect(counts(b)).toHaveText(["1", "0", "0", "0"]);
   await one.close();
   await two.close();

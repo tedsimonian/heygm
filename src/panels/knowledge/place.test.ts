@@ -70,9 +70,9 @@ describe("the browser's place", () => {
 
   it("answers what a key, a row or a reference asked for", () => {
     expect(askOf({ focus: "pane" })).toEqual({ focus: "pane", scope: null, entry: null });
-    expect(askOf({ focus: "find", scope: "captain" })).toEqual({
+    expect(askOf({ focus: "find", scope: "person" })).toEqual({
       focus: "find",
-      scope: "captain",
+      scope: "person",
       entry: null,
     });
     expect(askOf(null)).toEqual({ focus: null, scope: null, entry: null });

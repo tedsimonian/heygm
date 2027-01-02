@@ -14,9 +14,9 @@ const NOTICES_SHOWN = 8;
 const NOTICE_MAX = 300;
 const NOTICES_KEPT = 50;
 
-/** How a crewmate asks for a private site, which only the captain's click allows. */
+/** How a helper asks for a private site, which only the person's click allows. */
 const ALLOW_WORDS =
-  "The user can allow a private site for task browsers by its name: if the task needs one, ask the GM in your report (needs_firstmate), naming the site.";
+  "The user can allow a private site for task browsers by its name: if the task needs one, ask the GM in your report (needs_gm), naming the site.";
 
 /**
  * A host the page asked for and did not get: refused by policy, or by its
@@ -29,7 +29,7 @@ type Blocked = {
 
 /**
  * What a failed connection the page made on its own says of the page: a
- * crewmate's own load that failed says so in its lead, so these are parts
+ * helper's own load that failed says so in its lead, so these are parts
  * the page asked for while it loaded or after.
  */
 const PAGE_LOADED =
@@ -40,7 +40,7 @@ const PAGE_LOADED =
  * them: the words before the hosts, and the sentence after.
  */
 const BLOCKED_WORDS: readonly [Blocked["kind"], readonly [string, string]][] = [
-  // i18n-exempt: served only to the crewmate's model
+  // i18n-exempt: served only to the helper's model
   [
     "policy",
     [
@@ -94,14 +94,14 @@ const BLOCKED_WORDS: readonly [Blocked["kind"], readonly [string, string]][] = [
 ];
 
 /**
- * What the crewmate's first look after the captain returned its browser
+ * What the helper's first look after the person returned its browser
  * says when the page is on an address the browser refuses, so it usually
  * shows the browser engine's own refusal (docs/task-browser.md, "A page on a
- * refused address"). `heldHttp` is a page on a plain-http site the captain
+ * refused address"). `heldHttp` is a page on a plain-http site the person
  * opened with Open over http, which the return just took back: it may still
- * show what it loaded then, so the words say the captain opened it and the
+ * show what it loaded then, so the words say the person opened it and the
  * browser now refuses it ("Open over http"). What the page asked for in the
- * captain's time is his, but the page it rests on is a fact of the page as it
+ * person's time is his, but the page it rests on is a fact of the page as it
  * is now. It names the host and port alone: the rest of the address may carry
  * a sign-in's code.
  */
@@ -113,9 +113,9 @@ export function blockedPageWords(
   },
   heldHttp = false,
 ): string {
-  // i18n-exempt: served only to the crewmate's model
+  // i18n-exempt: served only to the helper's model
   const lead = `This page is the browser's own refusal of ${block.host}`;
-  // i18n-exempt: served only to the crewmate's model
+  // i18n-exempt: served only to the helper's model
   switch (block.kind) {
     case "policy":
       return `${lead}, an address your organization's policy keeps this browser from, so nothing from it loaded. Do not try to reach it another way; if the task needs it, say so in your report.`;
@@ -124,9 +124,9 @@ export function blockedPageWords(
     case "private":
       return `${lead}, an address on ${HERE.this}'s network or another private one, so nothing from it loaded. ${ALLOW_WORDS}`;
     case "insecure":
-      // The captain's Open over http loaded it; the return took that back, not the page.
+      // The person's Open over http loaded it; the return took that back, not the page.
       if (heldHttp) {
-        // i18n-exempt: served only to the crewmate's model
+        // i18n-exempt: served only to the helper's model
         return `The user opened ${block.host} over plain http while holding this page, which may still show what it loaded then. The browser now refuses that site's requests and any move to it, since it reaches public websites only over https.`;
       }
       return `${lead}, a website over plain http, so nothing from it loaded. This browser reaches public websites only over https.`;
@@ -134,18 +134,18 @@ export function blockedPageWords(
 }
 
 /**
- * What the crewmate's first look after the captain returned its browser
- * says when a page asked for another app while the captain held it, the
- * one fact of the captain's time it hears (docs/task-browser.md, "Taking
+ * What the helper's first look after the person returned its browser
+ * says when a page asked for another app while the person held it, the
+ * one fact of the person's time it hears (docs/task-browser.md, "Taking
  * control"): the page's site and that it asked, never the address.
  */
 export function askedAppWords(site: string): string {
-  // i18n-exempt: served only to the crewmate's model
+  // i18n-exempt: served only to the helper's model
   return `While the user held this page, ${site} asked to open another app, which this browser never opens. If the sign-in did not finish, look on the page for another way, such as a code or a password, or ask the user on a card.`;
 }
 
 /**
- * A refusal as it is kept until the crewmate next reads the page: a tool it
+ * A refusal as it is kept until the helper next reads the page: a tool it
  * names stays a placeholder, which `drain` renders in the words of the call
  * that reads it out, not of the page event that kept it.
  */
@@ -165,11 +165,11 @@ export function refusalWords(refusal: HostBrowserRefusal): string {
 
 /**
  * A download the organization's policy refused (`disableBrowserDownloads`),
- * kept until the crewmate next reads the page: its file name and site,
+ * kept until the helper next reads the page: its file name and site,
  * never the rest of the address.
  */
 export function downloadsOffWords(offer: { url: string; name: string }): string {
-  // i18n-exempt: served only to the crewmate's model
+  // i18n-exempt: served only to the helper's model
   return `${siteOf(offer.url)}: it offered the file ${quoted(offer.name)}, which was not saved, since your organization turned off downloads in this browser (its disableBrowserDownloads policy). If the task needs the file, say so in your report.`;
 }
 
@@ -224,7 +224,7 @@ function nonPublic(answers: readonly GuardAnswer[]): { named: string[]; after: s
 }
 
 /**
- * The lead of a crewmate's own load the connection guard refused or could
+ * The lead of a helper's own load the connection guard refused or could
  * not carry, naming what the name answered (docs/task-browser.md, "Where a
  * page may go"); nothing for a refusal these words do not cover.
  */
@@ -237,7 +237,7 @@ export function guardRefusalLead(site: string, refusal: GuardRefusal): string | 
   const { named, after } = nonPublic(skipped);
   const allow =
     !refusal.listed && skipped.some((answer) => answer.kind === "private")
-      ? ` The user can allow it for task browsers: if the task needs ${refusal.host}, ask the GM in your report (needs_firstmate), naming ${refusal.host}.`
+      ? ` The user can allow it for task browsers: if the task needs ${refusal.host}, ask the GM in your report (needs_gm), naming ${refusal.host}.`
       : "";
   switch (refusal.kind) {
     case "private": {
@@ -277,11 +277,11 @@ type KeptList = "dialogs" | "errors" | "popups" | "refusals" | "pageNotes";
 export const DOWNLOAD_READ_WAIT_MS = 5_000;
 
 /**
- * What a task's browser keeps to tell its crewmate at the head of its next
- * answer (docs/task-browser.md, "What a crewmate reads"): requests and
+ * What a task's browser keeps to tell its helper at the head of its next
+ * answer (docs/task-browser.md, "What a helper reads"): requests and
  * connections it refused, the page's dialogs and errors, downloads, refused
  * windows, a second page opening or closing, and the one notice told once.
- * While the captain holds the page, what it says is his and is kept for
+ * While the person holds the page, what it says is his and is kept for
  * nobody (`paused`); a download is told whoever drives next, since the file
  * is in the task's folder either way.
  */
@@ -293,7 +293,7 @@ export class PageNotices {
   readonly dialogs: string[] = [];
   readonly errors: string[] = [];
   /**
-   * Downloads that ended since the last answer, in the crewmate's words:
+   * Downloads that ended since the last answer, in the helper's words:
    * told whoever held the page, since the file is now in its folder.
    */
   readonly downloads: string[] = [];
@@ -306,11 +306,11 @@ export class PageNotices {
   readonly popups: string[] = [];
   /** Certificates, sign-in boxes and client certificates the browser refused. */
   readonly refusals: string[] = [];
-  /** A second page opening or closing, in the words the crewmate reads. */
+  /** A second page opening or closing, in the words the helper reads. */
   readonly pageNotes: string[] = [];
   /** Notices past `NOTICES_KEPT` since the last answer: counted, not kept. */
   dropped = 0;
-  /** Told to the crewmate once, at the head of its next answer. */
+  /** Told to the helper once, at the head of its next answer. */
   notice?: string;
 
   constructor(private readonly paused: () => boolean) {}
@@ -365,7 +365,7 @@ export class PageNotices {
     return notice ? `${notice}\n` : "";
   }
 
-  /** Nothing the page said while the captain held it reaches the crewmate. */
+  /** Nothing the page said while the person held it reaches the helper. */
   forget(): void {
     this.blocked.clear();
     this.tunnels.clear();
@@ -379,7 +379,7 @@ export class PageNotices {
 
   /**
    * Every kept notice as an answer's lines, emptied as it is read. A page
-   * that may show the captain's account (`signedIn`) keeps its error words
+   * that may show the person's account (`signedIn`) keeps its error words
    * to itself.
    */
   drain(signedIn: boolean): string[] {

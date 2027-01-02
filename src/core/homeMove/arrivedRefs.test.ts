@@ -11,8 +11,6 @@ import {
   awayCopyRefFor,
   checkedOutRefFor,
   keptRefFor,
-  OLDER_KEPT_REF_PREFIX,
-  OLDER_SEEDED_REF,
   SEEDED_REF,
   sourceRefFor,
 } from "../workspace/workspaceService";
@@ -34,13 +32,10 @@ vi.setConfig({ testTimeout: 10_000 });
 function keepRefs(repo: string): void {
   const names = [
     keptRefFor("task-1"),
-    `${OLDER_KEPT_REF_PREFIX}task-0`,
     checkedOutRefFor("task-1"),
     awayCopyRefFor("task-1", 1_765_600_000_000),
-    sourceRefFor("task-2", "task-1", true),
-    sourceRefFor("task-2", "task-0", false),
+    sourceRefFor("task-2", "task-1"),
     SEEDED_REF,
-    OLDER_SEEDED_REF,
   ];
   for (const name of names) {
     const commit = sh(repo, "commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", `kept as ${name}`);
@@ -48,7 +43,7 @@ function keepRefs(repo: string): void {
   }
 }
 
-// INF-13480: a closed task's saved work lives only on these refs, so a move
+// A closed task's saved work lives only on these refs, so a move
 // that leaves them behind leaves a task built on that work unable to start
 // (docs/devices.md, "What crosses").
 describe("the refs the app keeps in a project, after a move", () => {

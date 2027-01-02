@@ -63,7 +63,7 @@ The schema checks a file, and `partsPage()` turns it into the page in the `game-
 | `Column`, `Row`, `Tabs`, `Card`, `Divider`, `Text` | Google's | Laying an editor out |
 | `TextField`, `CheckBox`, `ChoicePicker` | Google's | One text, yes or no, or choice |
 | `Stat` | Ours | One number |
-| `Collection` | Ours | Many of one kind as cards |
+| `Collection` | Ours | Many of one kind: the picked one big, the rest in a row |
 | `Record` | Ours | One thing that is in no list: the player, the rules |
 | `Table` | Ours | Many of one kind as a sheet |
 | `SkillTree` | Ours | Points joined by lines, and trying a build |
@@ -132,7 +132,11 @@ An edit is a place, what the person saw there and what they left.
 The window keeps up to 200 steps to undo.
 Trying a build changes nothing.
 
-A `Collection` shows its records as cards or as a table, by a switch; the search and the group hold for both.
+A `Collection` and a `Chances` show the picked record big, on a stage, with a row of all records under it and its fields beside it (`Showcase.tsx`).
+The picture is the game's own, from the path the record names; a record without one shows its name there instead, so any game's list works.
+`Chances` looks for that path itself (`pictureKey` in `parts.ts`), because its part has no `picture` to say where it is.
+A switch over the stage changes it to the running game or, in a `Collection`, to a table; the search and the group hold for all of them.
+A number with a least and a most has a slider under it, and a value that is not saved yet says what it was, in words and by a mark on the slider.
 A map's rows and columns are added and removed where the pointer is: the row and the column under it show + − +, and a right-click or Shift+F10 opens the same as a menu.
 A tree's points are joined by dragging a dot from one point's edge to another; let go on empty ground, the line makes a new point there.
 **Join to another** beside a point's fields does the same by a press or by the keyboard.
@@ -158,6 +162,27 @@ With a `pick` the person chooses what to try from a list of the game, and a reco
 A result is taken away when a number changes, because it would be read as the result of the new one.
 A test that fails with the person's numbers alone says so in its own box; one that fails with the game's own numbers is a problem of the editor, with **Ask your GM to fix it**.
 Trying writes nothing.
+
+A `Try` that picks from the same list as a `Collection` beside it stands under that collection's fields, and tries the record that is open (`triedIn` in `EditorSurface.tsx`).
+
+## The running game
+
+Where the game is a page that opens by itself, the game itself stands on the stage in place of the picture, with the numbers on the screen in it, saved or not.
+Nobody sets this up: the page is the one **Play** opens (`pageIn` in `gamePlay.ts`), and the editor's files must stand beside it, or in `public` for a page that a build made.
+A build that took its numbers in would run without the person's changes, and an engine's game has no page, so both keep the picture.
+
+- **One at a time.**
+  The first `Collection` or `Chances` of a tab runs it, and it is taken away when that part is.
+- **With the person's changes.**
+  A run holds the numbers from when it started.
+  After a change **Play with your changes** starts it again; it never restarts by itself, because the person may be in the middle of playing.
+- **When it does not start,** the stage shows the picture and says that the game did not start here.
+- **Its size.**
+  The game gets a page at least 960 wide, drawn smaller to fit the stage.
+
+`GameRuns` in `src/main/frames/gameRuns.ts` answers the page's files at an address of its own for each run, and reads them through the core, so a window on another computer runs it too.
+The changed data files are replaced in those answers alone: a run writes nothing in the game.
+What the page may reach is in `docs/live-prototype-security.md`, "A game in its editor".
 
 ## Properties
 
@@ -201,7 +226,7 @@ While the game is on no branch, as in a rebase, the files are only written.
 
 ## Who hears of a change
 
-At a save, the crewmates at work on its changed files are told, and no others, with one short line for each change, as `Fire Ball (fire): damage 10 → 14`.
+At a save, the helpers at work on its changed files are told, and no others, with one short line for each change, as `Fire Ball (fire): damage 10 → 14`.
 The game's notebook says who they are: one who read a notebook page on that file, or whose working copy changed it (`docs/game-notebook.md`, "Who hears of a change").
 A new property is one line for the whole list, not one for each record.
 The GM is not woken, because a person who tunes numbers for an hour would pay for a turn each time; it reads the game's files when it next needs them.
@@ -213,10 +238,12 @@ What went wrong is a press away, and **Ask your GM to fix it** sends it once.
 ## Tests
 
 `src/shared/editors/*.test.ts`,
-`src/core/game/gameEditors.test.ts` and the journey `tests/e2e/game-editors.spec.ts`;
+`src/core/game/gameEditors.test.ts`,
+`src/main/frames/gameRuns.test.ts` and the journey `tests/e2e/game-editors.spec.ts`;
 `tests/e2e/game-editors-controls.spec.ts` presses every control of every part,
 `tests/e2e/game-editors-links.spec.ts` follows links and edits rows in games of different kinds,
 `tests/e2e/game-editors-connects.spec.ts` presses the picture of how a game connects in games of different kinds,
+`tests/e2e/game-editors-play.spec.ts` runs a game in its editor, changes it, and breaks it,
 `tests/e2e/game-editors-try.spec.ts` tries changes in three games, with tests that throw, never end or reach out,
 in the dark and the light look.
 The token races are `scripts/bench/race/jobs/editor/`, `linked/` and `try/`, with their results in `scripts/bench/race/README.md`.

@@ -1,8 +1,8 @@
 /**
- * Intent: INF-11399's approved plan part "note-place-words". A note the
- * captain points at on a card reaches its reader with its place in words: the
+ * Intent: An approved plan part "note-place-words". A note the
+ * person points at on a card reaches its reader with its place in words: the
  * label or line holding the picked words, the question or heading above them,
- * and on a run card the row's task and card, read from the body the captain
+ * and on a run card the row's task and card, read from the body the person
  * answered, or a plain "place not found" when that body no longer holds it.
  * The run card case is the Dec 9 one: one word, "plan", picked in the third
  * "Start a plan now" of a row whose whole text says "plan" many times.
@@ -39,7 +39,7 @@ const PICKS_BODY = [
 const PICKS_CARD = {
   id: "card-7c713e93-intake-round-picks",
   taskId: "7c713e93",
-  author: "crewmate",
+  author: "helper",
   priority: 30,
   title: "Plans for this round's intake issues",
   body: PICKS_BODY,
@@ -53,7 +53,7 @@ const PICKS_CARD = {
 
 const ROW: RunRow = {
   card: PICKS_CARD,
-  task: { id: "7c713e93", key: "INF-11340" } as TaskRecord,
+  task: { id: "7c713e93", key: "HGM-11340" } as TaskRecord,
   run: { kind: "automation", ruleId: "r-intake", name: "Outside intake", run: 41 },
   at: 1,
 };
@@ -66,7 +66,7 @@ function runCardBody(): Card {
 
 /**
  * A note as the frame makes it on the nth match of `words` in the part's drawn text: the part by
- * its `data-inf-target`, the characters counted over the drawn markup's text as a Range counts them.
+ * its `data-gm-target`, the characters counted over the drawn markup's text as a Range counts them.
  */
 function noteOn(card: Card, partIndex: number, words: string, nth: number): CardNote {
   const part = cardNavigationParts(card.body)[partIndex];
@@ -74,7 +74,7 @@ function noteOn(card: Card, partIndex: number, words: string, nth: number): Card
   const drawn = parseDocument(cardBodyMarkup(card.body).html);
   const find = (nodes: ReturnType<typeof parseDocument>["children"]): unknown => {
     for (const node of nodes) {
-      if ("attribs" in node && node.attribs["data-inf-target"] === String(part.start)) return node;
+      if ("attribs" in node && node.attribs["data-gm-target"] === String(part.start)) return node;
       if ("children" in node) {
         const found = find(node.children);
         if (found) return found;
@@ -99,11 +99,11 @@ function noteOn(card: Card, partIndex: number, words: string, nth: number): Card
   };
 }
 
-describe("a note names its place in words (INF-11399 part note-place-words)", () => {
+describe("a note names its place in words (HGM-11399 part note-place-words)", () => {
   it("names the label, the question and the run card row of one word picked in a row", () => {
     const card = runCardBody();
     const rowPart = cardNavigationParts(card.body).findIndex((part) =>
-      part.key.includes("data-inf-run-row"),
+      part.key.includes("data-gm-run-row"),
     );
     // "plan" in #406's "Start a plan now": the row's text names "plan" earlier in its lead and in
     // each question, so the third "Start a plan now" is found by those words, then "plan" inside them.
@@ -122,14 +122,14 @@ describe("a note names its place in words (INF-11399 part note-place-words)", ()
       line: "Start a plan now",
       question: "What happens with #406?",
       row: {
-        task: "INF-11340",
+        task: "HGM-11340",
         title: "Plans for this round's intake issues",
         card: "card-7c713e93-intake-round-picks",
       },
     });
     const [, line] = pointedAtLines(placed ? [placed] : []);
     expect(line).toContain(
-      `body line 1, in "Start a plan now", under question "What happens with #406?", in the row for INF-11340 "Plans for this round's intake issues" (card card-7c713e93-intake-round-picks), the user wrote: "i think this should be mostly repo rules"`,
+      `body line 1, in "Start a plan now", under question "What happens with #406?", in the row for HGM-11340 "Plans for this round's intake issues" (card card-7c713e93-intake-round-picks), the user wrote: "i think this should be mostly repo rules"`,
     );
     expect(line).toMatch(/\(characters \d+–\d+\)/);
   });
@@ -271,7 +271,7 @@ describe("a note names its place in words (INF-11399 part note-place-words)", ()
       expect(sentence).not.toBe(inLanguage("en", () => m.cardConsentGuidanceOnly()));
       const shown = { ...card, body: wordSaidBody(body).body };
       const index = cardNavigationParts(shown.body).findIndex((part) =>
-        part.key.includes("inf-grants-note"),
+        part.key.includes("gm-grants-note"),
       );
       const word = sentence.split(" ").find((piece) => piece.length > 4) ?? sentence;
       // The window keeps the note's start in the saved body's places.

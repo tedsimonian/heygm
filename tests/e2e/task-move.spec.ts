@@ -10,14 +10,14 @@ import {
 import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
 import { cancelWhyRefusal } from "../../src/core/orchestrator/cancelledOnCard";
-import { CONTEXT_CONTINUE_TEXT } from "../../src/core/orchestrator/crewRenewals";
-import { crewmateRestartText } from "../../src/core/orchestrator/crewSession";
 import { NOTICE_WORDS } from "../../src/core/orchestrator/noticeWakes";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { CONTEXT_CONTINUE_TEXT } from "../../src/core/orchestrator/studioRenewals";
+import { helperRestartText } from "../../src/core/orchestrator/studioSession";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import { MOVING_KEEPS_PLACE } from "../../src/core/placed/loadLine";
+import { joinHome } from "../../src/core/workMode/join";
 import { HERE, HOME } from "../../src/shared/deviceNames";
 import { deviceLabel } from "../../src/shared/devices";
 import * as m from "../../src/shared/i18n/messages.generated";
@@ -34,10 +34,9 @@ import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { computerMemory, computerTaskChannel } from "./computerTaskChannel";
-import { waitForFirstmateIdle } from "./crew";
 import { openDevices, selectDevice } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { regionShot } from "./pictures";
@@ -61,25 +60,26 @@ import {
 } from "./scenarios/movedLoadRun";
 import { cardSurface, cardThread, showCard, shownCard } from "./stack";
 import { starterFor } from "./starters";
+import { waitForGmIdle } from "./studio";
 import { pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
- * Moving a started task to another computer (INF-1713; docs/helper.md,
- * "Moving a started task"): the captain's "moving a task from one machine
+ * Moving a started task to another computer (docs/work-mode.md,
+ * "Moving a started task"): the person's "moving a task from one machine
  * to another". From its record, by keys, a task started here moves to a
- * computer that runs work once its crewmate's turn is over, keeps its key,
+ * computer that runs work once its helper's turn is over, keeps its key,
  * branch and files, and its working copy here is removed.
  *
  * The home is the built app; the computer is the helper as the work mode
  * composes it, in this test's own process, joined as another macOS user on
- * this Mac, signed in to the same stand-in model the home's crew runs on.
+ * this Mac, signed in to the same stand-in model the home's studio runs on.
  */
 
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 const MINI = "Mac mini";
 const GROK = starterFor("xai", "medium");
 
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 const apps: LaunchedApp[] = [];
 test.afterEach(async () => {
   await Promise.all(runs.splice(0).map((run) => run.stop()));
@@ -103,26 +103,26 @@ function projectWithOrigin(): string {
 }
 
 /**
- * A Grok key, the crew's one account (`automatic-placement.spec.ts` seeds
+ * A Grok key, the studio's one account (`automatic-placement.spec.ts` seeds
  * the same): its model answers at the stand-in. `dir` is an app's data
  * folder, the home's or the computer's.
  */
 function seedGrokKey(dir: string): void {
-  seedAccountStore(dir, "xai", "acct_crew");
-  seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
+  seedAccountStore(dir, "xai", "acct_studio");
+  seedAccountAuth(dir, "xai", "acct_studio", { xai: { type: "api_key", key: "disposable-key" } });
   seedAccountRegistry(dir, [
     {
-      id: "acct_crew",
+      id: "acct_studio",
       providerId: "xai",
       kind: "api_key",
-      label: "Crew",
+      label: "Studio",
       enabled: true,
       createdAt: 1,
     },
   ]);
 }
 
-/** The stand-in's models, with Grok's crew model answering there too. */
+/** The stand-in's models, with Grok's studio model answering there too. */
 function grokModels(port: number): string {
   const config = JSON.parse(mockModelsJson(port));
   config.providers.xai = {
@@ -165,7 +165,7 @@ async function homeAndComputer(options: { heavyRuns?: boolean } = {}) {
  * The Mac mini joins the home as builder from a fresh data folder of its
  * own, signed in to the same Grok key, its model answering at the
  * stand-in, and its work runs until it is in reach. With `heavyRuns`,
- * its crewmates' shells there have the task commands, the load command among
+ * its helpers' shells there have the task commands, the load command among
  * them, and its line reads its memory, so it admits a heavy run.
  */
 async function joinComputer(
@@ -189,7 +189,7 @@ async function joinComputer(
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -206,12 +206,12 @@ async function joinComputer(
   return { deviceId: joined.grant.deviceId, dataDir };
 }
 
-/** The captain's words, answered by a Firstmate turn that makes `calls`; the tools' results. */
+/** The person's words, answered by a GM turn that makes `calls`; the tools' results. */
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
   if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);
@@ -235,11 +235,11 @@ async function started(page: Page, title: string): Promise<{ key: string; id: st
 }
 
 /**
- * Whether the stand-in served a moved crewmate's own turn on `computer`, moved off `left`:
+ * Whether the stand-in served a moved helper's own turn on `computer`, moved off `left`:
  * the restart words, then the carry-on line.
  */
 function carriedOn(app: LaunchedApp, computer: string, left: { on: string; home?: true }): boolean {
-  const [moved = ""] = crewmateRestartText({
+  const [moved = ""] = helperRestartText({
     restart: { from: "earlier", changed: "computer", to: computer, left },
     taskKey: "",
   }).split("\n\n");
@@ -251,7 +251,7 @@ function carriedOn(app: LaunchedApp, computer: string, left: { on: string; home?
 
 /**
  * The activity feed's lines about a task's move: its landed line or the account it took there.
- * A landed move is the app's own step, so the feed holds neither (INF-14952, "Moves stay out of
+ * A landed move is the app's own step, so the feed holds neither ("Moves stay out of
  * your view": "it should be almost not perceivable by the user").
  */
 async function moveFeedLines(page: Page, key: string): Promise<string[]> {
@@ -278,10 +278,10 @@ test("a started task moves to another computer and back from its record, by keys
     return result;
   }, projectWithOrigin());
 
-  // e2e-typed-words: the captain asks for a task in the project
+  // e2e-typed-words: the person asks for a task in the project
   await ask(app, "Fix the footer in website.", [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Fix the footer",
         goal: "The footer is fixed.",
@@ -297,7 +297,7 @@ test("a started task moves to another computer and back from its record, by keys
   /** The branch its start made here, which every move keeps. */
   let branch = "";
 
-  await test.step("its crewmate's turn ends here, and it leaves work git does not hold yet", async () => {
+  await test.step("its helper's turn ends here, and it leaves work git does not hold yet", async () => {
     await expect
       .poll(async () => (await view(page, id))?.activity, { timeout: 60_000 })
       .toBe("idle");
@@ -350,9 +350,9 @@ test("a started task moves to another computer and back from its record, by keys
     expect(await moveFeedLines(page, key)).toEqual([]);
   });
 
-  // INF-14952 part A, the captain: "moving a task should not break continuity
-  // of anything". With nothing sent to it, its crewmate there goes on at once.
-  await test.step("its crewmate goes on there at once, told it moved", async () => {
+  // The person: "moving a task should not break continuity
+  // of anything". With nothing sent to it, its helper there goes on at once.
+  await test.step("its helper goes on there at once, told it moved", async () => {
     await expect
       .poll(() => carriedOn(app, MINI, { on: HOME.the, home: true }), { timeout: 60_000 })
       .toBe(true);
@@ -397,7 +397,7 @@ test("a started task moves to another computer and back from its record, by keys
   });
 });
 
-test("a move waits for the crewmate's turn, the record says what it waits for, and Cancel move keeps the task here", async () => {
+test("a move waits for the helper's turn, the record says what it waits for, and Cancel move keeps the task here", async () => {
   test.setTimeout(240_000);
   const { app, page, deviceId } = await homeAndComputer();
   const { repo } = await page.evaluate(async (path) => {
@@ -407,11 +407,11 @@ test("a move waits for the crewmate's turn, the record says what it waits for, a
   }, projectWithOrigin());
   const mock = app.mockProvider;
   if (!mock) throw new Error("The stand-in provider did not start.");
-  // The crewmate's first step is held open, so its turn is mid-way.
+  // The helper's first step is held open, so its turn is mid-way.
   const words = `Fix the header in website ${HELD_MOVE_TURN_MARKER}.`;
   await ask(app, words, [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Fix the header",
         goal: `The header is fixed ${HELD_MOVE_TURN_MARKER}.`,
@@ -450,17 +450,17 @@ test("a move waits for the crewmate's turn, the record says what it waits for, a
   await pressKey(cancel, "Enter");
   await expect.poll(async () => (await view(page, id))?.computerMove).toBeUndefined();
   await expect(line).toHaveCount(0);
-  mock.releaseHeldCrew();
+  mock.releaseHeldStudio();
   await expect.poll(async () => (await view(page, id))?.activity, { timeout: 60_000 }).toBe("idle");
   expect((await view(page, id))?.executionDeviceId ?? null).toBeNull();
   expect(existsSync(join(app.userDataDir, "worktrees", id))).toBe(true);
 });
 
-// INF-10198 finding 1, the captain's pick "Start a task now to build it": a
-// move the captain chose on the first mate's card goes through on the first
+// The person's pick "Start a task now to build it": a
+// move the person chose on the GM's card goes through on the first
 // try by the computer's id, and its cancel says on that card who cancelled it
 // and why (docs/card-threads.md, "The settle hand-off, with no classifier").
-test("a move asked from a card needs a why to cancel, and the why is the first mate's line in that card's thread", async () => {
+test("a move asked from a card needs a why to cancel, and the why is the GM's line in that card's thread", async () => {
   test.setTimeout(240_000);
   const { app, page, deviceId } = await homeAndComputer();
   const { repo } = await page.evaluate(async (path) => {
@@ -473,7 +473,7 @@ test("a move asked from a card needs a why to cancel, and the why is the first m
   const words = `Fix the footer in website ${HELD_MOVE_TURN_MARKER}.`;
   await ask(app, words, [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Fix the footer",
         goal: `The footer is fixed ${HELD_MOVE_TURN_MARKER}.`,
@@ -487,7 +487,7 @@ test("a move asked from a card needs a why to cancel, and the why is the first m
   await expect.poll(() => mock.heldRequests(), { timeout: 60_000 }).toBe(1);
 
   const title = "Move the footer fix to the Mac mini?";
-  // e2e-typed-words: the captain asks where the footer fix should run
+  // e2e-typed-words: the person asks where the footer fix should run
   await ask(app, "Can the footer fix run somewhere else?", [
     {
       name: "emit_card",
@@ -507,14 +507,14 @@ test("a move asked from a card needs a why to cancel, and the why is the first m
   )?.id;
   if (!cardId) throw new Error(`No card "${title}" went up`);
 
-  // e2e-typed-words: the captain picks the move
+  // e2e-typed-words: the person picks the move
   const [moved] = await ask(app, "Move it.", [
     { name: "move_task", args: { task_id: key, computer: deviceId, from_card: cardId } },
   ]);
   expect(moved).not.toMatch(/^Not /);
   await expect.poll(async () => (await view(page, id))?.computerMove?.state).toBe("waiting");
 
-  // e2e-typed-words: the captain changes their mind
+  // e2e-typed-words: the person changes their mind
   const [refused] = await ask(app, "Keep it here after all.", [
     { name: "move_task", args: { task_id: key, cancel: true } },
   ]);
@@ -524,7 +524,7 @@ test("a move asked from a card needs a why to cancel, and the why is the first m
   const why = `You asked to keep ${key} here after all, so I cancelled its move to the ${MINI}.`;
   // A scripted turn is found by its words, and the first script with these words is the closed
   // refusal above, so this ask says it differently.
-  // e2e-typed-words: the captain says it again
+  // e2e-typed-words: the person says it again
   await ask(app, "Please keep the footer fix on this computer.", [
     { name: "move_task", args: { task_id: key, cancel: true, why } },
   ]);
@@ -535,11 +535,11 @@ test("a move asked from a card needs a why to cancel, and the why is the first m
   const card = shownCard(page, title);
   const chat = card.locator("[data-card-chat-opens]");
   if (await chat.count()) await pressKey(chat, "Enter");
-  const line = cardThread(page, cardId).locator('[data-thread-message="firstmate"]').last();
+  const line = cardThread(page, cardId).locator('[data-thread-message="gm"]').last();
   await expect(line).toContainText(why);
   await regionShot(cardSurface(page), test.info().outputPath("move-cancel-thread.png"));
 
-  mock.releaseHeldCrew();
+  mock.releaseHeldStudio();
   await expect.poll(async () => (await view(page, id))?.activity, { timeout: 60_000 }).toBe("idle");
   expect((await view(page, id))?.executionDeviceId ?? null).toBeNull();
 });
@@ -552,10 +552,10 @@ test("a computer out of reach cannot take a task: the picker says why, and the t
     await window.heygm.devices.runsOn(result.repo.id, null);
     return result;
   }, projectWithOrigin());
-  // e2e-typed-words: the captain asks for a task in the project
+  // e2e-typed-words: the person asks for a task in the project
   await ask(app, "Fix the sidebar in website.", [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Fix the sidebar",
         goal: "The sidebar is fixed.",
@@ -591,8 +591,8 @@ test("a computer out of reach cannot take a task: the picker says why, and the t
   await expect(mini).toHaveAttribute("aria-description", outOfReach);
   await expect(page.locator("[data-record-move-confirm]")).toBeDisabled();
 
-  // Asked of the first mate, the move is refused with the same reason.
-  // e2e-typed-words: the captain asks for the move anyway
+  // Asked of the GM, the move is refused with the same reason.
+  // e2e-typed-words: the person asks for the move anyway
   const [refused] = await ask(app, `Move ${key} to the Mac mini.`, [
     { name: "move_task", args: { task_id: key, computer: deviceId } },
   ]);
@@ -602,13 +602,13 @@ test("a computer out of reach cannot take a task: the picker says why, and the t
   expect(readFileSync(join(here, "notes.md"), "utf8")).toBe("the sidebar's width\n");
 });
 
-// The captain's "Continue the same task there from what your main Mac holds,
-// after saying what stays behind" (docs/helper.md, "Moving a task off a
+// The person's "Continue the same task there from what your main Mac holds,
+// after saying what stays behind" (docs/work-mode.md, "Moving a task off a
 // computer that is out of reach"): a task on a computer whose app stopped
 // moves here by keys, from the commit this Mac brought home at its turn's
 // end, only once the picker said what stays behind; when that computer is
 // back, it stops running the task, its copy stays there, what it held is
-// saved here, and the crewmate is told where.
+// saved here, and the helper is told where.
 test("a task on a computer out of reach moves here from the commit this Mac holds, after the picker says what stays behind, and its copy there is kept once it is back", async () => {
   test.setTimeout(300_000);
   const { app, page, deviceId, dataDir } = await homeAndComputer();
@@ -623,10 +623,10 @@ test("a task on a computer out of reach moves here from the commit this Mac hold
     },
     { path: project, device: deviceId },
   );
-  // e2e-typed-words: the captain asks for a task in the project
+  // e2e-typed-words: the person asks for a task in the project
   await ask(app, "Fix the menu in website.", [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Fix the menu",
         goal: "The menu is fixed.",
@@ -643,7 +643,7 @@ test("a task on a computer out of reach moves here from the commit this Mac hold
   /** The commit this Mac brought home at the turn's end, which the move continues from. */
   let held = "";
 
-  await test.step("its crewmate's turn ends on the Mac mini, which then holds work this Mac does not", async () => {
+  await test.step("its helper's turn ends on the Mac mini, which then holds work this Mac does not", async () => {
     await expect
       .poll(async () => (await view(page, id))?.executionDeviceId, { timeout: 60_000 })
       .toBe(deviceId);
@@ -652,7 +652,7 @@ test("a task on a computer out of reach moves here from the commit this Mac hold
       .toBe("idle");
     branch = (await view(page, id))?.repo?.branch ?? "";
     expect(branch).not.toBe("");
-    // Its crewmate commits there, and its next turn's end brings that commit home.
+    // Its helper commits there, and its next turn's end brings that commit home.
     writeFileSync(join(there, "menu.html"), "<nav></nav>\n");
     const git = (args: string[]) =>
       execFileSync("git", ["-c", "user.name=E2E", "-c", "user.email=e2e@localhost", ...args], {
@@ -663,9 +663,9 @@ test("a task on a computer out of reach moves here from the commit this Mac hold
     git(["add", "menu.html"]);
     git(["commit", "-qm", "the menu"]);
     held = git(["rev-parse", "HEAD"]);
-    // e2e-typed-words: the captain asks the crewmate to carry on
+    // e2e-typed-words: the person asks the helper to carry on
     await ask(app, `Ask ${key} to check the menu.`, [
-      { name: "steer_crewmate", args: { task_id: id, message: "Check the menu." } },
+      { name: "steer_helper", args: { task_id: id, message: "Check the menu." } },
     ]);
     const homeBranch = () => {
       try {
@@ -742,8 +742,8 @@ test("a task on a computer out of reach moves here from the commit this Mac hold
     );
   });
 
-  await test.step("the Mac mini is back: it stops running the task, its copy stays there, and the crewmate is told where what it held is", async () => {
-    const back = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
+  await test.step("the Mac mini is back: it stops running the task, its copy stays there, and the helper is told where what it held is", async () => {
+    const back = startWorkMode({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
     if (!back.ok) throw new Error(back.reason);
     runs.push(back.run);
     await expect
@@ -771,7 +771,7 @@ test("a task on a computer out of reach moves here from the commit this Mac hold
     expect(execFileSync("git", ["show", `${ref}:notes.md`], { cwd: here }).toString()).toBe(
       "the menu's order\n",
     );
-    // The crewmate hears it at its next turn, naming the ref; alone it starts no turn.
+    // The helper hears it at its next turn, naming the ref; alone it starts no turn.
     const told = () =>
       mock
         .allRequestBodies()
@@ -782,16 +782,16 @@ test("a task on a computer out of reach moves here from the commit this Mac hold
             ) && body.includes(ref),
         );
     expect(told()).toBe(false);
-    // e2e-typed-words: the captain asks the crewmate to carry on
+    // e2e-typed-words: the person asks the helper to carry on
     await ask(app, `Ask ${key} to carry on.`, [
-      { name: "steer_crewmate", args: { task_id: id, message: "Carry on with the menu." } },
+      { name: "steer_helper", args: { task_id: id, message: "Carry on with the menu." } },
     ]);
     await expect.poll(told, { timeout: 60_000 }).toBe(true);
     expect((await view(page, id))?.executionDeviceId ?? null).toBeNull();
   });
 });
 
-// Review INF-1772 R11, the captain: "Add the missing tests". A move that fails
+// Review an earlier task, the person: "Add the missing tests". A move that fails
 // once its work reached the computer: the Mac mini's folder for the task's
 // evidence is a link to somewhere else there, so it refuses to unpack after it
 // made the working copy; what it made there is removed, and the task stays here.
@@ -803,10 +803,10 @@ test("a move that fails after its work reached the computer removes what it made
     await window.heygm.devices.runsOn(result.repo.id, null);
     return result;
   }, projectWithOrigin());
-  // e2e-typed-words: the captain asks for a task in the project
+  // e2e-typed-words: the person asks for a task in the project
   await ask(app, "Fix the banner in website.", [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Fix the banner",
         goal: "The banner is fixed.",
@@ -826,7 +826,7 @@ test("a move that fails after its work reached the computer removes what it made
   mkdirSync(join(dataDir, "tasks", id), { recursive: true });
   symlinkSync(elsewhere, join(dataDir, "tasks", id, "evidence"));
 
-  // e2e-typed-words: the captain asks for the move
+  // e2e-typed-words: the person asks for the move
   const [moving] = await ask(app, `Move ${key} to the Mac mini.`, [
     { name: "move_task", args: { task_id: key, computer: deviceId } },
   ]);
@@ -849,9 +849,9 @@ test("a move that fails after its work reached the computer removes what it made
   await expect.poll(() => existsSync(there), { timeout: 30_000 }).toBe(false);
   expect(readdirSync(elsewhere)).toEqual([]);
   expect(readFileSync(join(here, "notes.md"), "utf8")).toBe("the banner's height\n");
-  // INF-13309's finding 4, the captain's pick: "A move that does not finish wakes your first mate,
+  // The person's pick: "A move that does not finish wakes your GM,
   // which answers on the card or message that asked for it." This move was asked on the
-  // captain's message, so the first mate is told to answer where they asked.
+  // person's message, so the GM is told to answer where they asked.
   await expect
     .poll(
       () =>
@@ -859,7 +859,7 @@ test("a move that fails after its work reached the computer removes what it made
           ?.requestBodies()
           .filter(
             (body) =>
-              body.includes(`[fm-op] task ${key} `) &&
+              body.includes(`[gm-op] task ${key} `) &&
               body.includes(`did not move from ${HERE.this} to ${MINI}`) &&
               body.includes("tell the user where they asked for it"),
           ).length ?? 0,
@@ -869,7 +869,7 @@ test("a move that fails after its work reached the computer removes what it made
 });
 
 // A computer that joins again under a new key (docs/devices.md, "Joined
-// again"; INF-5468's piece 1, the captain's "how he can recover, and what
+// again"; HGM-5468's piece 1, the person's "how he can recover, and what
 // we should do durably"): the Mac mini's data folder is gone and it joins
 // again as a new entry beside its earlier one, out of reach with a task
 // started there. From Settings -> Devices, by keys, Carry its tasks on here
@@ -887,10 +887,10 @@ test("a computer that joins again under a new key carries its earlier entry's ta
     },
     { path: project, device: deviceId },
   );
-  // e2e-typed-words: the captain asks for a task in the project
+  // e2e-typed-words: the person asks for a task in the project
   await ask(app, "Fix the menu in website.", [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Fix the menu",
         goal: "The menu is fixed.",
@@ -924,9 +924,9 @@ test("a computer that joins again under a new key carries its earlier entry's ta
     git(["add", "menu.html"]);
     git(["commit", "-qm", "the menu"]);
     held = git(["rev-parse", "HEAD"]);
-    // e2e-typed-words: the captain asks the crewmate to carry on
+    // e2e-typed-words: the person asks the helper to carry on
     await ask(app, `Ask ${key} to check the menu.`, [
-      { name: "steer_crewmate", args: { task_id: id, message: "Check the menu." } },
+      { name: "steer_helper", args: { task_id: id, message: "Check the menu." } },
     ]);
     const homeBranch = () => {
       try {
@@ -1002,11 +1002,11 @@ test("a computer that joins again under a new key carries its earlier entry's ta
   });
 });
 
-// INF-15034, the captain: "moving a task should not break continuity of
+// The person: "moving a task should not break continuity of
 // anything. it should be almost not perceivable by the user". A declared heavy
-// run still waiting in line when its task moves keeps its place: the crewmate
+// run still waiting in line when its task moves keeps its place: the helper
 // is woken once where the task continues, and its same command rejoins with
-// its first join time. Fixture: the first mate's own memory reading fails, so
+// its first join time. Fixture: the GM's own memory reading fails, so
 // a run waits there; the Mac mini's line reads its real one.
 
 type KeptRun = { how: string; computer: string | null; joined: number; ended: number };
@@ -1023,7 +1023,7 @@ const keptRuns = (app: LaunchedApp, taskId: string): KeptRun[] =>
     ).map((row) => JSON.parse(row.data).heavyRun as KeptRun),
   );
 
-/** The task's runs in the first mate's own line, as Settings reads them. */
+/** The task's runs in the GM's own line, as Settings reads them. */
 const homeRuns = (page: Page, taskId: string) =>
   page.evaluate(
     async (id) =>
@@ -1044,7 +1044,7 @@ const servedWords = (app: LaunchedApp, words: string): number =>
     return results.length === 0 && user.includes(words);
   }).length;
 
-/** With its scheduler on, the first mate's own memory reading fails until `restore`, so its line keeps runs waiting. */
+/** With its scheduler on, the GM's own memory reading fails until `restore`, so its line keeps runs waiting. */
 async function failHomeReading(app: LaunchedApp) {
   await homeSchedulerOn(app.page);
   await app.app.evaluate(() => {
@@ -1091,10 +1091,10 @@ async function heavyRunTask(app: LaunchedApp, words: string) {
     await window.heygm.devices.runsOn(result.repo.id, null);
     return result;
   }, projectWithOrigin());
-  // e2e-typed-words: the captain asks for a heavy build in the project
+  // e2e-typed-words: the person asks for a heavy build in the project
   await ask(app, words, [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Build the site",
         goal: `The site is built: ${words}`,
@@ -1107,16 +1107,16 @@ async function heavyRunTask(app: LaunchedApp, words: string) {
   return started(app.page, "Build the site");
 }
 
-test("a heavy run waiting in line when its task moves keeps its place, and its crewmate runs it again there from its first join", async () => {
+test("a heavy run waiting in line when its task moves keeps its place, and its helper runs it again there from its first join", async () => {
   test.setTimeout(300_000);
-  // The Mac mini's crewmate runs the command again there, and the Mac mini's line admits it.
+  // The Mac mini's helper runs the command again there, and the Mac mini's line admits it.
   const { app, page, deviceId, dataDir } = await homeAndComputer({ heavyRuns: true });
   const restore = await failHomeReading(app);
   const { key, id } = await heavyRunTask(app, `Build website: ${MOVED_RUN_MARKER}.`);
   const there = join(dataDir, "worktrees", id);
   let movedAt = 0;
   try {
-    await test.step("its run waits in the first mate's line", async () => {
+    await test.step("its run waits in the GM's line", async () => {
       await expect
         .poll(async () => (await homeRuns(page, id))[0]?.state, { timeout: 60_000 })
         .toBe("waiting");
@@ -1136,7 +1136,7 @@ test("a heavy run waiting in line when its task moves keeps its place, and its c
         .toBeGreaterThan(0);
     });
 
-    await test.step("once the task runs on the Mac mini, its crewmate is woken there once, naming the run", async () => {
+    await test.step("once the task runs on the Mac mini, its helper is woken there once, naming the run", async () => {
       await expect
         .poll(async () => (await view(page, id))?.executionDeviceId, { timeout: 90_000 })
         .toBe(deviceId);
@@ -1179,7 +1179,7 @@ test("a heavy run waiting in line when its task moves keeps its place, and its c
   }
 });
 
-test("a heavy run that left the line for a move the captain cancels gets its place back here, and its crewmate is woken once", async () => {
+test("a heavy run that left the line for a move the person cancels gets its place back here, and its helper is woken once", async () => {
   test.setTimeout(300_000);
   const { app, page, deviceId } = await homeAndComputer();
   const mock = app.mockProvider;
@@ -1206,10 +1206,10 @@ test("a heavy run that left the line for a move the captain cancels gets its pla
       const cancel = page.locator("[data-record-move-cancel]");
       await pressKey(cancel, "Enter");
       await expect.poll(async () => (await view(page, id))?.computerMove).toBeUndefined();
-      mock.releaseHeldCrew();
+      mock.releaseHeldStudio();
     });
 
-    await test.step("its crewmate is woken once, and its same command rejoins here at its place", async () => {
+    await test.step("its helper is woken once, and its same command rejoins here at its place", async () => {
       await expect.poll(() => servedWords(app, MOVED_RUN_WOKEN), { timeout: 60_000 }).toBe(1);
       expect(
         servedWords(

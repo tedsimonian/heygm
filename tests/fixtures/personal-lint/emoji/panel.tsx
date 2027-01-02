@@ -1,4 +1,4 @@
-import { Empty, Row } from "@firstmate/ui";
+import { Empty, Row } from "@heygm/ui";
 
 export default function Panel() {
   return (

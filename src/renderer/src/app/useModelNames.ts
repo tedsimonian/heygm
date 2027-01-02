@@ -6,10 +6,10 @@ import { useEffect, useMemo, useState } from "react";
 let lastRows: readonly SlotModelView[] = [];
 
 /**
- * The one model-name lookup (`modelNames`, FI3-565 piece 2) over the rows
+ * The one model-name lookup (`modelNames`) over the rows
  * Settings → Models shows, listed and by name: a routed model need not be
  * one of the listed rows. Catalog refreshes follow the existing quota push.
- * The crew summary, the orbit's names and the task record all read it.
+ * The studio summary, the orbit's names and the task record all read it.
  */
 export function useModelNames(): (model: string) => string {
   const [rows, setRows] = useState(lastRows);

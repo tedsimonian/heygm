@@ -33,13 +33,13 @@ import {
 import { parseWithZodRefusal } from "@shared/zodRefusal";
 import { appTool } from "../axi/appToolWords";
 import {
+  carefulRecordSection,
   changeTitle,
   type Forge,
   type ForgeChange,
   ForgeWriteError,
-  neutralizePipelineAttestation,
+  neutralizeCarefulRecord,
   PresentationAroundError,
-  pipelineAttestationSection,
   presentationAround,
   presentationBodyLimit,
   presentationCardBody,
@@ -96,7 +96,7 @@ async function storyDestination(target: PresentationTarget): Promise<Presentatio
   throw new Error("The story's destination cannot be read.");
 }
 
-/** How a crewmate makes a story's merge card small enough to open (`cardSizeRefusal`). */
+/** How a helper makes a story's merge card small enough to open (`cardSizeRefusal`). */
 const STORY_SHRINK =
   "Make the story's largest parts smaller - its words, its own What changed part or its map views - then prepare the story again and show the merge card from the new revision.";
 
@@ -104,7 +104,7 @@ const STORY_SHRINK =
  * The way past a story kept for a local merge, named where the project lives:
  * the task's delivery moved there after the story was prepared.
  */
-// i18n-exempt: a tool refusal served to the crewmate
+// i18n-exempt: a tool refusal served to the helper
 const localStoryWords = (revision: number) =>
   `Story revision ${revision} was prepared for a local merge, so it has no remote publication. Prepare the story again with ${appTool("prepare_change")}: its next revision is prepared where the project lives now. Then pass that revision.`;
 
@@ -113,7 +113,7 @@ export type StartingCommit = "descends" | "missing" | "unrelated" | "unread";
 type ReadStartingCommit = (taskId: string, base: string, head: string) => Promise<StartingCommit>;
 
 /** Serialization, retained receipts and the all-files-first barrier; never merge authority. */
-// i18n-exempt: refusal served only to the crewmate
+// i18n-exempt: refusal served only to the helper
 export const parseStory = (input: unknown): ChangePresentation =>
   parseWithZodRefusal(changePresentationSchema, input, { prefix: "story", lead: "Story refused" });
 
@@ -130,7 +130,7 @@ export class ChangePresentations {
       head: (taskId: string) => Promise<string>;
       /**
        * The branch the working copy has checked out, whose change a story
-       * is prepared for (INF-2490); undefined for the task's current change.
+       * is prepared for; undefined for the task's current change.
        */
       branch?: (taskId: string) => Promise<string | undefined>;
       /**
@@ -487,7 +487,7 @@ export class ChangePresentations {
     const words = hostWords(forge);
     const requireSelected = (change: ForgeChange | null) => {
       if (opening?.selectedRequest !== undefined && change?.number !== opening.selectedRequest)
-        // i18n-exempt: a tool refusal served to the crewmate
+        // i18n-exempt: a tool refusal served to the helper
         throw new Error(
           `The selected ${words.change} is not open for this branch. No replacement will be opened.`,
         );
@@ -557,7 +557,7 @@ export class ChangePresentations {
     }
     // A pull request already open when a story is prepared is refused there as legacy, so one
     // found here with no publication record opened after the story was saved, from outside the
-    // app (INF-7519): the story joins it below its own description. On a contributor's review the
+    // app: the story joins it below its own description. On a contributor's review the
     // body read is a comment already naming this task's story, which no record says the app wrote.
     if (
       existing &&
@@ -576,7 +576,7 @@ export class ChangePresentations {
       throw new Error(
         `Another ${words.change} is open for this branch. Publication stops rather than replacing the named ${words.change}.`,
       );
-    // INF-497: changing only the words around the published story keeps its region byte for byte.
+    // Changing only the words around the published story keeps its region byte for byte.
     const kept = around && ledger.published?.revision === revision ? ledger.published : undefined;
     await this.validateCurrent(story, forge, branch, remoteOnly);
     if (story.liveValidation?.verdict || this.proof.repairGate(taskId, story.head))
@@ -596,8 +596,8 @@ export class ChangePresentations {
     }
     // The app's own texts that may stand in the description now.
     const written = [ledger.publication?.region, ledger.published?.region];
-    // INF-1793, INF-7476: on github.com a Careful version's record ends the app's own region,
-    // only where the project's checks read it or a crewmate asked for it.
+    // On github.com a Careful version's record ends the app's own region,
+    // only where the project's checks read it or a helper asked for it.
     const attests = opening?.attests?.(story.head) ?? false;
     if (this.proof.repairAttestationRequired(taskId, story.head) && !attests)
       throw new Error(
@@ -609,7 +609,7 @@ export class ChangePresentations {
       (ledger.pipelineRecord === true || ((await forge.checksReadRecord?.()) ?? false));
     const attested = (rendered: string): string => {
       const region = recorded
-        ? `${rendered}\n\n${pipelineAttestationSection(story.head, story.liveValidation)}`
+        ? `${rendered}\n\n${carefulRecordSection(story.head, story.liveValidation)}`
         : rendered;
       if (!forge.storyInComment) return region;
       // The native title belongs to the contributor. Only the hidden markers identify the review comment as ours.
@@ -641,11 +641,11 @@ export class ChangePresentations {
           )
         : replaced;
       // The check reads the first attestation it finds; words around the region carry none live.
-      const outside = region.includes(pipelineAttestationSection(story.head, story.liveValidation))
+      const outside = region.includes(carefulRecordSection(story.head, story.liveValidation))
         ? presentationAround(changed, taskId, [region])
         : undefined;
       const body = outside
-        ? `${neutralizePipelineAttestation(outside.above)}${region}${neutralizePipelineAttestation(outside.below)}`
+        ? `${neutralizeCarefulRecord(outside.above)}${region}${neutralizeCarefulRecord(outside.below)}`
         : changed;
       const limit = presentationBodyLimit(presentationFormat(destination));
       if (Array.from(body).length > limit)
@@ -745,7 +745,7 @@ export class ChangePresentations {
       }
       // Neither GitHub nor GitLab offers an atomic conditional body update. Reread both sides and disclose the race.
       // Only the generated region is the app's: GitLab runs and strips a project
-      // template's own quick actions around it, and a person may add words (INF-290 F3).
+      // template's own quick actions around it, and a person may add words (an earlier task F3).
       read = await forge.changeFor(
         branch,
         publication.number !== undefined ? { number: publication.number } : which,
@@ -783,7 +783,7 @@ export class ChangePresentations {
       throw new PresentationAroundError(
         `The story is published, but ${words.place} shows different words around it than you sent; someone may have edited them at the same time. Read the description with ${appTool("github_read")} before changing them again.`,
       );
-    // INF-717: the title went in the same write; a person may have renamed the change meanwhile.
+    // The title went in the same write; a person may have renamed the change meanwhile.
     const shown = changeTitle(forge.kind, read);
     if (
       !forge.storyInComment &&
@@ -799,7 +799,7 @@ export class ChangePresentations {
   }
 
   /**
-   * INF-717: a version-2 story's title is its change's title too. Answers the title
+   * A version-2 story's title is its change's title too. Answers the title
    * to send with the story when the change still carries the one the app left there, or none when
    * it already reads the story's; a person's rename sends nothing and is said.
    */
@@ -817,7 +817,7 @@ export class ChangePresentations {
     const published = record.published;
     const left = published?.title;
     if (hosted === left) return title;
-    // A publication before INF-717 kept no title, and the app set one only on opening. Its own
+    // A publication before an earlier task kept no title, and the app set one only on opening. Its own
     // version-2 story's title is the app's; the record no longer keeps any older one.
     if (
       published &&
@@ -836,7 +836,7 @@ export class ChangePresentations {
    * A completion offer must use the newest fully published story at the
    * current committed version. `ahead` words the refusal of another
    * committed version, where no push answers it: a pull request merged
-   * outside the app (INF-3799).
+   * outside the app.
    */
   async completion(
     taskId: string,
@@ -915,8 +915,8 @@ export class ChangePresentations {
             : undefined,
           this.records(taskId),
         );
-        // Measured as the window will receive it (INF-3887): a merge card too
-        // large to open goes back to its crewmate, never to the captain.
+        // Measured as the window will receive it: a merge card too
+        // large to open goes back to its helper, never to the person.
         const tooLarge = cardSizeRefusal(body, STORY_SHRINK);
         if (tooLarge) throw new Error(tooLarge);
         const files = presentationCardFiles(story);
@@ -941,11 +941,11 @@ export class ChangePresentations {
   /**
    * The newest story again, its words unchanged, once live validation was
    * accepted after it was prepared with the same scenarios (show_merge_card,
-   * INF-3717 piece 2): a new revision whose validation summary is the one
+   * an earlier task): a new revision whose validation summary is the one
    * accepted now. Undefined when nothing needs it: no live validation on the
    * story, proof not accepted yet, the story at another version, a write
    * still being reconciled, or the summary already current. Scenarios that
-   * changed refuse, since only the crewmate can write their public rows.
+   * changed refuse, since only the helper can write their public rows.
    */
   async refreshValidation(taskId: string, branch: string | undefined): Promise<number | undefined> {
     return this.serial(taskId, async () => {
@@ -1069,7 +1069,7 @@ export class ChangePresentations {
     const size = Array.from([story.projectText, region].filter(Boolean).join("\n\n")).length;
     if (size <= limit) return;
     const words = hostWords(forge);
-    // i18n-exempt: a tool refusal served to the crewmate
+    // i18n-exempt: a tool refusal served to the helper
     throw new Error(
       `The story is ${servedNumber(size)} characters as its batch's ${words.change} would carry it, over ${words.place}'s ${servedNumber(limit)}-character limit on a description, so no batch could carry it. Shorten the story, prepare it again with ${appTool("prepare_change")} and confirm the new revision.`,
     );
@@ -1135,7 +1135,7 @@ export class ChangePresentations {
     const head = await this.options.head(taskId);
     if (!this.options.tasks.delivery.changePresentation(taskId)) {
       const own = this.options.tasks.get(taskId)?.branch;
-      // i18n-exempt: served to the crewmate in show_merge_card's and emit_card's answers, never shown to a person
+      // i18n-exempt: served to the helper in show_merge_card's and emit_card's answers, never shown to a person
       throw new Error(
         `${own ? `This task's branch ${own}` : "This task's change"} has no prepared story. Prepare it with ${appTool("prepare_change")} before showing its merge card or merging.`,
       );
@@ -1162,7 +1162,7 @@ export class ChangePresentations {
     forge: Forge,
     revision?: number,
   ): Promise<ForgeChange> {
-    // The story of the change being checked, on its own branch (INF-2490).
+    // The story of the change being checked, on its own branch.
     const branch = change.branch;
     const record = this.ledger(taskId, branch, change.number);
     const story = this.publishedStory(taskId, branch, change.headSha, revision, change.number);
@@ -1238,7 +1238,7 @@ export class ChangePresentations {
           `${restored} is still on ${words.place}. Its state is restored; call ${appTool("open_change")} deliberately to retry the replacement.`,
         );
       }
-      // A deliberate replacement is bound to the exact edit shown on the crewmate’s card.
+      // A deliberate replacement is bound to the exact edit shown on the helper’s card.
       if (
         recovery?.replaceRegion !== undefined &&
         region === presentationLines(recovery.replaceRegion) &&
@@ -1373,7 +1373,7 @@ export class ChangePresentations {
   }
 
   private async cleanupMedia(taskId: string, assets: PresentationAsset[]): Promise<void> {
-    // Every change's story keeps its own files (INF-2490).
+    // Every change's story keeps its own files.
     const kept = new Set(
       storyLedgers(this.options.tasks.get(taskId)?.delivery).flatMap((ledger) =>
         ledger.revisions.flatMap((story) => story.assets.map((asset) => asset.file)),
@@ -1470,8 +1470,8 @@ export class ChangePresentations {
   }
 
   /**
-   * A pull request that moved past its published story, read at the merge
-   * (INF-2509): the story is republished at the pull request's version, its
+   * A pull request that moved past its published story, read at the merge:
+   * the story is republished at the pull request's version, its
    * words unchanged. The pushed branch is the version merged, wherever its
    * commits were made.
    */
@@ -1495,7 +1495,7 @@ export class ChangePresentations {
   }
 
   /**
-   * The revision a completion card shows (INF-2509, INF-1868's answer 5):
+   * The revision a completion card shows (an answer 5):
    * the one the author named, or, once the pull request moved past it, the
    * host's republication of it at the pushed version. The author vouches for
    * the story at the code they committed, so that code must be the pushed
@@ -1546,7 +1546,7 @@ export class ChangePresentations {
    * one its author published. Only the newest story is republished: a newer
    * revision the author prepared is theirs to publish, and nothing happens.
    * An accepted repair names where it starts; a newer revision stays its
-   * author's there too, since approval follows the code (INF-3623).
+   * author's there too, since approval follows the code.
    * Answers the revision now published, if any.
    */
   private async republishLocked(
@@ -1645,8 +1645,8 @@ export class ChangePresentations {
     at?: StoryRequest,
   ): ChangePresentation {
     const story = this.ledgerAt(taskId, branch, at).revisions.at(-1);
-    // INF-3717 piece 1: the refusal names the branch it read and that
-    // branch's newest revision, so a crewmate sees which change it met.
+    // The refusal names the branch it read and that
+    // branch's newest revision, so a helper sees which change it met.
     if (!story || story.revision !== revision)
       throw new Error(
         `Use the newest prepared story revision: ${story ? `the newest for ${branch} is revision ${story.revision}, not ${revision}` : `${branch} has no prepared story`}.`,
@@ -1671,7 +1671,7 @@ export class ChangePresentations {
   }
   /**
    * The next story revision of a branch, counted across all its requests (#354), so a revision a
-   * crewmate names is one story whichever request carries it.
+   * helper names is one story whichever request carries it.
    */
   private nextRevision(taskId: string, branch: string | undefined): number {
     const kept = this.options.tasks.delivery.presentationsOn(taskId, branch);
@@ -1742,9 +1742,9 @@ export class ChangePresentations {
 }
 
 /**
- * The way to a refused completion card, said from the ledger's typed facts
- * (INF-961): a crewmate refused without these words took its story as lost
- * (INF-899). A published story follows a later push on its own (INF-2509);
+ * The way to a refused completion card, said from the ledger's typed facts:
+ * a helper refused without these words took its story as lost.
+ * A published story follows a later push on its own;
  * a story its author prepared and never published does not.
  */
 function completionWayOut(
@@ -1753,7 +1753,7 @@ function completionWayOut(
   head: string,
 ): string {
   const published = record.published?.revision === newest.revision;
-  // INF-2509: a published story follows its pull request's later versions on its own.
+  // A published story follows its pull request's later versions on its own.
   if (published && record.published?.head !== head)
     return `Story revision ${newest.revision} was published at ${record.published?.head}, and the pushed branch is now at ${head}: show the merge card with presentation ${newest.revision}, and the app republishes it at the pushed version.`;
   if (newest.head !== head)

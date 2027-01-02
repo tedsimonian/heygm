@@ -45,6 +45,7 @@ import { callShare, followCallPage } from "../callsShared";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";
+import type { GameRuns } from "../frames/gameRuns";
 import {
   focusedFrameName,
   offerWindowKey,
@@ -83,11 +84,11 @@ import { SavedCardFileStore } from "./savedCardFiles";
 /** A Mac's Sharing settings, where Remote Login is turned on. */
 const SHARING_SETTINGS_URL = "x-apple.systempreferences:com.apple.Sharing-Settings.extension";
 
-const announcements = eventBatch((events) => send("inf:events", events));
+const announcements = eventBatch((events) => send("gm:events", events));
 
 export function broadcast<C extends PushChannel>(channel: C, payload: PushPayload<C>): void {
-  if (channel === "inf:event") {
-    announcements.add(payload as PushPayload<"inf:event">);
+  if (channel === "gm:event") {
+    announcements.add(payload as PushPayload<"gm:event">);
     return;
   }
   // Keep ordering with cards and board pushes too.
@@ -111,6 +112,8 @@ export type IpcOptions = {
   frameMounts: FrameMountRegistry;
   /** The file viewer's open views (`../frames/fileViews`). */
   fileViews: FileViews;
+  /** The games running in their editors (`../frames/gameRuns`). */
+  gameRuns: GameRuns;
   /** Where this computer transcribes, asked once per run, and the voice helper that does it there. */
   voice: {
     place: () => Promise<RecognizerPlace>;
@@ -120,7 +123,7 @@ export type IpcOptions = {
   };
   /** Reset HeyGM, once the person confirmed it in Settings (./reset/running.ts). */
   reset: (ask?: ResetAsk) => Promise<ResetAnswer>;
-  /** The yes of the work this computer runs for another first mate (docs/managed-policy.md, "A yes on this computer"). */
+  /** The yes of the work this computer runs for another GM (docs/managed-policy.md, "A yes on this computer"). */
   workLocalYes: WorkLocalYes;
 };
 
@@ -134,6 +137,7 @@ export function registerIpc(options: IpcOptions): void {
     host,
     frameMounts,
     fileViews,
+    gameRuns,
     voice,
     reset,
     workLocalYes,
@@ -165,40 +169,40 @@ export function registerIpc(options: IpcOptions): void {
     onPageLeft(sender, gone);
     const viewer: BrowserViewer = {
       show: (frame) => {
-        if (!sender.isDestroyed()) sender.send("inf:browser:frame", frame);
+        if (!sender.isDestroyed()) sender.send("gm:browser:frame", frame);
       },
       hear: (live) => {
         callsHere.heard(live);
-        if (!sender.isDestroyed()) sender.send("inf:call:live", live);
+        if (!sender.isDestroyed()) sender.send("gm:call:live", live);
       },
       onGone: (listener) => listeners.push(listener),
-      // A window of this program is built with every change its first mate has.
+      // A window of this program is built with every change its GM has.
       changes: CONTRACT_CHANGES.names,
     };
     viewers.set(sender, viewer);
     return viewer;
   };
   for (const channel of CORE_INVOKE_CHANNELS) {
-    // What only this program asks of the first mate, such as a held link, never reaches the page.
+    // What only this program asks of the GM, such as a held link, never reaches the page.
     if (PROGRAM_ONLY_CHANNELS.has(channel)) continue;
     forwardInvoke(channel, rendererSource, (name, args, sender) =>
       shell.dispatch(name, args as unknown[], viewerOf(sender)),
     );
   }
 
-  handleInvoke("inf:local-yes:work-get", rendererSource, () => workLocalYes.get());
-  handleInvoke("inf:local-yes:work-answer", rendererSource, (_event, ask, answer) =>
+  handleInvoke("gm:local-yes:work-get", rendererSource, () => workLocalYes.get());
+  handleInvoke("gm:local-yes:work-answer", rendererSource, (_event, ask, answer) =>
     workLocalYes.answer(ask, answer),
   );
-  handleInvoke("inf:local-yes:work-end", rendererSource, (_event, device) =>
+  handleInvoke("gm:local-yes:work-end", rendererSource, (_event, device) =>
     workLocalYes.end(device),
   );
 
   // What this app is on its Mac, joining another with a pasted link, and
   // leaving it (docs/view.md).
-  handleInvoke("inf:devices:this-mac", rendererSource, () => shell.thisMac());
+  handleInvoke("gm:devices:this-mac", rendererSource, () => shell.thisMac());
   // Never accept a URL from the page or widen the general external-link gate to VNC.
-  handleInvoke("inf:devices:screen-sharing", rendererSource, async () => {
+  handleInvoke("gm:devices:screen-sharing", rendererSource, async () => {
     const target = screenSharingHost(shell.thisMac(), hostPlatform() === "darwin");
     if (!target) return false;
     const ip = isIP(target);
@@ -207,40 +211,34 @@ export function registerIpc(options: IpcOptions): void {
     await host.openExternal(`vnc://${address}`);
     return true;
   });
-  handleInvoke("inf:devices:local-tailscale:get", rendererSource, () => shell.tailscale.status());
-  handleInvoke("inf:devices:local-tailscale:set", rendererSource, (_event, args) =>
+  handleInvoke("gm:devices:local-tailscale:get", rendererSource, () => shell.tailscale.status());
+  handleInvoke("gm:devices:local-tailscale:set", rendererSource, (_event, args) =>
     shell.tailscale.setEnabled(args.enabled),
   );
-  handleInvoke("inf:devices:local-tailscale:logout", rendererSource, () =>
-    shell.tailscale.logout(),
-  );
-  handleInvoke("inf:devices:join", rendererSource, (_event, link) => shell.join(link));
-  handleInvoke("inf:devices:join-at", rendererSource, (_event, address, options) =>
+  handleInvoke("gm:devices:local-tailscale:logout", rendererSource, () => shell.tailscale.logout());
+  handleInvoke("gm:devices:join", rendererSource, (_event, link) => shell.join(link));
+  handleInvoke("gm:devices:join-at", rendererSource, (_event, address, options) =>
     shell.joinAt(address, options),
   );
-  handleInvoke("inf:devices:join-held", rendererSource, (_event, choice) => shell.joinHeld(choice));
-  // The first mates this computer keeps, each with its link's reach (docs/view.md, "Several first mates").
-  handleInvoke("inf:devices:first-mates", rendererSource, () => shell.readFirstMates());
-  handleInvoke("inf:devices:show-first-mate", rendererSource, (_event, id) =>
-    shell.showFirstMate(id),
-  );
-  handleInvoke("inf:devices:leave", rendererSource, async (_event, id) => {
+  handleInvoke("gm:devices:join-held", rendererSource, (_event, choice) => shell.joinHeld(choice));
+  // The GMs this computer keeps, each with its link's reach (docs/view.md, "Several GMs").
+  handleInvoke("gm:devices:gms", rendererSource, () => shell.readGms());
+  handleInvoke("gm:devices:show-gm", rendererSource, (_event, id) => shell.showGm(id));
+  handleInvoke("gm:devices:leave", rendererSource, async (_event, id) => {
     await shell.leave(id);
     return { ok: true as const };
   });
-  handleInvoke("inf:devices:take-over", rendererSource, (_event, firstMate) =>
-    shell.takeOver(firstMate),
-  );
+  handleInvoke("gm:devices:take-over", rendererSource, (_event, gm) => shell.takeOver(gm));
   // Try it under the Controlling row (docs/view.md, "Out of reach: another address").
-  handleInvoke("inf:devices:reach-at", rendererSource, (_event, address) => shell.reachAt(address));
-  // Set up from your first mate's computer, at the first launch (docs/view.md, "Joining").
+  handleInvoke("gm:devices:reach-at", rendererSource, (_event, address) => shell.reachAt(address));
+  // Set up from your GM's computer, at the first launch (docs/view.md, "Joining").
   // A development or end-to-end run reads its own stand-ins; an installed app reads none.
   const standIns = readStandIns(host.app.packaged, process.env);
   const setUpRead = setUpStandIns(standIns);
-  handleInvoke("inf:admin-step:read", rendererSource, (_event, source) =>
+  handleInvoke("gm:admin-step:read", rendererSource, (_event, source) =>
     readAdminStep(shell.adminConnection(), source).catch(() => null),
   );
-  handleInvoke("inf:admin-step:run", rendererSource, async (_event, offer, password) => {
+  handleInvoke("gm:admin-step:run", rendererSource, async (_event, offer, password) => {
     try {
       const ssh = standIns.ssh ? { program: standIns.ssh, args: [] } : systemSsh();
       return await runAdminStep(shell.adminConnection(), ssh, offer, password);
@@ -250,22 +248,22 @@ export function registerIpc(options: IpcOptions): void {
       password.fill(0);
     }
   });
-  handleInvoke("inf:devices:set-up-here", rendererSource, (_event, reads) =>
+  handleInvoke("gm:devices:set-up-here", rendererSource, (_event, reads) =>
     setUpHere({ ...setUpRead, reads }),
   );
-  handleInvoke("inf:devices:open-sharing", rendererSource, async () => {
+  handleInvoke("gm:devices:open-sharing", rendererSource, async () => {
     if (hostPlatform() === "darwin") await host.openExternal(SHARING_SETTINGS_URL);
     return { ok: true as const };
   });
-  handleInvoke("inf:devices:control-from-here", rendererSource, async () => ({
+  handleInvoke("gm:devices:control-from-here", rendererSource, async () => ({
     followed: await shell.controlFromHere(),
   }));
-  handleInvoke("inf:devices:follow-added", rendererSource, async () => ({
+  handleInvoke("gm:devices:follow-added", rendererSource, async () => ({
     followed: await shell.followAdded(),
     ...shell.followsAdded(),
   }));
   // Try again on a Mac whose work could not be set up (docs/view.md, "A Mac that runs work").
-  handleInvoke("inf:devices:set-up-work", rendererSource, async () => {
+  handleInvoke("gm:devices:set-up-work", rendererSource, async () => {
     await shell.checkWork();
     return { ok: true as const };
   });
@@ -273,7 +271,7 @@ export function registerIpc(options: IpcOptions): void {
   // Whether a window holds words not yet sent, until it closes (docs/view.md,
   // "Following the home's version").
   const followedUnsent = new WeakSet<WebContents>();
-  handleInvoke("inf:update:unsent", rendererSource, (event, holds) => {
+  handleInvoke("gm:update:unsent", rendererSource, (event, holds) => {
     const sender = event.sender;
     const id = sender.id;
     if (!followedUnsent.has(sender)) {
@@ -285,101 +283,101 @@ export function registerIpc(options: IpcOptions): void {
   });
   // The size and movement keys chosen by name in command search run their
   // keys' own handlers (docs/keyboard.md).
-  handleInvoke("inf:keyboard:run", rendererSource, (event, command) => {
+  handleInvoke("gm:keyboard:run", rendererSource, (event, command) => {
     if (isMoveCommand(command)) pressMoveKey(event.sender, command);
     else shell.size[command]();
     return { ok: true as const };
   });
   // The window's installed keys, a person's change to them, and recording
   // one in Keyboard settings (docs/keyboard.md).
-  handleInvoke("inf:keyboard:keymap", rendererSource, () => shell.keymap.current());
-  handleInvoke("inf:keyboard:save", rendererSource, (_event, keymap) => shell.keymap.save(keymap));
-  handleInvoke("inf:keyboard:reminders", rendererSource, () => keyReminders.current());
-  handleInvoke("inf:keyboard:reminders:set", rendererSource, (_event, next) =>
+  handleInvoke("gm:keyboard:keymap", rendererSource, () => shell.keymap.current());
+  handleInvoke("gm:keyboard:save", rendererSource, (_event, keymap) => shell.keymap.save(keymap));
+  handleInvoke("gm:keyboard:reminders", rendererSource, () => keyReminders.current());
+  handleInvoke("gm:keyboard:reminders:set", rendererSource, (_event, next) =>
     keyReminders.change(next),
   );
-  handleInvoke("inf:overlay:settings", rendererSource, () => cardOverlay.controller.current());
-  handleInvoke("inf:overlay:settings:set", rendererSource, (_event, next) => cardOverlay.set(next));
+  handleInvoke("gm:overlay:settings", rendererSource, () => cardOverlay.controller.current());
+  handleInvoke("gm:overlay:settings:set", rendererSource, (_event, next) => cardOverlay.set(next));
   // The rest are the overlay page's alone: any other page asking changes nothing.
   // A page loaded on a notification hears this only once the key is pressed, so it shows the newest one's card.
-  handleInvoke("inf:overlay:start", rendererSource, async (event) => {
+  handleInvoke("gm:overlay:start", rendererSource, async (event) => {
     const panel = cardOverlay.panelOf(event.sender);
     if (!panel) return { cardId: null, lent: null };
     await cardOverlay.controller.pressed(panel);
     // Lent at the key, so the box opens with the words the window holds as it is pressed, or those kept.
     return { cardId: noticedCard(), lent: await cardOverlay.drafts.lend() };
   });
-  handleInvoke("inf:overlay:hand-back", rendererSource, (event, lent) => {
+  handleInvoke("gm:overlay:hand-back", rendererSource, (event, lent) => {
     if (cardOverlay.panelOf(event.sender)) cardOverlay.drafts.handBack(lent);
     return { ok: true as const };
   });
   // Kept words go to one window, once (`DraftRelay.takeKept`); the overlay's own page takes none.
-  handleInvoke("inf:composer:take-kept", rendererSource, (event) =>
+  handleInvoke("gm:composer:take-kept", rendererSource, (event) =>
     cardOverlay.panelOf(event.sender) ? null : cardOverlay.drafts.takeKept(),
   );
   // A window's words go back to be kept (`DraftRelay.keep`); the overlay's own page hands back instead.
-  handleInvoke("inf:composer:keep", rendererSource, (event, draft) => {
+  handleInvoke("gm:composer:keep", rendererSource, (event, draft) => {
     if (!cardOverlay.panelOf(event.sender)) cardOverlay.drafts.keep(draft);
     return { ok: true as const };
   });
   // Taken only from the window the overlay asked (`DraftRelay.lent`).
-  handleInvoke("inf:composer:lent", rendererSource, (event, lent) => {
+  handleInvoke("gm:composer:lent", rendererSource, (event, lent) => {
     cardOverlay.drafts.lent(event.sender, lent);
     return { ok: true as const };
   });
-  handleInvoke("inf:overlay:ready", rendererSource, (event, { cards }) => {
+  handleInvoke("gm:overlay:ready", rendererSource, (event, { cards }) => {
     const panel = cardOverlay.panelOf(event.sender);
     if (panel) cardOverlay.controller.ready(panel, cards);
     return { ok: true as const };
   });
-  handleInvoke("inf:overlay:hide", rendererSource, (event) => {
+  handleInvoke("gm:overlay:hide", rendererSource, (event) => {
     const panel = cardOverlay.panelOf(event.sender);
     if (panel) cardOverlay.controller.hideAsked(panel);
     return { ok: true as const };
   });
-  handleInvoke("inf:overlay:wide", rendererSource, (event, wide) => {
+  handleInvoke("gm:overlay:wide", rendererSource, (event, wide) => {
     cardOverlay.wide(event.sender, wide);
     return { ok: true as const };
   });
-  handleInvoke("inf:overlay:pointer", rendererSource, (event, over) => {
+  handleInvoke("gm:overlay:pointer", rendererSource, (event, over) => {
     cardOverlay.pointer(event.sender, over);
     return { ok: true as const };
   });
   // One call in every page of this program (../callShare.ts, docs/live-voice.md).
-  handleInvoke("inf:call:shared", rendererSource, (event) => {
+  handleInvoke("gm:call:shared", rendererSource, (event) => {
     followCallPage(event.sender);
     return callShare.shownTo(event.sender);
   });
-  handleInvoke("inf:call:share", rendererSource, (event, call) => {
+  handleInvoke("gm:call:share", rendererSource, (event, call) => {
     followCallPage(event.sender);
     callShare.tell(event.sender, call);
     return { ok: true as const };
   });
-  handleInvoke("inf:call:ask", rendererSource, (event, ask) => {
+  handleInvoke("gm:call:ask", rendererSource, (event, ask) => {
     followCallPage(event.sender);
     callShare.ask(event.sender, ask);
     return { ok: true as const };
   });
-  handleInvoke("inf:overlay:shape", rendererSource, (event, boxes) => {
+  handleInvoke("gm:overlay:shape", rendererSource, (event, boxes) => {
     cardOverlay.shape(event.sender, boxes);
     return { ok: true as const };
   });
   // The panels' commands the page has now (docs/keyboard.md, "A panel's commands").
-  handleInvoke("inf:keyboard:panels", rendererSource, (_event, panels) =>
+  handleInvoke("gm:keyboard:panels", rendererSource, (_event, panels) =>
     shell.keymap.setPanels(panels),
   );
-  handleInvoke("inf:keyboard:offer", rendererSource, (event, press, frame) => {
+  handleInvoke("gm:keyboard:offer", rendererSource, (event, press, frame) => {
     offerWindowKey(event.sender, press, frame);
     return { ok: true as const };
   });
-  handleInvoke("inf:keyboard:send", rendererSource, (event, press, frame, asked) => ({
+  handleInvoke("gm:keyboard:send", rendererSource, (event, press, frame, asked) => ({
     sent: sendQuestionKey(event.sender, press, frame, asked),
   }));
-  handleInvoke("inf:keyboard:letter-ran", rendererSource, () => {
+  handleInvoke("gm:keyboard:letter-ran", rendererSource, () => {
     keyReminders.letterCommandRan();
     return { ok: true as const };
   });
-  handleInvoke("inf:keyboard:record", rendererSource, (event, recording) => {
+  handleInvoke("gm:keyboard:record", rendererSource, (event, recording) => {
     recordWindowKeys(event.sender, recording);
     return { ok: true as const };
   });
@@ -387,7 +385,7 @@ export function registerIpc(options: IpcOptions): void {
   // A refusal or a failure leaves a quiet line (docs/ui-plugins.md, "A
   // frame's links"); refusal returns `{ ok: false, refused: true }` so the
   // window can surface it.
-  handleInvoke("inf:app:open-external", rendererSource, async (_event, url) => {
+  handleInvoke("gm:app:open-external", rendererSource, async (_event, url) => {
     if (!isAllowedOpenExternalUrl(url)) {
       console.warn(`[heygm] link ${url}: not opened, it is not an address the app opens`);
       return { ok: false as const, refused: true as const };
@@ -400,28 +398,28 @@ export function registerIpc(options: IpcOptions): void {
     }
     // The What's new note's star ask and Settings' Community tab link here:
     // once the person opened the page, later notes leave the ask out
-    // (docs/release-notes.md "The star ask"). The first mate's computer keeps
+    // (docs/release-notes.md "The star ask"). The GM's computer keeps
     // it; one too old to take it from here, or out of reach, records nothing.
     if (url === STAR_PAGE_URL)
-      shell.dispatch("inf:star:opened", []).catch((caught: unknown) => {
+      shell.dispatch("gm:star:opened", []).catch((caught: unknown) => {
         console.warn("[heygm] the star page's visit was not recorded:", caught);
       });
     return { ok: true as const };
   });
 
-  handleInvoke("inf:app:open-runbook-folder", rendererSource, async (_event, request) => {
-    // The folder is on the first mate's computer, so only a window there opens it:
-    // the first mate names it, to its own window or the one opened beside it.
+  handleInvoke("gm:app:open-runbook-folder", rendererSource, async (_event, request) => {
+    // The folder is on the GM's computer, so only a window there opens it:
+    // the GM names it, to its own window or the one opened beside it.
     if (shell.thisMac().role === "view")
       throw new Error("Open this folder on the computer where your GM lives.");
-    const folder = await shell.dispatch("inf:runbooks:folder", [request]);
+    const folder = await shell.dispatch("gm:runbooks:folder", [request]);
     const error = await systemShell.openPath(folder);
     if (error) throw new Error("The system could not open this folder. Try again.");
     return { ok: true as const };
   });
 
-  handleInvoke("inf:app:open-kept-files", rendererSource, async () => {
-    // The Kept working files folder is on the first mate's computer, so only a window there opens it.
+  handleInvoke("gm:app:open-kept-files", rendererSource, async () => {
+    // The Kept working files folder is on the GM's computer, so only a window there opens it.
     const services = shell.core()?.services;
     if (shell.thisMac().role === "view" || !services)
       throw new Error("Open this folder on the computer where your GM lives.");
@@ -431,8 +429,8 @@ export function registerIpc(options: IpcOptions): void {
   });
 
   // The notice over a window whose command stopped (docs/run.md, "When the command stops").
-  handleInvoke("inf:app:start-here", rendererSource, () => shell.startHere());
-  handleInvoke("inf:app:start-details", rendererSource, async (_event, action) => {
+  handleInvoke("gm:app:start-here", rendererSource, () => shell.startHere());
+  handleInvoke("gm:app:start-details", rendererSource, async (_event, action) => {
     const details = shell.commandDetails();
     if (!details) return false;
     const system = hostPlatform();
@@ -452,19 +450,19 @@ export function registerIpc(options: IpcOptions): void {
     }
     return true;
   });
-  handleInvoke("inf:app:restart-command", rendererSource, () => shell.restartCommand());
-  handleInvoke("inf:app:stop-command", rendererSource, () => shell.stopCommand());
+  handleInvoke("gm:app:restart-command", rendererSource, () => shell.restartCommand());
+  handleInvoke("gm:app:stop-command", rendererSource, () => shell.stopCommand());
   // Only this window's own Reset HeyGM row asks it. On a computer that
-  // controls another's first mate, it resets that computer first, then this
-  // one (docs/reset.md, "From a computer that controls the first mate").
-  handleInvoke("inf:app:reset", rendererSource, () => {
+  // controls another's GM, it resets that computer first, then this
+  // one (docs/reset.md, "From a computer that controls the GM").
+  handleInvoke("gm:app:reset", rendererSource, () => {
     if (shell.resettable()) return reset();
     const here = shell.thisMac();
     if (shell.controlsAnother() && here.role === "view")
       return reset({ kind: "of-home", home: here.name });
     throw new Error("HeyGM is still starting.");
   });
-  handleInvoke("inf:app:quit", rendererSource, () => {
+  handleInvoke("gm:app:quit", rendererSource, () => {
     // After this answer, so the window is not torn down under its own request.
     setImmediate(() => app.quit());
     return { ok: true as const };
@@ -472,40 +470,40 @@ export function registerIpc(options: IpcOptions): void {
 
   // The window's own buttons where the app draws them (./windowControls.ts),
   // for the window that asks.
-  handleInvoke("inf:window:control", rendererSource, (event, control) => {
+  handleInvoke("gm:window:control", rendererSource, (event, control) => {
     const win = BrowserWindow.fromWebContents(event.sender);
     return win ? controlWindow(win, control) : { maximized: false };
   });
   // A right click a task's page left to the browser: the asking window's own menu.
-  handleInvoke("inf:window:browser-menu", rendererSource, (event) => showBrowserMenu(event.sender));
+  handleInvoke("gm:window:browser-menu", rendererSource, (event) => showBrowserMenu(event.sender));
   // The card's Copy beside Annotate: the asking window's own copy command.
-  handleInvoke("inf:window:copy", rendererSource, (event) => copyInWindow(event.sender));
-  handleInvoke("inf:window:state", rendererSource, (event) => {
+  handleInvoke("gm:window:copy", rendererSource, (event) => copyInWindow(event.sender));
+  handleInvoke("gm:window:state", rendererSource, (event) => {
     const win = BrowserWindow.fromWebContents(event.sender);
     return win ? windowState(win) : { maximized: false };
   });
   // Whether someone is at this computer, for the ambient music (../presence.ts).
-  handleInvoke("inf:window:presence", rendererSource, () => presenceWatch().presence());
+  handleInvoke("gm:window:presence", rendererSource, () => presenceWatch().presence());
   // How long this computer went untouched, for a card's seen report (../presence.ts).
-  handleInvoke("inf:window:idle", rendererSource, () => presenceWatch().idle());
+  handleInvoke("gm:window:idle", rendererSource, () => presenceWatch().idle());
   // The window's fence: it comes back on the push queue, after the pending
   // announcements and every push sent to this window before it, which an
   // answer on the invoke queue can overtake (docs/architecture.md section 17).
-  handleInvoke("inf:window:fence", rendererSource, (event, token) => {
+  handleInvoke("gm:window:fence", rendererSource, (event, token) => {
     announcements.flush();
-    if (!event.sender.isDestroyed()) event.sender.send("inf:window:fence", { token });
+    if (!event.sender.isDestroyed()) event.sender.send("gm:window:fence", { token });
     return { ok: true as const };
   });
 
-  // A card's file for the captain, saved into this computer's Downloads on
-  // his click (docs/card-authoring.md, "Files for the captain"): read a piece
+  // A card's file for the person, saved into this computer's Downloads on
+  // his click (docs/card-authoring.md, "Files for the person"): read a piece
   // at a time from wherever its kept copy is, through the core this window
   // talks to, here or on the other Mac.
   const savedCardFiles = new SavedCardFileStore(join(dataDir, "saved-card-files"));
-  handleInvoke("inf:cards:save-file", rendererSource, async (_event, cardId, fileId) => {
+  handleInvoke("gm:cards:save-file", rendererSource, async (_event, cardId, fileId) => {
     const saved = await saveIntoDownloads({
       folder: app.getPath("downloads"),
-      read: (offset) => shell.dispatch("inf:cards:file", [cardId, fileId, offset]),
+      read: (offset) => shell.dispatch("gm:cards:file", [cardId, fileId, offset]),
       mark: markDownload,
     });
     await savedCardFiles.remember(cardId, [{ id: fileId, ...saved }]);
@@ -513,7 +511,7 @@ export function registerIpc(options: IpcOptions): void {
   });
   // The picture viewer's Save to Downloads: the picture or recording shown, as
   // its own file named for the card, into this computer's Downloads.
-  handleInvoke("inf:cards:save-picture", rendererSource, async (_event, name, source) => {
+  handleInvoke("gm:cards:save-picture", rendererSource, async (_event, name, source) => {
     const file = await pictureFile(source, (channel, args) => shell.dispatch(channel, args));
     return saveBytesIntoDownloads({
       folder: app.getPath("downloads"),
@@ -522,32 +520,37 @@ export function registerIpc(options: IpcOptions): void {
       mark: markDownload,
     });
   });
-  // The file viewer: each byte through `inf:cards:file`, as a Save reads it.
-  handleInvoke("inf:cards:view-file", rendererSource, (_event, cardId, fileId) =>
+  // The file viewer: each byte through `gm:cards:file`, as a Save reads it.
+  handleInvoke("gm:cards:view-file", rendererSource, (_event, cardId, fileId) =>
     fileViews.open(cardId, fileId),
   );
-  handleInvoke("inf:cards:view-piece", rendererSource, (_event, viewId, offset) =>
+  handleInvoke("gm:cards:view-piece", rendererSource, (_event, viewId, offset) =>
     fileViews.pdfPiece(viewId, offset),
   );
-  handleInvoke("inf:cards:view-close", rendererSource, (_event, viewId) => {
+  handleInvoke("gm:cards:view-close", rendererSource, (_event, viewId) => {
     fileViews.close(viewId);
     return { ok: true as const };
   });
-  // A file a panel's server kept, on the captain's press in that panel's page
+  handleInvoke("gm:game:editor-run", rendererSource, (_event, ask) => gameRuns.open(ask));
+  handleInvoke("gm:game:editor-run-close", rendererSource, (_event, id) => {
+    gameRuns.close(id);
+    return { ok: true as const };
+  });
+  // A file a panel's server kept, on the person's press in that panel's page
   // (docs/personal-panels.md, "Files a panel shows"): viewed and saved as a
-  // card's file is, each byte through `inf:plugins:kept-file`.
-  handleInvoke("inf:plugins:view-kept-file", rendererSource, (_event, panelId, fileId) =>
+  // card's file is, each byte through `gm:plugins:kept-file`.
+  handleInvoke("gm:plugins:view-kept-file", rendererSource, (_event, panelId, fileId) =>
     fileViews.openKept(panelId, fileId),
   );
-  handleInvoke("inf:plugins:save-kept-file", rendererSource, (_event, panelId, fileId) =>
+  handleInvoke("gm:plugins:save-kept-file", rendererSource, (_event, panelId, fileId) =>
     saveIntoDownloads({
       folder: app.getPath("downloads"),
-      read: (offset) => shell.dispatch("inf:plugins:kept-file", [panelId, fileId, offset]),
+      read: (offset) => shell.dispatch("gm:plugins:kept-file", [panelId, fileId, offset]),
       mark: markDownload,
     }),
   );
   // Save all: every file of the card into one new folder in Downloads, named for the task.
-  handleInvoke("inf:cards:save-files", rendererSource, async (_event, cardId, fileIds, name) => {
+  handleInvoke("gm:cards:save-files", rendererSource, async (_event, cardId, fileIds, name) => {
     const files: Parameters<SavedCardFileStore["remember"]>[1] = [];
     const batch = await saveAllIntoDownloads({
       folder: app.getPath("downloads"),
@@ -556,7 +559,7 @@ export function registerIpc(options: IpcOptions): void {
       onSaved: (id, file) => files.push({ id, ...file }),
       files: fileIds.map((fileId) => ({
         id: fileId,
-        read: (offset: number) => shell.dispatch("inf:cards:file", [cardId, fileId, offset]),
+        read: (offset: number) => shell.dispatch("gm:cards:file", [cardId, fileId, offset]),
       })),
     });
     await savedCardFiles.remember(
@@ -572,7 +575,7 @@ export function registerIpc(options: IpcOptions): void {
   // Save all on a task's Files tab: every listed file of the task's cards into
   // one new folder in Downloads, named for the task. Each file it saved also
   // reads as saved on its own card, as a card's own Save all does.
-  handleInvoke("inf:cards:save-task-files", rendererSource, async (_event, taskId, refs, name) => {
+  handleInvoke("gm:cards:save-task-files", rendererSource, async (_event, taskId, refs, name) => {
     const saved = new Map<string, CardFileSaved>();
     const batch = await saveAllIntoDownloads({
       folder: app.getPath("downloads"),
@@ -581,8 +584,7 @@ export function registerIpc(options: IpcOptions): void {
       onSaved: (key, file) => saved.set(key, file),
       files: refs.map((ref) => ({
         id: taskFileKey(ref),
-        read: (offset: number) =>
-          shell.dispatch("inf:cards:file", [ref.cardId, ref.fileId, offset]),
+        read: (offset: number) => shell.dispatch("gm:cards:file", [ref.cardId, ref.fileId, offset]),
       })),
     });
     const byCard = new Map<string, Parameters<SavedCardFileStore["remember"]>[1]>();
@@ -597,22 +599,22 @@ export function registerIpc(options: IpcOptions): void {
     await savedCardFiles.rememberTask(taskId, { ...batch, ids: refs.map(taskFileKey) });
     return batch;
   });
-  handleInvoke("inf:cards:saved-task-files", rendererSource, (_event, taskId, refs) =>
+  handleInvoke("gm:cards:saved-task-files", rendererSource, (_event, taskId, refs) =>
     savedCardFiles.taskSnapshot(taskId, refs.map(taskFileKey)),
   );
-  handleInvoke("inf:cards:open-task-folder", rendererSource, (_event, taskId) =>
+  handleInvoke("gm:cards:open-task-folder", rendererSource, (_event, taskId) =>
     savedCardFiles.openTask(taskId, systemShell),
   );
-  handleInvoke("inf:cards:saved-files", rendererSource, (_event, cardId, fileIds) =>
+  handleInvoke("gm:cards:saved-files", rendererSource, (_event, cardId, fileIds) =>
     savedCardFiles.snapshot(cardId, fileIds),
   );
-  handleInvoke("inf:cards:open-saved-file", rendererSource, (_event, cardId, fileId) =>
+  handleInvoke("gm:cards:open-saved-file", rendererSource, (_event, cardId, fileId) =>
     savedCardFiles.open(cardId, fileId, systemShell),
   );
 
-  // Metadata only, chosen by the captain in the trusted window. No value or recovery key enters this export.
-  handleInvoke("inf:secrets:export", rendererSource, async (event) => {
-    const history = await shell.dispatch("inf:secrets:history", []);
+  // Metadata only, chosen by the person in the trusted window. No value or recovery key enters this export.
+  handleInvoke("gm:secrets:export", rendererSource, async (event) => {
+    const history = await shell.dispatch("gm:secrets:history", []);
     if (history === null) return { saved: false };
     const owner = BrowserWindow.fromWebContents(event.sender);
     const options = {
@@ -632,7 +634,7 @@ export function registerIpc(options: IpcOptions): void {
   // Wrapped's Save picture: the save sheet on the asking window, opened in
   // Downloads with the suggested name; the window's PNG is checked before it
   // is written where the person chose.
-  handleInvoke("inf:app:save-picture", rendererSource, async (event, name, png) => {
+  handleInvoke("gm:app:save-picture", rendererSource, async (event, name, png) => {
     const file = await pictureFile({ png }, () =>
       Promise.reject(new Error("Only a PNG saves here.")),
     );
@@ -653,7 +655,7 @@ export function registerIpc(options: IpcOptions): void {
   // The system's folder picker (where new projects go, Settings -> Projects):
   // a sheet on the asking window that only answers the chosen path. Saving
   // the pick is the core's, through its own channel.
-  handleInvoke("inf:app:choose-folder", rendererSource, async (event, startAt) => {
+  handleInvoke("gm:app:choose-folder", rendererSource, async (event, startAt) => {
     const options: OpenDialogOptions = {
       properties: ["openDirectory", "createDirectory"],
       buttonLabel: m.dialogChoose(),
@@ -668,7 +670,7 @@ export function registerIpc(options: IpcOptions): void {
 
   // The system's picker for one file, such as the connection file (Settings ->
   // Intelligence): it only answers the chosen path; the core reads the file.
-  handleInvoke("inf:app:choose-file", rendererSource, async (event, startAt) => {
+  handleInvoke("gm:app:choose-file", rendererSource, async (event, startAt) => {
     const options: OpenDialogOptions = {
       properties: ["openFile"],
       buttonLabel: m.dialogChoose(),
@@ -684,13 +686,13 @@ export function registerIpc(options: IpcOptions): void {
   // A dropped File's place on disk (docs/composer.md, "Files"): the preload
   // read the path from the File itself; this only says what it is, without
   // following a link, and reads nothing.
-  handleInvoke("inf:files:inspect", rendererSource, (_event, path) => inspectPath(path));
+  handleInvoke("gm:files:inspect", rendererSource, (_event, path) => inspectPath(path));
 
   // The system's file picker for the composer: any file, several at once.
   // Each pick is read here under the attachment rules (regular files only,
   // never through a link, bounded) and an unsupported format comes back as
   // its path alone. Cancelling answers null and changes nothing.
-  handleInvoke("inf:files:choose", rendererSource, async (event) => {
+  handleInvoke("gm:files:choose", rendererSource, async (event) => {
     const options: OpenDialogOptions = {
       properties: ["openFile", "multiSelections"],
       buttonLabel: m.dialogAdd(),
@@ -724,7 +726,7 @@ export function registerIpc(options: IpcOptions): void {
     }
     held.add(mountId);
   };
-  handleInvoke("inf:frames:mount", rendererSource, async (event, request) => {
+  handleInvoke("gm:frames:mount", rendererSource, async (event, request) => {
     const mount =
       request.kind === "panel"
         ? await frameMounts.mountPanel(request)
@@ -735,49 +737,49 @@ export function registerIpc(options: IpcOptions): void {
     return mount;
   });
 
-  handleInvoke("inf:frames:unmount", rendererSource, (event, mountId) => {
+  handleInvoke("gm:frames:unmount", rendererSource, (event, mountId) => {
     frameMounts.unmount(mountId);
     mountsOf.get(event.sender)?.delete(mountId);
     return { ok: true as const };
   });
 
-  handleInvoke("inf:frames:alive", rendererSource, () => ({ ok: true as const }));
+  handleInvoke("gm:frames:alive", rendererSource, () => ({ ok: true as const }));
 
-  handleInvoke("inf:frames:focused", rendererSource, (event) => focusedFrameName(event.sender));
+  handleInvoke("gm:frames:focused", rendererSource, (event) => focusedFrameName(event.sender));
 
   // Whether macOS lets this app use the microphone, for the line under the
   // input (docs/composer.md, "Voice"); reading it never asks. Only the
   // speaking computer remembers the first hold with dictation on.
-  handleInvoke("inf:voice:mic-access", rendererSource, () => {
+  handleInvoke("gm:voice:mic-access", rendererSource, () => {
     if (shell.dictationEnabled())
-      void shell.dispatch("inf:voice:primed", []).catch(() => {
+      void shell.dispatch("gm:voice:primed", []).catch(() => {
         // Asked again with the next reading.
       });
     return { access: micAccess() };
   });
-  handleInvoke("inf:cards:take-notified", rendererSource, () => ({
+  handleInvoke("gm:cards:take-notified", rendererSource, () => ({
     cardId: takeNotifiedCard(),
   }));
-  handleInvoke("inf:voice:open-mic-settings", rendererSource, async () => {
+  handleInvoke("gm:voice:open-mic-settings", rendererSource, async () => {
     await host.openExternal(micSettingsUrl());
     return { ok: true as const };
   });
   // Where this computer transcribes (docs/architecture.md section 8, "Where
   // speech runs"). Where the voice helper does, a recording reaches it from
   // the window through here, in memory only (D-13).
-  handleInvoke("inf:voice:recognizer", rendererSource, async () => ({
+  handleInvoke("gm:voice:recognizer", rendererSource, async () => ({
     where: await voice.place(),
   }));
-  handleInvoke("inf:voice:window-failure", rendererSource, (_event, failure) => {
+  handleInvoke("gm:voice:window-failure", rendererSource, (_event, failure) => {
     // i18n-exempt: a voice log line, never shown to a person
     voice.log(`The window's ${failure.request} failed: ${failure.message}`);
     return { ok: true as const };
   });
-  handleInvoke("inf:voice:warm-up", rendererSource, async () => {
+  handleInvoke("gm:voice:warm-up", rendererSource, async () => {
     await voice.helper.warmUp();
     return { ok: true as const };
   });
-  handleInvoke("inf:voice:transcribe", rendererSource, async (_event, audio) => {
+  handleInvoke("gm:voice:transcribe", rendererSource, async (_event, audio) => {
     try {
       return { text: await voice.helper.transcribe(audio) };
     } catch (error) {

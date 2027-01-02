@@ -49,11 +49,11 @@ export const AUTONOMY_SWITCH_NAME = "Ask before merging";
  * The host's merge button on a completion card, and the way out that
  * merges, by how the change goes in: its pull request merged where the
  * project lives, its branch merged here, or its version put in line for
- * the next batch, which merges it (INF-4196). While checks have not passed
- * the button reads Merge when checks pass (captain INF-1555 F12): the click
- * keeps the captain's approval and the app merges when the checks pass.
- * Once they failed it reads Merge after fixing errors (the captain's words
- * on INF-23): the click keeps the approval for a fix, which brings a new
+ * the next batch, which merges it. While checks have not passed
+ * the button reads Merge when checks pass (person an earlier task F12): the click
+ * keeps the person's approval and the app merges when the checks pass.
+ * Once they failed it reads Merge after fixing errors (the person's words
+ * on an earlier task): the click keeps the approval for a fix, which brings a new
  * version with fresh checks. Each is worded in the process's language when
  * it is read (docs/i18n.md, "The catalog"); served text asks for the English.
  */
@@ -77,7 +77,7 @@ export const MERGE_WORDS = {
   get onceApproved() {
     return m.mergeButtonOnceApproved();
   },
-  /** The crew's draft for a project whose merges need a review: the click marks it ready for review. */
+  /** The studio's draft for a project whose merges need a review: the click marks it ready for review. */
   get sendForReview() {
     return m.mergeButtonSendForReview();
   },
@@ -98,27 +98,27 @@ export function mergeWordsFor(
     : MERGE_WORDS.land;
 }
 
-/** The button the app puts beside a merge that keeps the task, in place of Discard (INF-2744). */
+/** The button the app puts beside a merge that keeps the task, in place of Discard. */
 export const MERGE_NOT_NOW_SAID: Said = said("mergeButtonNotNow");
 export const MERGE_NOT_NOW_WORDS = englishOf(MERGE_NOT_NOW_SAID);
 
 /**
  * The button beside Merge on a Quick or Default pull request's merge card
- * (INF-562, the captain's own words for it): the click makes the task
+ * (the person's own words for it): the click makes the task
  * Careful, so its built work is reviewed before a new merge card comes back.
  */
 export const REVIEW_CAREFULLY_SAID: Said = said("mergeButtonReviewCarefully");
 export const REVIEW_CAREFULLY_WORDS = englishOf(REVIEW_CAREFULLY_SAID);
 
 /**
- * The button beside it on failed checks (INF-1137 friction 6): the click is
- * the captain's own word that the failed checks do not hold this version,
+ * The button beside it on failed checks: the click is
+ * the person's own word that the failed checks do not hold this version,
  * so the app merges it now.
  */
 export const MERGE_ANYWAY_SAID: Said = said("mergeButtonAnyway");
 export const MERGE_ANYWAY_WORDS = englishOf(MERGE_ANYWAY_SAID);
 
-/** The host's button on a card that merges past the branch rules (FI3-1571 piece 2). */
+/** The host's button on a card that merges past the branch rules. */
 export function skipRulesMergeWords(): string {
   return m.mergeButtonSkippingRules();
 }
@@ -132,7 +132,7 @@ export function failedChecksMergeWords(): string {
   return m.mergeButtonFailedChecks();
 }
 
-/** The host's button on a card that asks to send a write (FI3-1571 piece 4), naming where it goes. */
+/** The host's button on a card that asks to send a write, naming where it goes. */
 export function sendWriteWords(place: string): string {
   return `Send it to ${place}`;
 }
@@ -181,7 +181,7 @@ export const CHECK_WORDS: Words<NonNullable<TaskDeliveryView["ci"]>> = {
 /**
  * `CHECK_WORDS` as facts a person's window words in its own language, for a
  * merge card whose checks were saved as one word before readings kept each
- * check. The English constants stay as the crew reads them.
+ * check. The English constants stay as the studio reads them.
  */
 export const CHECK_SAID: Readonly<Record<NonNullable<TaskDeliveryView["ci"]>, SaidPart>> = {
   green: saidPart("taskChecksPassed"),
@@ -191,7 +191,7 @@ export const CHECK_SAID: Readonly<Record<NonNullable<TaskDeliveryView["ci"]>, Sa
   merged: saidPart("taskChecksMergedOutside"),
 };
 
-/** What the checks say of a run started by hand, by its state (INF-594). */
+/** What the checks say of a run started by hand, by its state. */
 export const RUN_CHECK_WORDS: Words<RunChecks["state"]> = {
   running: CHECK_WORDS.pending,
   passed: CHECK_WORDS.green,
@@ -219,7 +219,7 @@ export const RUN_WATCH_SAID = {
 } as const;
 
 /**
- * The merge card's Batch check cell (INF-3208): a change's place in its
+ * The merge card's Batch check cell: a change's place in its
  * batch, apart from the change's own checks. The batch's own words fill it
  * beside the state word.
  */
@@ -235,7 +235,7 @@ export const BATCH_CHECK_WORDS = {
   /** The link to the batch's pull request, after its words under the status line. */
   run: "Open the run",
   /**
-   * How many times the change was sent back from its batch (INF-5097): the
+   * How many times the change was sent back from its batch: the
    * state's value on a version not in line yet, and the summary of the list
    * of reasons under the status line.
    */
@@ -251,7 +251,7 @@ export const BATCH_CHECK_WORDS = {
 
 /**
  * `BATCH_CHECK_WORDS` as facts each window words in its own language. The
- * English constants stay as the crew reads them.
+ * English constants stay as the studio reads them.
  */
 export const BATCH_CHECK_SAID = {
   label: said("settleBatchLabel"),
@@ -281,7 +281,7 @@ export const BATCH_CHECK_SAID = {
 } as const;
 
 /**
- * The task record's Pull requests row (INF-2490): one line per pull request
+ * The task record's Pull requests row: one line per pull request
  * on a task with more than one, its state and the one whose merge closes it.
  */
 export const PULL_REQUEST_WORDS = {
@@ -315,8 +315,8 @@ export const PULL_REQUEST_WORDS = {
 };
 
 /**
- * What a change adds and deletes, as the fact strip's Lines cell says it
- * (INF-820): the plus and the minus sign beside separate words, so neither
+ * What a change adds and deletes, as the fact strip's Lines cell says it:
+ * the plus and the minus sign beside separate words, so neither
  * count reads as the other.
  */
 export function changeLinesWords(added: number, deleted: number): string {
@@ -333,7 +333,7 @@ export function changeLinesSaid(added: number, deleted: number): SaidPart {
 
 /**
  * The same counts as a merge card's reference says them in the open
- * (INF-3709's plan): `+316 −13`, the signs alone; the words above ride on
+ * (a plan): `+316 −13`, the signs alone; the words above ride on
  * rest.
  */
 export function changeLinesShortWords(added: number, deleted: number): string {
@@ -341,7 +341,7 @@ export function changeLinesShortWords(added: number, deleted: number): string {
 }
 
 /**
- * A change's lines at a review round as the words served to the crew say
+ * A change's lines at a review round as the words served to the studio say
  * them (docs/delivery-rigor.md, "A review handoff on the record"): the
  * written lines first, the generated ones named apart so neither hides
  * the other.
@@ -351,10 +351,10 @@ export function roundLinesWords(lines: {
   deleted: number;
   generated?: { added: number; deleted: number };
 }): string {
-  // i18n-exempt: served to the crew, stays English
+  // i18n-exempt: served to the studio, stays English
   const written = `${changeLinesShortWords(lines.added, lines.deleted)} lines`;
   return lines.generated
-    ? // i18n-exempt: served to the crew, stays English
+    ? // i18n-exempt: served to the studio, stays English
       `${written}, and ${changeLinesShortWords(lines.generated.added, lines.generated.deleted)} in generated files`
     : written;
 }
@@ -367,8 +367,8 @@ const RIGOR_SAID: Readonly<Record<Rigor, SaidPart>> = {
 
 /**
  * The rigor level in a merge card's reference, shown only when the level is
- * not Default (INF-3709's plan, the captain's answer 3; renamed from care in
- * INF-3959): `Careful rigor`, one message, since a language may put the
+ * not Default (a plan, the person's answer 3; renamed from care in
+ * an earlier task): `Careful rigor`, one message, since a language may put the
  * level's name after the word for rigor.
  */
 export function rigorReferenceSaid(rigor: Rigor): Said {
@@ -383,14 +383,14 @@ export const REVIEW_WORDS: Words<"pass" | "findings" | "blocked"> = {
 };
 
 /**
- * A passed review that does not cover the version on offer (INF-3141): it
+ * A passed review that does not cover the version on offer: it
  * read an earlier version, so a screen never shows it as a plain pass.
  */
 export const REVIEW_EARLIER_WORDS = "passed at an earlier version";
 
 /**
  * A merge card's Review state as facts each window words in its own
- * language; `REVIEW_WORDS` and `REVIEW_EARLIER_WORDS` stay as the crew
+ * language; `REVIEW_WORDS` and `REVIEW_EARLIER_WORDS` stay as the studio
  * reads them.
  */
 export const REVIEW_SAID = {
@@ -406,7 +406,7 @@ export const REVIEW_SAID = {
 
 /**
  * A pass a takeover carries from the task whose review earned it, at the
- * very same version (INF-6536 finding 3): the fact names that task.
+ * very same version: the fact names that task.
  */
 export function reviewCarriedWords(key: string): string {
   return m.recordReviewPassedIn({ key });
@@ -414,7 +414,7 @@ export function reviewCarriedWords(key: string): string {
 
 /**
  * A pass that read another version whose files are the same as the one on
- * offer (INF-7520): why it covers that version, beside the verdict.
+ * offer: why it covers that version, beside the verdict.
  */
 export function reviewSameFilesWords(head?: string): string {
   return head
@@ -469,7 +469,7 @@ export const VIEW_WORDS: Record<string, string> = {
   v_routing: "which model each task ran on",
   v_projects: "your projects",
   v_repos: "how each of your projects is set up",
-  // The captain's own words and choices, worded in the language the app
+  // The person's own words and choices, worded in the language the app
   // speaks when the card is written, as `READ_WORDS`' own getters are.
   get v_cards() {
     return m.panelViewCards();
@@ -480,8 +480,8 @@ export const VIEW_WORDS: Record<string, string> = {
   get v_card_threads() {
     return m.panelViewCardThreads();
   },
-  get v_captain_messages() {
-    return m.panelViewCaptainMessages();
+  get v_person_messages() {
+    return m.panelViewPersonMessages();
   },
 };
 

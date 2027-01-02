@@ -99,7 +99,7 @@ describe("dictation off", () => {
     );
   });
 
-  // The captain's ask: Vim's key is the plain i, so a capital I misleads.
+  // The person's ask: Vim's key is the plain i, so a capital I misleads.
   it("writes a plain letter in the return hint as it is typed", () => {
     const input = { firstRun: null, voiceSupported: true, transcribing: false };
     const keysOf = (preset: "vim" | "emacs") =>
@@ -150,7 +150,7 @@ describe("dictation off", () => {
     ]);
   });
 
-  // INF-7321: with German chosen, the voice, first-run and gated hints read English.
+  // With German chosen, the voice, first-run and gated hints read English.
   it("words every hint in the window's language, with the saved key's cap in its place", () => {
     const dictation = { enabled: true, key: "MetaRight" } as const;
     const base = { firstRun: null, voiceSupported: true, dictation, transcribing: false };
@@ -176,9 +176,9 @@ describe("dictation off", () => {
           m.shellPromptFirstTaskVoice({ key }),
           m.shellPromptFirstTaskVoiceShort({ key }),
           m.shellPromptFirstTask(),
-          m.shellPromptMessageFirstMate(),
+          m.shellPromptMessageGm(),
         ],
-        [m.shellPromptFirstTask(), m.shellPromptMessageFirstMate()],
+        [m.shellPromptFirstTask(), m.shellPromptMessageGm()],
         [m.shellPromptConnectFirst()],
         [m.shellPromptCheckConnection()],
       ]),

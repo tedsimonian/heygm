@@ -36,11 +36,11 @@ function setup(profile: "fresh" | "legacy" = "legacy") {
       now,
       tasks,
       cardStore,
-      syncCaptainGate: () => {},
+      syncPersonGate: () => {},
       closeAnsweredTask: () => false,
       settleFacts: () => undefined,
       followupNotice: () => undefined,
-      broadcastCrewCounts: () => {},
+      broadcastStudioCounts: () => {},
       broadcastEvent: () => {},
       broadcastCards: (cards) => published.push(cards.map((card) => card.id)),
     });
@@ -61,7 +61,7 @@ function setup(profile: "fresh" | "legacy" = "legacy") {
         isOpen: (id) => cards.has(id),
         catalog: () => load(version),
         createNote: (note, record) => {
-          cards.addRecordedFirstmateNote(note, record, { onTop: true });
+          cards.addRecordedGmNote(note, record, { onTop: true });
         },
         keepPicture: (file) => keepPictureFile(file, { dir: keptDir, taskId: "release-notes" }),
         githubSignedIn: () => githubSignedIn,
@@ -111,12 +111,12 @@ describe("an upgrade", () => {
   it("commits its note on top of the stack with the answer, baseline and delivery together, then publishes it", () => {
     const f = setup();
     f.seed("0.1.25");
-    f.cards().addFirstmateCard({
+    f.cards().addGmCard({
       title: "Which way?",
       body: "<p>Two ways.</p>",
       actions: [{ id: "go", label: "Go", default: true }],
     });
-    f.cards().addRecordedFirstmateNote({ title: "Earlier note", body: "<p>Hi.</p>" }, () => {});
+    f.cards().addRecordedGmNote({ title: "Earlier note", body: "<p>Hi.</p>" }, () => {});
     f.published.length = 0;
     let atPublish: { stored: number; baseline?: string } | undefined;
     f.tasks.onChange(() => {
@@ -130,7 +130,7 @@ describe("an upgrade", () => {
 
     const note = f.top();
     expect(note).toMatchObject({
-      author: "firstmate",
+      author: "gm",
       actions: [],
       title: "What’s new in 0.1.27",
     });
@@ -190,7 +190,7 @@ describe("an upgrade", () => {
   it("is restored on top after a crash, and never reissued by a restart, a close or a reinstall", () => {
     const f = setup();
     f.seed("0.1.25");
-    f.cards().addFirstmateCard({
+    f.cards().addGmCard({
       title: "An open decision",
       body: "<p>Choose.</p>",
       actions: [{ id: "go", label: "Go", default: true }],
@@ -247,13 +247,13 @@ describe("an upgrade", () => {
 
 describe("the star ask", () => {
   const ASK = 'data-star-ask=""';
-  const crewFinishedThree = (f: ReturnType<typeof setup>) =>
-    f.settings.setFirstRun({ ...f.settings.getFirstRun(), thirdCrewmateDoneAt: f.now() });
+  const studioFinishedThree = (f: ReturnType<typeof setup>) =>
+    f.settings.setFirstRun({ ...f.settings.getFirstRun(), thirdHelperDoneAt: f.now() });
 
   it("is stamped with the note's delivery, and the next note within 30 days leaves it out", () => {
     const f = setup();
     f.seed("0.1.25");
-    crewFinishedThree(f);
+    studioFinishedThree(f);
     f.launch("0.1.26");
     expect(f.top()?.body).toContain(ASK);
     const deliveredAt = f.tracking().deliveries["0.1.26"]?.deliveredAt;
@@ -268,7 +268,7 @@ describe("the star ask", () => {
   it("counts no show when the delivery's write fails", () => {
     const f = setup();
     f.seed("0.1.25");
-    crewFinishedThree(f);
+    studioFinishedThree(f);
     vi.spyOn(f.settings, "setReleaseTracking").mockImplementationOnce(() => {
       throw new Error("disk full");
     });
@@ -276,7 +276,7 @@ describe("the star ask", () => {
     expect(f.tracking().starAsk).toBeUndefined();
   });
 
-  it("waits for the crew's third finished task, and for a star answer when a GitHub sign-in is on file", () => {
+  it("waits for the studio's third finished task, and for a star answer when a GitHub sign-in is on file", () => {
     const waiting = setup();
     waiting.seed("0.1.25");
     waiting.launch("0.1.27");
@@ -284,7 +284,7 @@ describe("the star ask", () => {
 
     const signedIn = setup();
     signedIn.seed("0.1.25");
-    crewFinishedThree(signedIn);
+    studioFinishedThree(signedIn);
     signedIn.signInToGitHub();
     signedIn.launch("0.1.27");
     expect(signedIn.top()?.title).toBe("What’s new in 0.1.27");
@@ -317,7 +317,7 @@ describe("a downgrade", () => {
 describe("no known version", () => {
   it("gives an existing profile every recorded change once, on top", () => {
     const f = setup("legacy");
-    f.cards().addFirstmateCard({
+    f.cards().addGmCard({
       title: "An open decision",
       body: "<p>Choose.</p>",
       actions: [{ id: "go", label: "Go", default: true }],
@@ -409,7 +409,7 @@ describe("a first installation", () => {
 
     const welcome = f
       .cards()
-      .addRecordedFirstmateNote({ title: "Welcome aboard", body: "<p>Hi.</p>" }, () => {});
+      .addRecordedGmNote({ title: "Welcome aboard", body: "<p>Hi.</p>" }, () => {});
     f.settings.setFirstRun({
       ...f.settings.getFirstRun(),
       welcomeState: "consumed",
@@ -529,8 +529,8 @@ describe("hero pictures", () => {
     const body = note?.body ?? "";
     const images = [...body.matchAll(/<img [^>]*>/g)].map((match) => match[0]);
     expect(images).toHaveLength(2);
-    expect(images[0]).toContain('data-inf-theme="dark"');
-    expect(images[1]).toContain('data-inf-theme="light"');
+    expect(images[0]).toContain('data-gm-theme="dark"');
+    expect(images[1]).toContain('data-gm-theme="light"');
     for (const image of images) {
       expect(image).toMatch(/src="app-frame:\/\/images\/release-notes-[0-9a-f]{32}\.webp"/);
       expect(image).toContain(`alt="${PAIR.alt}"`);

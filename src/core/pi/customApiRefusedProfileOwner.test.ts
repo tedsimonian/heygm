@@ -1,4 +1,4 @@
-// Intent: outside issues #328 and #352, as INF-9929's approved plan (part
+// Intent: outside issues #328 and #352, as an approved plan (part
 // strict-reasoning) answers them: when a server refuses the settings a line's
 // profile sends and answers the same request without them, Save says so at
 // that line's Reasoning field, and the person's one press to Find when

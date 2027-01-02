@@ -257,7 +257,7 @@ export class CardFrame {
   }
 
   private send(message: Record<string, unknown>): void {
-    this.element.contentWindow?.postMessage({ fm: 2, ...message }, "*");
+    this.element.contentWindow?.postMessage({ gm: 2, ...message }, "*");
   }
 
   private heard(event: MessageEvent): void {
@@ -268,14 +268,14 @@ export class CardFrame {
       if (
         typeof data === "object" &&
         data !== null &&
-        (data as { infShell?: unknown }).infShell === 1
+        (data as { gmShell?: unknown }).gmShell === 1
       ) {
         this.written = true;
-        this.element.contentWindow?.postMessage({ infShell: 1, document: this.document }, "*");
+        this.element.contentWindow?.postMessage({ gmShell: 1, document: this.document }, "*");
       }
       return;
     }
-    if (typeof data === "object" && data !== null && "infVotes" in data) {
+    if (typeof data === "object" && data !== null && "gmVotes" in data) {
       const vote = frameVoteMessageSchema.safeParse(data);
       if (vote.success) this.options.events.votes(vote.data);
       return;

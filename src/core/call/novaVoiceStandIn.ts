@@ -54,7 +54,7 @@ export class NovaVoiceStandIn {
     return stream;
   }
 
-  /** The captain asked for something aloud: the voice calls work with these words. */
+  /** The person asked for something aloud: the voice calls work with these words. */
   askForWork(request: string, stream = this.current): string {
     const toolUseId = `nova-call-${++this.calls}`;
     const contentId = `tool-${this.calls}`;

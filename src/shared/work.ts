@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { gateActionSchema, gateVerdictSchema } from "./actionGate";
-import { crewApprovalSchema } from "./approvalMode";
+import { studioApprovalSchema } from "./approvalMode";
 import { auditComputerSchema, auditEventSchema } from "./auditEvents";
 import {
   CARD_LIBRARY_KINDS,
@@ -9,8 +9,7 @@ import {
   CARD_SOUND_KINDS,
   CARD_TYPEFACE_KINDS,
 } from "./cardPictures";
-import { crewSpeedSchema, speedSelectionSchema } from "./crewSpeed";
-import { cutOffSchema, fmEventSchema, turnFailedSchema, usageSchema } from "./events";
+import { cutOffSchema, gmEventSchema, turnFailedSchema, usageSchema } from "./events";
 import { filesAnswerSchema, filesReadInputSchema } from "./files";
 import { HOOKS_MAX, hookRunSchema } from "./hooks";
 import { imageGenerationChoiceSchema } from "./imageGeneration";
@@ -29,6 +28,7 @@ import { runbookSkillFilesSchema, servedRunbookSchema } from "./runbooks";
 import { outsideDueSchema } from "./savedOutsideData";
 import { sourceIdentitySchema } from "./selfSource";
 import { inputReadEventSchema, SESSION_IMAGES_MAX } from "./sessionOrders";
+import { speedSelectionSchema, studioSpeedSchema } from "./studioSpeed";
 import { placedCompactionSchema } from "./summaryPoint";
 import {
   heldSignInSchema,
@@ -70,13 +70,13 @@ export { placedSecretsSchema } from "./workSecrets";
 export { HANDOVER_FILE_NAME, type HandoverFile, handoverFileSchema } from "./workTools";
 
 /**
- * A crewmate's conversation held on a computer that runs work (piece 8,
- * docs/helper.md "Holding a conversation"), as the shapes both sides of the
+ * A helper's conversation held on a computer that runs work (piece 8,
+ * docs/work-mode.md "Holding a conversation"), as the shapes both sides of the
  * connection parse. Nothing here is a new kind of message: both directions
  * ride the connection's own `invoke` and `result` (src/shared/connection.ts).
  *
  * - **Work requests**, asked by the computer of its home: one per tool
- *   callback a crewmate's tools hand the host (a card, a report, a
+ *   callback a helper's tools hand the host (a card, a report, a
  *   follow-up, ...), a card picture's bytes, a background job's end, and the
  *   numbered events of what the conversation did. They are core channels in
  *   `src/shared/ipc.ts` whose `reach` is `work`. Each carries the task and a
@@ -85,12 +85,12 @@ export { HANDOVER_FILE_NAME, type HandoverFile, handoverFileSchema } from "./wor
  * - **Orders**, asked by the home of the computer: open a conversation,
  *   prompt it, steer it, abort, detach or close it, list what the computer
  *   holds, and copy a conversation's record; and make, read, keep and
- *   retire the task's working copy there (piece 10, docs/helper.md "Its
+ *   retire the task's working copy there (piece 10, docs/work-mode.md "Its
  *   working copies"). Each that acts carries an `orderId` taken from
  *   something the home saved, and the computer answers a repeat without
  *   acting again.
  *
- * The crewmate's tools run on the computer, where its files are; only what a
+ * The helper's tools run on the computer, where its files are; only what a
  * tool hands the host crosses. The computer asks nothing until a home has
  * opened a conversation on it, so a home that never does never sees a work
  * request.
@@ -108,17 +108,17 @@ export {
 
 /**
  * The refs a source bundle may name its starting work by
- * (`inf:working-copy:source-ref`): a branch or a kept ref, in letters,
+ * (`gm:working-copy:source-ref`): a branch or a kept ref, in letters,
  * digits, `_`, `-` and `/`. A branch git takes with other characters, such
  * as `release/1.2`, crosses under a stand-in ref the sender makes.
  */
-export const SOURCE_REF_FROM = /^refs\/(heads|heygm\/kept|fm3000\/kept)\/[A-Za-z0-9_/-]+$/;
+export const SOURCE_REF_FROM = /^refs\/(heads|heygm\/kept)\/[A-Za-z0-9_/-]+$/;
 
-/** The most events one `inf:work:events` request carries. */
+/** The most events one `gm:work:events` request carries. */
 export const PLACED_EVENTS_MAX_PER_REQUEST = 512;
 
 /**
- * The most files one `inf:session:copy` order names in `from`; a computer
+ * The most files one `gm:session:copy` order names in `from`; a computer
  * refuses an order that names more, so the home's copy names past it only
  * what that computer still holds (`RecordCopy`).
  */
@@ -140,8 +140,8 @@ export function worktreesDirOf(dataDir: string): string {
 /**
  * Where a computer keeps one task's conversation, under the folder its
  * roster names (`tasksDir`), and its working copy, under the folder the
- * roster names for those (`worktreesDir`). The home writes the crewmate's
- * instructions with these paths, so the crewmate reads the folders it
+ * roster names for those (`worktreesDir`). The home writes the helper's
+ * instructions with these paths, so the helper reads the folders it
  * actually has. Both sides are Macs, so the separator is a slash.
  */
 export function placedTaskFolders(tasksDir: string, task: string, worktreesDir?: string) {
@@ -193,7 +193,7 @@ export const placedStateSchema = z.object({
   resume: z.string().optional(),
   /**
    * Its record, by its path under the task's `sessions` folder: the name the
-   * home's copy of it goes by (`inf:session:copy`).
+   * home's copy of it goes by (`gm:session:copy`).
    */
   record: z.string().min(1).max(1024).optional(),
   model: modelRefSchema.optional(),
@@ -202,7 +202,7 @@ export const placedStateSchema = z.object({
   /**
    * The session this one started over from, when an open renewed it, until
    * a turn of the new conversation finishes: a home that opens it before
-   * then, here or again after a restart, has yet to tell the crewmate why.
+   * then, here or again after a restart, has yet to tell the helper why.
    */
   renewal: z
     .object({
@@ -225,11 +225,11 @@ export const placedStateSchema = z.object({
    * The computer's own account the conversation is bound to there, which its
    * usage and a cut-off it meets belong to; never one of the home's. Absent
    * when it is bound to none of the computer's accounts (Claude on that
-   * user's login, with no account of Firstmate's there), or from a computer
+   * user's login, with no account of GM's there), or from a computer
    * older than this.
    */
   accountId: z.string().min(1).max(256).optional(),
-  /** The home's personal set it read as it opened (`inf:session:personal`); absent when none. */
+  /** The home's personal set it read as it opened (`gm:session:personal`); absent when none. */
   personal: personalVersionSchema.optional(),
 });
 export type PlacedState = z.infer<typeof placedStateSchema>;
@@ -238,7 +238,7 @@ export type PlacedState = z.infer<typeof placedStateSchema>;
  * What the home opens a conversation with. The binding crosses as a
  * description, and the computer resolves it with its own sign-ins; the
  * instructions are the home's, written with the computer's folders; `tools`
- * names the crewmate tools to bind, each to callbacks that ask the home.
+ * names the helper tools to bind, each to callbacks that ask the home.
  */
 export const placedSpecSchema = z.object({
   /** Home build identity only; each computer resolves its own source path. */
@@ -246,7 +246,7 @@ export const placedSpecSchema = z.object({
   /** Resolve the home’s saved speed before each request; eligibility stays on this computer. */
   speed: z.boolean().optional(),
   /**
-   * Read the home's Persistent ask before each request (`inf:work:persistent`);
+   * Read the home's Persistent ask before each request (`gm:work:persistent`);
    * whether the account's list names Persistent is read on this computer.
    */
   persistent: z.boolean().optional(),
@@ -300,19 +300,19 @@ export const placedSpecSchema = z.object({
    * Web search list has it off or serves the routed `web_search` among
    * `tools` instead (docs/web-search.md). The home sends it only to a
    * computer that lists `web-search-list`. "ask" keeps it and asks the home
-   * with `inf:work:web-search-choice` before each of Claude's searches, so
+   * with `gm:work:web-search-choice` before each of Claude's searches, so
    * a switch turned off reaches a session already open there.
    */
   providerSearch: z.union([z.literal(false), z.literal("ask")]).optional(),
   /**
-   * The bridged app tools among `tools` reach the crewmate as task commands
+   * The bridged app tools among `tools` reach the helper as task commands
    * in its shell there, and the model is served only the rest
    * (docs/axi-commands.md, "The switch"). The home sends it only to a
    * computer that lists `app-tool-commands` and supports a task channel.
    */
   appCommands: z.boolean().optional(),
   /**
-   * The bridged app tools among `tools` reach the crewmate as task commands
+   * The bridged app tools among `tools` reach the helper as task commands
    * through one command tool this computer serves over them, never its shell
    * (docs/axi-commands.md, "With no task channel"): for an unsafe data reader,
    * or where this computer has no task channel. The home sends it only to a
@@ -333,12 +333,12 @@ export const placedSpecSchema = z.object({
   /** Where it summarizes, the home's Settings choice (`summary-point.md`); absent keeps the app's rule. */
   compaction: placedCompactionSchema.optional(),
   /**
-   * The crew's approval mode and the administrator's review rules for this
-   * crewmate, worked out at the home from its Crew actions pick and the
-   * strictest of both computers' policies (`crew-approval.md`); absent is
+   * The studio's approval mode and the administrator's review rules for this
+   * helper, worked out at the home from its Studio actions pick and the
+   * strictest of both computers' policies (`studio-approval.md`); absent is
    * Full access with no rules.
    */
-  approval: crewApprovalSchema.optional(),
+  approval: studioApprovalSchema.optional(),
   /**
    * The person's turned-on hooks for this task (docs/hooks.md), sent only to
    * a computer that lists `personal-hooks.md`; absent is none.
@@ -346,24 +346,24 @@ export const placedSpecSchema = z.object({
   hooks: z.array(hookRunSchema).max(HOOKS_MAX).optional(),
   /**
    * The task has its own browser on that computer (docs/task-browser.md,
-   * "On another computer"): its crewmate's shell is given `heygm-browser-axi`
+   * "On another computer"): its helper's shell is given `heygm-browser-axi`
    * and its `emit_card` the browser's door and handoff. The home sends it
    * only to a computer whose roster says it keeps task browsers.
    */
   browser: z.boolean().optional(),
   /**
-   * The task's crewmate reaches the home's integrations through
+   * The task's helper reaches the home's integrations through
    * `heygm-integrations-axi` in its shell there, each list, show and
-   * call asked of the home (`inf:work:integrations`,
-   * `inf:work:use-integration`; docs/integrations.md, "On a computer that
+   * call asked of the home (`gm:work:integrations`,
+   * `gm:work:use-integration`; docs/integrations.md, "On a computer that
    * runs work"). The home sends it only to a computer on the current work
    * major with a task channel.
    */
   integrations: z.boolean().optional(),
   /**
-   * The task's crewmate reads files on the captain's other computers through
+   * The task's helper reads files on the person's other computers through
    * `heygm-files-axi` in its shell there, each list and copy asked of
-   * the home (`inf:work:files`, `inf:work:copy-file`; docs/files.md). The
+   * the home (`gm:work:files`, `gm:work:copy-file`; docs/files.md). The
    * home sends it only to a computer on the current work major with a task
    * channel.
    */
@@ -372,18 +372,18 @@ export const placedSpecSchema = z.object({
   load: z.boolean().optional(),
   stops: z.boolean().optional(), // heygm-stops-axi there (docs/leftover-programs.md)
   /**
-   * Its crewmate may keep a job the captain asked for past the close
-   * (`kept-jobs.md`; docs/leftover-programs.md, "A job the captain asked to
+   * Its helper may keep a job the person asked for past the close
+   * (`kept-jobs.md`; docs/leftover-programs.md, "A job the person asked to
    * keep"). The home sends it only to a computer that lists the change:
    * true, or false for another user on the home's own computer, whose
-   * crewmate is refused a keep because the job would run as that user.
+   * helper is refused a keep because the job would run as that user.
    * Absent, a keep is refused too.
    */
   keeps: z.boolean().optional(),
   /**
-   * The task's crewmate lists the captain's secrets through
+   * The task's helper lists the person's secrets through
    * `heygm-secrets-axi` in its shell there, each list asked of the home
-   * (`inf:work:secrets`; docs/secrets.md, "Current command seam"): metadata
+   * (`gm:work:secrets`; docs/secrets.md, "Current command seam"): metadata
    * only, with no use, receipt or value. The home sends it only to a
    * computer on the current work major with a task channel.
    */
@@ -421,7 +421,7 @@ export type PlacedSpec = z.infer<typeof placedSpecSchema>;
  */
 export const placedEventSchema = z.union([
   toolObservationSchema,
-  fmEventSchema,
+  gmEventSchema,
   z.discriminatedUnion("type", [
     z.object({
       type: z.literal("background_work_changed"),
@@ -511,7 +511,7 @@ export const placedEventRecordSchema = z.object({
 });
 export type PlacedEventRecord = z.infer<typeof placedEventRecordSchema>;
 
-/** The answer to `inf:work:events`: what the home took in, and what it keeps for good. */
+/** The answer to `gm:work:events`: what the home took in, and what it keeps for good. */
 export const placedEventsAnswerSchema = z.object({
   /** The newest number the home has; the computer sends on from the next. */
   through: z.number().int().nonnegative(),
@@ -521,7 +521,7 @@ export const placedEventsAnswerSchema = z.object({
 export type PlacedEventsAnswer = z.infer<typeof placedEventsAnswerSchema>;
 
 /**
- * One answer of the home's integrations, as a crewmate's
+ * One answer of the home's integrations, as a helper's
  * `heygm-integrations-axi` prints it (docs/integrations.md, "On a
  * computer that runs work"): structured rows, a call's words, or a
  * refusal's. It is what the home's integrations said, never a sign-in.
@@ -537,31 +537,31 @@ const integrationAnswerSchema = z.object({
  * `invokeContract` (src/shared/channels/work.ts) with `reach: "work"`.
  */
 export const workRequests = {
-  // Each crewmate tool's own request, declared once in src/shared/workTools.ts.
+  // Each helper tool's own request, declared once in src/shared/workTools.ts.
   ...workRequestsOfTools(),
-  "inf:work:card-refused": {
+  "gm:work:card-refused": {
     effect: "change",
     request: asked({
       refusal: z.object({ title: z.string(), reason: cardRefusalReasonSchema, why: z.string() }),
     }),
     response: doneSchema,
   },
-  "inf:work:speed-note": {
+  "gm:work:speed-note": {
     effect: "change",
     request: asked({ model: modelRefSchema, selection: speedSelectionSchema }),
     response: doneSchema,
   },
-  "inf:work:speed": {
+  "gm:work:speed": {
     effect: "read",
     request: asked({ model: modelRefSchema }),
-    response: crewSpeedSchema,
+    response: studioSpeedSchema,
   },
-  "inf:work:persistent-note": {
+  "gm:work:persistent-note": {
     effect: "change",
     request: asked({ model: modelRefSchema, selection: persistentSelectionSchema }),
     response: doneSchema,
   },
-  "inf:work:persistent": {
+  "gm:work:persistent": {
     effect: "read",
     request: asked({ model: modelRefSchema }),
     response: persistentAskSchema,
@@ -569,20 +569,20 @@ export const workRequests = {
   /**
    * What a bare task command shows of its task (`task-command-facts.md`;
    * docs/axi-commands.md): the home reads its own record for the command
-   * named, as it does for a crewmate of its own.
+   * named, as it does for a helper of its own.
    */
-  "inf:work:task-command-facts": {
+  "gm:work:task-command-facts": {
     effect: "read",
     request: asked({ command: z.string().min(1).max(128) }),
     response: z.object({ facts: z.record(z.string(), z.unknown()) }),
   },
   /**
    * The home's Web search list as it stands, and the model each plan row
-   * searches with where the crewmate does not own it, asked before each
-   * search the computer runs beside the crewmate, before each row it asks,
-   * and before each of a Claude crewmate's own searches (`web-search-list.md`).
+   * searches with where the helper does not own it, asked before each
+   * search the computer runs beside the helper, before each row it asks,
+   * and before each of a Claude helper's own searches (`web-search-list.md`).
    */
-  "inf:work:web-search-choice": {
+  "gm:work:web-search-choice": {
     effect: "read",
     request: asked({}),
     response: z.object({
@@ -597,17 +597,17 @@ export const workRequests = {
    * service was limited, refused the key or failed, in fixed words; never
    * the key or its reference.
    */
-  "inf:work:web-search-service": {
+  "gm:work:web-search-service": {
     effect: "read",
     request: asked({ service: searchServiceSchema, query: z.string().min(1).max(2_000) }),
     response: serviceSearchOutcomeSchema,
   },
   /**
-   * What a search the computer ran beside the crewmate spent, booked at the
+   * What a search the computer ran beside the helper spent, booked at the
    * home under the task on the account and model it ran on there. A cut-off
    * is not asked again, so a search is never counted twice.
    */
-  "inf:work:web-search-usage": {
+  "gm:work:web-search-usage": {
     effect: "change",
     request: asked({
       accountId: z.string().min(1).max(256).optional(),
@@ -619,19 +619,19 @@ export const workRequests = {
   /**
    * The home's Image generation switch, and the cheapest Codex model work
    * may use, which every picture session runs on, asked before each
-   * `generate_image` call the computer runs beside the crewmate
+   * `generate_image` call the computer runs beside the helper
    * (`image-generation.md`).
    */
-  "inf:work:image-choice": {
+  "gm:work:image-choice": {
     effect: "read",
     request: asked({}),
     response: z.object({ choice: imageGenerationChoiceSchema, model: modelRefSchema.optional() }),
   },
   /**
-   * What a picture the computer made beside the crewmate spent, booked at
+   * What a picture the computer made beside the helper spent, booked at
    * the home under the task on the account and model it ran on there.
    */
-  "inf:work:image-usage": {
+  "gm:work:image-usage": {
     effect: "change",
     request: asked({
       accountId: z.string().min(1).max(256),
@@ -641,25 +641,25 @@ export const workRequests = {
     response: doneSchema,
   },
   /**
-   * One crewmate call the computer's runtime cannot pass on its own under a
+   * One helper call the computer's runtime cannot pass on its own under a
    * mode other than Full access, asked before it runs (`action-gate.md`):
-   * the home decides it with the captain's yes and its reviewer, uses up a
+   * the home decides it with the person's yes and its reviewer, uses up a
    * yes the call runs on and records the verdict on the task's timeline. A
    * cut-off answer is never asked again, and the call does not run.
    */
-  "inf:work:action-gate": {
+  "gm:work:action-gate": {
     effect: "change",
     // `approval` is the one the call is held under there: the home decides
     // under the stricter of it and its own for that computer.
-    request: asked({ action: gateActionSchema, approval: crewApprovalSchema.optional() }),
+    request: asked({ action: gateActionSchema, approval: studioApprovalSchema.optional() }),
     response: gateVerdictSchema,
   },
   /**
    * The integrations command's list, with no name, and its show: the home
-   * reads its own integrations for the crewmate, as for a crewmate of its
+   * reads its own integrations for the helper, as for a helper of its
    * own (docs/integrations.md, "On a computer that runs work").
    */
-  "inf:work:integrations": {
+  "gm:work:integrations": {
     effect: "read",
     request: asked({ input: z.object({ name: z.string().optional() }) }),
     response: integrationAnswerSchema,
@@ -667,9 +667,9 @@ export const workRequests = {
   /**
    * The integrations command's call: the home runs one action with its own
    * sign-in under the task's rules - a read runs, a change is kept as an ask
-   * the captain's click sends - and answers with its words.
+   * the person's click sends - and answers with its words.
    */
-  "inf:work:use-integration": {
+  "gm:work:use-integration": {
     effect: "change",
     request: asked({
       input: z.object({
@@ -686,16 +686,16 @@ export const workRequests = {
    * docs/integrations.md, "Asking ahead"): the home checks each row under
    * the task's rules and keeps the rest on its approval card. Nothing runs.
    */
-  "inf:work:ask-integrations-ahead": {
+  "gm:work:ask-integrations-ahead": {
     effect: "change",
     request: asked({ input: z.object({ rows: z.unknown() }) }),
     response: integrationAnswerSchema,
   },
   /**
    * The files command's computers and one folder's listing on another of
-   * them (docs/files.md): the home answers as for a crewmate of its own.
+   * them (docs/files.md): the home answers as for a helper of its own.
    */
-  "inf:work:files": {
+  "gm:work:files": {
     effect: "read",
     request: asked({ input: filesReadInputSchema }),
     response: filesAnswerSchema,
@@ -706,7 +706,7 @@ export const workRequests = {
    * answers. Asked again, it copies the same file again, which lands under
    * the same name.
    */
-  "inf:work:copy-file": {
+  "gm:work:copy-file": {
     effect: "change",
     repeats: "safe",
     request: asked({ input: z.object({ target: z.string().min(1).max(4200) }) }),
@@ -715,7 +715,7 @@ export const workRequests = {
   // The Secrets command's requests there (docs/secrets.md, "On a computer that runs work").
   ...secretWorkRequests,
   /** One card picture's verified copy, asked before the card that names it. */
-  "inf:work:picture": {
+  "gm:work:picture": {
     effect: "change",
     repeats: "safe",
     request: asked({
@@ -728,10 +728,10 @@ export const workRequests = {
   /**
    * One piece of a card's demo recording, asked in order after its poster
    * and before the card that names it, or of a sound clip it plays, asked
-   * before the card (docs/helper.md): the home keeps the file once its last
+   * before the card (docs/work-mode.md): the home keeps the file once its last
    * piece arrives.
    */
-  "inf:work:media": {
+  "gm:work:media": {
     effect: "change",
     repeats: "safe",
     request: asked({
@@ -754,12 +754,12 @@ export const workRequests = {
     response: doneSchema,
   },
   /**
-   * One piece of a file a crewmate's report hands on (`handover-files.md`,
-   * INF-992), asked in order before that report: the home keeps the file
+   * One piece of a file a helper's report hands on (`handover-files.md`,
+   * an earlier task), asked in order before that report: the home keeps the file
    * once its last piece arrives whole, checked against its sha256. Its
    * content is never logged or printed on either side.
    */
-  "inf:work:handover-file": {
+  "gm:work:handover-file": {
     effect: "change",
     repeats: "safe",
     request: asked({
@@ -780,9 +780,9 @@ export const workRequests = {
   },
   /**
    * One project font's verified copy, asked before the card whose preview
-   * names it (docs/helper.md), from `CARD_TYPEFACES_SINCE` on.
+   * names it (docs/work-mode.md), from `CARD_TYPEFACES_SINCE` on.
    */
-  "inf:work:typeface": {
+  "gm:work:typeface": {
     effect: "change",
     repeats: "safe",
     request: asked({
@@ -793,7 +793,7 @@ export const workRequests = {
     response: doneSchema,
   },
   /**
-   * A background job the crewmate's shell started there ended; its `callId`
+   * A background job the helper's shell started there ended; its `callId`
    * is `job:<id>`. With `interrupted`, from protocol 8.15, it never exited:
    * that computer's run ended first, and its next start says so once -
    * `quit` when the run's own stop killed it, `crash` when the run ended
@@ -804,7 +804,7 @@ export const workRequests = {
    * that computer ran on. It repeats safely: the home keeps each job's end
    * once by its id, so an end asked again after a cut-off wakes nobody twice.
    */
-  "inf:work:job-exit": {
+  "gm:work:job-exit": {
     effect: "change",
     repeats: "safe",
     request: asked({
@@ -815,7 +815,7 @@ export const workRequests = {
         durationMs: z.number().nonnegative(),
         tail: z.string(),
         interrupted: z.enum(["quit", "crash", "client"]).optional(),
-        /** Its crewmate stopped it by its id (`job-stopped-by-owner.md`). */
+        /** Its helper stopped it by its id (`job-stopped-by-owner.md`). */
         stopped: z.literal("owner").optional(),
       }),
     }),
@@ -825,7 +825,7 @@ export const workRequests = {
    * What the conversation did, numbered: one request at a time per task, in
    * order, from the number after the last answer's `through`.
    */
-  "inf:work:events": {
+  "gm:work:events": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -838,12 +838,12 @@ export const workRequests = {
     response: placedEventsAnswerSchema,
   },
   /**
-   * A task's browser there, as the captain reads it, each time it changes
+   * A task's browser there, as the person reads it, each time it changes
    * (docs/task-browser.md, "On another computer"): asked once, while the
    * home is in reach and never again, since the next one says it whole;
    * null once that computer keeps no fact of it.
    */
-  "inf:work:browser": {
+  "gm:work:browser": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -859,7 +859,7 @@ export const workRequests = {
     response: doneSchema,
   },
   /** A live read only: credentials never enter the durable conversation ledger. */
-  "inf:work:browser-sign-in": {
+  "gm:work:browser-sign-in": {
     effect: "read",
     request: z.tuple([z.object({ task: placedTaskIdSchema, site: z.string().min(1) })]),
     response: z.object({
@@ -874,11 +874,11 @@ export const workRequests = {
     }),
   },
   /**
-   * The captain's private sites list, read live as a task's browser there
+   * The person's private sites list, read live as a task's browser there
    * opens a page (docs/task-browser.md, "Private sites"; major 15):
    * the home lends it and that computer keeps no copy.
    */
-  "inf:work:private-sites": {
+  "gm:work:private-sites": {
     effect: "read",
     request: z.tuple([z.strictObject({ task: placedTaskIdSchema })]),
     response: z.object({ sites: z.array(privateSiteSchema) }),
@@ -890,13 +890,13 @@ export const workRequests = {
    * `managed-browser-engine.md`): that computer combines it with its own
    * policy, true winning; with it, its browser keys (`browserPolicyAnswerSchema`).
    */
-  "inf:work:browser-policy": {
+  "gm:work:browser-policy": {
     effect: "read",
     request: z.tuple([z.strictObject({ task: placedTaskIdSchema })]),
     response: browserPolicyAnswerSchema,
   },
-  /** One picture of a task's page while the captain watches it there; asked once, like the fact. */
-  "inf:work:browser-frame": {
+  /** One picture of a task's page while the person watches it there; asked once, like the fact. */
+  "gm:work:browser-frame": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -908,12 +908,12 @@ export const workRequests = {
   },
   /**
    * What a task's browser there has the home do, each once under its
-   * `callId`: one line on its timeline, its crewmate's wake once the
-   * captain handed it back, its saved sign-in copied back into the save
+   * `callId`: one line on its timeline, its helper's wake once the
+   * person handed it back, its saved sign-in copied back into the save
    * the home lent it or made from it as it stops, or an audit event for the
    * home's own managed collector.
    */
-  "inf:work:browser-event": {
+  "gm:work:browser-event": {
     effect: "change",
     request: asked({
       event: z.discriminatedUnion("kind", [
@@ -965,7 +965,7 @@ export const workRequests = {
     response: doneSchema,
   },
 } as const satisfies Record<
-  `inf:work:${string}`,
+  `gm:work:${string}`,
   {
     effect: "read" | "change";
     /** A change that may be asked again: a cut-off is safe, and the home marks none begun. */
@@ -1001,7 +1001,7 @@ export const placedRosterTaskSchema = z.object({
    * older than this (`claude-login-on-account-rows.md`).
    */
   accountId: z.string().min(1).max(256).optional(),
-  /** Its working copy is there, not yet retired (`inf:working-copy:retire`). */
+  /** Its working copy is there, not yet retired (`gm:working-copy:retire`). */
   workingCopy: z.boolean().optional(),
   /**
    * The stay what it holds of the task belongs to (`stay-numbers.md`);
@@ -1037,7 +1037,7 @@ export const workOrders = {
     response: placementFactsAnswerSchema,
   },
   /** Verified source-card files, media and git bundles kept outside the working copy. */
-  "inf:session:source-file": {
+  "gm:session:source-file": {
     effect: "change",
     request: z.tuple([
       z.union([
@@ -1061,7 +1061,7 @@ export const workOrders = {
     response: z.object({ file: z.string(), complete: z.boolean() }),
   },
   /** Imports a verified source bundle into this task's repository, never its checked-out branch. */
-  "inf:working-copy:source-ref": {
+  "gm:working-copy:source-ref": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -1071,7 +1071,7 @@ export const workOrders = {
           .regex(/^[A-Za-z0-9_-]+\.bundle$/)
           .max(200),
         from: z.string().regex(SOURCE_REF_FROM),
-        to: z.string().regex(/^refs\/(heygm|fm3000)\/sources\/[A-Za-z0-9_-]+$/),
+        to: z.string().regex(/^refs\/heygm\/sources\/[A-Za-z0-9_-]+$/),
         sha: z.string().regex(/^[0-9a-f]{40,64}$/),
         size: z.number().int().positive(),
         sha256: z.string().regex(/^[0-9a-f]{64}$/),
@@ -1080,7 +1080,7 @@ export const workOrders = {
     response: z.object({ ref: z.string() }),
   },
   /** What the computer holds, the folder its tasks live under, and the one its working copies do. */
-  "inf:session:roster": {
+  "gm:session:roster": {
     effect: "read",
     request: z.tuple([]),
     response: z.object({
@@ -1095,7 +1095,7 @@ export const workOrders = {
       browsers: z.boolean().optional(),
       /** Shell task channel support. Only when absent does the home fall back to `browsers`. */
       taskCommands: z.boolean().optional(),
-      /** The home's personal set kept here (`inf:session:personal`); absent before one arrives. */
+      /** The home's personal set kept here (`gm:session:personal`); absent before one arrives. */
       personal: personalVersionSchema.optional(),
     }),
   },
@@ -1107,7 +1107,7 @@ export const workOrders = {
    * Sent when the home's set changed, never with a task. Paths are under
    * the home's own folder, each `data` its bytes in base64.
    */
-  "inf:session:personal": {
+  "gm:session:personal": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -1125,7 +1125,7 @@ export const workOrders = {
     response: z.object({ personal: personalVersionSchema }),
   },
   /** Opens the task's conversation; one already open answers its state. */
-  "inf:session:open": {
+  "gm:session:open": {
     effect: "change",
     request: ordered({ spec: placedSpecSchema }),
     /**
@@ -1142,23 +1142,23 @@ export const workOrders = {
   },
   /**
    * Starts a turn, with the home's summary rule now (`summary-point.md`) and
-   * the crew's approval now (`crew-approval.md`); answers once it has started.
+   * the studio's approval now (`studio-approval.md`); answers once it has started.
    */
-  "inf:session:prompt": {
+  "gm:session:prompt": {
     effect: "change",
     request: ordered({
       text: z.string(),
       images: z.array(sessionImageSchema).max(SESSION_IMAGES_MAX).optional(),
       compaction: placedCompactionSchema.optional(),
-      /** The crew's approval now, for a computer that lists `crew-approval.md`; its client takes it at its next start. */
-      approval: crewApprovalSchema.optional(),
+      /** The studio's approval now, for a computer that lists `studio-approval.md`; its client takes it at its next start. */
+      approval: studioApprovalSchema.optional(),
       /** The task's turned-on hooks now, for a computer that lists `personal-hooks.md`; absent is none. */
       hooks: z.array(hookRunSchema).max(HOOKS_MAX).optional(),
     }),
     response: z.object({ turn: z.number().int().positive() }),
   },
   /** Words into the running turn; `delivered: false` when no turn runs, so nothing took them. */
-  "inf:session:steer": {
+  "gm:session:steer": {
     effect: "change",
     request: ordered({
       text: z.string(),
@@ -1179,12 +1179,12 @@ export const workOrders = {
    * (`background-commands.md`): `moved` is false when none waited, none could
    * move or no conversation is open there.
    */
-  "inf:session:background": {
+  "gm:session:background": {
     effect: "change",
     request: ordered({}),
     response: z.object({ moved: z.boolean() }),
   },
-  "inf:session:abort": {
+  "gm:session:abort": {
     effect: "change",
     request: ordered({
       failure: z.string().optional(),
@@ -1193,14 +1193,14 @@ export const workOrders = {
     response: doneSchema.extend({ promptUnread: z.boolean().optional() }),
   },
   /**
-   * The quiet watchdog's ask (INF-2603, major 15): each of
+   * The quiet watchdog's ask (major 15): each of
    * the app's own reads the conversation began by event `through`, the
    * newest the home has taken, is answered "ask again" there, so its turn
-   * goes on. Never a change, and never a call the crewmate started itself;
+   * goes on. Never a change, and never a call the helper started itself;
    * asked again, it answers only reads still open. Answered outside the
    * task's order of orders, so an order waiting on the turn never holds it.
    */
-  "inf:session:answer-reads": {
+  "gm:session:answer-reads": {
     effect: "change",
     request: z.tuple([
       z.object({ task: placedTaskIdSchema, through: z.number().int().nonnegative() }),
@@ -1217,13 +1217,13 @@ export const workOrders = {
    * its client's own background work included, and `letGo` answers whether
    * no client runs for it now (`idle-let-go.md`).
    */
-  "inf:session:detach": {
+  "gm:session:detach": {
     effect: "change",
     request: ordered({ idle: z.literal(true).optional() }),
     response: z.object({ ok: z.literal(true), letGo: z.boolean().optional() }),
   },
   /** Ends the conversation for good; its stops run there first (`closeOrder`, docs/leftover-programs.md). */
-  "inf:session:close": {
+  "gm:session:close": {
     effect: "change",
     request: ordered(closeOrder.request),
     response: closeOrder.response,
@@ -1233,7 +1233,7 @@ export const workOrders = {
    * With `keep` (`kept-files-there.md`) it moves them into that computer's
    * kept-files folder instead, and `keptFiles` and `keptBytes` say what moved.
    */
-  "inf:session:clean-files": {
+  "gm:session:clean-files": {
     effect: "change",
     request: ordered({ keep: keptFilesKeepSchema.optional() }),
     response: z.object({
@@ -1251,7 +1251,7 @@ export const workOrders = {
    * kept-files folder instead, answered as removed from the task's folder
    * with `kept`.
    */
-  "inf:session:clean-temp": {
+  "gm:session:clean-temp": {
     effect: "change",
     request: ordered({ keep: keptFilesKeepSchema.optional() }),
     response: z.object({
@@ -1269,9 +1269,9 @@ export const workOrders = {
    * fenced (`legacy`). `waiting` while it works; a conversation open there
    * is let go of and opened again from its files, and `state` is its own
    * after, unless `holdReopen` leaves the open to the home. `files` names what changed under its record's folder, by the
-   * names `inf:session:copy` uses, for the home to copy whole.
+   * names `gm:session:copy` uses, for the home to copy whole.
    */
-  "inf:session:delete-outside": {
+  "gm:session:delete-outside": {
     effect: "change",
     request: ordered({
       ...outsideDueSchema.shape,
@@ -1301,7 +1301,7 @@ export const workOrders = {
    * conversation is closed for good and its working copy is gone. One
    * already removed answers the same.
    */
-  "inf:session:remove": {
+  "gm:session:remove": {
     effect: "change",
     request: ordered({}),
     response: doneSchema,
@@ -1310,7 +1310,7 @@ export const workOrders = {
    * The conversation's record, from where the home's copy of each file ends:
    * at most `PLACED_COPY_CHUNK_BYTES` per answer, `more` while there is more.
    */
-  "inf:session:copy": {
+  "gm:session:copy": {
     effect: "read",
     request: z.tuple([
       z.object({
@@ -1347,7 +1347,7 @@ export const workOrders = {
   },
   ...workingCopyOrders,
 } as const satisfies Record<
-  `inf:session:${string}` | `inf:working-copy:${string}` | typeof PLACEMENT_FACTS_ORDER,
+  `gm:session:${string}` | `gm:working-copy:${string}` | typeof PLACEMENT_FACTS_ORDER,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 

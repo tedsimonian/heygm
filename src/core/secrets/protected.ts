@@ -100,13 +100,13 @@ export type ProtectedSecretsOptions = {
   workingCopy?: (task: string) => WorkingCopy | undefined;
   placedCopy?: (task: string, computer: string) => WorkingCopy | undefined;
   /**
-   * HeyGM's own command folders (`axi-bin`, `load-bin`), which a crew
-   * use may never run (`task-command`, docs/secrets.md, "The crew's pre-check").
+   * HeyGM's own command folders (`axi-bin`, `load-bin`), which a studio
+   * use may never run (`task-command`, docs/secrets.md, "The studio's pre-check").
    */
   commandFolders?: () => readonly string[];
   /**
    * Whether the paired device an enrolled key came from may still approve
-   * (`approvesSecretUses`): a computer whose Can control your first mate is
+   * (`approvesSecretUses`): a computer whose Can control your GM is
    * off keeps its key but its window is refused, so it is never named as where
    * to allow (docs/secrets.md, "Saved decisions"). Absent, every key counts.
    */
@@ -203,7 +203,7 @@ export class ProtectedSecrets implements SecretsBackend {
   /** The exact records a use that may be allowed for its task prepared: a task yes is granted at these, never at what is saved by then. */
   private readonly forTaskRecords = new Map<string, TaskUseSecret[]>();
   /**
-   * Uses the captain allowed for their task, whose run starts where it is
+   * Uses the person allowed for their task, whose run starts where it is
    * (docs/secrets.md, "Allow for this task"): here the owner binds it again
    * in place, and a computer that runs work hears so with its values.
    */
@@ -266,7 +266,7 @@ export class ProtectedSecrets implements SecretsBackend {
       current: () => this.custodyCurrent(),
       canConfirm: () => this.canConfirm(),
       approvers: () => this.approvers(),
-      crewEntries: (from, env) => this.crewEntries(from, env),
+      studioEntries: (from, env) => this.studioEntries(from, env),
       evaluate: (from, refs, operations) => this.evaluate(from, refs, operations),
       allowanceFor: (...run) => this.allowanceFor(...run),
     });
@@ -403,7 +403,7 @@ export class ProtectedSecrets implements SecretsBackend {
     if (this.recovering || this.retired) return undefined;
     const ready = this.ready;
     if (!ready || !input.cwd || !(await this.custodyCurrent())) return undefined;
-    const entries = await this.crewEntries(ready, input.env);
+    const entries = await this.studioEntries(ready, input.env);
     if (!entries) return undefined;
     const runDir = join(this.options.dir, "runs", request);
     const base = this.options.environment();
@@ -523,7 +523,7 @@ export class ProtectedSecrets implements SecretsBackend {
     const ready = this.ready;
     const input = elsewhereInjection(use);
     if (!ready || !input || !(await this.custodyCurrent())) return undefined;
-    const entries = await this.crewEntries(ready, input.env);
+    const entries = await this.studioEntries(ready, input.env);
     if (!entries) return undefined;
     const facts = structuredClone(use.facts);
     const place = asker ? this.options.placedCopy?.(asker.task, use.computer.id) : undefined;
@@ -569,7 +569,7 @@ export class ProtectedSecrets implements SecretsBackend {
     // A bring reads only what the program prints: no file argument is bound.
     if (!ready || !input || use.facts.inputs.length > 0 || !(await this.custodyCurrent()))
       return undefined;
-    const entries = await this.crewEntries(ready, input.env);
+    const entries = await this.studioEntries(ready, input.env);
     if (!entries) return undefined;
     const facts = structuredClone(use.facts);
     const recipient: PreparedRecipient = {
@@ -585,8 +585,8 @@ export class ProtectedSecrets implements SecretsBackend {
     return this.offerUse(ready, request, input, entries, recipient, {}, use.computer, true);
   }
 
-  /** Every secret a crew request names, each one the crew may use; nothing when any is not. */
-  private async crewEntries(
+  /** Every secret a studio request names, each one the studio may use; nothing when any is not. */
+  private async studioEntries(
     ready: Pick<Ready, "vault">,
     env: Record<string, string>,
   ): Promise<VaultEntry[] | undefined> {
@@ -601,7 +601,7 @@ export class ProtectedSecrets implements SecretsBackend {
   }
 
   /**
-   * The checked crew use, here or on a computer that runs work: its saved
+   * The checked studio use, here or on a computer that runs work: its saved
    * decision, digest and journal lines, and the launch behind every check.
    */
   private async offerUse(
@@ -639,7 +639,7 @@ export class ProtectedSecrets implements SecretsBackend {
         : covered
           ? { effect: "allow", matched: [] }
           : saved;
-    // Only the captain's card could allow it, and no allow can be carried out here.
+    // Only the person's card could allow it, and no allow can be carried out here.
     if (evaluation.effect === "ask" && (await secretAllowsWhere(this)) === "nowhere")
       return recipient.dispose().then(() => ({ refused: "confirmation" }));
     const versions = entries.map(({ ref, version, revision }) => ({ ref, version, revision }));
@@ -701,8 +701,8 @@ export class ProtectedSecrets implements SecretsBackend {
       recorded = true;
       await ready.journal.append({ kind: "ended", request, state, ...removed }).catch(() => {});
     };
-    // A waiting use is bound to its own facts only (INF-7339's plan, piece 4,
-    // the captain's answer): its secrets' records, checked in `current`, and
+    // A waiting use is bound to its own facts only (a plan, piece 4,
+    // the person's answer): its secrets' records, checked in `current`, and
     // the saved decisions that meet this run, evaluated again here, so another
     // secret's write or a rule for another run leaves it waiting. A restore or
     // start-over retires this owner. A run under a task allowance stops if that
@@ -894,7 +894,7 @@ export class ProtectedSecrets implements SecretsBackend {
       : false;
     const local = localRead || localTask || ready.local.consume(proof, `use:${request}`, digest);
     // A device's signed task yes is the same grant as this computer's own
-    // (INF-10968's plan, part 3): only for a use the owner marked eligible.
+    // (a plan, part 3): only for a use the owner marked eligible.
     let forTask = localTask;
     const remoteRead = broker?.description.shortReadEligible
       ? ready.remote.spendKind(proof, request, digest, "short")
@@ -952,7 +952,7 @@ export class ProtectedSecrets implements SecretsBackend {
       });
       // A yes that could not be saved still holds until HeyGM stops.
       await this.saveTaskUses();
-      // The captain's choice on INF-7917's plan: the run on the card starts
+      // The person's choice on a plan: the run on the card starts
       // where it is too, as the later runs this allowance covers do.
       this.firstInPlace.add(request);
     }
@@ -1190,7 +1190,7 @@ export class ProtectedSecrets implements SecretsBackend {
     );
   }
 
-  /** The next revision and the digest the captain approves before it is saved. */
+  /** The next revision and the digest the person approves before it is saved. */
   proposeAuthority(next: AuthorityChange): { authority: Authority; digest: string } | undefined {
     return this.ready?.authority.proposal(next);
   }
@@ -1443,7 +1443,7 @@ export class ProtectedSecrets implements SecretsBackend {
    * archive opens only with the key that lock opened, and becomes a new home
    * of Secrets exactly as a restore does - a fresh root, no saved decisions
    * and no approving devices. Where Secrets here hold none of their own it
-   * asks no confirmation, since the captain confirmed this computer's lock on
+   * asks no confirmation, since the person confirmed this computer's lock on
    * it when it was named; replacing values this computer keeps (`replaceOwn`)
    * asks a fresh confirmation, as a restore does. The one exception to the
    * empty start is a move's: `files.carried` names the approving devices

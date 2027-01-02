@@ -3,10 +3,10 @@ import { join } from "node:path";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { ShellAuditBody } from "@shared/auditEvents";
 import type { CutOff } from "@shared/authFailure";
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import type { ReasoningCapabilities } from "@shared/modelSlots";
-import { FIRSTMATE_SESSION_ID } from "@shared/observe";
+import { GM_SESSION_ID } from "@shared/observe";
 import { keepsOneAccount } from "@shared/providers";
 import type { Reasoning } from "@shared/reasoning";
 import type { ToolSpend } from "@shared/toolSpend";
@@ -60,29 +60,29 @@ import {
   linkAgyOwnSignIn,
   unlinkAntigravityToken,
 } from "./antigravityFolder";
-import { antigravityCrewHome } from "./antigravityHomes";
+import { antigravityStudioHome } from "./antigravityHomes";
 import { antigravityInstructionsText } from "./antigravityInstructions";
 import { currentModelOf, promptBlocks, updatedModelChoice } from "./antigravityPrompts";
 import { AntigravityRecord } from "./antigravityRecord";
 import { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";
-import { CrewGate, writeCrewHooks } from "./crewHooks";
+import { StudioGate, writeStudioHooks } from "./studioHooks";
 import { agyCut, agyFieldGuide, agyNotEnabled } from "./toolBudget";
 
 export { ANTIGRAVITY_WINDOWS_SHELL } from "./antigravityInstructions";
 export { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";
 
 /**
- * One Antigravity crewmate's conversation, run by the Antigravity program
+ * One Antigravity helper's conversation, run by the Antigravity program
  * the person installed, in its mode for other apps (`agy acp`, the Agent
  * Client Protocol over its stdin and stdout), on the person's own Google
- * sign-in, which only the program holds (INF-3776, the captain's approved
+ * sign-in, which only the program holds (the person's approved
  * plan). HeyGM never reads that sign-in, never calls Google itself,
  * names itself as itself and runs every model the program offers that
  * sign-in but its Orchestrator pairings (#982).
  *
  * The program runs its own coding tools; the app's tools reach it as a
  * loopback MCP server with a key of its own (`AcpToolServer`). A
- * crewmate's program asks before every call (`crewHooks`), and the action
+ * helper's program asks before every call (`studioHooks`), and the action
  * gate answers each question (docs/action-gate.md, "Antigravity").
  * Instructions have no field of their own in
  * the protocol, so the app's arrive at the head of the conversation's first
@@ -91,7 +91,7 @@ export { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";
  * The program runs as Google ships it: its default agent, with its own
  * tools and its own system prompt, never a custom agent of the app's and
  * never a word added to that prompt (docs/antigravity-client.md, "Google's
- * terms"). Antigravity serves crewmates only; the first mate, which needs
+ * terms"). Antigravity serves helpers only; the GM, which needs
  * no tool but the app's, never runs on it, so a spec with no built-in tools
  * is refused.
  *
@@ -102,12 +102,12 @@ export { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";
  * with a step of its own, its message as `PROGRAM_ERROR_STEP` words and
  * then `end_turn`, or answers the prompt with a -32603 error. Either form
  * asks the program's own usage report, and only a limit that report reads
- * as spent holds (`spentUntil`, INF-11837): the turn's model, with the
+ * as spent holds (`spentUntil`): the turn's model, with the
  * rest of its model group, when the report names the model's group, else
  * the account.
  */
 
-/** A steer waits for the next turn: nothing proved one into a running crewmate's turn. */
+/** A steer waits for the next turn: nothing proved one into a running helper's turn. */
 export const ANTIGRAVITY_CONTROL_PROFILE: ControlProfile = {
   steer: "followup-queue",
   interruptGranularity: "turn",
@@ -123,7 +123,7 @@ export const ANTIGRAVITY_CONTROL_PROFILE: ControlProfile = {
  */
 const OPEN_WAIT_MS = 120_000;
 
-/** How a crewmate's program is named when the system holds or stops it (`asTaskProgram`). */
+/** How a helper's program is named when the system holds or stops it (`asTaskProgram`). */
 // i18n-exempt: a product name.
 const ANTIGRAVITY_PROGRAM_LABEL = "Antigravity";
 
@@ -260,7 +260,7 @@ type Running = {
   /** The conversation the turn's prompt went to, once sent. */
   live?: Live;
   /** Usage the turn's answer reported. */
-  usage?: FmUsage;
+  usage?: GmUsage;
   /** Model requests this turn: its first, and one after each round of tool answers. */
   requests: number;
   /** A tool answered since the model last said anything. */
@@ -288,7 +288,7 @@ export class AntigravitySession implements ModelSession {
   private life: "open" | "disposed" = "open";
   private readonly listeners = new Set<(event: SessionEvent) => void>();
   private held: string[] = [];
-  private readonly gate = new CrewGate(() => ({ ...this.spec, sessionId: this.live?.sessionId }));
+  private readonly gate = new StudioGate(() => ({ ...this.spec, sessionId: this.live?.sessionId }));
   private record: AntigravityRecord | undefined;
   private model: OfferedModel | undefined;
   /** The model the owner was last told of. */
@@ -354,7 +354,7 @@ export class AntigravitySession implements ModelSession {
   }
 
   /**
-   * Opens a crewmate's conversation: the program started, the conversation
+   * Opens a helper's conversation: the program started, the conversation
    * new or reopened.
    */
   static async open(spec: SessionSpec, deps: AntigravitySessionDeps): Promise<AntigravitySession> {
@@ -463,7 +463,7 @@ export class AntigravitySession implements ModelSession {
     return held;
   }
 
-  /** A crewmate's level is fixed when its conversation opens; only the first mate asks per turn. */
+  /** A helper's level is fixed when its conversation opens; only the GM asks per turn. */
   setThinkingLevel(_level: ThinkingLevel): void {}
 
   reasoning(): Reasoning | undefined {
@@ -548,38 +548,38 @@ export class AntigravitySession implements ModelSession {
     let ownSignInLink: string | undefined;
     if (accountGeminiDir) {
       if (!hasAntigravityTokenFile(accountGeminiDir)) throw signedOut();
-      const crewHome = await this.crewHome();
+      const studioHome = await this.studioHome();
       const built = buildAgyFolderLaunch({
-        kind: "crewmate",
+        kind: "helper",
         baseArgs: found.args,
         geminiDir: accountGeminiDir,
-        crewHome,
+        studioHome,
         env,
       });
       if (built.link) applyAntigravityLink(built.link);
       launch = { command: found.command, args: built.args };
       launchEnv = built.env;
     } else {
-      const crewHome = await this.crewHome();
+      const studioHome = await this.studioHome();
       // On agy's own sign-in: a link to an account folder from before, or a
       // token agy's fallback wrote into the task's folder, goes first.
       if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)) {
-        linkAgyOwnSignIn(crewHome, env);
-        ownSignInLink = crewHome;
-      } else unlinkAntigravityToken(crewHome);
-      launch = { ...found, args: [...found.args, "--gemini-dir", crewHome] };
+        linkAgyOwnSignIn(studioHome, env);
+        ownSignInLink = studioHome;
+      } else unlinkAntigravityToken(studioHome);
+      launch = { ...found, args: [...found.args, "--gemini-dir", studioHome] };
     }
     if (ownSignInLink)
       programsOnLink.set(ownSignInLink, (programsOnLink.get(ownSignInLink) ?? 0) + 1);
     let acp: AcpConnection;
     try {
-      // A crewmate's program is a task's program for Linux's out-of-memory killer (../taskPrograms.ts).
+      // A helper's program is a task's program for Linux's out-of-memory killer (../taskPrograms.ts).
       const program = asTaskProgram(
         launch.command,
         launch.args,
         this.deps.platform ?? hostPlatform(),
-        // The first mate's own client stays in the app's group.
-        this.spec.owner === FIRSTMATE_SESSION_ID
+        // The GM's own client stays in the app's group.
+        this.spec.owner === GM_SESSION_ID
           ? undefined
           : { owner: this.spec.owner, label: ANTIGRAVITY_PROGRAM_LABEL },
       );
@@ -591,9 +591,9 @@ export class AntigravitySession implements ModelSession {
       if (ownSignInLink) releaseLink(ownSignInLink);
       throw caught;
     }
-    // The program runs a crewmate's commands itself, so its heavy runs are the task's through it.
+    // The program runs a helper's commands itself, so its heavy runs are the task's through it.
     const releaseRoot =
-      acp.pid && this.spec.owner !== FIRSTMATE_SESSION_ID
+      acp.pid && this.spec.owner !== GM_SESSION_ID
         ? processRoots.add(acp.pid, this.spec.owner, true)
         : undefined;
     acp.onNotification((method, params) => this.onNotification(acp, method, params));
@@ -655,7 +655,7 @@ export class AntigravitySession implements ModelSession {
     // The app's tools reach the program's default agent as a server named
     // in `session/new`, the protocol's own way in. The program (1.5.26 on)
     // otherwise hides a server's tools behind its own `call_mcp_tool` and a
-    // schema file per tool, which a crewmate reads first, spending its calls;
+    // schema file per tool, which a helper reads first, spending its calls;
     // naming the server eager lists each tool by its own name, as before.
     const mcpServers = [{ type: "http", ...address }];
     const _meta = { antigravity: { eagerMcpServers: [address.name] } };
@@ -879,12 +879,12 @@ export class AntigravitySession implements ModelSession {
   }
 
   /**
-   * A crewmate's own folder for the program (`--gemini-dir`) with the hooks
-   * that make it ask before every tool call (`crewHooks`).
+   * A helper's own folder for the program (`--gemini-dir`) with the hooks
+   * that make it ask before every tool call (`studioHooks`).
    */
-  private async crewHome(): Promise<string> {
-    const home = await antigravityCrewHome(this.recordDir);
-    await writeCrewHooks(home, this.deps.platform ?? hostPlatform());
+  private async studioHome(): Promise<string> {
+    const home = await antigravityStudioHome(this.recordDir);
+    await writeStudioHooks(home, this.deps.platform ?? hostPlatform());
     return home;
   }
 
@@ -1099,7 +1099,7 @@ export class AntigravitySession implements ModelSession {
       this.serve(known);
       return;
     }
-    // No work goes on an Orchestrator (INF-9508). A running turn ends at
+    // No work goes on an Orchestrator. A running turn ends at
     // once and the program is stopped, so the next prompt reattaches and
     // chooses a model it runs again or refuses (`chooseModel`).
     // i18n-exempt: a log line for developers
@@ -1219,8 +1219,8 @@ export class AntigravitySession implements ModelSession {
         this.finish(turn, { usage, cancelled: true, cut: cutOf(turn) });
         return;
       case "refusal":
-        // The protocol's refusal, read as a spent plan since INF-3776, though
-        // agy 1.5 never sends it (INF-11837); a limit it reaches comes as
+        // The protocol's refusal, read as a spent plan since an earlier task, though
+        // agy 1.5 never sends it; a limit it reaches comes as
         // prose, read in `send`.
         this.finish(turn, {
           usage,
@@ -1320,7 +1320,7 @@ export class AntigravitySession implements ModelSession {
    * served text, the working copy's own instruction file, read now, the
    * person's own instructions under the personal opt-in, and the skills -
    * the working copy's, the person's under the opt-in, then the runbook
-   * skills none of them names (FI3-789, as Pi and Claude serve them).
+   * skills none of them names (as Pi and Claude serve them).
    */
   private instructionsText(): string | undefined {
     return antigravityInstructionsText({
@@ -1334,7 +1334,7 @@ export class AntigravitySession implements ModelSession {
   }
 
   /**
-   * The runbook skills a crewmate's instructions name, written beside its
+   * The runbook skills a helper's instructions name, written beside its
    * record, and listed for its model with where each one's SKILL.md is.
    */
   private async stageSkills(): Promise<void> {

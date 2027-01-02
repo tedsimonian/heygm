@@ -14,8 +14,8 @@ import { railStore, useRailLayout } from "./railStore";
  * The create-your-own-panel slot's window side (docs/first-launch.md "The
  * create-your-own-panel slot"; the rule is src/shared/createPanelSlot.ts).
  * Beside the first-run record and the layout, the slot reads two facts the
- * core pushes elsewhere: the captain's panels switch (the preferences push)
- * and whether a panel of the captain's own exists (the personal snapshot).
+ * core pushes elsewhere: the person's panels switch (the preferences push)
+ * and whether a panel of the person's own exists (the personal snapshot).
  * A plain external store like the rail's; the core never knows the slot is up.
  */
 type Facts = { panelsOn: boolean; ownPanel: boolean | null };
@@ -39,11 +39,11 @@ export const createPanelSlot = {
   facts(): Facts {
     return facts;
   },
-  /** The captain's panels switch, from every preferences push. */
+  /** The person's panels switch, from every preferences push. */
   notePanelsOn(panelsOn: boolean): void {
     write({ ...facts, panelsOn });
   },
-  /** A panel of the captain's own, from every personal snapshot; an added one is someone else's. */
+  /** A panel of the person's own, from every personal snapshot; an added one is someone else's. */
   noteSnapshot(snapshot: PersonalSnapshot): void {
     write({ ...facts, ownPanel: snapshot.extensions.some((view) => view.source === "yours") });
   },
@@ -59,7 +59,7 @@ export const createPanelSlot = {
     shell.beginDraft(CREATE_PANEL_DRAFT);
     return true;
   },
-  /** The slot's own Hide: the same record "hide it" to the Firstmate writes. */
+  /** The slot's own Hide: the same record "hide it" to the GM writes. */
   hide(): void {
     railStore.hide(CREATE_PANEL_SLOT_ID);
   },
@@ -70,7 +70,7 @@ export const createPanelSlot = {
 };
 
 export function useCreatePanelSlotShown(): boolean {
-  const thirdCrewmateDoneAt = useShellStore((s) => s.firstRun?.thirdCrewmateDoneAt);
+  const thirdHelperDoneAt = useShellStore((s) => s.firstRun?.thirdHelperDoneAt);
   const layout = useRailLayout();
   const { panelsOn, ownPanel } = useSyncExternalStore(
     createPanelSlot.subscribe,
@@ -78,7 +78,7 @@ export function useCreatePanelSlotShown(): boolean {
     createPanelSlot.facts,
   );
   return showsCreatePanelSlot({
-    thirdCrewmateDoneAt,
+    thirdHelperDoneAt,
     panelsOn,
     ownPanel,
     hidden: isPanelHidden(layout, CREATE_PANEL_SLOT_ID),

@@ -1,13 +1,13 @@
-import { BROWSER_RETURNED_OPENING } from "../../../src/core/orchestrator/captainWakes";
+import { BROWSER_RETURNED_OPENING } from "../../../src/core/orchestrator/personWakes";
 import { BROWSER_SIGN_IN_STEP } from "../../../src/core/pi/cardTool";
 import { browser, browserShellMessages, MOCK_LEAVE_WAITING } from "../browserScript";
 import type { Scenario } from "../mockProvider";
 import { providerMessages } from "../providerRequest";
 
 /**
- * A crewmate whose browser command waits behind the captain's Take control
+ * A helper whose browser command waits behind the person's Take control
  * (outside issue #743, task-browser-return-kept journey): it opens a page,
- * asks the captain to sign in there, and runs `snapshot` only when the spec
+ * asks the person to sign in there, and runs `snapshot` only when the spec
  * lets it go, which the spec does as it presses Take control. After the wake
  * that control came back it runs the bare command, as the wake says, and
  * reports.
@@ -24,8 +24,8 @@ export function keptRunning(text: string): boolean {
 
 export const returnAfterKept: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream) return undefined;
     const ask = body.match(/return kept: sign in at (http:\/\/127\.0\.0\.1:\d+\/)/);
     if (!ask) return undefined;
     const url = ask[1] as string;

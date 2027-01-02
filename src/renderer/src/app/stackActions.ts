@@ -95,27 +95,27 @@ export type StackSlice = {
   /** A task or record pointed at a card: focus the new visit once its body is ready. */
   cardFocusRequest: number;
   cardFocusTarget: string | null;
-  /** The captain's presses counted when the pointing began: one begun since keeps focus where it is. */
+  /** The person's presses counted when the pointing began: one begun since keeps focus where it is. */
   cardFocusPresses: number;
   /**
-   * The browser a request card's open-browser click handed the captain
+   * The browser a request card's open-browser click handed the person
    * (docs/task-browser.md, "Asking for help"), with the presses counted when
    * the click began: its view puts the window's focus on the page once the
-   * captain holds it, unless a press began since, which decides where focus goes.
+   * person holds it, unless a press began since, which decides where focus goes.
    */
   browserPageFocus: BrowserPageFocus | null;
   /** Current-update news from the owner, with local marks only for legacy or shell-held entries. */
   unreadCardIds: string[];
   /** Cards the project focus holds back off the stack (docs/project-focus.md "The card stack"). */
   heldBackCardIds: string[];
-  /** Held-back cards the captain pointed at: on the stack while the focus they were pointed under holds. */
+  /** Held-back cards the person pointed at: on the stack while the focus they were pointed under holds. */
   letThroughCardIds: string[];
   /** The focus `letThroughCardIds` were pointed under. */
   letThroughFocus: string | null;
   /** False until the first cards snapshot restores its unread cards without a notice pulse. */
   cardsSeeded: boolean;
   /**
-   * The captain's drag on a card's edge, in px, by card: it holds while the
+   * The person's drag on a card's edge, in px, by card: it holds while the
    * card is up and through its revisions, and goes with the card. Shell
    * state only - never a setting, never on the row.
    */
@@ -184,11 +184,11 @@ export type StackSlice = {
    * Opens or focuses one task's front stack entry, from the card `from`
    * names when it was the card's key or its Show Info (docs/task-card-tabs.md,
    * "From a card"), showing the record's `view`: Info, unless its Cards or
-   * Activity tab was chosen (INF-2261).
+   * Activity tab was chosen.
    */
   openRecord: (taskId: string, from?: EntryFrom, view?: RecordView) => void;
   /**
-   * Opens or focuses a closed card's front stack entry, read-only (FI3-579),
+   * Opens or focuses a closed card's front stack entry, read-only,
    * from the entry `from` names, which Hide returns to while it is up.
    */
   openPastCard: (cardId: string, from?: EntryFrom) => void;
@@ -196,7 +196,7 @@ export type StackSlice = {
    * Shows the conversation (docs/composer.md "The conversation"), at its
    * newest round, with `at: "older"` at the older round the strip shows,
    * or with `round` at that round's id, which it outlines for a moment.
-   * Opening it tells the Firstmate nothing.
+   * Opening it tells the GM nothing.
    */
   openConversation: (entry?: ConversationEntry) => void;
   /** Closes the conversation: the view it stood over shows again. */
@@ -220,17 +220,17 @@ export type StackSlice = {
   /** Closes one task's browser view wherever it sits; its browser keeps running. */
   closeBrowserView: (taskId: string) => void;
   /**
-   * Opens or focuses one task's Crewmate tab at the front, in place of its
-   * record or browser view (docs/task-card-tabs.md, "The Crewmate tab"),
-   * from the card `from` names when it was the card's Show Crewmate.
+   * Opens or focuses one task's Helper tab at the front, in place of its
+   * record or browser view (docs/task-card-tabs.md, "The Helper tab"),
+   * from the card `from` names when it was the card's Show Helper.
    */
-  openCrewmateView: (taskId: string, from?: EntryFrom) => void;
-  /** Closes one task's Crewmate tab wherever it sits; its crewmate is never told. */
-  closeCrewmateView: (taskId: string) => void;
+  openHelperView: (taskId: string, from?: EntryFrom) => void;
+  /** Closes one task's Helper tab wherever it sits; its helper is never told. */
+  closeHelperView: (taskId: string) => void;
   /**
    * Puts one of a panel's cards up, or revises the open one with its id
    * (docs/ui-plugins.md, "A panel's cards"), and answers its id. From the
-   * captain's own click or key (`front`) it comes to the front; otherwise
+   * person's own click or key (`front`) it comes to the front; otherwise
    * it waits behind the entry he is reading, marked new. Throws, with the
    * reason, past the panel's bound of open cards.
    */
@@ -243,7 +243,7 @@ export type StackSlice = {
   aimPanelCard: (panel: string, id: string, taskId: string | null) => void;
   /** Takes every card of a panel off the stack: it was removed, or the panels went off. */
   closePanelCards: (panel: string) => void;
-  /** Hide or Esc: closes the conversation, or the shown record, past card, browser view, Crewmate tab or panel card, if one is shown. */
+  /** Hide or Esc: closes the conversation, or the shown record, past card, browser view, Helper tab or panel card, if one is shown. */
   closeRecord: () => void;
   /** Closes one held view wherever it sits, as its own Hide does; the shown entry stays shown unless it was that view. */
   closeHeldEntry: (entryId: string) => void;
@@ -253,7 +253,7 @@ export type StackSlice = {
   closePastCard: (cardId: string) => void;
   /**
    * Brings a stacked card to the front; false when it is not on the stack.
-   * It takes focus once it appears unless the captain began a press since
+   * It takes focus once it appears unless the person began a press since
    * `since`, his presses counted when the pointing began (app/presses.ts):
    * by default, now.
    */
@@ -265,7 +265,7 @@ export type StackSlice = {
   applyCards: (cards: Card[], from?: "owner" | "window") => void;
   /**
    * The updates this window reported seen and the owner has not shown seen
-   * yet (INF-4541, the intent table's `seen`): drawn read at once, so "N new"
+   * yet (the intent table's `seen`): drawn read at once, so "N new"
    * and the arrows' dots skip them before the owner's mark comes back.
    * Window memory only.
    */
@@ -280,28 +280,28 @@ export type StackSlice = {
   }) => SeenIntent | undefined;
   /** The owner did not take a sighting: its card reads as the owner says again. */
   unseeUpdate: (intent: SeenIntent) => void;
-  /** The captain dragged a card's edge; null returns it to the width the host decided. */
+  /** The person dragged a card's edge; null returns it to the width the host decided. */
   dragCard: (cardId: string, width: number | null) => void;
   /** Holds back, or lets back, the cards the project focus names as it moves (docs/project-focus.md). */
   applyHold: () => void;
   /**
    * Cards this window just put aside all at once, drawn put aside until the
    * owner's snapshot says so, so the stage drops once rather than card by
-   * card (INF-4002). Window memory only.
+   * card. Window memory only.
    */
   goingAsideCardIds: string[];
   /**
-   * Put every card aside (INF-4002): every entry on the stack gets what its
+   * Put every card aside: every entry on the stack gets what its
    * own minus does - a card is put aside or, ended, closed, and a held view
    * hides - in one move. Cards the project focus holds back stay as they are.
    */
   putEveryCardAside: () => void;
-  /** Brings back every card put aside that the project focus lets through (INF-4002). */
+  /** Brings back every card put aside that the project focus lets through. */
   bringBackEveryCard: () => void;
-  /** The pager's arrows, going round past either end (INF-4541). */
+  /** The pager's arrows, going round past either end. */
   prevCard: () => void;
   nextCard: () => void;
-  /** "N new": shows the first new card in the pager's order besides the shown one (INF-4541). */
+  /** "N new": shows the first new card in the pager's order besides the shown one. */
   showNewCard: (visibleId?: string) => void;
   /** What "N new" remembers of the cards still new (`newCardIndex`). Window memory only. */
   newPass: NewPass;
@@ -313,8 +313,8 @@ export type StackSlice = {
 export type SeenIntent = Extract<CardIntent, { kind: "seen" }>;
 
 /**
- * One arrow step `dir` from the shown entry, going round past either end
- * (INF-4541). The pager counts the stack alone: from the conversation it
+ * One arrow step `dir` from the shown entry, going round past either end.
+ * The pager counts the stack alone: from the conversation it
  * steps to the stack, at the entry it held.
  */
 function pageTo(s: ShellState, dir: 1 | -1): Partial<ShellState> {
@@ -367,7 +367,7 @@ function withoutConversation(s: ShellState): Partial<ShellState> {
   };
 }
 
-/** The cards the captain let through, while the focus they were pointed under still holds. */
+/** The cards the person let through, while the focus they were pointed under still holds. */
 function letThroughUnder(s: Pick<ShellState, "letThroughCardIds" | "letThroughFocus">): string[] {
   return s.letThroughFocus === heldProjectFocus() || s.letThroughCardIds.length === 0
     ? s.letThroughCardIds
@@ -514,7 +514,7 @@ type AsideState = Pick<ShellState, "cards"> &
 
 /**
  * The cards put aside that Put every card aside or bring them back would
- * bring back (INF-4002): on the stage but for being put aside, let through
+ * bring back: on the stage but for being put aside, let through
  * by the project focus, and not being put aside by this window right now.
  */
 export function cardsPutAside(s: AsideState): Card[] {
@@ -835,18 +835,18 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       set((s) =>
         closeHeld(s, (record) => "browserTaskId" in record && record.browserTaskId === taskId),
       ),
-    openCrewmateView: (taskId, from) =>
+    openHelperView: (taskId, from) =>
       set((s) =>
         toFront(
           s,
-          { crewmateTaskId: taskId, ...(from ? { from } : {}) },
-          // One entry per task: the Crewmate tab replaces its other tabs.
+          { helperTaskId: taskId, ...(from ? { from } : {}) },
+          // One entry per task: the Helper tab replaces its other tabs.
           (record) => isTaskTab(record, taskId),
         ),
       ),
-    closeCrewmateView: (taskId) =>
+    closeHelperView: (taskId) =>
       set((s) =>
-        closeHeld(s, (record) => "crewmateTaskId" in record && record.crewmateTaskId === taskId),
+        closeHeld(s, (record) => "helperTaskId" in record && record.helperTaskId === taskId),
       ),
     emitPanelCard: (panel, card, front) => {
       const before = get();
@@ -917,7 +917,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       else if (entry?.pastCardId) get().closePastCard(entry.pastCardId);
       else if (entry && isHeldEntry(entry)) {
         // A card docked beside the page with a reply waiting on its
-        // crewmate goes aside with the view, as any replied-under card is
+        // helper goes aside with the view, as any replied-under card is
         // put aside, so it comes back when the answer lands
         // (docs/card-threads.md, "The waiting line").
         const docked = dockedCardOf(get().cards, entry)?.card;

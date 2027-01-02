@@ -71,7 +71,7 @@ export type DevicePairingOptions = {
   port?: number;
   /**
    * The number of the macOS user the home runs as, which a computer that
-   * runs work on this Mac may not run as (docs/helper.md). This process's
+   * runs work on this Mac may not run as (docs/work-mode.md). This process's
    * own unless a test, which has one user to run as, stands in another.
    */
   ownUid?: number;
@@ -103,8 +103,8 @@ export type DevicePairingOptions = {
   firewall?: () => Promise<HomeFirewall | null>;
   /**
    * False on a home that cannot set a computer up by its address (a Windows
-   * PC, whose own ssh keeps no control connection): Devices and the first
-   * mate offer the link and the command there instead.
+   * PC, whose own ssh keeps no control connection): Devices and the
+   * GM offer the link and the command there instead.
    */
   addsByAddress?: false;
   /**

@@ -59,7 +59,7 @@ function ratio(done: number | undefined, total: number | undefined): number {
  * task that turns up while the tasks move, or when a wait says a step again
  * with the count it had before orders still on their way answered. The
  * start fills by the destination's arrive short of full, and whole only
- * once the first mate runs there, so the share reaches the whole only then.
+ * once the GM runs there, so the share reaches the whole only then.
  */
 export class MoveSteps {
   private readonly steps: HomeMoveStep[];
@@ -200,7 +200,7 @@ export class MoveSteps {
    * Where the destination's arrive stands, as it answered
    * (`home-move-arrive-steps`): each of its steps fills a quarter of the
    * start by its own count, short of full, since the start ends only once
-   * the first mate runs there. An answer after the start ended, or after the
+   * the GM runs there. An answer after the start ended, or after the
    * move failed, says nothing.
    */
   arriving(answer: HomeArriveStep): void {
@@ -235,7 +235,7 @@ export class MoveSteps {
     if (step && step.state !== "done") step.state = "failed";
   }
 
-  /** The first mate runs on the destination: every step is done. */
+  /** The GM runs on the destination: every step is done. */
   moved(): void {
     const now = this.now();
     this.at = HOME_MOVE_STEPS.length - 1;

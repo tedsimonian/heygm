@@ -23,7 +23,7 @@ import { TaskService } from "./taskService";
 /**
  * The task graph (task-system P2, design sections 7 to 9): hierarchy with
  * the ancestor walk, blocks edges with cycle refusal, the ready query, the
- * parent close rule, project moves, and the crewmate's follow-up. Every
+ * parent close rule, project moves, and the helper's follow-up. Every
  * assertion reads the record back through the service.
  */
 
@@ -49,7 +49,7 @@ function setup() {
 }
 
 describe("the task graph (task-system P2)", () => {
-  // INF-87 P1: the captain chose the existing lanes, not a separate permission mark.
+  // An earlier task P1: the person chose the existing lanes, not a separate permission mark.
   it.each(["backlog", "on-request edit"] as const)(
     "%s keeps an approved piece waiting even after late classification",
     (change) => {
@@ -59,7 +59,7 @@ describe("the task graph (task-system P2)", () => {
         parentId: parent.id,
         shape: { kind: "research", deliverable: "answer" },
       });
-      tasks.close(answer.id, { status: "done", reason: "answered", actor: "captain" });
+      tasks.close(answer.id, { status: "done", reason: "answered", actor: "person" });
       const piece = work("piece", {
         parentId: parent.id,
         shape: { kind: "implement", basis: answer.key },
@@ -67,11 +67,11 @@ describe("the task graph (task-system P2)", () => {
       });
       expect(tasks.graph.listReady().map((row) => row.id)).toContain(piece.id);
       if (change === "backlog")
-        expect(tasks.starts.setQueued(piece.id, "unqueue-task", { actor: "captain" })).toEqual({
+        expect(tasks.starts.setQueued(piece.id, "unqueue-task", { actor: "person" })).toEqual({
           ok: true,
           changed: true,
         });
-      else tasks.updateFields(piece.id, { startPolicy: "on-request" }, "firstmate");
+      else tasks.updateFields(piece.id, { startPolicy: "on-request" }, "gm");
       tasks.placement.recordShape(piece.id, piece.shape!, null);
       expect(queryTasks(tasks, { key: piece.key }).rows[0]).toMatchObject({
         status: "open",
@@ -123,13 +123,13 @@ describe("the task graph (task-system P2)", () => {
         deadBlocker: true,
       });
       // Unlinking the dead edge frees it; a held row is never listed dead.
-      tasks.graph.unlink("doomed", "dependent", "blocks", "firstmate");
+      tasks.graph.unlink("doomed", "dependent", "blocks", "gm");
       expect(tasks.graph.listDeadBlocked()).toEqual([]);
       expect(tasks.graph.listReady().map((r) => r.id)).toEqual(["dependent"]);
     });
   });
 
-  // INF-4517 piece 3, the captain's "a part starts \"When the part before it is approved to merge\"".
+  // The person's "a part starts \"When the part before it is approved to merge\"".
   describe("a part that starts at approval", () => {
     const APPROVED = "0f3c9a1e4b7d2c6a8e5f1b3d9c7a2e4f6b8d0c1a";
     // Batched pull requests: the line holds the later part's merge behind the earlier part.
@@ -145,7 +145,7 @@ describe("the task graph (task-system P2)", () => {
           version: 1,
           id: `approval-${id}`,
           generation: 1,
-          issuer: "captain",
+          issuer: "person",
           at: 1,
           card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
           target: {
@@ -240,7 +240,7 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.blockersHoldingClose("later")).toEqual([]);
     });
 
-    // The captain's choice on the review's question: an earlier part counts as merged only
+    // The person's choice on the review's question: an earlier part counts as merged only
     // when a merge closed it, never a done close that revoked its approval.
     it("counts an earlier part as merged only when a merge closed it", () => {
       const { tasks, work } = setup();
@@ -255,7 +255,7 @@ describe("the task graph (task-system P2)", () => {
       expect(TaskGraph.mergedAt(tasks.get(second.id)!)).toBeUndefined();
     });
 
-    // INF-5297's review: a part follows the newest version its base's approval covers, so it
+    // A review: a part follows the newest version its base's approval covers, so it
     // starts on that version and the base counts as merged at the version that merged.
     it("starts on the version a kept repair moved the approval to, and counts the merge at the version that merged", () => {
       const { tasks, work } = setup();
@@ -280,13 +280,13 @@ describe("the task graph (task-system P2)", () => {
       tasks.starts.dispatch(id, {
         workspace: { repoDir: "", worktreeDir: "", branch: "" },
         accountId: null,
-        assignee: "crewmate",
+        assignee: "helper",
       });
       tasks.placement.setBuiltOn(id, { task: base.task.key, branch: base.branch, head: base.head });
       return base;
     };
 
-    // INF-5269's plan, part 2, the captain's "default-on" answer: on batched pull requests
+    // A plan, part 2, the person's "default-on" answer: on batched pull requests
     // every dependency starts the later task at its approval, down a whole chain, with no mark.
     it("starts each part of an unmarked chain at the approval of the part under it, three deep", () => {
       const { tasks, work } = setup();
@@ -345,7 +345,7 @@ describe("the task graph (task-system P2)", () => {
       ).toEqual(["direct", "release"]);
     });
 
-    // INF-6776 part 1, the captain's pick "Its own task, waiting on every task that does
+    // The person's pick "Its own task, waiting on every task that does
     // the work": an outside action must follow work that merged, so no approval starts
     // a side-effect task or releases its close, a wait added later included.
     it("starts a side-effect task only once every wait merged, a wait linked later too", () => {
@@ -357,7 +357,7 @@ describe("the task graph (task-system P2)", () => {
         shape: { ...BATCHED, kind: "implement", side_effect: true },
       });
       work("ordinary", { blockedBy: ["first"], shape: { ...BATCHED, kind: "implement" } });
-      tasks.graph.link(second.id, "close-item", "blocks", "firstmate");
+      tasks.graph.link(second.id, "close-item", "blocks", "gm");
 
       approve(tasks, first.id);
       approve(tasks, second.id);
@@ -383,8 +383,8 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.listReady().map((r) => r.id)).toContain("close-item");
     });
 
-    // INF-7198's plan, part 3: when every wait ends with nothing merged, there is nothing
-    // for the outside action to tell, so the task stays unstarted for the first mate.
+    // A plan, part 3: when every wait ends with nothing merged, there is nothing
+    // for the outside action to tell, so the task stays unstarted for the GM.
     it("keeps a side-effect task unstarted when every wait closed with nothing merged", () => {
       const { tasks, work } = setup();
       const plan = work("plan", { startPolicy: "on-request" });
@@ -405,14 +405,14 @@ describe("the task graph (task-system P2)", () => {
       const record = tasks.get(tell.id)!;
       expect(tasks.graph.flagsOf(record)).toMatchObject({ blocked: false, ready: false });
       expect(tasks.graph.awaitsStart(record)).toBe(true);
-      // The careful review's finding f2: its queue line says only the first mate starts it.
+      // The careful review's finding f2: its queue line says only the GM starts it.
       expect(queryTasks(tasks, { key: tell.key }).rows[0]?.waiting).toMatch(
         /^Waiting for the GM’s go · /,
       );
 
       // One wait that merged is work to tell: the task starts.
       const fix = work("fix", { startPolicy: "on-request" });
-      tasks.graph.link(fix.id, tell.id, "blocks", "firstmate");
+      tasks.graph.link(fix.id, tell.id, "blocks", "gm");
       tasks.close(fix.id, { status: "done", reason: "merged", actor: "host" });
       expect(tasks.graph.listNothingMerged()).toEqual([]);
       expect(tasks.graph.listReady().map((r) => r.id)).toContain(tell.id);
@@ -437,7 +437,7 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.listReady().map((r) => r.id)).toContain(tell.id);
     });
 
-    // INF-7198's plan, part 3: a wait whose answer carries on in another task moves to
+    // A plan, part 3: a wait whose answer carries on in another task moves to
     // that task, as a replaced task's wait does.
     it("moves a side-effect task's answered wait to the work built on the answer", () => {
       const { tasks, work } = setup();
@@ -447,7 +447,7 @@ describe("the task graph (task-system P2)", () => {
         shape: { kind: "unclear", side_effect: true },
       });
       tasks.close(plan.id, { status: "done", reason: "answered", actor: "host" });
-      // Nothing is built on the plan yet: nothing moves, and the task waits for the first mate.
+      // Nothing is built on the plan yet: nothing moves, and the task waits for the GM.
       expect(tasks.graph.carryAnswers("host")).toEqual([]);
       expect(tasks.graph.listNothingMerged().map(({ record }) => record.id)).toEqual([tell.id]);
 
@@ -459,7 +459,7 @@ describe("the task graph (task-system P2)", () => {
         startPolicy: "on-request",
         shape: { kind: "implement", basis: plan.key },
       });
-      tasks.close(stale.id, { status: "dropped", reason: "cancelled", actor: "firstmate" });
+      tasks.close(stale.id, { status: "dropped", reason: "cancelled", actor: "gm" });
       const moves = tasks.graph.carryAnswers("host");
       expect(
         moves.map(({ waiter, from, to }) => [waiter.id, from.id, to.map((t) => t.id)]),
@@ -504,7 +504,7 @@ describe("the task graph (task-system P2)", () => {
         shape: { ...shape, needs_merge: [old.key] },
       });
       const replace = (from: string, to: string) =>
-        tasks.dropWithChildren(from, { reason: "moved", actor: "firstmate", replacedBy: to });
+        tasks.dropWithChildren(from, { reason: "moved", actor: "gm", replacedBy: to });
       replace(old.id, fresh.id);
       expect(tasks.graph.blockers(release.id).map((r) => r.id)).toEqual([fresh.id]);
       expect(tasks.get(release.id)?.shape?.needs_merge).toEqual([fresh.key]);
@@ -523,7 +523,7 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.carryWait(fresh.id, next.id, carrier.id, "host", 1)).toBe(true);
       expect(tasks.get(next.id)?.shape?.needs_merge).toEqual([carrier.key]);
       approve(tasks, carrier.id);
-      tasks.updateFields(next.id, { startPolicy: "when-ready" }, "firstmate");
+      tasks.updateFields(next.id, { startPolicy: "when-ready" }, "gm");
       expect(tasks.graph.listReady().map((r) => r.id)).toEqual([]);
     });
 
@@ -536,14 +536,14 @@ describe("the task graph (task-system P2)", () => {
         blockedBy: ["first"],
         shape: { ...BATCHED, kind: "implement", needs_merge: [first.key] },
       });
-      expect(tasks.graph.unlink(first.id, release.id, "blocks", "firstmate")).toBe(true);
+      expect(tasks.graph.unlink(first.id, release.id, "blocks", "gm")).toBe(true);
       expect(tasks.get(release.id)?.shape?.needs_merge).toBeUndefined();
-      tasks.graph.link(first.id, release.id, "blocks", "firstmate");
+      tasks.graph.link(first.id, release.id, "blocks", "gm");
       approve(tasks, first.id);
       expect(tasks.graph.listReady().map((r) => r.id)).toEqual([release.id]);
     });
 
-    // The captain's default-on rule: a start mark whose wait merged no longer chooses, and
+    // The person's default-on rule: a start mark whose wait merged no longer chooses, and
     // the part starts at the approval of its other wait.
     it("follows the default rule once the wait its start mark names has merged", () => {
       const { tasks, work } = setup();
@@ -559,7 +559,7 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.approvedBase(tasks.get("later")!)?.task.id).toBe(second.id);
     });
 
-    // INF-7341's plan, part 2: "a part waiting on a plan whose card declared parts stays
+    // A plan, part 2: "a part waiting on a plan whose card declared parts stays
     // unstarted when that plan closes answered", on the approval path as on the plain one.
     it("keeps a part unstarted at its base's approval while it also waits on an answered plan's parts", () => {
       const { tasks, work } = setup();
@@ -615,22 +615,22 @@ describe("the task graph (task-system P2)", () => {
       work("a");
       work("b", { blockedBy: ["a"] });
       work("c", { blockedBy: ["b"] });
-      expect(() => tasks.graph.link("c", "a", "blocks", "firstmate")).toThrow(TaskGraphRefusal);
-      expect(() => tasks.graph.link("c", "a", "blocks", "firstmate")).toThrow(
+      expect(() => tasks.graph.link("c", "a", "blocks", "gm")).toThrow(TaskGraphRefusal);
+      expect(() => tasks.graph.link("c", "a", "blocks", "gm")).toThrow(
         /SCR-1 already blocks SCR-3.*would close a cycle/,
       );
-      expect(() => tasks.graph.link("b", "a", "blocks", "firstmate")).toThrow(/close a cycle/);
-      expect(() => tasks.graph.link("a", "a", "blocks", "firstmate")).toThrow(/linked to itself/);
+      expect(() => tasks.graph.link("b", "a", "blocks", "gm")).toThrow(/close a cycle/);
+      expect(() => tasks.graph.link("a", "a", "blocks", "gm")).toThrow(/linked to itself/);
       expect(tasks.graph.blockers("a")).toEqual([]);
       expect(tasks.timeline("a").map((e) => e.kind)).toEqual(["created"]);
       // Informational edges never cycle-check: related both ways is fine.
-      expect(tasks.graph.link("c", "a", "related", "firstmate")).toBe(true);
-      expect(tasks.graph.link("a", "c", "related", "firstmate")).toBe(true);
+      expect(tasks.graph.link("c", "a", "related", "gm")).toBe(true);
+      expect(tasks.graph.link("a", "c", "related", "gm")).toBe(true);
       expect(() => work("d", { blockedBy: ["nope"] })).toThrow(/Unknown task/);
       expect(tasks.get("d")).toBeUndefined();
     });
 
-    // INF-3167, from the loop INF-3140 found: a parent waits on its own
+    // From the loop an earlier task found: a parent waits on its own
     // parts until they close, so the loop check counts each live task's
     // open parts among its prerequisites, at a link and at a re-parent.
     it("refuses a parent waiting on itself through its own part, and keeps a parent waiting on its part", () => {
@@ -639,10 +639,8 @@ describe("the task graph (task-system P2)", () => {
       const child = work("child", { parentId: "parent" });
       // The parent blocking its own part: the part would wait on the parent,
       // which waits on the part until it closes.
-      expect(() => tasks.graph.link("parent", "child", "blocks", "firstmate")).toThrow(
-        TaskGraphRefusal,
-      );
-      expect(() => tasks.graph.link("parent", "child", "blocks", "firstmate")).toThrow(
+      expect(() => tasks.graph.link("parent", "child", "blocks", "gm")).toThrow(TaskGraphRefusal);
+      expect(() => tasks.graph.link("parent", "child", "blocks", "gm")).toThrow(
         new RegExp(
           `^Refused: Circular wait: ${child.key} → ${parent.key} → ${child.key}\\. A task waits on its own open parts until they close.*split that part into its own task, or fold the waiter into the task it waits on; remove a wait only when it names the wrong task`,
         ),
@@ -650,18 +648,18 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.blockers("child")).toEqual([]);
       // Through other tasks too: work the part waits on cannot wait on the parent.
       const loose = work("loose", { repoId: "r1" });
-      tasks.graph.link("loose", "child", "blocks", "firstmate");
-      expect(() => tasks.graph.link("parent", "loose", "blocks", "firstmate")).toThrow(
+      tasks.graph.link("loose", "child", "blocks", "gm");
+      expect(() => tasks.graph.link("parent", "loose", "blocks", "gm")).toThrow(
         new RegExp(
           `^Refused: Circular wait: ${loose.key} → ${parent.key} → ${child.key} → ${loose.key}\\.`,
         ),
       );
       // A closed part holds its parent no more, so it closes no loop.
-      tasks.close("child", { status: "dropped", reason: "cancelled", actor: "firstmate" });
-      expect(tasks.graph.link("parent", "loose", "blocks", "firstmate")).toBe(true);
+      tasks.close("child", { status: "dropped", reason: "cancelled", actor: "gm" });
+      expect(tasks.graph.link("parent", "loose", "blocks", "gm")).toBe(true);
       // The parent waiting on its part is the containment it already has.
       work("part", { parentId: "parent" });
-      expect(tasks.graph.link("part", "parent", "blocks", "firstmate")).toBe(true);
+      expect(tasks.graph.link("part", "parent", "blocks", "gm")).toBe(true);
       expect(tasks.graph.blockers("parent").map((row) => row.id)).toEqual(["part"]);
     });
 
@@ -670,9 +668,9 @@ describe("the task graph (task-system P2)", () => {
       const parent = work("parent", { repoId: "r1" });
       const loose = work("loose", { repoId: "r1" });
       // loose waits on parent; under parent it would hold the close it waits for.
-      tasks.graph.link("parent", "loose", "blocks", "firstmate");
-      expect(() => tasks.setParent("loose", "parent", "firstmate")).toThrow(TaskGraphRefusal);
-      expect(() => tasks.setParent("loose", "parent", "firstmate")).toThrow(
+      tasks.graph.link("parent", "loose", "blocks", "gm");
+      expect(() => tasks.setParent("loose", "parent", "gm")).toThrow(TaskGraphRefusal);
+      expect(() => tasks.setParent("loose", "parent", "gm")).toThrow(
         new RegExp(
           `^Refused: ${parent.key} would wait on its part ${loose.key}, which already waits on it\\. Circular wait: ${parent.key} → ${loose.key} → ${parent.key}\\.`,
         ),
@@ -680,8 +678,8 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.get("loose")?.parentId).toBeNull();
       // The other way round, a part its parent waits on, is accepted.
       work("other", { repoId: "r1" });
-      tasks.graph.link("other", "parent", "blocks", "firstmate");
-      tasks.setParent("other", "parent", "firstmate");
+      tasks.graph.link("other", "parent", "blocks", "gm");
+      tasks.setParent("other", "parent", "gm");
       expect(tasks.get("other")?.parentId).toBe("parent");
     });
 
@@ -694,7 +692,7 @@ describe("the task graph (task-system P2)", () => {
       });
       // A review reading the builder's branch waits on nothing the builder
       // waits on: the builder may block it without closing a loop.
-      expect(tasks.graph.link("builder", "review", "blocks", "firstmate")).toBe(true);
+      expect(tasks.graph.link("builder", "review", "blocks", "gm")).toBe(true);
       expect(tasks.graph.blockers("review").map((row) => row.id)).toEqual(["builder"]);
     });
   });
@@ -710,20 +708,20 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.ancestors("grandchild").map((r) => r.id)).toEqual(["child", "parent"]);
       expect(tasks.graph.children("parent").map((r) => r.id)).toEqual(["child"]);
       expect(tasks.graph.descendants("parent").map((r) => r.id)).toEqual(["child", "grandchild"]);
-      expect(() => tasks.setParent("parent", "grandchild", "firstmate")).toThrow(TaskGraphRefusal);
-      expect(() => tasks.setParent("parent", "grandchild", "firstmate")).toThrow(
+      expect(() => tasks.setParent("parent", "grandchild", "gm")).toThrow(TaskGraphRefusal);
+      expect(() => tasks.setParent("parent", "grandchild", "gm")).toThrow(
         /already under NIA-1; making it the parent would close a cycle/,
       );
-      expect(() => tasks.setParent("parent", "parent", "firstmate")).toThrow(/own parent/);
+      expect(() => tasks.setParent("parent", "parent", "gm")).toThrow(/own parent/);
       expect(tasks.get("parent")?.parentId).toBeNull();
       expect(grandchild.parentId).toBe("child");
-      tasks.setParent("grandchild", "parent", "firstmate");
+      tasks.setParent("grandchild", "parent", "gm");
       expect(tasks.get("grandchild")?.parentId).toBe("parent");
       expect(tasks.timeline("grandchild").at(-1)).toMatchObject({
         kind: "moved",
         text: 'now under "PARENT" (NIA-1)',
       });
-      tasks.setParent("grandchild", null, "firstmate");
+      tasks.setParent("grandchild", null, "gm");
       expect(tasks.get("grandchild")?.parentId).toBeNull();
     });
 
@@ -732,7 +730,7 @@ describe("the task graph (task-system P2)", () => {
       work("repo-parent", { repoId: "r1" });
       work("loose");
       work("loose-child", { parentId: "loose" });
-      tasks.setParent("loose", "repo-parent", "firstmate");
+      tasks.setParent("loose", "repo-parent", "gm");
       expect(tasks.get("loose")).toMatchObject({
         parentId: "repo-parent",
         projectId: "proj-r1",
@@ -746,10 +744,10 @@ describe("the task graph (task-system P2)", () => {
       expect(work("next").key).toBe("SCR-3");
     });
 
-    // INF-8: INF-3 moved from firstmate-3000's project into HeyGM's
-    // kept firstmate-3000, so its pull request would have opened there. A
-    // part bound to a repository of its own keeps it (the captain's answer
-    // to INF-61's F1).
+    // An earlier task moved from heygm's project into HeyGM's
+    // kept heygm, so its pull request would have opened there. A
+    // part bound to a repository of its own keeps it (the person's answer
+    // to an earlier task's F1).
     it("a moved task and the parts that followed its project take the new repository; a part bound to its own keeps it", () => {
       const { db, tasks, work } = setup();
       seedProject(db, {
@@ -759,7 +757,7 @@ describe("the task graph (task-system P2)", () => {
         origin: "https://github.com/tedsimonian/heygm",
         delivery: "direct-pr",
         addedAt: 2,
-        key: "INF",
+        key: "HGM",
       });
       seedProject(db, {
         id: "r3",
@@ -775,14 +773,14 @@ describe("the task graph (task-system P2)", () => {
       const where = (...ids: string[]) =>
         ids.map((id) => [tasks.get(id)?.key, tasks.get(id)?.repoId]);
 
-      // update_task's project, as the Firstmate sends it.
-      expect(tasks.updateFields("step", { project: "INF" }, "firstmate")).toEqual([
-        "moved to heygm as INF-1",
+      // update_task's project, as the GM sends it.
+      expect(tasks.updateFields("step", { project: "HGM" }, "gm")).toEqual([
+        "moved to heygm as HGM-1",
       ]);
       expect(where("step", "part", "own")).toEqual([
-        ["INF-1", "r2"],
-        ["INF-2", "r2"],
-        ["INF-3", "r3"],
+        ["HGM-1", "r2"],
+        ["HGM-2", "r2"],
+        ["HGM-3", "r3"],
       ]);
       expect(tasks.timeline("step").find((event) => event.kind === "moved")?.data).toMatchObject({
         fromRepoId: "r1",
@@ -793,15 +791,15 @@ describe("the task graph (task-system P2)", () => {
       // whatever repository the task had.
       work("loose");
       work("bound", { repoId: "r3" });
-      tasks.updateFields("loose", { parent: "INF-3" }, "firstmate");
-      tasks.updateFields("bound", { parent: "INF-1" }, "firstmate");
+      tasks.updateFields("loose", { parent: "HGM-3" }, "gm");
+      tasks.updateFields("bound", { parent: "HGM-1" }, "gm");
       expect(where("loose", "bound")).toEqual([
-        ["INF-4", "r3"],
-        ["INF-5", "r2"],
+        ["HGM-4", "r3"],
+        ["HGM-5", "r2"],
       ]);
 
       // Scratch has no repository: each task keeps the one it works in.
-      tasks.updateFields("step", { project: "SCR" }, "firstmate");
+      tasks.updateFields("step", { project: "SCR" }, "gm");
       const subtree = [tasks.get("step"), ...tasks.graph.descendants("step")];
       expect(
         Object.fromEntries(subtree.map((row) => [row?.id, [row?.projectId, row?.repoId]])),
@@ -818,13 +816,13 @@ describe("the task graph (task-system P2)", () => {
       db.prepare("DELETE FROM repos WHERE id = 'r2'").run();
       tasks.projects.archiveIfEmpty("proj-r2");
       const before = tasks.get("step");
-      expect(() => tasks.updateFields("step", { project: "INF" }, "firstmate")).toThrow(
+      expect(() => tasks.updateFields("step", { project: "HGM" }, "gm")).toThrow(
         `Refused: heygm was removed, so ${before?.key} cannot move there.`,
       );
       expect(tasks.get("step")).toEqual(before);
     });
 
-    // INF-4220 piece 1: a project may hold several repositories, and a task
+    // A project may hold several repositories, and a task
     // moved into one works in exactly one of them, never a guessed one.
     it("a task moved into a project of several repositories keeps its own there, else takes the one named, else is refused with their names", () => {
       const { db, tasks, work } = setup();
@@ -845,37 +843,33 @@ describe("the task graph (task-system P2)", () => {
       const where = (id: string) => [tasks.get(id)?.key, tasks.get(id)?.repoId];
 
       work("own", { repoId: "r-api" });
-      tasks.updateFields("own", { project: "SCR" }, "firstmate");
-      tasks.updateFields("own", { project: "HBL" }, "firstmate");
+      tasks.updateFields("own", { project: "SCR" }, "gm");
+      tasks.updateFields("own", { project: "HBL" }, "gm");
       expect(where("own")).toEqual(["HBL-2", "r-api"]);
 
       work("elsewhere", { repoId: "r1" });
       const before = tasks.get("elsewhere");
-      expect(() => tasks.updateFields("elsewhere", { project: "HBL" }, "firstmate")).toThrow(
+      expect(() => tasks.updateFields("elsewhere", { project: "HBL" }, "gm")).toThrow(
         `Refused: harbor-ledger holds several repositories (harbor-ledger, harbor-ledger-api), so ${before?.key} cannot move there without one: name its repository.`,
       );
       expect(tasks.get("elsewhere")).toEqual(before);
       expect(() =>
-        tasks.updateFields("elsewhere", { project: "HBL", repository: "wallet" }, "firstmate"),
+        tasks.updateFields("elsewhere", { project: "HBL", repository: "wallet" }, "gm"),
       ).toThrow(
         'Refused: harbor-ledger holds no repository "wallet"; its repositories are harbor-ledger, harbor-ledger-api.',
       );
 
-      tasks.updateFields(
-        "elsewhere",
-        { project: "HBL", repository: "harbor-ledger-api" },
-        "firstmate",
-      );
+      tasks.updateFields("elsewhere", { project: "HBL", repository: "harbor-ledger-api" }, "gm");
       expect(where("elsewhere")).toEqual(["HBL-3", "r-api"]);
 
       // A project of one gives its only repository, as before.
       work("solo", { repoId: "r-api" });
-      tasks.updateFields("solo", { project: "NIA" }, "firstmate");
+      tasks.updateFields("solo", { project: "NIA" }, "gm");
       expect(where("solo")).toEqual([tasks.get("solo")?.key, "r1"]);
       expect(tasks.get("solo")?.key).toMatch(/^NIA-/);
     });
 
-    // INF-6536 finding 1: a repository named alone, within the task's own
+    // A repository named alone, within the task's own
     // project, was dropped without a word.
     it("moves open work to another repository of its own project, keeping its key, and names both repositories when a branch_from crosses them", () => {
       const { db, tasks, work } = setup();
@@ -897,9 +891,9 @@ describe("the task graph (task-system P2)", () => {
       work("relay-part", { repoId: "r-app", parentId: "relay" });
       const key = tasks.get("relay")?.key;
 
-      expect(tasks.updateFields("relay", { repository: "harbor-ledger-api" }, "firstmate")).toEqual(
-        ["moved to the harbor-ledger-api repository"],
-      );
+      expect(tasks.updateFields("relay", { repository: "harbor-ledger-api" }, "gm")).toEqual([
+        "moved to the harbor-ledger-api repository",
+      ]);
       expect(tasks.get("relay")).toMatchObject({ key, repoId: "r-api" });
       expect(tasks.get("relay-part")?.repoId).toBe("r-api");
 
@@ -911,14 +905,14 @@ describe("the task graph (task-system P2)", () => {
         repoId: "r-app",
       });
       expect(() =>
-        tasks.updateFields("started", { repository: "harbor-ledger-api" }, "firstmate"),
+        tasks.updateFields("started", { repository: "harbor-ledger-api" }, "gm"),
       ).toThrow(
         `Refused: ${tasks.get("started")?.key} has started, so it moves to the harbor-ledger-api repository only while it has no commits of its own: its helper stops and it starts again there.`,
       );
 
       work("caller", { repoId: "r-app" });
       expect(() =>
-        tasks.updateFields("caller", { branchFrom: tasks.get("relay")?.key }, "firstmate"),
+        tasks.updateFields("caller", { branchFrom: tasks.get("relay")?.key }, "gm"),
       ).toThrow(
         `branch_from ${key} is in the harbor-ledger-api repository and this task in harbor-ledger; a task branches only from work in its own repository.`,
       );
@@ -944,24 +938,22 @@ describe("the task graph (task-system P2)", () => {
       });
       work("schema", { repoId: "r-app" });
       work("migrate", { repoId: "r-app" });
-      tasks.updateFields("migrate", { branchFrom: "HBL-1" }, "firstmate");
+      tasks.updateFields("migrate", { branchFrom: "HBL-1" }, "gm");
       const before = [tasks.get("schema"), tasks.get("migrate")];
 
-      expect(() =>
-        tasks.updateFields("schema", { repository: "harbor-ledger-api" }, "firstmate"),
-      ).toThrow(
+      expect(() => tasks.updateFields("schema", { repository: "harbor-ledger-api" }, "gm")).toThrow(
         "Refused: HBL-2 branches from HBL-1 and stays in the harbor-ledger repository, so HBL-1 cannot move to the harbor-ledger-api repository; clear or move HBL-2's branch_from first.",
       );
       expect(() =>
-        tasks.updateFields("migrate", { repository: "harbor-ledger-api" }, "firstmate"),
+        tasks.updateFields("migrate", { repository: "harbor-ledger-api" }, "gm"),
       ).toThrow(
         "Refused: HBL-2 branches from HBL-1, which stays in the harbor-ledger repository, so HBL-2 cannot move to the harbor-ledger-api repository; clear its branch_from first.",
       );
       expect([tasks.get("schema"), tasks.get("migrate")]).toEqual(before);
     });
 
-    // INF-6536 finding 1's review: a started task restarting in another
-    // repository keeps the captain's backlog, and the remote rule of a move.
+    // A review: a started task restarting in another
+    // repository keeps the person's backlog, and the remote rule of a move.
     it("restarts started work in another repository back in line, or in the backlog when the backlog held it, and refuses a repository with no remote for a pull request", () => {
       const db = openInMemoryDatabase();
       seedProject(db, {
@@ -1003,7 +995,7 @@ describe("the task graph (task-system P2)", () => {
       const api = { id: "r-api", name: "harbor-ledger-api" };
 
       start("running");
-      tasks.restartInRepository("running", api, "firstmate");
+      tasks.restartInRepository("running", api, "gm");
       expect(tasks.get("running")).toMatchObject({
         status: "open",
         repoId: "r-api",
@@ -1011,8 +1003,8 @@ describe("the task graph (task-system P2)", () => {
       });
 
       start("parked");
-      tasks.starts.setQueued("parked", "unqueue-task", { actor: "captain" });
-      tasks.restartInRepository("parked", api, "firstmate");
+      tasks.starts.setQueued("parked", "unqueue-task", { actor: "person" });
+      tasks.restartInRepository("parked", api, "gm");
       expect(tasks.get("parked")).toMatchObject({
         status: "open",
         repoId: "r-api",
@@ -1027,7 +1019,7 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.repositoryMoveRefusal("ship", api)).toBeUndefined();
     });
 
-    // INF-61's R1: INF-5, moved to Scratch and then to notes, still opened
+    // Moved to Scratch and then to notes, still opened
     // its pull request in heygm.
     it("a task moved through Scratch into another project takes that project's repository, and the parts that followed it", () => {
       const { db, tasks, work } = setup();
@@ -1054,13 +1046,13 @@ describe("the task graph (task-system P2)", () => {
       const where = (...ids: string[]) =>
         ids.map((id) => [tasks.get(id)?.key, tasks.get(id)?.repoId]);
 
-      tasks.updateFields("step", { project: "SCR" }, "firstmate");
+      tasks.updateFields("step", { project: "SCR" }, "gm");
       expect(where("step", "part", "own")).toEqual([
         ["SCR-1", "r1"],
         ["SCR-2", "r1"],
         ["SCR-3", "r3"],
       ]);
-      expect(tasks.updateFields("step", { project: "NOTE" }, "firstmate")).toEqual([
+      expect(tasks.updateFields("step", { project: "NOTE" }, "gm")).toEqual([
         "moved to notes as NOTE-1",
       ]);
       expect(where("step", "part", "own")).toEqual([
@@ -1070,7 +1062,7 @@ describe("the task graph (task-system P2)", () => {
       ]);
     });
 
-    // INF-70: four steps moved on their own into another project stayed
+    // Four steps moved on their own into another project stayed
     // parts of a parent left behind in the first.
     it("refuses to move a part on its own away from its parent's project, writing nothing, unless the same update clears or replaces its parent", () => {
       const { db, tasks, work } = setup();
@@ -1081,7 +1073,7 @@ describe("the task graph (task-system P2)", () => {
       const subtree = () => ["plan", "step", "sub"].map((id) => tasks.get(id));
       const before = subtree();
 
-      expect(() => tasks.updateFields("step", { project: "NOTE" }, "firstmate")).toThrow(
+      expect(() => tasks.updateFields("step", { project: "NOTE" }, "gm")).toThrow(
         `Refused: NIA-2 is a part of NIA-1, which stays in nimbus-api, and a part lives in its parent's project. Move NIA-1 instead, and its parts go with it, or clear NIA-2's parent in the same update_task (parent "") to move it on its own; NIA-1 then no longer waits for it.`,
       );
       expect(subtree()).toEqual(before);
@@ -1090,14 +1082,15 @@ describe("the task graph (task-system P2)", () => {
       expect(work("there", { repoId: "r2" }).key).toBe("NOTE-1");
 
       // A parent where it lands, given in the same update, takes it.
-      expect(
-        tasks.updateFields("step", { project: "NOTE", parent: "NOTE-1" }, "firstmate"),
-      ).toEqual(["moved to notes as NOTE-2", "parent NOTE-1"]);
+      expect(tasks.updateFields("step", { project: "NOTE", parent: "NOTE-1" }, "gm")).toEqual([
+        "moved to notes as NOTE-2",
+        "parent NOTE-1",
+      ]);
       expect(tasks.get("step")).toMatchObject({ projectId: "proj-r2", parentId: "there" });
       expect(tasks.get("sub")).toMatchObject({ key: "NOTE-3", parentId: "step" });
 
       // Its parent cleared in the same update, it moves on its own.
-      expect(tasks.updateFields("step", { project: "NIA", parent: "" }, "firstmate")).toEqual([
+      expect(tasks.updateFields("step", { project: "NIA", parent: "" }, "gm")).toEqual([
         "moved to nimbus-api as NIA-4",
         "parent cleared",
       ]);
@@ -1106,9 +1099,9 @@ describe("the task graph (task-system P2)", () => {
 
       // Naming the parent it already has keeps it apart, so it is refused.
       work("mine", { parentId: "plan" });
-      expect(() =>
-        tasks.updateFields("mine", { project: "NOTE", parent: "NIA-1" }, "firstmate"),
-      ).toThrow(/^Refused: NIA-6 is a part of NIA-1, which stays in nimbus-api/);
+      expect(() => tasks.updateFields("mine", { project: "NOTE", parent: "NIA-1" }, "gm")).toThrow(
+        /^Refused: NIA-6 is a part of NIA-1, which stays in nimbus-api/,
+      );
 
       // A parent that cannot move is not offered; one that closed waits on nothing.
       seedTask(tasks, {
@@ -1120,18 +1113,18 @@ describe("the task graph (task-system P2)", () => {
       });
       const started = tasks.get("running")?.key;
       work("busy", { parentId: "running" });
-      expect(() => tasks.updateFields("busy", { project: "NOTE" }, "firstmate")).toThrow(
+      expect(() => tasks.updateFields("busy", { project: "NOTE" }, "gm")).toThrow(
         `Refused: NIA-8 is a part of ${started}, which stays in nimbus-api, and a part lives in its parent's project. Clear NIA-8's parent in the same update_task (parent "") to move it on its own; ${started} then no longer waits for it.`,
       );
       work("shipped", { repoId: "r1" });
-      tasks.close("shipped", { status: "done", reason: "merged", actor: "captain" });
+      tasks.close("shipped", { status: "done", reason: "merged", actor: "person" });
       work("late", { parentId: "shipped" });
-      expect(() => tasks.updateFields("late", { project: "NOTE" }, "firstmate")).toThrow(
+      expect(() => tasks.updateFields("late", { project: "NOTE" }, "gm")).toThrow(
         `Refused: NIA-10 is a part of NIA-9, which stays in nimbus-api, and a part lives in its parent's project. Clear NIA-10's parent in the same update_task (parent "") to move it on its own.`,
       );
     });
 
-    // INF-61's F3: the captain's answer was to refuse, as a plan is refused.
+    // An earlier task's F3: the person's answer was to refuse, as a plan is refused.
     it("refuses to move a task asked to ship as a pull request into a project whose repository has no remote", () => {
       const db = openInMemoryDatabase();
       seedProject(db, {
@@ -1141,7 +1134,7 @@ describe("the task graph (task-system P2)", () => {
         origin: "https://github.com/tedsimonian/heygm.git",
         delivery: "direct-pr",
         addedAt: 1,
-        key: "INF",
+        key: "HGM",
       });
       seedProject(db, {
         id: "r2",
@@ -1163,14 +1156,14 @@ describe("the task graph (task-system P2)", () => {
       });
 
       const before = [tasks.get("site"), tasks.get("ship")];
-      expect(() => tasks.updateFields("site", { project: "NOTE" }, "firstmate")).toThrow(
-        "Refused: INF-2 asks to ship as a pull request (direct-pr), and notes has no remote to open one on, so INF-2 cannot move there. Configure a remote for notes, or set INF-2's delivery to local-only first.",
+      expect(() => tasks.updateFields("site", { project: "NOTE" }, "gm")).toThrow(
+        "Refused: HGM-2 asks to ship as a pull request (direct-pr), and notes has no remote to open one on, so HGM-2 cannot move there. Configure a remote for notes, or set HGM-2's delivery to local-only first.",
       );
       expect([tasks.get("site"), tasks.get("ship")]).toEqual(before);
       expect(tasks.timeline("ship").map((event) => event.kind)).toEqual(["created"]);
 
-      tasks.updateFields("ship", { policies: { delivery: "local-only" } }, "firstmate");
-      expect(tasks.updateFields("site", { project: "NOTE" }, "firstmate")).toEqual([
+      tasks.updateFields("ship", { policies: { delivery: "local-only" } }, "gm");
+      expect(tasks.updateFields("site", { project: "NOTE" }, "gm")).toEqual([
         "moved to notes as NOTE-1",
       ]);
       expect(tasks.get("ship")).toMatchObject({ key: "NOTE-2", repoId: "r2" });
@@ -1180,12 +1173,12 @@ describe("the task graph (task-system P2)", () => {
       const { tasks, work } = setup();
       seedTask(tasks, { id: "running", title: "running", status: "running", worktreeDir: "/wt" });
       work("repo-parent", { repoId: "r1" });
-      expect(() => tasks.moveToProject("running", "proj-r1", "firstmate")).toThrow(
+      expect(() => tasks.moveToProject("running", "proj-r1", "gm")).toThrow(
         /is active and cannot move/,
       );
       work("container");
       work("started-child", { parentId: "container", status: "active" });
-      expect(() => tasks.setParent("container", "repo-parent", "firstmate")).toThrow(
+      expect(() => tasks.setParent("container", "repo-parent", "gm")).toThrow(
         /its child .* is active/,
       );
       expect(tasks.get("container")).toMatchObject({ parentId: null, projectId: "scratch" });
@@ -1215,7 +1208,7 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.closeRefusal("c1")).toBeUndefined();
       const dropped = tasks.dropWithChildren("parent", {
         reason: "the user changed course",
-        actor: "firstmate",
+        actor: "gm",
       });
       expect(dropped.map((r) => r.id)).toEqual(["c2a", "c2"]);
       expect(tasks.get("c2a")).toMatchObject({ status: "dropped", closedReason: "superseded" });
@@ -1227,17 +1220,17 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.closeRefusal("parent")).toBeUndefined();
     });
 
-    it("drops never-started work for the captain, keeping its open parts planned", () => {
+    it("drops never-started work for the person, keeping its open parts planned", () => {
       const { tasks, work } = setup();
       const leaf = work("leaf");
       const waiter = work("waiter");
-      tasks.graph.link(leaf.id, waiter.id, "blocks", "captain");
-      tasks.graph.link(leaf.id, waiter.id, "related", "captain");
+      tasks.graph.link(leaf.id, waiter.id, "blocks", "person");
+      tasks.graph.link(leaf.id, waiter.id, "related", "person");
       const review = dropReviewKeys(tasks.dropEffects(leaf.id));
       expect(review.waiting).toEqual([waiter.key]);
       expect(
         tasks.starts.dropUnstarted(leaf.id, {
-          actor: "captain",
+          actor: "person",
           review: { ...review, waiting: [] },
         }),
       ).toEqual({
@@ -1246,7 +1239,7 @@ describe("the task graph (task-system P2)", () => {
       });
       expect(tasks.get(leaf.id)?.status).toBe("open");
 
-      expect(tasks.starts.dropUnstarted(leaf.id, { actor: "captain", review })).toEqual({
+      expect(tasks.starts.dropUnstarted(leaf.id, { actor: "person", review })).toEqual({
         ok: true,
       });
       expect(tasks.get(leaf.id)).toMatchObject({
@@ -1254,18 +1247,18 @@ describe("the task graph (task-system P2)", () => {
         closedReason: "cancelled",
       });
       expect(tasks.timeline(leaf.id).at(-1)).toMatchObject({
-        actor: "captain",
+        actor: "person",
         text: `dropped - ${NO_LONGER_WANTED}`,
         data: { beforeStart: true, status: "dropped", reason: "cancelled" },
       });
       expect(tasks.get(waiter.id)?.status).toBe("open");
       expect(tasks.graph.blockers(waiter.id).map((row) => row.id)).toEqual([leaf.id]);
       expect(tasks.graph.linksTo(waiter.id).some((link) => link.type === "related")).toBe(true);
-      expect(tasks.starts.dropUnstarted(leaf.id, { actor: "captain", review })).toMatchObject({
+      expect(tasks.starts.dropUnstarted(leaf.id, { actor: "person", review })).toMatchObject({
         ok: false,
       });
 
-      // The one drop (INF-3169's piece 4, the captain's pick "Also fold the
+      // The one drop (the person's pick "Also fold the
       // three into one drop") keeps open parts planned and never cascades.
       const parent = work("parent");
       const openPart = work("part", { parentId: parent.id });
@@ -1275,12 +1268,12 @@ describe("the task graph (task-system P2)", () => {
       expect(parentReview.parts).toEqual([openPart.key]);
       expect(
         tasks.starts.dropUnstarted(parent.id, {
-          actor: "captain",
+          actor: "person",
           review: { ...parentReview, parts: [] },
         }),
       ).toEqual({ ok: false, text: DROP_REVIEW_STALE });
       expect(
-        tasks.starts.dropUnstarted(parent.id, { actor: "captain", review: parentReview }),
+        tasks.starts.dropUnstarted(parent.id, { actor: "person", review: parentReview }),
       ).toEqual({
         ok: true,
       });
@@ -1289,19 +1282,19 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.get(closedPart.id)?.status).toBe("done");
     });
 
-    it("queues and unqueues never-started work on the captain's word, and refuses started work and parents without writing", () => {
+    it("queues and unqueues never-started work on the person's word, and refuses started work and parents without writing", () => {
       const { db, tasks, work, tick } = setup();
       const blocker = work("blocker");
       const leaf = work("leaf", { startPolicy: "on-request", priority: 2 });
-      tasks.graph.link(blocker.id, leaf.id, "blocks", "captain");
+      tasks.graph.link(blocker.id, leaf.id, "blocks", "person");
       tasks.placement.setGate(leaf.id, { kind: "at-time", until: 9_999_999 }, "held for later");
       const before = tasks.get(leaf.id);
       tick();
 
       // Queue: the start policy alone changes; its blocker, hold, priority,
-      // project and parent stay, and the history says so in the captain's words.
+      // project and parent stay, and the history says so in the person's words.
       expect(
-        tasks.starts.setQueued(leaf.id, "queue-task", { actor: "captain", via: "task-card" }),
+        tasks.starts.setQueued(leaf.id, "queue-task", { actor: "person", via: "task-card" }),
       ).toEqual({ ok: true, changed: true });
       const queued = tasks.get(leaf.id);
       expect(queued).toMatchObject({
@@ -1314,21 +1307,21 @@ describe("the task graph (task-system P2)", () => {
       });
       expect(tasks.graph.blockers(leaf.id).map((row) => row.id)).toEqual([blocker.id]);
       expect(tasks.timeline(leaf.id).at(-1)).toMatchObject({
-        actor: "captain",
+        actor: "person",
         kind: "note",
         text: QUEUED_ACTIVITY,
         data: { startPolicy: "when-ready", via: "task-card" },
       });
       const entries = tasks.timeline(leaf.id).length;
-      expect(tasks.starts.setQueued(leaf.id, "queue-task", { actor: "captain" })).toEqual({
+      expect(tasks.starts.setQueued(leaf.id, "queue-task", { actor: "person" })).toEqual({
         ok: true,
         changed: false,
       });
       expect(tasks.timeline(leaf.id)).toHaveLength(entries);
 
-      // Unqueue: back to the backlog, waiting for the captain's word.
+      // Unqueue: back to the backlog, waiting for the person's word.
       expect(
-        tasks.starts.setQueued(leaf.id, "unqueue-task", { actor: "captain", via: "task-card" }),
+        tasks.starts.setQueued(leaf.id, "unqueue-task", { actor: "person", via: "task-card" }),
       ).toEqual({ ok: true, changed: true });
       expect(tasks.get(leaf.id)?.startPolicy).toBe("on-request");
       expect(tasks.timeline(leaf.id).at(-1)?.text).toBe(UNQUEUED_ACTIVITY);
@@ -1340,7 +1333,7 @@ describe("the task graph (task-system P2)", () => {
       // A parent whose parts do the work is refused, and so is started or closed work.
       const parent = work("parent", { startPolicy: "on-request" });
       work("part", { parentId: parent.id, startPolicy: "on-request" });
-      expect(tasks.starts.setQueued(parent.id, "queue-task", { actor: "captain" })).toEqual({
+      expect(tasks.starts.setQueued(parent.id, "queue-task", { actor: "person" })).toEqual({
         ok: false,
         text: queuePartsRefusal(parent.key),
       });
@@ -1353,11 +1346,11 @@ describe("the task graph (task-system P2)", () => {
         status: "open",
         startedAt: expect.any(Number),
       });
-      expect(tasks.starts.setQueued(started.id, "queue-task", { actor: "captain" })).toEqual({
+      expect(tasks.starts.setQueued(started.id, "queue-task", { actor: "person" })).toEqual({
         ok: false,
         text: queueStartedRefusal(started.key),
       });
-      // INF-3307 row 4: a start that began no crewmate leaves the task never started, so it queues.
+      // A start that began no helper leaves the task never started, so it queues.
       const returned = work("returned", { startPolicy: "on-request" });
       expect(tasks.starts.claimForDispatch(returned.id)).toBe(true);
       tasks.starts.returnStart(returned.id, {
@@ -1365,23 +1358,23 @@ describe("the task graph (task-system P2)", () => {
         gate: { kind: "at-time", until: 9_999_999, reason: "no account was free" },
       });
       expect(tasks.get(returned.id)).toMatchObject({ status: "open", startedAt: null });
-      expect(tasks.starts.setQueued(returned.id, "queue-task", { actor: "captain" })).toEqual({
+      expect(tasks.starts.setQueued(returned.id, "queue-task", { actor: "person" })).toEqual({
         ok: true,
         changed: true,
       });
       tasks.close(blocker.id, { status: "done", reason: "landed", actor: "host" });
-      expect(tasks.starts.setQueued(blocker.id, "unqueue-task", { actor: "captain" })).toEqual({
+      expect(tasks.starts.setQueued(blocker.id, "unqueue-task", { actor: "person" })).toEqual({
         ok: false,
         text: queueClosedRefusal(blocker.key),
       });
-      expect(tasks.starts.setQueued("nowhere", "queue-task", { actor: "captain" })).toEqual({
+      expect(tasks.starts.setQueued("nowhere", "queue-task", { actor: "person" })).toEqual({
         ok: false,
         text: queueMissingRefusal("nowhere"),
       });
     });
   });
 
-  // INF-2062: a started task goes back to the backlog with its work kept, and Start takes it out.
+  // A started task goes back to the backlog with its work kept, and Start takes it out.
   it("moves started work to the backlog and back out, keeping its run and noting who and why", () => {
     const { tasks, work, tick } = setup();
     const started = work("started", { startPolicy: "on-request" });
@@ -1392,7 +1385,7 @@ describe("the task graph (task-system P2)", () => {
     tick(10);
     expect(
       tasks.starts.setQueued(started.id, "unqueue-task", {
-        actor: "captain",
+        actor: "person",
         via: "task-card",
         reason: "Pause it until the design settles.",
       }),
@@ -1408,47 +1401,47 @@ describe("the task graph (task-system P2)", () => {
       assignee: before?.assignee,
     });
     expect(tasks.timeline(started.id).at(-1)).toMatchObject({
-      actor: "captain",
+      actor: "person",
       kind: "note",
-      text: backlogActivity("captain", "Pause it until the design settles."),
+      text: backlogActivity("person", "Pause it until the design settles."),
       data: { backlog: "entered", reason: "Pause it until the design settles.", via: "task-card" },
     });
     // Again writes nothing, and Queue it is refused: only Start picks it up.
     const entries = tasks.timeline(started.id).length;
-    expect(tasks.starts.setQueued(started.id, "unqueue-task", { actor: "firstmate" })).toEqual({
+    expect(tasks.starts.setQueued(started.id, "unqueue-task", { actor: "gm" })).toEqual({
       ok: true,
       changed: false,
     });
-    expect(tasks.starts.setQueued(started.id, "queue-task", { actor: "captain" })).toEqual({
+    expect(tasks.starts.setQueued(started.id, "queue-task", { actor: "person" })).toEqual({
       ok: false,
       text: queueStartedBacklogRefusal(started.key),
     });
     expect(tasks.timeline(started.id)).toHaveLength(entries);
 
     tick(50);
-    expect(tasks.starts.leaveBacklog(started.id, { actor: "firstmate" })).toBe(true);
+    expect(tasks.starts.leaveBacklog(started.id, { actor: "gm" })).toBe(true);
     expect(tasks.get(started.id)).toMatchObject({
       status: "active",
       backlogSince: null,
       idleSince: 1_060,
     });
     expect(tasks.timeline(started.id).at(-1)).toMatchObject({
-      actor: "firstmate",
-      text: leftBacklogActivity("firstmate"),
+      actor: "gm",
+      text: leftBacklogActivity("gm"),
       data: { backlog: "left", waited: 50 },
     });
-    expect(tasks.starts.leaveBacklog(started.id, { actor: "firstmate" })).toBe(false);
+    expect(tasks.starts.leaveBacklog(started.id, { actor: "gm" })).toBe(false);
   });
 
   describe("fields, follow-ups and progress", () => {
     it("edits fields with one note event and resolves ids or keys", () => {
       const { tasks, work } = setup();
       work("t");
-      expect(tasks.updateFields("t", { title: "Renamed", priority: 0 }, "firstmate")).toEqual([
+      expect(tasks.updateFields("t", { title: "Renamed", priority: 0 }, "gm")).toEqual([
         'title "Renamed"',
         "priority 0",
       ]);
-      expect(tasks.updateFields("t", { priority: 0 }, "firstmate")).toEqual([]);
+      expect(tasks.updateFields("t", { priority: 0 }, "gm")).toEqual([]);
       expect(tasks.get("t")).toMatchObject({ title: "Renamed", priority: 0 });
       expect(tasks.timeline("t").map((e) => [e.kind, e.text])).toEqual([
         ["created", 'created "T"'],
@@ -1487,15 +1480,15 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.blockers("origin")).toEqual([]);
       expect(tasks.graph.listReady()).toEqual([]);
       expect(tasks.timeline("fu").map((e) => [e.kind, e.actor])).toEqual([
-        ["created", "crewmate"],
-        ["note", "crewmate"],
+        ["created", "helper"],
+        ["note", "helper"],
       ]);
       expect(tasks.timeline("origin").at(-1)).toMatchObject({
         kind: "linked",
         text: 'follow-up filed: "Fix the flaky meter test" (NIA-2)',
       });
       // The regression this rule exists for: a filed follow-up must not
-      // stop the work the captain asked for from closing.
+      // stop the work the person asked for from closing.
       expect(tasks.graph.closeRefusal("origin")).toBeUndefined();
       expect(tasks.graph.blockerRefusal("origin")).toBeUndefined();
       expect(tasks.graph.flagsOf(tasks.get("origin") as never).blocked).toBe(false);
@@ -1522,7 +1515,7 @@ describe("the task graph (task-system P2)", () => {
       expect(waitsOn?.text).toBe(
         'Cannot close NIA-1 while it waits on: NIA-3 "Unblock". Leaving it waiting needs no one: the link already holds NIA-1 until that task closes. When that task does NIA-1\'s work itself, close NIA-1 with settle_task done, why carried_on, carried_by NIA-3. The wait also ends when that task closes: merge it, close it with settle_task done, why answered, when it is a step whose report was all NIA-1 needed, or drop it if the work is not wanted; remove the wait with link_tasks remove only when it names the wrong task.',
       );
-      // No proceed override on a wait (INF-3167): the ways close the origin
+      // No proceed override on a wait: the ways close the origin
       // carried on by its blocker, close an answered step or remove a wait
       // that names the wrong task.
       expect(waitsOn?.ways).toEqual([
@@ -1551,22 +1544,22 @@ describe("the task graph (task-system P2)", () => {
 
       // A blocker that is not happening cannot hold a merge hostage: for
       // closing (and only there) a dropped blocker clears.
-      tasks.close("fu2", { status: "dropped", reason: "cancelled", actor: "firstmate" });
+      tasks.close("fu2", { status: "dropped", reason: "cancelled", actor: "gm" });
       expect(tasks.graph.blockerRefusal("origin")).toBeUndefined();
       expect(tasks.graph.flagsOf(tasks.get("origin") as never).blocked).toBe(false);
     });
 
     it("a recorded wait on running work draws the arrow and holds its merge until the work closes", () => {
-      // INF-3167, the captain's choice A ("every wait holds the start and the
+      // The person's choice A ("every wait holds the start and the
       // merge until the other task closes"): link_tasks blocks on work under
       // way holds its close like a blocks_me filing, whatever the edge's mark
-      // says (INF-416 piece E had the mark alone hold a close).
+      // says (an earlier task had the mark alone hold a close).
       const { tasks, work } = setup();
       work("origin", { repoId: "r1", status: "active" });
       const waiter = work("waiter");
       const queued = work("queued");
-      tasks.graph.link("waiter", "origin", "blocks", "firstmate");
-      tasks.graph.link("waiter", queued.id, "blocks", "firstmate");
+      tasks.graph.link("waiter", "origin", "blocks", "gm");
+      tasks.graph.link("waiter", queued.id, "blocks", "gm");
       expect(tasks.graph.blockers("origin").map((row) => row.id)).toEqual(["waiter"]);
       expect(tasks.graph.linksTo("origin").find((link) => link.fromId === "waiter")).toMatchObject({
         type: "blocks",
@@ -1598,44 +1591,44 @@ describe("the task graph (task-system P2)", () => {
         waiter.key,
         blocking.key,
       ]);
-      tasks.close("waiter", { status: "done", reason: "landed", actor: "captain" });
-      tasks.close(blocking.id, { status: "dropped", reason: "cancelled", actor: "firstmate" });
+      tasks.close("waiter", { status: "done", reason: "landed", actor: "person" });
+      tasks.close(blocking.id, { status: "dropped", reason: "cancelled", actor: "gm" });
       expect(tasks.graph.blockerRefusal("origin")).toBeUndefined();
       expect(tasks.graph.flagsOf(tasks.get("origin") as never).blocked).toBe(false);
     });
 
-    // INF-1826 (the captain's Approve and build, q1 A and q2 yes): a replaced-by
+    // An earlier task (the person's Approve and build, q1 A and q2 yes): a replaced-by
     // link moves the live waits on both ends of the old task to the one that
-    // carries its work, in the same write. The tasks are INF-1641's case.
+    // carries its work, in the same write. The tasks are an earlier task's case.
     it("moves the live waits on a replaced task, and its own, to the task carrying its work", () => {
       const { tasks, work, tick } = setup();
-      const old = work("inf-1550", { title: "Runbooks piece 0", status: "active" });
-      const carrier = work("inf-1641", { title: "Publish Runbooks piece 0", status: "active" });
-      const waiter = work("inf-1688", { title: "Finish self-resolving stalls", status: "active" });
-      const held = work("inf-1481", { title: "Pause the stall alert", status: "open" });
-      const finished = work("inf-1480", { title: "Count the stalls", status: "active" });
-      const prerequisite = work("inf-1479", { title: "Runbook loader", status: "active" });
+      const old = work("hgm-1550", { title: "Runbooks piece 0", status: "active" });
+      const carrier = work("hgm-1641", { title: "Publish Runbooks piece 0", status: "active" });
+      const waiter = work("hgm-1688", { title: "Finish self-resolving stalls", status: "active" });
+      const held = work("hgm-1481", { title: "Pause the stall alert", status: "open" });
+      const finished = work("hgm-1480", { title: "Count the stalls", status: "active" });
+      const prerequisite = work("hgm-1479", { title: "Runbook loader", status: "active" });
       const done = work("done-fix", { title: "Old fixture fix", status: "active" });
       const review = work("review", {
         parentId: old.id,
         status: "active",
         shape: { kind: "review", kind_source: "host:review" },
       });
-      tasks.graph.link(old.id, waiter.id, "blocks", "crewmate");
-      tasks.graph.link(old.id, held.id, "blocks", "firstmate", true);
-      tasks.graph.link(old.id, finished.id, "blocks", "crewmate");
-      tasks.graph.link(prerequisite.id, old.id, "blocks", "firstmate");
-      tasks.graph.link(done.id, old.id, "blocks", "firstmate");
+      tasks.graph.link(old.id, waiter.id, "blocks", "helper");
+      tasks.graph.link(old.id, held.id, "blocks", "gm", true);
+      tasks.graph.link(old.id, finished.id, "blocks", "helper");
+      tasks.graph.link(prerequisite.id, old.id, "blocks", "gm");
+      tasks.graph.link(done.id, old.id, "blocks", "gm");
       tasks.graph.link(review.id, old.id, "blocks", "host");
-      tasks.graph.link(old.id, carrier.id, "related", "firstmate");
+      tasks.graph.link(old.id, carrier.id, "related", "gm");
       const began = tasks.graph.linksTo(waiter.id)[0]?.createdAt;
-      tasks.close(finished.id, { status: "done", reason: "merged", actor: "captain" });
-      tasks.close(done.id, { status: "done", reason: "merged", actor: "captain" });
+      tasks.close(finished.id, { status: "done", reason: "merged", actor: "person" });
+      tasks.close(done.id, { status: "done", reason: "merged", actor: "person" });
       tick(60_000);
 
       tasks.dropWithChildren(old.id, {
         reason: "its branch moved to a fresh task",
-        actor: "firstmate",
+        actor: "gm",
         replacedBy: carrier.id,
       });
 
@@ -1675,9 +1668,9 @@ describe("the task graph (task-system P2)", () => {
       const old = work("old", { status: "active" });
       const carrier = work("carrier", { status: "active" });
       const waiter = work("waiter", { status: "active" });
-      tasks.graph.link(old.id, waiter.id, "blocks", "crewmate");
-      tasks.graph.link(waiter.id, carrier.id, "blocks", "firstmate");
-      tasks.graph.link(old.id, carrier.id, "replaced-by", "firstmate");
+      tasks.graph.link(old.id, waiter.id, "blocks", "helper");
+      tasks.graph.link(waiter.id, carrier.id, "blocks", "gm");
+      tasks.graph.link(old.id, carrier.id, "replaced-by", "gm");
       expect(tasks.graph.linksTo(waiter.id).map((link) => link.fromId)).toEqual([old.id]);
       expect(tasks.graph.replacementOf(old.id)).toBe(carrier.key);
     });
@@ -1687,11 +1680,11 @@ describe("the task graph (task-system P2)", () => {
       const old = work("old", { status: "active" });
       const waiting = work("waiting", { status: "active" });
       tasks.graph.link(old.id, waiting.id, "blocks", "host", true);
-      tasks.close(old.id, { status: "dropped", reason: "discarded", actor: "captain" });
+      tasks.close(old.id, { status: "dropped", reason: "discarded", actor: "person" });
       const fresh = tasks.starts.startAgain(old.id, {
         id: "fresh",
         shape: { kind: "unclear" },
-        actor: "captain",
+        actor: "person",
       });
       expect(
         tasks.graph.linksTo(waiting.id).find((link) => link.fromId === fresh.id)?.holdsMerge,
@@ -1722,7 +1715,7 @@ describe("the task graph (task-system P2)", () => {
         },
         true,
       );
-      const action = tasks.listOpen().find((row) => row.delivery?.captainAction);
+      const action = tasks.listOpen().find((row) => row.delivery?.personAction);
       expect(action).toBeDefined();
       expect(
         tasks.graph.linksTo(action?.id ?? "").find((link) => link.fromId === prerequisite.id)
@@ -1769,9 +1762,9 @@ describe("the task graph (task-system P2)", () => {
       expect(again).toMatchObject({ duplicate: true, record: { id: "fu" } });
       expect(tasks.get("fu2")).toBeUndefined();
       tasks.markOpened(first.record.id);
-      expect(tasks.get("fu")?.captainOpenedAt).toEqual(expect.any(Number));
+      expect(tasks.get("fu")?.personOpenedAt).toEqual(expect.any(Number));
       expect(tasks.markOpened(first.record.id)).toBe(false);
-      expect(tasks.updateFields("fu", { verdict: "still real on main" }, "firstmate")).toEqual([
+      expect(tasks.updateFields("fu", { verdict: "still real on main" }, "gm")).toEqual([
         'verdict "still real on main"',
       ]);
       expect(tasks.get("fu")?.verdict).toBe("still real on main");

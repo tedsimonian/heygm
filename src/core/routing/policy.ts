@@ -7,12 +7,12 @@ import {
 } from "@shared/routingPolicy";
 
 /**
- * The tier table (captain-approved design 2026-09-18, report section 3.2).
+ * The tier table (person-approved design 2026-09-18, report section 3.2).
  * Pure: it reads a shape and a policy, never a task's text, never the
  * catalog, never the slot record. `route()` under it is unchanged - this
  * only decides WHICH slot the ladder is asked for.
  *
- * Precedence, top to bottom, is the captain's own ordering:
+ * Precedence, top to bottom, is the person's own ordering:
  *   R0  an available model override wins outright
  *   R1a a premium ask
  *   R1b an escalation floor (the only automatic path into premium)
@@ -44,7 +44,7 @@ export function tierFor(
       reason: `rule R1b: escalation attempt ${attempt} from ${from} runs at ${floor}`,
     };
   }
-  // A level the task was switched to is the latest word on it, ahead of the first mate's.
+  // A level the task was switched to is the latest word on it, ahead of the GM's.
   if (shape.level_ask) {
     return {
       rule: "R11",
@@ -110,7 +110,7 @@ function isGrounded(shape: WorkShape): boolean {
 export type EscalationFloor = { floor: IntelligenceBucket; attempt: number } | { refused: string };
 
 /**
- * One rung up the ladder, bounded. Two refusals, both the captain's:
+ * One rung up the ladder, bounded. Two refusals, both the person's:
  * a lineage may spend `maxEscalations` (2), and nothing sits above
  * premium. The host stamps the answer onto the shape as `escalation`,
  * which is what `tierFor` then reads for R1b.
@@ -134,22 +134,22 @@ export function escalationFloor(
 
 /**
  * What a pre-S2 judgment means as a shape. The old contract asked the
- * Firstmate for a reasoning class and an exact model; of those two only
+ * GM for a reasoning class and an exact model; of those two only
  * the facts survive the redesign - a `premium` class was only ever set
- * because the captain asked in words (the v2.7 routing rule), and a named
+ * because the person asked in words (the v2.7 routing rule), and a named
  * model is the same override under a new name. The judged low/medium/high
  * carries nothing the table reads, so it drops: the kind is `unclear` and
  * R8 routes it high.
  *
  * Two readers: a commissioned queued row written before `tasks.shape_json`
  * existed, and the replay engine translating a recorded
- * `difficulty`/`model_id` spawn (`docs/replay-harness.md`). A crewmate's
+ * `difficulty`/`model_id` spawn (`docs/replay-harness.md`). A helper's
  * follow-up is neither - it is filed with no intent and never carried a
  * judgment - so the dispatch builds it a fresh shape and `rigorFor`
  * derives its rigor.
  *
  * The rigor is `quick` (delivery rigor phase 2): nothing derived one before
- * the tier existed and the crewmate was told no procedure, so a recorded
+ * the tier existed and the helper was told no procedure, so a recorded
  * session replays - and a pre-phase-2 queued row dispatches - as the quick
  * work it was, never as a reviewed task the recording has no reviewer for.
  */

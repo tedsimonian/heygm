@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { claimLink } from "@core/devices/dial";
 import { expect, type Page, test } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
+import { joinHome } from "../../src/core/workMode/join";
 import type { ActionName } from "../../src/shared/actions";
 import type { Card } from "../../src/shared/cards";
 import * as m from "../../src/shared/i18n/messages.generated";
@@ -10,7 +10,7 @@ import { englishOf, said } from "../../src/shared/i18n/said";
 import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
 import { BUILDER } from "./deviceFixtures";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { taskKey } from "./rails";
@@ -20,13 +20,13 @@ import { showCard, shownCard, shownCardFrame } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
- * The captain's words "the user should only need to grant permissions, never
- * doing manual mechanical steps themselves", and the approved plan: the first
- * mate's card for each of four settings changes it on the captain's press,
+ * The person's words "the user should only need to grant permissions, never
+ * doing manual mechanical steps themselves", and the approved plan: the
+ * GM's card for each of four settings changes it on the person's press,
  * with what Settings asks first on the card, from every window and phone, and
  * a window that cannot press says where to.
  * Fixture: the hermetic launcher, a computer joined over the real wire and a
- * crewmate's real declared run held in the line. Signal: each setting as the
+ * helper's real declared run held in the line. Signal: each setting as the
  * home reads it after the press. Forgetting a kept job is
  * `settings-handover-cards.spec.ts`'s.
  */
@@ -34,7 +34,7 @@ import { pressKey } from "./windowKeys";
 const NOT_NOW = englishOf(said("devicesAppCardNotNow"));
 
 async function ask(page: Page, action: ActionName, value: unknown, title: string) {
-  await askFirstmate(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
+  await askGm(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
   await showCard(page, title);
   return shownCard(page, title);
 }
@@ -60,7 +60,7 @@ test("the scheduler's card says a run waits, and the press turns it off and star
         throw new Error("Isolated unavailable load reading");
       };
     });
-    await askFirstmate(page, `${SPAWN_PROMPT_MARKER} ${LOAD_RUN_MARKER}`);
+    await askGm(page, `${SPAWN_PROMPT_MARKER} ${LOAD_RUN_MARKER}`);
     const key = await taskKey(page, LOAD_RUN_MARKER);
     const home = async () =>
       (
@@ -166,7 +166,7 @@ test("a computer's switch and its copy change on the press, from this window, an
       const phone = await connectClient(phoneGrant, { changes: [], system: { system: "ios" } });
       try {
         const cardOf = async (client: typeof view, title: string) => {
-          const card = ((await client.invoke("inf:cards:list", [])) as Card[]).find(
+          const card = ((await client.invoke("gm:cards:list", [])) as Card[]).find(
             (each) => each.title === title,
           );
           if (!card) throw new Error(`No card ${title}`);
@@ -185,7 +185,7 @@ test("a computer's switch and its copy change on the press, from this window, an
           expect(old.body).toContain(m.devicesPressElsewhere());
           const card = await cardOf(client, title);
           const button = card.actions.find((action) => action.default);
-          await client.invoke("inf:cards:act", [card.id, button?.id ?? "", "chrome"]);
+          await client.invoke("gm:cards:act", [card.id, button?.id ?? "", "chrome"]);
           await expect.poll(async () => (await mini())?.scheduler).toBe(on);
         }
       } finally {

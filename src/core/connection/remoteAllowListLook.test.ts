@@ -18,9 +18,9 @@ const ROW = {
 it("sends a policy-fixed switch off with no reason to a window without the change", () => {
   const without = CONTRACT_CHANGES.names.filter((name) => name !== "remote-allow-list");
   const older = unreadLook({ protocolVersion: PROTOCOL_VERSION, changes: without });
-  expect(lookFor("inf:devices:list", [ROW], older)).toEqual([
+  expect(lookFor("gm:devices:list", [ROW], older)).toEqual([
     { ...ROW, abilities: { control: { on: false }, work: { on: true } } },
   ]);
   const newer = unreadLook({ protocolVersion: PROTOCOL_VERSION, changes: CONTRACT_CHANGES.names });
-  expect(lookFor("inf:devices:list", [ROW], newer)).toEqual([ROW]);
+  expect(lookFor("gm:devices:list", [ROW], newer)).toEqual([ROW]);
 });

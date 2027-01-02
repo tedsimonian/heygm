@@ -16,13 +16,13 @@ import type { SidePanelEntry } from "./plugins/manifest";
 import type { RunbookView } from "./runbooks";
 
 /**
- * The app's own side panels, as the Firstmate and the renderer both know
+ * The app's own side panels, as the GM and the renderer both know
  * them (talk-to-personalize Step 1). Each is an ordinary panel folder,
  * `src/panels/<id>/` (docs/ui-plugins.md, "The app's own panels are
  * ordinary folders"), and its `manifest.json` is the one place that says
  * its title, its place on a rail and what it asks for: the renderer
  * registers the panels from these folders, and the core lists them in the
- * Firstmate's "your surfaces" context section by the same ids, so "hide
+ * GM's "your surfaces" context section by the same ids, so "hide
  * tasks" resolves to `now` in one place and `personalize` writes a layout
  * record the rails will honour. A personal panel (Step 2) joins the list
  * from the core's own snapshot; it never appears here.
@@ -139,7 +139,7 @@ function surfaceOf({ id, manifest }: AppPanelFolder): SidePanelEntry {
  */
 export const BUILTIN_SURFACES: readonly SidePanelEntry[] = APP_PANEL_FOLDERS.map(surfaceOf);
 
-/** The app's own surfaces this build has, as the rails and the Firstmate know them. */
+/** The app's own surfaces this build has, as the rails and the GM know them. */
 export function builtinSurfacesFor(gates: AppPanelGates): SidePanelEntry[] {
   return appPanelFoldersFor(gates).map(surfaceOf);
 }

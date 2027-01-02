@@ -10,7 +10,7 @@ import { CLAUDE_ACCESS_SOURCES } from "./claudeAccess";
  * an isolated harness-native auth store under userData/accounts/. Views are
  * metadata only - no schema here can ever carry a credential.
  *
- * Product rule (captain, account-broker review): the user sees providers
+ * Product rule (person, account-broker review): the user sees providers
  * and accounts, labeled by subscription - never the harness machinery.
  */
 
@@ -130,7 +130,7 @@ export const accountViewSchema = z.object({
    * cut-offs"): its class, when it was seen, and a spent allowance's reset
    * (epoch ms). A computer that runs work tells its home this with its
    * sign-ins, so a task there waits as one on the home's own accounts does
-   * (docs/helper.md, "Its own sign-ins"). Absent when none stands.
+   * (docs/work-mode.md, "Its own sign-ins"). Absent when none stands.
    * `credits` marks a refusal for want of usage credits (`CutOff.credits`).
    */
   cutOff: z
@@ -209,13 +209,13 @@ export function standingCutOff(
 /**
  * What signing out of an account did to the login its vendor's own client
  * keeps for the whole macOS user, for an account that stands on one
- * (Claude's, docs/helper.md "Its own sign-ins"):
+ * (Claude's, docs/work-mode.md "Its own sign-ins"):
  *
- * - `signed-out`: Firstmate made that login from a code the captain pasted,
+ * - `signed-out`: GM made that login from a code the person pasted,
  *   and it is signed out now;
- * - `kept`: the login there is not one Firstmate made - it was there before,
+ * - `kept`: the login there is not one GM made - it was there before,
  *   or another took its place - so it stays;
- * - `not-signed-out`: Firstmate made it and could not sign it out.
+ * - `not-signed-out`: GM made it and could not sign it out.
  */
 export const machineLoginOutcomeSchema = z.enum(["signed-out", "kept", "not-signed-out"]);
 export type MachineLoginOutcome = z.infer<typeof machineLoginOutcomeSchema>;

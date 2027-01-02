@@ -1,9 +1,9 @@
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { writeInstalled } from "@core/helper/background";
-import { joinHome } from "@core/helper/join";
 import { catalogRefreshesSettled } from "@core/pi/modelRuntime";
+import { writeInstalled } from "@core/workMode/background";
+import { joinHome } from "@core/workMode/join";
 import { expect, test } from "@playwright/test";
 import { WORK_UPDATE_SINCE } from "@shared/contractFeatures";
 import { deviceJoinedLine } from "@shared/deviceJoined";
@@ -26,7 +26,6 @@ import {
   SEEN_WORDS,
 } from "../../src/renderer/src/settings/devicesWords";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import {
   addDevice,
   ask,
@@ -41,16 +40,17 @@ import {
   workRuns,
 } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { addedProjects } from "./projects";
 import { feedLine, feedLineOf } from "./rails";
 import { openSettingsPlace } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 import { pressKey } from "./windowKeys";
 
 /**
  * Computers a command adds (docs/devices.md, "Adding a computer by a command"):
- * another user on this Mac joins with a command made from the first mate's
+ * another user on this Mac joins with a command made from the GM's
  * card, one comes back after this Mac's address changes, and one on another
  * version is updated by itself or gets a new command.
  */
@@ -69,15 +69,15 @@ function projectWithOrigin(): string {
   return website;
 }
 
-test("another user on this Mac joins with a command made from Firstmate's card, Devices lists what it runs, and Remove takes it off", async () => {
+test("another user on this Mac joins with a command made from GM's card, Devices lists what it runs, and Remove takes it off", async () => {
   process.env.PI_OFFLINE = "1";
   const app: LaunchedApp = await launchApp({ withMockProvider: true });
-  const runs: HelperRun[] = [];
+  const runs: WorkModeRun[] = [];
   try {
     const { page } = app;
     const dataDir = scratchDir("heygm-e2e-builder-");
     const run = () => {
-      const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
+      const started = startWorkMode({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
       if (!started.ok) throw new Error(started.reason);
       runs.push(started.run);
       return started.run;
@@ -86,7 +86,7 @@ test("another user on this Mac joins with a command made from Firstmate's card, 
     await ask(page, "device-invite", { how: "another-user" });
     const make = page.getByRole("button", { name: "Make the command", exact: true });
     await expect(make).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await make.click();
     const panel = page.locator('[data-panel-state="open"][data-panel-holds="command"]');
     await expect(panel).toContainText(PANEL_WORDS["user-command"].say[0]);
@@ -225,7 +225,7 @@ test("another user on this Mac joins with a command made from Firstmate's card, 
 test("this Mac's address changes: a computer added by a command says how it comes back, and a new command brings it back as the same computer", async () => {
   process.env.PI_OFFLINE = "1";
   let app: LaunchedApp = await launchApp({ withMockProvider: true });
-  const runs: HelperRun[] = [];
+  const runs: WorkModeRun[] = [];
   const dataDir = scratchDir("heygm-e2e-builder-");
   const run = workRuns(runs, dataDir);
   const runCommand = async (command: string) =>
@@ -297,16 +297,16 @@ test("this Mac's address changes: a computer added by a command says how it come
   }
 });
 
-test("a computer on another version of Firstmate: the app brings an older one to this Mac's version by itself, with no card, and Devices offers one too old the command", async () => {
+test("a computer on another version of GM: the app brings an older one to this Mac's version by itself, with no card, and Devices offers one too old the command", async () => {
   process.env.PI_OFFLINE = "1";
   const app: LaunchedApp = await launchApp({ withMockProvider: true });
-  const runs: HelperRun[] = [];
+  const runs: WorkModeRun[] = [];
   try {
     const { page } = app;
     const thisVersion = await app.app.evaluate(({ app: electron }) => electron.getVersion());
     const dataDir = scratchDir("heygm-e2e-older-");
     const run = (versions: { appVersion: string; protocolVersion?: string }) => {
-      const started = startHelper({
+      const started = startWorkMode({
         dataDir,
         say: () => {},
         retryMs: [50],
@@ -336,13 +336,13 @@ test("a computer on another version of Firstmate: the app brings an older one to
     // What its join set up: the background that starts its run, from this Mac's own app.
     writeInstalled(dataDir, {
       service: {
-        label: "com.kunchenguid.firstmate3000.dev.work",
+        label: "com.kunchenguid.heygm.dev.work",
         file: join(dataDir, "agent.plist"),
       },
       app: null,
     });
 
-    // Its run is on an older Firstmate: the app updates it by itself as it
+    // Its run is on an older GM: the app updates it by itself as it
     // connects, with no card to click. It starts again on this Mac's version,
     // as its background does, and its row follows the update as it goes.
     const oldApp = "0.0.1";

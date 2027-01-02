@@ -31,7 +31,7 @@ export function presentationHtmlText(value: string): string {
 /**
  * Author prose as inert Markdown: no markup, and no line that GitLab runs as
  * a quick action (`/merge`, `/close`) when it saves the description; `\/`
- * renders as `/` on both hosts (INF-290 F2).
+ * renders as `/` on both hosts (an earlier task F2).
  */
 export function presentationMarkdownText(value: string): string {
   return value

@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { presentationCommitMessage, presentationMarkdownText } from "../../src/core/forge";
-import { pipelineAttestationSection } from "../../src/core/forge/pipelineAttestation";
+import { carefulRecordSection } from "../../src/core/forge/carefulRecord";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
@@ -73,9 +73,9 @@ import { expectNoCard, factsStrip, showCard, shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * FI3-1543: one merge request covers the task's own pull request and one
- * the task adopted. Autonomy is off. Nothing merges until the captain's key
- * on the button, and either click continues its task (INF-2490). INF-2744
+ * One merge request covers the task's own pull request and one
+ * the task adopted. Autonomy is off. Nothing merges until the person's key
+ * on the button, and either click continues its task. An earlier task
  * asks every merge on the one merge card, whose `after: continue` says the
  * task goes on, and a task may have several merge cards up at once ("a
  * request is just like calling a tool").
@@ -88,7 +88,7 @@ const ADOPTED_BRANCH = "release-please--branches--main";
 function seedRepo(userDataDir: string, taskId: string) {
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = `fm/task-${taskId}`;
+  const branch = `heygm/task-${taskId}`;
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString();
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");
@@ -114,11 +114,11 @@ function seedReviewCard(
 ) {
   seedDelivery(new TaskService({ db, strict: true }), taskId, {
     mode: "direct-pr",
-    // A crewmate that opened its own pull request records it on the task.
+    // A helper that opened its own pull request records it on the task.
     ...(own ? { prNumber: review.number } : {}),
     mergeReviews: reviews,
     // A saved review records the scripted reviewer's judgment of this exact
-    // candidate; the captain's separate key remains the merge authorization.
+    // candidate; the person's separate key remains the merge authorization.
     ciRepair: {
       failures: [],
       diagnoses: [],
@@ -134,7 +134,7 @@ function seedReviewCard(
   new CardStore(db).upsert({
     id: `card-${taskId}-merge-${review.number}`,
     taskId,
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title,
     meta: "helper 1",
@@ -153,10 +153,10 @@ function seedReviewCard(
   });
 }
 
-// INF-2490 (the captain's answer to INF-2489's question 3): a continuing
-// merge whichever branch its pull request is on; INF-2744 makes it a merge
+// An earlier task (the person's answer to an earlier task's question 3): a continuing
+// merge whichever branch its pull request is on; an earlier task makes it a merge
 // card whose `after: continue` keeps the task open.
-test("a merge card that continues the task merges its own pull request and the task continues (INF-2744)", async () => {
+test("a merge card that continues the task merges its own pull request and the task continues", async () => {
   const userDataDir = scratchDir("heygm-request-own-");
   const taskId = "owntask";
   const repo = seedRepo(userDataDir, taskId);
@@ -246,7 +246,7 @@ test("a merge card that continues the task merges its own pull request and the t
 });
 
 /**
- * A crewmate's pull request GitHub holds for `review`, with the merge card
+ * A helper's pull request GitHub holds for `review`, with the merge card
  * and the offer the host published for it once the checks passed. The check
  * watch reads the pull request again as the app starts, and GitHub's review
  * with it.
@@ -254,7 +254,7 @@ test("a merge card that continues the task merges its own pull request and the t
 async function seedReviewedOffer(
   dir: string,
   review: StubReview,
-  /** The crew's review draft instead: `review` is what GitHub holds it for once it is ready. */
+  /** The studio's review draft instead: `review` is what GitHub holds it for once it is ready. */
   draft?: { files: string[]; codeOwners: string },
 ) {
   const userDataDir = scratchDir(`heygm-request-${dir}-`);
@@ -329,7 +329,7 @@ async function seedReviewedOffer(
     lifecycleId: `lifecycle-${taskId}`,
     offerId,
     taskId,
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title,
     meta: "helper 1",
@@ -350,12 +350,12 @@ async function seedReviewedOffer(
   return { userDataDir, taskId, repo, github, change, title };
 }
 
-// INF-8759's approved plan, piece 1: a pull request GitHub still holds for a
+// An approved plan, piece 1: a pull request GitHub still holds for a
 // review its rules require reads Merge once approved and names who it waits
 // on, code owners marked; the click keeps the approval, the task waits on
 // that review, and once GitHub reads the approved version clean the app
 // merges it on its own.
-test("a review the host requires names its reviewers, the click waits for it, and an approval merges (INF-8759)", async () => {
+test("a review the host requires names its reviewers, the click waits for it, and an approval merges", async () => {
   // GitHub asks Alice, and the web owners team as code owners.
   const REVIEWERS = "@alice, @octo/web-owners";
   const { userDataDir, taskId, repo, github, change, title } = await seedReviewedOffer("review", {
@@ -374,7 +374,7 @@ test("a review the host requires names its reviewers, the click waits for it, an
     await expect(factsStrip(cardBody(page, title)).approval).toContainText(
       m.settleApprovalWaitsOnSomeOwners({ who: REVIEWERS, owners: "@octo/web-owners" }),
     );
-    // INF-8759 piece 2: the project learns from this first pull request held
+    // The project learns from this first pull request held
     // for a review that its merges need one, naming the task and number.
     await expect
       .poll(() =>
@@ -446,12 +446,12 @@ test("a review the host requires names its reviewers, the click waits for it, an
   }
 });
 
-// INF-8780 f1, the captain's answer, on the crew's draft (INF-8759 piece 2):
+// An earlier task f1, the person's answer, on the studio's draft:
 // "Show Merge the pull request for such sign-ins; still merges at once". The
 // administrator's click marks the draft ready, once, and merges it at once
 // at the approved version. tests/e2e/review-draft.spec.ts carries the draft
 // from publication to a reviewer's approval.
-test("a sign-in GitHub lets skip the review sees Merge the pull request on the crew's draft, and its click marks it ready and merges at once (INF-8759)", async () => {
+test("a sign-in GitHub lets skip the review sees Merge the pull request on the studio's draft, and its click marks it ready and merges at once", async () => {
   const review: StubReview = {
     decision: "REVIEW_REQUIRED",
     requested: [{ login: "alice" }],
@@ -497,13 +497,13 @@ test("a sign-in GitHub lets skip the review sees Merge the pull request on the c
   }
 });
 
-// INF-8759's approved plan, the captain's answer to its question 2: "a, but
+// An approved plan, the person's answer to its question 2: "a, but
 // we should find a way to tell the user about the PR comments runbook". A
 // reviewer's changes request, read while that runbook is off as a new home
-// has it, names the reviewer on the card and tells the captain once that the
-// runbook lets the crew answer review comments (pullReviews.test.ts owns
+// has it, names the reviewer on the card and tells the person once that the
+// runbook lets the studio answer review comments (pullReviews.test.ts owns
 // that a second reading of the same request tells nothing more).
-test("a changes request names its reviewer and tells the captain once about the Pull request comments runbook (INF-8759)", async () => {
+test("a changes request names its reviewer and tells the person once about the Pull request comments runbook", async () => {
   const { userDataDir, github, title } = await seedReviewedOffer("review-changes", {
     decision: "CHANGES_REQUESTED",
     changesBy: ["bob"],
@@ -535,11 +535,11 @@ test("a changes request names its reviewer and tells the captain once about the 
   }
 });
 
-// INF-8780 f1, the captain's answer: "Show Merge the pull request for such
+// An earlier task f1, the person's answer: "Show Merge the pull request for such
 // sign-ins; still merges at once". A sign-in GitHub lets merge past the
 // review is offered the plain merge, told it may merge without the review,
 // and its click merges at once; Activity says the review was skipped.
-test("a sign-in GitHub lets skip the review sees Merge the pull request, and its click merges at once (INF-8780)", async () => {
+test("a sign-in GitHub lets skip the review sees Merge the pull request, and its click merges at once", async () => {
   const { userDataDir, repo, github, change, title } = await seedReviewedOffer("review-admin", {
     decision: "REVIEW_REQUIRED",
     requested: [{ login: "alice" }],
@@ -590,7 +590,7 @@ test("a sign-in GitHub lets skip the review sees Merge the pull request, and its
   }
 });
 
-test("a merge card for an adopted pull request merges that pull request and leaves the task open (INF-2744)", async () => {
+test("a merge card for an adopted pull request merges that pull request and leaves the task open", async () => {
   const userDataDir = scratchDir("heygm-request-adopted-");
   const taskId = "adoptask";
   const repo = seedRepo(userDataDir, taskId);
@@ -698,8 +698,8 @@ test("a merge card for an adopted pull request merges that pull request and leav
   }
 });
 
-test("a merge card for an adopted pull request waits while GitHub works out whether it can merge, then merges it (INF-2744)", async () => {
-  // INF-457: the captain's two clicks on PR #94 were refused because GitHub,
+test("a merge card for an adopted pull request waits while GitHub works out whether it can merge, then merges it", async () => {
+  // The person's two clicks on PR #94 were refused because GitHub,
   // just after main moved, answered mergeable null (state unknown) to the
   // click's one read, and clean to reads seconds later at the same head.
   const userDataDir = scratchDir("heygm-request-undecided-");
@@ -801,11 +801,11 @@ test("a merge card for an adopted pull request waits while GitHub works out whet
   }
 });
 
-// INF-2744, the captain's words: "a single task can request many merges - a
+// The person's words: "a single task can request many merges - a
 // request is just like calling a tool". One task holds two merge cards at
 // once, its own pull request's and an adopted one's; each click merges its
 // own pull request alone, and the task continues after both.
-test("one task holds a merge card for each of two pull requests, and each click merges its own (INF-2744)", async () => {
+test("one task holds a merge card for each of two pull requests, and each click merges its own", async () => {
   const userDataDir = scratchDir("heygm-request-two-");
   const taskId = "twotask";
   const repo = seedRepo(userDataDir, taskId);
@@ -912,10 +912,10 @@ test("one task holds a merge card for each of two pull requests, and each click 
   }
 });
 
-test("a merge that skips the branch rules is prepared by its crewmate, named on the card, and sent once on the captain's key", async () => {
+test("a merge that skips the branch rules is prepared by its helper, named on the card, and sent once on the person's key", async () => {
   const userDataDir = scratchDir("heygm-request-skip-");
   // A project on GitHub whose release pull request waits on a code owner's
-  // review and has one failed check; the captain's account may skip both.
+  // review and has one failed check; the person's account may skip both.
   const repoDir = join(userDataDir, "shipyard");
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString();
   mkdirSync(repoDir);
@@ -964,17 +964,17 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
     await expect(card).toBeVisible({ timeout: 45_000 });
     // The host drew what the click does: every rule that can hold the merge
     // and the failed check, never the rules that only guard the branch.
-    const strip = cardBody(page, SKIP_RULES_CARD_TITLE).locator('[data-inf-call="merge"]');
+    const strip = cardBody(page, SKIP_RULES_CARD_TITLE).locator('[data-gm-call="merge"]');
     const named = rules.flatMap((rule) => mergeRuleWords(rule.type) ?? []);
-    await expect(strip.locator('[data-inf-skip="rule"]')).toHaveCount(named.length);
+    await expect(strip.locator('[data-gm-skip="rule"]')).toHaveCount(named.length);
     for (const words of named) await expect(strip).toContainText(words);
-    await expect(strip.locator('[data-inf-skip="check"]')).toHaveCount(1);
-    await expect(strip.locator('[data-inf-skip="check"]')).toContainText(SKIP_RULES_FAILED_CHECK);
+    await expect(strip.locator('[data-gm-skip="check"]')).toHaveCount(1);
+    await expect(strip.locator('[data-gm-skip="check"]')).toContainText(SKIP_RULES_FAILED_CHECK);
     expect(github.asyncMerges()).toEqual([]);
     expect(github.requests().some((request) => request.startsWith("PUT "))).toBe(false);
     const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
     if (evidence) {
-      // A crewmate's evidence run, and the change's hero pair (docs/testing.md "A hero picture"),
+      // A helper's evidence run, and the change's hero pair (docs/testing.md "A hero picture"),
       // in a window tall enough to show the whole strip.
       await resizeWindow(launched.app, page, { width: 1100, height: 860 });
       await regionShot(card, join(evidence, "skip-rules-card.png"));
@@ -987,7 +987,7 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
     await pressKey(page.getByRole("button", { name: skipRulesMergeWords(), exact: true }), "Enter");
     await expectNoCard(page, SKIP_RULES_CARD_TITLE);
     // Once after it: the asynchronous merge that skips the rules, squash, at
-    // the version the crewmate read, and never the ordinary merge.
+    // the version the helper read, and never the ordinary merge.
     const once = [
       {
         number: SKIP_RULES_PULL.number,
@@ -1001,7 +1001,7 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
     ];
     await expect.poll(() => github.asyncMerges(), { timeout: 20_000 }).toEqual(once);
     expect(github.merges()).toEqual([]);
-    // The crewmate hears it once and asks again with the same review: the
+    // The helper hears it once and asks again with the same review: the
     // revised card is refused and nothing is sent a second time.
     let id = "";
     await expect
@@ -1034,14 +1034,14 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
 });
 
 // Accepted contributor plan A. Real git owns the contribution; a local host
-// serves the fork's source and successful checks. A scripted crewmate reads
+// serves the fork's source and successful checks. A scripted helper reads
 // its code before check_change and emits a merge card. Enter merges only
 // that head, as its own pull request: the batched project's rules allow no
 // merge commit, so the outside pull request cannot join its batch
-// (INF-7279's approved plan; docs/forge.md, "An outside pull request in a
+// (an approved plan; docs/forge.md, "An outside pull request in a
 // batch"). No real account, contributed package scripts or shared host
 // changes are involved.
-test("a crewmate reads a fork and the captain's keyboard merge merges its reviewed version", async () => {
+test("a helper reads a fork and the person's keyboard merge merges its reviewed version", async () => {
   const userDataDir = scratchDir("heygm-contributor-review-");
   const repo = seedRepo(userDataDir, "forkfixture");
   execFileSync("git", ["-C", repo.repoDir, "branch", "contribution", repo.headSha]);
@@ -1130,7 +1130,7 @@ test("a crewmate reads a fork and the captain's keyboard merge merges its review
   }
 });
 
-// INF-16705's approved plan, part 1, from the captain: "I want to be able to
+// An approved plan, part 1, from the person: "I want to be able to
 // very easily tell this is someone else's PR, not mine, and then everything
 // else should render as if it's my PR", and on Review first: "if the PR
 // had already been carefully reviewed by the author, then this should display
@@ -1138,18 +1138,18 @@ test("a crewmate reads a fork and the captain's keyboard merge merges its review
 // their HeyGM Careful record for the version on offer reads with their
 // handle in the card's head, Review passed and Careful care, and Review
 // carefully asks before it acts. The sign-in names GitHub's number for the
-// captain's account, which is not the author's.
-test("someone else's pull request reads like the captain's own, and Review first asks before reviewing it again", async () => {
+// person's account, which is not the author's.
+test("someone else's pull request reads like the person's own, and Review first asks before reviewing it again", async () => {
   const userDataDir = scratchDir("heygm-their-pull-");
   const repo = seedRepo(userDataDir, "theirfixture");
   execFileSync("git", ["-C", repo.repoDir, "branch", "contribution", repo.headSha]);
   const github = await startGitHubStub();
-  const author = { login: "octo-crew", id: 9919 };
+  const author = { login: "octo-studio", id: 9919 };
   github.serveNumbered({
     number: CONTRIBUTOR_PULL,
     branch: "contribution",
     title: "fix: read the meter on time",
-    body: `## Why\n\nThe meter read late.\n\n${pipelineAttestationSection(repo.headSha, {
+    body: `## Why\n\nThe meter read late.\n\n${carefulRecordSection(repo.headSha, {
       label: "Passed live",
       reason: "Six scenarios passed live; one ran as a stand-in.",
       revision: 3,
@@ -1205,7 +1205,7 @@ test("someone else's pull request reads like the captain's own, and Review first
     await expect(label).toBeHidden();
     await expect(card).toBeVisible();
 
-    // The strip reads as for a Careful change of the captain's own.
+    // The strip reads as for a Careful change of the person's own.
     await openAdvancedTab(page, "ai");
     const strip = factsStrip(cardBody(page, CONTRIBUTOR_REVIEW_TITLE));
     await expect(strip.cell("review")).toHaveAttribute("data-review-source", "author");
@@ -1254,7 +1254,7 @@ test("someone else's pull request reads like the captain's own, and Review first
   }
 });
 
-// INF-7279's approved plan, for the captain's question "is there a way to
+// An approved plan, for the person's question "is there a way to
 // make outside prs join my batches, but we don't end up losing attribution
 // and crediting the contributor": on a batched GitHub project whose rules
 // allow a merge commit, the click on a reviewed outside pull request sends
@@ -1348,7 +1348,7 @@ for (const card of ["review", "story"] as const) {
         row.title.includes(marker),
       );
       if (!task) throw new Error("The review task was not recorded");
-      // The saved-story card's story is the crew's one comment; the batch adds none.
+      // The saved-story card's story is the studio's one comment; the batch adds none.
       const comments = github.commentsOn(CONTRIBUTOR_PULL);
       await regionShot(shown, test.info().outputPath("evidence", `outside-batch-${card}-card.png`));
       await pressKey(page.getByRole("button", { name: MERGE_WORDS.batch, exact: true }), "Enter");
@@ -1409,9 +1409,9 @@ for (const card of ["review", "story"] as const) {
   });
 }
 
-// Careful proof for accepted piece A and the captain's title choice. Each
+// Careful proof for accepted piece A and the person's title choice. Each
 // case runs the actual app, git, publisher, forge and saved approval against
-// one private HTTP stand-in. Real host permissions/events remain INF-3569's
+// one private HTTP stand-in. Real host permissions/events remain an earlier task's
 // declared gap. The result is the retained comment, original request text,
 // merged head and squash payload, not a claim about a real model's judgment.
 for (const kind of ["github", "gitlab"] as const) {

@@ -9,7 +9,6 @@ import { CHECK_WORDS } from "../../../src/shared/vocabulary";
 import { noSurfaceProof } from "../../helpers/liveValidation";
 import type { ScriptedCardAction } from "../../helpers/scriptedCalls";
 import { shellJobsRunning } from "../browserScript";
-import { MOCK_STANDARD_CARD_BODY, MOCK_STANDARD_REPORT } from "../crewCards";
 import {
   REVIEWED_TIER_PROMPT_MARKER,
   type Scenario,
@@ -25,11 +24,12 @@ import {
   sinceLastAsked,
   sinceLastUser,
 } from "../providerRequest";
+import { MOCK_STANDARD_CARD_BODY, MOCK_STANDARD_REPORT } from "../studioCards";
 
 /**
  * The reviewed tier (delivery rigor phases 2 and 3, rigor-reviewed e2e): a
  * builder asked to ship reviewed reports its green pull request with no
- * card, the first mate spawns the reviewer with `review_of`, and the
+ * card, the GM spawns the reviewer with `review_of`, and the
  * reviewer's findings, re-reviews, cap and pass run in the contract's
  * order. The shared stand-in still sets `rigor_ask` from the marker on
  * any spawn; only a journey that names this scenario gets the reviewer.
@@ -45,10 +45,10 @@ export const MOCK_REVIEWED_BUILDER_REPORT =
   "Intent: the meter test passes ten runs in a row. What changed: the test awaits the job queue flush before it reads the meter. Verified: pnpm test and pnpm test:e2e on the final commit; the PR is green on its head. Risk: low, one test file changed. Not done: nothing.";
 const REVIEWED_BUILDER_NEEDLE = "the PR is green on its head";
 /**
- * The reviewer's findings, typed (INF-1875): the verdict is the review
+ * The reviewer's findings, typed: the verdict is the review
  * record on its report, never a line of the report text. The app renders
- * each finding as one line on the first mate's wake, which the mock first
- * mate reads them off.
+ * each finding as one line on the GM's wake, which the mock
+ * GM reads them off.
  */
 const AUTOFIX_FINDING: ReviewFinding = {
   id: "F1",
@@ -88,19 +88,19 @@ export const MOCK_REVIEW_ASK_CARD_TITLE = "Keep the Later copy?";
  */
 const MOCK_REVIEW_ASK_CARD_BODY =
   "<p>The meter now reads on time; one choice waits for you, and people will notice it.</p>" +
-  "<fieldset data-inf-options-only><legend>Should an empty meter still say Later? Worth fixing</legend>" +
+  "<fieldset data-gm-options-only><legend>Should an empty meter still say Later? Worth fixing</legend>" +
   '<figure aria-label="An empty meter reads Later"><svg viewBox="0 0 240 72" width="240">' +
   '<rect x="1" y="1" width="238" height="70" rx="8" fill="var(--bg-2)" stroke="var(--line-1)"/>' +
   '<text x="16" y="28" fill="var(--fg-2)">Meter</text>' +
   '<text x="16" y="54" font-size="14" fill="var(--accent)">Later</text>' +
   "</svg><figcaption>Now an empty meter says Later, the word you retired.</figcaption></figure>" +
-  '<label><input type="radio" name="later-copy" value="keep" data-inf-current> Keep the copy, nothing to change</label>' +
-  '<label><input type="radio" name="later-copy" value="change" data-inf-recommended> Say Nothing yet, one line</label>' +
+  '<label><input type="radio" name="later-copy" value="keep" data-gm-current> Keep the copy, nothing to change</label>' +
+  '<label><input type="radio" name="later-copy" value="change" data-gm-recommended> Say Nothing yet, one line</label>' +
   "<p>The reviewer picks Nothing yet, because you retired Later.</p></fieldset>" +
   `<details><summary>The finding as recorded</summary><p>${MOCK_REVIEW_ASK_FINDING}</p></details>`;
 /**
- * The captain's answer on the ask-user finding: keep the copy. The click
- * reaches the builder straight from the reviewer's card, with no first mate
+ * The person's answer on the ask-user finding: keep the copy. The click
+ * reaches the builder straight from the reviewer's card, with no GM
  * turn; the builder has nothing to change and says so.
  */
 export const MOCK_REVIEW_KEEP_LABEL = "Keep the copy";
@@ -111,9 +111,9 @@ export const MOCK_REVIEWED_CARD_TITLE = "The meter test is steady, reviewed";
  * The review cap (delivery rigor phase 3). The mock reviewer answers its
  * brief and its first two re-reviews with findings - the third findings is
  * one past the cap, so the host's wake asks for a decision - and the third
- * re-review with a pass. The mock Firstmate turns the cap wake into ONE
+ * re-review with a pass. The mock GM turns the cap wake into ONE
  * decision card on the builder's task, a later re-finding into a plain
- * steer, and the captain's answer on the cap card into the steer that
+ * steer, and the person's answer on the cap card into the steer that
  * reopens the rounds; the builder reports the retry.
  */
 const REFINDING: ReviewFinding = {
@@ -135,8 +135,8 @@ export const MOCK_CAP_RETRY_STEER =
 export const MOCK_REVIEWED_RETRY_REPORT =
   "Retried after the cap: F1 is fixed for good; pushed a new head.";
 /**
- * The builder's own reading after the journey pushes its fix (INF-1153, as
- * INF-1148 did for agents-reach): the captain asks, the first mate relays
+ * The builder's own reading after the journey pushes its fix (as
+ * an earlier task did for agents-reach): the person asks, the GM relays
  * it, and the builder takes check_change and, on green, reports its
  * revalidated proof, so the app records both. A spec that wrote them into
  * the running app's database collided with the app's own writes ("database
@@ -159,34 +159,34 @@ const MOCK_REVIEWED_CARD_ACTIONS: ScriptedCardAction[] = [
 
 export const reviewedTier: Scenario = () => (request) => {
   if (!request.wantsStream) return undefined;
-  return request.isFirstmate ? firstmateMove(request) : crewmateMove(request);
+  return request.isGm ? gmMove(request) : helperMove(request);
 };
 
-function firstmateMove({
+function gmMove({
   body,
   latestUserTail,
   hasToolResults,
 }: ScenarioRequest): ScenarioAnswer | undefined {
   // A reviewed builder's ready declaration: separate from the recorded check facts,
-  // then spawn_crewmate with review_of.
+  // then spawn_helper with review_of.
   const reviewedReport =
     latestUserTail.includes("reported on task") &&
     latestUserTail.includes(REVIEWED_BUILDER_NEEDLE) &&
     !latestUserTail.includes("with verdict");
   // The wake carries the app's recorded checks (the builder's own
-  // reading); the Firstmate acts on them without a tool call.
+  // reading); the GM acts on them without a tool call.
   if (
     reviewedReport &&
     latestUserTail.includes(`recorded checks: ${CHECK_WORDS.green}`) &&
     !latestUserTail.includes("Recorded task")
   ) {
     const taskId = latestUserTail.match(/reported on task ([\w-]+)/)?.[1] ?? "missing";
-    // The captain's own project, never the personal workspace the app keeps beside it.
+    // The person's own project, never the personal workspace the app keeps beside it.
     const repo = contextRepos(body).find(([name]) => name !== PERSONAL_WORKSPACE_NAME);
     return {
       calls: [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title: "Review the meter fix",
             goal: "The pull request is reviewed.",
@@ -227,12 +227,12 @@ function firstmateMove({
       ],
     };
   }
-  // The captain's answer on the cap card is no branch here: the
-  // spec scripts it (`scriptFirstmateTurn`) from the card it reads.
+  // The person's answer on the cap card is no branch here: the
+  // spec scripts it (`scriptGmTurn`) from the card it reads.
   return undefined;
 }
 
-function crewmateMove({
+function helperMove({
   body,
   latestUserTail,
   hasToolResults,
@@ -255,8 +255,8 @@ function crewmateMove({
         ),
     );
     const rereviews = assignedHeads.size - 1;
-    // Its ask-user finding comes back for it to put to the captain on its
-    // own Review finding card (INF-4338): it raises the card and ends its
+    // Its ask-user finding comes back for it to put to the person on its
+    // own Review finding card: it raises the card and ends its
     // turn with no new review record.
     if (latestUserTail.includes(CARD_RULES_IN_BODY)) {
       if (hasToolResults) return { text: "" };
@@ -304,7 +304,7 @@ function crewmateMove({
   // the builder's running turn, after its check_change result (docs/forge.md,
   // "The check watch"), and it names checks that reading already holds. Read
   // past it, or it hides the steer the builder is answering and no proof is
-  // saved at that version (INF-3605, as INF-3603 found for agents-reach).
+  // saved at that version (as an earlier task found for agents-reach).
   const turn = sinceLastAsked(body, onlyCheckNotices);
   if (turn.user.includes(MOCK_REVIEWED_READ_STEER)) {
     const reading = turn.results.findLast((result) => /^facts: /m.test(result));
@@ -341,8 +341,8 @@ function crewmateMove({
   }
   // The direct handoff carries earlier findings as history too; only the
   // current round, before that history, determines this scripted repair.
-  // The captain's answer on the reviewer's card comes straight from the
-  // card (INF-4338), here after the review passed: keeping the copy changes
+  // The person's answer on the reviewer's card comes straight from the
+  // card, here after the review passed: keeping the copy changes
   // nothing.
   if (
     latestUserTail.includes(REVIEW_HANDOFF_NEXT.decision) ||
@@ -354,7 +354,7 @@ function crewmateMove({
     return { text: MOCK_REVIEWED_FIX_REPORT };
   if (currentFindings.includes(MOCK_REVIEW_REFINDING)) return { text: MOCK_REVIEWED_REFIX_REPORT };
   if (latestUserTail.includes(MOCK_CAP_RETRY_STEER)) return { text: MOCK_REVIEWED_RETRY_REPORT };
-  // INF-125: this lifecycle fixture changes only commit history, not a running product.
+  // This lifecycle fixture changes only commit history, not a running product.
   if (!calledTool(body, "report")) {
     return {
       calls: [
@@ -384,7 +384,7 @@ function crewmateMove({
         },
       ],
     };
-  // INF-1149: the shell runs below the UI, so on a busy computer the save
+  // The shell runs below the UI, so on a busy computer the save
   // point can outlast the shell's limit and come back as a background job's
   // receipt before the commit is on the branch. Its checks read then are the
   // branch before it, and a proof at that head is refused once the commit
@@ -392,7 +392,7 @@ function crewmateMove({
   // and reads its checks once the job has exited.
   if (shellJobsRunning(body)) return { text: "" };
   // Then its own check reading, as a real builder takes one before
-  // it reports: the app records it, and the Firstmate reads it.
+  // it reports: the app records it, and the GM reads it.
   if (!calledTool(body, "check_change")) return { calls: [{ name: "check_change", args: {} }] };
 
   if (
@@ -416,14 +416,14 @@ function crewmateMove({
   }
   // The check watch's notice alone names checks the builder already read and
   // asks nothing new of it, so it says nothing. When the journey pushes a fix,
-  // the notice can be a turn of its own ahead of the captain's reading request,
+  // the notice can be a turn of its own ahead of the person's reading request,
   // and a report then would send that version back to the reviewer, whose next
   // handoff would reach the reading turn ahead of its proof.
   if (onlyCheckNotices(sinceLastUser(body).user)) return { text: "" };
   return { text: MOCK_REVIEWED_BUILDER_REPORT };
 }
 
-/** INF-125: the builder's proof that this history-only fixture has no running product, at `head`. */
+/** The builder's proof that this history-only fixture has no running product, at `head`. */
 function proofAt(head: string) {
   const proof = noSurfaceProof(head).runs[0];
   if (!proof) throw new Error("The fixture's proof has its run.");
@@ -431,7 +431,7 @@ function proofAt(head: string) {
   return { ...run, id: `fixture-${head}`, evidence: [] };
 }
 
-/** INF-125: the scripted pass carries the assigned proof judgment, not prose alone. */
+/** The scripted pass carries the assigned proof judgment, not prose alone. */
 export function liveReviewAnswer(body: string, hasToolResults: boolean): ScenarioAnswer {
   return reviewAnswer(body, hasToolResults, MOCK_REVIEW_PASS_REPORT, {
     code: "clear",
@@ -440,7 +440,7 @@ export function liveReviewAnswer(body: string, hasToolResults: boolean): Scenari
 }
 
 /**
- * One reviewer turn (INF-1875): the typed review record on the report tool,
+ * One reviewer turn: the typed review record on the report tool,
  * at the head and evidence revision the latest assignment in its
  * conversation names, with the no-surface proof judgment this lifecycle
  * fixture's empty branch gets; then the report text ending the turn.

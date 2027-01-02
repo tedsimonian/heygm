@@ -9,8 +9,8 @@ import { openSize, openWindow } from "./window";
 
 /**
  * Account action feedback, moved from `tests/e2e/card-action-feedback.spec.ts`:
- * a refused connection or sign-in says why beside the step it belongs to
- * (INF-838), without the transport's words, and leaves its control ready to
+ * a refused connection or sign-in says why beside the step it belongs to,
+ * without the transport's words, and leaves its control ready to
  * try again; a refusal with no reason reads the request's own fallback
  * (src/preload/readableRequest.ts). The answers are held as the test
  * chooses, not on a timer, and each refusal reaches the window as Electron
@@ -61,9 +61,9 @@ async function expectReadable(reason: string): Promise<void> {
 
 function refuseReadings(bridge: FakeBridge) {
   const probe = { calls: 0 };
-  bridge.answer("inf:quota:refresh", () => {
+  bridge.answer("gm:quota:refresh", () => {
     probe.calls += 1;
-    return Promise.reject(transported("inf:quota:refresh", "Error", REQUEST_REASON));
+    return Promise.reject(transported("gm:quota:refresh", "Error", REQUEST_REASON));
   });
   return probe;
 }
@@ -103,7 +103,7 @@ test("account connection and sign-in failures keep readable reasons and retryabl
     await seededHome({ accountId: ACCOUNT_ID, providerId: "openrouter", label: "Personal" }),
   );
   const bridge = fakeBridge(home);
-  const reading = home["inf:quota:snapshot"];
+  const reading = home["gm:quota:snapshot"];
   if (reading === undefined || typeof reading === "function")
     throw new Error("The home answers no allowance reading");
   const unhandled: unknown[] = [];
@@ -116,9 +116,9 @@ test("account connection and sign-in failures keep readable reasons and retryabl
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
   await openSettingsPlace("accounts");
   const controls = [
-    ["inf:accounts:add", () => page.getByRole("button", { name: "Connect Codex", exact: true })],
+    ["gm:accounts:add", () => page.getByRole("button", { name: "Connect Codex", exact: true })],
     [
-      "inf:accounts:sign-in",
+      "gm:accounts:sign-in",
       () =>
         page
           .elementLocator(
@@ -130,7 +130,7 @@ test("account connection and sign-in failures keep readable reasons and retryabl
   for (const [channel, control] of controls) {
     // Each attempt's end asks the core to read the allowance again; it reads
     // what it read at boot until the last section refuses it.
-    bridge.answer("inf:quota:refresh", reading);
+    bridge.answer("gm:quota:refresh", reading);
 
     // Section: a refused request keeps its reason readable and its control retryable.
     let held = holdRefusal(bridge, channel, "TypeError", REQUEST_REASON);

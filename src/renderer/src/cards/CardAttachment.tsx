@@ -15,7 +15,7 @@ import { appReadExecutor } from "../plugins/reads/appExecutor";
  * A card's live attachment (docs/task-browser.md, "From a card"; the design
  * skill's ResponseCard, "A live attachment"): host chrome between the body
  * and the buttons naming the task's browser - its site and who is driving,
- * or that the card's browser has stopped - with the crewmate's label as the
+ * or that the card's browser has stopped - with the helper's label as the
  * button that opens the view.
  *
  * The click is navigation: it brings the task's browser view to the front
@@ -23,7 +23,7 @@ import { appReadExecutor } from "../plugins/reads/appExecutor";
  * runs no effect and leaves its merge where it was. The body's frame never
  * sees it.
  *
- * On a card that asks the captain to take the browser over (`handoff`,
+ * On a card that asks the person to take the browser over (`handoff`,
  * docs/task-browser.md "Asking for help") the strip is attention while the
  * request stands, and his violet while he has control. It draws no button
  * there: the card's own open-browser action is its one way into the browser,
@@ -52,7 +52,7 @@ function BrowserAttachment({
 }) {
   const { taskId, session, generation } = attachment;
   const [detail, setDetail] = useState<TaskDetail | null>(null);
-  // Opening a stopped browser again starts one on the first mate's computer:
+  // Opening a stopped browser again starts one on the GM's computer:
   // while changes there are off, the press only opens the view (docs/view.md).
   const changesAreOff = useShellStore((s) => changesOff(s.thisMac) && isView(s.thisMac));
 
@@ -83,8 +83,8 @@ function BrowserAttachment({
  * Whether the press also opens the task's stopped browser again, as the
  * view's Open again would (docs/task-browser.md, "From a card"): only
  * while it is stopped and may be opened again, never once its task closed
- * or while changes on the first mate's computer are off. A refusal shows
- * when the captain presses Open again in the view.
+ * or while changes on the GM's computer are off. A refusal shows
+ * when the person presses Open again in the view.
  */
 export function pressReopens(detail: TaskDetail | null, changesAreOff: boolean): boolean {
   const fact = detail?.browser;
@@ -112,8 +112,8 @@ export function attachmentReading(
 /** A request card's strip, by who holds its browser: attention while it waits, his violet while he drives. */
 const HANDOFF_TINT: Partial<Record<NonNullable<TaskBrowserLine["driver"]>, string>> = {
   waiting: "var(--warn-dim)",
-  taking: "var(--captain-dim)",
-  captain: "var(--captain-dim)",
+  taking: "var(--person-dim)",
+  person: "var(--person-dim)",
 };
 
 export function CardAttachmentStrip({
@@ -182,9 +182,9 @@ export function CardAttachmentStrip({
 /**
  * A card's page from its task's project (docs/task-browser.md, "A page from
  * the project"; the design skill's ResponseCard, "A live attachment"): the
- * same strip, naming the file, with the crewmate's label as the button that
- * asks the first mate's core to open it in the task's own browser with the
- * captain in control, then brings that browser's view to the front. The click
+ * same strip, naming the file, with the helper's label as the button that
+ * asks the GM's core to open it in the task's own browser with the
+ * person in control, then brings that browser's view to the front. The click
  * answers nothing and leaves the card as it was; when the core does not
  * open the page, the line says why until the next click.
  */
@@ -237,7 +237,7 @@ export function PageAttachmentStrip({
   opening: boolean;
   onOpen: () => void;
 }) {
-  // Opening the page starts a browser on the first mate's computer: while
+  // Opening the page starts a browser on the GM's computer: while
   // changes there are off it is marked off with the reason, as every other
   // card button there is (docs/view.md).
   const offWords = useShellStore((s) =>

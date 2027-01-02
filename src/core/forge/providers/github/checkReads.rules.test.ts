@@ -10,8 +10,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../../../tests/helpers/taskDelivery";
 import { createChangeDelivery } from "../../../orchestrator/changeDelivery";
-import type { CardChecksDeps } from "../../../orchestrator/crewmateCardChecks";
-import { pendingCiGate } from "../../../orchestrator/crewmateCardChecks";
+import type { CardChecksDeps } from "../../../orchestrator/helperCardChecks";
+import { pendingCiGate } from "../../../orchestrator/helperCardChecks";
 import { openInMemoryDatabase } from "../../../storage/db";
 import { seedTask } from "../../../tasks/seedTask";
 import { TaskService } from "../../../tasks/taskService";
@@ -21,7 +21,7 @@ import { GitHubForge } from "./githubForge";
 
 const PROJECT = "/repos/octo/meter";
 const HEAD = "4f1c2a9e8b7d6c5f4e3d2c1b0a99887766554433";
-const BRANCH = "fm/task-codeql";
+const BRANCH = "heygm/task-codeql";
 const NUMBER = 77;
 const CHANGE = { number: NUMBER, url: null, branch: BRANCH, headSha: HEAD, base: "main" };
 
@@ -167,7 +167,7 @@ async function github(scenario: Scenario) {
     server.closeAllConnections();
     return new Promise<void>((resolve) => server.close(() => resolve()));
   });
-  const dir = scratchDir("fm-check-rules-");
+  const dir = scratchDir("gm-check-rules-");
   const forge = new GitHubForge(
     { kind: "github", host: "github.com", owner: "octo", name: "meter", dir },
     {
@@ -355,7 +355,7 @@ describe("checks GitHub holds a pull request for without a check run or status (
       workflowRuns: [],
       branchRules: requiresCodeql,
     });
-    const answer = await delivery.checkTool.checkForCrew("t1");
+    const answer = await delivery.checkTool.checkForStudio("t1");
     expect(answer).toContain("- lint: completed / success");
     expect(answer).toContain(
       "- CodeQL: expected / required by a rule on the base branch, not reported",
@@ -375,7 +375,7 @@ describe("checks GitHub holds a pull request for without a check run or status (
       workflowRuns: [],
       branchRules: [],
     });
-    expect(await blocked.delivery.checkTool.checkForCrew("t1")).toContain(
+    expect(await blocked.delivery.checkTool.checkForStudio("t1")).toContain(
       "GitHub reads this pull request blocked, and nothing in this reading explains it, so the reading may be incomplete",
     );
     const clean = await github({
@@ -385,7 +385,7 @@ describe("checks GitHub holds a pull request for without a check run or status (
       workflowRuns: [],
       branchRules: [],
     });
-    expect(await clean.delivery.checkTool.checkForCrew("t1")).not.toContain(
+    expect(await clean.delivery.checkTool.checkForStudio("t1")).not.toContain(
       "nothing in this reading explains it",
     );
   });

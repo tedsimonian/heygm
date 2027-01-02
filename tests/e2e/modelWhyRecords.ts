@@ -13,17 +13,17 @@ import { starterFor } from "./starters";
 
 /**
  * Three routing decisions shaped like real rows of a person's record
- * (INF-11730's plan card, exported read-only by INF-11739): the levels each
+ * (a plan card, exported read-only by an earlier task): the levels each
  * model sat at and the readings it was ranked on, routed again through the
  * real router so the record saves what a decision saves today.
  *
- * - `fixOneHard` (INF-11731): a fix not yet reproduced asks for Hard, where
+ * - `fixOneHard`: a fix not yet reproduced asks for Hard, where
  *   Claude's Opus is the only model placed, and four offered models sit at
  *   no level.
- * - `reviewFell` (INF-9296): a review asks for Hard; Opus, placed at Hard
+ * - `reviewFell`: a review asks for Hard; Opus, placed at Hard
  *   and Normal, has used up its allowance, so the review falls to Normal and
  *   Antigravity's Gemini, which has no reading.
- * - `lookupOutlook` (INF-11696): a lookup at Simple, where Claude's Sonnet
+ * - `lookupOutlook`: a lookup at Simple, where Claude's Sonnet
  *   and Codex's Sol share an outlook and Sonnet's allowance is the likelier
  *   to go unused.
  */
@@ -53,7 +53,7 @@ export type ModelWhyRecord = {
   /** The models offered, each with the levels a person placed it at. */
   offered: Placed[];
   catalog: CatalogModelView[];
-  /** The model the decision chose, which the crewmate is dispatched on. */
+  /** The model the decision chose, which the helper is dispatched on. */
   chosen: PiModelRef;
 };
 
@@ -208,7 +208,7 @@ export function routeModelWhyRecord(
   stores.tasks.starts.dispatch(record.id, {
     workspace: { repoDir: "", worktreeDir: "", branch: "" },
     accountId: accountOf(choice.provider),
-    assignee: "crewmate",
+    assignee: "helper",
     model: choice,
   });
   stores.tasks.close(record.id, { status: "done", reason: "settled", actor: "host" });

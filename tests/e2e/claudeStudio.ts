@@ -1,0 +1,264 @@
+/**
+ * Fixture ownership follows the product reader.
+ * @journey-area src/core/claude/
+ * @journey-area src/core/pi/accountVault.ts
+ */
+
+import { existsSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect } from "@playwright/test";
+import type { CatalogModelView, QuotaCreditsView } from "../../src/shared/quota";
+import { scratchDir } from "../helpers/scratchDirs";
+import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
+import { launchSignedInClaude } from "./claudeAccount";
+import { NO_CLAUDE_LOGIN_USER } from "./claudeSeat";
+import type { LaunchedApp, LaunchOptions } from "./launch";
+import { mainProcessSettled } from "./mainProcess";
+import { claudeFolderIdentity } from "./mockClaudeClient";
+import { MOCK_KEY_PROVIDER_ID, mockProviderOverrideModelsJson } from "./mockModels";
+
+/**
+ * An app whose studio runs on Claude (W1 S5): two accounts - Claude for the
+ * studio, and an OpenRouter key the person put the GM on (Claude can
+ * seat it too since W1 S12; tests/e2e/claudeSeat.ts is that app) - with the
+ * GM's model slotted and pinned, and turn-mode Claude sessions
+ * against the mock provider (tests/e2e/mockClaudeClient.ts).
+ *
+ * Hermetic for the person's own Claude login, as the seat's app is: the
+ * app runs as NO_CLAUDE_LOGIN_USER, so its own Keychain lookups find
+ * nothing, and the store keeps its credential in the plain file. While a
+ * helper's client holds the store, the app's status read cannot ask the
+ * client and reads that file instead (docs/e2e-contracts.md), so this
+ * store alone says the studio's account is signed in, never the machine's.
+ */
+
+export const CLAUDE_STUDIO_ACCOUNT = "acct_claude_studio";
+const GM_ACCOUNT = "acct_openrouter_studio";
+/** The OpenRouter model the GM runs on, slotted medium. */
+export const GM_MODEL_KEY = `${MOCK_KEY_PROVIDER_ID}/~openai/gpt-luna-latest`;
+
+/**
+ * The two accounts. The GM's runtime reads the app-scoped
+ * models.json that points OpenRouter at the mock provider. The Claude
+ * account's vault directory holds the record naming its own folder,
+ * written with the login in it (`claudeOwnFolderHome`).
+ */
+function seedAccounts(userDataDir: string, other?: OtherClaude): void {
+  for (const id of [CLAUDE_STUDIO_ACCOUNT, ...(other ? [other.id] : [])])
+    seedAccountStore(userDataDir, "anthropic-claude", id, { recursive: true, mode: 0o700 });
+
+  seedAccountStore(userDataDir, MOCK_KEY_PROVIDER_ID, GM_ACCOUNT, {
+    recursive: true,
+    mode: 0o700,
+  });
+  seedAccountAuth(
+    userDataDir,
+    MOCK_KEY_PROVIDER_ID,
+    GM_ACCOUNT,
+    { [MOCK_KEY_PROVIDER_ID]: { type: "api_key", key: "sk-or-mock-key" } },
+    { mode: 0o600 },
+  );
+  seedAccountRegistry(
+    userDataDir,
+    [
+      {
+        id: GM_ACCOUNT,
+        providerId: MOCK_KEY_PROVIDER_ID,
+        kind: "api_key",
+        label: "Personal",
+        enabled: true,
+        createdAt: Date.parse("2026-08-01T00:00:00Z"),
+      },
+      {
+        id: CLAUDE_STUDIO_ACCOUNT,
+        providerId: "anthropic-claude",
+        kind: "subscription_oauth",
+        label: "Personal",
+        enabled: true,
+        createdAt: Date.parse("2026-08-02T00:00:00Z"),
+      },
+      ...(other
+        ? [
+            {
+              id: other.id,
+              providerId: "anthropic-claude",
+              kind: "subscription_oauth",
+              label: other.label,
+              enabled: true,
+              createdAt: Date.parse("2026-08-03T00:00:00Z"),
+            },
+          ]
+        : []),
+    ],
+    // With a second Claude account, studio work starts on the first one.
+    other ? { "anthropic-claude": CLAUDE_STUDIO_ACCOUNT } : {},
+    { mode: 0o600 },
+  );
+}
+
+/**
+ * A second Claude account, signed in inside its own folder, with
+ * `percentRemaining` of its session allowance left.
+ */
+export type OtherClaude = { id: string; label: string; percentRemaining: number };
+
+/** The studio's Claude session allowance as the fixture reads it, and its credits past it. */
+export type ClaudeAllowance = { percentRemaining: number; credits?: QuotaCreditsView };
+
+/**
+ * Claude's allowance, from a fixture: the live sensor would read the
+ * machine's own login to ask Anthropic, and this run must not.
+ */
+function writeQuotaFixture(
+  now: number,
+  catalog?: CatalogModelView[],
+  allowance: ClaudeAllowance = { percentRemaining: 80 },
+  other?: OtherClaude,
+): string {
+  const dir = scratchDir("heygm-quota-fixture-");
+  if (catalog)
+    writeFileSync(
+      join(dir, "models.json"),
+      JSON.stringify({ generatedAt: new Date(now).toISOString(), models: catalog }),
+    );
+  const HOUR = 3600 * 1000;
+  const row = (accountId: string, accountLabel: string, percentRemaining: number) => ({
+    provider: "claude",
+    label: "Claude",
+    accountId,
+    accountLabel,
+    status: "ok",
+    stale: false,
+    windows: [
+      {
+        id: "five_hour",
+        label: "session",
+        percentRemaining,
+        pace: "behind",
+        resetText: "resets 6pm",
+        resetsAtMs: now + 2 * HOUR,
+        windowSeconds: 18_000,
+      },
+    ],
+  });
+  writeFileSync(
+    join(dir, "snapshot.json"),
+    JSON.stringify({
+      generatedAt: new Date(now).toISOString(),
+      fetchedAt: now,
+      providers: [
+        {
+          ...row(CLAUDE_STUDIO_ACCOUNT, "kun@example.com", allowance.percentRemaining),
+          ...(allowance.credits ? { credits: allowance.credits } : {}),
+        },
+        ...(other ? [row(other.id, other.label, other.percentRemaining)] : []),
+      ],
+    }),
+  );
+  return dir;
+}
+
+/**
+ * The login the studio account's own folder names: an account in an
+ * organisation. A spec swaps it between launches to change the login the
+ * app reads at boot, as signing in to another account inside that folder
+ * does.
+ */
+export function signedInAs(account: string): (homeDir: string) => void {
+  return (homeDir) =>
+    claudeFolderIdentity(homeDir, CLAUDE_STUDIO_ACCOUNT, {
+      accountUuid: account,
+      organizationUuid: "org-shipyard",
+      email: "kun@example.com",
+    });
+}
+
+/**
+ * Launch the app with its studio on Claude. A first launch - no accounts in
+ * `userDataDir` yet, which a spec may have seeded with a project first -
+ * seeds both accounts and a signed-in Claude store, and slots the
+ * GM's model; a relaunch keeps them, and `homeDir` keeps the Claude
+ * store and its transcripts. `env` rides beside the allowance fixture's.
+ */
+export async function launchClaudeStudio(
+  options: Pick<
+    LaunchOptions,
+    | "userDataDir"
+    | "homeDir"
+    | "reuseMockProvider"
+    | "scenarios"
+    | "prepareHome"
+    | "claudeTurns"
+    | "env"
+  > & {
+    /**
+     * The model catalog routing walks, from the allowance fixture; absent,
+     * there is none, and only a named model routes.
+     */
+    catalog?: CatalogModelView[];
+    /** The Claude account's session allowance and credits; absent, 80% left. */
+    allowance?: ClaudeAllowance;
+    /** A second Claude account; studio work then starts on the first. */
+    otherClaude?: OtherClaude;
+  } = {},
+): Promise<LaunchedApp> {
+  const userDataDir = options.userDataDir ?? scratchDir("heygm-e2e-");
+  const relaunch = existsSync(join(userDataDir, "accounts", "registry.json"));
+  if (!relaunch) seedAccounts(userDataDir, options.otherClaude);
+  const launched = await launchSignedInClaude(CLAUDE_STUDIO_ACCOUNT, {
+    ...(options.reuseMockProvider
+      ? { reuseMockProvider: options.reuseMockProvider }
+      : { withMockProvider: true }),
+    scenarios: options.scenarios,
+    modelsJson: mockProviderOverrideModelsJson,
+    claudeTurns: options.claudeTurns ?? true,
+    userDataDir,
+    ...(options.homeDir ? { homeDir: options.homeDir } : {}),
+    prepareHome: (homeDir) => {
+      options.prepareHome?.(homeDir);
+    },
+    env: {
+      USER: NO_CLAUDE_LOGIN_USER,
+      ...options.env,
+      HEYGM_QUOTA_FIXTURE_DIR: writeQuotaFixture(
+        Date.now(),
+        options.catalog,
+        options.allowance,
+        options.otherClaude,
+      ),
+    },
+  });
+  if (relaunch) {
+    await mainProcessSettled(launched.app);
+    return launched;
+  }
+  // Claude's starter slots are the only slotted models until the person
+  // gives OpenRouter one (it has no starter slots): slot one OpenRouter
+  // model the way the Intelligence tab does, and put the GM on it
+  // the way its picker does, so the studio is Claude's alone.
+  const { page } = launched;
+  const slotted = () =>
+    page.evaluate(async (key) => {
+      const view = await window.heygm.models.slots();
+      return view.models.find((model) => `${model.provider}/${model.id}` === key)?.slots ?? null;
+    }, GM_MODEL_KEY);
+  // The model has to be in the pool before it can take a slot.
+  await expect.poll(slotted, { timeout: 30_000 }).not.toBeNull();
+  await page.evaluate(
+    (key) => window.heygm.models.setSlotMembership(key, "medium", true),
+    GM_MODEL_KEY,
+  );
+  await expect.poll(slotted).toEqual(["medium"]);
+  await page.evaluate((key) => {
+    const [provider, ...rest] = key.split("/");
+    return window.heygm.settings.setGmModel({
+      provider: provider as string,
+      id: rest.join("/"),
+    });
+  }, GM_MODEL_KEY);
+  // The window re-reads the first-run gate on each quota push (it follows
+  // every account change); a slot change pushes none, so ask for one.
+  await page.evaluate(() => window.heygm.quota.refresh());
+  await mainProcessSettled(launched.app);
+  return launched;
+}

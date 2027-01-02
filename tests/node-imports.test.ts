@@ -7,11 +7,11 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 const ROOT = resolve(import.meta.dirname, "..");
 
 /**
- * The lint of imports plain Node can load (INF-4500's weekly audit, addition
- * 5, which the captain chose: "Two more pnpm check lints: contract up to
+ * The lint of imports plain Node can load (an earlier task's weekly audit, addition
+ * 5, which the person chose: "Two more pnpm check lints: contract up to
  * date, imports Node can load"). Three relative imports without their file's
  * extension passed the pull request check and failed later, in scripts that
- * plain Node starts (INF-4131). Here the lint reads the real project, and a
+ * plain Node starts. Here the lint reads the real project, and a
  * copy of the real classifier script with that one import changed.
  */
 describe("imports plain Node can load", () => {
@@ -23,6 +23,24 @@ describe("imports plain Node can load", () => {
     expect(entries).toContain("scripts/score-kind-classifier.ts");
     // Loaded only through the Vite module runner, never by plain Node.
     expect(entries).not.toContain("scripts/account-models.ts");
+  });
+
+  it("reads the file after any flags, and answers at once for a long run of them", () => {
+    const root = scratchDir("node-imports-");
+    mkdirSync(join(root, "scripts"), { recursive: true });
+    const started = ["plain", "joined", "spaced", "short"];
+    for (const name of started) writeFileSync(join(root, `scripts/${name}.ts`), "");
+    const scripts = {
+      plain: "node scripts/plain.ts",
+      joined: "node --test --max-old-space-size=4096 scripts/joined.ts",
+      spaced: "node --import ./hook.mjs --no-warnings scripts/spaced.ts",
+      short: "node -r ./hook.cjs scripts/short.ts",
+      long: `node ${"--a --b ".repeat(9)}`,
+    };
+    writeFileSync(join(root, "package.json"), JSON.stringify({ scripts }, null, 2));
+    const before = performance.now();
+    expect(nodeEntries(root)).toEqual(started.map((name) => `scripts/${name}.ts`).sort());
+    expect(performance.now() - before).toBeLessThan(1_000);
   });
 
   it("passes the project as it is", () => {

@@ -20,7 +20,7 @@ import {
 import "./soundControl.css";
 
 const X = [4.5, 9.5, 14.5, 19.5];
-// The captain's Calm look (INF-5053), in units of the 24-unit icon: a bar
+// The person's Calm look, in units of the 24-unit icon: a bar
 // rests at 4 and peaks at 16 at any volume above zero, rising and falling
 // slowly. The drawn line is 4 units long, so a bar's height is its scale times 4.
 const REST = 4;

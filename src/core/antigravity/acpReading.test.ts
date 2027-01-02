@@ -15,10 +15,10 @@ import {
 import { AntigravityOffers } from "./antigravityModels";
 
 /**
- * Intent: INF-3776's approved plan - an Antigravity crewmate's Activity
+ * Intent: An approved plan - an Antigravity helper's Activity
  * names the app's own tools as the app names them, however the program
- * prefixes an MCP tool, and the crewmate runs at the thinking level its care
- * asks for; INF-11388's approved plan (#982) - on any model the program
+ * prefixes an MCP tool, and the helper runs at the thinking level its care
+ * asks for; an approved plan (#982) - on any model the program
  * offers but Orchestrator models.
  */
 
@@ -83,7 +83,7 @@ describe("the model a session runs on", () => {
     );
   });
 
-  // Intent: captain's ask (INF-9508) - hard code hide the "orchestrator" models from Antigravity.
+  // Intent: person's ask - hard code hide the "orchestrator" models from Antigravity.
   const recordedOffer: OfferedModel[] = [
     { id: "gemini-4-neon", name: "Gemini 4 Neon" },
     { id: "gemini-4-carbon", name: "Gemini 4 Carbon" },
@@ -304,7 +304,7 @@ describe("the thinking level a session opens at", () => {
 });
 
 /**
- * Intent: outside issue #997 and #982's thinking-level ask (INF-11388 part 2).
+ * Intent: outside issue #997 and #982's thinking-level ask.
  * agy names a model's levels None, Low, Medium, High, Extra and Max; Extra is
  * Extra high and Max a rung of its own, where Max used to read as Extra high.
  */

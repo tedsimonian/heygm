@@ -4,7 +4,7 @@ import type { RoutingPool } from "../routing/router";
 
 /**
  * Whether a task's quota-reset gate clears on the computer it runs on, null
- * for the home (INF-8661 part 3; INF-11366's plan, part 2; docs/quota.md
+ * for the home (a plan, part 2; docs/quota.md
  * "Which account serves"): the one rule (`quotaGateCleared`) over what that
  * computer serves the task and read of its allowance - the home's own reads,
  * or a computer's pool built for the task, as routing builds it - with only
@@ -21,7 +21,7 @@ export function quotaGateWhere(options: {
   selectors: {
     at(deviceId: string | null): Pick<AccountSelector, "servesProject" | "projectOf" | "allows">;
   };
-  /** A computer's pool for the task (`CrewMachines.served`), its Use on applied. */
+  /** A computer's pool for the task (`StudioMachines.served`), its Use on applied. */
   pool: (
     deviceId: string,
     taskId: string | undefined,

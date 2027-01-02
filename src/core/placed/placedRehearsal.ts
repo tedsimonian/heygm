@@ -3,9 +3,9 @@ import { englishOf, said } from "@shared/i18n/said";
 import type { WorkOrderRequest, WorkOrderResponse } from "@shared/work";
 import { type LandingCheck, unreadTipCheck } from "../workspace/landingRehearsal";
 
-type MoveCheck = "inf:working-copy:move-check";
+type MoveCheck = "gm:working-copy:move-check";
 
-/** What a home move's rehearsal asks of the computer the task moves to (`inf:working-copy:move-check`). */
+/** What a home move's rehearsal asks of the computer the task moves to (`gm:working-copy:move-check`). */
 export interface MoveCheckInput {
   repoId: string | null;
   head?: string;
@@ -26,7 +26,7 @@ export interface RehearsalReach {
 
 /**
  * A move's rehearsal on the computer the task moves to
- * (`inf:working-copy:move-check`, docs/helper.md, "A move's rehearsal"):
+ * (`gm:working-copy:move-check`, docs/work-mode.md, "A move's rehearsal"):
  * what making the task's working copy there would refuse, read before
  * anything is let go, changing nothing on either computer. A branch tip that
  * computer could not read against `head` is read here against the commits
@@ -42,7 +42,7 @@ export async function rehearseMoveIn(
     return {
       refused: {
         kind: "repository",
-        text: englishOf(said("crewmateMoveRefusedNoRepository", { computer: HERE.This })),
+        text: englishOf(said("helperMoveRefusedNoRepository", { computer: HERE.This })),
       },
     };
   let origin: string | undefined;

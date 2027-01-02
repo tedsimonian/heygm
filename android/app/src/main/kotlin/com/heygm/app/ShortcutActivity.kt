@@ -62,7 +62,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * The three app shortcuts (docs/android.md, "App shortcuts"; the iPhone's Shortcuts actions). An Android shortcut opens
- * an activity, so Message your first mate and Check what's waiting draw a small panel over the app in use and close it
+ * an activity, so Message your GM and Check what's waiting draw a small panel over the app in use and close it
  * when done, and Open a waiting card opens the app on the card through the widget's link. None answers a card or changes
  * work, and none shows over the lock screen: the launcher starts a shortcut only once the phone is unlocked, and this
  * activity never asks to show when locked.
@@ -126,7 +126,7 @@ class ShortcutActivity : ComponentActivity() {
         held = false
     }
 
-    /** Message your first mate: one text, sent once through the message box's send, answered within the send limit. */
+    /** Message your GM: one text, sent once through the message box's send, answered within the send limit. */
     private fun message() {
         val shown = hold()
         messagePanel = if (shown == null) ShortcutPanel.Answered(PhoneMessages.`phoneWidgetJoin`()) else ShortcutPanel.Asking
@@ -250,7 +250,7 @@ class ShortcutActivity : ComponentActivity() {
 
 /** What a shortcut's panel shows. */
 sealed interface ShortcutPanel {
-    /** Message your first mate waits for words. */
+    /** Message your GM waits for words. */
     data object Asking : ShortcutPanel
 
     data object Sending : ShortcutPanel

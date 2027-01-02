@@ -74,7 +74,7 @@ describe("GitLab projects and key sign-in", () => {
       const fetcher = responder(() =>
         status === 200 ? Response.json({ username: "octo" }) : new Response(null, { status }),
       );
-      const store = new ForgeSignInStore(join(scratchDir("fm-gitlab-key-"), "forges"));
+      const store = new ForgeSignInStore(join(scratchDir("gm-gitlab-key-"), "forges"));
       const options = {
         store,
         providers: [],
@@ -134,7 +134,7 @@ describe("GitLab projects and key sign-in", () => {
   // The reading is GitLab's documented /user example; the address is
   // GitLab's documented <id>-<username>@users.noreply.<host> form.
   it("keeps the account's private commit address with a key sign-in", async () => {
-    const store = new ForgeSignInStore(join(scratchDir("fm-gitlab-address-"), "forges"));
+    const store = new ForgeSignInStore(join(scratchDir("gm-gitlab-address-"), "forges"));
     const fetcher = responder(() =>
       Response.json({ id: 1, username: "john_smith", name: "John Smith", state: "active" }),
     );
@@ -161,17 +161,11 @@ describe("GitLab projects and key sign-in", () => {
     });
   });
   it("uses the host's API and ignores a development override in a packaged build", () => {
-    const env = { FM3000_GITLAB_API_URL: "http://localhost:1234/api/v4/" };
+    const env = { HEYGM_GITLAB_API_URL: "http://localhost:1234/api/v4/" };
     expect(gitlabApiBaseFor(HOST, { packaged: true, env })).toBe(`https://${HOST}/api/v4`);
     expect(gitlabApiBaseFor("gitlab.com", { packaged: false, env })).toBe(
       "http://localhost:1234/api/v4",
     );
-    expect(
-      gitlabApiBaseFor("gitlab.com", {
-        packaged: false,
-        env: { ...env, HEYGM_GITLAB_API_URL: "http://localhost:4321/api/v4/" },
-      }),
-    ).toBe("http://localhost:4321/api/v4");
   });
   it("requires this app's sign-in and refuses oversized or invalid responses", async () => {
     const noFetch = vi.fn<typeof fetch>();

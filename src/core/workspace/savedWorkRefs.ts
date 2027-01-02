@@ -1,14 +1,15 @@
-import { existsSync, statSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 import type { SavedWorkPage } from "../storage/savedWork";
 import { git, gitFailure } from "./git";
-import { AWAY_COPY_REF_PREFIX, KEPT_REF_PREFIX, OLDER_KEPT_REF_PREFIX } from "./workspaceService";
+import { GC_LOCK, MAINTENANCE_LOCK, maySweepUnnamed } from "./gitCleanup";
+import { AWAY_COPY_REF_PREFIX, KEPT_REF_PREFIX } from "./workspaceService";
 
 /**
  * Saved work named again (docs/task-record.md, "Saved work named again"): a
  * closed task's unmerged work is one commit that only its hidden ref names,
- * so a project folder without the ref - as a move of the first mate that
+ * so a project folder without the ref - as a move of the GM that
  * carried only branches and tags left it - still holds the work until git's
  * own cleanup deletes it, and nothing can start from it. At each launch the
  * refs the record names and a folder lacks are made again.
@@ -24,17 +25,8 @@ const PAGE = 2_000;
  */
 const MAX_REFUSED = 20;
 
-/**
- * What git keeps in a repository's folder while it cleans up there: the first
- * is `git gc`'s own, the second `git maintenance run`'s around any cleanup it starts.
- */
-const CLEANUP_LOCKS = ["gc.pid", "objects/maintenance.lock"];
-
-/** The age at which `git gc` takes such a file as left by a cleanup that died. */
-const CLEANUP_LOCK_LEFT_MS = 12 * 60 * 60 * 1000;
-
 /** Where the record's saves live, and no other ref does. */
-const SAVED_WORK = [KEPT_REF_PREFIX, OLDER_KEPT_REF_PREFIX, AWAY_COPY_REF_PREFIX];
+const SAVED_WORK = [KEPT_REF_PREFIX, AWAY_COPY_REF_PREFIX];
 /** A task's id and, on an away copy's ref, the moment it moved. */
 const SAVE = /^[A-Za-z0-9_-]+(?:\/[0-9]+)?$/;
 const COMMIT = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
@@ -195,19 +187,16 @@ async function savedWorkFiles(repoDir: string): Promise<Set<string>> {
   );
 }
 
-/** Throws while git cleans up in this repository, whoever started it. */
+/** Throws while git cleans up in this repository, whoever started it; the app's own packing is none of git's. */
 async function refuseDuringCleanup(repoDir: string): Promise<void> {
   const locks = await git(repoDir, [
     "rev-parse",
     "--path-format=absolute",
-    ...CLEANUP_LOCKS.flatMap((lock) => ["--git-path", lock]),
+    ...[GC_LOCK, MAINTENANCE_LOCK].flatMap((lock) => ["--git-path", lock]),
   ]);
-  const cleaning = locks.split("\n").some((lock) => {
-    const madeAt = statSync(lock, { throwIfNoEntry: false })?.mtimeMs;
-    return madeAt !== undefined && Date.now() - madeAt < CLEANUP_LOCK_LEFT_MS;
-  });
   // i18n-exempt: a log line
-  if (cleaning) throw new Error("git is cleaning up there");
+  for (const lock of locks.split("\n"))
+    if (await maySweepUnnamed(lock)) throw new Error("git is cleaning up there");
 }
 
 const lines = (all: readonly string[]): string => all.map((line) => `${line}\n`).join("");

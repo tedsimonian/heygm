@@ -12,11 +12,11 @@ import type { HostCallShare } from "./hostCalls";
  * The JSON gateway's contract (`docs/forge.md`, "The gateway"): what a
  * forge's raw API answers, the checks every host's policy shares
  * (`apiShapeOf`), and GitHub's policy, which decides which requests a
- * crewmate may send there. A read reaches whatever the sign-in may read
- * (FI3-1571 piece 3: the host decides, there is no read list); GraphQL is
+ * helper may send there. A read reaches whatever the sign-in may read
+ * (the host decides, there is no read list); GraphQL is
  * refused. A write is routed with whether it is the task's own project
  * (`own`): the gateway sends that one, and keeps any other for the
- * captain's click (piece 4). GitLab's policy keeps
+ * person's click (piece 4). GitLab's policy keeps
  * the same rules in GitLab's paths (`providers/gitlab/api.ts`). The host
  * parses a relative path, never a URL, host, token or header from the
  * caller.
@@ -32,7 +32,7 @@ export const API_PER_PAGE_MAX = 100;
  */
 export const API_OVERSIZE_HOLD_BYTES = API_PER_PAGE_MAX * API_RESPONSE_MAX_BYTES;
 
-/** The kinds whose REST API the crew reaches through the app's sign-in: every change-request kind. */
+/** The kinds whose REST API the studio reaches through the app's sign-in: every change-request kind. */
 export type RawApiKind = ChangeRequestKind;
 
 export function rawApiKind(kind: string | null | undefined): RawApiKind | undefined {
@@ -47,7 +47,7 @@ export function rawApiKind(kind: string | null | undefined): RawApiKind | undefi
  */
 export type ApiDialect = RawApiKind | ServerApi;
 
-/** The REST dialect a host of `kind` at `host` speaks, when the crew reaches its API. */
+/** The REST dialect a host of `kind` at `host` speaks, when the studio reaches its API. */
 export function apiDialectAt(
   kind: string | null | undefined,
   host: string | null | undefined,
@@ -75,9 +75,9 @@ export type GithubWriteInput = {
   /** A regular file in the task's working copy, relative to it. Never a link. */
   file?: string;
   /**
-   * The captain's yes the crewmate names for a write its task would keep for
-   * the captain's click (`docs/forge.md`, "A write that asks"): a heard
-   * direction's `d:` id the task's crew is served (its project's or an
+   * The person's yes the helper names for a write its task would keep for
+   * the person's click (`docs/forge.md`, "A write that asks"): a heard
+   * direction's `d:` id the task's studio is served (its project's or an
    * everywhere one), a card on Already allowed, or `standing`.
    */
   allowance?: string;
@@ -88,13 +88,13 @@ export type GithubWriteInput = {
    */
   replaces?: string;
   /**
-   * Why the write is needed, in the crewmate's words: a write the task keeps
+   * Why the write is needed, in the helper's words: a write the task keeps
    * asks on the app's approval card, which shows it, and is refused without
    * it (docs/forge.md, "A write that asks").
    */
   reason?: string;
   /**
-   * Words the crewmate offers to keep as the project's direction: the
+   * Words the helper offers to keep as the project's direction: the
    * approval card of a write a yes in words could pass then offers Yes, and
    * make it standing (docs/forge.md, "A yes that still stands").
    */
@@ -126,7 +126,7 @@ export type ForgeApiResponse = {
 
 /**
  * A forge's raw, signed JSON call, and the policy that decides what a
- * crewmate may send there. Every status answers; only transport and
+ * helper may send there. Every status answers; only transport and
  * sign-in fail. Each host keeps its own policy: GitHub's here
  * (`parseApiRequest`), GitLab's beside its forge.
  */
@@ -176,7 +176,7 @@ export type ApiRoute = {
   rest: string;
   /** A rerun of a workflow run or job: an accepted request gets a check reading. */
   rerun: boolean;
-  /** The path is the task's own project; any other write waits on the captain's click. */
+  /** The path is the task's own project; any other write waits on the person's click. */
   own: boolean;
 };
 
@@ -256,6 +256,11 @@ export async function gatewayAnswerBytes(
   return bytes;
 }
 
+/** Whether a lowercase host name is Amazon S3's: a bucket's or a region's own, in any of its forms. */
+export function isAmazonStorage(host: string): boolean {
+  return /(?:^|\.)s3(?:[.-][a-z0-9-]+(?:\.[a-z0-9-]+)*)?\.amazonaws\.com$/.test(host);
+}
+
 /**
  * One request to where the project lives, headers and body, within `ms`
  * (`docs/forge.md`, "Time limits"). At the limit the request rejects as a
@@ -265,7 +270,7 @@ export async function gatewayAnswerBytes(
  * A race, not only the fetch signal. A wrapped `fetcher`, such as the
  * conditional-read store, may read the body before it answers. And the
  * fetch's own timeout signal was seen never to fire once memory was
- * collected (INF-7527's lab): Node keeps a timeout signal alive only while
+ * collected (an earlier task's lab): Node keeps a timeout signal alive only while
  * a listener holds it, so this deadline keeps its own listener until the
  * answer ends. The deadline comes from `AbortSignal.timeout`, so a unit test
  * can count it on its load clock (`requestDeadlinesOnLoadClock`).
@@ -372,7 +377,7 @@ export type SmallerPage = { path: string; perPage: number; skip: number } | { re
  * item and the host's own next page follows on at the new size. A size that
  * divided the items before the asked page would need no skip, but an offset
  * such as 47 has no divisor near the fit, so the pages after it would fall
- * to one item each (INF-16134). A page placed by a cursor in
+ * to one item each. A page placed by a cursor in
  * `paging.cursorParams` starts at that cursor whatever its page number, so
  * only its size changes.
  *
@@ -594,9 +599,9 @@ const PLACEHOLDER = /^\{[a-z_]+\}$/i;
 /**
  * Whether a path names its project by the placeholders its host's served
  * words write (`template`, such as `/repos/{owner}/{repo}`), which then
- * stand for the task's own project. Crewmates copy paths from those words
+ * stand for the task's own project. Helpers copy paths from those words
  * and from a project's documents and send them unfilled; read as another
- * project, each one asked the captain to allow a write no host could take.
+ * project, each one asked the person to allow a write no host could take.
  * A path that fills only part of the name, or has no project to stand for,
  * is refused wherever it is routed.
  */
@@ -614,12 +619,12 @@ export function standsForOwnProject(
   const whole = placeholders.every((part, at) => names[at]?.toLowerCase() === part.toLowerCase());
   if (whole && hasProject) return true;
   const passes = hasProject
-    ? // i18n-exempt: served to the crewmate in the gateway's answer
+    ? // i18n-exempt: served to the helper in the gateway's answer
       `Write the project's real name, or ${template} whole for this task's own project.`
-    : // i18n-exempt: served to the crewmate in the gateway's answer
+    : // i18n-exempt: served to the helper in the gateway's answer
       "This call has no project of its own for it to stand for, so write the project's real name.";
   throw new PlaceholderPathError(
-    // i18n-exempt: served to the crewmate in the gateway's answer
+    // i18n-exempt: served to the helper in the gateway's answer
     `The path leaves the placeholder ${left.join(" and ")} where a project's name goes. ${passes}`,
   );
 }

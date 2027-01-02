@@ -1,5 +1,5 @@
 /**
- * INF-2394: fixture ownership follows the product reader.
+ * Fixture ownership follows the product reader.
  * @journey-area src/core/knowledge/
  */
 import { execFileSync } from "node:child_process";
@@ -18,13 +18,13 @@ import { seedHostedOrigins, seedProject } from "./projectSeed";
 /**
  * A knowledge collection to browse (docs/knowledge.md, "The browser"),
  * recorded before the app starts through the one owner's own `record`, as
- * the crewmates on two tasks would record it: concepts with aliases and
+ * the helpers on two tasks would record it: concepts with aliases and
  * read-together links, findings that claim relationships with their
  * predicates and cite a file in the project, a check with evidence, a
  * contrary check, a revision and a declared use. Saved file evidence is seeded
  * through KnowledgeStore because current writes deliberately refuse new files.
  *
- * The captain collection holds these saved references; the two projects
+ * The person collection holds these saved references; the two projects
  * are their sources, not separate historical browser collections.
  */
 
@@ -62,7 +62,7 @@ export type HarborKnowledge = {
   /** Task lifecycle retains Evidence: revised once, and declared used. */
   retains: string;
   website: string;
-  /** The task the harbor crewmate worked on, which declared the use. */
+  /** The task the harbor helper worked on, which declared the use. */
   taskKey: string;
   /** Every concept the seed recorded, in both projects, by id: what the panel counts. */
   concepts: readonly string[];
@@ -168,13 +168,13 @@ export async function seedKnowledge(userDataDir: string): Promise<HarborKnowledg
     },
     newId: pinnedIds(),
   });
-  const crew: KnowledgeActor = {
-    kind: "crewmate",
+  const studio: KnowledgeActor = {
+    kind: "helper",
     taskId: "harbor-retry",
     repoId: HARBOR.id,
     cwd: harborDir,
   };
-  const checker: KnowledgeActor = { ...crew, taskId: "harbor-check" };
+  const checker: KnowledgeActor = { ...studio, taskId: "harbor-check" };
   let request = 0;
   const concepts: string[] = [];
   const record = async (actor: KnowledgeActor, input: Omit<RecordInput, "requestId">) => {
@@ -186,7 +186,7 @@ export async function seedKnowledge(userDataDir: string): Promise<HarborKnowledg
     return id;
   };
   const concept = (title: string, explanation: string, extra: Partial<RecordInput> = {}) =>
-    record(crew, { action: "publish", kind: "concept", title, explanation, ...extra });
+    record(studio, { action: "publish", kind: "concept", title, explanation, ...extra });
 
   const evidence = await concept(
     PINS_CLAIM.from,
@@ -243,7 +243,7 @@ export async function seedKnowledge(userDataDir: string): Promise<HarborKnowledg
     if ("refused" in captured) throw new Error(captured.refused);
     store.insertSource({
       id,
-      scope: "captain",
+      scope: "person",
       kind: "file",
       origin: captured.origin,
       text: captured.text,
@@ -256,7 +256,7 @@ export async function seedKnowledge(userDataDir: string): Promise<HarborKnowledg
   const keptFinding = (id: string, body: FindingBody) => {
     const entry = {
       id,
-      scope: "captain",
+      scope: "person",
       kind: "finding" as const,
       revision: 1,
       lifecycle: "active" as const,
@@ -273,7 +273,7 @@ export async function seedKnowledge(userDataDir: string): Promise<HarborKnowledg
         op: "publish",
         body,
         actor: entry.author,
-        origin: "crewmate",
+        origin: "helper",
         reason: "A saved reference",
         at: now,
       });
@@ -325,7 +325,7 @@ export async function seedKnowledge(userDataDir: string): Promise<HarborKnowledg
     actor: "task:harbor-check",
     at: now,
   });
-  const returns = await record(crew, {
+  const returns = await record(studio, {
     action: "publish",
     kind: "finding",
     statement: "Every failed request is safe to send again.",
@@ -345,7 +345,7 @@ export async function seedKnowledge(userDataDir: string): Promise<HarborKnowledg
       { kind: "quote", text: "The second attempt ran the tool again.", citation: "incident notes" },
     ],
   });
-  const retains = await record(crew, {
+  const retains = await record(studio, {
     action: "publish",
     kind: "finding",
     statement: "Closing a task keeps its evidence.",
@@ -355,12 +355,12 @@ export async function seedKnowledge(userDataDir: string): Promise<HarborKnowledg
     conditions: "Done or dropped, after its working copy is retired.",
     sources: [{ kind: "report", task: "harbor-retry" }],
   });
-  await record(crew, {
+  await record(studio, {
     action: "use",
     id: retains,
     purpose: "Kept the evidence when the task closed.",
   });
-  await record(crew, {
+  await record(studio, {
     action: "revise",
     id: retains,
     expectedRevision: 1,
@@ -374,7 +374,7 @@ export async function seedKnowledge(userDataDir: string): Promise<HarborKnowledg
   });
   const website = await record(
     {
-      kind: "crewmate",
+      kind: "helper",
       taskId: "website-1",
       repoId: WEBSITE.id,
       cwd: websiteDir,

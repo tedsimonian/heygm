@@ -28,10 +28,10 @@ import {
 } from "./control";
 import { FIXTURE_PURPOSE, FIXTURE_SERVICE } from "./unlock";
 
-declare const __INF_SECRET_FIXTURE_ROOT__: string;
-declare const __INF_SECRET_FIXTURE_EVIDENCE__: string;
-const root = __INF_SECRET_FIXTURE_ROOT__;
-const evidence = __INF_SECRET_FIXTURE_EVIDENCE__;
+declare const __HEYGM_SECRET_FIXTURE_ROOT__: string;
+declare const __HEYGM_SECRET_FIXTURE_EVIDENCE__: string;
+const root = __HEYGM_SECRET_FIXTURE_ROOT__;
+const evidence = __HEYGM_SECRET_FIXTURE_EVIDENCE__;
 const home = join(root, "home");
 const marker = join(root, "fixture.json");
 if (
@@ -222,7 +222,7 @@ startApp(mainDir, null, {
       };
     };
     core.events.subscribe((channel) => {
-      if (channel !== "inf:secrets:changed") return;
+      if (channel !== "gm:secrets:changed") return;
       const observed = pendingUi;
       void status().then((value) => {
         if (
@@ -256,7 +256,7 @@ startApp(mainDir, null, {
           await core.services.secrets.put({
             ref: "native-proof",
             label: "Mac fixture",
-            value: "inf1109-public-mac-fixture",
+            value: "hgm1109-public-mac-fixture",
             expectedVersion: 0,
             expectedRevision: null,
             environment: "Disposable",
@@ -265,7 +265,7 @@ startApp(mainDir, null, {
           await mkdir(recipient, { recursive: true });
           await writeFile(
             join(recipient, "check.sh"),
-            '#!/bin/sh\nset -eu\n[ "$SERVICE_TOKEN" = "inf1109-public-mac-fixture" ]\nprintf "accepted\\n" >> "$PWD/recipient-runs"\n',
+            '#!/bin/sh\nset -eu\n[ "$SERVICE_TOKEN" = "hgm1109-public-mac-fixture" ]\nprintf "accepted\\n" >> "$PWD/recipient-runs"\n',
             { flag: "wx", mode: 0o700 },
           );
           const receipt = await command.inject({

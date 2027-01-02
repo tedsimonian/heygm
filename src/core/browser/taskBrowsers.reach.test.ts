@@ -3,7 +3,7 @@ import { type FakePage, flush, harness } from "../../../tests/helpers/taskBrowse
 import type { AnswerReading } from "./pageAnswers";
 
 /**
- * A page's call to a program on the browser's computer while the captain
+ * A page's call to a program on the browser's computer while the person
  * holds it (docs/task-browser.md, "A program on the browser's computer"),
  * against the stand-in host. Its intent is pull request #2381's need: a
  * sign-in whose only way to confirm is an authenticator app on the computer
@@ -22,7 +22,7 @@ const APP_LINK = "com-okta-authenticator:/deviceChallenge?challengeRequest=eyJra
 /** The sign-in page's origin, which each engine's host names as the maker of the page's own move. */
 const OWN = `https://${SITE}`;
 
-/** A browser on the sign-in page, held by the captain, whose computer has a program on `LISTENING`. */
+/** A browser on the sign-in page, held by the person, whose computer has a program on `LISTENING`. */
 async function held(options: { openApp?: (url: string) => Promise<void> } = {}) {
   const tried: number[] = [];
   const h = harness({
@@ -51,7 +51,7 @@ function probe(page: FakePage, port: number, from = PAGE): boolean {
   return page.opened.allow({ url: `http://127.0.0.1:${port}/probe`, topLevel: false, page: from });
 }
 
-describe("a page's call to a port on the browser's computer while the captain holds it", () => {
+describe("a page's call to a port on the browser's computer while the person holds it", () => {
   it("is refused, and asks once, naming only the port where a program listens", async () => {
     const { browsers, page, tried } = await held();
     for (const port of PORTS) expect(probe(page, port)).toBe(false);
@@ -92,7 +92,7 @@ describe("a page's call to a port on the browser's computer while the captain ho
     expect(guards[0]?.local?.("127.0.0.1", LISTENING)).toBe(false);
   });
 
-  it("goes with Not now and is not asked again while the captain holds the page", async () => {
+  it("goes with Not now and is not asked again while the person holds the page", async () => {
     const { browsers, page, handle, tried } = await held();
     probe(page, LISTENING);
     await flush();
@@ -104,7 +104,7 @@ describe("a page's call to a port on the browser's computer while the captain ho
     expect(browsers.fact("t1")).not.toHaveProperty("reach");
   });
 
-  it("is asked again after the captain takes control again", async () => {
+  it("is asked again after the person takes control again", async () => {
     const { browsers, page, handle } = await held();
     probe(page, LISTENING);
     await flush();
@@ -148,7 +148,7 @@ describe("a page's call to a port on the browser's computer while the captain ho
   });
 });
 
-describe("a page's calls to many ports while the captain holds it", () => {
+describe("a page's calls to many ports while the person holds it", () => {
   it("tries one port at a time and keeps at most sixteen waiting, so a page cannot open thousands of connections", async () => {
     const tried: number[] = [];
     const answers: ((reading: AnswerReading) => void)[] = [];
@@ -175,8 +175,8 @@ describe("a page's calls to many ports while the captain holds it", () => {
   });
 });
 
-describe("a frame's move to a port on the browser's computer while the captain holds it", () => {
-  /** Intent: the captain's choice that Allow once never reaches a frame's own move, which Okta's fetch never needs. */
+describe("a frame's move to a port on the browser's computer while the person holds it", () => {
+  /** Intent: the person's choice that Allow once never reaches a frame's own move, which Okta's fetch never needs. */
   it("is refused without trying the port, and Allow once for the page never lets it through", async () => {
     const { browsers, page, handle, tried } = await held();
     const move = {
@@ -196,7 +196,7 @@ describe("a frame's move to a port on the browser's computer while the captain h
   });
 });
 
-describe("a page's call to a port while the crewmate drives", () => {
+describe("a page's call to a port while the helper drives", () => {
   it("is refused without trying the port or asking anyone", async () => {
     const tried: number[] = [];
     const { browsers, pages } = harness({
@@ -213,7 +213,7 @@ describe("a page's call to a port while the crewmate drives", () => {
   });
 });
 
-describe("a page's move to an app link while the captain holds it", () => {
+describe("a page's move to an app link while the person holds it", () => {
   it("asks by the link's scheme, and Allow once opens the whole link once", async () => {
     const opened: string[] = [];
     const { browsers, page, handle } = await held({
@@ -317,7 +317,7 @@ describe("a page's move to an app link while the captain holds it", () => {
 
   /**
    * Rule, from the review's finding that the row names the page's site:
-   * while the captain holds the page, a move to an app link asks Allow once
+   * while the person holds the page, a move to an app link asks Allow once
    * only when the document that made it (`page`, as each engine's host names
    * it) is of the page's site and the computer can open the app, whether it
    * moves a frame or the whole page; every other move is only told. A
@@ -379,7 +379,7 @@ describe("a page's move to an app link while the captain holds it", () => {
     expect(browsers.fact("t1")).toMatchObject({ toldApp: { site: SITE } });
   });
 
-  it("waits behind a port of the same site the captain has not answered", async () => {
+  it("waits behind a port of the same site the person has not answered", async () => {
     const { browsers, page } = await held({ openApp: async () => undefined });
     probe(page, LISTENING);
     await flush();

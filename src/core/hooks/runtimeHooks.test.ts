@@ -4,15 +4,15 @@ import { join } from "node:path";
 import type { GateAction, GateVerdict } from "@shared/actionGate";
 import type { HookRun } from "@shared/hooks";
 import { afterAll, describe, expect, it } from "vitest";
-import { CrewGate } from "../antigravity/crewHooks";
+import { StudioGate } from "../antigravity/studioHooks";
 import { claudeActionGate } from "../claude/claudeActionGate";
 import { gatePiCalls } from "../pi/piGate";
 import { actionKey } from "../policy/actionOrder";
 import type { SessionSpec } from "../session/session";
 
 /**
- * INF-11292's approved plan, part personal-hooks: "with Hooks on, a
- * crewmate on Claude, a Pi model and Antigravity is stopped before a call a
+ * An approved plan, part personal-hooks: "with Hooks on, a
+ * helper on Claude, a Pi model and Antigravity is stopped before a call a
  * turned-on hook denies, reads an after-call hook's words in that call's
  * result", through each runtime's own entry points: Claude's PreToolUse and
  * PostToolUse, Pi's beforeToolCall and afterToolCall, and Antigravity's
@@ -20,7 +20,7 @@ import type { SessionSpec } from "../session/session";
  * command reading Claude Code's input; the home answers Full access.
  */
 
-const work = mkdtempSync(join(tmpdir(), "inf-hook-runtimes-"));
+const work = mkdtempSync(join(tmpdir(), "gm-hook-runtimes-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
 
 /** Refuses a bulk delete, read from Claude Code's input whatever the runtime named the call. */
@@ -54,7 +54,7 @@ const hooks: NonNullable<SessionSpec["hooks"]> = {
 
 /**
  * A warning that lets the call go on: any non-zero exit but 2, which the
- * approved plan says "Runs; the crewmate reads its words".
+ * approved plan says "Runs; the helper reads its words".
  */
 const WARN: HookRun = {
   id: "user-warn",
@@ -224,9 +224,9 @@ describe("Antigravity", () => {
     { kind: "allow_once", optionId: "yes" },
     { kind: "reject_once", optionId: "no" },
   ];
-  function crew(set = hooks) {
+  function studio(set = hooks) {
     const { ask } = home();
-    return new CrewGate(() => ({
+    return new StudioGate(() => ({
       cwd: work,
       approval: () => ({ mode: "full" }),
       actionGate: ask,
@@ -237,7 +237,7 @@ describe("Antigravity", () => {
   }
 
   it("runs a command a hook warns about, and the warning leads the next prompt", async () => {
-    const gate = crew(warns);
+    const gate = studio(warns);
     const call = { name: "run_command", kind: "execute", rawInput: { CommandLine: "npm test" } };
     expect(await gate.answer(call, OPTIONS)).toEqual({
       outcome: { outcome: "selected", optionId: "yes" },
@@ -246,7 +246,7 @@ describe("Antigravity", () => {
   });
 
   it("rejects a command a hook denies, and its words lead the next prompt", async () => {
-    const gate = crew();
+    const gate = studio();
     const call = {
       name: "run_command",
       kind: "execute",
@@ -263,7 +263,7 @@ describe("Antigravity", () => {
   });
 
   it("ends the turn on a finished edit an after-call hook fails, with its words in the next prompt", async () => {
-    const gate = crew();
+    const gate = studio();
     const edit = {
       name: "replace_file_content",
       kind: "edit",

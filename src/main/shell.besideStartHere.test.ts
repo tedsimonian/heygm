@@ -26,7 +26,7 @@ function replacedProgram(command: { programReplaced: boolean }): { reads: number
 }
 
 describe("Start it here over a silent command", () => {
-  // The review of INF-5409: only a force stop that ended the run lets the window starting here
+  // The review of an earlier task: only a force stop that ended the run lets the window starting here
   // retire the job. A run gone before the press, or one that ended on its own after its stop was
   // written and before it claimed it, was ended by nothing, so the job stays as it is.
   it("leaves the job in place where the run went without its force stop ending it", async () => {
@@ -47,7 +47,7 @@ describe("Start it here over a silent command", () => {
     }
   });
 
-  // The review of INF-5409: a force stop the run claimed is waited for until it ended or was
+  // The review of an earlier task: a force stop the run claimed is waited for until it ended or was
   // declined, so the starter has not answered meanwhile. Through every reading of the records and
   // past the wait for an answer, Restart it keeps waiting under its notice, offering neither button
   // nor a join; Start it here keeps its wait, and starts here only once its stop ended the run.
@@ -108,7 +108,7 @@ describe("Start it here over a silent command", () => {
       .toEqual([[{ startHere: true, letGoJob: true }]]);
   });
 
-  // The review of INF-5409: Start it here starts this window again only once the run its notice
+  // The review of an earlier task: Start it here starts this window again only once the run its notice
   // names let the folder go. Asked to stop through the folder, a run that still holds it when the
   // wait is over is never joined again in place of starting here: the notice offers Start it here
   // again, and nothing else is sent meanwhile.
@@ -150,7 +150,7 @@ describe("Start it here over a silent command", () => {
     expect(at.starter.stopped).toEqual([byHand, byHand]);
   });
 
-  // The review of INF-5409: Start it here over a silent run is one recovery. Until the app starts
+  // The review of an earlier task: Start it here over a silent run is one recovery. Until the app starts
   // again, a second press, Restart it and a join are refused, so its starter is asked to end that
   // run once and nothing else is sent meanwhile.
   it("sends nothing more while Start it here is stopping a silent run", async () => {
@@ -183,7 +183,7 @@ describe("Start it here over a silent command", () => {
     expect(at.starter.stop.mock.calls).toEqual([[force]]);
     expect(at.starter.restart).not.toHaveBeenCalled();
   });
-  // The review of INF-5409: the window never starts again on its own while a recovery it sent can
+  // The review of an earlier task: the window never starts again on its own while a recovery it sent can
   // still act. A command back on a replaced program waits for Restart it to settle, and for Start
   // it here, whose own start again carries the run's end to the window that follows.
   it("starts again on a replaced program only once Restart it settled", async () => {
@@ -239,7 +239,7 @@ describe("Start it here over a silent command", () => {
       .poll(() => at.relaunch.mock.calls)
       .toEqual([[{ startHere: true, letGoJob: true }]]);
   });
-  // The review of INF-5409: the notice offers Restart it only while the run's note says a force
+  // The review of an earlier task: the notice offers Restart it only while the run's note says a force
   // stop can end it. Once the run's reading or helper stopped and its note took that back, the
   // notice standing over it is drawn anew without Restart it, and the button is refused.
   it("takes Restart it away once the run's note no longer says a force stop can end it", async () => {

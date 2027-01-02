@@ -5,7 +5,7 @@ import type { PhoneWebProcess } from "./helpers/phoneStacks";
 import { capturePhoneWebStacks, phoneWebLaunchObservationMs } from "./helpers/phoneWebStacks";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-1936: original PR #735 attempt 1 readings, including the delayed launch's
+// Original PR #735 attempt 1 readings, including the delayed launch's
 // actual RunningBoard reply, and PR #719's separate post-launch rendering fault.
 const request =
   '2026-10-30 04:36:02.556 I  HeyGM[7000:a48e] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7000)>[uuid:59C03712-C46D-44D5-B58C-B5C6C1E14E27]; "(null)">';
@@ -38,7 +38,7 @@ const fixture = (
 };
 afterEach(() => vi.useRealTimers());
 
-describe("capture the missing live simulator stacks without retrying the journey (INF-1936)", () => {
+describe("capture the missing live simulator stacks without retrying the journey", () => {
   it("captures a still-pending launch once, even if the stream repeats it", async () => {
     vi.useFakeTimers();
     const f = fixture();
@@ -57,7 +57,7 @@ describe("capture the missing live simulator stacks without retrying the journey
     expect(f.capture).toHaveBeenCalledExactlyOnceWith(7000, join(f.evidence, "web-launch"), []);
     const status = readFileSync(join(f.evidence, "web-launch-capture.log"), "utf8");
     expect(status).toContain(request);
-    // INF-1941's late capture could not distinguish log delivery from a blocked lookup.
+    // An earlier task's late capture could not distinguish log delivery from a blocked lookup.
     expect(status).toContain(`Log received at ${receivedAt}\nCapture triggered at ${triggeredAt}`);
     expect(triggeredAt).not.toBe(receivedAt);
   });

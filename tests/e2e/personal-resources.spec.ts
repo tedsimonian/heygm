@@ -17,24 +17,24 @@ import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 const PERSONAL_MARKER = "Personal local tone marker: use short sentences.";
 const SKILL_NAME = "personal-local-rivets";
 /**
- * A wait that spans a whole crew start: the first mate's turn, the kind
- * classifier, the working copy, the crewmate's session and its first model
+ * A wait that spans a whole studio start: the GM's turn, the kind
+ * classifier, the working copy, the helper's session and its first model
  * request. On a hosted 4-core Linux runner that took 1.9 s alone and 7.2 s
- * while three other journeys' apps started their crews in the same seconds,
+ * while three other journeys' apps started their studios in the same seconds,
  * past Playwright's 5 s default. The load clock barely lengthened that
  * default, since the one-minute load it reads lags such a burst at a run's start.
  */
-const CREW_START_WAIT = { timeout: 30_000 };
+const STUDIO_START_WAIT = { timeout: 30_000 };
 
 /** The journey `docs/personal-resources.md` names under "Checks". */
-test("a person opts in by keyboard, new crew receives local resources and the choice survives restart", async () => {
+test("a person opts in by keyboard, new studio receives local resources and the choice survives restart", async () => {
   let launched = await launchApp({
     withMockProvider: true,
     prepareHome: personalResourcesHome(PERSONAL_MARKER, SKILL_NAME),
   });
   const { userDataDir, homeDir } = launched;
   try {
-    const crewRequests = () =>
+    const studioRequests = () =>
       launched.mockProvider
         ?.requestBodies()
         .filter((body) => requestToolNames(body).includes("report")) ?? [];
@@ -43,10 +43,12 @@ test("a person opts in by keyboard, new crew receives local resources and the ch
       await field.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
       await pressKey(field, "Enter");
     };
-    await send("Isolated crew example");
-    await expect.poll(() => crewRequests().length, CREW_START_WAIT).toBeGreaterThan(0);
+    await send("Isolated studio example");
+    await expect.poll(() => studioRequests().length, STUDIO_START_WAIT).toBeGreaterThan(0);
     expect(
-      crewRequests().every((body) => !body.includes(PERSONAL_MARKER) && !body.includes(SKILL_NAME)),
+      studioRequests().every(
+        (body) => !body.includes(PERSONAL_MARKER) && !body.includes(SKILL_NAME),
+      ),
     ).toBe(true);
     await pressWindowKey(launched.app, ",", ["meta"]);
     await openSettingsPlace(launched.page, "subscriptions", {
@@ -66,17 +68,17 @@ test("a person opts in by keyboard, new crew receives local resources and the ch
       readSavedData(userDataDir, (db) => new SettingsStore(db).getPersonalResourcesEnabled()),
     ).toBe(true);
     await pressWindowKey(launched.app, "Escape");
-    await send("Personal crew example");
+    await send("Personal studio example");
     await expect
       .poll(
         () =>
-          crewRequests().some(
+          studioRequests().some(
             (body) => body.includes(PERSONAL_MARKER) && body.includes(SKILL_NAME),
           ),
-        CREW_START_WAIT,
+        STUDIO_START_WAIT,
       )
       .toBe(true);
-    const requests = crewRequests();
+    const requests = studioRequests();
     writeFileSync(
       test.info().outputPath("served-personal-resources.json"),
       JSON.stringify({ enabled: true, requests }, null, 2),
@@ -91,7 +93,7 @@ test("a person opts in by keyboard, new crew receives local resources and the ch
     const restored = settingRow(launched.page, "personal-resources").getByRole("switch");
     await expect(restored).toBeChecked();
     await expect(restored).toBeEnabled();
-    await refuseNext(launched.app, "inf:settings:personal-resources:set");
+    await refuseNext(launched.app, "gm:settings:personal-resources:set");
     await focusOn(restored);
     await pressKey(restored, "Space");
     await assertReadableSettingsFeedback(

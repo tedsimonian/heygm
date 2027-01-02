@@ -27,7 +27,7 @@ export type WebReadInput = { url: string; part?: number };
  * with a request, and a cookie a page sets is never sent back.
  */
 
-/** Why a page was not read, in words a crewmate is served. */
+/** Why a page was not read, in words a helper is served. */
 export class PageRefusal extends Error {
   constructor(
     message: string,
@@ -67,7 +67,7 @@ const MAX_REDIRECTS = 5;
 /** How long one read may take, start to end. */
 const READ_MS = 30_000;
 
-// i18n-exempt: served to the crewmate as a tool answer
+// i18n-exempt: served to the helper as a tool answer
 const ONLY_PUBLIC_HTTPS =
   "web_read opens only a whole https address on the public internet, with no sign-in in it";
 
@@ -80,19 +80,19 @@ export function pageAddress(input: string): URL {
   try {
     url = new URL(input.trim());
   } catch {
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     throw new PageRefusal(
       `Refused: ${input} is not a whole web address. ${ONLY_PUBLIC_HTTPS}.`,
       true,
     );
   }
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   if (url.protocol !== "https:")
     throw new PageRefusal(
       `Refused: ${url.protocol === "http:" ? "plain http" : `a ${url.protocol} address`} is not read. ${ONLY_PUBLIC_HTTPS}.`,
       true,
     );
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   if (url.username || url.password)
     throw new PageRefusal(`Refused: the address carries a sign-in. ${ONLY_PUBLIC_HTTPS}.`, true);
   url.hash = "";
@@ -101,7 +101,7 @@ export function pageAddress(input: string): URL {
   return url;
 }
 
-// i18n-exempt: served to the crewmate as a tool answer
+// i18n-exempt: served to the helper as a tool answer
 const KIND_WORDS = {
   "this-computer": "this computer",
   private: "a private network",
@@ -110,12 +110,12 @@ const KIND_WORDS = {
 
 /** Throws the refusal unless every answer for the name is on the public internet. */
 function refuseUnlessPublic(hostname: string, addresses: readonly string[]): void {
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   if (addresses.length === 0)
     throw new PageRefusal(`Refused: ${hostname} has no address. Nothing was sent.`, true);
   for (const address of addresses) {
     const kind = addressKind(address);
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     if (kind !== "public")
       throw new PageRefusal(
         `Refused: ${hostname} leads to ${KIND_WORDS[kind]} (${address}). ${ONLY_PUBLIC_HTTPS}. Nothing was sent to it.`,
@@ -236,7 +236,7 @@ async function bodyBytes(reply: PageReply): Promise<{ bytes: Buffer; cut: boolea
           : undefined;
   if (encoding && encoding !== "identity" && !unpack) {
     reply.body.destroy();
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     throw new PageRefusal(
       `Refused: the page came packed as ${encoding}, which is not read.`,
       false,
@@ -259,7 +259,7 @@ async function bodyBytes(reply: PageReply): Promise<{ bytes: Buffer; cut: boolea
       }
     }
   } catch (caught) {
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     throw new PageRefusal(
       `The page stopped part way: ${caught instanceof Error ? caught.message : String(caught)}`,
       false,
@@ -327,7 +327,7 @@ export async function readPublicPage(
         try {
           addresses = literal ? [literal] : await network.resolve(url.hostname);
         } catch {
-          // i18n-exempt: served to the crewmate as a tool answer
+          // i18n-exempt: served to the helper as a tool answer
           throw new PageRefusal(`${url.hostname} could not be found. Nothing was sent.`, !sent);
         }
         refuseUnlessPublic(url.hostname, addresses);
@@ -336,19 +336,19 @@ export async function readPublicPage(
       }
     } catch (caught) {
       if (caught instanceof PageRefusal) throw new PageRefusal(caught.message, !sent);
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       const why = signal.aborted
         ? `it took longer than ${READ_MS / 1000} seconds`
         : caught instanceof Error
           ? caught.message
           : String(caught);
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       throw new PageRefusal(`${url.href} could not be read: ${why}.`, false);
     }
     const location = reply.headers.location;
     if (reply.status >= 300 && reply.status < 400 && location) {
       reply.body.destroy();
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       if (hop >= MAX_REDIRECTS)
         throw new PageRefusal(
           `${input} redirected more than ${MAX_REDIRECTS} times, so it was not read.`,
@@ -358,13 +358,13 @@ export async function readPublicPage(
       try {
         next = new URL(location, url);
       } catch {
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         throw new PageRefusal(`${url.href} redirected to an address that does not read.`, false);
       }
       try {
         url = pageAddress(next.href);
       } catch (caught) {
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         throw new PageRefusal(
           `${url.href} redirected to ${next.href}, which is not read: ${caught instanceof Error ? caught.message : String(caught)}`,
           false,
@@ -375,7 +375,7 @@ export async function readPublicPage(
     const { type, charset } = contentType(reply.headers);
     if (type !== "" && !isHtml(type) && !isText(type)) {
       reply.body.destroy();
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       throw new PageRefusal(
         `${url.href} is ${type}, not a page of text, so it was not read.`,
         false,
@@ -387,7 +387,7 @@ export async function readPublicPage(
       isHtml(type) || (type === "" && /^\s*</.test(words))
         ? pageText(words, url)
         : { title: "", text: words };
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     return {
       address: url.href,
       title: page.title,

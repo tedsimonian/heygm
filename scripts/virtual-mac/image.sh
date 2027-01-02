@@ -13,7 +13,7 @@
 # TART_HOME (default ~/.tart). The base is Cirrus Labs' image of the Xcode
 # scripts/phone-pin.json names, and provisioning refuses it unless it holds
 # that Xcode and every iOS simulator build the pin names for its devices
-# (INF-1645; INF-4241 piece 8: iOS 27.0 for the iPhone and iPad, iOS 27.1 for
+# (iOS 27.0 for the iPhone and iPad, iOS 27.1 for
 # the iPhone Duo, which no other runtime runs). BASE_IMAGE, CPUS, MEMORY_MB and
 # CLAUDE_CODE_VERSION override the defaults below. IOS_RUNTIME_VERSION defaults
 # to 26.1 (the simulator suite's pin). IOS_RUNTIME_DMG can name its Apple-supplied

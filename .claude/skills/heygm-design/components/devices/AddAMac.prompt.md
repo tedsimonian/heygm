@@ -5,10 +5,10 @@ The link and the command stay one click away for a computer that cannot turn Rem
 Pairing's rules - one use, ten minutes, the person's own click, and a yes on the joining side before anything is sent - are the app's `docs/devices.md`.
 A Mac or a Linux computer adds either, with an x64 or ARM64 chip on Linux.
 The examples name the computer where the GM lives "MacBook Pro", the added computer "Mac mini", its address `sam@mini.local` and the other user "Builder"; the app always uses the real names.
-The code is `src/renderer/src/settings/DevicesAdd.tsx`; its words are in `src/shared/remoteLogin.ts` and, for Terminal, `src/core/helper/words.ts`.
+The code is `src/renderer/src/settings/DevicesAdd.tsx`; its words are in `src/shared/remoteLogin.ts` and, for Terminal, `src/core/workMode/words.ts`.
 
 **What it can do.**
-The form opens with a "What it can do" group above the address field, the link and the command, in the same `fm-device-abilities` fieldset a device's row uses: "Can control your GM", "HeyGM open there shows your GM and its cards.", and "Can take work", "New tasks can start there.", each with its switch, both on.
+The form opens with a "What it can do" group above the address field, the link and the command, in the same `gm-device-abilities` fieldset a device's row uses: "Can control your GM", "HeyGM open there shows your GM and its cards.", and "Can take work", "New tasks can start there.", each with its switch, both on.
 Turning off the only switch still on turns the other on, so the form never adds a computer that can do nothing.
 Under them a `--text-sm --fg-2` line says "Can run your GM is set later, on its row."
 Whatever the switches say holds for the address, the link and the command alike, and a link made with one switch off says so wherever it is pasted or run.

@@ -50,7 +50,7 @@ export async function launchChecking({
   paused?: boolean;
   part?: boolean;
   stacked?: "parser" | "dates";
-  /** The legend change's crewmate pushed another commit after its approval. */
+  /** The legend change's helper pushed another commit after its approval. */
   moved?: boolean;
   /** The batch's unit tests have waited 40 minutes in its CI's queue and not started. */
   queued?: boolean;
@@ -114,13 +114,13 @@ export async function launchChecking({
       status: "idle",
       startPolicy: "on-request",
     }).key;
-    // The captain's merge click kept each change's approval at its version.
+    // The person's merge click kept each change's approval at its version.
     seedDelivery(tasks, `t-${id}`, {
       mergeAuthorization: {
         version: 1,
         id: `approval-${id}`,
         generation: 1,
-        issuer: "captain",
+        issuer: "person",
         at: now - 3 * 60 * 60_000,
         card: { id: `card-${id}`, offerId: `offer-${id}`, actionId: "merge" },
         target: {
@@ -179,7 +179,7 @@ export async function launchChecking({
         version: 1,
         id: "approval-axis",
         generation: 1,
-        issuer: "captain",
+        issuer: "person",
         at: now - 2 * 60 * 60_000,
         card: { id: "card-axis", offerId: "offer-axis", actionId: "merge" },
         target: {
@@ -248,7 +248,7 @@ export async function launchChecking({
         version: 1,
         id: "approval-units",
         generation: 1,
-        issuer: "captain",
+        issuer: "person",
         at,
         card: { id: "card-units", offerId: "offer-units", actionId: "merge" },
         target: {

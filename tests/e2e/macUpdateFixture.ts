@@ -19,7 +19,7 @@ export async function arrangeMacUpdates(
   unsigned = false,
 ) {
   const health = await launched.page.evaluate(() => window.heygm.app.healthcheck());
-  const output = scratchDir("inf-mac-update-fixture-");
+  const output = scratchDir("gm-mac-update-fixture-");
   await build({
     configFile: false,
     logLevel: "silent",
@@ -47,8 +47,8 @@ export async function arrangeMacUpdates(
         args.unsigned,
       );
       Object.assign(globalThis.__macUpdateFixture.targets, args.targets);
-      ipcMain.removeHandler("inf:app:healthcheck");
-      ipcMain.handle("inf:app:healthcheck", () => ({ ...args.health, version: args.version }));
+      ipcMain.removeHandler("gm:app:healthcheck");
+      ipcMain.handle("gm:app:healthcheck", () => ({ ...args.health, version: args.version }));
     },
     {
       module: join(output, "fixture.cjs"),

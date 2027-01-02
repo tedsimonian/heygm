@@ -8,12 +8,12 @@ type Input = { notes: Note[] };
 
 /** Each card's thread, empty, read as the card shows. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", ["short"]],
-  ["inf:cards:thread", ["tall"]],
-  ["inf:cards:thread", ["later"]],
+  ["gm:cards:thread", ["short"]],
+  ["gm:cards:thread", ["tall"]],
+  ["gm:cards:thread", ["later"]],
 ];
 
-/** The first mate's notes on the stack, filed a moment apart in the order given. */
+/** The GM's notes on the stack, filed a moment apart in the order given. */
 export default function seed(userDataDir: string, { notes }: Input): void {
   const db = openDatabase(userDataDir);
   try {
@@ -21,8 +21,8 @@ export default function seed(userDataDir: string, { notes }: Input): void {
     for (const [at, { id, title, body }] of notes.entries())
       store.upsert({
         id,
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority: 25,
         title,
         body,

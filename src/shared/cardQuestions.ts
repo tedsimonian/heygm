@@ -59,7 +59,7 @@ export function openingOptions(select: ControlNode): {
 /**
  * One question by name: `offered` when it has an option to pick, `required`
  * when any control is, `marked` when an option carries
- * `data-inf-recommended`, `picked` when it arrives with an option chosen (a
+ * `data-gm-recommended`, `picked` when it arrives with an option chosen (a
  * radio or checkbox written `checked`, or a select opening on a value), and
  * `answered` when it sends an answer unpicked (`picked`, or a checkbox
  * group, which sends what is ticked). `at` is the offset of its first
@@ -165,7 +165,7 @@ const FIELD_TAGS = new Set(["input", "select", "textarea"]);
 const WORDED_TAGS = new Set(["button", "label", "legend", "option", "output", "textarea"]);
 
 /**
- * What a body asks, as one string to compare two versions by (INF-11335):
+ * What a body asks, as one string to compare two versions by:
  * each form element in document order with its attributes and, for the ones
  * that carry words, its words; and each script whole, since a script can draw
  * controls of its own. The copy around the controls is not in it, so a

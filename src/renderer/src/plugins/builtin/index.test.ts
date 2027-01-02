@@ -189,7 +189,7 @@ describe("the built-in plugin", () => {
       "knowledge.entry",
       "knowledge.findings",
       "knowledge.graph",
-      // Its task keys link to their tasks (FI3-1271).
+      // Its task keys link to their tasks.
       "tasks.board",
       "tasks.search",
     ]);
@@ -201,7 +201,7 @@ describe("the built-in plugin", () => {
   });
 });
 
-describe("startGatedPanels reconnect re-asks (INF-9434)", () => {
+describe("startGatedPanels reconnect re-asks", () => {
   let stop: (() => void) | null = null;
   afterEach(() => {
     stop?.();

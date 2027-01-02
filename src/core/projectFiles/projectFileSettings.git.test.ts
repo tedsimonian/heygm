@@ -1,9 +1,9 @@
 /**
  * Settings a repository's own `.heygm/settings.json` sets, read from
- * real git by the real reader into the real registry (INF-8221's approved
+ * real git by the real reader into the real registry (an earlier task's approved
  * plan, its project-file-settings part; docs/project-files.md, "Settings").
  * The plan's rules, each checked over seeded sequences of commits, reads,
- * Applies and the captain's own edits in Settings:
+ * Applies and the person's own edits in Settings:
  *
  * - A setting the file names equals its value at the last approved commit,
  *   and one it leaves out equals the app's saved value.
@@ -30,7 +30,7 @@ import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
 import { RepoRegistry } from "../workspace/repoRegistry";
 import { seedProject } from "../workspace/seedProject";
 import { WorkspaceService } from "../workspace/workspaceService";
-import type { CaptainMerge } from "./captainMerges";
+import type { PersonMerge } from "./personMerges";
 import { ProjectFileRules } from "./projectFileRules";
 import { projectFolderChanges } from "./readFolder";
 
@@ -49,7 +49,7 @@ function git(dir: string, ...args: string[]): string {
 }
 
 /**
- * A repository on main with one empty commit, and the merges the captain
+ * A repository on main with one empty commit, and the merges the person
  * clicked in it; `format` makes it in that object format instead of git's default.
  */
 function repository(id: string, format?: "sha256") {
@@ -57,7 +57,7 @@ function repository(id: string, format?: "sha256") {
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   git(dir, "init", "--initial-branch=main", ...(format ? [`--object-format=${format}`] : []));
   git(dir, "commit", "--allow-empty", "-m", "init");
-  const captainMerges: CaptainMerge[] = [];
+  const personMerges: PersonMerge[] = [];
   let branches = 0;
   const write = (settings: object | null) => {
     const full = join(dir, SETTINGS);
@@ -71,21 +71,21 @@ function repository(id: string, format?: "sha256") {
   return {
     id,
     dir,
-    captainMerges,
+    personMerges,
     head: () => git(dir, "rev-parse", "main"),
     /** A commit straight on main: an autonomy merge, a teammate's push. */
     push(settings: object | null) {
       write(settings);
       git(dir, "commit", "--allow-empty", "-m", "change");
     },
-    /** A squash merge the captain clicked: one commit on main, named by its receipt. */
-    captainSquash(settings: object | null) {
+    /** A squash merge the person clicked: one commit on main, named by its receipt. */
+    personSquash(settings: object | null) {
       write(settings);
       git(dir, "commit", "--allow-empty", "-m", "squashed change");
-      captainMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
+      personMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
     },
-    /** A merge commit the captain clicked, bringing in a branch of two commits. */
-    captainMerge(first: object | null, second: object | null) {
+    /** A merge commit the person clicked, bringing in a branch of two commits. */
+    personMerge(first: object | null, second: object | null) {
       const branch = `topic-${branches++}`;
       git(dir, "checkout", "-q", "-b", branch);
       write(first);
@@ -94,7 +94,7 @@ function repository(id: string, format?: "sha256") {
       git(dir, "commit", "--allow-empty", "-m", "second");
       git(dir, "checkout", "-q", "main");
       git(dir, "merge", "-q", "--no-ff", "-m", "merge", branch);
-      captainMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
+      personMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
     },
   };
 }
@@ -136,7 +136,7 @@ function world(repos: Repository[]) {
         .map((repo) => ({ id: repo.id, name: repo.name, path: repo.path })),
     projectOf: (repoId) => registry.projectOf(repoId),
     head: async (dir) => git(dir, "rev-parse", "main"),
-    captainMerges: (repoId) => repos.find((repo) => repo.id === repoId)?.captainMerges ?? [],
+    personMerges: (repoId) => repos.find((repo) => repo.id === repoId)?.personMerges ?? [],
     notify: () => {},
     now: () => Date.parse("2026-12-01T12:00:00Z"),
     zone: () => "America/Los_Angeles",
@@ -160,15 +160,15 @@ function newTaskRigor(repo: RepoView): Rigor | undefined {
 }
 
 describe("settings from a repository's own files", () => {
-  // INF-8221's plan, part 3's first Done when: a file setting Careful makes
-  // new tasks Careful, and its scope reaches the first mate's context, which
+  // A plan, part 3's first Done when: a file setting Careful makes
+  // new tasks Careful, and its scope reaches the GM's context, which
   // reads each repository's scope from the registry's list (`projectScopes`).
-  it("makes new tasks Careful and gives its scope once the captain merged the file", async () => {
+  it("makes new tasks Careful and gives its scope once the person merged the file", async () => {
     const repo = repository("harbour");
     const { read, view, registry } = world([repo]);
     await read(repo);
     expect(newTaskRigor(view(repo))).toBe("quick");
-    repo.captainSquash({ scope: "The harbour tide tables.", rigor: "reviewed" });
+    repo.personSquash({ scope: "The harbour tide tables.", rigor: "reviewed" });
     await read(repo);
     expect(newTaskRigor(view(repo))).toBe("reviewed");
     expect(registry.list().find((one) => one.id === "harbour")?.scope).toBe(
@@ -183,7 +183,7 @@ describe("settings from a repository's own files", () => {
     const { read, view, registry } = world([repo]);
     await read(repo);
     registry.configure(repo.id, { scope: "Tide tables, as the app keeps it." });
-    repo.captainSquash({ scope: "The harbour tide tables.", rigor: "reviewed" });
+    repo.personSquash({ scope: "The harbour tide tables.", rigor: "reviewed" });
     await read(repo);
     expect(() => registry.configure(repo.id, { rigor: "standard" })).toThrow(
       ".heygm/settings.json sets rigor for harbour",
@@ -196,7 +196,7 @@ describe("settings from a repository's own files", () => {
       settings: { scope: "The harbour tide tables.", rigor: "reviewed" },
       saved: { scope: "Tide tables, as the app keeps it.", rigor: "quick" },
     });
-    repo.captainSquash({ rigor: "reviewed" });
+    repo.personSquash({ rigor: "reviewed" });
     await read(repo);
     expect(view(repo)).toMatchObject({
       scope: "Tide tables, as the app keeps it.",
@@ -204,7 +204,7 @@ describe("settings from a repository's own files", () => {
     });
     registry.configure(repo.id, { scope: "Tide tables and charts." });
     expect(view(repo).scope).toBe("Tide tables and charts.");
-    repo.captainSquash({});
+    repo.personSquash({});
     await read(repo);
     expect(view(repo)).toMatchObject({ scope: "Tide tables and charts.", rigor: "quick" });
   });
@@ -221,10 +221,10 @@ describe("settings from a repository's own files", () => {
       if (line) lines.push(englishOf(line));
     });
     await read(repo);
-    repo.captainSquash({ rigor: "reviewed" });
+    repo.personSquash({ rigor: "reviewed" });
     await read(repo);
     const set = repo.head().slice(0, 7);
-    repo.captainSquash(null);
+    repo.personSquash(null);
     await read(repo);
     const cleared = repo.head().slice(0, 7);
     expect(lines).toEqual([
@@ -234,7 +234,7 @@ describe("settings from a repository's own files", () => {
   });
 
   // docs/forge.md, "A project with no checks": while the file sets
-  // requireChecks it alone decides, so neither a crewmate's absence
+  // requireChecks it alone decides, so neither a helper's absence
   // declaration nor a check reading moves the saved record beneath it.
   it("keeps the saved no-checks record as it was while the file sets requireChecks", () => {
     const repo = repository("harbour");
@@ -257,7 +257,7 @@ describe("settings from a repository's own files", () => {
     expect(view(repo).noChecks).toEqual(declared);
   });
 
-  it("holds a change the captain did not merge for Apply, and Apply takes exactly that change", async () => {
+  it("holds a change the person did not merge for Apply, and Apply takes exactly that change", async () => {
     const repo = repository("harbour");
     const { read, view, reader } = world([repo]);
     await read(repo);
@@ -276,19 +276,19 @@ describe("settings from a repository's own files", () => {
   });
 
   // A SHA-256 project names its commits with 64 hex digits: a merged file
-  // applies at one, and Settings asks Apply at one (INF-15848, from issue #2119).
+  // applies at one, and Settings asks Apply at one (from issue #2119).
   it("applies a SHA-256 project's merged file and takes Settings' Apply at its 64-digit commit", async () => {
     const repo = repository("harbour", "sha256");
     const { read, view, reader } = world([repo]);
     await read(repo);
-    repo.captainSquash({ rigor: "reviewed" });
+    repo.personSquash({ rigor: "reviewed" });
     await read(repo);
     expect(repo.head()).toMatch(/^[0-9a-f]{64}$/);
     expect(view(repo)).toMatchObject({ rigor: "reviewed", fileSettings: { commit: repo.head() } });
     repo.push({ rigor: "reviewed", requireChecks: false });
     await read(repo);
     expect(view(repo).noChecks).toBeUndefined();
-    const [repoId, commit] = parseInvokeRequest("inf:repos:apply-file-settings", [
+    const [repoId, commit] = parseInvokeRequest("gm:repos:apply-file-settings", [
       repo.id,
       repo.head(),
     ]);
@@ -329,11 +329,11 @@ describe("settings from a repository's own files", () => {
   it("keeps what it applied when the file turns faulty, and refuses a tags key", async () => {
     const repo = repository("harbour");
     const { read, view } = world([repo]);
-    repo.captainSquash({});
+    repo.personSquash({});
     await read(repo);
-    repo.captainSquash({ rigor: "reviewed" });
+    repo.personSquash({ rigor: "reviewed" });
     await read(repo);
-    repo.captainSquash({ rigor: "quick", tags: ["website"] });
+    repo.personSquash({ rigor: "quick", tags: ["website"] });
     await read(repo);
     expect(view(repo)).toMatchObject({ rigor: "reviewed" });
     expect(view(repo).fileSettings?.pending).toBeUndefined();
@@ -384,7 +384,7 @@ describe("settings from a repository's own files", () => {
     const { read, view, registry } = world([repo]);
     await read(repo);
     registry.configure(repo.id, { workingBranch: "release" });
-    repo.captainSquash({ workingBranch: "staging" });
+    repo.personSquash({ workingBranch: "staging" });
     await read(repo);
     expect(view(repo).workingBranch).toBe("staging");
     expect(view(repo).fileSettings).toMatchObject({
@@ -400,7 +400,7 @@ describe("settings from a repository's own files", () => {
     // A form that sends the file's own value unchanged passes and leaves the app's beneath it.
     registry.configure(repo.id, { workingBranch: "staging", rigor: "standard" });
     expect(view(repo).fileSettings?.saved.workingBranch).toBe("release");
-    repo.captainSquash({});
+    repo.personSquash({});
     await read(repo);
     expect(view(repo).workingBranch).toBe("release");
   });
@@ -422,16 +422,16 @@ describe("settings from a repository's own files", () => {
     });
     await read(repo);
     expect((await workspace.dispatchBase(repo.dir)).sha).toBe(repo.head());
-    // A change the captain did not merge waits for Apply, so work still starts from main.
+    // A change the person did not merge waits for Apply, so work still starts from main.
     repo.push({ workingBranch: "staging" });
     await read(repo);
     expect((await workspace.dispatchBase(repo.dir)).sha).toBe(repo.head());
     await reader.applySettings(repo.id, repo.head());
     expect((await workspace.dispatchBase(repo.dir)).sha).toBe(staging);
-    repo.captainSquash({});
+    repo.personSquash({});
     await read(repo);
     expect((await workspace.dispatchBase(repo.dir)).sha).toBe(repo.head());
-    repo.captainSquash({ workingBranch: "staging" });
+    repo.personSquash({ workingBranch: "staging" });
     await read(repo);
     expect((await workspace.dispatchBase(repo.dir)).sha).toBe(staging);
   });
@@ -495,11 +495,11 @@ describe("settings from a repository's own files", () => {
           repo.push(own.file);
         } else if (action === "squash") {
           own.file = randomSettings();
-          repo.captainSquash(own.file);
+          repo.personSquash(own.file);
         } else if (action === "merge") {
           const first = randomSettings();
           own.file = randomSettings();
-          repo.captainMerge(first, own.file);
+          repo.personMerge(first, own.file);
         } else if (action === "read") {
           await read(repo);
         } else if (action === "apply") {
@@ -532,7 +532,7 @@ describe("settings from a repository's own files", () => {
                   .filter(Boolean)
               : undefined;
             const landed = new Set(
-              repo.captainMerges.flatMap((merge) =>
+              repo.personMerges.flatMap((merge) =>
                 git(repo.dir, "rev-list", `${merge.sha}^1..${merge.sha}`)
                   .split("\n")
                   .filter(Boolean),

@@ -15,7 +15,7 @@ mac:
   # the binary must be re-signed or Apple Silicon SIGKILLs it at exec. That
   # re-signature used to be ad-hoc, which gave the local app a designated
   # requirement of `cdhash H"..."` - a new one on every rebuild - and cost the
-  # captain a fresh macOS Keychain grant each time. It is now made with this
+  # person a fresh macOS Keychain grant each time. It is now made with this
   # machine's own local certificate (scripts/local-codesign.mjs), whose
   # designated requirement names the certificate instead of the build.
   #

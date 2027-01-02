@@ -26,11 +26,11 @@ const PULL = {
   html_url: "https://github.com/octo/meter/pull/23",
   title: "fix: correct meter",
   body: "Why",
-  head: { sha: "feedbeef", ref: "fm/task-1" },
+  head: { sha: "feedbeef", ref: "heygm/task-1" },
 };
 
 describe("GitHubForge", () => {
-  it("INF-203 F5: marks only the reviewed draft ready through the forge's GraphQL request", async () => {
+  it("HGM-203 F5: marks only the reviewed draft ready through the forge's GraphQL request", async () => {
     let draft = true;
     const { forge, seen } = await stub({
       "GET /repos/octo/meter/pulls/23": () => ({
@@ -71,18 +71,18 @@ describe("GitHubForge", () => {
       "Bearer gho_test",
     );
     console.log(
-      "INF-203 GitHub readiness",
+      "HGM-203 GitHub readiness",
       JSON.stringify(seen.map(({ method, url, body }) => ({ method, url, body }))),
     );
   });
 
   it("finds the open change for a branch, with the person's sign-in and GitHub's API headers", async () => {
     const { seen, forge } = await stub({ "GET /repos/octo/meter/pulls": () => ({ json: [PULL] }) });
-    const change = await forge.changeFor("fm/task-1");
+    const change = await forge.changeFor("heygm/task-1");
     expect(change).toEqual({
       number: 23,
       url: "https://github.com/octo/meter/pull/23",
-      branch: "fm/task-1",
+      branch: "heygm/task-1",
       headSha: "feedbeef",
       title: "fix: correct meter",
       body: "Why",
@@ -90,7 +90,7 @@ describe("GitHubForge", () => {
     expect(forge.label(change as NonNullable<typeof change>)).toBe("#23");
     const [request] = seen;
     expect(request?.url).toBe(
-      "/repos/octo/meter/pulls?head=octo%3Afm%2Ftask-1&state=open&per_page=1",
+      "/repos/octo/meter/pulls?head=octo%3Aheygm%2Ftask-1&state=open&per_page=1",
     );
     expect(request?.headers.authorization).toBe("Bearer gho_test");
     expect(request?.headers.accept).toBe("application/vnd.github+json");
@@ -99,7 +99,7 @@ describe("GitHubForge", () => {
 
   it("answers no change when GitHub lists none", async () => {
     const { forge } = await stub({ "GET /repos/octo/meter/pulls": () => ({ json: [] }) });
-    await expect(forge.changeFor("fm/task-1")).resolves.toBeNull();
+    await expect(forge.changeFor("heygm/task-1")).resolves.toBeNull();
   });
 
   // The team queue the app once shipped left its files in a project; the
@@ -215,7 +215,7 @@ describe("GitHubForge", () => {
     });
   });
 
-  it("sends the saved plain summary on both merge routes, not the rendered story (INF-228 F2)", async () => {
+  it("sends the saved plain summary on both merge routes, not the rendered story (HGM-228 F2)", async () => {
     const { forge, seen } = await stub({
       "PUT /repos/octo/meter/pulls/23/merge-async": () => ({
         json: { status: "merged", details: { sha: PULL.head.sha } },
@@ -250,10 +250,10 @@ describe("GitHubForge", () => {
   });
 
   it.each([422, 503])(
-    "keeps GitHub's write explanation and the certainty split for %s (INF-228 F4)",
+    "keeps GitHub's write explanation and the certainty split for %s (HGM-228 F4)",
     async (status) => {
       const message = status === 422 ? "Validation Failed" : "Service unavailable";
-      const detail = "A pull request already exists for octo:fm/task-1.";
+      const detail = "A pull request already exists for octo:heygm/task-1.";
       const { forge } = await stub({
         "POST /repos/octo/meter/pulls": () => ({
           status,
@@ -289,7 +289,7 @@ describe("GitHubForge", () => {
     },
   );
 
-  it("INF-717: sends a saved story's title in its description's write, only while the title reads as read", async () => {
+  it("sends a saved story's title in its description's write, only while the title reads as read", async () => {
     let title = PULL.title;
     const { forge, seen } = await stub({
       "GET /repos/octo/meter/pulls/23": () => ({ json: { ...PULL, title, state: "open" } }),
@@ -359,7 +359,7 @@ describe("GitHubForge", () => {
     ]);
   });
 
-  // INF-7061: the crew pushes its update to a contributor's branch only when
+  // The studio pushes its update to a contributor's branch only when
   // GitHub says the author allows maintainer edits.
   it("reads whether a contributor allows the project's maintainers to push to its branch", async () => {
     let pull: Record<string, unknown> = {};
@@ -374,7 +374,7 @@ describe("GitHubForge", () => {
     expect(await forge.pull(23)).not.toHaveProperty("maintainerCanModify");
   });
 
-  // Intent: INF-16705's approved plan, part 1: each pull request read keeps
+  // Intent: An approved plan, part 1: each pull request read keeps
   // who opened it by the host's permanent number and their handle.
   it("keeps who opened a pull request by GitHub's user number and login", async () => {
     const { forge } = await stub({
@@ -383,14 +383,14 @@ describe("GitHubForge", () => {
           ...PULL,
           state: "open",
           base: { ref: "main" },
-          user: { login: "octo-crew", id: 9919 },
+          user: { login: "octo-studio", id: 9919 },
         },
       }),
     });
-    expect((await forge.pull(23)).author).toEqual({ id: "9919", handle: "octo-crew" });
+    expect((await forge.pull(23)).author).toEqual({ id: "9919", handle: "octo-studio" });
   });
 
-  // INF-8759: a person's report that merge cards offered "Merge the pull
+  // A person's report that merge cards offered "Merge the pull
   // request" while a code owner's approval was still required. A pull
   // request GitHub holds says whose review it waits on; unknown never reads
   // as none.
@@ -457,7 +457,7 @@ describe("GitHubForge", () => {
       });
     });
 
-    // INF-8780 f1, the captain's answer: a sign-in GitHub lets merge as an
+    // An earlier task f1, the person's answer: a sign-in GitHub lets merge as an
     // administrator is told it may merge without the review.
     it("says when GitHub lets the signed-in account merge without the review", async () => {
       const { forge } = await answering(
@@ -542,33 +542,33 @@ describe("GitHubForge", () => {
       mergedSha: "squash01",
       headSha: "feedbeef",
       base: "main",
-      branch: "fm/task-1",
+      branch: "heygm/task-1",
       title: "fix: correct meter",
       readiness: "computing",
     });
   });
 
-  it("opens a change onto the branch open_change names without reading the default branch, and reads a pull request's base (INF-1873)", async () => {
+  it("opens a change onto the branch open_change names without reading the default branch, and reads a pull request's base", async () => {
     const { forge, seen } = await stub({
       "POST /repos/octo/meter/pulls": () => ({
         status: 201,
-        json: { ...PULL, base: { ref: "fm/task-lower" } },
+        json: { ...PULL, base: { ref: "heygm/task-lower" } },
       }),
       "GET /repos/octo/meter/pulls": () => ({ json: [{ ...PULL, base: { ref: "main" } }] }),
     });
     const opened = await forge.openChange({
-      branch: "fm/task-1",
+      branch: "heygm/task-1",
       title: "Fix",
       body: "Why",
-      base: "fm/task-lower",
+      base: "heygm/task-lower",
     });
-    expect(opened.base).toBe("fm/task-lower");
+    expect(opened.base).toBe("heygm/task-lower");
     expect(seen.map((request) => `${request.method} ${request.url.split("?")[0]}`)).toEqual([
       "POST /repos/octo/meter/pulls",
     ]);
-    expect(seen[0]?.body).toMatchObject({ head: "fm/task-1", base: "fm/task-lower" });
+    expect(seen[0]?.body).toMatchObject({ head: "heygm/task-1", base: "heygm/task-lower" });
     // Each later reading carries the base the host holds now, retargeted or not.
-    expect((await forge.changeFor("fm/task-1"))?.base).toBe("main");
+    expect((await forge.changeFor("heygm/task-1"))?.base).toBe("main");
   });
 
   it("opens a change onto the default branch and lists the person's projects, newest first", async () => {
@@ -587,9 +587,14 @@ describe("GitHubForge", () => {
         ],
       }),
     });
-    const opened = await forge.openChange({ branch: "fm/task-1", title: "Fix", body: "Why" });
+    const opened = await forge.openChange({ branch: "heygm/task-1", title: "Fix", body: "Why" });
     expect(opened.number).toBe(23);
-    expect(seen[1]?.body).toEqual({ title: "Fix", head: "fm/task-1", base: "trunk", body: "Why" });
+    expect(seen[1]?.body).toEqual({
+      title: "Fix",
+      head: "heygm/task-1",
+      base: "trunk",
+      body: "Why",
+    });
     expect(await forge.listProjects()).toEqual([
       {
         fullName: "octo/meter",
@@ -833,7 +838,7 @@ describe("a GitHub Enterprise host", () => {
       apiBaseUrl: `${base}/api/v3`,
     });
     expect(forge.place).toBe("github.corp.example");
-    const change = await forge.openChange({ branch: "fm/x", title: "feat: x", body: "" });
+    const change = await forge.openChange({ branch: "heygm/x", title: "feat: x", body: "" });
     expect(change.url).toBe("https://github.corp.example/acme/meter/pull/7");
     expect(seen.map((entry) => `${entry.method} ${entry.url}`)).toEqual([
       "GET /api/v3/repos/acme/meter",
@@ -858,17 +863,9 @@ describe("githubApiBaseUrl", () => {
     expect(githubApiBaseUrl({ packaged: true, env })).toBe(GITHUB_API_URL);
     expect(githubApiBaseUrl({ packaged: false, env: {} })).toBe(GITHUB_API_URL);
   });
-
-  it("reads the override under the older FM3000_ name too; HeyGM's wins", () => {
-    const older = { FM3000_GITHUB_API_URL: "http://127.0.0.1:7777/" };
-    expect(githubApiBaseUrl({ packaged: false, env: older })).toBe("http://127.0.0.1:7777");
-    const env = { ...older, HEYGM_GITHUB_API_URL: "http://127.0.0.1:8888/" };
-    expect(githubApiBaseUrl({ packaged: false, env })).toBe("http://127.0.0.1:8888");
-    expect(githubApiBaseUrl({ packaged: true, env })).toBe(GITHUB_API_URL);
-  });
 });
 
-describe("a release file's upload address (INF-205)", () => {
+describe("a release file's upload address", () => {
   const forge = new GitHubForge(
     { kind: "github", host: "github.com", owner: "octo", name: "meter", dir: "/unused" },
     { token: async () => "gho_test" },
@@ -930,7 +927,7 @@ describe("a release file's upload address (INF-205)", () => {
     ).toThrow("accepted only on GitHub's upload address");
   });
 
-  // INF-290 F5: an evidence upload's 401 is a sign-in only when GitHub refuses the key itself.
+  // An earlier task F5: an evidence upload's 401 is a sign-in only when GitHub refuses the key itself.
   it.each([
     [true, "permission", 0],
     [false, "sign-in", 1],
@@ -1029,7 +1026,7 @@ describe("a release file's upload address (INF-205)", () => {
   });
 });
 
-// INF-1184: a repair declared at a version GitHub holds no commit for is
+// A repair declared at a version GitHub holds no commit for is
 // refused, and one saved there closes void, so only GitHub's 404 for that
 // exact commit in a repository the sign-in reads says no.
 describe("whether GitHub holds a repair's version", () => {
@@ -1059,7 +1056,7 @@ describe("whether GitHub holds a repair's version", () => {
   });
 });
 
-// Intent: INF-4196's approved plan - a batched change has no pull request of its own, so its
+// Intent: An approved plan - a batched change has no pull request of its own, so its
 // merge card links "its changes on GitHub", the branch's compare page against the default
 // branch, on github.com and on a team's own server alike; a contributor's fork has none.
 describe("a pushed branch's page", () => {
@@ -1072,11 +1069,11 @@ describe("a pushed branch's page", () => {
         { kind: "github", host, owner: "acme", name: "meter", dir: "/r" },
         { token: async () => "ghp_disposable", apiBaseUrl: base },
       );
-    expect(await at("github.com").branchPage("fm/task-ab12cd34")).toBe(
-      "https://github.com/acme/meter/compare/trunk...fm/task-ab12cd34",
+    expect(await at("github.com").branchPage("heygm/task-ab12cd34")).toBe(
+      "https://github.com/acme/meter/compare/trunk...heygm/task-ab12cd34",
     );
-    expect(await at("github.corp.example").branchPage("fm/task-ab12cd34")).toBe(
-      "https://github.corp.example/acme/meter/compare/trunk...fm/task-ab12cd34",
+    expect(await at("github.corp.example").branchPage("heygm/task-ab12cd34")).toBe(
+      "https://github.corp.example/acme/meter/compare/trunk...heygm/task-ab12cd34",
     );
     const fork = new GitHubForge(
       {
@@ -1089,6 +1086,6 @@ describe("a pushed branch's page", () => {
       },
       { token: async () => "ghp_disposable", apiBaseUrl: base },
     );
-    expect(await fork.branchPage("fm/task-ab12cd34")).toBeNull();
+    expect(await fork.branchPage("heygm/task-ab12cd34")).toBeNull();
   });
 });

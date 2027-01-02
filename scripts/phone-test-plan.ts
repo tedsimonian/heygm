@@ -3,11 +3,11 @@ import { dirname, join } from "node:path";
 import { PHONE_DEVICE_START_MS, PHONE_JOB_BUDGET_MS, recordedPartMs } from "./phone-deadlines.ts";
 import type { PhoneHinge } from "./phone-hinge.ts";
 
-// INF-662 piece 1: the phone check builds once and gives each device's tests their own
+// The phone check builds once and gives each device's tests their own
 // test home. Xcode writes the scheme's PHONE_TEST_HOME, empty, into each test target's
 // environment in the built test plan (.xctestrun, format 1: one key per target).
 
-/** INF-2014's accepted fail-fast repeats: local gates stop at their first failed part so shell
+/** An earlier task's accepted fail-fast repeats: local gates stop at their first failed part so shell
  * repeat loops return their place promptly. CI keeps full discovery unless explicitly requested;
  * the same explicit 0 preserves deliberate full-discovery local runs. */
 export function phoneStopsEarly(env: Record<string, string | undefined>): boolean {
@@ -27,7 +27,7 @@ export function testHomeKeys(plan: Record<string, unknown>): string[] {
 }
 
 /** The string values a part writes into each test target of its copy of the built test plan, as plutil key paths.
- * INF-11497: Xcode builds the plan with XCTest's automatic screen recording on, so every test records the screen
+ * Xcode builds the plan with XCTest's automatic screen recording on, so every test records the screen
  * through the host's SimRenderServer and deletes the recording when it passes. Each iPhone and iPad stall of phone run
  * 47994199415 and TestFlight runs 48508254089 and 48521035203 came while that recording ran: backboardd's IOSurface
  * lookup to SimRenderServer went unanswered, the app's Core Animation commit waited on backboardd, and XCTest failed
@@ -56,29 +56,29 @@ export function partPlanPath(built: string, device: PhoneDevice, part: string, s
   return join(dirname(built), `${device}-${part}-${simulator}.xctestrun`);
 }
 
-// INF-662 piece 2 (the captain's "Both at once, journey in parts"): the phone journey is in parts,
-// and each runs alone from its own test home and a clean app on its device's one simulator
-// (INF-1438), the devices side by side. The order is each device's start order. INF-4241 removed INF-1735's
+// An earlier task (the person's "Both at once, journey in parts"): the phone journey is in parts,
+// and each runs alone from its own test home and a clean app on its device's one simulator,
+// the devices side by side. The order is each device's start order. An earlier task removed an earlier task's
 // relaunch soak, twenty repeats of one proof: talk-tasks keeps its one dark and light relaunch pair.
-// INF-2125 direction C (the captain's "Shared fixes, then short parts", so each pull request's phone
+// An earlier task (the person's "Shared fixes, then short parts", so each pull request's phone
 // check finishes quickly): join, talk and cards are each split into short tests, named for
 // the part they came from, so a check of the parts a change reaches can run the closest one alone.
-// INF-804: `photos` marks a part that chooses a library photo; the gate waits for its device's Photos
+// `photos` marks a part that chooses a library photo; the gate waits for its device's Photos
 // to open its shared-with-you library first, since Photos hands over no chosen photo before then.
-// INF-2052: the parts that choose a photo run last, so their device's library photo goes in after the
+// The parts that choose a photo run last, so their device's library photo goes in after the
 // device's other parts; a photo added during Photos' background migration held the first part's app
 // install on each device for 1 to 13 minutes in runs 41045215266, 41145496442 and 41146815994, and a
 // photo added last can still be held (536 seconds before the iPhone's talk in run 41247888712), but
 // it holds no part before it.
-// INF-4241 piece 6 (the captain's direction B, "a full iPhone pass, a short Duo pass at its four sizes and a short
+// An earlier task (the person's direction B, "a full iPhone pass, a short Duo pass at its four sizes and a short
 // iPad pass"): every part runs on the iPhone, and `devices` names the devices beyond it that the part runs on, each
 // only because the part checks something that device alone shows, said in `why`. The iPad runs only the parts that
 // name it, at a phone release and on a request alike; this one table is the device list phonePasses, phoneJobs,
 // scripts/affected-phone.ts, phone.yml and ios-release.yml follow (tests/phone-ci.test.ts holds the workflows
 // to it).
-// INF-4241 piece 8: a part the iPhone Duo runs names the hinge the gate opens or closes before it (`hinge`), so the Duo
-// pass checks INF-4210's promises in the Duo's flat poses: closed upright and on its side, and open like a book; open, it
-// turns onto its side and back, and Home's card keeps its place and width like a book (INF-4539). The gate moves the
+// A part the iPhone Duo runs names the hinge the gate opens or closes before it (`hinge`), so the Duo
+// pass checks an earlier task's promises in the Duo's flat poses: closed upright and on its side, and open like a book; open, it
+// turns onto its side and back, and Home's card keeps its place and width like a book. The gate moves the
 // hinge, and turns the open Duo, once through scripts/phone-hinge.ts and fails the part when the Duo does not show it.
 export const PHONE_JOURNEY = "HeyGMUITests/PhoneJourney";
 export type PhoneDevice = "iphone" | "ipad" | "duo";
@@ -102,115 +102,115 @@ export const PHONE_PARTS = [
   { name: "task-updates-finish-short", test: "testTaskListFamilyFinishesToFit", photos: false },
   { name: "talk-drafts", test: "testDraftsAcrossHomes", photos: false },
   { name: "cards-merge", test: "testMergeCard", photos: false },
-  // INF-7850 part 2: a card's files as rows with Open, read from the computer with progress and Cancel into the system viewer.
+  // A card's files as rows with Open, read from the computer with progress and Cancel into the system viewer.
   { name: "cards-files", test: "testCardFiles", photos: false, devices: ["ipad"], why: "the iPad shows the system viewer and its share sheet in a layout of its own, the share sheet as a popover" },
-  // INF-9315 part files-place-phone: a task record's Files tab, what its cards hold gathered newest card first.
+  // An earlier task part files-place-phone: a task record's Files tab, what its cards hold gathered newest card first.
   { name: "task-files", test: "testTaskFiles", photos: false, devices: ["ipad"], why: "the iPad presents the system viewer and the full-screen picture viewer in layouts of their own" },
   { name: "cards-form", test: "testCardForm", photos: false },
   { name: "cards-media", test: "testCardMediaAndBody", photos: false },
-  // INF-1183: joining a home by its address, against the Mac's own sshd beside the test home.
+  // Joining a home by its address, against the Mac's own sshd beside the test home.
   { name: "address", test: "testJoinByAddress", photos: false, devices: ["ipad"], why: "the iPad's number keyboard opens as a pop-up panel that takes the next field's tap" },
-  // INF-2095: the pager pick journey launches fresh, so it needs a simulator no other journey joined first.
+  // The pager pick journey launches fresh, so it needs a simulator no other journey joined first.
   { name: "pick", test: "testMenuPickSurvivesAWorkspaceRedraw", photos: false },
-  // INF-2565: a revision while the thread shows keeps the card on its back.
+  // A revision while the thread shows keeps the card on its back.
   { name: "cards-revise", test: "testRevisionKeepsTheThreadShowing", photos: false },
-  // INF-6136: only a card's one-line top bar stays in place, its minus on that line, and its choices can be pressed.
+  // Only a card's one-line top bar stays in place, its minus on that line, and its choices can be pressed.
   { name: "cards-top-bar", test: "testCardTopBar", photos: false },
-  // INF-6865: a long card revised in place into folded sections while read at its end still scrolls to its choices.
+  // A long card revised in place into folded sections while read at its end still scrolls to its choices.
   { name: "cards-revised-scroll", test: "testRevisedCardScrollsToItsChoices", photos: false },
-  // INF-2820 piece 2: the phone's own project focus, picked from Filter, narrows Tasks, its tag row, Activity and messages.
+  // The phone's own project focus, picked from Filter, narrows Tasks, its tag row, Activity and messages.
   { name: "project-filter", test: "testProjectFilter", photos: false, keys: true, devices: ["ipad"], why: "on its side the iPad keeps the release note's hero pair, Tasks narrowed under the focus row beside the wide layout's sidebar" },
-  // INF-2820 piece 3: the phone's project focus holds other projects' cards off Home until All projects or a notice's tap.
+  // The phone's project focus holds other projects' cards off Home until All projects or a notice's tap.
   { name: "project-filter-cards", test: "testProjectFilterCards", photos: false },
-  // INF-7344: started work only someone outside can move, and the captain's own put-off, list last in Working under sub-lines.
+  // Started work only someone outside can move, and the person's own put-off, list last in Working under sub-lines.
   { name: "tasks-rest", test: "testTasksRestAtWorkingsEnd", photos: false, devices: ["ipad"], why: "the iPad's wider Tasks list lays out each sub-line and its rows at its own width" },
-  // INF-7472: the first mate stays where the captain dragged the crew scene as each card closes.
-  { name: "scene-drift", test: "testFirstMateStaysWhereDraggedAfterCards", photos: false },
-  // INF-7399: "N new" shows each new card once and stops, and a sighting the computer refused goes again once back in reach.
+  // The GM stays where the person dragged the studio scene as each card closes.
+  { name: "scene-drift", test: "testGmStaysWhereDraggedAfterCards", photos: false },
+  // "N new" shows each new card once and stops, and a sighting the computer refused goes again once back in reach.
   { name: "cards-new", test: "testNewCardsWalk", photos: false, devices: ["duo"], hinge: "open", why: "the report came from an iPhone Duo, and open like a book it draws the pager and its N new in the foot across both screens" },
-  // INF-6388: a card from an unsafe data reader says a link or request on it may come from a stranger.
+  // A card from an unsafe data reader says a link or request on it may come from a stranger.
   { name: "cards-reader", test: "testReaderCardUnsafeLine", photos: false },
   // The plain edges beside Home's shown card stand at its height after a page turn, a swipe and a pick from the menu.
   { name: "cards-edges", test: "testCardRowEdges", photos: false },
   { name: "cards-swipe", test: "testCardsSwipeToDecide", photos: false, devices: ["ipad"], why: "Swipe to decide runs on iPhone and iPad, with its 160 pt decide cap and popover menu on wide screens" },
-  // INF-3124: a thread read from its start keeps its place as new lines arrive.
+  // A thread read from its start keeps its place as new lines arrive.
   { name: "cards-place", test: "testThreadKeepsItsPlace", photos: false },
-  // INF-3296: notes on a card's parts and selected words, queued and sent as one reply.
+  // Notes on a card's parts and selected words, queued and sent as one reply.
   { name: "cards-notes", test: "testCardNotes", photos: false },
-  // INF-3881: a card's map opens live in a cover of its own; a finger on the map in the card scrolls the card.
+  // A card's map opens live in a cover of its own; a finger on the map in the card scrolls the card.
   { name: "cards-diagram", test: "testCardDiagramCover", photos: false },
-  // INF-4239 piece 4: an ask to keep a secret, typed into the phone's masked field and kept in Secrets.
+  // An ask to keep a secret, typed into the phone's masked field and kept in Secrets.
   { name: "cards-secret", test: "testSecretAskKeptFromPhone", photos: false },
   { name: "cards-secret-bring", test: "testSecretBringFromPhone", photos: false, devices: ["ipad"], why: "an iPad with a keyboard reaches a bring card's tick rows by Tab, ticks with Space and brings with Return" },
-  // INF-5445 piece 2: a card's picks and words shared with every other screen through the test home's real core.
+  // A card's picks and words shared with every other screen through the test home's real core.
   { name: "cards-drafts", test: "testCardDrafts", photos: false },
   // A rule's run card: its rows drawn, a pick kept on its row when an earlier row leaves and cleared when its row's own
   // card changes, and Send my picks answering each row's own card (docs/automation.md, "A run's card").
   { name: "cards-run", test: "testRunCard", photos: false },
-  // INF-5531 piece 2: a crewmate's card reads live app data through the panels' reads while it is open, and stops once ended.
+  // A helper's card reads live app data through the panels' reads while it is open, and stops once ended.
   { name: "cards-reads", test: "testCardLiveReads", photos: false },
-  // INF-14427's share-phones part: a card shared from its menu, a vote and a note from its link, and End link.
+  // An earlier task's share-phones part: a card shared from its menu, a vote and a note from its link, and End link.
   { name: "cards-share", test: "testCardShare", photos: false, devices: ["ipad"], why: "the iPad shows the system share sheet as a popover from Create link, which iOS refuses to show without a place to point at" },
   // Outside request #501: a tap on Copy puts a card's whole block of text to take out on the device's clipboard.
   { name: "cards-copy", test: "testCardBlockCopy", photos: false },
-  // INF-2568: the message box and a card's reply with the keyboard up; each launches fresh and the merge fixture runs once a home.
+  // The message box and a card's reply with the keyboard up; each launches fresh and the merge fixture runs once a home.
   { name: "keyboard-pinned", test: "testKeyboardOverPinnedCard", photos: false, devices: ["ipad"], why: "the iPad's keyboard and its taller suggestion row, upright and turned, over the message box and a reply" },
-  { name: "keyboard-scrolling", test: "testKeyboardOverScrollingCard", photos: false, devices: ["ipad"], why: "a card that scrolls on the iPhone fits whole above the iPad's keyboard (INF-2737 held back a phone release)" },
-  // INF-3106: each way out of a card's reply keyboard and the message box's, the keyboard-down button among them.
+  { name: "keyboard-scrolling", test: "testKeyboardOverScrollingCard", photos: false, devices: ["ipad"], why: "a card that scrolls on the iPhone fits whole above the iPad's keyboard (HGM-2737 held back a phone release)" },
+  // Each way out of a card's reply keyboard and the message box's, the keyboard-down button among them.
   { name: "keyboard-ways-out", test: "testKeyboardWaysOut", photos: false },
-  // INF-3427: a text box inside a card body stays in view with the keyboard up.
+  // A text box inside a card body stays in view with the keyboard up.
   { name: "body-field", test: "testCardBodyFieldKeyboard", photos: false },
   // The card question stepper: the picked count and its arrows bring each question of a decision into view.
   { name: "card-questions", test: "testCardQuestionSteps", photos: false },
-  // INF-3454: Google's row in the phone's Settings, signing in to the test home's stand-in Google and out again.
+  // Google's row in the phone's Settings, signing in to the test home's stand-in Google and out again.
   { name: "google", test: "testGoogleSignInAndOut", photos: false },
-  // INF-3563: Settings' pages on a home that holds accounts, rules, usage, projects and runbooks: what each shows,
+  // Settings' pages on a home that holds accounts, rules, usage, projects and runbooks: what each shows,
   // what the phone may change, and the keys that reach it.
   { name: "settings-pages", test: "testSettingsPages", photos: false, devices: ["ipad"], why: "the project amount field gets the iPad's numbers-and-punctuation keyboard in place of its pop-up number pad" },
-  // INF-3675 piece 4: the phone in each catalog language, Arabic right to left, Apple's pseudo-languages on Settings →
+  // The phone in each catalog language, Arabic right to left, Apple's pseudo-languages on Settings →
   // Appearance and its Language row opening iOS Settings by keys.
   { name: "languages", test: "testLanguages", photos: false },
   // The first screen's sample: made-up cards, tasks and Activity on the app's own views, with no computer joined.
   { name: "sample", test: "testSample", photos: false, devices: ["ipad"], why: "the sample's line under the bar and its Settings show in the iPad's layout too" },
-  // INF-9687's plan, part panel-files-phone: a panel's files.show reads the file its server kept into the system viewer.
+  // A plan, part panel-files-phone: a panel's files.show reads the file its server kept into the system viewer.
   { name: "panels-files", test: "testPanelFiles", photos: false, devices: ["ipad"], why: "the iPad shows the system viewer and its share sheet in a layout of its own, the share sheet as a popover" },
-  // INF-3830 pieces 2 and 3: the computer's panels on the Panels tab, from a fixture panel on the test home's real core,
-  // with a panel's title-row buttons, its cards on Home and its taps that open a task (one part since INF-4241).
+  // The computer's panels on the Panels tab, from a fixture panel on the test home's real core,
+  // with a panel's title-row buttons, its cards on Home and its taps that open a task (one part since an earlier task).
   { name: "panels", test: "testPanelsTab", photos: false, devices: ["ipad"], why: "turned, Panels is the wide layout sidebar's third choice beside the stage" },
-  // INF-4241 piece 8: the layout in the Duo's flat poses, the hinge moved inside the part, and a device
+  // The layout in the Duo's flat poses, the hinge moved inside the part, and a device
   // that never folds showing no Split at the fold.
   { name: "fold", test: "testLayoutFollowsTheFold", photos: false, devices: ["duo"], hinge: "closed", why: "the open Duo gives the card room in both poses, shows panels by key and remembers the choice, keeps both split frames stable through turns, preserves the closed and unsplit layouts, and opens a record in the Tasks panel's place, whose way back points right in Arabic" },
-  // INF-4207 piece 9: Take over from the phone, against a computer that keeps a copy beside the test home
+  // Take over from the phone, against a computer that keeps a copy beside the test home
   // (tests/helpers/phoneTakeOver.ts); it confirms with Face ID and then follows the home at number 2.
   { name: "take-over", test: "testTakeOverFromThePhone", photos: false },
   // Outside request #386: the phone answers a move's reach check through the test home's real core, and while out of
   // reach takes another address, kept only where the computer's own key answered (tests/helpers/phoneMoveReach.ts).
   { name: "move-reach", test: "testMoveReachFromThePhone", photos: false, keys: true, devices: ["ipad"], why: "Your computer opens as the iPad's own sheet, where Reach it at another address opens its field in the computer's row and is driven by keys" },
-  // A call with the first mate: the test home's stand-in voice (tests/helpers/phoneCall.ts) hears the phone's test tone
+  // A call with the GM: the test home's stand-in voice (tests/helpers/phoneCall.ts) hears the phone's test tone
   // and the card in front, and each end of the call says why on the phone.
-  { name: "call", test: "testCallTheFirstMate", photos: false, devices: ["ipad"], why: "the call's row sits in the box beside the wide layout's sidebar, its chip stands over the whole workspace, and a keyboard's keys start, mute and end it" },
-  // INF-4794: card pushes, from the one-sentence ask through a sealed card push the test home's real sender posts
+  { name: "call", test: "testCallTheGm", photos: false, devices: ["ipad"], why: "the call's row sits in the box beside the wide layout's sidebar, its chip stands over the whole workspace, and a keyboard's keys start, mute and end it" },
+  // Card pushes, from the one-sentence ask through a sealed card push the test home's real sender posts
   // to its stand-in relay, which the simulator delivers with the relay's words (a simulated push runs no
   // notification part), to the tap that brings HeyGM back.
   { name: "push", test: "testCardPushes", photos: false },
-  // INF-5265: one phone keeping two computers, the test home and a second home in a process of its own
+  // One phone keeping two computers, the test home and a second home in a process of its own
   // (tests/helpers/phoneSecondHome.ts): the bar names the one shown, the sheet marks the other and shows it by keys,
   // a push from the one not shown shows it with its card, and leaving one shows the other.
   { name: "homes", test: "testSeveralComputers", photos: false },
-  // INF-2989: the weak link checks (INF-2668, INF-2669) wait out real links and silences, about five minutes a
+  // The weak link checks wait out real links and silences, about five minutes a
   // device, which doubled the rest part they joined. An app-hosted class of their own, so a change to the other
-  // app-hosted tests repeats only the rest part and a change to these repeats only them. INF-4326 (INF-4241's speed-ups):
+  // app-hosted tests repeats only the rest part and a change to these repeats only them. An earlier task (an earlier task's speed-ups):
   // they drive no screen, so they run on the Mac itself (`mac`), beside the simulated devices: a test target of the
   // phone's package of their own (its suite names the target and the class), against the part's own disposable home.
   { name: "weak-link", suite: "PhoneWeakLinkTests/PhoneWeakLinkTests", photos: false, mac: true },
-  // INF-5608's plan, piece 2 (INF-5487): a card's choice carries the photo and note in its field to the computer, and
+  // A plan, piece 2: a card's choice carries the photo and note in its field to the computer, and
   // the past card names them; it chooses a photo, so it runs with the parts that do.
-  // INF-7521's plan, parts 2 and 3: what the captain sent, small in each place the phone draws it and large in its
+  // A plan, parts 2 and 3: what the person sent, small in each place the phone draws it and large in its
   // viewer, as reads of each picture are held back, fail or find its saved copy gone.
   { name: "sent-rows", test: "testSentPicturesAndFiles", photos: false },
-  // INF-9620 part 2: Tailscale in this app on Settings' computer page with a stand-in Tailscale backend.
+  // Tailscale in this app on Settings' computer page with a stand-in Tailscale backend.
   { name: "tailscale", test: "testTailscaleInApp", photos: false, keys: true },
-  // The Crewmate tab's steer box takes a library photo (the plan to hand a whole set of pictures to a running task,
+  // The Helper tab's steer box takes a library photo (the plan to hand a whole set of pictures to a running task,
   // part 4), so the part that steers a task runs with the parts that choose one.
   { name: "talk-tasks", test: "testTasksAndSteer", photos: true, keys: true, devices: ["ipad"], why: "turned, Home's stage and Tasks sit beside the wide layout's sidebar, and the strip comes back from nowhere upright" },
   { name: "cards-carried", test: "testCardChoiceCarries", photos: true, keys: true },
@@ -255,11 +255,11 @@ export function partIdentifier(part: { test: string } | { suite: string }): stri
   return "suite" in part ? part.suite : `${PHONE_JOURNEY}/${part.test}`;
 }
 
-/** INF-1083: ordinary XCTest must still stop a stuck test, not wait for the job limit.
- * INF-5387 piece 1: each ordinary test's allowance is its part's deadline (`phonePartBudget`), in whole seconds, so a
+/** Ordinary XCTest must still stop a stuck test, not wait for the job limit.
+ * Each ordinary test's allowance is its part's deadline (`phonePartBudget`), in whole seconds, so a
  * test that hangs while it runs ends with XCTest's own diagnosis; the part's xcodebuild has its own deadline after it.
  * Quiet grading keeps Xcode's original allowances. Neither mode disables its timeouts.
- * INF-2052 (the captain's choice "Also stop Xcode collecting diagnostics after a failed part"): after a failed test
+ * An earlier task (the person's choice "Also stop Xcode collecting diagnostics after a failed part"): after a failed test
  * Xcode waited 600 seconds for the simulator's diagnostics and timed out with none, in each failed part of run
  * 41196507458; the gate keeps its own failure logs.
  */
@@ -271,11 +271,11 @@ export function phoneExecutionArguments(grades: boolean, allowanceSeconds: numbe
   ])];
 }
 
-/** INF-1541 piece 1 (the captain's choice "The test code skips Apple's animation wait and checks each target itself"):
+/** An earlier task (the person's choice "The test code skips Apple's animation wait and checks each target itself"):
  * every journey replaces XCTest's private quiescence wait so no wait asks for the app's animation reply, and prints
  * "Phone animation wait skipped: " once it has (ios/HeyGM/HeyGMUITests/PhoneAnimationWait.swift); a part whose
  * log never says so ran with Apple's wait. `missed` counts XCTest's own line for an animation wait that ran out, which
- * INF-1538's stalled part printed 18 times; the replacement leaves none, so any the gate counts got past it. */
+ * an earlier task's stalled part printed 18 times; the replacement leaves none, so any the gate counts got past it. */
 export function phoneAnimationWaits(output: string): { skipped: boolean; missed: number } {
   const lines = output.split("\n");
   return {
@@ -284,15 +284,15 @@ export function phoneAnimationWaits(output: string): { skipped: boolean; missed:
   };
 }
 
-/** INF-4241 (the captain's "remove all", whose fourth group is "tests of the test tools ... The tool tests then run
+/** An earlier task (the person's "remove all", whose fourth group is "tests of the test tools ... The tool tests then run
  * only when the tools change"): the tests that check the phone check's own tools - its wait clock, its target pixels,
- * the crew reveal's geometry and the scene evidence recorder - rather than the app. The rest part skips them; the
+ * the studio reveal's geometry and the scene evidence recorder - rather than the app. The rest part skips them; the
  * `tools` selection runs them, on request from a change to those tools. */
 export const PHONE_TOOL_TESTS = [
   "HeyGMUITests/PhoneWaitsTests",
   "HeyGMUITests/PhoneTargetPixelsTests",
-  `${PHONE_JOURNEY}/testCrewRevealRejectsRecordedClippingEdge`,
-  `${PHONE_JOURNEY}/testCrewRevealWaitsForTheOrbitNotADrag`,
+  `${PHONE_JOURNEY}/testStudioRevealRejectsRecordedClippingEdge`,
+  `${PHONE_JOURNEY}/testStudioRevealWaitsForTheOrbitNotADrag`,
   "HeyGMTests/PhoneSceneEvidenceTests/testFrameSamplesKeepTheirDrawingScopeAndSource",
   "HeyGMTests/PhoneSceneEvidenceTests/testWarmupTraceRecordsActualMainRunLoopProgress",
   "HeyGMTests/PhoneSceneEvidenceTests/testStoppedDisplaySampleNamesMissingCallbacks",
@@ -314,7 +314,7 @@ export function phoneToolEntry(test: string): string | undefined {
  * test of the phone check's tools. */
 export type PhoneToolSelection = "waits" | "tools";
 
-/** INF-4326 (INF-4241's guard, the captain's "counts work, never seconds"): the work one part's tests made, read from
+/** An earlier task (an earlier task's guard, the person's "counts work, never seconds"): the work one part's tests made, read from
  * XCTest's own activity lines in its xcodebuild output. A screen read is each top-level look into the app's screen: a
  * find, an existence check, an element count or list, a snapshot; the looks a tap makes inside its own action are part of
  * that tap. A launch is each start of the app. Seconds move with the computer's load; these counts move with the tests. */
@@ -352,7 +352,7 @@ export function phoneWorkPast(jobs: readonly PhoneJob[], ends: readonly (PhonePa
 /** The xcodebuild arguments that choose one part's tests from the built test plan. `tools` names the rest part's tool
  * tests whose own code changed, which it then runs rather than skips. */
 export function partSelection(name: string, only?: PhoneToolSelection, tools: readonly string[] = []): string[] {
-  // INF-1083: prove the native clock in either mode without grading unrelated UI journeys.
+  // Prove the native clock in either mode without grading unrelated UI journeys.
   if (only) {
     if (name !== "rest") throw new Error("Native wait-clock and tool tests belong to the rest part");
     return only === "waits" ? ["-only-testing:HeyGMUITests/PhoneWaitsTests"]
@@ -372,7 +372,7 @@ export function partSelection(name: string, only?: PhoneToolSelection, tools: re
     `-skip-testing:${PHONE_STORE_TEST}`];
 }
 
-/** INF-4326: whether a part runs on the Mac itself, beside the simulated devices, rather than on a device. */
+/** Whether a part runs on the Mac itself, beside the simulated devices, rather than on a device. */
 export function partOnMac(name: string): boolean {
   const part = PHONE_PARTS.find((each) => each.name === name);
   if (!part) throw new Error(`No phone journey part is named ${name}`);
@@ -390,7 +390,7 @@ export function macTestFilter(part: string, tests: readonly string[] = []): stri
   return ["--filter", tests.length ? tests.map((test) => `^${swiftName(test)}$`).join("|") : `^${swiftName(identifier!)}/`];
 }
 
-/** INF-16773's fix 2: the `swift test` filter that runs only the named package suites (target/suite), as `swift test`
+/** The `swift test` filter that runs only the named package suites (target/suite), as `swift test`
  * names a test Target.Suite/test. */
 export function packageTestFilter(suites: readonly string[]): string[] {
   if (!suites.length || suites.some((suite) => !/^\w+\/\w+$/.test(suite)))
@@ -399,7 +399,7 @@ export function packageTestFilter(suites: readonly string[]): string[] {
 }
 
 /** Whether `swift test` started each named package suite: a Swift Testing suite's "Suite <name> started." line, or an
- * XCTest class's "Test Suite '<name>' started" line. A filter that matches nothing passes with neither (INF-2625). */
+ * XCTest class's "Test Suite '<name>' started" line. A filter that matches nothing passes with neither. */
 export function packageTestsStarted(suites: readonly string[], output: string): boolean {
   return suites.every((suite) => {
     const name = suite.split("/").at(-1)!;
@@ -414,7 +414,7 @@ export function partRunsJourney(name: string): boolean {
   return "test" in part;
 }
 
-/** INF-2625's phone guard: a part passes on xcodebuild's exit status, and a test XCTest never found fails nothing, so
+/** An earlier task's phone guard: a part passes on xcodebuild's exit status, and a test XCTest never found fails nothing, so
  * the gate also asks that the part's own journey test started, read from XCTest's own "Test Case ... started" line,
  * or, for a part that runs a whole class, its "Test Suite ... started" line. */
 export function partTestStarted(name: string, output: string): boolean {
@@ -438,7 +438,7 @@ export function phoneTestSelection(part: string, tests: readonly string[] = [], 
   for (const test of tests) {
     if (selection.some((arg) => arg.startsWith("-only-testing:") && !matches(test, arg.slice("-only-testing:".length))) ||
       selection.some((arg) => arg.startsWith("-skip-testing:") && matches(test, arg.slice("-skip-testing:".length)) &&
-        // INF-4241: a tool test the rest part skips is still the rest part's to run when its own code changed.
+        // A tool test the rest part skips is still the rest part's to run when its own code changed.
         !(part === "rest" && (PHONE_TOOL_TESTS as readonly string[]).includes(arg.slice("-skip-testing:".length)))))
       throw new Error(`The ${part} part does not own ${test}`);
   }
@@ -457,7 +457,7 @@ export function phoneTestsStarted(part: string, output: string, tests: readonly 
   return (tests.length ? tests.every(started) : partTestStarted(part, output)) && tools.every(started);
 }
 
-/** INF-12060: the XCTest cases a selection runs, each as xcodebuild's "Test Case" lines name it
+/** The XCTest cases a selection runs, each as xcodebuild's "Test Case" lines name it
  * (`-[HeyGMUITests.PhoneJourney testPanelFiles]`), when each of its entries names one test method. A selection of
  * a class, or of everything but what it skips, has none: which cases it runs is known only as they start. */
 export function phoneSelectedCases(selection: readonly string[]): string[] | undefined {
@@ -482,8 +482,8 @@ export function phoneCasesEnded(cases: readonly string[]): { receive: (line: str
 }
 
 /** Every device's parts in start order: each part on the slower iPad first, then on the iPhone, and each only on the
- * devices its row of PHONE_PARTS names (INF-4241 piece 6).
- * INF-1438: a device with one lane runs its parts in this order on the one simulator it starts (`phoneLanePlan`). */
+ * devices its row of PHONE_PARTS names.
+ * A device with one lane runs its parts in this order on the one simulator it starts (`phoneLanePlan`). */
 export function phoneJobs(devices: PhoneDevice[], parts: readonly string[] = PHONE_PARTS.map((part) => part.name)) {
   for (const part of parts) partSelection(part);
   const order: PhoneDevice[] = ["ipad", "duo", "iphone"];
@@ -496,14 +496,14 @@ export function phoneJobs(devices: PhoneDevice[], parts: readonly string[] = PHO
  * part's place, and the edited tool tests it runs beside them (`partSelection`). */
 export type PhoneJob = { device: PhoneDevice; part: string; round: number; tests?: readonly string[]; tools?: readonly string[] };
 
-/** The passes after the ordinary one that a part whose test code changed takes (INF-2259: three in all). */
+/** The passes after the ordinary one that a part whose test code changed takes (three in all). */
 export const PHONE_REPEAT_ROUNDS = [2, 3] as const;
 
-/** INF-2582 direction A (the captain's choices "A: wait once and trim the soak" and "iPhone only; iPad
+/** An earlier task (the person's choices "A: wait once and trim the soak" and "iPhone only; iPad
  * waits for the release check"): one gate runs every pass on the build and simulators it started.
  * Round one runs `parts` on every device and `iphoneOnly` on the iPhone alone; rounds two and three
  * then run `repeats` again on the iPhone alone, after its round one; the iPad runs a repeated part
- * once (INF-2732, the captain's "run each edited phone part three times on the iPhone and once on the iPad").
+ * once (the person's "run each edited phone part three times on the iPhone and once on the iPad").
  * A part runs only on the devices its row of PHONE_PARTS names, so the iPad runs only the parts about the iPad.
  * Every pass of a part in `toolTests` runs those edited tool tests too, so they get the part's rounds.
  * Each device's jobs are in the order its lane runs them (`runDeviceLanes`), and the iPad's lane starts
@@ -537,7 +537,7 @@ export function phonePassMs({ device, part }: PhoneJob, times: PhonePassTimes,
   return typeof own === "number" && own > 0 ? own : recordedPartMs(part, longer);
 }
 
-/** INF-5546: a dealt job's recorded milliseconds, as the dealing counts them: its passes' recorded times, and
+/** A dealt job's recorded milliseconds, as the dealing counts them: its passes' recorded times, and
  * `PHONE_DEVICE_START_MS` for each device past its first, since a phone Mac with one simulator starts each device after
  * the last one's parts. A part on the Mac starts no device. */
 export function phoneJobMs(passes: readonly PhoneJob[], times: PhonePassTimes,
@@ -552,11 +552,11 @@ export function phoneJobMs(passes: readonly PhoneJob[], times: PhonePassTimes,
  * dealt, since that part reuses their build. */
 export type PhoneDealtJob = { number: number; passes: PhoneJob[] };
 
-/** INF-5387's plan, piece 2: deals a request's passes into jobs of at most `budget` recorded milliseconds as
+/** A plan, piece 2: deals a request's passes into jobs of at most `budget` recorded milliseconds as
  * `phoneJobMs` counts them, each run on its own phone Mac. A pass longer than the budget by itself runs alone. The
  * count is those passes and the other passes' recorded time over the budget, rounded up, and one more while the
  * dealing leaves a job of more than one pass past it. Passes go longest first to the job they leave lightest, a
- * device's start counted where the pass brings a job another device (INF-5546), as `phoneLanePlan` shares a device's
+ * device's start counted where the pass brings a job another device, as `phoneLanePlan` shares a device's
  * parts among its simulators, except that a pass goes to a job already holding its device, whose simulators it then
  * reuses, when that leaves no job longer than the lightest choice would. Every pass is dealt exactly once, and each
  * job keeps its passes in plan order. */
@@ -635,14 +635,14 @@ export function phonePassName({ device, part, round }: PhoneJob): string {
 export type PhonePassEnd = { outcome: "passed" | "stopped" | "failed"; ms: number; work?: PhoneWork };
 
 /** The end of a gate, from its passes in plan order and how each ended (undefined for one that never started).
- * INF-827: a full gate keeps each part's minutes on each of its devices as part-times.json in its evidence folder,
+ * A full gate keeps each part's minutes on each of its devices as part-times.json in its evidence folder,
  * a part's minutes being its ordinary pass's. A gate is full when each of its devices has an ordinary pass of every
- * part that runs on that device (INF-4241 piece 6) and every pass ran to its end, so a gate of one device keeps its own (INF-2582: the release check runs
+ * part that runs on that device and every pass ran to its end, so a gate of one device keeps its own (the release check runs
  * each device on its own phone Mac). Any failed pass then fails the gate, naming the passes it stopped and the
  * ones it never started.
- * INF-7175: every gate, full or not, also keeps the minutes of each ordinary pass that ran to its end, failed ones
+ * Every gate, full or not, also keeps the minutes of each ordinary pass that ran to its end, failed ones
  * included as a full gate counts them, as `PHONE_PASS_TIMES` in part-times.json's shape, so the jobs a check of every
- * part was dealt into together give the record none of them holds alone (`joinPhonePassTimes`). INF-7181: and the
+ * part was dealt into together give the record none of them holds alone (`joinPhonePassTimes`). And the
  * same passes' work as `PHONE_PASS_WORK`, null for a pass that read none, which part-work.json leaves out
  * (`joinPhonePassWork`). */
 export function endPhoneGate(jobs: readonly PhoneJob[], ends: readonly (PhonePassEnd | undefined)[], evidence: string): void {
@@ -666,7 +666,7 @@ export function endPhoneGate(jobs: readonly PhoneJob[], ends: readonly (PhonePas
     const times: Record<string, Partial<Record<PhoneDevice, number>>> = {};
     for (const [index, job] of jobs.entries()) if (job.round === 1) (times[job.part] ??= {})[job.device] = ends[index]!.ms;
     writeFileSync(join(evidence, "part-times.json"), `${JSON.stringify(times, null, 2)}\n`);
-    // INF-4326: and the work each part made, in scripts/phone-work.json's shape, from which a new record is taken.
+    // And the work each part made, in scripts/phone-work.json's shape, from which a new record is taken.
     const work: PhonePartWork = {};
     for (const [index, job] of jobs.entries()) {
       const made = ends[index]!.work;
@@ -682,7 +682,7 @@ export function endPhoneGate(jobs: readonly PhoneJob[], ends: readonly (PhonePas
 /** The file each gate keeps its ordinary passes' minutes in, beside a full gate's part-times.json (`endPhoneGate`). */
 export const PHONE_PASS_TIMES = "pass-times.json";
 
-/** The file each gate keeps the same passes' work in (`endPhoneGate`, INF-7181). */
+/** The file each gate keeps the same passes' work in (`endPhoneGate`). */
 export const PHONE_PASS_WORK = "pass-work.json";
 
 /** A full gate's part-work.json as it reads, scripts/phone-work.json's shape: each part's work on each device it ran
@@ -693,7 +693,7 @@ export type PhonePartWork = Record<string, Partial<Record<PhoneDevice, PhoneWork
  * pass that ran stays apart from one that did not. */
 export type PhonePassWork = Record<string, Partial<Record<PhoneDevice, PhoneWork | null>>>;
 
-/** INF-7175: one record a full gate of `devices` writes (`endPhoneGate`), joined from what its dealt jobs' gates kept
+/** One record a full gate of `devices` writes (`endPhoneGate`), joined from what its dealt jobs' gates kept
  * of their ordinary passes: every part each device's row of PHONE_PARTS names, in the order that gate lists them, each
  * kept value that `joins` lets into the record. The devices come from the dealing, not from what was kept, so a job
  * whose record never arrived still counts. `missing` names each of those passes no job kept; the record is whole when
@@ -718,14 +718,14 @@ export function joinPhonePassTimes(devices: readonly PhoneDevice[], kept: readon
   return { times: joined, missing };
 }
 
-/** INF-7181: the part-work.json one full gate of `devices` writes, joined from the pass work its dealt jobs kept; a
+/** The part-work.json one full gate of `devices` writes, joined from the pass work its dealt jobs kept; a
  * pass that ran and read no work counts as kept and stays out of it, as that gate leaves it out. */
 export function joinPhonePassWork(devices: readonly PhoneDevice[], kept: readonly PhonePassWork[]): { work: PhonePartWork; missing: string[] } {
   const { joined, missing } = joinPhonePassRecords(devices, kept, (made): made is PhoneWork => made !== null);
   return { work: joined, missing };
 }
 
-/** INF-4496's fix 2: a rerun of a failed phone job runs only the passes that did not pass in an earlier attempt of
+/** A rerun of a failed phone job runs only the passes that did not pass in an earlier attempt of
  * the same run, so the rerun is the retry and its pass turns that run's failed check green. Every attempt of a run
  * checks the same version, so a pass there stays a pass; a pass that failed, stopped or never started runs again.
  * The record is the names (`phonePassName`) of every pass that passed in the run so far, read from the file a
@@ -755,7 +755,7 @@ export function keepPhonePasses(path: string, earlier: readonly string[], jobs: 
   writeFileSync(path, `${JSON.stringify({ passed: [...new Set([...earlier, ...passed])] }, null, 2)}\n`);
 }
 
-/** INF-2052: a device's Photos, made ready in two stages. `watched` begins the wait for Photos to open its library
+/** A device's Photos, made ready in two stages. `watched` begins the wait for Photos to open its library
  * once, when the device starts, since that wait reads the library's opening since boot and ends at a ceiling after
  * boot. `ready` adds the library photo once, after that wait, only when the device's first part that chooses a photo
  * asks, and every later part that chooses one hears the same outcome. `restarted` forgets both, for a device that
@@ -827,17 +827,17 @@ export function partTimes(text: string | undefined, parts: readonly { name: stri
   }
 }
 
-/** INF-4241 piece 3: the recorded part times the gate shares a device's parts out by, a full gate's part-times.json
- * copied whole (INF-4241 piece 8's run of every part on every device, two simulators at once, with a later part's
+/** The recorded part times the gate shares a device's parts out by, a full gate's part-times.json
+ * copied whole (an earlier task's run of every part on every device, two simulators at once, with a later part's
  * time kept from the file before it). A part it lacks starts first, so a new part never
  * ends a lane late; replace the file with a newer full gate's part-times.json when the parts' times move, or with the one
- * a check of every part dealt into jobs joins from them (`joinPhonePassTimes`, INF-7175). */
+ * a check of every part dealt into jobs joins from them (`joinPhonePassTimes`). */
 export const PHONE_PART_TIMES = "scripts/phone-part-times.json";
 
-/** INF-4308 (the captain's "Build on two at once"): what one simulated device and its share of the gate need of the
+/** An earlier task (the person's "Build on two at once"): what one simulated device and its share of the gate need of the
  * Mac. On a compute Mac VM of 10 processor cores and 9 GiB, two simulated devices at once passed every part with each
  * part 1.3 times slower and 0.4 GB of swap at most; three swapped 1.5 GB, kept the processors 87% busy and failed a
- * test from the load. INF-2101's 4-core VMs could not hold two. */
+ * test from the load. An earlier task's 4-core VMs could not hold two. */
 export const PHONE_LANE_NEEDS = { processors: 4, memoryMib: 4096 } as const;
 
 /** How many simulated devices a Mac runs at once: one for each 4 processor cores and each 4 GiB of memory, whichever
@@ -847,12 +847,12 @@ export function phoneLanes({ processors, memoryBytes }: { processors: number; me
     Math.floor(memoryBytes / (PHONE_LANE_NEEDS.memoryMib * 1024 ** 2))));
 }
 
-/** INF-6407: how many of `phoneLanes`' places one simulated device of each kind takes; a kind not named takes one.
+/** How many of `phoneLanes`' places one simulated device of each kind takes; a kind not named takes one.
  * On the compute Mac VMs of 10 processor cores and 9 GiB, an iPhone Duo beside another simulated device slowed both
  * 1.8 to 3.6 times: its fold part's test took 257 to 275 seconds there against 145 alone on a rented Mac's VM, and
  * the iPad's panels part ran past its three-minute allowance twice, once while the Duo started beside it and once
  * beside its fold part (runs 45254330437, 45259662836 and 45253503275). An iPad beside an iPhone ran its parts 1.06
- * to 1.25 times their time alone there, and two iPhones 1.3 times (INF-4308). */
+ * to 1.25 times their time alone there, and two iPhones 1.3 times. */
 export const PHONE_DEVICE_PLACES: Readonly<Record<string, number>> = { duo: 2 };
 
 /** One lane: a simulated device of `device`, the `number`th of that device's lanes, counted from one. */
@@ -865,9 +865,9 @@ export type PhoneLanePlan<Device extends string = PhoneDevice> = {
   places: Map<Device, number>;
 };
 
-/** INF-4241 piece 3: shares `simulators` places among the devices of a gate's jobs, then each device's jobs among
+/** Shares `simulators` places among the devices of a gate's jobs, then each device's jobs among
  * its lanes. Every device gets one lane, as before, and each lane takes its device's places (`PHONE_DEVICE_PLACES`).
- * A device whose lane takes every place runs alone, after the devices that share the Mac (INF-6407); among those, each
+ * A device whose lane takes every place runs alone, after the devices that share the Mac; among those, each
  * further lane goes to the device with the most recorded work per lane, never more lanes than it has jobs. With fewer
  * places than devices the devices run one after another, the device with the most work per lane first. A device
  * with one lane keeps its jobs in plan order. A device with several shares them longest first by the recorded times,
@@ -891,7 +891,7 @@ export function phoneLanePlan<Job extends { device: string; part: string; round?
     extra -= places.get(next)!;
   }
   const recorded = (index: number) => times.get(jobs[index]!.part) ?? Number.POSITIVE_INFINITY;
-  // INF-4241 piece 8: the device with the most recorded work per lane starts first, so with fewer simulators than
+  // The device with the most recorded work per lane starts first, so with fewer simulators than
   // devices its long lane never waits behind a short one (the every-device gate on a two-lane Mac).
   const perLane = (device: Job["device"]) => work.get(device)! / counts.get(device)!;
   const byWork = (a: Job["device"], b: Job["device"]) => perLane(b) - perLane(a);
@@ -928,10 +928,10 @@ export type DeviceLane<Job extends { device: string }, Device, Result> = {
   close: (opened: Device) => Promise<void>;
 };
 
-/** INF-1438 (the captain's "Start each simulated device once per phone check, not once per part"): runs
+/** An earlier task (the person's "Start each simulated device once per phone check, not once per part"): runs
  * the jobs of each device on the lanes `plan` gives it, one lane a device unless it says more, each lane on one
  * device it opens once and closes at its end, as many lanes at a time as `slots` places hold, each taking its
- * device's places in `plan` (INF-6407). A lane takes its device's next job when it is free (INF-4241 piece 3). One
+ * device's places in `plan`. A lane takes its device's next job when it is free. One
  * job's failure stops none of the others, unless `stopAfter` holds for a job's result or a job throws: then no lane
  * starts another job and the signal each running job holds aborts, while every opened device still closes. A job
  * that never started leaves its result undefined, and the first error is thrown once every lane has ended. */

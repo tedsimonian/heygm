@@ -5,7 +5,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { BoundProgram, ProgramStarted } from "./programBroker";
 import { programSecretBroker } from "./programBroker";
 
-// Intent: INF-3984 (Secrets hands a key to a program that keeps running, such
+// Intent: An earlier task (Secrets hands a key to a program that keeps running, such
 // as an MCP server over its pipes): the program the person allowed is the one
 // that starts with the key, checked again right before it starts, and a start
 // that fails never carries the key back in its words.

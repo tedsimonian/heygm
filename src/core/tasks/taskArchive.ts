@@ -48,7 +48,7 @@ export class TaskArchive {
 
   /**
    * The recorded conversation a task's resume binding names, for record
-   * export (INF-1296 piece 3); null when its token names none.
+   * export; null when its token names none.
    */
   recordedConversation(id: string): string | null {
     return this.writer.store.execution.get(id).conversation;
@@ -62,7 +62,7 @@ export class TaskArchive {
   /** Recorded conversations plus unlabelled files retained before the association existed. */
   sessions(id: string, folder?: { dir: string; computer: string }) {
     const task = this.writer.mustGet(id);
-    // The resume binding names the conversation it resumes (INF-1296 piece
+    // The resume binding names the conversation it resumes (an earlier task piece
     // 3); a token from before associations names the one its file is.
     const binding = this.writer.store.execution.get(id);
     const resumes =
@@ -97,7 +97,7 @@ export class TaskArchive {
     return rows;
   }
 
-  /** A spawn that failed before its crewmate ever ran leaves nothing behind. */
+  /** A spawn that failed before its helper ever ran leaves nothing behind. */
   discardFailedSpawn(id: string): void {
     this.erase(id);
   }
@@ -137,7 +137,7 @@ export class TaskArchive {
   }
 
   /**
-   * The purge's end: messages sent since `purge`, while the first mate's
+   * The purge's end: messages sent since `purge`, while the GM's
    * conversation was still going. One the app answered itself, a /feedback,
    * is closed and stays with the task it started.
    */

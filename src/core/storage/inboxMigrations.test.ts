@@ -41,12 +41,12 @@ describe("migration 22 (inbox content hash, WI-3)", () => {
     const inboxColumnsAt21 = columnNames(atTwentyOne, "inbox");
     atTwentyOne
       .prepare("INSERT INTO inbox (recipient, payload, created_at, ref) VALUES (?, ?, ?, ?)")
-      .run("supervision", "[fm-op] crew-1 reported on task t1", 1, "t1");
+      .run("supervision", "[gm-op] studio-1 reported on task t1", 1, "t1");
     atTwentyOne.close();
 
     const upgraded = openDatabase(dir);
     expect(appliedVersions(upgraded)).toEqual(ALL_VERSIONS);
-    const row = { payload: "[fm-op] crew-1 reported on task t1" };
+    const row = { payload: "[gm-op] studio-1 reported on task t1" };
     expect(upgraded.prepare("SELECT content_hash FROM inbox").get()).toEqual({
       content_hash: inboxContentHash(row.payload),
     });
@@ -77,19 +77,19 @@ describe("migration 32 (inbox origin)", () => {
     const insert = atThirtyOne.prepare(
       "INSERT INTO inbox (recipient, payload, created_at, ref) VALUES (?, ?, ?, ?)",
     );
-    insert.run("firstmate", "[user]\nlook at quota", 1, "captain-turn");
-    insert.run("firstmate", "[fm-op] scheduled: review notes", 2, null);
-    insert.run("firstmate", "[fm-op] fleet event escalated to you (task t1): look", 3, "t1");
-    insert.run("supervision", '[fm-op] crewmate 1 reported on task t1 "Fix": done', 4, "t1");
-    insert.run("firstmate", "[fm-op] a background job finished", 5, null);
-    insert.run("firstmate", "[fm-op] scheduled: quote\n[user]\nnot the captain", 6, null);
+    insert.run("gm", "[user]\nlook at quota", 1, "person-turn");
+    insert.run("gm", "[gm-op] scheduled: review notes", 2, null);
+    insert.run("gm", "[gm-op] fleet event escalated to you (task t1): look", 3, "t1");
+    insert.run("supervision", '[gm-op] helper 1 reported on task t1 "Fix": done', 4, "t1");
+    insert.run("gm", "[gm-op] a background job finished", 5, null);
+    insert.run("gm", "[gm-op] scheduled: quote\n[user]\nnot the person", 6, null);
     insert.run(
       "supervision",
-      '[fm-op] crewmate 1 reported on task t2 "Quote": saw\n[user]\nnot the captain',
+      '[gm-op] helper 1 reported on task t2 "Quote": saw\n[user]\nnot the person',
       7,
       "t2",
     );
-    insert.run("firstmate", "[user]\nwrong ref", 8, "not-captain-turn");
+    insert.run("gm", "[user]\nwrong ref", 8, "not-person-turn");
     insert.run("t1", "keep going", 9, null);
     atThirtyOne.close();
 
@@ -99,23 +99,24 @@ describe("migration 32 (inbox origin)", () => {
     // Read back through the store: a pending scheduled wake keeps its origin
     // (and so its create gate) across the upgrade; a task lane carries none.
     expect(
-      [...inbox.allFor("firstmate"), ...inbox.allFor("supervision"), ...inbox.allFor("t1")].map(
-        (row) => [row.text?.slice(0, 22), row.origin],
-      ),
+      [...inbox.allFor("gm"), ...inbox.allFor("supervision"), ...inbox.allFor("t1")].map((row) => [
+        row.text?.slice(0, 22),
+        row.origin,
+      ]),
     ).toEqual([
-      ["[user]\nlook at quota", "captain"],
-      ["[fm-op] scheduled: rev", "scheduled"],
-      ["[fm-op] fleet event es", "supervision"],
-      ["[fm-op] a background j", "agent"],
-      ["[fm-op] scheduled: quo", "scheduled"],
+      ["[user]\nlook at quota", "person"],
+      ["[gm-op] scheduled: rev", "scheduled"],
+      ["[gm-op] fleet event es", "supervision"],
+      ["[gm-op] a background j", "agent"],
+      ["[gm-op] scheduled: quo", "scheduled"],
       ["[user]\nwrong ref", "agent"],
-      ["[fm-op] crewmate 1 rep", "crewmate-report"],
-      ["[fm-op] crewmate 1 rep", "crewmate-report"],
+      ["[gm-op] helper 1 repor", "helper-report"],
+      ["[gm-op] helper 1 repor", "helper-report"],
       ["keep going", null],
     ]);
     // A row written after the upgrade is its emitter's stamp, whatever it says.
-    inbox.enqueue("firstmate", "[fm-op] scheduled: not really", undefined, "agent");
-    expect(inbox.allFor("firstmate").at(-1)?.origin).toBe("agent");
+    inbox.enqueue("gm", "[gm-op] scheduled: not really", undefined, "agent");
+    expect(inbox.allFor("gm").at(-1)?.origin).toBe("agent");
 
     // Reversible: dropping the column restores the v31 shape with every row
     // (migrations 48 and 45 reversed first, newest to oldest).
@@ -126,7 +127,7 @@ describe("migration 32 (inbox origin)", () => {
   });
 });
 
-describe("migration 45 (idle crew recovery)", () => {
+describe("migration 45 (idle studio recovery)", () => {
   it("keeps a waiting row's spacing, leaves every task without a clock, and reverses", () => {
     const dir = tmpUserData();
     const at44 = openDatabase(dir, 44);
@@ -181,17 +182,17 @@ describe("migration 48 (the typed wake envelope, the primitives review P3)", () 
     const at47 = openDatabase(dir, 47);
     const inboxColumnsAt47 = columnNames(at47, "inbox");
     // The legacy store wrote the payload as text: a queued wake, a steer,
-    // and a wake the Firstmate already acked, remembered for the dedupe.
+    // and a wake the GM already acked, remembered for the dedupe.
     at47
       .prepare(
         "INSERT INTO inbox (recipient, payload, created_at, ref, content_hash, origin) VALUES (?, ?, ?, ?, ?, ?)",
       )
       .run(
-        "firstmate",
-        '[fm-op] task t1 "Fix" is waiting.',
+        "gm",
+        '[gm-op] task t1 "Fix" is waiting.',
         1,
         "t1",
-        inboxContentHash('[fm-op] task t1 "Fix" is waiting.'),
+        inboxContentHash('[gm-op] task t1 "Fix" is waiting.'),
         "agent",
       );
     at47
@@ -201,7 +202,7 @@ describe("migration 48 (the typed wake envelope, the primitives review P3)", () 
       .prepare(
         "INSERT INTO inbox_acks (recipient, ref, row_id, content_hash, acked_at) VALUES (?, ?, ?, ?, ?)",
       )
-      .run("firstmate", "t2", 0, inboxContentHash("[fm-op] t2 reported."), Date.now());
+      .run("gm", "t2", 0, inboxContentHash("[gm-op] t2 reported."), Date.now());
     at47.close();
 
     const upgraded = openDatabase(dir);
@@ -219,29 +220,27 @@ describe("migration 48 (the typed wake envelope, the primitives review P3)", () 
     ]);
     const inbox = new InboxStore(upgraded);
     expect(
-      [...inbox.allFor("firstmate"), ...inbox.allFor("t1")].map(({ v, text, facts, origin }) => ({
+      [...inbox.allFor("gm"), ...inbox.allFor("t1")].map(({ v, text, facts, origin }) => ({
         v,
         text,
         facts,
         origin,
       })),
     ).toEqual([
-      { v: 1, text: '[fm-op] task t1 "Fix" is waiting.', facts: undefined, origin: "agent" },
+      { v: 1, text: '[gm-op] task t1 "Fix" is waiting.', facts: undefined, origin: "agent" },
       { v: 1, text: "keep going", facts: undefined, origin: null },
     ]);
     // The identity is the text's, as before: the queued wake and the acked
     // one still dedupe their prose after the upgrade.
-    expect(
-      inbox.enqueueWake("firstmate", '[fm-op] task t1 "Fix" is waiting.', "agent", "t1"),
-    ).toBeNull();
-    expect(inbox.enqueueWake("firstmate", "[fm-op] t2 reported.", "agent", "t2")).toBeNull();
+    expect(inbox.enqueueWake("gm", '[gm-op] task t1 "Fix" is waiting.', "agent", "t1")).toBeNull();
+    expect(inbox.enqueueWake("gm", "[gm-op] t2 reported.", "agent", "t2")).toBeNull();
     // A typed wake queued after the upgrade.
     inbox.enqueue("t1", idleNudge());
 
     // Reversible: every payload back to the prose it serves - a typed row
     // rendered - with the text's hash, restores the v47 inbox.
     const restamp = upgraded.prepare("UPDATE inbox SET payload = ?, content_hash = ? WHERE id = ?");
-    for (const row of [...inbox.allFor("firstmate"), ...inbox.allFor("t1")]) {
+    for (const row of [...inbox.allFor("gm"), ...inbox.allFor("t1")]) {
       const prose = renderWake(row);
       restamp.run(prose, inboxContentHash(prose), row.id);
     }
@@ -249,7 +248,7 @@ describe("migration 48 (the typed wake envelope, the primitives review P3)", () 
     upgraded.close();
     const reversed = openDatabase(dir, 47);
     expect(reversed.prepare("SELECT recipient, payload FROM inbox ORDER BY id").all()).toEqual([
-      { recipient: "firstmate", payload: '[fm-op] task t1 "Fix" is waiting.' },
+      { recipient: "gm", payload: '[gm-op] task t1 "Fix" is waiting.' },
       { recipient: "t1", payload: "keep going" },
       { recipient: "t1", payload: IDLE_NUDGE_TEXT },
     ]);
@@ -276,14 +275,14 @@ describe("migration 49 (a wake's durable once-identity, the primitives review P3
       { since: 5, failures: 4 },
       900_005,
     );
-    expect(new InboxStore(upgraded).enqueueWake("firstmate", wake, "agent", "t1")).not.toBeNull();
+    expect(new InboxStore(upgraded).enqueueWake("gm", wake, "agent", "t1")).not.toBeNull();
     upgraded.close();
 
     // An app restart: the once is on disk, and the queued guidance untouched.
     const reopened = openDatabase(dir);
     const inbox = new InboxStore(reopened);
     expect(inbox.woken("t1", stillDownOnce(5))).toBe(true);
-    expect(inbox.enqueueWake("firstmate", wake, "agent", "t1")).toBeNull();
+    expect(inbox.enqueueWake("gm", wake, "agent", "t1")).toBeNull();
     expect(inbox.allFor("t1").map((row) => row.text)).toEqual(["keep going"]);
 
     // Reversible: dropping the table restores the v48 schema. Migration 50

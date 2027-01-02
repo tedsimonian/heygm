@@ -6,7 +6,7 @@ import { idleMark, waitingMark, workingMark } from "../../app/projectMarks";
  * A project's summary, beside a task key's project part (#311; the design
  * skill's ProjectSummary): the project's name and key, its pill's counts
  * with the Tasks panel's marks, and its repositories, one per line, when it
- * holds more than one. It sits in the crew summary's panel, in the same
+ * holds more than one. It sits in the studio summary's panel, in the same
  * window-wide layer, so it reads as the task summary's twin.
  */
 export function ProjectSummary({ summary }: { summary: Summary }) {
@@ -16,7 +16,11 @@ export function ProjectSummary({ summary }: { summary: Summary }) {
     { name: "idle", n: summary.idle, mark: idleMark, words: m.projectSummaryIdle },
   ].filter((count) => count.n > 0);
   return (
-    <div className="fm-crew-summary fm-project-summary" data-project-summary-panel="" role="status">
+    <div
+      className="gm-studio-summary gm-project-summary"
+      data-project-summary-panel=""
+      role="status"
+    >
       <div className="head">
         <span className="name" data-project-summary-name="">
           {summary.name}
@@ -36,7 +40,7 @@ export function ProjectSummary({ summary }: { summary: Summary }) {
             ))}
       </div>
       {summary.repositories.length > 0 && (
-        <div className="fm-task-facts">
+        <div className="gm-task-facts">
           {/* The one labelled row here, so its label takes its own width in every language. */}
           <div
             className="row"

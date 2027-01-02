@@ -21,8 +21,8 @@ type KeychainUnlocker = (keychainPath: string) => Promise<number>;
 
 /**
  * Native reader used only inside a disposable Keychain process (and native tests).
- * INF-2308's full slim supersedes CD-5=B's direct-first order; INF-2321's
- * captain choice retains the exact-item guard against background prompts.
+ * An earlier task's full slim supersedes CD-5=B's direct-first order; an earlier task's
+ * person choice retains the exact-item guard against background prompts.
  * Metadata and access rules are read silently, then an unlocked Claude item
  * already trusting Apple's tool is read there first. Other items keep the
  * native path and its explicit interaction flag. No ACL is changed.

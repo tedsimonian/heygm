@@ -12,19 +12,19 @@ import {
 } from "../storage/scheduleStore";
 
 /**
- * The Firstmate agent's scheduling tools (R3). The agent may create
- * schedules from a user ask or on its own judgment (captain decision Q4);
+ * The GM agent's scheduling tools (R3). The agent may create
+ * schedules from a user ask or on its own judgment (person decision Q4);
  * the guardrails are structural - a frequency floor, one feed line per
  * creation and cancellation, the active list riding the context block so
  * it never double-schedules, and a recurring schedule nobody directed
- * saved as a draft for the captain to turn on (docs/automation.md).
+ * saved as a draft for the person to turn on (docs/automation.md).
  */
 
 export type ScheduleDelegate = {
   /**
    * `project` is a project key (backlog, or tasks with projects); unknown is refused.
-   * A draft waits for the captain to turn it on, and so does a recurring
-   * schedule made outside a captain's turn. `runbook` ties the rule to an on
+   * A draft waits for the person to turn it on, and so does a recurring
+   * schedule made outside a person's turn. `runbook` ties the rule to an on
    * runbook, by id or name, which removes it when it stops serving.
    */
   create(
@@ -44,7 +44,7 @@ export function createScheduleTools(delegate: ScheduleDelegate) {
     label: "Schedule prompt",
     // When a clock is the wrong rule, what each way of timing takes, and what a run does, are the
     // schedules guide's.
-    description: "Schedule [fm-op]: exactly one of every_minutes, daily_at, at_time or on_event.",
+    description: "Schedule [gm-op]: exactly one of every_minutes, daily_at, at_time or on_event.",
     parameters: Type.Object({
       prompt: Type.String(),
       every_minutes: Type.Optional(Type.Number()),

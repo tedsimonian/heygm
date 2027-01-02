@@ -28,7 +28,7 @@ import {
  * and body policy that used to be three switch statements in the card
  * layer live here as rows; every card renders its frame from the first
  * byte. A row says only how a STREAMING body is shown - there is no body
- * profile any more, because there is no sanitizer (captain decision,
+ * profile any more, because there is no sanitizer (person decision,
  * 2026-09-15): every body renders as its author wrote it, inside the
  * unchanged sandbox and CSP. `task-record` is never persisted in `cards` and never emitted by an
  * agent (`cardsSnapshotSchema` refuses anything but the one card shape),
@@ -38,7 +38,7 @@ import {
  * Side panels: the app's own panel folders (`src/panels/<id>/`,
  * docs/ui-plugins.md "The app's own panels are ordinary folders") - the
  * activity feed on the left rail, and on the right the Tasks panel (P4):
- * what IS, minimal by default, the one panel the captain chose for it
+ * what IS, minimal by default, the one panel the person chose for it
  * (decision D3). Each entry is its folder's manifest: its title and place,
  * and the cards, header buttons and commands it declares.
  *
@@ -138,7 +138,7 @@ export const builtinManifest: PluginManifest = wordAppPanels(
         settingsSections: [
           { id: "general", label: labelOf("general"), order: 10, width: "wide" },
           { id: "appearance", label: labelOf("appearance"), order: 12, width: "wide" },
-          // Where each panel sits on the rails, in order (INF-2344; docs/ui-plugins.md).
+          // Where each panel sits on the rails, in order (docs/ui-plugins.md).
           { id: "panels", label: labelOf("panels"), order: 13, width: "wide" },
           // Every command's keys, and the way to change them (docs/keyboard.md).
           { id: "keyboard", label: labelOf("keyboard"), order: 14, width: "wide" },
@@ -148,10 +148,10 @@ export const builtinManifest: PluginManifest = wordAppPanels(
           // Recorded model usage across the fleet, in tokens or estimated
           // dollars (docs/usage.md). This Mac's own: a Mac that controls it has none.
           { id: "usage", label: labelOf("usage"), order: 22, width: "wide" },
-          // The schedules Firstmate runs, as rules (docs/automation.md). A Mac
+          // The schedules GM runs, as rules (docs/automation.md). A Mac
           // that controls it reads and changes the same rules.
           { id: "automation", label: labelOf("automation"), order: 23, width: "wide" },
-          // What the first mate and the crew reach outside the projects, signed
+          // What the GM and the studio reach outside the projects, signed
           // in as the person (docs/integrations.md); GitHub's sign-in lives here.
           { id: "integrations", label: labelOf("integrations"), order: 24, width: "wide" },
           { id: "secrets", label: labelOf("secrets"), order: 25, width: "wide" },
@@ -164,7 +164,7 @@ export const builtinManifest: PluginManifest = wordAppPanels(
           { id: "observe", label: labelOf("observe"), order: 30, width: "wide" },
         ],
         // Declared once for the renderer and the core alike (src/shared/
-        // surfaces.ts): the Firstmate's "your surfaces" section and its
+        // surfaces.ts): the GM's "your surfaces" section and its
         // `personalize` tool name these panels by the same ids.
         sidePanels: sidePanelsOf(UNGATED_FOLDERS),
       },

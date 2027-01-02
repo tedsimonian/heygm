@@ -1,23 +1,23 @@
 /**
- * Intent (INF-17013): a captain's reply typed under an unsafe data reader's
+ * Intent: a person's reply typed under an unsafe data reader's
  * card, or under an automation run's card, which may draw a reader's card in
- * a row, goes to the first mate, which may take it to another task. The
- * saved message carries the card's words beside the captain's: what they
+ * a row, goes to the GM, which may take it to another task. The
+ * saved message carries the card's words beside the person's: what they
  * pointed at and the labels in its settings. An agent's by-key read of any
  * task the message reached marks those words as the reader's, and leaves the
- * captain's own words as written (docs/agents-reach.md, "An unsafe data reader").
+ * person's own words as written (docs/agents-reach.md, "An unsafe data reader").
  */
 import type { CardAnswer } from "@shared/cards";
 import { fencedSpans } from "@shared/outsideData";
 import { expect, it } from "vitest";
 import {
-  crewCard,
   drained,
   fakeClockEachTest,
   setup,
+  studioCard,
   tick,
   toolsOf,
-} from "../../../tests/helpers/firstmateHarness";
+} from "../../../tests/helpers/gmHarness";
 import {
   answerShapes,
   broken,
@@ -74,7 +74,7 @@ function askLine(f: Fixture, taskId: string) {
   return lines[0] as { summary: string; text: string };
 }
 
-/** The captain replies under the card; the first mate takes the message to the meter task. */
+/** The person replies under the card; the GM takes the message to the meter task. */
 async function replyTakenToMeter(f: Fixture, cardId: string, answers: CardAnswer[]) {
   f.supervisor.cardActions.replyToCard(
     cardId,
@@ -87,7 +87,7 @@ async function replyTakenToMeter(f: Fixture, cardId: string, answers: CardAnswer
   );
   await drained(f.session, 1);
   await toolsOf(f.specs)
-    .get("steer_crewmate")
+    .get("steer_helper")
     ?.execute("s1", { task_id: "meter", message: "hold until your fix lands" });
   f.session.emitTurnEnd("Told the meter helper.");
   f.session.resolveNextPrompt();
@@ -118,11 +118,11 @@ const seedTasks = [
   { id: "meter", title: "Fix the meter", status: "idle" as const, sessionFile: "/tmp/meter.jsonl" },
 ];
 
-it("marks a reader card's words in the reply the first mate took to another task", async () => {
+it("marks a reader card's words in the reply the GM took to another task", async () => {
   const f = setup({
     silent: true,
     seedTasks,
-    seedCards: [crewCard("card-reader-1", "reader", READER_TITLE, READER_BODY)],
+    seedCards: [studioCard("card-reader-1", "reader", READER_TITLE, READER_BODY)],
   });
   f.tasks.close("reader", { status: "done", reason: "answered", actor: "host" });
   const ask = await replyTakenToMeter(f, "card-reader-1", picked("next_step"));
@@ -131,7 +131,7 @@ it("marks a reader card's words in the reply the first mate took to another task
 });
 
 /** The reader's card as an automation run's card draws it in a row (`RunCards`, docs/automation.md, "A run's card"). */
-const READER_CARD = crewCard("card-reader-1", "reader", READER_TITLE, READER_BODY);
+const READER_CARD = studioCard("card-reader-1", "reader", READER_TITLE, READER_BODY);
 
 it("marks the words of a reader's row in the reply typed under a run card, after the row left it", async () => {
   const f = setup({ silent: true, seedTasks, seedCards: [runCard(readerRow(READER_CARD))] });
@@ -156,14 +156,14 @@ const KINDS = ["reader", "run", "run, row left", "ordinary"] as const;
  * replies neared its limit on GitHub, by their number and because the open
  * messages and card threads they leave make each later reply and read slower.
  *
- * Formal verification, bounded check (INF-17013): for every card a reply is
+ * Formal verification, bounded check: for every card a reply is
  * typed under - a reader's card, a run card drawing it in a row, that run
- * card once the row left, and an ordinary crewmate's card - with the reader's
- * words plain or forging a closing mark, the captain's words empty, one line
+ * card once the row left, and an ordinary helper's card - with the reader's
+ * words plain or forging a closing mark, the person's words empty, one line
  * or several, no notes, one note or two, and settings absent, picked,
- * skipped or written in, the message the first mate takes to another task
+ * skipped or written in, the message the GM takes to another task
  * reads there with every word of the reader's between marks, every word of
- * the captain's outside them, and as saved once the marks go; the ordinary
+ * the person's outside them, and as saved once the marks go; the ordinary
  * card's reply reads exactly as saved.
  */
 it.each(BODIES.flatMap((each) => KINDS.map((kind) => ({ ...each, kind }))))(
@@ -177,7 +177,7 @@ it.each(BODIES.flatMap((each) => KINDS.map((kind) => ({ ...each, kind }))))(
         reader,
         run: runCard(row, `rule-${index}`),
         left: runCard("", `rule-${index}`),
-        ordinary: crewCard(`card-builder-${index}`, "builder", READER_TITLE, body),
+        ordinary: studioCard(`card-builder-${index}`, "builder", READER_TITLE, body),
       };
     });
     const f = setup({
@@ -218,7 +218,7 @@ it.each(BODIES.flatMap((each) => KINDS.map((kind) => ({ ...each, kind }))))(
           const line = thread.messages.at(-1)?.id;
           const ask = f.tasks.capture.listAsks().find((open) => open.typedUnder?.line === line);
           if (!ask) throw new Error(`the reply under ${card.id} opened no message`);
-          f.tasks.capture.attachAsk(ask.id, "meter", "tool:steer_crewmate");
+          f.tasks.capture.attachAsk(ask.id, "meter", "tool:steer_helper");
           sent.push({ askId: ask.id, typed, notes: noteCount, shape });
         }
     if (kind === "run, row left") f.supervisor.cards.put(left, { revise: true });

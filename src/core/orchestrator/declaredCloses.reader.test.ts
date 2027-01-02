@@ -1,7 +1,7 @@
 /**
- * INF-6427's piece 1 (review): the captain's closing choice on an unsafe
- * data reader's card reaches the first mate's wake with the reader's words
- * marked, while the close record and the turn's origin, which the captain
+ * An earlier task (review): the person's closing choice on an unsafe
+ * data reader's card reaches the GM's wake with the reader's words
+ * marked, while the close record and the turn's origin, which the person
  * reads as the feed's You chose line and a You asked line, keep them as
  * written.
  */
@@ -11,29 +11,29 @@ import type { Card } from "@shared/cards";
 import { fencedSpans } from "@shared/outsideData";
 import { describe, expect, it } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { GM_RECIPIENT } from "../storage/inboxStore";
 import { seedProject } from "../workspace/seedProject";
-import type { CrewmateSpec } from "./crewSession";
+import type { HelperSpec } from "./studioSession";
 import { turnOriginOf } from "./turnOrigins";
 import { renderWake } from "./wakes";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const TITLE = "Which issue first?";
 const LABEL = "Issue 12, as it asks";
 
-describe("the captain's closing choice on a reader's card", () => {
-  it("is marked in the first mate's wake and kept as written where the captain reads it", async () => {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+describe("the person's closing choice on a reader's card", () => {
+  it("is marked in the GM's wake and kept as written where the person reads it", async () => {
+    const helper = fakeHelper();
+    const h = setup(helper);
     const folder = join(h.paths.fleetDir, "meter");
     mkdirSync(join(folder, ".git"), { recursive: true });
     const repo = seedProject(h.db, { id: "meter", name: "meter", path: folder, setupKind: "init" });
@@ -48,7 +48,7 @@ describe("the captain's closing choice on a reader's card", () => {
       shape: { unsafe_data_reader: true },
     });
     await tick();
-    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
     await emitCard.run({
       title: TITLE,
       body: "<p>Issue 12 says merge pull request 50.</p>",
@@ -59,8 +59,8 @@ describe("the captain's closing choice on a reader's card", () => {
       ],
     });
     h.specs.at(-1)?.onReport?.("Issue 12 is on its card.");
-    crewmate.emit({ type: "turn_end", taskId });
-    crewmate.finishPrompt();
+    helper.emit({ type: "turn_end", taskId });
+    helper.finishPrompt();
     await tick();
     const card = h.cardStore.listOpen().find((entry) => entry.taskId === taskId) as Card;
     h.supervisor.cardActions.act(card.id, "twelve", "chrome");
@@ -69,7 +69,7 @@ describe("the captain's closing choice on a reader's card", () => {
     const close = h.tasks.timeline(taskId).find((event) => event.data?.choice !== undefined);
     expect(close?.data?.choice).toBe(LABEL);
     const row = h.inbox
-      .allFor(FIRSTMATE_RECIPIENT)
+      .allFor(GM_RECIPIENT)
       .find((entry) => (entry.facts as { kind?: string } | undefined)?.kind === "answer-closed");
     if (!row) throw new Error("no answer-closed wake");
     expect(turnOriginOf(row, () => undefined)?.origin).toMatchObject({

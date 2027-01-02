@@ -75,7 +75,7 @@ type Denial = { kind: "write" } | { kind: "undeclared"; name: string };
 
 type Scratch = { db: DatabaseSync; declared: ReadonlySet<string> };
 
-/** Whose queries an engine answers: the panels', or the first mate's and crewmates'. */
+/** Whose queries an engine answers: the panels', or the GM's and helpers'. */
 export type SqlForm = "panels" | "agents";
 
 export class SqlEngine {

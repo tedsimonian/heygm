@@ -1,7 +1,7 @@
 # Lessons, games and panels
 
-FI3-1559 direction C sends learning and practice to lesson cards, new standalone games to their own project setup card, and glanceable rail surfaces to panels.
-The captain chose no new retained tests and manual app verification.
+An earlier task sends learning and practice to lesson cards, new standalone games to their own project setup card, and glanceable rail surfaces to panels.
+The person chose no new retained tests and manual app verification.
 The personal guide carries the accepted dividing line and game scope rule: absent a clear scope or release target, suggest local-only delivery, automatic merges, quick care and plain web files; an engine, store, team or release suggests the usual settings and a plan first.
 The existing setup card's work text carries the for-fun assumption's reason, with no new row; its submitted settings win.
 Existing projects need no setup and existing panels stay untouched.

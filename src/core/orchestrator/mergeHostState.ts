@@ -76,9 +76,9 @@ export function otherMerged(approved: string, merged: string | undefined): strin
 
 /**
  * Every merged result's one reading of the version that went in against the
- * approved one: when they differ, the words the crewmate hears (`told`, with
+ * approved one: when they differ, the words the helper hears (`told`, with
  * its leading space) and the merge's Activity line saying a push made after
- * the approved version went in too, which the captain sees. Empty when they
+ * the approved version went in too, which the person sees. Empty when they
  * match or either is unknown.
  */
 export function otherMergedFacts(
@@ -97,7 +97,7 @@ export function otherMergedFacts(
       ? saidPart("recordNoteMergeToldNewerOn", { place, newer, approved })
       : saidPart("recordNoteMergeToldNewerHost", { newer, approved });
   return {
-    // Served to the crewmate in the merge answer, in English.
+    // Served to the helper in the merge answer, in English.
     told: ` ${englishOf(toldSaid)}`,
     toldSaid,
     ...(lineSaid ? { line: { line: englishOf(lineSaid), lineSaid } } : {}),
@@ -139,7 +139,7 @@ export function mergedNote(result: PrOutcome) {
 /**
  * A pull request read until GitHub decides whether it can merge `head`: while
  * it reads computing at that head and stays open, it is read again after each
- * of `gaps` in turn (INF-457). The last read comes back with how long the
+ * of `gaps` in turn. The last read comes back with how long the
  * gaps took, and the caller checks it as it would a single read, so a moved
  * head or a closed pull request still stops the merge. Throws as a read does.
  */
@@ -221,8 +221,8 @@ export function readinessStop(
   if (pull.readiness === "clean") return undefined;
   const { stop, plain, plainSaid } = readinessStops(place)[pull.readiness];
   // A blocked pull request whose review still holds it waits for the
-  // reviewers (docs/forge.md, "A review the host requires"); the captain
-  // reads who in the kept merge's catalog words, the first mate here. A read
+  // reviewers (docs/forge.md, "A review the host requires"); the person
+  // reads who in the kept merge's catalog words, the GM here. A read
   // that cannot say keeps the review kept for this version, so one
   // unanswered read never turns the wait into another and back.
   const review =
@@ -231,7 +231,7 @@ export function readinessStop(
       : pull.review;
   if (pull.readiness === "blocked" && review && reviewHolds(review)) {
     const who = reviewWho(review);
-    // i18n-exempt: tool text the first mate reads, never shown to a person
+    // i18n-exempt: tool text the GM reads, never shown to a person
     const waits = `Cannot merge yet: ${place} holds ${label} for a review (${review.state}${who ? `: ${who}` : ""}).`;
     return {
       ok: false,

@@ -38,7 +38,7 @@ class CharacterMachine(now: Double, private val random: () -> Double = { Math.ra
     private var heldReply: Mode? = null
     private var listening = false
 
-    /** The captain's press cleared the stage while another emote played: the fidget it plays next. */
+    /** The person's press cleared the stage while another emote played: the fidget it plays next. */
     private var heldClearFidget = false
 
     private fun go(to: Mode, now: Double) {
@@ -80,7 +80,7 @@ class CharacterMachine(now: Double, private val random: () -> Double = { Math.ra
         go(emote, now); return true
     }
 
-    /** The captain's own press took the last card off the stage: one fidget, after any emote playing; attention wins. */
+    /** The person's own press took the last card off the stage: one fidget, after any emote playing; attention wins. */
     fun stageCleared(now: Double): Boolean {
         if (listening) return false
         if (request(Mode.FIDGET, now)) return true

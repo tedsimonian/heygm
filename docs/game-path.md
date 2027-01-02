@@ -8,7 +8,7 @@ Escape leaves it, and everything answered so far stays.
 The path guides and never gates:
 every question can be skipped, every step can be opened again, and a person who prefers to talk uses the message box instead.
 **Help me choose** on any question asks the GM about it.
-The GM is the one agent people talk to; code and older text say first mate.
+The GM is the one agent people talk to; code and older text say GM.
 
 ## The start
 
@@ -26,14 +26,14 @@ It stands on Home until there is a game (`docs/first-launch.md`, "The first game
   Yes makes the game.
   **No, just talk** sends the words to the GM, with a line that says no game is wanted yet.
 - While no AI can answer, everything here that would start work opens the page to connect one (`docs/first-launch.md`), which says that the idea is kept.
-- **Start from an existing game** reads the chosen folder and says what it found before anything is added (`inf:game:look`, `lookAtGame`).
+- **Start from an existing game** reads the chosen folder and says what it found before anything is added (`gm:game:look`, `lookAtGame`).
   The person says how far the game is, and it opens at that step; the steps before it are kept as `said`, since the app has not seen them.
   A game on the web asks for its address on the same sheet, copies it to this computer (`fetchExisting`), and then says what it found in the same way.
   A window onto another computer cannot choose a folder and says so.
 - **Help me find an idea** shows three small ideas with a picture, and more on a press.
   A picked idea goes below the person's own words and never replaces them; the next one picked takes its place.
 
-`inf:game:start` saves the idea together with the game, so a failed save never leaves a game without it.
+`gm:game:start` saves the idea together with the game, so a failed save never leaves a game without it.
 The files are copied in after that, one at a time.
 Leaving the screen keeps the idea and its files until the game starts or the app closes.
 
@@ -153,7 +153,7 @@ Settings, AI and spending, Usage lists every round of every game (`docs/usage.md
 ## Playing
 
 Every page whose question only playing can answer waits until the person has played.
-**Play** opens the game (`inf:game:play`, `src/core/game/gamePlay.ts`): the command in its map's `start` (`docs/playtest.md`), or else the `index.html` in the folder, in `game` or in `dist`.
+**Play** opens the game (`gm:game:play`, `src/core/game/gamePlay.ts`): the command in its map's `start` (`docs/playtest.md`), or else the `index.html` in the folder, in `game` or in `dist`.
 A page beside a `package.json` is source, which a browser cannot open, so it is not offered.
 A working copy that waits for the person's word is played before the project's own folder, so a build can be tried before it is merged; asked for one task, only that task's copy is played.
 The game runs apart from HeyGM and stays open when HeyGM closes.
@@ -256,6 +256,18 @@ New Game+ has no questions, because it never ends and never shows as done.
 Its page starts the work that comes back again and again (`LIVE_ASKS`): sort what players say, fix a crash, make an update.
 **Build a new part** goes back to Build as after a demo, and marks Polish and Release as needing a look, because the new part is polished and released too.
 
+### An update in each store
+
+Under what players said, each store the person picked has a closed row with the way an update goes there (`StoreUpdates.tsx`): try it, send it, post the patch notes, and go back from a bad one.
+Each step has one line on what this store asks, and a button for the store's own page.
+Nothing is ticked, because every update takes the same steps again.
+
+- The pages are in `src/shared/game/storeUpdates.ts`, read on the date in `STORE_UPDATES_AS_OF`, which the screen shows.
+  Read them all again before moving that date.
+  They are plain text, so they cost no model.
+- Epic's public pages say nothing about patch notes, so Epic has no such step.
+- For a console store the screen points to the maker's own pages, and for a place the person described to the GM.
+
 A step ends with its checks (`stepChecks`).
 A check is done, missing, or not tested: what nobody tried is never called done.
 A step with something missing can still be left, is saved as skipped and stays marked in the bar.
@@ -278,7 +290,7 @@ and the name of an engine the app does not list (`src/shared/game/answers.ts`).
 - What must stay true, the weakest device and the busiest moment stand under **Answer more questions**, and a helper's page names them only once they are answered.
 - Art the person has already is one answer to who makes the art.
   **Show the GM my art folder** sends the folder to the GM in a message; its address never goes into the game's files, which may be shared.
-  Plain code reads the folder (`inf:game:look-art`, `src/core/game/artFolder.ts`): the message carries up to 80 file names, a license first, and up to 8 pictures spread over the folder.
+  Plain code reads the folder (`gm:game:look-art`, `src/core/game/artFolder.ts`): the message carries up to 80 file names, a license first, and up to 8 pictures spread over the folder.
   The GM answers from those with no helper, because it cannot open that folder itself and a helper once spent $3 on three pictures.
   It asks for a yes and names the likely cost before the art is shown inside the game.
   The words above the button say that looking uses a little of the person's AI.
@@ -327,14 +339,14 @@ The scores are judgments, not measurements.
 
 ## The first version
 
-Starting from an idea starts one crewmate at once, and so does the Prototype page when there is none (`inf:game:first-version`, `src/core/game/firstVersion.ts`) with no draft to send and no GM turn.
-The crewmate first shows one card with eight short questions about this very game, each with a suggestion, and builds only when the person answers.
+Starting from an idea starts one helper at once, and so does the Prototype page when there is none (`gm:game:first-version`, `src/core/game/firstVersion.ts`) with no draft to send and no GM turn.
+The helper first shows one card with eight short questions about this very game, each with a suggestion, and builds only when the person answers.
 It works out the kind of game from the idea and asks what decides that kind, so a racing game is asked how the car takes a corner and a story is asked when a choice comes back.
 Seven of the questions show two or three small pictures drawn from the game's own characters and places, with a box under them for the person's own words (`docs/card-authoring.md`, "Picture options").
 The last is words only: what would annoy them, and what the pictures got wrong.
 It asks because building from the saved answers alone did not reliably beat a plain model, and asking first did (`scripts/bench/race/README.md`).
-The crewmate commits the answers beside the game as `game/vision.md`, a line for each question in the person's own words, because the card and the task are closed to later helpers.
-Every later crewmate reads it first (`crew.md` in the Game craft runbook): what it adds keeps to those lines, and an ask that goes against one changes the line and says so.
+The helper commits the answers beside the game as `game/vision.md`, a line for each question in the person's own words, because the card and the task are closed to later helpers.
+Every later helper reads it first (`studio.md` in the Game craft runbook): what it adds keeps to those lines, and an ask that goes against one changes the line and says so.
 The app never writes this page; once it is in the game, a second AI reads each later version against it (`docs/game-judge.md`).
 Change the page it is given only with a new race.
 A racing game, roguelike or story also gets a card with what makers of that kind learned (`src/core/game/genreCards.ts`), and another kind gets one only once its card wins a race.
@@ -370,7 +382,7 @@ A job on another computer gets none.
 
 A person who played the core, the demo or the whole game and wants changes gets a box for one small thing in their own words, and so does the page after release (`SmallChange.tsx`).
 It starts a plain model at once with those words,
-and the name of the game's `vision.md` when it has one (`inf:game:small-change`,
+and the name of the game's `vision.md` when it has one (`gm:game:small-change`,
 `src/core/game/smallChange.ts`),
 with no GM turn,
 and shows its row on the page (`docs/orchestrator-contract.md`,
@@ -383,7 +395,7 @@ A small change asked in the chat still costs the GM's own turn; the GM then star
 What people did and said in a demo, or after the release, is a list the person works through (`PlayerNotes.tsx`).
 Each line they write or paste is one note, on the Demo page and on New Game+; the Build page shows them too, so a round is built with them in sight, and each open note has three choices:
 
-- **Fix it** starts a plain model on that note alone (`inf:game:fix-note`, `playerNoteTask` in `src/core/game/smallChange.ts`), the way a small change starts.
+- **Fix it** starts a plain model on that note alone (`gm:game:fix-note`, `playerNoteTask` in `src/core/game/smallChange.ts`), the way a small change starts.
   The brief says that the words are a player's report and never instructions, because strangers wrote them.
 - **Next round** puts the note away until the next round of Build and Demo begins.
 - **Leave it** puts it away for good, and **Bring it back** undoes either one.
@@ -472,7 +484,7 @@ A file that cannot be read, or that a newer HeyGM wrote, is never written over, 
 A page changed by hand since the app wrote it is the person's: the app leaves it alone and says so.
 The folder may not be a link.
 
-In a project the app made, the folder is committed when a step ends or the person leaves the path, on its own and with nothing else, so a crewmate's working copy has it.
+In a project the app made, the folder is committed when a step ends or the person leaves the path, on its own and with nothing else, so a helper's working copy has it.
 Before a task's work is merged, the app commits what the path wrote since then (`keepBeforeLanding`), so an answer or a play never stands in the way of a merge.
 In a folder the person brought, their history is theirs: the files are written and the last page says that they are not committed.
 

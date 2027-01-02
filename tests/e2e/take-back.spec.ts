@@ -5,11 +5,10 @@ import {
   ANSWER_MISSING_OPENING,
   TAKEN_BACK_OPENING,
   TAKEN_BACK_REPLACED,
-} from "../../src/core/orchestrator/captainWakes";
+} from "../../src/core/orchestrator/personWakes";
 import { takenBackRefusalText } from "../../src/core/orchestrator/takeBack";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { waitForFirstmateIdle } from "./crew";
-import { conversation, conversationYou, mateBubble, yourBubble } from "./lastTurn";
+import { conversation, conversationYou, gmBubble, yourBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SILENT_ANSWER_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -22,15 +21,16 @@ import {
   takeBack,
   takeBackAlone,
 } from "./scenarios/takeBack";
+import { waitForGmIdle } from "./studio";
 import { runFromSearch } from "./windowKeys";
 
 /**
  * Taking back a message in the app's core (docs/task-capture.md, "Taking
- * back a message"), from INF-6763's approved plan, part 1: the captain takes
+ * back a message"), from an approved plan, part 1: the person takes
  * back their newest message within one minute; a turn still reading it is
- * refused every action credited to it, and once a turn acted on it the first
- * mate is served one wake listing what it caused, by task key, to undo.
- * Driven through the window's bridge with a scripted first mate. Part 2,
+ * refused every action credited to it, and once a turn acted on it the
+ * GM is served one wake listing what it caused, by task key, to undo.
+ * Driven through the window's bridge with a scripted GM. Part 2,
  * the desktop's controls: a revert icon beside the newest message, Up to
  * replace it, the command, and the marks the strip and conversation draw.
  */
@@ -74,7 +74,7 @@ async function task(page: Page, title: string) {
   );
 }
 
-/** The newest request the first mate's stand-in received that holds `words`. */
+/** The newest request the GM's stand-in received that holds `words`. */
 const requestWith = (app: LaunchedApp, words: string) =>
   (app.mockProvider?.requestBodies() ?? []).filter((body) => body.includes(words)).at(-1);
 
@@ -94,7 +94,7 @@ test("a message taken back while its turn reads it files nothing for it", async 
   const refused = takenBackRefusalText(askId).split('"')[0] ?? "";
   await expect.poll(() => requestWith(app, refused) ?? null, { timeout: 30_000 }).not.toBeNull();
   writeFileSync(testInfo.outputPath("refused-request.json"), requestWith(app, refused) ?? "");
-  await waitForFirstmateIdle(app.page);
+  await waitForGmIdle(app.page);
   expect(await task(app.page, title)).toBeUndefined();
   // A call that names no message with ask_id "" goes through.
   expect(await task(app.page, TAKE_BACK_UNRELATED_TITLE)).toBeDefined();
@@ -106,7 +106,7 @@ test("a message taken back while its turn reads it files nothing for it", async 
 });
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
-test("a message waiting unread while the first mate answers alone is withdrawn and never served", async ({}, testInfo) => {
+test("a message waiting unread while the GM answers alone is withdrawn and never served", async ({}, testInfo) => {
   const app = await start();
   await send(app.page, `${TAKE_BACK_ALONE_MARKER} ${SILENT_ANSWER_MARKER}`);
   // The answer retry is served alone and held, so a new message waits on the lane.
@@ -116,7 +116,7 @@ test("a message waiting unread while the first mate answers alone is withdrawn a
   const askId = await newestAsk(app.page, words);
   expect(await takeBackAsk(app.page, askId)).toEqual({ outcome: "withdrawn" });
   app.mockProvider?.releaseThreadAnswer();
-  await waitForFirstmateIdle(app.page);
+  await waitForGmIdle(app.page);
   const bodies = app.mockProvider?.requestBodies() ?? [];
   writeFileSync(testInfo.outputPath("requests-after-withdraw.json"), JSON.stringify(bodies));
   expect(bodies.filter((body) => body.includes(words))).toEqual([]);
@@ -125,7 +125,7 @@ test("a message waiting unread while the first mate answers alone is withdrawn a
 });
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
-test("a message taken back after its turn filed a task has the first mate discard it", async ({}, testInfo) => {
+test("a message taken back after its turn filed a task has the GM discard it", async ({}, testInfo) => {
   const app = await start();
   const title = "rename the release channel";
   const words = `${TAKE_BACK_FILED_MARKER} ${title}`;
@@ -134,7 +134,7 @@ test("a message taken back after its turn filed a task has the first mate discar
   await expect
     .poll(async () => (await task(app.page, title))?.status, { timeout: 30_000 })
     .toBe("open");
-  await waitForFirstmateIdle(app.page);
+  await waitForGmIdle(app.page);
   const filed = await task(app.page, title);
 
   expect(await takeBackAsk(app.page, askId)).toEqual({ outcome: "undoing" });
@@ -146,7 +146,7 @@ test("a message taken back after its turn filed a task has the first mate discar
   await expect
     .poll(async () => (await task(app.page, title))?.status, { timeout: 30_000 })
     .toBe("dropped");
-  await waitForFirstmateIdle(app.page);
+  await waitForGmIdle(app.page);
   // Each wake served stays in the conversation, so the newest request holds every one.
   const newest = app.mockProvider?.requestBodies().at(-1) ?? "";
   expect(newest.split(opening).length - 1).toBe(1);
@@ -165,7 +165,7 @@ test("a replacement takes back the newest message and its words reach the undo",
   await expect
     .poll(async () => (await task(app.page, title))?.status, { timeout: 30_000 })
     .toBe("open");
-  await waitForFirstmateIdle(app.page);
+  await waitForGmIdle(app.page);
 
   const replacement = "keep the nightly backup on Saturday and tell me when it last ran";
   await send(app.page, { text: replacement, replaces: first });
@@ -173,7 +173,7 @@ test("a replacement takes back the newest message and its words reach the undo",
   const replaced = `${TAKEN_BACK_REPLACED} \\"${replacement}\\"`;
   await expect.poll(() => requestWith(app, replaced) ?? null, { timeout: 30_000 }).not.toBeNull();
   writeFileSync(testInfo.outputPath("replaced-wake.json"), requestWith(app, replaced) ?? "");
-  await waitForFirstmateIdle(app.page);
+  await waitForGmIdle(app.page);
   const turn = await app.page.evaluate(() => window.heygm.conversation.lastTurn());
   expect(turn?.askId).toBe(second);
   expect(turn?.previous).toMatchObject({ askId: first, takenBack: true });
@@ -189,11 +189,11 @@ async function type(page: Page, words: string): Promise<string> {
   await promptInput(page).fill(words);
   await promptInput(page).press("Enter");
   const askId = await newestAsk(page, words);
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
   return askId;
 }
 
-// INF-6763's approved plan, part 2, and the captain's words on it: "don't
+// An approved plan, part 2, and the person's words on it: "don't
 // make the button literally "take back". use a "revert" icon or something
 // like that".
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
@@ -212,7 +212,7 @@ test("the revert icon beside the newest message takes it back and its line says 
   await expect
     .poll(async () => (await task(page, title))?.status, { timeout: 30_000 })
     .toBe("dropped");
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
   await expect(page.locator("[data-last-turn] [data-last-turn-reverted]")).toHaveText(
     m.shellLastTurnReverted(),
   );
@@ -221,9 +221,9 @@ test("the revert icon beside the newest message takes it back and its line says 
   const line = await page.evaluate(() => window.heygm.conversation.lastTurn());
   writeFileSync(testInfo.outputPath("last-turn-after-revert.json"), JSON.stringify(line));
   expect(line?.reply?.text).toBe(TAKE_BACK_UNDO_LINE);
-  await expect(mateBubble(page)).toHaveText(TAKE_BACK_UNDO_LINE);
+  await expect(gmBubble(page)).toHaveText(TAKE_BACK_UNDO_LINE);
 
-  await mateBubble(page).click();
+  await gmBubble(page).click();
   await expect(conversation(page)).toBeVisible();
   await expect(conversation(page).locator("[data-conversation-reverted]")).toHaveCount(1);
   await expect(conversationYou(page).last()).toHaveAttribute("data-taken-back", "");
@@ -258,7 +258,7 @@ test("Up inside the minute marks the draft as replacing the newest message, Esc 
   await expect
     .poll(async () => (await task(page, title))?.status, { timeout: 30_000 })
     .toBe("dropped");
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
   const turn = await page.evaluate(() => window.heygm.conversation.lastTurn());
   writeFileSync(testInfo.outputPath("last-turn-after-replace.json"), JSON.stringify(turn));
   expect(turn?.askId).toBe(second);

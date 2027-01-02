@@ -33,7 +33,7 @@ export type HomePersonal = {
   onChange: (listener: () => void) => () => void;
 };
 
-const keepAnswerSchema = workOrders["inf:session:personal"].response;
+const keepAnswerSchema = workOrders["gm:session:personal"].response;
 
 /**
  * Keeps the home's personal instructions and skills on each computer that
@@ -81,7 +81,7 @@ export class PersonalSync {
   /**
    * Brings a computer in reach to the home's set when the switch is on and
    * it keeps another version. A send that fails leaves it the version it
-   * had, which its crew reads until a later send arrives.
+   * had, which its studio reads until a later send arrives.
    */
   bring(deviceId: string): Promise<void> {
     const before = this.sending.get(deviceId) ?? Promise.resolve();
@@ -124,7 +124,7 @@ export class PersonalSync {
     if (!still || (plugins && still.disableClaudePluginSkills)) return;
     if (!this.kept.has(deviceId) || this.kept.get(deviceId)?.version === version.version) return;
     const answer = keepAnswerSchema.parse(
-      await this.options.devices.ask(deviceId, "inf:session:personal", [
+      await this.options.devices.ask(deviceId, "gm:session:personal", [
         {
           version: version.version,
           since: version.since,

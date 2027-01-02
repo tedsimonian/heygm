@@ -74,11 +74,11 @@ export function Group({
   board: PanelTaskBoard;
   /** Rows of this group the board left out until it is read whole (`leftOutDone`), counted with its own. */
   leftOut?: number;
-  /** Crew-filed rows in this group the captain has not opened. */
+  /** Studio-filed rows in this group the person has not opened. */
   newCount?: number;
   open: boolean;
   selectedTaskIds: readonly string[];
-  /** The task a rest anywhere in the window lights (INF-237): its row takes the rest look. */
+  /** The task a rest anywhere in the window lights: its row takes the rest look. */
   litTaskId: string | null;
   /** The list's one Tab stop (./nav.ts), when it is in this group. */
   stop?: string | null;
@@ -115,8 +115,8 @@ export function Group({
   const collapsible = gathered || !OPEN_BY_DEFAULT.has(group as PanelGroup);
   const reveal = useInPlaceReveal(open);
   const projects = board.projects;
-  // A crew write in another group leaves this group's actual elements
-  // untouched, not just the Row components' memoized paints (INF-2221).
+  // A studio write in another group leaves this group's actual elements
+  // untouched, not just the Row components' memoized paints.
   const body = useMemo(() => {
     // A folded group still lists the rows `foldedRowsOf` names, under its bar or head.
     const listed = open ? (fold?.shown ?? rows) : foldedRowsOf(group, rows);

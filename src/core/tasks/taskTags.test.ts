@@ -53,15 +53,15 @@ describe("a project's tags", () => {
     try {
       f.tasks.create({ id: "other", title: "Write the checklist", prompt: "", repoId: "r1" });
       const bug = add("bug", "Broken now.").tags[0]?.id as string;
-      f.tasks.replaceTags("work", { ids: [bug] }, "captain");
-      f.tasks.replaceTags("other", { names: ["BUG"] }, "firstmate");
+      f.tasks.replaceTags("work", { ids: [bug] }, "person");
+      f.tasks.replaceTags("other", { names: ["BUG"] }, "gm");
 
       const renamed = f.tasks.changeProjectTags({ op: "edit", tagId: bug, name: "defect" });
       expect(renamed.done).toEqual({ op: "edit", name: "defect", was: "bug", described: false });
       expect(renamed.tags).toMatchObject([{ name: "defect", tasks: 2, revision: 1 }]);
-      expect(f.tasks.tagsOf("work")).toEqual([{ id: bug, name: "defect", by: "captain" }]);
+      expect(f.tasks.tagsOf("work")).toEqual([{ id: bug, name: "defect", by: "person" }]);
       expect(f.fresh().tasks.find((task) => task.id === "other")?.tags).toEqual([
-        { id: bug, name: "defect", by: "firstmate" },
+        { id: bug, name: "defect", by: "gm" },
       ]);
 
       const described = f.tasks.changeProjectTags({
@@ -100,14 +100,14 @@ describe("a project's tags", () => {
         name: "bug",
         description: "Something on the site is broken.",
       }).tags[0]?.id as string;
-      f.tasks.replaceTags("work", { ids: [bug] }, "captain");
-      f.tasks.replaceTags("site", { ids: [siteBug] }, "captain");
+      f.tasks.replaceTags("work", { ids: [bug] }, "person");
+      f.tasks.replaceTags("site", { ids: [siteBug] }, "person");
       const siteLines = tagLines(f, "site").length;
 
       f.tasks.changeProjectTags({ op: "remove", tagId: bug });
 
       expect(f.tasks.tagsOf("work")).toEqual([]);
-      expect(f.tasks.tagsOf("site")).toEqual([{ id: siteBug, name: "bug", by: "captain" }]);
+      expect(f.tasks.tagsOf("site")).toEqual([{ id: siteBug, name: "bug", by: "person" }]);
       expect(f.fresh().projects.find((project) => project.id === website)?.tags).toMatchObject([
         { id: siteBug, name: "bug", tasks: 1 },
       ]);
@@ -132,7 +132,7 @@ describe("the tags a task carries", () => {
         added: ["idea"],
         removed: [],
       });
-      expect(f.tasks.replaceTags("work", { ids: [bug] }, "captain")).toEqual({
+      expect(f.tasks.replaceTags("work", { ids: [bug] }, "person")).toEqual({
         added: ["bug"],
         removed: ["idea"],
       });
@@ -148,16 +148,16 @@ describe("the tags a task carries", () => {
         ),
       ).toEqual({ added: [], removed: [] });
       // Asking for what is already so writes nothing.
-      expect(f.tasks.replaceTags("work", { ids: [bug] }, "captain")).toEqual({
+      expect(f.tasks.replaceTags("work", { ids: [bug] }, "person")).toEqual({
         added: [],
         removed: [],
       });
 
-      expect(f.tasks.tagsOf("work")).toEqual([{ id: bug, name: "bug", by: "captain" }]);
+      expect(f.tasks.tagsOf("work")).toEqual([{ id: bug, name: "bug", by: "person" }]);
       expect(tagLines(f, "work")).toEqual([
         ["host", "The decision model tagged this task idea.", false],
-        ["captain", "You tagged this task bug.", false],
-        ["captain", "You took idea off this task.", false],
+        ["person", "You tagged this task bug.", false],
+        ["person", "You took idea off this task.", false],
       ]);
       expect(
         f.tasks
@@ -184,10 +184,10 @@ describe("the tags a task carries", () => {
         name: "copy",
         description: "Words only.",
       }).tags[0]?.id as string;
-      expect(() => f.tasks.replaceTags("work", { ids: [elsewhere] }, "captain")).toThrow(
+      expect(() => f.tasks.replaceTags("work", { ids: [elsewhere] }, "person")).toThrow(
         /has no tag/,
       );
-      expect(() => f.tasks.replaceTags("work", { names: ["idea"] }, "firstmate")).toThrow(
+      expect(() => f.tasks.replaceTags("work", { names: ["idea"] }, "gm")).toThrow(
         /has no tag idea\. Its tags: bug\./,
       );
       expect(f.tasks.tagsOf("work")).toEqual([]);
@@ -208,8 +208,8 @@ describe("the tags a task carries", () => {
         addedAt: 2,
         key: "WEB",
       });
-      f.tasks.replaceTags("work", { ids: [bug] }, "captain");
-      f.tasks.updateFields("work", { project: "WEB" }, "firstmate");
+      f.tasks.replaceTags("work", { ids: [bug] }, "person");
+      f.tasks.updateFields("work", { project: "WEB" }, "gm");
       expect(f.tasks.get("work")?.repoId).toBe("r2");
       expect(f.tasks.tagsOf("work")).toEqual([]);
       expect(f.fresh().tasks.find((task) => task.id === "work")?.tags).toBeUndefined();
@@ -236,7 +236,7 @@ describe("the tags a task carries", () => {
         name: "Bug",
         description: "Something on the site is broken.",
       }).tags[0]?.id as string;
-      f.tasks.replaceTags("work", { names: ["bug"] }, "captain");
+      f.tasks.replaceTags("work", { names: ["bug"] }, "person");
       f.tasks.setTags("work", [{ tagId: idea, on: true }], "decision");
       f.tasks.setTags("work", [{ tagId: docs, on: true }], "decision");
       f.tasks.setTags("work", [{ tagId: docs, on: false }], "decision");
@@ -245,13 +245,13 @@ describe("the tags a task carries", () => {
 
       f.tasks.joinWithRepositories(
         { sources: [{ projectId, whole: true }], repos: [{ id: "r1", name: "app" }] },
-        "captain",
+        "person",
         () => ({ id: website, name: "website" }),
       );
 
       const carried = f.tasks.tagsOf("work");
       expect(carried.map((tag) => [tag.name, tag.by])).toEqual([
-        ["Bug", "captain"],
+        ["Bug", "person"],
         ["idea", "decision"],
       ]);
       expect(carried[0]?.id).toBe(targetBug);
@@ -269,7 +269,7 @@ describe("the tags a task carries", () => {
           return [row?.on, row?.by, row?.revision];
         }),
       ).toEqual([
-        [true, "captain", null],
+        [true, "person", null],
         [false, "decision", 1],
         [true, "decision", STALE_JUDGMENT],
       ]);
@@ -286,15 +286,15 @@ describe("the tags a task carries", () => {
       const bug = add("bug", "Broken now.").tags[0]?.id as string;
       seedProject(f.db, { id: "r3", name: "docs", path: "/fleet/docs", project: projectId });
       f.tasks.create({ id: "manual", title: "Fix the manual", prompt: "", repoId: "r3" });
-      f.tasks.replaceTags("work", { ids: [bug] }, "captain");
-      f.tasks.replaceTags("manual", { ids: [bug] }, "captain");
+      f.tasks.replaceTags("work", { ids: [bug] }, "person");
+      f.tasks.replaceTags("manual", { ids: [bug] }, "person");
       seedProject(f.db, { id: "r2", name: "website", path: "/fleet/website", addedAt: 2 });
       f.tasks.create({ id: "site", title: "Redo the footer", prompt: "", repoId: "r2" });
       const website = f.tasks.get("site")?.projectId as string;
 
       f.tasks.joinWithRepositories(
         { sources: [{ projectId, whole: false }], repos: [{ id: "r3", name: "docs" }] },
-        "captain",
+        "person",
         () => ({ id: website, name: "website" }),
       );
 

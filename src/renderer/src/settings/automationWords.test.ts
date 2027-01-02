@@ -4,12 +4,12 @@ import { automationCostWords, reviewFacts } from "./automationWords";
 const NOT_CHANGED = "Each run is a GM turn, even when nothing changed.";
 
 /**
- * INF-11295 part 2: Setup's When caption and the Turn on review say what a
- * rule costs in first mate turns, from its schedule alone. Fixtures are the
+ * Setup's When caption and the Turn on review say what a
+ * rule costs in GM turns, from its schedule alone. Fixtures are the
  * schedules Settings saves, and a watch's cadences as the integrations
  * declare them: GitHub's every minute and Bitbucket's every 5.
  */
-describe("what a rule costs in first mate turns", () => {
+describe("what a rule costs in GM turns", () => {
   it("counts a clock rule's runs a day, a week or once", () => {
     expect(automationCostWords({ kind: "every", minutes: 15 }, undefined)).toBe(
       `Runs about 96 times a day. ${NOT_CHANGED}`,

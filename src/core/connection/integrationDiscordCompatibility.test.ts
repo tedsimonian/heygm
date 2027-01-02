@@ -32,7 +32,7 @@ it("leaves Discord's rows and chip out for a view without the change", async () 
         discord: {
           application: "1312154487365537812",
           messageContent: true,
-          servers: [{ id: "1290431622385471548", name: "Harbor Crew" }],
+          servers: [{ id: "1290431622385471548", name: "Harbor Studio" }],
         },
       },
     ],
@@ -43,7 +43,7 @@ it("leaves Discord's rows and chip out for a view without the change", async () 
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:integrations:list") return listed;
+      if (channel === "gm:integrations:list") return listed;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -56,13 +56,11 @@ it("leaves Discord's rows and chip out for a view without the change", async () 
     integrations: [notion],
     addable: [{ kind: "mcp", name: "MCP server" }],
   };
-  expect(await older.invoke("inf:integrations:list", [])).toEqual(asOlder);
-  expect(await current.invoke("inf:integrations:list", [])).toEqual(listed);
-  at.events.emit("inf:integrations", listed);
-  expect((await older.push((push) => push.channel === "inf:integrations")).payload).toEqual(
-    asOlder,
-  );
-  expect((await current.push((push) => push.channel === "inf:integrations")).payload).toEqual(
+  expect(await older.invoke("gm:integrations:list", [])).toEqual(asOlder);
+  expect(await current.invoke("gm:integrations:list", [])).toEqual(listed);
+  at.events.emit("gm:integrations", listed);
+  expect((await older.push((push) => push.channel === "gm:integrations")).payload).toEqual(asOlder);
+  expect((await current.push((push) => push.channel === "gm:integrations")).payload).toEqual(
     listed,
   );
   await older.close();

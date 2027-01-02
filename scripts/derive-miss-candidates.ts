@@ -1,17 +1,17 @@
 /**
  * C2 - the retrospective miss deriver (PoC-2 capture; design record
- * `fm3000-poc1-finetune-pivot-board-s1/report.md` §A.1.3).
+ * `poc1-finetune-pivot-board-s1/report.md` §A.1.3).
  *
  * For every `supervision_outcomes` row with `verdict='routine'` on task T
  * at time t, look forward in a window (default 24h). If T subsequently
- * produced a captain-escalated outcome, a `turn_failed`, a task failure,
- * a captain-resolved card (including card-derived steer/interrupt contact),
+ * produced a person-escalated outcome, a `turn_failed`, a task failure,
+ * a person-resolved card (including card-derived steer/interrupt contact),
  * or a recorded interruption wake on T, the earlier routine is a **candidate
  * miss**, carrying the later evidence as its rationale. Since R2 the control
- * plane also records direct steers and interrupts as task events; a captain
- * steer via a card, a Firstmate steer via its tool, or a captain interrupt is
+ * plane also records direct steers and interrupts as task events; a person
+ * steer via a card, a GM steer via its tool, or a person interrupt is
  * `direct_control` evidence, and a later user verdict whose R2 decision
- * handed an escalation to the Firstmate carries what that Firstmate decision
+ * handed an escalation to the GM carries what that GM decision
  * did with it (`escalation_outcome`). Both are forward-only: a database from
  * before R2 has neither event and derives exactly as it always did.
  *
@@ -22,10 +22,10 @@
  * correct routine call, and a flagship judge confirms these in bulk.
  *
  * Run it (Node 24 strips the types):
- *   pnpm derive:misses --db /path/to/firstmate.db --out candidates.jsonl
+ *   pnpm derive:misses --db /path/to/gm.db --out candidates.jsonl
  *   pnpm derive:misses --user-data /path/to/exported/userData --out candidates.jsonl
  *
- * The live firstmate.db lives on whichever machine the captain dogfoods on,
+ * The live gm.db lives on whichever machine the person dogfoods on,
  * so every input is a parameter: point `--db` (or `--user-data`) at an
  * exported copy and the same run works anywhere. No hardcoded userData path.
  */
@@ -49,32 +49,32 @@ import { defaultUserDataDir } from "./dispatch-corpus/userData.ts";
 export const DEFAULT_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 /**
- * Card actions that abort a crewmate. These were reserved ids under the
+ * Card actions that abort a helper. These were reserved ids under the
  * pre-P1 contract; nothing emits them now, and a card that carries one is
  * read as the history it is.
  */
 const INTERRUPT_ACTIONS = new Set(["interrupt-task", "cancel-task"]);
 
 export type EvidenceKind =
-  | "captain_escalation"
+  | "person_escalation"
   | "turn_failed"
   | "task_failure"
-  | "captain_resolved_card"
-  | "captain_steer"
-  | "captain_interrupt"
+  | "person_resolved_card"
+  | "person_steer"
+  | "person_interrupt"
   | "interruption"
   | "direct_control";
 
 /**
- * What the Firstmate decision that consumed an escalation did with it (R2's
+ * What the GM decision that consumed an escalation did with it (R2's
  * `handoffInboxId` chain): raised a card, steered or interrupted the task, or
  * neither. Weak, like everything here: "none" can be a correct call.
  */
 export type EscalationOutcome = {
   supervision_decision: string;
   handoff_inbox_id: number;
-  /** The Firstmate decision whose wake segment lists that inbox row; null if none was recorded. */
-  firstmate_decision: string | null;
+  /** The GM decision whose wake segment lists that inbox row; null if none was recorded. */
+  gm_decision: string | null;
   class: "card" | "steer" | "none";
   outcome: string | null;
   cards: string[];
@@ -97,14 +97,14 @@ export type Evidence = {
   chosen_action?: string | null;
   resolution?: "acted" | "dismissed";
   created_at?: number;
-  actor?: "unknown" | "captain" | "firstmate";
+  actor?: "unknown" | "person" | "gm";
   /** direct_control: which R2 event, how it arrived, and what it did. */
   event_id?: number;
   event_kind?: "steered" | "interrupted";
   via?: string | null;
   effect?: string | null;
   decision?: string | null;
-  /** captain_escalation: the Firstmate decision that consumed the handoff (R2 only). */
+  /** person_escalation: the GM decision that consumed the handoff (R2 only). */
   escalation_outcome?: EscalationOutcome;
 };
 
@@ -123,7 +123,7 @@ export type RoutineOutcome = {
   /**
    * Observation only: C3 may already have stamped this row. C2 never
    * writes those columns, and a C3 flag does not make this candidate
-   * confirmed - that stamp is a different, captain-gated path.
+   * confirmed - that stamp is a different, person-gated path.
    */
   c3_flagged: boolean;
 };
@@ -173,7 +173,7 @@ type CardRow = {
   task_id: string;
   kind: string;
   author: string | null;
-  /** The declared actions: what the captain's click actually meant. */
+  /** The declared actions: what the person's click actually meant. */
   actions_json: string;
   title: string;
   body: string;
@@ -251,8 +251,8 @@ export type DeriveOptions = {
 export type DeriveResult = {
   candidates: CandidateMiss[];
   /**
-   * Every captain verdict whose R2 decision handed off an escalation, with
-   * what the consuming Firstmate decision did (over-escalation evidence).
+   * Every person verdict whose R2 decision handed off an escalation, with
+   * what the consuming GM decision did (over-escalation evidence).
    * Empty (or absent) on a database from before R2.
    */
   escalations?: EscalationRecord[];
@@ -262,16 +262,16 @@ export type DeriveResult = {
 };
 
 /**
- * Host-written failed-turn op (CrewTurns.turnComplete):
- * `[fm-op] ${crewmate}'s turn on task ${id} "${title}" failed: ${error}`
+ * Host-written failed-turn op (StudioTurns.turnComplete):
+ * `[gm-op] ${helper}'s turn on task ${id} "${title}" failed: ${error}`
  */
 export function isTurnFailedWake(wake: string, taskId: string): boolean {
   return wakeIncludes(wake, `turn on task ${taskId} `, " failed:");
 }
 
 /**
- * Host-written terminal-failure op (CrewSessions.finish):
- * `[fm-op] task ${id} "${title}" failed: ${error}`
+ * Host-written terminal-failure op (StudioSessions.finish):
+ * `[gm-op] task ${id} "${title}" failed: ${error}`
  * Distinct from the turn-failed form, which also contains `task ${id}`.
  */
 export function isTaskFailedWake(wake: string, taskId: string): boolean {
@@ -280,9 +280,9 @@ export function isTaskFailedWake(wake: string, taskId: string): boolean {
 }
 
 /**
- * Historical host-written interrupt receipt (CrewTurns.turnComplete):
- * `[fm-op] ${crewmate} was interrupted on task ${id} "${title}"; …`
- * The text carries no actor. Today this receipt follows the Firstmate's own
+ * Historical host-written interrupt receipt (StudioTurns.turnComplete):
+ * `[gm-op] ${helper} was interrupted on task ${id} "${title}"; …`
+ * The text carries no actor. Today this receipt follows the GM's own
  * interrupt tool and is a feed line, but old outcomes can still contain it.
  */
 export function isInterruptWake(wake: string, taskId: string): boolean {
@@ -315,19 +315,19 @@ function wakeIncludes(wake: string, needle: string, also: string): boolean {
 }
 
 /**
- * The spec's "captain steer/interrupt" vs "captain-resolved card", grounded
+ * The spec's "person steer/interrupt" vs "person-resolved card", grounded
  * in `CardActions.act` and read off the card's OWN declared actions.
  *
- * Only one branch of act() ever reaches the crewmate as a steering message:
+ * Only one branch of act() ever reaches the helper as a steering message:
  * a chosen action with NO effect on a card that has a task. An action
  * carrying a `settle` effect is host-owned teardown and an `open` effect is
- * shell navigation - both are the captain resolving the card, neither is a
+ * shell navigation - both are the person resolving the card, neither is a
  * steer. The reserved-id table this replaces had no way to tell them apart,
  * so every modern settle button ("merge-pr", "land-it", …) was counted as a
  * steer that never happened.
  *
  * A withdrawal (the emitter's `close_card`, a duplicate, a settled task
- * retiring its cards) is not captain contact at all.
+ * retiring its cards) is not person contact at all.
  */
 export function cardEvidenceKind(
   card: {
@@ -356,14 +356,14 @@ export function cardEvidenceKind(
     { legacy },
   );
   if (resolution === "retired") return null;
-  if (legacy && chosen && INTERRUPT_ACTIONS.has(chosen)) return "captain_interrupt";
-  const { captain_contact } = chosenEffectOf(
+  if (legacy && chosen && INTERRUPT_ACTIONS.has(chosen)) return "person_interrupt";
+  const { person_contact } = chosenEffectOf(
     declaredActionsOf(card.actions_json),
     chosen,
     resolution,
     { legacy, cardId: card.id, author: card.author },
   );
-  return captain_contact === "steer" ? "captain_steer" : "captain_resolved_card";
+  return person_contact === "steer" ? "person_steer" : "person_resolved_card";
 }
 
 export function inForwardWindow(
@@ -394,9 +394,9 @@ function evidenceFromOutcome(row: OutcomeRow, taskId: string): Evidence[] {
   const interrupted = facts ? false : isInterruptWake(row.wake, taskId);
   const wake = redactObserveText(row.wake);
   const summary = redactObserveText(row.summary);
-  if (row.verdict === "captain") {
+  if (row.verdict === "person") {
     items.push({
-      kind: "captain_escalation",
+      kind: "person_escalation",
       at: row.at,
       outcome_id: row.id,
       wake,
@@ -425,9 +425,9 @@ function evidenceFromOutcome(row: OutcomeRow, taskId: string): Evidence[] {
       rationale: `later task failure wake #${row.id}: ${wake}`,
     });
   }
-  if (interrupted && row.verdict !== "captain") {
+  if (interrupted && row.verdict !== "person") {
     // The historical wake proves interruption but names no actor; it follows
-    // the Firstmate's tool, so captain attribution would fabricate evidence.
+    // the GM's tool, so person attribution would fabricate evidence.
     items.push({
       kind: "interruption",
       actor: "unknown",
@@ -470,11 +470,11 @@ function evidenceFromCard(
   const resolution = resolved === "acted" ? "acted" : "dismissed";
   const action = card.chosen_action ?? "none";
   const rationale =
-    kind === "captain_interrupt"
-      ? `captain ${action} on card ${card.id} "${title}"`
-      : kind === "captain_steer"
-        ? `captain steered via card ${card.id} "${title}" (chose ${action})`
-        : `captain resolved card ${card.id} "${title}" with ${action}`;
+    kind === "person_interrupt"
+      ? `person ${action} on card ${card.id} "${title}"`
+      : kind === "person_steer"
+        ? `person steered via card ${card.id} "${title}" (chose ${action})`
+        : `person resolved card ${card.id} "${title}" with ${action}`;
   return {
     kind,
     at: card.resolved_at,
@@ -487,26 +487,26 @@ function evidenceFromCard(
 }
 
 /**
- * R2's direct-control class. Only what the captain or the Firstmate did
- * counts: a captain steer arrives through a card action or a task card's
- * Continue, a Firstmate steer through its tool, and an interrupt is the
- * captain's own (the shell's abort, a card's or a task card's Drop task).
- * A supervisor steer is the triage itself, and a Firstmate interrupt is its
- * own call, not captain contact - neither is evidence here.
+ * R2's direct-control class. Only what the person or the GM did
+ * counts: a person steer arrives through a card action or a task card's
+ * Continue, a GM steer through its tool, and an interrupt is the
+ * person's own (the shell's abort, a card's or a task card's Drop task).
+ * A supervisor steer is the triage itself, and a GM interrupt is its
+ * own call, not person contact - neither is evidence here.
  */
 export function directControlEvidence(event: ControlEvent): Evidence | null {
   const via = event.data.via ?? null;
   if (event.kind === "steered") {
-    const captainCard = event.actor === "captain" && (via === "card" || via === "task-card");
-    const firstmateTool = event.actor === "firstmate" && via === "tool";
-    if (!captainCard && !firstmateTool) return null;
+    const personCard = event.actor === "person" && (via === "card" || via === "task-card");
+    const gmTool = event.actor === "gm" && via === "tool";
+    if (!personCard && !gmTool) return null;
     const card = event.data.cardId ? ` card ${event.data.cardId}` : "";
     return {
       kind: "direct_control",
       at: event.at,
       event_id: event.id,
       event_kind: "steered",
-      actor: event.actor as "captain" | "firstmate",
+      actor: event.actor as "person" | "gm",
       via,
       effect: event.data.outcome ?? null,
       decision: event.data.decision ?? event.ref,
@@ -514,17 +514,17 @@ export function directControlEvidence(event: ControlEvent): Evidence | null {
       rationale: `${event.actor} steered the task via ${via}${card} (${event.data.outcome ?? "unknown delivery"})`,
     };
   }
-  if (event.actor !== "captain") return null;
+  if (event.actor !== "person") return null;
   return {
     kind: "direct_control",
     at: event.at,
     event_id: event.id,
     event_kind: "interrupted",
-    actor: "captain",
+    actor: "person",
     via,
     effect: event.data.effect ?? null,
     decision: event.data.decision ?? event.ref,
-    rationale: `captain ${event.data.mode === "cancel" ? "cancelled" : "interrupted"} the task (${event.data.effect ?? "unknown effect"})`,
+    rationale: `person ${event.data.mode === "cancel" ? "cancelled" : "interrupted"} the task (${event.data.effect ?? "unknown effect"})`,
   };
 }
 
@@ -549,7 +549,7 @@ function controlsForEvidence(events: ControlEvent[]): ControlEvent[] {
 }
 
 /**
- * Follow a captain verdict's handoff to the Firstmate decision that consumed
+ * Follow a person verdict's handoff to the GM decision that consumed
  * it. Null when no supervision decision recorded a handoff for the row (every
  * row before R2), so history derives unchanged.
  */
@@ -567,13 +567,13 @@ export function escalationOutcomeFor(
   if (!escalation || escalation.handoffInboxId === null) return null;
   const handoff = escalation.handoffInboxId;
   const attempts = decisions.filter(
-    (decision) => decision.role === "firstmate" && decision.inboxIds.includes(handoff),
+    (decision) => decision.role === "gm" && decision.inboxIds.includes(handoff),
   );
   if (attempts.length === 0) {
     return {
       supervision_decision: escalation.decision,
       handoff_inbox_id: handoff,
-      firstmate_decision: null,
+      gm_decision: null,
       class: "none",
       outcome: null,
       cards: [],
@@ -595,7 +595,7 @@ export function escalationOutcomeFor(
   return {
     supervision_decision: escalation.decision,
     handoff_inbox_id: handoff,
-    firstmate_decision: consumer.decision,
+    gm_decision: consumer.decision,
     class: cards.length > 0 ? "card" : issued.length > 0 ? "steer" : "none",
     outcome: consumer.outcome,
     cards,
@@ -632,18 +632,18 @@ export type EscalationRecord = {
   label: { kind: "escalation_outcome"; weak: true; confirmed: false };
 };
 
-/** The captain verdicts R2 can follow to their Firstmate decision, in outcome order. */
+/** The person verdicts R2 can follow to their GM decision, in outcome order. */
 export function deriveEscalations(tables: Tables): EscalationRecord[] {
   const decisions = tables.decisions ?? [];
   if (decisions.length === 0) return [];
   const records: EscalationRecord[] = [];
   for (const row of tables.outcomes) {
-    if (row.verdict !== "captain") continue;
+    if (row.verdict !== "person") continue;
     const outcome = escalationOutcomeFor(row.id, decisions, controlsForEvidence(tables.controls ?? []));
     if (!outcome) continue;
     records.push(
       redactDeep({
-        id: `captain#${row.id}`,
+        id: `person#${row.id}`,
         task_id: row.task_id,
         outcome_id: row.id,
         at: row.at,
@@ -687,7 +687,7 @@ export function deriveFromTables(tables: Tables, windowMs: number): CandidateMis
       if (later.id === row.id) continue;
       if (!inForwardWindow(later.at, later.id, row.at, row.id, windowMs)) continue;
       for (const item of evidenceFromOutcome(later, row.task_id)) {
-        if (item.kind === "captain_escalation") {
+        if (item.kind === "person_escalation") {
           const chained = escalationOutcomeFor(later.id, decisions, controlsForEvidence(controls));
           if (chained) item.escalation_outcome = chained;
         }
@@ -703,7 +703,7 @@ export function deriveFromTables(tables: Tables, windowMs: number): CandidateMis
     }
     for (const card of cardsByTask.get(row.task_id) ?? []) {
       // "T subsequently produced" a card: created after the routine, and
-      // the captain resolved it inside the window.
+      // the person resolved it inside the window.
       if (card.created_at <= row.at) continue;
       if (card.resolved_at <= row.at || card.resolved_at > end) continue;
       const item = evidenceFromCard(
@@ -754,7 +754,7 @@ export function readTables(dbPath: string): Tables {
     );
     if (!names.has("supervision_outcomes")) {
       throw new Error(
-        `${dbPath} has no supervision_outcomes table (needs migration 13+). Point --db at an exported firstmate.db.`,
+        `${dbPath} has no supervision_outcomes table (needs migration 13+). Point --db at an exported gm.db.`,
       );
     }
     const outcomeColumns = new Set(
@@ -810,7 +810,7 @@ export function readTables(dbPath: string): Tables {
         tasks.set(row.id, row);
       }
     }
-    // Direct captain steers and interrupts are an acknowledged evidence gap
+    // Direct person steers and interrupts are an acknowledged evidence gap
     // before R2; the steered/interrupted events it captures going forward are
     // read below as the direct-control class (forward-only).
     // Card resolutions are durable and consumed here, but this candidate set
@@ -972,7 +972,7 @@ export function parseArgs(argv: string[]): CliArgs {
   }
   return {
     userData,
-    dbPath: dbPath ?? join(userData, "firstmate.db"),
+    dbPath: dbPath ?? join(userData, "gm.db"),
     out,
     escalationsOut,
     windowHours,
@@ -980,18 +980,18 @@ export function parseArgs(argv: string[]): CliArgs {
   };
 }
 
-const USAGE = `Derive weak candidate under-escalation labels (PoC-2 C2) from firstmate.db.
+const USAGE = `Derive weak candidate under-escalation labels (PoC-2 C2) from gm.db.
 
   pnpm derive:misses [options]      (or: node scripts/derive-miss-candidates.ts)
 
   --user-data <dir>     app userData dir (default: the platform userData path,
                         or HEYGM_USER_DATA_DIR); an exported copy works too
-  --db <path>           firstmate.db (default: <user-data>/firstmate.db)
+  --db <path>           gm.db (default: <user-data>/gm.db)
   --window-hours <n>    forward window from each routine (default: 24)
   --out, -o <path>      write JSONL here (default: stdout)
   --escalations-out <path>
-                        also write, for each captain verdict R2 can follow, what the
-                        Firstmate decision that consumed it did (card, steer, none)
+                        also write, for each person verdict R2 can follow, what the
+                        GM decision that consumed it did (card, steer, none)
   --help, -h
 
 Reads existing tables only. Never writes missed_escalation / missed_note /

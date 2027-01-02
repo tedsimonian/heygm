@@ -11,9 +11,9 @@ import { resolveClaudeExecutable } from "../src/core/claude/claudeCli.ts";
 import { CLAUDE_MODEL_PROVIDER } from "../src/core/claude/claudeQueryCore.ts";
 import { resetStoreLeasesForTest } from "../src/core/claude/claudeStoreLease.ts";
 import { createClaudeSessionFactory } from "../src/core/claude/session.ts";
-import { crewmateSessionSpec } from "../src/core/orchestrator/crewSession.ts";
-import { appPathsFor, crewmateSessionsDir } from "../src/core/paths.ts";
-import { crewmateBackendNote } from "../src/core/pi/piResources.ts";
+import { helperSessionSpec } from "../src/core/orchestrator/studioSession.ts";
+import { appPathsFor, helperSessionsDir } from "../src/core/paths.ts";
+import { helperBackendNote } from "../src/core/pi/piResources.ts";
 import { LOCAL_MACHINE_ID } from "../src/core/session/session.ts";
 import { SessionRecordStore } from "../src/core/storage/sessionRecordStore.ts";
 import { sdkBundledClaudeClient, writeMockClaudeClient } from "./e2e/mockClaudeClient.ts";
@@ -25,16 +25,16 @@ import {
   startStubApi,
   writeAnthropicToolUse,
 } from "./helpers/anthropicDialect.ts";
-import { crewmateToolDelegate } from "./helpers/crewmateToolDelegate.ts";
+import { helperToolDelegate } from "./helpers/helperToolDelegate.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // Three client starts in turn (one recorded session, two forks of it); the boxed client starts in
-// about 2 s on the Linux checks (claudeCrewAgents), so 40 s as claudeCrewContract sizes four.
+// about 2 s on the Linux checks (claudeStudioAgents), so 40 s as claudeStudioContract sizes four.
 vi.setConfig({ testTimeout: 40_000 });
 
 /**
- * Intent: INF-9584's approved plan (part eval-gate) measures the command form by forking a real
- * Claude crewmate session in the words the command switch serves. The client resumes a session on
+ * Intent: An approved plan (part eval-gate) measures the command form by forking a real
+ * Claude helper session in the words the command switch serves. The client resumes a session on
  * the system prompt and tool list its `prompt_snapshot` recorded, not on the ones it is handed
  * (docs/claude-client.md), so this runs the next-call driver on the client the product would run,
  * boxed against a local stub API, over a session that client recorded itself: the commands fork's
@@ -42,14 +42,14 @@ vi.setConfig({ testTimeout: 40_000 });
  */
 
 const MODEL = "claude-haiku-4-5";
-/** Every request of the recorded crewmate carries it; the client's housekeeping does not. */
-const CREWMATE = "You are a helper";
+/** Every request of the recorded helper carries it; the client's housekeeping does not. */
+const HELPER = "You are a helper";
 const RUN = "/repos/acme/site/actions/runs/7";
 
 let api: StubApi;
 
 beforeAll(async () => {
-  api = await startStubApi((body) => JSON.stringify(body.system ?? "").includes(CREWMATE));
+  api = await startStubApi((body) => JSON.stringify(body.system ?? "").includes(HELPER));
 });
 
 afterAll(async () => {
@@ -57,7 +57,7 @@ afterAll(async () => {
 });
 
 /**
- * A crewmate session the boxed client records in a task's worktree, as the app runs one: a progress
+ * A helper session the boxed client records in a task's worktree, as the app runs one: a progress
  * note, a read of the run, an answer.
  */
 async function recordedSession(home: string, executable: string) {
@@ -82,7 +82,7 @@ async function recordedSession(home: string, executable: string) {
   );
   execFileSync("git", ["-C", repo, "worktree", "add", "-q", "--detach", cwd], isolated);
   const paths = appPathsFor(scratchDir("next-call-resume-app-"));
-  const store = new SessionRecordStore(crewmateSessionsDir(paths, "task-1"));
+  const store = new SessionRecordStore(helperSessionsDir(paths, "task-1"));
   const factory = createClaudeSessionFactory({
     configDir,
     env: () => ({ PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: executable }),
@@ -90,8 +90,8 @@ async function recordedSession(home: string, executable: string) {
     log: () => {},
     records: () => store,
   });
-  const { calls: _calls, ...delegate } = crewmateToolDelegate();
-  const spec = crewmateSessionSpec(
+  const { calls: _calls, ...delegate } = helperToolDelegate();
+  const spec = helperSessionSpec(
     paths,
     {
       ...delegate,
@@ -206,7 +206,7 @@ it("resumes each fork on its own arm's words", async () => {
   });
   expect(commands.ended).toBe("answered");
   const asCommands = served(commandsAt);
-  // INF-10453: the client follows each row's link back from the last, so the help read written
+  // The client follows each row's link back from the last, so the help read written
   // before the progress note's message reaches the model ahead of it, with the bridge's answer.
   const help = await bridgeFor(commandsFork)("heygm-task-axi --help");
   const blocks = asCommands.messages.flatMap((message) =>
@@ -224,13 +224,13 @@ it("resumes each fork on its own arm's words", async () => {
   expect(asCommands.system).not.toContain("mcp__heygm__");
   expect(asCommands.system).toContain("heygm-forge-axi");
   expect(asCommands.system).toContain(
-    withAppToolWords("commands", () => crewmateBackendNote("claude")),
+    withAppToolWords("commands", () => helperBackendNote("claude")),
   );
   expect(asCommands.tools).not.toContain("mcp__heygm__note_progress");
   expect(asCommands.tools).not.toContain("mcp__heygm__github_read");
   expect(asCommands.tools).toContain("Bash");
-  // INF-10405: the fork runs in a worktree of its own, which its history names where the recorded
-  // one stood, so the client tells the model of no move (INF-9707's forks were told theirs moved).
+  // The fork runs in a worktree of its own, which its history names where the recorded
+  // one stood, so the client tells the model of no move (an earlier task's forks were told theirs moved).
   const forkCopy = join(realpathSync(join(home, "fork-commands")), "worktrees", "task-1");
   expect(asCommands.told).not.toContain("Environment update");
   expect(asCommands.told).not.toContain(cwd);

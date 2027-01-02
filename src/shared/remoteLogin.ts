@@ -13,9 +13,9 @@ import { SAID_WORDS, type Said, type SaidPart, said, saidPart } from "./i18n/sai
  * Adding a Mac or a Linux computer by its address over SSH (docs/devices.md,
  * "Adding a computer by its address"; design skill
  * `components/devices/AddAMac`): the home reaches the other computer with the
- * captain's own SSH, in batch mode, copies the Firstmate for that computer's
+ * person's own SSH, in batch mode, copies the GM for that computer's
  * system there and has it join as a computer that runs work.
- * The same address later updates Firstmate there, and removes what Firstmate
+ * The same address later updates GM there, and removes what GM
  * set up there when the computer is out of reach of the connection.
  *
  * These are the shapes both sides read and the words a person reads: the
@@ -97,11 +97,11 @@ export const REMOTE_LOGIN_TIME_LIMIT_MS = 30 * 60_000;
 
 /**
  * Where an operation over Remote Login stands, as the feed and Settings ->
- * Devices say it: reaching the address (letting Firstmate's own key in there
- * with the password the captain typed once is still reaching it), setting
- * Firstmate up there, telling a computer already on the list where this Mac
+ * Devices say it: reaching the address (letting GM's own key in there
+ * with the password the person typed once is still reaching it), setting
+ * GM up there, telling a computer already on the list where this Mac
  * is now (`finding`, with its `deviceId`), updating it, removing what
- * Firstmate set up there, done, or refused.
+ * GM set up there, done, or refused.
  */
 export const remoteLoginStageSchema = z.enum([
   "reaching",
@@ -115,7 +115,7 @@ export const remoteLoginStageSchema = z.enum([
 export type RemoteLoginStage = z.infer<typeof remoteLoginStageSchema>;
 
 /**
- * How far the copy of Firstmate has gone while a Mac is set up, or found
+ * How far the copy of GM has gone while a Mac is set up, or found
  * again, by its address (docs/devices.md, "How far the copy has gone"):
  * `preparing` it, `sending` it with `sent`, the bytes handed to that Mac so
  * far, or `starting` it there once all of it arrived. A streamed send has no
@@ -140,48 +140,48 @@ export type RemoteLoginCopy = z.infer<typeof remoteLoginCopySchema>;
  * Why an operation over Remote Login stopped, each with its own two lines
  * (`remoteLoginWords.refused`): what happened, and what to do.
  *
- * - `key-locked`: the other Mac accepts the captain's SSH key, but it is locked with a passphrase.
+ * - `key-locked`: the other Mac accepts the person's SSH key, but it is locked with a passphrase.
  * - `agent-declined`: the other Mac accepts it, but the app that holds it (an SSH agent such as
- *   1Password's) did not sign with it: the captain declined, did not answer in time, or it could not ask.
- * - `agent-not-running`: the app that holds it, the agent the captain's SSH settings name, did not
+ *   1Password's) did not sign with it: the person declined, did not answer in time, or it could not ask.
+ * - `agent-not-running`: the app that holds it, the agent the person's SSH settings name, did not
  *   answer at all: it is not open, as when 1Password has quit.
  * - `key-refused`: the other Mac did not accept it.
  * - `password-off`: the other Mac did not accept it, and lets no one in with a password.
- * - `password-wrong`: the other Mac did not take the password the captain typed once.
- * - `key-not-taken`: Firstmate placed its own key there, and the other Mac still did not let it in.
+ * - `password-wrong`: the other Mac did not take the password the person typed once.
+ * - `key-not-taken`: GM placed its own key there, and the other Mac still did not let it in.
  * - `remote-login-off`: nothing answered Remote Login there.
  * - `unreachable`: nothing answered at that address at all, or the connection dropped.
  * - `host-unknown`: this Mac has not checked that address, and the check could not be asked.
  * - `host-changed`: it answered unlike the Mac this Mac reached before.
- * - `other-system`: it runs a system or chip Firstmate does not run on: anything but a
+ * - `other-system`: it runs a system or chip GM does not run on: anything but a
  *   Mac, or a Linux computer with an x64 or ARM64 chip.
- * - `needs-tools`: a Linux computer lacks what Firstmate's work needs there (`missing`):
+ * - `needs-tools`: a Linux computer lacks what GM's work needs there (`missing`):
  *   git, Xvfb to draw on, FUSE 2 to open the AppImage, or a library the AppImage needs
  *   to start, each named as the package that computer installs.
  * - `sandbox-off`: the AppImage a Linux computer gets would run without Chromium's sandbox
  *   there, since its system keeps an app with no profile of its own from making one.
  * - `cannot-install`: an Ubuntu 24.04 or 26.04 account may not install software, and its
  *   package is missing or not this computer's version.
- * - `no-build`: this computer could not get the published Firstmate for that computer's
+ * - `no-build`: this computer could not get the published GM for that computer's
  *   system, at this version, from the public tap.
- * - `build-unverified`: the published Firstmate it got did not match its published checksum.
- * - `already-joined`: that user already runs work for another Firstmate.
- * - `still-answers`: the captain chose to leave another Firstmate that user
- *   runs work for, and that Firstmate still answers there, so it stays.
- * - `in-reach`: that user runs this Firstmate's work already, and it is in reach.
- * - `same-user`: it is the user Firstmate already runs as, on this Mac.
- * - `cannot-send`: this copy of Firstmate cannot send itself.
- * - `not-set-up`: Firstmate is not set up there any more.
- * - `busy`: someone runs Firstmate's work there by hand.
- * - `forwarding-refused`: its Remote Login would not carry Firstmate's connection back to this Mac.
- * - `another-computer`: Change address found this Firstmate's work there, as another computer.
+ * - `build-unverified`: the published GM it got did not match its published checksum.
+ * - `already-joined`: that user already runs work for another GM.
+ * - `still-answers`: the person chose to leave another GM that user
+ *   runs work for, and that GM still answers there, so it stays.
+ * - `in-reach`: that user runs this GM's work already, and it is in reach.
+ * - `same-user`: it is the user GM already runs as, on this Mac.
+ * - `cannot-send`: this copy of GM cannot send itself.
+ * - `not-set-up`: GM is not set up there any more.
+ * - `busy`: someone runs GM's work there by hand.
+ * - `forwarding-refused`: its Remote Login would not carry GM's connection back to this Mac.
+ * - `another-computer`: Change address found this GM's work there, as another computer.
  * - `failed`: anything else.
  *
  * Updating a computer over the connection (docs/devices.md, "Updating over
  * the connection") says its refusals in the same two lines, with three more:
  *
  * - `out-of-reach`: the computer is not connected now.
- * - `not-updatable`: its Firstmate is too old to take the update order.
+ * - `not-updatable`: its GM is too old to take the update order.
  * - `current`: it already runs this Mac's version.
  */
 export const remoteLoginRefusalSchema = z.enum([
@@ -248,7 +248,7 @@ export type BackgroundState = z.infer<typeof backgroundStateSchema>;
 
 /**
  * The one line the work mode prints on stdout when the home started it over
- * Remote Login (`work join|update|remove|restart --from-home`, docs/helper.md): a
+ * Remote Login (`work join|update|remove|restart --from-home`, docs/work-mode.md): a
  * typed outcome the home reads, never words for a person. `reason` names a
  * refusal the work mode met (`JoinOutcome`'s reasons, `joined`, `busy`,
  * `not-joined`, and a restart's `not-set-up`, `not-logged-in` and `failed`); `kept` the working copies a removal left for their
@@ -256,12 +256,12 @@ export type BackgroundState = z.infer<typeof backgroundStateSchema>;
  * latter; `unremoved` what it could not remove yet, which that computer tries
  * again at its user's next login.
  */
-export const workOutcomeSchema = z.discriminatedUnion("firstmate", [
+export const workOutcomeSchema = z.discriminatedUnion("gm", [
   z.strictObject({
-    firstmate: z.literal("joined"),
+    gm: z.literal("joined"),
     background: backgroundStateSchema,
     /**
-     * It left another Firstmate first, as the home's captain agreed (`leave`):
+     * It left another GM first, as the home's person agreed (`leave`):
      * how many working copies it kept for their unmerged work, and how many
      * things it could not remove.
      */
@@ -272,23 +272,23 @@ export const workOutcomeSchema = z.discriminatedUnion("firstmate", [
       })
       .optional(),
   }),
-  z.strictObject({ firstmate: z.literal("updated"), background: backgroundStateSchema }),
+  z.strictObject({ gm: z.literal("updated"), background: backgroundStateSchema }),
   /**
    * The person here allows the update the home asked about before it installs
    * anything (`work update --from-home --ask`); nothing changed yet.
    */
-  z.strictObject({ firstmate: z.literal("allowed") }),
+  z.strictObject({ gm: z.literal("allowed") }),
   /** Its background's run stopped and started again, with nothing changed (`work restart`). */
-  z.strictObject({ firstmate: z.literal("restarted") }),
+  z.strictObject({ gm: z.literal("restarted") }),
   z.strictObject({
-    firstmate: z.literal("removed"),
+    gm: z.literal("removed"),
     kept: z.array(z.string().max(4096)).max(64),
     /** Kept because its work history could not be read, not known to be empty. */
     unreadable: z.array(z.string().max(4096)).max(64).optional(),
     /** What it meant to remove and could not yet. */
     unremoved: z.array(z.string().max(4096)).max(64).optional(),
   }),
-  z.strictObject({ firstmate: z.literal("refused"), reason: z.string().min(1).max(64) }),
+  z.strictObject({ gm: z.literal("refused"), reason: z.string().min(1).max(64) }),
 ]);
 export type WorkOutcome = z.infer<typeof workOutcomeSchema>;
 
@@ -314,7 +314,7 @@ export type LocalYesUpdateState = "waiting" | "refused" | "no-run";
 
 /** Which wait for the person there an update's outcome names; null for any other outcome. */
 export function localYesUpdateState(outcome: WorkOutcome | null): LocalYesUpdateState | null {
-  if (outcome?.firstmate !== "refused") return null;
+  if (outcome?.gm !== "refused") return null;
   if (outcome.reason === LOCAL_YES_WAITING) return "waiting";
   if (outcome.reason === LOCAL_YES_REFUSED) return "refused";
   if (outcome.reason === LOCAL_YES_NO_RUN) return "no-run";
@@ -343,22 +343,22 @@ export function readWorkOutcome(stdout: string): WorkOutcome | null {
 }
 
 /**
- * Add it's one option (docs/devices.md, "Another first mate's Mac"): the
- * captain agreed to leave the other Firstmate that user runs work for, should
+ * Add it's one option (docs/devices.md, "Another GM's Mac"): the
+ * person agreed to leave the other GM that user runs work for, should
  * it not answer there.
  */
 export const remoteLoginAddOptionsSchema = z.strictObject({
-  /** The captain agreed to leave the other Firstmate that user runs work for. */
+  /** The person agreed to leave the other GM that user runs work for. */
   leave: z.literal(true).optional(),
   /**
-   * The check line the captain said was that Mac. Absent, a Mac this Mac has
+   * The check line the person said was that Mac. Absent, a Mac this Mac has
    * not checked answers the question instead of signing in.
    */
   confirm: z.string().min(1).max(160).optional(),
   /**
-   * That user's password there, typed once by the captain after the Mac did
-   * not let the captain's key in (docs/devices.md, "The password, once").
-   * Firstmate types it only to let its own key in, after the check line, and
+   * That user's password there, typed once by the person after the Mac did
+   * not let the person's key in (docs/devices.md, "The password, once").
+   * GM types it only to let its own key in, after the check line, and
    * keeps none of it.
    */
   password: z.string().min(1).max(1024).optional(),
@@ -417,7 +417,7 @@ export function refusalIsAboutReach(refusal: RemoteLoginRefusal): boolean {
 
 /**
  * What Add it answers: the computer once it joined, or, when that user runs
- * work for another Firstmate, the question the captain is asked once before
+ * work for another GM, the question the person is asked once before
  * anything is sent there (`leave`), naming the Mac by its own name when it
  * said one.
  */
@@ -485,7 +485,7 @@ export type RemoteLoginPasswordQuestion = z.infer<typeof remoteLoginPasswordQues
 
 /**
  * What the home was doing over Remote Login: adding a Mac, updating
- * Firstmate there, removing it, or changing the address it reaches a
+ * GM there, removing it, or changing the address it reaches a
  * computer at (docs/devices.md, "Changing its address").
  */
 export const remoteLoginDoingSchema = z.enum(["add", "update", "remove", "address"]);
@@ -572,7 +572,7 @@ export type LinuxInstalls = {
 type NeedNames = Readonly<Record<"any" | LinuxInstaller, string>> & { readonly t64?: string };
 
 /**
- * What a Linux computer needs before Firstmate's work runs there (docs/devices.md,
+ * What a Linux computer needs before GM's work runs there (docs/devices.md,
  * "Adding a computer by its address"), by the word the look says, and the package
  * a person installs for it with each installer, or `any` where the look could not
  * tell which: git for the work itself, Xvfb for the display the work draws its
@@ -793,7 +793,7 @@ const WORDS: Readonly<Record<string, (input: never) => string>> = {
   remoteLoginNothingChangedThere: m.remoteLoginNothingChangedThere,
   remoteLoginNothingChangedThereAskAgain: m.remoteLoginNothingChangedThereAskAgain,
   remoteLoginNothingThere: m.remoteLoginNothingThere,
-  remoteLoginOtherFirstMateNext: m.remoteLoginOtherFirstMateNext,
+  remoteLoginOtherGmNext: m.remoteLoginOtherGmNext,
   remoteLoginOtherSystem: m.remoteLoginOtherSystem,
   remoteLoginOtherSystemNext: m.remoteLoginOtherSystemNext,
   remoteLoginOutOfReach: m.remoteLoginOutOfReach,
@@ -900,7 +900,7 @@ const computer = PLACE_SAID.this;
 /**
  * What the feed and Settings -> Devices say over Remote Login, in the design
  * skill's words (`components/devices/AddAMac`), as facts: a computer that
- * controls the first mate names this computer by its name (`placesAs`). The
+ * controls the GM names this computer by its name (`placesAs`). The
  * address is the thing itself; the app shows it in mono where it can.
  * `remoteLoginWords` words them in the language the process speaks, and
  * `remoteLoginEnglish` in English, for what a model reads.
@@ -915,13 +915,13 @@ export const remoteLoginSaid = {
   ],
   /**
    * The aside that asks for that user's password once (docs/devices.md, "The
-   * password, once"): what happened, then what Firstmate does with it.
+   * password, once"): what happened, then what GM does with it.
    */
   passwordQuestion: (address: string): [Said, Said] => [
     said("remoteLoginPasswordKeyRefused", { address }),
     said("remoteLoginPasswordOwnKey"),
   ],
-  /** The same aside, when the password installs Firstmate on an Ubuntu computer. */
+  /** The same aside, when the password installs GM on an Ubuntu computer. */
   passwordInstallQuestion: (address: string): [Said, Said] => [
     said("remoteLoginPasswordInstall", { address }),
     said("remoteLoginPasswordOnce"),
@@ -937,8 +937,8 @@ export const remoteLoginSaid = {
   lettingIn: (address: string) => said("remoteLoginLettingIn", { address }),
   settingUp: (name: string) => said("remoteLoginSettingUp", { name }),
   /**
-   * Getting the Firstmate published for a computer of another system, at this
-   * computer's version, before the copy goes (docs/devices.md, "Firstmate for
+   * Getting the GM published for a computer of another system, at this
+   * computer's version, before the copy goes (docs/devices.md, "GM for
    * another system").
    */
   gettingBuild: (name: string) => said("remoteLoginGettingBuild", { name }),
@@ -1044,7 +1044,7 @@ export const remoteLoginSaid = {
 
   /**
    * The copy an update brought did not reach this computer, so that
-   * computer went back to the copy it kept (docs/helper.md, "A copy that
+   * computer went back to the copy it kept (docs/work-mode.md, "A copy that
    * does not start"); said once.
    */
   wentBack: (device: Named, version: string): [Said, Said] => [
@@ -1124,7 +1124,7 @@ export const remoteLoginSaid = {
    * there could not keep `user`'s work running after they log out (systemd's
    * linger, where systemd does not run, as in a container): the one line an
    * administrator runs there, as the command for another computer says it
-   * (`afterLogout`, `src/core/helper/words.ts`).
+   * (`afterLogout`, `src/core/workMode/words.ts`).
    */
   afterLogout: (device: Named, user: string): [Said, string] => [
     said("remoteLoginAfterLogout", { device: deviceLabelSaid(device), user }),
@@ -1132,7 +1132,7 @@ export const remoteLoginSaid = {
   ],
 
   /**
-   * Add it's question for a Mac whose user runs work for another Firstmate:
+   * Add it's question for a Mac whose user runs work for another GM:
    * what it found, what leaving does, and what stays.
    */
   leaveQuestion: (asked: { address: string; name?: string | undefined }): [Said, Said, Said] => [
@@ -1143,7 +1143,7 @@ export const remoteLoginSaid = {
     said("remoteLoginLeaveStays"),
   ],
 
-  /** Said once a Mac added this way left the other first mate it ran work for. */
+  /** Said once a Mac added this way left the other GM it ran work for. */
   leftOther: (device: Named, left: { kept: number; unremoved: number }): Said[] => [
     said(left.kept === 0 ? "remoteLoginLeftOther" : "remoteLoginLeftOtherKept", {
       device: deviceLabelSaid(device),
@@ -1160,7 +1160,7 @@ export const remoteLoginSaid = {
 
   /**
    * Said in place of `removedThere` when what is there is another
-   * Firstmate's or another computer's, or nothing: nothing was removed.
+   * GM's or another computer's, or nothing: nothing was removed.
    */
   nothingThere: (device: Named) =>
     said("remoteLoginNothingThere", { device: deviceLabelSaid(device) }),
@@ -1257,15 +1257,9 @@ export const remoteLoginSaid = {
           said("remoteLoginBuildUnverifiedNext"),
         ];
       case "already-joined":
-        return [
-          said("remoteLoginAlreadyJoined", { address }),
-          said("remoteLoginOtherFirstMateNext"),
-        ];
+        return [said("remoteLoginAlreadyJoined", { address }), said("remoteLoginOtherGmNext")];
       case "still-answers":
-        return [
-          said("remoteLoginStillAnswers", { address }),
-          said("remoteLoginOtherFirstMateNext"),
-        ];
+        return [said("remoteLoginStillAnswers", { address }), said("remoteLoginOtherGmNext")];
       case "in-reach":
         return [said("remoteLoginInReach", { name }), said("remoteLoginNothingChangedThere")];
       case "same-user":

@@ -3,7 +3,7 @@ import QuartzCore
 import SwiftUI
 import UIKit
 
-/// The card's rounded frame, its bottom edge `bottomInset` above its view's: the captain's full-screen cards raise the
+/// The card's rounded frame, its bottom edge `bottomInset` above its view's: the person's full-screen cards raise the
 /// edge as the bottom row rides back in at the end of the words, while the scroller under it keeps its frame.
 struct PhoneCardShape: InsettableShape {
     var bottomInset: CGFloat = 0
@@ -22,7 +22,7 @@ struct PhoneCardShape: InsettableShape {
     }
 }
 
-/// INF-1524 piece 1, the captain's pick: the Mac's raised card. A solid fill, its thin edge, the light line inside its top
+/// The person's pick: the Mac's raised card. A solid fill, its thin edge, the light line inside its top
 /// and its soft drop shadows, all read from the Mac's tokens through the theme generator, so both follow light and dark.
 struct PhoneCardSurface: ViewModifier {
     @Environment(\.colorScheme) private var scheme
@@ -62,7 +62,7 @@ extension View {
     func phoneCardSurface(bottomInset: CGFloat = 0) -> some View { modifier(PhoneCardSurface(bottomInset: bottomInset)) }
 }
 
-/// INF-16705: someone else's pull request, named by its author as the Mac's head names it, leads the head's first line,
+/// Someone else's pull request, named by its author as the Mac's head names it, leads the head's first line,
 /// since the bar's key and controls leave it little width; a long handle shortens in the middle, so it keeps "pull request".
 struct PhoneTheirsChip: View {
     let theirs: PhoneTheirs
@@ -75,8 +75,8 @@ struct PhoneTheirsChip: View {
     }
 }
 
-/// INF-1524 piece 3, the captain's C: a merge card's risk as one row of seven dots, one per dimension in the Mac's
-/// order and in its level's color. A tap opens a sheet naming each dimension, its level's words and the crewmate's why.
+/// The person's C: a merge card's risk as one row of seven dots, one per dimension in the Mac's
+/// order and in its level's color. A tap opens a sheet naming each dimension, its level's words and the helper's why.
 struct PhoneRiskDots: View {
     let declared: PhoneJSON
     @State private var open = false
@@ -117,7 +117,7 @@ struct PhoneRiskDots: View {
     }
 }
 
-/// Each dimension as the Mac's note reads it: "Label · level words", then the line the crewmate gave.
+/// Each dimension as the Mac's note reads it: "Label · level words", then the line the helper gave.
 private struct PhoneRiskSheet: View {
     let declared: PhoneJSON
 
@@ -143,10 +143,10 @@ private struct PhoneRiskSheet: View {
     }
 }
 
-/// INF-3149, the captain's direction C, as the Mac's AfterMergeStrip: what happens after the merge, inside the card's
-/// scroller, below a merge card's body (INF-8391). The captain's own actions come first under a lead in the warning
-/// color, then the steps the crew starts on its own, each with its goal, what it waits for and who does it. A card with
-/// neither draws nothing. A card that merges nothing, such as a plan, leads its body with its steps for the captain, in
+/// The person's direction C, as the Mac's AfterMergeStrip: what happens after the merge, inside the card's
+/// scroller, below a merge card's body. The person's own actions come first under a lead in the warning
+/// color, then the steps the studio starts on its own, each with its goal, what it waits for and who does it. A card with
+/// neither draws nothing. A card that merges nothing, such as a plan, leads its body with its steps for the person, in
 /// the words that say no merge comes first (docs/required-actions.md, "A plan's steps").
 struct PhoneAfterMerge: View {
     let actions: [PhoneJSON]
@@ -157,7 +157,7 @@ struct PhoneAfterMerge: View {
         if !actions.isEmpty || !steps.isEmpty {
             VStack(alignment: .leading, spacing: PhoneTheme.space3) {
                 if !actions.isEmpty {
-                    group(merges ? PhoneCardWords.requiredActionsLead : PhoneCardWords.captainStepsLead, color: PhoneTheme.warning, id: "card-required-actions") {
+                    group(merges ? PhoneCardWords.requiredActionsLead : PhoneCardWords.personStepsLead, color: PhoneTheme.warning, id: "card-required-actions") {
                         ForEach(Array(actions.enumerated()), id: \.offset) { _, action in
                             entry("\(action["title"].text ?? "") · \(action["target"].text ?? "")", [
                                 action["consequence"].text,
@@ -173,7 +173,7 @@ struct PhoneAfterMerge: View {
                             let waits = step["waitsFor"].list.compactMap(\.text)
                             entry(key + (step["title"].text ?? ""), [
                                 step["goal"].text, waits.isEmpty ? nil : PhoneCardWords.afterMergeWait(waits),
-                                PhoneCardWords.afterMergeDoer[step["doer"].text ?? "crewmate"],
+                                PhoneCardWords.afterMergeDoer[step["doer"].text ?? "helper"],
                             ].compactMap { $0 })
                         }
                     }
@@ -194,7 +194,7 @@ struct PhoneAfterMerge: View {
         .accessibilityElement(children: .contain).accessibilityIdentifier(id)
     }
 
-    /// The Mac's stepMomentLines: when a step for the captain asks beyond the merge its lead names, a tag holding the
+    /// The Mac's stepMomentLines: when a step for the person asks beyond the merge its lead names, a tag holding the
     /// merged work or an outside event.
     static func stepMomentLines(_ action: PhoneJSON) -> [String] {
         let tag = action["moment"].text == "tag"
@@ -214,10 +214,10 @@ struct PhoneAfterMerge: View {
     }
 }
 
-/// INF-1524 piece 4: a crewmate's browser on its card, as the Mac's strip names it: Browser, the page's site and who is
-/// driving, read from its task's record. The browser itself stays on the computer. INF-4578 piece 2: a request stays up
-/// while the captain holds its page there, so the line reads the record again as the take and the return land, and each
-/// time the computer comes in reach (INF-14068).
+/// A helper's browser on its card, as the Mac's strip names it: Browser, the page's site and who is
+/// driving, read from its task's record. The browser itself stays on the computer. A request stays up
+/// while the person holds its page there, so the line reads the record again as the take and the return land, and each
+/// time the computer comes in reach.
 struct PhoneBrowserStrip: View {
     let attachment: PhoneJSON
     let session: ReadOnlySession
@@ -249,17 +249,17 @@ struct PhoneBrowserStrip: View {
         if fact["state"].text == "stopped" {
             line = (site, PhoneCardWords.stopLineWords[fact["stopped"].text ?? ""] ?? ""); return
         }
-        // The Mac's browserDriverOf: who holds it, else the crewmate while its turn runs, else nobody.
+        // The Mac's browserDriverOf: who holds it, else the helper while its turn runs, else nobody.
         let driver: String
         if let control = fact["control"].text { driver = control }
         else if detail["workPosture"] != .null {
-            driver = detail["workPosture"]["state"].text == "active" && detail["workPosture"]["reason"].text == "turn" ? "crewmate" : "nobody"
-        } else { driver = ["running", "starting"].contains(detail["activity"].text ?? "") ? "crewmate" : "nobody" }
+            driver = detail["workPosture"]["state"].text == "active" && detail["workPosture"]["reason"].text == "turn" ? "helper" : "nobody"
+        } else { driver = ["running", "starting"].contains(detail["activity"].text ?? "") ? "helper" : "nobody" }
         line = (site, PhoneCardWords.driverWords[driver] ?? "")
     }
 }
 
-/// The strip's layout (INF-14070): its line wraps and is never cut. The button goes under the line, as on Android's
+/// The strip's layout: its line wraps and is never cut. The button goes under the line, as on Android's
 /// `CardBrowserStrip`, and then the label above it, where sharing the row would leave the line less than `lineRoom`.
 struct PhoneBrowserRow: View {
     let site: String?
@@ -307,12 +307,12 @@ struct PhoneBrowserRow: View {
     }
 }
 
-/// INF-1524 piece 4: the card's thread as the Mac's reads: who wrote each message in its short label and color, the
-/// time, the words, a captain's settings folded on one line, and the working line while its author is at work.
+/// The card's thread as the Mac's reads: who wrote each message in its short label and color, the
+/// time, the words, a person's settings folded on one line, and the working line while its author is at work.
 struct PhoneCardThread: View {
     let messages: [PhoneJSON]
     let working: Bool
-    /// INF-3296's phone piece: a sent note's press lights it in the card's body.
+    /// An earlier task's phone piece: a sent note's press lights it in the card's body.
     var onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)? = nil
     /// Where the thread stands, which the card scrolls as the top bar leaves and returns (`PhoneTopShift`).
     var position: Binding<ScrollPosition> = .constant(ScrollPosition())
@@ -320,9 +320,9 @@ struct PhoneCardThread: View {
     /// scroller's raw offsets for `position`.
     var onReading: ((Double, Double, PhoneVoiceScroll) -> Void)? = nil
 
-    /// The color a message's writer is named in: the captain's own, the author's accent, the app's quiet one.
+    /// The color a message's writer is named in: the person's own, the author's accent, the app's quiet one.
     static func color(_ who: String) -> Color {
-        who == "captain" ? PhoneTheme.captain : who == "host" ? PhoneTheme.secondary : PhoneTheme.accent
+        who == "person" ? PhoneTheme.person : who == "host" ? PhoneTheme.secondary : PhoneTheme.accent
     }
 
     var body: some View {
@@ -340,9 +340,9 @@ struct PhoneCardThread: View {
     }
 }
 
-/// INF-3124, the captain's direction B: the card back's thread keeps the captain's place, as the Mac's does
+/// The person's direction B: the card back's thread keeps the person's place, as the Mac's does
 /// (docs/card-threads.md, "Keeping your place"). It opens at its foot and follows new messages and the working line
-/// only while the captain rests there; new messages taller than the thread open at their first line, the captain's
+/// only while the person rests there; new messages taller than the thread open at their first line, the person's
 /// own reply always goes to the foot, and once they scroll up nothing else moves it. While they read above, the jump
 /// down floats over the foot: a plain arrow until messages arrive below, then how many.
 struct PhoneThreadScroller: View {
@@ -360,15 +360,15 @@ struct PhoneThreadScroller: View {
     /// scroller's raw offsets for `position`.
     var onReading: ((Double, Double, PhoneVoiceScroll) -> Void)? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// Whether the thread follows: true at its foot, false once the captain leaves it or a long reply opens at its start.
+    /// Whether the thread follows: true at its foot, false once the person leaves it or a long reply opens at its start.
     @State private var follows = true
     @State private var atFoot = true
     /// The first of the new messages being brought to the top, by its place in the thread, so the next move of the
-    /// thread away from its foot is that, not the captain's own.
+    /// thread away from its foot is that, not the person's own.
     @State private var opening: Int?
     /// No scroll is under way: no finger, fling or animated move.
     @State private var resting = true
-    /// The first message that came while the captain read above, by its place in the thread, and how many came.
+    /// The first message that came while the person read above, by its place in the thread, and how many came.
     @State private var unreadFrom: Int?
     @State private var unreadCount = 0
     /// How many messages the thread has taken in, so the layout that brings new ones, before their arrival is read,
@@ -391,8 +391,8 @@ struct PhoneThreadScroller: View {
             // A following thread holds its foot through every change of size, its content's or its room's: the keyboard,
             // the card's foot or the message box under the card shortening it, the working line coming or going. The
             // scroll view keeps the foot itself in the layout that changed the size, so nothing has to ask for a scroll,
-            // which can be lost while an update is under way: the message box under a card once grew after the first
-            // mate's answer reached the foot, and the thread stayed where the taller room had left it, the answer under
+            // which can be lost while an update is under way: the message box under a card once grew after the 
+            // GM's answer reached the foot, and the thread stayed where the taller room had left it, the answer under
             // the card's lower edge with nothing to bring it back. New messages grow below instead, in the layout that
             // brings them and while an opening is on its way to the first of them, so a tall reply opens at its first
             // line without its end showing first; an opening that ended at the foot, as a short answer's can with no
@@ -421,14 +421,14 @@ struct PhoneThreadScroller: View {
                 } else if opening != nil && foot.moved(from: last) {
                     follows = false; opening = nil
                 } else if follows && resting {
-                    // Nothing the captain did left the foot, and the size change that did kept no foot: an opening
-                    // still on its way, or the foot the captain's own reply asked for from above, has not landed. A
+                    // Nothing the person did left the foot, and the size change that did kept no foot: an opening
+                    // still on its way, or the foot the person's own reply asked for from above, has not landed. A
                     // reading that moved nothing is never the opening, which may have been asked after the new lines
                     // were already in view and so moved nothing either.
                     keepFoot(scroller)
                 }
             }
-            // Only the captain's own scroll ends or starts following, once it comes to rest.
+            // Only the person's own scroll ends or starts following, once it comes to rest.
             .onScrollPhaseChange { _, phase in
                 resting = phase == .idle
                 if phase == .idle { follows = atFoot }
@@ -447,7 +447,7 @@ struct PhoneThreadScroller: View {
     }
 
     /// A move asked of a following thread, asked again after the update that read it short has been drawn, since a
-    /// scroll asked for while an update is still under way can be lost. By then the captain may have started a scroll,
+    /// scroll asked for while an update is still under way can be lost. By then the person may have started a scroll,
     /// which keeps its place.
     private func keepFoot(_ scroller: ScrollViewProxy) {
         DispatchQueue.main.async {
@@ -461,11 +461,11 @@ struct PhoneThreadScroller: View {
         if let opening { scroller.scrollTo(opening, anchor: .top) } else { scroller.scrollTo(Self.content, anchor: .bottom) }
     }
 
-    /// Messages that came: the captain's own takes the thread to its foot; read above, they are counted; at the
+    /// Messages that came: the person's own takes the thread to its foot; read above, they are counted; at the
     /// foot the first of them goes to the top, which a scroll that cannot go so far leaves at the foot.
     private func arrived(from old: Int, to count: Int, _ scroller: ScrollViewProxy) {
         guard count > old, old >= 0 else { return }
-        if messages[old..<count].contains(where: { $0["who"].text == "captain" }) {
+        if messages[old..<count].contains(where: { $0["who"].text == "person" }) {
             follows = true; opening = nil; unreadFrom = nil; unreadCount = 0
             scroller.scrollTo(Self.content, anchor: .bottom)
         } else if !follows {
@@ -529,15 +529,15 @@ private struct PhoneThreadMessage: View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: PhoneTheme.space2) {
                 Text(PhoneCardWords.threadWho[who] ?? who).font(PhoneFont.mono).foregroundStyle(color)
-                // INF-2553: a reply the computer has not carried yet is marked sending where its time will be.
+                // A reply the computer has not carried yet is marked sending where its time will be.
                 if message["sending"].flag {
                     Text(PhoneMessages.phoneCommonSendingEllipsis()).font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("thread-sending")
                 } else {
                     Text(time).font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted)
                 }
             }
-            let sent = who == "captain" ? PhoneSentPictures(message["sent"]) : nil
-            let files = who == "captain" ? PhoneSentFile.list(message["files"]) : []
+            let sent = who == "person" ? PhoneSentPictures(message["sent"]) : nil
+            let files = who == "person" ? PhoneSentFile.list(message["files"]) : []
             let words = PhoneSentLine.words(message)
             if !words.isEmpty || (message["notes"].list.isEmpty && sent == nil && files.isEmpty) {
                 Text(Self.linkedWords(words)).textSelection(.enabled)
@@ -555,7 +555,7 @@ private struct PhoneThreadMessage: View {
                     .accessibilityIdentifier("thread-contributor")
             }
             let rows = Self.settingsRows(message["answers"].list)
-            if who == "captain", !rows.isEmpty {
+            if who == "person", !rows.isEmpty {
                 DisclosureGroup(PhoneCardWords.settingsCount(rows.count), isExpanded: $settingsOpen) {
                     VStack(alignment: .leading, spacing: 2) {
                         ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
@@ -569,7 +569,7 @@ private struct PhoneThreadMessage: View {
         .accessibilityElement(children: .contain)
     }
 
-    /// INF-7045's plan, part 2: the reply's words with each address the safe opener takes a link, split where the Mac
+    /// A plan, part 2: the reply's words with each address the safe opener takes a link, split where the Mac
     /// splits them (`PhoneLinkedWords`); a tap opens it in the phone's default browser, as a body's link does.
     static func linkedWords(_ text: String) -> AttributedString {
         PhoneLinkedWords.parts(text).reduce(into: AttributedString()) { words, part in
@@ -678,7 +678,7 @@ struct PhoneFlowRow: Layout {
     }
 }
 
-/// INF-1524, the captain's yes: a photo taken with the camera for a card's reply.
+/// The person's yes: a photo taken with the camera for a card's reply.
 struct PhoneCamera: UIViewControllerRepresentable {
     let take: (UIImage) -> Void
     @Environment(\.dismiss) private var dismiss
@@ -724,7 +724,7 @@ struct PhoneFaceOnly: ViewModifier, Animatable {
     }
 }
 
-/// INF-2568: a card taller than its pane is cut at the pane's top and foot, where the bar and the pager or the keyboard
+/// A card taller than its pane is cut at the pane's top and foot, where the bar and the pager or the keyboard
 /// stand, while its shadow still reaches past the pane's sides; a card that fits keeps its whole shadow.
 struct PhonePaneClip: Shape {
     var clips: Bool

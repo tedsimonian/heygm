@@ -56,7 +56,7 @@ export function openBatchVersions(
  * (`OpenBatch.earlier`): a combine again, a promoted or dropped early run, a
  * generated commit, or a change that left the batch, whose work its version
  * still holds until the batch is combined again (`withdraw`, `./line`). A
- * crewmate may build its change on any version the branch showed, and the
+ * helper may build its change on any version the branch showed, and the
  * record is all that later says which one its approved head sat on and
  * whether that one carried the change itself (`builtOnVersions`, `./line`).
  * A batch on another branch is another batch and starts with none; what a
@@ -148,7 +148,7 @@ function mergedAt(record: BatchRecord, carried: BatchRebuild["members"][number])
 }
 
 /**
- * Each version a tell to `taskId`'s crewmate or the open batch's branch
+ * Each version a tell to `taskId`'s helper or the open batch's branch
  * names, with the changes it carried: those it was told to rebuild on, and
  * every one that branch carried (`openBatchVersions`).
  */
@@ -200,7 +200,7 @@ export function endedBuiltOnVersions(record: BatchRecord, taskId: string): strin
  * Every batch or practice version a change's branch may hold other changes'
  * work from, with the changes each carried: those the record keeps apart
  * (`BatchRecord.heldCarried`), those the open batch's branch carried
- * (`openBatchVersions`), those any crewmate was told to rebuild on, and those
+ * (`openBatchVersions`), those any helper was told to rebuild on, and those
  * of ended batches that a change left. One of these an earlier build saved
  * without its changes is among them with none, so a change built on it is
  * left out rather than carried with work nobody can name (`ownWork`, `./ownEarlier`).

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { CLAUDE_ACCESS_ALLOWANCE_TEXT, CLAUDE_ACCESS_LABEL } from "../../src/shared/claudeAccess";
 import { claudeSettingsGateway } from "./claudeAccount";
 import { CLAUDE_SEAT_MODEL, NO_CLAUDE_LOGIN_USER, say } from "./claudeSeat";
@@ -12,17 +12,17 @@ import { shownCard } from "./stack";
 
 /**
  * Claude through a gateway set up in the person's own Claude Code settings
- * (INF-3449, the captain's words: "Take the gateway address and token
+ * (the person's words: "Take the gateway address and token
  * command from the person's own Claude settings too"). The throwaway HOME
  * holds a Claude settings file naming a token command and the mock
  * provider's address, as a company's gateway hands them out, and no Claude
  * login at all. The boxed client is handed neither a key nor an address
- * (`credential: "settings"`), so the first mate's turn reaches the mock only
+ * (`credential: "settings"`), so the GM's turn reaches the mock only
  * through what the app took from that file.
  *
  * Connect ends connected with no browser sign-in, the row names where the
- * access comes from and says its allowance is not measured, and the first
- * mate's turn on Claude carries the token the command printed.
+ * access comes from and says its allowance is not measured, and the
+ * GM's turn on Claude carries the token the command printed.
  */
 
 /** What the person's token command prints: the mock accepts any token, so the request shows which one came. */
@@ -58,11 +58,8 @@ test("Claude connects from the gateway in the person's Claude settings, with no 
       await expect(row.getByTestId("quota-micro-meter")).toHaveCount(0);
       await expect(row.getByRole("button", { name: "Sign in" })).toHaveCount(0);
 
-      // The first mate answers on Claude, through the gateway.
-      await page.evaluate(
-        (model) => window.heygm.settings.setFirstmateModel(model),
-        CLAUDE_SEAT_MODEL,
-      );
+      // The GM answers on Claude, through the gateway.
+      await page.evaluate((model) => window.heygm.settings.setGmModel(model), CLAUDE_SEAT_MODEL);
       await page.keyboard.press("Escape");
       await expect(page.locator("[data-screen-label]")).not.toHaveAttribute(
         "data-screen-label",
@@ -76,7 +73,7 @@ test("Claude connects from the gateway in the person's Claude settings, with no 
         .map((body, index) => ({ body, headers: headers[index] }))
         .filter(
           (request) =>
-            request.body.includes(FIRSTMATE_PERSONA) &&
+            request.body.includes(GM_PERSONA) &&
             request.headers?.["user-agent"]?.startsWith("claude-cli/") === true,
         );
       expect(seat.length).toBeGreaterThanOrEqual(1);

@@ -1,4 +1,12 @@
-import { firstValue, type Json, placeOf, textOf, valueAt, withValue } from "@shared/editors/data";
+import {
+  firstValue,
+  type Json,
+  placeOf,
+  sameValue,
+  textOf,
+  valueAt,
+  withValue,
+} from "@shared/editors/data";
 import type { Field } from "@shared/editors/parts";
 import { shownAs } from "@shared/editors/rows";
 import * as m from "@shared/i18n/messages.generated";
@@ -19,6 +27,7 @@ import {
   row,
   small,
   usePicture,
+  written,
 } from "./parts";
 import { Rows, RowsCell } from "./Rows";
 
@@ -38,6 +47,8 @@ export type GameFieldProps = {
   /** Words an empty text shows as an example. */
   placeholder?: string;
   autoFocus?: boolean;
+  /** What the game holds, shown beside a number or a choice that was changed. */
+  was?: Json | undefined;
 };
 
 /** One value of a game, in the control its kind asks for. */
@@ -51,6 +62,7 @@ export function GameField({
   aside,
   placeholder,
   autoFocus,
+  was,
 }: GameFieldProps) {
   const id = useId();
   const { kind = "text", label, options = [] } = field;
@@ -157,6 +169,14 @@ export function GameField({
     ) : (
       control
     );
+  const before =
+    was !== undefined &&
+    !sameValue(was, value) &&
+    (kind === "number" || kind === "choice" || kind === "pick")
+      ? typeof was === "number" && kind === "number"
+        ? written(was, 4)
+        : shownAs({ ...field, kind, key: "" }, was)
+      : "";
   return (
     <div style={{ ...column("var(--space-1)"), minWidth: 0 }}>
       <span style={{ ...row("var(--space-2)"), flexWrap: "nowrap" }}>
@@ -168,14 +188,84 @@ export function GameField({
             {field.unit ? ` (${field.unit})` : ""}
           </label>
         )}
+        {before && (
+          <span data-was="" style={{ ...small, color: "var(--warn)" }}>
+            {m.editorWas({ value: before })}
+          </span>
+        )}
         {goes}
+        {kind === "number" && <span style={{ flex: "0 0 136px" }}>{control}</span>}
         {aside}
       </span>
       {kind === "picture" && (
         <GamePicture path={textOf(value)} label={label} read={readPicture} size={72} />
       )}
-      {control}
+      {kind !== "number" && control}
+      {kind === "number" && field.min !== undefined && field.max !== undefined && (
+        <Slide
+          label={label}
+          value={typeof value === "number" ? value : field.min}
+          min={field.min}
+          max={field.max}
+          step={field.step}
+          was={before && typeof was === "number" ? was : undefined}
+          onChange={onChange}
+        />
+      )}
     </div>
+  );
+}
+
+/** A number between two ends, to slide. A mark stands where the game's own number is. */
+export function Slide({
+  label,
+  value,
+  min,
+  max,
+  step,
+  was,
+  ...rest
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number | undefined;
+  was?: number | undefined;
+  onChange: (now: number) => void;
+} & Omit<React.ComponentProps<"input">, "onChange" | "value" | "min" | "max" | "step">) {
+  const { onChange, ...input } = rest;
+  const by = step ?? (Number.isInteger(min) && Number.isInteger(max) ? 1 : (max - min) / 100);
+  return (
+    <span style={{ position: "relative", display: "grid" }}>
+      <input
+        aria-label={label}
+        {...input}
+        type="range"
+        value={value}
+        min={min}
+        max={max}
+        step={by}
+        onChange={({ target }) => onChange(target.valueAsNumber)}
+        style={{ width: "100%" }}
+      />
+      {was !== undefined && was >= min && was <= max && max > min && (
+        <span
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            top: 4,
+            // The middle of the handle, which stops half its own width before each end.
+            insetInlineStart: `calc(6.5px + ${(was - min) / (max - min)} * (100% - 16px))`,
+            width: 3,
+            height: 16,
+            borderRadius: 2,
+            background: "var(--warn)",
+            pointerEvents: "none",
+          }}
+        />
+      )}
+    </span>
   );
 }
 
@@ -280,14 +370,17 @@ export function GamePicture({
   label,
   read,
   size,
+  width = size,
 }: {
   path: string;
   label: string;
   read: PictureReader | undefined;
   size: number;
+  /** Wider than it is high, for things such as a car; square without it. */
+  width?: number;
 }) {
   const url = usePicture(path, read);
-  const box = { width: size, height: size, borderRadius: "var(--radius-s)", flexShrink: 0 };
+  const box = { width, height: size, borderRadius: "var(--radius-s)", flexShrink: 0 };
   // The name stands beside it, so the picture says nothing of its own.
   if (url)
     return (
@@ -321,6 +414,10 @@ export type GameRecordProps = {
   readPicture?: PictureReader | undefined;
   /** Lets the person add, rename and remove the properties themselves. */
   properties?: PropertyEdits | undefined;
+  /** The same record as the game holds it, so a change shows what was there. */
+  saved?: Json | undefined;
+  /** What stands under its fields and above the person's own properties, such as a test of it. */
+  children?: React.ReactNode;
 };
 
 /** Every field of one record: one power, one point, one enemy. What the person added stands apart. */
@@ -331,6 +428,8 @@ export function GameRecord({
   onEdit,
   readPicture,
   properties,
+  saved,
+  children,
 }: GameRecordProps) {
   const drawn = (field: Field) => {
     const at = placeOf(field.key);
@@ -353,6 +452,7 @@ export function GameRecord({
         value={held}
         onChange={(now, inside = []) => onEdit([...at, ...inside], now)}
         readPicture={readPicture}
+        was={valueAt(saved, at)}
         aside={use}
       />
     );
@@ -361,6 +461,7 @@ export function GameRecord({
   return (
     <>
       {fields.filter((field) => !own.includes(field)).map(drawn)}
+      {children}
       {properties && (
         <div style={group}>
           <h3 style={heading}>{m.editorProperties()}</h3>
@@ -403,11 +504,13 @@ export type GameSliderProps = {
   max: number;
   step?: number | undefined;
   unit?: string | undefined;
+  /** What the game holds, marked on the slider once it was changed. */
+  was?: number | undefined;
   onChange: (now: number) => void;
 };
 
 /** One number, by sliding or typing. */
-export function GameSlider({ label, value, min, max, step, unit, onChange }: GameSliderProps) {
+export function GameSlider({ label, value, min, max, step, unit, was, onChange }: GameSliderProps) {
   const id = useId();
   const by = step ?? (Number.isInteger(min) && Number.isInteger(max) ? 1 : (max - min) / 100);
   return (
@@ -417,16 +520,18 @@ export function GameSlider({ label, value, min, max, step, unit, onChange }: Gam
         {unit ? ` (${unit})` : ""}
       </label>
       <div style={{ ...row("var(--space-3)"), flexWrap: "nowrap" }}>
-        <input
-          id={id}
-          type="range"
-          value={value}
-          min={min}
-          max={max}
-          step={by}
-          onChange={({ target }) => onChange(target.valueAsNumber)}
-          style={{ flex: 1, minWidth: 80 }}
-        />
+        <span style={{ flex: 1, minWidth: 80 }}>
+          <Slide
+            id={id}
+            label={label}
+            value={value}
+            min={min}
+            max={max}
+            step={by}
+            was={was !== value ? was : undefined}
+            onChange={onChange}
+          />
+        </span>
         <div style={{ width: 150 }}>
           <NumberStepper
             aria-label={label}

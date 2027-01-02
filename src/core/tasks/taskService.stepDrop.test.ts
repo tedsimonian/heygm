@@ -1,4 +1,4 @@
-import { captainActionResult } from "@shared/requiredActions";
+import { personActionResult } from "@shared/requiredActions";
 import { expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "./seedTask";
@@ -31,12 +31,12 @@ function installStep(tasks: TaskService) {
     },
     true,
   );
-  const step = tasks.listOpen().find((row) => row.delivery?.captainAction);
+  const step = tasks.listOpen().find((row) => row.delivery?.personAction);
   if (!step) throw new Error("The offer filed no required action");
   return step;
 }
 
-// INF-8028: taking down a superseded step cancels it and moves its live waits.
+// Taking down a superseded step cancels it and moves its live waits.
 it("drops an unconfirmed step without confirming it and moves its wait to the replacement", () => {
   const db = openInMemoryDatabase();
   try {
@@ -55,13 +55,13 @@ it("drops an unconfirmed step without confirming it and moves its wait to the re
     });
     const reason = "The device update task is doing the installation.";
 
-    tasks.dropWithChildren(step.id, { actor: "firstmate", reason, replacedBy: replacement.id });
+    tasks.dropWithChildren(step.id, { actor: "gm", reason, replacedBy: replacement.id });
 
     expect(tasks.get(step.id)).toMatchObject({
       status: "dropped",
       closedReason: "superseded",
       delivery: {
-        captainAction: {
+        personAction: {
           state: "cancelled",
           completedAt: expect.any(Number),
           carriedBy: replacement.key,
@@ -89,15 +89,14 @@ it("drops an unconfirmed step without confirming it and moves its wait to the re
   }
 });
 
-// INF-8028: done still requires confirmation or a supported check, and a refusal names drop.
+// Done still requires confirmation or a supported check, and a refusal names drop.
 it("refuses a done close of an unconfirmed step without writing a close", () => {
   const db = openInMemoryDatabase();
   try {
     const tasks = new TaskService({ db, strict: true });
     const step = installStep(tasks);
     const events = tasks.timeline(step.id);
-    const close = () =>
-      tasks.close(step.id, { status: "done", reason: "finished", actor: "firstmate" });
+    const close = () => tasks.close(step.id, { status: "done", reason: "finished", actor: "gm" });
 
     expect(close).toThrow(TaskGraphRefusal);
     expect(close).toThrow(/update_task drop.*replaced_by/);
@@ -108,7 +107,7 @@ it("refuses a done close of an unconfirmed step without writing a close", () => 
   }
 });
 
-// INF-6496 part 1: only a drop naming a replacement carries the step; a plain drop cancels it.
+// Only a drop naming a replacement carries the step; a plain drop cancels it.
 it("cancels an unconfirmed step a plain drop takes down, naming no carrier", () => {
   const db = openInMemoryDatabase();
   try {
@@ -122,15 +121,15 @@ it("cancels an unconfirmed step a plain drop takes down, naming no carrier", () 
     });
 
     tasks.dropWithChildren(step.id, {
-      actor: "firstmate",
+      actor: "gm",
       reason: "The user no longer needs it.",
     });
 
-    const action = tasks.get(step.id)?.delivery?.captainAction;
+    const action = tasks.get(step.id)?.delivery?.personAction;
     expect(tasks.get(step.id)).toMatchObject({ status: "dropped", closedReason: "cancelled" });
     expect(action?.state).toBe("cancelled");
     expect(action?.carriedBy).toBeUndefined();
-    expect(action && captainActionResult(action)).toBe("Cancelled");
+    expect(action && personActionResult(action)).toBe("Cancelled");
     expect(tasks.graph.linksTo(waiter.id)).toContainEqual(
       expect.objectContaining({ type: "blocks", fromId: step.id }),
     );

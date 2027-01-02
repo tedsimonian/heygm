@@ -1,16 +1,15 @@
 import type { DeviceChip, DeviceSystem, DeviceView } from "@shared/devices";
-import { type BuildFlavor, userDataFoldersNewestFirst } from "@shared/userDataFolders";
-import { RETIRED_PROFILE_MARKER } from "../storage/retiredProfile";
+import { type BuildFlavor, userDataFolderFor } from "@shared/userDataFolders";
 import { UPDATE_STARTING, VERIFY_MAC_APP } from "./remoteDownload";
 import { UBUNTU_KEPT_LINES, UBUNTU_PROBE_LINES } from "./ubuntuPackage";
 
 /**
- * The systems this computer sets Firstmate up on over SSH, each its own
+ * The systems this computer sets GM up on over SSH, each its own
  * adapter (docs/devices.md, "Adding a computer by its address"): what `uname`
  * answers there, the chips it runs on, the published build it takes, where
  * its work keeps its data, its own name, what its work needs that the system
  * may lack, and the shell that unpacks, starts, updates and finds the copy of
- * Firstmate kept there. The look asks the far computer's system first
+ * GM kept there. The look asks the far computer's system first
  * (`LOOK`), then the home uses that system's adapter; a system with no adapter
  * is refused before anything is sent.
  *
@@ -23,12 +22,12 @@ import { UBUNTU_KEPT_LINES, UBUNTU_PROBE_LINES } from "./ubuntuPackage";
  * what runs.
  *
  * A computer's work may be in either spelling's data folder of the HeyGM
- * rename (docs/helper.md, "Under the other name"): the look and the copy kept
+ * rename (docs/work-mode.md, "Under the other name"): the look and the copy kept
  * there are found in each folder in turn, newest spelling first, and never in
  * one that moved, which keeps only the move's recovery copy.
  */
 
-/** How a copy of Firstmate travels over SSH. */
+/** How a copy of GM travels over SSH. */
 export type CopyForm =
   /** A Mac's own app bundle, as a gzipped tar made as it is sent: a Mac home to a Mac. */
   | "bundle"
@@ -43,7 +42,7 @@ export type FarSystem = {
   system: Extract<DeviceSystem, "macos" | "linux">;
   /** What `uname -s` answers there. */
   uname: string;
-  /** The chips Firstmate runs on there, by what `uname -m` answers. */
+  /** The chips GM runs on there, by what `uname -m` answers. */
   chips: Readonly<Record<string, DeviceChip>>;
   /** The kind of published build it takes (`heygm-builds.json`). */
   published: "zip" | "appimage";
@@ -83,16 +82,10 @@ export type FarSystem = {
 };
 
 /**
- * The data folders' names a script takes as `$1`, newest spelling first,
- * each ended by `/`, which no folder's name holds, and the flavor as `$2`.
+ * The data folder's name a script takes as `$1`, ended by `/`, and the flavor as `$2`.
  */
 export function farFolderArgs(flavor: BuildFlavor): [string, string] {
-  return [
-    userDataFoldersNewestFirst(flavor)
-      .map((name) => `${name}/`)
-      .join(""),
-    flavor,
-  ];
+  return [`${userDataFolderFor(flavor)}/`, flavor];
 }
 
 /**
@@ -101,7 +94,7 @@ export function farFolderArgs(flavor: BuildFlavor): [string, string] {
  * empty while the list does not say. The update there keeps it on its
  * grant before it sets its agent up anew: this Mac's Update holds its SSH
  * connection to that computer, so the update cannot dial this Mac to hear
- * it (docs/helper.md, "Started by the home").
+ * it (docs/work-mode.md, "Started by the home").
  */
 export function onHomeMacWord(device: Pick<DeviceView, "onThisMac">): "true" | "false" | "" {
   return device.onThisMac === undefined ? "" : device.onThisMac ? "true" : "false";
@@ -111,32 +104,31 @@ export function onHomeMacWord(device: Pick<DeviceView, "onThisMac">): "true" | "
 export const REMOTE_PATH = /^\/[A-Za-z0-9._/-]{1,1000}$/;
 
 /**
- * A development stand-in's value under either of its names, HeyGM's
- * winning when it is set, as `@shared/envSettings` reads them.
+ * A development stand-in's value, as `@shared/envSettings` reads it.
  */
 function standIn(name: string): string {
-  return `\${HEYGM_${name}-$FM3000_${name}}`;
+  return `$HEYGM_${name}`;
 }
 
-/** Whether a development stand-in names the work folder (`HEYGM_HELPER_DATA_DIR`, or the older `FM3000_HELPER_DATA_DIR`). */
-const DEV_FOLDER = `[ "$2" = dev ] && [ -n "${standIn("HELPER_DATA_DIR")}" ]`;
+/** Whether a development stand-in names the work folder (`HEYGM_WORK_MODE_DATA_DIR`). */
+const DEV_FOLDER = `[ "$2" = dev ] && [ -n "${standIn("WORK_MODE_DATA_DIR")}" ]`;
 
 /**
  * Runs `body` once for each work folder there, in `D`: the one a development
- * stand-in names, or each data folder named in `$1` under `A` in turn, but
- * one that moved (its retired marker), until `body` sets `WS`.
+ * stand-in names, or each data folder named in `$1` under `A` in turn,
+ * until `body` sets `WS`.
  */
 function eachWorkFolder(body: readonly string[]): string[] {
   return [
     "WS=",
     `if ${DEV_FOLDER}; then`,
-    `  D="${standIn("HELPER_DATA_DIR")}"`,
+    `  D="${standIn("WORK_MODE_DATA_DIR")}"`,
     ...body.map((line) => `  ${line}`),
     "else",
     '  WL="$1"',
     '  while [ -z "$WS" ] && [ -n "$WL" ]; do',
     `    case "$WL" in */*) WN="\${WL%%/*}"; WL="\${WL#*/}" ;; *) WN="$WL"; WL="" ;; esac`,
-    `    [ -n "$WN" ] && [ ! -e "$A/$WN/${RETIRED_PROFILE_MARKER}" ] || continue`,
+    `    [ -n "$WN" ] || continue`,
     '    D="$A/$WN/work"',
     ...body.map((line) => `    ${line}`),
     "  done",
@@ -155,7 +147,7 @@ function checksum(sum: string): string[] {
 
 const MAC_BOOTSTRAP_FOLDERS = [
   'R="$(mktemp -d /tmp/heygm-r-XXXXXX)" || exit 3',
-  'T="$(mktemp -d -t firstmate)" || { rm -rf "$R"; exit 3; }',
+  'T="$(mktemp -d -t gm)" || { rm -rf "$R"; exit 3; }',
 ];
 
 /** The folders a Linux copy goes through: this user's own cache, never a shared `/tmp`, which may forbid running it. */
@@ -302,7 +294,7 @@ export const MACOS: FarSystem = {
   unpack: {
     bundle: 'tar -xzf - -C "$1"',
     zip: [
-      'F="$1/.firstmate.zip"',
+      'F="$1/.gm.zip"',
       'cat > "$F" || exit 4',
       ...checksum("$2"),
       '/usr/bin/ditto -x -k "$F" "$1" || exit 4',
@@ -317,9 +309,9 @@ export const MACOS: FarSystem = {
     // ends only once this Mac's connection there has ended.
     // i18n-exempt: a shell command run there, never shown
     bundle: [
-      'T="$(mktemp -d -t firstmate)" || exit 3',
+      'T="$(mktemp -d -t gm)" || exit 3',
       "trap 'rm -rf \"$T\"' EXIT",
-      'F="$T/.firstmate.tgz"',
+      'F="$T/.gm.tgz"',
       'cat > "$F" || exit 4',
       'tar -xzf "$F" -C "$T" || exit 4',
       'rm -f "$F"',
@@ -330,9 +322,9 @@ export const MACOS: FarSystem = {
       '"$B/Contents/MacOS/$(basename "$B" .app)" work update --fetched "$B" --from-home --home "$1" --device "$2" ${3:+--on-home-mac "$3"}',
     ].join("\n"),
     zip: [
-      'T="$(mktemp -d -t firstmate)" || exit 3',
+      'T="$(mktemp -d -t gm)" || exit 3',
       "trap 'rm -rf \"$T\"' EXIT",
-      'F="$T/.firstmate.zip"',
+      'F="$T/.gm.zip"',
       'cat > "$F" || exit 4',
       ...checksum("$4"),
       '/usr/bin/ditto -x -k "$F" "$T" || exit 4',
@@ -356,7 +348,7 @@ export const LINUX: FarSystem = {
   appData: 'A="${XDG_CONFIG_HOME:-$HOME/.config}"',
   name: 'N="$(hostnamectl --pretty 2>/dev/null)"; [ -n "$N" ] || N="$(uname -n 2>/dev/null)"',
   // git for the work, Xvfb for the display its hidden windows draw on
-  // (docs/helper.md, "No screen needed"), FUSE to open the AppImage: its
+  // (docs/work-mode.md, "No screen needed"), FUSE to open the AppImage: its
   // runtime is FUSE 2's, which mounts it with `fusermount`, and the
   // libraries the AppImage needs, with the program that installs them.
   needs: [
@@ -365,7 +357,7 @@ export const LINUX: FarSystem = {
     // user cannot make a user namespace; it asks with the launcher's probe.
     `${SANDBOX_PROBE} || printf 'heygm:sandbox=off\\n'`,
   ],
-  // Whether systemd runs there, which starting a first mate at boot needs (docs/run.md, "Starting at boot").
+  // Whether systemd runs there, which starting a GM at boot needs (docs/run.md, "Starting at boot").
   probe: [
     ...UBUNTU_PROBE_LINES,
     "if [ -d /run/systemd/system ]; then printf 'heygm:systemd=yes\\n'; fi",
@@ -375,7 +367,7 @@ export const LINUX: FarSystem = {
   setup: [
     'R="$(mktemp -d /tmp/heygm-r-XXXXXX)" || exit 3',
     ...LINUX_STAGE,
-    'T="$(mktemp -d "$C/firstmate-XXXXXX")" || { rm -rf "$R"; exit 3; }',
+    'T="$(mktemp -d "$C/gm-XXXXXX")" || { rm -rf "$R"; exit 3; }',
     ...BOOTSTRAP_TAIL,
     `B="$T/${LINUX_APP_FILE}"`,
     '[ -x "$B" ] || exit 4',
@@ -393,7 +385,7 @@ export const LINUX: FarSystem = {
   update: {
     appimage: [
       ...LINUX_STAGE,
-      'T="$(mktemp -d "$C/firstmate-XXXXXX")" || exit 3',
+      'T="$(mktemp -d "$C/gm-XXXXXX")" || exit 3',
       "trap 'rm -rf \"$T\"' EXIT",
       "umask 077",
       `F="$T/${LINUX_APP_FILE}.part"`,
@@ -447,8 +439,8 @@ function bySystem(
  * computer's own shell prints: its system and chip, then on a system with an
  * adapter what its work lacks, its user, that user's number, its own name,
  * what it reads at `$3` - the token this computer left there, which only this
- * computer has - and whether that user already joined a Firstmate, with the
- * pin of that Firstmate's key and the id it gave this user, both public, as
+ * computer has - and whether that user already joined a GM, with the
+ * pin of that GM's key and the id it gave this user, both public, as
  * the grant the work mode keeps names them (`JoinedHome`), from the first
  * work folder holding a grant. With no such grant, the same of the grant its
  * window keeps beside a work folder (`userData/joined/`), when that window
@@ -482,7 +474,7 @@ export const LOOK = [
   "else",
   "  printf 'heygm:joined=no\\n'",
   "fi",
-  // Its window joined a Firstmate as a Mac while its work kept no grant:
+  // Its window joined a GM as a Mac while its work kept no grant:
   // that grant's home and id, so the add finds that same entry.
   'if [ -z "$WS" ]; then',
   ...eachWorkFolder(['JH="${D%/*}/joined/home.json"', '[ ! -f "$JH" ] || WS=1']),
@@ -494,7 +486,7 @@ export const LOOK = [
 ].join("\n");
 
 /**
- * Finds the copy of Firstmate kept there for the work of this flavor: sets
+ * Finds the copy of GM kept there for the work of this flavor: sets
  * `D`, `B` and `X` from `$1` and `$2` by that computer's system, a Mac's
  * folders for one with no adapter, as before a computer said its system,
  * from the first work folder that keeps one. The copy's own work mode reads
@@ -504,11 +496,11 @@ export const KEPT_COPY = [
   ...bySystem((far) => [far.appData], [MACOS.appData]),
   'B=""',
   ...eachWorkFolder(['B=""', ...bySystem((far) => far.kept, MACOS.kept), '[ -z "$B" ] || WS=1']),
-  `if [ -z "$B" ]; then printf '%s\\n' '{"firstmate":"refused","reason":"not-joined"}'; exit 1; fi`,
+  `if [ -z "$B" ]; then printf '%s\\n' '{"gm":"refused","reason":"not-joined"}'; exit 1; fi`,
 ];
 
 /**
- * Removes what Firstmate set up there, with the copy kept there: `$1` and
+ * Removes what GM set up there, with the copy kept there: `$1` and
  * `$2` name the data folders (`farFolderArgs`), `$3` is the home's pin and
  * `$4` the computer's id, which the work mode checks before it removes
  * anything (`other-home`).
@@ -531,7 +523,7 @@ export const RESTART = [
 ].join("\n");
 
 /**
- * The controller, from the copy of Firstmate kept there: `$1` and `$2` name
+ * The controller, from the copy of GM kept there: `$1` and `$2` name
  * the data folders (`farFolderArgs`), `$3` the home's pin and `$4` that
  * computer's id, which it checks before it touches anything.
  */

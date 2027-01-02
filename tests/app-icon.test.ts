@@ -118,7 +118,7 @@ it("supplies a rounded, inset icon to macOS versions that do not apply a system 
   expect(alpha(512, 512)).toBe(255);
 });
 
-// The captain's report (INF-1782): the icon drew as a striped square in
+// The person's report: the icon drew as a striped square in
 // System Settings' Privacy & Security list. electron-builder 26.15's icon tool
 // stored the 16-64px sizes as PNG in icp4/icp5/icp6, which macOS's icon
 // service decodes as raw pixels at small 1x sizes; macOS reads those sizes

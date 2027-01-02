@@ -102,7 +102,7 @@ describe("a paid action", () => {
     const ask = home.asks()[0];
     if (!ask) throw new Error("The call kept no ask.");
     const card = integrationApprovalCard(ask, { id: "task-1", title: "Record the intro" });
-    expect(card.body).toContain("data-inf-ask-paid");
+    expect(card.body).toContain("data-gm-ask-paid");
     expect(card.actions?.map((action) => action.id)).toEqual(["deny", "once"]);
   });
 });

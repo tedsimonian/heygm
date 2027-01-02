@@ -10,7 +10,7 @@ import type { ManagedPolicyOwner } from "./managedPolicy";
 
 /**
  * The yes at this computer (docs/managed-policy.md, "A yes on this
- * computer"): a window or phone controlling this first mate waits for its
+ * computer"): a window or phone controlling this GM waits for its
  * person while this computer's own policy asks; only this run writes it.
  */
 export function startLocalYes(options: {
@@ -45,7 +45,7 @@ export function startLocalYes(options: {
       const next = new LocalYesDoorServer({
         folder: options.paths.userData,
         yes: localYes,
-        crewShell: (group) => options.shellGroups.of(group),
+        studioShell: (group) => options.shellGroups.of(group),
       });
       door = next;
       void next.open().then(
@@ -70,7 +70,7 @@ export function startLocalYes(options: {
     ? localYes.addAsker(localYesNotices(localYes, host.notifications.ask))
     : undefined;
   // This computer's window shows its asks; a view never shows another computer's (`VIEW_PUSHES`).
-  const stopPush = localYes.subscribe(() => emit("inf:local-yes", localYes.state()));
+  const stopPush = localYes.subscribe(() => emit("gm:local-yes", localYes.state()));
   return {
     localYes,
     stop: () => {

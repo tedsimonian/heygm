@@ -350,7 +350,7 @@ export const customApiInputSchema = z.object({
    * as the token command it needs. Changing it checks no model.
    */
   allowanceReader: allowanceReaderCommandSchema.optional(),
-  /** Absent in connections saved before FI3-974. */
+  /** Absent in connections saved before an earlier task. */
   headers: z.array(customHeaderInputSchema).max(CUSTOM_API_MAX_HEADERS).default([]),
   approvedDestination: z.string().max(4096),
   // Legacy field name retained for saved-data compatibility; approves HTTP in any mode.
@@ -381,7 +381,7 @@ export const customApiInputSchema = z.object({
    */
   file: z.string().min(1).max(256).optional(),
   /**
-   * The first mate's computer's connection this one was approved from on a
+   * The GM's computer's connection this one was approved from on a
    * computer that runs work (its account id there), so that connection's
    * later edits reach it. A connection follows the file or the home, never both.
    */
@@ -395,8 +395,8 @@ export type CustomApiInput = z.infer<typeof customApiInputSchema>;
  */
 export const customApiConnectInputSchema = customApiInputSchema.omit({ mode: true }).extend({
   /**
-   * On a computer that runs work, Use or Approve again from one of the first
-   * mate's computer's connections: each model line whose check counts there,
+   * On a computer that runs work, Use or Approve again from one of the
+   * GM's computer's connections: each model line whose check counts there,
    * as that computer holds it, with what its check found. Never a key, a
    * secret or a fingerprint. Once the first of them passes its own check
    * here, each other one that this computer's model list names and whose
@@ -522,7 +522,7 @@ export const customApiViewSchema = z.object({
    */
   file: z.object({ name: z.string(), state: z.enum(["current", "changed", "missing"]) }).optional(),
   /**
-   * A connection approved from the first mate's computer's own, on a computer
+   * A connection approved from the GM's computer's own, on a computer
    * that runs work: its account id there, and whether what that computer
    * last sent still says what was approved here, as `file` says.
    */
@@ -534,7 +534,7 @@ export const customApiViewSchema = z.object({
       readsPictures: z.boolean().optional(),
       /** Its check saw it reason with no reasoning level sent. */
       reasonsOnItsOwn: z.boolean().optional(),
-      /** Its check that counts here is the first mate's computer's, taken on Use or Approve again. */
+      /** Its check that counts here is the GM's computer's, taken on Use or Approve again. */
       checkedOnHome: z.boolean().optional(),
       /**
        * Neither the person nor the catalog prices its input or output, so its
@@ -579,7 +579,7 @@ export const customApiViewSchema = z.object({
 });
 export type CustomApiView = z.infer<typeof customApiViewSchema>;
 /**
- * What the first mate's computer's own check of a model line says, beside
+ * What the GM's computer's own check of a model line says, beside
  * that line in each definition it sends: whether it counts for the line as
  * it stands, and what it found.
  */
@@ -620,15 +620,15 @@ export const customApiAddressSchema = z.object({
   exceptionOffered: z.boolean().optional(),
 });
 export type CustomApiAddress = z.infer<typeof customApiAddressSchema>;
-export const CUSTOM_API_PROVIDER_PREFIX = "fm-custom-";
+export const CUSTOM_API_PROVIDER_PREFIX = "gm-custom-";
 export function isCustomApiProvider(provider: string): boolean {
-  return /^fm-custom-[a-f0-9]{16}$/.test(provider);
+  return /^gm-custom-[a-f0-9]{16}$/.test(provider);
 }
 
 /**
  * The provider the usage report names for a custom model (docs/usage-report.md):
  * the name the person stated, else the company whose protocol the connection
- * speaks, never the connection's own `fm-custom-` id.
+ * speaks, never the connection's own `gm-custom-` id.
  */
 export function reportedProviderName(
   protocol: z.infer<typeof customProtocolSchema>,

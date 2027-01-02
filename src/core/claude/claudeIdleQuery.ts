@@ -114,10 +114,10 @@ export async function withIdleClaudeQuery<Q extends Pick<Query, "close">, T>(
     options: {
       cwd: options.cwd ?? process.cwd(),
       // The account's own login, or the machine's default, and nothing
-      // ambient - the same boundary a crewmate session runs under (claudeCli.ts).
+      // ambient - the same boundary a helper session runs under (claudeCli.ts).
       env: { ...claudeEnvFor(undefined, options.configDir), ...options.env },
       // The user's own machine-wide Claude configuration is theirs: the
-      // client answers as a crewmate run would see it.
+      // client answers as a helper run would see it.
       settingSources: [],
       ...(options.settings && Object.keys(options.settings).length > 0
         ? { settings: options.settings }

@@ -9,37 +9,37 @@ import { answerStack, inShown, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * INF-16612, the captain: "the card shows nothing, uh, that tells me the
- * crewmate is working. Um, because I haven't replied to the card, so there's
- * no thread where we show that spinner." A crewmate's card nobody replied
- * under shows a working row at its foot while the crewmate's turn runs, with
- * what it does in that turn; the row opens the task's Crewmate tab. When the turn
- * ends the row's room goes with it, the captain's reply on the change:
+ * The person: "the card shows nothing, uh, that tells me the
+ * helper is working. Um, because I haven't replied to the card, so there's
+ * no thread where we show that spinner." A helper's card nobody replied
+ * under shows a working row at its foot while the helper's turn runs, with
+ * what it does in that turn; the row opens the task's Helper tab. When the turn
+ * ends the row's room goes with it, the person's reply on the change:
  * "yeah i think we should close the gap".
  */
 
-/** The seeded crewmate task (tests/helpers/browserHomes/card-working-before-thread.ts). */
+/** The seeded helper task (tests/helpers/browserHomes/card-working-before-thread.ts). */
 const WORKING_TASK = "working-before-thread";
 const TITLE = "Plan: a bigger preview";
 const DOING = "Rendering the preview at 1280 px";
 const ROW = "Helper working, show its conversation";
 
-test("a crewmate's card with no thread shows its running turn at its foot and opens its Crewmate tab", async () => {
+test("a helper's card with no thread shows its running turn at its foot and opens its Helper tab", async () => {
   const home = subscribed(
     await seededHome({
       title: TITLE,
-      firstmateTitle: "Ship the login fix",
+      gmTitle: "Ship the login fix",
       doing: DOING,
       note: true,
     }),
   );
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  // The home under test runs no crewmate, so its record has no crew turn: the
+  // The home under test runs no helper, so its record has no studio turn: the
   // read gives the turn the span a running turn has, from before its Now
   // line to the read's end, as the home does while a turn runs.
-  const detailOf = home["inf:tasks:detail"] as (...request: unknown[]) => Promise<TaskDetail>;
-  bridge.answer("inf:tasks:detail", async (...request: unknown[]) => {
+  const detailOf = home["gm:tasks:detail"] as (...request: unknown[]) => Promise<TaskDetail>;
+  bridge.answer("gm:tasks:detail", async (...request: unknown[]) => {
     const detail = await detailOf(...request);
     const time = detail.time;
     if (!time) throw new Error("The seeded record has no time read");
@@ -54,16 +54,16 @@ test("a crewmate's card with no thread shows its running turn at its foot and op
       },
     };
   });
-  let board = home["inf:tasks:board"] as TaskBoard;
+  let board = home["gm:tasks:board"] as TaskBoard;
   const moveTask = (activity: "running" | "idle") => {
     board = {
       ...board,
       seq: board.seq + 1,
       tasks: board.tasks.map((task) => (task.id === WORKING_TASK ? { ...task, activity } : task)),
     };
-    bridge.push("inf:tasks", board);
+    bridge.push("gm:tasks", board);
     const row = board.tasks.find((task) => task.id === WORKING_TASK);
-    bridge.push("inf:event", {
+    bridge.push("gm:event", {
       type: "task_changed",
       taskId: WORKING_TASK,
       key: row?.key ?? "",
@@ -101,5 +101,5 @@ test("a crewmate's card with no thread shows its running turn at its foot and op
   await expect.element(row).toBeVisible();
   await userEvent.click(row);
   const front = shownStackEntry(useShellStore.getState());
-  expect(front && "crewmateTaskId" in front ? front.crewmateTaskId : undefined).toBe(WORKING_TASK);
+  expect(front && "helperTaskId" in front ? front.helperTaskId : undefined).toBe(WORKING_TASK);
 });

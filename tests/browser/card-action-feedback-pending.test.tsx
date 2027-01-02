@@ -17,7 +17,7 @@ import { openSize, openWindow } from "./window";
  * refusal says why and gives the choices back. Receipt alone lets the card
  * go. The answer is held as the test chooses, not on a timer, and a refusal
  * reaches the window as Electron hands it a handler's rejection, wrapped in
- * the remote method's name. One window with the first mate's card, in the
+ * the remote method's name. One window with the GM's card, in the
  * dark theme a fresh home opens on.
  */
 
@@ -28,7 +28,7 @@ const ACTIONS: CardAction[] = [
   { id: "choose", label: CHOOSE },
   { id: "wait", label: WAIT },
 ];
-const HOOK = "data-fm-action"; // Firstmate 3000's hook, as a card saved before the rename writes it.
+const HOOK = "data-inf-action"; // HeyGM's hook, as a card saved before the rename writes it.
 const BODY = `<p>Choose what happens next.</p><button ${HOOK}="choose">${CHOOSE}</button>`;
 
 const REQUEST_REASON = "The request could not be completed.";
@@ -79,8 +79,8 @@ test("pending card actions acknowledge at the first frame without shifting the r
   const bridge = fakeBridge(
     subscribed(await seededHome({ title: CHOOSE_TITLE, body: BODY, actions: ACTIONS })),
   );
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  const act = hold(bridge, "inf:cards:act", {});
+  bridge.answer("gm:cards:seen-update", { ok: true });
+  const act = hold(bridge, "gm:cards:act", {});
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => document.body.dataset.theme).toBe("dark");

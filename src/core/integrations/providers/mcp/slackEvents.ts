@@ -20,7 +20,7 @@ import { retryAfterMs } from "./slack";
  * Its summary names the conversation, the author, the time, the message's
  * link and its thread, never its words: whoever reads it reads the message
  * through Slack's own tools, under their rules. The person's own messages
- * are left out, since every send of the crew is the person's too, and a
+ * are left out, since every send of the studio is the person's too, and a
  * rule that answers in the conversation it listens to would otherwise hear
  * its own answer.
  */

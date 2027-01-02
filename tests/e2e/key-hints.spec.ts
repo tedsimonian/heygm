@@ -17,8 +17,8 @@ import {
 } from "./windowKeys";
 
 /**
- * A control's label teaches its command's key as it is now (INF-3019's plan,
- * direction A, guard; docs/keyboard.md, "Key hints"; the captain: "the
+ * A control's label teaches its command's key as it is now (a plan,
+ * direction A, guard; docs/keyboard.md, "Key hints"; the person: "the
  * tooltip should include the current keyboard shortcut assigned to the
  * button"): a person gives Open Automation a key in Keyboard settings and
  * the Open button of Automatic jobs in Settings names it on rest, gives it

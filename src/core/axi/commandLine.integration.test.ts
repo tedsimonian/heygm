@@ -4,7 +4,7 @@ import { mulberry32, pick } from "../../../tests/helpers/generatedCalls";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { NotPlainCommand, shellCommands } from "./commandLine";
 
-// Intent: INF-10069's approved plan, part `firstmate-commands`: the first mate has no shell and
+// Intent: An approved plan, part `gm-commands`: the GM has no shell and
 // writes its commands as a shell line. Its rule: a line the app reads splits into the commands and
 // words a shell splits it into, checked here against bash itself.
 

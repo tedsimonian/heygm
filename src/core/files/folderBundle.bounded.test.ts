@@ -22,7 +22,7 @@ afterEach(() => {
 });
 
 /**
- * The outside request's ask (INF-15297's approved plan, part folder-elsewhere),
+ * The outside request's ask (an approved plan, part folder-elsewhere),
  * as one rule: for every folder shape below, the copy has exactly the
  * folder's branches and tags at the same commits, the same checkout, and
  * every file git does not ignore as it is on disk, nothing staged; the

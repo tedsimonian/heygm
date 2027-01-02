@@ -3,16 +3,15 @@ import { existsSync, mkdirSync, realpathSync, writeFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { dirname, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
+import { joinHome } from "../../src/core/workMode/join";
 import { AUTOMATIC_COMPUTER, placementReason } from "../../src/shared/placement";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
-import { waitForFirstmateIdle } from "./crew";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
@@ -30,13 +29,14 @@ import { seedQuotaFixture } from "./quotaFixtures";
 import { expandDock, expectRecordBody, expectRecordSized, pressRow, recordFrame } from "./rails";
 import { BASIS_EVIDENCE, BASIS_PROBE, basisPlacement } from "./scenarios/basisPlacement";
 import { starterFor } from "./starters";
+import { waitForGmIdle } from "./studio";
 import { pressWindowKey, typeInto } from "./windowKeys";
 
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 const MINI = "Mac mini";
 const GROK = starterFor("xai", "medium");
 
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 const apps: LaunchedApp[] = [];
 const restores: (() => void)[] = [];
 test.afterEach(async () => {
@@ -61,19 +61,19 @@ function projectWithOrigin(): string {
 }
 
 /**
- * A Grok key, the crew's one account (`automatic-placement.spec.ts` seeds
+ * A Grok key, the studio's one account (`automatic-placement.spec.ts` seeds
  * the same): its model answers at the stand-in. `dir` is an app's data
  * folder, the home's or the computer's.
  */
 function seedGrokKey(dir: string): void {
-  seedAccountStore(dir, "xai", "acct_crew");
-  seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
+  seedAccountStore(dir, "xai", "acct_studio");
+  seedAccountAuth(dir, "xai", "acct_studio", { xai: { type: "api_key", key: "disposable-key" } });
   seedAccountRegistry(dir, [
     {
-      id: "acct_crew",
+      id: "acct_studio",
       providerId: "xai",
       kind: "api_key",
-      label: "Crew",
+      label: "Studio",
       enabled: true,
       createdAt: 1,
     },
@@ -116,7 +116,7 @@ async function homeAndComputer() {
   const { page } = app;
   // Both users read this one physical computer. Under a full parallel run
   // its real processor stays busy, and Automatic rightly waits for room, so
-  // replay INF-1129's recorded available counters in the app and the helper.
+  // replay an earlier task's recorded available counters in the app and the helper.
   await (await holdCpuBusy(app))();
   await expect
     .poll(() => homeReading(app), { timeout: 90_000 })
@@ -138,7 +138,7 @@ async function homeAndComputer() {
   });
   if (!joined.ok) throw new Error(joined.reason);
   await expect.poll(() => homeReading(app)).toMatchObject({ status: "fresh" });
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -165,9 +165,9 @@ async function homeAndComputer() {
 
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
   if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);
@@ -190,7 +190,7 @@ async function started(page: Page, title: string): Promise<{ key: string; id: st
 }
 
 /**
- * INF-1870 approved: one direct answered basis supplies a soft locality hint.
+ * An earlier task approved: one direct answered basis supplies a soft locality hint.
  * A real paired helper and isolated Git project prove Automatic execution,
  * retained evidence access, explicit override, fallback and the existing
  * record explanation. No real account, physical-network or load claim.
@@ -200,7 +200,7 @@ test("Automatic continues beside its basis, while explicit choice and unavailabl
   const { app, page, deviceId, dataDir } = await homeAndComputer();
   // Both computers read this one computer's real memory, beside the app, the helper and the
   // suite: a standard task asks 2 GiB above the margin, which GitHub's 7 GB Mac did not have
-  // spare (INF-6336), so the project declares tasks of the smallest size, which every computer
+  // spare, so the project declares tasks of the smallest size, which every computer
   // the suite runs on has room for.
   const { repo } = await page.evaluate(async (path) => {
     const result = await window.heygm.repos.setup({ kind: "adopt", path, name: "website" });
@@ -221,7 +221,7 @@ test("Automatic continues beside its basis, while explicit choice and unavailabl
     const words = `${BASIS_PROBE}: ${title}. ${evidence ?? ""}`.trim();
     await ask(app, words, [
       {
-        name: "spawn_crewmate",
+        name: "spawn_helper",
         args: {
           title,
           goal: words,

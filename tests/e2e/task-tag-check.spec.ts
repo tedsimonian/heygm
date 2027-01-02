@@ -1,12 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
-import { waitForFirstmateIdle } from "./crew";
 import { seedRepo } from "./githubStub";
 import { answerDecisionsWithJev, type JevStandIn, startJevStandIn } from "./jevStandIn";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -16,6 +15,7 @@ import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
 import { feedLine } from "./rails";
 import { openSettingsPlace } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
@@ -46,9 +46,9 @@ function judge(id: string, state: Record<string, unknown>): string {
 
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
   if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);

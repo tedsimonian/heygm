@@ -85,11 +85,11 @@ export function RoadMap({ game }: { game: GameView }) {
   const here = PATH_STEPS.indexOf(journey.step);
   const reached = here >= PATH_STEPS.indexOf("build");
   return (
-    <nav className="fm-map" aria-label={m.shellNavPath()} style={place(journey.step)}>
+    <nav className="gm-map" aria-label={m.shellNavPath()} style={place(journey.step)}>
       <svg
         viewBox={`0 0 ${BOARD.width} ${BOARD.height}`}
         preserveAspectRatio="none"
-        className="fm-map-wires"
+        className="gm-map-wires"
         aria-hidden="true"
       >
         <path d={WIRE} />
@@ -101,7 +101,7 @@ export function RoadMap({ game }: { game: GameView }) {
         />
         <path d="M440 270V244H200V270" data-back="" />
       </svg>
-      <p className="fm-map-round" data-game-round={journey.round}>
+      <p className="gm-map-round" data-game-round={journey.round}>
         <PixelIcon name="loop" />
         {reached ? m.gameRound({ number: formatNumber(journey.round) }) : m.gameRounds()}
       </p>
@@ -115,7 +115,7 @@ export function RoadMap({ game }: { game: GameView }) {
           game={game}
         />
       ))}
-      <span className="fm-map-gm" aria-hidden="true">
+      <span className="gm-map-gm" aria-hidden="true">
         <GmPicture face="rest" small />
       </span>
     </nav>
@@ -146,7 +146,7 @@ function Step({
   return (
     <button
       type="button"
-      className="fm-map-step"
+      className="gm-map-step"
       style={place(id)}
       data-game-step={id}
       data-state={here ? "here" : state}
@@ -160,7 +160,7 @@ function Step({
         <Mark tone="need">{m.gameStateHere()}</Mark>
       ) : fresh && !next ? (
         // Only the next step says so; the ones after it are dimmed, and say it to a screen reader.
-        <span className="fm-game-hidden">{stateWord(state)}</span>
+        <span className="gm-game-hidden">{stateWord(state)}</span>
       ) : (
         <Mark tone={TONES[state] ?? "off"}>{fresh ? m.gameStateNext() : stateWord(state)}</Mark>
       )}
@@ -171,7 +171,7 @@ function Step({
 function Cartridge({ id }: { id: PathStepId }) {
   const { shell, screen } = shellOnPage(SHELL[id]);
   return (
-    <span className="fm-map-cartridge" style={shell} aria-hidden="true">
+    <span className="gm-map-cartridge" style={shell} aria-hidden="true">
       <svg
         style={screen}
         viewBox={`-1 -1 ${DOTS.columns + 2} ${DOTS.rows + 2}`}

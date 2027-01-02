@@ -7,8 +7,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The `cards-reader` part (scripts/android-test-plan.ts), what the iPhone's `testReaderCardUnsafeLine` checks (INF-6388,
- * the approved plan's piece 1): a card from an unsafe data reader, a crewmate that reads words anyone can write, says so
+ * The `cards-reader` part (scripts/android-test-plan.ts), what the iPhone's `testReaderCardUnsafeLine` checks (an earlier task,
+ * the approved plan's piece 1): a card from an unsafe data reader, a helper that reads words anyone can write, says so
  * under its title on the phone as on the Mac, in the app's words, in both appearances.
  *
  * Data: one decision from a reader task (`reader-card`). Completion: the card shows the unsafe data line in the app's

@@ -25,26 +25,26 @@ function heldReads() {
 }
 
 // The task's ask: the send path moves what the model request does not need
-// behind it, so a captain's message does not wait on the source walk while
+// behind it, so a person's message does not wait on the source walk while
 // the source is as the newest read found it; the walk runs when that turn
 // ends. An update or a move of the source still waits for a fresh read.
 describe("SourceFactsRead", () => {
-  it("waits for the first read, then hands a captain's turn the newest facts at once and reads again after it", async () => {
+  it("waits for the first read, then hands a person's turn the newest facts at once and reads again after it", async () => {
     const held = heldReads();
     const source = new SourceFactsRead(held.read, () => "installed 0.8.16");
-    const first = source.forCaptain();
+    const first = source.forPerson();
     expect(held.walks).toHaveLength(1);
     held.walks[0]?.(facts("0.8.16"));
     expect(await first).toEqual(facts("0.8.16"));
 
     // No walk starts while the turn runs: its request goes out first.
-    expect(await source.forCaptain()).toEqual(facts("0.8.16"));
+    expect(await source.forPerson()).toEqual(facts("0.8.16"));
     expect(held.walks).toHaveLength(1);
     source.turnEnded();
     expect(held.walks).toHaveLength(2);
     held.walks[1]?.(facts("0.8.16"));
     await Promise.resolve();
-    expect(await source.forCaptain()).toEqual(facts("0.8.16"));
+    expect(await source.forPerson()).toEqual(facts("0.8.16"));
     expect(held.walks).toHaveLength(2);
   });
 
@@ -52,25 +52,25 @@ describe("SourceFactsRead", () => {
     const held = heldReads();
     let stamp = "installed 0.8.16";
     const source = new SourceFactsRead(held.read, () => stamp);
-    const first = source.forCaptain();
+    const first = source.forPerson();
     held.walks[0]?.(facts("0.8.16"));
     await first;
     stamp = "installed 0.8.17";
-    const updated = source.forCaptain();
+    const updated = source.forPerson();
     expect(held.walks).toHaveLength(2);
     held.walks[1]?.(facts("0.8.17"));
     expect(await updated).toEqual(facts("0.8.17"));
 
     const unstamped = heldReads();
     const plain = new SourceFactsRead(unstamped.read);
-    const one = plain.forCaptain();
+    const one = plain.forPerson();
     unstamped.walks[0]?.(facts("0.8.16"));
     await one;
-    void plain.forCaptain();
+    void plain.forPerson();
     expect(unstamped.walks).toHaveLength(2);
   });
 
-  // INF-16825: a walk per drain and message piled about two dozen walks on
+  // A walk per drain and message piled about two dozen walks on
   // the disk threads before the first turn. Reads under one stamp share the
   // walk under way; a changed stamp still walks again.
   it("shares the walk under way among the start read, drains and messages while the stamp holds", async () => {
@@ -79,7 +79,7 @@ describe("SourceFactsRead", () => {
     const source = new SourceFactsRead(held.read, () => stamp);
     const boot = source.fresh();
     const drains = Array.from({ length: 10 }, () => source.fresh());
-    const messages = Array.from({ length: 4 }, () => source.forCaptain());
+    const messages = Array.from({ length: 4 }, () => source.forPerson());
     expect(held.walks).toHaveLength(1);
     held.walks[0]?.(facts("0.8.16"));
     for (const read of [boot, ...drains, ...messages]) expect(await read).toEqual(facts("0.8.16"));
@@ -91,7 +91,7 @@ describe("SourceFactsRead", () => {
     const updated = source.fresh();
     expect(held.walks).toHaveLength(3);
     // A message under the new stamp joins its walk.
-    const message = source.forCaptain();
+    const message = source.forPerson();
     expect(held.walks).toHaveLength(3);
     held.walks[2]?.(facts("0.8.17"));
     expect(await updated).toEqual(facts("0.8.17"));
@@ -99,7 +99,7 @@ describe("SourceFactsRead", () => {
     // The walk under the older stamp ends last and keeps nothing.
     held.walks[1]?.(facts("0.8.16"));
     expect(await later).toEqual(facts("0.8.16"));
-    expect(await source.forCaptain()).toEqual(facts("0.8.17"));
+    expect(await source.forPerson()).toEqual(facts("0.8.17"));
     expect(held.walks).toHaveLength(3);
   });
 

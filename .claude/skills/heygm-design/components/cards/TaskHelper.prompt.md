@@ -14,7 +14,7 @@ Words the person sends to the GM meanwhile carry the task, as for every shown ta
 **The dialect is Claude Code's**, built in, with no setting.
 The transcript is `--font-mono` `--text-sm` at line height 1.6 in `--fg-2`, on one grid: a 16 px mark column, `--space-2` apart, then the line, starting 20 px in from the card's edge with everything else the card draws.
 The marks are drawn in SVG, never typed, but for the `>`: a 6 px dot before each thing the helper said or did, a 12 px elbow before what a call answered, and a mono `>` before each line it was sent.
-A mark is `--fg-3`; it takes `--hot` on a call that is running and on the words the helper is writing now, `--captain` before the person's own line, and `--danger` beside a stopped or failed turn.
+A mark is `--fg-3`; it takes `--hot` on a call that is running and on the words the helper is writing now, `--person` before the person's own line, and `--danger` beside a stopped or failed turn.
 
 **Its lines**, oldest at the top, `--space-2` above the brief, each of the helper's words, each call and each line it was sent, and 2 px above every other line:
 
@@ -26,7 +26,7 @@ A mark is `--fg-3`; it takes `--hot` on a call that is running and on the words 
   An error's first line is `--danger`; a call that has not answered reads `running…` in the running turn, else `no result`; one that answered nothing reads `no output`.
 - An edit or a write: the elbow reads what it changed, `Added 3 lines, removed 1 line`, and its fold opens the diff: a `--line-1` box at `--radius-s`, `--text-xs`, each line marked `+ ` in `--ok` on `--ok-dim`, `- ` in `--danger` on `--danger-dim`, or two spaces in `--fg-3` for a line it kept; separate edits sit a hairline apart, and past 80 lines the rest are counted.
 - A picture a call answered with, under its elbow: up to 240 px tall on `--bg-1` with a `--line-1` border at `--radius-s`, whole; a press shows it at its own size and another press brings it back.
-- A line it was sent, `>`: the person's in `--fg-1` after a `--captain` mark, their words alone, with a row under it for each picture or file they sent; the GM's and the app's after the micro label `GM` or `From the app`, drawn in capitals, their first line with a fold to the rest.
+- A line it was sent, `>`: the person's in `--fg-1` after a `--person` mark, their words alone, with a row under it for each picture or file they sent; the GM's and the app's after the micro label `GM` or `From the app`, drawn in capitals, their first line with a fold to the rest.
   A person's line the helper has not taken yet ends in `queued`, `--text-xs` `--warn`, or `never delivered` once the task closed first.
 - The app's own tools as blocks, a dot then a `--line-1` box at `--radius-m`, `--space-2` by `--space-3`, in the UI face at `--text-sm`, its label the mono micro label in `--fg-3`, drawn in capitals:
   - `Plan · 2 of 4` with the note's words in `--fg-1` and each item with the record's own plan mark (a check, a lit ring, a hollow ring, a dash), or `Progress` alone for a note with no plan;
@@ -44,7 +44,7 @@ It follows its end while the person reads there, and stays where the person scro
 
 **Under the transcript**, a `--line-1` hairline, then:
 
-- The status line, mono `--text-xs` `--fg-3`: a `StatusDot` and the state - `Working…` in `--hot` with the turn's age (`12s`, `4m 05s`), the `⌃C` KeyCap and `to interrupt`, then `Stop` as an `--accent` text button (`Stopping…` while it goes); the other states in `--fg-2`: `Paused · you hold its browser` (`captain` dot), `Waiting on you` (`warn`), `Idle` (`idle`).
+- The status line, mono `--text-xs` `--fg-3`: a `StatusDot` and the state - `Working…` in `--hot` with the turn's age (`12s`, `4m 05s`), the `⌃C` KeyCap and `to interrupt`, then `Stop` as an `--accent` text button (`Stopping…` while it goes); the other states in `--fg-2`: `Paused · you hold its browser` (`person` dot), `Waiting on you` (`warn`), `Idle` (`idle`).
 - The prompt: a box at `--radius-m` on `--surface-input` with a `--line-1` border, which takes `--line-2` and `--focus-ring` while it is focused; a mono `>` in `--accent`, the shared message field at `--text-sm` growing to six lines or to the room the card has left, then scrolling inside, a 24 px Add files button, and `to the art guy · ↩` in `--text-xs` `--fg-3` at its right.
   The box takes pasted, dropped and chosen pictures and files like the GM's input (`../voice/VoiceInput.prompt.md`, "Files"): the whole box is the drop target, its border `--accent` under a drop, and they wait as chips in one row above the line.
   Notes made with Point at on the task's running page wait above the box as queued notes (`TaskBrowser.prompt.md`, "Point at"); while any wait the caption reads `Send 1 note · ↩`, and Enter sends them with whatever is typed, or alone.
@@ -65,6 +65,6 @@ The dictation key records into the prompt while it has focus, the dictation mark
 Show Helper in command search shows this tab (`docs/keyboard.md`).
 
 **Words.**
-Every word the tab shows is in `CREWMATE_WORDS` (`src/shared/crewTranscript.ts`), plain and sentence case; the tool names and targets are the things themselves, in mono.
+Every word the tab shows is in `HELPER_WORDS` (`src/shared/studioTranscript.ts`), plain and sentence case; the tool names and targets are the things themselves, in mono.
 
-In the app this is `src/renderer/src/cards/CrewmateView.tsx` with its lines in `CrewmateLines.tsx`, styled in `crewmate.css`.
+In the app this is `src/renderer/src/cards/HelperView.tsx` with its lines in `HelperLines.tsx`, styled in `helper.css`.

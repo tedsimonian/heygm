@@ -4,7 +4,7 @@
  * open them: a group's pictures and its "+N" tile, a verified demo's Play
  * button with the recording's length under its poster (docs/card-authoring.md,
  * "Demo recordings"), and a diagram as a picture, its look written on each
- * element (INF-3107). `tagPictures()` makes each picture a click would open a
+ * element. `tagPictures()` makes each picture a click would open a
  * Tab stop once the host says it opens pictures (`caps.pictures`).
  */
 import {
@@ -50,8 +50,8 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   // which of that part's pictures it is: a place marked in the viewer is a note
   // on that part.
   function withPart(element, picture) {
-    var holder = element.closest("[data-inf-target]");
-    var start = holder ? holder.getAttribute("data-inf-target") : null;
+    var holder = element.closest("[data-gm-target]");
+    var start = holder ? holder.getAttribute("data-gm-target") : null;
     if (start === null || !/^\\d+$/.test(start)) return picture;
     picture.part = Number(start);
     if (holder !== element) {
@@ -61,11 +61,11 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
     return picture;
   }
   // The pictures a press on this one opens, and which of them it is: every
-  // picture of the body a press opens, in reading order (INF-7148), so a
+  // picture of the body a press opens, in reading order, so a
   // story's Before and After, each alone in its cell, are neighbours. A
   // picture inside a control and a demo's poster are never in it: a press
   // there does something else. Nor is the other theme's copy of a picture,
-  // which the frame stylesheet hides (data-inf-theme). Past the most one
+  // which the frame stylesheet hides (data-gm-theme). Past the most one
   // message carries, the set is the window around the pressed picture.
   var MAX_PICTURES = ${FRAME_MAX_PICTURES};
   function bodyPictures() {
@@ -75,9 +75,9 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
     for (var i = 0; i < found.length; i++) {
       var picture = found[i];
       if (picture.closest(PICTURE_CONTROL)) continue;
-      var themed = picture.closest("[data-inf-theme]");
-      if (themed && themed.getAttribute("data-inf-theme") !== shownTheme) continue;
-      var demo = demoOf(picture.closest("figure[data-inf-demo]"));
+      var themed = picture.closest("[data-gm-theme]");
+      if (themed && themed.getAttribute("data-gm-theme") !== shownTheme) continue;
+      var demo = demoOf(picture.closest("figure[data-gm-demo]"));
       if (demo && demo.poster === picture) continue;
       pictures.push(picture);
     }
@@ -106,8 +106,8 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   // counting spanned columns, else the nearest heading before it.
   function whereOf(picture) {
     // A Before and After pair the bridge drew keeps its side's header words (FRAME_COMPARE_SCRIPT).
-    var compared = picture.closest("[data-inf-compare-where]");
-    var side = compared ? compared.getAttribute("data-inf-compare-where") : "";
+    var compared = picture.closest("[data-gm-compare-where]");
+    var side = compared ? compared.getAttribute("data-gm-compare-where") : "";
     if (side) return side.slice(0, WHERE_MAX);
     var cell = picture.closest("td, th");
     var table = cell ? cell.closest("table") : null;
@@ -148,7 +148,7 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
     var picture = of ? partPictures(holder)[of - 1] : holder;
     if (!picture) return null;
     if (picture.tagName === "IMG") {
-      var demo = demoOf(picture.closest("figure[data-inf-demo]"));
+      var demo = demoOf(picture.closest("figure[data-gm-demo]"));
       return demo && demo.poster === picture ? null : pictureSet(picture);
     }
     if (picture.namespaceURI === SVG_SPACE && outermostDrawing(picture) === picture && isDiagram(picture)) {
@@ -157,7 +157,7 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
     return null;
   }
   function openPicture(picture) {
-    var demo = demoOf(picture.closest("figure[data-inf-demo]"));
+    var demo = demoOf(picture.closest("figure[data-gm-demo]"));
     if (demo && demo.poster === picture) {
       showDemo(demo, false);
       return;
@@ -168,14 +168,14 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   var DEMO_SOURCE = ${JSON.stringify(FRAME_DEMO_SOURCE)};
   var DEMO_CAPTION_MAX = ${FRAME_DEMO_CAPTION_MAX};
   function demoOf(figure) {
-    if (!figure || !figure.hasAttribute("data-inf-demo")) return null;
-    var src = figure.getAttribute("data-inf-demo") || "";
+    if (!figure || !figure.hasAttribute("data-gm-demo")) return null;
+    var src = figure.getAttribute("data-gm-demo") || "";
     var poster = figure.querySelector("img");
     if (src.indexOf(DEMO_SOURCE) !== 0 || !poster) return null;
-    return { figure: figure, src: src, poster: poster, sound: figure.getAttribute("data-inf-demo-sound") === "true" };
+    return { figure: figure, src: src, poster: poster, sound: figure.getAttribute("data-gm-demo-sound") === "true" };
   }
   function demoMs(figure) {
-    var ms = Math.round(Number(figure.getAttribute("data-inf-demo-duration")));
+    var ms = Math.round(Number(figure.getAttribute("data-gm-demo-duration")));
     return ms > 0 && ms < 600000 ? ms : 0;
   }
   function showDemo(demo, play) {
@@ -202,16 +202,16 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   // the figure's start tag, before its poster, and the next change draws it.
   function decorateDemos() {
     if (!document.body) return false;
-    var figures = document.querySelectorAll("figure[data-inf-demo]:not([data-inf-demo-ready])");
+    var figures = document.querySelectorAll("figure[data-gm-demo]:not([data-gm-demo-ready])");
     var drawn = false;
     for (var i = 0; i < figures.length; i++) {
       var demo = demoOf(figures[i]);
       if (!demo) continue;
-      figures[i].setAttribute("data-inf-demo-ready", "");
+      figures[i].setAttribute("data-gm-demo-ready", "");
       var seconds = Math.max(1, Math.round(demoMs(demo.figure) / 1000));
       var button = document.createElement("button");
       button.type = "button";
-      button.setAttribute("data-inf-demo-play", "");
+      button.setAttribute("data-gm-demo-play", "");
       button.setAttribute("aria-label", "Play the demo" + (demo.sound ? " with sound" : "") + ", " + seconds + (seconds === 1 ? " second" : " seconds"));
       button.textContent = "Play \u00b7 " + seconds + " s" + (demo.sound ? " \u00b7 sound" : "");
       demo.poster.insertAdjacentElement("afterend", button);
@@ -219,13 +219,13 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
     }
     return drawn;
   }
-  var PICTURE_CONTROL = "a, button, summary, label, [data-inf-action]";
-  var UNSHOWN_PICTURE = ".inf-pictures > img:nth-of-type(n+7)";
-  // A diagram (INF-3107): an inline drawing a press opens in the picture
+  var PICTURE_CONTROL = "a, button, summary, label, [data-gm-action]";
+  var UNSHOWN_PICTURE = ".gm-pictures > img:nth-of-type(n+7)";
+  // A diagram: an inline drawing a press opens in the picture
   // viewer, as a picture does - the outermost drawing in a figure, or one
   // drawn the width of what holds it. A small mark beside words, a drawing
   // inside a control and one in a caption are not diagrams.
-  var DRAWING_CONTROL = PICTURE_CONTROL + ", input, select, textarea, figcaption, [data-inf-tradeoff-pick]";
+  var DRAWING_CONTROL = PICTURE_CONTROL + ", input, select, textarea, figcaption, [data-gm-tradeoff-pick]";
   // A diagram's words: its drawn text, or an HTML text box inside it.
   var DRAWING_WORDS = "text, foreignObject";
   function outermostDrawing(element) {
@@ -238,7 +238,7 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   function isDiagram(drawing) {
     if (!drawing || drawing.closest(DRAWING_CONTROL)) return false;
     var figure = drawing.closest("figure");
-    if (figure && !figure.hasAttribute("data-inf-demo")) return true;
+    if (figure && !figure.hasAttribute("data-gm-demo")) return true;
     var holder = drawing.parentElement;
     if (!holder) return false;
     var space = getComputedStyle(holder);
@@ -294,11 +294,11 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
         if (/^on/i.test(element.attributes[a].name)) element.removeAttribute(element.attributes[a].name);
       }
       element.removeAttribute("tabindex");
-      element.removeAttribute("data-inf-picture");
+      element.removeAttribute("data-gm-picture");
       element.setAttribute("style", lookOf(from[i], from[i].namespaceURI === SVG_SPACE ? DRAWING_LOOK : DRAWING_WORDS_LOOK, families));
       // A still the stage part drew over shows in the picture, since the live
       // drawing beside it does not travel (docs/card-authoring.md, "The app's own stage").
-      if (from[i].hasAttribute("data-inf-stage-still")) element.style.removeProperty("display");
+      if (from[i].hasAttribute("data-gm-stage-still")) element.style.removeProperty("display");
     }
     scripts.forEach(function (script) { script.remove(); });
     var box = drawing.viewBox && drawing.viewBox.baseVal;
@@ -355,20 +355,20 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   function tagPictures() {
     decorateSounds();
     if (!caps.pictures || !document.body) return;
-    var pictures = document.querySelectorAll("img:not([data-inf-picture]):not([tabindex])");
+    var pictures = document.querySelectorAll("img:not([data-gm-picture]):not([tabindex])");
     var tagged = false;
     for (var i = 0; i < pictures.length; i++) {
       var picture = pictures[i];
       if (picture.closest(PICTURE_CONTROL) || picture.matches(UNSHOWN_PICTURE)) continue;
-      picture.setAttribute("data-inf-picture", "");
+      picture.setAttribute("data-gm-picture", "");
       picture.setAttribute("tabindex", "0");
       tagged = true;
     }
-    var drawings = document.querySelectorAll("svg:not([data-inf-picture]):not([tabindex])");
+    var drawings = document.querySelectorAll("svg:not([data-gm-picture]):not([tabindex])");
     for (var d = 0; d < drawings.length; d++) {
       var drawing = drawings[d];
       if (outermostDrawing(drawing) !== drawing || !isDiagram(drawing)) continue;
-      drawing.setAttribute("data-inf-picture", "");
+      drawing.setAttribute("data-gm-picture", "");
       drawing.setAttribute("tabindex", "0");
       tagged = true;
     }

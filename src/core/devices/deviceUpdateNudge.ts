@@ -27,7 +27,7 @@ import {
   sourceMatchCard,
   sourceMatchGap,
 } from "@shared/deviceUpdateNudge";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import {
   type PackageUpdateAddressQuestion,
@@ -39,28 +39,28 @@ import {
 import { RemoteLoginRefusedError } from "./remoteLogin";
 
 /**
- * A computer on an older Firstmate is updated by itself, and the card that
- * asks the captain to update it is only for what this computer cannot do
+ * A computer on an older GM is updated by itself, and the card that
+ * asks the person to update it is only for what this computer cannot do
  * alone (docs/devices.md, "Updating by itself" and "Another version, and
  * updating"). Both read the same typed comparison Settings -> Devices makes
  * (`DeviceView.otherVersion`). A computer this one can update with nothing
- * asked of the captain (`deviceUpdatesItself`) is updated once per gap this
- * run as it connects, its crew paused and carried on as for a click, and no
- * card goes up; one the captain answered Not now for that gap is left as
+ * asked of the person (`deviceUpdatesItself`) is updated once per gap this
+ * run as it connects, its studio paused and carried on as for a click, and no
+ * card goes up; one the person answered Not now for that gap is left as
  * they said. The card goes up when that update asks a password, does not go
  * through, or is not this computer's to do - once per gap, never again for a
  * reconnect that says the same. It comes down by itself once the computer
  * runs this computer's version, and stays down after Not now or Update it
  * for that gap - the answer carries the gap in its action id, so a restart
  * remembers it - until this computer or that one changes version. A refused
- * update raises it again once with the refusal in its body. The Firstmate is
+ * update raises it again once with the refusal in its body. The GM is
  * never asked to judge any of it.
  */
 
 export type DeviceUpdateNudgeOptions = {
   /** The devices as the home lists them, with what it reads of each right now. */
   devices: () => DeviceView[];
-  /** This computer's Firstmate version. */
+  /** This computer's GM version. */
   homeApp: () => string | undefined;
   /** The card stack's host cards: raise, withdraw, and what resolved one. */
   cards: {
@@ -69,20 +69,20 @@ export type DeviceUpdateNudgeOptions = {
     has(id: string): boolean;
     chosenAction(id: string): string | undefined;
   };
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   /**
    * Whether this computer's version is the one that did not start on that
    * computer (`Computers.failedHere`): no card asks to send it again.
    */
   failedHere?: (deviceId: string) => boolean;
   /**
-   * Whether the captain let that computer run this computer's source
+   * Whether the person let that computer run this computer's source
    * (`Computers.sourceAllowed`): one allowed is matched by itself, and one
    * not yet is asked once on its card.
    */
   sourceAllowed?: (deviceId: string) => boolean;
   /**
-   * Update, as the captain's click asks it (`Computers.update`): it answers
+   * Update, as the person's click asks it (`Computers.update`): it answers
    * the computer on the list once it is back, a question asked there (a
    * password, a changed host to confirm, an update address), or rejects
    * with what refused it.
@@ -193,7 +193,7 @@ export class DeviceUpdateNudge {
         this.options.cards.withdraw(id, "updated");
         if (device.inReach)
           this.options.broadcastEvent({
-            type: "firstmate_note",
+            type: "gm_note",
             text: `${deviceLabel(device)} runs ${HERE.this}'s version of HeyGM now.`,
           });
       }
@@ -205,7 +205,7 @@ export class DeviceUpdateNudge {
       this.refreshSource(device, other.source.commit, forced);
       return;
     }
-    // A computer on a newer Firstmate is this computer's to update.
+    // A computer on a newer GM is this computer's to update.
     if (other.than !== "older") {
       this.forget(deviceId, "the computer is not behind");
       return;
@@ -266,13 +266,12 @@ export class DeviceUpdateNudge {
       body: deviceUpdateBody(facts),
       actions: deviceUpdateActions(facts),
     });
-    if (first)
-      this.options.broadcastEvent({ type: "firstmate_note", text: deviceUpdateSeenLine(facts) });
+    if (first) this.options.broadcastEvent({ type: "gm_note", text: deviceUpdateSeenLine(facts) });
   }
 
   /**
    * A computer on another build than this computer's source (docs/devices.md,
-   * "Matching the home's build"): one the captain let run source is matched
+   * "Matching the home's build"): one the person let run source is matched
    * by itself once per commit; any other gets the card that asks once, which
    * stays down after Not now for that commit. A commit that did not start
    * there is never sent again.
@@ -317,13 +316,13 @@ export class DeviceUpdateNudge {
     this.options.cards.raise({ id, ...sourceMatchCard(facts) });
     if (first)
       this.options.broadcastEvent({
-        type: "firstmate_note",
+        type: "gm_note",
         text: m.devicesSourceSeenLine({ device: facts.device }),
       });
   }
 
   /** An update starting there clears what the last one's refusal said. */
-  updateSaid(event: Extract<FmEvent, { type: "device_update" }>): void {
+  updateSaid(event: Extract<GmEvent, { type: "device_update" }>): void {
     if (event.stage === "updating") this.refusals.delete(event.deviceId);
   }
 
@@ -341,7 +340,7 @@ export class DeviceUpdateNudge {
   }
 
   /**
-   * Updates the computer with nothing asked of the captain, its card down
+   * Updates the computer with nothing asked of the person, its card down
    * while it goes. Once it answers, the card goes where its version says: a
    * computer back on this computer's version has none, and one that asked a
    * password, or whose update did not go through, gets it, with what refused
@@ -371,7 +370,7 @@ export class DeviceUpdateNudge {
     );
   }
 
-  /** Whether the captain already answered the card for this gap. */
+  /** Whether the person already answered the card for this gap. */
   private remembered(id: string, gap: string, deviceId: string): boolean {
     const chosen = this.options.cards.chosenAction(id);
     if (

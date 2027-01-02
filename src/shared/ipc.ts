@@ -37,11 +37,11 @@ import {
   thisMacSchema,
 } from "./devices";
 import { dictationSettingsSchema } from "./dictation";
-import { fmEventSchema } from "./events";
-import { firstMatesViewSchema } from "./firstMates";
+import { gmEventSchema } from "./events";
 import { forgesViewSchema } from "./forges";
 import { gameDiarySchema } from "./game/diary";
 import { playerMailViewSchema } from "./game/playerPlaces";
+import { gmsViewSchema } from "./gms";
 import { homeMoveProgressSchema } from "./homeMove";
 import { integrationsViewSchema } from "./integrations";
 import {
@@ -80,10 +80,10 @@ import { voiceDownloadProgressSchema } from "./voice";
  * schemas for both directions: main validates the request args before the
  * handler runs, the preload validates the response before handing it to the
  * renderer. Raw Pi events never appear here - main normalizes them to the
- * FmEvent union first (docs/architecture.md section 4).
+ * GmEvent union first (docs/architecture.md section 4).
  *
  * Each channel also declares the SURFACE it belongs to (daemon study D0,
- * data/fm3000-daemon-process-study-s1 section 4.5):
+ * data/daemon-process-study-s1 section 4.5):
  *
  * - "core" channels are served by the application core, which knows nothing
  *   about the desktop shell. They are the protocol proper.
@@ -104,7 +104,7 @@ import { voiceDownloadProgressSchema } from "./voice";
  *   and anything that acts on this Mac's own screen. The connection refuses
  *   them, whatever the asker says.
  * - "work" channels are asked only by a computer that runs work, about a
- *   crewmate's conversation it holds for this home (src/shared/work.ts):
+ *   helper's conversation it holds for this home (src/shared/work.ts):
  *   the window and a view are refused them.
  */
 
@@ -133,7 +133,7 @@ const appInfoSchema = z.object({
 export type AppInfo = z.infer<typeof appInfoSchema>;
 
 const healthcheckChannels = {
-  "inf:app:healthcheck": {
+  "gm:app:healthcheck": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -214,7 +214,7 @@ export const HOST_INVOKE_CHANNELS = INVOKE_CHANNELS.filter(
 
 /**
  * Core channels a paired view may ask as well as this computer (see
- * ChannelReach): one rule for every view, whatever started its first mate
+ * ChannelReach): one rule for every view, whatever started its GM
  * (docs/connection.md, "Requests").
  */
 type ViewInvokeChannel = {
@@ -241,16 +241,16 @@ export const WORK_INVOKE_CHANNELS = CORE_INVOKE_CHANNELS.filter(isWorkInvokeChan
 /**
  * What only the person at this computer answers, in its own window
  * (docs/managed-policy.md, "A yes on this computer"): a command never
- * reaches them, as the crew's programs run commands.
+ * reaches them, as the studio's programs run commands.
  */
 export const PERSON_HERE_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>([
-  "inf:local-yes:answer",
-  "inf:local-yes:end",
+  "gm:local-yes:answer",
+  "gm:local-yes:end",
 ]);
 
 /**
  * Core channels only the window's own program asks, never its page nor the
- * captain's command: Join by its address's link, which stays in the main
+ * person's command: Join by its address's link, which stays in the main
  * process (docs/view.md, "Joining by its address"), and a reset's undoing
  * and a reset asked by a computer that controls this one, which each only
  * follow the system's own confirmation (docs/reset.md), and setting up an
@@ -261,13 +261,13 @@ export const PERSON_HERE_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<Core
  * `heygm-axi` reaches none (`commandReaches`).
  */
 export const PROGRAM_ONLY_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>([
-  "inf:devices:link-at",
-  "inf:app:reset-prepare",
-  "inf:secrets:paired-copy",
-  "inf:home-reset:start",
-  "inf:admin-step:home",
-  "inf:secrets:enroll-confirm",
-  "inf:own-window:secret-copy",
+  "gm:devices:link-at",
+  "gm:app:reset-prepare",
+  "gm:secrets:paired-copy",
+  "gm:home-reset:start",
+  "gm:admin-step:home",
+  "gm:secrets:enroll-confirm",
+  "gm:own-window:secret-copy",
 ]);
 
 /**
@@ -288,7 +288,7 @@ export function parseInvokeRequest<C extends InvokeChannel>(
 
 /**
  * Why a request was refused. A string over its limit names its field and
- * the limit, since a caller can fix that by itself (INF-7147: an MCP
+ * the limit, since a caller can fix that by itself (an MCP
  * server's long name read as "malformed request"); any other refusal stays
  * "malformed request", which says nothing of the request's shape.
  */
@@ -341,16 +341,16 @@ const recordedKeySchema = z.object({
 });
 export type RecordedKey = z.infer<typeof recordedKeySchema>;
 
-/** A page to open in a browser, by its address (`inf:app:open-page`). */
+/** A page to open in a browser, by its address (`gm:app:open-page`). */
 export const openPageSchema = z.object({ url: z.string().min(1).max(4096) }).strict();
 
-/** A return's id, as the first mate's computer names a waiting sign-in's (src/core/signInReturns.ts). */
+/** A return's id, as the GM's computer names a waiting sign-in's (src/core/signInReturns.ts). */
 export const signInReturnIdSchema = z.string().min(1).max(64);
 
 /**
- * A sign-in page whose browser comes back to the first mate's computer's
+ * A sign-in page whose browser comes back to the GM's computer's
  * loopback address at `port`, and the return's id
- * (`inf:app:sign-in-page`, src/core/signInReturns.ts).
+ * (`gm:app:sign-in-page`, src/core/signInReturns.ts).
  */
 export const signInPageSchema = z
   .object({
@@ -360,162 +360,162 @@ export const signInPageSchema = z
   })
   .strict();
 
-/** The sign-in a return waited for stopped waiting (`inf:app:sign-in-ended`). */
+/** The sign-in a return waited for stopped waiting (`gm:app:sign-in-ended`). */
 export const signInEndedSchema = z.object({ id: signInReturnIdSchema }).strict();
 
 /** Push channels (main to renderer). Payloads are validated in the preload. */
 export const pushContract = {
-  "inf:secrets:changed": { payload: z.object({}), surface: "core" },
+  "gm:secrets:changed": { payload: z.object({}), surface: "core" },
   /** A project's story changed: a page, a suggestion, or which task read what (docs/story.md). */
-  "inf:story:changed": { payload: z.object({}), surface: "core" },
-  "inf:event": { payload: fmEventSchema, surface: "core" },
+  "gm:story:changed": { payload: z.object({}), surface: "core" },
+  "gm:event": { payload: gmEventSchema, surface: "core" },
   // Desktop transport only: the core and paired computers keep individual events.
-  "inf:events": { payload: z.array(fmEventSchema), surface: "host" },
-  "inf:cards": { payload: cardsSnapshotSchema, surface: "core" },
+  "gm:events": { payload: z.array(gmEventSchema), surface: "host" },
+  "gm:cards": { payload: cardsSnapshotSchema, surface: "core" },
   // One card's thread, whole, after any message lands on it.
-  "inf:cards:thread": { payload: cardThreadSchema, surface: "core" },
+  "gm:cards:thread": { payload: cardThreadSchema, surface: "core" },
   // One open card's draft, whole, after a window changed it: a `live`
   // frame to each view whose hello lists `card-drafts`, never numbered or
   // kept (docs/connection.md, "Live pushes").
-  "inf:cards:draft": { payload: cardDraftSchema, surface: "core" },
+  "gm:cards:draft": { payload: cardDraftSchema, surface: "core" },
   // The playtester's whole view: a game waiting for a yes, one being played, or an engine found.
-  "inf:playtest:changed": { payload: playtestViewSchema, surface: "core" },
+  "gm:playtest:changed": { payload: playtestViewSchema, surface: "core" },
   // A picture of a game being built was taken, or its job closed: every diary, without the pictures.
-  "inf:game:building-changed": { payload: z.string(), surface: "core" },
-  "inf:game:mail-changed": { payload: playerMailViewSchema, surface: "core" },
-  "inf:game:diaries-changed": { payload: z.array(gameDiarySchema), surface: "core" },
-  // The captain clicked a card's notification: the window takes which card
-  // (`inf:cards:take-notified`) and brings it to the front (src/main/notifiedCard.ts).
-  "inf:cards:notified": { payload: z.object({}), surface: "host" },
-  "inf:auth:prompt": { payload: authPromptSchema, surface: "core" },
-  "inf:auth:notice": { payload: authNoticeSchema, surface: "core" },
-  "inf:quota": { payload: quotaSnapshotViewSchema, surface: "core" },
-  "inf:models:changed": { payload: okSchema, surface: "core" },
+  "gm:game:building-changed": { payload: z.string(), surface: "core" },
+  "gm:game:mail-changed": { payload: playerMailViewSchema, surface: "core" },
+  "gm:game:diaries-changed": { payload: z.array(gameDiarySchema), surface: "core" },
+  // The person clicked a card's notification: the window takes which card
+  // (`gm:cards:take-notified`) and brings it to the front (src/main/notifiedCard.ts).
+  "gm:cards:notified": { payload: z.object({}), surface: "host" },
+  "gm:auth:prompt": { payload: authPromptSchema, surface: "core" },
+  "gm:auth:notice": { payload: authNoticeSchema, surface: "core" },
+  "gm:quota": { payload: quotaSnapshotViewSchema, surface: "core" },
+  "gm:models:changed": { payload: okSchema, surface: "core" },
   // The live board, whole, rebuilt from SQLite after each commit and
-  // coalesced like inf:cards; `seq` orders pushes (task-system P3).
-  "inf:tasks": { payload: taskBoardSchema, surface: "core" },
+  // coalesced like gm:cards; `seq` orders pushes (task-system P3).
+  "gm:tasks": { payload: taskBoardSchema, surface: "core" },
   // After the first push the board rides as deltas on the same seq: what
   // changed since the last push, applied by the client, resynced from
-  // inf:tasks:board on a gap.
-  "inf:tasks:delta": { payload: taskBoardDeltaSchema, surface: "core" },
+  // gm:tasks:board on a gap.
+  "gm:tasks:delta": { payload: taskBoardDeltaSchema, surface: "core" },
   // Personal extensions: the whole snapshot on any change (a file saved, a
   // presence key written, a task on an extension starting or ending), and
   // one notice per store write so a panel re-reads only its own keys.
-  "inf:plugins:personal": { payload: personalSnapshotSchema, surface: "core" },
-  "inf:plugins:db": { payload: personalStoreChangeSchema, surface: "core" },
+  "gm:plugins:personal": { payload: personalSnapshotSchema, surface: "core" },
+  "gm:plugins:db": { payload: personalStoreChangeSchema, surface: "core" },
   // The app's own panels a view may draw, whole, when the set whose gate is open changes.
-  "inf:plugins:app-panels": { payload: appPanelsSchema, surface: "core" },
+  "gm:plugins:app-panels": { payload: appPanelsSchema, surface: "core" },
   // Dictation is changed only in Settings; every renderer reads the saved choice.
-  "inf:settings:dictation": { payload: dictationSettingsSchema, surface: "core" },
-  // The captain's preferences, whole, after every write: the value of the
-  // `shell.preferences` read, so the window applies a change the Firstmate
+  "gm:settings:dictation": { payload: dictationSettingsSchema, surface: "core" },
+  // The person's preferences, whole, after every write: the value of the
+  // `shell.preferences` read, so the window applies a change the GM
   // made the moment it lands (talk-to-personalize Step 1).
-  "inf:shell:preferences": { payload: shellPreferencesSchema, surface: "core" },
+  "gm:shell:preferences": { payload: shellPreferencesSchema, surface: "core" },
   // The two switches, whole, after every write (roadmap 1.4).
-  "inf:sharing": { payload: sharingViewSchema, surface: "core" },
+  "gm:sharing": { payload: sharingViewSchema, surface: "core" },
   // Cards shared as links and the allowance, whole, after every change (docs/card-links.md).
-  "inf:card-links": { payload: cardLinksViewSchema, surface: "core" },
+  "gm:card-links": { payload: cardLinksViewSchema, surface: "core" },
   // Which cards have votes and notes from their links, and how many, whole, after every change; never the words.
-  "inf:card-link-input": { payload: cardLinkInputCountsSchema, surface: "core" },
+  "gm:card-link-input": { payload: cardLinkInputCountsSchema, surface: "core" },
   // The release notes the app showed, whole, after a new one is shown.
-  "inf:release-notes": { payload: releaseNotesViewSchema, surface: "core" },
+  "gm:release-notes": { payload: releaseNotesViewSchema, surface: "core" },
   // The sign-ins where projects live, whole, after every change (PR 1.2).
-  "inf:forges": { payload: forgesViewSchema, surface: "core" },
+  "gm:forges": { payload: forgesViewSchema, surface: "core" },
   // The integrations, whole, after every change to one or to a sign-in it reads.
-  "inf:integrations": { payload: integrationsViewSchema, surface: "core" },
+  "gm:integrations": { payload: integrationsViewSchema, surface: "core" },
   // The whisper model download the renderer drives; the shell serves it.
-  "inf:voice:progress": { payload: voiceDownloadProgressSchema, surface: "core" },
+  "gm:voice:progress": { payload: voiceDownloadProgressSchema, surface: "core" },
   // Your devices, whole, after any change to the list or to what the home
   // reads of a computer that runs work (docs/devices.md, "Your devices").
-  "inf:computers:presence": { payload: z.array(computerPresenceSchema), surface: "core" },
-  "inf:devices": { payload: z.array(deviceViewSchema), surface: "core" },
-  "inf:computers:resources": { payload: computerResourcesSchema, surface: "core" },
+  "gm:computers:presence": { payload: z.array(computerPresenceSchema), surface: "core" },
+  "gm:devices": { payload: z.array(deviceViewSchema), surface: "core" },
+  "gm:computers:resources": { payload: computerResourcesSchema, surface: "core" },
   // Where devices find this Mac, whole, after it reads differently - the
-  // captain's choice, or this Mac's network moving (docs/devices.md).
-  "inf:devices:addresses": { payload: deviceAddressesSchema, surface: "core" },
+  // person's choice, or this Mac's network moving (docs/devices.md).
+  "gm:devices:addresses": { payload: deviceAddressesSchema, surface: "core" },
   // Built-in Tailscale device status, whole, after every state change.
-  "inf:devices:tailscale": { payload: tailscaleStatusSchema, surface: "core" },
-  // The first mate's computer's administrator policy changed (docs/managed-policy.md).
-  "inf:policy": { payload: managedPolicySchema, surface: "core" },
-  "inf:policy:worker": { payload: z.null(), surface: "core" },
-  "inf:devices:tailscale:devices": { payload: z.array(deviceTailscaleSchema), surface: "core" },
-  // Where moving the first mate to another computer stands, whole, at each
-  // change (docs/devices.md, "Moving the first mate").
-  "inf:home-move:progress": { payload: homeMoveProgressSchema, surface: "core" },
-  "inf:standby:views": { payload: standbyViewsSchema, surface: "core" },
+  "gm:devices:tailscale": { payload: tailscaleStatusSchema, surface: "core" },
+  // The GM's computer's administrator policy changed (docs/managed-policy.md).
+  "gm:policy": { payload: managedPolicySchema, surface: "core" },
+  "gm:policy:worker": { payload: z.null(), surface: "core" },
+  "gm:devices:tailscale:devices": { payload: z.array(deviceTailscaleSchema), surface: "core" },
+  // Where moving the GM to another computer stands, whole, at each
+  // change (docs/devices.md, "Moving the GM").
+  "gm:home-move:progress": { payload: homeMoveProgressSchema, surface: "core" },
+  "gm:standby:views": { payload: standbyViewsSchema, surface: "core" },
   // Macs nearby, whole, whenever the list reads differently while it is looked for.
-  "inf:devices:nearby": { payload: nearbyMacsViewSchema, surface: "core" },
+  "gm:devices:nearby": { payload: nearbyMacsViewSchema, surface: "core" },
   // Each computer that runs work and what it is signed in to, whole, after
   // every change; and one step of a sign-in running on one of them.
-  "inf:devices:sign-ins": { payload: z.array(deviceSignInsSchema), surface: "core" },
-  "inf:devices:sign-in": { payload: deviceSignInEventSchema, surface: "core" },
+  "gm:devices:sign-ins": { payload: z.array(deviceSignInsSchema), surface: "core" },
+  "gm:devices:sign-in": { payload: deviceSignInEventSchema, surface: "core" },
   // What this app is on its Mac, whole, after every change (docs/view.md).
-  "inf:devices:this-mac": { payload: thisMacSchema, surface: "host" },
-  // The first mates this computer keeps, whole, after every change and check.
-  "inf:devices:first-mates": { payload: firstMatesViewSchema, surface: "host" },
-  "inf:devices:local-tailscale": { payload: tailscaleStatusSchema, surface: "host" },
+  "gm:devices:this-mac": { payload: thisMacSchema, surface: "host" },
+  // The GMs this computer keeps, whole, after every change and check.
+  "gm:devices:gms": { payload: gmsViewSchema, surface: "host" },
+  "gm:devices:local-tailscale": { payload: tailscaleStatusSchema, surface: "host" },
   // A key this window heard for one of the shell's commands, by the command's id.
-  "inf:keyboard:command": { payload: shellCommandSchema, surface: "host" },
+  "gm:keyboard:command": { payload: shellCommandSchema, surface: "host" },
   // A movement command's key for the frame holding focus, named by the
   // frame the main process saw holding it (docs/keyboard.md, "Moving by a key of your own").
-  "inf:keyboard:move": { payload: moveKeySchema, surface: "host" },
+  "gm:keyboard:move": { payload: moveKeySchema, surface: "host" },
   // The window took a key for itself, which the page heard nothing of, nor any
   // key's release after it until the next goes down; which key stays unsaid.
-  "inf:keyboard:taken": { payload: z.object({}), surface: "host" },
+  "gm:keyboard:taken": { payload: z.object({}), surface: "host" },
   // The window's keys, whole, after every install.
-  "inf:keyboard:keymap": { payload: keymapSnapshotSchema, surface: "host" },
+  "gm:keyboard:keymap": { payload: keymapSnapshotSchema, surface: "host" },
   // A key pressed while Keyboard settings records one.
-  "inf:keyboard:recorded": { payload: recordedKeySchema, surface: "host" },
+  "gm:keyboard:recorded": { payload: recordedKeySchema, surface: "host" },
   // The key reminder's switch and the keys pressed, whole, after every change
   // (docs/keyboard.md, "The key reminder").
-  "inf:keyboard:reminders": { payload: keyRemindersSchema, surface: "host" },
+  "gm:keyboard:reminders": { payload: keyRemindersSchema, surface: "host" },
   // The window took a two-key shortcut's first key and waits for the second:
   // each pair that may follow, for the next-keys hint, or null once it stopped.
-  "inf:keyboard:next": { payload: nextKeysSchema, surface: "host" },
+  "gm:keyboard:next": { payload: nextKeysSchema, surface: "host" },
   // The card overlay's switch and key changed (docs/card-overlay.md).
-  "inf:overlay:settings": { payload: cardOverlaySchema, surface: "host" },
+  "gm:overlay:settings": { payload: cardOverlaySchema, surface: "host" },
   // The call another page of this program holds now, or null once none does (docs/live-voice.md).
-  "inf:call:shared": { payload: sharedCallSchema.nullable(), surface: "host" },
+  "gm:call:shared": { payload: sharedCallSchema.nullable(), surface: "host" },
   // To the page holding the call: what another page, or the mute key, asks of it.
-  "inf:call:asked": { payload: callAskSchema, surface: "host" },
+  "gm:call:asked": { payload: callAskSchema, surface: "host" },
   // The overlay's panel is going: its page settles its unsent words, then asks to hide.
-  "inf:overlay:leave": { payload: z.object({}), surface: "host" },
-  // The overlay is opening: the window lends its unsent message by answering `inf:composer:lent`.
-  "inf:composer:lend-ask": { payload: lendAskSchema, surface: "host" },
+  "gm:overlay:leave": { payload: z.object({}), surface: "host" },
+  // The overlay is opening: the window lends its unsent message by answering `gm:composer:lent`.
+  "gm:composer:lend-ask": { payload: lendAskSchema, surface: "host" },
   // The overlay went: the message it was lent comes back, taken only while the window's box is as it lent it.
-  "inf:composer:hand-back": { payload: lentDraftSchema, surface: "host" },
+  "gm:composer:hand-back": { payload: lentDraftSchema, surface: "host" },
   // Words are kept - the overlay went with words no window lent for, or a window typed in as they came
-  // gave them back: a window with an empty box takes them (`inf:composer:take-kept`).
-  "inf:composer:kept": { payload: z.object({}), surface: "host" },
+  // gave them back: a window with an empty box takes them (`gm:composer:take-kept`).
+  "gm:composer:kept": { payload: z.object({}), surface: "host" },
   // The window filled the screen or stopped filling it.
-  "inf:window:state": { payload: windowStateSchema, surface: "host" },
+  "gm:window:state": { payload: windowStateSchema, surface: "host" },
   // Someone came back to this computer or left it (src/main/presence.ts).
-  "inf:window:presence": { payload: presenceSchema, surface: "host" },
+  "gm:window:presence": { payload: presenceSchema, surface: "host" },
   // The fence the window asked for, behind every push it was sent before it.
-  "inf:window:fence": { payload: windowFenceSchema, surface: "host" },
+  "gm:window:fence": { payload: windowFenceSchema, surface: "host" },
   // One picture of a watched task's page, to whoever watches it alone: a
   // window here, or a connection as a `live` frame, never numbered or kept
   // (docs/task-browser.md, "The view"; docs/connection.md, "Live pushes").
-  "inf:browser:frame": { payload: taskBrowserFrameSchema, surface: "core" },
+  "gm:browser:frame": { payload: taskBrowserFrameSchema, surface: "core" },
   // A call's state, the voice's speech and its words, to the window or
   // connection that started it alone, unnumbered and never kept
   // (docs/live-voice.md, "Audio").
-  "inf:call:live": { payload: callLiveSchema, surface: "core" },
-  // A page the first mate would open in a browser for a view's request,
+  "gm:call:live": { payload: callLiveSchema, surface: "core" },
+  // A page the GM would open in a browser for a view's request,
   // such as a sign-in's, or any page when a command started it and nobody
   // sits at its computer: each computer that controls it opens the page
   // instead (docs/view.md, "Pages it would open").
-  "inf:app:open-page": { payload: openPageSchema, surface: "core" },
-  // A sign-in page whose browser comes back to the first mate's own loopback
+  "gm:app:open-page": { payload: openPageSchema, surface: "core" },
+  // A sign-in page whose browser comes back to the GM's own loopback
   // address, for each computer that controls it to open and catch its return
   // at that port, until the sign-in ends (docs/view.md, "A sign-in that
-  // returns to the first mate's computer").
-  "inf:app:sign-in-page": { payload: signInPageSchema, surface: "core" },
-  "inf:app:sign-in-ended": { payload: signInEndedSchema, surface: "core" },
-  // The captain's own input came from a paired phone or iPad: each window's
+  // returns to the GM's computer").
+  "gm:app:sign-in-page": { payload: signInPageSchema, surface: "core" },
+  "gm:app:sign-in-ended": { payload: signInEndedSchema, surface: "core" },
+  // The person's own input came from a paired phone or iPad: each window's
   // program untouched in the moments before says nobody is at its computer
-  // until its next touch (`inf:window:someone-here`; docs/phone-push.md).
-  "inf:window:captain-on-phone": { payload: z.strictObject({}), surface: "core" },
+  // until its next touch (`gm:window:someone-here`; docs/phone-push.md).
+  "gm:window:person-on-phone": { payload: z.strictObject({}), surface: "core" },
   ...ownWindowPushes,
 } as const;
 

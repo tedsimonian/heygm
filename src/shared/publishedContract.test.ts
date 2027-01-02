@@ -41,7 +41,7 @@ import {
 // This test reads docs/contract.json through CONTRACT_FILE, which the pull
 // request check's selector (scripts/unit-reach.ts) cannot see from here: a
 // regenerated contract that changed a pinned reach reached the merge batch
-// unread (INF-3545). This literal project-relative path declares that read.
+// unread. This literal project-relative path declares that read.
 // The selector reads it statically, never by importing a test; the first case
 // below keeps it the file CONTRACT_FILE names.
 const inventoryFiles = ["docs/contract.json"] as const;
@@ -110,7 +110,7 @@ describe("the published contract", () => {
     ).toBe(true);
   });
 
-  // INF-3545: a contract change must select this test on its pull request.
+  // A contract change must select this test on its pull request.
   it("declares the file it reads to the pull request check's selector", () => {
     expect(inventoryFiles).toContain(CONTRACT_FILE);
   });
@@ -123,10 +123,10 @@ describe("the published contract", () => {
     expect(Object.keys(published.pushes)).toEqual(CORE_PUSH_CHANNELS);
     for (const channel of HOST_INVOKE_CHANNELS)
       expect(published.requests).not.toHaveProperty(channel);
-    expect(published.requests["inf:cards:act"]).toMatchObject({ effect: "change", reach: "views" });
-    expect(published.requests["inf:feed:recent"]).toMatchObject({ effect: "read", reach: "views" });
-    expect(published.requests["inf:secrets:rehearse"]).toMatchObject({ reach: "home" });
-    expect(published.requests["inf:work:report"]).toMatchObject({
+    expect(published.requests["gm:cards:act"]).toMatchObject({ effect: "change", reach: "views" });
+    expect(published.requests["gm:feed:recent"]).toMatchObject({ effect: "read", reach: "views" });
+    expect(published.requests["gm:secrets:rehearse"]).toMatchObject({ reach: "home" });
+    expect(published.requests["gm:work:report"]).toMatchObject({
       effect: "change",
       reach: "work",
     });
@@ -146,9 +146,9 @@ describe("the published contract", () => {
   // docs/contract.md: checking for a kept copy and installing a package are separate capabilities.
   it("publishes the package route check separately from the install order", () => {
     expect(published.packageCopyOrders.change).toBe("package-kept-copy");
-    expect(Object.keys(published.packageCopyOrders.requests)).toEqual(["inf:package:copy-check"]);
+    expect(Object.keys(published.packageCopyOrders.requests)).toEqual(["gm:package:copy-check"]);
     expect(published.packageOrders.change).toBe("package-install-order");
-    expect(Object.keys(published.packageOrders.requests)).toEqual(["inf:package:install"]);
+    expect(Object.keys(published.packageOrders.requests)).toEqual(["gm:package:install"]);
   });
 
   describe("gives a standard validator a schema for every shape, on its own", () => {
@@ -179,14 +179,14 @@ describe("the published contract", () => {
 
   it("admits a request as the home does", () => {
     const cases = [
-      ["inf:cards:act", ["card-1", "approve", "chrome"], true],
-      ["inf:cards:act", ["card-1", "approve", "chrome", { gesture: 1 }, null], true],
-      ["inf:cards:act", ["card-1"], false],
-      ["inf:cards:act", ["card-1", "approve", "chrome", 1, 2, 3], false],
-      ["inf:cards:act", ["card-1", "approve", "tap"], false],
-      ["inf:feed:recent", [], true],
-      ["inf:feed:recent", ["more"], false],
-      ["inf:cards:close", ["card-1"], true],
+      ["gm:cards:act", ["card-1", "approve", "chrome"], true],
+      ["gm:cards:act", ["card-1", "approve", "chrome", { gesture: 1 }, null], true],
+      ["gm:cards:act", ["card-1"], false],
+      ["gm:cards:act", ["card-1", "approve", "chrome", 1, 2, 3], false],
+      ["gm:cards:act", ["card-1", "approve", "tap"], false],
+      ["gm:feed:recent", [], true],
+      ["gm:feed:recent", ["more"], false],
+      ["gm:cards:close", ["card-1"], true],
     ] as const;
     for (const [channel, args, admitted] of cases) {
       const home = (() => {
@@ -218,23 +218,23 @@ describe("the published contract", () => {
     const { access: _access, ...withoutAccess } = welcome;
     expect(home.safeParse(withoutAccess).success).toBe(false);
 
-    const line = validator(requestOf("inf:feed:recent").response);
+    const line = validator(requestOf("gm:feed:recent").response);
     expect(line.safeParse([{ kind: "ok", text: "Done", at: 1, addedLater: 2 }]).success).toBe(true);
     expect(line.safeParse([{ kind: "ok", at: 1 }]).success).toBe(false);
 
     // The home's own request to a computer that runs work, too.
     const home_ = validator(published.connection.homeFrame);
-    const invoke = { t: "invoke", id: 7, channel: "inf:session:roster", args: [] };
+    const invoke = { t: "invoke", id: 7, channel: "gm:session:roster", args: [] };
     expect(home_.safeParse(invoke).success).toBe(true);
-    const roster = validator(published.orders.requests["inf:session:roster"]?.request);
+    const roster = validator(published.orders.requests["gm:session:roster"]?.request);
     expect(roster.safeParse([]).success).toBe(true);
-    const prompt = validator(published.orders.requests["inf:session:prompt"]?.request);
+    const prompt = validator(published.orders.requests["gm:session:prompt"]?.request);
     const order = { orderId: "rows:1", task: "t1", text: "Go." };
     expect(prompt.safeParse([{ ...order, addedLater: true }]).success).toBe(true);
     expect(prompt.safeParse([{ task: "t1", text: "Go." }]).success).toBe(false);
   });
 
-  // INF-369 N3: the progress answer's shape never changes across majors, so a
+  // An earlier task N3: the progress answer's shape never changes across majors, so a
   // home following a download reads a state a later computer adds, as under way.
   it("reads a download's progress with a state a later computer adds, as this home and the file both do", () => {
     const later = { received: 104_857_600, total: 420_615_960, state: "resuming" };

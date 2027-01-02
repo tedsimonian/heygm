@@ -14,12 +14,12 @@ const builderRoot = dirname(
 const { validateSchema } = require(join(builderRoot, "out/util/config/schemaValidator.js"));
 const schema = require(join(builderRoot, "scheme.json"));
 
-// INF-816: exercise the actual build commands up to the packager boundary.
+// Exercise the actual build commands up to the packager boundary.
 // The stand-in packager stops before any signing; no Apple credential is used.
 it.each(["build-installer-fixtures.sh", "build-mac-dmg.sh"])(
   "%s disables the packager's duplicate notarization",
   (script) => {
-    const root = scratchDir("inf-installer-packaging-");
+    const root = scratchDir("gm-installer-packaging-");
     const scripts = join(root, "scripts");
     const bin = join(root, "bin");
     const fixtures = join(root, "tests/fixtures/installed-updates");
@@ -72,7 +72,7 @@ it.each(["build-installer-fixtures.sh", "build-mac-dmg.sh"])(
   },
 );
 
-// INF-643 run 39874845604: a submit cannot share the short status deadline.
+// An earlier task run 39874845604: a submit cannot share the short status deadline.
 // Replay the real early output from run 39712112107/job 119605613318 in a
 // local child that cannot finish until its output reaches the observer.
 // No Apple program or credential is involved; the existing 5 s cohort budget holds.
@@ -95,9 +95,9 @@ const root = ${JSON.stringify(root)};
 const starter = Number(process.argv[2]);
 // It reads its folder rather than watching it: under a busy file-change indexer
 // a watch event can arrive seconds past the test budget. A test that ends before writing
-// finish still removes this folder, and the stand-in leaves with it (INF-2570).
+// finish still removes this folder, and the stand-in leaves with it.
 // A test process that ends before its cleanup leaves the folder in place but
-// hands the stand-in to a new parent, and it leaves then too (INF-2571).
+// hands the stand-in to a new parent, and it leaves then too.
 const poll = setInterval(() => {
   if (!existsSync(root) || process.ppid !== starter) return clearInterval(poll);
   if (!existsSync(join(root, 'finish'))) return;
@@ -113,7 +113,7 @@ process.stdout.write(${JSON.stringify(received)});
 it.each(["complete", "journal-refused"] as const)(
   "streams upload output before process exit and handles %s without leaking the child",
   async (outcome) => {
-    const root = scratchDir("inf-notary-process-");
+    const root = scratchDir("gm-notary-process-");
     const script = uploadStandIn(root);
     let child: ReturnType<typeof spawn> | undefined;
     onTestFinished(() => {
@@ -150,10 +150,10 @@ it.each(["complete", "journal-refused"] as const)(
   },
 );
 
-// INF-2570: a stand-in left waiting for a finish that never came kept an
+// A stand-in left waiting for a finish that never came kept an
 // 8-processor, 7.8 GiB load reservation booked for six hours after its test ended.
 it("the upload stand-in exits once its scratch folder is removed", async () => {
-  const root = scratchDir("inf-notary-orphan-");
+  const root = scratchDir("gm-notary-orphan-");
   const child = spawn(process.execPath, [uploadStandIn(root), String(process.pid)], {
     stdio: ["ignore", "pipe", "inherit"],
   });
@@ -175,14 +175,14 @@ it("the upload stand-in exits once its scratch folder is removed", async () => {
 });
 
 // The other way a run left it behind: the process that started it ended before
-// its cleanup, so its folder stayed and nothing killed it (INF-2571). A starter
+// its cleanup, so its folder stayed and nothing killed it. A starter
 // stands in for that process, ending as soon as it has started the stand-in or
 // after its first output; the starter's output pipe reaches its end only once
 // the stand-in, which shares it, has exited too.
 it.each(["right after starting it", "after its first output"] as const)(
   "the upload stand-in exits once the process that started it ends %s",
   async (when) => {
-    const root = scratchDir("inf-notary-starter-");
+    const root = scratchDir("gm-notary-starter-");
     const starter = spawn(
       process.execPath,
       [

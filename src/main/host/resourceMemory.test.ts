@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   linuxFiguresFromMeminfo,
+  linuxStallFromPressure,
   type MacMemoryFacts,
   type MacMemoryReads,
   macMemoryFactsFrom,
@@ -9,6 +10,7 @@ import {
   memoryPressureStandIn,
   runningDistributionName,
   type WslExec,
+  withLinuxMemoryFacts,
   withMacMemoryFacts,
   wslMachineBelowInstalled,
   wslMachineFrom,
@@ -16,7 +18,7 @@ import {
 } from "./resourceMemory";
 
 /**
- * INF-213: the 4:10:05 PM vm_stat of this MacBook, page size 16 KiB as vm_stat
+ * The 4:10:05 PM vm_stat of this MacBook, page size 16 KiB as vm_stat
  * prints it. The saved sample omitted that header line; the parser reads it.
  */
 const MACBOOK_VM_STAT = `Mach Virtual Memory Statistics: (page size of 16384 bytes)
@@ -57,10 +59,10 @@ describe("macOS memory facts from the real 4:10:05 PM reading", () => {
   });
 });
 
-// Intent: INF-2108. A journey on a loaded Mac reads the level its launch
-// stands in, never that Mac's own, which woke its first mate mid-test.
+// Intent: A journey on a loaded Mac reads the level its launch
+// stands in, never that Mac's own, which woke its GM mid-test.
 describe("a stood-in memory pressure level", () => {
-  it("replaces macOS's level in a development run, and never in a packaged build", () => {
+  it("replaces the computer's level in a development run, and never in a packaged build", () => {
     const env = { HEYGM_MEMORY_PRESSURE: "normal" };
     expect(memoryPressureStandIn(env, false)).toBe("normal");
     expect(memoryPressureStandIn({ HEYGM_MEMORY_PRESSURE: " warning\n" }, false)).toBe("warning");
@@ -71,16 +73,47 @@ describe("a stood-in memory pressure level", () => {
 });
 
 /**
- * INF-16346: each Mac memory fact comes from the kernel when its native read
+ * A server with no swap:
+ * 276 of 3,897 MiB available and nothing stalled, which read as no level at all.
+ */
+describe("a Linux reading's memory level", () => {
+  const MIB = 1024 ** 2;
+  const server = { totalBytes: 3897 * MIB, freeBytes: 73 * MIB, availableBytes: 276 * MIB };
+  const meminfo = "SwapTotal:             0 kB\nSwapFree:              0 kB\n";
+  const stalls = (full: string) =>
+    `some avg10=31.20 avg60=4.10 avg300=0.90 total=5120000\nfull avg10=${full} avg60=2.00 avg300=0.40 total=2048000\n`;
+
+  it("is short with nothing stalled, critical once every task stalls, and normal with room", () => {
+    expect(withLinuxMemoryFacts(server, { meminfo, pressure: stalls("0.00") })).toEqual({
+      ...server,
+      swapUsedBytes: 0,
+      memoryPressure: "warning",
+    });
+    const level = (base: typeof server, full: string) =>
+      withLinuxMemoryFacts(base, { meminfo, pressure: stalls(full) }).memoryPressure;
+    expect(level(server, "24.50")).toBe("critical");
+    expect(level({ ...server, availableBytes: 3451 * MIB }, "24.50")).toBe("normal");
+  });
+
+  it("keeps its level when the kernel gives neither file, and takes a stood-in one", () => {
+    const none = { meminfo: null, pressure: null };
+    expect(withLinuxMemoryFacts(server, none)).toEqual({ ...server, memoryPressure: "warning" });
+    expect(withLinuxMemoryFacts(server, none, "normal").memoryPressure).toBe("normal");
+    expect(linuxStallFromPressure("some avg10=1.00 avg60=0.00\n")).toBeUndefined();
+  });
+});
+
+/**
+ * Each Mac memory fact comes from the kernel when its native read
  * answers, otherwise from its own command, and only a failed field starts a
  * program; a stood-in pressure is never replaced and reads neither. Every
  * combination of native and command outcomes for the three fields, with and
  * without a stand-in and with no native binding at all, runs on the real
  * reader. Native figures are the Mac mini's (macMemoryNative.test.ts); the
  * command texts are the MacBook's vm_stat above, `sysctl` level 2 and its
- * 6451.20M swap from INF-1621.
+ * 6451.20M swap from an earlier task.
  */
-describe("rule: a failed native field reads only its own command (INF-16346)", () => {
+describe("rule: a failed native field reads only its own command", () => {
   const FIELDS = ["pages", "pressure", "swap"] as const;
   type Field = (typeof FIELDS)[number];
   type NativeOutcome = "answers" | "misses" | "throws";

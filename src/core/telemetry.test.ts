@@ -24,7 +24,7 @@ const INSTALL_ID = "3f2b8c1e-5a4d-4e7f-9b21-0c6d8e4f1a27";
  * A release build bakes where Diagnostics go into the main bundle through
  * electron.vite.config.ts's `define`, which replaces only the exact
  * expressions it names. The bug this guards (found in the HeyGM rename,
- * FI3-1790): the build-time reads went through a setting reader, so no
+ * an earlier task): the build-time reads went through a setting reader, so no
  * expression matched, and every packaged app read its own empty environment
  * at run time and sent nothing.
  */
@@ -46,21 +46,12 @@ describe("the build-time Diagnostics destination", () => {
     }
   }
 
-  it("is baked from the release variables under either name", async () => {
+  it("is baked from the release variables", async () => {
     const host = "https://umami.example.test";
     const id = "11111111-2222-3333-4444-555555555555";
-    for (const prefix of ["HEYGM_", "FM3000_"]) {
-      const code = await built({
-        [`${prefix}UMAMI_HOST`]: host,
-        [`${prefix}UMAMI_WEBSITE_ID`]: id,
-      });
-      expect(code, prefix).toMatch(
-        new RegExp(`getBuildTimeUmamiHost\\(\\) \\{\\s+return "${host}"`),
-      );
-      expect(code, prefix).toMatch(
-        new RegExp(`getBuildTimeUmamiWebsiteID\\(\\) \\{\\s+return "${id}"`),
-      );
-    }
+    const code = await built({ HEYGM_UMAMI_HOST: host, HEYGM_UMAMI_WEBSITE_ID: id });
+    expect(code).toMatch(new RegExp(`getBuildTimeUmamiHost\\(\\) \\{\\s+return "${host}"`));
+    expect(code).toMatch(new RegExp(`getBuildTimeUmamiWebsiteID\\(\\) \\{\\s+return "${id}"`));
   });
 });
 
@@ -149,7 +140,7 @@ describe("createTelemetryClient", () => {
     expect(calls[0]?.url).toBe("https://a.example.com/api/send");
     expect(JSON.parse(calls[0]?.body ?? "")).toEqual(body);
     // The header names the build, the same on every install of it.
-    expect(calls[0]?.userAgent).toBe("firstmate-3000/1.0.0 telemetry");
+    expect(calls[0]?.userAgent).toBe("heygm/1.0.0 telemetry");
   });
 
   it("refuses, unsent, any body outside the policy - whoever built it", async () => {
@@ -165,7 +156,7 @@ describe("createTelemetryClient", () => {
     });
     const body = buildDiagnosticBody(
       { websiteID: "site-1", version: "1.0.0" },
-      { name: "main_agent_turn_end", data: { trigger: "captain" } },
+      { name: "main_agent_turn_end", data: { trigger: "person" } },
       INSTALL_ID,
       Date.UTC(2026, 8, 22, 15),
     );
@@ -178,7 +169,7 @@ describe("createTelemetryClient", () => {
       },
       {
         ...body,
-        payload: { ...payload, name: "conversation", url: "app://firstmate-3000/conversation" },
+        payload: { ...payload, name: "conversation", url: "app://heygm/conversation" },
       },
       { ...body, payload: { ...payload, id: "kun@example.com" } },
       { ...body, payload: { ...payload, language: "en-US" } },
@@ -213,8 +204,8 @@ describe("buildDiagnosticBody", () => {
       payload: {
         website: "site-1",
         hostname: "app",
-        title: "Firstmate 3000",
-        url: "app://firstmate-3000/main_agent_turn_failed",
+        title: "HeyGM",
+        url: "app://heygm/main_agent_turn_failed",
         name: "main_agent_turn_failed",
         data: { trigger: "operation", reason: "time_limit", version: "0.1.0" },
         timestamp: Math.floor(at / 1000),
@@ -224,7 +215,7 @@ describe("buildDiagnosticBody", () => {
     });
   });
 
-  // INF-2631: a phone's event goes under the phone's names on the same site, and the wire holds each
+  // A phone's event goes under the phone's names on the same site, and the wire holds each
   // event to its own pair, so neither series can borrow the other's.
   it("puts a phone's event under hostname ios and title HeyGM, and refuses the names swapped", () => {
     const at = Date.UTC(2026, 10, 5, 8);
@@ -248,8 +239,8 @@ describe("buildDiagnosticBody", () => {
       at,
     ).payload as Record<string, unknown>;
     for (const swapped of [
-      { ...payload, hostname: "app", title: "Firstmate 3000" },
-      { ...payload, url: "app://firstmate-3000/ios_launch" },
+      { ...payload, hostname: "app", title: "HeyGM" },
+      { ...payload, url: "app://heygm/ios_launch" },
       { ...computer, hostname: "ios", title: "HeyGM" },
     ])
       expect(diagnosticBodyViolation({ ...body, payload: swapped })).not.toBeNull();

@@ -75,7 +75,7 @@
   "mergeRuleWorkflows": "required workflows",
   "mergeSentForReview": "Sent {change} for review; {place} asked {who}.",
   "mergeSentForReviewUnnamed": "Sent {change} for review on {place}.",
-  "mergeSetByFirstMate": "Set by your GM for this task.",
+  "mergeSetByGm": "Set by your GM for this task.",
   "mergeSetInProject": "Set in this project's settings.",
   "mergeStartHoldChanged": "Your direction {id} changed or was retired after this task started, so this merge asks you.",
   "mergeStartHoldRisk": "This change's risk ratings do not meet the risk rule in your direction {id}, so this merge asks you.",

@@ -5,13 +5,13 @@ import type { CoreInvokeChannel } from "@shared/ipc";
 import { readKeepingUnknown } from "@shared/openLists";
 
 /**
- * A window's card notifications for a first mate in another program
+ * A window's card notifications for a GM in another program
  * (docs/view.md, "Notifications"): the same notifier reads the card pushes
- * that first mate sends, and posts on the computer the window is on, while
+ * that GM sends, and posts on the computer the window is on, while
  * no window here is in front. A window on another computer posts this
- * way, and so does the window opened beside a first mate a command
+ * way, and so does the window opened beside a GM a command
  * started, which never posts itself (docs/run.md, "The window opened
- * beside it"). The switch is the first mate's: it is read before each one,
+ * beside it"). The switch is the GM's: it is read before each one,
  * and unknown is off.
  */
 export class ViewNotices {
@@ -29,16 +29,16 @@ export class ViewNotices {
     });
   }
 
-  /** One `inf:cards` push. */
+  /** One `gm:cards` push. */
   observe(payload: unknown): void {
     const cards = readKeepingUnknown(cardsSnapshotSchema, payload);
     if (cards.success) this.notifier.observe(cards.data);
   }
 
-  /** What the first mate shows now, so the next card it gains is news here. */
+  /** What the GM shows now, so the next card it gains is news here. */
   async seed(): Promise<void> {
     try {
-      const cards = readKeepingUnknown(cardsSnapshotSchema, await this.ask("inf:cards:list", []));
+      const cards = readKeepingUnknown(cardsSnapshotSchema, await this.ask("gm:cards:list", []));
       if (cards.success) this.notifier.seed(cards.data);
     } catch {
       // The next push seeds it instead.
@@ -58,7 +58,7 @@ export class ViewNotices {
   private async post(notification: { title: string; body: string; cardId: string }): Promise<void> {
     let on: unknown = false;
     try {
-      on = await this.ask("inf:settings:notifications:get", []);
+      on = await this.ask("gm:settings:notifications:get", []);
     } catch {
       return;
     }

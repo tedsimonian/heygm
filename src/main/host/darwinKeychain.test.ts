@@ -154,7 +154,7 @@ describe("darwin Keychain host: a locked store", () => {
     expect(ran).toBe(false);
   });
 
-  it("INF-2321: uses Apple first only after the one item's access rules allow it", async () => {
+  it("uses Apple first only after the one item's access rules allow it", async () => {
     const reads: string[] = [];
     const readTrusted = async (account: string, keychainPath: string): Promise<TrustedToolRead> => {
       reads.push(`${account}:${keychainPath}`);
@@ -191,7 +191,7 @@ describe("darwin Keychain host: a locked store", () => {
     expect(reads).toEqual(["interaction:false", "presence", `kun:${STORE}`]);
   });
 
-  it("INF-2321: a failed Apple read stays retryable without a direct value read", async () => {
+  it("a failed Apple read stays retryable without a direct value read", async () => {
     const calls: string[] = [];
     const keychain = createDarwinKeychain(
       {
@@ -208,7 +208,7 @@ describe("darwin Keychain host: a locked store", () => {
     expect(calls).toEqual(["interaction:false", "presence"]);
   });
 
-  it("INF-2321: locked, unknown and other-service items never reach the Apple reader", async () => {
+  it("locked, unknown and other-service items never reach the Apple reader", async () => {
     const other = { service: "another service", account: "kun" };
     for (const { query, states } of [
       { query: QUERY, states: [true, undefined] },

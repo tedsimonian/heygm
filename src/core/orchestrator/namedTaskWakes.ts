@@ -7,7 +7,7 @@ import type { KindWords, TypedWake } from "./wakes";
 
 /**
  * A task an open decision card names changed after the card's latest
- * revision (INF-16227, part card-facts-wake): its author hears it once and
+ * revision (part card-facts-wake): its author hears it once and
  * judges whether the card still holds. The host reads only typed facts - the
  * exact keys in what the card's author wrote (`taskKeysIn`, past the regions
  * the host draws on the card), the task record's times, the typed start
@@ -54,7 +54,7 @@ export const NAMED_TASK_WORDS: KindWords<NamedTaskFacts> = {
     const when = (at: number) => formatServedLocalTime(at, options?.timeZone);
     const { key, title } = facts.task;
     // i18n-exempt: served only to the card author's model, which reads English
-    return `[fm-op] ${namedTaskLead(facts.card.title)} (${facts.card.id}) names ${key} "${title}". At ${when(facts.at)}, ${key} ${CHANGE_WORDS[facts.change]}. You last revised the card before that, at ${when(facts.card.revisedAt)}. Re-read the card and revise it under the same id if what it says about ${key} no longer holds; if it still holds, leave the card as it is.`;
+    return `[gm-op] ${namedTaskLead(facts.card.title)} (${facts.card.id}) names ${key} "${title}". At ${when(facts.at)}, ${key} ${CHANGE_WORDS[facts.change]}. You last revised the card before that, at ${when(facts.card.revisedAt)}. Re-read the card and revise it under the same id if what it says about ${key} no longer holds; if it still holds, leave the card as it is.`;
   },
 };
 
@@ -93,8 +93,8 @@ export function recordedChanges(
   return changes.sort((a, b) => a.at - b.at);
 }
 
-/** The lane a card's author hears on: its crewmate's task, or the first mate. */
-export type CardAuthorLane = { lane: "crewmate"; taskId: string } | { lane: "firstmate" };
+/** The lane a card's author hears on: its helper's task, or the GM. */
+export type CardAuthorLane = { lane: "helper"; taskId: string } | { lane: "gm" };
 
 export type NamedTaskWakesHost = {
   /** Every open card, as the host holds it. */
@@ -119,8 +119,8 @@ export function namedTaskOnce(cardId: string, taskId: string, change: NamedTaskC
 }
 
 function authorLane(card: Card): CardAuthorLane | undefined {
-  if (card.author === "firstmate") return { lane: "firstmate" };
-  if (card.author === "crewmate" && card.taskId) return { lane: "crewmate", taskId: card.taskId };
+  if (card.author === "gm") return { lane: "gm" };
+  if (card.author === "helper" && card.taskId) return { lane: "helper", taskId: card.taskId };
   return undefined;
 }
 
@@ -133,7 +133,7 @@ export class NamedTaskWakes {
   /**
    * One look: every open decision card whose author's text names a task by
    * its exact recorded key, limited to the tasks in `changed` when given. A
-   * crewmate's own task is left out of its card, since that card is about
+   * helper's own task is left out of its card, since that card is about
    * the work it is doing.
    */
   look(changed?: readonly string[]): void {
@@ -152,10 +152,10 @@ export class NamedTaskWakes {
         .filter((record) => keys.includes(record.key) && record.id !== card.taskId);
       let revisedAt: number | undefined;
       for (const record of named) {
-        // A crewmate's row is about its own task. The first mate's is about
+        // A helper's row is about its own task. The GM's is about
         // the card: the named task's close purges every once-name under its
         // own id (`InboxStore.purgeTask`), which would tell its changes again.
-        const ref = to.lane === "crewmate" ? to.taskId : card.id;
+        const ref = to.lane === "helper" ? to.taskId : card.id;
         const moves = this.host.startMoves(record.id, card.createdAt);
         for (const { change, at } of recordedChanges(record, moves)) {
           if (at <= card.createdAt) continue;

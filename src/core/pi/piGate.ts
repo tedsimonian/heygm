@@ -4,8 +4,8 @@ import {
   afterWords,
   beforeCall,
   beforeWords,
-  type CrewHooks,
   hookAction,
+  type StudioHooks,
 } from "../hooks/hookStep";
 import { editedPaths, gateAction, piPass } from "../policy/actionKinds";
 import { gateCall } from "../policy/gateCall";
@@ -13,7 +13,7 @@ import type { SessionSpec } from "../session/session";
 import { piToolsOf } from "./toolSpec";
 
 /**
- * Puts a crewmate's action gate (docs/action-gate.md) behind Pi's own check
+ * Puts a helper's action gate (docs/action-gate.md) behind Pi's own check
  * on each tool call. Installed before the session wraps the check with its
  * safe stop, so a stop that stands once the gate answers still blocks the
  * call. Only the app's own tools pass as the app's: Pi's shell and web
@@ -31,7 +31,7 @@ export function gatePiCalls(
   const agent = session?.agent;
   if (!agent) return;
   const appTools: ReadonlySet<string> = new Set(piToolsOf(spec.tools).map((tool) => tool.name));
-  const hooks: CrewHooks | undefined = spec.hooks
+  const hooks: StudioHooks | undefined = spec.hooks
     ? { ...spec.hooks, sessionId: () => session.sessionId }
     : undefined;
   /** The words of each running call's before-call hooks, read with its result. */

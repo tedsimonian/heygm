@@ -6,17 +6,17 @@ import { isHostAssessment } from "@shared/planCritique";
 import { type RoundLines, roundLinesSchema } from "@shared/provenance";
 import { renderFinding } from "@shared/rigor";
 import { roundLinesWords } from "@shared/vocabulary";
-import { withoutFirstmateHint } from "../overflow";
+import { withoutGmHint } from "../overflow";
 import { BRIEF_CARRIED_LEAD } from "../prompts/choiceCarried";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
-import { carriedLines } from "./captainWakes";
+import { carriedLines } from "./personWakes";
 
 /**
- * One decided fact of a reviewed change, as the record holds it (INF-993,
- * the captain's direction B: "the app writes the history only"). Each is a
+ * One decided fact of a reviewed change, as the record holds it (an earlier task,
+ * the person's direction B: "the app writes the history only"). Each is a
  * typed fact the host already keeps; which answer settles which finding is
- * the reviewer's and the first mate's judgment, never the host's.
+ * the reviewer's and the GM's judgment, never the host's.
  */
 export type ReviewHistoryEntry =
   | {
@@ -73,28 +73,28 @@ export type ReviewHistoryReader = {
  * The endings that were no answer before `card_resolved` carried `how`:
  * `closed` an author's withdrawal or a duplicate flag, `dismissed` an old
  * put-away. An event that carries `how` is read by it alone, since a
- * declared choice may share either spelling (INF-1898).
+ * declared choice may share either spelling.
  */
 const NOT_AN_ANSWER_BEFORE_HOW = new Set(["dismissed", "closed"]);
 
-export function isCaptainAnswer(event: TaskEvent): boolean {
+export function isPersonAnswer(event: TaskEvent): boolean {
   const action = event.data?.action;
   const how = event.data?.how;
-  if (event.kind !== "card_resolved" || event.actor !== "captain") return false;
+  if (event.kind !== "card_resolved" || event.actor !== "person") return false;
   if (typeof action !== "string") return false;
   if (typeof how === "string") return !withdrawsAsk(how);
   return !NOT_AN_ANSWER_BEFORE_HOW.has(action);
 }
 
 /**
- * The captain's own word on a card: a choice on it, or a reply under it
- * (words, answers or a picture), which only the captain's reply writes as
+ * The person's own word on a card: a choice on it, or a reply under it
+ * (words, answers or a picture), which only the person's reply writes as
  * a thread steer. A Review
- * finding card the captain decides by a reply is settled by its reviewer,
- * so that reply is the captain's answer.
+ * finding card the person decides by a reply is settled by its reviewer,
+ * so that reply is the person's answer.
  */
-export function isCaptainWord(event: TaskEvent): boolean {
-  if (isCaptainAnswer(event)) return true;
+export function isPersonWord(event: TaskEvent): boolean {
+  if (isPersonAnswer(event)) return true;
   return (
     event.kind === "steered" &&
     event.data?.via === "thread" &&
@@ -108,15 +108,15 @@ function answerCarried(event: TaskEvent): string[] {
   const sent = parsed.data;
   return carriedLines({
     ...sent,
-    ...(sent.files ? { files: withoutFirstmateHint(sent.files) } : {}),
+    ...(sent.files ? { files: withoutGmHint(sent.files) } : {}),
   });
 }
 
 /**
  * The review history of a builder, oldest first: every review round the
  * host recorded from its reviews, with the typed findings each reported,
- * the captain's answers and replies on its cards word for word, the
- * captain's answers on the task it is built on, and each
+ * the person's answers and replies on its cards word for word, the
+ * person's answers on the task it is built on, and each
  * live-validation answer.
  */
 export function reviewHistory(
@@ -135,7 +135,7 @@ export function reviewHistory(
   for (const review of reviews) {
     // Each round is the verdict the host recorded for this review - a held
     // pass reads blocked - with the head it read; its findings are the
-    // typed review record the reviewer reported for that round (INF-1875).
+    // typed review record the reviewer reported for that round.
     // A record written before reviews were typed has rounds and no findings.
     for (const event of verdicts) {
       if (event.data?.reviewTaskId !== review.id) continue;
@@ -159,14 +159,14 @@ export function reviewHistory(
     }
   }
   const titles = new Map<string, string>();
-  // A reviewer's own Review finding card sits on its review (INF-4338's
+  // A reviewer's own Review finding card sits on its review (an earlier task's
   // direction D), so its answers and replies are on the review's timeline.
   for (const event of [...own, ...reviews.flatMap((review) => reader.timeline(review.id))]) {
     if (event.kind === "card_raised" && event.ref) {
       const title = /card "(.*)"/.exec(event.text)?.[1];
       if (title) titles.set(event.ref, title);
     }
-    if (isCaptainAnswer(event)) {
+    if (isPersonAnswer(event)) {
       const action = event.data?.action as string;
       const card = event.data?.cardId;
       if (typeof card !== "string") continue;
@@ -201,10 +201,10 @@ export function reviewHistory(
 
 /**
  * The change's lines at its first reviewed round, when the change has grown
- * since: what serves the scope words (#411, the captain's choice to disclose
+ * since: what serves the scope words (#411, the person's choice to disclose
  * them only once a change has grown). A typed fact, never a verdict: any
  * growth in the lines the project wrote, generated files apart, serves the
- * words, and whether the change outgrew its plan stays the crew's judgment.
+ * words, and whether the change outgrew its plan stays the studio's judgment.
  * Undefined while either reading is missing or the change has not grown.
  */
 export function grownFrom(
@@ -255,7 +255,7 @@ export function earlierHistory(entries: readonly ReviewHistoryEntry[]): ReviewHi
   return entries.filter((_, index) => index !== last);
 }
 
-/** The captain's answers on the cards of the verified basis the builder is built on, such as its plan. */
+/** The person's answers on the cards of the verified basis the builder is built on, such as its plan. */
 function basisAnswers(
   reader: ReviewHistoryReader,
   builder: Pick<TaskRecord, "id" | "shape">,
@@ -267,9 +267,9 @@ function basisAnswers(
 }
 
 /**
- * The captain's answers on the cards of tasks built on the builder, such as
- * an investigation of its failed proof. INF-16241's reviewer never read the
- * captain's choice on INF-16668's card to judge its replay against runs
+ * The person's answers on the cards of tasks built on the builder, such as
+ * an investigation of its failed proof. A reviewer never read the
+ * person's choice on an earlier task's card to judge its replay against runs
  * without the change, which was the choice its proof review turned on.
  */
 function builtOnAnswers(
@@ -298,7 +298,7 @@ function answersOn(
   );
   return events.flatMap((event) => {
     const card = event.data?.cardId;
-    if (!isCaptainAnswer(event) || typeof card !== "string") return [];
+    if (!isPersonAnswer(event) || typeof card !== "string") return [];
     return [
       {
         kind: "answer" as const,
@@ -314,7 +314,7 @@ function answersOn(
   });
 }
 
-/** Each validation request the captain was asked about, with its answer and, for a gap, whether it still covers the latest run. */
+/** Each validation request the person was asked about, with its answer and, for a gap, whether it still covers the latest run. */
 function permissionEntries(state: LiveValidation | undefined): ReviewHistoryEntry[] {
   if (!state) return [];
   const latest = state.runs.at(-1);
@@ -350,8 +350,8 @@ export const DECIDED_SO_FAR = "Decided so far";
 
 /**
  * The section a reviewer's assignment carries, and a later handoff in the same
- * conversation when it changed, and the first mate's findings wake reads,
- * after no-mistakes' round history and settled questions: chronological,
+ * conversation when it changed, and the GM's findings wake reads,
+ * each round's history and the settled questions: chronological,
  * advisory metadata, a later entry superseding an earlier one. Empty when
  * nothing was decided yet.
  */
@@ -373,7 +373,7 @@ function historyLine(entry: ReviewHistoryEntry): string {
   switch (entry.kind) {
     case "round": {
       const at = entry.head ? ` at ${entry.head.slice(0, 7)}` : "";
-      // i18n-exempt: served to the reviewer and the first mate, stays English
+      // i18n-exempt: served to the reviewer and the GM, stays English
       const size = entry.lines ? ` on a change of ${roundLinesWords(entry.lines)}` : "";
       return [
         `- Review ${entry.review} returned ${entry.verdict}${at}${size}${entry.findings.length === 0 ? " with no findings." : ":"}`,
@@ -381,7 +381,7 @@ function historyLine(entry: ReviewHistoryEntry): string {
       ].join("\n");
     }
     case "answer":
-      // i18n-exempt: served to the reviewer and the first mate, stays English
+      // i18n-exempt: served to the reviewer and the GM, stays English
       return [
         `- The user chose ${JSON.stringify(entry.action)} on ${entry.basis ? `${entry.basis}'s card, the task this change is built on,` : entry.builtOn ? `${entry.builtOn}'s card, a task built on this change,` : "card"} ${JSON.stringify(entry.title)} (${entry.card})${entry.answers.length === 0 ? "." : ", answering:"}`,
         ...cardAnswerLines(entry.answers).map((line) => `  ${line}`),

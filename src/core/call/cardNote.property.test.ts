@@ -7,7 +7,7 @@ import { CARD_GOES_ON } from "../prompts/liveVoiceCall";
 import { CARD_NOTE_CHARS, cardNote } from "./cardNote";
 
 /**
- * INF-15539's rule, checked on generated cards: the note a call gives the
+ * An earlier task's rule, checked on generated cards: the note a call gives the
  * voice keeps the card's title and every choice whole, gives a note that fits
  * whole, and otherwise keeps a start of the card's words that ends at a
  * sentence or word end, followed by a plain line that the card goes on and
@@ -147,7 +147,7 @@ function block(next: () => number): string {
       return `<figure aria-label="Flow"><svg viewBox="0 0 750 80"><text x="10" y="20">${escapeHtml(pick(next, LABELS))}</text></svg><figcaption>${sentences(1, 1)}</figcaption></figure>`;
     default:
       // A path or link with no space in it, sometimes longer than a whole note.
-      return `<p><code class="inf-mono">${"src/core/call/".repeat(between(next, 1, next() < 0.1 ? 120 : 3))}cardNote.ts</code></p>`;
+      return `<p><code class="gm-mono">${"src/core/call/".repeat(between(next, 1, next() < 0.1 ? 120 : 3))}cardNote.ts</code></p>`;
   }
 }
 
@@ -164,7 +164,7 @@ function generatedCard(next: () => number, index: number) {
     id: `card-generated-${index}`,
     title,
     body,
-    author: "crewmate",
+    author: "helper",
     meta: "Generated card",
     priority: 1,
     status: "ready",

@@ -1,20 +1,20 @@
 /**
- * The rule (INF-17518: "A review whose builder's computer is in reach waits
+ * The rule ("A review whose builder's computer is in reach waits
  * until the builder's conversation there is taken up again, then reads it,
  * instead of failing as out of reach"): whatever order a returning computer
  * takes up a review and its builder in, the review never ends for it, reads
  * the builder only once the builder is taken up, and is given each message
  * sent to it once.
  *
- * A bounded check on the real host (a CrewSupervisor over PlacedSessions, the
+ * A bounded check on the real host (a StudioSupervisor over PlacedSessions, the
  * connection a stand-in): every order of the four things that can happen
  * while both conversations open again. The cases below it lose the builder
  * after the review's turn already began, where no lane can hold it.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { intentOf } from "../../../tests/helpers/crewHarness";
+import { intentOf } from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { THERE, workComputerCrew } from "../../../tests/helpers/workComputerCrew";
+import { THERE, workComputerStudio } from "../../../tests/helpers/workComputerStudio";
 import { DeviceOutOfReachError } from "../connection/connection";
 
 const BUILDER = "builder";
@@ -36,7 +36,7 @@ function reviewWorld() {
   let head = HEAD;
   /** What the computer does with an order it is asked: never answers it, or refuses it at once. */
   let unanswered: { order: string; refused: boolean } | undefined;
-  const world = workComputerCrew({
+  const world = workComputerStudio({
     tasks: [
       {
         id: BUILDER,
@@ -56,7 +56,7 @@ function reviewWorld() {
     open: (task) =>
       gated ? new Promise((resolve) => void gates.set(task, resolve)) : Promise.resolve(),
     answer: (channel) => {
-      if (channel === "inf:working-copy:status")
+      if (channel === "gm:working-copy:status")
         return Promise.resolve({
           present: true,
           dirty: false,
@@ -64,9 +64,9 @@ function reviewWorld() {
           checkedOut: { branch: "sort-shelf", head },
         });
       const order =
-        channel === "inf:working-copy:revision"
+        channel === "gm:working-copy:revision"
           ? "read builder"
-          : channel === "inf:working-copy:prepare"
+          : channel === "gm:working-copy:prepare"
             ? "prepare review"
             : undefined;
       if (!order) return undefined;
@@ -126,7 +126,7 @@ function reviewWorld() {
       gates.delete(task);
     },
     openAsked: (task: string) => vi.waitFor(() => expect(gates.has(task)).toBe(true)),
-    say: (words: string) => world.supervisor.steer.steerCrewmate(REVIEW, words),
+    say: (words: string) => world.supervisor.steer.steerHelper(REVIEW, words),
     status: () => world.h.tasks.get(REVIEW)?.status,
     /** How often the words are with the review: given to it, or waiting on its lane. */
     held: (words: string) => times(words, prompts.join("\n")) + times(words, waiting()),
@@ -191,7 +191,7 @@ describe("a review and its builder on a computer that comes back", () => {
     const said = w.say(FIRST);
     await w.openAsked(REVIEW);
     // The builder's computer sends its next event, which takes the builder up here.
-    const event = w.placed.answer(THERE, "inf:work:events", {
+    const event = w.placed.answer(THERE, "gm:work:events", {
       task: BUILDER,
       events: [
         { seq: 1, at: Date.now(), event: { type: "assistant_delta", taskId: BUILDER, text: "Hi" } },
@@ -210,7 +210,7 @@ describe("a review and its builder on a computer that comes back", () => {
     expect(w.given(FIRST)).toBe(1);
   });
 
-  // INF-17838's finding loss-while-in-reach: a turn can lose the computer while it still reads as
+  // An earlier task's finding loss-while-in-reach: a turn can lose the computer while it still reads as
   // in reach, and while the review's working copy is made ready for a newer commit.
   it.each([
     ["its builder is read", "its orders are lost while it reads as in reach"],

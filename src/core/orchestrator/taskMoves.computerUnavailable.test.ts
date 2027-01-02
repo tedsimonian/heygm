@@ -12,8 +12,8 @@ import {
   MINI,
   REAL_GIT_WAIT,
 } from "../../../tests/helpers/computerMoveHome";
-import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import { deferred } from "../../../tests/helpers/deferred";
+import { fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import type { TaskRecord } from "../storage/taskRecords";
 import { git } from "../workspace/git";
 
@@ -23,11 +23,11 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// INF-1713, “Moving a started task” in docs/helper.md: Moves off an unreachable computer say what stays behind and use only the work this Mac holds.
+// “Moving a started task” in docs/work-mode.md: Moves off an unreachable computer say what stays behind and use only the work this Mac holds.
 // Keep the real-Git integration budget (docs/test-cohorts.md).
-describe("a started task moves to another computer (INF-1713, real git)", {
+describe("a started task moves to another computer (HGM-1713, real git)", {
   timeout: 10_000,
 }, () => {
   const { startedHere } = computerMoveHome();
@@ -38,13 +38,13 @@ describe("a started task moves to another computer (INF-1713, real git)", {
    */
   async function onMiniWithWorkThere(options: Parameters<typeof startedHere>[0] = {}) {
     const h = await startedHere(options);
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
-    h.crewmate.finishPrompt();
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
+    h.helper.finishPrompt();
     await vi.waitFor(() => {
       expect(h.tasks.get(h.taskId)?.deviceId).toBe(MINI);
       expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined();
     }, REAL_GIT_WAIT);
-    // Its crewmate goes on there at once (INF-14952 part A); that turn ends first.
+    // Its helper goes on there at once; that turn ends first.
     await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
     h.boot.finishPrompt();
     await vi.waitFor(
@@ -84,13 +84,13 @@ describe("a started task moves to another computer (INF-1713, real git)", {
   });
 
   it("moves a task off a computer out of reach from the commit this Mac holds, only after saying what stays behind", async () => {
-    // INF-4835, the captain: "Continue the same task there from what your
+    // The person: "Continue the same task there from what your
     // main Mac holds, after saying what stays behind".
     const h = await onMiniWithWorkThere();
     h.reach.mini = false;
     const record = () => h.tasks.get(h.taskId) as TaskRecord;
     const { text: line, said: leftBehindSaid } = staysOnMini(h.held);
-    // The record offers the move, and the crew line says how it would go.
+    // The record offers the move, and the studio line says how it would go.
     expect(h.supervisor.moves.computerMoveFacts(record())).toEqual({ movable: true });
     expect(h.supervisor.moves.awayFact(record())).toContain(
       `On the user's yes, move_task with leave_behind continues it`,
@@ -102,12 +102,12 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       leftBehind: line,
       leftBehindSaid,
     });
-    const refused = await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "firstmate");
+    const refused = await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "gm");
     expect(refused.ok).toBe(false);
     expect(refused.text).toContain(line);
     expect(record().shape?.computer_move).toBeUndefined();
 
-    const asked = await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "captain", [], true);
+    const asked = await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "person", [], true);
     expect(asked).toMatchObject({ ok: true });
     expect(asked.text).toContain(`from commit ${h.held.slice(0, 7)}`);
     await h.supervisor.watch.sweepGates(Date.now());
@@ -129,7 +129,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     expect(h.tasks.timeline(h.taskId).map((event) => event.text)).toContain(
       `the user moved it from Kun's Mac mini, out of reach, to Kun's MacBook Air; it continues from commit ${h.held.slice(0, 7)}, which ${HERE.this} held, and keeps its key, cards and branch; what only Kun's Mac mini held stays there`,
     );
-    expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(
+    expect(await h.supervisor.steer.steerHelper(h.taskId, "Check the header too.")).toBe(
       "mid-turn",
     );
     await vi.waitFor(() => expect(h.boots[1]?.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
@@ -142,14 +142,14 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
       REAL_GIT_WAIT,
     );
-    // The Mac mini is back and its copy was kept: its crewmate is told once.
+    // The Mac mini is back and its copy was kept: its helper is told once.
     const [copy] = record().shape?.away_copies ?? [];
     const kept = { sha: "a".repeat(40), ref: `refs/heygm/away-copy/${h.taskId}/1`, at: 1 };
     h.tasks.placement.setAwayCopies(h.taskId, [{ ...(copy as AwayCopy), kept }]);
     h.supervisor.moves.tellAwayCopies(h.taskId);
     h.supervisor.moves.tellAwayCopies(h.taskId);
     expect(record().shape?.away_copies?.[0]?.told).toBe(true);
-    expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Carry on.")).toBe("mid-turn");
+    expect(await h.supervisor.steer.steerHelper(h.taskId, "Carry on.")).toBe("mid-turn");
     await vi.waitFor(() => expect(h.boots[1]?.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
     const told = h.boots[1]?.promptCalls[1] ?? "";
     expect(told.split("which your task moved off while it was out of reach, is back")).toHaveLength(
@@ -162,11 +162,11 @@ describe("a started task moves to another computer (INF-1713, real git)", {
   it("offers a move waiting on a computer that went out of reach to go without it", async () => {
     const h = await onMiniWithWorkThere();
     const record = () => h.tasks.get(h.taskId) as TaskRecord;
-    expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(
+    expect(await h.supervisor.steer.steerHelper(h.taskId, "Check the header too.")).toBe(
       "mid-turn",
     );
     await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "person")).ok).toBe(true);
     expect(h.supervisor.moves.computerMoveFacts(record()).computerMove?.leftBehind).toBeUndefined();
     h.reach.mini = false;
     expect(h.supervisor.moves.computerMoveFacts(record())).toEqual({
@@ -176,8 +176,8 @@ describe("a started task moves to another computer (INF-1713, real git)", {
         state: "waiting",
         waitingFor: ["its helper's current turn ends", "Kun's Mac mini is in reach"],
         waitingForSaid: [
-          { m: "crewmateMoveTurnEnds" },
-          { m: "crewmateMoveComputerInReach", a: { computer: "Kun's Mac mini" } },
+          { m: "helperMoveTurnEnds" },
+          { m: "helperMoveComputerInReach", a: { computer: "Kun's Mac mini" } },
         ],
         leftBehind: staysOnMini(h.held).text,
         leftBehindSaid: staysOnMini(h.held).said,
@@ -185,7 +185,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       },
     });
     expect(
-      (await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "captain", [], true)).ok,
+      (await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "person", [], true)).ok,
     ).toBe(true);
     await vi.waitFor(() => {
       expect(record().deviceId).toBe(AIR);
@@ -197,15 +197,15 @@ describe("a started task moves to another computer (INF-1713, real git)", {
   });
 
   it("says nothing of messages reaching a task whose computer is back but still catching up", async () => {
-    // INF-7437 review F5: the lane is held while the computer it leaves
+    // An earlier task review F5: the lane is held while the computer it leaves
     // catches up, so the footer never says it keeps working then.
     const h = await onMiniWithWorkThere();
     const record = () => h.tasks.get(h.taskId) as TaskRecord;
-    expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(
+    expect(await h.supervisor.steer.steerHelper(h.taskId, "Check the header too.")).toBe(
       "mid-turn",
     );
     await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "person")).ok).toBe(true);
     expect(h.supervisor.moves.computerMoveFacts(record()).computerMove?.messages).toBe("reach");
     h.reach.mini = false;
     h.catchingUp.mini = Date.now();
@@ -219,7 +219,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
   });
 
   it("keeps the branch this Mac holds when a move off a computer out of reach ends unfinished here", async () => {
-    // Review of INF-4842: the commit an away move continues from is the only
+    // Review of an earlier task: the commit an away move continues from is the only
     // copy in reach, so undoing an unfinished move removes only the tree it made.
     const h = await onMiniWithWorkThere();
     h.reach.mini = false;
@@ -229,7 +229,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     h.tasks.placement.setComputerMove(h.taskId, {
       from: MINI,
       to: RUNS_ON_THIS_MAC,
-      by: "captain",
+      by: "person",
       at: Date.now(),
       phase: "moving",
       away: { head: h.held, at: h.broughtAt },
@@ -253,7 +253,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     h.tasks.placement.setComputerMove(h.taskId, {
       from: MINI,
       to: AIR,
-      by: "captain",
+      by: "person",
       at: Date.now(),
       phase: "waiting",
       away: { head: h.held, at: h.broughtAt },
@@ -287,7 +287,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     h.tasks.placement.setComputerMove(h.taskId, {
       from: MINI,
       to: AIR,
-      by: "captain",
+      by: "person",
       at: Date.now(),
       phase: "waiting",
       away: { head: h.held, at: h.broughtAt },
@@ -326,9 +326,9 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     const h = await onMiniWithWorkThere({ moveChangedLine });
     const record = () => h.tasks.get(h.taskId) as TaskRecord;
     const handle = `${record().key} "Fix the meter"`;
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "person")).ok).toBe(true);
     h.reach.mini = false;
-    expect(await h.supervisor.moves.cancelComputerMove(h.taskId, "captain")).toEqual({
+    expect(await h.supervisor.moves.cancelComputerMove(h.taskId, "person")).toEqual({
       ok: true,
       text: `Asked to cancel ${handle}'s move; Kun's Mac mini has not confirmed the cancel yet, so its heavy runs there are refused and messages to it wait until Kun's Mac mini answers.`,
     });
@@ -359,11 +359,11 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     const handle = `${record().key} "Fix the meter"`;
     const pending = `Asked to cancel ${handle}'s move; Kun's Mac mini has not confirmed the cancel yet, so its heavy runs there are refused and messages to it wait until Kun's Mac mini answers.`;
     // Mid-turn, the ordinary move does not cross before it is replaced.
-    expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(
+    expect(await h.supervisor.steer.steerHelper(h.taskId, "Check the header too.")).toBe(
       "mid-turn",
     );
     await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "person")).ok).toBe(true);
     h.reach.mini = false;
     // The MacBook Air takes the request but is not ready when a leave-behind move would cross,
     // so each is still waiting when it is cancelled.
@@ -371,11 +371,11 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     h.machines.ready = (id: string, taskId: string) =>
       id === AIR && h.tasks.get(taskId)?.shape?.computer_move?.away ? false : ready(id, taskId);
     const leaveBehind = () =>
-      h.supervisor.moves.requestComputerMove(h.taskId, AIR, "captain", [], true);
+      h.supervisor.moves.requestComputerMove(h.taskId, AIR, "person", [], true);
     // Replacing the move the Mac mini confirmed.
     expect((await leaveBehind()).ok).toBe(true);
     expect(record().shape?.computer_move).toMatchObject({ listed: true, away: { head: h.held } });
-    expect(await h.supervisor.moves.cancelComputerMove(h.taskId, "captain")).toEqual({
+    expect(await h.supervisor.moves.cancelComputerMove(h.taskId, "person")).toEqual({
       ok: true,
       text: pending,
     });
@@ -383,7 +383,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     expect((await leaveBehind()).ok).toBe(true);
     expect(record().shape?.computer_move?.listed).toBe(true);
     expect(record().shape?.move_cancel).toBeUndefined();
-    expect(await h.supervisor.moves.cancelComputerMove(h.taskId, "captain")).toEqual({
+    expect(await h.supervisor.moves.cancelComputerMove(h.taskId, "person")).toEqual({
       ok: true,
       text: pending,
     });

@@ -12,7 +12,7 @@ import kotlin.random.Random
  * a half-megabyte log in one text draws nothing, so the reader draws it in short blocks.
  */
 class PhoneCardLogTest {
-    // Formal verification, the log rule (INF-11052): the reader's blocks hold the whole log in order, with nothing added
+    // Formal verification, the log rule: the reader's blocks hold the whole log in order, with nothing added
     // or dropped but the line break where one block ends and the next begins; a line is cut only when it is longer than
     // a block, never between the two halves of a character; and no block passes 2,000 characters or 80 lines. Each case
     // is a log written the way proof logs are: numbered lines, runs of blank lines, JSON, long single lines and emoji.

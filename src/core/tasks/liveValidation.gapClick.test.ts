@@ -1,16 +1,16 @@
 /**
- * INF-11899 part G, the captain's approved plan, checked over every case up
+ * The person's approved plan, checked over every case up
  * to a bound on the real transitions (`recordValidation`,
  * `decideValidation`):
  *
- * 1. Only the captain's approval on the card and offer a gap was bound to
+ * 1. Only the person's approval on the card and offer a gap was bound to
  *    records its exception, and on a checklist only the rows they ticked;
  *    any other card, offer or button records none.
  * 2. A waiting gap card's approval counts after any order of commits, plan
  *    revisions and runs exactly when that gap's check words are unchanged
  *    and the newest run still records the same gap.
  *
- * INF-17756, over the same steps:
+ * Over the same steps:
  *
  * 3. A gap asked with the plan counts after any such order exactly when its
  *    check words are unchanged and no run since it was asked records the
@@ -155,7 +155,7 @@ function subsets<T>(items: readonly T[]): T[][] {
   );
 }
 
-describe("INF-11899 part G, rule 1: only the bound card's approval records an exception, only for its ticked rows", () => {
+describe("rule 1: only the bound card's approval records an exception, only for its ticked rows", () => {
   it("holds for every checklist of one to three gaps, every ticked set, button, card and offer", () => {
     let cases = 0;
     const ids = CHECKS.map((scenario) => `gap-${scenario.id}`);
@@ -220,7 +220,7 @@ function orders(length: number): Step[][] {
   return orders(length - 1).flatMap((order) => STEPS.map((step) => [...order, step]));
 }
 
-describe("INF-11899 part G, rule 2: a waiting gap card counts after any commit that leaves its gap standing", () => {
+describe("rule 2: a waiting gap card counts after any commit that leaves its gap standing", () => {
   it("holds for every order of up to three commits, plan revisions and runs", () => {
     let cases = 0;
     for (const length of [0, 1, 2, 3])
@@ -296,7 +296,7 @@ function plannedGapAsked(): LiveValidation {
   );
 }
 
-describe("INF-17756, rule 3: a planned gap's waiting card never counts after its check is seen to fail", () => {
+describe("rule 3: a planned gap's waiting card never counts after its check is seen to fail", () => {
   it("holds for every order of up to three commits, plan revisions and runs", () => {
     let cases = 0;
     for (const length of [0, 1, 2, 3])

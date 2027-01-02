@@ -190,8 +190,8 @@
     "many": "{count} błędów uruchomienia",
     "other": "{count} błędu uruchomienia"
   },
-  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "znalezione w zadaniu {key}",
+  "nowPanelRowGm": "GM",
   "nowPanelRowHeld": "z blokadą",
   "nowPanelRowMaintainers": "opiekunowie projektu",
   "nowPanelRowNewCount": {

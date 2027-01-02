@@ -38,13 +38,6 @@ export type TapNames = {
   /** The update targets file installed Macs read, and the builds file Linux reads. */
   targetsFile: string;
   buildsFile: string;
-  /**
-   * Set on the tap of Firstmate 3000's casks, which install HeyGM for
-   * the people who installed Firstmate 3000 (the old-cask switch, the
-   * HeyGM rename's steps 13 and 14): what they install says it came
-   * through the old cask, so its update notice keeps naming that cask.
-   */
-  throughOldCask?: true;
 };
 
 export const HEYGM_TAP: TapNames = {
@@ -56,23 +49,6 @@ export const HEYGM_TAP: TapNames = {
   caskTokens: { stable: "heygm", alpha: "heygm@alpha" },
   targetsFile: "heygm-updates.json",
   buildsFile: "heygm-builds.json",
-};
-
-/**
- * Firstmate 3000's tap, shared with the captain's other products. An
- * installed Firstmate 3000 reads only its schema-1 files and accepts only
- * its `firstmate-3000-v` and `firstmate-3000-alpha-v` releases, so the
- * old-cask switch publishes HeyGM there under those names.
- */
-export const FIRSTMATE_TAP: TapNames = {
-  repo: "kunchenguid/homebrew-tap",
-  tap: "kunchenguid/tap",
-  stableTagPrefix: "firstmate-3000-v",
-  alphaTagPrefix: "firstmate-3000-alpha-v",
-  caskTokens: { stable: "firstmate-3000", alpha: "firstmate-3000@alpha" },
-  targetsFile: "firstmate-3000-updates.json",
-  buildsFile: "firstmate-3000-builds.json",
-  throughOldCask: true,
 };
 
 /** The tap this build publishes to and reads from. */
@@ -167,12 +143,6 @@ export const updateChannelMarkerSchema = z
      * Settings never name one.
      */
     version: z.string().optional(),
-    /**
-     * Set when the installation came through the old Firstmate 3000 cask
-     * (`FIRSTMATE_TAP`): its update notice names that cask and reads that
-     * tap. The channel it names is unchanged by it.
-     */
-    cameThroughOldCask: z.boolean().optional(),
   })
   .strict();
 export type UpdateChannelMarker = z.infer<typeof updateChannelMarkerSchema>;
@@ -208,16 +178,6 @@ export function readUpdateChannelMarker(
   currentVersion?: string,
 ): UpdateChannel | null {
   return readUpdateMarker(dataRoot, currentVersion)?.channel ?? null;
-}
-
-/**
- * The tap this installation updates through: Firstmate 3000's when its
- * installer says it came through the old cask, so the notice names the
- * command that installed it and a version that cask carries; otherwise this
- * build's own.
- */
-export function resolveUpdateTap(dataRoot: string, currentVersion: string): TapNames {
-  return readUpdateMarker(dataRoot, currentVersion)?.cameThroughOldCask ? FIRSTMATE_TAP : TAP;
 }
 
 /**

@@ -21,16 +21,16 @@ import { BATCH_WORDS } from "./batches";
 import { LEFT_OUT_WORDS } from "./combine";
 import type { LinePlace } from "./line";
 
-// Intent: the captain's approved plan for batches of their own, piece 1. Its done-when list
+// Intent: the person's approved plan for batches of their own, piece 1. Its done-when list
 // asks for the formation rule, a change left out, the merge-way choice from host facts,
 // two changes sent back, a fix ending a hold, an approval withdrawn, restart reconcile and
-// receipts; its rules say a batch of one reads as that change's pull request does (INF-7343
+// receipts; its rules say a batch of one reads as that change's pull request does (an earlier task
 // has it merge keeping the commit the batch wrote), a failed batch holds while later approvals wait, and the host's own reading
 // decides what happens next. The project and its host are `batchesHarness.ts`.
 
 const PARSER: BatchChange = {
   taskId: "t-parser",
-  branch: "fm/task-parser",
+  branch: "heygm/task-parser",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "- Dates with a time zone are read as written.",
@@ -38,7 +38,7 @@ const PARSER: BatchChange = {
 };
 const EXPORT: BatchChange = {
   taskId: "t-export",
-  branch: "fm/task-export",
+  branch: "heygm/task-export",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "feat(export): add a CSV export",
   body: "- A report exports as CSV.",
@@ -46,7 +46,7 @@ const EXPORT: BatchChange = {
 };
 const LEGEND: BatchChange = {
   taskId: "t-legend",
-  branch: "fm/task-legend",
+  branch: "heygm/task-legend",
   head: "0f9e8d7c6b5a49382716f5e4d3c2b1a009182736",
   title: "fix(chart): keep the legend inside the chart",
   body: "- The legend no longer overlaps the bars.",
@@ -54,7 +54,7 @@ const LEGEND: BatchChange = {
 };
 const AXIS: BatchChange = {
   taskId: "t-axis",
-  branch: "fm/task-axis",
+  branch: "heygm/task-axis",
   head: "7e6d5c4b3a2918070f6e5d4c3b2a190817263544",
   title: "fix(chart): label the time axis in local time",
   body: "- The time axis reads in the viewer's own time.",
@@ -64,7 +64,7 @@ const AXIS: BatchChange = {
 /** A repair's own change, declared the held batch's fix. */
 const FIX: BatchChange = {
   taskId: "t-fix",
-  branch: "fm/task-fix",
+  branch: "heygm/task-fix",
   head: "3c2b1a0918f7e6d5c4b3a2918070f6e5d4c3b2a1",
   title: "fix(export): read dates through the parser's new form",
   body: "- The export reads dates as the parser now writes them.",
@@ -80,9 +80,9 @@ async function batchOfTwo(ways: MergeWays = EVERY_WAY) {
   return home;
 }
 
-// Intent: the captain's answer in the approved plan (`squash_only`): batched pull requests
+// Intent: the person's answer in the approved plan (`squash_only`): batched pull requests
 // are not offered to a project that allows only squash merges, since a batch keeps one commit
-// for each change. The choice in Settings and the first mate's project settings both pass here.
+// for each change. The choice in Settings and the GM's project settings both pass here.
 describe("choosing batched pull requests", () => {
   it("is refused with its reason for a project that allows only squash merges", async () => {
     const home = setup({ squash: true, rebase: false, merge: false });
@@ -133,7 +133,7 @@ describe("forming a batch", () => {
       // Leaving for a former address is not a send-back: no history is kept for it.
       expect(home.heard.sentBack).toEqual([]);
       expect(home.record().sentBack).toBeUndefined();
-      const fresh = { ...LEGEND, taskId: "fresh-task", branch: "fm/fresh-task" };
+      const fresh = { ...LEGEND, taskId: "fresh-task", branch: "heygm/fresh-task" };
       await home.approve(fresh);
       await home.pass();
       expect(home.open()).toMatchObject({
@@ -241,9 +241,9 @@ describe("forming a batch", () => {
     expect(home.record().line).toEqual([]);
   });
 
-  // INF-16005's version, approved hours before, joined the line only after a batch formed, and
-  // the first mate's standing list, reading its approval time, called it passed over by that
-  // batch (INF-16077).
+  // An earlier task's version, approved hours before, joined the line only after a batch formed, and
+  // the GM's standing list, reading its approval time, called it passed over by that
+  // batch.
   it("keeps when a version joined the line beside its approval: one approved earlier that joins while a batch combines joined after that batch formed, and a second put keeps that time", async () => {
     const home = setup();
     home.whileCombining(() => {
@@ -280,7 +280,7 @@ describe("forming a batch", () => {
     ]);
     expect(home.heard.settled).toEqual([["t-export"]]);
 
-    // Its crewmate brings the branch up to date; the new version, once approved, waits in line.
+    // Its helper brings the branch up to date; the new version, once approved, waits in line.
     home.conflicting.delete("t-export");
     const repaired = { ...EXPORT, head: "c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7", at: 6_000 };
     home.approve(repaired);
@@ -289,7 +289,7 @@ describe("forming a batch", () => {
     expect(home.record().leftOut).toEqual([]);
   });
 
-  // Intent: INF-4517's plan, piece 2 (the captain's "Approve and build"): the left-out
+  // Intent: A plan, piece 2 (the person's "Approve and build"): the left-out
   // notice says whether the change clashes with the default branch now or only with changes
   // ahead; in the second case nothing can be done yet, and the change's merge runs again
   // once when that batch merges or the clashing change leaves it.
@@ -362,7 +362,7 @@ describe("forming a batch", () => {
   });
 });
 
-// The independent review's finding on this change, a bug being fixed, with the captain's
+// The independent review's finding on this change, a bug being fixed, with the person's
 // answer to it: a batch opens even when a change's story could not be written, Activity
 // names the missing story once, and the description is written again until it is there.
 describe("a story that could not be added", () => {
@@ -455,7 +455,7 @@ describe("a batch of one", () => {
     expect(home.heard.notes).toEqual([BATCH_WORDS.formed("meter", "#31", 1)]);
   });
 
-  // Intent: INF-7343's approved plan, the captain's pick "Keep the batch's commit as written,
+  // Intent: An approved plan, the person's pick "Keep the batch's commit as written,
   // for every one-change batch".
   it("merges keeping the commit the batch wrote, by a rebase merge under the change's title", async () => {
     const home = setup();
@@ -511,7 +511,7 @@ describe("a batch of one", () => {
     expect(home.heard.landedReads).toBe(0);
   });
 
-  // Intent: INF-7343's approved plan, part 3: the landed commit's credit is checked against
+  // Intent: An approved plan, part 3: the landed commit's credit is checked against
   // the batch's commit, and a person it lost gets one Activity line naming the change, no card.
   it("keeps who the landed commit lost on its receipt and says it once on the Activity feed", async () => {
     const home = setup();
@@ -538,7 +538,7 @@ describe("a batch of one", () => {
     ]);
   });
 
-  it("wakes its own change when its checks fail, and never the first mate", async () => {
+  it("wakes its own change when its checks fail, and never the GM", async () => {
     const home = setup();
     home.approve(PARSER);
     await home.pass();
@@ -605,7 +605,7 @@ describe("merging a batch of several", () => {
     expect(home.place(EXPORT)).toMatchObject({ state: "merged", receipt: { sha: written[1] } });
   });
 
-  // Intent: INF-7279's approved plan, "If merge commits stop being allowed before the batch merges,
+  // Intent: An approved plan, "If merge commits stop being allowed before the batch merges,
   // the combine leaves the outside change out and its kept approval merges it alone".
   it("combines again without an outside pull request once the project stops allowing merge commits, and merges the rest", async () => {
     const home = setup();
@@ -687,7 +687,7 @@ describe("merging a batch of several", () => {
     expect(home.place(PARSER)).toMatchObject({ state: "merged" });
   });
 
-  // Outside issue #355, with INF-10303's plan answers "Only the project's no-checks record; a
+  // Outside issue #355, with a plan answers "Only the project's no-checks record; a
   // change's declaration covers its branch" and "Count it as no checks only a minute after the
   // batch's push": a batch pull request runs the project's pull request checks, which register
   // seconds after it opens, so only the project's record counts an empty reading as no checks,
@@ -832,9 +832,9 @@ describe("merging a batch of several", () => {
 // Intent: the approved plan's piece 5, for batches: a branch with a merge
 // queue of GitHub's own takes the batch's pull request, and the batch waits
 // "until the host merges or removes it".
-// Intent: the captain's approved plan to run a batched project's batch check less often
+// Intent: the person's approved plan to run a batched project's batch check less often
 // (piece 1, "Approve and build"): at most every 3 hours, set in Settings → Projects or by the
-// first mate. Its done-when list: with a 3-hour gap, two approvals after a batch formed join
+// GM. Its done-when list: with a 3-hour gap, two approvals after a batch formed join
 // one batch formed 3 hours after the previous one, and a held batch's fix reruns at once.
 // With no gap a batch forms as today, which the tests above keep.
 describe("the batch gap", () => {
@@ -865,7 +865,7 @@ describe("the batch gap", () => {
       words: waitingUntilWords(formed + HOURS_3, "served"),
       startsAt: formed + HOURS_3,
     });
-    // The crew reads these words in English whatever the captain's language (INF-16706).
+    // The studio reads these words in English whatever the person's language.
     expect(
       inLanguage("zh-Hant", () => home.batches.status(REPO, FIX.taskId, FIX.head)?.words),
     ).toBe(waitingUntilWords(formed + HOURS_3, "served"));
@@ -1011,7 +1011,7 @@ describe("an approval withdrawn", () => {
     expect(home.members()).toEqual(["t-parser"]);
   });
 
-  // Review finding on INF-7714: an ended approval names a left-out outside pull request by its
+  // Review finding on an earlier task: an ended approval names a left-out outside pull request by its
   // number and source, so another pull request at the same version leaves it in place.
   it("keeps a left-out outside pull request's number and source for the removal to match", async () => {
     const home = setup();
@@ -1066,7 +1066,7 @@ describe("an approval withdrawn", () => {
     const home = await batchOfTwo();
     home.host.report([passed("build")]);
     home.host.ready("clean");
-    // The captain's reply ends the approval after this pass's first look.
+    // The person's reply ends the approval after this pass's first look.
     home.host.beforeChecks = () => {
       home.approvals.delete("t-export");
       home.host.beforeChecks = undefined;
@@ -1078,7 +1078,7 @@ describe("an approval withdrawn", () => {
   });
 });
 
-// The independent review's finding on this change, a bug being fixed, with the captain's
+// The independent review's finding on this change, a bug being fixed, with the person's
 // answer to it: a change whose story is revised at its approved version stays in its batch,
 // which only takes the story's title and words.
 describe("a story revised at the approved version", () => {
@@ -1261,7 +1261,7 @@ describe("after a restart", () => {
     expect(home.members()).toEqual(["t-parser", "t-export", "t-legend"]);
   });
 
-  // Intent: INF-7742's goal: after a restart that finds the open batch's pull request closed
+  // Intent: An earlier task's goal: after a restart that finds the open batch's pull request closed
   // unmerged, the app opens exactly one new batch pull request.
   it("opens one pull request for the next batch when the start, the tick and an approval ask at once over a closed one", async () => {
     const home = await batchOfTwo();
@@ -1278,7 +1278,7 @@ describe("after a restart", () => {
     expect(home.open()).toMatchObject({ number: 32, branch: "heygm-batch/8be04a67" });
   });
 
-  it("keeps a held batch held without telling the first mate again", async () => {
+  it("keeps a held batch held without telling the GM again", async () => {
     const home = await batchOfTwo();
     home.host.report([failed("unit-tests")]);
     await home.pass();
@@ -1303,15 +1303,15 @@ describe("after a restart", () => {
   });
 });
 
-// Intent: INF-4517 piece 3 with the captain's choice on the review's question ("Follow the next
-// part's commits; tell its crewmate to rebuild without it"): a later part approved into line
+// Intent: An earlier task with the person's choice on the review's question ("Follow the next
+// part's commits; tell its helper to rebuild without it"): a later part approved into line
 // behind an earlier part waits there, and once that earlier part closes without merging, it gets
 // its turn: left out in words while its branch carries that work, carried once rebuilt without it.
 describe("a later part whose earlier part closes without merging", () => {
   const APPROVED_EXPORT = "c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00";
   const PANEL: BatchChange = {
     taskId: "t-panel",
-    branch: "fm/task-panel",
+    branch: "heygm/task-panel",
     head: "6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b",
     title: "feat(export): show the CSV export in the report panel",
     body: "- The report panel offers the CSV export.",
@@ -1341,7 +1341,7 @@ describe("a later part whose earlier part closes without merging", () => {
     ]);
     expect(home.members()).toEqual([]);
 
-    // Its crewmate rebuilds without that work, and the captain approves the new version.
+    // Its helper rebuilds without that work, and the person approves the new version.
     const rebuilt = { ...PANEL, head: "1b2c3d4e5f60718293a4b5c6d7e8f90123456789", at: 6_000 };
     await home.approve(rebuilt);
     await home.pass();
@@ -1350,7 +1350,7 @@ describe("a later part whose earlier part closes without merging", () => {
   });
 });
 
-// Intent: the captain's approved plan for the Batches panel: its open batch shows its checks
+// Intent: the person's approved plan for the Batches panel: its open batch shows its checks
 // as the app last read them, and the panel reads again only when that reading changed.
 describe("the open batch's checks reading", () => {
   it("is kept from each pass, said only when it changed, and gone once the batch ends", async () => {

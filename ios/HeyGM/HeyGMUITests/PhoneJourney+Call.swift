@@ -3,15 +3,15 @@ import XCTest
 /// The call part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
     /// Calls on the phone, from the approved call plan: the person's phone and tablet "start the same call with the home
-    /// computer's first mate, using the live voice model picked on the home computer", and it "should feel like a phone
-    /// call with the first mate", which knows "what card I'm looking at".
+    /// computer's GM, using the live voice model picked on the home computer", and it "should feel like a phone
+    /// call with the GM", which knows "what card I'm looking at".
     /// Data: the disposable home with Grok Voice picked, whose voice is the stand-in for xAI's realtime address
-    /// (tests/helpers/phoneCall.ts), and two first mate cards. The simulator has no microphone to speak into, so the app
-    /// sends its own steady test tone as the captain's speech (PhoneCallSound.swift); what the voice says is fixed, so
+    /// (tests/helpers/phoneCall.ts), and two GM cards. The simulator has no microphone to speak into, so the app
+    /// sends its own steady test tone as the person's speech (PhoneCallSound.swift); what the voice says is fixed, so
     /// this shows what the phone and its computer send and draw, never what a real voice says or how a room sounds.
     /// Completion: the voice hears the tone, reads the card in front and brings forward the card it picks; the words, the
     /// mute, the spoken message and each end show on the phone; and no call is left open at the voice.
-    func testCallTheFirstMate() async throws {
+    func testCallTheGm() async throws {
         app.launchEnvironment["HEYGM_TEST_CALL_SPEECH"] = "tone"
         try await launchJoined()
         let added = try await home("call-card")
@@ -42,7 +42,7 @@ extension PhoneJourney {
         XCTAssertTrue(heard.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(heard.label.contains("Which card needs me first?"), heard.label)
         _ = try await home("call-say", body: "The harbour card does.")
-        let said = app.staticTexts["call-caption-mate"]
+        let said = app.staticTexts["call-caption-gm"]
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "The harbour card does."), object: said, timeout: 10), .completed, app.debugDescription)
         try await appearances("call-live", showing: app.staticTexts["card-title"])
 
@@ -139,7 +139,7 @@ extension PhoneJourney {
         XCTAssertTrue(callRow.waitForPresence(timeout: 10), app.debugDescription)
     }
 
-    /// Each end the captain did not ask for says so, and closes the voice: the voice's own, leaving the app, and a lost
+    /// Each end the person did not ask for says so, and closes the voice: the voice's own, leaving the app, and a lost
     /// connection.
     private func callEndsItself() async throws {
         tapOnPhone(callStart)
@@ -165,7 +165,7 @@ extension PhoneJourney {
         callIsOffered()
         try await callReads("A lost phone closes the voice") { $0.opened == 4 && $0.closed == 4 }
 
-        // The captain's ask of the dropped call's line: "this banner should have a dismiss button, right?"
+        // The person's ask of the dropped call's line: "this banner should have a dismiss button, right?"
         tapOnPhone(app.buttons["call-problem-dismiss"])
         XCTAssertTrue(app.staticTexts["call-problem"].waitForAbsence(timeout: 10), "Dismiss takes the line away")
         callIsOver()
@@ -186,12 +186,12 @@ extension PhoneJourney {
         try await callReads("The voice is closed") { $0.opened == 5 && $0.closed == 5 }
     }
 
-    /// With no card up the first mate is in sight, and listens for as long as the call is on, as on the desktop.
+    /// With no card up the GM is in sight, and listens for as long as the call is on, as on the desktop.
     private func callFromAnEmptyHome() async throws {
         _ = try await home("character-fixture")
         let character = app.otherElements["phone-character"]
         func reads(_ state: String) {
-            XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", state), object: character, timeout: 20), .completed, "The first mate reads \(character.value ?? ""), not \(state)")
+            XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", state), object: character, timeout: 20), .completed, "The GM reads \(character.value ?? ""), not \(state)")
         }
         reads("idle")
         tapOnPhone(callStart)
@@ -239,7 +239,7 @@ extension PhoneJourney {
         noCallInTheBox("A computer from before calls")
         try await dismissKeyboardForProbe()
         _ = try await home("read-only")
-        let reading = "Your first mate still hears your messages. Buttons come back once HeyGM on this phone is updated."
+        let reading = "Your GM still hears your messages. Buttons come back once HeyGM on this phone is updated."
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in self.app.staticTexts[reading].exists }, object: nil, timeout: 20), .completed, app.debugDescription)
         XCTAssertFalse(callStart.exists, "Reading only, the phone offers no call")
         picture("call-read-only")

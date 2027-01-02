@@ -1,21 +1,21 @@
 import Foundation
 import Observation
 
-/// What the home says to the phone that started a call, unnumbered and never kept (`inf:call:live`,
+/// What the home says to the phone that started a call, unnumbered and never kept (`gm:call:live`,
 /// `src/shared/liveVoice.ts`).
 public enum PhoneCallLive: Sendable, Equatable {
     case connecting, live
     case ended(String?)
-    /// A piece of the first mate's speech: 24 kHz 16-bit mono.
+    /// A piece of the GM's speech: 24 kHz 16-bit mono.
     case audio(Data)
-    /// The captain talked over it: what is queued is dropped.
+    /// The person talked over it: what is queued is dropped.
     case cut
     case heard(String), said(String)
     /// Requests the call started that have no result yet.
     case working(Int)
     /// A move the voice made on the phone's cards, which the phone runs and answers (`call-voice-moves`).
     case move(PhoneVoiceMove)
-    /// The button the voice got ready on a card, lit while it waits for the captain's yes; nil puts the light out
+    /// The button the voice got ready on a card, lit while it waits for the person's yes; nil puts the light out
     /// (`call-voice-held-presses`).
     case armed(PhoneCallArmed?)
 
@@ -35,8 +35,8 @@ public enum PhoneCallLive: Sendable, Equatable {
         case "words":
             payload["text"].text.flatMap { text in
                 switch payload["who"].text {
-                case "captain": .heard(text)
-                case "first-mate": .said(text)
+                case "person": .heard(text)
+                case "gm": .said(text)
                 default: nil
                 }
             }
@@ -74,7 +74,7 @@ public enum PhoneVoiceMoved: Sendable, Equatable {
     case ran(card: String?, from: String? = nil)
     case refused(String)
 
-    /// `inf:call:moved`'s shape (`callMovedSchema`, `src/shared/liveVoice.ts`).
+    /// `gm:call:moved`'s shape (`callMovedSchema`, `src/shared/liveVoice.ts`).
     var payload: [String: Any] {
         switch self {
         case .ran(let card, let from):
@@ -86,7 +86,7 @@ public enum PhoneVoiceMoved: Sendable, Equatable {
     }
 }
 
-/// The button a call's voice got ready on a card, which waits for the captain's yes to its read-back.
+/// The button a call's voice got ready on a card, which waits for the person's yes to its read-back.
 public struct PhoneCallArmed: Sendable, Equatable {
     public let card: String
     public let action: String
@@ -108,7 +108,7 @@ public enum PhoneVoiceMoves {
     }
 }
 
-/// Where the phone plays the first mate's voice on a call (`call-output`, `src/shared/liveVoice.ts`): its kind alone, never
+/// Where the phone plays the GM's voice on a call (`call-output`, `src/shared/liveVoice.ts`): its kind alone, never
 /// a device's name, which the home keeps in the call-start trace.
 public enum PhoneCallOutput: String, Sendable, CaseIterable {
     case loudspeaker, earpiece, wired, bluetooth, other
@@ -136,15 +136,15 @@ struct PhoneCallsShown: Decodable, Sendable { let shown: Bool }
     /// Gives when the home heard the piece, in ms on the home's own clock (`call-speech-heard-at`); nil from an older home.
     func sendSpeech(_ callID: String, _ pcm: Data) async throws -> Double?
     func showOnCall(_ callID: String, card: String?) async throws
-    /// Where the phone plays the voice now (`inf:call:output`); a home without `call-output` is told nothing.
+    /// Where the phone plays the voice now (`gm:call:output`); a home without `call-output` is told nothing.
     func tellOutput(_ callID: String, _ output: PhoneCallOutput) async throws
-    /// What the phone's run of the voice's move came to (`inf:call:moved`).
+    /// What the phone's run of the voice's move came to (`gm:call:moved`).
     func answerMove(_ callID: String, _ moveID: String, _ moved: PhoneVoiceMoved) async throws
     func endCall(_ callID: String) async throws
 }
 
 /// The phone's microphone and loudspeaker for one call. `start` opens both with the phone's own voice processing, so
-/// the first mate's voice never comes back as the captain's.
+/// the GM's voice never comes back as the person's.
 @MainActor public protocol PhoneCallAudio: AnyObject {
     /// Asks once for the microphone; false while the phone keeps it shut.
     func allowed() async -> Bool
@@ -158,21 +158,21 @@ struct PhoneCallsShown: Decodable, Sendable { let shown: Bool }
     func cut()
     /// Closes the sound, one that is still opening too: the microphone is off, and that `start` fails.
     func stop()
-    /// The first mate's speech is playing, its quiet moments included.
+    /// The GM's speech is playing, its quiet moments included.
     var speaking: Bool { get }
-    /// How loud the first mate is now, 0 to 1.
+    /// How loud the GM is now, 0 to 1.
     var level: Double { get }
 }
 
-/// What of the microphone leaves the phone: pieces of the captain's speech while it is open, a second of silence after
+/// What of the microphone leaves the phone: pieces of the person's speech while it is open, a second of silence after
 /// it closes, then nothing. Nothing said while it is closed is in any piece. The same rule as the Mac's.
 public struct PhoneSpeechGate {
     static let pieceSamples = PhoneContract.callAudioInRate / 10
-    /// The provider ends a turn when it hears the captain stop, so words said just before Mute would otherwise wait
+    /// The provider ends a turn when it hears the person stop, so words said just before Mute would otherwise wait
     /// unanswered until the microphone opens again.
     static let tailSamples = PhoneContract.callAudioInRate
     private(set) var open = true
-    /// How loud the captain is now; 0 while the microphone is closed.
+    /// How loud the person is now; 0 while the microphone is closed.
     private(set) var level = 0.0
     private var held: [Float] = []
     private var tail = 0
@@ -180,7 +180,7 @@ public struct PhoneSpeechGate {
     mutating func set(open: Bool) {
         guard open != self.open else { return }
         self.open = open
-        // Speech not sent yet when the captain mutes never leaves the phone.
+        // Speech not sent yet when the person mutes never leaves the phone.
         held = []; level = 0
         tail = open ? 0 : Self.tailSamples
     }
@@ -261,17 +261,17 @@ struct PhoneSpeechOnItsWay {
     }
 }
 
-/// The words of a call as the lines above the message box show them: what the captain was heard to say and what the
-/// first mate says back, until a recorded round takes their place. One exchange at a time, in memory alone.
+/// The words of a call as the lines above the message box show them: what the person was heard to say and what the
+/// GM says back, until a recorded round takes their place. One exchange at a time, in memory alone.
 public struct PhoneCallCaption: Equatable, Sendable {
-    /// The captain's words; empty while only the first mate has spoken.
+    /// The person's words; empty while only the GM has spoken.
     public var you: String
-    public var mate: String
+    public var gm: String
 }
 
 struct PhoneCallCaptions {
     private(set) var shown: PhoneCallCaption?
-    /// A spoken request became a round and nothing has been said back since. The provider writes the captain's words
+    /// A spoken request became a round and nothing has been said back since. The provider writes the person's words
     /// out on its own time, often after the request they became, so words heard now are that round's own.
     private var roundUnanswered = false
     /// A recorded round stands in the caption's place, and its reply line holds what comes back.
@@ -283,21 +283,21 @@ struct PhoneCallCaptions {
     mutating func answered() { roundUnanswered = false }
     mutating func heard(_ text: String) {
         guard !roundUnanswered else { return }
-        shown = PhoneCallCaption(you: text.trimmingCharacters(in: .whitespacesAndNewlines), mate: "")
+        shown = PhoneCallCaption(you: text.trimmingCharacters(in: .whitespacesAndNewlines), gm: "")
         roundShown = false
     }
     mutating func said(_ text: String) {
-        if roundShown { roundUnanswered = false } else if shown != nil { shown!.mate += text }
-        else { shown = PhoneCallCaption(you: "", mate: text) }
+        if roundShown { roundUnanswered = false } else if shown != nil { shown!.gm += text }
+        else { shown = PhoneCallCaption(you: "", gm: text) }
     }
 }
 
-/// The phone's side of a call with the first mate (docs/live-voice.md, "From a phone"): it starts and ends the call,
+/// The phone's side of a call with the GM (docs/live-voice.md, "From a phone"): it starts and ends the call,
 /// sends the microphone, plays the voice and names the card in front. The home holds the call itself, with the live
 /// voice model picked there, so no sound goes anywhere but the home.
 @MainActor @Observable public final class PhoneCall {
     public enum Stage: Sendable { case idle, connecting, live }
-    /// Why a call is over without the captain ending it, or could not start, as the line under the message box says it.
+    /// Why a call is over without the person ending it, or could not start, as the line under the message box says it.
     public enum Problem: Sendable, Equatable { case dropped, notStarted, unavailable, noModel, busy, microphone, left }
 
     /// `connecting` until the voice answers and the phone's output plays.
@@ -308,18 +308,18 @@ struct PhoneCallCaptions {
     public private(set) var caption: PhoneCallCaption?
     public private(set) var muted = false
     public private(set) var working = false
-    /// The button the voice got ready and waits on the captain's yes for, lit on its card.
+    /// The button the voice got ready and waits on the person's yes for, lit on its card.
     public private(set) var armed: PhoneCallArmed?
     public var on: Bool { stage != .idle }
 
     /// Read by the drawn level on each frame, never observed.
-    @ObservationIgnored public var captainLevel: Double { gate.level }
-    @ObservationIgnored public var mateLevel: Double { current?.sound == true ? audio?.level ?? 0 : 0 }
+    @ObservationIgnored public var personLevel: Double { gate.level }
+    @ObservationIgnored public var gmLevel: Double { current?.sound == true ? audio?.level ?? 0 : 0 }
     @ObservationIgnored public var speaking: Bool { current?.sound == true && audio?.speaking == true }
 
     /// The phone's sound, given by the app before a call starts.
     @ObservationIgnored public var audio: (any PhoneCallAudio)?
-    /// Runs a voice's move on the cards Home shows, as the captain's own controls would; given by Home while it is
+    /// Runs a voice's move on the cards Home shows, as the person's own controls would; given by Home while it is
     /// drawn. Without it a move answers that no card is in front.
     @ObservationIgnored public var mover: (@MainActor (PhoneVoiceMove) async -> PhoneVoiceMoved)?
     @ObservationIgnored weak var link: (any PhoneCallLink)?
@@ -352,7 +352,7 @@ struct PhoneCallCaptions {
 
     public init() {}
 
-    /// Calls the first mate on the card in front. It asks for the microphone only once the home can hold a call.
+    /// Calls the GM on the card in front. It asks for the microphone only once the home can hold a call.
     public func start(card: String?) async {
         guard current == nil, let link, let audio else { return }
         let call = Attempt()
@@ -419,7 +419,7 @@ struct PhoneCallCaptions {
     /// End: the microphone and the voice stop here and now, and the home closes the voice.
     public func hangUp() { if let current { endAndFinish(current, nil) } }
 
-    /// The app leaves the screen: the call ends with it, and the line says so when the captain is back.
+    /// The app leaves the screen: the call ends with it, and the line says so when the person is back.
     public func left() { if let current { endAndFinish(current, .left) } }
 
     /// The connection to the home ended, and the home ended the call with it.

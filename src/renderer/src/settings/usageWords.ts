@@ -60,8 +60,8 @@ export const SCOPE_WORDS: Readonly<Record<UsageScope, string>> = {
   get task() {
     return m.settingsUsageScopeTask();
   },
-  get firstmate() {
-    return m.settingsUsageScopeFirstmate();
+  get gm() {
+    return m.settingsUsageScopeGm();
   },
   get other() {
     return m.settingsUsageScopeOther();
@@ -279,8 +279,8 @@ export function provenance(model: UsageModel, unit: UsageUnit): string[] {
 }
 
 /**
- * A kind of work as Where it went names it: the category names the captain
- * chose on FI3-993, the kind a task's shape saved, never guessed from a title.
+ * A kind of work as Where it went names it: the category names the person
+ * chose on an earlier task, the kind a task's shape saved, never guessed from a title.
  */
 export const KIND_WORDS: Readonly<Record<UsageWorkKind, string>> = {
   get plan() {
@@ -321,7 +321,7 @@ export type WhereRow = { key: string; name: string; amount: UsageAmount };
 export type WhereProject = WhereRow & { kinds: WhereRow[] };
 
 /**
- * Where it went as the tab lists it: the Firstmate first, when the work
+ * Where it went as the tab lists it: the GM first, when the work
  * includes it, even with nothing recorded; each project under its own name
  * with its kinds of work; other work last, when there is any. Projects and
  * kinds go largest first in the unit, those with no value in it after, and
@@ -330,12 +330,12 @@ export type WhereProject = WhereRow & { kinds: WhereRow[] };
 export function whereRows(
   where: UsageWhere,
   unit: UsageUnit,
-  withFirstmate: boolean,
-): { firstmate: UsageAmount | null; projects: WhereProject[]; other: UsageAmount | null } {
+  withGm: boolean,
+): { gm: UsageAmount | null; projects: WhereProject[]; other: UsageAmount | null } {
   const ranked = <T extends WhereRow>(rows: T[]) =>
     rows.sort((a, b) => byValue(a.amount, b.amount, unit) || a.name.localeCompare(b.name));
   return {
-    firstmate: withFirstmate || where.firstmate.records > 0 ? where.firstmate : null,
+    gm: withGm || where.gm.records > 0 ? where.gm : null,
     projects: ranked(
       where.projects.map((project) => ({
         key: project.project?.id ?? "unavailable",

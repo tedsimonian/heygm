@@ -9,7 +9,7 @@ import { openWindow } from "./window";
 
 /**
  * The card overlay's stack stays up after a card closes (docs/card-overlay.md,
- * "Going back"). The captain, after using it a few times: "the card stack
+ * "Going back"). The person, after using it a few times: "the card stack
  * should stay after closing a card. it should go away only when the last
  * card is gone or when the user dismisses the overlay." A choice on the first
  * of two cards brings up the second in the same panel, with focus on it as
@@ -26,19 +26,19 @@ test("a choice on one of two cards brings up the other with focus on it, and the
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   // The core takes an answered card off its list and tells every view.
-  let cards = home["inf:cards:list"] as Card[];
-  bridge.answer("inf:cards:act", (id) => {
+  let cards = home["gm:cards:list"] as Card[];
+  bridge.answer("gm:cards:act", (id) => {
     cards = cards.filter((card) => card.id !== id);
     const held = cards;
-    bridge.answer("inf:cards:list", held);
-    setTimeout(() => bridge.push("inf:cards", held));
+    bridge.answer("gm:cards:list", held);
+    setTimeout(() => bridge.push("gm:cards", held));
     return {};
   });
-  bridge.answer("inf:overlay:start", { cardId: null });
-  bridge.answer("inf:overlay:ready", { ok: true });
-  bridge.answer("inf:overlay:pointer", { ok: true });
-  bridge.answer("inf:overlay:wide", { ok: true });
-  bridge.answer("inf:overlay:hide", { ok: true });
+  bridge.answer("gm:overlay:start", { cardId: null });
+  bridge.answer("gm:overlay:ready", { ok: true });
+  bridge.answer("gm:overlay:pointer", { ok: true });
+  bridge.answer("gm:overlay:wide", { ok: true });
+  bridge.answer("gm:overlay:hide", { ok: true });
   document.documentElement.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   await page.viewport(PANEL.width, PANEL.height);
   await openWindow(bridge);
@@ -55,14 +55,14 @@ test("a choice on one of two cards brings up the other with focus on it, and the
   await expect
     .poll(() => (document.activeElement as HTMLElement | null)?.dataset.stageEntryId)
     .toBe("stays-2");
-  expect(bridge.requests("inf:cards:act").map(([id]) => id)).toEqual(["stays-1"]);
-  expect(bridge.requests("inf:overlay:hide")).toEqual([]);
+  expect(bridge.requests("gm:cards:act").map(([id]) => id)).toEqual(["stays-1"]);
+  expect(bridge.requests("gm:overlay:hide")).toEqual([]);
 
   // Section: the choice on the last card sends the overlay away, once.
   await userEvent.click(approve());
-  await expect.poll(() => bridge.requests("inf:overlay:hide").length).toBe(1);
-  expect(bridge.requests("inf:cards:act").map(([id]) => id)).toEqual(["stays-1", "stays-2"]);
+  await expect.poll(() => bridge.requests("gm:overlay:hide").length).toBe(1);
+  expect(bridge.requests("gm:cards:act").map(([id]) => id)).toEqual(["stays-1", "stays-2"]);
   await stageAtRest();
-  expect(bridge.requests("inf:overlay:hide")).toHaveLength(1);
+  expect(bridge.requests("gm:overlay:hide")).toHaveLength(1);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

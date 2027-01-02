@@ -1,5 +1,5 @@
 import { rmSync } from "node:fs";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
@@ -45,15 +45,15 @@ describe("the doors that bring a card or a release note forward, driven through 
     delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
-  it("brings a closed card forward through the one show-card door for the captain and Firstmate alike", async () => {
-    const events: FmEvent[] = [];
+  it("brings a closed card forward through the one show-card door for the person and GM alike", async () => {
+    const events: GmEvent[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event") events.push(payload as FmEvent);
+      if (channel === "gm:event") events.push(payload as GmEvent);
     });
-    let wake: "captain" | "scheduled" | "other" = "captain";
+    let wake: "person" | "scheduled" | "other" = "person";
     const tools = createAppTools({
       dispatch: core.dispatch,
-      actor: () => ({ kind: "firstmate", wake }),
+      actor: () => ({ kind: "gm", wake }),
     });
     const change = tools.find((t) => t.name === "app_change");
     const state = tools.find((t) => t.name === "app_state");
@@ -71,59 +71,59 @@ describe("the doors that bring a card or a release note forward, driven through 
         "What it said.",
       );
       supervisor.pressNote("card-show-past");
-      const stack = async () => (await core.dispatch("inf:cards:list", [])).map((c) => c.id);
+      const stack = async () => (await core.dispatch("gm:cards:list", [])).map((c) => c.id);
       const stackBefore = await stack();
-      const pastBefore = await core.dispatch("inf:cards:past", ["card-show-past"]);
+      const pastBefore = await core.dispatch("gm:cards:past", ["card-show-past"]);
       const operationsBefore = operations().length;
-      // Firstmate discovers the door and how to find the id from the catalog.
+      // GM discovers the door and how to find the id from the catalog.
       const line = JSON.parse((await state.run({ area: "general" })).text).find(
         (l: { action: string }) => l.action === "show-card",
       );
       expect(line).toMatchObject({
-        captainAllowed: true,
-        firstmateAllowed: true,
+        personAllowed: true,
+        gmAllowed: true,
         allowedNow: true,
       });
       expect(line.line).toContain("resolution.card.id");
-      // Firstmate's pointing: the stage is told, one line is written, no card is made.
+      // GM's pointing: the stage is told, one line is written, no card is made.
       expect(JSON.parse((await ask({ cardId: "card-show-past" })).text).action).toBe("show-card");
       expect(shown()).toEqual([{ type: "past_card_shown", cardId: "card-show-past" }]);
       expect(operations()).toHaveLength(operationsBefore + 1);
       expect(events.filter((e) => e.type === "personalized").map((e) => [e.text, e.actor])).toEqual(
-        [['showed the earlier card "An earlier plan"', "firstmate"]],
+        [['showed the earlier card "An earlier plan"', "gm"]],
       );
       expect(await stack()).toEqual(stackBefore);
-      // The captain's own gesture takes the same door and writes no line.
-      const past = await core.dispatch("inf:cards:show-past", ["card-show-past"]);
+      // The person's own gesture takes the same door and writes no line.
+      const past = await core.dispatch("gm:cards:show-past", ["card-show-past"]);
       expect(past.id).toBe("card-show-past");
       expect(shown()).toHaveLength(2);
       expect(operations()).toHaveLength(operationsBefore + 1);
-      expect(await core.dispatch("inf:cards:past", ["card-show-past"])).toEqual(pastBefore);
-      // INF-476: the asked door now restores an open minimized card, without resolving it.
-      await core.dispatch("inf:cards:minimize", ["card-show-open", true]);
+      expect(await core.dispatch("gm:cards:past", ["card-show-past"])).toEqual(pastBefore);
+      // The asked door now restores an open minimized card, without resolving it.
+      await core.dispatch("gm:cards:minimize", ["card-show-open", true]);
       expect(
-        (await core.dispatch("inf:cards:list", [])).find((card) => card.id === "card-show-open")
+        (await core.dispatch("gm:cards:list", [])).find((card) => card.id === "card-show-open")
           ?.minimized,
       ).toBe(true);
       expect(JSON.parse((await ask({ cardId: "card-show-open" })).text).action).toBe("show-card");
       expect(
-        (await core.dispatch("inf:cards:list", [])).find((card) => card.id === "card-show-open"),
+        (await core.dispatch("gm:cards:list", [])).find((card) => card.id === "card-show-open"),
       ).toMatchObject({ status: "ready" });
       expect(events).toContainEqual({ type: "open_card_shown", cardId: "card-show-open" });
       // Unknown cards still refuse; the compatible old door still refuses an open card.
       expect((await ask({ cardId: "no-such-card" })).text).toContain("No card");
-      await expect(core.dispatch("inf:cards:show-past", ["card-show-open"])).rejects.toThrow(
+      await expect(core.dispatch("gm:cards:show-past", ["card-show-open"])).rejects.toThrow(
         /No closed card/,
       );
       expect(shown()).toHaveLength(2);
-      // INF-751: his request, relayed in a crewmate's report, takes the same door.
+      // His request, relayed in a helper's report, takes the same door.
       wake = "other";
       expect(JSON.parse((await ask({ cardId: "card-show-past" })).text).action).toBe("show-card");
       expect(shown()).toHaveLength(3);
       await expect(
-        core.dispatch("inf:cards:show-past", ["card-show-past"], {
-          kind: "firstmate",
-          wake: "captain",
+        core.dispatch("gm:cards:show-past", ["card-show-past"], {
+          kind: "gm",
+          wake: "person",
           action: "theme",
           evidence: "asked",
         }),
@@ -134,16 +134,16 @@ describe("the doors that bring a card or a release note forward, driven through 
     }
   });
 
-  // INF-15559's plan, part 2, and the captain's answer to its question: the
-  // first mate may put a card aside "only when you ask, never on its own".
-  it("puts a card aside and brings every card back for the first mate through the minus's own requests", async () => {
-    const events: FmEvent[] = [];
+  // A plan, part 2, and the person's answer to its question: the
+  // GM may put a card aside "only when you ask, never on its own".
+  it("puts a card aside and brings every card back for the GM through the minus's own requests", async () => {
+    const events: GmEvent[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event") events.push(payload as FmEvent);
+      if (channel === "gm:event") events.push(payload as GmEvent);
     });
     const tools = createAppTools({
       dispatch: core.dispatch,
-      actor: () => ({ kind: "firstmate", wake: "captain" }),
+      actor: () => ({ kind: "gm", wake: "person" }),
     });
     const change = tools.find((t) => t.name === "app_change");
     const state = tools.find((t) => t.name === "app_state");
@@ -162,22 +162,22 @@ describe("the doors that bring a card or a release note forward, driven through 
       const line = JSON.parse((await state.run({ area: "general" })).text).find(
         (l: { action: string }) => l.action === "card-aside",
       );
-      expect(line).toMatchObject({ tier: "asked", firstmateAllowed: true, allowedNow: true });
+      expect(line).toMatchObject({ tier: "asked", gmAllowed: true, allowedNow: true });
       expect(line.line).toContain("only when the user asks you to");
 
       const aside = await ask("card-aside", "card-move-one");
       expect(aside.current.off_stack).toContainEqual({ id: "card-move-one", place: "aside" });
       expect(supervisor.cards.place("card-move-one")).toEqual({ place: "aside" });
-      expect(lines()).toEqual([['put the card "Weekly note" aside', "firstmate"]]);
-      // The captain's own minus is the same request and writes no line.
-      await core.dispatch("inf:cards:minimize", ["card-move-two", true]);
+      expect(lines()).toEqual([['put the card "Weekly note" aside', "gm"]]);
+      // The person's own minus is the same request and writes no line.
+      await core.dispatch("gm:cards:minimize", ["card-move-two", true]);
       expect(supervisor.cards.place("card-move-two")).toEqual({ place: "aside" });
       expect(lines()).toHaveLength(1);
       // card-aside only puts aside: a bring back is show-card's.
       await expect(
-        core.dispatch("inf:cards:minimize", ["card-move-one", false], {
-          kind: "firstmate",
-          wake: "captain",
+        core.dispatch("gm:cards:minimize", ["card-move-one", false], {
+          kind: "gm",
+          wake: "person",
           action: "card-aside",
           evidence: "bring it back",
         }),
@@ -198,15 +198,15 @@ describe("the doors that bring a card or a release note forward, driven through 
     }
   });
 
-  it("brings a release note forward through the one What's new door for the captain and Firstmate alike", async () => {
-    const events: FmEvent[] = [];
+  it("brings a release note forward through the one What's new door for the person and GM alike", async () => {
+    const events: GmEvent[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event") events.push(payload as FmEvent);
+      if (channel === "gm:event") events.push(payload as GmEvent);
     });
-    let wake: "captain" | "other" = "captain";
+    let wake: "person" | "other" = "person";
     const tools = createAppTools({
       dispatch: core.dispatch,
-      actor: () => ({ kind: "firstmate", wake }),
+      actor: () => ({ kind: "gm", wake }),
     });
     const change = tools.find((t) => t.name === "app_change");
     const state = tools.find((t) => t.name === "app_state");
@@ -227,8 +227,8 @@ describe("the doors that bring a card or a release note forward, driven through 
     });
     try {
       settings.setReleaseTracking({ ...saved, deliveries: {} });
-      expect((await core.dispatch("inf:release-notes:list", [])).notes).toEqual([]);
-      await expect(core.dispatch("inf:release-notes:show", [null])).rejects.toThrow(
+      expect((await core.dispatch("gm:release-notes:list", [])).notes).toEqual([]);
+      await expect(core.dispatch("gm:release-notes:show", [null])).rejects.toThrow(
         "No release notes yet.",
       );
       expect((await ask({})).text).toContain("No release notes yet.");
@@ -254,31 +254,31 @@ describe("the doors that bring a card or a release note forward, driven through 
           "0.0.3": delivery("card-note-quiet", [], 2),
         },
       });
-      const stack = async () => (await core.dispatch("inf:cards:list", [])).map((c) => c.id);
+      const stack = async () => (await core.dispatch("gm:cards:list", [])).map((c) => c.id);
       const stackBefore = await stack();
       const operationsBefore = operations().length;
 
-      // The captain's door: the newest note that listed changes comes back
+      // The person's door: the newest note that listed changes comes back
       // read-only, past the newer one that said nothing was new; no line.
-      expect(await core.dispatch("inf:release-notes:show", [null])).toMatchObject({
+      expect(await core.dispatch("gm:release-notes:show", [null])).toMatchObject({
         version: "0.0.2",
         cardId: "card-note-listed",
         open: false,
       });
       expect(shown()).toEqual([{ type: "past_card_shown", cardId: "card-note-listed" }]);
-      expect(await core.dispatch("inf:release-notes:show", ["0.0.3"])).toMatchObject({
+      expect(await core.dispatch("gm:release-notes:show", ["0.0.3"])).toMatchObject({
         open: true,
       });
       expect(shown().at(-1)).toEqual({ type: "open_card_shown", cardId: "card-note-quiet" });
       expect(operations()).toHaveLength(operationsBefore);
 
-      // Firstmate finds the versions in the catalog and takes the same door,
+      // GM finds the versions in the catalog and takes the same door,
       // with one line and no card.
       const line = JSON.parse((await state.run({ area: "general" })).text).find(
         (l: { action: string }) => l.action === "show-whats-new",
       );
       expect(line).toMatchObject({
-        firstmateAllowed: true,
+        gmAllowed: true,
         allowedNow: true,
         current: {
           notes: [
@@ -291,12 +291,12 @@ describe("the doors that bring a card or a release note forward, driven through 
       expect(shown().at(-1)).toEqual({ type: "past_card_shown", cardId: "card-note-listed" });
       expect(operations()).toHaveLength(operationsBefore + 1);
       expect(events.filter((e) => e.type === "personalized").map((e) => [e.text, e.actor])).toEqual(
-        [["showed the release note for 0.0.2", "firstmate"]],
+        [["showed the release note for 0.0.2", "gm"]],
       );
       expect(await stack()).toEqual(stackBefore);
       expect((await ask({ version: "0.0.9" })).text).toContain("No release note for 0.0.9");
       expect(shown()).toHaveLength(3);
-      // INF-751: his request, relayed in a crewmate's report, takes the same door.
+      // His request, relayed in a helper's report, takes the same door.
       wake = "other";
       expect(JSON.parse((await ask({})).text).action).toBe("show-whats-new");
       expect(shown()).toHaveLength(4);

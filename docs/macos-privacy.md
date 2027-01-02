@@ -1,25 +1,29 @@
-# macOS's privacy questions and the crew's programs
+# macOS's privacy questions and the studio's programs
 
 macOS protects the folders where other apps keep their private data.
 When a process the app started reads one, macOS asks a person "HeyGM would like to access data from other apps."
-It names HeyGM because HeyGM started the crewmate, and the crewmate never sees the dialog: its command waits until a person answers or stops it.
-A crewmate's search of the whole disk or the home folder is what walks into those folders (INF-1217).
+It names HeyGM because HeyGM started the helper, and the helper never sees the dialog: its command waits until a person answers or stops it.
+A helper's search of the whole disk or the home folder is what walks into those folders.
 
 ## Fewer searches
 
-A crewmate names a folder instead of searching for it:
+A helper names a folder instead of searching for it:
 
-- A crewmate's `tasks` with `projects` true lists every project's key, name and folder on the computer where the first mate lives (`TaskQueryReach.projectFolder`, `src/core/tasks/taskQuery.ts`).
-- A by-key `tasks` read names `computer`, the computer the task's crewmate ran on, and `evidence_folder`, its evidence folder there (`CrewToolHooks.taskQueryReach`), so a file on another computer is a gap to report rather than a search.
-- The crewmate's evidence note says to search only folders it can name, never the whole disk or the home folder (`crewmateEvidenceNote`, `src/core/pi/piResources.ts`).
-  It sits in the per-task note, outside the crewmate's fixed context (`tests/crewmate-fixed-context.test.ts`).
+- A helper's `tasks` with `projects` true lists every project's key, name and folder on the computer where the GM lives (`TaskQueryReach.projectFolder`, `src/core/tasks/taskQuery.ts`).
+- A by-key `tasks` read names `computer`,
+  the computer the task's helper ran on,
+  and `evidence_folder`,
+  its evidence folder there (`StudioToolHooks.taskQueryReach`),
+  so a file on another computer is a gap to report rather than a search.
+- The helper's evidence note says to search only folders it can name, never the whole disk or the home folder (`helperEvidenceNote`, `src/core/pi/piResources.ts`).
+  It sits in the per-task note, outside the helper's fixed context (`tests/helper-fixed-context.test.ts`).
 
-Nothing blocks a crewmate that searches widely anyway; that search still raises the dialog.
+Nothing blocks a helper that searches widely anyway; that search still raises the dialog.
 
 ## The dialog's reason
 
 The app ships `NSAppDataUsageDescription` in `electron-builder.yml`, which the local app's config inherits, and `tests/release-contract.test.ts` holds its words.
-They say a crewmate's search reached another app's files and that Don't Allow is usually fine.
+They say a helper's search reached another app's files and that Don't Allow is usually fine.
 The dialog shows the same words for every such question, so they cannot name the task; the task's own record does (below).
 
 ## The privacy watch
@@ -42,23 +46,23 @@ The watch checks that the same process still belongs to the task, has the same b
 This stops a command, not the task, and does not save a macOS permission decision.
 An earlier line in the record never lets a window stop a later command.
 
-In Settings → Devices, the first mate’s Mac checks Local Network access with a short Bonjour browse.
+In Settings → Devices, the GM’s Mac checks Local Network access with a short Bonjour browse.
 Only a policy denial names that Mac as needing permission in System Settings → Privacy & Security → Local Network.
 For either question, a window on another Mac offers **Open Screen Sharing** for the address it paired with, never an address a page supplies.
-The first mate’s Mac must already allow Screen Sharing.
+The GM’s Mac must already allow Screen Sharing.
 On its own screen the person can answer macOS directly, so the window offers no button and refuses to open `vnc://` to itself.
 
 What it does not cover:
 
-- A task on another computer that runs work: this watch reads this computer's log, for this computer's crewmates.
+- A task on another computer that runs work: this watch reads this computer's log, for this computer's helpers.
 - The log's format is Apple's and undocumented, so a macOS update can change it; the parser reads only the fields above and passes over any line it cannot read.
 - It reads a request that waits on a person by the same three lines, its result written once the person answers.
 
-## A folder the first mate asks about
+## A folder the GM asks about
 
 macOS also protects Documents, Desktop, Downloads, and removable and network volumes, and asks before the app's own process opens one.
 That question holds the read until a person answers on that Mac's own screen, which a Mac used without one may never get (issue #1546).
-The first mate's `locate_project` lists `~/Documents` among its roots, and project setup checks the folder a proposal names, so either can meet the question.
+The GM's `locate_project` lists `~/Documents` among its roots, and project setup checks the folder a proposal names, so either can meet the question.
 
 Those reads go through Node's thread pool, never the main thread, and their callers wait at most `FOLDER_READ_LIMIT_MS`, 4 seconds, for each step (`src/core/workspace/heldReads.ts`).
 `locate_project` has two steps: listing its roots, then looking inside the candidates it picked.
@@ -66,12 +70,12 @@ A folder still being read at the limit is left out of `locate_project`'s candida
 On a Mac the answer says macOS is most likely asking on that Mac's own screen, and that someone there or on Screen Sharing can answer, or Full Disk Access answers it for every folder.
 A path has one read at a time: a later ask joins the held read instead of holding another of the pool's four threads, and once macOS has its answer the next ask reads the folder again.
 
-The privacy watch above does not see these questions: it keeps App Data requests that a crewmate's process makes.
+The privacy watch above does not see these questions: it keeps App Data requests that a helper's process makes.
 
-## A crewmate's program and the microphone
+## A helper's program and the microphone
 
 macOS gives a permission to a whole app and holds HeyGM responsible for every program it starts.
-So once a person allows HeyGM the microphone for dictation and calls, any program a crewmate runs could open it with no question.
+So once a person allows HeyGM the microphone for dictation and calls, any program a helper runs could open it with no question.
 The app stops such a program as soon as macOS's log names it (`CaptureWatch`, `src/core/privacy/captureWatch.ts`), on the home and on every Mac that runs work for it.
 
 `CAPTURE_DEVICES` (`src/shared/captureDevices.ts`) is the one list of what is watched: macOS's name for the permission, the wake's word and the Activity lines.
@@ -97,25 +101,25 @@ Another device is one more entry there and its two catalog messages.
    a helper the app started directly for no task,
    or anything under the task browser's Chrome,
    where a site gets a device only on a person's yes (`ProcessRoots.addOwnBrowser`).
-   A program started with Chromium's switch for a made-up microphone, `--use-fake-device-for-media-stream`, with or without a value, is let go too, as the captain chose:
-   macOS logs a real request for it, but it takes in no sound, and a crewmate's test of a voice feature would fail without it.
+   A program started with Chromium's switch for a made-up microphone, `--use-fake-device-for-media-stream`, with or without a value, is let go too, as the person chose:
+   macOS logs a real request for it, but it takes in no sound, and a helper's test of a voice feature would fail without it.
    A program that carries the switch on purpose is therefore not stopped.
    Where the process table cannot be read, the program's parents are read one at a time.
 5. It is let go when macOS refused the request.
 6. Otherwise its task is found by what the app started, else by its working folder, and the program is ended (`SIGKILL`), named or not.
 
 The stop travels in that computer's load reading (`captureStops`) for ten minutes.
-While a crewmate works or a screen shows the computers, the home reads it every two seconds.
+While a helper works or a screen shows the computers, the home reads it every two seconds.
 At rest, a stop on the home asks for that reading at once,
 and the home reads each other Mac's once a minute (`ComputerResourceFeed.readAtRest`).
-The home writes one Activity line on the task and wakes its crewmate once (`CaptureStopNotices`, `src/core/placed/captureStopNotices.ts`).
+The home writes one Activity line on the task and wakes its helper once (`CaptureStopNotices`, `src/core/placed/captureStopNotices.ts`).
 A stop no open task owns gets its line in the general Activity.
 A program started again in a loop is stopped every time and named once in ten minutes.
 
 What it does not do:
 
 - It acts after the device has opened, never before: a program can take in sound until its request is read from the log and it is paused.
-  Only a signed helper of its own for the app's recording, so that macOS never gives the crew's programs the permission, would prevent the opening itself; it is not built.
+  Only a signed helper of its own for the app's recording, so that macOS never gives the studio's programs the permission, would prevent the opening itself; it is not built.
 - `log stream` needs an administrator account.
   On a standard account nothing is watched.
 - One reader serves both watches and is begun again when it ends, after 5 seconds, doubling to 5 minutes (`sharedPrivacyLog`).

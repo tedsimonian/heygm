@@ -6,9 +6,9 @@ import { app, Menu, nativeImage, Tray } from "electron";
 import trayIconPath from "./assets/trayIcon.png?asset";
 
 /**
- * Closing the window keeps Firstmate working on a desktop with no Dock
+ * Closing the window keeps GM working on a desktop with no Dock
  * (design skill readme, "One window on every desktop"): the app's icon stays
- * in the desktop's top bar while Firstmate runs, and pressing it opens the
+ * in the desktop's top bar while GM runs, and pressing it opens the
  * window again. Its menu holds Open HeyGM and Quit HeyGM, worded
  * in the app's language and again when it changes.
  * The picture is HeyGM's logo, drawn by scripts/render-app-icon.mjs.

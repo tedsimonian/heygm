@@ -12,7 +12,7 @@ import {
 
 const DAY = 86_400_000;
 const NOW = new Date(2026, 9, 5, 15, 0).getTime();
-const FM = { id: "repo-fm", name: "firstmate-3000" };
+const FM = { id: "repo-gm", name: "heygm" };
 const WEB = { id: "repo-web", name: "Website" };
 
 /** A finished task, closed `daysAgo` days before now, costing `cost` dollars at about 2.3M tokens a dollar. */
@@ -29,7 +29,7 @@ const task = (
   ...more,
 });
 
-/** Thirty days of work with the week before them: firstmate-3000's builds grow dearer, Website's fixes stay flat. */
+/** Thirty days of work with the week before them: heygm's builds grow dearer, Website's fixes stay flat. */
 function month(): UsageTaskCosts {
   const tasks: UsageTaskCost[] = [];
   for (let day = 36; day >= 0; day--) {
@@ -44,7 +44,7 @@ function month(): UsageTaskCosts {
 }
 const ALL = { projects: null, kinds: null };
 
-describe("Cost per task's sliding median (INF-6217's plan)", () => {
+describe("Cost per task's sliding median (HGM-6217's plan)", () => {
   it("interpolates a quantile between the two nearest values", () => {
     expect(quantile([1, 2, 3, 4], 0.5)).toBe(2.5);
     expect(quantile([1, 2, 3, 4, 5], 0.25)).toBe(2);
@@ -67,12 +67,12 @@ describe("Cost per task's sliding median (INF-6217's plan)", () => {
 
   it("follows a project that grows dearer while the rest stay flat", () => {
     const costs = month();
-    const fm = costSeries(costs, { projects: new Set(["repo-fm"]), kinds: null }, "usd");
-    expect(fm.points).toHaveLength(COST_POINTS + 1);
-    expect(fm.points[0]?.at).toBe(costs.since);
-    expect(fm.now.at).toBe(NOW);
-    expect(fm.start).toBe(fm.points[0]);
-    expect(fm.change).toBeGreaterThan(0.5);
+    const gm = costSeries(costs, { projects: new Set(["repo-gm"]), kinds: null }, "usd");
+    expect(gm.points).toHaveLength(COST_POINTS + 1);
+    expect(gm.points[0]?.at).toBe(costs.since);
+    expect(gm.now.at).toBe(NOW);
+    expect(gm.start).toBe(gm.points[0]);
+    expect(gm.change).toBeGreaterThan(0.5);
     const web = costSeries(costs, { projects: new Set(["repo-web"]), kinds: null }, "usd");
     expect(web.now.median).toBeCloseTo(2.2, 5);
     expect(web.change).toBeCloseTo(0, 5);

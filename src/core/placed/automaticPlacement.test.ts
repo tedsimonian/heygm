@@ -42,12 +42,12 @@ import { memoryUsedBytes } from "./memoryUsed";
 import type { WorkDevices } from "./workDevices";
 
 /**
- * INF-25 (recreated from FI3-1762, found on FI3-1757): each Automatic start
+ * An earlier task (recreated from an earlier task, found on an earlier task): each Automatic start
  * sets aside a standard task's half core and 2 GiB on the computer it chose,
  * until a reading taken after that task was seen running includes it. The
  * app saw a task running only while choosing a computer for another one, so
  * the first start after a quiet spell still counted every recent start: at
- * 1:03 AM FI3-1741 waited for memory beside two tasks that had run for two
+ * 1:03 AM an earlier task waited for memory beside two tasks that had run for two
  * and a half minutes, and started 1.7 s later once their room was freed.
  */
 
@@ -76,7 +76,7 @@ describe("AutomaticPlacement's room set aside for starting tasks", () => {
       expect(w.tasks.get(footer.id)?.placement?.reservation).toBe("observed");
       expect(w.tasks.get(totals.id)?.placement?.reservation).toBe("observed");
       expect(w.tasks.get(header.id)?.placement?.reservation).toBe("pending");
-      // INF-396: the placement record saves the figure already on the reading.
+      // The placement record saves the figure already on the reading.
       const saved = w.tasks
         .get(footer.id)
         ?.placement?.snapshot.candidates.find((row) => row.computerId === null)?.reading;
@@ -140,7 +140,7 @@ describe("AutomaticPlacement's room set aside for starting tasks", () => {
     }
   });
 
-  // INF-3366 (row 8 of INF-3307's audit): a task closed once its working
+  // An earlier task (row 8 of an earlier task's audit): a task closed once its working
   // copy had begun kept its room for good, across restarts, since only a
   // sample of it running or its working copy's cleanup there freed it, and
   // a closed task never runs and may have no working copy to clean up.
@@ -153,8 +153,8 @@ describe("AutomaticPlacement's room set aside for starting tasks", () => {
       await w.start(totals);
       w.tasks.placement.beginPlacementPreparation(footer.id);
       w.tasks.placement.beginPlacementPreparation(totals.id);
-      w.tasks.close(footer.id, { status: "dropped", reason: "cancelled", actor: "captain" });
-      w.tasks.close(totals.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+      w.tasks.close(footer.id, { status: "dropped", reason: "cancelled", actor: "person" });
+      w.tasks.close(totals.id, { status: "dropped", reason: "cancelled", actor: "person" });
 
       await vi.advanceTimersByTimeAsync(150_000);
       const header = w.task("header", "Fix the ledger header");
@@ -168,7 +168,7 @@ describe("AutomaticPlacement's room set aside for starting tasks", () => {
 });
 
 /**
- * INF-464, the captain's pick on INF-460: placement carries the core's one
+ * The person's pick on an earlier task: placement carries the core's one
  * reach value (`reachFrom`) as it is, with no connecting flag made from it.
  * A computer whose connection is being made reads connecting; one this Mac
  * tries again after a drop reads out of reach.
@@ -246,9 +246,9 @@ describe("AutomaticPlacement's words for a computer out of reach", () => {
 });
 
 /**
- * INF-720, the captain's Fix 4: INF-653 and INF-665 needed Linux, and no
+ * The person's Fix 4: Earlier tasks needed Linux, and no
  * computer paired with this one runs it, so each waited hours on "different
- * required system" until the first mate happened to look. A wait says so as
+ * required system" until the GM happened to look. A wait says so as
  * a fact of its own only when every computer's system is known and none runs
  * it: a paired computer that runs it can end the wait, in reach or not.
  */
@@ -264,7 +264,7 @@ describe("AutomaticPlacement's wait for a system no computer runs", () => {
     ...ledger,
     placementRequirements: { systems: ["macos", "linux"], chips: ["arm64"] },
   };
-  /** A task that compares test failures on Linux, as INF-653 did. */
+  /** A task that compares test failures on Linux, as an earlier task did. */
   const onLinux: WorkShape = { kind: "fix", placement_requirements: { systems: ["linux"] } };
 
   it("says no computer runs Linux while this computer and the Mac mini both run macOS", async () => {
@@ -310,7 +310,7 @@ describe("AutomaticPlacement's wait for a system no computer runs", () => {
 });
 
 /**
- * INF-1456: a person added an Intel Mac mini beside their Apple-silicon
+ * A person added an Intel Mac mini beside their Apple-silicon
  * MacBook, and Automatic never used it for a project that declared no
  * computer requirements: the chip was filled from the MacBook's own, and
  * only Task Details said "different required architecture". The start now
@@ -377,7 +377,7 @@ describe("AutomaticPlacement's word on an added computer it leaves out", () => {
 });
 
 /**
- * INF-4260's piece 10 (INF-4611): a Windows PC runs a home's work, and
+ * A Windows PC runs a home's work, and
  * answers Automatic's checks with its own system, Windows. A home on Windows
  * inherits Windows for a project that declares no system, so its Automatic
  * starts a task on that PC once this one cannot, where the answer once had no
@@ -460,9 +460,9 @@ describe("Automatic on a Windows home with a Windows PC that runs work", () => {
     }
   });
 
-  // INF-10846's approved plan: after the person at a computer says Not now to
+  // An approved plan: after the person at a computer says Not now to
   // a task's start, Automatic chooses among the other computers for it. The
-  // start clears its choice of that computer (INF-16148), as `Starts` does.
+  // start clears its choice of that computer, as `Starts` does.
   it("leaves out the PC whose person said Not now to that task, and only for that task", async () => {
     const observation = reading(1);
     if (observation.status !== "sampled") throw new Error("The captured reading is missing.");
@@ -529,7 +529,7 @@ describe("Automatic on a Windows home with a Windows PC that runs work", () => {
 });
 
 /**
- * INF-9381: alpha 126's Windows check waited three minutes for a task to
+ * Alpha 126's Windows check waited three minutes for a task to
  * start on a fresh Windows 11 PC, told each minute that the PC had no spare
  * processing capacity. Its logged readings (windows.yml run 47522811338)
  * show why: with no task active and no screen reading, each start read a
@@ -664,7 +664,7 @@ describe("Automatic's reading of a fresh Windows 11 PC", () => {
 });
 
 /**
- * Review INF-1772 R6, the captain: "Add the planned checks back"; and R8:
+ * Review an earlier task, the person: "Add the planned checks back"; and R8:
  * "we should try to support all projects, except for when the project is on
  * a forge that isn't signed in on the destination machine". A started task
  * moves only to a computer that can run it, read as a start reads it, and a
@@ -739,7 +739,7 @@ describe("AutomaticPlacement's word on a computer a started task cannot move to"
     }
   });
 
-  // Review INF-1772 round 2 R6: a public project answers a read without any
+  // Review an earlier task round 2 R6: a public project answers a read without any
   // sign-in, so reaching it is not the destination's sign-in to its forge.
   it("refuses a computer that reaches a public project but is not signed in to its forge", async () => {
     const w = answering({ ...mini, projectAccess: "available", signIns: signedInTo() });
@@ -764,7 +764,7 @@ describe("AutomaticPlacement's word on a computer a started task cannot move to"
     }
   });
 
-  // Review INF-1772 round 3 R6: a move back home reads this computer's own
+  // Review an earlier task round 3 R6: a move back home reads this computer's own
   // sign-ins and their health, as a move to another computer reads that one's.
   it("reads this computer's own sign-ins and their health for a move back home", async () => {
     const notHere = `${HERE.This} is not signed in to github.com, where ledger lives.`;
@@ -785,7 +785,7 @@ describe("AutomaticPlacement's word on a computer a started task cannot move to"
     }
   });
 
-  // Review INF-1772 round 4 R6: the owner lists an unreadable sign-in file,
+  // Review an earlier task round 4 R6: the owner lists an unreadable sign-in file,
   // and one whose health is not read yet, as a sign-in in unknown health;
   // both destinations name it unread, read through the real owner's view.
   it("reads an unreadable or unread sign-in through its owner as unread, on both computers", async () => {
@@ -846,7 +846,7 @@ describe("AutomaticPlacement's word on a computer a started task cannot move to"
     expect(await read()).toEqual([lapsed(HERE.This), lapsed("Mac mini")]);
   });
 
-  // INF-7295's plan, the captain's "why do we have tasks that can't be read?":
+  // A plan, the person's "why do we have tasks that can't be read?":
   // a computer that stops answering while it is read says so as a fact, so
   // the home move's Ready list names that computer, never the task.
   it("says the computer did not answer when its facts ask is lost or its connection is gone, never for a computer on an older version", async () => {
@@ -877,7 +877,7 @@ describe("AutomaticPlacement's word on a computer a started task cannot move to"
   });
 });
 
-/** INF-1870: resolve current basis execution inside admission, not from the start's old record. */
+/** Resolve current basis execution inside admission, not from the start's old record. */
 describe("Automatic starts beside their direct answered basis", () => {
   function basisWorld(afterFacts: () => void = () => {}, atAdmission: () => void = () => {}) {
     let snapshots = 0;
@@ -939,7 +939,7 @@ describe("Automatic starts beside their direct answered basis", () => {
     });
   const continuation = (w: ReturnType<typeof basisWorld>, id: string, basis: string) => {
     const task = w.task(id, `Build ${id}`);
-    w.tasks.updateFields(task.id, { basis }, "firstmate");
+    w.tasks.updateFields(task.id, { basis }, "gm");
     return w.tasks.get(task.id)!;
   };
   const move = (w: ReturnType<typeof basisWorld>, id: string, deviceId: string | null) =>
@@ -948,12 +948,12 @@ describe("Automatic starts beside their direct answered basis", () => {
       repoDir: "/ledger",
       worktreeDir: "/ledger/work",
       branch: "plan",
-      actor: "firstmate",
+      actor: "gm",
       text: "The task moved.",
       move: {
         from: deviceId === null ? macMini.id : "this-mac",
         to: deviceId ?? "this-mac",
-        by: "firstmate",
+        by: "gm",
         at: Date.now(),
         phase: "retiring",
       },
@@ -1005,7 +1005,7 @@ describe("Automatic starts beside their direct answered basis", () => {
       const there = answered(w, "there", macMini.id);
       const task = continuation(w, "next", home.key);
       change = () => {
-        w.tasks.updateFields(task.id, { basis: there.key }, "firstmate");
+        w.tasks.updateFields(task.id, { basis: there.key }, "gm");
         change = () => {};
       };
       // The existing stale-spec guard restarts when the grounding itself
@@ -1016,7 +1016,7 @@ describe("Automatic starts beside their direct answered basis", () => {
       const committed = w.tasks.get(task.id)?.placement;
       expect(committed?.snapshot.basis?.taskId).toBe(there.id);
       // The existing owner refuses changing grounding after a commitment.
-      expect(() => w.tasks.updateFields(task.id, { basis: home.key }, "firstmate")).toThrow(
+      expect(() => w.tasks.updateFields(task.id, { basis: home.key }, "gm")).toThrow(
         "has not started",
       );
       expect(await w.start(w.tasks.get(task.id)!)).toMatchObject({ computerId: macMini.id });
@@ -1103,7 +1103,7 @@ describe("Automatic starts beside their direct answered basis", () => {
       w.tasks.placement.setComputerMove(basis.id, {
         from: macMini.id,
         to: "this-mac",
-        by: "firstmate",
+        by: "gm",
         at: Date.now(),
         phase: "waiting",
       });
@@ -1143,7 +1143,7 @@ describe("Automatic starts beside their direct answered basis", () => {
       const home = answered(w, "home");
       const there = answered(w, "there", macMini.id);
       const next = continuation(w, "next", home.key);
-      change = () => w.tasks.updateFields(next.id, { basis: there.key }, "firstmate");
+      change = () => w.tasks.updateFields(next.id, { basis: there.key }, "gm");
       expect(await w.start(next)).toMatchObject({ computerId: macMini.id });
       expect(w.tasks.get(next.id)?.placement?.snapshot.basis?.taskId).toBe(there.id);
     } finally {
@@ -1153,9 +1153,9 @@ describe("Automatic starts beside their direct answered basis", () => {
 });
 
 /**
- * INF-1729, direction A: QUIL-110, filed by the app when QUIL-108 merged,
+ * QUIL-110, filed by the app when QUIL-108 merged,
  * started on the MacBook because Automatic chose This computer, against the
- * captain's direction that work goes to the Mac mini. With the computer
+ * person's direction that work goes to the Mac mini. With the computer
  * question on, the decision model picks among the computers that can run
  * the task; with it off, or unsure, the ordinary rules choose.
  */
@@ -1237,7 +1237,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
     }
   });
 
-  // INF-10678: the answer depends on the task's priority and the directions
+  // The answer depends on the task's priority and the directions
   // that apply, so a change to either asks again; an unchanged pass does not.
   it("asks again when the task's priority or the applying directions change, and not on an unchanged pass", async () => {
     let asks = 0;
@@ -1257,7 +1257,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
       expect(await w.start(task)).toMatchObject({ wait: { kind: "room" } });
       expect(await w.start(task)).toMatchObject({ wait: { kind: "room" } });
       expect(asks).toBe(1);
-      w.tasks.updateFields(task.id, { priority: 0 }, "firstmate");
+      w.tasks.updateFields(task.id, { priority: 0 }, "gm");
       await w.start(w.tasks.get(task.id) ?? task);
       expect(asks).toBe(2);
       directions = [...directions, "Keep the Mac mini for urgent work."];
@@ -1270,7 +1270,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
     }
   });
 
-  // The captain's answer on INF-10859's review: keep the model's answers and
+  // The person's answer on a review: keep the model's answers and
   // re-check room on every pass, so a waiting task follows a computer that
   // frees up without asking the model again.
   it("reads a kept answer again against each computer's room on every pass, without asking again", async () => {
@@ -1312,7 +1312,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
     }
   });
 
-  // The captain's words: "otherwise still deterministic selection".
+  // The person's words: "otherwise still deterministic selection".
   it("drops a kept answer once the switch is off, and today's rules choose", async () => {
     let allowed = true;
     let asks = 0;
@@ -1335,7 +1335,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
     }
   });
 
-  // INF-10678's rule, checked over every case up to its bound: with the use
+  // An earlier task's rule, checked over every case up to its bound: with the use
   // off, a new task is placed exactly where it is placed when the decision
   // model was never asked, whatever it answered before. Every kept answer
   // (start or wait on either computer, or unsure) with zero to three tasks
@@ -1454,11 +1454,11 @@ describe("Automatic asks the decision model which computer starts a new task", (
     }
   });
 
-  // INF-1389: the captain named Fable for a task, and it started on a Mac mini
+  // The person named Fable for a task, and it started on a Mac mini
   // with no Fable sign-in, on another model. A named model now starts only
   // where it is served, whatever the decision model picks, or the task waits
-  // and says so, naming the model, for the first mate to ask the captain.
-  describe("with a model the captain named", () => {
+  // and says so, naming the model, for the GM to ask the person.
+  describe("with a model the person named", () => {
     const fable = "claude-fable-5-2";
     const named: WorkShape = { kind: "fix", override_model_id: fable };
     const serves: RoutePreview = {
@@ -1532,7 +1532,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
         expect(await w.start(task, named)).toMatchObject({ computerId: null });
         const committed = w.tasks.get(task.id)?.placement;
         expect(committed).not.toBeNull();
-        // The sign-in that served it went away before the crewmate opened.
+        // The sign-in that served it went away before the helper opened.
         here = substitutes;
         expect(await w.start(w.tasks.get(task.id) ?? task, named)).toEqual({
           wait: placementNamedModelWait(fable),
@@ -1565,7 +1565,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
         preferenceRank: 0,
         result: {
           ...opus.result,
-          choice: { provider: "fm-custom-0123456789abcdef", id: key },
+          choice: { provider: "gm-custom-0123456789abcdef", id: key },
           rule: "R0",
         },
         named: { model: key, served: true, exact: false },
@@ -1592,7 +1592,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
       });
 
       it("starts on the computer it chose once the waiting task is renamed to the model that computer serves", async () => {
-        const renamedKey = `fm-custom-0123456789abcdef/${key}`;
+        const renamedKey = `gm-custom-0123456789abcdef/${key}`;
         const renamed: WorkShape = { kind: "fix", override_model_id: renamedKey };
         let here = exact;
         const router = routing(exact, collision);
@@ -1606,11 +1606,11 @@ describe("Automatic asks the decision model which computer starts a new task", (
           expect(await w.start(w.tasks.get(task.id) ?? task, byKey)).toMatchObject({
             namedUnserved: key,
           });
-          // The first mate names the model this computer now serves, as the wait asks.
+          // The GM names the model this computer now serves, as the wait asks.
           here = { ...collision, named: { model: renamedKey, served: true, exact: true } };
           expect(await w.start(w.tasks.get(task.id) ?? task, renamed)).toMatchObject({
             computerId: null,
-            routed: { choice: { provider: "fm-custom-0123456789abcdef", id: key } },
+            routed: { choice: { provider: "gm-custom-0123456789abcdef", id: key } },
           });
         } finally {
           w.dispose();
@@ -1618,7 +1618,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
       });
 
       it("starts on the computer it chose once renamed to a whole key that is the committed model's own id", async () => {
-        const customKey = `fm-custom-0123456789abcdef/${key}`;
+        const customKey = `gm-custom-0123456789abcdef/${key}`;
         const byCustomKey: WorkShape = { kind: "fix", override_model_id: customKey };
         let here: RoutePreview = {
           ...collision,
@@ -1632,7 +1632,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
           const task = w.task("fable", "Find why the phone hides the Mac mini's helpers");
           expect(await w.start(task, byCustomKey)).toMatchObject({ computerId: null });
           expect(w.tasks.get(task.id)?.placement?.snapshot.model).toEqual({
-            provider: "fm-custom-0123456789abcdef",
+            provider: "gm-custom-0123456789abcdef",
             id: key,
           });
           // Renamed to anthropic-claude/claude-fable-5, which this computer now serves as its key.

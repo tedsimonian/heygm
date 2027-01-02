@@ -1,14 +1,14 @@
 /**
- * Report plausibility (interaction P0, WI-1): a crewmate's report reaches
- * supervision and the Firstmate only when it reads like words a person
+ * Report plausibility (interaction P0, WI-1): a helper's report reaches
+ * supervision and the GM only when it reads like words a person
  * could act on. A model can end a turn emitting garbage - on Sep 14 a
- * crewmate "reported" `RGCTXDataിക്ഷassistant to=functions.bash 新天天彩票?`
+ * helper "reported" `RGCTXDataിക്ഷassistant to=functions.bash 新天天彩票?`
  * and the record called it delivered work. Such text is a failed turn,
- * never an outcome; the crewmate stays steerable.
+ * never an outcome; the helper stays steerable.
  *
  * Backend-neutral on purpose: it runs where every backend's turn ends (the
  * supervisor) and at the report tool, not in piEvents - that mapper also
- * serves the Firstmate and supervision sessions, whose short closing text
+ * serves the GM and supervision sessions, whose short closing text
  * is legitimate, and the Claude client never passes through it. Deliberately conservative: text inside code spans is ignored
  * (a report may quote a fragment it investigated), CJK next to Latin inside
  * one word is ordinary writing, and so is a Greek letter in a unit. Only a
@@ -19,17 +19,17 @@
  * verdicts"): the tool-call and writing-system checks below cover a model
  * whose decoding can break down at a turn's end, leaking its chat template
  * or tool-call syntax into prose and running unrelated scripts together in
- * one word, as on Sep 14. Remove them once no model the crew is served
+ * one word, as on Sep 14. Remove them once no model the studio is served
  * still ends a turn that way. Where it shows: the task record's failed
  * events reading "its report was set aside because ...", and the report
- * tool's "Report refused:" answers in the crewmate's own conversation.
+ * tool's "Report refused:" answers in the helper's own conversation.
  */
 
 /**
  * Fewer words than this is not a report anyone can act on. A ceiling, as
  * above: it covers a model that closes a turn with one word ("Done."), in
- * its report or its final text, as if that told the first mate what
- * happened. Remove it once no model the crew is served closes that way; it
+ * its report or its final text, as if that told the GM what
+ * happened. Remove it once no model the studio is served closes that way; it
  * shows in the same two places.
  */
 export const MIN_REPORT_WORDS = 2;

@@ -10,16 +10,16 @@ export const RETRIEVAL_SOURCE = '{"version":"0.1.31","videoDemos":true}';
 
 /**
  * The lookup ask reads committed release facts and answers on one marked note.
- * INF-1879: the host draws Done; the minus is not a finish signal.
+ * The host draws Done; the minus is not a finish signal.
  */
 export const retrievalTask: Scenario = () => {
-  return ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (isFirstmate && wantsStream) {
+  return ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (isGm && wantsStream) {
       if (!hasToolResults && latestUserTail.includes(RETRIEVAL_TASK_ASK)) {
         return {
           calls: [
             {
-              name: "spawn_crewmate",
+              name: "spawn_helper",
               args: {
                 title: RETRIEVAL_TASK_TITLE,
                 goal: RETRIEVAL_TASK_GOAL,
@@ -32,7 +32,7 @@ export const retrievalTask: Scenario = () => {
         };
       }
     }
-    if (!isFirstmate && body.includes(RETRIEVAL_TASK_ASK) && wantsStream) {
+    if (!isGm && body.includes(RETRIEVAL_TASK_ASK) && wantsStream) {
       if (calledTool(body, "emit_card")) return { text: "The lookup answer is ready." };
       if (!calledTool(body, "read"))
         return { calls: [{ name: "read", args: { path: "release-info.json" } }] };
@@ -55,7 +55,7 @@ export const retrievalTask: Scenario = () => {
             args: {
               text: "Read release-info.json: version 0.1.31, videoDemos true. No changes made.",
               summary: "The recorded release includes video demos.",
-              waiting_on_captain: { reason: "Read the lookup answer" },
+              waiting_on_person: { reason: "Read the lookup answer" },
             },
           },
         ],

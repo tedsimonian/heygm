@@ -22,18 +22,18 @@ import {
 } from "./windowKeys";
 
 /**
- * INF-775 piece 3: an Automation rule fires on an integration's event, and
- * the app looks on its one tick (the captain's q6).
+ * An Automation rule fires on an integration's event, and
+ * the app looks on its one tick (the person's q6).
  *
  * - Promised result: a rule saved and turned on from Settings → Automation
  *   by keys alone, listening for the stand-in's "An item arrives"; three
- *   items arriving at once reach the first mate as one turn naming all
+ *   items arriving at once reach the GM as one turn naming all
  *   three, and the rule's saved history holds one run of those three.
  * - Data: the stand-in integration over a scratch folder's items file, the
  *   way a mail account's new messages would arrive; three items appended
  *   in one write after the rule found its place.
  * - Completion signal: the rule's saved cursor (its first look), then the
- *   first mate turn the stand-in model served, then the rule's saved runs.
+ *   GM turn the stand-in model served, then the rule's saved runs.
  * - Platform prerequisites: none beyond the hermetic launcher, its stand-in
  *   model and the shortened tick.
  * - Shared resources: none; its own userData, HOME and items folder.
@@ -125,7 +125,7 @@ test("a rule saved by keys fires once for three items that arrive together", asy
       kind: "scheduled",
       prompt: asked,
       catchUp: false,
-      captainRequested: rule.captainRequested,
+      personRequested: rule.personRequested,
       events: {
         integration: INTEGRATION_KIND_NAMES["stand-in"],
         label: STAND_IN_EVENT.label,
@@ -150,23 +150,23 @@ test("a rule saved by keys fires once for three items that arrive together", asy
 });
 
 /**
- * Outside request #422 (INF-16089): a watch wakes the first mate only when
+ * Outside request #422: a watch wakes the GM only when
  * a read's answer changes.
  *
  * - Promised result: a rule saved and turned on from Settings → Automation
  *   by keys alone on the stand-in's "Its answer changes", reading
  *   `count_items`; its first look only finds its place, and one item added
- *   later reaches the first mate as one turn carrying the new count fenced
+ *   later reaches the GM as one turn carrying the new count fenced
  *   as data from outside, with the line that went.
  * - Data: the stand-in integration over a scratch folder's items file
  *   holding two items; one more appended after the rule found its place.
  * - Completion signal: the rule's saved cursor (its first look), then the
- *   first mate turn the stand-in model served, then the rule's saved runs.
+ *   GM turn the stand-in model served, then the rule's saved runs.
  * - Platform prerequisites: none beyond the hermetic launcher, its stand-in
  *   model and the shortened tick.
  * - Shared resources: none; its own userData, HOME and items folder.
  */
-test("a watch saved by keys wakes the first mate once when its answer changes", async () => {
+test("a watch saved by keys wakes the GM once when its answer changes", async () => {
   const userDataDir = scratchDir("heygm-automation-watch-");
   const standIn = scratchDir("heygm-stand-in-integration-");
   const items = join(standIn, "items.jsonl");

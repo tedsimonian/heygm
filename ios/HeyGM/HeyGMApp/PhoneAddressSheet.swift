@@ -2,8 +2,8 @@ import HeyGMKit
 import SwiftUI
 import UIKit
 
-/// INF-1183: Join by its address. One field for the account and computer, such as you@desktop, and
-/// an optional port, with the computers on this network under them (INF-1312); then, as the join needs them, the computer's fingerprint asked once, and the
+/// Join by its address. One field for the account and computer, such as you@desktop, and
+/// an optional port, with the computers on this network under them; then, as the join needs them, the computer's fingerprint asked once, and the
 /// password typed once or this phone's key to copy. The link the computer answers is never shown.
 struct PhoneAddressSheet: View {
     @Bindable var model: PhoneModel
@@ -26,7 +26,7 @@ struct PhoneAddressSheet: View {
             }
             .phoneTitle(PhoneMessages.phoneJoinAddressTitle())
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(PhoneMessages.phoneCommonCancel()) { model.cancelAddressJoin(); close() } } }
-            // INF-1312: the list looks only while the person is typing an address with the app in front.
+            // The list looks only while the person is typing an address with the app in front.
             .onChange(of: phase == .active && model.addressJoin == nil, initial: true) { _, typing in
                 if typing { nearby.start() } else { nearby.stop() }
             }
@@ -61,7 +61,7 @@ struct PhoneAddressSheet: View {
         }
     }
 
-    /// INF-1312, the captain's answers on INF-1312: the computers here with Remote Login on, under a field for the
+    /// The person's answers on an earlier task: the computers here with Remote Login on, under a field for the
     /// account so a tap fills the whole address, and a sweep of the other addresses only after a yes.
     private var onThisNetwork: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
@@ -127,7 +127,7 @@ struct PhoneAddressSheet: View {
 
     private func submit() { if !address.isEmpty { model.joinByAddress(address, port: port) } }
 
-    // INF-1312: each step says what it has to say, then its reason, then its buttons in one row, the default last.
+    // Each step says what it has to say, then its reason, then its buttons in one row, the default last.
     @ViewBuilder private func step(_ join: AddressJoin) -> some View {
         let host = join.address.host
         switch join.step {

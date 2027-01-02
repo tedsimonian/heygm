@@ -2,7 +2,7 @@ import { X509Certificate } from "node:crypto";
 import type { IncomingMessage } from "node:http";
 import { join } from "node:path";
 import { parsePairingLink } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { RepoView } from "@shared/repos";
 import { resolveTakingWork } from "@shared/workComputer";
 import { afterEach, describe, expect, it } from "vitest";
@@ -12,9 +12,9 @@ import { createKeyIdentity } from "./identity";
 import { DevicePairing } from "./pairing";
 
 /**
- * The captain turning Can take work off for a computer (docs/devices.md,
+ * The person turning Can take work off for a computer (docs/devices.md,
  * "What a computer can do"; outside request #341): no new task is placed
- * there, its projects run on the first mate's computer after, and Activity
+ * there, its projects run on the GM's computer after, and Activity
  * says what changed and on which computer's window. The real pairing over a
  * scratch folder; the projects are a stand-in that keeps what it was told.
  */
@@ -69,11 +69,11 @@ function projects(runsOn: Record<string, string | null>) {
 }
 
 describe("turning off Can take work", () => {
-  it("moves the computer's projects to the first mate's computer and says so in Activity", () => {
+  it("moves the computer's projects to the GM's computer and says so in Activity", () => {
     const { pairing, ids } = joined(["Mac mini", "MacBook Air"]);
     const [mini, air] = ids as [string, string];
     const repos = projects({ site: mini, app: air, notes: null });
-    const events: FmEvent[] = [];
+    const events: GmEvent[] = [];
 
     const answer = setDeviceAbility(
       { devices: pairing, repos, broadcastEvent: (event) => events.push(event) },
@@ -132,7 +132,7 @@ describe("turning off Can take work", () => {
     const { pairing, ids } = joined(["Mac mini"]);
     const [mini] = ids as [string];
     const repos = projects({ site: mini });
-    const events: FmEvent[] = [];
+    const events: GmEvent[] = [];
     const turn = (ability: "control" | "work") =>
       setDeviceAbility(
         { devices: pairing, repos, broadcastEvent: (event) => events.push(event) },

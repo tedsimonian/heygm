@@ -2,7 +2,7 @@ import type React from "react";
 import { type ImageAttachment, WaitingPictures } from "../design";
 
 /**
- * The pictures waiting in a reply's field: a card's reply and the Crewmate tab's box draw the
+ * The pictures waiting in a reply's field: a card's reply and the Helper tab's box draw the
  * message box's own waiting-picture chips (`WaitingPictures`), which open each picture large.
  */
 export function ReplyPictureChips({

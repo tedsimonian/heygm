@@ -5,14 +5,14 @@ import { DecisionStore } from "../storage/decisionStore";
 import { type MergeDirection, type RadarReading, READING_QUESTION_VERSION } from "./mergeQuestion";
 import { MergeReadings, READING_VOTES, wordsSha } from "./mergeReadings";
 
-// The captain chose "Read each direction once, when its words are added or
-// change, and keep the reading" (INF-14691).
+// The person chose "Read each direction once, when its words are added or
+// change, and keep the reading".
 
 const lowMerges: MergeDirection = {
   id: "d-meter-low",
   text: "In meter, a change rated low on every risk dimension merges on its own once all checks pass.",
   revision: 1,
-  origin: "captain-turn",
+  origin: "person-turn",
   heard: { from: "turn" },
   scope: "everywhere",
 };
@@ -129,10 +129,10 @@ describe("MergeReadings", () => {
     expect(asked).toHaveLength(2 * READING_VOTES);
   });
 
-  // INF-15759: Jev's below-floor abstentions were kept as unsure for every
+  // Jev's below-floor abstentions were kept as unsure for every
   // merge direction, which stopped every merge under them. With no fallback
-  // to the person's own model ("drop. don't fallback"), the captain chose on
-  // INF-15890's review that such words read as unsure for that read only.
+  // to the person's own model ("drop. don't fallback"), the person chose on
+  // a review that such words read as unsure for that read only.
   it("reads words most votes abstained on as unsure for that read only, asks again, and tells the person once", async () => {
     const { owner, asked, unreadable } = readings(["abstained"]);
 
@@ -143,7 +143,7 @@ describe("MergeReadings", () => {
     expect(unreadable).toEqual(["d-meter-low"]);
   });
 
-  // INF-15890's review: the told mark lived in memory, so every start told
+  // A review: the told mark lived in memory, so every start told
   // the person again about each direction its read ahead could not read.
   it("tells the person once per words across a restart", async () => {
     const first = readings(["abstained"]);
@@ -155,7 +155,7 @@ describe("MergeReadings", () => {
     expect(restarted.unreadable).toEqual([]);
   });
 
-  // INF-15890's review: a read ahead at every start and knowledge write asked
+  // A review: a read ahead at every start and knowledge write asked
   // each abstained direction three more billed calls.
   it("reads ahead nothing for words most votes just abstained on until a switch moves, while an offer still asks", async () => {
     const { owner, asked, switches } = readings(["abstained"]);
@@ -198,7 +198,7 @@ describe("MergeReadings", () => {
 });
 
 // Formal verification, bounded: every combination of three votes over the
-// outcomes a reading can get. The rule, from INF-15759's spec: a reading is
+// outcomes a reading can get. The rule, from an earlier task's spec: a reading is
 // kept only from answered votes, as the reading two or more answers name, or
 // as unsure when all three answered with no two alike; anything else keeps
 // nothing. Words two or more votes abstained on read as unsure for that read

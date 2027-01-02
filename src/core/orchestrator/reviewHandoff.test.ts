@@ -3,19 +3,19 @@ import { describe, expect, it } from "vitest";
 import { type ReviewBriefFacts, reviewBriefParts } from "./reviewBrief";
 import { type ReviewRead, renderReviewHandoff, reviewRead } from "./reviewHandoff";
 
-// INF-11899's plan, part b: a handoff inside the reviewer conversation that
+// A plan, part b: a handoff inside the reviewer conversation that
 // already read its assignment carries only what changed since that read.
 
 const HEAD = "3851c9710cf926b09aea44ad4a2f30ce6606678f";
 const NEXT = "6cc2fd64d29e03374c36e42e13555c4fd11cfd0f";
-const BUILDER = "INF-9001";
+const BUILDER = "HGM-9001";
 const intent = {
   goal: "ignored: the host names the goal",
   userWords: "add a switch that stops every remote connection while it is on",
 };
 
 /**
- * A long-running review measured on its own record (INF-11458): one handoff
+ * A long-running review measured on its own record: one handoff
  * re-served its whole assignment, 42,580 characters, when only one
  * permission's state had moved at the same head. Its record then held 7
  * scenarios, 5 effect permissions and the newest review, and its checklist
@@ -43,7 +43,7 @@ const checklist = [
   ...[
     "release-notes/changes/remote-off-switch.md",
     "docs/remote-access.md",
-    "docs/helper.md",
+    "docs/work-mode.md",
     "src/shared/contract-changes/remote-off.md",
     "docs/contract.json",
   ],
@@ -104,10 +104,10 @@ const review = (head: string) => ({
   revision: 0,
   code: "clear" as const,
   findings: [
-    finding("stop-comment-wording", "src/core/helper/run.ts", 987),
-    finding("fetch-signal-duplicate", "src/core/helper/update.ts", 189),
-    finding("package-install-gate", "src/core/helper/packageInstall.ts", 175),
-    finding("policy-report-return", "src/core/helper/policyReport.test.ts", 1),
+    finding("stop-comment-wording", "src/core/workMode/run.ts", 987),
+    finding("fetch-signal-duplicate", "src/core/workMode/update.ts", 189),
+    finding("package-install-gate", "src/core/workMode/packageInstall.ts", 175),
+    finding("policy-report-return", "src/core/workMode/policyReport.test.ts", 1),
   ],
   coverage: "complete" as const,
   coverageReason: "The scenarios cover each part of the approved plan the user's words name.",
@@ -115,7 +115,7 @@ const review = (head: string) => ({
   omitted: [],
   verdict: "inconclusive" as const,
   reason: "Code round: proof runs once after the code passes.",
-  reviewer: "INF-9002",
+  reviewer: "HGM-9002",
   stateRevision: 21,
   at: 1_796_900_000_000,
   scenarioRevision: 4,
@@ -266,14 +266,14 @@ describe("renderReviewHandoff", () => {
     const before = facts();
     const now = facts({
       headSha: NEXT,
-      changedFiles: [...checklist.slice(1), "src/core/helper/remoteSwitch.ts"],
+      changedFiles: [...checklist.slice(1), "src/core/workMode/remoteSwitch.ts"],
       builderReport: "Intent: the switch stops every remote connection. What changed: one fix.",
       sinceRead: {
         from: HEAD,
         ancestor: true,
         commits: [{ sha: NEXT, subject: "fix(helper): close the phone door before the bind" }],
         commitCount: 1,
-        paths: ["src/core/helper/remoteSwitch.ts", checklist[0] as string],
+        paths: ["src/core/workMode/remoteSwitch.ts", checklist[0] as string],
         pathCount: 2,
       },
     });
@@ -283,7 +283,7 @@ describe("renderReviewHandoff", () => {
       `Commits since ${HEAD}, newest first:\n- ${NEXT.slice(0, 12)} fix(helper): close the phone door before the bind`,
     );
     expect(text).toContain(
-      `Paths new to the checklist since your last read:\n- "src/core/helper/remoteSwitch.ts"\nPaths no longer in the checklist:\n- ${JSON.stringify(checklist[0])}`,
+      `Paths new to the checklist since your last read:\n- "src/core/workMode/remoteSwitch.ts"\nPaths no longer in the checklist:\n- ${JSON.stringify(checklist[0])}`,
     );
     expect(text).toContain(`The builder's newest report:\n${now.builderReport}`);
     expect(text).not.toContain(JSON.stringify(checklist[5]));
@@ -356,7 +356,7 @@ describe("renderReviewHandoff", () => {
   /**
    * Formal verification, bounded check. Rule: whatever rounds came before, a
    * reviewer who follows each handoff as written holds exactly the runbook
-   * sections the newest code round is served (INF-17678's approved plan: a
+   * sections the newest code round is served (an approved plan: a
    * runbook switched off adds nothing). Bound: every run of four rounds, each
    * a code or a proof read with no section, one, or another.
    */

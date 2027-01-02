@@ -11,7 +11,7 @@ import { KINDS_BY_DELIVERABLE } from "../src/shared/routingPolicy";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * The kind classifier's corpus is every spawn_crewmate a recorded Firstmate
+ * The kind classifier's corpus is every spawn_helper a recorded GM
  * session made. Since contract v4.12 (primitives P7) a spawn's work-shape
  * facts and waits ride its `shape` and `start_after` groups; the words the
  * classifier reads - title, goal, user_words, constraints - stay flat, so a
@@ -23,7 +23,7 @@ function spawnEntry(args: Record<string, unknown>): string {
     type: "message",
     message: {
       role: "assistant",
-      content: [{ type: "toolCall", id: "c1", name: "spawn_crewmate", arguments: args }],
+      content: [{ type: "toolCall", id: "c1", name: "spawn_helper", arguments: args }],
     },
   });
 }
@@ -40,8 +40,8 @@ describe("the kind classifier's spawn corpus", () => {
       goal: "The meter test is really fixed",
       constraints: [{ kind: "tests-required" }],
     };
-    const flatDir = join(dir, "flat-real", "firstmate", "sessions");
-    const groupedDir = join(dir, "grouped-real", "firstmate", "sessions");
+    const flatDir = join(dir, "flat-real", "gm", "sessions");
+    const groupedDir = join(dir, "grouped-real", "gm", "sessions");
     mkdirSync(flatDir, { recursive: true });
     mkdirSync(groupedDir, { recursive: true });
     writeFileSync(
@@ -80,11 +80,11 @@ describe("the kind classifier's spawn corpus", () => {
     dir = scratchDir("heygm-kind-corpus-");
     // The recorded Claude-served session, as a real export would carry it.
     cpSync(
-      join(__dirname, "fixtures", "replay", "sep26-claude", "firstmate", "claude"),
-      join(dir, "claude-real", "firstmate", "claude"),
+      join(__dirname, "fixtures", "replay", "sep26-claude", "gm", "claude"),
+      join(dir, "claude-real", "gm", "claude"),
       { recursive: true },
     );
-    const piDir = join(dir, "pi-real", "firstmate", "sessions");
+    const piDir = join(dir, "pi-real", "gm", "sessions");
     mkdirSync(piDir, { recursive: true });
     writeFileSync(
       join(piDir, "s.jsonl"),
@@ -121,7 +121,7 @@ describe("the explicit retrieval boundary corpus", () => {
     expect(spawns.filter((row) => row.provenance?.kind === "task-excerpt")).toHaveLength(4);
     expect(spawns.filter((row) => row.provenance?.kind === "synthetic")).toHaveLength(23);
     expect(labels.size).toBe(spawns.length);
-    // INF-1430 moved two explanations read from what is here to retrieval.
+    // An earlier task moved two explanations read from what is here to retrieval.
     expect([...labels.values()].filter((row) => row.kind === "retrieval")).toHaveLength(15);
   });
 
@@ -150,7 +150,7 @@ describe("the explicit retrieval boundary corpus", () => {
   });
 });
 
-// INF-1430 piece 1: the 155 delegated answers INF-1383 labelled, scored for
+// The 155 delegated answers an earlier task labelled, scored for
 // the fast lane's bar (at most 5 deep routed low, at least 30 quick).
 describe("the quick and deep answers corpus", () => {
   const { spawns, labels } = readBoundaryCorpus(

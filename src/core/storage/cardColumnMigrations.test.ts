@@ -69,16 +69,16 @@ type CardColumnCase = {
   rows: number | "older card";
 };
 
-/** An older crewmate card with this meta, as the versions before migration 57 saved it. */
+/** An older helper card with this meta, as the versions before migration 57 saved it. */
 const olderCard = (meta: string) =>
   `INSERT INTO cards (id, task_id, kind, author, priority, title, meta, body, actions_json, status, created_at)
-   VALUES ('card-old', 't1', 'card', 'crewmate', 30, 'Before', '${meta}', '<p>Old.</p>', '[]', 'ready', 1)`;
+   VALUES ('card-old', 't1', 'card', 'helper', 30, 'Before', '${meta}', '<p>Old.</p>', '[]', 'ready', 1)`;
 
-/** An older first mate card, as the versions before migrations 77 and 87 saved it. */
-const OLDER_FIRSTMATE_CARD =
-  "INSERT INTO cards (id, kind, author, priority, title, meta, body, actions_json, status, created_at) VALUES ('legacy', 'card', 'firstmate', 15, 'Before', 'firstmate', '<p>Old.</p>', '[]', 'ready', 1)";
+/** An older GM card, as the versions before migrations 77 and 87 saved it. */
+const OLDER_GM_CARD =
+  "INSERT INTO cards (id, kind, author, priority, title, meta, body, actions_json, status, created_at) VALUES ('legacy', 'card', 'gm', 15, 'Before', 'gm', '<p>Old.</p>', '[]', 'ready', 1)";
 
-/** A letter a crewmate kept for the captain on a computer that runs work: its reference, never its bytes. */
+/** A letter a helper kept for the person on a computer that runs work: its reference, never its bytes. */
 const LETTER = {
   id: `t1-${"b".repeat(32)}`,
   name: "letter to the landlord.docx",
@@ -182,7 +182,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
     from: 53,
     added: "answers_json",
     card: `INSERT INTO cards (id, task_id, kind, author, priority, title, meta, body, actions_json, status, created_at, resolved_at, chosen_action)
-           VALUES ('card-old', 't1', 'card', 'crewmate', 30, 'Before', 'm', '<p>Old.</p>', '[{"id":"go","label":"Go"}]', 'ready', 1, 2, 'go')`,
+           VALUES ('card-old', 't1', 'card', 'helper', 30, 'Before', 'm', '<p>Old.</p>', '[{"id":"go","label":"Go"}]', 'ready', 1, 2, 'go')`,
     id: "card-old",
     // A card resolved before the column carried no answers.
     legacy: (_old, store) => {
@@ -240,7 +240,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
     it: "adds the nullable column, keeps every earlier card without one, reads one back, and reverses",
     from: 64,
     added: "attachment_json",
-    card: "INSERT INTO cards (id, kind, author, priority, title, meta, body, actions_json, status, created_at) VALUES ('card-old', 'card', 'crewmate', 30, 'A card', 'crewmate 1', 'Body.', '[]', 'ready', 1)",
+    card: "INSERT INTO cards (id, kind, author, priority, title, meta, body, actions_json, status, created_at) VALUES ('card-old', 'card', 'helper', 30, 'A card', 'helper 1', 'Body.', '[]', 'ready', 1)",
     id: "card-old",
     legacy: (old) => expect(old.attachment).toBeUndefined(),
     write: (_old, _store, db) =>
@@ -258,12 +258,12 @@ const CARD_COLUMNS: CardColumnCase[] = [
     rows: 1,
   },
   {
-    describe: "migration 67 (where a helper card's task runs, FI3-1019)",
+    describe: "migration 67 (where a helper card's task runs, PI3-1019)",
     it: "adds the nullable column, keeps an older card's meta whole, records the place, and reverses",
     from: 66,
     added: "place",
     card: `INSERT INTO cards (id, task_id, kind, author, priority, title, meta, model, body, actions_json, status, created_at)
-           VALUES ('card-old', 't1', 'card', 'crewmate', 30, 'Before', 'footer · on Mac mini', 'GPT-6 Sol', '<p>Old.</p>', '[]', 'ready', 1)`,
+           VALUES ('card-old', 't1', 'card', 'helper', 30, 'Before', 'footer · on Mac mini', 'GPT-6 Sol', '<p>Old.</p>', '[]', 'ready', 1)`,
     id: "card-old",
     legacy: (old) => {
       expect(old.meta).toBe("footer · on Mac mini");
@@ -283,7 +283,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
     rows: 2,
   },
   {
-    describe: "migration 69 (a merge card's risk, FI3-1128)",
+    describe: "migration 69 (a merge card's risk, PI3-1128)",
     it: "adds the nullable column, keeps an older card with no risk, keeps a risk, and reverses",
     from: 68,
     added: "risk_json",
@@ -297,12 +297,12 @@ const CARD_COLUMNS: CardColumnCase[] = [
     rows: 2,
   },
   {
-    describe: "migration 70 (a card that takes no reply, FI3-1164)",
+    describe: "migration 70 (a card that takes no reply, PI3-1164)",
     it: "adds the nullable column, keeps an older card taking replies, keeps the welcome's none, and reverses",
     from: 69,
     added: "replies",
     card: `INSERT INTO cards (id, task_id, kind, author, priority, title, meta, body, actions_json, status, created_at)
-           VALUES ('card-old', NULL, 'card', 'firstmate', 15, 'Before', 'firstmate', '<p>Old.</p>', '[]', 'ready', 1)`,
+           VALUES ('card-old', NULL, 'card', 'gm', 15, 'Before', 'gm', '<p>Old.</p>', '[]', 'ready', 1)`,
     id: "card-old",
     legacy: (old) => expect(old).not.toHaveProperty("replies"),
     write: (old, store) =>
@@ -322,7 +322,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
     describe: "migration 77 (declared card continuity)",
     it: "keeps legacy cards unmarked, persists the mark and reverses without losing rows",
     from: 76,
-    card: OLDER_FIRSTMATE_CARD,
+    card: OLDER_GM_CARD,
     id: "legacy",
     everyVersion: false,
     legacy: (old) => expect(old).not.toHaveProperty("holdsPlace"),
@@ -331,11 +331,11 @@ const CARD_COLUMNS: CardColumnCase[] = [
     reverse: REVERSE_MIGRATION_77,
     rows: 2,
   },
-  // INF-63: a review-finding label survives an upgrade and restart without relabeling old cards.
+  // A review-finding label survives an upgrade and restart without relabeling old cards.
   {
     it: "migration 87 preserves legacy cards and persists reversible review attribution",
     from: 86,
-    card: OLDER_FIRSTMATE_CARD,
+    card: OLDER_GM_CARD,
     id: "legacy",
     everyVersion: false,
     legacy: (old) => expect(old.reviewTaskId).toBeUndefined(),
@@ -345,9 +345,9 @@ const CARD_COLUMNS: CardColumnCase[] = [
     rows: 2,
   },
   {
-    it: "INF-476 upgrades existing cards with no minimized state, persists a minimized card and reverses without losing it",
+    it: "HGM-476 upgrades existing cards with no minimized state, persists a minimized card and reverses without losing it",
     from: 87,
-    card: "INSERT INTO cards (id, kind, author, priority, title, meta, body, actions_json, status, created_at) VALUES ('launch-review', 'card', 'firstmate', 20, 'The launch review is ready', 'firstmate', '<p>Keep the review beside the launch.</p>', '[]', 'ready', 1)",
+    card: "INSERT INTO cards (id, kind, author, priority, title, meta, body, actions_json, status, created_at) VALUES ('launch-review', 'card', 'gm', 20, 'The launch review is ready', 'gm', '<p>Keep the review beside the launch.</p>', '[]', 'ready', 1)",
     id: "launch-review",
     legacy: (review) => expect(review).not.toHaveProperty("minimized"),
     write: (review, store) => store.upsert({ ...review, minimized: true }),
@@ -360,13 +360,13 @@ const CARD_COLUMNS: CardColumnCase[] = [
     reverse: REVERSE_MIGRATION_88,
     rows: "older card",
   },
-  // INF-1610: a card its author marked as answering the captain's message keeps
+  // A card its author marked as answering the person's message keeps
   // the mark across a restart, so the card stays the answer to that message.
   {
-    it: "INF-1610 upgrades existing cards with no answering mark, keeps a marked card's across reopen and reverses without losing it",
+    it: "HGM-1610 upgrades existing cards with no answering mark, keeps a marked card's across reopen and reverses without losing it",
     from: 100,
-    card: "INSERT INTO cards (id, task_id, kind, author, priority, title, meta, body, actions_json, status, created_at) VALUES ('card-firstmate-stack-order', NULL, 'card', 'firstmate', 30, 'Yes: a card you replied under keeps its place', '', '<p>The stack now keeps a card you replied under in its place while its author answers.</p>', '[]', 'ready', 1)",
-    id: "card-firstmate-stack-order",
+    card: "INSERT INTO cards (id, task_id, kind, author, priority, title, meta, body, actions_json, status, created_at) VALUES ('card-gm-stack-order', NULL, 'card', 'gm', 30, 'Yes: a card you replied under keeps its place', '', '<p>The stack now keeps a card you replied under in its place while its author answers.</p>', '[]', 'ready', 1)",
+    id: "card-gm-stack-order",
     legacy: (answer) => expect(answer).not.toHaveProperty("answering"),
     write: (answer, store) => store.upsert({ ...answer, answering: true }),
     readBack: (store, answer) => {
@@ -381,30 +381,30 @@ const CARD_COLUMNS: CardColumnCase[] = [
     reverse: REVERSE_MIGRATION_101,
     rows: "older card",
   },
-  // INF-1670: the stuck alert names the first mate as the one who answers a
+  // The stuck alert names the GM as the one who answers a
   // reply under it, and a restart must keep its reply row.
   {
-    it: "INF-1670 upgrades existing cards with no answerer, keeps the stuck alert's across reopen and reverses without losing it",
+    it: "HGM-1670 upgrades existing cards with no answerer, keeps the stuck alert's across reopen and reverses without losing it",
     from: CARD_ANSWERER_MIGRATION_VERSION - 1,
     card: "INSERT INTO cards (id, task_id, kind, author, priority, title, meta, body, actions_json, status, created_at) VALUES ('card-stall-a99caa29', 'a99caa29', 'card', 'host', 90, 'Move integration secrets has been stuck for 1h 21m', '', '<p>It stopped with nothing running and no question for you.</p>', '[]', 'ready', 1)",
     id: "card-stall-a99caa29",
     legacy: (alert) => expect(alert).not.toHaveProperty("answeredBy"),
-    write: (alert, store) => store.upsert({ ...alert, answeredBy: "firstmate" }),
+    write: (alert, store) => store.upsert({ ...alert, answeredBy: "gm" }),
     readBack: (store, alert) =>
       expect(store.get(alert.id)).toMatchObject({
-        answeredBy: "firstmate",
+        answeredBy: "gm",
         status: "ready",
         title: alert.title,
       }),
     reverse: REVERSE_ANSWERED_BY,
     rows: "older card",
   },
-  // INF-1226: a consent card its crewmate declared `continues` can wait across
-  // a restart, and the captain's choice on it must still not close its task.
+  // A consent card its helper declared `continues` can wait across
+  // a restart, and the person's choice on it must still not close its task.
   {
-    it: "INF-1226 upgrades existing cards with no continues declaration, keeps a declared card's across reopen and reverses without losing it",
+    it: "HGM-1226 upgrades existing cards with no continues declaration, keeps a declared card's across reopen and reverses without losing it",
     from: 92,
-    card: "INSERT INTO cards (id, task_id, kind, author, priority, title, meta, body, actions_json, status, created_at) VALUES ('card-6f0d2a1c-allow-signing', '6f0d2a1c', 'card', 'crewmate', 30, 'Allow signing the Secrets test app on the Mac mini?', 'Sign the Secrets test app', '<p>Signing it needs your permission to use your Developer ID identity there.</p>', '[{\"id\":\"leave-blocked\",\"label\":\"Leave blocked\"},{\"id\":\"allow-mac-mini-signing\",\"label\":\"Allow signing on the Mac mini\",\"default\":true}]', 'ready', 1)",
+    card: "INSERT INTO cards (id, task_id, kind, author, priority, title, meta, body, actions_json, status, created_at) VALUES ('card-6f0d2a1c-allow-signing', '6f0d2a1c', 'card', 'helper', 30, 'Allow signing the Secrets test app on the Mac mini?', 'Sign the Secrets test app', '<p>Signing it needs your permission to use your Developer ID identity there.</p>', '[{\"id\":\"leave-blocked\",\"label\":\"Leave blocked\"},{\"id\":\"allow-mac-mini-signing\",\"label\":\"Allow signing on the Mac mini\",\"default\":true}]', 'ready', 1)",
     id: "card-6f0d2a1c-allow-signing",
     legacy: (consent) => expect(consent).not.toHaveProperty("continues"),
     write: (consent, store) => store.upsert({ ...consent, continues: true }),
@@ -420,13 +420,13 @@ const CARD_COLUMNS: CardColumnCase[] = [
     reverse: REVERSE_MIGRATION_93,
     rows: "older card",
   },
-  // INF-2796: a merge card draws the after-merge steps its story listed, and
-  // a restart must keep drawing them until the captain merges.
+  // A merge card draws the after-merge steps its story listed, and
+  // a restart must keep drawing them until the person merges.
   {
-    it: "INF-2796 upgrades existing cards with no after-merge steps, keeps a merge card's across reopen and reverses without losing it",
+    it: "HGM-2796 upgrades existing cards with no after-merge steps, keeps a merge card's across reopen and reverses without losing it",
     from: CARD_AFTER_MERGE_MIGRATION_VERSION - 1,
     added: "after_merge_json",
-    card: 'INSERT INTO cards (id, task_id, kind, author, priority, title, meta, body, actions_json, status, created_at) VALUES (\'card-dop29900-done\', \'dop29900\', \'card\', \'crewmate\', 30, \'feat(runners): place the split Mac jobs on the small Macs\', \'\', \'<p>The split Mac jobs now run on the small Macs.</p>\', \'[{"id":"merge","label":"Merge","default":true,"effect":{"kind":"settle","mode":"merge"}}]\', \'ready\', 1)',
+    card: 'INSERT INTO cards (id, task_id, kind, author, priority, title, meta, body, actions_json, status, created_at) VALUES (\'card-dop29900-done\', \'dop29900\', \'card\', \'helper\', 30, \'feat(runners): place the split Mac jobs on the small Macs\', \'\', \'<p>The split Mac jobs now run on the small Macs.</p>\', \'[{"id":"merge","label":"Merge","default":true,"effect":{"kind":"settle","mode":"merge"}}]\', \'ready\', 1)',
     id: "card-dop29900-done",
     legacy: (offer) => expect(offer).not.toHaveProperty("afterMerge"),
     write: (offer, store) =>
@@ -436,7 +436,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
           {
             title: "Continue: Pull the split setup onto the Mac mini, set MAC_QUEUES",
             goal: "The Mac mini runs the split runner setup and MAC_QUEUES names split and release_split.",
-            waitsFor: ["INF-2779"],
+            waitsFor: ["HGM-2779"],
           },
         ],
       }),
@@ -445,7 +445,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
         {
           title: "Continue: Pull the split setup onto the Mac mini, set MAC_QUEUES",
           goal: "The Mac mini runs the split runner setup and MAC_QUEUES names split and release_split.",
-          waitsFor: ["INF-2779"],
+          waitsFor: ["HGM-2779"],
         },
       ]);
       store.upsert(offer);
@@ -454,14 +454,14 @@ const CARD_COLUMNS: CardColumnCase[] = [
     reverse: REVERSE_AFTER_MERGE,
     rows: "older card",
   },
-  // INF-3757, direction C: a crewmate's card carries files for the captain
+  // A helper's card carries files for the person
   // by reference, and a restart must keep drawing their Save rows; a
   // revision with no files draws none.
   {
-    it: "INF-3757 upgrades existing cards with no files, keeps a card's file references across reopen and reverses without losing it",
+    it: "HGM-3757 upgrades existing cards with no files, keeps a card's file references across reopen and reverses without losing it",
     from: CARD_FILES_MIGRATION_VERSION - 1,
     added: "files_json",
-    card: olderCard("crewmate"),
+    card: olderCard("helper"),
     id: "card-old",
     legacy: (offer) => expect(offer).not.toHaveProperty("files"),
     write: (offer, store) => store.upsert({ ...offer, files: [LETTER] }),
@@ -473,7 +473,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
     reverse: REVERSE_CARD_FILES,
     rows: "older card",
   },
-  // INF-5531 piece 1 (docs/ui-plugins.md, "A card's reads"): a crewmate's
+  // An earlier task (docs/ui-plugins.md, "A card's reads"): a helper's
   // card keeps the reads and views it declared across a restart, so its body
   // stays live once the window opens again; a revision with none takes
   // them away.
@@ -481,7 +481,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
     it: "upgrades existing cards with no live reads, keeps a card's declared reads across reopen and reverses without losing it",
     from: CARD_LIVE_READS_MIGRATION_VERSION - 1,
     added: "live_reads_json",
-    card: olderCard("crewmate"),
+    card: olderCard("helper"),
     id: "card-old",
     legacy: (offer) => {
       expect(offer).not.toHaveProperty("reads");
@@ -502,7 +502,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
     rows: "older card",
   },
   // How a card's row ended: a row saved before reads by its spelling, where
-  // the `close` its card declares is the captain's choice of it, and a row
+  // the `close` its card declares is the person's choice of it, and a row
   // saved since reads by its ending, even a withdrawal whose reason is
   // spelled like that choice.
   {
@@ -510,39 +510,39 @@ const CARD_COLUMNS: CardColumnCase[] = [
     from: CARD_ROW_ENDINGS_MIGRATION_VERSION - 1,
     added: "resolved_how",
     card: `INSERT INTO cards (id, task_id, kind, author, priority, title, meta, body, actions_json, status, created_at, resolved_at, chosen_action)
-      VALUES ('card-old', 't1', 'card', 'crewmate', 30, 'Close the merged branch?', 'crewmate', '<p>It is merged.</p>',
+      VALUES ('card-old', 't1', 'card', 'helper', 30, 'Close the merged branch?', 'helper', '<p>It is merged.</p>',
         '[{"id":"close","label":"Close it"},{"id":"hold","label":"Hold it"}]', 'ready', 1, 2, 'close')`,
     id: "card-old",
     legacy: (old, store) => {
-      expect(store.ending(old.id)).toEqual({ how: "chose", by: "captain", choice: "close" });
+      expect(store.ending(old.id)).toEqual({ how: "chose", by: "person", choice: "close" });
       expect(store.past(old.id)?.ending).toMatchObject({ how: "chose", actionId: "close" });
     },
     write: (old, store) => {
       store.reopen(old.id);
       expect(store.ending(old.id)).toBeUndefined();
-      store.resolve(old.id, "close", undefined, { how: "author-withdrawal", by: "crewmate" });
+      store.resolve(old.id, "close", undefined, { how: "author-withdrawal", by: "helper" });
     },
     readBack: (store, old) => {
-      expect(store.ending(old.id)).toEqual({ how: "author-withdrawal", by: "crewmate" });
+      expect(store.ending(old.id)).toEqual({ how: "author-withdrawal", by: "helper" });
       expect(store.resolutionOf(old.id)).toMatchObject({
         action: "close",
-        ending: { how: "author-withdrawal", by: "crewmate" },
+        ending: { how: "author-withdrawal", by: "helper" },
       });
       expect(store.past(old.id)?.ending).toMatchObject({
         how: "author-withdrawal",
-        by: "crewmate",
+        by: "helper",
       });
     },
     reverse: REVERSE_CARD_ROW_ENDINGS,
     rows: 1,
   },
-  // #656: the startup note and the first crewmate's note keep their mark
+  // #656: the startup note and the first helper's note keep their mark
   // across a restart; every older card reads unmarked and notifies as before.
   {
     it: "#656 upgrades existing cards with no mark, keeps an app note's across reopen and reverses without losing it",
     from: CARD_APP_NOTE_MIGRATION_VERSION - 1,
     added: "app_note",
-    card: OLDER_FIRSTMATE_CARD,
+    card: OLDER_GM_CARD,
     id: "legacy",
     legacy: (old) => expect(old).not.toHaveProperty("appNote"),
     write: (old, store) =>

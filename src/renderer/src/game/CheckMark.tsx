@@ -11,7 +11,7 @@ export function CheckMark({ result }: { result: StepCheck["result"] }) {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="fm-game-check"
+      className="gm-game-check"
       data-result={result}
       aria-hidden="true"
     >

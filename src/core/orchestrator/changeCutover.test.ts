@@ -2,7 +2,6 @@ import { join } from "node:path";
 import type { StagedChangePresentation } from "@shared/changePresentation";
 import type { HostedPresentationDestination } from "@shared/presentationDestination";
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewmate, setup as setupCrew } from "../../../tests/helpers/crewHarness";
 import {
   FakeForge,
   insertDirectPrTask,
@@ -12,6 +11,7 @@ import {
 } from "../../../tests/helpers/prCiHarness";
 import { original, repaired, storyFixture } from "../../../tests/helpers/savedStory";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeHelper, setup as setupStudio } from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { ForgePull } from "../forge";
 import { git } from "../workspace/git";
@@ -71,20 +71,20 @@ describe("saved request authority at a project cutover", () => {
       );
       forge.change = { number: 23, url, branch: task.branch, headSha: "feedbeef", base: "main" };
       Object.assign(forge, { pull });
-      expect(await service.checkTool.checkForCrew(task.id)).toContain("former address");
+      expect(await service.checkTool.checkForStudio(task.id)).toContain("former address");
       expect(await service.merges.pullState(task.id, 23)).toBeUndefined();
       seedDelivery(tasks, task.id, { prUrl: undefined });
       expect(await service.merges.pullState(task.id, 23)).toBeUndefined();
       expect(pull).not.toHaveBeenCalled();
-      expect(await service.checkTool.checkForCrew(task.id, { pull: 23 })).toContain("#23");
+      expect(await service.checkTool.checkForStudio(task.id, { pull: 23 })).toContain("#23");
       expect(pull).toHaveBeenCalledWith(23);
       expect(tasks.get(task.id)?.delivery).toMatchObject({ prNumber: 23, prUrl: url });
-      expect(await service.checkTool.checkForCrew(task.id)).not.toContain("former address");
+      expect(await service.checkTool.checkForStudio(task.id)).not.toContain("former address");
       expect(await service.merges.pullState(task.id, 23)).toMatchObject({ url });
       const change = tasks.changeFor(task.id);
       const checks = tasks.get(task.id)?.delivery?.checks;
       if (!change || !checks) throw new Error("The fixture needs checks for the new request.");
-      await service.checkTool.checkForCrew(task.id, {
+      await service.checkTool.checkForStudio(task.id, {
         change: change.id,
         declaration: {
           verdict: "flake",
@@ -181,7 +181,7 @@ function storyForge() {
   };
 }
 
-describe("saved stories at the approved cutover (INF-5135 and INF-5411)", () => {
+describe("saved stories at the approved cutover", () => {
   it.each(["approved now", "already approved before upgrade"])(
     "prepares revision 1 at the new destination and base (%s)",
     async (when) => {
@@ -225,18 +225,18 @@ describe("saved stories at the approved cutover (INF-5135 and INF-5411)", () => 
         tasks.delivery.updateChangePresentation(
           id,
           () => ({ revisions: [oldStory], receipts: [] }),
-          "fm/another-change",
+          "heygm/another-change",
         );
         const unrelated = { ...oldStory, destination: nextDestination };
         tasks.delivery.updateChangePresentation(
           id,
           () => ({ revisions: [unrelated], receipts: [] }),
-          "fm/unrelated-change",
+          "heygm/unrelated-change",
         );
         repos.configure(task.repoId, { origin: newAddress });
         expect(tasks.delivery.changePresentation(id, task.branch)).toBeUndefined();
-        expect(tasks.delivery.changePresentation(id, "fm/another-change")).toBeUndefined();
-        expect(tasks.delivery.changePresentation(id, "fm/unrelated-change")?.revisions).toEqual([
+        expect(tasks.delivery.changePresentation(id, "heygm/another-change")).toBeUndefined();
+        expect(tasks.delivery.changePresentation(id, "heygm/unrelated-change")?.revisions).toEqual([
           unrelated,
         ]);
       }
@@ -378,7 +378,7 @@ describe("saved stories at the approved cutover (INF-5135 and INF-5411)", () => 
     async (offerStyle) => {
       let runMerge: ReturnType<typeof createChangeDelivery>["merges"]["merge"];
       const merge = vi.fn<typeof runMerge>((...args) => runMerge(...args));
-      const { db, tasks, repos, supervisor } = setupCrew(fakeCrewmate(), {
+      const { db, tasks, repos, supervisor } = setupStudio(fakeHelper(), {
         mergePullRequest: merge,
       });
       const from = "https://git.example.com/library/field-notes.git";
@@ -392,7 +392,7 @@ describe("saved stories at the approved cutover (INF-5135 and INF-5411)", () => 
         origin: from,
       });
       const id = "ab12cd34";
-      const branch = "fm/keep-field-notes";
+      const branch = "heygm/keep-field-notes";
       insertTask(tasks, { id, repoId: repo.id, repoDir: repo.path, branch });
       vi.spyOn(supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
       const forge = Object.assign(new FakeForge({ kind: "git", place: null }), {
@@ -429,7 +429,7 @@ describe("saved stories at the approved cutover (INF-5135 and INF-5411)", () => 
         });
       };
       const show = (card: string) =>
-        supervisor.addFirstmateCard({
+        supervisor.addGmCard({
           id: card,
           taskId: id,
           title: "Merge the pushed branch",
@@ -509,7 +509,7 @@ describe("saved stories at the approved cutover (INF-5135 and INF-5411)", () => 
         text: expect.stringMatching(/destination|approved/),
       });
       expect(putIn).not.toHaveBeenCalled();
-      // The merge result can arrive before the settle releases its lock (INF-7623).
+      // The merge result can arrive before the settle releases its lock.
       await vi.waitFor(() =>
         expect(tasks.timeline(id)).toContainEqual(
           expect.objectContaining({
@@ -571,7 +571,7 @@ describe("saved stories at the approved cutover (INF-5135 and INF-5411)", () => 
       }
       await commit(next, "chore: start moved project");
       const base = await git(next, ["rev-parse", "HEAD"]);
-      const branch = "fm/cutover-change";
+      const branch = "heygm/cutover-change";
       await git(next, ["switch", "-q", "-c", branch]);
       const story = staged(base);
       await commit(next, story.title);

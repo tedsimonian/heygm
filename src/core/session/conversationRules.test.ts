@@ -1,16 +1,16 @@
 import { rmSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { PlacedTasks } from "../helper/placedTasks";
-import { crewmateJobEndWake, type JobExit } from "../jobs/jobManager";
+import { helperJobEndWake, type JobExit } from "../jobs/jobManager";
 import { type AppDatabase, openInMemoryDatabase } from "../storage/db";
 import { InboxStore } from "../storage/inboxStore";
 import { JobStore } from "../storage/jobStore";
+import { PlacedTasks } from "../workMode/placedTasks";
 import { JobEnds, type JobRowStore, type Told } from "./conversationRules";
 
 /**
- * The rule INF-8738 states (INF-8661's plan, part 9): a background job's
- * end reaches its crewmate exactly once across any restart of either
+ * The rule an earlier task states (a plan, part 9): a background job's
+ * end reaches its helper exactly once across any restart of either
  * computer. Checked by a seeded property test over the real stores - the
  * home's `jobs` table and inbox, a computer's `jobs.json` - through the
  * real `JobEnds` on both sides, with the link between them, the clocks and
@@ -41,12 +41,12 @@ const HOME_TASKS = ["h1", "h2"];
 const WORK_TASKS = ["t1", "t2"];
 
 /**
- * A job's end as the home keeps it on its crewmate's lane, by the wake the
- * home's crew delivers (`CrewWatch.deliverJobEnd`; its own test,
- * crewSteer.inbox.test.ts, shows a live task's lane keeps it once).
+ * A job's end as the home keeps it on its helper's lane, by the wake the
+ * home's studio delivers (`StudioWatch.deliverJobEnd`; its own test,
+ * studioSteer.inbox.test.ts, shows a live task's lane keeps it once).
  */
 function hear(inbox: InboxStore, end: JobExit): Told {
-  inbox.enqueueOnce(end.ownerId, crewmateJobEndWake(end));
+  inbox.enqueueOnce(end.ownerId, helperJobEndWake(end));
   return "kept";
 }
 
@@ -70,7 +70,7 @@ type Call = {
 class World {
   readonly dir = scratchDir("heygm-job-ends-");
   clock = 1_000;
-  /** Jobs each crewmate's end is owed for (1), or none, since its client said it ended (0). */
+  /** Jobs each helper's end is owed for (1), or none, since its client said it ended (0). */
   readonly owed = new Map<string, number>();
   private serial = 0;
   /** What happened, for a failing case's message. */
@@ -358,7 +358,7 @@ describe("a background job's end", () => {
     for (const world of worlds.splice(0)) world.close();
   });
 
-  it(`reaches its crewmate exactly once across any restart of either computer (seed ${SEED}, ${CASES} cases)`, async () => {
+  it(`reaches its helper exactly once across any restart of either computer (seed ${SEED}, ${CASES} cases)`, async () => {
     const random = seeded(SEED);
     // One database for every case (opening one runs every migration), emptied between them.
     const db = openInMemoryDatabase();
@@ -377,7 +377,7 @@ describe("a background job's end", () => {
         .map(([id, owed]) => `${id}: owed ${owed}, heard ${counts.get(id) ?? 0}`);
       expect(wrong, `case ${at}: ${world.trace.join("; ")}`).toEqual([]);
       // Each run of the home told the rows its start found first, oldest
-      // first, whatever this run saw meanwhile (INF-17511's ask).
+      // first, whatever this run saw meanwhile (an earlier task's ask).
       for (const run of world.homeRuns) {
         const found = run.told.slice(0, run.found.length);
         expect(found, `case ${at}: ${world.trace.join("; ")}`).toEqual(

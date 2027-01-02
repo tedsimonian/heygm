@@ -1,0 +1,29 @@
+import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import { runComingSoonProviders, setComingSoonProviders } from "@shared/providers";
+import { afterEach, beforeEach, expect, it } from "vitest";
+import { retiredResumeText } from "./studioSessions";
+
+// An earlier ask, kept for the next provider turned off (these cases turn
+// Antigravity off themselves): turn Antigravity off for now. A task whose conversation Antigravity
+// holds cannot be reopened anywhere else, and the GM is told why in
+// the words of the switch, never that the subscription is gone for good.
+beforeEach(() => {
+  setComingSoonProviders([ANTIGRAVITY_PROVIDER_ID]);
+  runComingSoonProviders(false);
+});
+afterEach(() => {
+  setComingSoonProviders([]);
+  runComingSoonProviders(true);
+});
+
+it("tells the GM an Antigravity task stays shut while Antigravity is off", () => {
+  expect(retiredResumeText("HGM-9458", ANTIGRAVITY_PROVIDER_ID)).toBe(
+    "Task HGM-9458 ran on Antigravity, which HeyGM has turned off for now, so its session cannot be resumed. Spawn a follow-up helper instead.",
+  );
+});
+
+it("keeps a retired subscription's words", () => {
+  expect(retiredResumeText("HGM-12", "cursor")).toBe(
+    "Task HGM-12 ran on a subscription HeyGM no longer offers, so its session cannot be resumed. Spawn a follow-up helper instead.",
+  );
+});

@@ -2,12 +2,10 @@ import { type SaidPart, saidPart } from "@shared/i18n/said";
 
 /**
  * Where a computer that runs work keeps the home's default workspace in its
- * own (docs/helper.md, "Its working copies"): the commit a task with no
+ * own (docs/work-mode.md, "Its working copies"): the commit a task with no
  * project there starts from.
  */
 export const SEEDED_REF = "refs/heygm/home-main";
-/** Where Firstmate 3000 kept it, read beside `SEEDED_REF` (the HeyGM rename). */
-export const OLDER_SEEDED_REF = "refs/fm3000/home-main";
 
 /**
  * Where a closed task's unlanded work is kept once its worktree and branch
@@ -17,20 +15,13 @@ export const OLDER_SEEDED_REF = "refs/fm3000/home-main";
  * expires it yet.
  */
 export const KEPT_REF_PREFIX = "refs/heygm/kept/";
-/**
- * Where Firstmate 3000 kept that work before the HeyGM rename: still
- * read, so work kept before an update is found after it, here and on a
- * computer that runs work.
- */
-export const OLDER_KEPT_REF_PREFIX = "refs/fm3000/kept/";
-
 export function keptRefFor(taskId: string): string {
   return `${KEPT_REF_PREFIX}${taskId}`;
 }
 
 /**
- * Where the home keeps the other branch a placed task's crewmate checked
- * out on the computer that runs it, to deliver it (INF-2490): one ref of
+ * Where the home keeps the other branch a placed task's helper checked
+ * out on the computer that runs it, to deliver it: one ref of
  * the task's own, so a branch of the same name here is never moved.
  */
 export function checkedOutRefFor(taskId: string): string {
@@ -43,7 +34,7 @@ export const AWAY_COPY_REF_PREFIX = "refs/heygm/away-copy/";
 /**
  * Where the home keeps what a task's copy left on a computer it moved off
  * while that computer was out of reach held that never merged, once that
- * computer is back (docs/helper.md, "Moving a task off a computer that is
+ * computer is back (docs/work-mode.md, "Moving a task off a computer that is
  * out of reach"): one ref per move, so the task's own kept ref is never
  * written over.
  */
@@ -51,24 +42,17 @@ export function awayCopyRefFor(taskId: string, movedAt: number): string {
   return `${AWAY_COPY_REF_PREFIX}${taskId}/${movedAt}`;
 }
 
-/** Every name a task's kept work may be under, HeyGM's first. */
-export function keptRefsFor(taskId: string): string[] {
-  return [keptRefFor(taskId), `${OLDER_KEPT_REF_PREFIX}${taskId}`];
-}
-
 /**
  * The private ref a destination computer fetches a task's starting work
- * into (docs/helper.md, "Starting from a source task"): HeyGM's name
- * for a computer that takes it (`speaksHeyGMNames`), Firstmate 3000's
- * for an older one, which takes no other.
+ * into (docs/work-mode.md, "Starting from a source task").
  */
-export function sourceRefFor(taskId: string, sourceId: string, heygm: boolean): string {
-  return `refs/${heygm ? "heygm" : "fm3000"}/sources/${taskId}-${sourceId}`;
+export function sourceRefFor(taskId: string, sourceId: string): string {
+  return `refs/heygm/sources/${taskId}-${sourceId}`;
 }
 
-/** The refs a destination computer may keep a task's starting work under, in either name. */
-export function sourceRefPatterns(taskId: string): string[] {
-  return [`refs/heygm/sources/${taskId}-*`, `refs/fm3000/sources/${taskId}-*`];
+/** The refs a destination computer may keep a task's starting work under. */
+export function sourceRefPattern(taskId: string): string {
+  return `refs/heygm/sources/${taskId}-*`;
 }
 
 /** The one commit a retired worktree's unlanded work was saved as. */

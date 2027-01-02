@@ -13,10 +13,10 @@ import {
   startStubApi,
   writeAnthropicToolUse,
 } from "../../../tests/helpers/anthropicDialect";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
-import { appPathsFor, crewmateSessionsDir } from "../paths";
+import { helperSessionSpec } from "../orchestrator/studioSession";
+import { appPathsFor, helperSessionsDir } from "../paths";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../storage/sessionReader";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
@@ -27,30 +27,30 @@ import { claudeFullToolNameLine } from "./claudeTaskTools";
 import { createClaudeSessionFactory } from "./session";
 
 /**
- * A Claude crewmate that calls one of the app's tools by the name its
+ * A Claude helper that calls one of the app's tools by the name its
  * instructions use, on the client the product would run (the installed one,
  * else the SDK's own), boxed (`tests/e2e/mockClaudeClient.ts` turn mode)
- * against a local stub API and opened from the crewmate preset with a
- * project skill staged, as a crewmate in a working copy with skills is: once
+ * against a local stub API and opened from the helper preset with a
+ * project skill staged, as a helper in a working copy with skills is: once
  * with hooks on beside the app's tools plugin, and once with a skill that
  * declares hooks, which turns every hook off, since the full name rides the
  * app's own hook and must come back either way.
  *
- * INF-2835: across one day's sessions, ten calls of `note_progress`,
+ * Across one day's sessions, ten calls of `note_progress`,
  * `report`, `tasks` and `read_workflow` came back as the client's bare "No
- * such tool available", and half of those crewmates moved on without the
+ * such tool available", and half of those helpers moved on without the
  * call. The client serves each app tool as `mcp__heygm__<name>`, so the
  * refusal must carry that full name for the next call to be the right one.
  */
 
 // One client start with a staged skill and three answers: the Mac's fastest
 // of three runs is 0.418 s. On the hosted Linux check machine the same shape
-// (claudeAttribution's crewmate with a staged skill) measured 2.919 s at its
+// (claudeAttribution's helper with a staged skill) measured 2.919 s at its
 // slowest per case; five times that, rounded up to a whole 5 s: 15 s.
 vi.setConfig({ testTimeout: 15_000 });
 
 const MODEL = "claude-haiku-4-5";
-/** The progress line the crewmate meant to note, in the words a crewmate used. */
+/** The progress line the helper meant to note, in the words a helper used. */
 const PROGRESS = "Found where the refusal comes from; reading the code path next";
 
 let api: StubApi;
@@ -131,7 +131,7 @@ it.each([
     );
     execFileSync("git", ["init", "-q", cwd]);
     const paths = appPathsFor(scratchDir("heygm-claude-tool-names-app-"));
-    const store = new SessionRecordStore(crewmateSessionsDir(paths, "task-1"));
+    const store = new SessionRecordStore(helperSessionsDir(paths, "task-1"));
     stores.push(store);
     const factory = createClaudeSessionFactory({
       configDir: join(home, ".claude"),
@@ -140,8 +140,8 @@ it.each([
       log: () => {},
       records: () => store,
     });
-    const delegate = crewmateToolDelegate();
-    const spec = crewmateSessionSpec(
+    const delegate = helperToolDelegate();
+    const spec = helperSessionSpec(
       paths,
       {
         ...delegate,

@@ -22,18 +22,22 @@ import * as farBuilds from "../../src/core/devices/farBuilds";
 import { DevicePairing } from "../../src/core/devices/pairing";
 import type { CoreDispatch } from "../../src/core/dispatcher";
 import { CoreEventBus } from "../../src/core/events";
-import { type BackgroundContext, writeInstalled } from "../../src/core/helper/background";
-import { joinHome, keepApp } from "../../src/core/helper/join";
-import { type HelperRun, type StartHelperOptions, startHelper } from "../../src/core/helper/run";
 import { WorkDevices } from "../../src/core/placed/workDevices";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { type BackgroundContext, writeInstalled } from "../../src/core/workMode/background";
+import { joinHome, keepApp } from "../../src/core/workMode/join";
+import {
+  type StartWorkModeOptions,
+  startWorkMode,
+  type WorkModeRun,
+} from "../../src/core/workMode/run";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
 import { budgetTimer } from "./budgets";
 import { claimedPort } from "./claimedPort";
 import { scratchDir } from "./scratchDirs";
 
-/** This Mac's version of Firstmate in these tests. */
+/** This Mac's version of GM in these tests. */
 export const HOME_APP = "0.1.29";
 export const BUILDER = { name: "builder", uid: 502 };
 
@@ -41,7 +45,7 @@ export const BUILDER = { name: "builder", uid: 502 };
  * A stand-in bundle whose marker says whose copy it is, named as the app it
  * stands in for, whose program exits at once, as a copy that does not start does.
  */
-export function bundle(marker: string, name = "Firstmate 3000"): string {
+export function bundle(marker: string, name = "HeyGM"): string {
   const app = join(scratchDir("heygm-update-bundle-"), `${name}.app`);
   mkdirSync(join(app, "Contents", "MacOS"), { recursive: true });
   mkdirSync(join(app, "Contents", "Resources"), { recursive: true });
@@ -82,7 +86,7 @@ class AskedComputers extends Computers {
 
 /**
  * A home and a computer joined to it as another user on this Mac. `kept` is
- * the copy of Firstmate kept there, as a command keeps one, or none, as for
+ * the copy of GM kept there, as a command keeps one, or none, as for
  * another user running this Mac's own app; `background` whether a background
  * is set up there to start its run again.
  */
@@ -100,7 +104,7 @@ export async function world(
     remoteLogin?: string;
     /** The spelling of channel names the home writes: HeyGM's, standing in a home that moved to it. */
     speaks?: Spelling;
-    /** Its work folder is in Firstmate 3000's data folder, as an installed app keeps it, not one a test named. */
+    /** Its work folder is in HeyGM's data folder, as an installed app keeps it, not one a test named. */
     inDataFolder?: boolean;
     /** It joined from another Mac, as a command run there joins, so this Mac does not run its app. */
     fromAnotherMac?: boolean;
@@ -119,12 +123,12 @@ export async function world(
     nudge?: boolean;
     /**
      * The card stack the nudge raises its cards on, as the home hands it the
-     * crew's own (`homeDevices.ts`), in place of one that only records them.
+     * studio's own (`homeDevices.ts`), in place of one that only records them.
      */
     cards?: ConstructorParameters<typeof DeviceUpdateNudge>[0]["cards"];
-    /** What getting this Mac's Firstmate for that computer's system answers before it is asked. */
+    /** What getting this Mac's GM for that computer's system answers before it is asked. */
     prepare?: NonNullable<ConstructorParameters<typeof Computers>[0]["prepare"]>;
-    /** How the computer's crew's work is saved before its update, in place of a save done at once. */
+    /** How the computer's studio's work is saved before its update, in place of a save done at once. */
     pauseTasks?: NonNullable<ConstructorParameters<typeof Computers>[0]["pauseTasks"]>;
     /** How the list waits, in place of the clock's own timers. */
     schedule?: NonNullable<ConstructorParameters<typeof Computers>[0]["schedule"]>;
@@ -252,8 +256,8 @@ export async function world(
   const notes: { line: Said; tone: "info" | "warn" }[] = [];
   const overRemoteLogin: string[] = [];
   const pushed: DeviceView[][] = [];
-  /** The computer's crew, paused and carried on around its update, in order. */
-  const crew: string[] = [];
+  /** The computer's studio, paused and carried on around its update, in order. */
+  const studio: string[] = [];
   /** Who hears each push of the list. */
   const listed = new Set<() => void>();
   let nudge: DeviceUpdateNudge | undefined;
@@ -265,11 +269,11 @@ export async function world(
     stopTasks: async () => {},
     bringHome: async () => {},
     pauseTasks: async (deviceId, pause) => {
-      crew.push(`paused ${deviceId}`);
+      studio.push(`paused ${deviceId}`);
       return options.pauseTasks ? options.pauseTasks(deviceId, pause) : "saved";
     },
     resumeTasks: (deviceId) => {
-      crew.push(`resumed ${deviceId}`);
+      studio.push(`resumed ${deviceId}`);
     },
     home: { app: options.homeApp ?? HOME_APP, contract: PROTOCOL_VERSION },
     ...(options.keepsStable ? { keepsStable: options.keepsStable } : {}),
@@ -300,7 +304,7 @@ export async function world(
     updateWaitMs: options.waitMs ?? 5_000,
     // Remote Login's own update is RemoteLogin's (remoteLoginUpdate.test.ts); this
     // records that the list hands it a Mac added by its address, which goes
-    // ahead there, pausing its crew, as RemoteLogin does once nothing refused.
+    // ahead there, pausing its studio, as RemoteLogin does once nothing refused.
     updateOverRemoteLogin:
       options.updateByAddress ??
       (async (deviceId, asked) => {
@@ -320,7 +324,7 @@ export async function world(
     bootedAt: () => 0,
   });
   stops.push(() => computers.dispose());
-  /** What the nudge did: each update it started, each card it raised, and what the captain chose. */
+  /** What the nudge did: each update it started, each card it raised, and what the person chose. */
   const nudged = {
     updates: [] as string[],
     raised: [] as {
@@ -361,7 +365,7 @@ export async function world(
   );
   await connection.settled();
   const appData = scratchDir("heygm-update-computer-");
-  const dataDir = options.inDataFolder ? join(appData, "firstmate-3000", "work") : appData;
+  const dataDir = options.inDataFolder ? join(appData, "heygm", "work") : appData;
   const joined = await joinHome({
     text: link,
     dataDir,
@@ -395,25 +399,19 @@ export async function world(
     service:
       options.background === false
         ? null
-        : { label: "com.kunchenguid.firstmate3000.dev.work", file: join(dataDir, "agent.plist") },
+        : { label: "com.heygm.heygm.dev.work", file: join(dataDir, "agent.plist") },
     app,
   });
 
   const lines: string[] = [];
-  let run: HelperRun | undefined;
-  /** The one-time move's own: a Mac's copier, and Claude's records in a folder of the test's. */
-  const moveDeps = {
-    platform: process.platform,
-    claudeConfigDir: scratchDir("heygm-update-claude-"),
-    hostname: "builder-mac",
-  };
+  let run: WorkModeRun | undefined;
   /**
    * The computer's run starts, speaking these versions, with its background
    * when one is given, from its work folder or the one named.
    */
   const start = (
     versions: Pick<
-      StartHelperOptions,
+      StartWorkModeOptions,
       | "protocolVersion"
       | "appVersion"
       | "verifier"
@@ -438,12 +436,11 @@ export async function world(
     from: string = dataDir,
   ) => {
     const { readsInstallation, ...own } = versions;
-    const started = startHelper({
+    const started = startWorkMode({
       dataDir: from,
       say: (said) => lines.push(...said),
       retryMs: [20],
       log: () => {},
-      moveDeps,
       // A computer that keeps its own copy unless a case says otherwise,
       // whatever system runs the test.
       ...(readsInstallation ? {} : { systemPackage: false }),
@@ -464,7 +461,7 @@ export async function world(
     appData,
     dataDir,
     overRemoteLogin,
-    crew,
+    studio,
     lines,
     said,
     pushed,

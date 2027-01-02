@@ -6,7 +6,7 @@ extension EnvironmentValues {
     @Entry var phoneOpenFilter: @MainActor () -> Void = {}
 }
 
-/// INF-2820 piece 2, the captain's "Filter button": the top bar's trailing control, in the computer button's place. The
+/// The person's "Filter button": the top bar's trailing control, in the computer button's place. The
 /// system's filter symbol, filled in the accent while a project is focused; the bar shows it only while the Filter has
 /// two projects or more to offer (`PhoneProjectFocus.Pills.shown`).
 struct PhoneFilterButton: View {
@@ -26,9 +26,9 @@ struct PhoneFilterButton: View {
     }
 }
 
-/// INF-2820 piece 2: the Filter sheet. Its Project section lists All projects, then each project the Mac's pill row
-/// offers with what waits on the captain and what works, a check on the one focused; a pick applies at once and closes
-/// the sheet. It opens just tall enough for its rows, never past half height, as the computer sheet did (INF-6131).
+/// The Filter sheet. Its Project section lists All projects, then each project the Mac's pill row
+/// offers with what waits on the person and what works, a check on the one focused; a pick applies at once and closes
+/// the sheet. It opens just tall enough for its rows, never past half height, as the computer sheet did.
 /// Sections stack in one scroller, so a Tags section can join under Project.
 /// On a keyboard it opens with focus on the checked row: the arrows move, Return or Space picks and Escape closes.
 struct PhoneFilterSheet: View {
@@ -136,9 +136,9 @@ struct PhoneSheetAppeared: UIViewControllerRepresentable {
     }
 }
 
-/// INF-2820 piece 2: while a project is focused, one row under the top bar on every tab, under the reach line: the
+/// While a project is focused, one row under the top bar on every tab, under the reach line: the
 /// project's pill with its counts, which opens the Filter sheet; a 44-point ×, Show all projects; then how many tasks
-/// wait on the captain in other projects, while any do (the Mac's tail).
+/// wait on the person in other projects, while any do (the Mac's tail).
 struct PhoneFocusRow: View {
     let session: ReadOnlySession
     @Environment(\.phoneOpenFilter) private var openFilter
@@ -188,7 +188,7 @@ enum PhoneProjectFilterWords {
     static func count(_ number: Int) -> String { number.formatted(.number.locale(PhoneFormats.locale)) }
 }
 
-/// INF-6131: the Filter sheet opens just tall enough for its rows, and never past half height; before its rows are
+/// The Filter sheet opens just tall enough for its rows, and never past half height; before its rows are
 /// measured it opens at half height.
 private struct PhoneFittedDetent: CustomPresentationDetent {
     static func height(in context: Context) -> CGFloat? {
@@ -215,7 +215,7 @@ extension FocusedValues {
     @Entry var phoneProjectFilter: PhoneProjectFilterActions?
 }
 
-/// INF-2820 piece 2: the Mac's two project focus commands, in the View menu that holding Command on an iPad lists.
+/// The Mac's two project focus commands, in the View menu that holding Command on an iPad lists.
 /// Focus on a project keeps the Mac's Shift-Command-P; Show all projects has no key, as on the Mac.
 struct PhoneFilterCommands: Commands {
     @FocusedValue(\.phoneProjectFilter) private var filter

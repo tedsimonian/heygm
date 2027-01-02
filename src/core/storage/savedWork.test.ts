@@ -3,16 +3,11 @@ import { retireClosedCopy } from "../computers/copyClose";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { seedProject } from "../workspace/seedProject";
-import {
-  awayCopyRefFor,
-  type KeptWork,
-  keptRefFor,
-  OLDER_KEPT_REF_PREFIX,
-} from "../workspace/workspaceService";
+import { awayCopyRefFor, type KeptWork, keptRefFor } from "../workspace/workspaceService";
 import { openInMemoryDatabase } from "./db";
 import { savedWorkPage } from "./savedWork";
 
-// INF-13489: each launch reads every commit the record names as saved work, to
+// Each launch reads every commit the record names as saved work, to
 // make its ref again where a project lost it. The read must find each save
 // whoever wrote it, newest last, without walking the rest of the record.
 it("reads every save the record names, a page at a time, from the saves alone", async () => {
@@ -37,7 +32,7 @@ it("reads every save the record names, a page at a time, from the saves alone", 
     for (let step = 0; step < 200; step += 1)
       tasks.note("twice", `Ran check ${step}.`, { news: false, data: { step } });
     await close("twice", saved(keptRefFor("twice"), "1"));
-    await close("older", saved(`${OLDER_KEPT_REF_PREFIX}older`, "2"));
+    await close("older", saved(keptRefFor("older"), "2"));
     await close("clean", null);
     await close("alone", saved(keptRefFor("alone"), "3"));
     await close("twice", saved(keptRefFor("twice"), "4"));
@@ -57,7 +52,7 @@ it("reads every save the record names, a page at a time, from the saves alone", 
     expect(first.next).not.toBeNull();
     expect(first.saves).toEqual([
       { repoId: "shop", ref: "refs/heygm/kept/twice", sha: sha("1") },
-      { repoId: "shop", ref: `${OLDER_KEPT_REF_PREFIX}older`, sha: sha("2") },
+      { repoId: "shop", ref: keptRefFor("older"), sha: sha("2") },
       { repoId: null, ref: "refs/heygm/kept/alone", sha: sha("3") },
     ]);
     expect(second).toEqual({

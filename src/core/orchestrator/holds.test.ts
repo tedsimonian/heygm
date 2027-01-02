@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { crewHoldWays, premiumRetryPossible } from "./holds";
+import { premiumRetryPossible, studioHoldWays } from "./holds";
 
-describe("blocked crew decision ways", () => {
+describe("blocked studio decision ways", () => {
   it("offers one premium retry for eligible lineages alongside the other ways", () => {
     for (const task of [
       undefined,
@@ -11,7 +11,7 @@ describe("blocked crew decision ways", () => {
         shape: { escalation: { attempt: 1 } },
       },
     ]) {
-      const ways = crewHoldWays("attempt", task);
+      const ways = studioHoldWays("attempt", task);
       expect(ways.map((way) => way.label)).toEqual([
         "Retry with the user's guidance",
         "Try an on demand model",
@@ -22,14 +22,14 @@ describe("blocked crew decision ways", () => {
   });
 
   it("keeps exactly the stronger-model way when premium has no available quota", () => {
-    const ways = crewHoldWays("attempt", { difficulty: "medium" }, true, false);
+    const ways = studioHoldWays("attempt", { difficulty: "medium" }, true, false);
     expect(ways.map((way) => way.label)).toEqual([
       "Retry with the user's guidance",
       "Try a stronger model",
       "Discard the work",
     ]);
     expect(ways[1]?.args).toEqual({ shape: { escalate_from: "attempt" } });
-    expect(ways.filter((way) => way.tool === "spawn_crewmate")).toHaveLength(1);
+    expect(ways.filter((way) => way.tool === "spawn_helper")).toHaveLength(1);
   });
 
   it("withholds both model ways when the previous attempt is premium or the lineage spent two rounds", () => {
@@ -38,7 +38,7 @@ describe("blocked crew decision ways", () => {
       { difficulty: "medium" as const, shape: { escalation: { attempt: 2 } } },
     ]) {
       expect(premiumRetryPossible(task)).toBe(false);
-      expect(crewHoldWays("attempt", task).map((way) => way.label)).toEqual([
+      expect(studioHoldWays("attempt", task).map((way) => way.label)).toEqual([
         "Retry with the user's guidance",
         "Discard the work",
       ]);

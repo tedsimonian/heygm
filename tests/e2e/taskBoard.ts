@@ -301,7 +301,7 @@ function pressTile(tile: Locator): Promise<PagePoint> {
  * press on the tile, a move past the drag's start, moves to the drop, and
  * a release there. The pointer's events are dispatched in the board's own
  * page (Chromium hands a hidden window's native pointer to a sandboxed
- * frame unreliably), so the page's focus stays where the captain's keys
+ * frame unreliably), so the page's focus stays where the person's keys
  * put it. `whileOver` runs with the tile held over the drop, before it is
  * let go.
  */

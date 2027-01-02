@@ -56,7 +56,7 @@ export function SettingRow({
   /** A stable hook for the row, so a control with no visible label is findable. */
   id: string;
   title: string;
-  /** A short tag after the title, such as the first mate's computer's First mate. */
+  /** A short tag after the title, such as the GM's computer's GM. */
   titleTag?: React.ReactNode;
   description: React.ReactNode;
   /** What the setting holds, when the words alone do not show it (a folder's path). */
@@ -66,7 +66,7 @@ export function SettingRow({
   /**
    * Put the control at the top right, on the title's line, and give the text
    * the row's full width: for a row whose detail runs tall (Version's release
-   * notes), where a control centred beside it would float mid-row (INF-2917).
+   * notes), where a control centred beside it would float mid-row.
    */
   controlOnTitle?: boolean;
   error?: string | null;

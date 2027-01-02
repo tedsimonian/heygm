@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { hoursHost, hoursTask, MACBOOK, MINI, NIGHTS, type Seen } from "./hoursEndTestKit";
 
 /**
- * INF-15289's approved plan, part 2 (landing rehearsal), with INF-16603's
+ * An approved plan, part 2 (landing rehearsal), with an earlier task's
  * plan's hours-end move: a computer whose rehearsal of the move refuses the
  * task is never asked to take it, sweep after sweep, and the task moves
  * there once that computer's answer changes. The Mac mini's hours end at

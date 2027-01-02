@@ -8,10 +8,10 @@ import type { readReceiptProcess } from "../placed/processResources";
 import { hostPlatform } from "../platform";
 
 /**
- * The privacy watch (docs/macos-privacy.md, INF-1217 direction A): macOS
+ * The privacy watch (docs/macos-privacy.md): macOS
  * asks "HeyGM would like to access data from other apps" when a
- * crewmate's search walks into another app's folder, and the crewmate's
- * command waits until a person answers or stops it. The crewmate never sees the
+ * helper's search walks into another app's folder, and the helper's
+ * command waits until a person answers or stops it. The helper never sees the
  * dialog, so the app reads macOS's own privacy log while it runs, finds
  * the task whose process asked, and writes on that task's timeline that it
  * waits on macOS, then the answer or the person’s decision to stop.
@@ -152,15 +152,15 @@ export const systemProcessReader: ProcessReader & {
   },
 };
 
-/** A live task and the folder its crewmate works in. */
+/** A live task and the folder its helper works in. */
 export type TaskPlace = { taskId: string; dir: string };
 
 /**
  * The task whose process reached the data: the process, or the nearest of
- * its parents, works inside that task's working copy. A crewmate's own
+ * its parents, works inside that task's working copy. A helper's own
  * program starts there and so does every command it runs, so a command
  * that moved elsewhere is still found through its parent. The walk stops
- * at this app, which is every crewmate's parent. macOS names a folder by
+ * at this app, which is every helper's parent. macOS names a folder by
  * its real path (`/private/var/...` for `/var/...`), so a task's folder is
  * compared by its real path too.
  */
@@ -314,7 +314,7 @@ export class AppDataWatch {
   constructor(
     private readonly options: {
       run: PrivacyLogRun;
-      /** This app's process: macOS names it as responsible for a crewmate's request. */
+      /** This app's process: macOS names it as responsible for a helper's request. */
       self: number;
       processOf?: typeof readReceiptProcess;
       stopProcess?: (pid: number) => void;

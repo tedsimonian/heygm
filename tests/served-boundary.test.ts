@@ -10,22 +10,22 @@ import {
 import { renderWake, type WakeFacts } from "../src/core/orchestrator/wakes";
 import { PERSONAL_AGENTS_MD } from "../src/core/personal/seed/agentsMd";
 import { SEQUENCES_SEED } from "../src/core/personal/sequencesSkill";
-import { CREWMATE_TOOLS } from "../src/core/pi/crewmateTaskTools";
+import { HELPER_TOOLS } from "../src/core/pi/helperTaskTools";
 import {
-  buildCrewmateSystemPrompt,
-  buildFirstmateSystemPrompt,
+  buildGmSystemPrompt,
+  buildHelperSystemPrompt,
   buildKindClassifierInstruction,
-  type CrewmateBackend,
-  type CrewmateProcedureFacts,
-  crewmateCardBodiesNote,
+  type HelperBackend,
+  type HelperProcedureFacts,
+  helperCardBodiesNote,
 } from "../src/core/pi/piResources";
 import { piToolsOf } from "../src/core/pi/toolSpec";
-import { SETTING_PREFIXES } from "../src/shared/envSettings";
-import { firstmateTools } from "./helpers/firstmateTools";
+import { SETTING_PREFIX } from "../src/shared/envSettings";
+import { gmTools } from "./helpers/gmTools";
 
 /**
- * INF-1553, the captain's ask after INF-1549 wrote this repository's own
- * signing setup into the rule every user's crewmates are served: "i want that
+ * The person's ask after an earlier task wrote this repository's own
+ * signing setup into the rule every user's helpers are served: "i want that
  * task to start with an audit for whether we already have such mix ups in the
  * codebase". The text the app serves - the two personas' prompts, each tool's
  * description and parameters, the briefs, the wakes, the kind classifier's
@@ -41,8 +41,8 @@ import { firstmateTools } from "./helpers/firstmateTools";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
-const RUNTIMES: (CrewmateBackend | undefined)[] = [undefined, "pi", "claude"];
-const KINDS: (CrewmateProcedureFacts | undefined)[] = [
+const RUNTIMES: (HelperBackend | undefined)[] = [undefined, "pi", "claude"];
+const KINDS: (HelperProcedureFacts | undefined)[] = [
   undefined,
   { delivery: "direct-pr", rigor: "standard" },
   { delivery: "direct-pr", rigor: "reviewed" },
@@ -59,31 +59,31 @@ const WAKES: WakeFacts[] = [
     kind: "review-verdict",
     task: { id: "r1", title: "Review: Fix the pin" },
     builder: BUILDER,
-    crewmate: "helper 2",
+    helper: "helper 2",
     verdict: "findings",
     excerpt: "verdict: findings",
     cards: [],
   },
-  { kind: "captain-start", task: { ...BUILDER, key: "FI3-8" }, move: "start", at: 0 },
-  { kind: "ready-start", task: { ...BUILDER, key: "FI3-8" }, at: 0 },
+  { kind: "person-start", task: { ...BUILDER, key: "PI3-8" }, move: "start", at: 0 },
+  { kind: "ready-start", task: { ...BUILDER, key: "PI3-8" }, at: 0 },
   { kind: "ci-cap", task: BUILDER, rounds: 3, cap: 3, head: "0123456789ab" },
 ];
 
 type Served = { surface: string; text: string };
 
-/** Every text a user's first mate or crewmate is served, named by its surface. */
+/** Every text a user's GM or helper is served, named by its surface. */
 async function servedTexts(): Promise<Served[]> {
   const served: Served[] = [];
   for (const runtime of RUNTIMES) {
     for (const kind of KINDS) {
       served.push({
         surface: `helper prompt (${runtime ?? "unplaced"}, ${kind ? `${kind.delivery}/${kind.rigor}` : "unknown"})`,
-        text: buildCrewmateSystemPrompt(runtime, undefined, undefined, undefined, kind),
+        text: buildHelperSystemPrompt(runtime, undefined, undefined, undefined, kind),
       });
     }
   }
-  served.push({ surface: "helper card bodies note", text: crewmateCardBodiesNote("/tmp/cards") });
-  for (const tool of CREWMATE_TOOLS) {
+  served.push({ surface: "helper card bodies note", text: helperCardBodiesNote("/tmp/cards") });
+  for (const tool of HELPER_TOOLS) {
     served.push({ surface: `helper tool ${tool.name}`, text: tool.description });
     served.push({
       surface: `helper tool ${tool.name} parameters`,
@@ -93,9 +93,9 @@ async function servedTexts(): Promise<Served[]> {
   for (const tier of ["quick", "standard", "reviewed"] as const) {
     served.push({ surface: `rigor section ${tier}`, text: renderRigorSection(tier) });
   }
-  served.push({ surface: "GM prompt", text: buildFirstmateSystemPrompt() });
+  served.push({ surface: "GM prompt", text: buildGmSystemPrompt() });
   served.push({ surface: "sequences seed", text: SEQUENCES_SEED });
-  for (const tool of piToolsOf(await firstmateTools())) {
+  for (const tool of piToolsOf(await gmTools())) {
     served.push({ surface: `GM tool ${tool.name}`, text: tool.description });
     served.push({
       surface: `GM tool ${tool.name} parameters`,
@@ -110,7 +110,7 @@ async function servedTexts(): Promise<Served[]> {
     surface: "review brief",
     text: renderReviewBrief(intent, "direct-pr", {
       builderTitle: "Fix the pin",
-      branch: "fm/task-abc12345",
+      branch: "heygm/task-abc12345",
       headSha: "0123456789abcdef0123456789abcdef01234567",
       changedFiles: ["src/pin.ts"],
       builderReport:
@@ -133,7 +133,7 @@ function isRepositoryFile(candidate: string): boolean {
 }
 const WORKFLOW_LIKE = /\b[\w-]+\.ya?ml\b/g;
 /** The app's setting prefixes, as its one reader names them. */
-const PREFIX = `(?:${SETTING_PREFIXES.map((prefix) => prefix.replace(/_$/, "")).join("|")})`;
+const PREFIX = SETTING_PREFIX.replace(/_$/, "");
 const SETTING_LIKE = new RegExp(`\\b${PREFIX}_([A-Z0-9_]+)\\b`, "g");
 
 function appSources(dir = join(ROOT, "src")): string[] {
@@ -165,7 +165,7 @@ function appReads(name: string, sources: string[]): boolean {
   return sources.some((file) => reader.test(readFileSync(file, "utf8")));
 }
 
-describe("what the app serves speaks for every project (INF-1553)", () => {
+describe("what the app serves speaks for every project", () => {
   it("names no file this repository tracks", async () => {
     const leaks: string[] = [];
     for (const { surface, text } of await servedTexts()) {

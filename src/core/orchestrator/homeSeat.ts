@@ -1,7 +1,7 @@
 import type { HostCapabilities } from "../host";
 import type { SettingsStore } from "../storage/settingsStore";
-import type { FirstmateAgent } from "./firstmateAgent";
 import { Flagship, type FlagshipOptions } from "./flagship";
+import type { GmAgent } from "./gmAgent";
 import {
   type LocalOrchestratorSeat,
   LocalOrchestratorService,
@@ -9,14 +9,14 @@ import {
 } from "./localOrchestrator";
 
 /**
- * What the first mate's seat stands on: the account it binds to, and the
+ * What the GM's seat stands on: the account it binds to, and the
  * dev-only local seat (roadmap 1.7, docs/local-orchestrator.md): an
- * unpackaged checkout may point the Firstmate - only the Firstmate - at a
+ * unpackaged checkout may point the GM - only the GM - at a
  * local OpenAI-compatible endpoint. The resolver answers nothing for a
  * packaged build whatever the environment says, so the release carries
  * no way to re-point its orchestrator.
  * The row (Settings -> General, dev only) and the environment make the
- * same choice; a later write hands the Firstmate its new seat, and it
+ * same choice; a later write hands the GM its new seat, and it
  * binds at an idle boundary like an explicit pin.
  */
 export async function startHomeSeat({
@@ -28,7 +28,7 @@ export async function startHomeSeat({
   baseRuntime,
   ledger,
   broadcastEvent,
-  firstmate,
+  gm,
 }: {
   host: Pick<HostCapabilities, "app">;
   paths: LocalOrchestratorServiceOptions["paths"];
@@ -39,8 +39,8 @@ export async function startHomeSeat({
   /** Every seat-binding decision is an account row on the one ledger. */
   ledger: NonNullable<FlagshipOptions["decisions"]>;
   broadcastEvent: LocalOrchestratorServiceOptions["broadcastEvent"];
-  /** The first mate, once it is built on this seat. */
-  firstmate: () => Pick<FirstmateAgent, "setLocalOrchestrator"> | undefined;
+  /** The GM, once it is built on this seat. */
+  gm: () => Pick<GmAgent, "setLocalOrchestrator"> | undefined;
 }): Promise<{
   flagship: Flagship;
   localOrchestrator: LocalOrchestratorService;
@@ -53,7 +53,7 @@ export async function startHomeSeat({
     paths,
     settings,
     broadcastEvent,
-    onSeat: (seat) => firstmate()?.setLocalOrchestrator(seat),
+    onSeat: (seat) => gm()?.setLocalOrchestrator(seat),
   });
   const localSeat = await localOrchestrator.boot();
   return { flagship, localOrchestrator, localSeat };

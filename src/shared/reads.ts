@@ -1,11 +1,5 @@
 import { z } from "zod";
-import {
-  type CrewLive,
-  type CrewTranscript,
-  type CrewTranscriptRead,
-  transcriptAfter,
-} from "./crewTranscript";
-import type { FmEvent } from "./events";
+import type { GmEvent } from "./events";
 import { changesFeed } from "./feed";
 import type { CoreInvokeChannel, CorePushChannel, InvokeRequest, InvokeResponse } from "./ipc";
 import {
@@ -21,6 +15,12 @@ import {
 import { panelSettingNamesSchema } from "./panelSettingNames";
 import { RESOURCE_DEMAND_RENEW_MS } from "./resources";
 import { sameSqlAnswer, sqlQuerySchema } from "./sql";
+import {
+  type StudioLive,
+  type StudioTranscript,
+  type StudioTranscriptRead,
+  transcriptAfter,
+} from "./studioTranscript";
 import type { TaskAsks } from "./taskAsks";
 import {
   applyTaskBoardDelta,
@@ -64,15 +64,15 @@ import { usageWrappedQuerySchema, WRAPPED_POLL_MS } from "./usageWrapped";
 
 export type ReadInvalidation<A> = {
   /** `held` is the value the readers hold, undefined until the first read lands. */
-  events?: (event: FmEvent, args: A, held?: unknown) => boolean;
-  pushes?: readonly Exclude<CorePushChannel, "inf:event">[];
+  events?: (event: GmEvent, args: A, held?: unknown) => boolean;
+  pushes?: readonly Exclude<CorePushChannel, "gm:event">[];
   /**
    * A push that re-runs the read only when `moves` says its payload may
    * move the value the readers hold; `held` is undefined until the first
    * read lands, and `moves` then decides with nothing held.
    */
   pushesWhen?: readonly {
-    channel: Exclude<CorePushChannel, "inf:event">;
+    channel: Exclude<CorePushChannel, "gm:event">;
     moves: (payload: unknown, args: A, held: unknown) => boolean;
   }[];
   /**
@@ -82,7 +82,7 @@ export type ReadInvalidation<A> = {
    * from the same query the read runs. Only for an argument-less read whose
    * channel answers with exactly the pushed shape.
    */
-  valueFromPush?: Exclude<CorePushChannel, "inf:event">;
+  valueFromPush?: Exclude<CorePushChannel, "gm:event">;
   /**
    * A push that carries a CHANGE to this read's value (task-system P5):
    * the host folds it onto the value the subscriber already holds with
@@ -91,7 +91,7 @@ export type ReadInvalidation<A> = {
    * held yet), which is the host's cue to re-run the read instead.
    */
   deltaFromPush?: {
-    channel: Exclude<CorePushChannel, "inf:event">;
+    channel: Exclude<CorePushChannel, "gm:event">;
     apply: (current: unknown, delta: unknown) => unknown | null;
   };
   /** Reproject held raw values on local presentation changes, without changing the delta base. */
@@ -120,7 +120,7 @@ export type ReadGrant = {
 
 /**
  * What a frame may subscribe to and the grant the host adds, from the reads
- * and views a panel's manifest or a crewmate's card declared: declaring a
+ * and views a panel's manifest or a helper's card declared: declaring a
  * view is what lets it name the `sql` read, which runs under those views.
  * One shaping for every frame that declares them.
  */
@@ -186,7 +186,7 @@ const taskArgs = z.strictObject({ id: z.string().min(1).max(64) });
  * (a declared use is one), the purge, and a project coming or going, which
  * adds or takes away its collection.
  */
-const KNOWLEDGE_EVENTS: ReadonlySet<FmEvent["type"]> = new Set([
+const KNOWLEDGE_EVENTS: ReadonlySet<GmEvent["type"]> = new Set([
   "knowledge_changed",
   "repo_setup",
   "repo_configured",
@@ -194,18 +194,18 @@ const KNOWLEDGE_EVENTS: ReadonlySet<FmEvent["type"]> = new Set([
 ]);
 
 /** Events after which the Observe list and detail re-read their files. */
-const OBSERVE_RELOAD_EVENTS: ReadonlySet<FmEvent["type"]> = new Set([
+const OBSERVE_RELOAD_EVENTS: ReadonlySet<GmEvent["type"]> = new Set([
   "turn_end",
   "turn_failed",
   "task_started",
   "task_finished",
   "task_report",
-  "firstmate_state",
+  "gm_state",
   "auth_reconnect_required",
 ]);
 
-/** Events after which a crewmate's transcript may have moved. */
-const CREWMATE_EVENTS: ReadonlySet<FmEvent["type"]> = new Set([
+/** Events after which a helper's transcript may have moved. */
+const HELPER_EVENTS: ReadonlySet<GmEvent["type"]> = new Set([
   "tool_start",
   "tool_end",
   "turn_end",
@@ -215,8 +215,8 @@ const CREWMATE_EVENTS: ReadonlySet<FmEvent["type"]> = new Set([
   "task_event",
 ]);
 
-/** Events that move what a crewmate is writing now, or whether a turn runs. */
-const CREWMATE_LIVE_EVENTS: ReadonlySet<FmEvent["type"]> = new Set([
+/** Events that move what a helper is writing now, or whether a turn runs. */
+const HELPER_LIVE_EVENTS: ReadonlySet<GmEvent["type"]> = new Set([
   "assistant_delta",
   "tool_start",
   "tool_end",
@@ -226,11 +226,11 @@ const CREWMATE_LIVE_EVENTS: ReadonlySet<FmEvent["type"]> = new Set([
   "task_changed",
 ]);
 
-const taskIdOf = (event: FmEvent): string | undefined =>
+const taskIdOf = (event: GmEvent): string | undefined =>
   "taskId" in event && typeof event.taskId === "string" ? event.taskId : undefined;
 
 /** Events that change a session's in-flight turn. */
-const OBSERVE_LIVE_EVENTS: ReadonlySet<FmEvent["type"]> = new Set([
+const OBSERVE_LIVE_EVENTS: ReadonlySet<GmEvent["type"]> = new Set([
   "assistant_delta",
   "tool_start",
   "tool_end",
@@ -240,11 +240,11 @@ const OBSERVE_LIVE_EVENTS: ReadonlySet<FmEvent["type"]> = new Set([
 
 export const readCatalog = {
   "computers.resources": entry({
-    channel: "inf:computers:resources",
+    channel: "gm:computers:resources",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
-      valueFromPush: "inf:computers:resources",
+      valueFromPush: "gm:computers:resources",
       // Renew the shared core source's demand lease, never sample per subscription.
       pollMs: RESOURCE_DEMAND_RENEW_MS,
     },
@@ -252,7 +252,7 @@ export const readCatalog = {
       "Current CPU, memory and disk space readings for the computers that run work, with age or why unavailable.",
   }),
   "observe.sessions": entry({
-    channel: "inf:observe:sessions",
+    channel: "gm:observe:sessions",
     args: noArgs,
     toRequest: () => [],
     invalidate: { events: (event) => OBSERVE_RELOAD_EVENTS.has(event.type), pollMs: 2_000 },
@@ -260,7 +260,7 @@ export const readCatalog = {
       "Every agent session Observe lists (development and alpha builds; docs/dev-observe.md).",
   }),
   "observe.session": entry({
-    channel: "inf:observe:detail",
+    channel: "gm:observe:detail",
     args: sessionArgs,
     toRequest: (args) => [args.id],
     invalidate: {
@@ -275,7 +275,7 @@ export const readCatalog = {
     description: "One session's header and transcript, read from its file.",
   }),
   "observe.live": entry({
-    channel: "inf:observe:live",
+    channel: "gm:observe:live",
     args: sessionArgs,
     toRequest: (args) => [args.id],
     invalidate: {
@@ -289,11 +289,11 @@ export const readCatalog = {
   // trail of a catalog change; next runs and history move with the clock,
   // so the read also refreshes while the section is open.
   "automation.list": entry({
-    channel: "inf:automation:list",
+    channel: "gm:automation:list",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
-      events: (event) => event.type === "firstmate_note" || event.type === "personalized",
+      events: (event) => event.type === "gm_note" || event.type === "personalized",
       pollMs: 30_000,
     },
     description: "Every automation rule: its name, state, schedule, prompt and next run.",
@@ -301,12 +301,12 @@ export const readCatalog = {
   // Kept running (docs/leftover-programs.md, "Kept running"): a close keeps
   // a job and writes its timeline line; a Remove's trail is a feed line.
   "automation.kept": entry({
-    channel: "inf:automation:kept",
+    channel: "gm:automation:kept",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
       events: (event) =>
-        event.type === "firstmate_note" ||
+        event.type === "gm_note" ||
         event.type === "task_event" ||
         event.type === "task_finished" ||
         event.type === "task_landed",
@@ -322,7 +322,7 @@ export const readCatalog = {
   // opening or closing, an approval carried to a new version - and a task's
   // key and title come with it.
   "batches.list": entry({
-    channel: "inf:batches:list",
+    channel: "gm:batches:list",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
@@ -338,29 +338,27 @@ export const readCatalog = {
       // Most task changes move nothing the panel shows.
       sameValue: (current, next) => JSON.stringify(current) === JSON.stringify(next),
     },
-    // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+    // i18n-exempt: served only to the GM, as the read's description (src/core/pi/appReads.ts).
     description:
       "Each project on batched pull requests: the approved changes in line, the open batch with its checks, the changes left out and the batches that ended in the last day.",
   }),
-  // A delivery is handled when a Firstmate turn ends, which no feed line says.
+  // A delivery is handled when a GM turn ends, which no feed line says.
   "automation.history": entry({
-    channel: "inf:automation:history",
+    channel: "gm:automation:history",
     args: z.strictObject({ id: z.string().min(1) }),
     toRequest: (args) => [args.id],
     invalidate: {
       events: (event) =>
-        event.type === "firstmate_note" ||
-        event.type === "personalized" ||
-        event.type === "firstmate_state",
+        event.type === "gm_note" || event.type === "personalized" || event.type === "gm_state",
       pollMs: 30_000,
     },
     description:
       "One automation rule's recent runs, newest first, each with where its delivery stands.",
   }),
-  // A rule's notes change by the captain's save, whose catalog trail is
-  // read at once, or by a crewmate's report, which the poll reads.
+  // A rule's notes change by the person's save, whose catalog trail is
+  // read at once, or by a helper's report, which the poll reads.
   "automation.notes": entry({
-    channel: "inf:automation:notes",
+    channel: "gm:automation:notes",
     // Every version unless only the newest is asked for.
     args: z.strictObject({
       id: z.string().min(1),
@@ -368,7 +366,7 @@ export const readCatalog = {
     }),
     toRequest: (args) => [args.id, args.versions ?? "all"],
     invalidate: {
-      events: (event) => event.type === "personalized" || event.type === "firstmate_note",
+      events: (event) => event.type === "personalized" || event.type === "gm_note",
       pollMs: 30_000,
     },
     description:
@@ -377,68 +375,68 @@ export const readCatalog = {
   // Settings → Usage (docs/usage.md): re-read when a model response is
   // recorded or a task changes, so the tab keeps up while it is open.
   "usage.summary": entry({
-    channel: "inf:usage:summary",
+    channel: "gm:usage:summary",
     args: usageQuerySchema,
     toRequest: (args) => [args],
     invalidate: {
       events: (event) =>
         event.type === "turn_end" || (event.type === "tool_end" && event.usage !== undefined),
-      pushes: ["inf:tasks", "inf:tasks:delta"],
+      pushes: ["gm:tasks", "gm:tasks:delta"],
     },
     description:
       "Recorded model usage by period and kind of work, in tokens and estimated dollars.",
   }),
   // Read on opening and every minute: the setup lives in files and a shell the app does not watch.
   "usage.reporting": entry({
-    channel: "inf:usage:reporting",
+    channel: "gm:usage:reporting",
     args: noArgs,
     toRequest: () => [],
     invalidate: { pollMs: 60_000 },
-    // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+    // i18n-exempt: served only to the GM, as the read's description (src/core/pi/appReads.ts).
     description:
       "The host the usage report sends every model's work to, from a company's Claude Code reporting setup; claudeOnly, set only by older builds, when only Claude's own records go there; null when no host is known, which includes Claude's own client reporting straight to a company setup this app cannot read; connection is the host of the reporting connection the person added in Settings → AI and spending, which gets the same work too; connectionRefusal is why that connection's last send did not get through (unreachable, secure-connection or refused), until a send does or the person saves it again.",
   }),
   "usage.tasks": entry({
-    channel: "inf:usage:tasks",
+    channel: "gm:usage:tasks",
     args: usageTasksQuerySchema,
     toRequest: (args) => [args],
     invalidate: {
       events: (event) =>
         event.type === "turn_end" || (event.type === "tool_end" && event.usage !== undefined),
-      pushes: ["inf:tasks", "inf:tasks:delta"],
+      pushes: ["gm:tasks", "gm:tasks:delta"],
     },
     description:
       "Tasks with recorded usage by period and kind of work, ordered by creation time or estimated cost, and their count.",
   }),
   "usage.taskCosts": entry({
-    channel: "inf:usage:task-costs",
+    channel: "gm:usage:task-costs",
     args: usageTaskCostsQuerySchema,
     toRequest: (args) => [args],
     invalidate: {
       events: (event) =>
         event.type === "turn_end" || (event.type === "tool_end" && event.usage !== undefined),
-      pushes: ["inf:tasks", "inf:tasks:delta"],
+      pushes: ["gm:tasks", "gm:tasks:delta"],
     },
-    // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+    // i18n-exempt: served only to the GM, as the read's description (src/core/pi/appReads.ts).
     description:
       "Each task finished in a period, and in the week before it, with what it and its reviews spent in tokens and estimated dollars.",
   }),
   "usage.tools": entry({
-    channel: "inf:usage:tools",
+    channel: "gm:usage:tools",
     args: usageToolsQuerySchema,
     toRequest: (args) => [args],
     invalidate: {
       events: (event) => event.type === "turn_end",
-      pushes: ["inf:tasks", "inf:tasks:delta"],
+      pushes: ["gm:tasks", "gm:tasks:delta"],
     },
-    // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+    // i18n-exempt: served only to the GM, as the read's description (src/core/pi/appReads.ts).
     description:
       "Each tool and skill used in a period, for all work, one project (its id) or one task (its key): calls, failed calls, and estimated tokens and dollars. No provider bills a tool call, so both are estimates.",
   }),
   // Usage's Wrapped numbers also count answered cards and merged changes,
   // so a card's answer re-reads them too.
   "usage.wrapped": entry({
-    channel: "inf:usage:wrapped",
+    channel: "gm:usage:wrapped",
     args: usageWrappedQuerySchema,
     toRequest: (args) => [args],
     // Read on open and on a period change, then slowly: it scans the period's
@@ -446,46 +444,46 @@ export const readCatalog = {
     // much to repeat after every response, and a picture to post needs no
     // up-to-the-minute count.
     invalidate: { pollMs: WRAPPED_POLL_MS },
-    // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+    // i18n-exempt: served only to the GM, as the read's description (src/core/pi/appReads.ts).
     description:
       "What the helpers did over a period (this year, the last 30 days or all time), counts and measures only: tasks finished, changes merged, decisions the user made and how many kept or changed the recommended choice, the weekday with most tasks finished, each model's whole-percent share of helper time, tokens, the estimated dollars Usage shows, estimated helper time, the most tasks working at once, the longest run of days with a finished task, and tasks finished each day. A number with nothing recorded is absent.",
   }),
-  // The captain's own panels, as the app has them mounted right now
+  // The person's own panels, as the app has them mounted right now
   // (talk-to-personalize Step 5). Observe's Panels group: not a session -
   // a mount has no transcript - but the one place a dev can see what
   // compiled, what is on a rail, what a server module exported, and which
   // one refused. The push IS the snapshot the core pushes on every
   // reconcile, so the read takes it as its value.
   "personal.mounts": entry({
-    channel: "inf:plugins:personal:list",
+    channel: "gm:plugins:personal:list",
     args: noArgs,
     toRequest: () => [],
-    invalidate: { valueFromPush: "inf:plugins:personal" },
+    invalidate: { valueFromPush: "gm:plugins:personal" },
     description: "The personal panels the core has mounted, with their state (dev-only).",
   }),
   "quota.snapshot": entry({
-    channel: "inf:quota:snapshot",
+    channel: "gm:quota:snapshot",
     args: noArgs,
     toRequest: () => [],
-    invalidate: { pushes: ["inf:quota"] },
+    invalidate: { pushes: ["gm:quota"] },
     description: "The latest quota reading across signed-in accounts.",
   }),
   "feed.recent": entry({
-    channel: "inf:feed:recent",
+    channel: "gm:feed:recent",
     args: noArgs,
     toRequest: (_args, grant) => (grant.panel ? [{ panel: true }] : []),
     invalidate: { events: changesFeed },
     description: "The persisted activity feed, oldest first.",
   }),
-  "crew.counts": entry({
-    channel: "inf:crew:counts",
+  "studio.counts": entry({
+    channel: "gm:studio:counts",
     args: noArgs,
     toRequest: () => [],
-    invalidate: { events: (event) => event.type === "crew_counts" },
-    description: "Live crew strip counts.",
+    invalidate: { events: (event) => event.type === "studio_counts" },
+    description: "Live studio strip counts.",
   }),
   "repos.list": entry({
-    channel: "inf:repos:list",
+    channel: "gm:repos:list",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
@@ -500,7 +498,7 @@ export const readCatalog = {
       "The managed fleet. Setup, settings and removal are `app_change` lines shared with Settings.",
   }),
   "update.status": entry({
-    channel: "inf:update:status",
+    channel: "gm:update:status",
     args: noArgs,
     toRequest: () => [],
     invalidate: { pollMs: 60_000 },
@@ -514,7 +512,7 @@ export const readCatalog = {
   // the write) rather than re-reading on every task event; a detail
   // re-reads only when ITS task changes or gains a timeline event.
   "tasks.board": entry({
-    channel: "inf:tasks:board",
+    channel: "gm:tasks:board",
     // `closed: false` asks for the board without its closed rows: a reader
     // that has no use for them yet, so a view's first read stays light.
     args: z.strictObject({ closed: z.literal(false).optional() }),
@@ -526,7 +524,7 @@ export const readCatalog = {
     },
     invalidate: {
       presentation: true,
-      valueFromPush: "inf:tasks",
+      valueFromPush: "gm:tasks",
       // A newer board, or the whole board where a lesser one is held, is news.
       sameValue: (current, next) => {
         const held = current as TaskBoard;
@@ -537,7 +535,7 @@ export const readCatalog = {
       // After the first push the core pushes what changed; the executor
       // folds it onto the board it holds, and a gap re-reads.
       deltaFromPush: {
-        channel: "inf:tasks:delta",
+        channel: "gm:tasks:delta",
         apply: (current, delta) =>
           applyTaskBoardDelta(current as TaskBoard, delta as TaskBoardDelta),
       },
@@ -546,7 +544,7 @@ export const readCatalog = {
       "The live task board: open, underway, and recently closed work. `closed: false` leaves out the closed rows a reader has no use for yet.",
   }),
   "tasks.detail": entry({
-    channel: "inf:tasks:detail",
+    channel: "gm:tasks:detail",
     args: taskArgs,
     toRequest: (args, grant) => (grant.panel ? [args.id, { panel: true }] : [args.id]),
     // A shown record has two readers, the record card and its body's frame.
@@ -554,21 +552,21 @@ export const readCatalog = {
     invalidate: {
       presentation: true,
       // A card closing or leaving changes the record's Cards row too.
-      pushes: ["inf:tasks", "inf:cards"],
+      pushes: ["gm:tasks", "gm:cards"],
       // Most board changes are other tasks'; a record re-reads on those
       // that touch a row it names (`boardDeltaMovesRecord`).
       pushesWhen: [
         {
-          channel: "inf:tasks:delta",
+          channel: "gm:tasks:delta",
           moves: (delta, args, held) =>
             boardDeltaMovesRecord(delta as TaskBoardDelta, args.id, held as TaskDetail | undefined),
         },
       ],
-      // Its own browser's fact moves on every command the crewmate runs,
+      // Its own browser's fact moves on every command the helper runs,
       // and so does its Now line, which a card's thread shows while the
-      // crewmate works on the captain's reply (INF-990 friction 3). Its
+      // helper works on the person's reply. Its
       // family spend moves on a model response of a task under it, and
-      // every crewmate's model request ends a turn (`responseMovesRecord`).
+      // every helper's model request ends a turn (`responseMovesRecord`).
       events: (event, args, held) =>
         event.type === "personalized" ||
         event.type === "repo_configured" ||
@@ -583,53 +581,53 @@ export const readCatalog = {
     },
     description: "One task in full: goal, the user's words, graph, report, timeline, delivery.",
   }),
-  // The task card's Crewmate tab (docs/task-card-tabs.md, "The Crewmate
-  // tab"): the crewmate's sessions as a transcript, re-read when the task
-  // or its crewmate's calls move, and each second while it shows, since a
+  // The task card's Helper tab (docs/task-card-tabs.md, "The Helper
+  // tab"): the helper's sessions as a transcript, re-read when the task
+  // or its helper's calls move, and each second while it shows, since a
   // call's result lands in the session after the call's own event. A
   // re-read names the revision it holds, so an answer whose sessions and
   // record did not move carries no lines and is not delivered again, and
   // one that moved carries only the lines from the first that differs; a
   // home without those answers sends the whole transcript, which
   // `sameValue` drops when it did not move.
-  "tasks.crewmate": entry({
-    channel: "inf:tasks:crewmate",
+  "tasks.helper": entry({
+    channel: "gm:tasks:helper",
     args: taskArgs,
     toRequest: (args, _grant, held) => (held === undefined ? [args.id] : [args.id, held]),
     held: {
-      of: (current) => (current as CrewTranscript).revision,
+      of: (current) => (current as StudioTranscript).revision,
       after: (current, answer) =>
-        transcriptAfter(current as CrewTranscript, answer as CrewTranscriptRead),
+        transcriptAfter(current as StudioTranscript, answer as StudioTranscriptRead),
     },
     invalidate: {
-      events: (event, args) => CREWMATE_EVENTS.has(event.type) && taskIdOf(event) === args.id,
+      events: (event, args) => HELPER_EVENTS.has(event.type) && taskIdOf(event) === args.id,
       pollMs: 1_000,
       sameValue: (current, next) =>
-        (current as CrewTranscript).revision === (next as CrewTranscript).revision,
+        (current as StudioTranscript).revision === (next as StudioTranscript).revision,
     },
     description:
       "One task's helper session as a transcript: its words, calls, blocks and what it was told.",
   }),
-  // What the crewmate is writing in its running turn, before its session holds it.
-  "tasks.crewmate.live": entry({
-    channel: "inf:tasks:crewmate:live",
+  // What the helper is writing in its running turn, before its session holds it.
+  "tasks.helper.live": entry({
+    channel: "gm:tasks:helper:live",
     args: taskArgs,
     toRequest: (args) => [args.id],
     invalidate: {
-      events: (event, args) => CREWMATE_LIVE_EVENTS.has(event.type) && taskIdOf(event) === args.id,
+      events: (event, args) => HELPER_LIVE_EVENTS.has(event.type) && taskIdOf(event) === args.id,
       sameValue: (current, next) =>
-        (current as CrewLive).text === (next as CrewLive).text &&
-        (current as CrewLive).since === (next as CrewLive).since,
+        (current as StudioLive).text === (next as StudioLive).text &&
+        (current as StudioLive).since === (next as StudioLive).since,
     },
     description: "What one task's helper is writing in its running turn, and since when.",
   }),
-  // Typed text finds closed work the board no longer lists (FI3-579 piece
+  // Typed text finds closed work the board no longer lists (an earlier task piece
   // 3). Re-read when the board changes, so a dropped task appears at once.
   "tasks.search": entry({
-    channel: "inf:tasks:search",
+    channel: "gm:tasks:search",
     args: z.strictObject({ query: z.string().max(200) }),
     toRequest: (args) => [args.query],
-    invalidate: { pushes: ["inf:tasks", "inf:tasks:delta"] },
+    invalidate: { pushes: ["gm:tasks", "gm:tasks:delta"] },
     description: "Closed work older than the board's window, or dropped, matching typed text.",
   }),
   // Your asks (docs/task-board.md, "Your asks"): re-read when the board
@@ -638,36 +636,36 @@ export const readCatalog = {
   // answer with the seq already held says nothing new; any other seq
   // replaces it, since a home that restarted, updated or moved counts again.
   "tasks.asks": entry({
-    channel: "inf:tasks:asks",
+    channel: "gm:tasks:asks",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
-      pushes: ["inf:tasks", "inf:tasks:delta"],
+      pushes: ["gm:tasks", "gm:tasks:delta"],
       events: (event) => event.type === "task_asks",
       sameValue: (current, next) => (current as TaskAsks).seq === (next as TaskAsks).seq,
     },
-    // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+    // i18n-exempt: served only to the GM, as the read's description (src/core/pi/appReads.ts).
     description:
       "Your asks: each followed message of yours whose own work holds a task the board lists, newest first, with its work's ids and where merged work stands in a release.",
   }),
   // The tasks the window's words name by exact key, live or closed at any
-  // age (INF-3896): one request for every key the board does not list.
+  // age: one request for every key the board does not list.
   "tasks.keys": entry({
-    channel: "inf:tasks:keys",
+    channel: "gm:tasks:keys",
     args: z.strictObject({
       keys: z.array(z.string().min(1).max(64)).min(1).max(TASK_KEYS_PER_READ),
     }),
     toRequest: (args) => [args.keys],
-    invalidate: { pushes: ["inf:tasks", "inf:tasks:delta"] },
+    invalidate: { pushes: ["gm:tasks", "gm:tasks:delta"] },
     description: "Recorded tasks, live or closed at any age, with exactly these keys.",
   }),
   "projects.list": entry({
-    channel: "inf:projects:list",
+    channel: "gm:projects:list",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
       presentation: true,
-      pushes: ["inf:tasks", "inf:tasks:delta"],
+      pushes: ["gm:tasks", "gm:tasks:delta"],
       events: (event) =>
         event.type === "repo_setup" ||
         event.type === "repo_configured" ||
@@ -682,21 +680,21 @@ export const readCatalog = {
   // re-read when a sign-in changes and every five minutes while a panel
   // shows it. Not signed in, it answers empty and says so.
   "forge.changes": entry({
-    channel: "inf:forges:changes",
+    channel: "gm:forges:changes",
     args: noArgs,
     toRequest: () => [],
-    invalidate: { pushes: ["inf:forges"], pollMs: 300_000 },
+    invalidate: { pushes: ["gm:forges"], pollMs: 300_000 },
     description:
       "Your open pull requests where your projects live, newest first, with their checks.",
   }),
   // Knowledge (docs/knowledge.md, "The browser"), in alpha and development
   // builds only: the collections and their counts, a bounded graph of one
   // collection's concepts, its Concepts and Findings a page at a time, and
-  // one entry whole. Scoped as Firstmate's reads are; a stable build refuses
+  // one entry whole. Scoped as GM's reads are; a stable build refuses
   // each before it opens the collection. Re-read after a write and when a
   // project comes or goes; a finding's sources are checked again then.
   "knowledge.collections": entry({
-    channel: "inf:knowledge:collections",
+    channel: "gm:knowledge:collections",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
@@ -706,7 +704,7 @@ export const readCatalog = {
       "Each knowledge collection, private first, with its concepts, findings and directions counted.",
   }),
   "knowledge.graph": entry({
-    channel: "inf:knowledge:graph",
+    channel: "gm:knowledge:graph",
     args: knowledgeGraphArgsSchema,
     toRequest: (args) => [args],
     invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
@@ -714,14 +712,14 @@ export const readCatalog = {
       "One collection's concepts and their connections, at most 75 and 200, with what was left out.",
   }),
   "knowledge.concepts": entry({
-    channel: "inf:knowledge:concepts",
+    channel: "gm:knowledge:concepts",
     args: knowledgeConceptsArgsSchema,
     toRequest: (args) => [args],
     invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
     description: "A page of one collection's concepts, by name or as typed words find them.",
   }),
   "knowledge.findings": entry({
-    channel: "inf:knowledge:findings",
+    channel: "gm:knowledge:findings",
     args: knowledgeFindingsArgsSchema,
     toRequest: (args) => [args],
     invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
@@ -729,14 +727,14 @@ export const readCatalog = {
       "A page of one collection's findings with their standing, filtered for rechecking or differing evidence.",
   }),
   "knowledge.entry": entry({
-    channel: "inf:knowledge:entry",
+    channel: "gm:knowledge:entry",
     args: knowledgeEntryArgsSchema,
     toRequest: (args) => [args],
     invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
     description: "One concept or finding whole: its evidence, checks, history and declared uses.",
   }),
   "knowledge.directions": entry({
-    channel: "inf:knowledge:directions",
+    channel: "gm:knowledge:directions",
     args: knowledgeDirectionsArgsSchema,
     toRequest: (args) => [args],
     invalidate: {
@@ -745,7 +743,7 @@ export const readCatalog = {
     description: "Standing directions for one project, with their origin, never ordinary findings.",
   }),
   "knowledge.direction": entry({
-    channel: "inf:knowledge:direction",
+    channel: "gm:knowledge:direction",
     args: knowledgeDirectionArgsSchema,
     toRequest: (args) => [args],
     invalidate: {
@@ -757,29 +755,29 @@ export const readCatalog = {
   // work declared it used, for its record: re-read after a write, as the
   // browser's are.
   "knowledge.refs": entry({
-    channel: "inf:knowledge:refs",
+    channel: "gm:knowledge:refs",
     args: knowledgeRefsArgsSchema,
     toRequest: (args) => [args],
     invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
     description: "The concepts and findings among the ids a card names, with where each stands.",
   }),
   "knowledge.uses": entry({
-    channel: "inf:knowledge:uses",
+    channel: "gm:knowledge:uses",
     args: knowledgeUsesArgsSchema,
     toRequest: (args) => [args],
     invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
     description:
       "What one task's work declared it used: each revision it relied on beside the current one.",
   }),
-  // The captain's preferences (talk-to-personalize Step 1): the theme and
+  // The person's preferences (talk-to-personalize Step 1): the theme and
   // the rail layout the host applies to the window. Written by the window's
-  // own controls and by the Firstmate's `personalize` tool alike; every
+  // own controls and by the GM's `personalize` tool alike; every
   // write pushes the whole value, so the read takes the push as its own.
   "shell.preferences": entry({
-    channel: "inf:shell:preferences",
+    channel: "gm:shell:preferences",
     args: noArgs,
     toRequest: () => [],
-    invalidate: { valueFromPush: "inf:shell:preferences" },
+    invalidate: { valueFromPush: "gm:shell:preferences" },
     description: "The theme, the rail layout, and the panels switch the host applies for the user.",
   }),
   // The app settings a panel may read (docs/primitives/live-reads.md,
@@ -787,33 +785,33 @@ export const readCatalog = {
   // never a line without one. A look change pushes the whole preferences;
   // every other catalog change leaves a `personalized` line.
   "settings.current": entry({
-    channel: "inf:settings:current",
+    channel: "gm:settings:current",
     args: z.strictObject({ names: panelSettingNamesSchema }),
     toRequest: (args) => [args.names],
     invalidate: {
-      pushes: ["inf:shell:preferences"],
+      pushes: ["gm:shell:preferences"],
       events: (event) => event.type === "personalized",
       sameValue: (current, next) => JSON.stringify(current) === JSON.stringify(next),
     },
-    // i18n-exempt: told to a panel's author and the crew, never shown in the window
+    // i18n-exempt: told to a panel's author and the studio, never shown in the window
     description:
       "The current value of each named app setting a panel may read: look, sound and a few switches.",
   }),
   // The record, through SQL (plugin data surface, Phase B; src/shared/sql.ts):
   // a read-only query over the published views the plugin's grant names -
   // the host adds the grant, so a subscriber passes the query alone and a
-  // plugin with no grant reaches nothing. Live the way the captain's B3
+  // plugin with no grant reaches nothing. Live the way the person's B3
   // decided: after any app event (and a quota reading, which is not one)
   // the host re-runs it on the 40 ms coalescing tick, the query process
   // answers from what it has unless the database's `data_version` moved,
   // and an answer that says the same thing is not delivered again.
   sql: entry({
-    channel: "inf:sql:query",
+    channel: "gm:sql:query",
     args: sqlQuerySchema,
     toRequest: (args, grant) => [{ ...args, views: [...(grant.sql ?? [])] as never }],
     invalidate: {
       events: () => true,
-      pushes: ["inf:quota"],
+      pushes: ["gm:quota"],
       sameValue: sameSqlAnswer,
     },
     description: "A read-only SQL query over the published views of the app's record.",

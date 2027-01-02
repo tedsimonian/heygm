@@ -33,9 +33,9 @@ type Operation = {
 };
 
 /**
- * How many identical completions, original included, wake the first mate.
- * Failed repeats keep the captain's INF-1996 count of three; repeats that
- * worked wait for a higher count (INF-6091 finding 4), and a work computer
+ * How many identical completions, original included, wake the GM.
+ * Failed repeats keep the person's an earlier task count of three; repeats that
+ * worked wait for a higher count, and a work computer
  * that does not say keeps three.
  */
 export const REPETITION_WAKE_AT: Record<RepetitionOutcome, number> = {

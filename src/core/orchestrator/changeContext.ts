@@ -73,7 +73,7 @@ const REQUEST_HEAD_REFS: Readonly<Record<ChangeRequestKind, ((number: number) =>
 /**
  * What every owner of a task's change shares (`./changeDelivery.ts`): the
  * task's project and the forge where it lives, the change it names, and the
- * words that name it. The owners read forge facts and record the crew's
+ * words that name it. The owners read forge facts and record the studio's
  * version-bound declarations; merge identity, consent, host readiness and
  * send-once effects remain host-owned.
  */
@@ -106,7 +106,7 @@ export type ChangeDeliveryOptions = {
    */
   batches?: () => Batches | undefined;
   /**
-   * Its crewmate declared that the captain's words change the approved work, which ended the
+   * Its helper declared that the person's words change the approved work, which ended the
    * approval: its change leaves the line and the batch at once (`KeptApproval.guidanceChangedWork`).
    * Read late, since the kept approval is built after the owners that use it.
    */
@@ -114,7 +114,7 @@ export type ChangeDeliveryOptions = {
   /**
    * Whether the decision model's merge question is on now, which decides who
    * takes a new merge card after a repair changed the approved work
-   * (`changedWorkDecider`). Read late, since the crew is built after the owners
+   * (`changedWorkDecider`). Read late, since the studio is built after the owners
    * that use it; absent, it reads as off.
    */
   mergeQuestionOn?: () => boolean;
@@ -127,7 +127,7 @@ export type ChangeDeliveryOptions = {
    */
   onNote?: (text: string, taskId: string) => void;
   /**
-   * A steer to the task's crewmate through the durable inbox: a fact it has
+   * A steer to the task's helper through the durable inbox: a fact it has
    * to act on. A wake with `once` goes out once per task and name.
    */
   steer?: (taskId: string, wake: TypedWake) => void;
@@ -158,7 +158,7 @@ export type ChangeDeliveryOptions = {
   /**
    * A task whose working copy is on a computer that runs work: its
    * branch is brought here from there before this Mac's own git reads
-   * it, into the project's folder (docs/helper.md, "Its working
+   * it, into the project's folder (docs/work-mode.md, "Its working
    * copies"). Never throws.
    */
   bringBranchHome?: (
@@ -168,7 +168,7 @@ export type ChangeDeliveryOptions = {
   ) => Promise<string | undefined>;
   /**
    * The branch a placed task's working copy has checked out there, null
-   * when detached, its commit (INF-2490), and whether it holds work left to
+   * when detached, its commit, and whether it holds work left to
    * commit; null when that computer is out of reach or cannot say.
    */
   checkedOut?: (taskId: string) => Promise<CheckedOut | null>;
@@ -180,7 +180,7 @@ export type ChangeDeliveryOptions = {
   adoptBranch?: (taskId: string, from: string, to: string, restore?: boolean) => Promise<void>;
   /**
    * The commits the task's working copy on another computer holds past
-   * `pushed` (`CrewMachines.unpushed`); absent, none are read there.
+   * `pushed` (`StudioMachines.unpushed`); absent, none are read there.
    */
   unpushed?: (taskId: string, pushed: string) => Promise<Unpushed | undefined | null>;
 };
@@ -216,7 +216,7 @@ export type Located = {
   record: NonNullable<ReturnType<TaskService["get"]>>;
   branch: string;
   forge: Forge;
-  /** The project the change is in: the task's own unless it opened one in another (INF-2510). */
+  /** The project the change is in: the task's own unless it opened one in another. */
   repo: RepoView | undefined;
   dir: string;
   elsewhere: boolean;
@@ -278,7 +278,7 @@ export class ChangeContext {
   /**
    * A batched change's pushed branch as a change with no number, since it
    * takes no pull request of its own; null while nothing is pushed. Its
-   * page is the host's compare page for the branch (INF-4196), read once
+   * page is the host's compare page for the branch, read once
    * and then kept on the record: `known` is the record's change.
    */
   async pushedBranch(
@@ -315,10 +315,10 @@ export class ChangeContext {
   }
 
   /**
-   * INF-1793: whether the task's records complete no-mistakes' steps at a version - review and
+   * Whether the task's records complete the Careful record's steps at a version - review and
    * document from an independent review that passed there (its brief also judges the documents),
    * test from live validation that review accepted. The care's name decides nothing: a review
-   * happens at any care (INF-1875). A captain's override completes none.
+   * happens at any care. A person's override completes none.
    */
   attestsAt(taskId: string): (head: string) => boolean {
     return (head) => {
@@ -343,7 +343,7 @@ export class ChangeContext {
   ): { said: string; stop?: "identity" } | Located {
     const record = this.options.tasks.get(taskId.trim());
     if (!record)
-      return { said: `Unknown task "${taskId}". Use a task id from ${seatTool("crew_status")}.` };
+      return { said: `Unknown task "${taskId}". Use a task id from ${seatTool("studio_status")}.` };
     if (!record.branch) {
       return {
         said: `Task ${record.id} has no branch yet (still queued); there is no PR to check.`,
@@ -369,7 +369,7 @@ export class ChangeContext {
       return { said: `Task ${record.id}'s working directory is gone; cannot check CI.` };
     }
     // The change's own project: another managed project when the change
-    // open_change opened there is the one asked for (INF-2510).
+    // open_change opened there is the one asked for.
     const review =
       on === "own" || on === "new-request"
         ? undefined
@@ -435,7 +435,7 @@ export class ChangeContext {
   }
 
   /**
-   * The change record of one pull request the task names (INF-2490): the
+   * The change record of one pull request the task names: the
    * one on the read branch that names the read pull request.
    */
   changeRecordOf(record: TaskRecord, change: ForgeChange): ChangeRecord | undefined {
@@ -466,7 +466,7 @@ export class ChangeContext {
   }
 
   /**
-   * Make the named pull request the task's current change (INF-2490,
+   * Make the named pull request the task's current change (an earlier task,
    * `docs/primitives/changes.md`): the slot's readings then follow it. The task's
    * own branch needs no selection; any other branch is selected by the
    * review that named it. The review is kept either way.
@@ -556,7 +556,7 @@ export class ChangeContext {
   /**
    * A selected contributor review's version `head`, fetched into the
    * project's folder `dir` from the host's own ref of its pull request's
-   * head when it is no commit there: the crew's update on the contributor's
+   * head when it is no commit there: the studio's update on the contributor's
    * branch lives in their repository and, for a task on a computer that
    * runs work, in that computer's working copy, so neither the task's branch
    * nor `branchHome` brings it here (docs/forge.md, "A requested merge").
@@ -781,7 +781,7 @@ export class ChangeContext {
     await assertOrigin();
     if (cached !== tip) {
       // Linked worktrees share `refs/remotes/origin/*`, and git refuses to move a
-      // ref that another fetch (a crewmate's own, or the app's) moved during this
+      // ref that another fetch (a helper's own, or the app's) moved during this
       // download. That other fetch having already brought the ref to the tip
       // origin advertised is all this refresh needed.
       await readOrigin([
@@ -868,6 +868,6 @@ export function placeWords(forge: Forge): string {
   return forge.place ? `on ${forge.place}` : "where the project lives";
 }
 
-export function crewSignInText(fact: SignInFact): string {
+export function studioSignInText(fact: SignInFact): string {
   return `${notSignedInText(fact.name, fact.host)}. Report this as a blocker: the user signs in to ${fact.name} in the app's Settings. Do not sign in yourself, and do not look for another way in.`;
 }

@@ -6,7 +6,7 @@ import type { CoreDispatch } from "../dispatcher";
 import { describeCatchUp, type PhoneCatchUp, routeOf } from "./catchUpLog";
 
 /**
- * INF-6078's ask, the captain's "Start a home log of each catch-up": for each
+ * An earlier task's ask, the person's "Start a home log of each catch-up": for each
  * phone that comes back, the home logs one line saying whether it replayed or
  * reloaded and why, the bytes sent and the weight they were measured against,
  * the route it came by (never the address), and how long from its hello until
@@ -16,23 +16,22 @@ import { describeCatchUp, type PhoneCatchUp, routeOf } from "./catchUpLog";
 
 /** What a phone reads first on a reload, as the phone does it (`initialReads`), the board last. */
 const RELOADS = [
-  "inf:cards:list",
-  "inf:feed:recent",
-  "inf:conversation:last-turn",
-  "inf:conversation:state",
-  "inf:computers:presence",
-  "inf:tasks:board",
+  "gm:cards:list",
+  "gm:feed:recent",
+  "gm:conversation:last-turn",
+  "gm:conversation:state",
+  "gm:computers:presence",
+  "gm:tasks:board",
 ] as const;
 
 const reads = (async (channel) => {
-  if (channel === "inf:cards:list") return [];
-  if (channel === "inf:feed:recent")
-    return [{ kind: "info", text: "INF-6078 reported the catch-up timings", at: 2000 }];
-  if (channel === "inf:tasks:board")
-    return { seq: 7, at: 2000, projects: [], tasks: [], links: [] };
-  if (channel === "inf:conversation:last-turn") return null;
-  if (channel === "inf:conversation:state") return { busy: false };
-  if (channel === "inf:computers:presence") return [];
+  if (channel === "gm:cards:list") return [];
+  if (channel === "gm:feed:recent")
+    return [{ kind: "info", text: "HGM-6078 reported the catch-up timings", at: 2000 }];
+  if (channel === "gm:tasks:board") return { seq: 7, at: 2000, projects: [], tasks: [], links: [] };
+  if (channel === "gm:conversation:last-turn") return null;
+  if (channel === "gm:conversation:state") return { busy: false };
+  if (channel === "gm:computers:presence") return [];
   throw new Error(`Unexpected request ${channel}`);
 }) as CoreDispatch;
 
@@ -41,7 +40,7 @@ const PHONE = { system: { system: "ios" }, appVersion: "0.18.0" } as const;
 /** A phone's reload as the phone asks it (`refresh`, `ReadOnlySession.swift`): the board without its closed rows. */
 async function phoneReloads(phone: ConnectionClient) {
   for (const channel of RELOADS)
-    await phone.invoke(channel, channel === "inf:tasks:board" ? [{ closed: false }] : []);
+    await phone.invoke(channel, channel === "gm:tasks:board" ? [{ closed: false }] : []);
 }
 
 async function phoneHome(journal?: { entries: number; bytes: number }) {
@@ -130,7 +129,7 @@ describe("the home's line for each phone's catch-up", () => {
     await first.close();
     for (const word of "Most of the catch-up wait is the task board, read whole".split(" "))
       for (let i = 0; i < 4; i++)
-        at.events.emit("inf:event", { type: "firstmate_reply", text: `${word} is the answer.` });
+        at.events.emit("gm:event", { type: "gm_reply", text: `${word} is the answer.` });
     const long = await connectClient(grant, { ...PHONE, cursor });
     expect(long.welcome.catchUp).toBe("reload");
     await phoneReloads(long);
@@ -140,7 +139,7 @@ describe("the home's line for each phone's catch-up", () => {
     await long.close();
   });
 
-  // INF-6817's approved plan, piece 2: the phone says how long its own catch-up took, and the home's line carries it.
+  // An approved plan, piece 2: the phone says how long its own catch-up took, and the home's line carries it.
   it("carries the phone's own catch-up time, waiting for it after the acknowledgment", async () => {
     const { at, grant, lines, next } = await phoneHome();
     const SAYS_SHOWN = { ...PHONE, appVersion: "0.22.0", changes: ["catch-up-shown"] } as const;
@@ -148,7 +147,7 @@ describe("the home's line for each phone's catch-up", () => {
     expect(first.welcome.changes).toContain("catch-up-shown");
     await phoneReloads(first);
     // Every read is answered and acknowledged, so only the phone's own word is still to come.
-    await first.invoke("inf:conversation:state", []);
+    await first.invoke("gm:conversation:state", []);
     expect(lines).toEqual([]);
     first.sendRaw(JSON.stringify({ t: "shown", ms: 1_840 }));
     const reload = await next(1);

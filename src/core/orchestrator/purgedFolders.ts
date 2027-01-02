@@ -47,7 +47,7 @@ export class PurgedFolderHolds {
  * record's last copy (`ClaudeRollingSession.retire`), a Pi session's last
  * lines - so a removal under that write failed with ENOTEMPTY, or the write
  * made the folder again after it. The closes and `others` (each completion
- * follower's stop, `CrewSessions.releases`) get `boundMs` together; a session
+ * follower's stop, `StudioSessions.releases`) get `boundMs` together; a session
  * still closing then has its folder removed as it stands and again once it
  * closes. Every other folder is tried, so one refusal never leaves the rest;
  * the answer is the refusals, in order. Each folder with a session stays in
@@ -85,7 +85,7 @@ export async function removePurgedFolders(
         .then(() => holds?.release(folder.taskId))
         .catch((caught: unknown) => {
           console.warn(
-            "[crew] a purged task's folder stays held for the next start after its session closed:",
+            "[studio] a purged task's folder stays held for the next start after its session closed:",
             caught,
           );
         });
@@ -111,17 +111,17 @@ export async function removePurgedFolders(
  * whatever record it lacks, since a start never guesses what a folder is.
  */
 export async function removeLeftPurgedFolders(
-  crewmatesDir: string,
+  helpersDir: string,
   holds: PurgedFolderHolds,
   hasRecord: (taskId: string) => boolean,
 ): Promise<void> {
   for (const taskId of holds.held()) {
     if (!hasRecord(taskId)) {
       try {
-        await removeFolder(join(crewmatesDir, taskId));
+        await removeFolder(join(helpersDir, taskId));
       } catch (caught) {
         console.warn(
-          "[crew] a purged task's folder a quit left stays held for the next start:",
+          "[studio] a purged task's folder a quit left stays held for the next start:",
           caught,
         );
         continue;
@@ -131,7 +131,7 @@ export async function removeLeftPurgedFolders(
   }
 }
 
-/** Through `plainFs`, so an `.asar` file a crewmate left in its folder is removed as the file it is. */
+/** Through `plainFs`, so an `.asar` file a helper left in its folder is removed as the file it is. */
 function removeFolder(dir: string): Promise<void> {
   return rm(dir, { recursive: true, force: true, maxRetries: REMOVAL_RETRIES });
 }

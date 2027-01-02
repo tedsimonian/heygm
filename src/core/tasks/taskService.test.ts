@@ -41,7 +41,7 @@ function setup() {
 
 const intent = { goal: "Ship it", userWords: "please ship it" };
 
-// INF-2006: the computer resource feed asks whether work exists on every
+// The computer resource feed asks whether work exists on every
 // two-second tick and every task change; composing the whole history to
 // answer it stalled the window for about 50 ms per read at 4,813 tasks.
 describe("whether any task holds a status", () => {
@@ -80,7 +80,7 @@ describe("whether any task holds a status", () => {
   });
 });
 
-// INF-4680's start cuts: what each start reads of every task, without
+// An earlier task's start cuts: what each start reads of every task, without
 // composing a record for each one.
 describe("reading every task at start", () => {
   it("gives each task's status and the tasks holding a working copy as the full records say", () => {
@@ -202,7 +202,7 @@ describe("starting dropped work again", () => {
       blockedBy: [old.id],
       status: "active",
     });
-    tasks.close(old.id, { status: "dropped", reason: "discarded", actor: "captain" });
+    tasks.close(old.id, { status: "dropped", reason: "discarded", actor: "person" });
     const seen: string[][] = [];
     tasks.onChange(() =>
       seen.push([
@@ -213,7 +213,7 @@ describe("starting dropped work again", () => {
     const fresh = tasks.starts.startAgain(old.id, {
       id: "fresh",
       shape: { kind: "unclear" },
-      actor: "captain",
+      actor: "person",
       via: "task-card",
     });
     expect(fresh).toMatchObject({
@@ -239,7 +239,7 @@ describe("starting dropped work again", () => {
       tasks.starts.startAgain(old.id, {
         id: "duplicate",
         shape: { kind: "unclear" },
-        actor: "captain",
+        actor: "person",
       }),
     ).toThrow("already replaces");
     expect(tasks.boardSeq()).toBe(seq);
@@ -261,31 +261,27 @@ describe("recovering a basis before implementation starts", () => {
       shape: { kind: "implement", rigor_ask: "standard", autonomy_ask: false },
       startPolicy: "on-request",
     });
-    expect(tasks.updateFields(build.id, { basis: plan.id }, "firstmate")).toEqual([
-      `basis ${plan.key}`,
-    ]);
+    expect(tasks.updateFields(build.id, { basis: plan.id }, "gm")).toEqual([`basis ${plan.key}`]);
     expect(tasks.get(build.id)?.shape).toMatchObject({
       kind: "implement",
       basis: plan.key,
       rigor_ask: "standard",
       autonomy_ask: false,
     });
-    expect(tasks.updateFields(build.id, { basis: other.key }, "firstmate")).toEqual([
+    expect(tasks.updateFields(build.id, { basis: other.key }, "gm")).toEqual([
       `basis ${other.key}`,
     ]);
-    expect(tasks.updateFields(build.id, { basis: "" }, "firstmate")).toEqual(["basis cleared"]);
+    expect(tasks.updateFields(build.id, { basis: "" }, "gm")).toEqual(["basis cleared"]);
     expect(tasks.get(build.id)?.shape).not.toHaveProperty("basis");
     expect(tasks.get(build.id)).toMatchObject({ status: "open", startPolicy: "on-request" });
     expect(() =>
-      tasks.updateFields(build.id, { basis: build.key, title: "Changed" }, "firstmate"),
+      tasks.updateFields(build.id, { basis: build.key, title: "Changed" }, "gm"),
     ).toThrow("own basis");
     expect(tasks.get(build.id)?.title).toBe("Build");
-    expect(() => tasks.updateFields(build.id, { basis: "missing" }, "firstmate")).toThrow(
-      "Unknown basis",
-    );
+    expect(() => tasks.updateFields(build.id, { basis: "missing" }, "gm")).toThrow("Unknown basis");
   });
 
-  it("refuses changing a live, closed or previously started task's spec, and keeps it open to change after a start that began no crewmate", () => {
+  it("refuses changing a live, closed or previously started task's spec, and keeps it open to change after a start that began no helper", () => {
     const { db, tasks } = setup();
     const plan = tasks.create({ id: "plan", title: "Plan", prompt: "p", repoId: "r1" });
     for (const status of ["active", "done", "dropped"] as const) {
@@ -300,9 +296,9 @@ describe("recovering a basis before implementation starts", () => {
         tasks.close(record.id, {
           status,
           reason: status === "done" ? "answered" : "cancelled",
-          actor: "captain",
+          actor: "person",
         });
-      expect(() => tasks.updateFields(record.id, { basis: plan.key }, "firstmate")).toThrow(
+      expect(() => tasks.updateFields(record.id, { basis: plan.key }, "gm")).toThrow(
         "has not started",
       );
     }
@@ -314,19 +310,19 @@ describe("recovering a basis before implementation starts", () => {
     // This version reads that row after a start, which keeps no record.
     KeptTaskRecords.of(db).forgetAll();
     expect(tasks.get("started")).toMatchObject({ status: "open", startedAt: expect.any(Number) });
-    expect(() => tasks.updateFields("started", { basis: plan.key }, "firstmate")).toThrow(
+    expect(() => tasks.updateFields("started", { basis: plan.key }, "gm")).toThrow(
       "has not started",
     );
-    // INF-3307 row 4: a start that failed before its crewmate began leaves the task never started.
+    // A start that failed before its helper began leaves the task never started.
     seedTask(tasks, { id: "returned", title: "Returned", status: "running" });
     tasks.starts.returnStart("returned", { kind: "failed", reason: "its working copy failed" });
-    expect(tasks.updateFields("returned", { basis: plan.key }, "firstmate")).toEqual([
+    expect(tasks.updateFields("returned", { basis: plan.key }, "gm")).toEqual([
       `basis ${plan.key}`,
     ]);
   });
 });
 
-describe("naming a model for a filed task (FI3-436)", () => {
+describe("naming a model for a filed task", () => {
   it("names, replaces and clears the model while preserving the rest of the work shape", () => {
     const { tasks } = setup();
     const plan = tasks.create({ id: "plan", title: "Plan", prompt: "p", repoId: "r1" });
@@ -339,7 +335,7 @@ describe("naming a model for a filed task (FI3-436)", () => {
       shape: { kind: "implement", kind_source: "none", basis: plan.key, rigor_ask: "standard" },
       startPolicy: "on-request",
     });
-    expect(tasks.updateFields(build.id, { model: " claude-fable-5-1 " }, "firstmate")).toEqual([
+    expect(tasks.updateFields(build.id, { model: " claude-fable-5-1 " }, "gm")).toEqual([
       "model claude-fable-5-1",
     ]);
     // R0 names a model, not a tier: the record's tier follows the shape.
@@ -353,11 +349,11 @@ describe("naming a model for a filed task (FI3-436)", () => {
         override_model_id: "claude-fable-5-1",
       },
     });
-    expect(tasks.updateFields(build.id, { model: "claude-fable-5-1" }, "firstmate")).toEqual([]);
+    expect(tasks.updateFields(build.id, { model: "claude-fable-5-1" }, "gm")).toEqual([]);
     expect(
-      tasks.updateFields(build.id, { model: "anthropic-claude/claude-fable-5-1" }, "firstmate"),
+      tasks.updateFields(build.id, { model: "anthropic-claude/claude-fable-5-1" }, "gm"),
     ).toEqual(["model anthropic-claude/claude-fable-5-1"]);
-    expect(tasks.updateFields(build.id, { model: "" }, "firstmate")).toEqual(["model cleared"]);
+    expect(tasks.updateFields(build.id, { model: "" }, "gm")).toEqual(["model cleared"]);
     expect(tasks.get(build.id)?.shape).not.toHaveProperty("override_model_id");
     expect(tasks.get(build.id)).toMatchObject({ status: "open", startPolicy: "on-request" });
     expect(tasks.get(build.id)?.difficulty).not.toBeNull();
@@ -367,9 +363,10 @@ describe("naming a model for a filed task (FI3-436)", () => {
     const { tasks } = setup();
     const plan = tasks.create({ id: "plan", title: "Plan", prompt: "p", repoId: "r1" });
     tasks.create({ id: "filed", title: "Filed", prompt: "p", repoId: "r1" });
-    expect(
-      tasks.updateFields("filed", { basis: plan.key, model: "gpt-6-astra" }, "firstmate"),
-    ).toEqual([`basis ${plan.key}`, "model gpt-6-astra"]);
+    expect(tasks.updateFields("filed", { basis: plan.key, model: "gpt-6-astra" }, "gm")).toEqual([
+      `basis ${plan.key}`,
+      "model gpt-6-astra",
+    ]);
     expect(tasks.get("filed")?.shape).toMatchObject({
       basis: plan.key,
       override_model_id: "gpt-6-astra",
@@ -385,24 +382,24 @@ describe("naming a model for a filed task (FI3-436)", () => {
       repoId: "r1",
       shape: { kind: "unclear", kind_source: "skipped:override", override_model_id: "gpt-6-astra" },
     });
-    tasks.updateFields("skipped", { model: "" }, "firstmate");
+    tasks.updateFields("skipped", { model: "" }, "gm");
     expect(tasks.get("skipped")?.shape?.kind_source).toBe("none");
   });
 
-  it("names a model on queued work a failed start returned, but not on work a crewmate holds or closed", () => {
+  it("names a model on queued work a failed start returned, but not on work a helper holds or closed", () => {
     const { tasks } = setup();
     seedTask(tasks, { id: "requeued", title: "Requeued", status: "running" });
     tasks.starts.returnStart("requeued", { kind: "failed", reason: "failed start" });
-    expect(tasks.updateFields("requeued", { model: "gpt-6-astra" }, "firstmate")).toEqual([
+    expect(tasks.updateFields("requeued", { model: "gpt-6-astra" }, "gm")).toEqual([
       "model gpt-6-astra",
     ]);
     seedTask(tasks, { id: "running", title: "Running", status: "running" });
-    expect(() => tasks.updateFields("running", { model: "gpt-6-astra" }, "firstmate")).toThrow(
+    expect(() => tasks.updateFields("running", { model: "gpt-6-astra" }, "gm")).toThrow(
       "only be named on open work",
     );
     const closed = tasks.create({ id: "closed", title: "Closed", prompt: "p", repoId: "r1" });
-    tasks.close(closed.id, { status: "dropped", reason: "cancelled", actor: "captain" });
-    expect(() => tasks.updateFields(closed.id, { model: "gpt-6-astra" }, "firstmate")).toThrow(
+    tasks.close(closed.id, { status: "dropped", reason: "cancelled", actor: "person" });
+    expect(() => tasks.updateFields(closed.id, { model: "gpt-6-astra" }, "gm")).toThrow(
       "only be named on open work",
     );
     expect(tasks.get("running")?.shape?.override_model_id).toBeUndefined();
@@ -420,7 +417,7 @@ describe("scope edits", () => {
       prompt: "Goal: Original scope\n\nVerbatim constraints and delivery.",
       repoId: null,
     });
-    tasks.updateFields(record.id, { goal: "Expanded scope" }, "firstmate");
+    tasks.updateFields(record.id, { goal: "Expanded scope" }, "gm");
     expect(tasks.get(record.id)).toMatchObject({
       goal: "Expanded scope",
       intent: { goal: "Expanded scope", userWords: "build transitions" },
@@ -428,7 +425,7 @@ describe("scope edits", () => {
     });
   });
 
-  it("amends a filing's host goal without fabricating captain words or removing provenance", () => {
+  it("amends a filing's host goal without fabricating person words or removing provenance", () => {
     const { tasks } = setup();
     const origin = tasks.create({ id: "origin", title: "Investigate", prompt: "p", repoId: null });
     const filing = tasks.fileFollowup({
@@ -439,7 +436,7 @@ describe("scope edits", () => {
       why: "Recorded finding",
       prompt: "Goal: Old goal\n\nRecorded filing provenance.",
     }).record;
-    tasks.updateFields(filing.id, { goal: "Expanded finding" }, "firstmate");
+    tasks.updateFields(filing.id, { goal: "Expanded finding" }, "gm");
     expect(tasks.get(filing.id)).toMatchObject({
       goal: "Expanded finding",
       intent: null,
@@ -456,7 +453,7 @@ describe("close invariants (interaction P0, WI-7)", () => {
       workspace: {
         repoDir: "/fleet/nimbus-api",
         worktreeDir: `/wt/${id}`,
-        branch: `fm/task-${id}`,
+        branch: `heygm/task-${id}`,
       },
       accountId: null,
       assignee: "helper 1",
@@ -466,11 +463,11 @@ describe("close invariants (interaction P0, WI-7)", () => {
     const { tasks, tick } = setup();
     dispatched(tasks, "closed");
     tick();
-    tasks.close("closed", { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close("closed", { status: "dropped", reason: "cancelled", actor: "person" });
     const parent = tasks.create({ id: "parent", title: "Parent", prompt: "p", repoId: null });
     tasks.create({ id: "child", title: "Child", prompt: "p", repoId: null, parentId: parent.id });
     tick();
-    tasks.dropWithChildren("parent", { reason: "not needed", actor: "captain" });
+    tasks.dropWithChildren("parent", { reason: "not needed", actor: "person" });
     tick();
     tasks.capture.fileQuestion({ id: "question", title: "Why", outcome: "Because." });
     tick();
@@ -494,7 +491,7 @@ describe("close invariants (interaction P0, WI-7)", () => {
     }
   });
 
-  // Intent: INF-17050, a task's allowance on a secret ends when the task closes,
+  // Intent: A task's allowance on a secret ends when the task closes,
   // even if the task is open again before anyone reads that. Opening clears closed_at.
   it("still tells that a task closed once it is open again, from the time it closed", () => {
     const { tasks, tick } = setup();
@@ -540,7 +537,7 @@ describe("TaskService (task-system P0)", () => {
     });
     expect(tasks.byKey("nia-2")?.id).toBe("b");
     expect(tasks.timeline("a")).toEqual([
-      expect.objectContaining({ kind: "created", actor: "firstmate", feed: false }),
+      expect.objectContaining({ kind: "created", actor: "gm", feed: false }),
     ]);
   });
 
@@ -550,7 +547,7 @@ describe("TaskService (task-system P0)", () => {
     expect(tasks.get("t")).toMatchObject({ status: "active", activity: "starting" });
     tick();
     tasks.starts.dispatch("t", {
-      workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/t", branch: "fm/task-t" },
+      workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/t", branch: "heygm/task-t" },
       accountId: "acct_1",
       assignee: "helper 1",
       model: { provider: "openai-codex", id: "gpt-5.5" },
@@ -573,12 +570,12 @@ describe("TaskService (task-system P0)", () => {
       outcomeSummary: "Fixed the flake.",
     });
     tick();
-    // A finished crewmate stays active and idle (WI-11); the close is the
+    // A finished helper stays active and idle (WI-11); the close is the
     // landing itself, done in one step.
     tasks.close("t", {
       status: "done",
       reason: "landed",
-      actor: "captain",
+      actor: "person",
       delivery: { landedMode: "fast-forward" },
     });
     tasks.placement.markWorkspaceRemoved("t");
@@ -591,10 +588,10 @@ describe("TaskService (task-system P0)", () => {
       outcome: "Fixed the flake. Two files changed.",
     });
     expect(tasks.timeline("t").map((event) => [event.kind, event.actor])).toEqual([
-      ["created", "firstmate"],
+      ["created", "gm"],
       ["dispatched", "host"],
-      ["report", "crewmate"],
-      ["landed", "captain"],
+      ["report", "helper"],
+      ["landed", "person"],
       ["note", "host"],
     ]);
     expect(tasks.list()).toHaveLength(1);
@@ -640,12 +637,12 @@ describe("TaskService (task-system P0)", () => {
       gate: { kind: "at-time", until: 5 },
     });
     tasks.starts.dispatch("q", {
-      workspace: { repoDir: "/r", worktreeDir: "/wt/q", branch: "fm/task-q" },
+      workspace: { repoDir: "/r", worktreeDir: "/wt/q", branch: "heygm/task-q" },
       accountId: null,
       assignee: "helper 2",
     });
     const gate = {
-      kind: "captain" as const,
+      kind: "person" as const,
       ref: "forge-sign-in:github.com",
       reason: "waiting for GitHub sign-in",
     };
@@ -706,7 +703,7 @@ describe("TaskService (task-system P0)", () => {
     });
   });
 
-  // INF-1288 piece 3, the captain's "Remove the two fields nothing reads":
+  // The person's "Remove the two fields nothing reads":
   // rows an older build saved keep them on disk, and read as before.
   it("reads a row an older build saved without its retired fields, and drops them at its next write", () => {
     const { db, tasks } = setup();
@@ -757,14 +754,14 @@ describe("TaskService (task-system P0)", () => {
     });
   });
 
-  // INF-6845's approved plan, piece 3: "A task saved before the change with
+  // An approved plan, piece 3: "A task saved before the change with
   // an issue link still loads"; the link an older build kept with the task's
   // contract facts reads as gone, and the row's next write drops it.
   it("reads a task an older build saved with an issue link without it, and drops it at its next write", () => {
     const { db, tasks } = setup();
     const shape = {
       kind: "reproduce",
-      kind_source: "firstmate:build-row",
+      kind_source: "gm:build-row",
       deliverable: "answer",
       internal_step: true,
     } as const;
@@ -811,7 +808,7 @@ describe("TaskService (task-system P0)", () => {
       title: "window wash 48% → 50%",
       outcome: "window wash 48% → 50%",
       tool: "app_change",
-      actor: "captain",
+      actor: "person",
     });
     tick(500);
     tasks.capture.reviseOperation("run", {
@@ -927,7 +924,7 @@ describe("TaskService (task-system P0)", () => {
     for (let index = 0; index <= TIMELINE_CAP; index += 1) {
       tick();
       tasks.turns.recordInterrupt("t", {
-        actor: "captain",
+        actor: "person",
         mode: "interrupt",
         effect: "no-turn",
         via: "shell",
@@ -946,12 +943,12 @@ describe("TaskService (task-system P0)", () => {
     tasks.create({ id: "t", title: "T", prompt: "p", repoId: "r1", status: "active" });
     const decision: DecisionRecord = {
       schema: DECISION_RECORD_SCHEMA,
-      decision: "fm-decision",
+      decision: "gm-decision",
       startedAt: 1_001,
       endedAt: 1_002,
       producer: {
-        actor: "firstmate",
-        role: "firstmate",
+        actor: "gm",
+        role: "gm",
         model: { provider: "openai", id: "gpt-test" },
         accountId: "account-1",
         thinkingLevel: "low",
@@ -977,7 +974,7 @@ describe("TaskService (task-system P0)", () => {
     tick();
     tasks.turns.recordSteer("t", {
       text: "keep the exact control evidence",
-      actor: "captain",
+      actor: "person",
       outcome: "mid-turn",
       via: "card",
       decision: decision.decision,
@@ -986,7 +983,7 @@ describe("TaskService (task-system P0)", () => {
     });
     tick();
     tasks.turns.recordInterrupt("t", {
-      actor: "captain",
+      actor: "person",
       mode: "interrupt",
       effect: "aborted-turn",
       via: "shell",
@@ -1059,7 +1056,7 @@ describe("the basis (primitives review P1)", () => {
   });
 });
 
-describe("INF-125 validation persistence", () => {
+describe("HGM-125 validation persistence", () => {
   it("keeps proof and spent review pairs when the owner is reconstructed", () => {
     const { db, tasks } = setup();
     const head = "a".repeat(40);
@@ -1127,7 +1124,7 @@ describe("INF-125 validation persistence", () => {
   });
 });
 
-it("INF-203 F4: keeps transcript bytes out of delivery rewrites and validation timeline events", () => {
+it("HGM-203 F4: keeps transcript bytes out of delivery rewrites and validation timeline events", () => {
   const { tasks, db } = setup();
   seedTask(tasks, { id: "lean-proof", title: "Inspect the fixture", repoId: "r1", status: "idle" });
   const head = "a".repeat(40);
@@ -1190,7 +1187,7 @@ it("INF-203 F4: keeps transcript bytes out of delivery rewrites and validation t
   const reopened = new TaskService({ db });
   expect(reopened.get("lean-proof")?.delivery?.liveValidation).toEqual(delivery.liveValidation);
   console.log(
-    "INF-203 lean validation record",
+    "HGM-203 lean validation record",
     JSON.stringify({
       runs: 12,
       deliveryBytes: Buffer.byteLength(JSON.stringify(delivery)),
@@ -1200,10 +1197,10 @@ it("INF-203 F4: keeps transcript bytes out of delivery rewrites and validation t
   );
 });
 
-// INF-940: macOS reported the app's main thread writing 549.76 GB in a day,
+// macOS reported the app's main thread writing 549.76 GB in a day,
 // nearly all of it SQLite's sorter writing an ORDER BY over every task row
 // to a temporary file, once per read of a 3,411-task record.
-describe("reading many tasks (INF-940)", () => {
+describe("reading many tasks", () => {
   it("reads rows oldest first without SQLite sorting them", () => {
     const { db, tasks, tick } = setup();
     const plan = tasks.create({
@@ -1224,7 +1221,7 @@ describe("reading many tasks (INF-940)", () => {
     // The same instant in another project: its first key orders it before nimbus-api's third.
     tasks.create({ id: "scratch", title: "Sketch the meter icon", prompt: "p", repoId: null });
     tick(1_000);
-    tasks.close("shipped", { status: "done", reason: "merged", actor: "captain" });
+    tasks.close("shipped", { status: "done", reason: "merged", actor: "person" });
     const closedAt = tasks.get("shipped")?.closedAt as number;
     // The computer's clock stepped back: written last, created first.
     tick(-1_500);
@@ -1283,7 +1280,7 @@ describe("reading many tasks (INF-940)", () => {
   });
 });
 
-// Source: INF-1554 F4/F5, authorized repairs to INF-1540's approved B/C.
+// Source: An earlier task F4/F5, authorized repairs to an earlier task's approved B/C.
 describe("review F4/F5 recovery report bounds", () => {
   const history =
     "The host fix is merged, but the installed app still lacks it; no release owner has started an alpha. ".repeat(
@@ -1294,7 +1291,7 @@ describe("review F4/F5 recovery report bounds", () => {
     const { tasks, db } = setup();
     seedTask(tasks, { id: "recovery", title: "Recover the blocked branch", status: "idle" });
     const workWait = {
-      owner: "INF-1539",
+      owner: "HGM-1539",
       end: history,
       observation: history,
       cheapestWay: history,
@@ -1340,7 +1337,7 @@ describe("review F4/F5 recovery report bounds", () => {
     const { tasks, db } = setup();
     seedTask(tasks, { id: "recovery", title: "Check takeover ownership", status: "idle" });
     const workWait = {
-      owner: "INF-1539",
+      owner: "HGM-1539",
       end: "The takeover starts",
       observation: `${history}The takeover is still planned.`,
       cheapestWay: "Start the takeover",
@@ -1364,8 +1361,8 @@ describe("review F4/F5 recovery report bounds", () => {
     db.close();
   });
 
-  // Source: INF-1554 F7, "Only ways that work around a hold; passing a hold or a stronger model stays your call".
-  it("keeps a declared approach and reads an older way without one as captain-owned", () => {
+  // Source: An earlier task F7, "Only ways that work around a hold; passing a hold or a stronger model stays your call".
+  it("keeps a declared approach and reads an older way without one as person-owned", () => {
     const { tasks, db } = setup();
     seedTask(tasks, { id: "recovery", title: "Take over the blocked branch", status: "idle" });
     const way = {
@@ -1394,8 +1391,8 @@ describe("review F4/F5 recovery report bounds", () => {
     db.close();
   });
 
-  // Source: R6 of INF-1644: a report saved before INF-1688 retired its hold stays readable.
-  it("reads a saved recovery way whose hold this build retired as captain-owned", () => {
+  // Source: R6 of an earlier task: a report saved before an earlier task retired its hold stays readable.
+  it("reads a saved recovery way whose hold this build retired as person-owned", () => {
     const { tasks, db } = setup();
     seedTask(tasks, { id: "recovery", title: "Repair the failing checks", status: "idle" });
     tasks.turns.recordReport("recovery", { text: "The checks still fail on the same version." });
@@ -1438,7 +1435,7 @@ describe("review F4/F5 recovery report bounds", () => {
   });
 });
 
-// INF-7440, failure B: guidance a busy review keeps for its next turn reads
+// Failure B: guidance a busy review keeps for its next turn reads
 // as waiting until a note names it delivered, and is named delivered once.
 describe("guidance kept for a task's next turn", () => {
   it("names only kept steers no note has yet named delivered", () => {
@@ -1448,7 +1445,7 @@ describe("guidance kept for a task's next turn", () => {
       tick();
       tasks.turns.recordSteer("t", {
         text,
-        actor: "firstmate",
+        actor: "gm",
         outcome,
         via: "tool",
         decision: null,
@@ -1477,7 +1474,7 @@ describe("guidance kept for a task's next turn", () => {
     tick();
     tasks.turns.recordSteer("t", {
       text: words,
-      actor: "firstmate",
+      actor: "gm",
       outcome: "queued-next-turn",
       via: "tool",
       decision: null,
@@ -1504,9 +1501,9 @@ describe("guidance kept for a task's next turn", () => {
   });
 });
 
-// A captain's line whose words the record redacts still
-// names where its left-out files stood, so its transcript reads it as the captain's line.
-describe("a captain's steer with files left out of its record", () => {
+// A person's line whose words the record redacts still
+// names where its left-out files stood, so its transcript reads it as the person's line.
+describe("a person's steer with files left out of its record", () => {
   it("keeps where the files stood once the words before them are redacted", () => {
     const { tasks, tick } = setup();
     tasks.create({ id: "t", title: "T", prompt: "p", repoId: "r1", status: "active" });
@@ -1515,9 +1512,9 @@ describe("a captain's steer with files left out of its record", () => {
     tasks.turns.recordSteer("t", {
       text: `${head}\nSettings, below`,
       filesAt: head.length,
-      actor: "captain",
+      actor: "person",
       outcome: "mid-turn",
-      via: "crewmate-tab",
+      via: "helper-tab",
       decision: null,
       cardId: null,
       inboxId: 7,

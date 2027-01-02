@@ -44,12 +44,12 @@ import { privateCopyApart } from "../storage/privateCopyApart";
 import { CopyAccess } from "./copyAccess";
 import { removeTree } from "./removeTree";
 
-/** The folder in the work folder where a computer keeps its copy of the first mate's record. */
+/** The folder in the work folder where a computer keeps its copy of the GM's record. */
 export const STANDBY_DIR = "standby";
 /** The copy itself, laid out as the record is in the home's data folder. */
 export const STANDBY_COPY = "copy";
 const STATE_FILE = "state.json";
-/** What taking over needs beside the record, as the home last said it (`inf:standby:home`). */
+/** What taking over needs beside the record, as the home last said it (`gm:standby:home`). */
 const HOME_FILE = "home.json";
 /** An apply in flight, written before any file of the copy changes, so a restart finishes it. */
 const REDO_FILE = "redo.json";
@@ -103,7 +103,7 @@ export function readStandbyHome(workDir: string): StandbyHome | null {
 export type StandbyKeeperOptions = {
   /** The work folder; the copy is kept in `standby/` inside it, never in the app's data folder. */
   workDir: string;
-  /** Where a first mate here would answer should it take over, told to the home in each hello. */
+  /** Where a GM here would answer should it take over, told to the home in each hello. */
   addresses?: () => string[];
   log: (line: string) => void;
   /**
@@ -134,9 +134,9 @@ type ApplyOrder = {
 class Refused extends Error {}
 
 /**
- * A computer that keeps a copy of the first mate's record (docs/devices.md,
+ * A computer that keeps a copy of the GM's record (docs/devices.md,
  * "Keeping a copy on another computer"). It holds the copy in its work
- * folder and only ever writes it: nothing here opens it as a first mate.
+ * folder and only ever writes it: nothing here opens it as a GM.
  * Each change is applied whole - written first to `redo.json`, so a restart
  * finishes it - and a full copy is built beside the copy and swapped in at
  * once, so the copy on disk is always as of one change of the home's.

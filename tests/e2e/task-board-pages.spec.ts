@@ -32,7 +32,7 @@ import {
 import { focusOn, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
- * The task board with hundreds of tasks (docs/task-board.md; FI3-1065, the
+ * The task board with hundreds of tasks (docs/task-board.md; an earlier task, the
  * focused board): 60 in the backlog and 300 done this week. The board
  * draws a page of each lane, never the whole of it, and every count is the
  * whole lane's; the keys reach a task on another page, open its record and
@@ -64,17 +64,17 @@ const OLDER = 52;
  * Two projects and a busy week, written through the one writer: older done
  * work Find reaches, 300 done this week, 3 dropped, 60 in the backlog - its
  * 20th a parent whose two parts land at the top of the second page - 7
- * queued and held, 4 working and 4 waiting on the captain.
+ * queued and held, 4 working and 4 waiting on the person.
  */
 function seedBusyBoard(userDataDir: string): void {
   const db = openDatabase(userDataDir);
   const now = Date.now();
   seedProject(db, {
-    id: "repo-fm",
-    path: repo(join(userDataDir, "fm")),
-    name: "firstmate",
+    id: "repo-gm",
+    path: repo(join(userDataDir, "gm")),
+    name: "gm",
     setupKind: "clone",
-    origin: "https://github.com/o/fm.git",
+    origin: "https://github.com/o/gm.git",
     runsOn: null,
     delivery: "direct-pr",
     addedAt: now,
@@ -98,7 +98,7 @@ function seedBusyBoard(userDataDir: string): void {
   const cards = new CardStore(db);
   const seed = (seedValue: Parameters<typeof seedTask>[1]) => {
     clock += 60_000;
-    seedTask(tasks, { repoId: "repo-fm", startPolicy: "on-request", ...seedValue });
+    seedTask(tasks, { repoId: "repo-gm", startPolicy: "on-request", ...seedValue });
   };
   const worktree = (id: string) => {
     const dir = join(userDataDir, "worktrees", id);
@@ -157,10 +157,10 @@ function seedBusyBoard(userDataDir: string): void {
     cards.upsert({
       id: `choice-${i}`,
       taskId: `y-${i}`,
-      author: "firstmate",
+      author: "gm",
       priority: 0,
       title: `Review ${i + 1}`,
-      meta: "firstmate",
+      meta: "gm",
       body: "<p>Review the work.</p>",
       actions: [
         { id: "accept", label: "Accept" },
@@ -206,7 +206,7 @@ test("with 60 in the backlog and 300 done this week, the board pages every lane 
       // Three of Waiting on you, the first five of the backlog, five queued, four working.
       await expect(boardEntry(page).locator("[data-board-tile]")).toHaveCount(3 + 5 + 5 + 4);
       await test.step("the prepared card is told where focus is before the board's first key", async () => {
-        // INF-1152, as INF-1125 in task-board-moves.spec: a waiting card is
+        // As an earlier task in task-board-moves.spec: a waiting card is
         // prepared in a new process behind the board. Born after the board
         // took focus, its page would hand focus to the shell at the next
         // injected key, and ↓ could reach the board's body before the shell
@@ -228,7 +228,7 @@ test("with 60 in the backlog and 300 done this week, the board pages every lane 
       await expect(boardViewCount(page, "backlog")).toHaveText(String(BACKLOG));
       await expect(boardViewCount(page, "landed")).toHaveText(String(DONE));
       await expect(boardPager(page, "waiting").browse).toBeVisible();
-      // Backlog pages five at a time as Queued and Working do (the captain's
+      // Backlog pages five at a time as Queued and Working do (the person's
       // ask: "the backlog column in our kanban board should have pagination
       // just like the other columns"), and the arrows walk on past its page.
       const backlogFrom = (from: number) =>

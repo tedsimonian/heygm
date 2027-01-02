@@ -33,7 +33,7 @@ export type ContractAccess = "full" | "read";
  * The home sets `view` only for a view that reads the open lists: one whose
  * hello says its floor, or a phone, which reads closed lists as text. A
  * computer viewing from before the floor reads them strictly, so it is
- * answered as work is (INF-1649 review R4).
+ * answered as work is (an earlier task review R4).
  */
 export function contractAccess(
   clientVersion: string,
@@ -52,13 +52,13 @@ export function contractAccess(
 /**
  * What a paired view may still ask of a home while the version rule lets it
  * only read (major 16, once named `messages-while-reading`), each by a shape
- * no major changes: a plain-text message to the first mate, `inf:converse`
- * with one string, so the captain keeps talking to the first mate across a
+ * no major changes: a plain-text message to the GM, `gm:converse`
+ * with one string, so the person keeps talking to the GM across a
  * version split. A message with pictures, files or hints is an object, and
  * stays refused.
  */
 export const READ_ONLY_ASKS: Readonly<Record<string, (args: readonly unknown[]) => boolean>> = {
-  "inf:converse": (args) =>
+  "gm:converse": (args) =>
     args.length === 1 && typeof args[0] === "string" && args[0].trim().length > 0,
   // The home's own update, started and let go from any paired view
   // (`home-update.md`): the one way out of a split from afar.
@@ -68,13 +68,13 @@ export const READ_ONLY_ASKS: Readonly<Record<string, (args: readonly unknown[]) 
     (args.length === 1 && updateInstallOptionsSchema.safeParse(args[0]).success),
   [HOME_UPDATE_LATER]: (args) => args.length === 0,
   // Reading the home's release source now changes nothing there, and a split
-  // is when the captain most needs to know what Update would install
+  // is when the person most needs to know what Update would install
   // (`home-update-check.md`). Its channel stays refused while reading.
   [HOME_UPDATE_CHECK]: (args) => args.length === 0,
   // An older app's own word on catching up with the home (`app-follows-home.md`):
   // refused across a split, an app that cannot catch up by itself would be
   // listed as one that does, and nobody would be told to update it.
-  "inf:devices:app-follow": (args) =>
+  "gm:devices:app-follow": (args) =>
     args.length === 1 && appFollowReportSchema.safeParse(args[0]).success,
 };
 
@@ -206,7 +206,7 @@ export function sideToUpdate(
 }
 
 /**
- * The first contract a computer that runs work can hold a crewmate's
+ * The first contract a computer that runs work can hold a helper's
  * conversation on, in a working copy of its own (src/shared/work.ts): it
  * answers the home's orders, the working copy's among them, and asks the
  * work requests. One that speaks an older one joins and stays in reach,
@@ -224,7 +224,7 @@ export const SIGN_INS_SINCE = "1.62.0";
 
 /**
  * The first contract a computer that runs work signs in where projects live
- * on (`inf:sign-ins:forge`, src/shared/signIns.ts), for its own clones and
+ * on (`gm:sign-ins:forge`, src/shared/signIns.ts), for its own clones and
  * pushes, and signs in to Claude with a code pasted back from its home. One
  * that speaks an older one says no forges with its sign-ins, so the home
  * offers it no such sign-in.
@@ -233,14 +233,14 @@ export const FORGE_SIGN_INS_SINCE = "1.63.0";
 
 /**
  * The first contract a computer that runs work adds a custom API connection
- * on (`inf:sign-ins:custom-*`, src/shared/signIns.ts), and says which models
+ * on (`gm:sign-ins:custom-*`, src/shared/signIns.ts), and says which models
  * its own sign-ins serve. One that speaks an older one has no such chip.
  */
 export const CUSTOM_API_SIGN_INS_SINCE = "2.6.0";
 
 /**
  * The first contract a computer that runs work takes a task with no project
- * (`inf:working-copy:seed`, src/shared/work.ts): the home sends its default
+ * (`gm:working-copy:seed`, src/shared/work.ts): the home sends its default
  * workspace first, and the working copy there starts from it. One that
  * speaks an older one takes such a task only once it is updated.
  */
@@ -249,15 +249,15 @@ export const PLACED_SEED_SINCE = "3.1.0";
 /**
  * The first contract a computer that runs work keeps its tasks' own
  * browsers on (`browserOrders`, src/shared/workBrowsers.ts; docs/task-browser.md,
- * "On another computer"): its roster says so, its crewmates are given
- * `heygm-browser-axi`, and it answers the captain's side of each browser. One
+ * "On another computer"): its roster says so, its helpers are given
+ * `heygm-browser-axi`, and it answers the person's side of each browser. One
  * that speaks an older one gives its tasks no browser.
  */
 export const TASK_BROWSERS_THERE_SINCE = "4.1.0";
 
 /**
- * The first contract a computer that runs work gives its crewmates the
- * home's knowledge on (`inf:work:knowledge`, `inf:work:record-knowledge`,
+ * The first contract a computer that runs work gives its helpers the
+ * home's knowledge on (`gm:work:knowledge`, `gm:work:record-knowledge`,
  * src/shared/work.ts; docs/knowledge.md, "Who has it"): the home names the
  * pair among a task's tools and writes its knowledge lines into the brief.
  * One that speaks an older one gives its tasks no knowledge.
@@ -273,9 +273,9 @@ export function speaksChangePresentations(deviceVersion: string): boolean {
 /**
  * The first contract a computer that runs work is updated on over the
  * connection (docs/devices.md, "Updating over the connection"): its hello
- * says the version of Firstmate it runs, it takes the update order
- * (`fm:firstmate:update`, src/shared/work.ts) whatever its major, and it
- * gets Firstmate from its home with its own key. One that speaks an older
+ * says the version of GM it runs, it takes the update order
+ * (`gm:gm:update`, src/shared/work.ts) whatever its major, and it
+ * gets GM from its home with its own key. One that speaks an older
  * one is updated by a new command run there instead.
  */
 export const WORK_UPDATE_SINCE = "1.76.0";
@@ -283,7 +283,7 @@ export const WORK_UPDATE_SINCE = "1.76.0";
 /**
  * Whether a computer that runs work takes the update order: on any major,
  * from `WORK_UPDATE_SINCE` on, because that order and the way the computer
- * gets Firstmate from its home never change across majors. A version that
+ * gets GM from its home never change across majors. A version that
  * does not read as `major.minor.patch` takes none.
  */
 export function takesUpdate(deviceVersion: string): boolean {
@@ -293,9 +293,9 @@ export function takesUpdate(deviceVersion: string): boolean {
 /**
  * The first contract a computer that runs work downloads its own update on
  * (docs/devices.md, "Downloading over the connection"): it takes the
- * download order (`fm:firstmate:update-download`, src/shared/work.ts)
+ * download order (`gm:gm:update-download`, src/shared/work.ts)
  * whatever its major, gets the home's published version itself and checks
- * it, and answers how far it got (`fm:firstmate:update-progress`). One that
+ * it, and answers how far it got (`gm:gm:update-progress`). One that
  * speaks an older one is updated with the update order alone.
  */
 export const WORK_DOWNLOAD_SINCE = "8.15.0";
@@ -311,8 +311,8 @@ export function takesDownload(deviceVersion: string): boolean {
 
 /**
  * The first contract whose home reads the asking computer's `system` and
- * `chip` where it gets Firstmate (`fetchAppRequestSchema`, src/shared/connection.ts):
- * it answers the Firstmate published for them. An older home refuses them as
+ * `chip` where it gets GM (`fetchAppRequestSchema`, src/shared/connection.ts):
+ * it answers the GM published for them. An older home refuses them as
  * `malformed`, so a computer names them only to a home on this contract or later.
  */
 export const FETCH_APP_SYSTEM_SINCE = "5.1.0";
@@ -323,14 +323,14 @@ export function readsFetchAppSystem(homeVersion: string): boolean {
 
 /**
  * The first contract whose home answers the native scene's reads,
- * `inf:conversation:state` and `inf:computers:presence`, without naming
+ * `gm:conversation:state` and `gm:computers:presence`, without naming
  * `native-scene-observations`: major 12 folded that name in. A phone asks an
  * older home for them only when its welcome names the change (docs/ios.md).
  */
 export const SCENE_OBSERVATIONS_SINCE = "12.0.0";
 
 /**
- * The first contract whose home answers `inf:cards:seen-update` without
+ * The first contract whose home answers `gm:cards:seen-update` without
  * naming `card-current-update-seen`: major 13 folded that name in. A view
  * reports the exact update it drew to such a home, or to an older home whose
  * changes name it, and the offer sighting to any other.
@@ -339,7 +339,7 @@ export const CARD_SEEN_UPDATE_SINCE = "13.0.0";
 
 /**
  * The first contract whose home takes the phone's usage events,
- * `inf:settings:sharing:phone`, without naming `phone-diagnostics`: major 14
+ * `gm:settings:sharing:phone`, without naming `phone-diagnostics`: major 14
  * folded that name in. A phone hands them to such a home, or to an older home
  * whose welcome names the change (docs/sharing.md).
  */
@@ -404,18 +404,6 @@ export function speaksResources(deviceVersion: string): boolean {
   return speaksSince(deviceVersion, RESOURCE_OBSERVATIONS_SINCE);
 }
 
-/**
- * The first contract a computer that runs work knows the code names of the
- * HeyGM rename on (step 8 of FI3-1780's plan): a task's starting work
- * fetched into `refs/heygm/sources/`, from a kept ref under
- * `refs/heygm/kept/` (`inf:working-copy:source-ref`, src/shared/work.ts).
- * One that speaks an older one knows only Firstmate 3000's names (`refs/fm3000/`),
- * so the home names those to it. The browser command is not
- * swapped: `fm-browser-axi`, Firstmate 3000's command, stays an alias of
- * `heygm-browser-axi` (src/core/axi/names.ts).
- */
-export const HEYGM_NAMES_SINCE = "8.4.0";
-
 /** A copy order may refresh the executing computer's client-owned session tail first. */
 const SESSION_RECORD_REFRESH_SINCE = "8.15.0";
 
@@ -423,14 +411,10 @@ export function speaksRecordRefresh(deviceVersion: string): boolean {
   return speaksSince(deviceVersion, SESSION_RECORD_REFRESH_SINCE);
 }
 
-export function speaksHeyGMNames(deviceVersion: string): boolean {
-  return speaksSince(deviceVersion, HEYGM_NAMES_SINCE);
-}
-
 /**
  * The first contract whose home keeps a preview's project fonts
- * (`inf:work:typeface`, src/shared/work.ts; docs/card-authoring.md "Fonts by
- * reference") and serves them to its views (`inf:cards:typeface`). A computer
+ * (`gm:work:typeface`, src/shared/work.ts; docs/card-authoring.md "Fonts by
+ * reference") and serves them to its views (`gm:cards:typeface`). A computer
  * that runs work sends a card naming one only to a home on this contract or
  * later, and refuses it in words to an older one.
  */
@@ -454,7 +438,7 @@ export function changesStoryAround(homeVersion: string): boolean {
 
 /**
  * The first contract whose home hears a background job's end as `client`
- * (`inf:work:job-exit`, src/shared/work.ts): a Claude client that ended
+ * (`gm:work:job-exit`, src/shared/work.ts): a Claude client that ended
  * while the computer running it ran on took the task with it. A computer
  * says so only to a home it does not know is older, which reads the
  * request strictly; to that one it says the end without why.
@@ -467,7 +451,7 @@ export function hearsClientJobEnds(homeVersion: string): boolean {
 
 /**
  * The first contract whose work computer removes a closed task's temporary
- * folder on `inf:session:clean-temp`. An older computer is not reported as
+ * folder on `gm:session:clean-temp`. An older computer is not reported as
  * cleaned; the home retries after it is updated.
  */
 const TEMP_CLEANUP_SINCE = "7.1.0";
@@ -487,7 +471,7 @@ export function speaksSince(deviceVersion: string, sinceVersion: string): boolea
 
 /**
  * Whether a computer that runs work may take new work from its home
- * (docs/helper.md): only on the home's own major, and only when it speaks
+ * (docs/work-mode.md): only on the home's own major, and only when it speaks
  * `PLACED_WORK_SINCE` or later, so it can hold the work it is sent. The home
  * sends it the work itself, so the version rule's wider window for a client
  * does not apply; a computer on another major takes no new work until it is

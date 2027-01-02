@@ -1,5 +1,5 @@
-import { EMOTE_WORDS_MAX, emoteWords, FIRSTMATE_EMOTES } from "@shared/emotes";
-import { fmEventSchema } from "@shared/events";
+import { EMOTE_WORDS_MAX, emoteWords, GM_EMOTES } from "@shared/emotes";
+import { gmEventSchema } from "@shared/events";
 import { describe, expect, it } from "vitest";
 import {
   EmoteMarkReader,
@@ -10,26 +10,22 @@ import {
 } from "./emoteMarks";
 
 describe("emote marks", () => {
-  it("offers every reply emote the captain shipped, and each one crosses to the renderer", () => {
-    // Captain's board verdict (2026-09-22): the host fires nod, tuck and tick
-    // itself, and all five stay the Firstmate's to use.
-    expect(FIRSTMATE_EMOTES).toEqual(
-      expect.arrayContaining(["nod", "salute", "tick", "tuck", "aww"]),
-    );
-    expect(FIRSTMATE_EMOTES).not.toContain("shake");
-    for (const emote of FIRSTMATE_EMOTES) {
+  it("offers every reply emote the person shipped, and each one crosses to the renderer", () => {
+    // Person's board verdict (2026-09-22): the host fires nod, tuck and tick
+    // itself, and all five stay the GM's to use.
+    expect(GM_EMOTES).toEqual(expect.arrayContaining(["nod", "salute", "tick", "tuck", "aww"]));
+    expect(GM_EMOTES).not.toContain("shake");
+    for (const emote of GM_EMOTES) {
       expect(emoteMarks(`Done. ${emoteMark(emote)}`)).toEqual([emote]);
-      expect(fmEventSchema.safeParse({ type: "firstmate_emote", emote }).success, emote).toBe(true);
+      expect(gmEventSchema.safeParse({ type: "gm_emote", emote }).success, emote).toBe(true);
     }
     expect(emoteMarks("<emote>shake</emote>")).toEqual([]);
-    expect(fmEventSchema.safeParse({ type: "firstmate_emote", emote: "shake" }).success).toBe(
-      false,
-    );
+    expect(gmEventSchema.safeParse({ type: "gm_emote", emote: "shake" }).success).toBe(false);
   });
 
-  it("takes no words: the mark is motion only and the captain never reads it", () => {
-    // INF-772's plan, the captain's "drop them": what happened is the
-    // turn's closing sentence, never an emote's words. INF-10096: the mark
+  it("takes no words: the mark is motion only and the person never reads it", () => {
+    // A plan, the person's "drop them": what happened is the
+    // turn's closing sentence, never an emote's words. The mark
     // rides that sentence's answer, and the host strips it.
     expect(withoutEmoteMarks("Hello, user. What shall we work on?\n<emote>greet</emote>")).toBe(
       "Hello, user. What shall we work on?",
@@ -38,7 +34,7 @@ describe("emote marks", () => {
       "On it - sent to a helper.",
     );
     expect(withoutEmoteMarks("First.\n\n<emote>nod</emote>\n\nSecond.")).toBe("First.\n\nSecond.");
-    // An unknown name plays nothing and still never reaches the captain.
+    // An unknown name plays nothing and still never reaches the person.
     expect(withoutEmoteMarks("Done.<emote>shake</emote>")).toBe("Done.");
     expect(withoutEmoteMarks("<emote>greet</emote>")).toBe("");
     // Words with no mark pass through as written, spacing included.
@@ -68,14 +64,14 @@ describe("emote marks", () => {
     expect(wordsSoFar("<emote>salute</emote>")).toBe("");
     // A `<` that cannot open a mark is the model's own words.
     expect(wordsSoFar("Use a <b> tag")).toBe("Use a <b> tag");
-    // Stopped inside the closing tag, the mark is still half-written (INF-10620's review).
+    // Stopped inside the closing tag, the mark is still half-written (a review).
     expect(wordsSoFar("Hello <emote>greet</")).toBe("Hello");
     expect(wordsSoFar("<emote>salute</emo")).toBe("");
   });
 
   // The rule this change's words promise: no half-written mark is ever shown.
   // Bounded check: every prefix of each reply shape below, with every emote
-  // the first mate may write, alone, leading, inside, trailing and twice.
+  // the GM may write, alone, leading, inside, trailing and twice.
   it("shows no part of a mark at any point a reply may stop while streaming", () => {
     const shapes = (mark: string, other: string) => [
       mark,
@@ -85,8 +81,8 @@ describe("emote marks", () => {
       `${mark} Two checks passed. ${other}`,
     ];
     let prefixes = 0;
-    for (const emote of FIRSTMATE_EMOTES) {
-      const other = emoteMark(FIRSTMATE_EMOTES.find((name) => name !== emote) ?? emote);
+    for (const emote of GM_EMOTES) {
+      const other = emoteMark(GM_EMOTES.find((name) => name !== emote) ?? emote);
       for (const reply of shapes(emoteMark(emote), other)) {
         for (let end = 0; end <= reply.length; end++) {
           const shown = wordsSoFar(reply.slice(0, end));
@@ -101,7 +97,7 @@ describe("emote marks", () => {
 
   it("holds the host's own emote words to the shared rule: clean within the limit, or none", () => {
     const parses = (text: string) =>
-      fmEventSchema.safeParse({ type: "firstmate_emote", emote: "salute", text }).success;
+      gmEventSchema.safeParse({ type: "gm_emote", emote: "salute", text }).success;
     expect(parses("On it")).toBe(true);
     expect(parses("x".repeat(EMOTE_WORDS_MAX))).toBe(true);
     expect(parses("x".repeat(EMOTE_WORDS_MAX + 1))).toBe(false);

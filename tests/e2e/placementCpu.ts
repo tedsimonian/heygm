@@ -3,7 +3,7 @@ import { expect } from "@playwright/test";
 import type { LaunchedApp } from "./launch";
 
 /**
- * INF-1129, captain-approved controlled processor readings. CPU-time deltas
+ * Person-approved controlled processor readings. CPU-time deltas
  * from two real 250 ms windows on a ten-core Mac: busy during typecheck,
  * available before it. Fields are user, nice, sys, idle and irq. Replay only
  * these counters; the app still samples memory and compatibility itself.
@@ -105,7 +105,7 @@ export async function holdCpuBusy(app: LaunchedApp): Promise<() => Promise<void>
 
 /**
  * The same recorded "available" counters for an in-process helper, which
- * samples this test process's own `node:os` (`startHelper`), so a journey
+ * samples this test process's own `node:os` (`startWorkMode`), so a journey
  * that compares the home with such a helper reads neither from the runner's
  * actual load. Call before the helper starts; the returned function restores
  * the real counters.

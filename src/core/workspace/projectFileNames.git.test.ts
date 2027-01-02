@@ -6,10 +6,10 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { appPathsFor } from "../paths";
 import { WorkspaceService } from "./workspaceService";
 
-// Intent: INF-17678's approved plan, "Read the names with one git ls-tree of the
+// Intent: An approved plan, "Read the names with one git ls-tree of the
 // project's own copy ... and keep the answer by commit".
 function project() {
-  const dir = scratchDir("inf-file-names-");
+  const dir = scratchDir("gm-file-names-");
   const git = (...args: string[]) =>
     execFileSync("git", [
       ...["-C", dir, "-c", "user.name=Test", "-c", "user.email=test@localhost"],
@@ -22,7 +22,7 @@ function project() {
     git("commit", "-q", "-m", `add ${file}`);
   };
   const at = (workingBranch?: string) =>
-    new WorkspaceService(appPathsFor(scratchDir("inf-file-names-app-")), {
+    new WorkspaceService(appPathsFor(scratchDir("gm-file-names-app-")), {
       workingBranch: () => workingBranch,
     });
   return { dir, git, add, at };
@@ -51,6 +51,6 @@ describe("a project's file names", () => {
   it("are none before the first commit, and an error where there is no repository", async () => {
     const { dir, at } = project();
     expect(await at().projectFileNames(dir)).toEqual([]);
-    await expect(at().projectFileNames(scratchDir("inf-no-repository-"))).rejects.toThrow();
+    await expect(at().projectFileNames(scratchDir("gm-no-repository-"))).rejects.toThrow();
   });
 });

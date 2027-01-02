@@ -13,7 +13,7 @@ import { TaskService } from "../tasks/taskService";
 import { startClaudeAccountCards } from "./claudeAccountCardsHost";
 
 // Disconnect finding 1: move only the selected computer's work, within Use on, before sign-out.
-it("orders eligible switches before removal, then tells the first mate which tasks moved", async () => {
+it("orders eligible switches before removal, then tells the GM which tasks moved", async () => {
   const other = "6f1c2a1e-5b7d-4c55-9a43-1f0e2d3c4b5a";
   const model = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
   const db = freshDatabase();
@@ -81,7 +81,7 @@ it("orders eligible switches before removal, then tells the first mate which tas
             switchAccount: async (id, to, opts) => {
               await Promise.resolve();
               order.push(`${id}:${to}:${opts.disconnect}:${opts.queueIfBusy}`);
-              return { ok: true, said: { m: "crewmateSwitchDone" } };
+              return { ok: true, said: { m: "helperSwitchDone" } };
             },
             couldNotMove: (_id, _label, error) => {
               throw error;
@@ -101,13 +101,13 @@ it("orders eligible switches before removal, then tells the first mate which tas
                 },
               }),
             },
-            firstmate: {
+            gm: {
               notifyOp: (wake: TypedWake) => {
                 order.push(renderWake(wake));
               },
             },
           } as unknown as CoreServices;
-          await accountHandlers(services)["inf:accounts:remove"]("max", computer ?? undefined);
+          await accountHandlers(services)["gm:accounts:remove"]("max", computer ?? undefined);
           const task = records[computer ? 1 : 0];
           if (!task) throw new Error("Missing task on the selected computer");
           const wake = order.pop();

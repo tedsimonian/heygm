@@ -12,7 +12,7 @@ import { KEY_IN_DOWNLOAD_WORDS, UNREAD_DOWNLOAD_WORDS } from "./evidenceFiles";
 
 /**
  * A key in a file a handed-back browser downloads does not reach the
- * crewmate, and the captain can still have the file (INF-4121's approved
+ * helper, and the person can still have the file (an earlier task's approved
  * plan, the downloads part; docs/task-browser.md, "A key in a download"),
  * against the stand-in host.
  */
@@ -60,11 +60,11 @@ function finish(
 }
 
 describe('a key in a download (docs/task-browser.md, "A key in a download")', () => {
-  it("gives the crewmate a copy without it when the captain downloads it, and says why", async () => {
+  it("gives the helper a copy without it when the person downloads it, and says why", async () => {
     const h = await opened();
     await h.take();
     const target = h.start("keys.csv");
-    // Until it is read for keys, the whole file is nowhere the crewmate looks.
+    // Until it is read for keys, the whole file is nowhere the helper looks.
     expect(target.path.startsWith(h.downloads)).toBe(false);
     finish(target, FILE);
     await h.giveBack();
@@ -77,7 +77,7 @@ describe('a key in a download (docs/task-browser.md, "A key in a download")', ()
     expect(readFileSync(path, "utf8")).toBe(COPY);
   });
 
-  it("does the same when the crewmate downloads it after the captain hands the browser back", async () => {
+  it("does the same when the helper downloads it after the person hands the browser back", async () => {
     const h = await opened();
     await h.take();
     await h.giveBack();
@@ -178,7 +178,7 @@ describe('a key in a download (docs/task-browser.md, "A key in a download")', ()
     expect(readFileSync(join(h.downloads, "keys.csv"), "utf8")).toBe(FILE);
   });
 
-  it("puts the whole file on a card that names the copy, and a copy the crewmate changed as it is", async () => {
+  it("puts the whole file on a card that names the copy, and a copy the helper changed as it is", async () => {
     const h = await opened();
     await h.take();
     finish(h.start("keys.csv"), FILE);
@@ -221,7 +221,7 @@ describe('a key in a download (docs/task-browser.md, "A key in a download")', ()
     expect(existsSync(join(h.downloads, "keys.csv"))).toBe(false);
   });
 
-  it("hands over none of a file it could not read for keys, and keeps it whole for the captain", async () => {
+  it("hands over none of a file it could not read for keys, and keeps it whole for the person", async () => {
     const h = await opened();
     await h.take();
     const target = h.start("keys.csv");

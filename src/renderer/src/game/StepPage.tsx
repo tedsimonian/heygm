@@ -65,6 +65,7 @@ import { besideNotes, PlayerNotes } from "./PlayerNotes";
 import { folderWords, ownBox } from "./Question";
 import { SmallChange } from "./SmallChange";
 import { StoreGuides } from "./StoreGuides";
+import { StoreUpdates } from "./StoreUpdates";
 import { FUN_PICTURES, Scene } from "./scenes";
 import { fits, TextBox, useTalking } from "./TextBox";
 import { type GameWork, useGameWork } from "./useGameTasks";
@@ -130,12 +131,12 @@ export function StepPage({
   );
   return (
     <>
-      <header className="fm-step-head">
+      <header className="gm-step-head">
         <div>
-          <h1 ref={heading} tabIndex={-1} className="fm-game-title">
+          <h1 ref={heading} tabIndex={-1} className="gm-game-title">
             {STEP_WORDS[step]()}
           </h1>
-          <p className="fm-game-why">
+          <p className="gm-game-why">
             {step === "build" && game.keepBuilding?.on ? m.gameKeepLine() : LINES[step]()}
           </p>
         </div>
@@ -255,7 +256,7 @@ function RoundDone({
         )
       }
     >
-      <dl className="fm-round-numbers">
+      <dl className="gm-round-numbers">
         {numbers.map(([id, value, words]) => (
           <div key={id} data-round-number={id}>
             <dt>{words}</dt>
@@ -264,10 +265,10 @@ function RoundDone({
         ))}
       </dl>
       {fix && (
-        <div className="fm-round-fix" data-round-fix={fix.by}>
+        <div className="gm-round-fix" data-round-fix={fix.by}>
           <h3>{m.gameRoundFixTitle()}</h3>
           <blockquote>{fix.words}</blockquote>
-          <p className="fm-game-small">
+          <p className="gm-game-small">
             {fix.by === "judge"
               ? m.gameRoundFixJudge({ count: fix.parts })
               : m.gameRoundFixPerson()}
@@ -338,19 +339,19 @@ function Now({
   children?: ReactNode;
 }) {
   return (
-    <section className="fm-now" data-tone={tone} data-game-now={name} data-game-row={name}>
+    <section className="gm-now" data-tone={tone} data-game-now={name} data-game-row={name}>
       <header>
-        <i className="fm-now-badge">
+        <i className="gm-now-badge">
           <PixelIcon name={icon} />
         </i>
         <div>
-          <h2 className="fm-game-subtitle">{title}</h2>
-          {sub && <p className="fm-game-small">{sub}</p>}
+          <h2 className="gm-game-subtitle">{title}</h2>
+          {sub && <p className="gm-game-small">{sub}</p>}
         </div>
         {mark}
       </header>
-      {children && <div className="fm-now-body">{children}</div>}
-      {foot && <div className="fm-now-foot">{foot}</div>}
+      {children && <div className="gm-now-body">{children}</div>}
+      {foot && <div className="gm-now-foot">{foot}</div>}
     </section>
   );
 }
@@ -375,7 +376,7 @@ function Helpers({
       sub={m.gameHelpersBusyWhy()}
       foot={foot}
     >
-      <ul className="fm-game-list">
+      <ul className="gm-game-list">
         <WorkRows work={work.filter(isWorking)} wait={wait} />
       </ul>
     </Now>
@@ -417,15 +418,15 @@ function Row({
   name?: string;
 }) {
   return (
-    <li className="fm-game-todo" data-tone={tone} data-game-row={name}>
-      <i className="fm-now-badge">
+    <li className="gm-game-todo" data-tone={tone} data-game-row={name}>
+      <i className="gm-now-badge">
         <PixelIcon name={icon} />
       </i>
       <span>
         <b>{title}</b>
         {sub && <small>{sub}</small>}
       </span>
-      <span className="fm-game-todo-end">{end}</span>
+      <span className="gm-game-todo-end">{end}</span>
     </li>
   );
 }
@@ -454,19 +455,19 @@ function WorkRows({
   return work.map(({ task, state, apart }) => (
     <li
       key={task.id}
-      className="fm-game-todo"
+      className="gm-game-todo"
       data-tone={apart ? "off" : TONES[state]}
       data-game-work={state}
       data-game-apart={apart}
     >
-      <i className="fm-now-badge">
+      <i className="gm-now-badge">
         <PixelIcon name="brick" />
       </i>
       <span>
         <b>{task.title}</b>
         {state === "working" && wait && <small>{wait}</small>}
       </span>
-      <span className="fm-game-todo-end">
+      <span className="gm-game-todo-end">
         <Mark tone={apart ? "off" : TONES[state]}>
           {apart === "left"
             ? m.shellWorkLeftOut()
@@ -582,8 +583,8 @@ function AnswerWork({ work }: { work: GameWork }) {
 function StoryNote({ game }: { game: GameView }) {
   if (!tellsStory(game.journey.answers)) return null;
   return (
-    <div className="fm-game-row">
-      <p className="fm-game-why">{m.gameStoryWhy()}</p>
+    <div className="gm-game-row">
+      <p className="gm-game-why">{m.gameStoryWhy()}</p>
       <Button variant="secondary" data-game-story="" onClick={() => openStory(game.repoId)}>
         {m.gameStoryOpen()}
       </Button>
@@ -594,7 +595,7 @@ function StoryNote({ game }: { game: GameView }) {
 /** A game for several players grows on their connection, so it comes before the plan's other parts. */
 function ConnectFirst({ game }: { game: GameView }) {
   return game.journey.answers.features?.includes("multiplayer") ? (
-    <p className="fm-game-note" data-game-connect="">
+    <p className="gm-game-note" data-game-connect="">
       {m.gameConnectFirst()}
     </p>
   ) : null;
@@ -638,7 +639,7 @@ function IdeaPage({ game }: PageProps) {
         }
       >
         {journey.answers.pitch && (
-          <blockquote className="fm-start-quote">{journey.answers.pitch}</blockquote>
+          <blockquote className="gm-start-quote">{journey.answers.pitch}</blockquote>
         )}
         {waits && told && <CostNote repoId={game.repoId} first />}
       </Now>
@@ -656,7 +657,7 @@ function GameName({ name }: { name: string }) {
   const ready = next !== "" && next !== name && fits(text, GAME_NAME_MAX) && !talking;
   return (
     <form
-      className="fm-game-form fm-game-namer"
+      className="gm-game-form gm-game-namer"
       onSubmit={(event) => {
         event.preventDefault();
         if (ready) void changeGame({ name: next });
@@ -696,8 +697,8 @@ function GameFiles({ game }: { game: GameView }) {
     });
   });
   return (
-    <section className="fm-game-memory">
-      <h2 className="fm-game-subtitle">{m.gameFilesTitle()}</h2>
+    <section className="gm-game-memory">
+      <h2 className="gm-game-subtitle">{m.gameFilesTitle()}</h2>
       <FileChips
         files={pictures.map(({ file, mine }) => ({
           id: file,
@@ -707,7 +708,7 @@ function GameFiles({ game }: { game: GameView }) {
         }))}
         onRemove={(file) => void changeGame({ removePicture: file })}
       />
-      <p className="fm-game-small">{view ? m.gamePicturesElsewhere() : m.gameAttachWhy()}</p>
+      <p className="gm-game-small">{view ? m.gamePicturesElsewhere() : m.gameAttachWhy()}</p>
       {!view && (
         <div>
           {picker.input}
@@ -717,7 +718,7 @@ function GameFiles({ game }: { game: GameView }) {
         </div>
       )}
       {problem && (
-        <p role="alert" className="fm-game-error">
+        <p role="alert" className="gm-game-error">
           {problem}
         </p>
       )}
@@ -804,7 +805,7 @@ function PrototypePage({ game, work }: PageProps) {
         </Now>
       )}
       <StoryNote game={game} />
-      <ul className="fm-game-list">
+      <ul className="gm-game-list">
         <Row
           name="engine"
           icon="gear"
@@ -853,10 +854,10 @@ function Fun({
 }) {
   const words = { yes: m.gameFunYes, change: m.gameFunAlmost, no: m.gameFunNo };
   return (
-    <fieldset className="fm-game-options fm-game-fun" data-columns="3">
-      <legend className="fm-game-hidden">{m.gameFunTitle()}</legend>
+    <fieldset className="gm-game-options gm-game-fun" data-columns="3">
+      <legend className="gm-game-hidden">{m.gameFunTitle()}</legend>
       {(["yes", "change", "no"] as const).map((id) => (
-        <label key={id} className="fm-game-option" data-picture="">
+        <label key={id} className="gm-game-option" data-picture="">
           <input
             type="radio"
             name="fun"
@@ -865,7 +866,7 @@ function Fun({
             onChange={() => onPick(id)}
           />
           <Scene blocks={FUN_PICTURES[id]} />
-          <span className="fm-game-option-words">{words[id]()}</span>
+          <span className="gm-game-option-words">{words[id]()}</span>
         </label>
       ))}
     </fieldset>
@@ -879,7 +880,7 @@ function NotFun({ game }: { game: GameView }) {
   const [words, setWords] = useTyped(box);
   const talking = useTalking();
   return (
-    <div className="fm-game-field">
+    <div className="gm-game-field">
       <label htmlFor={id}>{m.gameNotFunLabel()}</label>
       <TextBox
         id={id}
@@ -1001,7 +1002,7 @@ function PlanPage({ game, work }: PageProps) {
       )}
       <StoryNote game={game} />
       <ConnectFirst game={game} />
-      <ul className="fm-game-list">
+      <ul className="gm-game-list">
         <WorkRows work={work.filter((one) => (waiting ? one !== waiting : !isWorking(one)))} />
       </ul>
     </>
@@ -1014,7 +1015,7 @@ function KeepBuilding({ view: { on, stop } }: { view: KeepBuildingView }) {
   const name = useId();
   const why = stop && wordedLine(saidLine(stopSaid(stop)));
   return (
-    <ul className="fm-game-list">
+    <ul className="gm-game-list">
       <Row
         name="keep-building"
         icon={why ? "arrow" : "brick"}
@@ -1149,7 +1150,7 @@ function BuildPage({ game, work, all }: PageProps) {
       )}
       {/* What was put off for this round is asked where the round is built. */}
       <PlayerNotes game={game} work={all} adding="none" onOpen={open} />
-      <ul className="fm-game-list">
+      <ul className="gm-game-list">
         <WorkRows
           work={besideNotes(work, game).filter((one) =>
             at === "helpers" ? !isWorking(one) : at !== "waiting" || one !== waiting,
@@ -1158,7 +1159,7 @@ function BuildPage({ game, work, all }: PageProps) {
         />
         {at !== "play" && play.row}
       </ul>
-      {at === "nothing" && <div className="fm-game-foot">{play.elsewhere}</div>}
+      {at === "nothing" && <div className="gm-game-foot">{play.elsewhere}</div>}
     </>
   );
 }
@@ -1211,12 +1212,12 @@ function DemoPage({ game, work, all }: PageProps) {
             </Button>
           }
         >
-          <fieldset className="fm-game-options" data-columns={round === 1 ? 3 : 2}>
-            <legend className="fm-game-hidden">{m.gameAfterTitle()}</legend>
+          <fieldset className="gm-game-options" data-columns={round === 1 ? 3 : 2}>
+            <legend className="gm-game-hidden">{m.gameAfterTitle()}</legend>
             {/* The first demo is the cheapest moment to find out that a game is not worth making. */}
             {(["part", "whole", ...(round === 1 ? (["rethink"] as const) : [])] as const).map(
               (next) => (
-                <label key={next} className="fm-game-option">
+                <label key={next} className="gm-game-option">
                   <input
                     type="radio"
                     name="after"
@@ -1225,7 +1226,7 @@ function DemoPage({ game, work, all }: PageProps) {
                     onChange={() => setAfter(next)}
                   />
                   <span>{AFTER_WORDS[next].title()}</span>
-                  <span className="fm-game-small">{AFTER_WORDS[next].sub()}</span>
+                  <span className="gm-game-small">{AFTER_WORDS[next].sub()}</span>
                 </label>
               ),
             )}
@@ -1265,11 +1266,11 @@ function DemoPage({ game, work, all }: PageProps) {
             onChange={setNotes}
             onAttach={(files) => void attachFiles(files)}
           />
-          {game.players && <p className="fm-game-small">{m.gameNotesHint()}</p>}
+          {game.players && <p className="gm-game-small">{m.gameNotesHint()}</p>}
         </Now>
       )}
       <PlayerNotes game={game} work={all} adding={shown ? "folded" : "none"} onOpen={open} />
-      <ul className="fm-game-list">
+      <ul className="gm-game-list">
         <Row
           name="copy"
           icon="box"
@@ -1385,7 +1386,7 @@ function PolishPage({ game, work }: PageProps) {
           )
         }
       >
-        <ul className="fm-now-switches">
+        <ul className="gm-now-switches">
           {COMFORTS.map((id) => (
             <li key={id}>
               <Switch
@@ -1405,7 +1406,7 @@ function PolishPage({ game, work }: PageProps) {
         </ul>
         <OwnRow id="comfort" game={game} />
       </Now>
-      <ul className="fm-game-list">
+      <ul className="gm-game-list">
         <WorkRows work={work} />
         {(play.played || !play.can) && play.row}
       </ul>
@@ -1442,9 +1443,9 @@ function ReleasePage({ game, work }: PageProps) {
           </>
         }
       >
-        <fieldset className="fm-game-options" data-columns="3" aria-label={m.gameStoresTitle()}>
+        <fieldset className="gm-game-options" data-columns="3" aria-label={m.gameStoresTitle()}>
           {STORES.map((id) => (
-            <label key={id} className="fm-game-option" data-low="">
+            <label key={id} className="gm-game-option" data-low="">
               <input
                 type="checkbox"
                 checked={stores.includes(id)}
@@ -1471,7 +1472,7 @@ function ReleasePage({ game, work }: PageProps) {
         sub={left > 0 && m.gameSafeLeft({ count: formatNumber(left) })}
         foot={left > 0 && <AskButton question="safe" game={game} main={false} />}
       >
-        <ul className="fm-now-switches">
+        <ul className="gm-now-switches">
           {SAFE.map((id) => (
             <li key={id}>
               <Switch
@@ -1488,7 +1489,7 @@ function ReleasePage({ game, work }: PageProps) {
           ))}
         </ul>
       </Now>
-      <ul className="fm-game-list">
+      <ul className="gm-game-list">
         <WorkRows work={work} />
       </ul>
     </>
@@ -1521,12 +1522,12 @@ function LivePage({ game, work, all }: PageProps) {
           </>
         }
       >
-        <div className="fm-game-options" data-columns="2">
+        <div className="gm-game-options" data-columns="2">
           {LIVE_ASKS.map(({ id, button, draft }) => (
             <button
               key={id}
               type="button"
-              className="fm-game-option"
+              className="gm-game-option"
               data-game-ask={id}
               onClick={() => askGm(draft({ name: journey.name, folder: folderWords(game) }))}
             >
@@ -1549,16 +1550,17 @@ function LivePage({ game, work, all }: PageProps) {
           </Button>
         </div>
       </PlayerNotes>
-      <ul className="fm-game-list">
+      <StoreUpdates game={game} />
+      <ul className="gm-game-list">
         <WorkRows work={besideNotes(work, game)} />
       </ul>
-      <details className="fm-game-more">
+      <details className="gm-game-more">
         <summary>{m.gameFilesWhere()}</summary>
-        <p className="fm-game-small">{m.gameFilesAt({ folder })}</p>
+        <p className="gm-game-small">{m.gameFilesAt({ folder })}</p>
         {ownPages.length > 0 && (
-          <p className="fm-game-small">{m.gameOwnPages({ pages: ownPages.join(", ") })}</p>
+          <p className="gm-game-small">{m.gameOwnPages({ pages: ownPages.join(", ") })}</p>
         )}
-        {!kept && <p className="fm-game-small">{m.gameNotKept()}</p>}
+        {!kept && <p className="gm-game-small">{m.gameNotKept()}</p>}
       </details>
     </>
   );
@@ -1586,11 +1588,11 @@ function Answers({ step, game, open }: { step: OpenStepId; game: GameView; open:
   const said = (id: QuestionId) => saidWords(id, game.journey);
   const unsaid = questions.filter((id) => said(id) === null);
   return (
-    <details className="fm-game-more" open={open} data-game-answers="">
+    <details className="gm-game-more" open={open} data-game-answers="">
       <summary>{m.gameAnswersTitle()}</summary>
-      <ul className="fm-game-list">
+      <ul className="gm-game-list">
         {step !== "idea" && answers.pitch && (
-          <li className="fm-game-answer" data-game-said="pitch">
+          <li className="gm-game-answer" data-game-said="pitch">
             <span>
               <small>{titleOf("pitch", answers)}</small>
               <b>{answers.pitch}</b>
@@ -1610,7 +1612,7 @@ function Answers({ step, game, open }: { step: OpenStepId; game: GameView; open:
           .map((id) => {
             const title = titleOf(id, answers);
             return (
-              <li key={id} className="fm-game-answer" data-game-said={id}>
+              <li key={id} className="gm-game-answer" data-game-said={id}>
                 <span>
                   <small>{title}</small>
                   <b>{said(id)}</b>

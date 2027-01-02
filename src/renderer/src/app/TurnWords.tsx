@@ -3,8 +3,8 @@ import type { TurnPart } from "../call/callTurns";
 import { prefersReducedMotion } from "../character/reducedMotion";
 
 /**
- * One line of a call's turn (docs/live-voice/the-words.md): the captain's
- * words or the first mate's. While words arrive, the line keeps its newest
+ * One line of a call's turn (docs/live-voice/the-words.md): the person's
+ * words or the GM's. While words arrive, the line keeps its newest
  * in sight and fades at its start; once settled it shows its start with the
  * usual ellipsis. The change is one cross-fade over --dur-med, which reduced
  * motion makes a cut.

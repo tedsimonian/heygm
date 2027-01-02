@@ -15,7 +15,7 @@ describe("shownCard", () => {
 });
 
 describe("the center views", () => {
-  // INF-10197's approved plan: one row, List · Stack · Conversation; List leaves
+  // An approved plan: one row, List · Stack · Conversation; List leaves
   // with fewer than two cards, and the ends of the row stop the walk.
   const decision = (id: string) => card({ id, status: "ready", actions: DECIDE });
 

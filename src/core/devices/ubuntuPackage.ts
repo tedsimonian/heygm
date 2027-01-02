@@ -17,13 +17,6 @@ export const UBUNTU_PACKAGE_RELEASES = ["24.04", "26.04"] as const;
 
 export const UBUNTU_PACKAGE_BIN = "/opt/heygm/heygm";
 
-/**
- * Where Firstmate 3000's Ubuntu package put its program. HeyGM's
- * package replaces that package and leaves this path as a link to its own
- * program (docs/linux-packages.md, "The old program path").
- */
-export const FIRSTMATE_PACKAGE_BIN = "/opt/firstmate-3000/firstmate-3000";
-
 /** What `sudo -n true` found: install with no password, a password, or not at all. */
 export type SudoRight = "free" | "password" | "no";
 
@@ -114,13 +107,12 @@ export const UBUNTU_PROBE_LINES: readonly string[] = [
 /**
  * Finds the copy the work runs from. On Ubuntu 24.04 and 26.04 the package's
  * own program wins, so removing the computer does not need an AppImage kept
- * there; a computer still on Firstmate 3000's package runs from its program
- * until it takes HeyGM's. Anywhere else, the AppImage kept in the work
+ * there. Anywhere else, the AppImage kept in the work
  * folder, as before.
  */
 export const UBUNTU_KEPT_LINES: readonly string[] = [
   'U=""',
-  `for u in ${UBUNTU_PACKAGE_BIN} ${FIRSTMATE_PACKAGE_BIN}; do if [ -x "$u" ]; then U="$u"; break; fi; done`,
+  `if [ -x ${UBUNTU_PACKAGE_BIN} ]; then U=${UBUNTU_PACKAGE_BIN}; fi`,
   'if [ -n "$U" ] && [ -r /etc/os-release ]; then',
   "  ID=\"$(sed -n 's/^ID=//p' /etc/os-release | head -n 1 | tr -d '\"')\"",
   "  VER=\"$(sed -n 's/^VERSION_ID=//p' /etc/os-release | head -n 1 | tr -d '\"')\"",
@@ -196,7 +188,7 @@ export const STAGE_AS_ROOT = [
   `printf '%s\\n' ${STAGE_RECEIVED_LINE}`,
   "IFS= read -r go || exit 6",
   `[ "$go" = ${STAGE_INSTALL_LINE} ] || exit 6`,
-  '/bin/sh -c "$3" firstmate "$deb" "$sum"',
+  '/bin/sh -c "$3" gm "$deb" "$sum"',
 ].join("\n");
 
 /**
@@ -212,22 +204,13 @@ export function sudoStageCommand(
   const sudo = needsPassword
     ? ["sudo", "-S", "-p", SUDO_PROMPT_ARGUMENT, "--"]
     : ["sudo", "-n", "--"];
-  return [
-    ...sudo,
-    "/bin/sh",
-    "-c",
-    STAGE_AS_ROOT,
-    "firstmate",
-    String(size),
-    sha256,
-    INSTALL_AS_ROOT,
-  ];
+  return [...sudo, "/bin/sh", "-c", STAGE_AS_ROOT, "gm", String(size), sha256, INSTALL_AS_ROOT];
 }
 
 /**
  * Starts the installed package's join. The home writes one line, the link,
  * and this pipes it to the package. No copy is kept in the work folder.
- * The captain agreed on the home (`--agreed`), so nobody there is asked:
+ * The person agreed on the home (`--agreed`), so nobody there is asked:
  * with no copy the home sent, the join would ask its input, which holds
  * only the link, and decline.
  */

@@ -9,9 +9,9 @@ export const TASK_YES_REPORT = "Both runs completed; their output stayed private
 const quote = (word: string) => `'${word.replaceAll("'", "'\\''")}'`;
 
 /**
- * INF-10598's part 1: a crewmate on a computer that runs work asks Secrets to
+ * A helper on a computer that runs work asks Secrets to
  * run `upload.sh` with /bin/sh, and once that run completes, `check.sh` with
- * the same secret and, since INF-15946's part 2, another program, /bin/bash. Each run's end reaches it as a wake; after the second it
+ * the same secret and, since an earlier task, another program, /bin/bash. Each run's end reaches it as a wake; after the second it
  * reports. Only the model's choices stand in: the command, the home's card,
  * the allowance and the wakes are the app's own.
  */
@@ -32,8 +32,8 @@ export function taskYesElsewhere(cwd: string, reference: string): Scenario {
         ],
       };
     };
-    return ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-      if (isFirstmate || !wantsStream || !body.includes(TASK_YES_GOAL)) return undefined;
+    return ({ body, isGm, wantsStream, latestUserTail }) => {
+      if (isGm || !wantsStream || !body.includes(TASK_YES_GOAL)) return undefined;
       if (asked === 0) return inject("upload-run", "/bin/sh", "upload.sh");
       const { user } = sinceLastUser(body);
       const ended = user.includes(SECRETS_USE_ENDED_LEAD) && user.includes(": completed.");

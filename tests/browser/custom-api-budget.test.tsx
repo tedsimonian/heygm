@@ -10,7 +10,7 @@ import { shown } from "./devicesTab";
 
 /**
  * A custom connection's spending budget in its Edit form (docs/custom-api.md,
- * "A spending budget"; INF-9941's plan, part 2): a budget needs a price or
+ * "A spending budget"; a plan, part 2): a budget needs a price or
  * Free on every model, so Edit names a model with neither before anything
  * saves, and otherwise saves the connection, then its budget. The budget's
  * fields are typed into and Save is pressed from the keyboard.
@@ -44,13 +44,13 @@ const GATEWAY: CustomApiView = {
 /** Edit on `original`, typing a budget of $10 a day and pressing Save; what was sent. */
 async function editWithBudget(original: CustomApiView) {
   const bridge = fakeBridge({
-    "inf:accounts:custom:profiles": [],
-    "inf:accounts:custom:address": { destination: original.baseUrl, network: "public" },
-    "inf:accounts:custom:connect": (_input: CustomApiConnectInput) => ({
+    "gm:accounts:custom:profiles": [],
+    "gm:accounts:custom:address": { destination: original.baseUrl, network: "public" },
+    "gm:accounts:custom:connect": (_input: CustomApiConnectInput) => ({
       view: { ...original, accountId: undefined, draftId: "draft-gateway-1" },
     }),
-    "inf:accounts:custom:save": () => original,
-    "inf:accounts:custom:cancel": { ok: true },
+    "gm:accounts:custom:save": () => original,
+    "gm:accounts:custom:cancel": { ok: true },
   });
   Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const budgets: (AccountBudget | null)[] = [];
@@ -98,7 +98,7 @@ test("a custom connection's Edit names a model with no price and saves neither t
     await expect
       .poll(() => document.querySelector('[data-custom-error="budget"]')?.textContent)
       .toBe(m.settingsBudgetNeedsPrices({ models: "gateway-model" }));
-    expect(edit.bridge.requests("inf:accounts:custom:save")).toEqual([]);
+    expect(edit.bridge.requests("gm:accounts:custom:save")).toEqual([]);
     expect(edit.budgets).toEqual([]);
   } finally {
     edit.done();
@@ -116,7 +116,7 @@ test("a custom connection's Edit saves the connection, then its budget, once eve
   const edit = await editWithBudget(pricedGateway);
   try {
     await expect.poll(edit.closed).toBe(true);
-    expect(edit.bridge.requests("inf:accounts:custom:save")).toHaveLength(1);
+    expect(edit.bridge.requests("gm:accounts:custom:save")).toHaveLength(1);
     expect(edit.budgets).toEqual([{ usd: 10, period: "day" }]);
   } finally {
     edit.done();

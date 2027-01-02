@@ -84,7 +84,7 @@ export type ForgeChange = {
   squashSubject?: string;
   /** Plain text from the verified saved story, never its rendered description. */
   squashMessage?: string;
-  /** The branch the change targets, where the host names one (INF-1873). */
+  /** The branch the change targets, where the host names one. */
   base?: string;
 };
 
@@ -100,7 +100,7 @@ export { isRedCheckState } from "@shared/checkSnapshot";
 
 /**
  * One check, with when the host says it started and finished (epoch ms),
- * where it says so: the checks cell counts from them (INF-587).
+ * where it says so: the checks cell counts from them.
  */
 export type ForgeCheck = {
   name: string;
@@ -216,7 +216,7 @@ export type ForgeComment = { id: number; body: string };
 
 export type ForgePullOptions = { description?: true; recipients?: true };
 
-/** One pull request (a merge request on GitLab) read by its number, whatever its state (FI3-304). */
+/** One pull request (a merge request on GitLab) read by its number, whatever its state. */
 export type ForgePull = {
   url?: string;
   number: number;
@@ -289,7 +289,7 @@ export type ForgePull = {
  */
 export type ForgeBypass = "always" | "pull_requests_only" | "exempt" | "never" | null;
 
-/** One active rule set holding a branch, read for this sign-in (FI3-1571 piece 2). */
+/** One active rule set holding a branch, read for this sign-in. */
 export type ForgeRuleset = {
   id: number;
   name: string;
@@ -415,7 +415,7 @@ export class ForgeWriteError extends ForgeError {
  * the host said to call again: a wait on a fact the host gave, not a
  * verdict on what was asked. The host did nothing with the call. Its
  * failure stays `permission`, so a write is never retried as if nothing
- * happened; a timed read sends nothing before `resetAt` (INF-2149), and
+ * happened; a timed read sends nothing before `resetAt`, and
  * one refused again waits longer each time (`hostWaitAfter`).
  */
 export class ForgeAllowanceSpent extends ForgeError {
@@ -450,7 +450,7 @@ export class ForgeBaseMoved extends ForgeError {
  * The host answered that a branch does not exist there (`Forge.branchHead`):
  * the one failed read of a branch that says anything about the branch. Every
  * other failure is about the read, so a caller never takes one as a branch
- * that is gone (INF-17480). Its failure stays `refused`, the verdict a story
+ * that is gone. Its failure stays `refused`, the verdict a story
  * whose branch is not pushed yet was always refused with.
  */
 export class ForgeBranchMissing extends ForgeError {
@@ -596,7 +596,7 @@ export interface Forge {
   /**
    * The host's own words for why it has no runs, logs or release files,
    * where it keeps none of its own (Bitbucket Data Center, whose checks are
-   * build statuses another service posts); said to a crewmate that asks
+   * build statuses another service posts); said to a helper that asks
    * for one in place of the general refusal.
    */
   readonly noRunsWords?: string;
@@ -627,9 +627,9 @@ export interface Forge {
   defaultBranch(): Promise<string>;
   /**
    * Offer the branch as a proposed change; on a plain host this sends it up.
-   * `base` names the branch it targets where the host takes one (INF-1873);
+   * `base` names the branch it targets where the host takes one;
    * absent, the default branch. `source` names the ref this Mac holds the
-   * branch at when not under its own name (INF-2490), for a host that is
+   * branch at when not under its own name, for a host that is
    * sent the branch from here.
    */
   openChange(input: {
@@ -653,13 +653,13 @@ export interface Forge {
   branchHead?(branch: string): Promise<string>;
   /**
    * The page that shows what the pushed branch adds to the branch work goes
-   * into, for a change with no pull request of its own (INF-4196); absent
+   * into, for a change with no pull request of its own; absent
    * where the host has no such page.
    */
   branchPage?(branch: string, into?: string): Promise<string | null>;
   /**
    * Checks on the branch work goes into, and the commit they were read on
-   * (INF-833 Fix 4). Absent where the host cannot read a branch's checks
+   * (an earlier task Fix 4). Absent where the host cannot read a branch's checks
    * apart from a proposed change; the close of the named task remains the
    * resume there.
    */
@@ -675,21 +675,21 @@ export interface Forge {
   /**
    * The checks on `change.headSha`, the change's head version, read by the one
    * green rule; or, given `movedPast`, on another version an open repair was
-   * declared at (INF-685). The change's own checks never start on a version it
+   * declared at. The change's own checks never start on a version it
    * has moved past, so that reading carries no marker of them not having
-   * started (INF-988); a run on a branch still at that version may start there
-   * yet (`branchesAt`, INF-1185).
+   * started; a run on a branch still at that version may start there
+   * yet (`branchesAt`).
    */
   checks(change: ForgeChange, movedPast?: string): Promise<ForgeChecks>;
   /**
-   * The branches whose head is `sha` (INF-1185): the host starts a run - on a
+   * The branches whose head is `sha`: the host starts a run - on a
    * push, or one dispatched on a branch - only at a branch's head, so a
    * version no branch is at gets no new check. Throws when it cannot say.
    * Absent where the host cannot list them.
    */
   branchesAt?(sha: string): Promise<string[]>;
   /**
-   * Whether the host holds `sha` as that exact full commit id (INF-1184):
+   * Whether the host holds `sha` as that exact full commit id:
    * false when it holds no such commit, as for a mistyped, shortened or
    * unpushed id; throws when it cannot say. Absent where the host cannot
    * look a commit up.
@@ -743,7 +743,7 @@ export interface Forge {
   /**
    * Whether the project's checks read the review record the app writes at
    * the end of a story, from its default branch's check files (docs/forge.md,
-   * "No-mistakes' attestation"). A read the host refuses answers false. Absent on a
+   * "The Careful record"). A read the host refuses answers false. Absent on a
    * host where the app writes no record.
    */
   checksReadRecord?(): Promise<boolean>;
@@ -773,7 +773,7 @@ export interface Forge {
   /**
    * Approve pull request `number` at version `head` with a review that says
    * nothing more, under the person's own sign-in: what an outside pull
-   * request's author sees at the captain's click when it joins the next
+   * request's author sees at the person's click when it joins the next
    * batch (docs/forge.md, "An outside pull request in a batch"). Sent once;
    * the caller never repeats one whose outcome is unknown.
    */
@@ -811,7 +811,7 @@ export interface Forge {
   deleteComment?(number: number, id: number): Promise<void>;
   /**
    * The active rule sets that hold `branch`, each with whether this sign-in
-   * may skip it. GitHub only (FI3-1571 piece 2); absent elsewhere.
+   * may skip it. GitHub only; absent elsewhere.
    */
   branchRules?(branch: string): Promise<ForgeRuleset[]>;
   /**
@@ -825,7 +825,7 @@ export interface Forge {
   /**
    * Merge the change with squash past the rules this sign-in may skip, only
    * while its head is still `headSha`, and read the result. Sent once and
-   * never retried; only the captain's click on its card calls it.
+   * never retried; only the person's click on its card calls it.
    */
   putInSkippingRules?(change: ForgeChange, headSha: string): Promise<ForgeSkipMerge>;
   close(change: ForgeChange): Promise<void>;
@@ -845,7 +845,7 @@ export function isFullCommitId(sha: string): boolean {
 export function describeCheckState(
   check: Pick<ForgeCheck, "state" | "manual" | "expected" | "failureAllowed" | "status">,
 ): string {
-  // i18n-exempt: a tool's words, served to the crew
+  // i18n-exempt: a tool's words, served to the studio
   if (check.expected) return "expected / required by a rule on the base branch, not reported";
   if (check.manual) return "manual / waiting for a person to start it";
   if (check.failureAllowed) {

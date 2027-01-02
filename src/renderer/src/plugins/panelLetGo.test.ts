@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { FeedLine } from "@shared/feed";
 import type { PersonalStoreChange } from "@shared/personal/manifest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -233,20 +233,20 @@ describe("the let-go rule over every order of events", () => {
 
 const LINE: FeedLine = {
   kind: "ok",
-  text: "INF-12 merged: Fixed the footer.",
+  text: "HGM-12 merged: Fixed the footer.",
   at: 1_766_000_000_000,
-  taskKey: "INF-12",
+  taskKey: "HGM-12",
   event: "landed",
 };
 const NEXT_LINE: FeedLine = {
   kind: "info",
-  text: "Started INF-13.",
+  text: "Started HGM-13.",
   at: 1_766_000_060_000,
 };
-const NEW_FEED_LINE: FmEvent = { type: "firstmate_note", text: "Started INF-13." };
+const NEW_FEED_LINE: GmEvent = { type: "gm_note", text: "Started HGM-13." };
 
 function feedApi(initial: FeedLine[]) {
-  const listeners = new Set<(event: FmEvent) => void>();
+  const listeners = new Set<(event: GmEvent) => void>();
   let lines = initial;
   const api: ReadApi = {
     read: async () => lines,
@@ -258,7 +258,7 @@ function feedApi(initial: FeedLine[]) {
   };
   return {
     executor: new ReadExecutor(api),
-    write(next: FeedLine[], event: FmEvent) {
+    write(next: FeedLine[], event: GmEvent) {
       lines = next;
       for (const listener of listeners) listener(event);
     },
@@ -339,7 +339,7 @@ describe("the reads of a page let go", () => {
   });
 });
 
-/** A personal panel's store, as the window hears its changes (`inf:plugins:db`). */
+/** A personal panel's store, as the window hears its changes (`gm:plugins:db`). */
 function storeChanges() {
   const listeners = new Set<(change: PersonalStoreChange) => void>();
   return {

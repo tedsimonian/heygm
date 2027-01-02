@@ -4,12 +4,12 @@ import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { writeInstalled } from "../helper/background";
-import { beginTrial, endTrial, setAside, setAsidePath } from "../helper/updateTrial";
+import { writeInstalled } from "../workMode/background";
+import { beginTrial, endTrial, setAside, setAsidePath } from "../workMode/updateTrial";
 import { buildDownloadUrl, buildUpdateTarget } from "./updateChannels";
 import { createInstalledUpdateChecker, WINDOWS_COPY_LOOK_MS } from "./updateChecker";
 
-// INF-12171's approved plan, part 2 item 8 ("Give the Windows work its own
+// An approved plan, part 2 item 8 ("Give the Windows work its own
 // copy, as on a Mac"): a Windows window follows the home's version by its
 // installer only while the work there keeps a copy of its own, which the
 // installer never ends (docs/view.md, "Following the home's version"). Its
@@ -22,7 +22,7 @@ const INSTALLER = "the home's version's Windows installer";
 const sha256Of = (text: string) => createHash("sha256").update(text).digest("hex");
 
 function windowsWindow(keepsOwnCopy: () => boolean) {
-  const userDataDir = join(scratchDir("inf-windows-follow-"), "data");
+  const userDataDir = join(scratchDir("gm-windows-follow-"), "data");
   mkdirSync(userDataDir);
   const name = `HeyGM-${HOME_VERSION}-windows-x64-setup.exe`;
   const url = buildDownloadUrl(HOME_VERSION, name);
@@ -91,7 +91,7 @@ describe("a Windows window that also runs a home's work follows the home's versi
     expect(f.asked).toContain(BUILDS);
   });
 
-  it("installs nothing when the work let its copy go while the crew's work was saved", async () => {
+  it("installs nothing when the work let its copy go while the studio's work was saved", async () => {
     let keeps = true;
     const f = windowsWindow(() => keeps);
     expect(await f.updates.follow?.(HOME_VERSION)).toEqual({ ok: true });
@@ -104,7 +104,7 @@ describe("a Windows window that also runs a home's work follows the home's versi
     expect(f.asked).toContain(f.url);
     expect(f.end).not.toHaveBeenCalled();
   });
-  // INF-12178's review, finding F3: the captain chose "Check again once the work keeps its
+  // A review, finding F3: the person chose "Check again once the work keeps its
   // copy, then follow when idle"; the work writes its copy from its own process.
   it("looks again until the work keeps a copy of its own, then says so once", () => {
     vi.useFakeTimers();
@@ -142,7 +142,7 @@ describe("a Windows window that also runs a home's work follows the home's versi
       vi.useRealTimers();
     }
   });
-  // INF-12178's review, findings F19 and F24: the first copy names itself in installed.json before
+  // A review, findings F19 and F24: the first copy names itself in installed.json before
   // its trial decides, and that trial goes back to the installed app the window's installer
   // replaces; a later trial goes back to the copy before, which the installer never touches.
   it("holds the follow and its look while the work's first copy is on trial, then follows once it ends", async () => {

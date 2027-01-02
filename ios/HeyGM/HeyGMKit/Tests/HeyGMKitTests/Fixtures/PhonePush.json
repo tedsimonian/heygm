@@ -77,7 +77,7 @@
     }
   },
   "glanced": {
-    "sealed": "OAEHpU-gFKlC3FpWV_R0Th1RBoJDCNu0EEufWaJdyBU89wqhb3zzUIRLBur5CXXUYEbjz5krm_CM7JgDbwEEW7FZMQn58XLlbXiJJL1Fdu776FwixLMpt_5apQZv6yXWVGsWQiGTFa7V5Ej89uAz-wwR3atUZTcgxJTUz8jqno4V_67DAhf-AESR05ZA64viwFE3YVcWSBFDWlT0NiFH9Iu4HMPYBhOGgiXZ6MANZFCS4tQmaZyBCeutMbBOuFc-hxCnofXMIo_KOf9LqwKVZi5FeSU1BssYpyu9Fzbm26am8aenN88veQJGkrIV-186Z9ci8W6Tm_ka0Sp0rj1qW0D-Dv0FCC03H1JOpv-gaRp_NHP7d1tMUOHuYAPNcfVlOq8ax-x4pDsT_Xfs0r3vFnwkpMxEOnn1D3P8_63uQIAq9vhNpUOfWAGYb7GP21cQkfiyRtgYllXp0NVuRXzuDWdpcmOdSDhB_Kzx5J4Y1dRXMDY8xtLYNcQibeVc3tfEi7JRNsTw6RIbZ2aq8NZkhJ0attbYxYeSj4ag9Y8yDWELaOmrLPtJD0ylu4WlF6wYkoiZKP2jikD73H7xHwMZXxJFfytINOpaJMIxbHWlwxHy5ahbScAipT-t2ZQw00GcT7WxFFGV6fFsYp5M-DGVzIB6gRgMFD8tETipSCvHMxPI8lJ4T8GXXcA2C5Qj0uM3__ca_O3rtionDrzt2jZ4pfbNM51x7upmJ2TPEQmPbHpO3LXLZ0IMbeKHn5z_cTxoHRSTKX_klcqpkraJA1-xjIvIxec_239o63Js2OY7Sw_VXsy9XuI72cqU8TrrLeibBqNhJp-U_boi8KOHUZ7-585qcp8owJ3D_etFBQpWi-VT--M-scZETF12IMGseAdXFtn5dHKsA4zHYTMFuVGYqK9XVxphp64lXt9F9Mpt-nvDN9hdhrhuz1AnQEHuPgfgMDXiMLHVo4Oeslk0U5rem9jUHGWh_QEZvQADc78rztHk4tsam-859HCsW0OjkkZPRL6wlV3NKUc",
+    "sealed": "HPXBeHM2e00eBI3hFcxKx-l63vwl3YBGwJKBqtLH9Qfib0X7jer9u4yEiSRCm4Hi-iPkCvJIrWBqyFNTMTr8bG52Sq7KtvXJlieGwzyv_PUfqNmhTLcCMdLmck2QK2VketdL1pI0Xj99nVtBIuUKJMsx6u31RXCXFeQN7scdaqepVKGFYE_NC3nA4-W6hiTdEE5K140qRnBEEr7PjK9AopoJQS8Y-DIdXhneYyFldnz3vUmayDbO1-xFcBHYNEEFqL1gz8NOQosXacwM8k8hJf-riJLQ_8W6bYKUoEluXTU2bimt4T86fG6iMzB8eeLNSzCTs2J14rlirgDNWL684em4fgFMdy4ExpGuDogH5Pqo5RTW7nWbNgJVrFgh3F-e56NWCZDcRxE2TEZsM5ma1Fu1mQKrBHppu4AFlO9DqvWzj8WNdJ832S3pHmW_bNRa7CU09HtYtSfyIV8wKa1AI40WI3qcBgqrm-WAokJ7jOEIrEyLEEk9Osf7ATsZDKSXpL5hdRl1YFjHfy9iWpw7QEUQX87rLVWlMqMdE_Im0UPzgIDwtUcS9-x5WYBo8_TQH1BqyRnSHeEq67Gb7yf7N9PmvYLiUpXaS2V1PIKmJ_xZ65MGarEcjQa6z1_U4s43k101UUXowBPgn4l326x8gINqfa8uVCah8y8XrG9BYiTxqbOkXdKlXud8pTZQNgjgq1PcYdMz4ETSZ-x77NczzyyQwy9HDU7cow9PDloEmVFXUSr-3klGDDqHTSfIzQ6L0xWq52JXxWTozxKVt-wQsgFQJrlQCNx7P0anZtSzr-53BpKiuKaBY9OqHKJXH3Annd2h4WYSgMthFrqNYGrwBLpMTzJzZaQtbjlMDCJzwGI9Qrf1uA0B5CGeIRCvXZF8kIWWQa1OV9vOl1tCO-YiCwqnqy7yP1fczZgc6vbqBFcgSIugV_1PwQD1Fw-MdGb6yaTs_oVHNc3wGywG3vl6cQ1vTGBDJOUUGt4aY9330JRADsmvjW9ljGxEGr3u-BhW",
     "opens": {
       "v": 1,
       "kind": "card",
@@ -94,7 +94,7 @@
           {
             "id": "card-1",
             "task": "t-1",
-            "key": "INF-1",
+            "key": "HGM-1",
             "title": "Answer the harbour master",
             "ask": "note",
             "project": "HeyGM"
@@ -108,8 +108,8 @@
             "project": "Harbour"
           },
           {
-            "id": "card-fm",
-            "title": "First mate's note",
+            "id": "card-gm",
+            "title": "GM's note",
             "ask": "note"
           },
           {
@@ -124,12 +124,12 @@
         "tasks": [
           {
             "id": "t-2",
-            "key": "INF-2",
+            "key": "HGM-2",
             "title": "Port the row's word"
           },
           {
             "id": "t-4",
-            "key": "INF-4",
+            "key": "HGM-4",
             "title": "Sink the piles"
           },
           {
@@ -142,7 +142,7 @@
     }
   },
   "glancedWithdrawal": {
-    "sealed": "QvzXSlCQ2EX3Bkp7bDyHk5Gw32tAM_XSah0g5xR0n6OM4-omCYzOEMAjuJHJzzbHi6Ix0N1a5M86YtCaNR032rutvMt8l-duCLcXCav-1WULJdeOdhuzKw7pcmQGnJs1cDtrQhT0o0N8sHkoWd2KyLVjBqDjyzyeXMDIDxvMiDxikMvtPdD3IOtYEonrBRnZF82H6vyDrP7GfXhZNzRfsejf8B4DThJ5rtriCCOUL3QMV6SjMam1pCEDcAV2mN8ZveuoOlGy0PdjPUOdTVrF4mXLb01xkkHgJmprZ6V88Oq11HoYqfZ_RGMb0ym72gKHNFB6hMjU_KKdc_Ml4yCF-m327oprobBGP1il-mI1ehb0o674PSJenLxUssY8Ra3jldwfEEBIrzXVACTiKZ65J0kY5ttajU925EWkhnQcYQqCiq0VXiAfMOjNmTFKMPuiqMYVBxZp9Jr7yl0lSghIilU5fMIbNXfgqjzHrKksVP3N6x_OYCVLScryU3f4MRWme6igKG8lmQhkFZJHDLBi5tyt0LpPAeBhL2_-7n9OLVPKsxUHBz-jRmviuoYttk1hLoCML5LRpMA9IyCBe_CpjyAzY4CxABizR6iHgSO2sl_COWSF2QqdMz1pEwisjxTh5WkNyqxJWrrKzWsZ5gCbD840ZNyBdZDcOpQkdQDX-h3qzrcECGuh2R0sywC81VuwfK8wv4npzvwdkigTHt5UhxyXl-X9n_95Wi4rEuMaXcjze2Vs6gJTm2Hkf8JGUmJGzSbZfoRW75RkzB3v_HB69xczxmAEgyKvWBv58J9OHTUiXZ2G3b5tv-S-99oIMeRGyMjiTMpzay3Wu0XIv92XHHHuhhQH5cjQT4xdp2e2033hi3oRsTpx7Q3aXey97XA2TXtrCSXxOJCHLSmMcwsTHQfxoA_38CRy2XQXk78bplK-o9rfZmF5Z3kdfvzndm6PltnQkbkhsWfLoxbUipcG",
+    "sealed": "S6XwXX_tq7tLbuNShLyphgSCTEe8YzeS7ICFoAkUN52-KiIlSgBuBO5aUQfGxUmy5ZTCPYPuvprnlZogj3VpYeVlfav65PQpAvQhUskdk6XZb8GLe82ubbuqbcj91OJTeBlggKWr6nF59ueZZiYfaWSOwhraifqqpv1guNhc-DAG-mVZqJaWIgBT1TvlFJukJ47wZTb7C_6weTuJHoZsrJ2ZPtxcg6QShG4eqbEyTqhKIG46WdaFmPM99B3xkhkTSRG1OUyG_IgvfYZoi2IO17iiIfYBniWa7OMcaOk4ooqpkCTy9fnEFN3Je2QuQ4tCtHhQv7ORygjCXLJzeGFotBMKwUXA6d3hd9Y3sV-IJCLOnQ2YF6UUzliw6j0ztCl0yIdH13Xlg-nqBy52aDUx2JjEV3PGRYePA1hGm7A8CFeT4Dhwj1O4WAJ-vIq5Bshlyio9tGssC9Vk74cSf21-9YTw27-QHXXRPikDWR4_DTiy7W-42qn1P-_x2Sw9v5fH1WDpxwy8Fnqni5VJhH-byeJdqHy0fpu4sf1BuBoaaBKRg9fOkBQUr5qyPBtXEw8dhkMdbArnkVts04HTJxOw-KtJqFD7R8gFYoFdOTx1pSV6F8lVP6b6PwrNnZmLpOH06D0n0SqWIcG6t62tZsDjSNljCwGlv0LBZAVBrT7JjGCFJVH4nhl6kKEHRrLrw_HoIUbq4oXrKmn5uck4n2gnpzk5CYBJSLyV79M5lG-s7BxmoHKUy7MVBPHDrJSiNBpkFF193Bl5Yo1-YocIZQ8BwYnH3mc98EiJTUOUqQmcendDvfBHFhfyHhmr4FCT-rTFfy15Q6W-TT1pYMClnA5DqegdVS0yRF0gYqPZun7NyygHmRrmO3jM-ZwRVHhBVeNs9uQ7C2Gv4GomtFrAl6mr04I4a-DIUDrkClfBU4-CK31YedU5TpMcgSRi6Le9M0bAc1qCV6C7nQ",
     "opens": {
       "v": 1,
       "kind": "withdraw",
@@ -163,7 +163,7 @@
           {
             "id": "card-1",
             "task": "t-1",
-            "key": "INF-1",
+            "key": "HGM-1",
             "title": "Answer the harbour master",
             "ask": "note",
             "project": "HeyGM"
@@ -177,8 +177,8 @@
             "project": "Harbour"
           },
           {
-            "id": "card-fm",
-            "title": "First mate's note",
+            "id": "card-gm",
+            "title": "GM's note",
             "ask": "note"
           },
           {
@@ -193,12 +193,12 @@
         "tasks": [
           {
             "id": "t-2",
-            "key": "INF-2",
+            "key": "HGM-2",
             "title": "Port the row's word"
           },
           {
             "id": "t-4",
-            "key": "INF-4",
+            "key": "HGM-4",
             "title": "Sink the piles"
           },
           {

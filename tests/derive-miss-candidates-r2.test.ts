@@ -16,7 +16,7 @@ import { scratchDir } from "./helpers/scratchDirs";
  * C2 consuming R2's forward events (supervision coverage W2): the fixture is
  * written through the app's own migrations and its one task writer -
  * `TaskService.turns.recordSteer` / `recordInterrupt` / `recordDecision` are exactly
- * what the crew control plane and `DecisionCapture` call - and the REAL CLI
+ * what the studio control plane and `DecisionCapture` call - and the REAL CLI
  * derives over it. Only the rows are ours.
  */
 
@@ -44,7 +44,7 @@ function insertOutcome(
   row: {
     taskId: string;
     wake: string;
-    verdict: "routine" | "captain";
+    verdict: "routine" | "person";
     summary: string;
     at: number;
   },
@@ -60,7 +60,7 @@ function insertOutcome(
 
 function decision(input: {
   id: string;
-  role: "supervision" | "firstmate";
+  role: "supervision" | "gm";
   at: number;
   tasks: string[];
   outcomeId?: number | null;
@@ -77,7 +77,7 @@ function decision(input: {
     startedAt: input.at - 1000,
     endedAt: input.at,
     producer: {
-      actor: input.role === "supervision" ? "supervisor" : "firstmate",
+      actor: input.role === "supervision" ? "supervisor" : "gm",
       role: input.role,
       model: { provider: "mock", id: "m" },
       accountId: null,
@@ -93,7 +93,7 @@ function decision(input: {
         parentEntryId: null,
         frame: "v1",
         segments: [
-          ...(input.role === "firstmate" ? [{ kind: "context" as const, length: 5 }] : []),
+          ...(input.role === "gm" ? [{ kind: "context" as const, length: 5 }] : []),
           ...(input.wakeInboxIds ?? []).map((inboxId) => ({
             kind: "wake" as const,
             length: 5,
@@ -116,7 +116,7 @@ function decision(input: {
       })),
       cards: input.cards ?? [],
       tasks: input.tasks,
-      verdict: input.role === "supervision" ? "captain" : null,
+      verdict: input.role === "supervision" ? "person" : null,
       outcomeId: input.outcomeId ?? null,
       handoffInboxId: input.handoffInboxId ?? null,
     },
@@ -166,7 +166,7 @@ function buildBase(): {
   for (const id of ["t-card", "t-tool", "t-abort", "t-quiet", "t-escalated"]) {
     insertOutcome(db, {
       taskId: id,
-      wake: `[fm-op] helper 1 reported on task ${id} "${id}": progress.`,
+      wake: `[gm-op] helper 1 reported on task ${id} "${id}": progress.`,
       verdict: "routine",
       summary: "Progressing.",
       at: T0,
@@ -180,8 +180,8 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     const { db } = buildBase();
     insertOutcome(db, {
       taskId: "t-escalated",
-      wake: '[fm-op] helper 1 reported on task t-escalated "t-escalated": red CI.',
-      verdict: "captain",
+      wake: '[gm-op] helper 1 reported on task t-escalated "t-escalated": red CI.',
+      verdict: "person",
       summary: "CI is red.",
       at: T0 + 10 * MINUTE,
     });
@@ -204,27 +204,27 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     }
     expect(readFileSync(escalations, "utf8")).toBe("");
     expect(stderr).not.toContain("escalations followed");
-    expect(stderr).toContain("evidence: captain_escalation=1");
+    expect(stderr).toContain("evidence: person_escalation=1");
   });
 
-  it("reads captain card and task card steers, Firstmate tool steers and captain interrupts as direct control, and follows the handoff", () => {
+  it("reads person card and task card steers, GM tool steers and person interrupts as direct control, and follows the handoff", () => {
     const { db, tasks, setNow } = buildBase();
 
-    // Counted: the captain steers via a card, the Firstmate via its tool, the captain aborts.
+    // Counted: the person steers via a card, the GM via its tool, the person aborts.
     setNow(T0 + 5 * MINUTE);
     tasks.turns.recordSteer("t-card", {
       text: "use the blue one",
-      actor: "captain",
+      actor: "person",
       outcome: "queued-next-turn",
       via: "card",
       decision: null,
       cardId: "card-t-card-1",
       inboxId: 11,
     });
-    // The task card's Continue is the captain's own steer too (FI3-695).
+    // The task card's Continue is the person's own steer too.
     tasks.turns.recordSteer("t-card", {
       text: "carry on",
-      actor: "captain",
+      actor: "person",
       outcome: "queued-next-turn",
       via: "task-card",
       decision: null,
@@ -234,30 +234,30 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     setNow(T0 + 6 * MINUTE);
     tasks.turns.recordSteer("t-tool", {
       text: "rebase first",
-      actor: "firstmate",
+      actor: "gm",
       outcome: "mid-turn",
       via: "tool",
-      decision: "fm-steerer",
+      decision: "gm-steerer",
       cardId: null,
       inboxId: 12,
     });
     setNow(T0 + 7 * MINUTE);
     tasks.turns.recordInterrupt("t-abort", {
-      actor: "captain",
+      actor: "person",
       mode: "interrupt",
       effect: "requested",
       via: "shell",
       decision: null,
     });
     tasks.turns.recordInterrupt("t-abort", {
-      actor: "captain",
+      actor: "person",
       mode: "interrupt",
       effect: "aborted-turn",
       via: "shell",
       decision: null,
     });
 
-    // Not counted: supervision's own steer, and the Firstmate interrupting on its own call.
+    // Not counted: supervision's own steer, and the GM interrupting on its own call.
     setNow(T0 + 8 * MINUTE);
     tasks.turns.recordSteer("t-quiet", {
       text: "carry on",
@@ -269,17 +269,17 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
       inboxId: 13,
     });
     tasks.turns.recordInterrupt("t-quiet", {
-      actor: "firstmate",
+      actor: "gm",
       mode: "interrupt",
       effect: "aborted-turn",
       via: "tool",
-      decision: "fm-x",
+      decision: "gm-x",
     });
     // Not subsequent: a steer before the routine verdict.
     setNow(T0 - MINUTE);
     tasks.turns.recordSteer("t-quiet", {
       text: "earlier",
-      actor: "captain",
+      actor: "person",
       outcome: "mid-turn",
       via: "card",
       decision: null,
@@ -287,12 +287,12 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
       inboxId: 14,
     });
 
-    // A later captain verdict on t-escalated, handed to the Firstmate as inbox row 501,
-    // which a Firstmate decision consumed by raising a card.
-    const captainId = insertOutcome(db, {
+    // A later person verdict on t-escalated, handed to the GM as inbox row 501,
+    // which a GM decision consumed by raising a card.
+    const personId = insertOutcome(db, {
       taskId: "t-escalated",
-      wake: '[fm-op] helper 1 reported on task t-escalated "t-escalated": red CI.',
-      verdict: "captain",
+      wake: '[gm-op] helper 1 reported on task t-escalated "t-escalated": red CI.',
+      verdict: "person",
       summary: "CI is red.",
       at: T0 + 10 * MINUTE,
     });
@@ -302,28 +302,28 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
         role: "supervision",
         at: T0 + 10 * MINUTE,
         tasks: ["t-escalated"],
-        outcomeId: captainId,
+        outcomeId: personId,
         handoffInboxId: 501,
         wakeInboxIds: [500],
       }),
     );
     tasks.turns.recordDecision(
       decision({
-        id: "fm-consumer",
-        role: "firstmate",
+        id: "gm-consumer",
+        role: "gm",
         at: T0 + 11 * MINUTE,
         tasks: ["t-escalated"],
         wakeInboxIds: [499, 501],
-        cards: ["card-fm-ci"],
-        toolCalls: ["crew_status", "emit_card"],
+        cards: ["card-gm-ci"],
+        toolCalls: ["studio_status", "emit_card"],
       }),
     );
-    // A second escalation the Firstmate answered by steering, and a third nobody has consumed yet.
+    // A second escalation the GM answered by steering, and a third nobody has consumed yet.
     setNow(T0 + 20 * MINUTE);
     const steeredId = insertOutcome(db, {
       taskId: "t-tool",
-      wake: "[fm-op] helper 1 reported on task t-tool: stuck.",
-      verdict: "captain",
+      wake: "[gm-op] helper 1 reported on task t-tool: stuck.",
+      verdict: "person",
       summary: "Stuck.",
       at: T0 + 20 * MINUTE,
     });
@@ -339,28 +339,28 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     );
     tasks.turns.recordDecision(
       decision({
-        id: "fm-2",
-        role: "firstmate",
+        id: "gm-2",
+        role: "gm",
         at: T0 + 21 * MINUTE,
         tasks: ["t-tool"],
         wakeInboxIds: [601],
-        toolCalls: ["steer_crewmate"],
+        toolCalls: ["steer_helper"],
       }),
     );
     setNow(T0 + 21 * MINUTE);
     tasks.turns.recordSteer("t-tool", {
       text: "try again",
-      actor: "firstmate",
+      actor: "gm",
       outcome: "mid-turn",
       via: "tool",
-      decision: "fm-2",
+      decision: "gm-2",
       cardId: null,
       inboxId: 602,
     });
     const pendingId = insertOutcome(db, {
       taskId: "t-card",
-      wake: "[fm-op] helper 1 reported on task t-card: help.",
-      verdict: "captain",
+      wake: "[gm-op] helper 1 reported on task t-card: help.",
+      verdict: "person",
       summary: "Help.",
       at: T0 + 30 * MINUTE,
     });
@@ -380,7 +380,7 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     const escalationsOut = join(dir, "escalations.jsonl");
     const { code, stderr } = run([
       "--db",
-      join(dir, "firstmate.db"),
+      join(dir, "gm.db"),
       "--out",
       out,
       "--escalations-out",
@@ -394,7 +394,7 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
         expect.objectContaining({
           kind: "direct_control",
           event_kind: "steered",
-          actor: "captain",
+          actor: "person",
           via: "card",
           card_id: "card-t-card-1",
           effect: "queued-next-turn",
@@ -402,7 +402,7 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
         expect.objectContaining({
           kind: "direct_control",
           event_kind: "steered",
-          actor: "captain",
+          actor: "person",
           via: "task-card",
           effect: "queued-next-turn",
         }),
@@ -412,15 +412,15 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
       [
         expect.objectContaining({
           event_kind: "steered",
-          actor: "firstmate",
+          actor: "gm",
           via: "tool",
-          decision: "fm-steerer",
+          decision: "gm-steerer",
         }),
         expect.objectContaining({
           event_kind: "steered",
-          actor: "firstmate",
+          actor: "gm",
           via: "tool",
-          decision: "fm-2",
+          decision: "gm-2",
         }),
       ],
     );
@@ -429,7 +429,7 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
       expect.objectContaining({
         kind: "direct_control",
         event_kind: "interrupted",
-        actor: "captain",
+        actor: "person",
         effect: "aborted-turn",
       }),
     ]);
@@ -437,15 +437,15 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
 
     const escalated = byTask
       .get("t-escalated")
-      ?.evidence.find((item) => item.kind === "captain_escalation");
+      ?.evidence.find((item) => item.kind === "person_escalation");
     expect(escalated?.escalation_outcome).toEqual({
       supervision_decision: "sv-esc",
       handoff_inbox_id: 501,
-      firstmate_decision: "fm-consumer",
+      gm_decision: "gm-consumer",
       class: "card",
       outcome: "clean",
-      cards: ["card-fm-ci"],
-      tool_calls: ["crew_status", "emit_card"],
+      cards: ["card-gm-ci"],
+      tool_calls: ["studio_status", "emit_card"],
       controls: [],
       at: T0 + 11 * MINUTE,
     });
@@ -465,7 +465,7 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
       ["t-card", "none"],
     ]);
     expect(escalations[1]?.escalation_outcome.controls).toEqual([
-      { kind: "steered", task_id: "t-tool", actor: "firstmate" },
+      { kind: "steered", task_id: "t-tool", actor: "gm" },
     ]);
     expect(stderr).toContain("escalations followed: 3 (card=1 steer=1 none=1)");
 
@@ -485,10 +485,10 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
 
   it("uses the acknowledged retry and preserves effects from released attempts", () => {
     const { db, tasks, setNow } = buildBase();
-    const captainId = insertOutcome(db, {
+    const personId = insertOutcome(db, {
       taskId: "t-escalated",
-      wake: "[fm-op] helper reported a retryable failure.",
-      verdict: "captain",
+      wake: "[gm-op] helper reported a retryable failure.",
+      verdict: "person",
       summary: "Needs GM handling.",
       at: T0 + 10 * MINUTE,
     });
@@ -498,18 +498,18 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
         role: "supervision",
         at: T0 + 10 * MINUTE,
         tasks: ["t-escalated"],
-        outcomeId: captainId,
+        outcomeId: personId,
         handoffInboxId: 801,
       }),
     );
     tasks.turns.recordDecision(
       decision({
-        id: "fm-released",
-        role: "firstmate",
+        id: "gm-released",
+        role: "gm",
         at: T0 + 11 * MINUTE,
         tasks: ["t-escalated"],
         wakeInboxIds: [801],
-        toolCalls: ["steer_crewmate"],
+        toolCalls: ["steer_helper"],
         outcome: "failed",
         inbox: "released",
       }),
@@ -517,21 +517,21 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     setNow(T0 + 11 * MINUTE);
     tasks.turns.recordSteer("t-escalated", {
       text: "preserve this guidance",
-      actor: "firstmate",
+      actor: "gm",
       outcome: "mid-turn",
       via: "tool",
-      decision: "fm-released",
+      decision: "gm-released",
       cardId: null,
       inboxId: 802,
     });
     tasks.turns.recordDecision(
       decision({
-        id: "fm-retry",
-        role: "firstmate",
+        id: "gm-retry",
+        role: "gm",
         at: T0 + 12 * MINUTE,
         tasks: ["t-escalated"],
         wakeInboxIds: [801],
-        cards: ["card-fm-retry"],
+        cards: ["card-gm-retry"],
         toolCalls: ["emit_card"],
         inbox: "acked",
       }),
@@ -542,7 +542,7 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     expect(
       run([
         "--db",
-        join(dir, "firstmate.db"),
+        join(dir, "gm.db"),
         "--out",
         join(dir, "retry-candidates.jsonl"),
         "--escalations-out",
@@ -550,17 +550,17 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
       ]).code,
     ).toBe(0);
     const outcome = readJsonl<EscalationRecord>(escalationsOut).find(
-      (row) => row.outcome_id === captainId,
+      (row) => row.outcome_id === personId,
     )?.escalation_outcome;
     expect(outcome).toEqual({
       supervision_decision: "sv-retry",
       handoff_inbox_id: 801,
-      firstmate_decision: "fm-retry",
+      gm_decision: "gm-retry",
       class: "card",
       outcome: "clean",
-      cards: ["card-fm-retry"],
-      tool_calls: ["steer_crewmate", "emit_card"],
-      controls: [{ kind: "steered", task_id: "t-escalated", actor: "firstmate" }],
+      cards: ["card-gm-retry"],
+      tool_calls: ["steer_helper", "emit_card"],
+      controls: [{ kind: "steered", task_id: "t-escalated", actor: "gm" }],
       at: T0 + 12 * MINUTE,
     });
   });
@@ -569,7 +569,7 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     const { db, tasks, setNow } = buildBase();
     setNow(T0 + 23 * 60 * MINUTE);
     tasks.turns.recordInterrupt("t-abort", {
-      actor: "captain",
+      actor: "person",
       mode: "interrupt",
       effect: "requested",
       via: "shell",
@@ -577,7 +577,7 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     });
     setNow(T0 + 25 * 60 * MINUTE);
     tasks.turns.recordInterrupt("t-abort", {
-      actor: "captain",
+      actor: "person",
       mode: "interrupt",
       effect: "aborted-turn",
       via: "shell",
@@ -586,7 +586,7 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     db.close();
 
     const out = join(dir, "window-edge.jsonl");
-    expect(run(["--db", join(dir, "firstmate.db"), "--out", out]).code).toBe(0);
+    expect(run(["--db", join(dir, "gm.db"), "--out", out]).code).toBe(0);
     const candidate = readJsonl<CandidateMiss>(out).find((row) => row.task_id === "t-abort");
     expect(candidate?.evidence).toEqual([
       expect.objectContaining({

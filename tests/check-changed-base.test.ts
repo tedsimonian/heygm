@@ -4,7 +4,7 @@ import { changeBase } from "../scripts/check-changed.ts";
 import { batchedProject } from "./helpers/batchedProject";
 
 /**
- * INF-9183: `pnpm check:changed` measured a branch rebuilt on an open batch's
+ * `pnpm check:changed` measured a branch rebuilt on an open batch's
  * version from where it left main, so the size headroom refused a file only
  * the batch's own commit had grown, and the branch check, which starts at the
  * batch version, would not. Each case drives real git

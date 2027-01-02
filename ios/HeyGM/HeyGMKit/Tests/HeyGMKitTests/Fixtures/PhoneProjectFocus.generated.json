@@ -4,8 +4,8 @@
     "tasks": [
       {
         "id": "t-1",
-        "key": "INF-1",
-        "projectId": "p-inf",
+        "key": "HGM-1",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Answer the harbour master",
@@ -27,7 +27,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -40,13 +40,13 @@
         "closedAt": null,
         "workPosture": {
           "state": "inactive",
-          "reason": "captain"
+          "reason": "person"
         }
       },
       {
         "id": "t-2",
-        "key": "INF-2",
-        "projectId": "p-inf",
+        "key": "HGM-2",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Port the row's word",
@@ -68,7 +68,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -86,8 +86,8 @@
       },
       {
         "id": "t-3",
-        "key": "INF-3",
-        "projectId": "p-inf",
+        "key": "HGM-3",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Rebuild the pier",
@@ -109,7 +109,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -127,8 +127,8 @@
       },
       {
         "id": "t-4",
-        "key": "INF-4",
-        "projectId": "p-inf",
+        "key": "HGM-4",
+        "projectId": "p-gm",
         "parentId": "t-3",
         "kind": "work",
         "title": "Sink the piles",
@@ -150,7 +150,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -191,7 +191,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -204,7 +204,7 @@
         "closedAt": null,
         "workPosture": {
           "state": "inactive",
-          "reason": "captain"
+          "reason": "person"
         }
       },
       {
@@ -232,7 +232,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -245,7 +245,7 @@
         "closedAt": null,
         "workPosture": {
           "state": "inactive",
-          "reason": "captain"
+          "reason": "person"
         }
       },
       {
@@ -273,7 +273,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -314,7 +314,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -327,7 +327,7 @@
         "closedAt": null,
         "workPosture": {
           "state": "inactive",
-          "reason": "captain"
+          "reason": "person"
         }
       },
       {
@@ -369,8 +369,8 @@
       },
       {
         "id": "t-10",
-        "key": "INF-10",
-        "projectId": "p-inf",
+        "key": "HGM-10",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Mark the old wreck",
@@ -406,8 +406,8 @@
       },
       {
         "id": "t-11",
-        "key": "INF-11",
-        "projectId": "p-inf",
+        "key": "HGM-11",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Contribute the widget fix upstream",
@@ -429,7 +429,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -471,7 +471,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -484,14 +484,14 @@
         "closedAt": null,
         "workPosture": {
           "state": "idle",
-          "reason": "captain",
+          "reason": "person",
           "putOff": "word"
         }
       },
       {
         "id": "t-13",
-        "key": "INF-13",
-        "projectId": "p-inf",
+        "key": "HGM-13",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Wait for the pier checks",
@@ -513,7 +513,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -554,7 +554,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -596,7 +596,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -632,14 +632,14 @@
           "ready": false
         },
         "blockedBy": [
-          "INF-2"
+          "HGM-2"
         ],
         "blocks": [],
         "children": {
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -657,8 +657,8 @@
       },
       {
         "id": "t-17",
-        "key": "INF-17",
-        "projectId": "p-inf",
+        "key": "HGM-17",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Retry the tide table",
@@ -680,7 +680,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -721,7 +721,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -739,8 +739,8 @@
       },
       {
         "id": "t-19",
-        "key": "INF-19",
-        "projectId": "p-inf",
+        "key": "HGM-19",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Plan the next pier",
@@ -773,13 +773,13 @@
         "updatedAt": 1793984340000,
         "startedAt": null,
         "closedAt": null,
-        "firstmate": "handed"
+        "gm": "handed"
       }
     ],
     "projects": [
       {
-        "id": "p-inf",
-        "key": "INF",
+        "id": "p-gm",
+        "key": "HGM",
         "name": "HeyGM",
         "archived": false,
         "repo": {
@@ -915,8 +915,8 @@
     "tasks": [
       {
         "id": "t-1",
-        "key": "INF-1",
-        "projectId": "p-inf",
+        "key": "HGM-1",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Answer the harbour master",
@@ -938,7 +938,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -951,13 +951,13 @@
         "closedAt": null,
         "workPosture": {
           "state": "inactive",
-          "reason": "captain"
+          "reason": "person"
         }
       },
       {
         "id": "t-2",
-        "key": "INF-2",
-        "projectId": "p-inf",
+        "key": "HGM-2",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Port the row's word",
@@ -979,7 +979,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -997,8 +997,8 @@
       },
       {
         "id": "t-3",
-        "key": "INF-3",
-        "projectId": "p-inf",
+        "key": "HGM-3",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Rebuild the pier",
@@ -1020,7 +1020,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -1038,8 +1038,8 @@
       },
       {
         "id": "t-4",
-        "key": "INF-4",
-        "projectId": "p-inf",
+        "key": "HGM-4",
+        "projectId": "p-gm",
         "parentId": "t-3",
         "kind": "work",
         "title": "Sink the piles",
@@ -1061,7 +1061,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -1079,8 +1079,8 @@
       },
       {
         "id": "t-10",
-        "key": "INF-10",
-        "projectId": "p-inf",
+        "key": "HGM-10",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Mark the old wreck",
@@ -1116,8 +1116,8 @@
       },
       {
         "id": "t-11",
-        "key": "INF-11",
-        "projectId": "p-inf",
+        "key": "HGM-11",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Contribute the widget fix upstream",
@@ -1139,7 +1139,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -1158,8 +1158,8 @@
       },
       {
         "id": "t-13",
-        "key": "INF-13",
-        "projectId": "p-inf",
+        "key": "HGM-13",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Wait for the pier checks",
@@ -1181,7 +1181,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -1199,8 +1199,8 @@
       },
       {
         "id": "t-17",
-        "key": "INF-17",
-        "projectId": "p-inf",
+        "key": "HGM-17",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Retry the tide table",
@@ -1222,7 +1222,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -1240,8 +1240,8 @@
       },
       {
         "id": "t-19",
-        "key": "INF-19",
-        "projectId": "p-inf",
+        "key": "HGM-19",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
         "title": "Plan the next pier",
@@ -1274,13 +1274,13 @@
         "updatedAt": 1793984340000,
         "startedAt": null,
         "closedAt": null,
-        "firstmate": "handed"
+        "gm": "handed"
       }
     ],
     "projects": [
       {
-        "id": "p-inf",
-        "key": "INF",
+        "id": "p-gm",
+        "key": "HGM",
         "name": "HeyGM",
         "archived": false,
         "repo": {
@@ -1301,13 +1301,13 @@
   "lines": [
     {
       "kind": "spawn",
-      "taskKey": "INF-2",
+      "taskKey": "HGM-2",
       "text": "Started: Port the row's word",
       "at": 1793983860000
     },
     {
       "kind": "info",
-      "text": "First mate answered you",
+      "text": "GM answered you",
       "at": 1793983920000
     },
     {
@@ -1318,13 +1318,13 @@
     },
     {
       "kind": "spawn",
-      "taskKey": "INFRA-3",
-      "text": "Started: a key that only begins with INF",
+      "taskKey": "HGMX-3",
+      "text": "Started: a key that only begins with HGM",
       "at": 1793984040000
     },
     {
       "kind": "done",
-      "taskKey": "INF-77",
+      "taskKey": "HGM-77",
       "text": "Merged: a task the board no longer lists",
       "at": 1793984100000
     }
@@ -1332,8 +1332,8 @@
   "pills": {
     "projects": [
       {
-        "id": "p-inf",
-        "key": "INF",
+        "id": "p-gm",
+        "key": "HGM",
         "name": "HeyGM",
         "waiting": 1,
         "working": 3,
@@ -1459,8 +1459,8 @@
   "oneShown": false,
   "held": [
     {
-      "saved": "p-inf",
-      "held": "p-inf",
+      "saved": "p-gm",
+      "held": "p-gm",
       "oneHeld": null
     },
     {
@@ -1485,7 +1485,7 @@
       "waiting": 0
     },
     {
-      "focus": "p-inf",
+      "focus": "p-gm",
       "waiting": 3
     },
     {
@@ -1502,24 +1502,24 @@
       "focus": null,
       "lines": [
         "Started: Port the row's word",
-        "First mate answered you",
+        "GM answered you",
         "Reported: Relight the lamp",
-        "Started: a key that only begins with INF",
+        "Started: a key that only begins with HGM",
         "Merged: a task the board no longer lists"
       ]
     },
     {
-      "focus": "p-inf",
+      "focus": "p-gm",
       "lines": [
         "Started: Port the row's word",
-        "First mate answered you",
+        "GM answered you",
         "Merged: a task the board no longer lists"
       ]
     },
     {
       "focus": "p-har",
       "lines": [
-        "First mate answered you",
+        "GM answered you",
         "Reported: Relight the lamp"
       ]
     }
@@ -1528,7 +1528,7 @@
     {
       "id": "card-1",
       "title": "Answer the harbour master",
-      "author": "crewmate",
+      "author": "helper",
       "body": "<p>Read it.</p>",
       "actions": [],
       "taskId": "t-1"
@@ -1536,22 +1536,22 @@
     {
       "id": "card-5",
       "title": "Relight the lamp",
-      "author": "crewmate",
+      "author": "helper",
       "body": "<p>Read it.</p>",
       "actions": [],
       "taskId": "t-5"
     },
     {
-      "id": "card-fm",
-      "title": "First mate's note",
-      "author": "firstmate",
+      "id": "card-gm",
+      "title": "GM's note",
+      "author": "gm",
       "body": "<p>Read it.</p>",
       "actions": []
     },
     {
       "id": "card-6",
       "title": "Ring the bell",
-      "author": "crewmate",
+      "author": "helper",
       "body": "<p>Read it.</p>",
       "actions": [],
       "taskId": "t-6"
@@ -1559,7 +1559,7 @@
     {
       "id": "card-7",
       "title": "Compress the hero images",
-      "author": "crewmate",
+      "author": "helper",
       "body": "<p>Read it.</p>",
       "actions": [],
       "taskId": "t-7"
@@ -1567,7 +1567,7 @@
     {
       "id": "card-8",
       "title": "Retire the old site",
-      "author": "crewmate",
+      "author": "helper",
       "body": "<p>Read it.</p>",
       "actions": [],
       "taskId": "t-8"
@@ -1575,7 +1575,7 @@
     {
       "id": "card-99",
       "title": "A closed task's card",
-      "author": "crewmate",
+      "author": "helper",
       "body": "<p>Read it.</p>",
       "actions": [],
       "taskId": "t-99"
@@ -1588,7 +1588,7 @@
       "beforeBoard": []
     },
     {
-      "focus": "p-inf",
+      "focus": "p-gm",
       "held": [
         "card-5",
         "card-6",

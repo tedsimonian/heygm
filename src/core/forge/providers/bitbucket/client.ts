@@ -9,6 +9,7 @@ import {
   type ForgeApiResponse,
   fetchWithin,
   gatewayAnswerBytes,
+  isAmazonStorage,
   type ReleaseUpload,
 } from "../../api";
 import { ForgeAllowanceSpent, ForgeError, type ForgeFailure, ForgeWriteError } from "../../forge";
@@ -53,7 +54,7 @@ export function isBitbucketLogStorage(url: URL): boolean {
     host === "bitbucket.org" ||
     host.endsWith(".bitbucket.org") ||
     host.endsWith(".bitbucket-pipelines.com") ||
-    /(?:^|\.)s3(?:[.-][a-z0-9-]+)*\.amazonaws\.com$/.test(host)
+    isAmazonStorage(host)
   );
 }
 
@@ -306,7 +307,7 @@ export class BitbucketClient {
         }
         if (!response.ok) {
           const said = await this.words(response);
-          // i18n-exempt: names the request in an error served to the crewmate
+          // i18n-exempt: names the request in an error served to the helper
           const answered = `${this.place} answered ${response.status} to GET ${path}${said ? `: ${said}` : ""}`;
           if (response.status === 401) this.options.onSignInRejected?.();
           throw new BitbucketRefusal(response.status, answered);

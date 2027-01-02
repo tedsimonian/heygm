@@ -120,7 +120,7 @@ export type PracticeOwner = {
   record: (repoId: string) => BatchRecord;
   save: (repoId: string, record: BatchRecord) => BatchRecord;
   stillAt: (repo: RepoView) => boolean;
-  /** Tell a change's crewmate to rebuild on the open batch's version (`BatchRebuilds.tellRebuild`). */
+  /** Tell a change's helper to rebuild on the open batch's version (`BatchRebuilds.tellRebuild`). */
   tellOpen: (repoId: string, change: BatchChange, reason: string) => void;
   /** Notify listeners when a project's waiting-line practice reading changed. */
   onPracticed?: (repoId: string) => void;
@@ -133,7 +133,7 @@ export type PracticeOwner = {
  * or the default branch, with the line in the order the next batch takes it,
  * less each change whose approval does not stand and each that waits for one -
  * and the combine itself pushes or checks nothing. Each change it leaves out
- * for a clash has its crewmate told once to rebuild it now: on the default
+ * for a clash has its helper told once to rebuild it now: on the default
  * branch for a clash with it alone while no batch is open, on the open
  * batch's version while no waiting change fits, and otherwise on the practice
  * version carrying every waiting change that fits, ahead of it or behind,
@@ -350,7 +350,7 @@ export class BatchPractice {
     const coming = carried({ ...record, open: undefined }, "none", closed).filter(
       (change) => declarationsOf(record, change).length === 0,
     );
-    // No crewmate is handed work that is not approved, so a change whose approval does not stand
+    // No helper is handed work that is not approved, so a change whose approval does not stand
     // now, such as one still being checked, is tried by no practice and holds up only what waits
     // for it.
     const reads = this.reads(repo);
@@ -462,12 +462,11 @@ export class BatchPractice {
       );
     }
     const baseMerged = (taskId: string) => !inOpen(taskId) && merged?.(taskId) !== undefined;
-    // Where a stacked change's branch may belong to another change: the open batch and the line
-    // (INF-15989).
+    // Where a stacked change's branch may belong to another change: the open batch and the line.
     const owners = [...(open?.members ?? []), ...record.line];
     // A stacked change skipped because the batch so far does not hold its branch waits for the
     // change whose branch that is, or, with no such change in the line or the open batch, for the
-    // open task whose branch it is, such as one not approved yet (INF-15998).
+    // open task whose branch it is, such as one not approved yet.
     const stackedBehind = (change: BatchChange) =>
       goesBehind(change, owners) ??
       (change.base === undefined ? undefined : this.host.options.branchTask?.(repo, change.base));
@@ -548,7 +547,7 @@ export class BatchPractice {
         continue;
       }
       // A stacked change and a part built on another's version keep their own place until
-      // what they build on merged: then each is a change of its own (INF-6854), so a stacked
+      // what they build on merged: then each is a change of its own, so a stacked
       // pull request is not left untried until a batch forms.
       if (
         !left.stackFrom &&
@@ -589,7 +588,7 @@ export class BatchPractice {
         !onBatch &&
         (await this.clash(repo.path, main, change.head, from, regenerates));
       // A kept instruction stands while each change it settles a clash with is merged, in the open
-      // batch or still fits in line: the batch ahead merging is no reason to tell the crewmate
+      // batch or still fits in line: the batch ahead merging is no reason to tell the helper
       // again, nor is one of them waiting there for its approval to be read.
       const stillWaiting = mainClash
         ? coming
@@ -618,7 +617,7 @@ export class BatchPractice {
       ];
       const members = carries.map(({ taskId, head }) => ({ taskId, head }));
       // A change whose own edits also clash with those of an earlier one still to be rebuilt waits
-      // for that rebuild, so its crewmate rebuilds once, on a version that carries both.
+      // for that rebuild, so its helper rebuilds once, on a version that carries both.
       let waitsOnEarlier: BatchChange | undefined;
       for (const before of mainOnly ? [] : earlier)
         if (await editsClash(before, entry, from)) {
@@ -677,11 +676,11 @@ export class BatchPractice {
           result.members.find((m) => m.taskId === left.ahead)?.title ?? "",
         );
       // A rebuilt version's batch reason names no change ahead, and asks for a rebuild on the
-      // batch's version as it is now: told onto any other version, a crewmate that follows it
-      // leaves out the changes ahead, which the next practice tells it back onto (INF-10344).
+      // batch's version as it is now: told onto any other version, a helper that follows it
+      // leaves out the changes ahead, which the next practice tells it back onto.
       // Name the first change ahead it clashes with, skipping each it carries at that change's
       // version, whose copy is already in it, so git would read the two as clashing over lines
-      // the crewmate already resolved; with none, what it no longer combines with beneath them:
+      // the helper already resolved; with none, what it no longer combines with beneath them:
       // the open batch's changes, or the branch work goes into.
       else if (!mainOnly) {
         if (onBatch && on !== open?.head)

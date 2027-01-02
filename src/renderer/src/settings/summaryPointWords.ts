@@ -9,7 +9,7 @@ import {
   stepsPassed,
 } from "@shared/summaryPoint";
 
-/** Settings → Intelligence's summary point row (`SummaryPointRow.tsx`; INF-6693). */
+/** Settings → Intelligence's summary point row (`SummaryPointRow.tsx`). */
 export const SUMMARY_POINT_WORDS = {
   get title() {
     return m.settingsSummaryPointTitle();
@@ -42,8 +42,8 @@ export function summaryPointDescription(view: SummaryPointView | null): string {
 
 /**
  * The models on the person's accounts that charge more past the chosen
- * point, since a chosen number wins over a price step (the captain's answer
- * on INF-6693's plan); nothing when none does.
+ * point, since a chosen number wins over a price step (the person's answer
+ * on a plan); nothing when none does.
  */
 export function summaryPointSteps(view: SummaryPointView | null): string | null {
   const passed: PriceStep[] = view ? stepsPassed(view.point, view.steps) : [];

@@ -24,13 +24,13 @@ import {
 } from "./windowKeys";
 
 /**
- * Someone mentions you on X (INF-14405's approved plan, part x-mentions:
- * "a journey saves a rule by keys and sees the first mate woken with the
+ * Someone mentions you on X (an approved plan, part x-mentions:
+ * "a journey saves a rule by keys and sees the GM woken with the
  * mention fenced"; docs/integrations.md, "X's events").
  *
  * - Promised result: with X connected from its setup by keys, a rule saved
  *   and turned on from Settings → Automation by keys, listening for
- *   "Someone mentions you" in X from one handle, wakes the first mate once
+ *   "Someone mentions you" in X from one handle, wakes the GM once
  *   for that handle's mention, its summary between X's data marks and
  *   without the post's words; a mention by someone else, and the
  *   person's own post, wake nothing.
@@ -39,7 +39,7 @@ import {
  *   listing posts that mention the person, behind a sign-in that knows one
  *   Native App returning to the fixed address.
  * - Completion signal: the rule's saved place (its first look), then the
- *   first mate turn the stand-in model served, then the rule's saved runs.
+ *   GM turn the stand-in model served, then the rule's saved runs.
  * - Platform prerequisites: the fixed return port free on this computer;
  *   the system browser is a recorder, and the test follows the page itself.
  * - Shared resources: the fixed return port, for the sign-in's few seconds.
@@ -58,7 +58,7 @@ test.afterEach(async () => {
   launched = undefined;
 });
 
-test("a rule saved by keys wakes the first mate once for a mention on X from the handle it names, fenced and without the words", async () => {
+test("a rule saved by keys wakes the GM once for a mention on X from the handle it names, fenced and without the words", async () => {
   const userDataDir = scratchDir("heygm-x-mentions-");
   const x = await serveX({ id: CLIENT_ID, redirect: mcpOwnAppReturn() });
   const seen: AutomationEventsSeen = { turns: [] };
@@ -74,13 +74,13 @@ test("a rule saved by keys wakes the first mate once for a mention on X from the
     const { app, page } = launched;
     await app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
     });
     const opened = () =>
-      app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+      app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
 
     await test.step("X connects from its setup by keys", async () => {
       const tab = settingsSection(page, "integrations");
@@ -153,7 +153,7 @@ test("a rule saved by keys wakes the first mate once for a mention on X from the
     await expect.poll(cursor, { timeout: 60_000 }).not.toBeNull();
     const placed = cursor();
 
-    await test.step("Ada's mention wakes the first mate once, fenced as X's data; Grace's and the person's own wake nothing", async () => {
+    await test.step("Ada's mention wakes the GM once, fenced as X's data; Grace's and the person's own wake nothing", async () => {
       const mentions = () => x.notes.api.calls.filter((path) => path.includes("/mentions")).length;
       x.notes.api.post({ author: GRACE, at: Date.now(), text: `@standin_person ${WORDS}` });
       x.notes.api.post({

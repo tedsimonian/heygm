@@ -5,16 +5,16 @@ import type { DuplicateResult } from "../storage/cardStore";
 import type { MissedEscalationResult, SupervisionOutcome } from "../storage/decisionStore";
 
 /**
- * The Firstmate's three tools over the fleet's own record: the outcome log
- * (`supervision_log`), the captain's duplicate stamp (`flag_duplicate`) and
- * the captain's confirmed missed escalation (`flag_missed_escalation`).
+ * The GM's three tools over the fleet's own record: the outcome log
+ * (`supervision_log`), the person's duplicate stamp (`flag_duplicate`) and
+ * the person's confirmed missed escalation (`flag_missed_escalation`).
  * The file is named for the store they read; since S7c retired the
  * supervision session there is no second persona holding tools here.
  */
 
 /**
- * The Firstmate agent's query side of the outcome store - the
- * fm_branch_outcomes equivalent: what the fleet did while the captain was
+ * The GM agent's query side of the outcome store - the
+ * gm_branch_outcomes equivalent: what the fleet did while the person was
  * not looking, on demand, never as a turn.
  */
 export function createSupervisionLogTool(recent: (limit: number) => SupervisionOutcome[]) {
@@ -48,8 +48,8 @@ export function createSupervisionLogTool(recent: (limit: number) => SupervisionO
 export type DuplicateDelegate = {
   /** Store-first labelling plus the host close; every refusal comes back as a value. */
   flag(input: { cardId: string; duplicateOf: string; note: string }): DuplicateResult;
-  /** True only on a wake that carries the captain's own words. */
-  isCaptainTurn(): boolean;
+  /** True only on a wake that carries the person's own words. */
+  isPersonTurn(): boolean;
 };
 
 function duplicateText(result: DuplicateResult): string {
@@ -71,11 +71,11 @@ function duplicateText(result: DuplicateResult): string {
 
 /**
  * The confirmed duplicate label (interaction P1 WI-14), modeled on
- * flag_missed_escalation: the one path from the captain's "this is the same
+ * flag_missed_escalation: the one path from the person's "this is the same
  * as the card before it" to a durable label the duplicate metric reads. No
  * card, no setting, no user surface; the host closes the duplicate, the
- * feed says so, and a crewmate's card's author hears it (INF-759). Captain-turn only, by code: the label's value is that the
- * captain confirmed it.
+ * feed says so, and a helper's card's author hears it. Person-turn only, by code: the label's value is that the
+ * person confirmed it.
  */
 export function createFlagDuplicateTool(delegate: DuplicateDelegate) {
   return boundTool({
@@ -94,7 +94,7 @@ export function createFlagDuplicateTool(delegate: DuplicateDelegate) {
     }),
     run: async (params) => {
       const refuse = (text: string) => ({ text });
-      if (!delegate.isCaptainTurn()) {
+      if (!delegate.isPersonTurn()) {
         return refuse(
           "Refused: a duplicate is only recorded from the user's own words in a conversation turn. Nothing was recorded.",
         );
@@ -116,8 +116,8 @@ export function createFlagDuplicateTool(delegate: DuplicateDelegate) {
 export type MissedEscalationDelegate = {
   /** Store-first labelling; every refusal comes back as a value. */
   flag(input: { taskId: string; note: string; outcomeId?: number }): MissedEscalationResult;
-  /** True only on a wake that carries the captain's own words. */
-  isCaptainTurn(): boolean;
+  /** True only on a wake that carries the person's own words. */
+  isPersonTurn(): boolean;
 };
 
 function missedEscalationText(result: MissedEscalationResult): string {
@@ -138,14 +138,14 @@ function missedEscalationText(result: MissedEscalationResult): string {
 /**
  * The confirmed missed-escalation label (PoC-2 C3). Under-escalation is
  * structurally unobservable in production - a routine verdict is one feed
- * line and no captain contact - so this tool is the one path by which
+ * line and no person contact - so this tool is the one path by which
  * "you should have told me about that" becomes a durable label. It is
  * internal machinery: no card, no setting, no user-facing surface, and
  * nothing leaves the box.
  *
- * Captain-turn only, by code: the label's whole value is that it is the
- * captain's own confirmation, so the agent cannot manufacture one on a
- * scheduled, supervision, or crewmate-report wake.
+ * Person-turn only, by code: the label's whole value is that it is the
+ * person's own confirmation, so the agent cannot manufacture one on a
+ * scheduled, supervision, or helper-report wake.
  */
 export function createFlagMissedEscalationTool(delegate: MissedEscalationDelegate) {
   return boundTool({
@@ -170,7 +170,7 @@ export function createFlagMissedEscalationTool(delegate: MissedEscalationDelegat
       ),
     }),
     run: async (params) => {
-      if (!delegate.isCaptainTurn()) {
+      if (!delegate.isPersonTurn()) {
         return {
           text: "Refused: a missed escalation is only recorded from the user's own words in a conversation turn. Nothing was recorded.",
         };

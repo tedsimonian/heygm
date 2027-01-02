@@ -18,7 +18,7 @@ const request = (fields: Record<string, unknown> = {}) => ({
   iid: 4,
   project_id: 7,
   source_project_id: 7,
-  source_branch: "fm/task-1",
+  source_branch: "heygm/task-1",
   target_branch: "main",
   title: "fix: the meter",
   description: "Why",
@@ -59,7 +59,7 @@ describe("GitLabForge", () => {
       { name: "alice" },
     ]);
   });
-  it("INF-203 F5: removes only the prerequisite draft prefix, at the reviewed version", async () => {
+  it("HGM-203 F5: removes only the prerequisite draft prefix, at the reviewed version", async () => {
     let draft = true;
     const { forge, fetcher } = forgeAnswering((method) => {
       if (method === "PUT") draft = false;
@@ -74,7 +74,7 @@ describe("GitLabForge", () => {
     const change = {
       number: 4,
       url: null,
-      branch: "fm/task-1",
+      branch: "heygm/task-1",
       headSha: "a".repeat(40),
       draft: true,
     };
@@ -119,16 +119,16 @@ describe("GitLabForge", () => {
     expect((await forge.pull(4)).readiness).toBe(readiness);
   });
 
-  // Intent: INF-16705's approved plan, part 1: each pull request read keeps
+  // Intent: An approved plan, part 1: each pull request read keeps
   // who opened it by the host's permanent number and their handle.
   it("keeps who opened a merge request by GitLab's user number and username", async () => {
     const { forge } = forgeAnswering(() =>
-      Response.json(request({ author: { id: 31, username: "octo-crew", name: "Octo Crew" } })),
+      Response.json(request({ author: { id: 31, username: "octo-studio", name: "Octo Studio" } })),
     );
-    expect((await forge.pull(4)).author).toEqual({ id: "31", handle: "octo-crew" });
+    expect((await forge.pull(4)).author).toEqual({ id: "31", handle: "octo-studio" });
   });
 
-  // Intent: INF-15659, a GitLab merge request merged by fast-forward with
+  // Intent: A GitLab merge request merged by fast-forward with
   // squash off, read back through pull after a locked or lost merge answer
   // or found merged, names the head it left the branch at and the merged
   // diff version's start, so a read-back receipt counts every commit it
@@ -222,7 +222,7 @@ describe("GitLabForge", () => {
     });
   });
 
-  // INF-8759: a merge request held for a review says who it waits on, from
+  // A merge request held for a review says who it waits on, from
   // GitLab's own status, its reviewers and its approvals; unknown never
   // reads as none.
   describe("the review a merge request waits for", () => {
@@ -282,7 +282,7 @@ describe("GitLabForge", () => {
     });
 
     // GitLab reports one hold at a time, so a hold of another kind can stand
-    // in front of a not_approved it does not show (INF-8780 review, f2).
+    // in front of a not_approved it does not show (an earlier task review, f2).
     it.each([
       ["ci_must_pass", { state: "unknown" }],
       ["discussions_not_resolved", { state: "unknown" }],
@@ -293,7 +293,7 @@ describe("GitLabForge", () => {
       expect((await forge.pull(4)).review).toEqual(review);
     });
 
-    // INF-8759 piece 2: a draft says who marking it ready would ask, "or
+    // A draft says who marking it ready would ask, "or
     // says no one would be asked automatically"; unknown never reads as no one.
     describe("a draft's approval rules", () => {
       const drafted = (rules: unknown | "fails") =>
@@ -309,7 +309,7 @@ describe("GitLabForge", () => {
             request({
               detailed_merge_status: "draft_status",
               draft: true,
-              author: { username: "crew-bot" },
+              author: { username: "studio-bot" },
             }),
           );
         });
@@ -330,7 +330,7 @@ describe("GitLabForge", () => {
             name: "src/billing/",
             eligible_approvers: [
               { id: 3, username: "alice" },
-              { id: 9, username: "crew-bot" },
+              { id: 9, username: "studio-bot" },
             ],
           }),
           rule({
@@ -378,7 +378,7 @@ describe("GitLabForge", () => {
     const change = {
       number: 4,
       url: null,
-      branch: "fm/task-1",
+      branch: "heygm/task-1",
       headSha: "a".repeat(40),
       title: "fix: the meter",
       body: "Why",
@@ -443,7 +443,13 @@ describe("GitLabForge", () => {
               ),
             );
             const answer = await forge.putIn(
-              { number: 4, url: null, branch: "fm/task-1", headSha: head, title: "fix: the meter" },
+              {
+                number: 4,
+                url: null,
+                branch: "heygm/task-1",
+                headSha: head,
+                title: "fix: the meter",
+              },
               head,
               way,
             );
@@ -488,7 +494,7 @@ describe("GitLabForge", () => {
       );
       expect(
         await forge.putIn(
-          { number: 4, url: null, branch: "fm/task-1", headSha: head, title: "fix: the meter" },
+          { number: 4, url: null, branch: "heygm/task-1", headSha: head, title: "fix: the meter" },
           head,
           "merge",
         ),
@@ -510,7 +516,7 @@ describe("GitLabForge", () => {
     const change = {
       number: 4,
       url: null,
-      branch: "fm/task-1",
+      branch: "heygm/task-1",
       headSha: "a".repeat(40),
       title: "fix: the meter",
       body: "",
@@ -533,12 +539,12 @@ describe("GitLabForge", () => {
     });
   });
 
-  // INF-223 / accepted INF-132: the saved-story writes tell a refusal from a lost answer.
+  // An earlier task / accepted in an earlier task: the saved-story writes tell a refusal from a lost answer.
   describe("saved-story writes", () => {
     const change = {
       number: 4,
       url: null,
-      branch: "fm/task-1",
+      branch: "heygm/task-1",
       headSha: "a".repeat(40),
       title: "fix: the meter",
       body: "Why",
@@ -563,7 +569,7 @@ describe("GitLabForge", () => {
       expect(JSON.parse(String(put?.[1]?.body))).toEqual({ description: "The story" });
     });
 
-    it("INF-717: keeps a draft's marker before a saved story's title, in the description's write", async () => {
+    it("keeps a draft's marker before a saved story's title, in the description's write", async () => {
       const draft = { ...change, title: "Draft: fix: the meter", draft: true };
       const { forge, fetcher } = forgeAnswering(() =>
         Response.json(request({ title: draft.title, draft: true })),
@@ -614,25 +620,25 @@ describe("GitLabForge", () => {
         method === "POST" ? (answer() as Response) : Response.json({ default_branch: "main" }),
       );
       await expect(
-        forge.openChange({ branch: "fm/task-1", title: "fix: the meter", body: "Why" }),
+        forge.openChange({ branch: "heygm/task-1", title: "fix: the meter", body: "Why" }),
       ).rejects.toMatchObject({ outcome });
     });
 
-    it("opens onto the branch open_change names without reading the default branch, and carries the target on each read (INF-1873)", async () => {
+    it("opens onto the branch open_change names without reading the default branch, and carries the target on each read", async () => {
       const { forge, fetcher } = forgeAnswering(() =>
-        Response.json(request({ target_branch: "fm/task-lower" }), { status: 201 }),
+        Response.json(request({ target_branch: "heygm/task-lower" }), { status: 201 }),
       );
       const opened = await forge.openChange({
-        branch: "fm/task-1",
+        branch: "heygm/task-1",
         title: "fix: the meter",
         body: "Why",
-        base: "fm/task-lower",
+        base: "heygm/task-lower",
       });
-      expect(opened.base).toBe("fm/task-lower");
+      expect(opened.base).toBe("heygm/task-lower");
       expect(fetcher.mock.calls.map(([, init]) => init?.method ?? "GET")).toEqual(["POST"]);
       expect(JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body))).toMatchObject({
-        source_branch: "fm/task-1",
-        target_branch: "fm/task-lower",
+        source_branch: "heygm/task-1",
+        target_branch: "heygm/task-lower",
       });
     });
 
@@ -641,7 +647,7 @@ describe("GitLabForge", () => {
         Response.json({ message: "503" }, { status: 503 }),
       );
       await expect(
-        forge.openChange({ branch: "fm/task-1", title: "fix: the meter", body: "Why" }),
+        forge.openChange({ branch: "heygm/task-1", title: "fix: the meter", body: "Why" }),
       ).rejects.toMatchObject({ outcome: "failed" });
       expect(fetcher.mock.calls.every(([, init]) => (init?.method ?? "GET") === "GET")).toBe(true);
     });
@@ -668,16 +674,16 @@ describe("GitLabForge", () => {
       const { forge, fetcher } = forgeAnswering((_method, path) =>
         path.endsWith("/missing")
           ? Response.json({ message: "404 Branch Not Found" }, { status: 404 })
-          : Response.json({ name: "fm/task-1", commit: { id: "c".repeat(40) } }),
+          : Response.json({ name: "heygm/task-1", commit: { id: "c".repeat(40) } }),
       );
-      expect(await forge.branchHead("fm/task-1")).toBe("c".repeat(40));
+      expect(await forge.branchHead("heygm/task-1")).toBe("c".repeat(40));
       expect(new URL(String(fetcher.mock.calls[0]?.[0])).pathname).toBe(
-        `/api/v4${PROJECT}/repository/branches/fm%2Ftask-1`,
+        `/api/v4${PROJECT}/repository/branches/heygm%2Ftask-1`,
       );
       await expect(forge.branchHead("missing")).rejects.toMatchObject({ failure: "refused" });
     });
 
-    // INF-290 F5: an upload's 401 is read the way the client reads every other 401.
+    // An earlier task F5: an upload's 401 is read the way the client reads every other 401.
     it.each([
       [true, "permission", 0],
       [false, "sign-in", 1],
@@ -733,7 +739,7 @@ describe("GitLabForge", () => {
     });
   });
 
-  // INF-1184: a repair declared at a version the host holds no commit for is
+  // A repair declared at a version the host holds no commit for is
   // refused, and one saved there closes void, so only GitLab's own answer
   // that the commit is missing from a project it can read says no.
   it("holds a repair's version only on GitLab's answer for that exact commit", async () => {
@@ -765,7 +771,7 @@ describe("GitLabForge", () => {
     });
   });
 
-  // INF-1185: a repair at a version no check ran on stays open while a
+  // A repair at a version no check ran on stays open while a
   // branch is still at it, where a pipeline can start. GitLab lists the
   // branches that hold a commit, so only those whose head it is count.
   it("lists the branches whose head is a version, not every branch that holds it", async () => {
@@ -783,23 +789,27 @@ describe("GitLabForge", () => {
           return Response.json(names.map((name) => ({ type: "branch", name })));
         if (
           path ===
-          `/api/v4${PROJECT}/repository/branches/${encodeURIComponent("fm/task-1-evidence")}`
+          `/api/v4${PROJECT}/repository/branches/${encodeURIComponent("heygm/task-1-evidence")}`
         )
-          return branch("fm/task-1-evidence", at);
-        if (path === `/api/v4${PROJECT}/repository/branches/${encodeURIComponent("fm/task-1")}`)
-          return branch("fm/task-1", "21e5511e4c597e6475da40dcda2d8e0c6bec9e67");
+          return branch("heygm/task-1-evidence", at);
+        if (path === `/api/v4${PROJECT}/repository/branches/${encodeURIComponent("heygm/task-1")}`)
+          return branch("heygm/task-1", "21e5511e4c597e6475da40dcda2d8e0c6bec9e67");
         return Response.json({ message: "404 Branch Not Found" }, { status: 404 });
       });
 
     // The change's branch holds the version but has moved past it, and a
     // branch deleted since the list is at no version.
-    const { forge, fetcher } = holding(["fm/task-1", "fm/task-1-evidence", "fm/task-1-old"]);
-    expect(await forge.branchesAt(at)).toEqual(["fm/task-1-evidence"]);
+    const { forge, fetcher } = holding([
+      "heygm/task-1",
+      "heygm/task-1-evidence",
+      "heygm/task-1-old",
+    ]);
+    expect(await forge.branchesAt(at)).toEqual(["heygm/task-1-evidence"]);
     expect(String(fetcher.mock.calls[0]?.[0])).toContain("type=branch");
     expect(await holding([]).forge.branchesAt(at)).toEqual([]);
 
     // A full page may hold more branches than it lists, so it says nothing.
-    const many = Array.from({ length: 100 }, (_, index) => `fm/task-${index + 2}`);
+    const many = Array.from({ length: 100 }, (_, index) => `heygm/task-${index + 2}`);
     await expect(holding(many).forge.branchesAt(at)).rejects.toMatchObject({
       failure: "transient",
     });
@@ -809,7 +819,7 @@ describe("GitLabForge", () => {
     const { forge } = forgeAnswering(() =>
       Response.json([request({ iid: 5, source_project_id: 99 }), request()]),
     );
-    expect(await forge.changeFor("fm/task-1")).toMatchObject({ number: 4 });
+    expect(await forge.changeFor("heygm/task-1")).toMatchObject({ number: 4 });
   });
 
   // A user's report: check_change refused a no-checks declaration on a merge
@@ -841,7 +851,7 @@ describe("GitLabForge", () => {
             id: 44,
             project_id: 99,
             sha: head,
-            ref: "fm/task-1",
+            ref: "heygm/task-1",
             status: "success",
             source: "merge_request_event",
           },
@@ -850,7 +860,12 @@ describe("GitLabForge", () => {
         return Response.json([{ id: 78, name: "build", status: "failed", allow_failure: false }]);
       return Response.json([]);
     });
-    const checks = await forge.checks({ number: 4, branch: "fm/task-1", headSha: head, url: null });
+    const checks = await forge.checks({
+      number: 4,
+      branch: "heygm/task-1",
+      headSha: head,
+      url: null,
+    });
     expect(checks.items).toContainEqual(
       expect.objectContaining({ name: "build", state: "failure" }),
     );
@@ -873,7 +888,7 @@ describe("GitLabForge", () => {
             id: 45,
             project_id: 7,
             sha: head,
-            ref: "fm/task-1",
+            ref: "heygm/task-1",
             status: "running",
             source: "merge_request_event",
             created_at: "2026-12-22T07:09:26Z",
@@ -893,8 +908,9 @@ describe("GitLabForge", () => {
         ]);
       return Response.json([]);
     });
-    const items = (await forge.checks({ number: 4, branch: "fm/task-1", headSha: head, url: null }))
-      .items;
+    const items = (
+      await forge.checks({ number: 4, branch: "heygm/task-1", headSha: head, url: null })
+    ).items;
     expect(items.find((item) => item.name === "lint")?.queued).toBeUndefined();
     for (const [name, at] of [
       ["test", "2026-12-22T07:09:28Z"],
@@ -919,7 +935,7 @@ describe("GitLabForge", () => {
             id: 45,
             project_id: 7,
             sha: head,
-            ref: "fm/task-1",
+            ref: "heygm/task-1",
             status: "pending",
             source: "merge_request_event",
             created_at: "2026-12-22T03:02:11Z",
@@ -933,7 +949,7 @@ describe("GitLabForge", () => {
       return Response.json([]);
     });
     const [pipeline] = (
-      await forge.checks({ number: 4, branch: "fm/task-1", headSha: head, url: null })
+      await forge.checks({ number: 4, branch: "heygm/task-1", headSha: head, url: null })
     ).items;
     expect(pipeline).toMatchObject({
       summary: true,
@@ -942,7 +958,7 @@ describe("GitLabForge", () => {
     });
   });
 
-  // The captain's choice on the review of the CI queue reading: a run waits in its CI's queue
+  // The person's choice on the review of the CI queue reading: a run waits in its CI's queue
   // when every unfinished job does. GitLab reads a pipeline whose first job finished while the
   // rest wait as running, so the pipeline's row follows its jobs.
   it("reads a pipeline whose unfinished jobs all wait as waiting, though GitLab says running", async () => {
@@ -963,7 +979,7 @@ describe("GitLabForge", () => {
             id: 45,
             project_id: 7,
             sha: head,
-            ref: "fm/task-1",
+            ref: "heygm/task-1",
             status: "running",
             source: "merge_request_event",
             created_at: "2026-12-22T07:09:26Z",
@@ -973,7 +989,7 @@ describe("GitLabForge", () => {
       return Response.json([]);
     });
     const read = async () =>
-      (await forge.checks({ number: 4, branch: "fm/task-1", headSha: head, url: null })).items;
+      (await forge.checks({ number: 4, branch: "heygm/task-1", headSha: head, url: null })).items;
     expect((await read())[0]).toMatchObject({
       summary: true,
       state: "pending",
@@ -1046,9 +1062,9 @@ describe("GitLabForge", () => {
   });
 });
 
-// Intent: INF-4196's approved plan - a batched change's merge card links its compare page
+// Intent: An approved plan - a batched change's merge card links its compare page
 // "the same way" on GitLab: the project's own compare page from its default branch.
-// INF-8759 piece 2: a project records that its merges need a review from
+// A project records that its merges need a review from
 // its rules.
 describe("whether a project's approval rules ask for a review", () => {
   const ruled = (rules: unknown) =>
@@ -1094,8 +1110,8 @@ describe("a pushed branch's page", () => {
         ? Response.json({ default_branch: "main" })
         : new Response(null, { status: 404 }),
     );
-    expect(await forge.branchPage("fm/task-ab12cd34")).toBe(
-      `https://${HOST}/group/subgroup/app/-/compare/main...fm/task-ab12cd34`,
+    expect(await forge.branchPage("heygm/task-ab12cd34")).toBe(
+      `https://${HOST}/group/subgroup/app/-/compare/main...heygm/task-ab12cd34`,
     );
   });
 });

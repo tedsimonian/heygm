@@ -16,7 +16,7 @@ import java.util.Locale
 
 /**
  * The installed app words a count as the desktop shows it, on Android's own ICU rather than the JVM's: Latin digits,
- * grouped, in Arabic as in English (the Arabic digits defect INF-10373 fixed), and Arabic lays the app out right to
+ * grouped, in Arabic as in English (the Arabic digits defect an earlier task fixed), and Arabic lays the app out right to
  * left. The `words` part of the Android check (scripts/android-test-plan.ts).
  */
 @RunWith(AndroidJUnit4::class)

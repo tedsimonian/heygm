@@ -67,7 +67,7 @@ function ownPlace(spot: Spot): OwnCardPlace {
   if (spot === "waiting-close-out")
     return {
       place: "waiting",
-      wait: { for: "close-out", writer: { kind: "crewmate", taskId: "t1" } },
+      wait: { for: "close-out", writer: { kind: "helper", taskId: "t1" } },
     };
   return { place: "on_stack" };
 }
@@ -156,7 +156,7 @@ async function run(stack: Stack, ids: boolean): Promise<{ outcomes: Outcome[]; l
         return { session, model: { provider: "stand-in", id: "voice" } };
       },
     },
-    firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+    gm: { converse: async () => {}, spokenOnCall: () => {} },
     card: () => undefined,
     cards: () => listed,
     cardActs: host,

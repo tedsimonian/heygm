@@ -9,7 +9,7 @@ import {
   usageValue,
 } from "@shared/usage";
 import { describe, expect, it, vi } from "vitest";
-import { createNormalizerState, fmEventsFromClaudeMessage } from "../claude/claudeEvents";
+import { createNormalizerState, gmEventsFromClaudeMessage } from "../claude/claudeEvents";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { seedProject } from "../workspace/seedProject";
@@ -18,7 +18,7 @@ import { openInMemoryDatabase } from "./db";
 import { localDate, type UsageNames, UsageStore } from "./usageStore";
 
 describe("UsageStore", () => {
-  // INF-3451 (Bedrock's month) and INF-9941's plan, part 1: a pay-per-use
+  // An earlier task (Bedrock's month) and a plan, part 1: a pay-per-use
   // account's month counts a record with no price or no counts, never as free.
   it("keeps an account's known month spend beside its unpriced and uncounted records", () => {
     const store = new UsageStore(openInMemoryDatabase());
@@ -383,7 +383,7 @@ describe("UsageStore, served models", () => {
       { outputTokens: 15, costUSD: 1.5 },
       { inputTokens: 120, outputTokens: 20, costUSD: 2 },
     ]) {
-      const { events } = fmEventsFromClaudeMessage(
+      const { events } = gmEventsFromClaudeMessage(
         { type: "result", subtype: "success", modelUsage: { opus: row } },
         "a",
         state,
@@ -525,7 +525,7 @@ describe("UsageStore.summary, Settings → AI and spending", () => {
   function ledger() {
     const db = openInMemoryDatabase();
     const tasks = new TaskService({ db, strict: true });
-    // A finished crewmate closes done when its work is merged or answered.
+    // A finished helper closes done when its work is merged or answered.
     const finish = (id: string) =>
       tasks.close(id, { status: "done", reason: "finished", actor: "host" });
     vi.useFakeTimers({ now: NOW - 40 * DAY });
@@ -571,9 +571,9 @@ describe("UsageStore.summary, Settings → AI and spending", () => {
       },
       at: NOW - HOUR,
     });
-    // The Firstmate's own turn on a model with no listed prices.
+    // The GM's own turn on a model with no listed prices.
     store.record({
-      taskId: "firstmate",
+      taskId: "gm",
       model: { provider: "openai-codex", id: "gpt-5.5" },
       usage: { input: 300, output: 30 },
       at: NOW - 3 * DAY,
@@ -661,7 +661,7 @@ describe("UsageStore.summary, Settings → AI and spending", () => {
     expect(model("openrouter/small")?.places.map((place) => place.kind)).toEqual(["other"]);
   });
 
-  it("names where usage went: the Firstmate, other work, and the tasks by key, title and project", () => {
+  it("names where usage went: the GM, other work, and the tasks by key, title and project", () => {
     const summary = ledger().summary(DEFAULT_USAGE_QUERY, { now: NOW, names });
     const where = new Map(
       summary.places.map((place) => [place.task?.title ?? place.kind, place.amount.records]),
@@ -670,7 +670,7 @@ describe("UsageStore.summary, Settings → AI and spending", () => {
       new Map([
         ["Refresh the website", 4],
         ["Improve search", 1],
-        ["firstmate", 1],
+        ["gm", 1],
         ["other", 2],
       ]),
     );
@@ -680,23 +680,21 @@ describe("UsageStore.summary, Settings → AI and spending", () => {
     });
   });
 
-  it("counts finished work with a crewmate, in the period and over all history, never dropped or operation rows", () => {
+  it("counts finished work with a helper, in the period and over all history, never dropped or operation rows", () => {
     const store = ledger();
     const month = store.summary(DEFAULT_USAGE_QUERY, { now: NOW, names });
     expect(month.finished).toBe(1);
     expect(month.finishedEver).toBe(2);
     expect(store.summary({ period: "all", scope: "all" }, { now: NOW, names }).finished).toBe(2);
-    expect(store.summary({ period: "30d", scope: "firstmate" }, { now: NOW, names }).finished).toBe(
-      0,
-    );
+    expect(store.summary({ period: "30d", scope: "gm" }, { now: NOW, names }).finished).toBe(0);
   });
 
   it("filters by the kind of work and the period", () => {
     const store = ledger();
-    const records = (period: "7d" | "30d" | "all", scope: "all" | "task" | "firstmate" | "other") =>
+    const records = (period: "7d" | "30d" | "all", scope: "all" | "task" | "gm" | "other") =>
       store.summary({ period, scope }, { now: NOW, names }).total.records;
     expect(records("30d", "task")).toBe(5);
-    expect(records("30d", "firstmate")).toBe(1);
+    expect(records("30d", "gm")).toBe(1);
     expect(records("30d", "other")).toBe(2);
     expect(records("7d", "all")).toBe(8);
     expect(records("all", "all")).toBe(9);
@@ -716,7 +714,7 @@ describe("UsageStore.summary, Settings → AI and spending", () => {
     expect(month.days).toHaveLength(30);
     expect(month.days.every((day) => day.amount.records === 0)).toBe(true);
     expect(month.where).toEqual({
-      firstmate: EMPTY_USAGE_AMOUNT,
+      gm: EMPTY_USAGE_AMOUNT,
       projects: [],
       other: EMPTY_USAGE_AMOUNT,
     });
@@ -737,12 +735,12 @@ describe("UsageStore, where it went by project and kind of work, and recent task
   /**
    * Two projects and one the record no longer has, tasks of saved kinds,
    * one with no kind and one unclear, a supporting model call made for a
-   * task, the Firstmate, other work, and a record outside the month.
+   * task, the GM, other work, and a record outside the month.
    */
   function ledger() {
     const db = openInMemoryDatabase();
     for (const [id, name, key] of [
-      ["repo-fm", "firstmate-3000", "FM3K"],
+      ["repo-gm", "heygm", "FM3K"],
       ["repo-web", "Website", "WEB"],
       ["repo-old", "Old project", "OLD"],
     ] as const) {
@@ -761,10 +759,10 @@ describe("UsageStore, where it went by project and kind of work, and recent task
         ...(kind ? { shape: { kind } } : {}),
       });
     };
-    seed("build", "repo-fm", "implement");
-    seed("repair", "repo-fm", "fix");
-    seed("older", "repo-fm");
-    seed("vague", "repo-fm", "unclear");
+    seed("build", "repo-gm", "implement");
+    seed("repair", "repo-gm", "fix");
+    seed("older", "repo-gm");
+    seed("vague", "repo-gm", "unclear");
     seed("homepage", "repo-web", "implement");
     seed("pricing", "repo-web", "plan");
     seed("orphan", "repo-old", "fix");
@@ -797,7 +795,7 @@ describe("UsageStore, where it went by project and kind of work, and recent task
     record("homepage", 700, NOW - DAY, { cost: 0.7, costSource: "claude" });
     record("pricing", 100, NOW - 2 * DAY);
     record("orphan", 60, NOW - DAY);
-    record("firstmate", 900, NOW - HOUR);
+    record("gm", 900, NOW - HOUR);
     record("routing", 80, NOW - HOUR);
     record("pricing", 5000, NOW - 40 * DAY);
     return store;
@@ -815,7 +813,7 @@ describe("UsageStore, where it went by project and kind of work, and recent task
   it("sums each project's task work by saved kind, the unclear and the unsaved together, under one subtotal", () => {
     const { where } = ledger().summary(DEFAULT_USAGE_QUERY, { now: NOW, names });
     expect(shape(where)).toEqual({
-      "firstmate-3000": { implement: 2, fix: 1, none: 2 },
+      heygm: { implement: 2, fix: 1, none: 2 },
       Website: { implement: 1, plan: 1 },
       unavailable: { fix: 1 },
     });
@@ -824,7 +822,7 @@ describe("UsageStore, where it went by project and kind of work, and recent task
     }
     const website = where.projects.find((project) => project.project?.name === "Website");
     expect(website?.project).toEqual({ id: expect.any(String), name: "Website" });
-    expect(tokensOf(where.firstmate)).toBe(900 + 6);
+    expect(tokensOf(where.gm)).toBe(900 + 6);
     expect(tokensOf(where.other)).toBe(80 + 6);
   });
 
@@ -846,10 +844,10 @@ describe("UsageStore, where it went by project and kind of work, and recent task
     ]);
   });
 
-  it("reconciles the Firstmate, the project subtotals and other work to the total, counting no row twice", () => {
+  it("reconciles the GM, the project subtotals and other work to the total, counting no row twice", () => {
     const summary = ledger().summary(DEFAULT_USAGE_QUERY, { now: NOW, names });
     const sum = addUsageAmounts([
-      summary.where.firstmate,
+      summary.where.gm,
       ...summary.where.projects.map((project) => project.amount),
       summary.where.other,
     ]);
@@ -862,15 +860,15 @@ describe("UsageStore, where it went by project and kind of work, and recent task
   it("groups a model's own work the same way, over that model's records alone", () => {
     const summary = ledger().summary(DEFAULT_USAGE_QUERY, { now: NOW, names });
     const grok = summary.models.find((model) => model.id === "xai/grok-5");
-    expect(shape(grok?.where as UsageWhere)).toEqual({ "firstmate-3000": { implement: 1 } });
-    expect(grok?.where.firstmate.records).toBe(0);
+    expect(shape(grok?.where as UsageWhere)).toEqual({ heygm: { implement: 1 } });
+    expect(grok?.where.gm.records).toBe(0);
     expect(tokensOf(grok?.where.projects[0]?.amount as UsageAmount)).toBe(55);
   });
 
-  it("follows the work and the period: task work names no Firstmate, other work no project", () => {
+  it("follows the work and the period: task work names no GM, other work no project", () => {
     const store = ledger();
     const task = store.summary({ period: "30d", scope: "task" }, { now: NOW, names }).where;
-    expect(task.firstmate.records).toBe(0);
+    expect(task.gm.records).toBe(0);
     expect(task.other.records).toBe(0);
     expect(task.projects).toHaveLength(3);
     const other = store.summary({ period: "30d", scope: "other" }, { now: NOW, names }).where;
@@ -898,10 +896,8 @@ describe("UsageStore, where it went by project and kind of work, and recent task
     ]);
     expect(all.tasks[0]?.task.project).toBeNull();
     expect(all.tasks[1]?.task).toEqual({ key: "WEB-2", title: "pricing", project: "Website" });
-    // The Firstmate and other work are never tasks; neither is anything outside the work.
-    expect(
-      store.tasks({ period: "30d", scope: "firstmate", limit: 10 }, { now: NOW }).tasks,
-    ).toEqual([]);
+    // The GM and other work are never tasks; neither is anything outside the work.
+    expect(store.tasks({ period: "30d", scope: "gm", limit: 10 }, { now: NOW }).tasks).toEqual([]);
     expect(store.tasks({ period: "30d", scope: "other", limit: 10 }, { now: NOW }).matching).toBe(
       0,
     );
@@ -1003,7 +999,7 @@ describe("token category coverage", () => {
     const now = Date.now();
     const names: UsageNames = { provider: (id) => id, model: (ref) => ref.id };
     store.record({
-      taskId: "firstmate",
+      taskId: "gm",
       model: { provider: "anthropic-claude", id: "input-only" },
       usage: { input: 42, output: 0 },
       at: now,
@@ -1038,7 +1034,7 @@ describe("token category coverage", () => {
       for (const parts of [
         summary.models.map((each) => each.amount),
         summary.days.map((each) => each.amount),
-        [summary.where.firstmate, summary.where.other],
+        [summary.where.gm, summary.where.other],
       ]) {
         expect(addUsageAmounts(parts).tokenReported).toEqual(summary.total.tokenReported);
       }
@@ -1055,9 +1051,9 @@ describe("token category coverage", () => {
       if (!none) throw new Error("Missing seeded model no-tokens");
       expect(usageValue(none, "tokens")).toBeNull();
       expect(usageValue(none, "usd")).toBe(1);
-      expect(
-        store.summary({ period, scope: "firstmate" }, { now, names }).total.tokenReported,
-      ).toEqual(inputOnly.tokenReported);
+      expect(store.summary({ period, scope: "gm" }, { now, names }).total.tokenReported).toEqual(
+        inputOnly.tokenReported,
+      );
       expect(store.summary({ period, scope: "other" }, { now, names }).total.records).toBe(3);
     }
   });
@@ -1082,7 +1078,7 @@ describe("UsageStore.taskCosts, Settings → AI and spending → Cost per task",
 
   /**
    * A month of finished work in two projects: a built task with its review
-   * and a fix the review's crewmate made under it, a separate task filed
+   * and a fix the review's helper made under it, a separate task filed
    * under the build, one finished in the week before the month and one long
    * before it, one never priced, one that recorded nothing, and the rows the
    * tab never counts as finished.
@@ -1090,7 +1086,7 @@ describe("UsageStore.taskCosts, Settings → AI and spending → Cost per task",
   function ledger() {
     const db = openInMemoryDatabase();
     for (const [id, name, key] of [
-      ["repo-fm", "firstmate-3000", "FM3K"],
+      ["repo-gm", "heygm", "FM3K"],
       ["repo-web", "Website", "WEB"],
     ] as const) {
       seedProject(db, { id, name, path: `/repos/${id}`, delivery: "direct-pr", addedAt: NOW, key });
@@ -1106,7 +1102,7 @@ describe("UsageStore.taskCosts, Settings → AI and spending → Cost per task",
         id,
         title: id,
         status: "completed",
-        repoId: options.repoId ?? "repo-fm",
+        repoId: options.repoId ?? "repo-gm",
         ...(options.parentId ? { parentId: options.parentId } : {}),
         ...(options.kind ? { shape: { kind: options.kind } } : {}),
       });
@@ -1177,12 +1173,12 @@ describe("UsageStore.taskCosts, Settings → AI and spending → Cost per task",
       })),
     ).toEqual([
       { at: -33, project: "Website", kind: "fix", tokens: 200, cost: 0.2 },
-      { at: -5, project: "firstmate-3000", kind: "fix", tokens: 300, cost: 0.3 },
-      { at: -3, project: "firstmate-3000", kind: null, tokens: null, cost: null },
+      { at: -5, project: "heygm", kind: "fix", tokens: 300, cost: 0.3 },
+      { at: -3, project: "heygm", kind: null, tokens: null, cost: null },
       { at: -3, project: "Website", kind: "implement", tokens: 700, cost: null },
       {
         at: -2,
-        project: "firstmate-3000",
+        project: "heygm",
         kind: "implement",
         tokens: 1000 + 400 + 50,
         cost: expect.closeTo(1.45, 10),
@@ -1199,7 +1195,7 @@ describe("UsageStore.taskCosts, Settings → AI and spending → Cost per task",
   });
 });
 
-// The captain's ask: long crewmate sessions pay again to re-read their conversation.
+// The person's ask: long helper sessions pay again to re-read their conversation.
 describe("UsageStore, what each request was", () => {
   it("answers a session's records by request kind and its re-reads by what woke the task", () => {
     const store = new UsageStore(openInMemoryDatabase());
@@ -1346,7 +1342,7 @@ describe("UsageStore, what each request was", () => {
     const records = (taskId: string) => store.byTask(taskId)[0]?.records;
     turn("long-task");
     const first = store.requestsOf("long-task", records("long-task"));
-    // Another crewmate's turn leaves the selected session's answer as it was read.
+    // Another helper's turn leaves the selected session's answer as it was read.
     turn("other-task");
     expect(store.requestsOf("long-task", records("long-task"))).toBe(first);
     turn("long-task");
@@ -1497,7 +1493,7 @@ describe("UsageStore, what each request was", () => {
   });
 });
 
-// Intent: the approved plan for a waiting crewmate's cache records, per
+// Intent: the approved plan for a waiting helper's cache records, per
 // request, the cache write lifetime, when the home heard the request begin
 // and the quiet look that made it, and the look reads them newest first.
 describe("UsageStore.cacheReadings", () => {
@@ -1557,8 +1553,8 @@ describe("UsageStore.cacheReadings", () => {
     });
   });
 
-  // INF-15774's side finding (b): a decision question asked about a task is
-  // booked under the task's id beside its crewmate's requests, so the ledger
+  // An earlier task's side finding (b): a decision question asked about a task is
+  // booked under the task's id beside its helper's requests, so the ledger
   // names the question and the look reads only the conversation's own rows.
   it("leaves out a decision question's row, which stays booked under the task with its question", () => {
     const db = openInMemoryDatabase();

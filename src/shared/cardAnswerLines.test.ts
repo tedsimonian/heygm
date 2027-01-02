@@ -3,8 +3,8 @@ import { cardAnswerLines, replyWithSettings, withoutSkipped } from "./cardAnswer
 import type { CardAnswer } from "./cards";
 
 /**
- * A skip read as the Default it sent (INF-4425, INF-4422 direction A, with
- * the captain's choice to record a skip with its default). The answer is the
+ * A skip read as the Default it sent (with
+ * the person's choice to record a skip with its default). The answer is the
  * shape the frame bridge sends for a skippable radio question left untouched
  * whose author marked Wide.
  */

@@ -26,7 +26,7 @@ function placeMarkdown(message: string): string {
 
 /**
  * The card for a place's own question about one call (docs/integrations.md,
- * "Google"): Google stopped a call HeyGM let run, to ask the captain
+ * "Google"): Google stopped a call HeyGM let run, to ask the person
  * first. Its title names the service that asks (Gmail, Google Calendar,
  * Google Drive, Google Docs, Google Sheets) and the action, or, for a read
  * the action needs first (`step`), that read as a step of the action, with
@@ -37,17 +37,17 @@ function placeMarkdown(message: string): string {
  * choices quiet beside them; Not now, which sends nothing, is offered
  * only when Google gives no such choice. It offers no lasting allowance of
  * HeyGM's own, and no other ask joins it. Its words are worded in the
- * captain's language each time it is drawn.
+ * person's language each time it is drawn.
  *
  * A question about the very call a sending action is named for (Gmail's
- * send_message) reads the captain's rule for that action (INF-9048, the
- * captain's answer "Always allow this tool: one question per send after one
+ * send_message) reads the person's rule for that action (the
+ * person's answer "Always allow this tool: one question per send after one
  * click"): while it is Asks you, HeyGM's own card comes before every
  * send, so Google's Always allow this tool is the default and its line says
  * HeyGM still asks. Every other question keeps Allow once. While the
  * action is Always allowed, which Settings draws as Google asking, the line
  * under an Always choice says nothing asks before the action after it
- * (INF-10361's answer "Reads and changes"). A step, a rule not given, and a
+ * (an answer "Reads and changes"). A step, a rule not given, and a
  * send that ran under Asks you with no card of HeyGM's own before it
  * (`unasked`) say only that Google keeps the choice.
  *
@@ -88,10 +88,10 @@ export function integrationConfirmCard(
         ? m.integrationsConfirmKeeps({ asker })
         : undefined;
   const why = task
-    ? m.integrationsConfirmWhyCrewmate()
+    ? m.integrationsConfirmWhyHelper()
     : panel
       ? m.integrationsConfirmWhyPanel()
-      : m.integrationsConfirmWhyFirstmate();
+      : m.integrationsConfirmWhyGm();
   const button = (choice: { value: string; label: string }, index: number): CardAction => ({
     id: `choice-${index}`,
     label: choice.label,
@@ -132,17 +132,13 @@ export function integrationConfirmCard(
       : m.integrationsConfirmTitle({ asker, action }),
     // Google's words name no asker of ours, so a panel's card names the panel.
     meta: task ? task.title : panel ? panel.title : APPROVAL_CARD_META,
-    ...(task
-      ? { answeredBy: "crewmate" as const }
-      : panel
-        ? {}
-        : { answeredBy: "firstmate" as const }),
+    ...(task ? { answeredBy: "helper" as const } : panel ? {} : { answeredBy: "gm" as const }),
     body: [
       `<p style="white-space:pre-wrap">${placeMarkdown(ask.confirm.message)}</p>`,
       ask.confirm.question ? `<p><strong>${text(ask.confirm.question)}</strong></p>` : "",
       step ? `<p>${text(m.integrationsConfirmStepLine({ asker, step, action }))}</p>` : "",
       ask.reason ? `<h3>${text(why)}</h3><blockquote>${text(ask.reason)}</blockquote>` : "",
-      alwaysLine ? `<p class="inf-muted">${text(alwaysLine)}</p>` : "",
+      alwaysLine ? `<p class="gm-muted">${text(alwaysLine)}</p>` : "",
       writeAskStrip(ask),
     ].join(""),
     actions,

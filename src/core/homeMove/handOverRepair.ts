@@ -14,7 +14,7 @@ export const COPIES_CHECKED_FILE = "copies-checked.json";
  * them, so what each copy in the work folder names and its project lacks is
  * brought from the clones the hand-over set aside, or left in the work
  * folder for a copy still on one. Each hand-over is looked at once, at the
- * first mate's first start after it; a look that fails is taken again at the
+ * GM's first start after it; a look that fails is taken again at the
  * next start.
  */
 export async function repairHandedOver(

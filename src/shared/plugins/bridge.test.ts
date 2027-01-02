@@ -20,13 +20,12 @@ describe("bridge v2", () => {
       expect(FRAME_BRIDGE_SCRIPT).toContain(`${verb}: function`);
     }
     // The v1 affordances agent-authored card bodies rely on stay, under
-    // HeyGM's names and Firstmate 3000's (a data-fm- hook is read as
-    // its data-inf- twin).
+    // each spelling (a data-inf- hook is read as its data-gm- twin).
+    expect(FRAME_BRIDGE_SCRIPT).toContain("window.gmAction");
     expect(FRAME_BRIDGE_SCRIPT).toContain("window.infAction");
-    expect(FRAME_BRIDGE_SCRIPT).toContain("window.fmAction");
-    expect(FRAME_BRIDGE_SCRIPT).toContain("[data-inf-action]");
-    expect(FRAME_BRIDGE_SCRIPT).toContain('var OTHERS = ["fm"]');
-    expect(FRAME_BRIDGE_SCRIPT).toContain("Object.freeze(fm)");
+    expect(FRAME_BRIDGE_SCRIPT).toContain("[data-gm-action]");
+    expect(FRAME_BRIDGE_SCRIPT).toContain('var OTHERS = ["inf"]');
+    expect(FRAME_BRIDGE_SCRIPT).toContain("Object.freeze(gm)");
     expect(FRAME_BRIDGE_SCRIPT).not.toContain("</script");
     expect(FRAME_BRIDGE_SCRIPT).toContain("document.body.getBoundingClientRect().height");
     expect(ACTION_VALUE_MAX_BYTES).toBe(4_096);
@@ -36,34 +35,34 @@ describe("bridge v2", () => {
   });
 
   it("parses the closed frame-to-host envelope and nothing else", () => {
-    expect(frameMessageSchema.safeParse({ fm: 2, type: "ready" }).success).toBe(true);
-    expect(frameMessageSchema.safeParse({ fm: 2, type: "resize", height: 10 }).success).toBe(true);
-    // A held page's drawing says so (FI3-871).
+    expect(frameMessageSchema.safeParse({ gm: 2, type: "ready" }).success).toBe(true);
+    expect(frameMessageSchema.safeParse({ gm: 2, type: "resize", height: 10 }).success).toBe(true);
+    // A held page's drawing says so.
     expect(
-      frameMessageSchema.safeParse({ fm: 2, type: "resize", height: 10, held: true }).success,
+      frameMessageSchema.safeParse({ gm: 2, type: "resize", height: 10, held: true }).success,
     ).toBe(true);
     expect(
-      frameMessageSchema.safeParse({ fm: 2, type: "resize", height: 10, held: "yes" }).success,
+      frameMessageSchema.safeParse({ gm: 2, type: "resize", height: 10, held: "yes" }).success,
     ).toBe(false);
-    expect(frameMessageSchema.safeParse({ fm: 2, type: "link", href: "https://x" }).success).toBe(
+    expect(frameMessageSchema.safeParse({ gm: 2, type: "link", href: "https://x" }).success).toBe(
       true,
     );
     expect(
-      frameMessageSchema.safeParse({ fm: 2, type: "request", id: 1, verb: "action" }).success,
+      frameMessageSchema.safeParse({ gm: 2, type: "request", id: 1, verb: "action" }).success,
     ).toBe(true);
-    expect(frameMessageSchema.safeParse({ fm: 1, type: "ready" }).success).toBe(false);
+    expect(frameMessageSchema.safeParse({ gm: 1, type: "ready" }).success).toBe(false);
     expect(frameMessageSchema.safeParse({ type: "ready" }).success).toBe(false);
     expect(
-      frameMessageSchema.safeParse({ fm: 2, type: "request", id: 0, verb: "action" }).success,
+      frameMessageSchema.safeParse({ gm: 2, type: "request", id: 0, verb: "action" }).success,
     ).toBe(false);
-    expect(frameMessageSchema.safeParse({ fm: 2, type: "eval", code: "1" }).success).toBe(false);
+    expect(frameMessageSchema.safeParse({ gm: 2, type: "eval", code: "1" }).success).toBe(false);
     // The watchdog's answer carries the ping's sequence number and nothing else.
-    expect(frameMessageSchema.safeParse({ fm: 2, type: "pong", seq: 3 }).success).toBe(true);
-    expect(frameMessageSchema.safeParse({ fm: 2, type: "pong" }).success).toBe(false);
+    expect(frameMessageSchema.safeParse({ gm: 2, type: "pong", seq: 3 }).success).toBe(true);
+    expect(frameMessageSchema.safeParse({ gm: 2, type: "pong" }).success).toBe(false);
     // A card body's form reading (contract 4.22): the count and the answers,
     // and the `seq` of the collect it answers when it answers one.
     const reading = {
-      fm: 2,
+      gm: 2,
       type: "answers",
       answered: 1,
       of: 1,
@@ -82,7 +81,7 @@ describe("bridge v2", () => {
         answers: [{ name: "wash", values: ["clear"], changed: false, script: "x" }],
       }).success,
     ).toBe(false);
-    // Words written under a Something else row (FI3-1002) ride the answer,
+    // Words written under a Something else row ride the answer,
     // up to the field's own 500 characters.
     const written = (text: string) => ({
       ...reading,
@@ -92,20 +91,20 @@ describe("bridge v2", () => {
     expect(frameMessageSchema.safeParse(written("x".repeat(500))).success).toBe(true);
     expect(frameMessageSchema.safeParse(written("x".repeat(501))).success).toBe(false);
     expect(frameMessageSchema.safeParse(written("")).success).toBe(false);
-    // A linked task key (FI3-594): what happened on it, the key, and where
+    // A linked task key: what happened on it, the key, and where
     // it sits when the pointer rests on it - a key, never free text.
     const rest = {
-      fm: 2,
+      gm: 2,
       type: "task",
       document: "d",
       gesture: "rest",
-      key: "FI3-572",
+      key: "PI3-572",
       box: { top: 1, right: 60, bottom: 18, left: 4 },
     };
     expect(frameMessageSchema.safeParse(rest).success).toBe(true);
     expect(
       frameMessageSchema.safeParse({
-        fm: 2,
+        gm: 2,
         type: "task",
         document: "d",
         gesture: "open",
@@ -114,7 +113,7 @@ describe("bridge v2", () => {
     ).toBe(true);
     expect(frameMessageSchema.safeParse({ ...rest, gesture: "merge" }).success).toBe(false);
     expect(frameMessageSchema.safeParse({ ...rest, key: "fi3-572" }).success).toBe(false);
-    expect(frameMessageSchema.safeParse({ ...rest, key: "FI3-572 or anything" }).success).toBe(
+    expect(frameMessageSchema.safeParse({ ...rest, key: "PI3-572 or anything" }).success).toBe(
       false,
     );
     expect(
@@ -124,10 +123,10 @@ describe("bridge v2", () => {
       }).success,
     ).toBe(false);
     // An Escape a card body did not use: the document it came from, nothing more.
-    expect(frameMessageSchema.safeParse({ fm: 2, type: "escape", document: "d" }).success).toBe(
+    expect(frameMessageSchema.safeParse({ gm: 2, type: "escape", document: "d" }).success).toBe(
       true,
     );
-    expect(frameMessageSchema.safeParse({ fm: 2, type: "escape" }).success).toBe(false);
+    expect(frameMessageSchema.safeParse({ gm: 2, type: "escape" }).success).toBe(false);
   });
 
   it("parses each verb's payload with defaults, refusing anything undeclared", () => {
@@ -145,9 +144,9 @@ describe("bridge v2", () => {
         .success,
     ).toBe(false);
     expect(frameRequestSchema.safeParse({ verb: "unsubscribe" }).success).toBe(false);
-    expect(
-      frameRequestSchema.safeParse({ verb: "invoke", channel: "inf:cards:list" }).success,
-    ).toBe(false);
+    expect(frameRequestSchema.safeParse({ verb: "invoke", channel: "gm:cards:list" }).success).toBe(
+      false,
+    );
   });
 
   it("keeps the refusal vocabulary closed", () => {
@@ -173,7 +172,7 @@ describe("the demo message", () => {
 
   it("carries the recording, its poster and caption, and whether to play, and nothing malformed", () => {
     const demo = {
-      fm: 2,
+      gm: 2,
       type: "demo",
       src: recording,
       poster,
@@ -195,10 +194,10 @@ describe("the demo message", () => {
     }
   });
 
-  // INF-9440: visual-moved carries only the box and closed cursor/option/focus facts, never words.
+  // Visual-moved carries only the box and closed cursor/option/focus facts, never words.
   it("accepts visual-moved with closed cursor mode, option count, field and focus facts, and rejects malformed ones", () => {
     const moved = {
-      fm: 2,
+      gm: 2,
       type: "visual-moved",
       document: "doc-1",
       top: 42,
@@ -211,7 +210,7 @@ describe("the demo message", () => {
     expect(frameMessageSchema.safeParse(moved).success).toBe(true);
     expect(
       frameMessageSchema.safeParse({
-        fm: 2,
+        gm: 2,
         type: "visual-moved",
         document: "doc-1",
         top: 0,

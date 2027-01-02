@@ -6,7 +6,7 @@ import "../helpers/everyLanguage";
 
 /**
  * Waits out messages a frame sent while focus was elsewhere before a
- * journey checks that nothing opened or gives the frame the captain's focus.
+ * journey checks that nothing opened or gives the frame the person's focus.
  * Use after the script has finished sending, so no pending synthetic gesture
  * can borrow the real press's focus during the app's grace frames.
  */
@@ -73,6 +73,11 @@ export function railFrame(scope: Page, selector: string): FrameLocator {
   return scope.frameLocator(`${selector}${DRAWN}, ${RAILS_FOLDED} ${selector}`);
 }
 
+/** The person's game running in its editor, which has a page of its own instead of ours (docs/game-editors.md, "The running game"). */
+export function gameBody(page: Page): FrameLocator {
+  return page.frameLocator('[data-game-run="drew"] iframe');
+}
+
 /** The iframe element matching `selector`, drawn or not: for a journey about the frame's own states. */
 export function frameElement(scope: Scope, selector: string): Locator {
   return scope.locator(selector);
@@ -130,7 +135,7 @@ export function observeBody(page: Page): FrameLocator {
  * `fallback` when it holds no page yet or the read fails, otherwise `read`
  * run in its page. For a journey that samples states in order, where a wait
  * would miss one that lasts a moment, and where the frame may never be
- * marked drawn: a crewmate's draft sits outside the window, where Chromium
+ * marked drawn: a helper's draft sits outside the window, where Chromium
  * runs no animation frame (`railFrame`). A sample of the empty first
  * document answers `fallback`, and the next sample looks again.
  */
@@ -199,7 +204,7 @@ export function bodyIn(scope: Scope): FrameLocator {
   return drawnFrame(scope, "iframe");
 }
 
-/** The iframe element of the card the stage prepares while the captain reads. */
+/** The iframe element of the card the stage prepares while the person reads. */
 export function warmElement(page: Page): Locator {
   return frameElement(page, '[data-stage-entry="warm"] iframe');
 }

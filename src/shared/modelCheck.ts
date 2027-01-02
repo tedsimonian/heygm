@@ -4,7 +4,7 @@ import { slotSchema } from "./modelSlots.ts";
 import { BEDROCK_PROVIDER_ID } from "./providers.ts";
 
 /**
- * Check for new models (INF-8664's approved plan, part 3;
+ * Check for new models (an approved plan, part 3;
  * docs/model-lists.md, "Checking one account now"): one account's model
  * list read now, on the person's press, sending no model turn.
  */

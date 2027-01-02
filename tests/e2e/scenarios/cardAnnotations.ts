@@ -3,12 +3,12 @@ import { ANNOTATION_BODY, ANNOTATION_TITLE } from "../../fixtures/cardAnnotation
 import type { Scenario } from "../mockProvider";
 import { answering, calledTool, providerMessages } from "../providerRequest";
 
-export const ANNOTATION_FIRSTMATE_PROMPT = "Show the queue-check annotation example";
-export const ANNOTATION_CREW_PROMPT = "Prepare the queue-check annotation example";
+export const ANNOTATION_GM_PROMPT = "Show the queue-check annotation example";
+export const ANNOTATION_STUDIO_PROMPT = "Prepare the queue-check annotation example";
 export const ANNOTATION_ACK = "I read both notes together.";
 export function cardAnnotations(readings: string[]): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+    ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
       if (!wantsStream || hasToolResults) return undefined;
       const card = { title: ANNOTATION_TITLE, body: ANNOTATION_BODY, actions: [] };
       // The approved annotation flow delivers a quoted card title in a real provider request.
@@ -21,14 +21,14 @@ export function cardAnnotations(readings: string[]): Scenario {
         const id =
           served.match(/Card "[^\n]+" \((card-[\w-]+)\)/)?.[1] ??
           served.match(/about: card (card-[\w-]+)/)?.[1];
-        if (isFirstmate)
+        if (isGm)
           return {
             calls: [
               {
                 name: "emit_card",
                 args: {
                   ...card,
-                  id: id ?? "annotation-firstmate",
+                  id: id ?? "annotation-gm",
                   reply: ANNOTATION_ACK,
                   ...answering(served),
                 },
@@ -46,10 +46,10 @@ export function cardAnnotations(readings: string[]): Scenario {
           };
         return { text: ANNOTATION_ACK };
       }
-      if (isFirstmate && latestUserTail.includes(ANNOTATION_FIRSTMATE_PROMPT))
-        return { calls: [{ name: "emit_card", args: { ...card, id: "annotation-firstmate" } }] };
-      if (!isFirstmate && body.includes(ANNOTATION_CREW_PROMPT) && !calledTool(body, "emit_card"))
-        return { calls: [{ name: "emit_card", args: { ...card, id: "annotation-crew" } }] };
+      if (isGm && latestUserTail.includes(ANNOTATION_GM_PROMPT))
+        return { calls: [{ name: "emit_card", args: { ...card, id: "annotation-gm" } }] };
+      if (!isGm && body.includes(ANNOTATION_STUDIO_PROMPT) && !calledTool(body, "emit_card"))
+        return { calls: [{ name: "emit_card", args: { ...card, id: "annotation-studio" } }] };
       return undefined;
     };
 }

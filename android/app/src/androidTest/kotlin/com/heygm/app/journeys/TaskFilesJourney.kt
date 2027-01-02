@@ -9,9 +9,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The `task-files` part (scripts/android-test-plan.ts), what the iPhone's `testTaskFiles` checks (INF-9315's plan, part
- * files-place-phone, as the captain answered it): the task record has the Mac's Files tab, in the Mac's place (Info,
- * Cards, Files, Activity, Crewmate) with the number of items beside it, and the Mac's list: one group per card, newest
+ * The `task-files` part (scripts/android-test-plan.ts), what the iPhone's `testTaskFiles` checks (a plan, part
+ * files-place-phone, as the person answered it): the task record has the Mac's Files tab, in the Mac's place (Info,
+ * Cards, Files, Activity, Helper) with the number of items beside it, and the Mac's list: one group per card, newest
  * card first, under a link that opens that card; a group's files are a card's rows with Open, its pictures thumbnails
  * that open the picture viewer, which steps through every picture of the list, its recordings thumbnails that play, and
  * its sound clips rows with Listen.
@@ -58,8 +58,8 @@ class TaskFilesJourney : TalkJourney() {
         val filesTab = requireVisible(By.res("record-tab-files"), "the record's Files tab")
         // A clickable chip reads its name and count as one node, joined by a space or a comma.
         requireThat(Regex("^Files[ ,]+$items$").matches(wordsIn(filesTab)), "The Files tab reads its name and count: ${wordsIn(filesTab)}")
-        val end = listOf("files", "activity", "crewmate").map { requireVisible(By.res("record-tab-$it"), "the $it tab").visibleBounds.left }
-        requireThat(end == end.sorted(), "The tabs run Files, Activity, Crewmate: $end")
+        val end = listOf("files", "activity", "helper").map { requireVisible(By.res("record-tab-$it"), "the $it tab").visibleBounds.left }
+        requireThat(end == end.sorted(), "The tabs run Files, Activity, Helper: $end")
         // Back to the row's start, where Info is pressed later to stop a clip.
         runCatching { requireVisible(By.res("record-tabs"), "the record's tabs").scroll(Direction.LEFT, 1f) }
         requireVisible(By.res("record-tab-files"), "the record's Files tab").tapWhenStill()

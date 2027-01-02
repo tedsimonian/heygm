@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { nextWrappedDay, wrappedDay, wrappedDoor } from "./wrappedDoor";
 
-// INF-9541's approved plan, part 1, answer "In December only": the top bar's
+// An approved plan, part 1, answer "In December only": the top bar's
 // Wrapped door shows in local December from the first finished task,
 // labelled until Wrapped opened that December, then an icon.
 

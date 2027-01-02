@@ -57,15 +57,15 @@ import {
 import "./page.css";
 
 /**
- * The page a shared card's link opens (INF-14427, docs/card-links.md). It reads the sealed card from the share
+ * The page a shared card's link opens (docs/card-links.md). It reads the sealed card from the share
  * service, opens it here with the key after `#`, which never leaves the browser, and draws it in its frame beside the
  * notes; votes and notes go to the service sealed or as digests, live.
  */
 
 /** What the release build writes into the page (scripts/build-share-page.ts); a test build writes its own. */
 const config = {
-  service: meta("inf-service") || location.origin,
-  frameOrigin: meta("inf-frame-origin"),
+  service: meta("gm-service") || location.origin,
+  frameOrigin: meta("gm-frame-origin"),
 };
 
 function meta(name: string): string {
@@ -126,7 +126,7 @@ const NAME_SLOT = "\uFFFC";
 
 /**
  * A catalog sentence around a name, where a typed name sits in its own <bdi>: the name lays out in its own direction
- * and never moves the sentence's words, such as the "(name not checked)" after it (INF-15133). Markup isolates where
+ * and never moves the sentence's words, such as the "(name not checked)" after it. Markup isolates where
  * the page builds its own elements; isolate characters would ride along when a person copies the words.
  */
 function named(sentence: (name: string) => string, name: string | Node): Child[] {
@@ -379,7 +379,7 @@ class SharedPage {
       ),
       this.name,
     );
-    // The captain's pick among the foot's designs, "Ballot, then note": the card's buttons as rows of a ballot under
+    // The person's pick among the foot's designs, "Ballot, then note": the card's buttons as rows of a ballot under
     // its question and the votes' line, then the note box, then the name and Post on one row. One form, so it moves
     // between the card's foot and the notes column whole, its words and focus kept.
     this.composer.replaceChildren(
@@ -883,7 +883,7 @@ class SharedPage {
         document: new DOMParser().parseFromString(this.card.html, "text/html"),
       };
     return (
-      this.parsed.document.querySelector(`[data-inf-target="${start}"]`)?.textContent ?? undefined
+      this.parsed.document.querySelector(`[data-gm-target="${start}"]`)?.textContent ?? undefined
     );
   }
 

@@ -6,19 +6,19 @@ import { withAppToolWords } from "../axi/appToolWords";
 import { type FilePiece, writePiece } from "../files/pieces";
 import { isIntegrationAnswer } from "../integrations";
 import { cardMutationText } from "../orchestrator/cardMutationText";
-import { type AppPaths, crewmateCardPicturesDir, crewmateHandoverDir } from "../paths";
+import { type AppPaths, helperCardPicturesDir, helperHandoverDir } from "../paths";
 import { keepContentFile } from "../pi/cardImages";
 import { answersInWords, argumentsOf, isToolChannel, slotOf } from "../session/toolCrossing";
 import { CardRefusedError, type DeclaredCardInput } from "../session/tools";
 import { sha256OfFile } from "../tasks/handoverFiles";
-import type { PlacedBrowserSink, PlacedHost } from "./crewMachines";
 import type { CallLine, PlacedLedger } from "./placedLedger";
 import type { PlacedSession } from "./placedSession";
+import type { PlacedBrowserSink, PlacedHost } from "./studioMachines";
 
 /**
- * The callbacks a crewmate's conversation on a computer that runs work asks
- * of the home (docs/helper.md, "Work requests"): each done here exactly as
- * for a crewmate of this Mac, by the callbacks its session was opened with,
+ * The callbacks a helper's conversation on a computer that runs work asks
+ * of the home (docs/work-mode.md, "Work requests"): each done here exactly as
+ * for a helper of this Mac, by the callbacks its session was opened with,
  * once its non-repeatable change is marked begun on disk (`PlacedLedger.begin`).
  * What a card shows or a report hands on arrives as files, kept under the
  * task's own folders here.
@@ -64,37 +64,33 @@ async function answerInWords(
   request: Record<string, unknown>,
 ): Promise<unknown> {
   switch (channel) {
-    case "inf:work:picture":
-      return picture(reach.paths, placed.task, request as InvokeRequest<"inf:work:picture">[0]);
-    case "inf:work:media":
-      return recordingPiece(
-        reach.paths,
-        placed.task,
-        request as InvokeRequest<"inf:work:media">[0],
-      );
-    case "inf:work:handover-file":
+    case "gm:work:picture":
+      return picture(reach.paths, placed.task, request as InvokeRequest<"gm:work:picture">[0]);
+    case "gm:work:media":
+      return recordingPiece(reach.paths, placed.task, request as InvokeRequest<"gm:work:media">[0]);
+    case "gm:work:handover-file":
       return handoverPiece(
         reach.paths,
         placed.task,
-        request as InvokeRequest<"inf:work:handover-file">[0],
+        request as InvokeRequest<"gm:work:handover-file">[0],
       );
-    case "inf:work:typeface":
-      return typeface(reach.paths, placed.task, request as InvokeRequest<"inf:work:typeface">[0]);
+    case "gm:work:typeface":
+      return typeface(reach.paths, placed.task, request as InvokeRequest<"gm:work:typeface">[0]);
     // The task's record is the home's; a task closed or not yet known shows its command alone.
-    case "inf:work:task-command-facts": {
-      const { command } = request as InvokeRequest<"inf:work:task-command-facts">[0];
+    case "gm:work:task-command-facts": {
+      const { command } = request as InvokeRequest<"gm:work:task-command-facts">[0];
       // Still starting, it has no task record to read: the bare command there shows its verbs.
       return { facts: reach.host()?.taskCommandFacts?.(placed.task, command) ?? {} };
     }
-    case "inf:work:job-exit": {
-      const { exit } = request as InvokeRequest<"inf:work:job-exit">[0];
+    case "gm:work:job-exit": {
+      const { exit } = request as InvokeRequest<"gm:work:job-exit">[0];
       const host = reach.host();
       if (!host) throw new NotHeldHere(`${HERE.This} is still starting.`);
       host.jobExit(placed.task, { ...exit, ownerId: placed.task });
       return { ok: true };
     }
-    case "inf:work:browser-event": {
-      const { event } = request as InvokeRequest<"inf:work:browser-event">[0];
+    case "gm:work:browser-event": {
+      const { event } = request as InvokeRequest<"gm:work:browser-event">[0];
       const browsers = reach.browsers();
       if (!browsers) throw new NotHeldHere(`${HERE.This} is still starting.`);
       await placed.ledger.begin(channel, request);
@@ -111,8 +107,8 @@ async function answerInWords(
     throw new Error("That tool is not this task's.");
   };
   switch (channel) {
-    case "inf:work:card": {
-      const { card } = request as InvokeRequest<"inf:work:card">[0];
+    case "gm:work:card": {
+      const { card } = request as InvokeRequest<"gm:work:card">[0];
       const onCard = callbacks?.onCard ?? missing();
       try {
         const shown = await onCard(card as DeclaredCardInput);
@@ -133,37 +129,37 @@ async function answerInWords(
         return { refused: { message: caught.message, reason: caught.reason, why: caught.why } };
       }
     }
-    case "inf:work:card-refused": {
-      const { refusal } = request as InvokeRequest<"inf:work:card-refused">[0];
+    case "gm:work:card-refused": {
+      const { refusal } = request as InvokeRequest<"gm:work:card-refused">[0];
       callbacks?.onCardRefused?.(refusal);
       return { ok: true };
     }
-    case "inf:work:speed-note": {
-      const { model, selection } = request as InvokeRequest<"inf:work:speed-note">[0];
+    case "gm:work:speed-note": {
+      const { model, selection } = request as InvokeRequest<"gm:work:speed-note">[0];
       callbacks?.onSpeed?.(model, selection);
       return { ok: true };
     }
-    case "inf:work:speed": {
-      const { model } = request as InvokeRequest<"inf:work:speed">[0];
+    case "gm:work:speed": {
+      const { model } = request as InvokeRequest<"gm:work:speed">[0];
       return (await callbacks?.requestedSpeed?.(model)) ?? "standard";
     }
-    case "inf:work:persistent-note": {
-      const { model, selection } = request as InvokeRequest<"inf:work:persistent-note">[0];
+    case "gm:work:persistent-note": {
+      const { model, selection } = request as InvokeRequest<"gm:work:persistent-note">[0];
       callbacks?.onPersistent?.(model, selection);
       return { ok: true };
     }
-    case "inf:work:persistent": {
-      const { model } = request as InvokeRequest<"inf:work:persistent">[0];
+    case "gm:work:persistent": {
+      const { model } = request as InvokeRequest<"gm:work:persistent">[0];
       return (await callbacks?.persistent?.(model)) ?? null;
     }
     // A call nobody here can decide does not run.
-    case "inf:work:action-gate": {
-      const { action, approval } = request as InvokeRequest<"inf:work:action-gate">[0];
+    case "gm:work:action-gate": {
+      const { action, approval } = request as InvokeRequest<"gm:work:action-gate">[0];
       const gate = callbacks?.actionGate ?? missing();
       return await gate(action, undefined, approval);
     }
     // The list as it stands; a session served no search here hears every row off.
-    case "inf:work:web-search-choice":
+    case "gm:work:web-search-choice":
       return (
         callbacks?.webSearchChoice?.() ?? {
           choice: { codex: false, claude: false, exa: false },
@@ -171,19 +167,19 @@ async function answerInWords(
         }
       );
     // The home sends it, since only the home keeps the service's key.
-    case "inf:work:web-search-service": {
-      const { service, query } = request as InvokeRequest<"inf:work:web-search-service">[0];
+    case "gm:work:web-search-service": {
+      const { service, query } = request as InvokeRequest<"gm:work:web-search-service">[0];
       return (
         (await callbacks?.onWebSearchService?.(service, query)) ?? {
           searched: false,
           sources: [],
-          // i18n-exempt: served to a crewmate model
+          // i18n-exempt: served to a helper model
           failure: "it is off in Settings",
         }
       );
     }
-    case "inf:work:web-search-usage": {
-      const { accountId, model, usage } = request as InvokeRequest<"inf:work:web-search-usage">[0];
+    case "gm:work:web-search-usage": {
+      const { accountId, model, usage } = request as InvokeRequest<"gm:work:web-search-usage">[0];
       callbacks?.onWebSearchUsage?.({
         ...(accountId ? { accountId } : {}),
         ...(model ? { model } : {}),
@@ -192,14 +188,14 @@ async function answerInWords(
       return { ok: true };
     }
     // The switch as it stands; a session served no picture tool here hears it off.
-    case "inf:work:image-choice":
+    case "gm:work:image-choice":
       return callbacks?.imageChoice?.() ?? { choice: { codex: false } };
-    case "inf:work:image-usage": {
-      const { accountId, model, usage } = request as InvokeRequest<"inf:work:image-usage">[0];
+    case "gm:work:image-usage": {
+      const { accountId, model, usage } = request as InvokeRequest<"gm:work:image-usage">[0];
       callbacks?.onImageUsage?.({ accountId, model, usage });
       return { ok: true };
     }
-    case "inf:work:check-change": {
+    case "gm:work:check-change": {
       if (!reach.takesCheckDeclarations(placed.deviceId))
         return {
           text: "Update HeyGM on the work computer before it reads check facts and records check or repair declarations. No declaration was recorded.",
@@ -207,15 +203,15 @@ async function answerInWords(
       break;
     }
     // The integrations command there, answered by this Mac's own integrations under the task's rules.
-    case "inf:work:integrations": {
-      const { input } = request as InvokeRequest<"inf:work:integrations">[0];
+    case "gm:work:integrations": {
+      const { input } = request as InvokeRequest<"gm:work:integrations">[0];
       const integrations = callbacks?.integrations ?? missing();
       if (input.name === undefined) return { data: { integrations: await integrations.list() } };
       const shown = await integrations.show(input.name);
       return isIntegrationAnswer(shown) ? shown : { data: shown };
     }
-    case "inf:work:use-integration": {
-      const { input } = request as InvokeRequest<"inf:work:use-integration">[0];
+    case "gm:work:use-integration": {
+      const { input } = request as InvokeRequest<"gm:work:use-integration">[0];
       const integrations = callbacks?.integrations ?? missing();
       return await integrations.call(
         input.name,
@@ -225,19 +221,19 @@ async function answerInWords(
         input.reason,
       );
     }
-    case "inf:work:ask-integrations-ahead": {
-      const { input } = request as InvokeRequest<"inf:work:ask-integrations-ahead">[0];
+    case "gm:work:ask-integrations-ahead": {
+      const { input } = request as InvokeRequest<"gm:work:ask-integrations-ahead">[0];
       const ahead = (callbacks?.integrations ?? missing()).ahead;
       return ahead
         ? await ahead(input.rows)
-        : // i18n-exempt: words served to the crew, which stay English
+        : // i18n-exempt: words served to the studio, which stay English
           {
             text: "Refused: asking ahead is not open to this task. Call each action when it is needed.",
             refused: "refused" as const,
           };
     }
     // The Secrets command there lists this Mac's catalog: each field picked, so only metadata leaves.
-    case "inf:work:secrets": {
+    case "gm:work:secrets": {
       const catalog = callbacks?.secretsCatalog ?? missing();
       return {
         secrets: (await catalog.list()).map(({ ref, label, version, environment }) => ({
@@ -248,14 +244,14 @@ async function answerInWords(
         })),
       };
     }
-    // The files command there, answered by this Mac as for a crewmate of its own (docs/files.md).
-    case "inf:work:files": {
-      const { input } = request as InvokeRequest<"inf:work:files">[0];
+    // The files command there, answered by this Mac as for a helper of its own (docs/files.md).
+    case "gm:work:files": {
+      const { input } = request as InvokeRequest<"gm:work:files">[0];
       const files = callbacks?.files ?? missing();
       return input.op === "computers" ? await files.computers() : await files.list(input.target);
     }
-    case "inf:work:copy-file": {
-      const { input } = request as InvokeRequest<"inf:work:copy-file">[0];
+    case "gm:work:copy-file": {
+      const { input } = request as InvokeRequest<"gm:work:copy-file">[0];
       return await (callbacks?.files ?? missing()).copy(input.target);
     }
     default:
@@ -279,7 +275,7 @@ export async function replayReport(session: PlacedSession, line: CallLine): Prom
       declared as Parameters<NonNullable<typeof session.callbacks.onReport>>[2],
     );
   } catch {
-    // Refused again now: it was refused or answered then, and the crewmate read that.
+    // Refused again now: it was refused or answered then, and the helper read that.
   }
 }
 
@@ -294,14 +290,14 @@ function cardFile(
   what: string,
 ): { dir: string; file: string } {
   if (!request.id.startsWith(`${task}-`)) throw new Error(`That ${what} is not this task's.`);
-  const dir = crewmateCardPicturesDir(paths, task);
+  const dir = helperCardPicturesDir(paths, task);
   return { dir, file: join(dir, `${request.id}.${request.extension}`) };
 }
 
 function picture(
   paths: AppPaths,
   task: string,
-  request: InvokeRequest<"inf:work:picture">[0],
+  request: InvokeRequest<"gm:work:picture">[0],
 ): { ok: true } {
   const { dir, file } = cardFile(paths, task, request, "picture");
   mkdirSync(dir, { recursive: true });
@@ -318,7 +314,7 @@ function picture(
 function typeface(
   paths: AppPaths,
   task: string,
-  request: InvokeRequest<"inf:work:typeface">[0],
+  request: InvokeRequest<"gm:work:typeface">[0],
 ): { ok: true } {
   const { dir, file } = cardFile(paths, task, request, "font");
   mkdirSync(dir, { recursive: true });
@@ -334,7 +330,7 @@ function typeface(
 async function recordingPiece(
   paths: AppPaths,
   task: string,
-  request: InvokeRequest<"inf:work:media">[0],
+  request: InvokeRequest<"gm:work:media">[0],
 ): Promise<{ ok: true }> {
   const { dir, file } = cardFile(paths, task, request, "recording");
   const piece = await receivePiece(dir, file, request, "recording");
@@ -351,9 +347,9 @@ async function recordingPiece(
 async function handoverPiece(
   paths: AppPaths,
   task: string,
-  request: InvokeRequest<"inf:work:handover-file">[0],
+  request: InvokeRequest<"gm:work:handover-file">[0],
 ): Promise<{ ok: true }> {
-  const dir = crewmateHandoverDir(paths, task);
+  const dir = helperHandoverDir(paths, task);
   const file = join(dir, request.file);
   const piece = await receivePiece(dir, file, request, "handed file", { dir: 0o700, file: 0o600 });
   if (!piece.last) return { ok: true };

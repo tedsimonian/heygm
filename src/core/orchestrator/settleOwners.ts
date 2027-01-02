@@ -15,11 +15,11 @@ import { TaskDrop } from "./taskDrop";
  *
  * - `locks`: one settle owns a task at a time, and a settle asked for
  *   mid-turn waits for the turn's boundary (`./settleLocks.ts`).
- * - `approvals`: the captain's kept merge approval
+ * - `approvals`: the person's kept merge approval
  *   (`./keptApproval.ts`).
  * - `closing`: how a task closes, its cards, worktree and delivery children
  *   (`./taskClose.ts`).
- * - `drops`: the one drop - Discard and the captain's Drop task, on started
+ * - `drops`: the one drop - Discard and the person's Drop task, on started
  *   and on never-started work (`./taskDrop.ts`).
  * - `settle`: land and merge-pr, a discard through the one drop, and a
  *   merge made outside the app (`./settleService.ts`).

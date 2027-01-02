@@ -18,7 +18,7 @@ import {
 import { HOME_MOVE_WORDS } from "./words";
 
 /**
- * Your other devices' check of the computer the first mate moves to
+ * Your other devices' check of the computer the GM moves to
  * (docs/devices.md, "The Ready list"; contract change
  * `home-move-reach-devices`): while that computer listens for the reach
  * check, each connected computer that runs work and each connected window
@@ -51,17 +51,17 @@ export type DevicesReachHost = {
     DeviceView,
     "id" | "kind" | "name" | "ownName" | "user" | "onThisMac" | "system"
   >[];
-  /** A computer that runs work, connected now and listing the change, which `ask` reaches by `inf:home:dial`. */
+  /** A computer that runs work, connected now and listing the change, which `ask` reaches by `gm:home:dial`. */
   work: {
     speaks: (deviceId: string) => boolean;
     ask: (deviceId: string, ask: HomeDialAsk) => Promise<unknown>;
   };
-  /** A window, connected now and listing the change, which `ask` reaches by `inf:devices:reach`. */
+  /** A window, connected now and listing the change, which `ask` reaches by `gm:devices:reach`. */
   window: {
     speaks: (deviceId: string) => boolean;
     ask: (deviceId: string, name: string, ask: HomeDialAsk) => Promise<unknown>;
   };
-  /** A phone, connected now and listing `home-move-reach-phone`, which `ask` reaches by `inf:devices:reach`. */
+  /** A phone, connected now and listing `home-move-reach-phone`, which `ask` reaches by `gm:devices:reach`. */
   phone: {
     speaks: (deviceId: string) => boolean;
     ask: (deviceId: string, name: string, ask: HomeDialAsk) => Promise<unknown>;
@@ -93,7 +93,7 @@ async function answered(
  * Asks every device on the list but `to` at once. A Mac whose window and
  * work are both connected is asked both ways, and reached an address only
  * where each answer that arrived reached it, since each of them follows the
- * first mate after the move.
+ * GM after the move.
  */
 export async function devicesReach(
   host: DevicesReachHost,

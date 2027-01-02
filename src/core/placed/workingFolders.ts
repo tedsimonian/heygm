@@ -8,7 +8,7 @@ import { readWindowsPlaces } from "./windowsProcesses";
 
 /**
  * The folder each program works in, and the open task whose folders hold it
- * (docs/helper.md, "Running tasks’ resource use"). A test runner left behind
+ * (docs/work-mode.md, "Running tasks’ resource use"). A test runner left behind
  * when its shell ended is reparented away from the task's tree, but it still
  * works in the task's working copy or temporary folder, so its memory counts
  * against that task rather than against programs no task owns.

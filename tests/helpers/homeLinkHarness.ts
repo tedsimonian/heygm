@@ -30,13 +30,13 @@ export function standInCore() {
   let windows: ViewWindows | undefined;
   const dispatch = (async (channel, args, actor) => {
     asked.push({ channel, args });
-    if (channel === "inf:view:answer" && windows) {
-      const [id, said] = parseInvokeRequest("inf:view:answer", args);
+    if (channel === "gm:view:answer" && windows) {
+      const [id, said] = parseInvokeRequest("gm:view:answer", args);
       return windows.answered(id, said, actor);
     }
     // A read the home takes its time over, so a device can go mid-request.
-    if (channel === "inf:cards:list") return new Promise(() => {});
-    if (channel === "inf:app:healthcheck")
+    if (channel === "gm:cards:list") return new Promise(() => {});
+    if (channel === "gm:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -44,15 +44,15 @@ export function standInCore() {
         protocolVersion: PROTOCOL_VERSION,
         capabilities: [...HOME_CAPABILITIES],
       };
-    if (channel === "inf:cards:close") return { ok: true };
-    if (channel === "inf:home-move:start-here")
+    if (channel === "gm:cards:close") return { ok: true };
+    if (channel === "gm:home-move:start-here")
       return { ok: true, text: "Your GM starts here again." };
     // A change the home reads against its real contract, as its dispatcher does.
-    if (channel === "inf:accounts:add" || channel === "inf:task:run")
+    if (channel === "gm:accounts:add" || channel === "gm:task:run")
       return { added: parseInvokeRequest(channel, args) };
-    if (channel === "inf:work:progress") return held.then(() => ({ text: "Noted." }));
+    if (channel === "gm:work:progress") return held.then(() => ({ text: "Noted." }));
     // A message the home reads against its real contract, answered by what it read.
-    if (channel === "inf:converse") {
+    if (channel === "gm:converse") {
       const [said] = parseInvokeRequest(channel, args) as [
         {
           files?: { text: string }[];

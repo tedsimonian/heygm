@@ -3,7 +3,7 @@ import { expect, test, vi } from "vitest";
 import { startPhoneHome } from "./helpers/phoneHome";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-9469 (grounded in INF-9298): the phone test home must never read the host
+// An earlier task (grounded in an earlier task): the phone test home must never read the host
 // computer's real disk, or a filling CI disk raises a disk warning whose frames
 // reset ReadOnlySession's stuck-read clock during testAReadNeverAnsweredIsStillCut.
 // Budget: one local home boot plus one 5 s idle disk poll (IDLE_DISK_INTERVAL_MS).

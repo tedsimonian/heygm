@@ -53,7 +53,7 @@ export function PrivateText({ text }: { text: string }) {
     // biome-ignore lint/a11y/noStaticElementInteractions: a click shows the words as on a bar; the keyboard shows them with Enter on the control holding them (privateOnScreen.ts).
     // biome-ignore lint/a11y/useKeyWithClickEvents: Enter on the control holding the stand-in shows its words (privateOnScreen.ts).
     <span
-      data-inf-private-stand-in=""
+      data-gm-private-stand-in=""
       {...rest}
       onClick={(event) => {
         event.preventDefault();
@@ -62,7 +62,7 @@ export function PrivateText({ text }: { text: string }) {
       }}
     >
       <span aria-hidden="true">{withStandIns(text)}</span>
-      <span className="inf-private-real" data-inf-private-real="">
+      <span className="gm-private-real" data-gm-private-real="">
         {text}
       </span>
     </span>

@@ -6,7 +6,7 @@ import { type JournalSnapshot, UseJournal } from "./journal";
 import { ProtectedSecrets } from "./protected";
 import { SecretsSettings } from "./settings";
 
-// INF-8155: a Settings view projects a completed use from the one journal read it already needs.
+// A Settings view projects a completed use from the one journal read it already needs.
 it("fills restored receipts from one history read for the whole Secrets view", async () => {
   const dir = scratchDir("secrets-receipt-history-");
   const custody = disposableCustody();

@@ -11,7 +11,7 @@ import { clearStartAttempts, earlierStartAttempts, noteStartAttempt } from "./st
  */
 describe("counting starts that did not get through", () => {
   it("counts each start beside the folder and forgets them once one gets through", () => {
-    const dataDir = join(scratchDir("inf-start-attempts-"), "HeyGM");
+    const dataDir = join(scratchDir("gm-start-attempts-"), "HeyGM");
     mkdirSync(dataDir);
     expect(earlierStartAttempts(dataDir)).toBe(0);
     noteStartAttempt(dataDir, earlierStartAttempts(dataDir));

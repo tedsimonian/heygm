@@ -1,7 +1,7 @@
 /**
  * Review first in its whole order over real git and the app's own merge card
  * steps (docs/delivery-rigor.md, "Raising care from a merge card"): the card,
- * the captain's press, the review's pass, and the card again. The review
+ * the person's press, the review's pass, and the card again. The review
  * writes the change's first live validation record, which once read as proof
  * still owed, so the second card never came.
  */
@@ -11,18 +11,18 @@ import { join } from "node:path";
 import type { RiskDeclaration } from "@shared/risk";
 import { REVIEW_CAREFULLY_WORDS } from "@shared/vocabulary";
 import { expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   METER_RISK,
   reviewTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { stageChangePresentation } from "../pi/changePresentation";
 import { type ChangeDelivery, createChangeDelivery } from "./changeDelivery";
 import { ChangePresentations } from "./changePresentations";
@@ -30,7 +30,7 @@ import { ChangePresentations } from "./changePresentations";
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 // Each case chains a start, real git, a review and two cards.
 vi.setConfig({ testTimeout: 20_000 });
 
@@ -42,15 +42,15 @@ const HIGH: RiskDeclaration = {
 
 /** A change that merges on this computer, committed and ready for its merge card. */
 async function finished(risk: RiskDeclaration) {
-  const builder = fakeCrewmate();
-  const reviewer = fakeCrewmate();
+  const builder = fakeHelper();
+  const reviewer = fakeHelper();
   let delivery: ChangeDelivery | undefined;
   const service = () => {
     if (!delivery) throw new Error("The change delivery is wired after the harness.");
     return delivery;
   };
   const at = setup(builder, {
-    crewmates: [reviewer],
+    helpers: [reviewer],
     realWorkspace: true,
     prepareChange: (id, input) => service().publication.preparePresentation(id, input),
     openChange: (id, input) => service().publication.open(id, input),
@@ -58,7 +58,7 @@ async function finished(risk: RiskDeclaration) {
     completionPresentation: (id, revision, selected) =>
       service().publication.completionPresentation(id, revision, selected),
     validateLocalStory: (id) => service().publication.validateLocalStory(id),
-    checkChange: (id, input) => service().checkTool.checkForCrew(id, input),
+    checkChange: (id, input) => service().checkTool.checkForStudio(id, input),
     checkCi: (id) => service().checks.readForOffer(id),
   });
   delivery = createChangeDelivery({
@@ -157,7 +157,7 @@ async function finished(risk: RiskDeclaration) {
 
 const SHOWN = "Showed the merge card";
 
-it("brings the merge card back after the one review the captain asked for", async () => {
+it("brings the merge card back after the one review the person asked for", async () => {
   const lab = await finished(METER_RISK);
   const head = lab.commit("export const meter = 1;\n");
   expect(await lab.show(head)).toContain(SHOWN);

@@ -16,7 +16,7 @@ import { openSize, openWindow } from "./window";
  * A computer that runs work's rows as a browser test draws them in
  * Settings, for Check for new models there (docs/model-lists.md, "Checking
  * one account now"): the home's answer is the stand-in, since
- * src/core/helper/modelCheckOrders.integration.test.ts owns what the
+ * src/core/workMode/modelCheckOrders.integration.test.ts owns what the
  * computer answers.
  */
 
@@ -78,10 +78,10 @@ export const FOUND: ModelCheck = {
  */
 export async function openComputer(device: DeviceSignIns) {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:shown", { shown: true });
-  bridge.answer("inf:devices:sign-ins", [device]);
-  bridge.answer("inf:quota:opened", null);
-  bridge.answer("inf:models:check", (accountId) =>
+  bridge.answer("gm:devices:shown", { shown: true });
+  bridge.answer("gm:devices:sign-ins", [device]);
+  bridge.answer("gm:quota:opened", null);
+  bridge.answer("gm:models:check", (accountId) =>
     accountId === CLAUDE.id ? FOUND : accountId === CODEX.id ? CODEX_FOUND : { outcome: "failed" },
   );
   await openSize();
@@ -108,4 +108,4 @@ export async function checkItem(account: AccountView) {
 }
 
 /** Every Check for new models request the window sent, account id and computer. */
-export const sentTo = (bridge: FakeBridge) => bridge.requests("inf:models:check");
+export const sentTo = (bridge: FakeBridge) => bridge.requests("gm:models:check");

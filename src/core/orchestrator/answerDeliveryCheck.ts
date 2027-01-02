@@ -1,6 +1,6 @@
 import { type Card, onStage, type PastCard } from "@shared/cards";
 import { type AskRecord, askReceipt } from "../storage/askStore";
-import { FIRSTMATE_RECIPIENT, type InboxRow, type InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, type InboxRow, type InboxStore } from "../storage/inboxStore";
 import type { TaskService } from "../tasks/taskService";
 import {
   type DeliveryEntry,
@@ -14,7 +14,7 @@ import {
   shownCardOf,
 } from "./answerDelivery";
 import type { AskEnding, AskThread } from "./askEnding";
-import { answerMissingWake } from "./captainWakes";
+import { answerMissingWake } from "./personWakes";
 import { WaitingThreads } from "./waitingThreads";
 
 /**
@@ -28,18 +28,18 @@ export type AnswerDeliveryHost = {
   tasks: TaskService;
   inbox: InboxStore;
   now: () => number;
-  /** Put the one notice on the stack (a host card; its own record, no crewmate task). */
+  /** Put the one notice on the stack (a host card; its own record, no helper task). */
   raiseNotice: (card: Pick<Card, "id" | "title" | "meta" | "body" | "actions">) => void;
   /**
    * Take a notice down unanswered: an answering card went up after it, or
-   * the captain took its message back. Absent, notices stay up.
+   * the person took its message back. Absent, notices stay up.
    */
   withdrawNotice?: (cardId: string, reason: string) => void;
-  /** The title of a card the captain replied under, when it is still on the stack, open or ended. */
+  /** The title of a card the person replied under, when it is still on the stack, open or ended. */
   cardTitle: (cardId: string) => string | undefined;
   /**
    * The title of a closed card when its own author withdrew it before the
-   * captain chose, which the notice names as its reason. Absent, it names none.
+   * person chose, which the notice names as its reason. Absent, it names none.
    */
   withdrawnTitle?: (cardId: string) => string | undefined;
   ending: AskEnding;
@@ -54,7 +54,7 @@ export type AnswerDeliveryHost = {
 
 /**
  * The card reads the check takes from the card stack: the titles of open
- * cards and of ended cards still on the captain's screen, and closed cards'
+ * cards and of ended cards still on the person's screen, and closed cards'
  * endings.
  */
 export function cardLookups(cards: {
@@ -87,7 +87,7 @@ export type DeliveryTurnEnd = {
  * message the running turn has read; judges those messages when the turn
  * ends, after the normal card and thread capture; queues the one
  * output-only retry; and raises the one notice. The saved state lives on
- * `captain_asks` through `TaskService`, so a restart resumes where it
+ * `person_asks` through `TaskService`, so a restart resumes where it
  * stopped and no message gets a second retry or notice.
  *
  * Which messages a turn has read is typed state, never the words: the asks
@@ -97,10 +97,10 @@ export type DeliveryTurnEnd = {
  */
 export class AnswerDeliveryCheck {
   private adopted = new Set<string>();
-  /** The adopted messages whose words the batch carries: parked captain turns. */
+  /** The adopted messages whose words the batch carries: parked person turns. */
   private spoken = new Set<string>();
   private retryAsk: string | undefined;
-  /** The running turn reads an answer a captain's message waits on. */
+  /** The running turn reads an answer a person's message waits on. */
   private answerTurn = false;
   private readonly waiting: WaitingThreads;
 
@@ -115,7 +115,7 @@ export class AnswerDeliveryCheck {
 
   /**
    * The running turn is served alone - the one retry, or an answer a
-   * captain's message waits on - so a new message of his waits on the lane
+   * person's message waits on - so a new message of his waits on the lane
    * for a turn of its own instead of riding in as a steer.
    */
   get servedAlone(): boolean {
@@ -123,7 +123,7 @@ export class AnswerDeliveryCheck {
   }
 
   /**
-   * A drained batch carries saved messages back: parked captain words name
+   * A drained batch carries saved messages back: parked person words name
    * theirs, the answer-missing wake names the one it retries (and is judged
    * as retrying from here on), and a requested-response or command-answered
    * wake brings back each message its request or command was for.
@@ -131,7 +131,7 @@ export class AnswerDeliveryCheck {
   adopt(rows: readonly InboxRow[]): void {
     for (const row of rows) {
       const facts = row.facts;
-      if (facts?.kind === "captain-turn" && facts.askId) {
+      if (facts?.kind === "person-turn" && facts.askId) {
         this.adopted.add(facts.askId);
         this.spoken.add(facts.askId);
       } else if (facts?.kind === "answer-missing") {
@@ -141,7 +141,7 @@ export class AnswerDeliveryCheck {
           this.host.tasks.capture.setAskDelivery(facts.askId, "retrying");
         }
       } else if (facts?.kind === "requested-response" || facts?.kind === "command-answered") {
-        // The answer to a request or command for a captain's message: the turn
+        // The answer to a request or command for a person's message: the turn
         // that reads it reads that message too, so its follow-up stays the
         // message's and the message is judged when it ends - its card, or
         // the one retry (docs/task-capture.md "How a message ends").
@@ -155,7 +155,7 @@ export class AnswerDeliveryCheck {
   }
 
   /**
-   * The captain's messages still waiting on the answer a requested-response
+   * The person's messages still waiting on the answer a requested-response
    * or command-answered wake carries. Such a wake is served in a turn of its own, as the one
    * retry is, so the turn that reads it reads only those messages.
    */
@@ -182,7 +182,7 @@ export class AnswerDeliveryCheck {
   }
 
   /**
-   * The adopted messages the captain sent into the running turn, their words
+   * The adopted messages the person sent into the running turn, their words
    * served in it. A message a requested-response wake or the one retry
    * carries back is judged and attributed here, but its words are not the
    * turn's (docs/task-capture.md, "Mechanics").
@@ -191,7 +191,7 @@ export class AnswerDeliveryCheck {
     return [...this.spoken];
   }
 
-  /** The captain's live words start the running turn: theirs until it ends. */
+  /** The person's live words start the running turn: theirs until it ends. */
   spoke(askId: string): void {
     this.spoken.add(askId);
   }
@@ -216,8 +216,8 @@ export class AnswerDeliveryCheck {
 
   /**
    * A message the app answered by starting its work itself, outside any turn
-   * (a /feedback while the first mate cannot answer, `feedbackFromApp.ts`):
-   * the work is its fact and covers it, as a first mate spawn would.
+   * (a /feedback while the GM cannot answer, `feedbackFromApp.ts`):
+   * the work is its fact and covers it, as a GM spawn would.
    */
   coveredByApp(askId: string, entry: DeliveryNote): void {
     if (this.host.observe) return;
@@ -225,7 +225,7 @@ export class AnswerDeliveryCheck {
     try {
       this.host.tasks.capture.setAskDelivery(askId, "covered");
     } catch (caught) {
-      console.warn("[firstmate] answer delivery could not cover a message:", caught);
+      console.warn("[gm] answer delivery could not cover a message:", caught);
     }
   }
 
@@ -245,7 +245,7 @@ export class AnswerDeliveryCheck {
     });
   }
 
-  /** The messages of `read` the captain typed under a card. */
+  /** The messages of `read` the person typed under a card. */
   typedUnder(cardId: string, read: readonly string[]): string[] {
     return [...new Set(read)].filter(
       (id) => this.host.tasks.capture.getAsk(id)?.typedUnder?.cardId === cardId,
@@ -260,7 +260,7 @@ export class AnswerDeliveryCheck {
         at: this.host.now(),
       } as DeliveryEntry);
     } catch (caught) {
-      console.warn("[firstmate] answer delivery could not save a fact:", caught);
+      console.warn("[gm] answer delivery could not save a fact:", caught);
     }
   }
 
@@ -283,7 +283,7 @@ export class AnswerDeliveryCheck {
           else if (end.held) this.hold(id);
           else this.judge(id);
         } catch (caught) {
-          console.warn("[firstmate] answer delivery could not judge a message:", caught);
+          console.warn("[gm] answer delivery could not judge a message:", caught);
         }
       }
       if (!end.held) this.readOpen("moved");
@@ -320,7 +320,7 @@ export class AnswerDeliveryCheck {
    * rule: covered by any action. A followed one is judged by how its
    * thread stands (docs/task-capture.md "How a message ends"): answered,
    * work still running or an answering card up covers it; an answer the
-   * captain accepted is made final; with none of these, the first mate
+   * person accepted is made final; with none of these, the GM
    * is asked once, and after that the one notice goes up.
    */
   private judge(id: string): void {
@@ -349,9 +349,9 @@ export class AnswerDeliveryCheck {
 
   /**
    * Every followed message that has not ended, read again: an answer the
-   * captain accepted becomes final once the first mate has nothing queued
+   * person accepted becomes final once the GM has nothing queued
    * that could start more work for it, and a message whose work has ended
-   * with no answer gets the first mate step, then the one notice. A
+   * with no answer gets the GM step, then the one notice. A
    * message still waiting for its own turn's judgment, or already asked
    * about, is left to that.
    */
@@ -379,13 +379,13 @@ export class AnswerDeliveryCheck {
         else if (state.kind === "missing") this.retry(thread.ask.id, thread);
         else this.waiting.keep(thread, state);
       } catch (caught) {
-        console.warn("[firstmate] answer delivery could not read a message's ending:", caught);
+        console.warn("[gm] answer delivery could not read a message's ending:", caught);
       }
     }
   }
 
   /**
-   * The captain took the message back, on its own or by sending its
+   * The person took the message back, on its own or by sending its
    * replacement (docs/task-capture.md, "Taking back a message"): it has
    * ended, so a retry still waiting on the lane for it leaves the lane, and
    * its notice, if one is up, comes down. A retry a turn was already handed
@@ -394,7 +394,7 @@ export class AnswerDeliveryCheck {
   takenBack(askId: string): void {
     if (this.host.observe) return;
     const retries = this.host.inbox
-      .allFor(FIRSTMATE_RECIPIENT)
+      .allFor(GM_RECIPIENT)
       .filter((row) => row.facts?.kind === "answer-missing" && row.facts.askId === askId);
     this.host.inbox.withdraw(retries.map((row) => row.id));
     this.withdrawNotices();
@@ -402,11 +402,11 @@ export class AnswerDeliveryCheck {
 
   /**
    * A notice up for a message whose work now shows an answering card on the
-   * stage, offered after the notice, is taken back (INF-2664): a card still
+   * stage, offered after the notice, is taken back: a card still
    * held for its author's close-out waits until it is released. The message
    * waits on that card again, as one that never had a notice would. The notice keeps its id on the message, so if that card closes
    * with no answer the same notice comes back, with no second reminder.
-   * A notice for a message the captain took back comes down for good.
+   * A notice for a message the person took back comes down for good.
    */
   withdrawNotices(): void {
     const withdraw = this.host.withdrawNotice;
@@ -429,14 +429,14 @@ export class AnswerDeliveryCheck {
         // i18n-exempt: a closing reason kept on the notice's record, never shown to a person
         withdraw(noticeCardId(ask.id), "an answering card went up");
       } catch (caught) {
-        console.warn("[firstmate] answer delivery could not take back a notice:", caught);
+        console.warn("[gm] answer delivery could not take back a notice:", caught);
       }
     }
   }
 
-  /** Whether the first mate has nothing queued: a choice waiting on it may still start work. */
+  /** Whether the GM has nothing queued: a choice waiting on it may still start work. */
   private laneEmpty(): boolean {
-    return this.host.inbox.allFor(FIRSTMATE_RECIPIENT).length === 0;
+    return this.host.inbox.allFor(GM_RECIPIENT).length === 0;
   }
 
   private finalize(thread: AskThread, cardId: string | null): void {
@@ -449,12 +449,12 @@ export class AnswerDeliveryCheck {
    * finds one or the other.
    *
    * A ceiling (docs/principles.md, "Build the agent's reach, never its
-   * verdicts"): it covers a first mate model that reads the captain's
+   * verdicts"): it covers a GM model that reads the person's
    * message and ends its turn with nothing taking effect - its answer left
    * in closing words nobody sees, or a refused card it never showed again.
    * Only the retry compensates: the check reads typed facts the host holds,
-   * and the notice shows the captain one. Remove the retry, so an uncovered
-   * message goes straight to its notice, once the models the first mate is
+   * and the notice shows the person one. Remove the retry, so an uncovered
+   * message goes straight to its notice, once the models the GM is
    * served answer in the turn that read the message. Where it shows: the
    * replay's `asks_without_action` row, and the `answer-repair:<askId>`
    * name `inbox_once` keeps for every retry queued.
@@ -469,16 +469,16 @@ export class AnswerDeliveryCheck {
     }
     const refusal = refusalOf(ask.deliveryFacts.entries);
     const filed = ask.taskId ? this.host.tasks.get(ask.taskId) : undefined;
-    // The card and line the message was typed as, saved with it (INF-6115 piece 3).
+    // The card and line the message was typed as, saved with it.
     const aboutId = ask.typedUnder?.cardId;
     const aboutTitle = aboutId ? this.host.cardTitle(aboutId) : undefined;
     const aboutMessage = ask.typedUnder?.line;
-    // Work a crewmate ran for it ended: the first mate is asked for the answer it found.
+    // Work a helper ran for it ended: the GM is asked for the answer it found.
     const ran = thread
       ? this.host.ending.ownWork(thread).filter((task) => task.startedAt !== null)
       : [];
     const queued = this.host.inbox.enqueueWake(
-      FIRSTMATE_RECIPIENT,
+      GM_RECIPIENT,
       answerMissingWake({
         askId: id,
         excerpt: excerptOf(ask.text),
@@ -533,17 +533,17 @@ export class AnswerDeliveryCheck {
   /**
    * The messages whose rows are still on the lane, waiting or in flight:
    * each hands its message back to the turn that serves it - the retry
-   * wake, or the captain's words parked with the message.
+   * wake, or the person's words parked with the message.
    */
   waitingOnLane(): string[] {
     const lane = [
-      ...this.host.inbox.allFor(FIRSTMATE_RECIPIENT),
-      ...this.host.inbox.inFlight(FIRSTMATE_RECIPIENT),
+      ...this.host.inbox.allFor(GM_RECIPIENT),
+      ...this.host.inbox.inFlight(GM_RECIPIENT),
     ];
     return lane.flatMap((row) =>
       row.facts?.kind === "answer-missing"
         ? [row.facts.askId]
-        : row.facts?.kind === "captain-turn" && row.facts.askId
+        : row.facts?.kind === "person-turn" && row.facts.askId
           ? [row.facts.askId]
           : [],
     );
@@ -563,7 +563,7 @@ export class AnswerDeliveryCheck {
       try {
         this.judge(id);
       } catch (caught) {
-        console.warn("[firstmate] answer delivery could not judge a stranded message:", caught);
+        console.warn("[gm] answer delivery could not judge a stranded message:", caught);
       }
     }
     for (const ask of this.host.tasks.capture.listAsksByDelivery("retrying")) {
@@ -572,7 +572,7 @@ export class AnswerDeliveryCheck {
       try {
         this.judge(ask.id);
       } catch (caught) {
-        console.warn("[firstmate] answer delivery could not judge a retried message:", caught);
+        console.warn("[gm] answer delivery could not judge a retried message:", caught);
       }
     }
     this.sweep();

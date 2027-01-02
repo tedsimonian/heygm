@@ -37,9 +37,9 @@ export type StandbySecretsOwner = {
   sealForStandbys: <T>(
     seal: (files: RecoveryFiles, home: string) => T,
   ) => Promise<T | "unavailable">;
-  /** Takes the copy's values; `replaceOwn` only on the captain's word over values of this computer's own. */
+  /** Takes the copy's values; `replaceOwn` only on the person's word over values of this computer's own. */
   adoptStandby: (files: StandbyFiles, replaceOwn?: boolean) => Promise<string>;
-  /** One question on a card, each answer run here when the captain picks it. */
+  /** One question on a card, each answer run here when the person picks it. */
   offer: (
     group: string,
     title: string,
@@ -52,7 +52,7 @@ export type StandbySecretsOptions = {
   /** The home's data folder: the record the sealed file and the locks live in. */
   userData: string;
   secrets: StandbySecretsOwner | undefined;
-  /** This computer's own lock, read when the first mate starts here from a copy. */
+  /** This computer's own lock, read when the GM starts here from a copy. */
   ownLock: SecretCustody | undefined;
   /** Whether a computer's version can keep secrets with its copy. */
   speaks: (deviceId: string) => boolean;
@@ -76,13 +76,13 @@ export type StandbySecretsOptions = {
 export type StandbySecretsState = "none" | "asking" | "kept";
 
 /**
- * The home's side of keeping the first mate's secrets with each copy
+ * The home's side of keeping the GM's secrets with each copy
  * (docs/devices.md, "Secrets on a computer that keeps a copy"). Each computer
- * the captain names keeps them only once the person confirmed there: that
+ * the person names keeps them only once the person confirmed there: that
  * computer then hands its lock's public half, and the home seals a recovery
  * archive of the values under a fresh key and that key to every lock, in one
- * file of the record that the stream carries like any other change. A first
- * mate that starts from a copy opens it with its own lock and takes the
+ * file of the record that the stream carries like any other change. A
+ * GM that starts from a copy opens it with its own lock and takes the
  * values as a restore would.
  */
 export class StandbySecrets {
@@ -125,7 +125,7 @@ export class StandbySecrets {
   }
 
   /**
-   * The captain's Keep secrets there: asks the computer to confirm the
+   * The person's Keep secrets there: asks the computer to confirm the
    * person on it, then reads its answer until they did. Nothing is kept
    * there before that.
    */
@@ -351,7 +351,7 @@ export class StandbySecrets {
   }
 
   /**
-   * A first mate that starts from a copy: when the record carries values
+   * A GM that starts from a copy: when the record carries values
    * another home sealed and this computer's own lock opens them, take them
    * as a restore would, then seal them again for the other copies.
    */
@@ -420,7 +420,7 @@ export class StandbySecrets {
     // Not taken: the values stay sealed as they are, for a later try.
     if (result !== "restored") {
       this.holding = result === "kept-own" || result === "invalid" ? "run" : "retry";
-      // Both sets stay until the captain chooses which this first mate uses.
+      // Both sets stay until the person chooses which this GM uses.
       if (result === "kept-own") this.askWhich(sealed);
       if (this.holding === "retry") this.sayWaiting();
       return;
@@ -463,7 +463,7 @@ export class StandbySecrets {
   /**
    * This computer kept Secrets of its own and started from a copy that holds
    * others, sealed by the earlier home: one card asks which to use. Until
-   * the captain answers, both stay as they are.
+   * the person answers, both stay as they are.
    */
   private askWhich(sealed: SealedSecrets): void {
     const secrets = this.options.secrets;

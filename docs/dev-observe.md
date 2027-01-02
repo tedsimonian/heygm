@@ -1,7 +1,7 @@
 # Dev observe
 
 Development observability for HeyGM, in development and alpha builds.
-The captain uses this to watch every agent session live: transcript, token usage, and enough structure to see how the orchestrator loop is working, what went wrong, and where to optimize.
+The person uses this to watch every agent session live: transcript, token usage, and enough structure to see how the orchestrator loop is working, what went wrong, and where to optimize.
 
 This document is the information architecture.
 The implementation must follow it.
@@ -10,8 +10,8 @@ It is a dev-only doc; it is not user-facing.
 ## Why this exists
 
 The product UI is cards-not-chat.
-That is correct for the captain's day-to-day work and wrong for debugging the agent loop.
-When a turn fails, an auth token dies, a crewmate burns unexpected tokens, or the first mate spawns the wrong work, the cards do not show the transcript that caused it.
+That is correct for the person's day-to-day work and wrong for debugging the agent loop.
+When a turn fails, an auth token dies, a helper burns unexpected tokens, or the GM spawns the wrong work, the cards do not show the transcript that caused it.
 
 Observe is the missing pane: a structured view over the session logs the app already writes.
 
@@ -22,7 +22,7 @@ Observe is impossible to ship as a user-facing feature of a stable release.
 Enabled when any of:
 
 - Electron `app.isPackaged === false` (source / `electron-vite` / unpackaged e2e),
-- the running build is an alpha (captain, 2026-10-09: "i'd like to enable the "observe" tab in alpha builds"), or
+- the running build is an alpha (person, 2026-10-09: "i'd like to enable the "observe" tab in alpha builds"), or
 - `HEYGM_DEV_OBSERVE=1` (explicit local override, including a packaged stable build you are debugging on this machine).
 
 One predicate decides it, `isObserveEnabled` (`src/core/observe/gate.ts`).
@@ -34,7 +34,7 @@ A user who never sets the env var and runs a notarized stable build must not see
 The offline transcript tools (`docs/corpus-export.md`, `docs/replay-harness.md`, `docs/supervision-extractor.md`, `docs/kind-classifier.md`) reuse only the gate's development half, `isDevObserveEnabled`: an unpackaged build, or `HEYGM_DEV_OBSERVE=1`.
 They have no running build's version to read, so an alpha does not open them.
 
-The renderer asks main `inf:observe:enabled` and only then paints the tab.
+The renderer asks main `gm:observe:enabled` and only then paints the tab.
 Main handlers for list/detail/live throw if the gate is off.
 The preload still exposes the methods (the frozen API is one shape); the gate is the handler.
 
@@ -52,21 +52,23 @@ Observe adds no extra window.
 
 | Need | Source |
 |---|---|
-| Main (orchestrator) transcript | The attached seat's session file: Pi JSONL at `settings.firstmate-session-file` under `userData/firstmate/sessions/`, or, while the Claude seat serves, the app's copy of its transcript under `userData/firstmate/claude/` (W1 S11). The one session reader (`src/core/storage/sessionReader.ts`) tells the two apart by the file's first line; a Claude-served session is read by the same parser as a Claude crewmate's, and the row's backend chip says which seat wrote it |
-| Pi crewmate transcript | Pi JSONL at `task_execution.session_file` (`userData/crewmates/<taskId>/sessions/`) |
-| Claude crewmate transcript | The app's copy of the client's transcript, `userData/crewmates/<taskId>/sessions/<task_execution.session_file>.jsonl` (the session contract's step 6); before the first copy lands, and while it holds a turn's tail the copy has not caught up with, the JSONL Claude's own client writes: `<account store>/projects/<encoded cwd>/<task_execution.session_file>.jsonl` (`src/core/observe/transcriptSource.ts` picks, walking the store's other project folders once per session, after the read; `src/core/claude/claudeTranscript.ts` locates the client's; `src/core/observe/claudeTranscript.ts` reads either) |
-| Task / repo / status / start | `tasks` row (already the crew registry) |
+| Main (orchestrator) transcript | The attached seat's session file: Pi JSONL at `settings.gm-session-file` under `userData/gm/sessions/`, or, while the Claude seat serves, the app's copy of its transcript under `userData/gm/claude/` (W1 S11). The one session reader (`src/core/storage/sessionReader.ts`) tells the two apart by the file's first line; a Claude-served session is read by the same parser as a Claude helper's, and the row's backend chip says which seat wrote it |
+| Pi helper transcript | Pi JSONL at `task_execution.session_file` (`userData/helpers/<taskId>/sessions/`) |
+| Claude helper transcript | The app's copy of the client's transcript, `userData/helpers/<taskId>/sessions/<task_execution.session_file>.jsonl` (the session contract's step 6); before the first copy lands, and while it holds a turn's tail the copy has not caught up with, the JSONL Claude's own client writes: `<account store>/projects/<encoded cwd>/<task_execution.session_file>.jsonl` (`src/core/observe/transcriptSource.ts` picks, walking the store's other project folders once per session, after the read; `src/core/claude/claudeTranscript.ts` locates the client's; `src/core/observe/claudeTranscript.ts` reads either) |
+| Task / repo / status / start | `tasks` row (already the studio registry) |
 | Token usage (input / output / cache / cost) | `usage_events` aggregated by `task_id` |
-| Live stream | Existing `inf:event` union, with first mate Pi events fanned out under `taskId: "firstmate"` |
-| Card threads (cards-as-threads phase 2) | `card_messages` via `CardService.observeThreads`: open cards on this session that already have a message. Detail only, never the list. The first mate session = firstmate-authored cards; a crewmate session = that task's |
+| Live stream | Existing `gm:event` union, with GM Pi events fanned out under `taskId: "gm"` |
+| Card threads (cards-as-threads phase 2) | `card_messages` via `CardService.observeThreads`: open cards on this session that already have a message. Detail only, never the list. The GM session = gm-authored cards; a helper session = that task's |
 
-`usage_events.task_id` is `"firstmate"` for the orchestrator's own burn and `"supervision"` for the retired supervision session's (both already recorded that way).
-Crewmate rows use the task id.
+`usage_events.task_id` is `"gm"` for the orchestrator's own burn and `"supervision"` for the retired supervision session's (both already recorded that way).
+Helper rows use the task id.
 The retired supervision session is not listed or selectable in Observe, even with a stored pointer or kept file.
 Its files, setting, usage history, deterministic outcome ledger and offline export paths are preserved; removing its presentation deletes no evidence.
 
-`task_execution.session_file` is the backend's opaque resume token, not always a path: a Pi JSONL path for Pi crewmates, the minted session id for Claude.
-`src/core/observe/transcriptSource.ts` resolves a local row to a readable file by the backend of the account it ran on; treating the column as a path rendered every non-Pi crewmate as a blank pane (captain report, 2026-09-05).
+`task_execution.session_file` is the backend's opaque resume token, not always a path: a Pi JSONL path for Pi helpers, the minted session id for Claude.
+`src/core/observe/transcriptSource.ts` resolves a local row to a readable file by the backend of the account it ran on;
+treating the column as a path rendered every non-Pi helper as a blank pane (person report,
+2026-09-05).
 For a task on another computer, it locates this Mac's copied record and reads its dialect with `sessionDialectAt`, the same first-line reader the task's Activity uses.
 That computer's account is not registered on this Mac, so a missing account id never decides which parser reads the copy.
 
@@ -86,19 +88,19 @@ Two panes, one job.
 ┌ Observe ────────────────────────────────────────────────────┐
 │ Development and alpha builds only. Transcripts stay local.  │
 ├──────────────────────┬──────────────────────────────────────┤
-│ MAIN                 │ First mate  [main] [streaming]       │
-│  [main] ● streaming  │ The first mate you talk to. Captain  │
-│  First mate          │ turns, cards, spawns, and            │
-│  The first mate you  │ escalations land here.               │
+│ MAIN                 │ GM  [main] [streaming]       │
+│  [main] ● streaming  │ The GM you talk to. Person  │
+│  GM          │ turns, cards, spawns, and            │
+│  The GM you  │ escalations land here.               │
 │  talk to…            │ xai/grok-4.6 · 12.4k in              │
 │ ──────────────────── │                                      │
 │                      │ 12:04:01  context                    │
 │                      │           repos: heygm          │
 │                      │ 12:04:01  you                        │
 │                      │           look at the quota burn     │
-│                      │ 12:04:03  spawn_crewmate             │
+│                      │ 12:04:03  spawn_helper             │
 │                      │ 12:04:11  assistant                  │
-│ CREW                 │           commissioned ab12.         │
+│ STUDIO                 │           commissioned ab12.         │
 │  ○ failed [claude]   │ 12:04:11  in 1.2k · out 80 · cache 0 │
 │    flaky test        │                                      │
 │  ○ idle [pi]         │                                      │
@@ -107,15 +109,15 @@ Two panes, one job.
 ```
 
 - **List (left, ~280px).**
-  Groups in order, each separated by a rule: `MAIN` (the first mate session), `CREW` (crewmates, newest first), `REVIEW` (reviewers), and `PANELS` (personal mounts).
+  Groups in order, each separated by a rule: `MAIN` (the GM session), `STUDIO` (helpers, newest first), `REVIEW` (reviewers), and `PANELS` (personal mounts).
   Empty groups are omitted.
   Main carries an accent kind chip and a one-line role description.
-  Crewmate rows carry a mono backend chip (`pi` / `claude`).
+  Helper rows carry a mono backend chip (`pi` / `claude`).
   One row per session / task.
   No raw JSONL dump, no nested tree of every JSONL entry type.
 - **Panels are not sessions.**
   A personal panel (`docs/personal-panels.md`) has no transcript and no turns, so `PANELS` lists MOUNTS: one non-selectable row each, carrying the panel's state (on a rail / waiting on its data / refused), its rail, its compiled version, what its `server.ts` exported, the reads it declared, and the compiler's message when one refused.
-  When the host-owned switch has the captain's panels off the group says so, with the reason and where the switch is - an empty group and no group at all would read the same.
+  When the host-owned switch has the person's panels off the group says so, with the reason and where the switch is - an empty group and no group at all would read the same.
   It rides `personal.mounts` (the snapshot the core already pushes) and `shell.preferences`; no new channel, no new store.
 - **Detail (right, the rest).**
   The selected session's timeline plus a sticky header of identity and totals; the header repeats the kind chip and, for Main, the role description.
@@ -131,13 +133,13 @@ Each row, in order of visual weight:
 
 1. Status badge (dot + label).
    Failures and auth problems use `--danger`.
-2. Title: "First mate" or the task title.
+2. Title: "GM" or the task title.
 3. Identity line, mono: task id · repo name or `default workspace` · model.
 4. Recorded usage, mono: known token sums with per-category coverage, estimated dollars with pricing coverage, and usage record count.
 5. Start clock (`hh:mm:ss`).
    End clock when the task is terminal.
 
-Statuses: `streaming` (running), `idle`, `done` (a closed `done` record whose session is kept), `failed`, `cancelled` (dropped), `interrupted`, `no session` (the first mate has not opened a JSONL yet).
+Statuses: `streaming` (running), `idle`, `done` (a closed `done` record whose session is kept), `failed`, `cancelled` (dropped), `interrupted`, `no session` (the GM has not opened a JSONL yet).
 
 Auth failures get an extra `auth` badge.
 A failed row is visually hotter than an idle one so the eye lands there first.
@@ -147,7 +149,7 @@ The badge means "this session's latest provider-reported error is an auth failur
 
 Sticky header:
 
-- Kind: main vs crewmate (with the backend for a crewmate)
+- Kind: main vs helper (with the backend for a helper)
 - Status badge (same as the row)
 - Session model `provider/id`, from the live seat or saved transcript rather than a latest ledger row.
 - Task id
@@ -171,13 +173,35 @@ Sticky header:
   The detail re-reads when a summary's usage arrives, and the header scrolls on its own past 40% of the window.
 - Open card threads on this session (`threads` on the detail, one line per card: title, message count, who wrote last).
   Empty threads are omitted.
-- For a crewmate, how the work was routed (intelligence-bucket routing S5): the policy rule that chose the slot (`rule R5`), the tier it asked for (`tier high`), the tier the ladder actually served when that differs (`served medium`), and the kind with the stamp that established it (`fix (classifier:xai/grok-4.6)`).
+- For a helper,
+  how the work was routed (intelligence-bucket routing S5):
+  the policy rule that chose the slot (`rule R5`),
+  the tier it asked for (`tier high`),
+  the tier the ladder actually served when that differs (`served medium`),
+  and the kind with the stamp that established it (`fix (classifier:xai/grok-4.6)`).
   The tier is COMPUTED from the work's shape, so the model alone never says why a session is running where it is.
   Absent facts are simply not rendered - Observe invents no tier - and the main session carries none, because it is not routed by the policy.
-  Beside them what the task DELIVERS (`delivers answer`, Task B of the crew-posture rationalization - an answer task ships nothing and its card is the deliverable) and the delivery rigor (delivery rigor phase 3): the tier the host derived (`rigor reviewed`), a builder's latest review verdict with its risk (`review pass · risk low`), and on a review task the builder it reads (`reviews Fix the meter test`; its rule is `R9`, the reviewer placement, or `R0` when it started on a named model).
-  This is the only surface in the app that renders a rule, a classifier, a deliverable, or a rigor as recorded; the one user-facing echo is the crewmate summary's readout, which shows the served level and says the routing decision in the captain's words (`docs/routing.md` "Why this model").
+  Beside them what the task DELIVERS (`delivers answer`,
+  Task B of the studio-posture rationalization - an answer task ships nothing and its card is the deliverable) and the delivery rigor (delivery rigor phase 3):
+  the tier the host derived (`rigor reviewed`),
+  a builder's latest review verdict with its risk (`review pass · risk low`),
+  and on a review task the builder it reads (`reviews Fix the meter test`;
+  its rule is `R9`,
+  the reviewer placement,
+  or `R0` when it started on a named model).
+  This is the only surface in the app that renders a rule,
+  a classifier,
+  a deliverable,
+  or a rigor as recorded;
+  the one user-facing echo is the helper summary's readout,
+  which shows the served level and says the routing decision in the person's words (`docs/routing.md` "Why this model").
 
-The list's **Review** group (delivery rigor phase 4): a review task is a crewmate session, but it reads a change instead of making one and its row answers a different question, so the reviewers sit together with each row carrying its verdict and the change it read (`findings · risk medium · reviews Ship the meter fix`), or `awaiting verdict` while none is back - never a blank, which would read as a row that failed to load.
+The list's **Review** group (delivery rigor phase 4):
+a review task is a helper session,
+but it reads a change instead of making one and its row answers a different question,
+so the reviewers sit together with each row carrying its verdict and the change it read (`findings · risk medium · reviews Ship the meter fix`),
+or `awaiting verdict` while none is back - never a blank,
+which would read as a row that failed to load.
 The verdict lives on the BUILDER's delivery facts, and a review task reads it only while that builder still names it, so a superseded review never claims a later verdict.
 The fleet-wide counts over the same records are `docs/delivery-rigor.md` "Numbers", not a surface.
 
@@ -185,9 +209,9 @@ Timeline, newest at the bottom (reading order of the loop):
 
 | Kind | How it looks | Why |
 |---|---|---|
-| Context | muted, compact `[fm-op] context` block | See what the first mate thought the fleet/repos/quota were |
-| You | primary text after `[user]` | The captain's actual turn, not the wrapper |
-| Op | muted operational `[fm-op]` inbox line | Crew reports, failures, card answers coming back |
+| Context | muted, compact `[gm-op] context` block | See what the GM thought the fleet/repos/quota were |
+| You | primary text after `[user]` | The person's actual turn, not the wrapper |
+| Op | muted operational `[gm-op]` inbox line | Studio reports, failures, card answers coming back |
 | Assistant | secondary text | The model's visible reply |
 | Tool | mono name; danger if `isError` | spawn / steer / bash / compact / retry |
 | Usage | mono chip after a turn | Per-turn burn, next to the totals in the header |
@@ -202,16 +226,16 @@ Images and binary blobs are dropped.
 
 ### Seeing the loop
 
-A first mate user JSONL message is one Pi user turn.
+A GM user JSONL message is one Pi user turn.
 Current sessions carry the structural served-input frame owned by `docs/provenance-capture.md`; Observe splits its `context`, `user`, and `wake` segments rather than inferring speakers from text they may quote.
 Pre-frame history keeps the legacy parser.
-Context (repos, crew, quota) renders as a muted context row, every `user` segment as the captain's turn, and every `wake` segment (crew report, interruption, failure) as an op row.
+Context (repos, studio, quota) renders as a muted context row, every `user` segment as the person's turn, and every `wake` segment (studio report, interruption, failure) as an op row.
 Context alone never becomes an op row.
 
-That split is the point of the pane: you can watch "captain spoke → the first mate spawned → crewmate reported → the first mate noted" without grepping JSONL.
+That split is the point of the pane: you can watch "person spoke → the GM spawned → helper reported → the GM noted" without grepping JSONL.
 
-Crewmate sessions are simpler: the brief is the first user message, then tools and the report.
-A Claude crewmate reads the same way from Claude's own JSONL (one line per content block; usage is shown once per message).
+Helper sessions are simpler: the brief is the first user message, then tools and the report.
+A Claude helper reads the same way from Claude's own JSONL (one line per content block; usage is shown once per message).
 
 S7c replaced the supervision session with the whose-turn rule in the host (`docs/report-sort.md`).
 A report now reaches MAIN in its own words; there is no supervision session to observe.
@@ -235,30 +259,37 @@ Changed rows are keyed, live rows update separately from recorded rows, and the 
 Streaming follows the bottom only while the reader is there; changing sessions resets to the new session's bottom.
 Arrow keys, Home and End reach offscreen sessions; Enter selects.
 Browser find and cross-window text selection only cover mounted rows, not the full history.
-`tests/e2e/observe-windowing.spec.ts` exercises 6,581 turns and 280 crew records through the built app; `tests/browser/observe-frame.test.ts` exercises live updates, resize, compaction, focus and selection through the real frame program in the browser layer.
+`tests/e2e/observe-windowing.spec.ts` exercises 6,581 turns and 280 studio records through the built app;
+`tests/browser/observe-frame.test.ts` exercises live updates,
+resize,
+compaction,
+focus and selection through the real frame program in the browser layer.
 
 ## Live vs historical
 
 - Opening a session reads JSONL + `usage_events` (historical, authoritative).
-- While the tab is open, the core's live buffer (fed by `assistant_delta`, `tool_start` / `tool_end`) is re-read for the selected session on each of those events and pushed into the frame, and the list refreshes on task lifecycle / first mate busy / turn end.
+- While the tab is open,
+  the core's live buffer (fed by `assistant_delta`,
+  `tool_start` / `tool_end`) is re-read for the selected session on each of those events and pushed into the frame,
+  and the list refreshes on task lifecycle / GM busy / turn end.
 - On `turn_end` (or `turn_failed`), the buffer clears and detail reloads from JSONL, so the live rows cannot drift from the file.
 
-The first mate's Pi session events were previously consumed only for burn tracking.
-Observe requires those events to be fanned out as `FmEvent`s with `taskId: "firstmate"` so the orchestrator is as watchable as a crewmate.
+The GM's Pi session events were previously consumed only for burn tracking.
+Observe requires those events to be fanned out as `GmEvent`s with `taskId: "gm"` so the orchestrator is as watchable as a helper.
 The home activity feed already ignores `assistant_delta` / `tool_*` / `turn_end`; this fan-out must not change cards, routing, or the locked orchestrator loop.
 
 ## Redaction
 
-The pane is for the captain on this machine, not for paste-into-chat.
+The pane is for the person on this machine, not for paste-into-chat.
 
 Never render:
 
 - Provider API keys, bearer tokens, PEM private keys, `Authorization` headers
-- The first mate or crewmate **system prompt** (ResourceLoader; if a JSONL line nevertheless contains it, replace the line with `[system prompt redacted]`)
+- The GM or helper **system prompt** (ResourceLoader; if a JSONL line nevertheless contains it, replace the line with `[system prompt redacted]`)
 
 Do render:
 
-- User text, `[fm-op]` context, tool names, assistant text, usage, errors
+- User text, `[gm-op]` context, tool names, assistant text, usage, errors
 - Repo names and task titles (local-dev, already on disk)
 
 A value under a sensitive name (`SENSITIVE_NAMES`, `src/core/observe/redact.ts`) is hidden after `:` or `=` together with its name.
@@ -280,7 +311,7 @@ The renderer must not be handed raw key material "to be careful with".
 Use the design skill.
 Tokens only (`--bg-*`, `--fg-*`, `--accent`, `--danger`, `--font-mono`, `--text-xs` labels with `--tracking-label`).
 Sentence case.
-Uppercase micro-labels (`MAIN`, `CREW`, `REVIEW`, `STREAMING`).
+Uppercase micro-labels (`MAIN`, `STUDIO`, `REVIEW`, `STREAMING`).
 The retired supervision session has no presentation here or in the product UI.
 Mono for ids, models, tokens, clocks.
 No emoji.
@@ -302,8 +333,11 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - Observe (Settings → Observe) is gated on `app.isPackaged === false`, an alpha version, or `HEYGM_DEV_OBSERVE=1`, never a user-facing setting.
   It reads existing session JSONL + `usage_events`; see `docs/dev-observe.md`.
-  It groups Main, Crew, Review and personal panel MOUNTS (not sessions).
+  It groups Main, Studio, Review and personal panel MOUNTS (not sessions).
   The retired supervision session is neither listed nor selectable; its historical files and deterministic outcome ledger are untouched.
   Transcript and session rows are windowed in the existing Tier-2 frame with persistent scrollers, measured heights and reading anchors; unchanged pushes leave DOM alone.
-  `ObserveService.read` caches unchanged main and crew files, uses metadata-only list reads, and yields during parsing; see `tests/e2e/observe-windowing.spec.ts` and `tests/browser/observe-frame.test.ts`.
+  `ObserveService.read` caches unchanged main and studio files,
+  uses metadata-only list reads,
+  and yields during parsing;
+  see `tests/e2e/observe-windowing.spec.ts` and `tests/browser/observe-frame.test.ts`.
   `task_execution.session_file` is the backend's resume token, not always a path: `src/core/observe/transcriptSource.ts` resolves it per backend (Claude's is the app's copy under the task's `sessions/`, else the client's own JSONL in `~/.claude`, `src/core/claude/claudeTranscript.ts`), and a selected session is never a blank pane - `transcriptNote` says why when nothing can be read.

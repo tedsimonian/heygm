@@ -1,18 +1,18 @@
 import { PERSISTENT_BUDGET_MS } from "@shared/reasoning";
 import { formatServedLocalTime } from "../prompts/timeZone";
 import type { PersistentAsk, PersistentSelection } from "../session/session";
-import type { CrewCore } from "./crewCore";
+import type { StudioCore } from "./studioCore";
 
 type ModelRef = { provider: string; id: string };
 
 /**
  * Whether the task asks for Persistent on `model` (docs/model-lists.md,
- * "Persistent"): the captain named it for the task, or, with no effort
+ * "Persistent"): the person named it for the task, or, with no effort
  * named, the model's Settings choice in the task's level is Persistent and
  * the task's care is not Quick, which steps that choice down to Max.
  */
 export function asksPersistent(
-  core: Pick<CrewCore, "options" | "briefs">,
+  core: Pick<StudioCore, "options" | "briefs">,
   taskId: string,
   model: ModelRef,
 ): boolean {
@@ -27,14 +27,14 @@ export function asksPersistent(
 }
 
 /**
- * What one crew request of the task asks, read before it is sent and
+ * What one studio request of the task asks, read before it is sent and
  * writing nothing; the computer that sends it checks its account's list
  * (`persistentRuntime`). The time budget runs from the first request that
  * went at Persistent (`notePersistent` keeps that start); until one has, it
  * would start now.
  */
 export function persistentAskFor(
-  core: Pick<CrewCore, "options" | "briefs" | "now">,
+  core: Pick<StudioCore, "options" | "briefs" | "now">,
   taskId: string,
   model: ModelRef,
 ): PersistentAsk {
@@ -49,7 +49,7 @@ export function persistentAskFor(
  * the first start).
  */
 export function startPersistentBudget(
-  core: Pick<CrewCore, "options">,
+  core: Pick<StudioCore, "options">,
   taskId: string,
   selection: PersistentSelection,
 ): void {

@@ -8,7 +8,7 @@ import settingsUrl from "../fixtures/pictures/settings-dark.webp?url";
 
 /**
  * The picture viewer hears every key, whatever an earlier window listener redraws, because a
- * listener added during a key's dispatch never hears that key (INF-14048: Esc closes the viewer
+ * listener added during a key's dispatch never hears that key (Esc closes the viewer
  * and the arrows page it).
  */
 

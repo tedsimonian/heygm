@@ -3,12 +3,12 @@ import { scanKnowledgeThreat } from "../knowledge/threatScan";
 
 /**
  * A rule's notes refused, never cut, with words the writer acts on: any page
- * past the limit, and a crewmate's that holds planted instructions, a
+ * past the limit, and a helper's that holds planted instructions, a
  * credential or a link that sends data out (docs/automation.md, "A rule's notes").
  */
-export function checkNotesPage(page: string, crewmate: boolean): void {
+export function checkNotesPage(page: string, helper: boolean): void {
   if (page.length > RULE_NOTES_MAX_CHARS) throw new Error(ruleNotesTooLong(page.length));
-  if (!crewmate) return;
+  if (!helper) return;
   const threat = scanKnowledgeThreat(page);
   if (threat)
     throw new Error(

@@ -151,14 +151,14 @@ export function finishedFacts(
   const told = new Set<string>();
   for (const card of news) {
     const about = aboutOf(card);
-    if (card.author !== "crewmate" && about.some((id) => going.has(id))) {
+    if (card.author !== "helper" && about.some((id) => going.has(id))) {
       facts.underway.push(card);
       continue;
     }
     const ended = about.filter((id) => fresh.has(id));
     // A helper's report is how its work ended; the GM's note tells the end only when it came after.
     const tells = (id: string) =>
-      card.author === "crewmate" || card.createdAt >= (fresh.get(id)?.closedAt ?? 0);
+      card.author === "helper" || card.createdAt >= (fresh.get(id)?.closedAt ?? 0);
     if (ended.length > 0 && !ended.some(tells)) {
       facts.earlier.push(card);
       continue;

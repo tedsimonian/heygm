@@ -1,29 +1,29 @@
 import { existsSync } from "node:fs";
 import { homedir, userInfo } from "node:os";
 import { join } from "node:path";
+import { hostEnv } from "@core/hostEnv";
+import { hostPlatform } from "@core/platform";
+import { findOnPath } from "@core/userBin";
 import {
   launchctlAt,
   readInstalled,
   type ServiceManager,
   systemLaunchctl,
   systemSystemctl,
-} from "@core/helper/background";
-import { appLauncher } from "@core/helper/launcher";
-import { type HelperPlace, helperPlace } from "@core/helper/place";
-import { type Launchctl, type Launcher, userConfigHome } from "@core/helper/serviceLifecycle";
-import { isWindowsCopy, windowsCopiesOf } from "@core/helper/windowsCopy";
-import { windowsAccount } from "@core/helper/windowsTask";
-import { hostEnv } from "@core/hostEnv";
-import { hostPlatform } from "@core/platform";
-import { findOnPath } from "@core/userBin";
-import { SETTING_PREFIXES, settingFrom } from "@shared/envSettings";
+} from "@core/workMode/background";
+import { appLauncher } from "@core/workMode/launcher";
+import { type WorkModePlace, workModePlace } from "@core/workMode/place";
+import { type Launchctl, type Launcher, userConfigHome } from "@core/workMode/serviceLifecycle";
+import { isWindowsCopy, windowsCopiesOf } from "@core/workMode/windowsCopy";
+import { windowsAccount } from "@core/workMode/windowsTask";
+import { SETTING_PREFIX, settingFrom } from "@shared/envSettings";
 import type { BuildFlavor } from "@shared/userDataFolders";
 import { app } from "electron";
-import { folderSpellingFor, readPackageJsonAt, runFlavor, sourceRunIsolated } from "./userDataDir";
+import { readPackageJsonAt, runFlavor, sourceRunIsolated } from "./userDataDir";
 
 /**
  * Where this user's work lives and how its background starts
- * (docs/helper.md, "Where it keeps its data", "In the background"), as the
+ * (docs/work-mode.md, "Where it keeps its data", "In the background"), as the
  * work mode (./work.ts) and the app's window (./app.ts) both read it: the
  * window of a computer that joined at its first launch sets that computer's
  * work up there, and the window of a computer a command or its address added
@@ -36,8 +36,7 @@ import { folderSpellingFor, readPackageJsonAt, runFlavor, sourceRunIsolated } fr
  * offline switch.
  */
 const DEVELOPMENT_STAND_INS = [
-  "HELPER_DATA_DIR",
-  "FOLDER_SPELLING",
+  "WORK_MODE_DATA_DIR",
   "DEVICE_NAME",
   "LAUNCHCTL",
   "SYSTEMCTL",
@@ -49,12 +48,12 @@ const DEVELOPMENT_STAND_INS = [
   "SILENCE_GUARD",
 ] as const;
 const CARRIED_STAND_INS: readonly string[] = [
-  ...DEVELOPMENT_STAND_INS.flatMap((name) => SETTING_PREFIXES.map((prefix) => `${prefix}${name}`)),
+  ...DEVELOPMENT_STAND_INS.map((name) => `${SETTING_PREFIX}${name}`),
   "PI_OFFLINE",
 ];
 
 export type WorkContext = {
-  place: HelperPlace;
+  place: WorkModePlace;
   /**
    * The background starts this app again as it was started here, for work
    * from another computer: the program itself, never the Ubuntu, Fedora or
@@ -100,18 +99,14 @@ export function ownRunFlavor(isolatedUserData?: string): BuildFlavor {
  */
 export function workContext(isolatedUserData?: string): WorkContext {
   const env = process.env;
-  const named = !app.isPackaged && Boolean(settingFrom(env, "HELPER_DATA_DIR")?.trim());
+  const named = !app.isPackaged && Boolean(settingFrom(env, "WORK_MODE_DATA_DIR")?.trim());
   const flavor = ownRunFlavor(isolatedUserData);
   const platform = hostPlatform();
-  // Whose folders it reads: this build's own, or a development run's
-  // stand-in for HeyGM's, which rehearses the one-time move of its work
-  // (docs/helper.md, "Under the other name"), as the window's does.
-  const place = helperPlace({
+  const place = workModePlace({
     packaged: app.isPackaged,
     flavor,
     appData: app.getPath("appData"),
     env,
-    spelling: folderSpellingFor({ packaged: app.isPackaged, env }),
   });
   const isolated = !app.isPackaged && (named || Boolean(isolatedUserData));
   // A development run may stand in its own launchctl or systemctl, so a test
@@ -157,7 +152,7 @@ export function workContext(isolatedUserData?: string): WorkContext {
 
 /**
  * Whether the work here starts a Windows copy of its own, as `installed.json`
- * records it now (docs/helper.md, "A Windows PC's own copy"): the window's
+ * records it now (docs/work-mode.md, "A Windows PC's own copy"): the window's
  * installer then never ends it, so the window may follow its home's version.
  */
 export function workKeepsOwnCopy(context: WorkContext): boolean {
@@ -172,7 +167,7 @@ export function workKeepsOwnCopy(context: WorkContext): boolean {
  * Task Scheduler's start of the work's entry while the work keeps its own
  * copy: an installer that cannot ask PowerShell for each program's path
  * stops every HeyGM.exe by name, the work's copy too, and its
- * hand-over runs this once it ends (docs/helper.md, "A Windows PC's own copy").
+ * hand-over runs this once it ends (docs/work-mode.md, "A Windows PC's own copy").
  */
 export function workEntryStart(context: WorkContext): string[] | null {
   const manager = context.serviceManager;

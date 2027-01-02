@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { TextReader } from "./TextReader";
 
 /**
- * Where a kept proof log is read (INF-3887): the picture viewer's twin for
+ * Where a kept proof log is read: the picture viewer's twin for
  * text. A merge card names each log by one line, its name and size, and a
  * press on it opens the log here, over the whole window, as a picture opens
  * in the picture viewer - so the card never holds the log's text. Every rule

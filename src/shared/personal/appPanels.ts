@@ -16,7 +16,7 @@ import {
 /**
  * The app's own panels a view that carries no copy of this build may draw
  * (docs/view.md, "The app's own panels on the phone"): each one whose gate
- * is open now, with what the panel list gives one of the captain's panels,
+ * is open now, with what the panel list gives one of the person's panels,
  * so the view draws it the same way. Which of them a view already draws as
  * a screen of its own, as a phone draws Tasks and Activity, is the view's
  * call; the computer names every one it shows.
@@ -33,7 +33,7 @@ export const appPanelViewSchema = z.strictObject({
   reads: z.array(panelReadNameSchema),
   sql: z.array(sqlViewNameSchema),
   /**
-   * The settings its manifest grants it to change on the captain's press
+   * The settings its manifest grants it to change on the person's press
    * (docs/ui-plugins.md, "Changing settings"); absent from a home before
    * `panel-settings-from-a-view`, which a view reads as no grant.
    */
@@ -66,7 +66,7 @@ export type AppPanelFilesRequest = z.infer<typeof appPanelFilesRequestSchema>;
  */
 export const appPanelFilesSchema = z
   .strictObject({
-    /** This computer's version: the library the files import (`inf:plugins:library`). */
+    /** This computer's version: the library the files import (`gm:plugins:library`). */
     builtFor: z.string().min(1).max(64),
     files: z.array(
       z.strictObject({

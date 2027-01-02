@@ -15,10 +15,10 @@ import type { PresentationSource } from "./taskWriter";
 import { WorkPresentation } from "./workPresentation";
 
 /**
- * INF-12309: on alpha.169 a board update after a card change cost three
+ * On alpha.169 a board update after a card change cost three
  * times one after a task write, because it read every shown row's live
  * facts again, which the presentation pass after it read once more. A card
- * or a computer's load now leaves the live rows to that pass (INF-12314,
+ * or a computer's load now leaves the live rows to that pass (an earlier task,
  * the approved fix): these tests hold the board to what it showed before
  * once the pass has run, and the update to no re-read of its own.
  */
@@ -44,7 +44,7 @@ type Host = {
 const decisionCard: Card = {
   id: "card-review-scope",
   taskId: "active",
-  author: "crewmate",
+  author: "helper",
   priority: 1,
   title: "Which records should the export include?",
   meta: "",
@@ -91,7 +91,7 @@ function world() {
   tasks.placement.setComputerMove("moved", {
     from: "this-mac",
     to: "studio",
-    by: "captain",
+    by: "person",
     at: 1,
     phase: "waiting",
   });
@@ -191,7 +191,7 @@ type World = ReturnType<typeof world>;
 
 const flip = (posture: WorkPosture): WorkPosture =>
   posture.state === "active"
-    ? { state: "idle", reason: "captain" }
+    ? { state: "idle", reason: "person" }
     : { state: "active", reason: "turn" };
 
 /** Every change a card, a load or a project makes, with no row written, and a task write. */
@@ -242,7 +242,7 @@ function orders(length: number): string[][] {
   return all;
 }
 
-describe("a card or load change's board update (INF-12309)", () => {
+describe("a card or load change's board update", () => {
   // The approved fix's own test: the posture a card change moved reaches the
   // active task's row by the presentation pass, not by the update's re-read.
   it("brings a card change's posture to its active row with the presentation pass", async () => {
@@ -252,11 +252,11 @@ describe("a card or load change's board update (INF-12309)", () => {
       await vi.runAllTimersAsync();
       expect(w.row("active")?.workPosture).toEqual({ state: "active", reason: "turn" });
 
-      w.host.posture = { state: "idle", reason: "captain" };
+      w.host.posture = { state: "idle", reason: "person" };
       w.tasks.invalidatePresentation("cards");
       await vi.runAllTimersAsync();
 
-      expect(w.row("active")?.workPosture).toEqual({ state: "idle", reason: "captain" });
+      expect(w.row("active")?.workPosture).toEqual({ state: "idle", reason: "person" });
       expect(w.protocol.board()).toEqual(w.fresh());
     } finally {
       w.close();

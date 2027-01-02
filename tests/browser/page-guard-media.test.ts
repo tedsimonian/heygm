@@ -4,10 +4,10 @@ import type { GuardMediaCase, GuardMediaReading } from "../helpers/browserProvid
 
 /**
  * A site reaches the camera or microphone only through the host's ask
- * (docs/task-browser.md, "A site's asks"): while the crewmate drives, the
+ * (docs/task-browser.md, "A site's asks"): while the helper drives, the
  * core answers every ask no, so the page never gets a track. The ask is the
  * guard's own because in Chrome's kept profile a site's camera and
- * microphone grants reach every browser of the profile once the captain
+ * microphone grants reach every browser of the profile once the person
  * allowed them in one of them.
  *
  * The rule, checked across every combination below in a real Chromium page
@@ -52,7 +52,7 @@ const TRACKS_OF: Record<string, string[]> = {
 
 function everyCase(): GuardMediaCase[] {
   const cases: GuardMediaCase[] = [];
-  for (const who of ["crewmate", "captain"] as const)
+  for (const who of ["helper", "person"] as const)
     for (const wants of WANTS)
       for (const form of FORMS) for (const path of PATHS) cases.push({ who, wants, form, path });
   return cases;
@@ -64,11 +64,11 @@ const named = (reading: GuardMediaReading): string =>
 
 function keepsTheRule(reading: GuardMediaReading): boolean {
   const { who, wants, form } = reading.case;
-  const allowed = who === "captain" ? reading.asked.flatMap((kind) => TRACKS_OF[kind] ?? []) : [];
+  const allowed = who === "person" ? reading.asked.flatMap((kind) => TRACKS_OF[kind] ?? []) : [];
   if (!reading.tracks.every((track) => allowed.includes(track))) return false;
   if (SHIFTING.includes(form)) return reading.asked.length <= 1;
   if (reading.asked.length !== 1 || reading.asked[0] !== ASK_OF[wants]) return false;
-  return who === "captain"
+  return who === "person"
     ? reading.error === "" && reading.tracks.join("+") === TRACKS_OF[ASK_OF[wants]]?.join("+")
     : reading.error === "NotAllowedError";
 }

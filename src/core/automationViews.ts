@@ -58,7 +58,7 @@ export function automationRuleOf(
     // An event rule has no next time: it runs when its event arrives.
     nextFire: record.state === "enabled" && record.spec.kind !== "event" ? record.nextFire : null,
     lastFired: scheduler.lastFiredAt(record.id) ?? null,
-    captainRequested: record.captainRequested === true,
+    personRequested: record.personRequested === true,
     ...(listened ? { when: automationEventWords(listened.label, listened.name) } : {}),
     ...(stopped ? { stopped: stopped.words, stoppedBy: stopped.by } : {}),
     ...(failing ? { failing } : {}),
@@ -118,7 +118,7 @@ export function automationFilesOf(services: Pick<CoreServices, "projectFiles">) 
 }
 
 /**
- * The captain's Apply of a file rule's waiting change (`inf:automation:apply`):
+ * The person's Apply of a file rule's waiting change (`gm:automation:apply`):
  * the rule as it stands after, or none once the change removed it.
  */
 export async function automationApplyOf(

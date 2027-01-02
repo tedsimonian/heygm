@@ -47,7 +47,7 @@ import { focusOn, pressKey, someoneAtWindow } from "./windowKeys";
  * QuotaService, which means the whole credential-and-request layer -
  * `QuotaAuth.resolve`, `readClaudeStore`, the provider fetchers, the
  * delegated renewal, the status vocabulary - had no end-to-end coverage at
- * all. That is how two provider defects reached the captain's Settings twice.
+ * all. That is how two provider defects reached the person's Settings twice.
  *
  * These run the real `createQuotaFetcher` against a local stub of the
  * vendor's usage endpoint, and walks the whole path: resolve the account's own
@@ -387,7 +387,7 @@ function seedCopilotAccounts(userDataDir: string, signIns: Record<string, string
 /**
  * A Claude account connected before each account kept its own folder: it
  * runs on the Terminal's `~/.claude` login, which these readings are about,
- * so it has no folder record and the first mate asks once to move it.
+ * so it has no folder record and the GM asks once to move it.
  */
 function seedAccounts(userDataDir: string) {
   seedAccountStore(userDataDir, "anthropic-claude", CLAUDE_PERSONAL, {
@@ -439,7 +439,7 @@ async function openSubscriptions(app: LaunchedApp) {
 }
 
 /**
- * INF-2320: an idle-recovery journey owns that prerequisite. This auth-only
+ * An idle-recovery journey owns that prerequisite. This auth-only
  * stand-in does not answer the model-list protocol. Its settled fallback log
  * is emitted after the catalog reader releases the store slot; opening the
  * tab alone does not mean startup has released it.
@@ -519,7 +519,7 @@ test.describe("the real quota sensor, end to end", () => {
       .toContain(claudeOwnFolderCardId(CLAUDE_PERSONAL));
   });
 
-  // INF-2318, approved slim step 2: one reading owns the current identity
+  // Approved slim step 2: one reading owns the current identity
   // and an unreadable store is stale, never a sign-out. File-backed on both
   // platforms; a local usage server and isolated client/home are its only resources.
   test("a Claude account swap updates the next reading and an unreadable store stays stale", async () => {
@@ -553,7 +553,7 @@ test.describe("the real quota sensor, end to end", () => {
     await expect(row).toContainText("alex.one@example.com");
     await expect(row).toContainText("70%");
     expect(stub.seen).toContain("first-token");
-    // INF-7876: an account from before own folders says it still uses the
+    // An account from before own folders says it still uses the
     // Terminal's login, which an outside switch moves, and the Claude chip
     // stays a live way to add another account in a folder of its own.
     await expect(row).toContainText(m.settingsSubscriptionsClaudeTerminalLogin());
@@ -590,7 +590,7 @@ test.describe("the real quota sensor, end to end", () => {
       }),
     );
     await regionShot(row, test.info().outputPath("claude-current-identity.png"));
-    // The captain chose current identity instead of a name the next read would replace.
+    // The person chose current identity instead of a name the next read would replace.
     const actions = row.getByRole("button", { name: "alex.two@example.com actions" });
     await focusOn(actions);
     await pressKey(actions, "Enter");
@@ -634,7 +634,7 @@ test.describe("the real quota sensor, end to end", () => {
     seedAccounts(userDataDir);
     const binDir = join(userDataDir, "bin");
     const client = writeMockClaudeClient(binDir);
-    // INF-2320 and plan INF-8652 piece 2: the idle rejection asks the client's
+    // An earlier task and plan an earlier task: the idle rejection asks the client's
     // own usage read once, not a command ladder. The stand-in renews its own
     // store before answering it, as the installed client does; the request
     // log proves health did not ask it beforehand.
@@ -642,7 +642,7 @@ test.describe("the real quota sensor, end to end", () => {
     writeRenewingClaudeClient(binDir, client, requests);
     app = await launchApp({
       userDataDir,
-      // INF-2317: even both saved dates passing must reach rejection and renewal.
+      // Even both saved dates passing must reach rejection and renewal.
       prepareHome: claudeHomeWithCredential(
         "expired-token",
         Date.now() - 3600_000,
@@ -701,8 +701,8 @@ test.describe("the real quota sensor, end to end", () => {
     }
   });
 
-  test("INF-2317: a passed refresh date still reads the allowance without a sign-in", async () => {
-    // Captain's approved expiry fix: Anthropic, not the saved date, decides.
+  test("a passed refresh date still reads the allowance without a sign-in", async () => {
+    // Person's approved expiry fix: Anthropic, not the saved date, decides.
     const userDataDir = scratchDir("heygm-e2e-");
     stub = await startStubUsage(["lapsed-token"]);
     seedAccounts(userDataDir);
@@ -737,12 +737,12 @@ test.describe("the real quota sensor, end to end", () => {
     ).not.toContain(needsReauthCopy("Claude", "Personal"));
   });
 
-  // INF-2319, approved slim step 3 ("The button signs in."): Sign in shows
+  // Approved slim step 3 ("The button signs in."): Sign in shows
   // only once Anthropic refused the saved sign-in after a renewal, and it
   // runs Claude's own login rather than using that sign-in once more.
   // File-backed on both platforms; a local usage server and an isolated
   // client and home are its only resources.
-  test("INF-2319: Sign in after Anthropic refuses runs Claude's own login, and the new sign-in reads", async () => {
+  test("Sign in after Anthropic refuses runs Claude's own login, and the new sign-in reads", async () => {
     const userDataDir = scratchDir("heygm-e2e-claude-sign-in-");
     stub = await startStubUsage(["refused-token", "fresh-token"]);
     seedAccounts(userDataDir);
@@ -835,7 +835,7 @@ test.describe("the real quota sensor, end to end", () => {
   });
 
   test("a Grok sign-in reads its consumer meter with its own token and renders real meters", async () => {
-    // The captain's dogfood defect (2026-09-05): Grok never showed a meter,
+    // The person's dogfood defect (2026-09-05): Grok never showed a meter,
     // because the OAuth branch asked nothing that could answer. Now the
     // whole path runs for real - the vault resolves the account's own Pi
     // store, the sensor POSTs the gRPC-web request, the reader decodes the
@@ -869,7 +869,7 @@ test.describe("the real quota sensor, end to end", () => {
   });
 
   test("a Grok API key reads its credits from the key read the launch names, never xAI's", async () => {
-    // INF-714: a journey's seeded Grok key went to xAI's real key read,
+    // A journey's seeded Grok key went to xAI's real key read,
     // because only the OAuth meter's address could be redirected. The key
     // read now takes its own dev/e2e address (HEYGM_GROK_KEY_URL),
     // which launch.ts points at a closed port for every other journey.
@@ -891,7 +891,7 @@ test.describe("the real quota sensor, end to end", () => {
   });
 
   test("a Kimi Code sign-in reads its usages meter with its own token and names the plan", async () => {
-    // INF-560: Kimi Code is a subscription with an allowance meter. The
+    // Kimi Code is a subscription with an allowance meter. The
     // vault resolves the account's own Pi store, the sensor asks the usages
     // endpoint with that bearer, and the row shows its windows and plan.
     const userDataDir = scratchDir("heygm-e2e-");
@@ -912,7 +912,7 @@ test.describe("the real quota sensor, end to end", () => {
   });
 
   test("a Kimi Code account stored before Kimi Code came back loads and asks to sign in again", async () => {
-    // INF-560, the captain's answer: "Load them, and let the row say sign
+    // The person's answer: "Load them, and let the row say sign
     // in again when the token has lapsed". Pi's own refresh asks the sign-in
     // server, which refuses the lapsed refresh token; the meter is never asked.
     const userDataDir = scratchDir("heygm-e2e-");
@@ -941,7 +941,7 @@ test.describe("the real quota sensor, end to end", () => {
   });
 
   test("Copilot accounts from before load: one reads premium requests, a lapsed one asks to sign in again", async () => {
-    // INF-560, the captain's answers: Copilot comes back through Pi, and
+    // The person's answers: Copilot comes back through Pi, and
     // accounts stored before load again, their row saying to sign in again
     // once the token has lapsed.
     const userDataDir = scratchDir("heygm-e2e-");
@@ -968,7 +968,7 @@ test.describe("the real quota sensor, end to end", () => {
     expect(new Set(copilot.seen)).toEqual(new Set(["gho_live", "gho_lapsed"]));
 
     // The chip to add another account names Copilot, with no note under it
-    // (INF-838, the captain's answer).
+    // (the person's answer).
     await showEveryAi(app.page.locator("[data-subscriptions-list]"));
     const chip = app.page.locator('[data-connect-provider="github-copilot"]');
     await expect(chip).toHaveText(

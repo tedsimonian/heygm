@@ -3,8 +3,8 @@ import { englishOf, type SaidPart, saidPart } from "./i18n/said";
 
 /**
  * Why the host could not bring a project's folder up to date after a merge
- * (INF-549; `WorkspaceService.refreshManagedCheckout`). The host only ever
- * fast-forwards a clean folder on the branch work goes into (FI3-55); every other
+ * (`WorkspaceService.refreshManagedCheckout`). The host only ever
+ * fast-forwards a clean folder on the branch work goes into; every other
  * state is one of these, and the task the host then files carries it.
  */
 export const folderRefreshCauseSchema = z.enum([
@@ -24,8 +24,8 @@ export const folderRefreshCauseSchema = z.enum([
 export type FolderRefreshCause = z.infer<typeof folderRefreshCauseSchema>;
 
 /**
- * What found a project's folder in a state the host could not work with
- * (INF-572): a merge's update (the only one before it, and what a repair
+ * What found a project's folder in a state the host could not work with:
+ * a merge's update (the only one before it, and what a repair
  * with none recorded was filed by), a task starting on this computer, a
  * branch coming home from a computer that runs work, a merge into the
  * folder itself, or the check at each app start.
@@ -34,7 +34,7 @@ export const folderNoticedSchema = z.enum(["merge", "start", "branch-home", "lan
 export type FolderNoticed = z.infer<typeof folderNoticedSchema>;
 
 /**
- * How a fetch failed (INF-14571), from what git and the app's time limit
+ * How a fetch failed, from what git and the app's time limit
  * report, never from git's words: `timeout` when the limit stopped it,
  * `ref-update` when git exited 1, having fetched but not written or pruned a
  * ref (a lock, or another fetch moving it), `transport` when git exited 128,
@@ -53,7 +53,7 @@ export type FetchFailure = z.infer<typeof fetchFailureSchema>;
 
 /**
  * How `git status` failed when the host read whether a project's folder has
- * uncommitted edits (INF-14995): git's own line, with any sign-in in an
+ * uncommitted edits: git's own line, with any sign-in in an
  * address taken out (`statusFailure`). A status that failed says nothing
  * about edits, so such a folder is `unreadable`, never `dirty`.
  */

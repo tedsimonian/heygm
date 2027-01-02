@@ -74,7 +74,7 @@ function wordsReached(from: string, paths: readonly string[]): Map<string, strin
 }
 
 /**
- * INF-17036: the changed Kotlin files whose change since `from` touches only comments, which build the same app and
+ * The changed Kotlin files whose change since `from` touches only comments, which build the same app and
  * tests and so reach no part; a side that cannot be read keeps its file.
  */
 function commentOnlySince(from: string, paths: readonly string[]): string[] {

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -21,7 +21,7 @@ test("remember records a direction in Knowledge, the next turn carries it, and f
   const { page, mockProvider } = launched;
   const input = promptInput(page);
   await test.step("remember records a direction and the next turn carries it", async () => {
-    await askFirstmate(page, REMEMBER_PROMPT_MARKER);
+    await askGm(page, REMEMBER_PROMPT_MARKER);
     const direction = await page.evaluate(
       (id) => window.heygm.plugins.read("knowledge.direction", { id }),
       MOCK_NOTE.id,

@@ -12,13 +12,13 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { showCard } from "./stack";
 
 /**
- * The view floor between two computers (INF-1649, the captain's direction A:
+ * The view floor between two computers (the person's direction A:
  * "a floor for every view, the phone and a Mac viewing another Mac, while
  * work computers stay strict", and newer-phone: "Yes, both directions"; the
  * live desktop proof review R8 asked for). A second app controls the Mac
- * where Firstmate lives across a major the floor covers, older or newer, and
+ * where GM lives across a major the floor covers, older or newer, and
  * its answer reaches that Mac; past the floor it reads, and its pill names
- * the side to update. The Mac where Firstmate lives stands in its contract
+ * the side to update. The Mac where GM lives stands in its contract
  * version and floor (`HEYGM_CONTRACT_VERSION`, `HEYGM_VIEW_FLOOR`,
  * docs/view.md); the view speaks this build's own.
  */
@@ -27,13 +27,13 @@ const MAJOR = Number(PROTOCOL_VERSION.split(".")[0]);
 const CARD = "Two ways to fix the flaky test";
 const TASK = "harbour-task";
 
-/** The Mac where Firstmate lives, on a stand-in contract, with one choice to answer. */
+/** The Mac where GM lives, on a stand-in contract, with one choice to answer. */
 async function homeOn(major: number, floor: number): Promise<LaunchedApp> {
   const dir = scratchDir("heygm-view-floor-home-");
   const db = openDatabase(dir);
   new CardStore(db).upsert({
     id: "flaky",
-    author: "firstmate",
+    author: "gm",
     priority: 50,
     meta: "harbour",
     status: "ready",
@@ -80,7 +80,7 @@ async function viewOf(pro: LaunchedApp): Promise<LaunchedApp> {
 const shownIds = (page: Page) =>
   page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.id));
 
-/** The view answers the choice, and the Mac where Firstmate lives takes it. */
+/** The view answers the choice, and the Mac where GM lives takes it. */
 async function answers(air: LaunchedApp, pro: LaunchedApp) {
   await expect.poll(() => shownIds(air.page)).toContain("flaky");
   await expect(air.page.locator("[data-view-pill]")).toHaveCount(0);
@@ -104,7 +104,7 @@ test("a Mac controlling another changes things across majors the view floor cove
     });
 
     await test.step("the running view keeps a task of a kind it does not know, and still drops a broken board", async () => {
-      // INF-1649 open-lists, "Yes, for what phones and views read"; review R11 asked for it in the
+      // An earlier task open-lists, "Yes, for what phones and views read"; review R11 asked for it in the
       // running app. A newer home's board names a task kind this build does not list. The view's
       // link hands each home push to its window over IPC, so the push is stood in there, at the
       // view's own main process, and read by its preload as a home's would be.
@@ -128,7 +128,7 @@ test("a Mac controlling another changes things across majors the view floor cove
       for (const [n, pushed] of pushes.entries())
         await air.app.evaluate(
           ({ BrowserWindow }, payload) => {
-            BrowserWindow.getAllWindows()[0]?.webContents.send("inf:tasks", payload);
+            BrowserWindow.getAllWindows()[0]?.webContents.send("gm:tasks", payload);
           },
           { ...pushed, seq: first + n },
         );

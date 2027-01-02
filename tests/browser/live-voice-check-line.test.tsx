@@ -42,8 +42,8 @@ const REFUSED: LiveVoiceView = {
 
 test("a refused pick's line names the model its test call tried, not the earlier pick", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:settings:live-voice", KEPT);
-  bridge.answer("inf:settings:live-voice:set", REFUSED);
+  bridge.answer("gm:settings:live-voice", KEPT);
+  bridge.answer("gm:settings:live-voice:set", REFUSED);
   Object.defineProperty(window, "heygm", { value: bridge.api, configurable: true });
   const mount = document.createElement("div");
   document.body.append(mount);
@@ -60,7 +60,7 @@ test("a refused pick's line names the model its test call tried, not the earlier
     await expect
       .poll(() => line()?.textContent)
       .toBe(m.settingsLiveVoiceCheckRefused({ model: TRANSCRIBE.name }));
-    expect(bridge.requests("inf:settings:live-voice:set")).toEqual([
+    expect(bridge.requests("gm:settings:live-voice:set")).toEqual([
       [{ pick: { source: TRANSCRIBE.source, model: TRANSCRIBE.model } }],
     ]);
   } finally {
@@ -71,7 +71,7 @@ test("a refused pick's line names the model its test call tried, not the earlier
 
 test("Settings opened again names the model the home says the refused test call tried", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:settings:live-voice", {
+  bridge.answer("gm:settings:live-voice", {
     ...REFUSED,
     tried: { source: TRANSCRIBE.source, model: TRANSCRIBE.model },
   });
@@ -90,7 +90,7 @@ test("Settings opened again names the model the home says the refused test call 
     await expect
       .poll(() => line()?.textContent)
       .toBe(m.settingsLiveVoiceCheckRefused({ model: TRANSCRIBE.name }));
-    expect(bridge.requests("inf:settings:live-voice:set")).toEqual([]);
+    expect(bridge.requests("gm:settings:live-voice:set")).toEqual([]);
   } finally {
     root.unmount();
     mount.remove();

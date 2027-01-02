@@ -39,7 +39,7 @@ import {
 import { boardCard } from "./taskBoard";
 import { pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
-/** INF-1879 approved plan: the corner never answers, refuses consent, or ends a task.
+/** An earlier task approved plan: the corner never answers, refuses consent, or ends a task.
  * Data: realistic launch plan, marked answer, host consent, record and task board in a private home.
  * Signal: saved task status unchanged, drafts and choices live on return; only Done closes answered.
  * Prerequisites/resources: hidden Electron + mock provider, no Mac-only resource, sign-in or real data.
@@ -53,7 +53,7 @@ test("each registered corner puts away without ending work; only Done receipts t
   const keys: Record<string, string> = {};
   for (const kind of ["decision", "note", "attention"] as const) {
     const worktreeDir = join(home, `work-${kind}`);
-    const branch = `fm/task-${kind}`;
+    const branch = `heygm/task-${kind}`;
     execFileSync("git", ["-C", repoDir, "worktree", "add", "-b", branch, worktreeDir], {
       stdio: "pipe",
     });
@@ -69,13 +69,13 @@ test("each registered corner puts away without ending work; only Done receipts t
     store.upsert({
       id: `card-${kind}-launch`,
       taskId: kind,
-      author: kind === "attention" ? "host" : "crewmate",
+      author: kind === "attention" ? "host" : "helper",
       title: `Launch ${kind}`,
       body:
         kind === "decision"
-          ? '<p>Keep the review beside the checklist.</p><fieldset><legend>When should we launch?</legend><label><input type="radio" name="day" value="friday"> Friday</label><label><input type="radio" name="day" value="other" data-inf-write-in>Something else</label></fieldset>'
+          ? '<p>Keep the review beside the checklist.</p><fieldset><legend>When should we launch?</legend><label><input type="radio" name="day" value="friday"> Friday</label><label><input type="radio" name="day" value="other" data-gm-write-in>Something else</label></fieldset>'
           : "<p>The review stays beside the launch checklist.</p>",
-      meta: "crew",
+      meta: "studio",
       status: "ready",
       priority: 10,
       createdAt: Date.now(),
@@ -101,10 +101,10 @@ test("each registered corner puts away without ending work; only Done receipts t
             ],
     });
   }
-  // INF-2794: a plain note on an open task that is not its answer takes Got it.
+  // A plain note on an open task that is not its answer takes Got it.
   {
     const worktreeDir = join(home, "work-plain");
-    execFileSync("git", ["-C", repoDir, "worktree", "add", "-b", "fm/task-plain", worktreeDir], {
+    execFileSync("git", ["-C", repoDir, "worktree", "add", "-b", "heygm/task-plain", worktreeDir], {
       stdio: "pipe",
     });
     keys.plain = seedTask(tasks, {
@@ -113,15 +113,15 @@ test("each registered corner puts away without ending work; only Done receipts t
       status: "idle",
       repoDir,
       worktreeDir,
-      branch: "fm/task-plain",
+      branch: "heygm/task-plain",
     }).key;
     store.upsert({
       id: "card-plain-launch",
       taskId: "plain",
-      author: "crewmate",
+      author: "helper",
       title: "Launch checklist read",
       body: "<p>The checklist has three open items; I am fixing the first.</p>",
-      meta: "crew",
+      meta: "studio",
       status: "ready",
       priority: 10,
       createdAt: Date.now(),
@@ -129,16 +129,16 @@ test("each registered corner puts away without ending work; only Done receipts t
     });
   }
   keys.question = tasks.capture.fileDecision({
-    id: "firstmate-question",
+    id: "gm-question",
     title: "Choose when to review",
-    cardId: "card-fm-launch-question",
+    cardId: "card-gm-launch-question",
   }).key;
   store.upsert({
-    id: "card-fm-launch-question",
-    author: "firstmate",
+    id: "card-gm-launch-question",
+    author: "gm",
     title: "Choose when to review",
     body: "<p>Keep the review beside the launch.</p>",
-    meta: "firstmate",
+    meta: "gm",
     status: "ready",
     priority: 10,
     createdAt: Date.now(),
@@ -193,24 +193,24 @@ test("each registered corner puts away without ending work; only Done receipts t
         ).toBeEnabled();
         await showCard(page, "Choose when to review");
         await pressKey(leave(), "Enter");
-        expect(status("firstmate-question")).toBe("open");
+        expect(status("gm-question")).toBe("open");
         await bringForward(keys.question!, "Choose when to review");
-        // A first mate card's head names no task (INF-2714), so its own
+        // A GM card's head names no task, so its own
         // record opens through the shown card's Show Info.
         await runFromSearch(app.app, page, "cards.show-info");
         await recordAppeared();
         await expect(
           shownEntry(page).getByRole("button", { name: "Show the card", exact: true }),
         ).toBeVisible();
-        // INF-3108: the record's way out is the app's Decline, the captain's
+        // The record's way out is the app's Decline, the person's
         // answer "no to every choice", so the question closes as answered.
         await pressKey(
           shownEntry(page).getByRole("button", { name: DECLINE_LABEL, exact: true }),
           "Enter",
         );
-        await expect.poll(() => status("firstmate-question")).toBe("done");
+        await expect.poll(() => status("gm-question")).toBe("done");
         // The saved receipt precedes the record's update. Wait for its declined
-        // question bar to leave before focusing the next control (INF-1879).
+        // question bar to leave before focusing the next control.
         await expect(shownEntry(page).locator('[data-record-end="dismiss-question"]')).toHaveCount(
           0,
         );
@@ -225,7 +225,7 @@ test("each registered corner puts away without ending work; only Done receipts t
         await expect(shownCard(page, "Launch note")).toBeHidden();
         await expandDock(page, "now");
         await expect(nowFrame(page).locator(`[data-now-key="${keys.note}"]`)).toBeVisible();
-        // INF-2794: the minus only put the answer aside, so its row brings the same note
+        // The minus only put the answer aside, so its row brings the same note
         // back with its Done still in the footer.
         await bringForward(keys.note!, "Launch note");
         await expect(
@@ -265,8 +265,8 @@ test("each registered corner puts away without ending work; only Done receipts t
       await test.step(kind, rows[kind]);
       for (const id of ["decision", "note", "attention"]) expect(status(id)).toBe("active");
     }
-    /** INF-2794 approved plan: the minus puts a plain note aside and its task waits on the
-     * captain; Command-1 presses the note's Got it, which reads it and leaves the task open.
+    /** An earlier task approved plan: the minus puts a plain note aside and its task waits on the
+     * person; Command-1 presses the note's Got it, which reads it and leaves the task open.
      */
     await test.step("a plain note's Got it reads it; the minus only puts it aside", async () => {
       await showCard(page, "Launch checklist read");
@@ -293,7 +293,7 @@ test("each registered corner puts away without ending work; only Done receipts t
       ).toContainText(pastEndingWords({ how: "chose", label: NOTE_GOT_IT_LABEL, at: 0 }));
       await pressKey(leave(), "Enter");
     });
-    /** INF-3108 approved plan: a crewmate's decision with no way to say no of its own takes the
+    /** An earlier task approved plan: a helper's decision with no way to say no of its own takes the
      * app's Decline beside the reply; command search presses it, and on an answer task it
      * closes the task as answered.
      */

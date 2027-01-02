@@ -9,7 +9,7 @@ import {
 
 const GOOGLE_ACCESS_KEY = ["ya29", "invented-calendar-credential"].join(".");
 
-// Intent: INF-1109's encrypted recovery with a separately held, independent key;
+// Intent: An earlier task's encrypted recovery with a separately held, independent key;
 // neither a native root nor permissions may hitch a ride in the recovered data.
 function contents(): RecoveryContents {
   return {
@@ -81,7 +81,7 @@ describe("encrypted recovery archive", () => {
     expect(() =>
       sealRecovery({ ...contents(), root: "must-not-export" } as RecoveryContents),
     ).toThrow("Invalid recovery contents.");
-    // INF-1109's revision: discovery links are gone, so no archive is written with them.
+    // An earlier task's revision: discovery links are gone, so no archive is written with them.
     const linked = contents();
     linked.values = linked.values.map((one) => ({
       ...one,

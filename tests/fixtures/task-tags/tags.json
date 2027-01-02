@@ -13,11 +13,11 @@
   },
   {
     "name": "feature",
-    "description": "Adds or changes what a person can do or see in the app, or how the crew behaves for them, usually by building an approved plan or a request. Fixing broken behavior and restructuring code without changing behavior are not features."
+    "description": "Adds or changes what a person can do or see in the app, or how the studio behaves for them, usually by building an approved plan or a request. Fixing broken behavior and restructuring code without changing behavior are not features."
   },
   {
     "name": "idea",
-    "description": "Explores something not yet decided and ends in an answer or a plan for the captain, with nothing built: a plan, a design, research, a comparison or an audit."
+    "description": "Explores something not yet decided and ends in an answer or a plan for the person, with nothing built: a plan, a design, research, a comparison or an audit."
   },
   {
     "name": "ios",
@@ -25,7 +25,7 @@
   },
   {
     "name": "prompts",
-    "description": "What the first mate and crewmates are told and how they are steered: served prompts, runbooks, card rules, briefs and the rules agents follow."
+    "description": "What the GM and helpers are told and how they are steered: served prompts, runbooks, card rules, briefs and the rules agents follow."
   },
   {
     "name": "release",

@@ -6,11 +6,11 @@ type Input = { titles: string[] };
 
 /** Each card's thread, read when it shows or is prepared. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", ["overlay-1"]],
-  ["inf:cards:thread", ["overlay-2"]],
+  ["gm:cards:thread", ["overlay-1"]],
+  ["gm:cards:thread", ["overlay-2"]],
 ];
 
-/** Two unseen notes from the first mate, so the pager shows under the first. */
+/** Two unseen notes from the GM, so the pager shows under the first. */
 export default function seed(userDataDir: string, { titles }: Input): void {
   const db = openDatabase(userDataDir);
   try {
@@ -18,8 +18,8 @@ export default function seed(userDataDir: string, { titles }: Input): void {
     for (const [i, title] of titles.entries())
       cards.upsert({
         id: `overlay-${i + 1}`,
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority: 50,
         title,
         body: `<p>Card ${i + 1} of the overlay's stack.</p>`,

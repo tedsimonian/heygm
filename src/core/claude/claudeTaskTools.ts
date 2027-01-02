@@ -16,20 +16,20 @@ import {
   ListToolsRequestSchema,
   McpError,
 } from "@modelcontextprotocol/sdk/types.js";
-import { crewmateToolsFor } from "../pi/crewmateTaskTools";
+import { helperToolsFor } from "../pi/helperTaskTools";
 import { type JsonSchema, validateToolArgs, zodShapeOf } from "../session/toolArgs";
 import {
   type BoundTool,
   bindTools,
-  type CrewmateTool,
-  type CrewmateToolDelegate,
+  type HelperTool,
+  type HelperToolDelegate,
   toolContent,
 } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_PREFIX, CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 
 /**
  * The tool spec (primitives P7) over Claude's in-process tool server. Every
- * tool a Claude model gets - a crewmate's or the Firstmate's - is generated
+ * tool a Claude model gets - a helper's or the GM's - is generated
  * here from the same bound tool the Pi side generates its tool from - the
  * name, the description, the parameters and the run - so a card, a
  * follow-up or a report reads and behaves the same whichever subscription
@@ -37,7 +37,7 @@ import { CLAUDE_SEAT_TOOL_PREFIX, CLAUDE_SEAT_TOOL_SERVER } from "../storage/ses
  */
 
 /**
- * A call of one of the Claude client's own coding tools a coding crewmate
+ * A call of one of the Claude client's own coding tools a coding helper
  * holds beside ours, typed by the arguments the SDK declares for it.
  */
 export type ClaudeCodingBuiltinCall =
@@ -96,7 +96,7 @@ export function claudeToolsOf(tools: readonly BoundTool[]) {
 
 /**
  * The app's in-process tool server for a session's bound tools, under the
- * app's one server name. Registered always-load (contract v2.0, captain
+ * app's one server name. Registered always-load (contract v2.0, person
  * ruling D2): the client defers MCP tools behind ToolSearch by default,
  * which left the card contract out of context until the model asked for it
  * (22 ToolSearch calls for emit_card across the Sep 15 transcripts); these
@@ -107,7 +107,7 @@ export function claudeToolsOf(tools: readonly BoundTool[]) {
  * bundles, an older copy that reads each schema the app's zod builds with a
  * check (`.int()`, `.min()`, `.regex()`) as the bare type beneath it, so a
  * Claude seat was served no integer, minimum, maximum, pattern, item count or
- * length (INF-744). Its list serves each tool's own JSON Schema, the one Pi
+ * length. Its list serves each tool's own JSON Schema, the one Pi
  * serves, and a call is still checked against the zod built from it.
  *
  * The transport guard (`claudeToolSurface.test.ts`) captures what this exact
@@ -217,7 +217,7 @@ export function claudeFullToolNameLine(name: string): string {
  * them (`report`, `note_progress`), while the client serves each under the
  * app's server (`mcp__heygm__report`), so a model that calls the name
  * it read gets the client's bare refusal, "No such tool available", and
- * often moves on without the call (INF-2835: ten lost in a day). The client
+ * often moves on without the call (ten lost in a day). The client
  * asks no per-call hook about a tool it does not have, but it does ask the
  * batch's (`PostToolBatch`), with the refused call's name, and that hook's
  * context reaches the model inside the same tool result, so the refusal
@@ -243,9 +243,9 @@ export function claudeToolNameHint(tools: readonly BoundTool[]): HookCallback {
   };
 }
 
-export function claudeCrewmateTools(
-  delegate: CrewmateToolDelegate,
-  tools: readonly CrewmateTool[] = crewmateToolsFor(),
+export function claudeHelperTools(
+  delegate: HelperToolDelegate,
+  tools: readonly HelperTool[] = helperToolsFor(),
 ) {
   return claudeToolsOf(bindTools(tools, delegate));
 }

@@ -21,12 +21,12 @@ const git = (cwd: string, ...args: string[]) =>
     .trim();
 
 /**
- * INF-14524 (found reproducing outside issue #571): a merge's refresh of the
+ * An earlier task (found reproducing outside issue #571): a merge's refresh of the
  * branch it goes onto stopped the merge with "Could not refresh main, ..."
- * when a crewmate's own fetch in its linked worktree, which shares
+ * when a helper's own fetch in its linked worktree, which shares
  * `refs/remotes/origin/*`, moved that ref while the refresh downloaded.
  */
-it("merges when a crewmate's fetch moves origin/main to the tip during the merge's refresh", async () => {
+it("merges when a helper's fetch moves origin/main to the tip during the merge's refresh", async () => {
   const h = setup({ realRange: true });
   await insertDirectPrTask(h.tasks, h.repos);
   const task = h.tasks.get("ab12cd34");
@@ -53,16 +53,16 @@ it("merges when a crewmate's fetch moves origin/main to the tip during the merge
   const tip = git(other, "rev-parse", "HEAD");
   git(other, "push", "-q", "origin", "main");
 
-  // A crewmate's working copy: a linked worktree of the project's folder.
-  const crew = join(h.paths, "crew-worktree");
-  git(home, "worktree", "add", "-q", "-b", "crew-work", crew, start);
+  // A helper's working copy: a linked worktree of the project's folder.
+  const studio = join(h.paths, "studio-worktree");
+  git(home, "worktree", "add", "-q", "-b", "studio-work", studio, start);
   // Origin's upload-pack for the project: once the refresh's fetch has sent its
-  // first request, and so read origin/main's old value, the crewmate's own
+  // first request, and so read origin/main's old value, the helper's own
   // fetch (the third serve, plain) runs to the end before the refresh's
   // download goes on. Protocol v0 keeps that request on one stream; the first
   // serve is the refresh's ls-remote lookup.
   const count = join(h.paths, "upload-pack-count");
-  const raced = join(h.paths, "crewmate-fetched");
+  const raced = join(h.paths, "helper-fetched");
   const uploadPack = join(h.paths, "upload-pack.sh");
   writeFileSync(
     uploadPack,
@@ -71,7 +71,7 @@ it("merges when a crewmate's fetch moves origin/main to the tip during the merge
       `n=$(cat '${count}' 2>/dev/null || echo 0); n=$((n+1)); echo $n > '${count}'`,
       'if [ "$n" -ne 2 ]; then exec git-upload-pack "$@"; fi',
       "{ IFS= read -r first",
-      `  git -C '${crew}' fetch -q origin main >&2 && touch '${raced}'`,
+      `  git -C '${studio}' fetch -q origin main >&2 && touch '${raced}'`,
       '  printf \'%s\\n\' "$first"; cat; } | git-upload-pack "$@"',
       "",
     ].join("\n"),

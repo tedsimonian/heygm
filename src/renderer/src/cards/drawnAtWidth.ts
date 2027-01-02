@@ -7,11 +7,11 @@
  * can arrive while the frame is briefly at another width - on Linux a
  * scrollbar that comes and goes as a card's height moves narrows the card
  * for a frame or two. The host no longer takes the height a page reads
- * before its width reaches it, the first such flash (INF-4619), but any
+ * before its width reaches it, the first such flash, but any
  * other still narrows the frame under a report on its way.
  * The page reports again only when its own reading changes, and a flash it
  * never saw changes nothing, so a report dropped then was never followed by
- * another (INF-669). The newest report waits instead, and counts once the
+ * another. The newest report waits instead, and counts once the
  * frame is back at its width.
  */
 export interface FrameWidth {

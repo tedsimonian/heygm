@@ -69,7 +69,7 @@ import {
  * the version it read, so a push that lands in between makes the server
  * refuse the merge and nothing goes in.
  *
- * The crew reaches the server's REST API through the gateway (`api`, its
+ * The studio reaches the server's REST API through the gateway (`api`, its
  * policy in `./dataCenterApi.ts`), and the comment and main-failure wakes
  * read through `pullComments` and `branchChecks`. A batch's stories past
  * its description go in the app's own comments (`ownComments`). A person
@@ -139,7 +139,7 @@ export class DataCenterForge implements Forge {
   /** The gateway's raw call under Data Center's policy for this repository. */
   readonly api: ForgeApi;
   readonly noRunsWords =
-    // i18n-exempt: served to the crewmate in a tool's answer
+    // i18n-exempt: served to the helper in a tool's answer
     "Bitbucket Data Center keeps no runs, logs or release files of its own: its checks are build statuses another service posts, and each one's link names where to read it.";
   private readonly client: DataCenterClient;
   private readonly projects: DataCenterProjects;
@@ -261,7 +261,7 @@ export class DataCenterForge implements Forge {
         toRef: { id: `refs/heads/${target}`, repository },
         ...(input.draft ? { draft: true } : {}),
       },
-      // i18n-exempt: names the request in an error served to the crewmate
+      // i18n-exempt: names the request in an error served to the helper
       "opening the pull request",
     );
     return this.changeOf(opened.body as PullRequestJson | null);
@@ -410,7 +410,7 @@ export class DataCenterForge implements Forge {
       "PUT",
       this.pullRequestPath(id),
       this.update(request, { title: title ?? request.title ?? "", description: body }),
-      // i18n-exempt: names the request in an error served to the crewmate
+      // i18n-exempt: names the request in an error served to the helper
       "replacing the description",
     );
   }

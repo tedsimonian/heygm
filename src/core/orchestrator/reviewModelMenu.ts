@@ -6,10 +6,10 @@ import { hasModelMenu, type ReviewModelPick, type ReviewModels } from "@shared/r
 import type { WorkShape } from "@shared/routingPolicy";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
-import { briefCarriesPictures } from "./crewBrief";
-import type { CrewCore } from "./crewCore";
 import type { ReviewStart } from "./reviewerChoice";
 import { type ReviewPick, reviewPick } from "./reviewPick";
+import { briefCarriesPictures } from "./studioBrief";
+import type { StudioCore } from "./studioCore";
 import { switchedShape } from "./switchLines";
 import { switchLevels } from "./switchOptions";
 import { withBasisVerdict } from "./workShape";
@@ -44,9 +44,9 @@ export type PickTarget =
 export class ReviewModelMenu {
   private readonly directions = new Map<string, { at: number; pick: ReviewPick | undefined }>();
 
-  constructor(private readonly core: CrewCore) {}
+  constructor(private readonly core: StudioCore) {}
 
-  /** The menu `inf:cards:review-models` answers for a shown card's button. */
+  /** The menu `gm:cards:review-models` answers for a shown card's button. */
   async read(cardId: string, actionId: string): Promise<ReviewModels> {
     const card = this.core.cards.shown(cardId);
     const action = card?.actions.find((each) => each.id === actionId);

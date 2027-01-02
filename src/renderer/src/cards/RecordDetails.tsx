@@ -26,7 +26,7 @@ const DELIVERY_WORDS: Record<string, string> = {
 };
 
 /**
- * The Delivery cell (INF-2261: "Pull request · Default care"): how the work
+ * The Delivery cell ("Pull request · Default care"): how the work
  * reaches the project and the care it takes, from the task's live policies,
  * or what its delivery recorded where it has none. Where each came from is
  * the More row's.
@@ -63,7 +63,7 @@ export function RecordDetails({
     besideStrip || all.delivery?.change || !detail.delivery ? null : taskChangeOf(detail.delivery);
   const page = change?.url;
   return (
-    <div className="fm-task-facts fm-record-strip" data-record-strip="">
+    <div className="gm-task-facts gm-record-strip" data-record-strip="">
       <TaskFactStrip
         facts={facts}
         onOpenChange={onOpenChange}

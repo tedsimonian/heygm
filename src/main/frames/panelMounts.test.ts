@@ -41,13 +41,13 @@ function graph(files: Record<string, string>): string {
   return dir;
 }
 
-/** This build's version, which the first mate's answer names the files as built for. */
+/** This build's version, which the GM's answer names the files as built for. */
 const VERSION = "0.7.0";
 
 /**
- * The first mate's answer for a panel's built files, from the compiled
+ * The GM's answer for a panel's built files, from the compiled
  * graphs it holds: keyed `id@version` for an added panel, and
- * `yours:id@version` (`#draft` for a panel being built) for the captain's own.
+ * `yours:id@version` (`#draft` for a panel being built) for the person's own.
  */
 function sources(
   installed: Record<string, string> = {},
@@ -94,21 +94,21 @@ const builtinRequest: PanelMountRequest = {
   config: { id: "activity", reads: ["feed.recent"], sql: [] },
 };
 
-/** The first mate's version in the tests where the window is on another one. */
-const FIRST_MATE_VERSION = "0.6.9";
+/** The GM's version in the tests where the window is on another one. */
+const GM_VERSION = "0.6.9";
 /** `lib-` and 16 hex of the SHA-256 of "0.6.9", worked out apart from the code under test. */
-const FIRST_MATE_LIB_HOST = "lib-ee1c413148b2131f";
+const GM_LIB_HOST = "lib-ee1c413148b2131f";
 
-/** The first mate's panel library at its version: what its build made, but the app's own panels. */
-const firstMateLib: Record<string, string> = {
+/** The GM's panel library at its version: what its build made, but the app's own panels. */
+const gmLib: Record<string, string> = {
   "boot.mjs": "import './chunks/react-b.mjs'; /* 0.6.9 */",
   "react.mjs": "export default { version: '0.6.9' };",
   "chunks/react-b.mjs": "export const react = 2;",
 };
 
-function libraryAnswer(files: Record<string, string> = firstMateLib) {
+function libraryAnswer(files: Record<string, string> = gmLib) {
   return {
-    version: FIRST_MATE_VERSION,
+    version: GM_VERSION,
     files: Object.entries(files).map(([path, text]) => ({
       path,
       integrity: bytesHash(new TextEncoder().encode(text)),
@@ -149,7 +149,7 @@ describe("a panel mount", () => {
     const { text, map } = importMapOf(body);
     // Every lib file by its baked pin, and the mount's own modules by the
     // hashes of the bytes read now, each opening with the frame's WebRTC
-    // guard (INF-14701) - nothing else, and no non-module file.
+    // guard - nothing else, and no non-module file.
     expect(map.integrity).toEqual({
       "app-frame://lib/boot.mjs": libPins["boot.mjs"],
       "app-frame://lib/react.mjs": libPins["react.mjs"],
@@ -259,7 +259,7 @@ describe("a panel mount", () => {
     );
   });
 
-  it("draws one of the captain's own panels, and a draft of it, each only from its own graph (INF-2205 piece C)", async () => {
+  it("draws one of the person's own panels, and a draft of it, each only from its own graph", async () => {
     const saved = graph({ "panel.mjs": "export default () => 'saved';" });
     const draft = graph({ "panel.mjs": "export default () => 'draft';" });
     const mounts = new FrameMountRegistry({
@@ -298,7 +298,7 @@ describe("a panel mount", () => {
     ).resolves.toEqual({ refused: "not-served-now" });
   });
 
-  // INF-7113's approved plan, Part 1: inf:frames:mount answers a refusal
+  // An approved plan, Part 1: gm:frames:mount answers a refusal
   // with one reason from a closed set, which the window words from its
   // catalog; the main process's own English never reaches the panel's place.
   it("refuses a panel it cannot draw with a typed reason, and holds nothing for it", async () => {
@@ -313,26 +313,26 @@ describe("a panel mount", () => {
       }).mountPanel(installedRequest()),
     ).resolves.toEqual({ refused: "no-entry" });
 
-    // INF-7113's approved plan, Part 2, item 7: a window on a different
-    // version from the first mate draws a panel's files only from the panel
+    // An approved plan, Part 2, item 7: a window on a different
+    // version from the GM draws a panel's files only from the panel
     // library they were built for; when it cannot have that library whole,
     // the window words the panel as other-version and holds nothing for it.
     const built = graph({ "panel.mjs": "export default () => null;" });
     const crossVersion = (panelLibrary?: PanelSources["panelLibrary"]) =>
       new FrameMountRegistry({
         panels: {
-          ...sources({ "token-meter@0123456789abcdef": built }, libPins, FIRST_MATE_VERSION),
+          ...sources({ "token-meter@0123456789abcdef": built }, libPins, GM_VERSION),
           ...(panelLibrary ? { panelLibrary } : {}),
         },
       });
     const oneByteChanged = libraryAnswer();
     const react = oneByteChanged.files[1];
     if (react) react.data = Buffer.from("export default { version: '0.6.8' };").toString("base64");
-    const withoutBoot = libraryAnswer({ "react.mjs": firstMateLib["react.mjs"] ?? "" });
+    const withoutBoot = libraryAnswer({ "react.mjs": gmLib["react.mjs"] ?? "" });
     for (const [why, panelLibrary] of [
       ["no way to ask", undefined],
       ["the GM is on another version now", async () => null],
-      ["the asking failed", async () => Promise.reject(new Error("inf:plugins:library refused"))],
+      ["the asking failed", async () => Promise.reject(new Error("gm:plugins:library refused"))],
       ["one file fails its pin", async () => oneByteChanged],
       ["no boot module", async () => withoutBoot],
       ["answered for another version", async () => ({ ...libraryAnswer(), version: "0.6.8" })],
@@ -342,20 +342,20 @@ describe("a panel mount", () => {
         refused: "other-version",
       });
       expect(otherVersion.size, why).toBe(0);
-      expect(otherVersion.libraryFile(FIRST_MATE_LIB_HOST, "react.mjs"), why).toBeUndefined();
+      expect(otherVersion.libraryFile(GM_LIB_HOST, "react.mjs"), why).toBeUndefined();
     }
 
-    // A first mate that does not answer is out of reach, whatever its words.
+    // A GM that does not answer is out of reach, whatever its words.
     await expect(
       new FrameMountRegistry({
         panels: {
           ...sources(),
           panelFiles: async () => {
-            throw new Error("inf:plugins:files is not a request this home answers.");
+            throw new Error("gm:plugins:files is not a request this home answers.");
           },
         },
       }).mountPanel(installedRequest()),
-    ).resolves.toEqual({ refused: "first-mate-out-of-reach" });
+    ).resolves.toEqual({ refused: "gm-out-of-reach" });
 
     // One file past the cap a panel's code keeps (PANEL_FILE_CAP, 256).
     const tooMany = Array.from({ length: 257 }, (_, i) => ({
@@ -375,10 +375,10 @@ describe("a panel mount", () => {
     expect(() => capped.mount({ ...base, template: { html: "<p>x</p>" } })).not.toThrow();
   });
 
-  // INF-7113's approved plan, Part 2 (the captain picked "draw"): a window
-  // on another version from its first mate draws the first mate's panels
-  // from the first mate's panel library, served at that version's own host.
-  it("draws a panel built for the first mate's version from its library, at that version's own host", async () => {
+  // An approved plan, Part 2 (the person picked "draw"): a window
+  // on another version from its GM draws the GM's panels
+  // from the GM's panel library, served at that version's own host.
+  it("draws a panel built for the GM's version from its library, at that version's own host", async () => {
     const ids = ["x1", "x2"];
     let asked = 0;
     const mounts = new FrameMountRegistry({
@@ -391,15 +391,15 @@ describe("a panel mount", () => {
             }),
           },
           libPins,
-          FIRST_MATE_VERSION,
+          GM_VERSION,
         ),
         panelLibrary: async (version) => {
           asked += 1;
-          return version === FIRST_MATE_VERSION ? libraryAnswer() : null;
+          return version === GM_VERSION ? libraryAnswer() : null;
         },
       },
     });
-    // Two panels at once ask the first mate once, and share one copy.
+    // Two panels at once ask the GM once, and share one copy.
     await Promise.all([
       mounts.mountPanel(installedRequest()),
       mounts.mountPanel(installedRequest()),
@@ -410,17 +410,17 @@ describe("a panel mount", () => {
     const body = served?.body ?? "";
     const { text, map } = importMapOf(body);
     // Every `lib/` URL the panel's files may import goes to the version
-    // host by an exact key, and only the first mate's files are pinned there.
+    // host by an exact key, and only the GM's files are pinned there.
     expect(map.imports).toEqual({
-      "app-frame://lib/boot.mjs": `app-frame://${FIRST_MATE_LIB_HOST}/boot.mjs`,
-      "app-frame://lib/react.mjs": `app-frame://${FIRST_MATE_LIB_HOST}/react.mjs`,
-      "app-frame://lib/chunks/react-b.mjs": `app-frame://${FIRST_MATE_LIB_HOST}/chunks/react-b.mjs`,
+      "app-frame://lib/boot.mjs": `app-frame://${GM_LIB_HOST}/boot.mjs`,
+      "app-frame://lib/react.mjs": `app-frame://${GM_LIB_HOST}/react.mjs`,
+      "app-frame://lib/chunks/react-b.mjs": `app-frame://${GM_LIB_HOST}/chunks/react-b.mjs`,
     });
-    const pin = (file: string) => bytesHash(new TextEncoder().encode(firstMateLib[file] ?? ""));
+    const pin = (file: string) => bytesHash(new TextEncoder().encode(gmLib[file] ?? ""));
     expect(map.integrity).toEqual({
-      [`app-frame://${FIRST_MATE_LIB_HOST}/boot.mjs`]: pin("boot.mjs"),
-      [`app-frame://${FIRST_MATE_LIB_HOST}/react.mjs`]: pin("react.mjs"),
-      [`app-frame://${FIRST_MATE_LIB_HOST}/chunks/react-b.mjs`]: pin("chunks/react-b.mjs"),
+      [`app-frame://${GM_LIB_HOST}/boot.mjs`]: pin("boot.mjs"),
+      [`app-frame://${GM_LIB_HOST}/react.mjs`]: pin("react.mjs"),
+      [`app-frame://${GM_LIB_HOST}/chunks/react-b.mjs`]: pin("chunks/react-b.mjs"),
       "app-frame://panel-x1/panel.mjs": bytesHash(
         new TextEncoder().encode(
           `${MODULE_WEBRTC_GUARD}import R from 'app-frame://lib/react.mjs'; export default () => R;`,
@@ -429,21 +429,21 @@ describe("a panel mount", () => {
     });
     // The policy admits the version host and this mount's own, never this build's lib.
     expect(served?.csp).toBe(
-      `default-src 'none'; style-src 'unsafe-inline'; font-src app-frame:; img-src data: app-frame:; script-src '${FRAME_BRIDGE_SHA256}' '${scriptHash(text)}' app-frame://${FIRST_MATE_LIB_HOST}/ app-frame://panel-x1/`,
+      `default-src 'none'; style-src 'unsafe-inline'; font-src app-frame:; img-src data: app-frame:; script-src '${FRAME_BRIDGE_SHA256}' '${scriptHash(text)}' app-frame://${GM_LIB_HOST}/ app-frame://panel-x1/`,
     );
     expect(body).toContain(
-      `<script type="module" src="app-frame://${FIRST_MATE_LIB_HOST}/boot.mjs" integrity="${pin("boot.mjs")}">`,
+      `<script type="module" src="app-frame://${GM_LIB_HOST}/boot.mjs" integrity="${pin("boot.mjs")}">`,
     );
     expect(body).not.toContain('src="app-frame://lib/boot.mjs"');
 
     // The library stays while any mount draws from it, and goes with the last.
-    expect(new TextDecoder().decode(mounts.libraryFile(FIRST_MATE_LIB_HOST, "react.mjs"))).toBe(
-      firstMateLib["react.mjs"],
+    expect(new TextDecoder().decode(mounts.libraryFile(GM_LIB_HOST, "react.mjs"))).toBe(
+      gmLib["react.mjs"],
     );
     mounts.unmount("x1");
-    expect(mounts.libraryFile(FIRST_MATE_LIB_HOST, "react.mjs")).toBeDefined();
+    expect(mounts.libraryFile(GM_LIB_HOST, "react.mjs")).toBeDefined();
     mounts.unmount("x2");
-    expect(mounts.libraryFile(FIRST_MATE_LIB_HOST, "react.mjs")).toBeUndefined();
+    expect(mounts.libraryFile(GM_LIB_HOST, "react.mjs")).toBeUndefined();
 
     // The window's own panels still draw from this build's lib, asking nothing.
     await mounts.mountPanel(builtinRequest);
@@ -478,7 +478,7 @@ describe("the frame scheme's panel and lib hosts", () => {
   const hosts = (mounts: FrameMountRegistry) => ({
     mounts,
     fonts: {},
-    pictures: () => ({ root: "/user/crewmates" }),
+    pictures: () => ({ root: "/user/helpers" }),
     lib: { dir: libDir, pins: libPins },
   });
 
@@ -537,33 +537,33 @@ describe("the frame scheme's panel and lib hosts", () => {
         ...sources(
           { "token-meter@0123456789abcdef": graph({ "panel.mjs": "export default 1;" }) },
           libPins,
-          FIRST_MATE_VERSION,
+          GM_VERSION,
         ),
         panelLibrary: async () => libraryAnswer(),
       },
     });
     await mounts.mountPanel(installedRequest());
     const module = await answerFrameRequest(
-      `app-frame://${FIRST_MATE_LIB_HOST}/chunks/react-b.mjs`,
+      `app-frame://${GM_LIB_HOST}/chunks/react-b.mjs`,
       hosts(mounts),
       read,
     );
     expect(module.status).toBe(200);
     expect(module.headers.get("content-type")).toBe("text/javascript; charset=utf-8");
     expect(module.headers.get("access-control-allow-origin")).toBe("*");
-    expect(await module.text()).toBe(firstMateLib["chunks/react-b.mjs"]);
+    expect(await module.text()).toBe(gmLib["chunks/react-b.mjs"]);
     for (const url of [
-      `app-frame://${FIRST_MATE_LIB_HOST}/evil.mjs`,
-      `app-frame://${FIRST_MATE_LIB_HOST}/`,
+      `app-frame://${GM_LIB_HOST}/evil.mjs`,
+      `app-frame://${GM_LIB_HOST}/`,
       // This build's own lib files are not under another version's host.
-      `app-frame://${FIRST_MATE_LIB_HOST}/builtin/activity/panel.mjs`,
+      `app-frame://${GM_LIB_HOST}/builtin/activity/panel.mjs`,
       "app-frame://lib-0000000000000000/react.mjs",
     ]) {
       expect((await answerFrameRequest(url, hosts(mounts), read)).status, url).toBe(404);
     }
     mounts.unmount("v1");
     const gone = await answerFrameRequest(
-      `app-frame://${FIRST_MATE_LIB_HOST}/react.mjs`,
+      `app-frame://${GM_LIB_HOST}/react.mjs`,
       hosts(mounts),
       read,
     );

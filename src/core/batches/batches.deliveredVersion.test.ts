@@ -59,7 +59,7 @@ it.each([
   expect(home.host.merges).toHaveLength(1);
 });
 
-// Intent: INF-18540, whose defect began when one failed fetch at a merge left all 27 changes of
+// Intent: Whose defect began when one failed fetch at a merge left all 27 changes of
 // the batch with receipts naming no landed commit, which nothing read again. As one rule: a merged
 // batch's changes are recorded merged only with the commits that landed them, however many reads
 // fail first and wherever the app starts over. Bounded check: up to three failed reads, with a

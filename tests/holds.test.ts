@@ -12,7 +12,7 @@ import {
 } from "../src/shared/holds";
 
 /**
- * INF-242's plan, move 3 of INF-484 (INF-473): "a hold outside the registry
+ * A plan, move 3 of an earlier task: "a hold outside the registry
  * fails pnpm check". `pnpm check` runs the script over the tree; here, what
  * it says of a source and of the docs table.
  */
@@ -24,7 +24,7 @@ describe("the holds registry check", () => {
     text:
       HOLDS[kind].level === "fixed"
         ? `return \`this work has no merge. \${fixedHoldWords("${kind}")}\`;`
-        : `return \`the current version needs an independent review. \${softHoldWords("${kind}", "firstmate")}\`;`,
+        : `return \`the current version needs an independent review. \${softHoldWords("${kind}", "gm")}\`;`,
   }));
 
   it("passes the registry as the docs table lists it, each kind cited", () => {
@@ -90,14 +90,14 @@ describe("the holds registry check", () => {
         '"decisions" reads fixed, record; the registry holds it soft, record',
       ),
     ]);
-    for (const drift of ["close | captain, outside", "close, merge | captain"]) {
+    for (const drift of ["close | person, outside", "close, merge | person"]) {
       const changed = docs.replace(
-        "`decisions` | soft | record | close, merge | captain, outside |",
+        "`decisions` | soft | record | close, merge | person, outside |",
         `\`decisions\` | soft | record | ${drift} |`,
       );
       expect(holdProblems(HOLDS, sites, changed)).toEqual([
         expect.stringContaining(
-          '"decisions" must list actions close, merge and owners captain, outside',
+          '"decisions" must list actions close, merge and owners person, outside',
         ),
       ]);
     }
@@ -127,8 +127,8 @@ describe("the holds registry check", () => {
 });
 
 describe("an override naming a retired hold", () => {
-  it("is refused in words that name the retired hold, never a crash (INF-1876)", () => {
-    // A release before INF-1876 wrote the review and live-proof holds; an
+  it("is refused in words that name the retired hold, never a crash", () => {
+    // A release before an earlier task wrote the review and live-proof holds; an
     // older record or habit may still name one.
     const refusal = overrideRefusal(["checks", "review" as HoldKind, "live-proof" as HoldKind]);
     expect(refusal).toContain(
@@ -140,8 +140,8 @@ describe("an override naming a retired hold", () => {
 });
 
 describe("an override naming the kept write", () => {
-  // INF-6987's approved plan, piece A1: a kept write passes only by the
-  // captain's click or a yes the write itself names, never an override.
+  // An approved plan, piece A1: a kept write passes only by the
+  // person's click or a yes the write itself names, never an override.
   it("is refused whole, the refusal naming the hold's own way", () => {
     expect(overrideRefusal(["checks", "kept-write"])).toBe(
       "Override refused: nothing was recorded. Soft hold kept-write: it passes when the user clicks the button that sends it, or github_write names as its allowance a yes that still stands and covers it: a direction the task's helpers are served, heard from the user, by its d: id, a card on the task's Already allowed list, or standing for the user's standing override.",
@@ -149,9 +149,9 @@ describe("an override naming the kept write", () => {
   });
 });
 
-describe("a line the captain reads", () => {
+describe("a line the person reads", () => {
   it("takes out every hold sentence and nothing else", () => {
-    const text = `Cannot merge: the current version needs an independent review. ${softHoldWords("checks", "firstmate")}`;
+    const text = `Cannot merge: the current version needs an independent review. ${softHoldWords("checks", "gm")}`;
     expect(withoutHoldWords(text)).toBe(
       "Cannot merge: the current version needs an independent review.",
     );

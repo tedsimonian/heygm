@@ -55,12 +55,12 @@ describe("the package install order's fields sent to a view", () => {
     for (const some of subsets(DEVICE_FIELDS)) {
       const row = { ...WORKER, ...some };
       const label = JSON.stringify(some);
-      const listed = lookFor("inf:devices:list", [row], older);
+      const listed = lookFor("gm:devices:list", [row], older);
       expect(listed, label).toEqual([WORKER]);
       expect(() => olderDevice.array().parse(listed), label).not.toThrow();
-      expect(lookFor("inf:devices", [row], older), label).toEqual([WORKER]);
-      expect(lookFor("inf:devices:list", [row], newer), label).toEqual([row]);
-      expect(lookFor("inf:devices", [row], newer), label).toEqual([row]);
+      expect(lookFor("gm:devices", [row], older), label).toEqual([WORKER]);
+      expect(lookFor("gm:devices:list", [row], newer), label).toEqual([row]);
+      expect(lookFor("gm:devices", [row], newer), label).toEqual([row]);
     }
   });
 
@@ -68,10 +68,10 @@ describe("the package install order's fields sent to a view", () => {
     for (const some of subsets(QUESTION_FIELDS)) {
       const asked = { ...QUESTION, ...some };
       const label = JSON.stringify(some);
-      const answered = lookFor("inf:devices:update", asked, older);
+      const answered = lookFor("gm:devices:update", asked, older);
       expect(answered, label).toEqual(QUESTION);
       expect(() => olderQuestion.parse(answered), label).not.toThrow();
-      expect(lookFor("inf:devices:update", asked, newer), label).toEqual(asked);
+      expect(lookFor("gm:devices:update", asked, newer), label).toEqual(asked);
     }
   });
 });

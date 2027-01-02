@@ -13,29 +13,29 @@ import kotlinx.serialization.json.JsonPrimitive
 data class PhoneLastTurn(
     val you: String,
     val reply: Reply?,
-    /** INF-1771: the round before the newest, absent from an older Mac and null before a second message. */
+    /** The round before the newest, absent from an older Mac and null before a second message. */
     val previous: PhoneLastRound?,
     /** The message's id, which a take back names (docs/task-capture.md, "Taking back a message"); absent from an older computer. */
     val askId: String? = null,
     /** When the computer accepted the message, in ms since the epoch: the take-back minute runs from it. */
     val sentAt: Double? = null,
-    /** The captain took the message back. */
+    /** The person took the message back. */
     val takenBack: Boolean? = null,
-    /** With `files`: what the captain typed, without the previews `you` holds for the first mate (`sent-files`). */
+    /** With `files`: what the person typed, without the previews `you` holds for the GM (`sent-files`). */
     val words: String? = null,
     val files: List<PhoneSentFile>? = null,
-    /** Said on a call with the first mate, not typed. */
+    /** Said on a call with the GM, not typed. */
     val spoken: Boolean? = null,
 ) {
     data class Reply(
         val text: String,
         val problem: Boolean?,
-        /** INF-1517: `completed` lets the line fade after its reading time; anything else stays (docs/composer.md). */
+        /** `completed` lets the line fade after its reading time; anything else stays (docs/composer.md). */
         val eligibility: String?,
         /** The closing words as written, line breaks kept, when they differ from `text`. */
         val words: String?,
         /**
-         * The captain took the message back before any turn read it: the phone words the line itself
+         * The person took the message back before any turn read it: the phone words the line itself
          * (`shellLastTurnRevertedUnread`); `text` keeps the same words in English for a reader that words nothing.
          */
         val withdrawn: Boolean? = null,
@@ -67,7 +67,7 @@ data class PhoneLastTurn(
     }
 }
 
-/** One round of the last turn: a message of the captain's and the reply line kept beside it. */
+/** One round of the last turn: a message of the person's and the reply line kept beside it. */
 data class PhoneLastRound(
     val you: String,
     val reply: PhoneLastTurn.Reply?,
@@ -118,7 +118,7 @@ data class PhoneTask(
     val updatedAt: Double? = null,
     val startPolicy: String? = null,
     /**
-     * The home's dated start-wait line, shared with its first mate and desktop views. Absent while a start attempt
+     * The home's dated start-wait line, shared with its GM and desktop views. Absent while a start attempt
      * stands, as the host leaves it out then (`taskProtocol.ts`); the start intent's fold clears it the same way.
      */
     val queueWait: QueueWait? = null,
@@ -152,7 +152,7 @@ data class PhoneTask(
     val place: Place? = null,
     val blockedBy: List<String> = emptyList(),
     /**
-     * INF-1926: the rest of what the desktop's crew summary reads (src/shared/taskFacts.ts), each optional so an older
+     * The rest of what the desktop's studio summary reads (src/shared/taskFacts.ts), each optional so an older
      * Mac's rows still decode: the board row's lifecycle facts, then the record's own reading (`.detail`).
      */
     val closedReason: String? = null,
@@ -172,14 +172,14 @@ data class PhoneTask(
     val said: ActionLine? = null,
     val reasoning: Reasoning? = null,
     /**
-     * INF-1517: a card of this task put aside on the Mac, set only by `PhoneBoard.presenting`, as the Mac's own
+     * A card of this task put aside on the Mac, set only by `PhoneBoard.presenting`, as the Mac's own
      * `presentTask` (src/shared/taskWaiting.ts) sets it for presentation alone.
      */
     val minimizedCardId: String? = null,
     /**
-     * INF-2928 piece 1: what the Mac's Tasks rows read beyond the facts above (src/panels/now/rows.ts), each optional so
+     * What the Mac's Tasks rows read beyond the facts above (src/panels/now/rows.ts), each optional so
      * an older Mac's rows still decode: the order (`priority`, 0 urgent to 3 low, then `createdAt`; Done by `closedAt`),
-     * the crew filing's origin and whether it is new, and started work sent back to the backlog.
+     * the studio filing's origin and whether it is new, and started work sent back to the backlog.
      */
     val priority: Double? = null,
     val closedAt: Double? = null,
@@ -187,11 +187,11 @@ data class PhoneTask(
     val filingNew: Boolean? = null,
     val backlogSince: Double? = null,
     /**
-     * INF-8452: "assigned" for a task assigned to the first mate, "handed" once its start handed it over
-     * (`taskViewSchema.firstmate`); null on every other task and from an older Mac.
+     * "assigned" for a task assigned to the GM, "handed" once its start handed it over
+     * (`taskViewSchema.gm`); null on every other task and from an older Mac.
      */
-    val firstmate: String? = null,
-    /** INF-3127: when the captain pinned the task to the top of Tasks; null while it is not pinned, and from an older Mac. */
+    val gm: String? = null,
+    /** When the person pinned the task to the top of Tasks; null while it is not pinned, and from an older Mac. */
     val pinnedAt: Double? = null,
     /**
      * The tags it carries, alphabetical (`taskTagViewSchema`, docs/task-tags.md); absent while it carries none, and from
@@ -199,12 +199,12 @@ data class PhoneTask(
      */
     val tags: List<Tag>? = null,
     /**
-     * INF-2935, piece 2: what the Mac's task record reads beyond the facts above (src/shared/tasks.ts
+     * What the Mac's task record reads beyond the facts above (src/shared/tasks.ts
      * `taskDetailSchema`), each optional so an older Mac's record still decodes. The board row carries the first four.
      */
     val blocks: List<String>? = null,
     val replacedBy: String? = null,
-    val captainWait: Boolean? = null,
+    val personWait: Boolean? = null,
     val waits: List<Wait>? = null,
     val repo: Repo? = null,
     val cards: List<CardRow>? = null,
@@ -263,7 +263,7 @@ data class PhoneTask(
         val state: String,
         val reason: String,
         val batch: String?,
-        /** A crewmate failing at its provider: `retrying` or `stuck` (the Mac's `AT_PROVIDER_WORDS`). */
+        /** A helper failing at its provider: `retrying` or `stuck` (the Mac's `AT_PROVIDER_WORDS`). */
         val atProvider: String?,
         /** Held after the app stopped unexpectedly twice during its turn (the Mac's `crashHeld`). */
         val crashHeld: Boolean?,
@@ -271,9 +271,9 @@ data class PhoneTask(
         val hold: Hold?,
         /** The watched contribution is open with another project's maintainers (the Mac's `maintainers`). */
         val maintainers: Boolean?,
-        /** The kind of the captain's own put-off it rests on: `date`, `event` or `word`. */
+        /** The kind of the person's own put-off it rests on: `date`, `event` or `word`. */
         val putOff: String?,
-        /** Who outside the captain and crew holds its next move, in their own words. */
+        /** Who outside the person and studio holds its next move, in their own words. */
         val outside: String?,
         /**
          * A kept merge waiting on the review its host requires (the Mac's `review`): `required` or `changes`, and who
@@ -391,7 +391,7 @@ data class PhoneTask(
     data class Filing(val why: String, val originKey: String, val verdict: String?)
     data class Ask(val id: String, val at: Double, val text: String)
 
-    /** The task's own browser on its Mac; the record reads only whether the captain holds it. */
+    /** The task's own browser on its Mac; the record reads only whether the person holds it. */
     data class Browser(val state: String, val control: String?)
 
     data class StartAttempt(
@@ -577,7 +577,7 @@ data class PhoneTask(
             status = status, work = kind == "work", required = requiredAction != null, waiting = waitingCardId != null,
             starting = startAttempt?.phase == "preparing" || startAttempt?.phase == "checking" || (status == "active" && activity == "starting"),
             onRequest = startPolicy == "on-request", minimized = minimizedCardId != null || answerNoteId != null,
-            backlog = backlogSince != null, handed = firstmate == "handed", held = requiredAction?.let { !stepAsksCaptain(it) } == true,
+            backlog = backlogSince != null, handed = gm == "handed", held = requiredAction?.let { !stepAsksPerson(it) } == true,
         )
 
     val state: String
@@ -587,14 +587,14 @@ data class PhoneTask(
             if (waitingCardId != null || answerNoteId != null) return PhoneMessages.phoneWorkStateWaitingOnYou()
             if (startAttempt?.phase == "preparing" || startAttempt?.phase == "checking") return PhoneMessages.phoneWorkStateStarting()
             if (blockedBy.isNotEmpty()) return PhoneMessages.phoneWorkStateWaitingOnTask()
-            // Working though no crewmate holds it, as the Mac's row and summary read a task handed to the first mate.
-            if (status == "open" && firstmate == "handed") return "${PhoneMessages.phoneWorkStateWorking()} · ${PhoneMessages.taskStatusWithFirstmate()}"
+            // Working though no helper holds it, as the Mac's row and summary read a task handed to the GM.
+            if (status == "open" && gm == "handed") return "${PhoneMessages.phoneWorkStateWorking()} · ${PhoneMessages.taskStatusWithGm()}"
             if (status == "open") return if (startPolicy == "on-request") PhoneMessages.phoneWorkStateBacklog() else PhoneMessages.phoneWorkStateQueued()
             return when (activity) {
                 "running" -> PhoneMessages.phoneWorkStateWorking()
                 "starting" -> PhoneMessages.phoneWorkStateStarting()
                 "interrupted" -> PhoneMessages.phoneWorkStateInterrupted()
-                // INF-2553: an interrupt the phone sent and its computer has not shown yet.
+                // An interrupt the phone sent and its computer has not shown yet.
                 "stopping" -> PhoneMessages.phoneWorkStateStopping()
                 "idle" -> PhoneMessages.phoneWorkStateIdle()
                 else -> PhoneMessages.phoneWorkStateNotStarted()
@@ -666,12 +666,12 @@ data class PhoneTask(
                 foundOn = f.stringOr("foundOn"),
                 filingNew = f.boolOr("filingNew"),
                 backlogSince = f.doubleOr("backlogSince"),
-                firstmate = f.stringOr("firstmate"),
+                gm = f.stringOr("gm"),
                 pinnedAt = f.doubleOr("pinnedAt"),
                 tags = f.listOr("tags", Tag::read),
                 blocks = f.listOr("blocks", PhoneFields::readString),
                 replacedBy = f.stringOr("replacedBy"),
-                captainWait = f.boolOr("captainWait"),
+                personWait = f.boolOr("personWait"),
                 waits = f.listOr("waits") {
                     val w = PhoneFields.of(it)
                     Wait(w.string("id"), w.string("kind"), w.string("label"), w.doubleOr("since"),
@@ -720,7 +720,7 @@ data class PhoneBoard(
     val projects: List<Project>,
     val links: List<Link>? = null,
     /**
-     * INF-3764: present when the board was read without its closed rows (`board-without-closed`): the ids of the rows
+     * Present when the board was read without its closed rows (`board-without-closed`): the ids of the rows
      * left out that Tasks lists under Done, by project, so Done counts them before they are read.
      */
     val closedLeftOut: ClosedLeftOut? = null,
@@ -804,7 +804,7 @@ data class PhoneBoard(
 
     /**
      * The Mac's `applyTaskBoardDelta` (src/shared/tasks.ts): this board when the delta is older, the next board when the
-     * delta's base is this board's seq, and null on a gap, which resyncs from a full read (INF-1854: re-reading a large
+     * delta's base is this board's seq, and null on a gap, which resyncs from a full read (re-reading a large
      * board on every change stalled the scene).
      */
     fun applying(delta: PhoneBoardDelta): PhoneBoard? {
@@ -820,7 +820,7 @@ data class PhoneBoard(
     }
 
     /**
-     * INF-2773: a run of deltas read in one catch-up, folded with one sort at the end. It gives the board that applying
+     * A run of deltas read in one catch-up, folded with one sort at the end. It gives the board that applying
      * them one at a time gives, keyed by id and link as the Mac's `applyTaskBoardDelta` is: an older delta is passed
      * over, and a gap anywhere is null, which resyncs from a full read.
      */
@@ -845,7 +845,7 @@ data class PhoneBoard(
     }
 
     /**
-     * INF-1517: the Mac's `presentTask` rule (src/shared/taskWaiting.ts, docs/task-record.md "Minimized cards in Tasks")
+     * The Mac's `presentTask` rule (src/shared/taskWaiting.ts, docs/task-record.md "Minimized cards in Tasks")
      * for a card put aside: its task lists under Waiting on you, unless the task is active and its author still works or
      * owes the card an answer, or the card is a merge card whose Merge is held (`PhoneCard.mergeHeld`). Presentation
      * only; the card stays minimized until a row brings it back.
@@ -891,7 +891,7 @@ data class PhoneBoard(
             }
         }
         // Work closed before the board's seven days lists in no done group, such as a plan the board holds as the
-        // parent of open parts (the Mac's `closedPastWeek`; the captain's answer on INF-11309's review).
+        // parent of open parts (the Mac's `closedPastWeek`; the person's answer on a review).
         val weekStart = at?.let { it - 7 * 24 * 60 * 60 * 1000.0 }
         val groups = LinkedHashMap<String, PhoneTaskGroup>()
         for (task in tasks) {
@@ -924,12 +924,12 @@ data class PhoneBoard(
         }
 
         /**
-         * INF-3588: what a task's row shows once it has brought back the cards put aside named in `back`, in the Mac's
+         * What a task's row shows once it has brought back the cards put aside named in `back`, in the Mac's
          * `openTask` order (src/renderer/src/plugins/point/openTask.ts): the decision the task waits on; a required step
-         * the captain put off, shown again only by a phone that can make changes; the newest card the task owns or waits
-         * on that is on the stack, finished being written and not ended; then the task's record. A first mate question
-         * shows its record instead, since its card names no task and offers no way to it on the phone yet (INF-2928,
-         * INF-2941).
+         * the person put off, shown again only by a phone that can make changes; the newest card the task owns or waits
+         * on that is on the stack, finished being written and not ended; then the task's record. A GM question
+         * shows its record instead, since its card names no task and offers no way to it on the phone yet (an earlier task,
+         * an earlier task).
          */
         fun opening(task: PhoneTask, `in`: List<PhoneCard>, back: Set<String> = emptySet(), canChange: Boolean): PhoneRowOpening {
             val stack = `in`.filter { card ->
@@ -952,7 +952,7 @@ data class PhoneBoard(
                 if (later && card.value["status"].text != "streaming" && card.value["ended"].isNull) newest = card
             }
             val shown = waiting ?: newest ?: return PhoneRowOpening.record
-            return if (task.kind == "decision" && shown.isFirstmateOwn) PhoneRowOpening.record else PhoneRowOpening.card(shown.id)
+            return if (task.kind == "decision" && shown.isGmOwn) PhoneRowOpening.record else PhoneRowOpening.card(shown.id)
         }
     }
 }
@@ -983,7 +983,7 @@ data class PhoneBoardDelta(
     }
 }
 
-data class PhoneCrew(
+data class PhoneStudio(
     val taskId: String,
     val earlier: Int,
     val lines: List<Line>,
@@ -1002,7 +1002,7 @@ data class PhoneCrew(
         val reading: String? = null,
         val result: Result? = null,
         /**
-         * What the captain sent beside their words (`sent-pictures`, `sent-files`): the pictures, read one by one, and
+         * What the person sent beside their words (`sent-pictures`, `sent-files`): the pictures, read one by one, and
          * the text files by name and size, with `typed` their words alone (the computer's `words`), which the line shows
          * in place of `text`.
          */
@@ -1038,76 +1038,76 @@ data class PhoneCrew(
     }
 
     companion object {
-        fun read(value: JsonElement): PhoneCrew {
+        fun read(value: JsonElement): PhoneStudio {
             val f = PhoneFields.of(value)
-            return PhoneCrew(f.string("taskId"), f.int("earlier"), f.list("lines", Line::read), f.stringOr("revision"))
+            return PhoneStudio(f.string("taskId"), f.int("earlier"), f.list("lines", Line::read), f.stringOr("revision"))
         }
     }
 }
 
 /**
- * The Crewmate tab's read: the whole transcript, or, to a read naming the revision it holds, that it still stands
- * (`crewmate-transcript-held`) or the lines from the first one that moved (`crewmate-transcript-tails`).
+ * The Helper tab's read: the whole transcript, or, to a read naming the revision it holds, that it still stands
+ * (`helper-transcript-held`) or the lines from the first one that moved (`helper-transcript-tails`).
  */
-sealed interface PhoneCrewRead {
-    data class crew(val crew: PhoneCrew) : PhoneCrewRead
-    data object unchanged : PhoneCrewRead
-    data class tail(val tail: PhoneCrewTail) : PhoneCrewRead
+sealed interface PhoneStudioRead {
+    data class studio(val studio: PhoneStudio) : PhoneStudioRead
+    data object unchanged : PhoneStudioRead
+    data class tail(val tail: PhoneStudioTail) : PhoneStudioRead
 
     /**
      * The transcript this answer stands for: the one read, for an unchanged answer the one `holding`, so intents that
      * wait on the transcript, such as a steer lost to a dropped connection, still settle on every read, and for a tail
      * the held one with it applied; null when a tail does not fit what the record holds.
      */
-    fun standing(holding: PhoneCrew?): PhoneCrew? = when (this) {
-        is crew -> crew
+    fun standing(holding: PhoneStudio?): PhoneStudio? = when (this) {
+        is studio -> studio
         unchanged -> holding
         is tail -> holding?.let(tail::applied)
     }
 
     companion object {
-        fun read(value: JsonElement): PhoneCrewRead {
+        fun read(value: JsonElement): PhoneStudioRead {
             val f = PhoneFields.of(value)
             if (f.boolOr("unchanged") == true) return unchanged
-            if (f.has("from")) return tail(PhoneCrewTail.read(value))
-            return crew(PhoneCrew.read(value))
+            if (f.has("from")) return tail(PhoneStudioTail.read(value))
+            return studio(PhoneStudio.read(value))
         }
     }
 }
 
 /**
  * The lines from the first one that moved since `base`, the revision the record named: the transcript at `revision` is
- * the held lines from `earlier` on, up to `from` of them, then `lines` (`crewmate-transcript-tails`).
+ * the held lines from `earlier` on, up to `from` of them, then `lines` (`helper-transcript-tails`).
  */
-data class PhoneCrewTail(
+data class PhoneStudioTail(
     val taskId: String,
     val base: String,
     val earlier: Int,
     val from: Int,
-    val lines: List<PhoneCrew.Line>,
+    val lines: List<PhoneStudio.Line>,
     val revision: String,
 ) {
     /** The transcript `held` becomes; null when this tail is not for it, so the record reads the whole one again. */
-    fun applied(to: PhoneCrew): PhoneCrew? {
+    fun applied(to: PhoneStudio): PhoneStudio? {
         val shift = earlier - to.earlier
         if (taskId != to.taskId || base != to.revision || shift < 0 || shift + from > to.lines.size) return null
-        return PhoneCrew(taskId, earlier, to.lines.subList(shift, shift + from) + lines, revision)
+        return PhoneStudio(taskId, earlier, to.lines.subList(shift, shift + from) + lines, revision)
     }
 
     companion object {
-        fun read(value: JsonElement): PhoneCrewTail {
+        fun read(value: JsonElement): PhoneStudioTail {
             val f = PhoneFields.of(value)
-            return PhoneCrewTail(f.string("taskId"), f.string("base"), f.int("earlier"), f.int("from"),
-                f.list("lines", PhoneCrew.Line::read), f.string("revision"))
+            return PhoneStudioTail(f.string("taskId"), f.string("base"), f.int("earlier"), f.int("from"),
+                f.list("lines", PhoneStudio.Line::read), f.string("revision"))
         }
     }
 }
 
-data class PhoneCrewLive(val text: String, val since: Double?) {
+data class PhoneStudioLive(val text: String, val since: Double?) {
     companion object {
-        fun read(value: JsonElement): PhoneCrewLive {
+        fun read(value: JsonElement): PhoneStudioLive {
             val f = PhoneFields.of(value)
-            return PhoneCrewLive(f.string("text"), f.doubleOr("since"))
+            return PhoneStudioLive(f.string("text"), f.doubleOr("since"))
         }
     }
 }
@@ -1121,7 +1121,7 @@ data class PhoneResultText(val text: String, val cut: Int) {
     }
 }
 
-/** A tool call's whole result, which the Crewmate tab opens from its line; null when the computer holds none. */
+/** A tool call's whole result, which the Helper tab opens from its line; null when the computer holds none. */
 suspend fun PhoneSession.readResult(taskId: String, ref: String): PhoneResultText? {
     val value = read(PhoneRequest.`result`.raw, listOf(JsonPrimitive(taskId), JsonPrimitive(ref)))
     if (value is JsonNull) return null

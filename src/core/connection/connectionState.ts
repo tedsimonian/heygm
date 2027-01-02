@@ -29,7 +29,7 @@ export type Client = {
   speaks: string;
   /** The spelling of channel names it is written in: its own, when its hello said it reads that one. */
   spelling: Spelling;
-  /** The version of Firstmate its hello said it runs, when it said one. */
+  /** The version of GM its hello said it runs, when it said one. */
   appVersion: string | undefined;
   /** The contract changes its hello listed, when it listed any. */
   changes: readonly string[] | undefined;
@@ -70,7 +70,7 @@ export type Client = {
    * and nothing of it is that computer in reach, its version, or work.
    */
   nameOnly: boolean;
-  /** A phone (its hello says `ios` or `android`): its welcome and `inf:home:routes` name each copy (`standby-phone`). */
+  /** A phone (its hello says `ios` or `android`): its welcome and `gm:home:routes` name each copy (`standby-phone`). */
   phone: boolean;
   /** Where its socket came from, read only for the route its catch-up names (`routeOf`). */
   readonly remote: string | undefined;

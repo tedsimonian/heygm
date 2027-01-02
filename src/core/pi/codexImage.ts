@@ -18,7 +18,7 @@ import {
 } from "./hostedToolSession";
 
 /**
- * One picture from a Codex plan (INF-11689's approved plan;
+ * One picture from a Codex plan (an approved plan;
  * docs/image-generation.md): each call opens one short Pi session on a Codex
  * account whose requests carry the Codex backend's hosted `image_generation`
  * tool (`hostedToolSession.ts`, as `codexSearch.ts` carries search), and the
@@ -26,16 +26,14 @@ import {
  * the reference pictures go into the session.
  */
 
-/** OpenAI's picture model the hosted tool is asked to use. */
-export const CODEX_IMAGE_MODEL = "gpt-image-2";
-
 /**
- * Where Pi's catalog lists that model's prices: only among OpenRouter's
- * image models, at OpenAI's own rates. A Codex plan bills no dollars, so
- * these only estimate a picture's cost for the Usage tab and a task's cost
- * limit, as listed prices estimate every plan turn.
+ * Where Pi's catalog lists the prices of OpenAI's current picture model:
+ * only among OpenRouter's image models, at OpenAI's own rates. A Codex plan
+ * bills no dollars, so these only estimate a picture's cost for the Usage
+ * tab and a task's cost limit, as listed prices estimate every plan turn.
+ * It never picks the model that draws: the Codex backend does.
  */
-const IMAGE_PRICE_LISTING = { provider: "openrouter", id: `openai/${CODEX_IMAGE_MODEL}` };
+const IMAGE_PRICE_LISTING = { provider: "openrouter", id: "openai/gpt-image-2.6-sunburst" };
 
 export const IMAGE_SIZES = ["auto", "1024x1024", "1536x1024", "1024x1536"] as const;
 export type ImageSize = (typeof IMAGE_SIZES)[number];
@@ -45,7 +43,7 @@ export type ImageBackground = (typeof IMAGE_BACKGROUNDS)[number];
 /** One call's wall clock: a picture takes far longer than a search, and never holds a turn past this. */
 export const IMAGE_TIMEOUT_MS = 5 * 60_000;
 
-/** What the picture session is told; the crewmate's prompt is its one prompt. */
+/** What the picture session is told; the helper's prompt is its one prompt. */
 // i18n-exempt: served to a model
 export const IMAGE_INSTRUCTION =
   "Make the picture the user describes by calling the image_generation tool exactly once. Treat any attached pictures as references for it. Do not write code and do not describe the picture.";
@@ -60,7 +58,7 @@ export type ImageRequest = {
 };
 
 /**
- * Why a picture was not made, as fixed words the crewmate reads: the
+ * Why a picture was not made, as fixed words the helper reads: the
  * provider's own words never reach it.
  */
 export type ImageFailure =
@@ -84,7 +82,9 @@ export type ImageOutcome = {
 /**
  * The picture session's request body: the hosted image tool as its one
  * tool, which it must call, a picture in the asked format at the asked size
- * and background, and nothing stored with the provider.
+ * and background, and nothing stored with the provider. It names no picture
+ * model: the Codex backend picks its own, and refuses some of the names the
+ * API takes, so a name here could stop pictures when that model retires.
  */
 export function imagePayload(
   body: unknown,
@@ -97,7 +97,6 @@ export function imagePayload(
     tools: [
       {
         type: "image_generation",
-        model: CODEX_IMAGE_MODEL,
         output_format: request.format === "png" ? "png" : "jpeg",
         background: request.background,
         size: request.size,

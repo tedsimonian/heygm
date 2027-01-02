@@ -102,8 +102,8 @@ export function GroupedActions({
   return (
     <>
       {findable && (
-        <li className="fm-integrations-find" data-integration-find={integration.id}>
-          <label className="fm-integrations-find-label" htmlFor={findId}>
+        <li className="gm-integrations-find" data-integration-find={integration.id}>
+          <label className="gm-integrations-find-label" htmlFor={findId}>
             {m.settingsIntegrationsFind()}
           </label>
           <Input
@@ -122,7 +122,7 @@ export function GroupedActions({
               {renderAction(action)}
               {standsAllowed(integration, effect) && (
                 <li
-                  className="fm-integrations-added-later-line"
+                  className="gm-integrations-added-later-line"
                   data-integration-group-added-later={effect}
                 >
                   {addedLater(integration)}
@@ -156,7 +156,7 @@ export function GroupedActions({
         );
       })}
       {finding && shown.length === 0 && (
-        <li className="fm-integrations-find-none" data-integration-find-none={integration.id}>
+        <li className="gm-integrations-find-none" data-integration-find-none={integration.id}>
           {m.settingsIntegrationsFindNone()}
         </li>
       )}
@@ -218,10 +218,10 @@ function GroupLine({
               ? m.settingsIntegrationsGroupNotePaid()
               : m.settingsIntegrationsGroupNote();
   return (
-    <li className="fm-integrations-group" data-integration-group={effect}>
+    <li className="gm-integrations-group" data-integration-group={effect}>
       <button
         type="button"
-        className="fm-integrations-group-toggle"
+        className="gm-integrations-group-toggle"
         data-integration-group-toggle={effect}
         aria-expanded={open}
         onClick={onToggle}
@@ -240,13 +240,13 @@ function GroupLine({
         >
           <path d="M6 9l6 6 6-6" />
         </svg>
-        <span className="fm-integrations-group-name">{name}</span>
-        <span className="fm-integrations-group-count">
+        <span className="gm-integrations-group-name">{name}</span>
+        <span className="gm-integrations-group-count">
           {m.settingsIntegrationsActionCount({ count: actions.length })}
         </span>
         {standing && (
           <span
-            className="fm-integrations-group-added-later"
+            className="gm-integrations-group-added-later"
             data-integration-group-added-later={effect}
           >
             {addedLater(integration)}
@@ -254,7 +254,7 @@ function GroupLine({
         )}
         {destructive > 0 && (
           <span
-            className="fm-integrations-group-destructive"
+            className="gm-integrations-group-destructive"
             data-integration-group-destructive={destructive}
           >
             {m.settingsIntegrationsGroupDestructive({ count: destructive })}
@@ -265,7 +265,7 @@ function GroupLine({
       <Button
         variant="ghost"
         size="sm"
-        className="fm-forges-state fm-integration-rule"
+        className="gm-forges-state gm-integration-rule"
         data-integration-group-rule={shownRule}
         aria-label={m.settingsIntegrationsGroupRuleLabel({
           group: name,

@@ -119,7 +119,7 @@ describe("a window at rest", () => {
 });
 
 describe("what the stage prepares at rest", () => {
-  const card = { id: "next", author: "firstmate", body: "<p>Next</p>" } as Parameters<
+  const card = { id: "next", author: "gm", body: "<p>Next</p>" } as Parameters<
     typeof unpreparable
   >[0];
 

@@ -43,7 +43,7 @@ describe("SessionBinder", () => {
   });
 
   it("binds an Antigravity account to the installed program's login without building a runtime", async () => {
-    // Intent: INF-3776's approved plan - a crewmate on a Google AI plan runs
+    // Intent: An approved plan - a helper on a Google AI plan runs
     // through the installed Antigravity, which holds the sign-in itself.
     const { binder, built } = binderOf();
 

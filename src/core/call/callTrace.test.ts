@@ -14,13 +14,13 @@ import {
 const OPENAI_KEY = ["sk-live", "0123456789abcdef"].join("-");
 
 /**
- * The call trace (INF-15549, from the captain's choice on INF-15531's card:
+ * The call trace (from the person's choice on an earlier task's card:
  * "Loudness, turn times and word counts, no words"). It names the sound
  * behind calls that open with a cut-off line: the first 20 s of each call and
  * of each session a quiet call reopens, kept a week, never words or audio.
- * INF-16639: it also keeps when and why every call ended, however long it
+ * It also keeps when and why every call ended, however long it
  * ran, since a call that dropped after eight minutes left no line saying why.
- * INF-16701: and each error the provider sent, however late, since the error
+ * And each error the provider sent, however late, since the error
  * a realtime provider sends just before it closes a call names the drop.
  */
 
@@ -274,7 +274,7 @@ describe("call trace", () => {
     expect(pieceDb(full)).toBe(0);
   });
 
-  // The captain's reply on the merge card: "let's gate this to alpha builds only".
+  // The person's reply on the merge card: "let's gate this to alpha builds only".
   it("traces calls on an alpha build and writes nothing on a stable one", async () => {
     const stable = buildCallTraces(dir, "0.8.19").open("2c4d6e80-0000-4000-8000-000000000000");
     stable.provider({ type: "response.created" });

@@ -96,13 +96,13 @@ test("aged ledger", async () => {
     expect(lint(waived)).toEqual([7]);
   });
 
-  // INF-2453: the journey ledger found 29 tests in 16 files reading the saved
+  // The journey ledger found 29 tests in 16 files reading the saved
   // data by opening it themselves while the app ran; each now reads through
   // tests/e2e/savedData.ts, and this keeps the next one from opening it raw.
   it("refuses a spec's own read-only open of the saved data, in a helper or a test", () => {
     const raw = `
 function seenOffers(userDataDir: string): string[] {
-  const db = new Database(join(userDataDir, "firstmate.db"), { readonly: true });
+  const db = new Database(join(userDataDir, "gm.db"), { readonly: true });
   try {
     return db.prepare("SELECT offer_id FROM card_observations").all();
   } finally {

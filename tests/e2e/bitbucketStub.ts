@@ -1,5 +1,5 @@
 /**
- * INF-2394: fixture ownership follows the product reader.
+ * Fixture ownership follows the product reader.
  * @journey-area src/core/forge/providers/bitbucket/
  */
 import { createHash } from "node:crypto";

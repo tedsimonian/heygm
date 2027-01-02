@@ -11,7 +11,7 @@ import { limitLogFile } from "./logFold";
 
 /**
  * userData/knowledge/knowledge.db (docs/knowledge.md, "Where it is kept"):
- * the captain-owned collection and standing directions in every build.
+ * the person-owned collection and standing directions in every build.
  * Its own schema history is checked before a writable connection opens it.
  * An unreadable collection remains untouched and pauses new agent work.
  *
@@ -150,23 +150,23 @@ const MIGRATIONS: readonly string[] = [
   ALTER TABLE sources_next RENAME TO sources;
   `,
   `
-  -- Captain-approved removal of project-owned knowledge, not personal entries.
+  -- Person-approved removal of project-owned knowledge, not personal entries.
   DELETE FROM requests WHERE EXISTS (
     SELECT 1 FROM json_each(requests.result, '$.ids') r
-    JOIN entries e ON e.id = r.value WHERE e.scope <> 'captain'
+    JOIN entries e ON e.id = r.value WHERE e.scope <> 'person'
   );
-  DELETE FROM assessments WHERE entry_id IN (SELECT id FROM entries WHERE scope <> 'captain');
-  DELETE FROM relations WHERE from_id IN (SELECT id FROM entries WHERE scope <> 'captain')
-    OR to_id IN (SELECT id FROM entries WHERE scope <> 'captain');
-  DELETE FROM uses WHERE entry_id IN (SELECT id FROM entries WHERE scope <> 'captain');
-  DELETE FROM edges WHERE from_id IN (SELECT id FROM entries WHERE scope <> 'captain')
-    OR to_id IN (SELECT id FROM entries WHERE scope <> 'captain')
-    OR via IN (SELECT id FROM entries WHERE scope <> 'captain');
-  DELETE FROM revisions WHERE entry_id IN (SELECT id FROM entries WHERE scope <> 'captain');
-  DELETE FROM search WHERE scope <> 'captain';
-  DELETE FROM articles WHERE scope <> 'captain';
-  DELETE FROM sources WHERE scope <> 'captain';
-  DELETE FROM entries WHERE scope <> 'captain';
+  DELETE FROM assessments WHERE entry_id IN (SELECT id FROM entries WHERE scope <> 'person');
+  DELETE FROM relations WHERE from_id IN (SELECT id FROM entries WHERE scope <> 'person')
+    OR to_id IN (SELECT id FROM entries WHERE scope <> 'person');
+  DELETE FROM uses WHERE entry_id IN (SELECT id FROM entries WHERE scope <> 'person');
+  DELETE FROM edges WHERE from_id IN (SELECT id FROM entries WHERE scope <> 'person')
+    OR to_id IN (SELECT id FROM entries WHERE scope <> 'person')
+    OR via IN (SELECT id FROM entries WHERE scope <> 'person');
+  DELETE FROM revisions WHERE entry_id IN (SELECT id FROM entries WHERE scope <> 'person');
+  DELETE FROM search WHERE scope <> 'person';
+  DELETE FROM articles WHERE scope <> 'person';
+  DELETE FROM sources WHERE scope <> 'person';
+  DELETE FROM entries WHERE scope <> 'person';
   CREATE TABLE directions (
     id TEXT PRIMARY KEY,
     scope TEXT NOT NULL,
@@ -190,7 +190,7 @@ const MIGRATIONS: readonly string[] = [
   );
   `,
   // One mark per direction revision this build saved: the JSON of where the
-  // captain's words for it were heard, or null when they were not. A
+  // person's words for it were heard, or null when they were not. A
   // revision with no mark was saved before marks were kept.
   // i18n-exempt: SQL, never shown to a person
   `
@@ -228,7 +228,7 @@ export type DirectionRow = {
   updatedAt: number;
 };
 /**
- * A revision's heard mark: where the captain's words for it were heard,
+ * A revision's heard mark: where the person's words for it were heard,
  * `null` when this build saved it without them, and `undefined` when it was
  * saved before marks were kept.
  */
@@ -284,7 +284,7 @@ export type FindingBody = {
 
 export type EntryBody = ConceptBody | FindingBody;
 
-/** Whose collection an entry belongs to within the captain's knowledge. */
+/** Whose collection an entry belongs to within the person's knowledge. */
 export type KnowledgeLane = "personal" | "reference";
 
 export type EntryRow = {

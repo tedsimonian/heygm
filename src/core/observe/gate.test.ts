@@ -15,16 +15,6 @@ describe("isDevObserveEnabled", () => {
     );
     expect(isDevObserveEnabled({ isPackaged: true, env: { HEYGM_DEV_OBSERVE: "1" } })).toBe(true);
   });
-
-  it("reads the flag under the older FM3000_ name too; HeyGM's wins", () => {
-    expect(isDevObserveEnabled({ isPackaged: true, env: { FM3000_DEV_OBSERVE: "1" } })).toBe(true);
-    expect(
-      isDevObserveEnabled({
-        isPackaged: true,
-        env: { FM3000_DEV_OBSERVE: "1", HEYGM_DEV_OBSERVE: "0" },
-      }),
-    ).toBe(false);
-  });
 });
 
 describe("isObserveEnabled", () => {

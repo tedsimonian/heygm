@@ -23,11 +23,11 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // docs/test-cohorts.md, "Budgets": five times the whole file's 2.6 s on a Mac.
 vi.setConfig({ testTimeout: 15_000 });
 
-// Intent: INF-10872, found on INF-10827's review of an outside pull request. A review task
+// Intent: Found on a review of an outside pull request. A review task
 // on a computer that runs work merged main into the contributor's approved version and
 // pushed the update to their fork, as docs/outside-intake.md, "Carrying it to the merge",
 // says; its conflictRepair was refused because the update was "not a commit in this
-// project's repository", and passed only once the crewmate pointed its own task branch at
+// project's repository", and passed only once the helper pointed its own task branch at
 // the update. The goal: the declaration passes without that.
 describe("a contributor review's update declared from a computer that runs work", () => {
   const git = (dir: string, ...args: string[]) =>
@@ -39,7 +39,7 @@ describe("a contributor review's update declared from a computer that runs work"
    * The project's folder here, the repository where the project lives (a bare one standing
    * in for the host, keeping the pull request's head at `refs/pull/23/head` as GitHub does)
    * and the contributor's branch in the working copy on the other computer: the approved
-   * version and the crew's update merging main into it live only there and at the host.
+   * version and the studio's update merging main into it live only there and at the host.
    * The approval came from a card naming the review, or from the saved-story card, whose
    * approval names its pull request alone.
    */
@@ -50,7 +50,7 @@ describe("a contributor review's update declared from a computer that runs work"
     const { at, lined } =
       way === "alone" ? { at: await onGitHub(), lined: [] } : await onGitHubInBatches();
     const home = at.task.repoDir as string;
-    const scratch = scratchDir("inf-fork-update-");
+    const scratch = scratchDir("gm-fork-update-");
     const host = join(scratch, "host.git");
     // Named, so its clone checks out main where git's default branch is still master.
     execFileSync("git", ["init", "--quiet", "--bare", "--initial-branch=main", host]);
@@ -103,14 +103,14 @@ describe("a contributor review's update declared from a computer that runs work"
     return { at, home, approved, update, newBase, repair, branchHeads, story, lined };
   }
 
-  it("keeps the captain's approval for the update, read from the pull request's head where the project lives", async () => {
+  it("keeps the person's approval for the update, read from the pull request's head where the project lives", async () => {
     const { at, home, approved, update, newBase, repair, branchHeads } = await placedForkReview();
     const branchesBefore = branchHeads();
     expect(spawnSync("git", ["-C", home, "cat-file", "-e", `${update}^{commit}`]).status).not.toBe(
       0,
     );
 
-    const said = await at.service.checkTool.checkForCrew(at.task.id, { conflictRepair: repair });
+    const said = await at.service.checkTool.checkForStudio(at.task.id, { conflictRepair: repair });
 
     expect(said).toContain(`Repair accepted: the user's kept merge approval now covers ${update}`);
     expect(at.tasks.get(at.task.id)?.delivery?.mergeAuthorization?.lineage).toMatchObject([
@@ -123,7 +123,7 @@ describe("a contributor review's update declared from a computer that runs work"
     const { at, home, update, repair } = await placedForkReview();
     git(home, "remote", "set-url", "origin", join(home, "gone.git"));
 
-    const said = await at.service.checkTool.checkForCrew(at.task.id, { conflictRepair: repair });
+    const said = await at.service.checkTool.checkForStudio(at.task.id, { conflictRepair: repair });
 
     expect(said).toBe(
       `Repair declaration refused: ${update} is not a commit in this project's folder here, and fetching refs/pull/23/head from where the project lives failed. Declare it again once that pull request shows ${update}; report it if the fetch keeps failing.`,
@@ -131,8 +131,8 @@ describe("a contributor review's update declared from a computer that runs work"
     expect(at.tasks.get(at.task.id)?.delivery?.mergeAuthorization?.lineage).toEqual([]);
   });
 
-  // Intent: INF-17445, seen on an outside pull request whose merge card was its saved-story
-  // card: the captain's kept approval covered the crew's declared update, yet every merge was
+  // Intent: Seen on an outside pull request whose merge card was its saved-story
+  // card: the person's kept approval covered the studio's declared update, yet every merge was
   // refused as "The contributor's source or version changed". The goal: it merges, or joins its
   // batch, at that update with no further review.
   it.each(["alone", "in its batch"] as const)(
@@ -140,7 +140,7 @@ describe("a contributor review's update declared from a computer that runs work"
     async (way) => {
       const { at, update, repair, story, lined } = await placedForkReview("story", way);
       expect(
-        await at.service.checkTool.checkForCrew(at.task.id, { conflictRepair: repair }),
+        await at.service.checkTool.checkForStudio(at.task.id, { conflictRepair: repair }),
       ).toContain(`Repair accepted: the user's kept merge approval now covers ${update}`);
       const guard: MergeGuard = {
         head: update,

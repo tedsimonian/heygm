@@ -1,4 +1,4 @@
-import { Empty, Row } from "@firstmate/ui";
+import { Empty, Row } from "@heygm/ui";
 import { useEffect, useState } from "react";
 
 export default function Panel() {

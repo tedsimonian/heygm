@@ -17,7 +17,7 @@ import {
 import type { ApprovalDevice } from "./authority";
 import { sha256 } from "./custody";
 
-// Intent: INF-1105 - trusted approvals: fresh system authentication for a human
+// Intent: Trusted approvals: fresh system authentication for a human
 // Allow, and authenticated remote decisions bound to exact digest, nonce,
 // expiry, enrollment generation and enforcing home (docs/secrets.md).
 const DIGEST = sha256("checked: /bin/sh scripts/deploy-staging.sh with staging-deploy v2");
@@ -58,7 +58,7 @@ describe("local fresh approval", () => {
         throw new Error("LAErrorUserCancel");
       },
     });
-    // INF-7687: polkit without the app's action answers both questions no.
+    // Polkit without the app's action answers both questions no.
     let unregisteredAsked = 0;
     const unregistered = new LocalApprovals({
       available: async () => false,
@@ -129,8 +129,8 @@ describe("remote decisions", () => {
     expect(remote.consume(decision, fields)).toBeUndefined();
   });
 
-  // Intent: INF-7339's approved plan, piece 4: a task's ask waits for the
-  // captain, so a phone that reads it after its first challenge lapsed signs a
+  // Intent: An approved plan, piece 4: a task's ask waits for the
+  // person, so a phone that reads it after its first challenge lapsed signs a
   // fresh one, while the lapsed one still passes nothing.
   it("gives a waiting use a fresh challenge once the last one lapsed, and the lapsed one passes nothing", () => {
     let now = 1_000;
@@ -259,8 +259,8 @@ describe("remote decisions", () => {
   });
 });
 
-// Intent: INF-10078's approved plan, part windows-hello-approver: "a Windows PC
-// that controls the first mate approves a Secrets use as a Mac does", with a key
+// Intent: An approved plan, part windows-hello-approver: "a Windows PC
+// that controls the GM approves a Secrets use as a Mac does", with a key
 // Windows Hello holds, and "a Windows PC's decision passes only when its
 // current-generation key signed this exact request". Windows Hello's key is
 // RSA-2048 and signs RSASSA-PKCS1-v1_5 over SHA-256 (KeyCredential.RequestSignAsync);
@@ -395,8 +395,8 @@ describe("a Windows PC's decision", () => {
   });
 });
 
-// Intent: INF-1109's "phone's approval screen for remote decisions", built by
-// INF-1202: a decision the phone signs passes this home's own verifier. The
+// Intent: An earlier task's "phone's approval screen for remote decisions", built by
+// an earlier task: a decision the phone signs passes this home's own verifier. The
 // fixture is the phone's real output (HeyGMKit's ApprovalKey and
 // PhoneDecision.message) over a real challenge from SecretsSettings.approvals;
 // HeyGMKit's ApprovalTests reads the same file.
@@ -438,7 +438,7 @@ describe("a decision the phone signed", () => {
   });
 });
 
-// INF-10968's approved plan, part 2: one phone signature over a shared card's
+// An approved plan, part 2: one phone signature over a shared card's
 // rows. Fixtures/secrets-rows.json holds three real RemoteApprovals challenges
 // signed by HeyGMKit's own signer (PhoneDecision.rowsMessage), so a byte
 // that differs between the phone and this home fails here and in

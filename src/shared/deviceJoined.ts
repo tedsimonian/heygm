@@ -90,7 +90,7 @@ function foundKind(found: FoundTools): "hasGitClaude" | "hasGit" | "hasClaude" |
 /**
  * What the home says once a device joined, as a saved fact: the feed line,
  * and the words Settings -> Devices' panel turns to. A Mac that joined at
- * Firstmate's first launch there says what it can do; one a command or its
+ * GM's first launch there says what it can do; one a command or its
  * address set up what it has there; another user on this Mac that it is set
  * up to run work only. One already on the list that used the link to find
  * this Mac again says only that. Each way it reached this computer is a

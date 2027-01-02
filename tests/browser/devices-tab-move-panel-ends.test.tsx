@@ -10,7 +10,7 @@ import { openSize, openWindow } from "./window";
 
 /**
  * The ends of a move inside its panel (docs/devices.md, "Where a move
- * stands"; INF-13037's approved plan, part move-panel: "failed, cancelled,
+ * stands"; HGM-13037's approved plan, part move-panel: "failed, cancelled,
  * out of reach, start-here and moved keep today's words and buttons inside
  * the panel").
  */
@@ -18,11 +18,11 @@ import { openSize, openWindow } from "./window";
 test("a move that ends keeps its words and buttons inside the panel", async () => {
   const bridge = fakeBridge(freshHome());
   const label = deviceLabel(MINI);
-  bridge.answer("inf:devices:list", [AIR, MINI]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
-  bridge.answer("inf:home-move:ready", { deviceId: "mini", name: label, gaps: [] });
+  bridge.answer("gm:devices:list", [AIR, MINI]);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("gm:home-move:ready", { deviceId: "mini", name: label, gaps: [] });
   await openSize();
   await openWindow(bridge);
   await openDevices();
@@ -38,7 +38,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   );
   const holding = `Your GM stopped, and is waiting for ${label} to answer.`;
   bridge.push(
-    "inf:home-move:progress",
+    "gm:home-move:progress",
     push(label, {
       stage: "arriving",
       text: holding,
@@ -48,7 +48,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   );
   const offer = await shown('[data-home-move="mini"] [data-home-move-panel]');
   expect(offer.querySelector('[role="status"]')?.textContent).toBe(holding);
-  expect(offer.querySelector(".fm-move-panel-foot p")?.textContent).toBe(
+  expect(offer.querySelector(".gm-move-panel-foot p")?.textContent).toBe(
     m.devicesMovePanelFootStopped(),
   );
   button(offer, m.settingsDevicesMoveStartHere()).focus();
@@ -59,7 +59,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
     .toBe(m.settingsDevicesMoveKeepWaiting());
   await userEvent.keyboard("{Enter}");
   await gone("[data-home-move-sure]");
-  expect(bridge.requests("inf:home-move:start-here")).toHaveLength(0);
+  expect(bridge.requests("gm:home-move:start-here")).toHaveLength(0);
 
   // Section: a move the old home picks up again after it relaunched knows
   // only that it reached the start: every earlier step reads done with no
@@ -71,24 +71,24 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   );
   const starting = `Starting your GM on ${label}.`;
   bridge.push(
-    "inf:home-move:progress",
+    "gm:home-move:progress",
     push(label, { stage: "arriving", text: starting, move: { steps: resumed } }),
   );
   await expect.poll(() => rowOf(offer, "start").dataset.state).toBe("now");
   expect(offer.querySelector('[role="status"]')).toBeNull();
   for (const id of ["tasks", "projects", "list", "copy", "last"]) {
     expect(rowOf(offer, id).dataset.state).toBe("done");
-    expect(rowOf(offer, id).querySelector(".fm-move-panel-step-time")?.textContent).toBe("");
+    expect(rowOf(offer, id).querySelector(".gm-move-panel-step-time")?.textContent).toBe("");
   }
-  expect(rowOf(offer, "list").querySelector(".fm-move-panel-step-detail")?.textContent).toBe("");
-  expect(rowOf(offer, "tasks").querySelector(".fm-move-panel-step-detail")?.textContent).toBe("");
+  expect(rowOf(offer, "list").querySelector(".gm-move-panel-step-detail")?.textContent).toBe("");
+  expect(rowOf(offer, "tasks").querySelector(".gm-move-panel-step-detail")?.textContent).toBe("");
   expect(offer.querySelector("[data-move-left]")).toBeNull();
-  expect(offer.querySelector(".fm-move-panel-sub")?.textContent).toBe("");
+  expect(offer.querySelector(".gm-move-panel-sub")?.textContent).toBe("");
 
   // Section: a cancel heads the panel as stopped and says the move's own words.
   const cancelled = `The move to ${label} was cancelled. Your GM stays here.`;
   bridge.push(
-    "inf:home-move:progress",
+    "gm:home-move:progress",
     push(label, {
       stage: "cancelled",
       text: cancelled,
@@ -96,7 +96,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
     }),
   );
   await expect.poll(() => offer.querySelector('[role="status"]')?.textContent).toBe(cancelled);
-  expect(offer.querySelector(".fm-move-panel-title")?.textContent).toBe(
+  expect(offer.querySelector(".gm-move-panel-title")?.textContent).toBe(
     m.devicesMovePanelStopped({ computer: label }),
   );
 
@@ -104,18 +104,18 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   const why = `Your GM could not move to ${label}, and stays here. The copy failed.`;
   const failed = copying({ state: "failed" });
   bridge.push(
-    "inf:home-move:progress",
+    "gm:home-move:progress",
     push(label, { stage: "failed", text: why, move: { startedAt: STARTED, steps: failed } }),
   );
   const panel = await shown('[data-home-move="mini"] [data-home-move-panel]');
   await expect.poll(() => panel.querySelector('[role="status"]')?.textContent).toBe(why);
-  expect(panel.querySelector(".fm-move-panel-title")?.textContent).toBe(
+  expect(panel.querySelector(".gm-move-panel-title")?.textContent).toBe(
     m.devicesMovePanelStopped({ computer: label }),
   );
-  expect(panel.querySelector(".fm-move-panel-pct")).toBeNull();
+  expect(panel.querySelector(".gm-move-panel-pct")).toBeNull();
   expect(panel.querySelector('[role="status"]')?.textContent).toBe(why);
   expect(panel.querySelector('[role="status"]')?.getAttribute("data-tone")).toBe("warn");
-  expect(document.querySelector('[data-home-move="mini"] .fm-devices-question')?.textContent).toBe(
+  expect(document.querySelector('[data-home-move="mini"] .gm-devices-question')?.textContent).toBe(
     m.settingsDevicesMoveQuestion({ device: label }),
   );
   expect(button(panel, m.settingsDevicesMoveNow())).toBeTruthy();
@@ -124,7 +124,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   // Section: moved: the move's words head it at 100%, every step done.
   const moved = `Your GM now runs on ${label}.`;
   bridge.push(
-    "inf:home-move:progress",
+    "gm:home-move:progress",
     push(label, {
       stage: "moved",
       text: moved,
@@ -140,16 +140,16 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
       },
     }),
   );
-  await expect.poll(() => panel.querySelector(".fm-move-panel-title")?.textContent).toBe(moved);
-  expect(panel.querySelector(".fm-move-panel-pct")?.textContent).toBe("100%");
+  await expect.poll(() => panel.querySelector(".gm-move-panel-title")?.textContent).toBe(moved);
+  expect(panel.querySelector(".gm-move-panel-pct")?.textContent).toBe("100%");
   expect(panel.dataset.end).toBe("moved");
-  expect(panel.querySelector(".fm-move-panel-sub")?.textContent).toContain(
+  expect(panel.querySelector(".gm-move-panel-sub")?.textContent).toContain(
     m.devicesMovePanelTook({ duration: "45 min" }),
   );
   expect(panel.querySelector("[data-move-left]")?.textContent).toBe(
     m.devicesMovePanelPausedFor({ duration: "5 min" }),
   );
-  expect(panel.querySelector(".fm-move-panel-foot p")?.textContent).toBe(
+  expect(panel.querySelector(".gm-move-panel-foot p")?.textContent).toBe(
     m.devicesMovePanelFootMoved(),
   );
   expect(button(panel, m.settingsDevicesMoveNotNow())).toBeTruthy();

@@ -28,7 +28,7 @@ writeCompiledMessages(__dirname);
  */
 function cspMetaPlugin(): Plugin {
   return {
-    name: "fm-csp-meta",
+    name: "gm-csp-meta",
     apply: "build",
     transformIndexHtml(html) {
       return {
@@ -49,25 +49,23 @@ export default defineConfig({
   main: {
     // Bake the Umami telemetry target into the packaged main bundle (decision
     // D-12). CI release builds set HEYGM_UMAMI_HOST /
-    // HEYGM_UMAMI_WEBSITE_ID (repository variables, not secrets; the
-    // older FM3000_ names still read); when unset these resolve to "" so
+    // HEYGM_UMAMI_WEBSITE_ID (repository variables, not secrets);
+    // when unset these resolve to "" so
     // telemetry stays a no-op. Each key is the exact expression
     // src/core/telemetry.ts reads, which is all a define replaces.
     define: {
-      "process.env.HEYGM_BUILD_UMAMI_HOST": JSON.stringify(
-        process.env.HEYGM_UMAMI_HOST || process.env.FM3000_UMAMI_HOST || "",
-      ),
+      "process.env.HEYGM_BUILD_UMAMI_HOST": JSON.stringify(process.env.HEYGM_UMAMI_HOST || ""),
       "process.env.HEYGM_BUILD_UMAMI_WEBSITE_ID": JSON.stringify(
-        process.env.HEYGM_UMAMI_WEBSITE_ID || process.env.FM3000_UMAMI_WEBSITE_ID || "",
+        process.env.HEYGM_UMAMI_WEBSITE_ID || "",
       ),
       // The contract revisions, listed once: the packaged app has no source
       // folder to count (src/core/prompts/contractVersion.ts).
-      __FM_CONTRACT_REVISIONS__: JSON.stringify(
+      __GM_CONTRACT_REVISIONS__: JSON.stringify(
         contractRevisionFiles(resolve(__dirname, "src/core/prompts/contract-revisions")),
       ),
       // The contract's changes by name, listed once for the same reason
       // (src/core/connection/contractChanges.ts).
-      __INF_CONTRACT_CHANGES__: JSON.stringify(
+      __HEYGM_CONTRACT_CHANGES__: JSON.stringify(
         contractChangeFiles(resolve(__dirname, "src/shared/contract-changes")),
       ),
     },
@@ -158,7 +156,7 @@ export default defineConfig({
   },
   renderer: {
     root: resolve(__dirname, "src/renderer"),
-    // Pinned dev port so firstmate-3000 doesn't collide with other
+    // Pinned dev port so HeyGM doesn't collide with other
     // electron-vite apps (5173, 5273, 5373, 5473). strictPort fails loudly
     // instead of silently loading the wrong app's renderer.
     server: {
@@ -181,16 +179,13 @@ export default defineConfig({
     resolve: {
       alias: {
         "@shared": resolve(__dirname, "src/shared"),
-        // The specifiers a panel imports, under HeyGM's names and
-        // Firstmate 3000's, resolve to the files tsconfig.web.json's paths
+        // The specifiers a panel imports resolve to the files tsconfig.web.json's paths
         // name (tests/panel-contracts-aliases.test.ts). A panel never reaches
         // them through this build: the panel compiler
         // (src/core/personal/compiler.ts) rewrites `ui` to the frame realm's
         // host module and admits `contracts` for types only.
         "@heygm/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
         "@heygm/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
-        "@firstmate/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
-        "@firstmate/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
       },
     },
     plugins: [

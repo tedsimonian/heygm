@@ -7,7 +7,7 @@ import { countedEntries, countedItem, localDay, type SettledState } from "./hist
 import { type HistoryItem, type JournalEntry, lastUseOf, UseJournal } from "./journal";
 import type { UseState } from "./requests";
 
-// Intent: INF-13473's finding on a Windows PC - a task asked to use a saved
+// Intent: An earlier task's finding on a Windows PC - a task asked to use a saved
 // secret, Not now was pressed and nothing ran, yet Settings → Secrets said
 // the secret was "Used today by" that task. A row names a use only once the
 // secret left for its program: it ran, runs now, or may have run.
@@ -16,7 +16,7 @@ import type { UseState } from "./requests";
 // Bounded check: every order of up to three uses over all nine states, and
 // every mix of ends on an app sign-in's counted line, on the journal's own
 // reading of the lines the owner writes.
-// Intent: INF-14396 - after a restore from a recovery backup, the row names
+// Intent: After a restore from a recovery backup, the row names
 // the newest use by date, live or recovered, never an older recovered one
 // over a newer live one, whatever order history lists them in.
 // Rule: whatever order the history lists them in, the row names the use with

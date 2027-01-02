@@ -7,7 +7,7 @@ import { presentationRegionMarkers } from "./presentation";
 import { GitHubForge } from "./providers/github/githubForge";
 import { GitLabForge } from "./providers/gitlab/gitlabForge";
 
-// INF-3585's comment-page-oversize finding: exercise the real provider's
+// An earlier task's comment-page-oversize finding: exercise the real provider's
 // response cap and next-page reader against a long contributor discussion.
 // Fetch stands in for the hosts; no account or persistent effect is used.
 describe("fork story comment paging", () => {

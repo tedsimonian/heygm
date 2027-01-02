@@ -5,12 +5,12 @@ import { antigravityAvailableModels } from "../../src/core/antigravity/antigravi
 import { ANTIGRAVITY_CONTROL_PROFILE } from "../../src/core/antigravity/antigravitySession";
 import { readUsageReport } from "../../src/core/antigravity/antigravityUsage";
 import { DevicePairing } from "../../src/core/devices/pairing";
-import { startComputerAccounts } from "../../src/core/helper/accounts";
-import { joinHome } from "../../src/core/helper/join";
-import { startSignIns } from "../../src/core/helper/signIns";
 import { hostEnv } from "../../src/core/hostEnv";
 import { PI_CONTROL_PROFILE } from "../../src/core/pi/controlProfile";
 import { seedTask } from "../../src/core/tasks/seedTask";
+import { startComputerAccounts } from "../../src/core/workMode/accounts";
+import { joinHome } from "../../src/core/workMode/join";
+import { startSignIns } from "../../src/core/workMode/signIns";
 import { ANTIGRAVITY_PROVIDER_ID } from "../../src/shared/antigravity";
 import { deviceSetupTitle } from "../../src/shared/deviceSetup";
 import * as m from "../../src/shared/i18n/messages.generated";
@@ -22,7 +22,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { ANTIGRAVITY_ON, agyHome, standInAgy } from "./agyStandIn";
 import { showEveryAi } from "./connectList";
 import { showComputerAccounts } from "./deviceFixtures";
-import { startHelper } from "./helperRun";
+import { startWorkMode } from "./helperRun";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
@@ -43,7 +43,7 @@ test.afterEach(endRunWork);
 runComingSoonProviders(true);
 runAntigravityMultiAccount(true);
 
-// Approved Antigravity work-computer plan + INF-9071 part 2 (per-account folders):
+// Approved Antigravity work-computer plan + an earlier task (per-account folders):
 // a new Antigravity account on a paired computer signs into its own folder by
 // passing Google's link and code through Settings, and shows the work computer's meter.
 test("a paired computer receives Google's code from home for its Antigravity folder", async () => {
@@ -79,7 +79,7 @@ test("a paired computer receives Google's code from home for its Antigravity fol
     });
     if (!joined.ok) throw new Error(joined.reason);
     const program = () => ({ command: join(worker.homeDir, ".local", "bin", "agy"), args: [] });
-    const started = startHelper({
+    const started = startWorkMode({
       dataDir: worker.dataDir,
       say: () => {},
       signIns: (options) =>
@@ -198,7 +198,7 @@ test("a paired computer receives Google's code from home for its Antigravity fol
 
 // Approved Antigravity work-computer plan: the session belongs to the work
 // computer and reopens from its own provider token, not a home sign-in.
-test("a Gemini crewmate resumes on the work computer and its signed-out account stops serving", async () => {
+test("a Gemini helper resumes on the work computer and its signed-out account stops serving", async () => {
   test.setTimeout(120_000);
   const worker = user();
   const [model] = antigravityAvailableModels();
@@ -267,7 +267,7 @@ test("a Gemini crewmate resumes on the work computer and its signed-out account 
   await expect.poll(() => home.devices.inReach(deviceId)).toBe(false);
   work(["run"], env);
   await ready();
-  await home.supervisor.steer.steerCrewmate(owner, "Check the next page.", "captain");
+  await home.supervisor.steer.steerHelper(owner, "Check the next page.", "person");
   await expect.poll(() => agy.log().some((entry) => entry.method === "session/resume")).toBe(true);
   expect(home.tasks.get(owner)?.sessionFile).toBe(resume);
   await expect

@@ -30,13 +30,13 @@ import { boardFrameElement, boardTile, focusedTileKey } from "./taskBoard";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * The Cards row (FI3-579 piece 1): a closed task's record lists every card it
+ * The Cards row: a closed task's record lists every card it
  * showed, newest first, each ending in words; a closed card opens as the
  * read-only past card through the shared show-card door, and a card still on
  * the stage is focused where it is. Nothing the row does writes anything.
  */
 
-/** The live card the record's line focuses, and the one the captain closes with its cross. */
+/** The live card the record's line focuses, and the one the person closes with its cross. */
 const TIDES_TITLE = "Tides noted";
 const QUAY_TITLE = "Quay surveyed";
 
@@ -65,7 +65,7 @@ test("a closed task's record lists its cards newest first and opens one as the r
       id,
       taskId: task.id,
       title,
-      author: "firstmate",
+      author: "gm",
       priority: 50,
       meta: "harbour",
       body: `<p>${title} body.</p>`,
@@ -85,7 +85,7 @@ test("a closed task's record lists its cards newest first and opens one as the r
   store.resolve("merge", "close");
   card("note", titles.note, at + 2_000, []);
   store.resolve("note", "close");
-  tasks.close(task.id, { status: "done", reason: "answered", actor: "captain", text: "answered" });
+  tasks.close(task.id, { status: "done", reason: "answered", actor: "person", text: "answered" });
   db.close();
 
   const launched = await launchApp({ userDataDir });
@@ -150,7 +150,7 @@ test("a card still on the stage reads On the stage and its link focuses the live
     id: "bay-note",
     taskId: task.id,
     title: TIDES_TITLE,
-    author: "firstmate",
+    author: "gm",
     priority: 50,
     meta: "bay",
     body: "<p>Tides are noted.</p>",
@@ -191,7 +191,7 @@ test("a card still on the stage reads On the stage and its link focuses the live
   }
 });
 
-test("INF-2794: a note's Got it reads it quietly and its record keeps a focusable link", async () => {
+test("a note's Got it reads it quietly and its record keeps a focusable link", async () => {
   const userDataDir = scratchDir("heygm-record-cards-cross-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
@@ -205,7 +205,7 @@ test("INF-2794: a note's Got it reads it quietly and its record keeps a focusabl
     id: "quay-note",
     taskId: task.id,
     title: QUAY_TITLE,
-    author: "firstmate",
+    author: "gm",
     priority: 50,
     meta: "quay",
     body: "<p>The quay is surveyed.</p>",

@@ -10,7 +10,7 @@ import { ResponseCard } from "./ResponseCard";
 describe("ResponseCard chrome", () => {
   it("gives every card a non-ending corner and leaves a note without a Done button", () => {
     const html = renderToStaticMarkup(
-      <ResponseCard kind="note" title="Quota note" meta="firstmate">
+      <ResponseCard kind="note" title="Quota note" meta="gm">
         All steady.
       </ResponseCard>,
     );
@@ -45,7 +45,7 @@ describe("ResponseCard chrome", () => {
     );
   });
 
-  it("leads the head with the task's key when the card is about a task, and draws none otherwise (INF-358)", () => {
+  it("leads the head with the task's key when the card is about a task, and draws none otherwise", () => {
     const title = "Fix the footer links on the pricing page";
     const keyed = renderToStaticMarkup(
       <ResponseCard
@@ -67,7 +67,7 @@ describe("ResponseCard chrome", () => {
     expect(head?.[2]).toBe(title);
     expect(keyed.indexOf("data-card-key")).toBeLessThan(keyed.indexOf("data-model-chip"));
     const plain = renderToStaticMarkup(
-      <ResponseCard kind="note" title="Quota note" meta="firstmate">
+      <ResponseCard kind="note" title="Quota note" meta="gm">
         All steady.
       </ResponseCard>,
     );
@@ -75,14 +75,14 @@ describe("ResponseCard chrome", () => {
     expect(plain).not.toContain(">·<");
   });
 
-  // INF-4344 (the captain's direction C of INF-4341): a quick answer's card
+  // An earlier task (the person's direction C of an earlier task): a quick answer's card
   // says it is quick right after its kind, and a card that is not says nothing.
   it("draws the Quick answer mark after the kind chip only on a quick answer's card", () => {
     const quick = renderToStaticMarkup(
       <ResponseCard
         kind="decision"
         title="Our project caused it"
-        meta="INF-4304"
+        meta="HGM-4304"
         model="GPT-6 Sol"
         quick
       >
@@ -97,7 +97,7 @@ describe("ResponseCard chrome", () => {
     expect(head?.[1]).toContain("background:transparent");
     expect(quick.indexOf("data-card-quick")).toBeLessThan(quick.indexOf("data-model-chip"));
     const research = renderToStaticMarkup(
-      <ResponseCard kind="decision" title="Our project caused it" meta="INF-4305" model="GPT-6 Sol">
+      <ResponseCard kind="decision" title="Our project caused it" meta="HGM-4305" model="GPT-6 Sol">
         Our own file-size check failed.
       </ResponseCard>,
     );
@@ -110,7 +110,7 @@ describe("ResponseCard chrome", () => {
       <ResponseCard
         kind="note"
         title="Two issues need a reply"
-        meta="INF-6390"
+        meta="HGM-6390"
         asked="You asked: read the waiting issues"
         unsafeData
       >
@@ -132,7 +132,7 @@ describe("ResponseCard chrome", () => {
     );
     expect(reader.indexOf("data-card-unsafe-data")).toBeLessThan(reader.indexOf("data-card-body"));
     const plain = renderToStaticMarkup(
-      <ResponseCard kind="note" title="Two issues need a reply" meta="INF-6391">
+      <ResponseCard kind="note" title="Two issues need a reply" meta="HGM-6391">
         Issue 12 asks for a Windows build.
       </ResponseCard>,
     );

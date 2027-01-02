@@ -42,13 +42,13 @@ beforeEach(() => {
   core = openDatabase(dir);
   core
     .prepare(
-      "INSERT INTO usage_events (task_id, provider, model, input, output, at) VALUES ('firstmate', 'openai-codex', 'gpt-6-sol', 40, 2, 1000)",
+      "INSERT INTO usage_events (task_id, provider, model, input, output, at) VALUES ('gm', 'openai-codex', 'gpt-6-sol', 40, 2, 1000)",
     )
     .run();
   logs.length = 0;
   service = new SqlService({
     spawner: forkChildProcess(entry),
-    databasePath: join(dir, "firstmate.db"),
+    databasePath: join(dir, "gm.db"),
     log: (line) => logs.push(line),
   });
 });
@@ -85,7 +85,7 @@ async function exitOf(pid: number | undefined): Promise<void> {
 describe("the query process", () => {
   it("answers a query from its own process over the core's database", async () => {
     const answer = await service.query(request("SELECT key, input FROM v_usage_v1"));
-    expect(answer).toMatchObject({ rows: [{ key: "FIRSTMATE", input: 40 }], truncated: false });
+    expect(answer).toMatchObject({ rows: [{ key: "GM", input: 40 }], truncated: false });
     expect(service.pid).not.toBe(process.pid);
     expect(alive(service.pid)).toBe(true);
   });
@@ -152,7 +152,7 @@ describe("the query process", () => {
 });
 
 /**
- * INF-16650's plan, part 1 (`agent-sql`): agents' queries run in a second
+ * A plan, part 1 (`agent-sql`): agents' queries run in a second
  * query process of their own, stopped at 2,000 ms and after 60 s idle, so a
  * slow agent query never holds a panel's query, whose service is unchanged.
  */
@@ -163,7 +163,7 @@ describe("the agents' query process", () => {
   function agentService(idleMs: number, onLog?: (line: string) => void): SqlService {
     agents = new SqlService({
       spawner: forkChildProcess(entry),
-      databasePath: join(dir, "firstmate.db"),
+      databasePath: join(dir, "gm.db"),
       form: "agents",
       timeMs: 2_000,
       idleMs,
@@ -198,7 +198,7 @@ describe("the agents' query process", () => {
       return { answer, ms: performance.now() - started };
     });
     const [agentDone, panelDone] = await Promise.all([agent, panel]);
-    expect(panelDone.answer).toMatchObject({ rows: [{ key: "FIRSTMATE", input: 40 }] });
+    expect(panelDone.answer).toMatchObject({ rows: [{ key: "GM", input: 40 }] });
     expect(agentDone.answer).toMatchObject({ refused: "sql_timeout" });
     expect(order).toEqual(["panel", "agent"]);
     // The agents' stop is 2,000 ms, not the panels' 250 ms.

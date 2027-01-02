@@ -12,13 +12,13 @@ import { ForgeError } from "../../forge";
  * GitHub policy's rules in Bitbucket's paths. A read reaches whatever the
  * key may read (no read list). A write under the task's own repository,
  * `/repositories/{workspace}/{repo_slug}/...` by its slugs, goes at once;
- * any other waits on the captain's click. No write deletes the repository
+ * any other waits on the person's click. No write deletes the repository
  * itself, as the app's GitHub sign-in cannot delete one. Bitbucket names a
  * page's size `pagelen`, and its next page sits in the answer's `next`.
  */
 
 const SCOPE =
-  // i18n-exempt: served to the crewmate in the gateway's answer
+  // i18n-exempt: served to the helper in the gateway's answer
   "A read reaches whatever the key may read through the REST API (the part after /2.0); a write to this task's own repository goes at once, and any other waits on the user's click.";
 
 export const BITBUCKET_PAGE_PARAM = "pagelen";
@@ -53,7 +53,7 @@ export function parseBitbucketApiRequest(
     pageParam: BITBUCKET_PAGE_PARAM,
   });
   if (segments[0]?.toLowerCase() === "graphql") {
-    // i18n-exempt: served to the crewmate in the gateway's answer
+    // i18n-exempt: served to the helper in the gateway's answer
     refuse("GraphQL is not available: the gateway sends REST calls only.");
   }
   const inRepository =
@@ -62,7 +62,7 @@ export function parseBitbucketApiRequest(
   const placeholder =
     inRepository && standsForOwnProject([workspace, slug], REPOSITORY_PATH, project !== null);
   if (write && verb === "DELETE" && inRepository && restSegments.every((part) => part === "")) {
-    // i18n-exempt: served to the crewmate in the gateway's answer
+    // i18n-exempt: served to the helper in the gateway's answer
     refuse("Deleting the repository itself is not available.");
   }
   const isProject =
@@ -93,13 +93,13 @@ export function parseBitbucketApiRequest(
  */
 export function bitbucketReleaseUpload(raw: string, project: ApiProject | null): ApiRoute {
   if (/^https?:\/\//i.test(raw)) {
-    // i18n-exempt: served to the crewmate in the gateway's answer
+    // i18n-exempt: served to the helper in the gateway's answer
     refuse("A release file goes to the repository's Downloads, not another address.");
   }
   const route = parseBitbucketApiRequest("POST", raw.split("?")[0] ?? raw, project, 0);
   if (route.rest.replace(/\/+$/, "") !== "downloads") {
     refuse(
-      // i18n-exempt: served to the crewmate in the gateway's answer
+      // i18n-exempt: served to the helper in the gateway's answer
       "Give the release file's place as /repositories/{workspace}/{repo_slug}/downloads. The file goes to that repository's Downloads.",
     );
   }

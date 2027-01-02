@@ -18,7 +18,7 @@ import { buildWindow, parseTimestamp } from "../pace";
  * endpoint is undocumented and can change without notice: an answer this
  * reader no longer recognizes is `schema_unrecognized`, never an invented
  * window. The answer carries a `quota_snapshots` map (premium requests,
- * chat, completions) and a `quota_reset_date` (INF-560's plan).
+ * chat, completions) and a `quota_reset_date` (a plan).
  *
  * The request carries only the bearer and an Accept header: no borrowed
  * editor identity, so HeyGM does not claim to be something it is not
@@ -30,7 +30,7 @@ export const COPILOT_USAGE_URL = "https://api.github.com/copilot_internal/user";
 export const COPILOT_PREMIUM_LABEL = "premium requests";
 /** Chat, shown when the plan meters it; it bounds only its own scope. */
 export const COPILOT_CHAT_LABEL = "chat";
-/** The plan a Copilot row names (the captain's word for it, INF-560). */
+/** The plan a Copilot row names (the person's word for it). */
 export const COPILOT_PLAN = "GitHub Copilot";
 
 /**

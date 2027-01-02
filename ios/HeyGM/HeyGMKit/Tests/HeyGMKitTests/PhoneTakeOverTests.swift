@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-4207 piece 9 (decision 9): the phone keeps each computer that keeps a copy from every welcome, follows the one
+/// An earlier task (decision 9): the phone keeps each computer that keeps a copy from every welcome, follows the one
 /// that took over at number 2, refuses number 1, and refuses a second home with the same number and another takeover.
 struct PhoneTakeOverTests {
     private let pin = String(repeating: "a", count: 43)

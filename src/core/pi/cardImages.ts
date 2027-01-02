@@ -53,10 +53,10 @@ import { readDemoVideo } from "../videoFormat";
 import { fontFaceUrls } from "./fontFaces";
 
 /**
- * Pictures by reference (card pictures, phase 2 of the locked plan; captain's
- * rounds 1-4 on `fm3000-card-images-proposal-s1`). A picture is markup: an
+ * Pictures by reference (card pictures, phase 2 of the locked plan; person's
+ * rounds 1-4 on `card-images-proposal-s1`). A picture is markup: an
  * `<img src="<working-copy path>" alt="<what it proves>">` wherever it belongs
- * in the body, and several inside `<figure class="inf-pictures">` are one
+ * in the body, and several inside `<figure class="gm-pictures">` are one
  * group. The host walks the body with the parser the card lint uses, verifies
  * every picture that names a working-copy path, copies the verified bytes
  * under the task, and rewrites ONLY that tag's `src` (to the frame scheme's
@@ -65,12 +65,12 @@ import { fontFaceUrls } from "./fontFaces";
  *
  * A picture named by a URL - a `data:` picture the body carries itself, or
  * any other scheme - is not a working-copy path and is left exactly as
- * written: the body renders verbatim and the frame is the boundary (captain
+ * written: the body renders verbatim and the frame is the boundary (person
  * decision 2026-09-15, direction C), which loads `data:` and the host's own
  * copies and nothing else.
  *
  * A demo recording (docs/card-authoring.md "Demo recordings") is markup too:
- * `<figure data-inf-demo="<path to an MP4 or a GIF>">` holding exactly one `<img>`, its
+ * `<figure data-gm-demo="<path to an MP4 or a GIF>">` holding exactly one `<img>`, its
  * poster - a frame of the recording - and usually a `<figcaption>`. The host
  * verifies the recording and its poster as one attachment: the poster as any
  * picture, the recording's boxes (`readDemoVideo`), the poster's shape
@@ -79,20 +79,20 @@ import { fontFaceUrls } from "./fontFaces";
  * the single-play fallback when no MP4 could be made - is read instead by
  * `readDemoGif`, whose walk decodes every frame and refuses a loop
  * instruction, and goes through no probe. It copies the recording beside
- * the pictures and rewrites only that figure's `data-inf-demo` (to the frame
- * scheme's `media` host), `data-inf-demo-duration` (from the file) and
- * `data-inf-demo-sound` (`true` when the MP4 keeps a sound track; an
+ * the pictures and rewrites only that figure's `data-gm-demo` (to the frame
+ * scheme's `media` host), `data-gm-demo-duration` (from the file) and
+ * `data-gm-demo-sound` (`true` when the MP4 keeps a sound track; an
  * author's own mark on a silent one becomes `false`). A recording is never named by a
  * URL: one that is refuses the card.
  *
  * A sound clip (docs/card-authoring.md "Sound clips") is markup too:
- * `<figure data-inf-sound="<path to an M4A, MP3 or WAV>">`, usually with a
+ * `<figure data-gm-sound="<path to an M4A, MP3 or WAV>">`, usually with a
  * `<figcaption>`. The host reads the clip by its own bytes (`readSoundClip`)
  * and decodes it at its start, middle and end in the same isolated probe,
  * with its sound off, copies it beside the demo recordings and rewrites only
- * that figure's `data-inf-sound` (to the frame scheme's `media` host) and
- * `data-inf-sound-duration` (from the file). The body never loads it: the
- * card's own chrome plays it on the captain's press. A clip has no length
+ * that figure's `data-gm-sound` (to the frame scheme's `media` host) and
+ * `data-gm-sound-duration` (from the file). The body never loads it: the
+ * card's own chrome plays it on the person's press. A clip has no length
  * limit, only a size limit, and is never named by a URL.
  *
  * A project's font (docs/card-authoring.md "Fonts by reference") is markup
@@ -110,7 +110,7 @@ import { fontFaceUrls } from "./fontFaces";
  * `MAX_DATA_FILE_BYTES`, copies it beside the pictures under a name its own
  * bytes give it, and rewrites only that `src` (to `cardDataUrl`). No host of
  * the frame scheme serves it and a frame loads nothing by it: the body's own
- * script asks the bridge for the text (`inf.data`). One named by a URL is
+ * script asks the bridge for the text (`gm.data`). One named by a URL is
  * left as written.
  *
  * A card's own code library and binary files (docs/card-authoring.md "Code
@@ -122,7 +122,7 @@ import { fontFaceUrls } from "./fontFaces";
  * as a classic script, which it never runs; copies each beside the pictures
  * under a name its own bytes give it; and rewrites only that `src`. The page
  * runs a library's kept text by its own hash, and reads a binary file's
- * bytes through the bridge (`inf.bytes`). One named by a URL is left as
+ * bytes through the bridge (`gm.bytes`). One named by a URL is left as
  * written, and loads nothing.
  */
 
@@ -131,24 +131,24 @@ export const MAX_PICTURE_BYTES = 8 * 1024 * 1024;
 export const MAX_DEMO_BYTES = 16 * 1024 * 1024;
 
 /** The attribute that makes a figure a demo, naming its recording. */
-export const DEMO_ATTRIBUTE = "data-inf-demo";
+export const DEMO_ATTRIBUTE = "data-gm-demo";
 /** The attribute the host writes on a demo figure: how long its recording plays, in milliseconds. */
-export const DEMO_DURATION_ATTRIBUTE = "data-inf-demo-duration";
+export const DEMO_DURATION_ATTRIBUTE = "data-gm-demo-duration";
 /** The attribute the host writes on a demo figure: whether its recording keeps a sound track. */
-export const DEMO_SOUND_ATTRIBUTE = "data-inf-demo-sound";
+export const DEMO_SOUND_ATTRIBUTE = "data-gm-demo-sound";
 
 /** The largest sound clip a card may carry; it counts toward the card's total with its pictures. */
 export const MAX_SOUND_CLIP_BYTES = 16 * 1024 * 1024;
 
 /** The attribute that makes a figure a sound clip, naming its file. */
-export const SOUND_ATTRIBUTE = "data-inf-sound";
+export const SOUND_ATTRIBUTE = "data-gm-sound";
 /** The attribute the host writes on a sound figure: how long its clip plays, in milliseconds. */
-export const SOUND_DURATION_ATTRIBUTE = "data-inf-sound-duration";
+export const SOUND_DURATION_ATTRIBUTE = "data-gm-sound-duration";
 
 /**
  * How long the host's probe may take over one recording before the card is
  * refused: a recording that cannot show three frames in this long is not
- * one the captain can play.
+ * one the person can play.
  */
 export const MEDIA_PROBE_DEADLINE_MS = 5_000;
 /** A refusal's words for a recording the probe could not play; a scripted stand-in recognizes them. */
@@ -196,20 +196,20 @@ export type TypefaceProbe = (
 export const MAX_DATA_FILE_BYTES = 8 * 1024 * 1024;
 
 /** The class that makes a figure one group of pictures (the frame stylesheet lays it out). */
-export const PICTURE_GROUP_CLASS = "inf-pictures";
+export const PICTURE_GROUP_CLASS = "gm-pictures";
 
-/** Where a crewmate's pictures come from and where the host keeps its copies. */
+/** Where a helper's pictures come from and where the host keeps its copies. */
 export type CardPictureRoot = {
   /** The working copy a picture's path is relative to. */
   worktree: string;
   /**
-   * `crewmates/<taskId>/cards`: the host's copies, which outlive the evidence
+   * `helpers/<taskId>/cards`: the host's copies, which outlive the evidence
    * folder they came from (only the Settings purge removes them).
    */
   dir: string;
   taskId: string;
   /**
-   * `crewmates/<taskId>/evidence`: the task's evidence folder on this machine,
+   * `helpers/<taskId>/evidence`: the task's evidence folder on this machine,
    * outside every project. A picture may also be named by an absolute path
    * inside it, so evidence never has to live in (or be committed from) the
    * working copy.
@@ -224,7 +224,7 @@ export type CardPictureRoot = {
 };
 
 /**
- * The root a crewmate's cards name pictures from: its own working copy and
+ * The root a helper's cards name pictures from: its own working copy and
  * its evidence folder, and its task's folder for the copies. Absent when the
  * spec has no folder.
  */
@@ -251,35 +251,35 @@ export function cardPictureRoot(spec: {
 }
 
 /**
- * Where the first mate's cards name files from (docs/live-prototype-security.md,
+ * Where the GM's cards name files from (docs/live-prototype-security.md,
  * "Who may declare"): the evidence folder of each task the card names in
- * `task_id` or `related`, by absolute path alone, since the first mate has no
+ * `task_id` or `related`, by absolute path alone, since the GM has no
  * working copy. A file's copy is kept and minted under the task whose folder
- * holds it, as that task's crewmate's would be.
+ * holds it, as that task's helper's would be.
  */
-export type FirstmateCardFolders = {
+export type GmCardFolders = {
   /** Each task the card names, in the order it names them. */
-  tasks: FirstmateCardTask[];
+  tasks: GmCardTask[];
   /**
    * Closed places on this computer (`protectedPlaces`): a card file that
    * reaches one, a hard link in a named evidence folder included, is refused
-   * as a crewmate's is.
+   * as a helper's is.
    */
   protectedPlaces?: ProtectedPlaces;
   probe?: MediaProbe;
   typefaceProbe?: TypefaceProbe;
 };
 
-export type FirstmateCardTask = {
+export type GmCardTask = {
   taskId: string;
   /** The name the card gave it, for the refusal's words. */
   ref: string;
   /**
-   * `crewmates/<taskId>/evidence` on the computer that keeps the task's
+   * `helpers/<taskId>/evidence` on the computer that keeps the task's
    * files, when known: here, or on `elsewhere`, where no file is read.
    */
   evidenceDir?: string;
-  /** `crewmates/<taskId>/cards` here, where the copies go. */
+  /** `helpers/<taskId>/cards` here, where the copies go. */
   dir: string;
   /** The computer its files are kept on, when that is not this one. */
   elsewhere?: string;
@@ -299,7 +299,7 @@ type FoundImage = {
   groupKey: string;
 };
 
-/** One `figure[data-inf-demo]` the walk found: its start tag's range and the pictures inside it. */
+/** One `figure[data-gm-demo]` the walk found: its start tag's range and the pictures inside it. */
 type FoundDemo = {
   start: number;
   end: number;
@@ -334,13 +334,13 @@ function attribute(tag: FoundTag, name: string): string | undefined {
 type Found = {
   images: FoundImage[];
   demos: FoundDemo[];
-  /** Elements other than a figure that carry `data-inf-demo`, by tag name. */
+  /** Elements other than a figure that carry `data-gm-demo`, by tag name. */
   misplaced: string[];
   /** Whether a demo figure sits inside another. */
   nested: boolean;
-  /** Each `figure[data-inf-sound]`'s start tag. */
+  /** Each `figure[data-gm-sound]`'s start tag. */
   sounds: FoundTag[];
-  /** Elements other than a figure that carry `data-inf-sound`, by tag name. */
+  /** Elements other than a figure that carry `data-gm-sound`, by tag name. */
   misplacedSounds: string[];
   /** Whether a sound figure sits inside a demo or another sound figure, or is a demo itself. */
   soundInside: boolean;
@@ -487,7 +487,7 @@ type CopyOwner = { taskId: string; dir: string };
 /**
  * Where one card may name its files from: `contain` answers the real file a
  * path names or refuses it, and `ownerOf` the task that file's copy goes
- * under. A crewmate's card has one owner, its own task; a first mate's has
+ * under. A helper's card has one owner, its own task; a GM's has
  * the task whose evidence folder holds the file.
  */
 type Homes = {
@@ -495,15 +495,15 @@ type Homes = {
   ownerOf(file: string): CopyOwner;
 };
 
-function crewmateHomes(homes: PictureHomes, owner: CopyOwner): Homes {
+function helperHomes(homes: PictureHomes, owner: CopyOwner): Homes {
   return { contain: (src, what) => containedFile(src, homes, what), ownerOf: () => owner };
 }
 
-/** A task the first mate's card names, its evidence folder resolved through every symlink. */
-export type ResolvedTask = FirstmateCardTask & { realEvidence?: string };
+/** A task the GM's card names, its evidence folder resolved through every symlink. */
+export type ResolvedTask = GmCardTask & { realEvidence?: string };
 
 export async function resolvedTasks(
-  folders: Pick<FirstmateCardFolders, "tasks">,
+  folders: Pick<GmCardFolders, "tasks">,
 ): Promise<ResolvedTask[]> {
   return Promise.all(
     folders.tasks.map(async (task) => {
@@ -515,11 +515,11 @@ export async function resolvedTasks(
   );
 }
 
-/** The words a first mate card's refusal says of a path outside every folder it may name. */
+/** The words a GM card's refusal says of a path outside every folder it may name. */
 // i18n-exempt: a refusal served only to the model that emits the card
 export const OUTSIDE_CARD_FOLDERS = "is outside every folder this card may name";
 
-/** The sentence naming where a first mate card may name files from. */
+/** The sentence naming where a GM card may name files from. */
 function acceptedFolders(tasks: readonly ResolvedTask[]): string {
   const here = tasks.filter((task) => task.elsewhere === undefined && task.evidenceDir);
   // i18n-exempt: refusal words served only to the model that emits the card
@@ -530,13 +530,13 @@ function acceptedFolders(tasks: readonly ResolvedTask[]): string {
 }
 
 /**
- * The real file a first mate card's path names, held to the evidence folder
+ * The real file a GM card's path names, held to the evidence folder
  * of a task the card names on this computer, through every symlink, and
  * that task. Any other path is refused in words naming the folders it
- * accepts; a path of a task whose crewmate runs on another computer is
+ * accepts; a path of a task whose helper runs on another computer is
  * refused with the way out, since its files are not here.
  */
-export async function firstmateEvidenceFile(
+export async function gmEvidenceFile(
   src: string,
   tasks: readonly ResolvedTask[],
   what: string,
@@ -572,24 +572,24 @@ export async function firstmateEvidenceFile(
   );
 }
 
-/** A crewmate's own homes: its working copy and evidence folder, through every symlink. */
+/** A helper's own homes: its working copy and evidence folder, through every symlink. */
 async function ownHomes(root: CardPictureRoot): Promise<Homes> {
   const worktree = await realpath(root.worktree);
   // A missing evidence folder just means there is nothing to name from it.
   const evidence = root.evidenceDir
     ? await realpath(root.evidenceDir).catch(() => undefined)
     : undefined;
-  return crewmateHomes(
+  return helperHomes(
     { worktree, ...(evidence ? { evidence } : {}) },
     { taskId: root.taskId, dir: root.dir },
   );
 }
 
-function firstmateHomes(tasks: readonly ResolvedTask[]): Homes {
+function gmHomes(tasks: readonly ResolvedTask[]): Homes {
   const owners = new Map<string, ResolvedTask>();
   return {
     contain: async (src, what) => {
-      const { file, owner } = await firstmateEvidenceFile(src, tasks, what);
+      const { file, owner } = await gmEvidenceFile(src, tasks, what);
       owners.set(file, owner);
       return file;
     },
@@ -1002,7 +1002,7 @@ export function keepContentFile(file: string, bytes: Buffer): void {
 }
 
 /**
- * Makes a kept card file again when its own copy is gone (INF-3672). Every
+ * Makes a kept card file again when its own copy is gone. Every
  * card and every story revision keeps its own independently named copy of a
  * picture, so when one name is lost another file of the same task's folder
  * may still hold exactly its bytes - the same extension, size and SHA-256 -
@@ -1119,18 +1119,18 @@ function rewrittenTag(image: FoundImage, src: string, size: Sized): string {
 
 /**
  * Verify, copy and rewrite every picture, demo recording and project font a
- * card body names. `root` is a crewmate's working copy and evidence folder,
- * or the first mate's `FirstmateCardFolders`; absent where no folder is
+ * card body names. `root` is a helper's working copy and evidence folder,
+ * or the GM's `GmCardFolders`; absent where no folder is
  * known, a body may still carry `data:` pictures, and one that names a path
  * is refused.
  *
  * Every file is verified before any is copied, so a refused card leaves
  * nothing behind; each copy is written from the bytes that were verified, so
- * a file swapped after the check is never what the captain sees.
+ * a file swapped after the check is never what the person sees.
  */
 export async function verifyCardImages(
   body: string,
-  root: CardPictureRoot | FirstmateCardFolders | undefined,
+  root: CardPictureRoot | GmCardFolders | undefined,
   /** A staging caller owns each newly minted picture/recording, including a failed write. */
   onCopy?: (file: string) => void,
 ): Promise<VerifiedCardBody> {
@@ -1243,7 +1243,7 @@ export async function verifyCardImages(
     );
   }
 
-  const homes = "tasks" in root ? firstmateHomes(await resolvedTasks(root)) : await ownHomes(root);
+  const homes = "tasks" in root ? gmHomes(await resolvedTasks(root)) : await ownHomes(root);
   const tooMuch = () =>
     new Error(
       `Card picture refused: a card's pictures, recordings, sound clips, fonts, data files, code and binary files may total at most ${MAX_CARD_PICTURE_BYTES / 1024 / 1024}MB; show fewer or smaller ones.`,
@@ -1497,7 +1497,7 @@ export type KeptPicture = { id: string; src: string; width: number; height: numb
 
 /**
  * A picture the host itself names (the startup note's hero pictures,
- * docs/release-notes.md), checked the way a crewmate's picture is - a
+ * docs/release-notes.md), checked the way a helper's picture is - a
  * regular file within the size cap, a structurally valid PNG, JPEG or WebP -
  * and copied under `root.dir` by its own content, so the same picture keeps
  * one copy however many notes name it. Synchronous, because the startup note

@@ -20,10 +20,10 @@ import { factsStrip, pushCards, readAgain, showCard } from "./stack";
 import { focusOn } from "./windowKeys";
 
 /**
- * A merge card's fact strip refreshes while it is up (FI3-1093): the host
+ * A merge card's fact strip refreshes while it is up: the host
  * rewrites its facts whenever the task's record changes - a new checks
  * reading - and the stage hands the strip the new
- * facts. A press the captain has started on the strip's pull request link
+ * facts. A press the person has started on the strip's pull request link
  * when that happens still opens the pull request when he lets go.
  *
  * The host's refresh is the card list it pushes, with the strip's checks
@@ -39,8 +39,8 @@ function mergeCard(): Card {
   return {
     id: "card-meter-fix",
     taskId: TASK,
-    author: "crewmate",
-    meta: "crewmate",
+    author: "helper",
+    meta: "helper",
     priority: 30,
     title: TITLE,
     // The host writes its fact strip where its marker stands.
@@ -61,7 +61,7 @@ function mergeCard(): Card {
 
 test("a press on the fact strip's pull request link opens it though the strip refreshes under it", async () => {
   const userDataDir = scratchDir("heygm-card-facts-link-");
-  // Checks that ran for 14 minutes, read 93 s ago (INF-587).
+  // Checks that ran for 14 minutes, read 93 s ago.
   const delivery = {
     mode: "direct-pr" as const,
     prNumber: 58,
@@ -74,7 +74,7 @@ test("a press on the fact strip's pull request link opens it though the strip re
   const db = openDatabase(userDataDir);
   try {
     const tasks = new TaskService({ db });
-    // A crewmate that finished its work, its working copy kept (INF-568).
+    // A helper that finished its work, its working copy kept.
     // A record with no working copy is a start that did not finish: the app
     // puts it back on the queue at launch and starts it again, and its model
     // leaves the strip until the new start names it - a cell coming and
@@ -103,13 +103,13 @@ test("a press on the fact strip's pull request link opens it though the strip re
     // The system browser, replaced by a recorder: nothing here opens a page.
     await app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
     });
     const opened = () =>
-      app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+      app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
 
     await showCard(page, TITLE);
     await openAdvancedTab(page, "ai");
@@ -120,7 +120,7 @@ test("a press on the fact strip's pull request link opens it though the strip re
     if (!span) throw new Error("The seeded checks have a start and a finish");
     // In the open the checks say their one state; how long they took, when
     // they started and when they were read are the state's words on rest
-    // (INF-587, INF-3709's plan).
+    // (a plan).
     await expect(facts.checks).toContainText(CHECK_WORDS.green);
     const took = checksSpanWords(CHECK_WORDS.green, span, Date.now());
     await expect(facts.checks).not.toContainText(took);
@@ -131,7 +131,7 @@ test("a press on the fact strip's pull request link opens it though the strip re
     const later = checksRestWords(span, laterAt, took);
     expect(later).not.toBe(title);
 
-    // INF-92: the captain asked to repair repeated completion facts without
+    // The person asked to repair repeated completion facts without
     // changing the rigor-standard journey. Replay this real document with
     // its parser stopped before the pull request's value, in the reference
     // at the status line's far end. The host's initial markup refresh must
@@ -176,7 +176,7 @@ test("a press on the fact strip's pull request link opens it though the strip re
     await release();
     await expect.poll(opened).toEqual([PR]);
 
-    // The captain's focus is back in the main message, as it is when he
+    // The person's focus is back in the main message, as it is when he
     // reaches for the link. The strip's own document notes, in order, the
     // button going down, the refresh reaching its checks cell and the click
     // the release makes.
@@ -184,7 +184,7 @@ test("a press on the fact strip's pull request link opens it though the strip re
     await link.evaluate((anchor, later) => {
       const strip = anchor.ownerDocument;
       const seen: string[] = [];
-      (strip.defaultView as unknown as { __fmPress: string[] }).__fmPress = seen;
+      (strip.defaultView as unknown as { __gmPress: string[] }).__gmPress = seen;
       strip.addEventListener("pointerdown", () => seen.push("down"), true);
       strip.addEventListener("click", () => seen.push("click"), true);
       new MutationObserver(() => {
@@ -196,7 +196,7 @@ test("a press on the fact strip's pull request link opens it though the strip re
     const noted = () =>
       link.evaluate(
         (anchor) =>
-          (anchor.ownerDocument.defaultView as unknown as { __fmPress?: string[] }).__fmPress,
+          (anchor.ownerDocument.defaultView as unknown as { __gmPress?: string[] }).__gmPress,
       );
     // The host's refresh: the card list with the strip's checks read a
     // minute later, pushed while the button is down.

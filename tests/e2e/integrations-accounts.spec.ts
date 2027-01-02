@@ -22,19 +22,19 @@ import { showCard, shownCard } from "./stack";
 import { pressKey, runFromSearch, untilFocused } from "./windowKeys";
 
 /**
- * Several accounts of one service (INF-14501's approved plan, part 1; the
- * captain's "in general any integration how can they all be
+ * Several accounts of one service (an approved plan, part 1; the
+ * person's "in general any integration how can they all be
  * multi-accounts by default"; docs/integrations.md, "Several accounts").
  *
  * - Promised result: Settings keeps offering Notion once Notion is
  *   connected, and the second asks for its own name before anything starts;
- *   the first mate's call by Slack's own name runs nothing while two Slack
+ *   the GM's call by Slack's own name runs nothing while two Slack
  *   workspaces are connected, and the app's answer names both; a call by one
  *   connection's own name waits on the app's card for that connection.
  * - Data: connections saved the way the app saves them, with no sign-in
  *   kept, so nothing reaches Notion or Slack; the Notes stand-in server
- *   (`tests/helpers/mcpStandIn.ts`) behind two connections the captain named.
- * - Completion signal: the form's fields, the first mate's kept answer and
+ *   (`tests/helpers/mcpStandIn.ts`) behind two connections the person named.
+ * - Completion signal: the form's fields, the GM's kept answer and
  *   the card, with the notes file unchanged.
  * - Platform prerequisites: none.
  * - Shared resources: none.
@@ -74,7 +74,7 @@ test("Settings keeps offering Notion once it is connected, and a second asks for
     ).toBeVisible();
 });
 
-test("the first mate's call by Slack's own name runs nothing while two workspaces are connected, and one by a connection's name asks on its card", async () => {
+test("the GM's call by Slack's own name runs nothing while two workspaces are connected, and one by a connection's name asks on its card", async () => {
   const userDataDir = savedMcpHome("heygm-accounts-slack-", [
     savedMcpServer("mcp-slack", "Slack", SLACK_MCP_ADDRESS),
     savedMcpServer("mcp-slack-harbour", "Slack Harbour", SLACK_MCP_ADDRESS),
@@ -121,6 +121,6 @@ test("the first mate's call by Slack's own name runs nothing while two workspace
   await expect(shownCard(page, title)).toBeVisible();
   await expect(cardBody(page, title).locator("body")).toContainText(ACCOUNTS_NOTE);
   // The Notes server says nobody is signed in, so the connection's name alone tells it apart.
-  await expect(cardBody(page, title).locator("[data-inf-ask-account]")).toHaveCount(0);
+  await expect(cardBody(page, title).locator("[data-gm-ask-account]")).toHaveCount(0);
   expect(JSON.parse(readFileSync(notes, "utf8")).notes).not.toContain(ACCOUNTS_NOTE);
 });

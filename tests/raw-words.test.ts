@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { isCheckedFile, ledgerProblems, RAW_WORDS_LEDGER, rawWordsIn } from "../scripts/raw-words";
 import { FOLLOWS_COMPUTER } from "../src/shared/i18n/start";
 
-// The approved plan (INF-3674, "What done looks like"): pnpm check refuses
+// The approved plan ("What done looks like"): pnpm check refuses
 // raw words outside the ledger until it is empty when the window's words have
 // moved into the catalog.
 
@@ -12,7 +12,7 @@ export function Strip({ count, onKey }: { count: number; onKey: (key: string) =>
   const press = (event: KeyboardEvent) => { if (event.key === "Escape") onKey("close"); };
   console.warn("a log line stays English");
   return (
-    <div className="inf-row fm-strip" data-strip="open" style={{ padding: "3px 8px", transition: "opacity var(--dur-fast) ease" }}>
+    <div className="gm-row gm-strip" data-strip="open" style={{ padding: "3px 8px", transition: "opacity var(--dur-fast) ease" }}>
       <button type="button" aria-label="Close the strip" onKeyDown={press}>×</button>
       <span title={m.fileAdd()}>{m.composerLines({ count })}</span>
       Nothing to show yet
@@ -30,7 +30,7 @@ it("finds the words a person reads typed into a component, and nothing that name
   ).toEqual(["Close the strip", "Nothing to show yet", "`${count} tasks waiting`", "Ready"]);
 });
 
-// The captain's ask: "Make the words check read shared, core and system code
+// The person's ask: "Make the words check read shared, core and system code
 // too, with a list that only shrinks, so new English there is refused." Text
 // served only to a model - the prompt and the tools' definitions - stays English.
 it("reads the window, the app's own panels and the shared, core, main and preload code, never tests, developer-only views or served text", () => {
@@ -46,11 +46,11 @@ it("reads the window, the app's own panels and the shared, core, main and preloa
   expect(isCheckedFile("src/main/index.ts")).toBe(true);
   expect(isCheckedFile("src/preload/index.ts")).toBe(true);
   expect(isCheckedFile("src/core/prompts/cardContract.ts")).toBe(false);
-  expect(isCheckedFile("src/core/pi/crewTools.ts")).toBe(false);
+  expect(isCheckedFile("src/core/pi/studioTools.ts")).toBe(false);
   expect(isCheckedFile("src/core/orchestrator/settleWords.test.ts")).toBe(false);
 });
 
-// The captain's fix (INF-5395, fix 1): "Let the untranslated-word check fail
+// The person's fix: "Let the untranslated-word check fail
 // only when a file gains words, and let the merge batch lower the counts
 // itself." A file gains words against the ledger or against its own count
 // where the branch started, which is main's count once a batch has merged.
@@ -84,7 +84,7 @@ it("fails only when a file gains raw words, never when one lost some", () => {
   ).toEqual([]);
 });
 
-// The captain's answer to the review of the first languages (INF-3850):
+// The person's answer to the review of the first languages:
 // English stays the default until the ledger is empty. The pull request that
 // empties it turns on following the computer's language in the same change.
 it("keeps English the default exactly while the ledger still lists raw words", () => {

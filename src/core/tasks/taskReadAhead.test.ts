@@ -9,8 +9,8 @@ import { TaskGraphRefusal } from "./taskGraph";
 import { TaskService } from "./taskService";
 
 /**
- * The first mate's context reads each block's per-task facts in one
- * statement per kind (INF-15626, part fm-context of INF-15578's plan), and
+ * The GM's context reads each block's per-task facts in one
+ * statement per kind (part gm-context of a plan), and
  * its text must stay what reading each task alone gives. The rule checked
  * here, for every task of a generated record and every set of tasks read
  * ahead: a fact read after the read-ahead equals the same fact read for
@@ -38,7 +38,7 @@ function generator(seed: number) {
 }
 
 /**
- * A record shaped like a captain's: open, started and closed tasks, parts
+ * A record shaped like a person's: open, started and closed tasks, parts
  * under parents, work built on, retried or branched from earlier work, the
  * four kinds of link written in the same millisecond as often as not,
  * reports, restart notes, stronger-model moves and host-raised tasks.
@@ -78,7 +78,7 @@ function generatedRecord(seed: number) {
       const type = LINK_TYPES[random.below(LINK_TYPES.length)] as TaskLinkType;
       // Few distinct times, so links tie on time and the order's later columns decide.
       try {
-        tasks.graph.insertLink(from, to, type, "crewmate", 5_000 + random.below(3));
+        tasks.graph.insertLink(from, to, type, "helper", 5_000 + random.below(3));
       } catch (refused) {
         // The graph refuses a wait that closes a loop; the record keeps what it took.
         if (!(refused instanceof TaskGraphRefusal)) throw refused;
@@ -126,7 +126,7 @@ function factsOf(tasks: TaskService, id: string) {
   };
 }
 
-describe("reads ahead of the first mate's context", () => {
+describe("reads ahead of the GM's context", () => {
   it("give each task the facts reading it alone gives", () => {
     for (let c = 0; c < CASES; c += 1) {
       const { db, tasks, ids, ahead } = generatedRecord(SEED + c);

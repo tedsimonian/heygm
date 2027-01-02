@@ -1,0 +1,47 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "failed-start-keeps-cards",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A task that could not start keeps its cards",
+      "body": "When your GM had put a card on a task before it started, and that start failed or went back in line, the card, your replies on it and your answer were deleted. They now stay with the task.",
+      "noPicture": "The card looks as it always did; it is now still there after a failed start.",
+      "noDocsSite": "The docs describe this as it now works.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "windows-command-letters",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Letters beyond English stay whole on Windows",
+      "body": "A command a helper runs on Windows, such as a progress note, now keeps Polish, Cyrillic and Chinese letters. Before, those letters lost their marks or turned into a replacement sign before the task saved them.",
+      "noPicture": "No screen or control changes: the same task line now keeps the letters that were typed.",
+      "noDocsSite": "The docs describe this as it now works.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "cleanup-keeps-only-copies",
+      "kind": "fix",
+      "area": "projects",
+      "title": "Cleaning up a project’s Git folder keeps the last copy of your work",
+      "body": "After a fetch, HeyGM packs a project’s loose Git files together so the folder stays small. When another Git cleanup in the same project stopped or failed meanwhile, commits that were not packed yet could be lost. HeyGM now removes a file only once a finished pack it wrote and read back holds it, and packs nothing while it sees another cleanup there. Starting and closing tasks in a large project no longer waits for that cleanup.",
+      "noPicture": "Nothing on screen changes: this happens inside a project’s Git folder.",
+      "noDocsSite": "The docs describe this as it now works.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "ws-js-yaml-security-fix",
+      "reason": "Library upgrade: ws, which carries the app's own connections, and js-yaml, which the updater reads its feed with, move to patch releases that fix their open security alerts; nothing a person does in the app changes."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
    the character, in the hidden input's room. The block centres in that band,
    follows the room notices need, and dissolves over --dur-slow on close. */
 
-.fm-gate {
+.gm-gate {
   /* A window overlay like the card layer: the character and the input are
      window-centred, so the caption must be too - never the stage's centre,
      which an unpaired rail shifts. Beside an open side place all of them stand
@@ -38,7 +38,7 @@
 }
 
 /* Centred while it fits, top-aligned once it scrolls. */
-.fm-gate-inner {
+.gm-gate-inner {
   margin: auto;
   width: 100%;
   display: flex;
@@ -47,12 +47,12 @@
   gap: var(--space-3);
 }
 
-.fm-gate[data-open="false"] {
+.gm-gate[data-open="false"] {
   opacity: 0;
   pointer-events: none;
 }
 
-.fm-gate-display {
+.gm-gate-display {
   margin: 0;
   font-family: var(--font-title);
   font-size: var(--text-xl);
@@ -62,22 +62,22 @@
   color: var(--fg-1);
 }
 
-.fm-gate-sub {
+.gm-gate-sub {
   margin: 0;
   max-width: 62ch;
   font-size: var(--text-base);
   color: var(--fg-2);
 }
 
-/* Where the first mate lives (INF-6207): equal cards, one under the other,
+/* Where the GM lives: equal cards, one under the other,
    each a button whose line says what happens before it is pressed. */
-.fm-gate-choices {
+.gm-gate-choices {
   display: grid;
   gap: 8px;
   width: min(440px, 100%);
 }
 
-.fm-gate-choice {
+.gm-gate-choice {
   min-width: 0;
   overflow-wrap: anywhere;
   display: grid;
@@ -95,31 +95,31 @@
     border-color var(--dur-fast) var(--ease-out);
 }
 
-.fm-gate-choice:hover {
+.gm-gate-choice:hover {
   background: var(--bg-3);
   border-color: var(--acrylic-border);
 }
 
-.fm-gate-choice-name {
+.gm-gate-choice-name {
   font-size: var(--text-base);
   font-weight: 600;
   color: var(--fg-1);
 }
 
-.fm-gate-choice-line {
+.gm-gate-choice-line {
   font-size: var(--text-sm);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
-.fm-gate-later {
+.gm-gate-later {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--fg-3);
 }
 
 /* The page's one main button, and the quiet one under it. */
-.fm-gate-acts {
+.gm-gate-acts {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -127,7 +127,7 @@
   margin-top: var(--space-2);
 }
 
-.fm-gate-install {
+.gm-gate-install {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -136,7 +136,7 @@
 }
 
 /* Where the GM lives, asked only of whoever looks for it: under the top bar, at the far end. */
-.fm-gate-corner {
+.gm-gate-corner {
   position: fixed;
   top: 56px;
   inset-inline-end: 16px;
@@ -145,7 +145,7 @@
 }
 
 /* An open side place keeps its tabs and its close button to itself. */
-html:has([data-side-place]) .fm-gate-corner:dir(ltr) {
+html:has([data-side-place]) .gm-gate-corner:dir(ltr) {
   inset-inline-end: calc(var(--occupied-rail-right) + 16px);
 }
 
@@ -153,37 +153,37 @@ html:has([data-side-place]) .fm-gate-corner:dir(ltr) {
 html:not([data-rails-folded]):has(
   [data-rail="right"]:not([data-side-place])
     > [data-side-panel]:not([data-side-panel-off-rail], [hidden])
-) .fm-gate-corner:dir(ltr) {
+) .gm-gate-corner:dir(ltr) {
   inset-inline-end: calc(var(--rail-width) + 16px);
 }
 
-.fm-gate-corner[data-open="false"] {
+.gm-gate-corner[data-open="false"] {
   opacity: 0;
   pointer-events: none;
 }
 
 /* The ways to a GM that runs already, as the same rows the AIs have. */
-.fm-gate[data-gate-step="running"] .fm-join-group {
+.gm-gate[data-gate-step="running"] .gm-join-group {
   padding-top: 0;
   border-top: 0;
 }
 
-.fm-gate[data-gate-step="running"] .fm-join-row,
-.fm-gate[data-gate-step="running"] .fm-join-row .fm-connect-chips {
+.gm-gate[data-gate-step="running"] .gm-join-row,
+.gm-gate[data-gate-step="running"] .gm-join-row .gm-connect-chips {
   display: grid;
   width: 100%;
   max-width: 440px;
 }
 
-.fm-gate[data-gate-step="running"] .fm-join-row {
+.gm-gate[data-gate-step="running"] .gm-join-row {
   justify-items: stretch;
 }
 
-.fm-gate-install .fm-setup-progress {
+.gm-gate-install .gm-setup-progress {
   margin: var(--space-2) 0;
 }
 
-.fm-gate[data-gate-step="running"] .fm-connect-chip {
+.gm-gate[data-gate-step="running"] .gm-connect-chip {
   min-height: 52px;
   padding: 6px 16px;
   font-size: var(--text-base);
@@ -192,42 +192,42 @@ html:not([data-rails-folded]):has(
   border-radius: var(--radius-m);
 }
 
-.fm-gate[data-gate-step="running"] .fm-connect-chip svg {
+.gm-gate[data-gate-step="running"] .gm-connect-chip svg {
   display: none;
 }
 
 /* The board is away while the gate asks, so the console stands high and the page under
    it has the room its longest list needs. */
-html:has(.fm-gate[data-first-run-gate="open"]):has(.fm-cartridge-gm[data-alone="true"]) {
+html:has(.gm-gate[data-first-run-gate="open"]):has(.gm-cartridge-gm[data-alone="true"]) {
   --gate-console: clamp(140px, 27vh, 250px);
 }
 
-html:has(.fm-gate[data-first-run-gate="open"]):has(.fm-cartridge-gm[data-alone="true"])
+html:has(.gm-gate[data-first-run-gate="open"]):has(.gm-cartridge-gm[data-alone="true"])
   [data-character-frame] {
-  /* biome-ignore lint/complexity/noImportantStyles: the frame sets its top inline (HomeMate.tsx), which only !important outranks */
+  /* biome-ignore lint/complexity/noImportantStyles: the frame sets its top inline (HomeGm.tsx), which only !important outranks */
   top: var(--gate-console) !important;
 }
 
-html:has(.fm-cartridge-gm[data-alone="true"]) .fm-gate[data-first-run-gate="open"] {
+html:has(.gm-cartridge-gm[data-alone="true"]) .gm-gate[data-first-run-gate="open"] {
   top: calc(var(--gate-console) + clamp(62px, 10vh, 88px));
 }
 
 @media (min-height: 720px) {
-  .fm-gate[data-gate-step] .fm-gate-display {
+  .gm-gate[data-gate-step] .gm-gate-display {
     font-size: var(--text-display);
   }
 }
 
-html:has(.fm-cartridge-gm[data-alone="true"]) .fm-gate[data-first-run-gate="open"] .fm-gate-inner {
+html:has(.gm-cartridge-gm[data-alone="true"]) .gm-gate[data-first-run-gate="open"] .gm-gate-inner {
   margin-block: 0 auto;
 }
 
 /* Another computer by commands: numbered steps, each command with its Copy. */
-.fm-gate-commands {
+.gm-gate-commands {
   margin-top: 0;
 }
 
-.fm-gate-steps {
+.gm-gate-steps {
   margin: 0;
   padding-inline-start: var(--space-4);
   list-style: none;
@@ -240,41 +240,41 @@ html:has(.fm-cartridge-gm[data-alone="true"]) .fm-gate[data-first-run-gate="open
 }
 
 /* Each step's words, then its command and Copy, on one row while they fit. */
-.fm-gate-steps li {
+.gm-gate-steps li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-2);
 }
 
-.fm-gate-steps li {
+.gm-gate-steps li {
   counter-increment: gate-step;
 }
 
-.fm-gate-steps li::before {
+.gm-gate-steps li::before {
   content: counter(gate-step) ".";
   min-width: 1.2em;
   margin-inline-start: calc(-1 * var(--space-4));
 }
 
-.fm-gate-steps .fm-join-copy {
+.gm-gate-steps .gm-join-copy {
   flex: 1 1 260px;
   margin: 0;
 }
 
-.fm-gate-mac {
+.gm-gate-mac {
   margin: var(--space-3) 0 0;
 }
 
 /* A connection's fresh check: what it covers and costs, then the action. */
-.fm-gate-check {
+.gm-gate-check {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
 }
 
-.fm-gate-error {
+.gm-gate-error {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--danger);
@@ -283,50 +283,50 @@ html:has(.fm-cartridge-gm[data-alone="true"]) .fm-gate[data-first-run-gate="open
 /* Short windows keep the Mac choice and a fresh check's cost visible in
    the scrolling band. Other subscription guidance can yield to the chips. */
 @media (max-height: 719px) {
-  .fm-gate .fm-ai-row {
+  .gm-gate .gm-ai-row {
     min-height: 44px;
   }
-  .fm-gate-inner,
-  .fm-gate-check {
+  .gm-gate-inner,
+  .gm-gate-check {
     gap: var(--space-2);
   }
-  .fm-gate-sub:not([data-connecting], [data-fresh-check-line], [data-mac-choice]) {
+  .gm-gate-sub:not([data-connecting], [data-fresh-check-line], [data-mac-choice]) {
     display: none;
   }
 }
 
 /* Nobody can type while the gate is up, so the input waits hidden with its
    words kept, the gate takes its room, and the last turn comes down to its
-   foot (INF-17677). A card takes the stage from the gate (HomeScreen.tsx): the
+   foot. A card takes the stage from the gate (HomeScreen.tsx): the
    input then shows, and its line says why nobody can type. The dock itself
    lets presses through to the gate it stands over. */
-html:has(.fm-gate[data-open="true"]) {
+html:has(.gm-gate[data-open="true"]) {
   --last-turn-foot: 0px;
 }
 
-html:has(.fm-gate[data-open="true"]) [data-prompt-dock] {
+html:has(.gm-gate[data-open="true"]) [data-prompt-dock] {
   /* biome-ignore lint/complexity/noImportantStyles: the dock takes presses inline (HomePrompt.tsx), which only !important outranks */
   pointer-events: none !important;
 }
 
-html:has(.fm-gate[data-open="true"]) [data-prompt-dock] > :not([data-last-turn-slot]) {
+html:has(.gm-gate[data-open="true"]) [data-prompt-dock] > :not([data-last-turn-slot]) {
   visibility: hidden;
 }
 
-/* A sign-in step (INF-838) sits at the band's foot. A short window gives it
+/* A sign-in step sits at the band's foot. A short window gives it
    the display line's room too; the step's own first line says what to do. */
-.fm-gate[data-sign-in-step] .fm-gate-inner {
+.gm-gate[data-sign-in-step] .gm-gate-inner {
   margin: auto auto 0;
 }
 
 @media (max-height: 719px) {
-  .fm-gate[data-sign-in-step] .fm-gate-display {
+  .gm-gate[data-sign-in-step] .gm-gate-display {
     display: none;
   }
 }
 
 /* A choice sinks onto its edge while it is pressed, as the app's buttons do. */
-.fm-gate-choice:active {
+.gm-gate-choice:active {
   translate: 0 var(--button-press);
   box-shadow: none;
 }

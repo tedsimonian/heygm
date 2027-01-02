@@ -62,7 +62,7 @@ struct PhoneCardHeadChips: View {
     var body: some View {
         let theirs = PhoneTheirs.of(card.value)
         if card.modelChip != nil || card.value["risk"]["declared"] != .null || theirs != nil {
-            PhoneFlowRow(spacing: PhoneTheme.space2, wrapOversize: theirs != nil || card.author == "firstmate" && card.modelChip != nil) {
+            PhoneFlowRow(spacing: PhoneTheme.space2, wrapOversize: theirs != nil || card.author == "gm" && card.modelChip != nil) {
                 if let theirs { PhoneTheirsChip(theirs: theirs) }
                 if let model = card.modelChip {
                     Text(model).font(PhoneFont.micro).foregroundStyle(PhoneTheme.secondary)

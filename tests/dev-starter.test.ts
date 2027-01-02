@@ -12,7 +12,7 @@ import {
 } from "../src/core/update/devStarter.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-5635's approved plan, piece 2: pnpm dev's starter moves the copy
+// An approved plan, piece 2: pnpm dev's starter moves the copy
 // forward to the commit the app asked for, runs pnpm install only when the
 // packages changed, starts the app again, and goes back to the commit
 // before when the new one does not install, build or start.

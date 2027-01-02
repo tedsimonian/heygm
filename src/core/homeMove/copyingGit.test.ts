@@ -48,7 +48,7 @@ describe("when the destination's app stops while git copies a project", () => {
     entry = await bundleNodeProcess("tests/helpers/arriveProcess.ts");
   }, 60_000);
 
-  // INF-17512: the app notes the git copying a project, since nothing ends that git with the app.
+  // The app notes the git copying a project, since nothing ends that git with the app.
   // Each case ends a real destination app while that git runs, then asks its next start.
   it.each([
     { git: "clone", takeOver: false },
@@ -69,7 +69,7 @@ describe("when the destination's app stops while git copies a project", () => {
       let order: { move: string; homeNumber: number; manifestSha256: string } | undefined;
       const { outgoing } = move(old, to, {
         ask: async (_id, channel, args) => {
-          if (channel === "inf:home:arrive") {
+          if (channel === "gm:home:arrive") {
             [order] = JSON.parse(JSON.stringify(args));
             // The test asks its orders itself from here.
             return new Promise(() => {});
@@ -165,7 +165,7 @@ describe("when the destination's app stops while git copies a project", () => {
       const restarted = to.incomingAt(async () => false);
       if (takeOver) expect(await restarted.recover(arrive.move)).toBe(null);
       else
-        await expect(restarted.answer("inf:home:arrive", [arrive])).rejects.toThrow(
+        await expect(restarted.answer("gm:home:arrive", [arrive])).rejects.toThrow(
           "The move was cut short here and is undone. Move your GM again.",
         );
       expect(groupOf()).toEqual([]);
@@ -176,7 +176,7 @@ describe("when the destination's app stops while git copies a project", () => {
     },
   );
 
-  // INF-17512: a restart can hand the noted number to any program.
+  // A restart can hand the noted number to any program.
   it("ends no program the system gave a finished git's number to since", async () => {
     const to = destination();
     const other = spawn("sleep", ["30"], { stdio: "ignore", detached: true });
@@ -194,7 +194,7 @@ describe("when the destination's app stops while git copies a project", () => {
         copying: { pid: other.pid, at: minuteAgo },
       }),
     );
-    expect(await to.incoming.answer("inf:home:abandon", [{ move }])).toEqual({ dropped: true });
+    expect(await to.incoming.answer("gm:home:abandon", [{ move }])).toEqual({ dropped: true });
     expect(other.signalCode).toBe(null);
     expect(programsWith("sleep 30").map(({ pid }) => pid)).toContain(other.pid);
   });

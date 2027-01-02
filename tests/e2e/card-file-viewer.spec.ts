@@ -43,7 +43,7 @@ async function viewFrame(page: Page): Promise<Frame> {
  * Save, shown only when the file's own bytes say a kind the viewer draws.
  * The viewer covers the window with the file's name, its page or time, zoom
  * for a PDF, Save to Downloads and Close; every control works by keys, Esc
- * hands focus back to the row, a recording plays only on the captain's own
+ * hands focus back to the row, a recording plays only on the person's own
  * press and through to its end, and one that will not play says so and
  * keeps Save. The file draws in a frame of its own that reaches its one file
  * and nothing else.
@@ -128,7 +128,7 @@ test("a card's PDF, recording, picture and sound open in the app's own viewer by
     await expect(view(report.name)).toBeFocused();
     await expect(row(report.name).getByRole("button").last()).toHaveText(CARD_FILE_WORDS.open);
 
-    // Section: the recording waits for the captain's Space, plays one pass and pauses on Space again.
+    // Section: the recording waits for the person's Space, plays one pass and pauses on Space again.
     await pressKey(view(CARD_FILES_VIEW.walkthrough.name), "Enter");
     const player = viewer(page).locator("[data-file-viewer-player]");
     await expect(player).toHaveAttribute("data-file-viewer-player", "paused");

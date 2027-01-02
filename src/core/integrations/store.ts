@@ -36,7 +36,7 @@ const GROUP_RULES_FILE = "group-rules.json";
 
 /**
  * A connection's standing group rules (docs/integrations.md, "Group
- * rules"): the effects whose group line the captain set to Always allowed,
+ * rules"): the effects whose group line the person set to Always allowed,
  * and the action names whose own rule decides (`known`, set by
  * `afterGroupPress` and `afterActionPress`). A tool the server adds later
  * is in no `known`, so it takes its group's rule; a known one keeps its own.
@@ -56,8 +56,8 @@ const PAID_SPEND_FILE = "paid-spend.json";
 export type SavedUseOn = UseOn | "unread";
 
 /**
- * One Always choice the app sent to a place's question for the captain
- * (INF-9048): the action asked for, the place's own call (`tool`), the
+ * One Always choice the app sent to a place's question for the person:
+ * the action asked for, the place's own call (`tool`), the
  * choice's value and label as the place gave them, the place that keeps it
  * (`asker`, such as Gmail) and when it was sent.
  */
@@ -84,7 +84,7 @@ const placeGrantSchema = z.strictObject({
 
 /**
  * The most off actions an older build's strict reader takes in one
- * settings.json entry (INF-1407); one more and it reads every setting as
+ * settings.json entry; one more and it reads every setting as
  * the defaults. A connection that has had more keeps its whole off list in
  * actions-off.json, and settings.json its first ones.
  */
@@ -95,7 +95,7 @@ const entrySchema = z
   .object({
     name: integrationNameSchema.optional(),
     paused: z.boolean().optional(),
-    // Any length: a build before INF-1407 wrote every off action here.
+    // Any length: a build before an earlier task wrote every off action here.
     off: z.array(actionNameSchema).optional(),
   })
   .strict();
@@ -251,7 +251,7 @@ export class IntegrationSettingsStore {
     return new RuleReads(this);
   }
 
-  /** INF-950: connection-bound grants live beside the older strict settings file. */
+  /** Connection-bound grants live beside the older strict settings file. */
   approvals(): Record<string, Record<string, string>> {
     try {
       return z
@@ -267,7 +267,7 @@ export class IntegrationSettingsStore {
   }
 
   /**
-   * Each action's saved places by connection reference (INF-7339 piece 2):
+   * Each action's saved places by connection reference:
    * Always allow here, kept apart from `action-approvals.json`, whose shape
    * an older build reads strictly. An older build never reads this file, so
    * it runs none of these calls without a card. An unreadable file reads as
@@ -297,7 +297,7 @@ export class IntegrationSettingsStore {
 
   /**
    * The Always choices sent to each connection's place, by connection
-   * reference (INF-9048). An unreadable file reads as none; each entry reads
+   * reference. An unreadable file reads as none; each entry reads
    * on its own, so one that does not fit loses only itself.
    */
   placeKeeps(): Record<string, IntegrationPlaceKeep[]> {
@@ -357,7 +357,7 @@ export class IntegrationSettingsStore {
   }
 
   /**
-   * Each action's rule mark by connection reference (INF-2993): a fresh one
+   * Each action's rule mark by connection reference: a fresh one
    * whenever its rule or its switch changes, so an Allow for the rest of
    * this task chosen under an older mark has ended. An unreadable file reads
    * as none, which ends every allowance chosen under a mark.

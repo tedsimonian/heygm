@@ -111,7 +111,7 @@ export class TagReader {
    * nothing more for it; a look made after any tag came, moved or went
    * works it out again. A running app's look asked git about every wait
    * each time: one process per wait every five minutes, all started in one
-   * turn (INF-15439).
+   * turn.
    */
   private readonly answers = new Map<
     string,

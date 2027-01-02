@@ -4,11 +4,11 @@ import { scratchDir } from "./helpers/scratchDirs";
 
 // The phone check's join-activity part (testActivityAndCatchUp) empties the stage, which reads the stand-in
 // Mac's "Your phone is reading your Mac" note with its Got it, then asks for that note back through
-// stream-reset. INF-2718 keeps a note the captain closed from coming back under its id, so the stand-in
+// stream-reset. An earlier task keeps a note the person closed from coming back under its id, so the stand-in
 // raised it again under the same id and answered 500, and the part failed on main.
 // Budget: one local TLS home and client, as tests/phone-scene-projection.test.ts measures; the default five
 // seconds suffices.
-test("the stand-in Mac shows its reading note again after the captain read it, as a new note", async () => {
+test("the stand-in Mac shows its reading note again after the person read it, as a new note", async () => {
   vi.stubEnv("PI_OFFLINE", "1");
   for (const name of ["HEYGM_CONNECTION_LOOPBACK_PORT", "HEYGM_DNS_SD"])
     vi.stubEnv(name, process.env[name]);
@@ -32,7 +32,7 @@ test("the stand-in Mac shows its reading note again after the captain read it, a
     expect(reset.ok, await reset.text()).toBe(true);
     const shown = (await state()).cards.filter((card) => card.title === cardTitle);
     expect(shown).toHaveLength(1);
-    // Something new goes on a new card: the note the captain read stays closed.
+    // Something new goes on a new card: the note the person read stays closed.
     expect(shown[0]?.id).not.toBe(first?.id);
     // The phone reads it over the published contract, as the part's next step waits for.
     const phone = await home.checkPublishedClient();

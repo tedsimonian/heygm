@@ -7,10 +7,10 @@ import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 import type { SecretsView } from "../../src/shared/secrets";
 import type { SecretUseCard } from "../helpers/browserProvided";
 
-// Intent: INF-4207 piece 6 and DevicesTab.prompt.md: another Mac's window
+// Intent: An earlier task and DevicesTab.prompt.md: another Mac's window
 // shows a use card cut down to what it offers - while it approves, only the
 // line for Only this time; while it does not, no allow line at all, since its
-// footer offers only Not now. INF-7339's plan, piece 4, added Allow for this
+// footer offers only Not now. A plan, piece 4, added Allow for this
 // task's line, which that window leaves out as a lasting allowance.
 const use: SecretsView["uses"][number] = {
   request: "release-upload",
@@ -63,7 +63,7 @@ async function framed(name: string, offers?: "once" | "none"): Promise<void> {
     const data = event.data as { type?: string; document?: string };
     if (event.source !== frame.contentWindow || data.type !== "ready") return;
     frame.contentWindow?.postMessage(
-      { fm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
+      { gm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
       "*",
     );
   });
@@ -90,7 +90,7 @@ function gapUnderChecked(name: string, open: boolean): Promise<number> {
       checked.open = open;
       const next = [
         ...document.querySelectorAll<HTMLElement>(
-          ".secret-request > dl.inf-asks-buttons, .secret-request > p.inf-muted",
+          ".secret-request > dl.gm-asks-buttons, .secret-request > p.gm-muted",
         ),
       ].find((part) => part.getClientRects().length > 0);
       if (!next) return Number.NaN;

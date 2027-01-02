@@ -44,12 +44,12 @@ type Old = ReturnType<typeof oldHome>;
 type To = ReturnType<typeof destination>;
 
 /**
- * A crewmate's evidence as a record holds it: files of 300 KB of random
+ * A helper's evidence as a record holds it: files of 300 KB of random
  * bytes, which no compression shrinks, so a few go to each order and the copy
  * takes many orders; and one of 9 MB, which crosses in pieces.
  */
 function evidence(old: Old, count: number): Map<string, Buffer> {
-  const dir = join(old.userData, "crewmates", "task-1", "evidence");
+  const dir = join(old.userData, "helpers", "task-1", "evidence");
   mkdirSync(dir, { recursive: true });
   const written = new Map<string, Buffer>();
   for (let n = 0; n < count; n++) written.set(`shot-${n}.png`, randomBytes(300 * 1024));
@@ -58,7 +58,7 @@ function evidence(old: Old, count: number): Map<string, Buffer> {
   return written;
 }
 
-const evidencePath = (name: string) => `crewmates/task-1/evidence/${name}`;
+const evidencePath = (name: string) => `helpers/task-1/evidence/${name}`;
 
 /**
  * The files an order delivered whole to the destination, with their sizes:
@@ -89,7 +89,7 @@ async function answer(to: To, channel: string, args: unknown): Promise<unknown> 
 function differing(to: To, written: Map<string, Buffer>): string[] {
   return [...written]
     .filter(([name, bytes]) => {
-      const at = join(to.homeData, "crewmates", "task-1", "evidence", name);
+      const at = join(to.homeData, "helpers", "task-1", "evidence", name);
       return !existsSync(at) || !readFileSync(at).equals(bytes);
     })
     .map(([name]) => name);
@@ -132,7 +132,7 @@ async function interruptedMove(old: Old, to: To, landing: number): Promise<Map<s
   return landed;
 }
 
-// INF-9988's approved plan, part resume-move: a user's move reached 88% in
+// An approved plan, part resume-move: a user's move reached 88% in
 // 12.7 hours, then failed when the destination went out of reach, and the
 // next click started from zero.
 describe("a move picks up where it stopped", () => {
@@ -201,7 +201,7 @@ describe("a move picks up where it stopped", () => {
     expect(differing(to, written)).toEqual([]);
   });
 
-  it("fails before the stop when a first mate started on the destination while the copy ran", async () => {
+  it("fails before the stop when a GM started on the destination while the copy ran", async () => {
     const old = oldHome();
     evidence(old, 4);
     const to = destination();
@@ -210,14 +210,14 @@ describe("a move picks up where it stopped", () => {
       ask: async (_id, channel, args) => {
         const reply = await answer(to, channel, args);
         if (channel === HOME_READY_ORDER && ++readies > 1)
-          return { ...(reply as object), firstMateRunning: true };
+          return { ...(reply as object), gmRunning: true };
         return reply;
       },
     });
     await outgoing.start("mini");
     expect(await finished(progress)).toMatchObject({
       stage: "failed",
-      text: HOME_MOVE_WORDS.failed("Mac mini", HOME_MOVE_WORDS.firstMateThere("Mac mini")),
+      text: HOME_MOVE_WORDS.failed("Mac mini", HOME_MOVE_WORDS.gmThere("Mac mini")),
     });
     expect(progress.some((step) => step.stage === "stopping")).toBe(false);
     expect(held).toEqual([]);
@@ -247,7 +247,7 @@ describe("a move picks up where it stopped", () => {
     );
   });
 
-  it("ends a move cancelled while it waits for the destination, and the first mate never stops", async () => {
+  it("ends a move cancelled while it waits for the destination, and the GM never stops", async () => {
     const old = oldHome();
     evidence(old, 40);
     const to = destination();
@@ -284,11 +284,11 @@ describe("a move picks up where it stopped", () => {
     written.set("later.png", randomBytes(300 * 1024));
     for (const name of [changed, "later.png"])
       writeFileSync(
-        join(old.userData, "crewmates", "task-1", "evidence", name),
+        join(old.userData, "helpers", "task-1", "evidence", name),
         written.get(name) as Buffer,
       );
 
-    // The old home's app starts again, and the captain clicks Move now again.
+    // The old home's app starts again, and the person clicks Move now again.
     const sent: string[] = [];
     const { outgoing, progress } = move(old, to, {
       speaksResume: () => true,
@@ -335,7 +335,7 @@ describe("a move picks up where it stopped", () => {
     expect(await space()).toBeUndefined();
   });
 
-  it("drops what arrived, and what an earlier move left, when the captain cancels", async () => {
+  it("drops what arrived, and what an earlier move left, when the person cancels", async () => {
     const old = oldHome();
     evidence(old, 40);
     const to = destination();
@@ -379,7 +379,7 @@ describe("a move picks up where it stopped", () => {
         text: HOME_MOVE_WORDS.failed("Mac mini", "It refused."),
       });
       await vi.waitFor(() => expect(orders.includes(HOME_ABANDON_ORDER)).toBe(!speaksResume));
-      const left = filesUnder(arriving(to)).filter((path) => path.includes("/files/crewmates/"));
+      const left = filesUnder(arriving(to)).filter((path) => path.includes("/files/helpers/"));
       expect(left.length > 0).toBe(speaksResume);
     }
   });
@@ -409,7 +409,7 @@ describe("what an earlier move left, in every case up to two folders", () => {
   it(`takes a file only with the same path, size and SHA-256 from a move that never reached the stop, and a cancel removes only those (${cases.length} cases)`, async () => {
     const bytes = Buffer.from("the helper's conversation as the old home holds it\n");
     const file: RecordFile = {
-      path: "crewmates/task-1/sessions/one.jsonl",
+      path: "helpers/task-1/sessions/one.jsonl",
       size: bytes.length,
       sha256: sha256Of(bytes),
     };
@@ -421,7 +421,7 @@ describe("what an earlier move left, in every case up to two folders", () => {
         const id = randomUUID();
         const dir = join(root, id);
         const files = join(dir, "files");
-        mkdirSync(join(files, "crewmates", "task-1", "sessions"), { recursive: true });
+        mkdirSync(join(files, "helpers", "task-1", "sessions"), { recursive: true });
         // Another file it holds, which no later move asks about.
         writeFileSync(join(files, "knowledge.json"), "{}\n");
         if (folder.state === "manifest-lines")
@@ -502,7 +502,7 @@ describe("what a later move leaves alone on the destination", () => {
     to.incoming = incoming;
     const bytes = Buffer.from("the helper's conversation as the copy kept here holds it\n");
     const file: RecordFile = {
-      path: "crewmates/task-1/sessions/one.jsonl",
+      path: "helpers/task-1/sessions/one.jsonl",
       size: bytes.length,
       sha256: sha256Of(bytes),
     };

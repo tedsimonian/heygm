@@ -16,12 +16,12 @@ import { SECRET_BRING_WORDS } from "./commandWords";
 import { ProtectedSecrets } from "./protected";
 import { SecretRequests } from "./requests";
 
-// Intent: INF-4718's plan, piece 1, approved by the captain: "a way for users
+// Intent: A plan, piece 1, approved by the person: "a way for users
 // who have secrets stored in automic vault to easily migrate secrets into
 // heygm... using agents is allowed but we need to handle secrets safely
-// not leaking it in plain text into unintended places". A crewmate names the
+// not leaking it in plain text into unintended places". A helper names the
 // tool's command or file and the names; HeyGM's own card asks; on the
-// captain's press HeyGM runs or reads it itself and keeps only the
+// person's press HeyGM runs or reads it itself and keeps only the
 // ticked values. The asker hears names, references and outcomes, never a
 // value. Stand-in programs print invented markers in each shape the plan
 // reads; custody is the disposable stand-in, the programs are real.
@@ -168,7 +168,7 @@ afterEach(() => {
 
 describe("bringing secrets from another tool", () => {
   it(
-    "runs the tool's command itself on the captain's press and keeps only the ticked values",
+    "runs the tool's command itself on the person's press and keeps only the ticked values",
     BUDGET,
     async () => {
       const f = await fixture();
@@ -193,9 +193,9 @@ describe("bringing secrets from another tool", () => {
       const card = f.cards.at(-1);
       expect(card?.title).toBe("Bring 2 secrets from Automic Vault?");
       expect(card?.taskId).toBe("task-a");
-      // INF-6265 piece 1: the card names the task, whose crewmate answers its thread.
+      // The card names the task, whose helper answers its thread.
       expect(card?.meta).toBe("Deploy the staging site");
-      expect(card?.answeredBy).toBe("crewmate");
+      expect(card?.answeredBy).toBe("helper");
       expect(card?.body).toContain(`${realpathSync(av)} inject staging`);
       const { pass, rows } = f.offer();
       expect(rows.map((row) => [row.name, row.place, row.ticked])).toEqual([

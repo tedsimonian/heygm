@@ -7,7 +7,7 @@ const STANDING_DEPENDENCIES = Symbol("standing dependency waits");
 
 /**
  * The waits a task declared on other work that live on its delivery record
- * rather than on the graph (FI3-671, FI3-250): read by the idle ladder's
+ * rather than on the graph: read by the idle ladder's
  * witnesses and the ready sweep (`IdleLadder`), and by the task views that
  * name what an active task waits on (`TaskProtocol`). A `blocks` edge is the
  * graph's own wait and is read there.
@@ -20,8 +20,7 @@ export type DependencyWait = { task: TaskRecord; since?: number };
  * Whether a baseline wait declared at this version and check stands: at the
  * change's current head while its checks are not green, or while the
  * newest reading of a workflow run at the change's version (or of any run,
- * before the task has a pull request version) still lists the check failed
- * (INF-688).
+ * before the task has a pull request version) still lists the check failed.
  */
 export function baselineStands(
   delivery: TaskDelivery | null | undefined,
@@ -42,7 +41,7 @@ export function baselineStands(
 /**
  * Latest diagnoses and observed failures, indexed once for a bulk read.
  * A board row may carry a long append-only history; searching that history
- * afresh for every entry made the wait derivation quadratic (INF-2186).
+ * afresh for every entry made the wait derivation quadratic.
  * These indexes live only for this read, so the next observation is visible.
  */
 function standingDiagnoses(delivery: TaskDelivery) {
@@ -66,12 +65,12 @@ function standingDiagnoses(delivery: TaskDelivery) {
 }
 
 /**
- * The checks a task's standing baseline waits name (INF-833 Fix 4): each
+ * The checks a task's standing baseline waits name (an earlier task Fix 4): each
  * check of a baseline-blocked diagnosis that still stands, once, and, while
  * a completion offer stands at the current version, each check that reading
- * found red that the default branch's newest run failed too (INF-1915 fix
+ * found red that the default branch's newest run failed too (an earlier task fix
  * 1), so the merge card's "wait for main's fix" is watched from the recorded
- * fact without a diagnosis, and a crewmate still driving its checks hears no
+ * fact without a diagnosis, and a helper still driving its checks hears no
  * wake about main. The host reads the default branch's observations for
  * these and relays changes, without judging whether they clear the wait.
  */
@@ -89,10 +88,10 @@ export function standingBaselineChecks(delivery: TaskDelivery | null | undefined
 }
 
 /**
- * The tasks a task's standing baseline waits name (FI3-671): the
+ * The tasks a task's standing baseline waits name: the
  * dependencyTask of each baseline-blocked diagnosis that still stands
- * (`baselineStands`), with when the earliest of them was declared
- * (FI3-250). Derived and never stored, so a new head, a passing reading or
+ * (`baselineStands`), with when the earliest of them was declared.
+ * Derived and never stored, so a new head, a passing reading or
  * a newer reading of the run without the failure ends the wait by itself.
  */
 export function standingDependencyWaits(

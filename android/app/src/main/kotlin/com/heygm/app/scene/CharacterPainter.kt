@@ -57,7 +57,7 @@ object CharacterPainter {
         internal val sky = Array(16) { CharacterSky.Placed(Pt.ZERO) }
 
         /**
-         * The storm's 16 points where they were last drawn, x, y pairs from the center at 280 points, for the crew's sky
+         * The storm's 16 points where they were last drawn, x, y pairs from the center at 280 points, for the studio's sky
          * and the eyes (CharacterMeteors).
          */
         val stormHome = DoubleArray(32)

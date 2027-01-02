@@ -6,7 +6,7 @@ import { readFileSync, watch, writeFileSync } from "node:fs";
  * appends to it (`printf reached >> "$mark"`), so the step is reached once
  * the mark holds anything.
  *
- * It watches the mark itself, never the folder it is in (INF-2578). On macOS
+ * It watches the mark itself, never the folder it is in. On macOS
  * a folder's watch is FSEvents, which held a new file's event past a test's
  * whole budget, or dropped it, while other unit rounds churned the disk; a
  * file's watch is kqueue there and inotify on Linux, which keep every change

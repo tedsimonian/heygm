@@ -9,7 +9,7 @@ export function purgedTasksText(count: number): string {
 
 /**
  * The Your panels row (`YourPanelsRow`): its title, what it says while the
- * captain's panels may run, and why they are off after a safe-mode boot.
+ * person's panels may run, and why they are off after a safe-mode boot.
  */
 export const YOUR_PANELS_WORDS = {
   get title() {

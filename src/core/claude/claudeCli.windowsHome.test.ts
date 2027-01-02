@@ -1,7 +1,7 @@
 /**
  * Claude Code's native Windows install on a PC whose HOME names a folder
  * other than the profile, as Git for Windows, MSYS2 and Cygwin users often
- * set it (INF-15790's reproduction of #2133, side finding). Anthropic's
+ * set it (an earlier task's reproduction of #2133, side finding). Anthropic's
  * PowerShell and CMD installers put claude.exe in %USERPROFILE%\.local\bin,
  * which the PATH the app started with does not name, so the locator must
  * look there itself and not under %HOME%.

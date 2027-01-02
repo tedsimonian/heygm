@@ -22,7 +22,7 @@ const rule = (
     revision: 1,
     nextFire: null,
     lastFired: null,
-    captainRequested: true,
+    personRequested: true,
     ...fields,
   });
 
@@ -65,7 +65,7 @@ export const UNREADABLE: AutomationList = {
   rules: RULES,
 };
 
-/** A team gateway saved on the first mate's computer, its one model checked. */
+/** A team gateway saved on the GM's computer, its one model checked. */
 const SAVED: CustomApiView = {
   accountId: "team-gateway",
   label: "Team gateway",
@@ -85,7 +85,7 @@ const SAVED: CustomApiView = {
 
 const ACCOUNT: AccountView = {
   id: "team-gateway",
-  providerId: "fm-custom-0123456789abcdef",
+  providerId: "gm-custom-0123456789abcdef",
   kind: "api_key",
   label: "Team gateway",
   enabled: true,
@@ -131,19 +131,21 @@ export const authored = new Set([
   ...RULES.flatMap((r) => [r.name ?? "", r.prompt]),
   // A tool's own name reads the same in every language.
   ...GAME_TOOLS.map((tool) => tool.name),
+  // So does the name of a service a game connects to.
+  ...["BugSplat", "Discord", "Firebase Crashlytics", "Gmail", "Sentry", "Slack"],
 ]);
 export function withSettings(home: Answers): Answers {
   return {
     ...home,
-    "inf:accounts:custom:list": [SAVED],
-    "inf:accounts:list": [ACCOUNT],
-    "inf:devices:addresses": { ...ADDRESSES, name: "studio.local" },
-    "inf:devices:shown": { shown: true },
-    "inf:devices:sign-ins": COMPUTERS,
-    "inf:secrets:shown": { shown: true },
-    "inf:automation:list": UNREADABLE,
-    "inf:automation:history": () => [],
-    "inf:automation:preview": () => ({ dates: [] }),
-    "inf:automation:notes": () => [],
+    "gm:accounts:custom:list": [SAVED],
+    "gm:accounts:list": [ACCOUNT],
+    "gm:devices:addresses": { ...ADDRESSES, name: "studio.local" },
+    "gm:devices:shown": { shown: true },
+    "gm:devices:sign-ins": COMPUTERS,
+    "gm:secrets:shown": { shown: true },
+    "gm:automation:list": UNREADABLE,
+    "gm:automation:history": () => [],
+    "gm:automation:preview": () => ({ dates: [] }),
+    "gm:automation:notes": () => [],
   };
 }

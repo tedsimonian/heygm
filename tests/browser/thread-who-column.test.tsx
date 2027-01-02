@@ -8,7 +8,7 @@ import { seededHome, subscribed } from "./freshHome";
 import { answerStack, SHOWN_ENTRY } from "./stack";
 import { openWindow } from "./window";
 
-// An outside report: with the app in Spanish, a card thread's crewmate label
+// An outside report: with the app in Spanish, a card thread's helper label
 // "tripulante" ran over the start of its message, and "oficial" touched its
 // own. Each label stays clear of its words, and every row's words start at
 // one edge, so the thread still reads as a column.
@@ -16,24 +16,24 @@ const LANGUAGE = "es";
 const TITLE = "¿Seguimos con la página de ajustes?";
 const WORDS = {
   title: TITLE,
-  captain: "¿Cuánto tarda en cargar?",
-  crewmate: [
+  person: "¿Cuánto tarda en cargar?",
+  helper: [
     "Medí la carga tres veces y tarda menos de un segundo.",
     "Revisé también el modo oscuro.",
   ],
-  firstmate: "Te aviso cuando termine.",
+  gm: "Te aviso cuando termine.",
 };
 
 test("a Spanish thread's author labels stay clear of their words", async () => {
   const seeded = subscribed(await seededHome(WORDS));
-  const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = seeded["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const home = {
     ...seeded,
-    "inf:shell:preferences": { ...prefs, appearance: { ...prefs.appearance, language: LANGUAGE } },
+    "gm:shell:preferences": { ...prefs, appearance: { ...prefs.appearance, language: LANGUAGE } },
   };
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await page.viewport(1280, 820);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -43,8 +43,8 @@ test("a Spanish thread's author labels stay clear of their words", async () => {
   await expect.poll(() => rows().length).toBe(4);
   await document.fonts.ready;
 
-  const crewmate = inLanguage(LANGUAGE, () => m.cardThreadWhoCrewmate());
-  const firstmate = inLanguage(LANGUAGE, () => m.cardThreadWhoFirstmate());
+  const helper = inLanguage(LANGUAGE, () => m.helperNameRandom());
+  const gm = inLanguage(LANGUAGE, () => m.cardThreadWhoGm());
   const measured = rows().map((row) => {
     const label = row.querySelector<HTMLElement>("[data-thread-who]");
     const words = label?.nextElementSibling;
@@ -60,10 +60,10 @@ test("a Spanish thread's author labels stay clear of their words", async () => {
   });
 
   expect(measured.map((row) => row.who)).toEqual([
-    inLanguage(LANGUAGE, () => m.cardThreadWhoCaptain()),
-    firstmate,
-    crewmate,
-    crewmate,
+    inLanguage(LANGUAGE, () => m.cardThreadWhoPerson()),
+    gm,
+    helper,
+    helper,
   ]);
   for (const row of measured) {
     expect(row.inkRight, `"${row.who}" runs into its words`).toBeLessThanOrEqual(row.wordsLeft);

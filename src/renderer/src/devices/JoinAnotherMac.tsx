@@ -37,11 +37,11 @@ import type { DeviceAbility } from "@shared/deviceAbilities";
 import * as m from "@shared/i18n/messages.generated";
 
 /**
- * Joining Firstmate on another Mac from this app's first launch (design
+ * Joining GM on another Mac from this app's first launch (design
  * skill `components/devices/JoinAnotherMac`, docs/view.md): the chips under
- * the provider chips - Set up from your first mate's computer first, where
+ * the provider chips - Set up from your GM's computer first, where
  * this computer can be added by its address, then Paste its link and Join
- * by its address - and the aside each opens. Set up from your first mate's
+ * by its address - and the aside each opens. Set up from your GM's
  * computer: this computer's address to type there, and the wait until that
  * computer adds this one. Paste its link: paste the
  * link, confirm the address it names, reach that Mac, or say why this Mac
@@ -75,8 +75,8 @@ type Step =
       alsoPrivate?: boolean;
       byAddress?: boolean;
       /**
-       * The join keeps this computer's own first mate and the others, as the
-       * shell decides it as the question opens (`FirstMatesView.keeps`).
+       * The join keeps this computer's own GM and the others, as the
+       * shell decides it as the question opens (`GmsView.keeps`).
        */
       keeps?: boolean;
     }
@@ -153,7 +153,7 @@ function useSetUpOffered(): boolean {
 }
 
 /**
- * This computer as its first mate's computer reaches it, read only while
+ * This computer as its GM's computer reaches it, read only while
  * the Set up aside is open: the account and addresses at once, then the
  * keys, one read at a time, the next a moment after the last answered, so
  * an older answer never replaces a newer one. `unread` says the addresses
@@ -222,9 +222,9 @@ export type JoinAnotherMacProps = {
   /** HeyGM is not open there: the welcome screen offers to set it up from here with this. */
   onSetUpFrom?: (address: string) => void;
   /**
-   * Joins one more first mate, which this computer only controls, keeping
-   * every other (docs/view.md, "Several first mates"): the chips' line reads
-   * Add another first mate, Set up from your first mate's computer is not
+   * Joins one more GM, which this computer only controls, keeping
+   * every other (docs/view.md, "Several GMs"): the chips' line reads
+   * Add another GM, Set up from your GM's computer is not
    * offered, and the question says no work runs here and the others stay.
    */
   another?: boolean;
@@ -307,7 +307,7 @@ export function JoinAnotherMac({
   // One step of asking the computer for its link; each answer is the next step.
   // The shell decides whether a join keeps the others; the question says what it will do.
   const keepsNow = async () =>
-    (await window.heygm.devices.firstMates().catch(() => null))?.keeps ?? another;
+    (await window.heygm.devices.gms().catch(() => null))?.keeps ?? another;
   const ask = async (at: string, options: JoinAtOptions = {}) => {
     asked.current = at;
     setStep({ step: "signing-in", address: at, ...(options.password ? { lettingIn: true } : {}) });
@@ -361,14 +361,14 @@ export function JoinAnotherMac({
   const toConfirm = async () => {
     const read = linkAddress(value);
     if (!read) return setStep({ step: "paste", notALink: true });
-    // A link for another user on that Mac is not for Firstmate here.
+    // A link for another user on that Mac is not for GM here.
     if (read.kind === "work") return setStep({ step: "refused", refused: "kind", address: null });
     const keeps = await keepsNow();
     // A computer whose system runs no work only controls, and so does one that keeps its own
-    // first mate or others, so its question says nothing of work.
+    // GM or others, so its question says nothing of work.
     const takesWork = read.kind === "mac" && thisDesktop().runsWork && !keeps;
     // A link that grants work alone is not for a computer that joins to control only:
-    // its first mate's computer would refuse it.
+    // its GM's computer would refuse it.
     if (read.can === "work" && !takesWork)
       return setStep({ step: "refused", refused: "kind", address: null, workOnly: true });
     setStep({
@@ -442,29 +442,29 @@ export function JoinAnotherMac({
 
 export type JoinAnotherMacViewProps = {
   step: Step;
-  /** This computer as its first mate's computer reaches it; null until read. */
+  /** This computer as its GM's computer reaches it; null until read. */
   here?: SetUpHere | null;
   /** This computer's addresses could not be read yet; the next read tries again. */
   unread?: boolean;
-  /** Set up from your first mate's computer leads the chips: the address way sets this computer up. */
+  /** Set up from your GM's computer leads the chips: the address way sets this computer up. */
   setUpOffered?: boolean;
-  /** This window opens the first mate once its computer adds this one: nothing was done here yet. */
+  /** This window opens the GM once its computer adds this one: nothing was done here yet. */
   afterAdd?: FollowAddedStatus["afterAdd"];
   /**
    * Whether Join by its address works here, as the shell last said: false
-   * beside a first mate started outside this window or while no command this
+   * beside a GM started outside this window or while no command this
    * window starts runs, null while not yet known. Absent, as a view drawn
    * alone, it works.
    */
   joins?: boolean | null;
   /**
    * Whether Paste its link works here, as the shell last said: false beside
-   * a first mate started outside this window or while a command this window
+   * a GM started outside this window or while a command this window
    * started is still starting, null while not yet known. Absent, as a view
    * drawn alone, it works.
    */
   pastes?: boolean | null;
-  /** The shell said a first mate started outside this window runs beside it: the line says so. */
+  /** The shell said a GM started outside this window runs beside it: the line says so. */
   outside?: boolean;
   onOpenSetUp?: () => void;
   onOpenSharing?: () => void;
@@ -486,7 +486,7 @@ export type JoinAnotherMacViewProps = {
   onAccount: (account: string) => void;
   onOpenAddress: () => void;
   onContinueAddress: () => void;
-  /** The captain's yes on the key line. */
+  /** The person's yes on the key line. */
   onKeyYes: (line: string) => void;
   /** Cancel on the key line: nothing is sent, and the address stays. */
   onKeyCancel: () => void;
@@ -494,7 +494,7 @@ export type JoinAnotherMacViewProps = {
   onPassword: (password: string) => void;
   /** HeyGM is not open there: Set it up from here, with the address as asked. */
   onSetUpFrom?: (address: string) => void;
-  /** Joins one more first mate and keeps the others (`JoinAnotherMacProps.another`). */
+  /** Joins one more GM and keeps the others (`JoinAnotherMacProps.another`). */
   another?: boolean;
   /** The welcome's choice cards in place of the chips (`JoinAnotherMacProps.cards`). */
   cards?: boolean;
@@ -525,11 +525,11 @@ function WayIn({
   line?: string;
 } & React.ComponentProps<"button">) {
   return (
-    <button type="button" className={card ? "fm-gate-choice" : "fm-connect-chip"} {...button}>
+    <button type="button" className={card ? "gm-gate-choice" : "gm-connect-chip"} {...button}>
       {card ? (
         <>
-          <span className="fm-gate-choice-name">{name}</span>
-          {line && <span className="fm-gate-choice-line">{line}</span>}
+          <span className="gm-gate-choice-name">{name}</span>
+          {line && <span className="gm-gate-choice-line">{line}</span>}
         </>
       ) : (
         <>
@@ -545,23 +545,21 @@ function WayIn({
 export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
   const { step, value } = props;
   if (step.step === "closed") {
-    // Only a computer its first mate's computer can add by its address offers it, first.
+    // Only a computer its GM's computer can add by its address offers it, first.
     const setUp = Boolean(props.setUpOffered);
-    // Neither join is offered until the shell says it works here: beside a first
-    // mate started outside this window, joining would stop it, and while no command
-    // this window starts runs, no first mate asks the other computer for a link.
+    // Neither join is offered until the shell says it works here: beside a
+    // GM started outside this window, joining would stop it, and while no command
+    // this window starts runs, no GM asks the other computer for a link.
     const joins = props.joins === undefined || props.joins === true;
     const pastes = props.pastes === undefined || props.pastes === true;
     return (
-      <div className="fm-join-group" data-join-another-mac="closed">
-        <div className="fm-join-row" data-join-chips-alone={setUp ? "" : undefined}>
+      <div className="gm-join-group" data-join-another-mac="closed">
+        <div className="gm-join-row" data-join-chips-alone={setUp ? "" : undefined}>
           {!props.cards && (
-            <MicroLabel>
-              {props.another ? m.devicesFirstMatesAdd() : m.devicesJoinElsewhere()}
-            </MicroLabel>
+            <MicroLabel>{props.another ? m.devicesGmsAdd() : m.devicesJoinElsewhere()}</MicroLabel>
           )}
           <div
-            className={props.cards ? "fm-gate-choices" : "fm-connect-chips"}
+            className={props.cards ? "gm-gate-choices" : "gm-connect-chips"}
             data-connect-chips="stage"
           >
             {setUp && (
@@ -591,7 +589,7 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
           </div>
         </div>
         {props.outside === true && (
-          <p className="fm-join-sub" data-join-stays="">
+          <p className="gm-join-sub" data-join-stays="">
             {m.devicesJoinStaysBeside()}
           </p>
         )}
@@ -600,7 +598,7 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
     );
   }
   return (
-    <div className="fm-connect-aside-frame fm-join-aside" data-join-another-mac={step.step}>
+    <div className="gm-connect-aside-frame gm-join-aside" data-join-another-mac={step.step}>
       {step.step === "paste" && (
         <form
           onSubmit={(event: React.FormEvent) => {
@@ -608,9 +606,9 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
             if (value.trim()) props.onContinue();
           }}
         >
-          <p className="fm-join-head">{m.devicesJoinPasteHead()}</p>
-          <p className="fm-join-sub">{m.devicesJoinPasteSub()}</p>
-          <div className="fm-join-field">
+          <p className="gm-join-head">{m.devicesJoinPasteHead()}</p>
+          <p className="gm-join-sub">{m.devicesJoinPasteSub()}</p>
+          <div className="gm-join-field">
             <div>
               <Input
                 mono
@@ -632,7 +630,7 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
             </Button>
           </div>
           {step.notALink && (
-            <p className="fm-join-warn" role="alert" data-join-warn="">
+            <p className="gm-join-warn" role="alert" data-join-warn="">
               <StatusDot tone="warn" label={m.devicesJoinNotJoined()} />
               {joinRefusalWords("not-a-link", null)}
             </p>
@@ -643,12 +641,12 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
       {step.step === "address" && <AddressStep {...props} step={step} />}
       {step.step === "key" && (
         <div data-join-key={step.address}>
-          <p className="fm-join-head">{remoteLoginWords.confirmQuestion(step.address)[0]}</p>
-          <p className="fm-join-sub">{remoteLoginWords.confirmQuestion(step.address)[1]}</p>
-          <div className="fm-devices-check" data-join-key-line="">
+          <p className="gm-join-head">{remoteLoginWords.confirmQuestion(step.address)[0]}</p>
+          <p className="gm-join-sub">{remoteLoginWords.confirmQuestion(step.address)[1]}</p>
+          <div className="gm-devices-check" data-join-key-line="">
             {step.line}
           </div>
-          <div className="fm-join-buttons">
+          <div className="gm-join-buttons">
             <Button variant="primary" size="sm" onClick={() => props.onKeyYes(step.line)}>
               {m.devicesJoinKeyYes()}
             </Button>
@@ -667,21 +665,21 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
       {step.step === "password" && <PasswordStep {...props} question={step.question} />}
       {step.step === "signing-in" && (
         <div role="status" data-join-signing-in="">
-          <p className="fm-join-head">
+          <p className="gm-join-head">
             {step.lettingIn
               ? remoteLoginWords.lettingInRow(step.address)
               : remoteLoginWords.reachingRow(step.address)}
           </p>
-          <p className="fm-join-sub">{m.devicesJoinMoment()}</p>
+          <p className="gm-join-sub">{m.devicesJoinMoment()}</p>
         </div>
       )}
       {step.step === "confirm" && step.workOnly && (
         <div data-join-work-only="">
-          <p className="fm-join-head">
+          <p className="gm-join-head">
             {withAddress(m.devicesJoinWorkOnly({ address: step.address }), step.address)}
           </p>
-          <p className="fm-join-sub">{m.devicesJoinWorkOnlySay()}</p>
-          <div className="fm-join-buttons">
+          <p className="gm-join-sub">{m.devicesJoinWorkOnlySay()}</p>
+          <div className="gm-join-buttons">
             <Button
               variant="primary"
               size="sm"
@@ -698,15 +696,15 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
       )}
       {step.step === "confirm" && !step.workOnly && (
         <div>
-          <p className="fm-join-head">
+          <p className="gm-join-head">
             {withAddress(joinConfirmWords(step.address, step.alsoPrivate === true), step.address)}
           </p>
-          <p className="fm-join-sub">{m.devicesJoinShows()}</p>
-          {step.runsWork && <p className="fm-join-sub">{joinRunsWorkWords()}</p>}
-          <p className="fm-join-sub">
+          <p className="gm-join-sub">{m.devicesJoinShows()}</p>
+          {step.runsWork && <p className="gm-join-sub">{joinRunsWorkWords()}</p>}
+          <p className="gm-join-sub">
             {(step.keeps ?? props.another) ? m.devicesJoinKeepsOthers() : m.devicesJoinKeepHere()}
           </p>
-          <div className="fm-join-buttons">
+          <div className="gm-join-buttons">
             <Button
               variant="primary"
               size="sm"
@@ -723,16 +721,16 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
       )}
       {step.step === "reaching" && (
         <div role="status">
-          <p className="fm-join-head">
+          <p className="gm-join-head">
             {withAddress(m.devicesJoinReaching({ address: step.address }), step.address)}
           </p>
-          <p className="fm-join-sub">{m.devicesJoinMoment()}</p>
+          <p className="gm-join-sub">{m.devicesJoinMoment()}</p>
         </div>
       )}
       {step.step === "refused" && (
         <div data-join-refused={step.refused}>
-          <p className="fm-join-head">{m.devicesJoinDidNotJoin()}</p>
-          <p className="fm-join-warn" role="alert" data-join-warn="">
+          <p className="gm-join-head">{m.devicesJoinDidNotJoin()}</p>
+          <p className="gm-join-warn" role="alert" data-join-warn="">
             <StatusDot tone="warn" label={m.devicesJoinNotJoined()} nativeTitle={false} />
             <span>
               {step.workOnly
@@ -740,7 +738,7 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
                 : withAddress(joinRefusalWords(step.refused, step.address), step.address)}
             </span>
           </p>
-          <div className="fm-join-buttons">
+          <div className="gm-join-buttons">
             <Button
               variant="primary"
               size="sm"
@@ -772,8 +770,8 @@ export function CopyLine({
   const [copied, copy] = useCopied();
   return (
     <>
-      <div className="fm-join-copy" data-join-set-up-address={name}>
-        <code className="fm-devices-link">{text}</code>
+      <div className="gm-join-copy" data-join-set-up-address={name}>
+        <code className="gm-devices-link">{text}</code>
         <Button
           variant="secondary"
           size="sm"
@@ -790,8 +788,8 @@ export function CopyLine({
 }
 
 /**
- * Set up from your first mate's computer (design skill JoinAnotherMac, "Set
- * up from your first mate's computer"): the address to type there, private
+ * Set up from your GM's computer (design skill JoinAnotherMac, "Set
+ * up from your GM's computer"): the address to type there, private
  * network first, the local name for the same network, whether Remote Login
  * is on here, the check line that computer asks about, and the wait that
  * ends when this window follows along by itself.
@@ -813,29 +811,29 @@ function SetUpStep(props: JoinAnotherMacViewProps & { here: SetUpHere | null }) 
   const first = here?.privateAddress ? "private" : here?.localName ? "local" : null;
   return (
     <div data-join-set-up="">
-      <p className="fm-join-head">{m.devicesJoinSetUpHead()}</p>
-      <p className="fm-join-sub">{m.devicesJoinSetUpSub()}</p>
+      <p className="gm-join-head">{m.devicesJoinSetUpHead()}</p>
+      <p className="gm-join-sub">{m.devicesJoinSetUpSub()}</p>
       {here?.privateAddress && (
         <>
           <CopyLine name="private" text={at(here.privateAddress)} autoFocus={first === "private"} />
-          <p className="fm-join-sub fm-join-under">{m.devicesJoinSetUpPrivate()}</p>
+          <p className="gm-join-sub gm-join-under">{m.devicesJoinSetUpPrivate()}</p>
         </>
       )}
       {here?.localName && (
         <>
           {here.privateAddress && (
-            <p className="fm-join-sub fm-join-under">{m.devicesJoinSetUpLocal()}</p>
+            <p className="gm-join-sub gm-join-under">{m.devicesJoinSetUpLocal()}</p>
           )}
           <CopyLine name="local" text={at(here.localName)} autoFocus={first === "local"} />
         </>
       )}
       {((props.unread && !here) || (here && !here.privateAddress && !here.localName)) && (
-        <p className="fm-join-sub" role="alert" data-join-set-up-unread="">
+        <p className="gm-join-sub" role="alert" data-join-set-up-unread="">
           {m.devicesJoinSetUpUnread()}
         </p>
       )}
       {here && here.remoteLogin !== "unknown" && (
-        <div className="fm-join-state" data-join-remote-login={here.remoteLogin}>
+        <div className="gm-join-state" data-join-remote-login={here.remoteLogin}>
           <StatusDot
             tone={here.remoteLogin === "on" ? "ok" : "warn"}
             label={remoteLogin}
@@ -851,15 +849,15 @@ function SetUpStep(props: JoinAnotherMacViewProps & { here: SetUpHere | null }) 
       )}
       {here?.line && here.lineAt && (
         <>
-          <p className="fm-join-sub fm-join-under">
+          <p className="gm-join-sub gm-join-under">
             {m.devicesJoinSetUpCompare({ address: at(here.lineAt) })}
           </p>
-          <div className="fm-devices-check" data-join-set-up-line="">
+          <div className="gm-devices-check" data-join-set-up-line="">
             {here.line}
           </div>
         </>
       )}
-      <p className="fm-join-sub fm-join-waiting" role="status">
+      <p className="gm-join-sub gm-join-waiting" role="status">
         {props.afterAdd === "unknown"
           ? null
           : props.afterAdd === "waits"
@@ -868,7 +866,7 @@ function SetUpStep(props: JoinAnotherMacViewProps & { here: SetUpHere | null }) 
               ? m.devicesJoinSetUpStays()
               : m.devicesJoinSetUpKept()}
       </p>
-      <div className="fm-join-buttons">
+      <div className="gm-join-buttons">
         <Button
           variant="ghost"
           size="sm"
@@ -940,11 +938,11 @@ export function AddressForm(props: AddressFormProps) {
         if (address.trim()) props.onContinueAddress();
       }}
     >
-      <label className="fm-join-head" htmlFor={`${id}-address`}>
+      <label className="gm-join-head" htmlFor={`${id}-address`}>
         {props.head}
       </label>
-      <p className="fm-join-sub">{props.sub}</p>
-      <div className="fm-join-field">
+      <p className="gm-join-sub">{props.sub}</p>
+      <div className="gm-join-field">
         <div>
           <Input
             id={`${id}-address`}
@@ -971,8 +969,8 @@ export function AddressForm(props: AddressFormProps) {
       </div>
       {props.warning}
       {nearby.macs.length > 0 && (
-        <div className="fm-join-account">
-          <label className="fm-devices-nearby-label" htmlFor={`${id}-account`}>
+        <div className="gm-join-account">
+          <label className="gm-devices-nearby-label" htmlFor={`${id}-account`}>
             {m.devicesJoinYourAccount()}
           </label>
           <Input
@@ -986,7 +984,7 @@ export function AddressForm(props: AddressFormProps) {
             spellCheck={false}
             autoComplete="off"
           />
-          <p className="fm-join-sub">{m.devicesJoinPickHint()}</p>
+          <p className="gm-join-sub">{m.devicesJoinPickHint()}</p>
         </div>
       )}
       <NearbyList
@@ -1025,7 +1023,7 @@ function AddressStep(
         step.refused && (
           <>
             <p
-              className="fm-join-warn"
+              className="gm-join-warn"
               role="alert"
               data-join-warn=""
               data-join-refused={step.refused}
@@ -1038,7 +1036,7 @@ function AddressStep(
               </span>
             </p>
             {setUpFrom && (
-              <div className="fm-join-buttons">
+              <div className="gm-join-buttons">
                 <Button
                   variant="secondary"
                   size="sm"
@@ -1086,9 +1084,9 @@ export function PasswordStep(props: {
         props.onPassword(password);
       }}
     >
-      <p className="fm-join-head">{found}</p>
-      <p className="fm-join-sub">{say}</p>
-      <div className="fm-join-field">
+      <p className="gm-join-head">{found}</p>
+      <p className="gm-join-sub">{say}</p>
+      <div className="gm-join-field">
         <div>
           <Input
             type="password"
@@ -1109,7 +1107,7 @@ export function PasswordStep(props: {
         </Button>
       </div>
       {question.wrong && (
-        <p className="fm-join-warn" role="alert" data-join-warn="">
+        <p className="gm-join-warn" role="alert" data-join-warn="">
           <StatusDot tone="warn" label={m.devicesJoinNotJoined()} nativeTitle={false} />
           <span>{joinAtRefusalWords("password-wrong", question.address)}</span>
         </p>

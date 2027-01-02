@@ -1,18 +1,18 @@
 import { type RepoView, repoViewSchema } from "@shared/repos";
 import { type ProjectView, projectViewSchema } from "@shared/tasks";
 import { describe, expect, it } from "vitest";
-import { projectFact } from "../character/crew/projectFact";
+import { projectFact } from "../character/studio/projectFact";
 import { projectsPage } from "./phonePages";
 import { projectEntries } from "./projectGroups";
 
 /**
- * INF-4220's approved plan: Settings → Projects lists projects, a project of
+ * An approved plan: Settings → Projects lists projects, a project of
  * one repository keeps today's row, and one of several is one group with a
  * row for each repository; the phone groups the same way, and a task's
  * record names the project with the repository beside it only in a project
  * of several. This file owns those readings.
- * Fixture: the repository and project shapes a home sends (`inf:repos:list`,
- * `inf:projects:list`), parsed by their published schemas, for a person
+ * Fixture: the repository and project shapes a home sends (`gm:repos:list`,
+ * `gm:projects:list`), parsed by their published schemas, for a person
  * whose wallet app and its service share one project, beside a project of
  * one and the personal workspace.
  */

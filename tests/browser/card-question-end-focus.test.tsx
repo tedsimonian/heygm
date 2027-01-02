@@ -15,7 +15,7 @@ import { openSize, openWindow } from "./window";
 // takes it only from a frame that holds focus (docs/live-prototype-security.md, "A script cannot
 // take focus from the main message"), so a script cannot move the person's next Enter onto a
 // button that merges or discards.
-// Fixture: a first mate card asking one question, with a default button.
+// Fixture: a GM card asking one question, with a default button.
 
 const CARD_ID = "card-question-end";
 const TITLE = "Choose where the survey starts";
@@ -41,12 +41,12 @@ test("only the person's own Enter past a card's last question moves focus onto i
   );
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  const saved = home["inf:cards:drafts"];
-  bridge.answer("inf:cards:draft", draftStandIn(Array.isArray(saved) ? saved : []).change);
+  const saved = home["gm:cards:drafts"];
+  bridge.answer("gm:cards:draft", draftStandIn(Array.isArray(saved) ? saved : []).change);
   // Where Chromium keeps focus, which a frame's gesture asks when the page does not name its frame
   // (`frameHoldsFocus`). Every focus move here is the person's own click or the stage's own
   // move, never the shell focusing a frame element, so the page names the frame Chromium holds.
-  bridge.answer("inf:frames:focused", () =>
+  bridge.answer("gm:frames:focused", () =>
     document.activeElement instanceof HTMLIFrameElement ? document.activeElement.name : null,
   );
   await openSize();
@@ -56,13 +56,13 @@ test("only the person's own Enter past a card's last question moves focus onto i
 
   // What the body's frame posts to the window: its bridge version and document id, and each
   // `questioned` end the window has heard, read in the same dispatch the window's own handler takes.
-  const heard: { fm: unknown; document: string } = { fm: undefined, document: "" };
+  const heard: { gm: unknown; document: string } = { gm: undefined, document: "" };
   let ends = 0;
   const listen = (event: MessageEvent) => {
     if (event.source !== frame.contentWindow) return;
-    const data = event.data as { fm?: unknown; type?: unknown; document?: unknown; end?: unknown };
+    const data = event.data as { gm?: unknown; type?: unknown; document?: unknown; end?: unknown };
     if (typeof data?.document !== "string") return;
-    heard.fm = data.fm;
+    heard.gm = data.gm;
     heard.document = data.document;
     if (data?.type === "questioned" && data.end === true) ends += 1;
   };
@@ -111,7 +111,7 @@ test("only the person's own Enter past a card's last question moves focus onto i
       const before = ends;
       // Counted before the script posts: the window asks GESTURE_FOCUS_FRAMES frames after
       // it hears the message, which can come before the frame command returns.
-      const asked = bridge.requests("inf:frames:focused").length;
+      const asked = bridge.requests("gm:frames:focused").length;
       await inCardBody(
         TITLE,
         (forged) => window.parent.postMessage({ ...forged, type: "questioned", end: true }, "*"),
@@ -122,7 +122,7 @@ test("only the person's own Enter past a card's last question moves focus onto i
       // Chromium keeps it, and acts on the answer a frame later at most.
       for (let frames = 0; frames <= GESTURE_FOCUS_FRAMES; frames++) await nextFrame();
       await expect
-        .poll(() => bridge.requests("inf:frames:focused").length, { message: `${where} asked` })
+        .poll(() => bridge.requests("gm:frames:focused").length, { message: `${where} asked` })
         .toBe(asked + 1);
       await nextFrame();
       expect(document.activeElement, `${where} after the script's end`).toBe(target);

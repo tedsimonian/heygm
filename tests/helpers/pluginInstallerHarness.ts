@@ -1,6 +1,6 @@
 import { mkdirSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { CrewSupervisor } from "@core/orchestrator/crewSupervisor";
+import { StudioSupervisor } from "@core/orchestrator/studioSupervisor";
 import { type AppPaths, appPathsFor } from "@core/paths";
 import { agreedGrant } from "@core/personal/framedPanels";
 import { PanelPresses } from "@core/personal/panelPresses";
@@ -17,7 +17,7 @@ import { SettingsStore } from "@core/storage/settingsStore";
 import { TaskService } from "@core/tasks/taskService";
 import { RepoRegistry } from "@core/workspace/repoRegistry";
 import type { WorkspaceService } from "@core/workspace/workspaceService";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { type ManagedPolicy, type PolicyLocks, policyOf } from "@shared/managedPolicy";
 import { BUILTIN_SURFACES } from "@shared/surfaces";
 import type Database from "better-sqlite3";
@@ -33,11 +33,11 @@ export type InstallerHarness = {
   store: PersonalStore;
   records: PluginRecords;
   books: Runbooks;
-  supervisor: CrewSupervisor;
+  supervisor: StudioSupervisor;
   personal: PersonalExtensions;
   installer: PluginInstaller;
-  events: FmEvent[];
-  cards: () => ReturnType<CrewSupervisor["cards"]["snapshot"]>;
+  events: GmEvent[];
+  cards: () => ReturnType<StudioSupervisor["cards"]["snapshot"]>;
   /** Writes a source folder named `name` with `files` and returns its path. */
   plugin: (name: string, files: Record<string, string>) => string;
   /** What the feed said about adding and removing. */
@@ -51,7 +51,7 @@ export type InstallerHarness = {
  * the real paths: the real fetcher (a folder, a git repository, an npm
  * pack), the real record, the real plugin host scanning its second root,
  * and the real supervisor's card dispatch - the consent card's buttons are
- * clicked through `inf:cards:act`, while the shared minus uses the real
+ * clicked through `gm:cards:act`, while the shared minus uses the real
  * aside path without granting or declining. Wired as services.ts wires them.
  */
 export async function harness(
@@ -83,8 +83,8 @@ export async function harness(
     (computer) => records.blocked(computer),
   );
   const tasks = new TaskService({ db, strict: true });
-  const events: FmEvent[] = [];
-  const supervisor = new CrewSupervisor({
+  const events: GmEvent[] = [];
+  const supervisor = new StudioSupervisor({
     sessions: { pi: fakeSessionFactory() },
     bind: async (accountId) => fakeBinding(accountId),
     workspace: {} as WorkspaceService,
@@ -205,7 +205,7 @@ export function manifest(overrides: Record<string, unknown> = {}): string {
 }
 
 export const PANEL =
-  'import type { PanelProps } from "@firstmate/contracts";\nexport default function Panel(props: PanelProps) { return props.id; }\n';
+  'import type { PanelProps } from "@heygm/contracts";\nexport default function Panel(props: PanelProps) { return props.id; }\n';
 
 /**
  * A panel that, if anything ever EXECUTED it in the core, would write the

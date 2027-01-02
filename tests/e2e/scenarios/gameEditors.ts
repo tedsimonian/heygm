@@ -1,7 +1,7 @@
 import type { Scenario } from "../mockProvider";
 
 /**
- * A crewmate at work while the person changes an editor (docs/game-editors.md,
+ * A helper at work while the person changes an editor (docs/game-editors.md,
  * "Who hears of a change"): its first step touches the powers in its own copy
  * and lasts until the person's save is in the game's history, so what the app
  * tells it lands between its steps.
@@ -11,8 +11,8 @@ const UNTIL_SAVED =
 
 export const gameEditors: Scenario = Object.assign(() => {
   let started = false;
-  return ({ isFirstmate, wantsStream }: { isFirstmate: boolean; wantsStream: boolean }) => {
-    if (isFirstmate || !wantsStream) return undefined;
+  return ({ isGm, wantsStream }: { isGm: boolean; wantsStream: boolean }) => {
+    if (isGm || !wantsStream) return undefined;
     if (started) return { text: "The first version is ready." };
     started = true;
     return {

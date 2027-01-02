@@ -27,7 +27,7 @@ import type { TaskRecord } from "./taskRecords";
 export { carriesChange, isHostRaisedShape, projectChange } from "./changeProjection";
 
 /**
- * The change tables (INF-1868 piece 1): one `changes` row per change, and
+ * The change tables: one `changes` row per change, and
  * one `change_versions` row per version pushed, in the order the host saw
  * them. A project's row is not referenced, because removing a project keeps
  * what its changes recorded.
@@ -198,9 +198,9 @@ export const RECEIPTS_OF_TASKS = `SELECT changes.task_id,changes.receipt_json FR
       ) WHERE tasks.id IN (SELECT value FROM json_each(?)) AND changes.receipt_json IS NOT NULL`;
 
 /**
- * The host's change record (INF-1868 piece 1, `docs/task-record.md` "A
+ * The host's change record (`docs/task-record.md` "A
  * task's change"): the change a task carries on its own branch, and one
- * change for every other pull request it names (INF-2490), projected from
+ * change for every other pull request it names, projected from
  * the task's delivery facts on every write that can move them, so the
  * record is current while those facts keep their writers. A version once
  * recorded stays, with the facts last read at it; a fact the task no
@@ -490,7 +490,7 @@ export class ChangeStore {
 
   /**
    * The pull request the task's own change named before its branch named
-   * another (INF-15132): once merged, it keeps its handle and receipt as a
+   * another: once merged, it keeps its handle and receipt as a
    * change of its own on that branch, so a merge that kept its task open
    * stays on the record and its commit still counts for project files,
    * while the own change follows the next pull request. Its versions stay

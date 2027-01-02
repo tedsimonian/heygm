@@ -8,34 +8,34 @@ import type { HomeRead } from "../browserFreshHome";
 
 export const WORKING_TASK = "working-before-thread";
 export const WORKING_CARD = "working-before-thread-card";
-export const FIRSTMATE_CARD = "working-before-thread-firstmate";
+export const GM_CARD = "working-before-thread-gm";
 
 type Input = {
   theme?: Theme;
-  /** The crewmate's card, its plan for the captain. */
+  /** The helper's card, its plan for the person. */
   title: string;
-  /** The first mate's own card, under it in the stack. */
-  firstmateTitle: string;
-  /** What the crewmate wrote on its timeline during the turn that runs. */
+  /** The GM's own card, under it in the stack. */
+  gmTitle: string;
+  /** What the helper wrote on its timeline during the turn that runs. */
   doing: string;
-  /** The crewmate's card only tells, so it has no choices to look at. */
+  /** The helper's card only tells, so it has no choices to look at. */
   note?: boolean;
 };
 
-/** Each card's thread and the crewmate's record, read while its card shows. */
+/** Each card's thread and the helper's record, read while its card shows. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", [WORKING_CARD]],
-  ["inf:cards:thread", [FIRSTMATE_CARD]],
-  ["inf:tasks:detail", [WORKING_TASK]],
+  ["gm:cards:thread", [WORKING_CARD]],
+  ["gm:cards:thread", [GM_CARD]],
+  ["gm:tasks:detail", [WORKING_TASK]],
 ];
 
 /**
- * A crewmate whose turn runs on the plan card it raised, which nobody replied
- * under yet, so the card has no thread; and a first mate card beside it.
+ * A helper whose turn runs on the plan card it raised, which nobody replied
+ * under yet, so the card has no thread; and a GM card beside it.
  */
 export default function seed(
   userDataDir: string,
-  { theme, title, firstmateTitle, doing, note = false }: Input,
+  { theme, title, gmTitle, doing, note = false }: Input,
 ): void {
   const db = openDatabase(userDataDir);
   try {
@@ -49,7 +49,7 @@ export default function seed(
     const cards = new CardStore(db);
     cards.upsert({
       id: WORKING_CARD,
-      author: "crewmate",
+      author: "helper",
       taskId: WORKING_TASK,
       meta: "Bigger preview",
       model: "Mock Model",
@@ -66,11 +66,11 @@ export default function seed(
           ],
     });
     cards.upsert({
-      id: FIRSTMATE_CARD,
-      author: "firstmate",
-      meta: "firstmate",
+      id: GM_CARD,
+      author: "gm",
+      meta: "gm",
       priority: 30,
-      title: firstmateTitle,
+      title: gmTitle,
       body: "<p>Ship the login fix on Tuesday, or wait a week so billing lands with it.</p>",
       status: "ready",
       createdAt: Date.now(),

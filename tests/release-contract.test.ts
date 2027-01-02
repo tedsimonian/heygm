@@ -28,7 +28,6 @@ import { BUNDLE_ID, HOMEPAGE, renderCask } from "../src/core/update/tapPublicati
 import {
   buildUpdateTarget,
   CASK_TOKENS,
-  FIRSTMATE_TAP,
   TAP,
   targetProblem,
   upgradeCommandFor,
@@ -165,7 +164,7 @@ describe("electron-builder configuration", () => {
   });
 
   it("keeps exactly the catalog's languages in the macOS bundle", () => {
-    // INF-3683: macOS lists an app's languages from its .lproj folders, named
+    // macOS lists an app's languages from its .lproj folders, named
     // in macOS's own form, so each catalog language but the pseudo-languages keeps its folder.
     const lproj = (tag: string) =>
       ({ "zh-Hans": "zh_CN", "zh-Hant": "zh_TW" })[tag] ?? tag.replace("-", "_");
@@ -184,7 +183,7 @@ describe("electron-builder configuration", () => {
     expect(fuses.enableNodeCliInspectArguments).toBe(false);
     expect(fuses.enableEmbeddedAsarIntegrityValidation).toBe(true);
     expect(fuses.onlyLoadAppFromAsar).toBe(true);
-    // INF-4585's plan: the kept profile's cookies are encrypted, and the fuse is one way.
+    // A plan: the kept profile's cookies are encrypted, and the fuse is one way.
     expect(fuses.enableCookieEncryption).toBe(true);
   });
 
@@ -249,7 +248,7 @@ describe("electron-builder configuration", () => {
   });
 
   /**
-   * F14 (captain lock 2026-09-20): the app ships no Claude client. A Claude
+   * F14 (person lock 2026-09-20): the app ships no Claude client. A Claude
    * account runs the Claude Code the person installed, so the SDK's
    * platform packages - one ~300 MB binary each, both darwin arches in the
    * universal tree - are excluded from the package outright: not copied,
@@ -502,47 +501,45 @@ describe("electron-builder configuration", () => {
   });
 
   it("ships the task commands' launcher outside the archive, executable, with each command an identical copy of it", () => {
-    // A crewmate's shell runs heygm-browser-axi by path; a file inside app.asar cannot be run.
+    // A helper's shell runs heygm-browser-axi by path; a file inside app.asar cannot be run.
     const entries = (parsed.extraResources as Array<{ from?: unknown; to?: unknown }>).map(
       (entry) => ({ from: entry.from, to: entry.to }),
     );
     expect(entries).toContainEqual({ from: "resources/axi-bin", to: "axi-bin" });
     // Copies, not links: a Windows checkout writes a link as a text file, and
-    // the build's copy of the source cannot make one there (INF-1238).
+    // the build's copy of the source cannot make one there.
     const launcher = readFileSync(join(root, "resources/axi-bin/heygm-axi"));
     for (const name of [
-      // INF-1894's command, which the person runs from any shell of theirs.
+      // An earlier task's command, which the person runs from any shell of theirs.
       "heygm-axi",
       "heygm-browser-axi",
       "heygm-integrations-axi",
-      // INF-2468's files command, which reads a file on another of the captain's computers.
+      // An earlier task's files command, which reads a file on another of the person's computers.
       "heygm-files-axi",
-      // INF-6172's feedback command, which drafts a /feedback report for the captain's click.
+      // An earlier task's feedback command, which drafts a /feedback report for the person's click.
       "heygm-feedback-axi",
       // A game's art and sound (docs/game-assets.md).
       "heygm-assets-axi",
-      // INF-1214's inbox command, now heygm-axi's old name for one release (INF-1894).
+      // An earlier task's inbox command, now heygm-axi's old name for one release.
       "heygm-inbox-axi",
       "heygm-secrets-axi",
-      // INF-3447 piece 1's stops command, which registers how to stop what a task leaves running.
+      // An earlier task's stops command, which registers how to stop what a task leaves running.
       "heygm-stops-axi",
-      // INF-9584 part 1's six bridged crewmate app-tool commands.
+      // An earlier task's six bridged helper app-tool commands.
       "heygm-task-axi",
       "heygm-card-axi",
       "heygm-change-axi",
       "heygm-forge-axi",
       "heygm-knowledge-axi",
       "heygm-panel-axi",
-      // Firstmate 3000's name for the command stays, for a crewmate told it before the rename.
-      "fm-browser-axi",
     ]) {
       const path = join(root, "resources/axi-bin", name);
       expect(lstatSync(path).isFile(), name).toBe(true);
       expect(statSync(path).mode & 0o111, name).toBe(0o111);
       expect(readFileSync(path).equals(launcher), name).toBe(true);
     }
-    // INF-9314 part 2: Windows PowerShell launchers beside every crew task command,
-    // never beside the captain's own heygm-axi or heygm-inbox-axi.
+    // Windows PowerShell launchers beside every studio task command,
+    // never beside the person's own heygm-axi or heygm-inbox-axi.
     const winLaunch = join(root, "resources/axi-bin/heygm-win-launch");
     expect(lstatSync(winLaunch).isFile(), "heygm-win-launch").toBe(true);
     expect(statSync(winLaunch).mode & 0o111, "heygm-win-launch").toBe(0o111);
@@ -597,7 +594,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
 
   /**
    * The local package used to be ad-hoc signed, which gave it a designated
-   * requirement of `cdhash H"..."` - a new one per rebuild - so the captain's
+   * requirement of `cdhash H"..."` - a new one per rebuild - so the person's
    * Keychain "Always Allow" died with every build (docs/local-code-signing.md).
    * `identity: "-"` may now survive only as electron-builder's identity
    * DISCOVERY placeholder: it searches with `security find-identity -v`, which
@@ -651,8 +648,8 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
   });
 
   /**
-   * macOS shows this sentence when a crewmate's search reaches another
-   * app's data (INF-1217: the captain chose "Build A: fewer searches,
+   * macOS shows this sentence when a helper's search reaches another
+   * app's data (the person chose "Build A: fewer searches,
    * explain and record"; docs/macos-privacy.md). Without it macOS shows
    * only its own words, which never say why HeyGM asks.
    */
@@ -920,7 +917,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
 
   it.skipIf(!darwin)("fails a bundle without the folder watch program, naming it", () => {
     // docs/fseventsd.md, "The app's own folder watches": without it the app watches by itself,
-    // which froze it for 58 seconds when the file change service restarted (INF-18705).
+    // which froze it for 58 seconds when the file change service restarted.
     const app = fixtureApp();
     rmSync(join(app, "Contents/Resources/load-bin/heygm-folder-watch"));
     const result = verifyApp(app);
@@ -984,7 +981,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
   it.skipIf(!darwin)(
     "fails a bundle whose git launcher is a script, not a program for both chips",
     () => {
-      // INF-2173: macOS 26 keeps a kernel buffer for every #! script a
+      // macOS 26 keeps a kernel buffer for every #! script a
       // script-started tool runs, so the launcher ships compiled.
       const app = fixtureApp();
       const launcher = join(app, "Contents/Resources/git-bin/git");
@@ -1119,7 +1116,7 @@ describe("the signed channel workflow", () => {
     "stops the launched app and everything writing into its profile before removing the profile",
     { timeout: 50_000 },
     async () => {
-      // INF-1768: stable 0.6.1's publication stopped after this gate printed
+      // Stable 0.6.1's publication stopped after this gate printed
       // OK, when removing its throwaway profile raced processes the app had
       // started that were still writing into it ("Directory not empty").
       // The stand-in is Electron's own process tree with the app's quit
@@ -1148,7 +1145,7 @@ describe("the signed channel workflow", () => {
     "stops the app and every process it started before removing the data-folder check's home",
     { timeout: 50_000 },
     async () => {
-      // INF-2110: alpha 0.6.2-alpha.46's Mac lane failed after the
+      // Alpha 0.6.2-alpha.46's Mac lane failed after the
       // data-folder check printed OK, when removing its throwaway home raced
       // processes the app had started that were still writing into it
       // ("Directory not empty"). Besides the launch gate's child, the
@@ -1366,21 +1363,11 @@ describe("the alpha (roadmap 1.2)", () => {
     ).toThrow(/sha256/);
   });
 
-  // The captain's site address (FI3-1780's question 4, INF-12): every cask,
-  // on HeyGM's tap and Firstmate 3000's, links to HeyGM's website,
+  // The person's site address (an earlier task's question 4): every cask,
+  // on HeyGM's tap, links to HeyGM's website,
   // never a repository.
   it("points the cask's homepage at HeyGM's website, never a repository", () => {
-    const oldCask = renderCask(
-      "stable",
-      {
-        version: "1.2.3",
-        sha256: CASK_SHA256,
-        downloadUrl: `https://github.com/${FIRSTMATE_TAP.repo}/releases/download/${FIRSTMATE_TAP.stableTagPrefix}1.2.3/HeyGM-1.2.3-universal.zip`,
-      },
-      notice,
-      FIRSTMATE_TAP,
-    );
-    for (const cask of [stableCask, alphaCask, oldCask]) {
+    for (const cask of [stableCask, alphaCask]) {
       expect(/^ {2}homepage "([^"]*)"$/m.exec(cask)?.[1]).toBe(HOMEPAGE);
     }
     expect(HOMEPAGE).toMatch(/^https:\/\/heygm\.invalid\/$/);
@@ -1412,7 +1399,7 @@ describe("the alpha (roadmap 1.2)", () => {
     expect(notice).toContain(
       "the app opening, a GM turn finishing or failing, a card being shared as a link, and how far first-time setup has come",
     );
-    // A paired phone's events go through its computer (INF-2631, the captain:
+    // A paired phone's events go through its computer (the person:
     // "update the notice, Settings summary, alpha notice and draft terms").
     expect(notice).toContain(
       "from an iPhone, iPad or Android phone paired to it, the phone app opening, being set up, sending a message and answering a card",
@@ -1542,7 +1529,7 @@ describe("update indicator alignment", () => {
       }).toString();
       const token = /^cask "([^"]+)" do$/m.exec(cask)?.[1];
       expect(token).toBe(CASK_TOKENS[channel]);
-      // INF-1913: the offered command must name the tap as well as the generated
+      // The offered command must name the tap as well as the generated
       // cask, so pre-trust installations can upgrade on Homebrew 6 and later.
       expect(upgradeCommandFor(channel)).toBe(
         `brew update && brew upgrade --cask ${TAP.tap}/${token}`,

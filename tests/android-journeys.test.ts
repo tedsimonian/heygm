@@ -47,7 +47,7 @@ describe("a failed journey's words in the log", () => {
     // The failure's text is 628 lines, 65,536 characters.
     expect(lines.at(-1)).toBe(`  … ${628 - kept.length} more lines left out of the log`);
     expect(kept.at(-1)).toBe(
-      "12-16 03:06:14.306 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]",
+      "12-16 03:06:14.306 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-gm-phone-first-1, panel-card:phone-tally/note]",
     );
   });
 

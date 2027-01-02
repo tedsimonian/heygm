@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -15,14 +15,14 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const HEAD = "0123456789abcdef0123456789abcdef01234567";
 const WORDS = "Make the meter test stop flaking.";
 const BUILDER_REPORT =
   "Intent: the meter test passes ten runs in a row. What changed: src/meter.ts awaits the queue flush and its empty-state copy now says Later. Verified: pnpm test on the final commit. Risk: low. Not done: nothing.";
 
-// Outside report #564: a first mate started a review with an ask as a
+// Outside report #564: a GM started a review with an ask as a
 // constraint and a delivery note; the review's record kept both, and its
 // reviewer never read either.
 describe("a review started with constraints and a delivery note (#564)", () => {
@@ -32,9 +32,9 @@ describe("a review started with constraints and a delivery note (#564)", () => {
     const note = "The user wants today's file on the card.";
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
-      const { supervisor, repos, workspace } = setup(builder, { crewmates: [reviewer] });
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
+      const { supervisor, repos, workspace } = setup(builder, { helpers: [reviewer] });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
       const { taskId: builderId } = await supervisor.intake.commission({

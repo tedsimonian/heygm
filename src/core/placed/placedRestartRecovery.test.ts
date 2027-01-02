@@ -26,12 +26,12 @@ import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { backlogLeftLine } from "../orchestrator/hostOps";
 import { restartStanding, rowsWithStanding } from "../orchestrator/restartStanding";
 import { renderWake } from "../orchestrator/wakes";
-import { crewmatePlacedDir, crewmateSessionsDir } from "../paths";
+import { helperPlacedDir, helperSessionsDir } from "../paths";
 import { PlacedLedger } from "./placedLedger";
 import { PlacedSession } from "./placedSession";
 
-// Captain's lost-turn regression: after a work computer quits mid-turn,
-// steers, interrupts and a backlog restart must reach its crewmate again.
+// Person's lost-turn regression: after a work computer quits mid-turn,
+// steers, interrupts and a backlog restart must reach its helper again.
 // Real supervisor, database, persisted event ledger, paired connection and Pi;
 // only the model endpoint stands in. The report and tool-result boundary are
 // the real protocol readings that the incident's simpler restart test omitted.
@@ -101,7 +101,7 @@ describe("recovery after a work computer quits mid-turn", () => {
         // The tool result ended one model message, not the whole prompt.
         // Its kept checkpoint no longer contains that prompt's start event.
         await expect.poll(() => api.requests.length).toBe(requests + 2);
-        const ledger = new PlacedLedger(crewmatePlacedDir(at.home().paths, taskId));
+        const ledger = new PlacedLedger(helperPlacedDir(at.home().paths, taskId));
         const endedBefore = ledger.place().ended;
         // The work computer asks the model again without waiting for the home
         // to take in that message's end, so the home keeps its place after.
@@ -115,7 +115,7 @@ describe("recovery after a work computer quits mid-turn", () => {
         await at.restartComputer();
         await at.inReach(taskId);
         const home = at.home();
-        const caughtUp = new PlacedLedger(crewmatePlacedDir(home.paths, taskId));
+        const caughtUp = new PlacedLedger(helperPlacedDir(home.paths, taskId));
         await expect.poll(() => caughtUp.place().ended).toBeGreaterThan(endedBefore);
         // Ending the interrupted restored turn releases its original brief.
         // The real inbox starts that undelivered work again, rather than
@@ -124,11 +124,11 @@ describe("recovery after a work computer quits mid-turn", () => {
         expect(said(api.requests.at(-1))).toContain("Fix the footer.");
 
         if (action === "interrupt") {
-          await home.supervisor.sessions.interruptCrewmate(taskId, "interrupt");
+          await home.supervisor.sessions.interruptHelper(taskId, "interrupt");
           await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
         } else if (action === "backlog restart") {
           const result = home.supervisor.hostOps.moveToBacklog(taskId, {
-            actor: "captain",
+            actor: "person",
             via: "task-card",
             decision: null,
           });
@@ -137,12 +137,12 @@ describe("recovery after a work computer quits mid-turn", () => {
           await home.supervisor.starts.startQueuedNow(taskId);
         }
         if (action !== "backlog restart")
-          await home.supervisor.steer.steerCrewmate(taskId, "Fix the header too.", "captain");
+          await home.supervisor.steer.steerHelper(taskId, "Fix the header too.", "person");
         resumed.open();
         await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("The header is fixed.");
         if (action !== "backlog restart")
           expect(said(api.requests.at(-1))).toContain("Fix the header too.");
-        else expect(said(api.requests.at(-1))).toContain(backlogLeftLine("firstmate"));
+        else expect(said(api.requests.at(-1))).toContain(backlogLeftLine("gm"));
         expect(api.requests.length - requests).toBe(steps.length);
         expect(home.inbox.allFor(taskId)).toEqual([]);
         console.info(
@@ -165,7 +165,7 @@ describe("recovery after a work computer quits mid-turn", () => {
   );
 });
 
-// A model that left every level (docs/helper.md, "A model that left every
+// A model that left every level (docs/work-mode.md, "A model that left every
 // level"): the conversation a computer's restart opens again opens on the
 // model the task routed to, and the move is recorded only once that
 // computer answers it open on that model; a wait opens nothing there.
@@ -191,12 +191,12 @@ describe("reopening after a work computer restarts, when the task's model left e
     // A conversation opened anew, not one reattached to.
     expect(asked).toHaveBeenCalledWith(taskId, expect.any(String), false);
     const requests = api.requests.length;
-    await home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => api.requests.length).toBeGreaterThan(requests);
     expect(api.requests.at(-1)?.body.model).toBe(OTHER_MODEL);
   });
 
-  // INF-5438 round 11 finding 4: the reopen after that computer restarts asks
+  // An earlier task round 11 finding 4: the reopen after that computer restarts asks
   // it to say when an open left nothing new there; a routed pick it could not
   // open there is passed over - never committed - before the session is let
   // go, so the task's next open routes among the rest.
@@ -226,7 +226,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(at.bound.at(-1)?.provider).toBe(PROVIDER);
   });
 
-  // INF-5438 round 12 finding 4: a notOpened answer that arrives after this
+  // An earlier task round 12 finding 4: a notOpened answer that arrives after this
   // Mac let the session go changes nothing in the next selection.
   it("passes nothing over for a reopen's notOpened answer that arrives after its session went", async () => {
     const at = await world();
@@ -247,7 +247,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
       const answer = await ask(device, channel, args);
       if (
-        channel === "inf:session:open" &&
+        channel === "gm:session:open" &&
         (args as [{ spec: { reattach?: boolean } }])[0].spec.reattach !== true
       ) {
         home.supervisor.placedLetGo(taskId);
@@ -264,7 +264,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(passOver).not.toHaveBeenCalled();
   });
 
-  // INF-5438 round 11 finding 1: a context restart asks that computer for a
+  // An earlier task round 11 finding 1: a context restart asks that computer for a
   // fresh conversation, and it replaces the idle one it holds - opened with
   // the same model and contract - instead of answering it.
   it("opens a context restart's new conversation there in place of the one it holds", async () => {
@@ -286,7 +286,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(now).not.toBe(from);
   });
 
-  // INF-5438 round 11 finding 2: an older computer, which does not know a
+  // An earlier task round 11 finding 2: an older computer, which does not know a
   // fresh open, answers a context restart with the conversation it still
   // holds; the home confirms the conversation is another before any branch
   // accepts it, so that one takes no words and the restart stays on its lane.
@@ -333,7 +333,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(api.requests.length).toBe(requests);
   });
 
-  // INF-5438 round 7 finding 12: the real router, the home's read of that
+  // An earlier task round 7 finding 12: the real router, the home's read of that
   // computer's subscriptions and the computer's own sign-ins, joined. The
   // task's model leaves every level while it idles; after that computer
   // restarts, the next words reach the model a level holds, on an account
@@ -352,7 +352,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.restartComputer();
     await at.inReach(taskId);
     await expect.poll(() => home.decisions.latestRouting(taskId)?.model).toBe(SOL.id);
-    await home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("On GPT-6 Sol.");
     expect(api.requests.at(-1)?.body.model).toBe(SOL.id);
     expect(said(api.requests.at(-1))).toContain("Carry on.");
@@ -368,7 +368,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(rerouted(home, taskId)).toHaveLength(1);
   });
 
-  // INF-5438 round 11 finding 5, joined: that computer reads the starter's
+  // An earlier task round 11 finding 5, joined: that computer reads the starter's
   // account as spent and has no reading yet for the account bound to serve
   // GPT-6 Sol. The real router ranks GPT-6 Sol on its bound account alone, so
   // its allowance stays unknown and the next words reach it, never dropped on
@@ -388,7 +388,7 @@ describe("reopening after a work computer restarts, when the task's model left e
 
     await at.restartComputer();
     await at.inReach(taskId);
-    await home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("On GPT-6 Sol.");
     expect(api.requests.at(-1)?.body.model).toBe(SOL.id);
     expect(said(api.requests.at(-1))).toContain("Carry on.");
@@ -400,7 +400,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(rerouted(home, taskId)).toHaveLength(1);
   });
 
-  // INF-5438 round 12 findings 2 and 5, joined: a turn there ends at the
+  // An earlier task round 12 findings 2 and 5, joined: a turn there ends at the
   // context limit and the restart's fresh open there fails on the model it
   // keeps. The failure is said once; after this Mac restarts, a lane sweep
   // that meets the same failure gives the restart back with its attempt
@@ -423,7 +423,7 @@ describe("reopening after a work computer restarts, when the task's model left e
       const ask = target.devices.ask.bind(target.devices);
       vi.spyOn(target.devices, "ask").mockImplementation(async (device, channel, args) => {
         const [open] = args as [{ spec?: { fresh?: boolean; notOpened?: boolean } }];
-        if (channel === "inf:session:open" && open.spec?.fresh === true && failing) {
+        if (channel === "gm:session:open" && open.spec?.fresh === true && failing) {
           expect(open.spec.notOpened).toBe(true);
           refused += 1;
           return { notOpened: "This model is not served here right now." };
@@ -432,7 +432,7 @@ describe("reopening after a work computer restarts, when the task's model left e
       });
     };
     failFresh(home);
-    await home.supervisor.steer.steerCrewmate(taskId, "Read the next part.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Read the next part.", "person");
     await expect.poll(() => refused).toBeGreaterThanOrEqual(1);
     await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
     const couldNotOpen = () =>
@@ -491,7 +491,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(couldNotOpen()).toHaveLength(1);
   });
 
-  // INF-5438 round 7 findings 6 and 12: this Mac reattaches to the live
+  // An earlier task round 7 findings 6 and 12: this Mac reattaches to the live
   // conversation its computer holds on another model than its newest routing
   // names, so no open is confirmed; when that computer restarts, nothing
   // reopens on the model it held, and the next words open a conversation on
@@ -516,19 +516,19 @@ describe("reopening after a work computer restarts, when the task's model left e
       reasons: ["routed again"],
       facts: { kind: "routing-candidates", candidates: [], accountId: "acct_codex_sol" },
     });
-    await home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("Still live.");
     expect(api.requests.at(-1)?.body.model).toBe(STARTER.id);
 
     await at.restartComputer();
     await at.inReach(taskId);
     const requests = api.requests.length;
-    await home.supervisor.steer.steerCrewmate(taskId, "And the header.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "And the header.", "person");
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("On GPT-6 Sol.");
     expect(api.requests.slice(requests).map((request) => request.body.model)).toEqual([SOL.id]);
   });
 
-  // INF-5438 round 7 findings 2, 4, 5 and 12: GPT-6 Sol leaves its level
+  // An earlier task round 7 findings 2, 4, 5 and 12: GPT-6 Sol leaves its level
   // while that computer opens the conversation on it, and the starter is put
   // back. The open is refused: no move, routing row or note is written for
   // it, and the next words reach the starter, which a level holds again.
@@ -546,7 +546,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
       const [open] = args as [{ spec?: { reattach?: boolean; model?: { id: string } } }];
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:open" && open.spec?.reattach !== true && open.spec?.model) {
+      if (channel === "gm:session:open" && open.spec?.reattach !== true && open.spec?.model) {
         opened.push(open.spec.model.id);
         if (open.spec.model.id === SOL.id) {
           const slots = home.slots;
@@ -561,7 +561,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.inReach(taskId);
     await expect.poll(() => opened).toContain(SOL.id);
     const requests = api.requests.length;
-    await home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("Back on the starter.");
     expect(api.requests.slice(requests).map((request) => request.body.model)).toEqual([STARTER.id]);
     expect(rerouted(home, taskId)).toEqual([]);
@@ -569,7 +569,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(home.tasks.get(taskId)?.model ?? null).not.toBe(`${SOL.provider}/${SOL.id}`);
   });
 
-  // INF-5438 round 8 findings 1 and 13: the real router routes a resumed
+  // An earlier task round 8 findings 1 and 13: the real router routes a resumed
   // task off the starter after both computers restart; while the move to
   // GPT-6 Sol waits to commit, a second order arrives. Neither reaches any
   // model until the move commits, both then reach GPT-6 Sol, bound to the
@@ -607,10 +607,10 @@ describe("reopening after a work computer restarts, when the task's model left e
     });
     const requests = api.requests.length;
 
-    const first = home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    const first = home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => committing.mock.calls.length).toBe(1);
     // Neither waits on the move: each order takes its place behind it.
-    const second = home.supervisor.steer.steerCrewmate(taskId, "And the header.", "captain");
+    const second = home.supervisor.steer.steerHelper(taskId, "And the header.", "person");
     const swept = home.supervisor.watch.sweepTaskLane(taskId, Date.now());
     try {
       await expect
@@ -637,7 +637,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(rerouted(home, taskId)).toHaveLength(1);
   });
 
-  // INF-5438 round 8 finding 5: a conversation that computer opened and this
+  // An earlier task round 8 finding 5: a conversation that computer opened and this
   // Mac refused stays refused after this Mac restarts: the next open there
   // asks for a new conversation, never reattaching to the refused one, and
   // the next words reach the model a level holds.
@@ -654,7 +654,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     vi.spyOn(first.devices, "ask").mockImplementation(async (device, channel, args) => {
       const [open] = args as [{ spec?: { reattach?: boolean; model?: { id: string } } }];
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:open" && open.spec?.model?.id === SOL.id) {
+      if (channel === "gm:session:open" && open.spec?.model?.id === SOL.id) {
         first.slots?.setSlotMembership(`${SOL.provider}/${SOL.id}`, "medium", false);
         first.slots?.setSlotMembership(`${STARTER.provider}/${STARTER.id}`, "medium", true);
         solOpened = true;
@@ -681,21 +681,21 @@ describe("reopening after a work computer restarts, when the task's model left e
     const opens: boolean[] = [];
     const again = home.devices.ask.bind(home.devices);
     vi.spyOn(home.devices, "ask").mockImplementation((device, channel, args) => {
-      if (channel === "inf:session:open") {
+      if (channel === "gm:session:open") {
         const [open] = args as [{ spec: { reattach?: boolean } }];
         opens.push(open.spec.reattach === true);
       }
       return again(device, channel, args);
     });
     const requests = api.requests.length;
-    await home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("Back on the starter.");
     expect(opens).not.toContain(true);
     expect(api.requests.slice(requests).map((request) => request.body.model)).toEqual([STARTER.id]);
     expect(home.supervisor.moves.refusedThere(taskId)).toBe(false);
   });
 
-  // INF-5438 round 9 findings 1 and 9: this Mac quits while the move to
+  // An earlier task round 9 findings 1 and 9: this Mac quits while the move to
   // GPT-6 Sol waits to commit, after that computer opened the conversation.
   // The open was marked refused before it was asked, so the next open there
   // never reattaches to it unchecked: it opens anew, is accepted, and only
@@ -728,7 +728,7 @@ describe("reopening after a work computer restarts, when the task's model left e
       };
     });
     const requests = api.requests.length;
-    void first.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    void first.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => committing.mock.calls.length).toBe(1);
     expect(first.supervisor.moves.refusedThere(taskId)).toBe(true);
 
@@ -739,7 +739,7 @@ describe("reopening after a work computer restarts, when the task's model left e
       refusedAtStart = next.supervisor.moves.refusedThere(taskId);
       const ask = next.devices.ask.bind(next.devices);
       vi.spyOn(next.devices, "ask").mockImplementation((device, channel, args) => {
-        if (channel === "inf:session:open") {
+        if (channel === "gm:session:open") {
           const [open] = args as [{ spec: { reattach?: boolean } }];
           opens.push(open.spec.reattach === true);
         }
@@ -759,7 +759,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(home.supervisor.moves.refusedThere(taskId)).toBe(false);
   });
 
-  // INF-5438 round 9 findings 4, 7 and 9: the move's check cannot read what
+  // An earlier task round 9 findings 4, 7 and 9: the move's check cannot read what
   // that computer serves now, because it goes out of reach as it is asked.
   // The conversation takes no words, the order goes back with no attempt
   // spent, and the next pass opens again and delivers it once.
@@ -781,19 +781,19 @@ describe("reopening after a work computer restarts, when the task's model left e
     const ask = home.devices.ask.bind(home.devices);
     vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
       // Asked what it serves once the conversation opened, it does not answer.
-      if (channel === "inf:sign-ins:list" && armed) {
+      if (channel === "gm:sign-ins:list" && armed) {
         armed = false;
         unread += 1;
         throw new DeviceOutOfReachError();
       }
       const answer = await ask(device, channel, args);
       const [open] = args as [{ spec?: { reattach?: boolean; model?: { id: string } } }];
-      if (channel === "inf:session:open" && open.spec?.model?.id === SOL.id && failing)
+      if (channel === "gm:session:open" && open.spec?.model?.id === SOL.id && failing)
         armed = open.spec.reattach !== true;
       return answer;
     });
     const requests = api.requests.length;
-    await home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => unread).toBeGreaterThanOrEqual(1);
     const order = () => home.inbox.allFor(taskId).find((row) => row.text === "Carry on.");
     await home.supervisor.watch.sweepTaskLane(taskId, Date.now());
@@ -810,7 +810,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(rerouted(home, taskId)).toHaveLength(1);
   });
 
-  // INF-5438 round 10 finding 3: that computer opens the conversation, but
+  // An earlier task round 10 finding 3: that computer opens the conversation, but
   // its answer is lost on the way. Nothing was sent: the order goes back
   // with no attempt spent, what it may hold there stays refused, and the
   // next pass opens it, accepted, and delivers the words once.
@@ -832,7 +832,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
       const answer = await ask(device, channel, args);
       const [open] = args as [{ spec?: { reattach?: boolean; model?: { id: string } } }];
-      if (channel === "inf:session:open" && open.spec?.model?.id === SOL.id && losing) {
+      if (channel === "gm:session:open" && open.spec?.model?.id === SOL.id && losing) {
         if (open.spec.reattach !== true) {
           lost += 1;
           throw new DeviceOutOfReachError();
@@ -841,7 +841,7 @@ describe("reopening after a work computer restarts, when the task's model left e
       return answer;
     });
     const requests = api.requests.length;
-    await home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => lost).toBeGreaterThanOrEqual(1);
     const order = () => home.inbox.allFor(taskId).find((row) => row.text === "Carry on.");
     await home.supervisor.watch.sweepTaskLane(taskId, Date.now());
@@ -860,7 +860,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(rerouted(home, taskId)).toHaveLength(1);
   });
 
-  // INF-5438 round 10 finding 4: only that computer's typed answer that the
+  // An earlier task round 10 finding 4: only that computer's typed answer that the
   // open left nothing there passes GPT-6 Sol on its one account over, so the
   // task waits, said once; nothing reached the model.
   it("passes a model over only on that computer's answer that its open left nothing there", async () => {
@@ -881,18 +881,14 @@ describe("reopening after a work computer restarts, when the task's model left e
       const [open] = args as [
         { spec?: { reattach?: boolean; notOpened?: boolean; model?: { id: string } } },
       ];
-      if (
-        channel === "inf:session:open" &&
-        open.spec?.model?.id === SOL.id &&
-        !open.spec.reattach
-      ) {
+      if (channel === "gm:session:open" && open.spec?.model?.id === SOL.id && !open.spec.reattach) {
         notOpened.push(open.spec.notOpened === true);
         return { notOpened: "No sign-in here could open GPT-6 Sol." };
       }
       return ask(device, channel, args);
     });
     const requests = api.requests.length;
-    await home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => home.supervisor.moves.waitsForModel(taskId)).toBe(true);
     // It asked for that answer, once, and waits rather than open GPT-6 Sol again.
     expect(notOpened).toEqual([true]);
@@ -900,7 +896,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(rerouted(home, taskId)).toEqual([]);
   });
 
-  // INF-5438 round 7 findings 8 and 12: a reopen whose open is not accepted
+  // An earlier task round 7 findings 8 and 12: a reopen whose open is not accepted
   // keeps orders from the conversation it opened; the next order after it
   // waits for the conversation the next turn opens, and reaches the model once.
   it("sends an order after a reopen that did not open only to the conversation opened next", async () => {
@@ -922,7 +918,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.restartComputer();
     await expect.poll(() => letGo.mock.calls.length).toBe(1);
     expect(api.requests.length).toBe(requests);
-    await home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("Carrying on.");
     expect(
       api.requests.slice(requests).map((request) => said(request).includes("Carry on.")),
@@ -947,7 +943,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(api.requests.length).toBe(requests);
   });
 
-  // INF-5438 finding 7: a conversation let go of while its turn is still out
+  // A conversation let go of while its turn is still out
   // there lets that turn end through its own end first, so its words are
   // answered once and none is lost with the session.
   it("lets a task go only once the turn it is in has ended", async () => {
@@ -972,7 +968,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     }
   });
 
-  // INF-5438 finding 1: a resume asks the computer only to reattach first,
+  // A resume asks the computer only to reattach first,
   // and routes only once it answers that no conversation is held there, so
   // nothing new opens on a model that left every level.
   it("routes a resumed task only after its computer answers that it holds no conversation", async () => {
@@ -989,7 +985,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     const opens: { reattach: boolean; model?: string }[] = [];
     const ask = home.devices.ask.bind(home.devices);
     vi.spyOn(home.devices, "ask").mockImplementation((device, channel, args) => {
-      if (channel === "inf:session:open") {
+      if (channel === "gm:session:open") {
         const [open] = args as [{ spec: { reattach?: boolean; model?: { id: string } } }];
         opens.push({
           reattach: open.spec.reattach === true,
@@ -1013,7 +1009,7 @@ describe("reopening after a work computer restarts, when the task's model left e
         };
       });
 
-    await home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("On the other model.");
     expect(routed).toHaveBeenCalledTimes(1);
     expect(opens).toEqual([{ reattach: true }, { reattach: false, model: OTHER_MODEL }]);
@@ -1038,13 +1034,13 @@ describe("reopening after a work computer restarts, when the task's model left e
       passOver: () => {},
     });
 
-    await home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("Still on the first model.");
     expect(routed).not.toHaveBeenCalled();
     expect(api.requests.at(-1)?.body.model).toBe(MODEL);
   });
 
-  // INF-5438 round 6 finding 6: words sent while a reopen routes wait for
+  // An earlier task round 6 finding 6: words sent while a reopen routes wait for
   // that open; one that does not open sends them nowhere, and they reach the
   // model once, in the conversation the next turn opens after the let-go.
   it("holds words sent while a reopen routes, and sends them only once a conversation opens", async () => {
@@ -1075,7 +1071,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     try {
       await at.restartComputer();
       await expect.poll(() => asked.mock.calls.length).toBe(1);
-      await home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+      await home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
       routing.open();
       await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("Carrying on.");
       // Nothing reached the model before the conversation that did not open was let go.
@@ -1089,7 +1085,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     }
   });
 
-  // INF-5438 round 6 finding 4: the move records the account that computer
+  // An earlier task round 6 finding 4: the move records the account that computer
   // says it bound, never the one the home guessed.
   it("hands the move what that computer answers it opened on, never the account the home guessed", async () => {
     const at = await world();
@@ -1102,7 +1098,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     const ask = home.devices.ask.bind(home.devices);
     vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:open") {
+      if (channel === "gm:session:open") {
         const state = (answer as { state?: { model?: unknown; accountId?: unknown } }).state;
         if (state) opened.push({ model: state.model, accountId: state.accountId });
       }
@@ -1127,7 +1123,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     });
   });
 
-  // INF-5438 round 14 findings 1, 2 and 4: an older computer opens a
+  // An earlier task round 14 findings 1, 2 and 4: an older computer opens a
   // conversation again by itself after it removes words from outside, so
   // this Mac lets its own go first and the next words open one that is
   // checked as new; its record and this Mac's copy both lose the words.
@@ -1139,7 +1135,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.start(taskId);
     const home = at.home();
     await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
-    const here = crewmateSessionsDir(home.paths, taskId);
+    const here = helperSessionsDir(home.paths, taskId);
     const there = at.folders(taskId).sessions;
     await expect.poll(() => filesHolding(here, SECRET)).not.toEqual([]);
     const asked = recordAsks(home);
@@ -1150,22 +1146,22 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(await home.placed.deleteOutside(record, DUE)).toBe("changed");
     // This Mac let its conversation go before it asked, and asked no hold it cannot read.
     expect(letGo).toHaveBeenCalledWith(taskId, undefined, true);
-    const cleanup = asked.find((ask) => ask.channel === "inf:session:delete-outside");
+    const cleanup = asked.find((ask) => ask.channel === "gm:session:delete-outside");
     expect(cleanup?.args).not.toHaveProperty("0.holdReopen");
     expect(filesHolding(there, SECRET)).toEqual([]);
     expect(filesHolding(here, SECRET)).toEqual([]);
     expect(filesHolding(here, DUE_NOTE)).not.toEqual([]);
 
-    await home.supervisor.steer.steerCrewmate(taskId, "What did it say?", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "What did it say?", "person");
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("It was answered.");
     expect(said(api.requests.at(-1))).toContain(DUE_NOTE);
     expect(said(api.requests.at(-1))).not.toContain(SECRET);
   });
 
-  // INF-5438 round 14 findings 2 and 4: an open there still unanswered when a
+  // An earlier task round 14 findings 2 and 4: an open there still unanswered when a
   // cleanup comes due could give this Mac a conversation the cleanup lets go,
   // so the cleanup waits for it; the next pass lets go of the conversation
-  // this Mac then holds and opens it again routed, so after the captain took
+  // this Mac then holds and opens it again routed, so after the person took
   // the starter off its level the next words reach GPT-6 Sol, without the words.
   it("waits for an open there before a cleanup, then opens the conversation it let go routed", async () => {
     const at = await codexThere();
@@ -1178,22 +1174,22 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.start(taskId);
     const home = at.home();
     await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
-    const here = crewmateSessionsDir(home.paths, taskId);
+    const here = helperSessionsDir(home.paths, taskId);
     await expect.poll(() => filesHolding(here, SECRET)).not.toEqual([]);
     // The task's next open there waits for its answer.
     const answer = gate();
     let opens = 0;
     const asked = recordAsks(home, async (channel) => {
-      if (channel === "inf:session:open" && opens++ === 0) await answer.held;
+      if (channel === "gm:session:open" && opens++ === 0) await answer.held;
     });
     home.supervisor.placedLetGo(taskId);
-    const steered = home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    const steered = home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => opens).toBe(1);
     const record = home.tasks.get(taskId);
     if (!record) throw new Error("no task record");
 
     expect(await home.placed.deleteOutside(record, DUE)).toBe("waiting");
-    expect(asked.map((entry) => entry.channel)).not.toContain("inf:session:delete-outside");
+    expect(asked.map((entry) => entry.channel)).not.toContain("gm:session:delete-outside");
     answer.open();
     await steered;
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("Carried on.");
@@ -1204,14 +1200,14 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(filesHolding(at.folders(taskId).sessions, SECRET)).toEqual([]);
     expect(filesHolding(here, SECRET)).toEqual([]);
     await expect.poll(() => home.decisions.latestRouting(taskId)?.model).toBe(SOL.id);
-    await home.supervisor.steer.steerCrewmate(taskId, "And now?", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "And now?", "person");
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("On GPT-6 Sol.");
     expect(api.requests.at(-1)?.body.model).toBe(SOL.id);
     expect(said(api.requests.at(-1))).toContain(DUE_NOTE);
     expect(said(api.requests.at(-1))).not.toContain(SECRET);
   });
 
-  // INF-5438 round 15 findings 1 and 3: words sent while a cleanup's answer
+  // An earlier task round 15 findings 1 and 3: words sent while a cleanup's answer
   // is out wait for it, so none reaches the conversation it lets go; it opens
   // again routed, and the words reach GPT-6 Sol once, without the words removed.
   it("holds words sent during a cleanup until the conversation it lets go opens again routed", async () => {
@@ -1221,24 +1217,22 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.start(taskId);
     const home = at.home();
     await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
-    const here = crewmateSessionsDir(home.paths, taskId);
+    const here = helperSessionsDir(home.paths, taskId);
     await expect.poll(() => filesHolding(here, SECRET)).not.toEqual([]);
     starterLeft(home);
     const answer = gate();
     const asked = recordAsks(home, async (channel) => {
-      if (channel === "inf:session:delete-outside") await answer.held;
+      if (channel === "gm:session:delete-outside") await answer.held;
     });
     const record = home.tasks.get(taskId);
     if (!record) throw new Error("no task record");
     const requests = api.requests.length;
 
     const cleaning = home.placed.deleteOutside(record, DUE);
-    await expect
-      .poll(() => asked.map((ask) => ask.channel))
-      .toContain("inf:session:delete-outside");
-    const steered = home.supervisor.steer.steerCrewmate(taskId, "And now?", "captain");
+    await expect.poll(() => asked.map((ask) => ask.channel)).toContain("gm:session:delete-outside");
+    const steered = home.supervisor.steer.steerHelper(taskId, "And now?", "person");
     await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("running");
-    expect(asked.map((ask) => ask.channel)).not.toContain("inf:session:open");
+    expect(asked.map((ask) => ask.channel)).not.toContain("gm:session:open");
     expect(api.requests.length).toBe(requests);
 
     answer.open();
@@ -1255,7 +1249,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(rerouted(home, taskId)).toHaveLength(1);
   });
 
-  // INF-5438 round 15 findings 1 and 3: a cleanup whose answer is lost after
+  // An earlier task round 15 findings 1 and 3: a cleanup whose answer is lost after
   // that computer acted may have let the conversation go there, so this Mac
   // opens it again routed before any words go; the next pass finishes this
   // Mac's copy.
@@ -1266,12 +1260,12 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.start(taskId);
     const home = at.home();
     await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
-    const here = crewmateSessionsDir(home.paths, taskId);
+    const here = helperSessionsDir(home.paths, taskId);
     await expect.poll(() => filesHolding(here, SECRET)).not.toEqual([]);
     starterLeft(home);
     let lose = true;
     recordAsks(home, async (channel) => {
-      if (channel !== "inf:session:delete-outside" || !lose) return;
+      if (channel !== "gm:session:delete-outside" || !lose) return;
       lose = false;
       throw new Error("The connection dropped.");
     });
@@ -1281,7 +1275,7 @@ describe("reopening after a work computer restarts, when the task's model left e
 
     await expect(home.placed.deleteOutside(record, DUE)).rejects.toThrow("The connection dropped.");
     expect(filesHolding(at.folders(taskId).sessions, SECRET)).toEqual([]);
-    await home.supervisor.steer.steerCrewmate(taskId, "And now?", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "And now?", "person");
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("On GPT-6 Sol.");
     const sent = api.requests.slice(requests);
     expect(sent.map((request) => request.body.model)).toEqual([SOL.id]);
@@ -1293,7 +1287,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(filesHolding(here, SECRET)).toEqual([]);
   });
 
-  // INF-5438 round 15 findings 2 and 3: the conversation an older computer
+  // An earlier task round 15 findings 2 and 3: the conversation an older computer
   // opens again by itself after a cleanup is never reattached to, so once the
   // starter left its level the next words route to GPT-6 Sol, which that
   // computer serves, rather than wait for its update.
@@ -1305,7 +1299,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.start(taskId);
     const home = at.home();
     await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
-    const here = crewmateSessionsDir(home.paths, taskId);
+    const here = helperSessionsDir(home.paths, taskId);
     await expect.poll(() => filesHolding(here, SECRET)).not.toEqual([]);
     starterLeft(home);
     const record = home.tasks.get(taskId);
@@ -1319,7 +1313,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.restartHome();
     await at.inReach(taskId);
     const after = at.home();
-    await after.supervisor.steer.steerCrewmate(taskId, "And now?", "captain");
+    await after.supervisor.steer.steerHelper(taskId, "And now?", "person");
     await expect.poll(() => after.tasks.get(taskId)?.outcome).toBe("On GPT-6 Sol.");
     const sent = api.requests.slice(requests);
     expect(sent.map((request) => request.body.model)).toEqual([SOL.id]);
@@ -1330,7 +1324,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(rerouted(after, taskId)).toHaveLength(1);
   });
 
-  // INF-5438 round 16 findings 1 and 3: that computer restarts while a
+  // An earlier task round 16 findings 1 and 3: that computer restarts while a
   // cleanup's answer is out, so this Mac asks to open the conversation again
   // then; the cleanup's answer lets that open go, it is the one reopen, routed
   // to GPT-6 Sol, and the words sent meanwhile reach GPT-6 Sol once.
@@ -1345,7 +1339,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     const answer = gate();
     let answeredThere = false;
     const asked = recordAsks(home, async (channel) => {
-      if (channel !== "inf:session:delete-outside") return;
+      if (channel !== "gm:session:delete-outside") return;
       answeredThere = true;
       await answer.held;
     });
@@ -1359,8 +1353,8 @@ describe("reopening after a work computer restarts, when the task's model left e
     await expect.poll(() => answeredThere).toBe(true);
     await at.restartComputer();
     await expect.poll(() => reopens.mock.calls.some(([id]) => id === taskId)).toBe(true);
-    const steered = home.supervisor.steer.steerCrewmate(taskId, "And now?", "captain");
-    expect(asked.map((ask) => ask.channel)).not.toContain("inf:session:open");
+    const steered = home.supervisor.steer.steerHelper(taskId, "And now?", "person");
+    expect(asked.map((ask) => ask.channel)).not.toContain("gm:session:open");
 
     answer.open();
     expect(await cleaning).toBe("unchanged");
@@ -1373,7 +1367,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.inReach(taskId);
   });
 
-  // INF-5438 round 16 findings 2 and 3: words already held because an older
+  // An earlier task round 16 findings 2 and 3: words already held because an older
   // computer holds the conversation open, waiting for its update, go once its
   // cleanup marks what it holds refused: they route to GPT-6 Sol, which that
   // computer serves, unspent before and delivered once.
@@ -1390,7 +1384,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     const home = at.home();
     starterLeft(home);
     const requests = api.requests.length;
-    await home.supervisor.steer.steerCrewmate(taskId, "And now?", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "And now?", "person");
     const order = () => home.inbox.allFor(taskId).find((row) => row.text === "And now?");
     await expect.poll(() => home.supervisor.moves.modelWaitCause(taskId)).toBe("update");
     expect(order()).toMatchObject({ deliveredAt: null, attempts: 0 });
@@ -1408,7 +1402,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(rerouted(home, taskId)).toHaveLength(1);
   });
 
-  // INF-5438 round 17 findings 1 and 2: the conversation there stopped but
+  // An earlier task round 17 findings 1 and 2: the conversation there stopped but
   // this Mac's turn has not ended, so an older computer's cleanup waits
   // without marking that conversation refused or leaving a release for the
   // turn's end; words queued meanwhile go once to the conversation still
@@ -1428,9 +1422,9 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.start(taskId);
     const home = at.home();
     await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
-    const here = crewmateSessionsDir(home.paths, taskId);
+    const here = helperSessionsDir(home.paths, taskId);
     const there = at.folders(taskId).sessions;
-    void home.supervisor.steer.steerCrewmate(taskId, "Go on.", "captain");
+    void home.supervisor.steer.steerHelper(taskId, "Go on.", "person");
     await expect.poll(() => api.openRequests()).toBe(1);
     starterLeft(home);
     const queued = home.inbox.enqueue(taskId, "And now?");
@@ -1456,7 +1450,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(await home.placed.deleteOutside(record, DUE)).toBe("changed");
     expect(filesHolding(there, SECRET)).toEqual([]);
     expect(filesHolding(here, SECRET)).toEqual([]);
-    await home.supervisor.steer.steerCrewmate(taskId, "Anything else?", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "Anything else?", "person");
     await expect.poll(() => api.requests.length).toBe(requests + 2);
     const next = api.requests[requests + 1];
     expect(next?.body.model).toBe(SOL.id);
@@ -1464,7 +1458,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(said(next)).not.toContain(SECRET);
   });
 
-  // INF-5438 round 18 findings 1 and 3: an older computer's cleanup that
+  // An earlier task round 18 findings 1 and 3: an older computer's cleanup that
   // comes while the task's next open is still being prepared here, before it
   // asks that computer, leaves that open alone: it opens once the cleanup has
   // answered, and its words reach the model once without the removed words.
@@ -1476,7 +1470,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.start(taskId);
     const home = at.home();
     await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
-    const here = crewmateSessionsDir(home.paths, taskId);
+    const here = helperSessionsDir(home.paths, taskId);
     const there = at.folders(taskId).sessions;
     await expect.poll(() => filesHolding(here, SECRET)).not.toEqual([]);
     home.supervisor.placedLetGo(taskId);
@@ -1490,7 +1484,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     });
     const letGo = vi.spyOn(home.supervisor, "placedLetGo");
     const requests = api.requests.length;
-    const steered = home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
+    const steered = home.supervisor.steer.steerHelper(taskId, "Carry on.", "person");
     await expect.poll(() => preparing.mock.calls.length).toBe(1);
     const record = home.tasks.get(taskId);
     if (!record) throw new Error("no task record");
@@ -1507,7 +1501,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(filesHolding(here, SECRET)).toEqual([]);
   });
 
-  // INF-5438 round 19 and 20 findings: that computer answered the open of a
+  // An earlier task round 19 and 20 findings: that computer answered the open of a
   // conversation the lane sweep resumed for an order it claimed, but this
   // Mac has not yet accepted it when the cleanup comes. The cleanup waits
   // and lets nothing go; the claimed order spends its one attempt only on
@@ -1525,7 +1519,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.start(taskId);
     const home = at.home();
     await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
-    const here = crewmateSessionsDir(home.paths, taskId);
+    const here = helperSessionsDir(home.paths, taskId);
     const there = at.folders(taskId).sessions;
     await expect.poll(() => filesHolding(here, SECRET)).not.toEqual([]);
     home.supervisor.placedLetGo(taskId);
@@ -1550,7 +1544,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     if (!record) throw new Error("no task record");
 
     expect(await home.placed.deleteOutside(record, DUE)).toBe("waiting");
-    // INF-17555: a saved attachment that computer was not asked to remove stays to be tried again.
+    // A saved attachment that computer was not asked to remove stays to be tried again.
     const attachment = "0123456789abcdef-invoice-2214.pdf";
     expect(await home.placed.deleteOutside(record, DUE, [attachment])).toEqual({
       visit: "waiting",
@@ -1573,7 +1567,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(filesHolding(there, SECRET)).toEqual([]);
     expect(filesHolding(here, SECRET)).toEqual([]);
     const next = api.requests.length;
-    await home.supervisor.steer.steerCrewmate(taskId, "And now?", "captain");
+    await home.supervisor.steer.steerHelper(taskId, "And now?", "person");
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("Still here.");
     expect(said(api.requests[next])).toContain("And now?");
     expect(said(api.requests[next])).not.toContain(SECRET);

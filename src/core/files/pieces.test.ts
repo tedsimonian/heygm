@@ -5,7 +5,7 @@ import { expectBytesEqual } from "../../../tests/helpers/expectBytes";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { writePiece } from "./pieces";
 
-// INF-8661 part 10: every computer receives a file sent in pieces through one
+// Every computer receives a file sent in pieces through one
 // receive that refuses a gap or an overrun and writes each piece whole.
 const RECORDING = readFileSync("tests/fixtures/demo/moving-box.mp4");
 const HALF = Math.floor(RECORDING.length / 2);

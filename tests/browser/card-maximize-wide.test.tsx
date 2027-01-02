@@ -7,12 +7,12 @@ import { seededHome } from "./freshHome";
 import { bodyDrawn, inCardBody, showCard, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
-// INF-10197's approved plan, question 4 (Widen): a maximized card in a wide
+// An approved plan, question 4 (Widen): a maximized card in a wide
 // window no longer reads in its top left corner. Prose keeps its 66ch measure
 // and a drawing its own width, both centred; tables, code and pictures in the
-// reading flow take more room, up to a limit, centred. The captain's answers
-// on INF-10399's review: one in a folded section or a panel stays in its box,
-// and a preview keeps the Full card's 1,040 px, centred. The captain's rule beside
+// reading flow take more room, up to a limit, centred. The person's answers
+// on a review: one in a folded section or a panel stays in its box,
+// and a preview keeps the Full card's 1,040 px, centred. The person's rule beside
 // it all: nothing scales the card, so type keeps the size the display setting
 // and the app's Size give it.
 
@@ -38,18 +38,18 @@ const READING_BODY =
   `<table><tr><th>Plan</th><th>Ships</th></tr><tr><td>One</td><td>Tuesday</td></tr></table>` +
   `<pre>pnpm-release-plan-two</pre>` +
   `<img src="${PICTURE_SRC}" alt="The release calendar" width="${PICTURE}" height="400">` +
-  `<div class="inf-row"><img data-in-row src="${PICTURE_SRC}" alt="The calendar beside its note" width="${PICTURE}" height="400"><p>Billing.</p></div>` +
+  `<div class="gm-row"><img data-in-row src="${PICTURE_SRC}" alt="The calendar beside its note" width="${PICTURE}" height="400"><p>Billing.</p></div>` +
   `<table data-fixed style="table-layout:fixed"><thead><tr><th>Before</th><th>After</th></tr></thead><tbody><tr>` +
   `<td><figure style="margin:0"><img data-in-cell src="${TALL_SRC}" alt="The calendar before" width="${PICTURE}" height="${PICTURE}"></figure></td>` +
   `<td><figure style="margin:0"><img src="${SMALL_SRC}" alt="The calendar after" width="800" height="200"></figure></td>` +
   `</tr></tbody></table>` +
   `<details open><summary>Evidence</summary><table data-folded><tr><th>Plan</th><th>Ships</th></tr><tr><td>Two</td><td>Tuesday</td></tr></table></details>` +
-  `<div class="inf-panel"><pre data-paneled>${"pnpm-release-plan-two;".repeat(12)}</pre></div>` +
+  `<div class="gm-panel"><pre data-paneled>${"pnpm-release-plan-two;".repeat(12)}</pre></div>` +
   `<details open><summary>Earlier</summary><section><table data-nested><tr><th>Plan</th><th>Ships</th></tr><tr><td>One</td><td>Monday</td></tr></table></section></details>` +
-  `<section class="inf-panel"><pre data-sectioned>${"pnpm-release-plan-one;".repeat(12)}</pre></section>` +
+  `<section class="gm-panel"><pre data-sectioned>${"pnpm-release-plan-one;".repeat(12)}</pre></section>` +
   `<section><table data-in-section><tr><th>Plan</th><th>Ships</th></tr><tr><td>Three</td><td>Friday</td></tr></table></section>` +
   `<table data-own-width><tr><th>Before</th><th>After</th></tr><tr><td><code>${UNBROKEN}</code></td><td><code>${UNBROKEN}</code></td></tr></table>`;
-// The first mate's revision after the captain saw the card: a new paragraph and a
+// The GM's revision after the person saw the card: a new paragraph and a
 // new table, each drawn with a change bar.
 const REVISED_BODY = `${READING_BODY}<p data-new>Login ships with billing.</p><table data-new><tr><td>Login</td><td>Tuesday</td></tr></table>`;
 const PREVIEW_BODY = `<style>.page { display: grid; grid-template-columns: 200px 1fr; }</style><div class="page"><nav>Releases</nav><p>Release page</p></div>`;
@@ -79,10 +79,10 @@ function readBody(selectors: string[]): Read {
   }
   return {
     boxes,
-    marked: document.documentElement.getAttribute("data-inf-maximized"),
-    barOverlap: [...document.querySelectorAll<HTMLElement>("[data-inf-bar]")].map((bar) => {
+    marked: document.documentElement.getAttribute("data-gm-maximized"),
+    barOverlap: [...document.querySelectorAll<HTMLElement>("[data-gm-bar]")].map((bar) => {
       const anchor = bar.style.getPropertyValue("position-anchor");
-      const part = [...document.querySelectorAll("[data-inf-changed]")].find(
+      const part = [...document.querySelectorAll("[data-gm-changed]")].find(
         (changed) => getComputedStyle(changed).getPropertyValue("anchor-name") === anchor,
       ) as Element;
       return bar.getBoundingClientRect().right - part.getBoundingClientRect().left;
@@ -155,11 +155,11 @@ test("a maximized card in a wide window centres its text and drawing and widens 
     "table[data-fixed] td + td",
     "details",
     "table[data-folded]",
-    "div.inf-panel",
+    "div.gm-panel",
     "pre[data-paneled]",
     "details:has(table[data-nested])",
     "table[data-nested]",
-    "section.inf-panel",
+    "section.gm-panel",
     "pre[data-sectioned]",
     "table[data-in-section]",
     "table[data-own-width]",
@@ -200,9 +200,9 @@ test("a maximized card in a wide window centres its text and drawing and widens 
   // A table in a folded section and code in a panel stay inside their box.
   for (const [inner, outer] of [
     ["table[data-folded]", "details"],
-    ["pre[data-paneled]", "div.inf-panel"],
+    ["pre[data-paneled]", "div.gm-panel"],
     ["table[data-nested]", "details:has(table[data-nested])"],
-    ["pre[data-sectioned]", "section.inf-panel"],
+    ["pre[data-sectioned]", "section.gm-panel"],
   ] as const) {
     const { left, width } = wide.boxes[inner] as Across;
     const box = wide.boxes[outer] as Across;

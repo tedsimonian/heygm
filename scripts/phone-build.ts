@@ -1,5 +1,5 @@
 /**
- * INF-6039's plan, part 1: one phone app build for testing, shared among the jobs of one phone check.
+ * A plan, part 1: one phone app build for testing, shared among the jobs of one phone check.
  *
  * A dealt request's first job builds the app for testing in a step of its own (`node scripts/phone-build.ts --out
  * <folder>`) and shares the folder as an artifact of its run; a job of the same check that starts after that looks for
@@ -63,7 +63,7 @@ type GateHostEnv = Pick<typeof import("../src/core/hostEnv.ts"), "hostEnv" | "sh
  *
  * `packageFetch` is laid over `env` for the two resolution steps alone (`swiftPackageResolveArguments`,
  * `phonePackageResolveArguments`): the shell's key beside the route (`shellScriptEnv`), so an empty package cache fills
- * through the app's git route (docs/forge.md, "Crew git through the app"). Without a task shell's key, as in CI, it is
+ * through the app's git route (docs/forge.md, "Studio git through the app"). Without a task shell's key, as in CI, it is
  * empty and git reaches the packages' host as it finds it.
  */
 export function phoneGateEnvs(core: GateHostEnv, home: string): { env: NodeJS.ProcessEnv; packageFetch: Record<string, string> } {

@@ -29,8 +29,8 @@ const FINAL_SIGMA = /ς/gu;
  * sigma included, without accents, with curly quotes and apostrophes read
  * as plain ones (as task search reads them, `foldForSearch`) and any space
  * as a plain space.
- * A run of spaces reads as one, as a page draws the spaces in its source
- * (INF-8431): readers hand out a text node's raw characters, not the words
+ * A run of spaces reads as one, as a page draws the spaces in its source:
+ * readers hand out a text node's raw characters, not the words
  * drawn, so the run is folded here for every reader and for the typed words.
  * `from[i]` and `to[i]` give where the folded character `i` came from in
  * the original text, so a match maps back to the words as drawn; a folded

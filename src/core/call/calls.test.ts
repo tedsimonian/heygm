@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type Card, cardSchema } from "@shared/cards";
 import { callChannels } from "@shared/channels/call";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import { KEYBOARD_COMMANDS } from "@shared/keyboardCommands";
 import {
@@ -29,7 +29,7 @@ import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import type { CallCard } from "./callCards";
-import { type CallFirstMate, Calls, callCapabilities, LIVE_VOICE_CALL_PURPOSE } from "./calls";
+import { type CallGm, Calls, callCapabilities, LIVE_VOICE_CALL_PURPOSE } from "./calls";
 import { callTraces } from "./callTrace";
 import type { LiveVoiceKeys } from "./liveVoiceKeys";
 import {
@@ -41,10 +41,10 @@ import type { VoiceCardHost } from "./voiceCardActs";
 import { VoiceStandIn } from "./voiceStandIn";
 
 /**
- * INF-13678, from the captain's words: a call should "feel like a phone call
- * with the first mate", the first mate "needs to be aware of what card i'm
+ * From the person's words: a call should "feel like a phone call
+ * with the GM", the GM "needs to be aware of what card i'm
  * looking at, and able to take immediate actions", and "the voice model IS
- * the first mate". Each test runs the real call service and Grok Voice
+ * the GM". Each test runs the real call service and Grok Voice
  * adapter against a stand-in for xAI's realtime address, so it shows what
  * the app sends and does, never what a real voice model says.
  */
@@ -53,7 +53,7 @@ const MERGE_CARD = cardSchema.parse({
   id: "card-merge-footer",
   title: "Merge the footer fix?",
   body: "<p>The footer no longer overlaps the last card on small windows.</p>",
-  author: "crewmate",
+  author: "helper",
   meta: "Fix the footer overlap",
   priority: 1,
   status: "ready",
@@ -68,7 +68,7 @@ const RELEASE_NOTE = cardSchema.parse({
   id: "card-release-note",
   title: "Release 0.29 is out",
   body: "<p>The phone apps caught up to 0.29.</p>",
-  author: "firstmate",
+  author: "gm",
   meta: "HeyGM",
   priority: 1,
   status: "ready",
@@ -84,7 +84,7 @@ const LISTED: CallCard[] = [
     id: MERGE_CARD.id,
     title: MERGE_CARD.title,
     task: "Fix the footer overlap",
-    key: "INF-15233",
+    key: "HGM-15233",
     place: { place: "on_stack" },
   },
   { id: RELEASE_NOTE.id, title: RELEASE_NOTE.title, place: { place: "aside" } },
@@ -111,7 +111,7 @@ const NO_OTHER_ACCOUNTS: Pick<LiveVoiceModelsOptions, "bedrock" | "openAi" | "op
   openRouter: { accounts: () => [], key: async () => undefined },
 };
 
-type Converse = Parameters<CallFirstMate["converse"]>[0];
+type Converse = Parameters<CallGm["converse"]>[0];
 
 let standIn: VoiceStandIn;
 let grokUrl: string;
@@ -119,7 +119,7 @@ let settings: SettingsStore;
 let models: LiveVoiceModels;
 let callsOptions: ConstructorParameters<typeof Calls>[0];
 let usage: { taskId: string; accountId?: string; model: { provider: string; id: string } }[];
-let listeners: ((event: FmEvent) => void)[];
+let listeners: ((event: GmEvent) => void)[];
 let asked: Converse[];
 let spokenAnswers: string[][];
 let calls: Calls;
@@ -127,7 +127,7 @@ let heard: CallLive[];
 let listed: CallCard[];
 let gone: (() => void) | undefined;
 
-const broadcast = (event: FmEvent) => {
+const broadcast = (event: GmEvent) => {
   for (const listener of listeners) listener(event);
 };
 
@@ -183,7 +183,7 @@ beforeEach(async () => {
   let asks = 0;
   callsOptions = {
     voices: models,
-    firstMate: {
+    gm: {
       converse: async (turn) => {
         asked.push(turn);
         turn.onAsk(`ask-${++asks}`);
@@ -243,7 +243,7 @@ describe("a call", () => {
     calls.end(callId);
   });
 
-  it("follows the card in front as the captain moves between cards", async () => {
+  it("follows the card in front as the person moves between cards", async () => {
     const callId = await startCall(MERGE_CARD.id);
     calls.card(callId, RELEASE_NOTE.id);
     await until(
@@ -261,7 +261,7 @@ describe("a call", () => {
     calls.end(callId);
   });
 
-  it("sends a spoken request to the first mate marked spoken, with the card in front, and speaks its reply", async () => {
+  it("sends a spoken request to the GM marked spoken, with the card in front, and speaks its reply", async () => {
     const callId = await startCall(MERGE_CARD.id);
     const toolCall = standIn.askForWork("Merge it");
 
@@ -273,7 +273,7 @@ describe("a call", () => {
     );
 
     broadcast({ type: "user_turn", text: "Merge it", spoken: true, askId: "ask-1" });
-    broadcast({ type: "firstmate_reply", text: "Merged the footer fix.", askId: "ask-1" });
+    broadcast({ type: "gm_reply", text: "Merged the footer fix.", askId: "ask-1" });
 
     const output = await until(
       () =>
@@ -294,14 +294,14 @@ describe("a call", () => {
       "the voice asked to speak the reply",
     );
     await until(
-      () => heard.find((live) => live.kind === "words" && live.who === "first-mate"),
+      () => heard.find((live) => live.kind === "words" && live.who === "gm"),
       "the spoken reply's words",
     );
     expect(heard.filter((live) => live.kind === "working").at(-1)).toMatchObject({ open: 0 });
     calls.end(callId);
   });
 
-  // INF-14711: a reply counted as no answer once spoken, so a retry turn held the next request.
+  // A reply counted as no answer once spoken, so a retry turn held the next request.
   it("counts a reply handed to the live voice as the answer to every message it answers", async () => {
     const callId = await startCall();
     standIn.askForWork("What waits for me?");
@@ -311,7 +311,7 @@ describe("a call", () => {
     broadcast({ type: "user_turn", text: "What waits for me?", spoken: true, askId: "ask-1" });
     broadcast({ type: "user_turn", text: "And on the PC?", spoken: true, askId: "ask-2" });
 
-    broadcast({ type: "firstmate_reply", text: "Two cards wait; the PC is idle.", askId: "ask-2" });
+    broadcast({ type: "gm_reply", text: "Two cards wait; the PC is idle.", askId: "ask-2" });
     expect(spokenAnswers).toEqual([["ask-1", "ask-2"]]);
     calls.end(callId);
   });
@@ -323,12 +323,12 @@ describe("a call", () => {
     broadcast({ type: "user_turn", text: "What waits for me?", spoken: true, askId: "ask-1" });
 
     gone?.();
-    broadcast({ type: "firstmate_reply", text: "Two cards wait for you.", askId: "ask-1" });
+    broadcast({ type: "gm_reply", text: "Two cards wait for you.", askId: "ask-1" });
     expect(spokenAnswers).toEqual([]);
   });
 
-  // INF-14711: the captain chose "Let the first mate speak mid-turn, told to answer first".
-  it("speaks an answer said before the first mate's turn ends once, and not the turn's closing line again", async () => {
+  // The person chose "Let the GM speak mid-turn, told to answer first".
+  it("speaks an answer said before the GM's turn ends once, and not the turn's closing line again", async () => {
     const callId = await startCall();
     const first = standIn.askForWork("What waits for me?");
     await until(() => asked[0], "the request reaching the GM");
@@ -336,7 +336,7 @@ describe("a call", () => {
 
     expect(calls.say("ask-1", "Two cards wait for you.")).toBe(true);
     broadcast({
-      type: "firstmate_reply",
+      type: "gm_reply",
       text: "Answered and steered the footer fix.",
       askId: "ask-1",
     });
@@ -347,7 +347,7 @@ describe("a call", () => {
     const second = standIn.askForWork("And on the PC?");
     await until(() => asked[1], "the second request reaching the GM");
     broadcast({ type: "user_turn", text: "And on the PC?", spoken: true, askId: "ask-2" });
-    broadcast({ type: "firstmate_reply", text: "The PC is idle.", askId: "ask-2" });
+    broadcast({ type: "gm_reply", text: "The PC is idle.", askId: "ask-2" });
     const outputs = () =>
       standIn.received.flatMap((message) =>
         message.type === "conversation.item.create" &&
@@ -363,14 +363,14 @@ describe("a call", () => {
     calls.end(callId);
   });
 
-  it("says nothing for words the first mate said with no call on", () => {
+  it("says nothing for words the GM said with no call on", () => {
     expect(calls.say("ask-1", "Two cards wait for you.")).toBe(false);
   });
 
-  it("answers a request at once when nothing reached the first mate", async () => {
+  it("answers a request at once when nothing reached the GM", async () => {
     calls = new Calls({
       voices: models,
-      firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+      gm: { converse: async () => {}, spokenOnCall: () => {} },
       card: (id) => CARDS.get(id),
       onEvent: () => () => {},
       recordUsage: () => {},
@@ -395,10 +395,10 @@ describe("a call", () => {
     let sends = 0;
     calls = new Calls({
       voices: models,
-      firstMate: {
+      gm: {
         converse: (turn) => {
           turn.onAsk(`ask-${++sends}`);
-          // The first message stays with the first mate; the second fails to send.
+          // The first message stays with the GM; the second fails to send.
           return sends === 1 ? new Promise(() => {}) : Promise.reject(new Error("send failed"));
         },
         spokenOnCall: () => {},
@@ -424,8 +424,8 @@ describe("a call", () => {
     calls.end(callId);
   });
 
-  // INF-15560: "show me the next important card" reached the first mate as "Show me the next.",
-  // and the captain chose to replace the cut-off row with the whole request.
+  // "show me the next important card" reached the GM as "Show me the next.",
+  // and the person chose to replace the cut-off row with the whole request.
   it("sends words that finish the voice's last request as that message's replacement, and speaks one result for both", async () => {
     const callId = await startCall();
     const first = standIn.askForWork("Show me the next.");
@@ -447,13 +447,13 @@ describe("a call", () => {
     });
     // The first part was withdrawn unread: its typed line answers no request.
     broadcast({
-      type: "firstmate_reply",
+      type: "gm_reply",
       text: m.shellLastTurnRevertedUnread(),
       eligibility: "completed",
       withdrawn: true,
       askId: "ask-1",
     });
-    broadcast({ type: "firstmate_reply", text: "The next card is in front.", askId: "ask-2" });
+    broadcast({ type: "gm_reply", text: "The next card is in front.", askId: "ask-2" });
     const outputs = () =>
       standIn.received.flatMap((message) =>
         message.type === "conversation.item.create" &&
@@ -490,9 +490,9 @@ describe("a call", () => {
     calls.end(callId);
   });
 
-  // INF-15560: on the call replay, Grok Voice flagged this new request as finishing the
+  // On the call replay, Grok Voice flagged this new request as finishing the
   // answered question before it, which would take that question back.
-  it("replaces no message the first mate already answered, though the voice says the request finishes it", async () => {
+  it("replaces no message the GM already answered, though the voice says the request finishes it", async () => {
     const callId = await startCall();
     standIn.askForWork("Who's working on dark mode?");
     await until(() => asked[0], "the question reaching the GM");
@@ -503,7 +503,7 @@ describe("a call", () => {
       askId: "ask-1",
     });
     broadcast({
-      type: "firstmate_reply",
+      type: "gm_reply",
       text: "Nobody yet; dark mode is still queued.",
       askId: "ask-1",
     });
@@ -516,7 +516,7 @@ describe("a call", () => {
     calls.end(callId);
   });
 
-  it("carries the captain's speech to the voice and the voice's speech to the window", async () => {
+  it("carries the person's speech to the voice and the voice's speech to the window", async () => {
     const callId = await startCall();
     const pcm = Buffer.from([1, 0, 2, 0, 3, 0]).toString("base64");
     calls.audio(callId, pcm);
@@ -529,7 +529,7 @@ describe("a call", () => {
     standIn.say("Two cards wait for you.");
     await until(() => heard.find((live) => live.kind === "audio"), "the voice's audio");
     expect(heard.find((live) => live.kind === "words")).toMatchObject({
-      who: "first-mate",
+      who: "gm",
       text: "Two cards wait for you.",
     });
 
@@ -554,7 +554,7 @@ describe("a call", () => {
     calls.end(callId);
   });
 
-  it("ends when the captain hangs up, the window goes or xAI closes it", async () => {
+  it("ends when the person hangs up, the window goes or xAI closes it", async () => {
     let callId = await startCall();
     calls.end(callId);
     expect(heard.at(-1)).toMatchObject({ kind: "state", state: "ended", ended: "hung-up" });
@@ -575,14 +575,14 @@ describe("a call", () => {
     expect(heard.at(-1)).toMatchObject({ ended: "provider-closed" });
   });
 
-  // INF-16277's plan, part iphone-call-speaker: "the home's call-start trace records which output each phone app played
+  // A plan, part iphone-call-speaker: "the home's call-start trace records which output each phone app played
   // the voice on", by its kind alone, never a device name.
   it("keeps where the phone plays the voice in the call's trace, for this call alone", async () => {
     const dir = await mkdtemp(join(tmpdir(), "call-output-"));
     try {
       const traced = new Calls({
         voices: models,
-        firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+        gm: { converse: async () => {}, spokenOnCall: () => {} },
         card: () => undefined,
         onEvent: () => () => {},
         recordUsage: () => {},
@@ -612,7 +612,7 @@ describe("a call", () => {
       expect(lines.at(-1)?.event).toBe("end");
       const outputs = lines.filter((line) => line.event === "output").map((line) => line.kind);
       expect(outputs).toEqual(["earpiece", "loudspeaker"]);
-      const request = callChannels["inf:call:output"].request;
+      const request = callChannels["gm:call:output"].request;
       expect(request.safeParse([started.callId, "AirPods Pro"]).success).toBe(false);
     } finally {
       await rm(dir, { recursive: true, force: true });
@@ -705,10 +705,10 @@ const resultOf = (toolCall: string) =>
 const movesHeard = () => heard.flatMap((live) => (live.kind === "move" ? [live] : []));
 
 /**
- * INF-15533's approved plan, part voice-card-moves, from the captain's words:
- * "let the first mate directly handle common UI-only operations like putting
+ * An approved plan, part voice-card-moves, from the person's words:
+ * "let the GM directly handle common UI-only operations like putting
  * a card aside, moving to the next card, and other card navigation, without
- * going through the first mate agent ... Limit direct operations to UI state only."
+ * going through the GM agent ... Limit direct operations to UI state only."
  */
 describe("a call's moves on the card stack", () => {
   it("offers the press tool beside work only to a window that runs moves", async () => {
@@ -768,7 +768,7 @@ describe("a call's moves on the card stack", () => {
   }
 
   // Formal verification, bounded check, from the plan's words "Limit direct operations to UI
-  // state only": a press runs without a first mate turn only a move that changes what the window
+  // state only": a press runs without a GM turn only a move that changes what the window
   // shows, or puts the card in front aside or brings cards back as the minus does. Checked over
   // every keyboard command and a few names no command has, against the moves the approved plan
   // names, typed here so widening the voice's list fails until this list is edited on purpose.
@@ -786,14 +786,14 @@ describe("a call's moves on the card stack", () => {
     "cards.show-cards",
     "cards.show-files",
     "cards.show-activity",
-    "cards.show-crewmate",
+    "cards.show-helper",
     "cards.show-browser",
     "cards.next-tab",
     "cards.previous-tab",
     "cards.minimize",
     "cards.minimize-all",
   ];
-  it("pushes to the window exactly the presses that name a UI-only move, and no first mate turn", async () => {
+  it("pushes to the window exactly the presses that name a UI-only move, and no GM turn", async () => {
     const callId = await startMovingCall(MERGE_CARD.id);
     const names = [
       ...Object.keys(KEYBOARD_COMMANDS),
@@ -890,7 +890,7 @@ describe("a call's moves on the card stack", () => {
     calls.end(callId);
   });
 
-  // INF-15559's approved plan: "the voice names the card's place when a move lands elsewhere".
+  // An approved plan: "the voice names the card's place when a move lands elsewhere".
   it("tells the voice where a card brought forward stood", async () => {
     const callId = await startMovingCall(MERGE_CARD.id);
     const press = standIn.press("cards.go-to", "c2");
@@ -913,7 +913,7 @@ describe("a call's moves on the card stack", () => {
     calls.end(callId);
   });
 
-  // INF-15560: on a desktop call "Show me the next" can be a press, and a voice that then sends
+  // On a desktop call "Show me the next" can be a press, and a voice that then sends
   // "Show me the next important card" flagged as finishing its last request must not take back
   // the earlier, unanswered question.
   it("replaces no earlier message with a flagged request said after a press", async () => {
@@ -934,7 +934,7 @@ describe("a call's moves on the card stack", () => {
   it("tells the voice nothing moved when the window never answers", async () => {
     calls = new Calls({
       voices: models,
-      firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+      gm: { converse: async () => {}, spokenOnCall: () => {} },
       card: (id) => CARDS.get(id),
       onEvent: () => () => {},
       recordUsage: () => {},
@@ -996,7 +996,7 @@ describe("the cards list a call's voice picks from", () => {
     );
     expect(text).toContain('Title: "Merge the footer fix?". Handle: c1.');
     expect(text).toContain(
-      'c1 "Merge the footer fix?" (task "Fix the footer overlap"; INF-15233; on the stack)',
+      'c1 "Merge the footer fix?" (task "Fix the footer overlap"; HGM-15233; on the stack)',
     );
     expect(text).toContain('c2 "Release 0.29 is out" (put aside)');
     calls.end(callId);
@@ -1045,7 +1045,7 @@ describe("the cards list a call's voice picks from", () => {
     calls.end(callId);
   });
 
-  // INF-15566's goal: "a move on a row moves its automation card", from every surface.
+  // An earlier task's goal: "a move on a row moves its automation card", from every surface.
   it("lists a row inside its automation card, and a go-to naming the row brings the automation card", async () => {
     listed = [
       { id: "card-run", title: "Weekly reach export", place: { place: "aside" } },
@@ -1074,7 +1074,7 @@ describe("the cards list a call's voice picks from", () => {
 });
 
 /**
- * INF-15545, part voice-picks-buttons of INF-15533's approved plan: the card
+ * Part voice-picks-buttons of an approved plan: the card
  * note gains what `heygm-axi card show` prints and the card's picks, and
  * the voice answers the card in front of the window holding the call, marked
  * as the voice's; a phone's call, which runs no moves, answers no card.
@@ -1086,10 +1086,10 @@ describe("a call's voice answering the card in front", () => {
     body: [
       "<p>The release is ready.</p>",
       "<fieldset><legend>Release day</legend>",
-      '<label><input type="radio" name="day" value="tue" data-inf-recommended> Tuesday</label>',
+      '<label><input type="radio" name="day" value="tue" data-gm-recommended> Tuesday</label>',
       '<label><input type="radio" name="day" value="thu"> Thursday</label></fieldset>',
     ].join(""),
-    author: "firstmate",
+    author: "gm",
     meta: "Release",
     priority: 1,
     status: "ready",
@@ -1138,7 +1138,7 @@ describe("a call's voice answering the card in front", () => {
     };
     calls = new Calls({
       voices: models,
-      firstMate: {
+      gm: {
         converse: async (turn) => {
           asked.push(turn);
         },
@@ -1168,7 +1168,7 @@ describe("a call's voice answering the card in front", () => {
     calls.end(callId);
   });
 
-  it("presses a button at the card's version marked as the voice's, with no first mate turn", async () => {
+  it("presses a button at the card's version marked as the voice's, with no GM turn", async () => {
     const callId = await startMovingCall(RELEASE.id);
     const press = standIn.press("card.press", undefined, {
       button: "hold",
@@ -1321,7 +1321,7 @@ const turnsListener = { ...listener, turns: true };
 const turnsHeard = () => heard.flatMap((live) => (live.kind === "turn" ? [live.turn] : []));
 
 /**
- * Part call-turns-core of INF-15922's approved plan: core owns a call's turns
+ * Part call-turns-core of an approved plan: core owns a call's turns
  * and sends each as it changes to a listener that reads them, "and keeps
  * today's words pushes so older phones keep their captions"; "each audio
  * push names its reply"; "each spoken request's message carries its turn".
@@ -1343,7 +1343,7 @@ describe("a call's turns", () => {
       askId: "ask-1",
     });
     broadcast({
-      type: "firstmate_reply",
+      type: "gm_reply",
       text: "The next card is the release plan.",
       askId: "ask-1",
     });
@@ -1370,14 +1370,14 @@ describe("a call's turns", () => {
     expect(turnsHeard().at(-1)).toMatchObject({ key: `${callId}.1`, closed: "answered" });
   });
 
-  it("opens a turn hearing the captain at their first sound, before the provider writes any words", async () => {
-    // INF-15922, rule 2: a turn opens when the app's own speech detector
-    // hears the captain; the Dec 19 trace's words came 6.2 s after it.
+  it("opens a turn hearing the person at their first sound, before the provider writes any words", async () => {
+    // Rule 2: a turn opens when the app's own speech detector
+    // hears the person; the Dec 19 trace's words came 6.2 s after it.
     const hears = (pcm: Buffer) => Promise.resolve(pcm.readInt16LE(2) === 1);
     models = modelsWith({ speech: async () => ({ hears }) });
     calls = new Calls({
       voices: models,
-      firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+      gm: { converse: async () => {}, spokenOnCall: () => {} },
       card: (id) => CARDS.get(id),
       onEvent: () => () => {},
       recordUsage: () => {},
@@ -1426,14 +1426,14 @@ describe("a call's turns", () => {
       "working",
     ]);
     expect(heard.filter((live) => live.kind === "audio" && "reply" in live)).toEqual([]);
-    expect(heard.find((live) => live.kind === "words" && live.who === "captain")).toMatchObject({
+    expect(heard.find((live) => live.kind === "words" && live.who === "person")).toMatchObject({
       text: "Show me the next important card",
     });
   });
 
   it("draws the words the provider is still writing out as they come, then settles them in place", async () => {
-    // Part call-interim-words of INF-15922's approved plan: a turn's bubble
-    // fills while the captain speaks, and a corrected snapshot replaces its
+    // Part call-interim-words of an approved plan: a turn's bubble
+    // fills while the person speaks, and a corrected snapshot replaces its
     // own words (rule 3); an older listener keeps only the completed words.
     pickGrok();
     const started = await calls.start({}, turnsListener);
@@ -1459,7 +1459,7 @@ describe("a call's turns", () => {
       {
         kind: "words",
         callId: started.callId,
-        who: "captain",
+        who: "person",
         text: "Show me the next important card",
       },
     ]);

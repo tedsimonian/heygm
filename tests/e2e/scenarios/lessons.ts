@@ -31,17 +31,17 @@ import { answering, calledTool, providerMessages } from "../providerRequest";
 const LESSONS_STOPPED_REPORT = "Lessons stopped; records kept.";
 
 /**
- * The lessons (FI3-1474): the mock Firstmate spawns each subject's teacher
+ * The lessons: the mock GM spawns each subject's teacher
  * on the personal workspace, and the mock teacher plays scripted rounds from
- * the shipped lesson parts, one batch of calls per captain event, never a
- * model's teaching. The first mate declares ongoing work and requested
+ * the shipped lesson parts, one batch of calls per person event, never a
+ * model's teaching. The GM declares ongoing work and requested
  * intelligence from the Lessons runbook, without a special task kind.
  */
 export const lessons: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
     if (!wantsStream) return undefined;
-    if (isFirstmate) {
+    if (isGm) {
       if (hasToolResults) return undefined;
       for (const lesson of [
         { ask: LESSON_CHESS_ASK, title: LESSON_CHESS_TITLE, goal: LESSON_CHESS_GOAL },
@@ -51,7 +51,7 @@ export const lessons: Scenario =
           return {
             calls: [
               {
-                name: "spawn_crewmate",
+                name: "spawn_helper",
                 args: {
                   title: lesson.title,
                   goal: lesson.goal,
@@ -64,8 +64,8 @@ export const lessons: Scenario =
           };
         }
       }
-      // Stopping the lessons ends the subject the ordinary way (INF-1677):
-      // its finished report reaches the first mate, which closes it.
+      // Stopping the lessons ends the subject the ordinary way:
+      // its finished report reaches the GM, which closes it.
       const reported = latestUserTail.match(/reported on task ([\w-]+)/)?.[1];
       if (reported && latestUserTail.includes(LESSONS_STOPPED_REPORT)) {
         return {

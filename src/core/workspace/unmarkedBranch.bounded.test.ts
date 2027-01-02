@@ -7,7 +7,7 @@ import { git } from "./git";
 import { WorkspaceService } from "./workspaceService";
 
 /**
- * The rule (INF-15370): a start marks the task's branch only after git made
+ * The rule: a start marks the task's branch only after git made
  * it in the task's working copy, so a quit between the two leaves an
  * unmarked branch there, and the task's next start must reuse that copy and
  * branch instead of refusing. A start takes an unmarked branch as its task's

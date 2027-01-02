@@ -5,14 +5,14 @@ import { INTEGRATION_APPROVAL_WORDS } from "../../src/shared/integrations";
 import type { ReaderOfferWords } from "../../src/shared/readerOffers";
 import { builtinOffer } from "../helpers/readerOffers";
 import { UNSAFE_DATA_READER_BUILD_ROW } from "./apiWriteCases";
-import { CLAUDE_CREWMATE_MARKER } from "./mockProvider";
+import { CLAUDE_HELPER_MARKER } from "./mockProvider";
 import { readSavedData } from "./savedData";
 import { pressKey } from "./windowKeys";
 
 /** The built-in reproduce offer's English words, as the reader's row draws them. */
 const REPRODUCE_WORDS = builtinOffer("reproduce").words.en as ReaderOfferWords;
 
-/** The two crewmate runtimes the unsafe data reader journey runs on, with the tools each session holds and lacks. */
+/** The two helper runtimes the unsafe data reader journey runs on, with the tools each session holds and lacks. */
 export const READER_RUNTIMES = [
   {
     name: "Pi",
@@ -24,7 +24,7 @@ export const READER_RUNTIMES = [
   {
     name: "Claude",
     claude: true,
-    suffix: ` ${CLAUDE_CREWMATE_MARKER}`,
+    suffix: ` ${CLAUDE_HELPER_MARKER}`,
     reads: ["Read", "Grep", "Glob"],
     gone: ["Bash", "Write", "Edit", "WebFetch", "WebSearch", "Task", "Agent", "NotebookEdit"],
   },
@@ -77,16 +77,16 @@ export function copiesOf(raw: string, words: string): { total: number; unmarked:
   return { total, unmarked };
 }
 
-/** The first of `requests` that is a first mate's turn (it offers spawn_crewmate) and holds `words`. */
-export function firstmateTurnWith(requests: string[], words: string): string | undefined {
-  return requests.find((raw) => raw.includes("spawn_crewmate") && raw.includes(words));
+/** The first of `requests` that is a GM's turn (it offers spawn_helper) and holds `words`. */
+export function gmTurnWith(requests: string[], words: string): string | undefined {
+  return requests.find((raw) => raw.includes("spawn_helper") && raw.includes(words));
 }
 
 /**
- * The tools of each request that is a crewmate's own turn: the first mate's
- * (it offers spawn_crewmate) and the app's tool-less asks are left out.
+ * The tools of each request that is a helper's own turn: the GM's
+ * (it offers spawn_helper) and the app's tool-less asks are left out.
  */
-export function crewmateTurnTools(requests: string[]): string[][] {
+export function helperTurnTools(requests: string[]): string[][] {
   return requests
     .map((raw) =>
       ((JSON.parse(raw).tools ?? []) as { name?: string; function?: { name: string } }[]).map(
@@ -96,7 +96,7 @@ export function crewmateTurnTools(requests: string[]): string[][] {
     .filter(
       (names) =>
         names.some((name) => name.endsWith("report")) &&
-        !names.some((name) => name.endsWith("spawn_crewmate")),
+        !names.some((name) => name.endsWith("spawn_helper")),
     );
 }
 
@@ -114,11 +114,11 @@ async function buildRowTask(page: Page) {
 /**
  * The reader's offer row waits on its approval card whole - its title, the
  * issue as a link, how it starts, its goal and why - with Start now picked
- * (INF-7350, the captain: "our intake round card should default all new tasks
- * to 'start now'"), and nothing is filed before the captain's click.
+ * (the person: "our intake round card should default all new tasks
+ * to 'start now'"), and nothing is filed before the person's click.
  */
 export async function expectBuildRowShown(page: Page, body: FrameLocator): Promise<void> {
-  const build = body.locator("[data-inf-build-row]");
+  const build = body.locator("[data-gm-build-row]");
   await expect(build).toHaveCount(1, { timeout: 45_000 });
   const row = UNSAFE_DATA_READER_BUILD_ROW;
   for (const words of [row.title, row.goal, row.why, REPRODUCE_WORDS.label])
@@ -135,11 +135,11 @@ export async function expectBuildRowShown(page: Page, body: FrameLocator): Promi
 }
 
 /**
- * The captain picks Keep for later on the offer row, in place of the Start
+ * The person picks Keep for later on the offer row, in place of the Start
  * now it came with, and approves `card` with Only this time.
  */
 export async function approveBuildRowLater(card: Locator, body: FrameLocator): Promise<void> {
-  const later = body.locator("[data-inf-build-row]").getByRole("radio", {
+  const later = body.locator("[data-gm-build-row]").getByRole("radio", {
     name: REPRODUCE_WORDS.choices.later?.label,
   });
   await pressKey(later, " ");
@@ -152,9 +152,9 @@ export async function approveBuildRowLater(card: Locator, body: FrameLocator): P
 
 /**
  * The app read the row's issue where the project lives before keeping it, and
- * the captain's Keep for later filed the row as a task that waits, its brief
+ * the person's Keep for later filed the row as a task that waits, its brief
  * the goal and why as the card showed them with no issue number or link.
- * INF-6845's approved plan, piece 3: "buildRowShape saves no link", so its
+ * An approved plan, piece 3: "buildRowShape saves no link", so its
  * record holds no issue either. `requests` are the stand-in GitHub's.
  */
 export async function expectBuildRowFiled(page: Page, requests: string[]): Promise<void> {
@@ -174,9 +174,9 @@ export async function expectBuildRowFiled(page: Page, requests: string[]): Promi
 }
 
 /**
- * INF-6845's approved plan, piece 2: "When a reader's work row is filed, the
- * first mate's notice names the item's address the app already verified."
- * Keep for later reaches the first mate's next turn naming the filed task and
+ * An approved plan, piece 2: "When a reader's work row is filed, the
+ * GM's notice names the item's address the app already verified."
+ * Keep for later reaches the GM's next turn naming the filed task and
  * the reader by key and the address the app read for the issue, which no
  * record keeps, so the notice is its only carrier; `provider` is the scripted
  * one.
@@ -214,7 +214,7 @@ export async function expectBuildRowNotice(
     },
   });
   await expect
-    .poll(() => firstmateTurnWith(provider?.requestBodies() ?? [], notice) !== undefined, {
+    .poll(() => gmTurnWith(provider?.requestBodies() ?? [], notice) !== undefined, {
       timeout: 45_000,
     })
     .toBe(true);

@@ -2,11 +2,11 @@
   "id": "game-craft",
   "name": "Game craft",
   "description": "How to plan, build, test and polish a game, with a skill for each part of the work.",
-  "firstmate": "guide.md",
-  "firstmateWhen": "an ask to plan, build, fix, review, test or ship a game, and a report from that work.",
-  "crew": [
+  "gm": "guide.md",
+  "gmWhen": "an ask to plan, build, fix, review, test or ship a game, and a report from that work.",
+  "studio": [
     {
-      "file": "crew.md",
+      "file": "studio.md",
       "when": {
         "kind": [
           "reproduce",

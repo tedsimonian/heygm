@@ -63,7 +63,7 @@ it("requires every typed word across the title and the page", () => {
   expect(items("privacy theme")).toEqual([]);
 });
 
-// INF-17677, candidate 17: a project of several repositories keeps its name and tags in its Whole
+// Candidate 17: a project of several repositories keeps its name and tags in its Whole
 // project tab, which Find a setting must reach.
 it("finds a project's Whole project tab by the project's name, its tags or the tab's words", () => {
   const several = facts({ severalProjects: [{ id: "p-wallet", name: "Wallet" }] });
@@ -87,7 +87,7 @@ it("lists only the rows this kind of window draws", () => {
   expect(items("wash")).toEqual([]);
   expect(items("prefix")).toEqual(["keyboard-prefix"]);
   expect(items("prefix", facts({ tmux: false }))).toEqual([]);
-  expect(items("group helper animation")).toEqual(["crew-grouping"]);
+  expect(items("group helper animation")).toEqual(["studio-grouping"]);
   expect(items("group helper animation", facts({ grouping: false }))).toEqual([]);
   expect(items("away")).toEqual(["ambient-away"]);
   expect(items("away", facts({ presence: false }))).toEqual([]);
@@ -96,7 +96,7 @@ it("lists only the rows this kind of window draws", () => {
     expect(items(query)).toEqual([]);
   expect(settingSearchRows("gm ai model", facts())[0]?.setting).toEqual({
     section: "subscriptions",
-    item: "firstmate-model",
+    item: "gm-model",
   });
 
   const onAView = items("", facts({ thisMac: VIEW }));

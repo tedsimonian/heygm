@@ -17,7 +17,7 @@ import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
 import { panelBody } from "./frames";
 import { handoverCard, leaveSettings, offeredCard } from "./handoverCards";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { seedPersonalWorkspace } from "./personalFixtures";
@@ -33,17 +33,17 @@ import { expectNoCard, showCard, shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * INF-5326's approved plan, piece 2 (the captain: everything a person can do
- * in Settings, the first mate can do too, through one set of ways), with the
- * keyboard rule: for an act that stays the captain's click, the first mate's
- * card opens the exact place, and the first mate's show-settings and
+ * An approved plan, piece 2 (the person: everything a person can do
+ * in Settings, the GM can do too, through one set of ways), with the
+ * keyboard rule: for an act that stays the person's click, the GM's
+ * card opens the exact place, and the GM's show-settings and
  * show-task point the window at a place as a panel's point.openSettings and
  * point.openRecord do, through one check of what the window offers.
  * The data is the hermetic launcher's own: a disposable Secrets custody, a
  * phone that knows only the wire, a repository made in the launcher's home,
  * one seeded task, one kept job whose remove did not finish, and a panel of
  * the person's own (`tests/fixtures/panel-cards/settings-pointer`) that
- * calls point.openSettings from the captain's keys. Each step's completion
+ * calls point.openSettings from the person's keys. Each step's completion
  * signal is the place opened, or for a refusal the window left as it was.
  * The computers' own cards are `device-sign-ins.spec.ts`'s, beside the
  * computer they need; the offers' refusals are
@@ -56,8 +56,8 @@ const POINTER_FIXTURE = join(process.cwd(), "tests", "fixtures", "panel-cards", 
 const UNOFFERED = "time-tracker";
 
 /**
- * Counts the links this first mate's computer makes from here on: each one is
- * the window's own request for it (`inf:devices:invite`), answered as before.
+ * Counts the links this GM's computer makes from here on: each one is
+ * the window's own request for it (`gm:devices:invite`), answered as before.
  */
 async function countLinksMade(app: ElectronApplication): Promise<() => Promise<number>> {
   await app.evaluate(({ ipcMain }) => {
@@ -67,11 +67,11 @@ async function countLinksMade(app: ElectronApplication): Promise<() => Promise<n
         _invokeHandlers: Map<string, Parameters<typeof ipcMain.handle>[1]>;
       }
     )._invokeHandlers;
-    const original = handlers.get("inf:devices:invite");
-    if (!original) throw new Error("Missing handler: inf:devices:invite");
+    const original = handlers.get("gm:devices:invite");
+    if (!original) throw new Error("Missing handler: gm:devices:invite");
     counted.linksMade = 0;
-    ipcMain.removeHandler("inf:devices:invite");
-    ipcMain.handle("inf:devices:invite", (event, ...args) => {
+    ipcMain.removeHandler("gm:devices:invite");
+    ipcMain.handle("gm:devices:invite", (event, ...args) => {
       counted.linksMade = (counted.linksMade ?? 0) + 1;
       return original(event, ...args);
     });
@@ -81,11 +81,11 @@ async function countLinksMade(app: ElectronApplication): Promise<() => Promise<n
 }
 
 async function ask(page: Page, action: keyof typeof ACTIONS, value: unknown): Promise<void> {
-  await askFirstmate(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
+  await askGm(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
 }
 
 /**
- * The panel's call to point.openSettings, from the captain's keys in its frame;
+ * The panel's call to point.openSettings, from the person's keys in its frame;
  * Settings takes the window, unless the call opens nothing, and the frame
  * stays, folded away behind it (outside request #2080).
  */
@@ -97,7 +97,7 @@ async function pointAt(page: Page, section: string, item: string): Promise<Locat
   return body.locator("[data-pointer-said]");
 }
 
-/** The crewmate's card of outside request #385, which asked its author for the HeyGM command's switch. */
+/** The helper's card of outside request #385, which asked its author for the HeyGM command's switch. */
 const INBOX_ASK = {
   title: "Turn on the HeyGM Inbox",
   label: "Open Settings",
@@ -114,7 +114,7 @@ function seedInboxAsk(userDataDir: string): void {
   new CardStore(db).upsert({
     id: "card-inbox-ask",
     taskId: "inbox-ask",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: INBOX_ASK.title,
     meta: "helper 1",
@@ -143,7 +143,7 @@ test("the Inbox and Secrets cards and a panel's call open their own place in Set
     const { page } = launched;
     const inbox = () => settingRow(page, "inbox");
 
-    await test.step("#385: a crewmate's card names the HeyGM command's place, then lands on its switch, marked and still off", async () => {
+    await test.step("#385: a helper's card names the HeyGM command's place, then lands on its switch, marked and still off", async () => {
       const card = shownCard(page, INBOX_ASK.title);
       const open = card.getByRole("button", { name: INBOX_ASK.label, exact: true });
       await focusOn(open);
@@ -157,7 +157,7 @@ test("the Inbox and Secrets cards and a panel's call open their own place in Set
       await leaveSettings(page);
     });
 
-    await test.step("INF-5348: the Inbox card focuses the HeyGM command's switch, with no key form or sign-in", async () => {
+    await test.step("the Inbox card focuses the HeyGM command's switch, with no key form or sign-in", async () => {
       await ask(page, "integration-add", { kind: "inbox" });
       const offer = offeredCard(
         "integration-add",
@@ -169,7 +169,7 @@ test("the Inbox and Secrets cards and a panel's call open their own place in Set
       const toggle = inbox().getByRole("switch", { name: INBOX_WORDS.toggle });
       await expect(toggle).toBeFocused();
       await expect(inbox()).toHaveAttribute("data-setting-landed", "on");
-      // Turning it on stays the captain's own switch.
+      // Turning it on stays the person's own switch.
       await expect(toggle).not.toBeChecked();
       await expect(
         page.locator("[data-forge-key-form], [data-code-step], [data-sign-in-there]"),
@@ -246,10 +246,10 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
         check: "true",
         remove: "exit 3",
         folder,
-        account: "captain",
+        account: "person",
       },
     ],
-    { computer: null, task: "task-9", key: "INF-9" },
+    { computer: null, task: "task-9", key: "HGM-9" },
   );
   jobs.note(null, folder, { removeFailed: { at: 1, outcome: "failed", exitCode: 3 } });
   seedPersonalWorkspace(userDataDir, POINTER_FIXTURE, POINTER);
@@ -282,7 +282,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
         const panel = page.locator('[data-panel-state="open"]');
         await expect(panel.locator("[data-phone-code]")).toBeVisible();
         await expect(page.locator('[data-panel-state="app"], [data-phone-steps]')).toHaveCount(0);
-        // The one link the first mate's own computer made is the captain's click's.
+        // The one link the GM's own computer made is the person's click's.
         expect(await linksMade()).toBe(1);
         const link = await panel.locator("[data-device-link]").innerText();
         const joined = await claimLink(link, { kind: "mac", name: "Test iPhone", system: "ios" });
@@ -332,7 +332,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       await leaveSettings(page);
     });
 
-    await test.step("a section this window does not offer opens nothing, from a panel or the first mate", async () => {
+    await test.step("a section this window does not offer opens nothing, from a panel or the GM", async () => {
       await expect(await pointAt(page, UNOFFERED, "today")).toHaveText(`${UNOFFERED} not opened`);
       await expect(settings).toHaveCount(0);
       await ask(page, "show-settings", { section: UNOFFERED, item: "today" });
@@ -351,7 +351,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       await leaveSettings(page);
     });
 
-    await test.step("an asked line with none of the captain's words as its evidence opens nothing and says nothing", async () => {
+    await test.step("an asked line with none of the person's words as its evidence opens nothing and says nothing", async () => {
       for (const [action, value, line] of [
         [
           "show-task",
@@ -366,7 +366,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       ] as const) {
         // The earlier steps' own asks wrote these lines already; a refused ask adds none.
         const before = await feedLine(page, line).count();
-        await askFirstmate(page, ASKED_WITHOUT_EVIDENCE_MARKER + JSON.stringify({ action, value }));
+        await askGm(page, ASKED_WITHOUT_EVIDENCE_MARKER + JSON.stringify({ action, value }));
         await expect(recordCard(page)).toHaveCount(0);
         await expect(settings).toHaveCount(0);
         await expect(feedLine(page, line)).toHaveCount(before);
@@ -384,12 +384,12 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       ).toBeVisible();
     });
 
-    await test.step("once a window tells it of a second first mate with its number, the keep-one card opens Devices at that question", async () => {
+    await test.step("once a window tells it of a second GM with its number, the keep-one card opens Devices at that question", async () => {
       // The phone that joined hears another home answer with this one's number after another
       // takeover, and tells this one, as a window does (docs/devices.md, "Two homes with one number").
       const client = await connectClient(phone, { as: "view" });
       try {
-        const told = await client.invoke("inf:standby:other-home", [
+        const told = await client.invoke("gm:standby:other-home", [
           {
             name: "Mac Studio",
             homeNumber: readHomeNumber(join(userDataDir, "devices")),
@@ -408,7 +408,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       await pressKey(card.getByRole("button", { name: offer.label, exact: true }), "Enter");
       const question = settingsSection(page, "devices").locator("[data-keep-home]");
       await expect(question).toBeVisible();
-      // Keeping one stays the captain's own button: both still answer.
+      // Keeping one stays the person's own button: both still answer.
       expect((await page.evaluate(() => window.heygm.devices.standby.list())).twoHomes).toEqual(
         current.twoHomes,
       );

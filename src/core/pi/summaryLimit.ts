@@ -25,8 +25,8 @@ import type { ModelRuntime } from "./types";
  * OpenAI and Anthropic SDKs default to. Pi forwards a timeout to most
  * providers as a limit on silence (time to the first response, or between
  * stream events), so this is the longest a summary may go without a word.
- * It replaces the reply's timeout, which is shorter: the first mate's 180
- * seconds, or Pi's five-minute default for a crewmate.
+ * It replaces the reply's timeout, which is shorter: the GM's 180
+ * seconds, or Pi's five-minute default for a helper.
  */
 export const SUMMARY_TIMEOUT_MS = 10 * 60_000;
 
@@ -35,7 +35,7 @@ export const SUMMARY_TIMEOUT_MS = 10 * 60_000;
  * answered with. Pi's `isContextOverflow` reads it as the context limit, so
  * the turn ends as one and its owner's recovery opens a fresh conversation.
  */
-// i18n-exempt: a turn's failure text; a person reads the catalog's conversation-full line or the first mate's recovery note for it
+// i18n-exempt: a turn's failure text; a person reads the catalog's conversation-full line or the GM's recovery note for it
 export const SUMMARY_FAILED_TEXT =
   "This conversation could not be summarized, and the next request exceeds the context window.";
 
@@ -92,7 +92,7 @@ export type SummaryGuard = {
  * A runtime whose summary requests get their own room, and which refuses
  * every request once `stop` is called, or once a summary call ran out of
  * time or was refused as too large: Pi retries a timed-out call three more
- * times with the same conversation, which would hold a crewmate for four
+ * times with the same conversation, which would hold a helper for four
  * whole timeouts before it gives up. Pi's `completeSummarization` is the one
  * path every summary call takes and the only sender of retention `none`, as
  * `observeRequests` reads it.

@@ -19,8 +19,8 @@ export const REDUCED_MOTION_COPY = {
   },
   get points() {
     return [
-      { subject: m.shellReducedMotionMateSubject(), text: m.shellReducedMotionMateText() },
-      { subject: m.shellReducedMotionCrewSubject(), text: m.shellReducedMotionCrewText() },
+      { subject: m.shellReducedMotionGmSubject(), text: m.shellReducedMotionGmText() },
+      { subject: m.shellReducedMotionStudioSubject(), text: m.shellReducedMotionStudioText() },
       {
         subject: m.shellReducedMotionWaveformSubject(),
         text: m.shellReducedMotionWaveformText(),
@@ -55,7 +55,7 @@ function useReducedMotion(): boolean {
 
 /**
  * Says the Mac's Reduce motion setting is on, beside the settings button, so
- * a still Firstmate reads as a setting and not a fault. Hover or focus opens
+ * a still GM reads as a setting and not a fault. Hover or focus opens
  * the panel; a click keeps it open until a click elsewhere or Esc. Shows
  * nothing when the setting is off.
  */

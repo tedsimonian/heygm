@@ -47,7 +47,7 @@ if [ "${1:-}" = _receipt ]; then
   [ -n "$birth" ] || exit 0
   while kill -0 "$payload" 2>/dev/null; do
     request=starting
-    HEYGM_SHELL_CAP_MS= FM3000_SHELL_CAP_MS= HEYGM_SHELL_ID= \
+    HEYGM_SHELL_CAP_MS= HEYGM_SHELL_ID= \
       /bin/sh "$launcher" receipt --hold "$hold" --pid "$leader" --payload "$payload" --started "$birth" >"$answerFile" 2>&1 &
     request=$!
     [ -z "$canceled" ] || finish_receipt
@@ -260,7 +260,7 @@ done
 # here would first wait for this declaration and then let it ride that one.
 # An app that answers no list, or a failed request, leaves the wait as it was.
 if [ -z "$group" ]; then
-  listed=$(HEYGM_SHELL_CAP_MS= FM3000_SHELL_CAP_MS= HEYGM_SHELL_ID= \
+  listed=$(HEYGM_SHELL_CAP_MS= HEYGM_SHELL_ID= \
     /bin/sh "${0%/*}/heygm-load-axi" own 2>/dev/null) || listed=
   while IFS= read -r line; do
     words=()
@@ -337,7 +337,7 @@ if [ -z "$group" ] && [ -z "${HEYGM_LOAD_HOLD:-}" ]; then
       fi
     fi
     # A signal that ends a run, from this task's cancel or any other program,
-    # is said once, so a crewmate never reads it as its program failing.
+    # is said once, so a helper never reads it as its program failing.
     # A program's own crash or broken pipe is its own exit and goes unsaid.
     signal=
     case $code in 129) signal=HUP ;; 130) signal=INT ;; 131) signal=QUIT ;; 137) signal=KILL ;; 143) signal=TERM ;; esac
@@ -350,7 +350,7 @@ if [ -z "$group" ] && [ -z "${HEYGM_LOAD_HOLD:-}" ]; then
       asker=$$
       windows=
       if [ -r "/proc/$$/winpid" ]; then read -r asker < "/proc/$$/winpid"; windows=1; fi
-      peak=$(HEYGM_SHELL_CAP_MS= FM3000_SHELL_CAP_MS= HEYGM_SHELL_ID= \
+      peak=$(HEYGM_SHELL_CAP_MS= HEYGM_SHELL_ID= \
         /bin/sh "${0%/*}/heygm-load-axi" peak --caller "$asker" 2>/dev/null) || peak=
       case $peak in
         cancelled:*)
@@ -390,7 +390,7 @@ fi
 last=
 retryDelay=
 # Set once the app answered that the run waits, or a claim timed out: the
-# crewmate was told, so its start is told too, and a lost connection may ask again.
+# helper was told, so its start is told too, and a lost connection may ask again.
 queued=
 # The five-minute step of the wait last shown, so a long quiet wait still says how long it has waited.
 toldStep=
@@ -401,7 +401,7 @@ while :; do
   # own answer rather than park one for an unrelated command in this task.
   # /bin/sh starts the launcher rather than its path: macOS 26 keeps a 1 KB
   # kernel buffer each time a script starts another script by path.
-  answer=$(HEYGM_SHELL_CAP_MS= FM3000_SHELL_CAP_MS= HEYGM_SHELL_ID= \
+  answer=$(HEYGM_SHELL_CAP_MS= HEYGM_SHELL_ID= \
     /bin/sh "$launcher" claim --pid "$self" --processors "$cpu" --memory-mib "$memory" "${parent[@]}" "${caller[@]}" 2>&1)
   code=$?
   state=
@@ -411,7 +411,7 @@ while :; do
   waited=
   # The room the first in line waits for, a disk-held run's free disk and the
   # minutes waited change with readings and time; only the rest of the answer decides whether the
-  # crewmate is shown it again.
+  # helper is shown it again.
   shown=
   while IFS=' ' read -r key value; do
     case $key in free: | processors: | memoryMiB: | waitedMinutes: | diskFreeGiB:) ;; *) shown+="$key $value"$'\n' ;; esac
@@ -464,7 +464,7 @@ while :; do
     running)
       [ -n "$hold" ] || invalid 'The app answered without the run’s hold.'
       if [ -n "${HEYGM_LOAD_HOLD:-}" ]; then exec -- "$@"; fi
-      # A crewmate reading the last line would otherwise still see waiting and
+      # A helper reading the last line would otherwise still see waiting and
       # poll a run that already started, or even ended.
       if [ -n "$queued" ]; then
         case $waited in

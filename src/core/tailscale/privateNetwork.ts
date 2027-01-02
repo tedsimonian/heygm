@@ -31,7 +31,7 @@ export function holdsPrivateNetwork(interfaces = networkInterfaces()): boolean {
 
 /**
  * A development or end-to-end run reads only its stand-in addresses as its
- * own, as the first mate's computer's Devices does (`homeDevices`), so no
+ * own, as the GM's computer's Devices does (`homeDevices`), so no
  * test reads the Tailscale app of the computer it runs on. Undefined outside
  * such a run.
  */
@@ -63,7 +63,7 @@ export function viewTailscale(
 }
 
 /**
- * The arguments of `inf:work:tailscale` and `inf:view:tailscale`: a home that
+ * The arguments of `gm:work:tailscale` and `gm:view:tailscale`: a home that
  * lists `computer-private-network` hears the private network too, and an
  * older one, which reads the argument list strictly, the status alone.
  */

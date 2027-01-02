@@ -13,11 +13,11 @@ import {
 } from "../../../tests/helpers/remoteLoginHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE } from "../../../tests/helpers/sshServer";
-import { STAND_IN_APP, standInFirstmate } from "../../../tests/helpers/standInFirstmate";
+import { STAND_IN_APP, standInGm } from "../../../tests/helpers/standInGm";
 
 /**
  * Restarting HeyGM on a computer added by its address, over a real SSH
- * server (docs/devices.md, "Restarting"; the captain's ask on INF-7554): the
+ * server (docs/devices.md, "Restarting"; the person's ask on an earlier task): the
  * copy kept there is asked to restart its run, checked to be this home's
  * computer, and what it answers is read back as the restart's outcome.
  */
@@ -32,7 +32,7 @@ async function added(restarted: WorkOutcome | "usage" | undefined, keepCopy = tr
   const sshd = await server();
   const them = otherUser();
   const record = join(scratchDir("heygm-remote-record-"), "started");
-  const bundle = standInFirstmate(record, THEIR_UID, {
+  const bundle = standInGm(record, THEIR_UID, {
     joined: "at-login",
     updated: "running",
     ...(restarted ? { restarted } : {}),
@@ -46,7 +46,7 @@ async function added(restarted: WorkOutcome | "usage" | undefined, keepCopy = tr
 
 describe.runIf(SSH_SERVER_AVAILABLE)("restarting HeyGM on a computer added by its address", () => {
   it("asks the copy kept there to restart as this home's computer, and reads restarted", async () => {
-    const { at, device, started } = await added({ firstmate: "restarted" });
+    const { at, device, started } = await added({ gm: "restarted" });
     expect(await at.remote.restartThere(device)).toBe("restarted");
     const expected = `--home ${at.pairing.identity().pin} --device ${device.id}`;
     expect(started()).toMatch(
@@ -60,12 +60,12 @@ describe.runIf(SSH_SERVER_AVAILABLE)("restarting HeyGM on a computer added by it
   });
 
   it("reads a computer that runs work for another home now as out of reach", async () => {
-    const { at, device } = await added({ firstmate: "refused", reason: "other-home" });
+    const { at, device } = await added({ gm: "refused", reason: "other-home" });
     expect(await at.remote.restartThere(device)).toBe("out-of-reach");
   });
 
   it("reads a computer whose account there is not logged in as not logged in", async () => {
-    const { at, device } = await added({ firstmate: "refused", reason: "not-logged-in" });
+    const { at, device } = await added({ gm: "refused", reason: "not-logged-in" });
     expect(await at.remote.restartThere(device)).toBe("not-logged-in");
   });
 });

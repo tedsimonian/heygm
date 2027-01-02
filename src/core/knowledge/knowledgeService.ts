@@ -42,11 +42,11 @@ import { KnowledgeWrites, type RecordInput, type RecordOutcome } from "./writes"
 
 /**
  * The one owner of knowledge (docs/knowledge.md): concepts that organize
- * what the crew learned, findings that say something about them with their
+ * what the studio learned, findings that say something about them with their
  * evidence, and the checks, disagreements and declared uses that follow.
- * Every read and write goes through here: Firstmate reads every collection
- * and writes personal context on the captain's words; every crewmate reads
- * and writes captain-owned factual knowledge as needed. Nothing here decides
+ * Every read and write goes through here: GM reads every collection
+ * and writes personal context on the person's words; every helper reads
+ * and writes person-owned factual knowledge as needed. Nothing here decides
  * whether a finding is true - the host checks who may write, that every
  * reference names an active entry, that evidence is what it says it is and
  * whether its source still reads the same, and that a write neither
@@ -56,7 +56,7 @@ import { KnowledgeWrites, type RecordInput, type RecordOutcome } from "./writes"
  * first time it is needed. A collection this build cannot read makes
  * knowledge unavailable - every call says so - and leaves the app and the
  * data alone. This service is its one opener: the standing directions
- * (`directions`), the captain's window (`window`) and the writes borrow its
+ * (`directions`), the person's window (`window`) and the writes borrow its
  * store through a `KnowledgeHandle`.
  */
 
@@ -69,8 +69,8 @@ export type KnowledgeDeps = {
     get: (id: string) => KnowledgeProject | undefined;
     list: () => KnowledgeProject[];
     /**
-     * Every repository in the same project as this one, itself included
-     * (INF-4220): a direction saved for any of them reaches a crewmate in
+     * Every repository in the same project as this one, itself included:
+     * a direction saved for any of them reaches a helper in
      * each. Absent, a repository is its own project.
      */
     together?: (id: string) => string[];
@@ -91,7 +91,7 @@ export type KnowledgeDeps = {
   /** Told after a write commits and after a purge, so the browser reads again. */
   changed?: () => void;
   /**
-   * The captain's closing choice on a task: its newest card he resolved with
+   * The person's closing choice on a task: its newest card he resolved with
    * a choice (a dismissal is none), as it was shown. Bulk retirement stands
    * on it.
    */
@@ -103,9 +103,9 @@ export type KnowledgeDeps = {
 };
 
 export type KnowledgeApproval = {
-  /** The task's key, as the captain knows it. */
+  /** The task's key, as the person knows it. */
   key: string;
-  /** The card's title and body as the captain read them. */
+  /** The card's title and body as the person read them. */
   title: string;
   body: string;
   /** The choice they clicked, by id; absent when they read the card without choosing. */
@@ -115,13 +115,13 @@ export type KnowledgeApproval = {
 
 export type Availability = { state: "ready" } | { state: "unavailable"; reason: string };
 
-/** How much the captain's collection holds: personal entries, saved sources and their findings. */
+/** How much the person's collection holds: personal entries, saved sources and their findings. */
 export type SavedCounts = { personal: number; sources: number; findings: number };
 
 /**
  * What the service lends the owners beside it: its dependencies, its clock
  * and ids, and its one store - opened on first need, or read for the
- * captain's window without creating it.
+ * person's window without creating it.
  */
 export type KnowledgeHandle = {
   readonly deps: KnowledgeDeps;
@@ -147,7 +147,7 @@ function randomId(prefix: string): string {
 
 export class KnowledgeService {
   readonly directions: StandingDirections;
-  /** What the captain's window reads. */
+  /** What the person's window reads. */
   readonly window: KnowledgeWindow;
   private readonly writes: KnowledgeWrites;
   private store: KnowledgeStore | undefined;
@@ -213,7 +213,7 @@ export class KnowledgeService {
   /**
    * Hear every committed write and purge, as `deps.changed` does, for an
    * owner outside the collection that keeps something resting on it (an
-   * override citing a direction, `CaptainOverrides.directionsChanged`).
+   * override citing a direction, `PersonOverrides.directionsChanged`).
    * Returns the way to stop hearing.
    */
   onChange(listener: () => void): () => void {
@@ -398,7 +398,7 @@ export class KnowledgeService {
   }
 
   /**
-   * How much the captain's collection holds, by category: the one fact about
+   * How much the person's collection holds, by category: the one fact about
    * saved knowledge an agent is given unasked (docs/knowledge.md, "Knowledge
    * as needed"). Nothing recorded yet reads as zero without creating the file.
    */
@@ -413,7 +413,7 @@ export class KnowledgeService {
   }
 
   /**
-   * Whether there is knowledge for the captain's window to show: an entry in
+   * Whether there is knowledge for the person's window to show: an entry in
    * a collection it reads, or a collection that cannot be read, which says
    * so. The Knowledge panel exists only while this holds.
    */

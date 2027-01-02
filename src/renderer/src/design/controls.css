@@ -292,6 +292,10 @@
   vertical-align: middle;
   cursor: pointer;
 }
+/* Read from right to left the thumb crosses its track the other way. */
+:where(input[type="range"]:dir(rtl)) {
+  animation-direction: normal;
+}
 :where(input[type="range"]:disabled) {
   opacity: 0.45;
   cursor: default;
@@ -357,7 +361,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 /* ---------- a view that zooms and drags ---------- */
-.fm-view-controls {
+.gm-view-controls {
   display: inline-flex;
   align-items: center;
   gap: 2px;

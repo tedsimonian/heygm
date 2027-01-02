@@ -1,4 +1,4 @@
-import { FIRSTMATE_SESSION_ID } from "@shared/observe";
+import { GM_SESSION_ID } from "@shared/observe";
 import { CLASSIFIER_MAX_OUTPUT_TOKENS } from "../orchestrator/seat";
 import { LOCAL_MACHINE_ID, type SessionBinding, type SessionSpec } from "./session";
 
@@ -19,14 +19,14 @@ import { LOCAL_MACHINE_ID, type SessionBinding, type SessionSpec } from "./sessi
  * so its client chooses the allowance, as it does for a JSON answer.
  */
 export function questionSessionSpec(input: {
-  /** A neutral cwd (the firstmate home); the session reads nothing. */
+  /** A neutral cwd (the gm home); the session reads nothing. */
   homeDir: string;
   binding: SessionBinding;
   /** The shopped cheap model (LOW slot first, never premium). */
   model: { provider: string; id: string };
   instruction: string;
   /**
-   * A JSON answer (a program's ask(), INF-799): its length is the answer's
+   * A JSON answer (a program's ask()): its length is the answer's
    * own, so the model's own output ceiling bounds it, not a word's.
    */
   json?: boolean;
@@ -43,7 +43,7 @@ export function questionSessionSpec(input: {
 }): SessionSpec {
   return {
     machine: LOCAL_MACHINE_ID,
-    owner: FIRSTMATE_SESSION_ID,
+    owner: GM_SESSION_ID,
     cwd: input.homeDir,
     binding: input.binding,
     model: input.model,
@@ -56,7 +56,7 @@ export function questionSessionSpec(input: {
     ...(input.promptCache ? { promptCache: input.promptCache } : {}),
     bounds: {
       request: {
-        // INF-1451: Sonnet can spend the entire word-only cap on hidden
+        // Sonnet can spend the entire word-only cap on hidden
         // thinking even when asked to disable it, leaving no answer text.
         ...(input.json || input.set || input.reasoned || input.binding.backend === "claude"
           ? {}

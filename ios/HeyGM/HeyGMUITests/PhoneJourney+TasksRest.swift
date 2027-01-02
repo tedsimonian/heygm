@@ -2,10 +2,10 @@ import XCTest
 
 /// The tasks-rest part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-7344, the captain: "waits on a clock should count. my own put off should not". Started work only someone
-    /// outside can move lists last in Working under Waiting on others, and the captain's own put-off under Put off by
-    /// you, as on the Mac. Data: three started tasks (tests/helpers/phoneTasksRest.ts), one the crew still moves, one
-    /// waiting on a caterer its crewmate declared outside, one the captain put off until their word.
+    /// The person: "waits on a clock should count. my own put off should not". Started work only someone
+    /// outside can move lists last in Working under Waiting on others, and the person's own put-off under Put off by
+    /// you, as on the Mac. Data: three started tasks (tests/helpers/phoneTasksRest.ts), one the studio still moves, one
+    /// waiting on a caterer its helper declared outside, one the person put off until their word.
     /// The moving task is high, the caterer's low and the put-off one urgent, so each row draws its mark and its label
     /// ends naming its priority.
     /// Completion: Tasks lists the moving task, then the Waiting on others sub-line over the caterer's task, then the Put

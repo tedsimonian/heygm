@@ -33,14 +33,14 @@ export type GithubIntegrationGateway = {
     taskId: string,
     input: GithubReadInput,
     through: "account" | { host: string },
-    /** The captain's click on its approval card sends it. */
+    /** The person's click on its approval card sends it. */
     clicked?: boolean,
   ) => Promise<string>;
   write: (
     taskId: string,
     input: GithubWriteInput,
     through: "account" | { host: string },
-    /** The captain's click on its approval card sends it. */
+    /** The person's click on its approval card sends it. */
     clicked?: boolean,
   ) => Promise<string>;
   /**
@@ -53,11 +53,11 @@ export type GithubIntegrationGateway = {
     input: GithubReadInput | GithubWriteInput,
     through: "account" | { host: string },
   ) => Promise<string | undefined>;
-  /** The first mate's read: it has no task, so its calls count as the seat's own. */
+  /** The GM's read: it has no task, so its calls count as the seat's own. */
   readAsSeat: (input: GithubReadInput, signIn?: string, clicked?: boolean) => Promise<string>;
   /**
-   * The first mate's change, once the integration's approval let it run
-   * (INF-1108): its calls count as the seat's own, under the same guards.
+   * The GM's change, once the integration's approval let it run:
+   * its calls count as the seat's own, under the same guards.
    */
   writeAsSeat: (input: GithubWriteInput, signIn?: string, clicked?: boolean) => Promise<string>;
   /**
@@ -252,7 +252,7 @@ export function githubIntegration(
   const watch = watchRead
     ? answerChangedEvent({
         every: dialect === "bitbucket" || dialect === "bitbucket-data-center" ? 5 : 1,
-        // i18n-exempt: served to the first mate in English
+        // i18n-exempt: served to the GM in English
         reads: `path is one GET path of ${label}'s REST API, as the read action takes it; fields names the dot paths each answer keeps, comma-separated, such as number,title,state.`,
         filters: forgeWatchFilters,
         read: forgeWatchRead,

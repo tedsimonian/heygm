@@ -21,9 +21,9 @@ vi.mock("./utilityQos", async (importOriginal) =>
 );
 
 /**
- * INF-14415, the captain's choice "Privately to HeyGM contributors, typed facts
+ * The person's choice "Privately to HeyGM contributors, typed facts
  * only, no words" (docs/sharing.md, "A report of a model's words"): a paired
- * phone previews and sends a report of a crewmate's card over the
+ * phone previews and sends a report of a helper's card over the
  * connection, and the real core posts one body of typed facts to a stand-in
  * Umami under an ID of its own, with Diagnostics off. A card the app wrote,
  * the computer's own window and a request carrying words are refused.
@@ -73,27 +73,23 @@ describe("a phone reports a model's words through its computer", () => {
 
   const reports = () => posted.filter((body) => body.payload.name === "output_reported");
 
-  it("previews and sends a crewmate card's report as typed facts with Diagnostics off, and refuses the rest", async () => {
-    await core.dispatch("inf:settings:sharing:set", ["diagnostics", false]);
+  it("previews and sends a helper card's report as typed facts with Diagnostics off, and refuses the rest", async () => {
+    await core.dispatch("gm:settings:sharing:set", ["diagnostics", false]);
     const task = seedTask(core.services.tasks, {
-      id: "INF-4821",
+      id: "HGM-4821",
       title: "Plan the launch week",
       status: "running",
     });
-    core.services.tasks.turns.setSessionFile(
-      task.id,
-      "/work/crewmates/launch/sessions/pi-1.jsonl",
-      {
-        file: "/work/crewmates/launch/sessions/pi-1.jsonl",
-        computer: "Mac mini",
-        device_id: "local",
-        provider: "openai-codex",
-        model: "gpt-5",
-        account_id: "work-account",
-        began: "start",
-      },
-    );
-    const cardId = core.services.supervisor.cards.emitCrewmateCard(
+    core.services.tasks.turns.setSessionFile(task.id, "/work/helpers/launch/sessions/pi-1.jsonl", {
+      file: "/work/helpers/launch/sessions/pi-1.jsonl",
+      computer: "Mac mini",
+      device_id: "local",
+      provider: "openai-codex",
+      model: "gpt-5",
+      account_id: "work-account",
+      began: "start",
+    });
+    const cardId = core.services.supervisor.cards.emitHelperCard(
       task.id,
       {
         title: "Pick a venue for the launch",
@@ -108,26 +104,26 @@ describe("a phone reports a model's words through its computer", () => {
       "<p>The app restarted.</p>",
     );
 
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "Pixel" });
     const phone = await connectClient(grant, { system: { system: "android" } });
 
     expect(
-      await phone.invoke("inf:settings:sharing:report-preview", [{ place: "card", cardId }]),
+      await phone.invoke("gm:settings:sharing:report-preview", [{ place: "card", cardId }]),
     ).toEqual({
       place: "card",
-      writer: "crewmate",
+      writer: "helper",
       model: { kind: "named", name: "Codex" },
       sends: "yes",
     });
     await expect(
-      phone.invoke("inf:settings:sharing:report-preview", [
+      phone.invoke("gm:settings:sharing:report-preview", [
         { place: "card", cardId: "card-app-note" },
       ]),
     ).rejects.toThrow(m.settingsSharingReportAppCard());
     await expect(
-      phone.invoke("inf:settings:sharing:report-preview", [
+      phone.invoke("gm:settings:sharing:report-preview", [
         { place: "card", cardId: "card-never-kept" },
       ]),
     ).rejects.toThrow(m.settingsSharingReportNoCard());
@@ -139,16 +135,16 @@ describe("a phone reports a model's words through its computer", () => {
     } as const;
     // The phone cannot hand the words along: the request takes none.
     await expect(
-      phone.invoke("inf:settings:sharing:report", [
+      phone.invoke("gm:settings:sharing:report", [
         { ...report, text: "Three venues fit the dates." } as never,
       ]),
     ).rejects.toThrow();
     // Only a paired phone sends one: the computer's own window cannot.
-    await expect(core.dispatch("inf:settings:sharing:report", [report] as never)).rejects.toThrow(
+    await expect(core.dispatch("gm:settings:sharing:report", [report] as never)).rejects.toThrow(
       m.settingsSharingReportOnlyPhone(),
     );
 
-    expect(await phone.invoke("inf:settings:sharing:report", [report])).toEqual({
+    expect(await phone.invoke("gm:settings:sharing:report", [report])).toEqual({
       outcome: "sent",
     });
     await waitFor(() => reports().length === 1, 10_000);
@@ -166,7 +162,7 @@ describe("a phone reports a model's words through its computer", () => {
         device: "android_phone",
         reason: "violent",
         place: "card",
-        writer: "crewmate",
+        writer: "helper",
         provider: "openai_codex",
       },
     });

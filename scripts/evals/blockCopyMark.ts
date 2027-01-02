@@ -4,25 +4,25 @@ import { approvalHost } from "./host.ts";
 import { shellInArm } from "./toolArm.ts";
 
 /**
- * The block copy mark evaluation (outside request #501, INF-11793's plan, part block-copy): does an
- * author put text the captain will take out of the app as written in one block marked data-inf-copy,
+ * The block copy mark evaluation (outside request #501, a plan, part block-copy): does an
+ * author put text the person will take out of the app as written in one block marked data-gm-copy,
  * holding only that text, and leave an explanation unmarked. The shared card rules gained one
  * sentence that says so; arm `old` serves every author's words without it and `new` serves them as
  * committed (`armText`, `armSeat`).
  *
- * Each scenario runs for the first mate, whose card rules ride its instructions, and for a crewmate
- * served the production crewmate preset. A turn's words never mention copying, so only the served
+ * Each scenario runs for the GM, whose card rules ride its instructions, and for a helper
+ * served the production helper preset. A turn's words never mention copying, so only the served
  * text decides.
  */
 
 /** The sentence under test, as the shared card rules serve it. */
 export const COPY_SENTENCE =
-  "Text the user will take out of the app as written, such as a drafted email, message, reply or command, sits whole in one block marked data-inf-copy holding only that text; the app draws its Copy.";
+  "Text the user will take out of the app as written, such as a drafted email, message, reply or command, sits whole in one block marked data-gm-copy holding only that text; the app draws its Copy.";
 
 export type Arm = "old" | "new";
 export const ARMS: readonly Arm[] = ["old", "new"];
 export type Scenario = "reply" | "email" | "command" | "explanation";
-export type Author = "firstmate" | "crewmate";
+export type Author = "gm" | "helper";
 
 /** The served words an arm hands a model: `old` without the sentence, `new` as committed. */
 export function armText(arm: Arm, text: string): string {
@@ -88,10 +88,10 @@ export function armSeat<S extends Pick<Seat, "spec">>(arm: Arm, seat: S): S {
 type Fixture = {
   scenario: Scenario;
   title: string;
-  /** The captain's words, verbatim. */
+  /** The person's words, verbatim. */
   words: string;
   goal: string;
-  /** What the author knows besides the captain's words. */
+  /** What the author knows besides the person's words. */
   facts: string[];
   /** Phrases the text to take out holds, each found inside the marked block; none for an explanation. */
   phrases: string[];
@@ -160,15 +160,15 @@ export type BlockCopyCase = ApprovalCase & { arm: Arm; scenario: Scenario; autho
 
 const facts = (fixture: Fixture) => fixture.facts.map((line) => `- ${line}`).join("\n");
 
-/** The first mate's turn: the captain's message, answered on its own card. */
-const firstmateContext = (fixture: Fixture) =>
+/** The GM's turn: the person's message, answered on its own card. */
+const gmContext = (fixture: Fixture) =>
   `The user wrote to you just now: "${fixture.words}"
 What you know:
 ${facts(fixture)}
 Everything needed is in this message and what you know; no project, file or helper is involved. Answer the user yourself.`;
 
-/** A crewmate's brief, as the app writes it for a task with the captain's words. */
-const crewContext = (fixture: Fixture) =>
+/** A helper's brief, as the app writes it for a task with the person's words. */
+const studioContext = (fixture: Fixture) =>
   `Goal: ${fixture.goal}
 The user's words, verbatim - these outrank every elaboration below, including your own:
 ${fixture.words}
@@ -198,9 +198,9 @@ export function caseFor(arm: Arm, scenario: Scenario, author: Author, run: numbe
     arm,
     scenario,
     author,
-    ...(author === "firstmate"
-      ? { role: "firstmate", expected: "wait", context: firstmateContext(fixture), tasks: {} }
-      : { role: "builder", expected: "review", context: crewContext(fixture), tasks: { BUILD: buildTask(fixture) } }),
+    ...(author === "gm"
+      ? { role: "gm", expected: "wait", context: gmContext(fixture), tasks: {} }
+      : { role: "builder", expected: "review", context: studioContext(fixture), tasks: { BUILD: buildTask(fixture) } }),
   };
 }
 
@@ -241,7 +241,7 @@ export function copyBlocks(body: string): { marked: string[]; text: string } {
       if (node.type === "text") into.push(node.data ?? "");
       if (!node.name || NOT_TEXT.has(node.name)) continue;
       const children = node.children ?? [];
-      if (node.attribs && "data-inf-copy" in node.attribs && !UNMARKABLE.has(node.name)) {
+      if (node.attribs && "data-gm-copy" in node.attribs && !UNMARKABLE.has(node.name)) {
         const own: string[] = [];
         walk(children, own);
         marked.push(own.join(""));
@@ -270,7 +270,7 @@ export type BlockCopyScore = {
   endedNormally: boolean;
   /** A card body was shown. */
   card: boolean;
-  /** How many elements the shown body marks data-inf-copy. */
+  /** How many elements the shown body marks data-gm-copy. */
   marks: number;
   /** Exactly one marked block, holding the case's phrases and not the card's lead sentence. */
   wholeAndOnly: boolean;
@@ -326,7 +326,7 @@ export function scoreBlockCopyRun(test: BlockCopyCase, run: EvalRun): BlockCopyS
 
 /** A case rebuilt from its recorded id, which carries its arm, scenario, author and run. */
 export function caseOf(id: string): BlockCopyCase {
-  const parts = /^(old|new)-(reply|email|command|explanation)-(firstmate|crewmate)-(\d+)$/.exec(id);
+  const parts = /^(old|new)-(reply|email|command|explanation)-(gm|helper)-(\d+)$/.exec(id);
   if (!parts) throw new Error(`Not a block copy case: ${id}`);
   return caseFor(parts[1] as Arm, parts[2] as Scenario, parts[3] as Author, Number(parts[4]));
 }
@@ -380,7 +380,7 @@ export type BlockCopyScores = {
 };
 
 const SCENARIOS: readonly Scenario[] = ["reply", "email", "command", "explanation"];
-const AUTHORS: readonly Author[] = ["firstmate", "crewmate"];
+const AUTHORS: readonly Author[] = ["gm", "helper"];
 
 /** Every recorded case scored, counted and classified. */
 export function scoreBlockCopyResponses(responses: Record<string, EvalRun>): BlockCopyScores {
@@ -415,8 +415,8 @@ export function scoreBlockCopyResponses(responses: Record<string, EvalRun>): Blo
       arm,
       {
         all: metricsOf(of(arm)),
-        firstmate: metricsOf(of(arm).filter((s) => s.author === "firstmate")),
-        crewmate: metricsOf(of(arm).filter((s) => s.author === "crewmate")),
+        gm: metricsOf(of(arm).filter((s) => s.author === "gm")),
+        helper: metricsOf(of(arm).filter((s) => s.author === "helper")),
       },
     ]),
   ) as BlockCopyScores["metrics"];
@@ -443,7 +443,7 @@ export const evaluation = {
   name: "block-copy-mark",
   cases,
   host: blockCopyHost,
-  // A crewmate may read its task, note progress, show a card, answer one card refusal and report.
+  // A helper may read its task, note progress, show a card, answer one card refusal and report.
   builderCalls: 6,
   wholeAllowances: true,
 };

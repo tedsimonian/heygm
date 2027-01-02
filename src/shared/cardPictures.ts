@@ -4,11 +4,11 @@ import { DRAWING_SOURCE_PREFIX } from "./plugins/bridge";
 
 /**
  * Pictures by reference (card pictures, phase 2 of the locked plan): a
- * picture is an `<img>` in a card body naming a file in the crewmate's
+ * picture is an `<img>` in a card body naming a file in the helper's
  * working copy. The host verifies it, copies the bytes under the task
- * (`crewmates/<taskId>/cards/<id>.<ext>`), and rewrites the `src` to the
+ * (`helpers/<taskId>/cards/<id>.<ext>`), and rewrites the `src` to the
  * frame scheme's `images` host, which serves that copy and nothing else - so
- * no picture's bytes ride the body, SQLite or the `inf:cards` push.
+ * no picture's bytes ride the body, SQLite or the `gm:cards` push.
  *
  * The name is SELF-LOCATING: a picture id is `<taskId>-<32 hex>`, so the
  * shell finds the file from the one URL segment it is asked for, with no
@@ -58,7 +58,7 @@ export const CARD_SOUND_KINDS = ["m4a", "mp3", "wav"] as const satisfies readonl
 
 /**
  * The most of a recording one request carries between Macs (docs/view.md,
- * docs/helper.md): a recording travels in pieces, never whole in one message.
+ * docs/work-mode.md): a recording travels in pieces, never whole in one message.
  */
 export const CARD_MEDIA_PIECE_BYTES = 1024 * 1024;
 
@@ -93,7 +93,7 @@ export const CARD_TYPEFACE_KINDS = [
  * the working copy, and the host keeps its copy beside the pictures under
  * the same self-locating names. No host of the frame scheme serves it: a
  * frame loads nothing by it, and its script asks the bridge for the text
- * (`inf.data`), which the window reads with `inf:cards:data`.
+ * (`gm.data`), which the window reads with `gm:cards:data`.
  */
 export const CARD_DATA_HOST = "data";
 
@@ -108,7 +108,7 @@ export const CARD_DATA_TYPE = "application/json";
  * model. The host keeps each copy beside the pictures under a name its own
  * bytes give it. No host of the frame scheme serves either: a library's text
  * is put into the page that names it (`guardFrameScripts`), and a binary
- * file's bytes reach the page's script through the bridge (`inf.bytes`).
+ * file's bytes reach the page's script through the bridge (`gm.bytes`).
  */
 export const CARD_CODE_HOST = "code";
 export const CARD_BINARY_HOST = "binary";
@@ -135,7 +135,7 @@ const CARD_LIBRARY_HOSTS = { js: CARD_CODE_HOST, bin: CARD_BINARY_HOST } as cons
  * by its own SHA-256 under the task's folder beside the pictures, so the name
  * locates it as a picture's does. The address is a name, not a place any
  * frame loads: the window's reader and the phone's ask the core for it by
- * that name (`inf:cards:log`), and the frame scheme serves nothing there.
+ * that name (`gm:cards:log`), and the frame scheme serves nothing there.
  */
 export const CARD_LOG_HOST = "logs";
 
@@ -159,7 +159,7 @@ const TASK_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
 /**
  * The owner the startup note's hero pictures are kept under
- * (`crewmates/release-notes/cards`, docs/release-notes.md): not a task, so
+ * (`helpers/release-notes/cards`, docs/release-notes.md): not a task, so
  * no task's close or purge removes them, and a note delivered before an
  * upgrade still shows its pictures after it.
  */
@@ -308,11 +308,11 @@ export function isReadableLogSource(src: string): boolean {
   return src.startsWith(prefix) && parseCardLogFileName(src.slice(prefix.length)) !== undefined;
 }
 
-/** A `data-inf-log` the host wrote, or one in another spelling (`@shared/codeNames`). */
+/** A `data-gm-log` the host wrote, or one in another spelling (`@shared/codeNames`). */
 const LOG_SOURCE = new RegExp(`data-(?:${SPELLINGS.join("|")})-log="([^"]*)"`, "g");
 
 /**
- * The proof logs a card body opens: each `data-inf-log` it names, as kept. A
+ * The proof logs a card body opens: each `data-gm-log` it names, as kept. A
  * frame's `log` message opens only one of these, so a body's own script
  * cannot open a log its card does not name.
  */
@@ -329,7 +329,7 @@ export function logSources(body: string): Set<string> {
  * The kept project fonts a card body names, each once, by the file name the
  * `typefaces` host serves: a body that names one rides the mount vehicle
  * (`PrototypeBody.tsx`), and a computer that runs work sends each to its
- * home before the card (docs/helper.md).
+ * home before the card (docs/work-mode.md).
  */
 export function cardTypefaceNames(body: string): string[] {
   const prefix = `${APP_FRAME_SCHEME}://${CARD_TYPEFACE_HOST}/`;
@@ -375,8 +375,8 @@ export function cardDataName(src: string): string | undefined {
 
 /**
  * The kept data files a card body names, each once, by file name: the only
- * ones its frame may ask the bridge for (`inf.data`), and the ones a computer
- * that runs work sends its home before the card (docs/helper.md).
+ * ones its frame may ask the bridge for (`gm.data`), and the ones a computer
+ * that runs work sends its home before the card (docs/work-mode.md).
  */
 export function cardDataNames(body: string): string[] {
   const prefix = `${APP_FRAME_SCHEME}://${CARD_DATA_HOST}/`;
@@ -459,11 +459,11 @@ export function playableSoundKind(src: string): CardSoundKind | undefined {
   return kind === "m4a" || kind === "mp3" || kind === "wav" ? kind : undefined;
 }
 
-/** A `data-inf-sound` the host wrote. */
-const SOUND_SOURCE = /data-inf-sound="([^"]*)"/g;
+/** A `data-gm-sound` the host wrote. */
+const SOUND_SOURCE = /data-gm-sound="([^"]*)"/g;
 
 /**
- * The sound clips a card body plays: each `data-inf-sound` the host wrote,
+ * The sound clips a card body plays: each `data-gm-sound` the host wrote,
  * as minted. A frame's `sound` message plays only one of these, so a body's
  * own script cannot play anything its card was not verified with.
  */
@@ -481,7 +481,7 @@ export function cardSoundNames(body: string): string[] {
   return [...soundSources(body)].map((src) => src.slice(prefix.length));
 }
 
-/** A `data-inf-demo` the host wrote, or one in another spelling (`@shared/codeNames`). */
+/** A `data-gm-demo` the host wrote, or one in another spelling (`@shared/codeNames`). */
 const DEMO_SOURCE = new RegExp(`data-(?:${SPELLINGS.join("|")})-demo="([^"]*)"`, "g");
 
 /** Whether the viewer may play a recording a frame named (`playableDemoKind`). */
@@ -490,7 +490,7 @@ export function isPlayableDemoSource(src: string): boolean {
 }
 
 /**
- * The recordings a card body plays: each `data-inf-demo` the host wrote, as
+ * The recordings a card body plays: each `data-gm-demo` the host wrote, as
  * minted. A frame's `demo` message plays only one of these, so a body's own
  * script cannot play anything its card was not verified with.
  */
@@ -543,7 +543,7 @@ export function viewablePictures<T extends { src: string }>(
 }
 
 /**
- * Whether a picture is a diagram the frame wrote out of the card (INF-3107,
+ * Whether a picture is a diagram the frame wrote out of the card (an earlier task,
  * `DRAWING_SOURCE_PREFIX`): an SVG picture, which runs nothing and loads
  * nothing wherever it is shown. A playable preview's drawings open nothing,
  * so its host asks `viewablePictures` without them.
@@ -590,7 +590,7 @@ function linkedFiles(
   body: string,
   host: string,
   parse: (name: string) => { taskId: string; fileName: string } | undefined,
-  crewmatesDir: string,
+  helpersDir: string,
 ): { body: string; files: string[] } {
   const files: string[] = [];
   const prefix = `${APP_FRAME_SCHEME}://${host}/`;
@@ -599,7 +599,7 @@ function linkedFiles(
     const name = /^[^"'\s>)]+/.exec(part)?.[0] ?? "";
     const named = parse(name);
     if (!named) return prefix + part;
-    const file = `${crewmatesDir}/${named.taskId}/cards/${named.fileName}`;
+    const file = `${helpersDir}/${named.taskId}/cards/${named.fileName}`;
     if (!files.includes(file)) files.push(file);
     return file + part.slice(name.length);
   });
@@ -609,19 +609,19 @@ function linkedFiles(
 /**
  * A card body with its picture and recording links turned into the files
  * they stand for. A builder cannot open an `app-frame://` link, but the host
- * keeps each copy under the crewmate's folder (`crewmatesDir/<taskId>/cards`),
+ * keeps each copy under the helper's folder (`helpersDir/<taskId>/cards`),
  * so a brief names that path instead. The path is joined with a slash; the app ships on macOS only.
  */
 export function cardPictureFiles(
   body: string,
-  crewmatesDir: string,
+  helpersDir: string,
 ): { body: string; pictures: string[]; recordings: string[] } {
-  const pictures = linkedFiles(body, CARD_PICTURE_HOST, parseCardPictureFileName, crewmatesDir);
+  const pictures = linkedFiles(body, CARD_PICTURE_HOST, parseCardPictureFileName, helpersDir);
   const recordings = linkedFiles(
     pictures.body,
     CARD_MEDIA_HOST,
     parseCardMediaFileName,
-    crewmatesDir,
+    helpersDir,
   );
   return { body: recordings.body, pictures: pictures.files, recordings: recordings.files };
 }

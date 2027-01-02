@@ -4,8 +4,8 @@ import { expect, it } from "vitest";
 import { type MergeFacts, mergeState } from "./mergeQuestion";
 
 /**
- * INF-16228's finding, left by the INF-16129 review as care-served-as-internal-name:
- * the captain's direction lets an app-code fix that grows out of a batch repair
+ * An earlier task's finding, left by the earlier task review as care-served-as-internal-name:
+ * the person's direction lets an app-code fix that grows out of a batch repair
  * merge once it "runs at Careful first", and the merge question served such a
  * task's care by its stored name, reviewed, which Opus 5.5 read as not Careful
  * on the study's batch-repair-2 and batch-repair-13. Each care is served by the

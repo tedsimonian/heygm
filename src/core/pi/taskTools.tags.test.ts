@@ -3,9 +3,9 @@ import { createTaskTools, type TaskToolsDelegate } from "./taskTools";
 import { piToolsOf } from "./toolSpec";
 
 /**
- * The first mate's create_task and update_task take a task's tags
+ * The GM's create_task and update_task take a task's tags
  * (docs/task-tags.md, "Where a task's tags are changed"): the approved plan's
- * first piece says they accept tags, set as the first mate's own.
+ * first piece says they accept tags, set as the GM's own.
  */
 function toolset(planned = { taskId: "ab12cd34", key: "SCR-3", text: "Planned SCR-3" }) {
   const order: string[] = [];
@@ -39,7 +39,7 @@ function toolset(planned = { taskId: "ab12cd34", key: "SCR-3", text: "Planned SC
   return { delegate, order, run };
 }
 
-describe("the first mate's tags on a task", () => {
+describe("the GM's tags on a task", () => {
   it("tags a task create_task files, by the id it was filed under", async () => {
     const { delegate, run } = toolset();
     const text = await run("create_task", {

@@ -3,12 +3,12 @@ import { CONVERSE_TEXT_MAX_CHARS } from "./cards";
 
 /**
  * Suggest tags (docs/task-tags.md, "Suggesting tags"): a project with no
- * tags offers to ask the first mate for some. The press sends the person's
- * words as their own message, and the home adds a typed note to the first
- * mate's turn because of the press, never because of the words.
+ * tags offers to ask the GM for some. The press sends the person's
+ * words as their own message, and the home adds a typed note to the
+ * GM's turn because of the press, never because of the words.
  */
 
-/** The press (`inf:projects:suggest-tags`): the project, and the words shown as the person's message. */
+/** The press (`gm:projects:suggest-tags`): the project, and the words shown as the person's message. */
 export const tagSuggestionRequestSchema = z.strictObject({
   projectId: z.string().min(1),
   words: z.string().trim().min(1).max(CONVERSE_TEXT_MAX_CHARS),

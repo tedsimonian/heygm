@@ -66,7 +66,7 @@ export const CLAUDE_ACCESS_REFUSED_TEXT: Record<ClaudeAccessSource, string> = {
 };
 
 /**
- * The first mate's pause when Claude refused the access: what stopped it,
+ * The GM's pause when Claude refused the access: what stopped it,
  * in place of a sign-in to redo, and the way back.
  */
 export const CLAUDE_ACCESS_PAUSED_SENTENCE: Record<ClaudeAccessSource, string> = {
@@ -74,15 +74,15 @@ export const CLAUDE_ACCESS_PAUSED_SENTENCE: Record<ClaudeAccessSource, string> =
   "claude-settings": "The Claude sign-in in your Claude Code settings was refused.",
 };
 
-/** A sign-in card's title, a crewmate's or the first mate's, on a refused access. */
+/** A sign-in card's title, a helper's or the GM's, on a refused access. */
 export const CLAUDE_ACCESS_SIGN_IN_TITLE = "Claude refused the sign-in set up for Claude Code";
 
-/** The first mate's pause card's title on a refused access. */
+/** The GM's pause card's title on a refused access. */
 export const CLAUDE_ACCESS_PAUSE_TITLE = "Your GM's Claude sign-in was refused";
 
 /**
- * The plain line when Claude refused the access - under the first mate's
- * reply and on a crewmate's failed turn in the feed - in place of a sign-in
+ * The plain line when Claude refused the access - under the GM's
+ * reply and on a helper's failed turn in the feed - in place of a sign-in
  * to redo, in the plain lines' own style (`plainProblem`).
  */
 export const CLAUDE_ACCESS_REFUSED_LINE: Record<ClaudeAccessSource, string> = {
@@ -101,7 +101,7 @@ export const CLAUDE_ACCESS_RENEW_WORDS: Record<ClaudeAccessSource, string> = {
 export const CLAUDE_ACCESS_TRY_AGAIN_LABEL = "Try again";
 
 /**
- * A crewmate's or the first mate's card when Claude refused the access:
+ * A helper's or the GM's card when Claude refused the access:
  * who could not reach Claude, why, and where the way back is. `where` names
  * the computer a task runs on, when it is not this one.
  */

@@ -6,7 +6,7 @@ import { home } from "../../../tests/helpers/connectionHome";
 import type { CoreDispatch } from "../dispatcher";
 
 // The host an own app's code and secret go to (`mcp-own-app-token-host`; the
-// captain's answer to question 1 of the X integration plan, "the waiting form
+// person's answer to question 1 of the X integration plan, "the waiting form
 // names the token host"): a view from before reads the integrations view's
 // `signingIn` strictly, so it is never answered or pushed that host and reads
 // the wait as before; a view naming the change reads it.
@@ -23,7 +23,7 @@ it("leaves a waiting sign-in's token host out for a view without the change", as
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:integrations:list") return waiting;
+      if (channel === "gm:integrations:list") return waiting;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -41,12 +41,12 @@ it("leaves a waiting sign-in's token host out for a view without the change", as
   });
   const { tokenHost: _tokenHost, ...withoutHost } = waiting.signingIn ?? { name: "", page: "" };
   const asOlder = { ...waiting, signingIn: withoutHost };
-  expect(olderView.parse(await older.invoke("inf:integrations:list", []))).toEqual(asOlder);
-  expect(await current.invoke("inf:integrations:list", [])).toEqual(waiting);
-  at.events.emit("inf:integrations", waiting);
-  const pushed = await older.push((push) => push.channel === "inf:integrations");
+  expect(olderView.parse(await older.invoke("gm:integrations:list", []))).toEqual(asOlder);
+  expect(await current.invoke("gm:integrations:list", [])).toEqual(waiting);
+  at.events.emit("gm:integrations", waiting);
+  const pushed = await older.push((push) => push.channel === "gm:integrations");
   expect(olderView.parse(pushed.payload)).toEqual(asOlder);
-  expect((await current.push((push) => push.channel === "inf:integrations")).payload).toEqual(
+  expect((await current.push((push) => push.channel === "gm:integrations")).payload).toEqual(
     waiting,
   );
   await older.close();

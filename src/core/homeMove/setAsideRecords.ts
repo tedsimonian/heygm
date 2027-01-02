@@ -3,12 +3,12 @@ import { claudeSessionFolders } from "../claude/claudeTranscript";
 import { kindAt } from "../files/noFollow";
 import { ClaudeFiles, sessionIdsIn, textFilesUnder } from "../integrations";
 import { PASTED_TEXT_TAG } from "../overflow";
-import { appPathsFor, crewmateSessionsDir, firstmateConversationDirs } from "../paths";
+import { appPathsFor, gmConversationDirs, helperSessionsDir } from "../paths";
 import { PANEL_READS_FILE } from "../personal/panelOutsideData";
 import { MOVED_AWAY_DIR } from "./record";
 import { foldersIn } from "./setAsideTasks";
 
-/** A first mate's own record a move, join or takeover set aside, which no first mate opens where it is. */
+/** A GM's own record a move, join or takeover set aside, which no GM opens where it is. */
 export type SetAsideRecord = {
   /** Tells it from a task's folder (`SetAsideTask`). */
   taskId?: undefined;
@@ -18,7 +18,7 @@ export type SetAsideRecord = {
 };
 
 /**
- * Every first mate's record set aside under a main data folder: the one a
+ * Every GM's record set aside under a main data folder: the one a
  * move's folder holds (`setAsideRecord`), and what was made again in its
  * place before that move was undone (`restoreAside`).
  */
@@ -28,7 +28,7 @@ export async function setAsideRecords(homeData: string): Promise<SetAsideRecord[
   for (const move of await foldersIn(away)) {
     const made = (await foldersIn(join(away, move))).includes("made-since");
     for (const place of made ? [[move], [move, "made-since"]] : [[move]])
-      found.push({ dir: join(away, ...place), at: [...place, "firstmate"].join("/") });
+      found.push({ dir: join(away, ...place), at: [...place, "gm"].join("/") });
   }
   return found;
 }
@@ -37,7 +37,7 @@ export async function setAsideRecords(homeData: string): Promise<SetAsideRecord[
 export async function recordFiles(dir: string): Promise<string[]> {
   const files: string[] = [];
   const paths = appPathsFor(dir);
-  for (const folder of [...firstmateConversationDirs(paths), paths.overflowDir]) {
+  for (const folder of [...gmConversationDirs(paths), paths.overflowDir]) {
     let at = dir;
     let real = true;
     for (const name of relative(dir, folder).split(sep)) {
@@ -60,7 +60,7 @@ export async function recordPanelReads(dir: string): Promise<string | undefined>
 
 /** The Claude sessions a set-aside record holds copies of. */
 export function recordSessions(dir: string): string[] {
-  return sessionIdsIn(appPathsFor(dir).firstmateClaudeDir);
+  return sessionIdsIn(appPathsFor(dir).gmClaudeDir);
 }
 
 /** The Claude client on this computer, as a pass over what was set aside needs it. */
@@ -68,24 +68,24 @@ export type ClaudeClient = {
   /** The terminal's Claude folder; each account's own is beside it. */
   terminalFolder: () => string;
   /**
-   * The session the first mate living here is in, which its record may hold
+   * The session the GM living here is in, which its record may hold
    * no copy of yet; absent where none lives.
    */
   currentSession?: () => string | null;
   /**
-   * Whether the first mate living here cleans this task's conversation on
+   * Whether the GM living here cleans this task's conversation on
    * this computer; absent where none lives. For a task that runs on another
    * computer it asks that one, and its folder here is only a copy.
    */
   cleansHere?: (taskId: string) => boolean;
-  /** Whether a first mate lives here or is arriving, whose own app then cleans; absent where the pass is that app's. */
-  firstMateHere?: () => boolean;
+  /** Whether a GM lives here or is arriving, whose own app then cleans; absent where the pass is that app's. */
+  gmHere?: () => boolean;
 };
 
 /**
  * The Claude client's own files for conversations set aside on this
  * computer. A move copies them to the new home and leaves these, in every
- * login's folder. One live here too, such as that of a first mate that came
+ * login's folder. One live here too, such as that of a GM that came
  * back or a task that runs here, is left to that conversation's own pass.
  */
 export class LeftClaudeFiles {
@@ -96,7 +96,7 @@ export class LeftClaudeFiles {
     private readonly client: ClaudeClient,
   ) {}
 
-  /** The files of these sessions of a task, or of the first mate with no `taskId`. */
+  /** The files of these sessions of a task, or of the GM with no `taskId`. */
   async of(sessions: readonly string[], taskId?: string): Promise<string[]> {
     const files: string[] = [];
     for (const session of new Set(sessions)) {
@@ -112,9 +112,9 @@ export class LeftClaudeFiles {
     const paths = appPathsFor(this.homeData);
     const folders =
       taskId === undefined
-        ? [paths.firstmateClaudeDir]
+        ? [paths.gmClaudeDir]
         : [
-            ...(this.client.cleansHere?.(taskId) ? [crewmateSessionsDir(paths, taskId)] : []),
+            ...(this.client.cleansHere?.(taskId) ? [helperSessionsDir(paths, taskId)] : []),
             join(this.homeData, "work", "tasks", taskId, "sessions"),
           ];
     const held = new Set(folders.flatMap((folder) => sessionIdsIn(folder)));
@@ -124,6 +124,6 @@ export class LeftClaudeFiles {
 
   /** Whether files read for these sessions may no longer be written, asked with nothing between it and the write. */
   taken(sessions: readonly string[], taskId?: string): boolean {
-    return this.client.firstMateHere?.() === true || this.live(sessions, taskId).length > 0;
+    return this.client.gmHere?.() === true || this.live(sessions, taskId).length > 0;
   }
 }

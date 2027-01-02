@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import koffi from "koffi";
 
 /**
- * A real program paused whole by its system, as macOS paused the first mate
+ * A real program paused whole by its system, as macOS paused the GM
  * (docs/run.md, "When the system pauses it"), with nothing a signal's stop
  * leaves behind: its state still reads running and its processor time stands
  * still.

@@ -49,7 +49,7 @@ async function brief(page: Page, marker: string) {
 
 const sent = (call: { method: string; path: string }) => `${call.method} ${call.path}`;
 
-// INF-7339 piece 2, the captain's pick "The same place only; the whole action
+// The person's pick "The same place only; the whole action
 // stays a Settings choice": Always allow here on one task's change in a GitHub
 // project lets another task change that project without a card, while another
 // project and a removal still ask; Settings lists the place with its Remove,
@@ -74,7 +74,7 @@ test("Always allow here on GitHub lets any task change that project, and Remove 
   await brief(page, GITHUB_ALWAYS_MARKER);
   const card = await approval(page, changeTitle);
   const rest = await openCardRest(page);
-  await expect(rest.locator("[data-inf-ask-reach]")).toContainText(
+  await expect(rest.locator("[data-gm-ask-reach]")).toContainText(
     INTEGRATION_ASK_WORDS.alwaysHereLine,
   );
   if (evidenceDir) {
@@ -90,11 +90,11 @@ test("Always allow here on GitHub lets any task change that project, and Remove 
     .toContain(sent(GITHUB_ALWAYS_CALLS[0]));
 
   // Another task: its change in the same project runs with no card; one in
-  // another project asks, and the captain turns it down.
+  // another project asks, and the person turns it down.
   await brief(page, GITHUB_LATER_MARKER);
   const other = await approval(page, changeTitle);
   expect(github.requests()).toContain(sent(GITHUB_LATER_CALLS[0]));
-  await expect(cardBody(page, changeTitle).locator("[data-inf-ask-facts]")).toContainText(
+  await expect(cardBody(page, changeTitle).locator("[data-gm-ask-facts]")).toContainText(
     "octo/meterbox",
   );
   await pressKey(

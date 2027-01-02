@@ -20,13 +20,13 @@ describe("resolveSelfSourceDir", () => {
       resolveSelfSourceDir({
         isPackaged: false,
         resourcesPath: "/Electron.app/Contents/Resources",
-        appPath: "/src/firstmate-3000",
+        appPath: "/src/heygm",
       }),
-    ).toBe("/src/firstmate-3000");
+    ).toBe("/src/heygm");
   });
 });
 
-// The task's ask: a captain's turn takes the newest source facts at once only
+// The task's ask: a person's turn takes the newest source facts at once only
 // while the source is as that read found it, so an update or a move of the
 // installed source changes the stamp and the next turn waits for a fresh read.
 it("stamps the installed source anew when it is updated or moved", () => {

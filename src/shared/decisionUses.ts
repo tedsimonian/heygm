@@ -89,7 +89,7 @@ export const DECISION_USES: readonly DecisionUse[] = [
     name: englishOf(said("settingsDecisionUseComputerName")),
     reads: englishOf(said("settingsDecisionUseComputerReads")),
     // On like reply checks: it reaches only the person's own models, or a
-    // decision model whose approval covers every listed use (INF-1729).
+    // decision model whose approval covers every listed use.
     kind: "default-on",
     approval: DECISION_APPROVAL_VERSION,
   },
@@ -98,7 +98,7 @@ export const DECISION_USES: readonly DecisionUse[] = [
     name: englishOf(said("settingsDecisionUseAwakeName")),
     reads: englishOf(said("settingsDecisionUseAwakeReads")),
     // On like the computer use, whose kind of facts it reads, as the plan's
-    // answer kept the default to staying awake while plugged in (INF-14670).
+    // answer kept the default to staying awake while plugged in.
     kind: "default-on",
     approval: DECISION_APPROVAL_VERSION,
   },
@@ -107,7 +107,7 @@ export const DECISION_USES: readonly DecisionUse[] = [
     name: englishOf(said("settingsDecisionUseReviewerName")),
     reads: englishOf(said("settingsDecisionUseReviewerReads")),
     // On like the computer use: the same kinds of facts, and the v2
-    // approval screen covers every listed use (INF-5021).
+    // approval screen covers every listed use.
     kind: "default-on",
     approval: DECISION_APPROVAL_VERSION,
   },
@@ -132,9 +132,9 @@ export const DECISION_USES: readonly DecisionUse[] = [
     id: "card-reader",
     name: englishOf(said("settingsDecisionUseCardReaderName")),
     reads: englishOf(said("settingsDecisionUseCardReaderReads")),
-    // Three questions on every card a crewmate sends: on the person's own
+    // Three questions on every card a helper sends: on the person's own
     // models that is a few seconds and a little allowance a card, so it
-    // waits for their OK (INF-4000).
+    // waits for their OK.
     kind: "needs-ok",
     approval: DECISION_APPROVAL_VERSION,
     disclosure: {
@@ -152,7 +152,7 @@ export const DECISION_USES: readonly DecisionUse[] = [
     name: englishOf(said("settingsDecisionUseSavedResetName")),
     reads: englishOf(said("settingsDecisionUseSavedResetReads")),
     // On like the reviewer use: only allowance numbers, and it asks only for
-    // an account whose own switch the person turned on (INF-5478, piece 2).
+    // an account whose own switch the person turned on.
     kind: "default-on",
     approval: DECISION_APPROVAL_VERSION,
   },
@@ -172,7 +172,7 @@ export const DECISION_USES: readonly DecisionUse[] = [
     name: englishOf(said("settingsDecisionUseInsideJobName")),
     reads: englishOf(said("settingsDecisionUseInsideJobReads")),
     // An answer lets a request run without the person's click, so the use
-    // waits for their OK, as the captain asked (INF-7339 piece 6: "it should
+    // waits for their OK, as the person asked ("it should
     // be a toggle in the decision model settings").
     kind: "needs-ok",
     approval: DECISION_APPROVAL_VERSION,

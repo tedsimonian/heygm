@@ -6,7 +6,7 @@
  * change that leaves one of the pages longer than its base had it. Length is
  * counted at one sentence per line, so breaking a long line at its
  * punctuation (scripts/reflow-docs.ts) adds nothing, and the table a script
- * draws in docs/helper.md is not counted: it has no file of its own to go to.
+ * draws in docs/work-mode.md is not counted: it has no file of its own to go to.
  *
  *   node scripts/page-notes.ts     exits 1 naming each page that grew
  *
@@ -32,7 +32,7 @@ export const PAGE_NOTES: Readonly<Record<string, string>> = {
   "docs/test-cohorts.md": "docs/test-cohorts",
   "docs/axi-commands.md": "docs/axi-commands",
   "docs/android.md": "docs/android",
-  "docs/helper.md": "docs/helper",
+  "docs/work-mode.md": "docs/work-mode",
   "docs/files.md": "docs/files",
 };
 

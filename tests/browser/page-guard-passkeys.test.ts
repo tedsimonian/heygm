@@ -4,7 +4,7 @@ import type { GuardPasskeyCase, GuardPasskeyReading } from "../helpers/browserPr
 
 /**
  * A site reaches a passkey only through the host's ask (docs/task-browser.md,
- * "A passkey request" and "A site's asks"): while the crewmate drives, the
+ * "A passkey request" and "A site's asks"): while the helper drives, the
  * core answers every ask no, so a passkey request never reaches the
  * browser's own passkey handling, which in Chrome would wait on the system's
  * prompt for a person nobody can see.
@@ -40,7 +40,7 @@ const SHIFTING: GuardPasskeyCase["form"][] = [
 
 function everyCase(): GuardPasskeyCase[] {
   const cases: GuardPasskeyCase[] = [];
-  for (const who of ["crewmate", "captain"] as const)
+  for (const who of ["helper", "person"] as const)
     for (const path of PATHS) {
       for (const call of CALLS) for (const form of FORMS) cases.push({ who, call, form, path });
       for (const call of ["platform", "offer"] as const)
@@ -56,7 +56,7 @@ const named = (reading: GuardPasskeyReading): string =>
 
 function keepsTheRule(reading: GuardPasskeyReading): boolean {
   const { who, call, form } = reading.case;
-  const yes = who === "captain";
+  const yes = who === "person";
   if (call === "offer")
     return !reading.used && reading.asked.length === 0 && reading.answered === "false";
   if (call === "platform")

@@ -44,7 +44,7 @@ import {
 /**
  * The only names a recipient keeps from the host environment (docs/secrets.md,
  * "The recipient"). Everything else - the task channel, the app's git sign-in
- * helper, the crewmate's own variables - is dropped, and a mapping onto one of
+ * helper, the helper's own variables - is dropped, and a mapping onto one of
  * these names is refused rather than overwritten. `HEYGM_GIT_DIR` names
  * the app's git tree for its `git` launcher (`scripts/git-launcher.c`), which
  * is first on the search path: without it that launcher steps aside, finds
@@ -194,8 +194,8 @@ export type RecipientFacts = {
 };
 
 /**
- * Which check a recipient failed, as a typed fact the crew's pre-check names
- * (docs/secrets.md, "The crew's pre-check"): the working folder, a variable a
+ * Which check a recipient failed, as a typed fact the studio's pre-check names
+ * (docs/secrets.md, "The studio's pre-check"): the working folder, a variable a
  * recipient keeps from the host, the program, the interpreter a script's
  * `#!` line names, or one of HeyGM's own task commands named as the
  * program, its interpreter or a file argument (`task-command`). Never a path
@@ -207,7 +207,7 @@ export type RecipientRefusal = {
 
 /**
  * Which parts of a run start from a private copy (docs/secrets.md, "The
- * crew's pre-check"): a native program or interpreter, a script, and file
+ * studio's pre-check"): a native program or interpreter, a script, and file
  * arguments. A copied script or program runs without the files beside it, and
  * a file argument's copy is read-only.
  */
@@ -306,7 +306,7 @@ export type PreparedRecipient = {
  * change runs in place and is hashed again right before it starts. A native
  * program or interpreter (`nativeProgram`) runs in place and is hashed again
  * too, whoever could change it, since it needs the libraries beside it, as a
- * Windows program does (the captain's choice on INF-7917's plan). A script's
+ * Windows program does (the person's choice on a plan). A script's
  * interpreter is started directly with the script's copy, so neither the
  * script's `#!` line nor the search path is read again at launch. A shell is
  * never asked to evaluate a command string the request did not name as a
@@ -710,7 +710,7 @@ function copiedBefore(
  * The project key of a run whose facts name something inside `place`, by the
  * path rules of the computer that bound them; none when nothing lies inside.
  * The same key on every computer, so an identical placed run meets one
- * decision wherever it runs (INF-10598's plan, part 2, the captain's answer).
+ * decision wherever it runs (a plan, part 2, the person's answer).
  */
 export function placedOperation(
   facts: RecipientFacts,

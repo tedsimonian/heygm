@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
 import { original, saved } from "../../../tests/helpers/savedStory";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { NO_MISTAKES_ATTESTATION_PREFIX, NO_MISTAKES_SIGNATURE } from "../forge";
+import { CAREFUL_RECORD_PREFIX } from "../forge";
 
 // Integration cohort (docs/test-cohorts.md): real git at the run's own
 // priority, the slowest test (the first, which loads the file's modules)
@@ -15,20 +15,19 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// The review record at the end of a published story (docs/forge.md, "No-mistakes' attestation").
+// The review record at the end of a published story (docs/forge.md, "The Careful record").
 describe("the review record at the end of a published story", () => {
-  // INF-1793, the captain: "it's my intended design to have heygm's careful rigor be counted
-  // as no-mistakes in those PR enforcements". Since INF-1876 the records decide, not the care's
+  // The records decide, not the care's
   // name: a passed review and accepted live proof at the version write the lines at any care.
-  // INF-7476, the captain's answer A: "Only where the project's checks read it, with no new
-  // setting"; a crewmate asks for it where a failed check kept outside those files reads it.
+  // The person's answer A: "Only where the project's checks read it, with no new
+  // setting"; a helper asks for it where a failed check kept outside those files reads it.
   it.each([
     ["reviewed", true, undefined, true],
     ["standard", true, undefined, true],
     ["reviewed", false, undefined, false],
     ["reviewed", false, true, true],
   ] as const)(
-    "INF-1793: a %s story, checks naming the record %s and a helper's ask %s, carries no-mistakes' attestation: %s",
+    "HGM-1793: a %s story, checks naming the record %s and a helper's ask %s, carries the Careful record: %s",
     async (rigor, checksRead, record, carried) => {
       const at = await saved();
       at.tasks.placement.setDevice("ab12cd34", null);
@@ -49,10 +48,9 @@ describe("the review record at the end of a published story", () => {
       const body = at.forge.change?.body ?? "";
       expect(at.tasks.delivery.changePresentation("ab12cd34")?.published?.revision).toBe(2);
       expect(body).not.toContain("heygm-story");
-      expect(body.includes(NO_MISTAKES_SIGNATURE)).toBe(carried);
-      const start =
-        body.indexOf(NO_MISTAKES_ATTESTATION_PREFIX) + NO_MISTAKES_ATTESTATION_PREFIX.length;
-      expect(start >= NO_MISTAKES_ATTESTATION_PREFIX.length).toBe(carried);
+      expect(body.includes(CAREFUL_RECORD_PREFIX)).toBe(carried);
+      const start = body.indexOf(CAREFUL_RECORD_PREFIX) + CAREFUL_RECORD_PREFIX.length;
+      expect(start >= CAREFUL_RECORD_PREFIX.length).toBe(carried);
       if (!carried) return;
       expect(JSON.parse(body.slice(start, body.indexOf(" -->", start)))).toEqual({
         head_sha: original,

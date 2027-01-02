@@ -1,5 +1,5 @@
-import type { PanelProps } from "@firstmate/contracts";
-import { Button } from "@firstmate/ui";
+import type { PanelProps } from "@heygm/contracts";
+import { Button } from "@heygm/ui";
 import { useState } from "react";
 
 /** Unrounded fluid content; the host, not panel authors, must fit its document. */

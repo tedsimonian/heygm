@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { languageArgument, languageFromArgv, resolveLanguage, textDirection } from "./languages.ts";
 
-// The approved plan (INF-3674, question 3): the app follows this computer's
+// The approved plan (question 3): the app follows this computer's
 // language, falling back to English. These lists are what macOS answers for
 // a computer's languages (Electron's `app.getPreferredSystemLanguages`).
 const PLANNED = ["en", "zh-Hans", "zh-Hant", "ja", "ko", "es", "de", "fr", "pt-BR", "ar", "he"];

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { PassThrough } from "node:stream";
-import { OWN_IDENTITY } from "@shared/codeNames";
+
 import * as m from "@shared/i18n/messages.generated";
 import {
   type ManagedPolicy,
@@ -21,11 +21,11 @@ import {
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { createKeyIdentity } from "../devices/identity";
 import { JoinedHome } from "../devices/joinedHome";
-import { runCli } from "../helper/cli";
-import { lockFolder } from "../helper/lock";
-import { helperWords } from "../helper/words";
 import { useSystemRootsForTests } from "../trustedRoots";
 import { laterChannelPolicy, lockedChannel } from "../update/channelLock";
+import { runCli } from "../workMode/cli";
+import { lockFolder } from "../workMode/lock";
+import { workModeWords } from "../workMode/words";
 import { createManagedPolicy, keepsStableNow, type ManagedPolicyOwner } from "./managedPolicy";
 import { POLICY_ADDRESS_FOLDER } from "./policyAddress";
 import { policyForHome } from "./reportPolicy";
@@ -114,7 +114,7 @@ const ALL_ON = {
   // An unreadable address allows no kind of remote connection (docs/managed-policy.md).
   allowRemoteAccess: [],
   requireLocalApproval: true,
-  // INF-11292's plan, part organization-hooks: an unreadable address keeps only the organization's hooks and adds none.
+  // A plan, part organization-hooks: an unreadable address keeps only the organization's hooks and adds none.
   allowManagedHooksOnly: true,
   hooks: {},
   // An unreadable address leaves only the ask approval mode and adds no review rule.
@@ -127,7 +127,7 @@ const ALL_ON = {
   // An unreadable source counts as an empty MCP allowlist, kept as one list every server must match.
   allowedMcpServers: [[]],
   deniedMcpTools: [],
-  // An unreadable address lets the crew's browser open no site (docs/managed-policy.md).
+  // An unreadable address lets the studio's browser open no site (docs/managed-policy.md).
   browserAllowedUrls: [],
   browserBlockedUrls: [],
   browserRequestHeaders: [],
@@ -356,11 +356,7 @@ async function workCommand(args: readonly string[], dataDir: string, policyDir: 
     place: {
       packaged: false,
       flavor: "dev",
-      spelling: OWN_IDENTITY,
       dataDir,
-      folderSpelling: OWN_IDENTITY,
-      move: null,
-      retired: false,
     },
     launcher: { executable: process.execPath, args: [] },
     serviceManager: null,
@@ -428,7 +424,7 @@ it("does not write a signed copy when the work folder is already held", async ()
     serves(server, key, { serial: 1 });
     const { code, text } = await workCommand(["run"], dataDir, policyDir);
     expect(code).toBe(1);
-    expect(text).toContain(helperWords.busy[0]);
+    expect(text).toContain(workModeWords.busy[0]);
     expect(server.seen).toHaveLength(1);
     expect(existsSync(kept)).toBe(false);
   } finally {

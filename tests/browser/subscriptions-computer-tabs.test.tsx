@@ -10,10 +10,10 @@ import { ComputerAccountGroups } from "../../src/renderer/src/settings/DeviceSig
 import { fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
 
-// INF-16373's plan, computer tabs: the captain found AI subscriptions too long
+// A plan, computer tabs: the person found AI subscriptions too long
 // with every computer's account list stacked, and asked for "tabs to organize
 // different machines". Settings -> Intelligence shows one computer's accounts
-// at a time on a tab strip: the first mate's computer first, then each
+// at a time on a tab strip: the GM's computer first, then each
 // computer that runs work in Devices order.
 
 function claude(id: string, email: string, connected: boolean): AccountView {
@@ -53,10 +53,10 @@ const STUDIO: DeviceSignIns = {
 
 function mountTabs() {
   const bridge = fakeBridge({
-    "inf:devices:shown": { shown: true },
-    "inf:projects:list": [],
-    "inf:devices:sign-ins": [PRO, STUDIO],
-    "inf:accounts:sign-in": () => ({ signInId: "pro-sign-in" }),
+    "gm:devices:shown": { shown: true },
+    "gm:projects:list": [],
+    "gm:devices:sign-ins": [PRO, STUDIO],
+    "gm:accounts:sign-in": () => ({ signInId: "pro-sign-in" }),
   });
   Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
@@ -91,7 +91,7 @@ test("each computer's accounts sit on a tab of their own, chosen by press, arrow
   const { bridge, close } = mountTabs();
   try {
     await shown('[data-home-panel="tabbed"]');
-    // First mate's computer first, then Devices order; a marked tab says why in its name.
+    // GM's computer first, then Devices order; a marked tab says why in its name.
     const strip = page.getByRole("tablist", { name: "Computers" });
     await expect.element(strip).toBeVisible();
     expect(
@@ -149,18 +149,18 @@ test("each computer's accounts sit on a tab of their own, chosen by press, arrow
       .toBe(true);
     await expect.poll(() => proRow.contains(document.activeElement)).toBe(true);
     await expect
-      .poll(() => bridge.requests("inf:accounts:sign-in"))
+      .poll(() => bridge.requests("gm:accounts:sign-in"))
       .toEqual([[THERE.id, { deviceId: "pro" }]]);
   } finally {
     close();
   }
 });
 
-test("with no computer that runs work there is no strip and the first mate's computer's panel draws alone", async () => {
+test("with no computer that runs work there is no strip and the GM's computer's panel draws alone", async () => {
   const bridge = fakeBridge({
-    "inf:devices:shown": { shown: true },
-    "inf:projects:list": [],
-    "inf:devices:sign-ins": [],
+    "gm:devices:shown": { shown: true },
+    "gm:projects:list": [],
+    "gm:devices:sign-ins": [],
   });
   Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
@@ -185,7 +185,7 @@ test("with no computer that runs work there is no strip and the first mate's com
   }
 });
 
-test("leaving Settings forgets the chosen computer, so Settings opens on the first mate's computer", () => {
+test("leaving Settings forgets the chosen computer, so Settings opens on the GM's computer", () => {
   useShellStore.setState({ view: "settings", subscriptionsComputer: "pro" });
   useShellStore.setState({ view: "home" });
   expect(useShellStore.getState().subscriptionsComputer).toBeNull();

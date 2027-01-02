@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import { type Card, GM_CARD_META } from "@shared/cards";
 import {
   CONTRIBUTION_WORDS,
   type ContributionProject,
@@ -9,7 +9,7 @@ import {
   contributionRouteSchema,
   contributionTransport,
 } from "@shared/contributions";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { forgeOf } from "@shared/forge";
 import { type Said, said } from "@shared/i18n/said";
 import { deliveryForRecord, opensPullRequest, type RepoView } from "@shared/repos";
@@ -36,7 +36,7 @@ export class ProjectContributions {
     private readonly options: {
       repos: RepoRegistry;
       tasks?: TaskService;
-      broadcastEvent?: (event: FmEvent) => void;
+      broadcastEvent?: (event: GmEvent) => void;
       forgeFor: (repo: RepoView) => Pick<Forge, "contributions" | "defaultBranch">;
       raise: (card: HostCard) => void;
       withdraw?: (id: string, reason: string) => void;
@@ -94,7 +94,7 @@ export class ProjectContributions {
     return undefined;
   }
 
-  /** Read facts on add (both Settings and the first mate), or before publication for older projects. */
+  /** Read facts on add (both Settings and the GM), or before publication for older projects. */
   discover(repoId: string): Promise<void> {
     const running = this.pending.get(repoId);
     if (running) return running;
@@ -147,7 +147,7 @@ export class ProjectContributions {
   }
 
   /**
-   * A route without a fork holds every start until the captain answers, so it
+   * A route without a fork holds every start until the person answers, so it
    * reads push access again: a sign-in granted push since the add needs no fork.
    * A host that cannot be read keeps the hold the saved route already makes.
    */
@@ -211,9 +211,9 @@ export class ProjectContributions {
       title: choice
         ? CONTRIBUTION_WORDS.destinationTitle(repo.name)
         : CONTRIBUTION_WORDS.consentTitle(repo.name),
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       body: choice
-        ? `<p>${name} is your fork of <span class="inf-mono">${escapeCardText(route.upstream.fullName)}</span>.</p><p>Contribute to the original project, or keep changes in your fork.</p><p>You can change Target project in Settings → Games and tools later.</p>`
+        ? `<p>${name} is your fork of <span class="gm-mono">${escapeCardText(route.upstream.fullName)}</span>.</p><p>Contribute to the original project, or keep changes in your fork.</p><p>You can change Target project in Settings → Games and tools later.</p>`
         : route.creationAttempted
           ? `<p>The host has not confirmed your fork of ${name} yet.</p><p>HeyGM will read the result before sending anything else. It will not repeat an uncertain request.</p>`
           : `<p>Your sign-in cannot push to ${name}. Making your fork lets HeyGM contribute changes to its maintainers.</p><p>HeyGM asks once for this project, reuses your fork, and leaves merging to the maintainers.</p>`,
@@ -310,7 +310,7 @@ export class ProjectContributions {
 
   /**
    * Not now on the host's card: the change tasks it holds build as local
-   * branches instead of waiting for the captain's choice. The route stays, so
+   * branches instead of waiting for the person's choice. The route stays, so
    * a later task asks again.
    */
   decline(raw: string | undefined): void {
@@ -323,7 +323,7 @@ export class ProjectContributions {
     const tasks = this.options.tasks;
     if (ask?.action !== "local" || !repo?.contribution || !tasks) return;
     if (stamp(repo.contribution) !== ask.before) return;
-    // Only a row with a delivery policy can change it: the first mate's decision
+    // Only a row with a delivery policy can change it: the GM's decision
     // rows, reviews and folder repairs in the project have none, and updateFields refuses them.
     const held = tasks
       .listLive()
@@ -336,7 +336,7 @@ export class ProjectContributions {
           record.delivery?.prNumber === undefined,
       );
     for (const record of held)
-      tasks.updateFields(record.id, { policies: { delivery: "local-only" } }, "captain");
+      tasks.updateFields(record.id, { policies: { delivery: "local-only" } }, "person");
     if (held.length > 0)
       this.options.note(
         said("projectsContributionBuildLocally", { count: held.length, project: repo.name }),
@@ -375,7 +375,7 @@ export class ProjectContributions {
 
   /**
    * A task started before its project's fork route was read kept the original
-   * as its address with no contribution (INF-9146). Once the saved route sends
+   * as its address with no contribution. Once the saved route sends
    * changes upstream through a fork, that task takes the route and pushes to
    * the fork, as a task started on the route would.
    */

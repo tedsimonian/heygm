@@ -2,20 +2,22 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { alreadyAllowedWords } from "@shared/captainAllowances";
 import { SETTLE_FACT_VALUE_CLASS, SETTLE_FACTS_OPEN } from "@shared/cards";
 import { branchComparePage } from "@shared/forge";
 import { acceptedValidation } from "@shared/liveValidation";
+import { alreadyAllowedWords } from "@shared/personAllowances";
 import type { WorkShape } from "@shared/routingPolicy";
 import { REVIEW_WORDS } from "@shared/vocabulary";
 import { describe, expect, it, vi } from "vitest";
 import { activityWords, lastLine } from "../../../tests/helpers/activityWords";
+import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   askedOn,
   completionBody,
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   reviewTurn,
@@ -23,23 +25,21 @@ import {
   SETTLE_MERGE,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
-import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { initOverflowDir } from "../overflow";
-import { crewmateCardPicturesDir } from "../paths";
-import type { CrewMachines } from "../placed/crewMachines";
+import { helperCardPicturesDir } from "../paths";
+import type { StudioMachines } from "../placed/studioMachines";
 import { taskProjects } from "../routing/taskProjects";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { taskFeedLine } from "../tasks/taskFeed";
 import { readChangeReading } from "../workspace/changeReading";
-import type { CrewmateSpec } from "./crewSession";
 import { BUILDER_HANDOFF_WORDS, REVIEW_FIX_RULES, renderRigorSection } from "./intentBrief";
 import { REVIEW_CARD_RULES, REVIEW_HANDOFF_NEXT } from "./reportWakes";
 import type { ReviewerChooser, ReviewerPick } from "./reviewerChoice";
+import type { HelperSpec } from "./studioSession";
 import { renderWake } from "./wakes";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -48,11 +48,11 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// Session audit finding E: the host delivers routine review work; only decisions wake the first mate.
-const received = (crew: ReturnType<typeof fakeCrewmate>) =>
-  [...crew.promptCalls, ...vi.mocked(crew.steer).mock.calls.map(([text]) => text)].join("\n");
+// Session audit finding E: the host delivers routine review work; only decisions wake the GM.
+const received = (studio: ReturnType<typeof fakeHelper>) =>
+  [...studio.promptCalls, ...vi.mocked(studio.steer).mock.calls.map(([text]) => text)].join("\n");
 
 describe("the reviewed tier (delivery rigor phase 2)", () => {
   const BUILDER_REPORT =
@@ -61,7 +61,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
   /** The approved version of an earlier part a later part started on. */
   const APPROVED = "fedcba9876543210fedcba9876543210fedcba98";
 
-  /** Findings the scripted reviewers report, typed (INF-1875). */
+  /** Findings the scripted reviewers report, typed. */
   const RACE = {
     id: "F1",
     severity: "error" as const,
@@ -87,15 +87,15 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     action: "no-op" as const,
   };
 
-  // INF-1876: a Careful builder's report goes through the whose-turn sort,
-  // and asks for its review with needs_firstmate (the care guidance); the
+  // A Careful builder's report goes through the whose-turn sort,
+  // and asks for its review with needs_gm (the care guidance); the
   // sort's Careful row for committed work with no review open is
-  // carefulReview.test.ts's (INF-7116 fix 3).
+  // carefulReview.test.ts's.
   it("sorts a Careful builder's report through the whose-turn sort; only a review's own report skips it", async () => {
     const repo = gitRepo();
     try {
-      const crewmate = fakeCrewmate();
-      const { supervisor, sorts, ops, repos } = setup(crewmate, {
+      const helper = fakeHelper();
+      const { supervisor, sorts, ops, repos } = setup(helper, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
@@ -107,7 +107,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         shape: { rigor_ask: "reviewed" },
       });
       await tick();
-      await reportTurn(crewmate, taskId, BUILDER_REPORT);
+      await reportTurn(helper, taskId, BUILDER_REPORT);
       expect(sorts.map((sort) => sort.taskId)).toEqual([taskId]);
       expect(ops.filter((line) => line.includes(`reported on task ${taskId}`))).toHaveLength(1);
     } finally {
@@ -115,14 +115,14 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  // INF-7116 fix 3, the review of it: a pass carries to a rebase of the same
+  // The review of it: a pass carries to a rebase of the same
   // change only at publication or merge, so a Careful builder that brought
   // its branch up to date after its pass and reported before publishing
-  // would have asked the first mate for a second review of the same change.
+  // would have asked the GM for a second review of the same change.
   it("carries a passed review to a rebased Careful version its report reads, so the report asks for no second review", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
+      const builder = fakeHelper();
       const { supervisor, tasks, repos, specs, sorts } = setup(builder, { realWorkspace: true });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -168,7 +168,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(sorts.filter((sort) => sort.taskId === taskId).at(-1)?.rule).not.toBe(
         "careful-unreviewed",
       );
-      expect(supervisor.facts.crewStatus(taskId)[0]?.review).toBe(
+      expect(supervisor.facts.studioStatus(taskId)[0]?.review).toBe(
         `review passed at ${passed.slice(0, 7)}`,
       );
     } finally {
@@ -176,16 +176,16 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  it("refuses review_of as text only for no commits, an unknown task or a review already open: a report and Careful care are not prerequisites (INF-1875)", async () => {
+  it("refuses review_of as text only for no commits, an unknown task or a review already open: a report and Careful care are not prerequisites", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const scratch = fakeCrewmate();
-      const reviewer = fakeCrewmate();
-      const quickReviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const scratch = fakeHelper();
+      const reviewer = fakeHelper();
+      const quickReviewer = fakeHelper();
       const { supervisor, tasks, repos, workspace } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [scratch, reviewer, quickReviewer],
+        helpers: [scratch, reviewer, quickReviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -218,10 +218,12 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
 
       const first = await review(taskId);
       await tick();
-      expect(first.crewmate).not.toBe("queued");
+      expect(first.helper).not.toBe("queued");
       expect(reviewer.promptCalls).toHaveLength(1);
       // The brief reads the branch, not a PR: none exists yet.
-      expect(reviewer.promptCalls[0]).toContain(`Review branch fm/task-${taskId} at head ${HEAD}`);
+      expect(reviewer.promptCalls[0]).toContain(
+        `Review branch heygm/task-${taskId} at head ${HEAD}`,
+      );
       expect(reviewer.promptCalls[0]).toContain(
         "The builder's report:\nThe builder has not reported yet.",
       );
@@ -231,30 +233,30 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       // on request the same way.
       const onQuick = await review(quick.taskId);
       await tick();
-      expect(onQuick.crewmate).not.toBe("queued");
+      expect(onQuick.helper).not.toBe("queued");
       expect(tasks.get(onQuick.taskId)).toMatchObject({
         parentId: quick.taskId,
         title: "Review: Scratch",
       });
       expect(quickReviewer.promptCalls[0]).toContain(
-        `Review branch fm/task-${quick.taskId} at head ${HEAD}`,
+        `Review branch heygm/task-${quick.taskId} at head ${HEAD}`,
       );
       expect(quickReviewer.promptCalls[0]).not.toContain("Care:");
-      // The two builders and their two reviewers: four crewmates in all.
-      expect(supervisor.facts.crewStatus()).toHaveLength(4);
+      // The two builders and their two reviewers: four helpers in all.
+      expect(supervisor.facts.studioStatus()).toHaveLength(4);
     } finally {
       repo.dispose();
     }
   });
 
-  it("binds a pre-push review of repaired work to the committed branch head when an older pull request exists (INF-288)", async () => {
+  it("binds a pre-push review of repaired work to the committed branch head when an older pull request exists", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, workspace, specs } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -304,10 +306,10 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(tasks.get(builderId)?.delivery?.reviewSha).toBe(repaired);
 
       vi.mocked(workspace.branchHead).mockResolvedValue(later);
-      // INF-125 supplies this lifecycle fixture's proof separately from the
+      // An earlier task supplies this lifecycle fixture's proof separately from the
       // existing assertion that review uses the committed repair, not the PR.
       seedDelivery(tasks, builderId, { liveValidation: noSurfaceProof(later, reviewId) });
-      await supervisor.steer.steerCrewmate(reviewId, "re-review the repaired commit");
+      await supervisor.steer.steerHelper(reviewId, "re-review the repaired commit");
       await tick();
       expect(tasks.get(reviewId)?.delivery?.headSha).toBe(later);
       expect(reviewer.promptCalls.at(-1)).toContain(`at head ${later}`);
@@ -326,17 +328,17 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  // Intent: INF-4196's approved plan keeps a batched change's compare page out of the
+  // Intent: An approved plan keeps a batched change's compare page out of the
   // sentences that call the change's page a pull request: the reviewer of a batched change
   // is never told a pull request is open.
   it("never tells the reviewer of a batched change, whose page is its branch's compare page, that a pull request is open", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, workspace } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       // The project's way of merging is not what the brief reads: the record's change is.
@@ -349,7 +351,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       });
       await tick();
       await reportTurn(builder, builderId, BUILDER_REPORT);
-      const branch = `fm/task-${builderId}`;
+      const branch = `heygm/task-${builderId}`;
       const page = branchComparePage({
         kind: "github",
         host: "github.com",
@@ -383,17 +385,17 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  it("scopes a review commissioned after an earlier pass to the difference since it, through its re-review (INF-401)", async () => {
-    // The captain's direction: after an unavoidable update, the re-review
+  it("scopes a review commissioned after an earlier pass to the difference since it, through its re-review", async () => {
+    // The person's direction: after an unavoidable update, the re-review
     // checks only the update's difference, not the whole change again.
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const firstReviewer = fakeCrewmate();
-      const updateReviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const firstReviewer = fakeHelper();
+      const updateReviewer = fakeHelper();
       const { supervisor, tasks, repos, workspace, specs } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [firstReviewer, updateReviewer],
+        helpers: [firstReviewer, updateReviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -421,7 +423,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       );
       // The first review has no earlier pass: it reads the whole change.
       vi.mocked(workspace.branchHead).mockResolvedValue(passed);
-      // INF-125: this empty-branch lifecycle fixture has no running product,
+      // This empty-branch lifecycle fixture has no running product,
       // but its first code pass still needs the assigned reviewer's proof judgment.
       const proof = noSurfaceProof(passed);
       proof.reviews = [];
@@ -446,7 +448,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       const { taskId: updateId } = await review();
       await tick();
       const brief = updateReviewer.promptCalls[0] ?? "";
-      expect(brief).toContain(`Review branch fm/task-${builderId} at head ${updated}`);
+      expect(brief).toContain(`Review branch heygm/task-${builderId} at head ${updated}`);
       expect(brief).toContain(`An earlier review already passed this change at ${passed}`);
       expect(brief).toContain(`git range-diff <default>..${passed} <default>..${updated}`);
       expect(tasks.get(updateId)?.delivery).toMatchObject({ headSha: updated, passedHead: passed });
@@ -472,7 +474,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       );
       expect(tasks.get(builderId)?.delivery?.reviewVerdict).toBe("findings");
       vi.mocked(workspace.branchHead).mockResolvedValue(fixed);
-      await supervisor.steer.steerCrewmate(updateId, `re-review at head ${fixed}`);
+      await supervisor.steer.steerHelper(updateId, `re-review at head ${fixed}`);
       await tick();
       const reread = updateReviewer.promptCalls.at(-1) ?? "";
       expect(reread).toContain(`at head ${fixed}`);
@@ -483,16 +485,16 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  // INF-3170 piece 2, the captain's pick: a yes carries to "That task, its
+  // The person's pick: a yes carries to "That task, its
   // reviewer, a stronger-model retry and a takeover of its work".
-  it("serves the reviewer each yes the captain gave on the builder's work, as already allowed", async () => {
+  it("serves the reviewer each yes the person gave on the builder's work, as already allowed", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, repos, workspace, tasks } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -527,16 +529,16 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  it("pins a review to the model the captain named, and starts none on another model (FI3-444)", async () => {
+  it("pins a review to the model the person named, and starts none on another model", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate({ model: { provider: "openai-codex", id: "gpt-5.5" } });
+      const builder = fakeHelper();
+      const reviewer = fakeHelper({ model: { provider: "openai-codex", id: "gpt-5.5" } });
       const decided: WorkShape[] = [];
       const { supervisor, tasks, repos, workspace, ops } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
         onRouteDecide: ({ shape }) => decided.push(shape),
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -553,7 +555,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       const reviews = () => tasks.list().filter((row) => row.shape?.kind === "review");
 
       // The builder's computer serves only another model: nothing starts,
-      // and the first mate is told to ask the captain.
+      // and the GM is told to ask the person.
       await expect(
         supervisor.intake.commission({
           title: "Review",
@@ -577,21 +579,21 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       });
       await review.started;
       expect(decided.at(-1)).toMatchObject({ kind: "review", override_model_id: "gpt-5.5" });
-      // It started on the model named, so no wake follows (INF-5123).
+      // It started on the model named, so no wake follows.
       expect(ops.filter((line) => line.includes(`task ${review.taskId} `))).toEqual([]);
     } finally {
       repo.dispose();
     }
   });
 
-  // The captain's account Use on ask (docs/subscriptions-tab.md, "Use on"):
+  // The person's account Use on ask (docs/subscriptions-tab.md, "Use on"):
   // a review runs on an account that allows its builder's project, so its
   // routing reads that project even before the review's own row is filed.
   it("routes a review as a task of its builder's project before its row is filed", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate({ model: { provider: "openai-codex", id: "gpt-5.5" } });
+      const builder = fakeHelper();
+      const reviewer = fakeHelper({ model: { provider: "openai-codex", id: "gpt-5.5" } });
       const routedIn: (string | null)[] = [];
       const routedIds: string[] = [];
       let projectOf: (taskId: string) => string | null = () => null;
@@ -601,7 +603,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           routedIds.push(taskId);
           routedIn.push(projectOf(taskId));
         },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       projectOf = taskProjects(tasks);
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
@@ -623,9 +625,9 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         supervisor.intake.commission({
           title: "Review",
           intent: intentOf("review it"),
-          shape: { review_of: taskId, override_model_id: "fm-mock/absent-1" },
+          shape: { review_of: taskId, override_model_id: "gm-mock/absent-1" },
         }),
-      ).rejects.toThrow(/serves fm-mock\/absent-1/);
+      ).rejects.toThrow(/serves gm-mock\/absent-1/);
       expect(routedIn).toEqual([project]);
       const refused = routedIds.at(-1) ?? "";
       expect(tasks.get(refused)).toBeUndefined();
@@ -644,14 +646,14 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
   });
 
   /**
-   * Which model reviews (INF-5021; docs/delivery-rigor.md): with no model
+   * Which model reviews (docs/delivery-rigor.md): with no model
    * named, a review start asks the reviewer question with the builder's
    * facts, how the review started, the usual pick and the placed models,
    * and routes with the pick kept as `review_model`. The question's answer
    * is the chooser's here; the router is the harness's stand-in, whose usual
    * pick is the routed model.
    */
-  describe("the reviewer question at a review's start (INF-5021)", () => {
+  describe("the reviewer question at a review's start", () => {
     const USUAL = { provider: "openai-codex", id: "gpt-5.5" };
     const FABLE = { provider: "anthropic-claude", id: "claude-fable-5-2" };
     const FABLE_KEY = `${FABLE.provider}/${FABLE.id}`;
@@ -659,14 +661,14 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
 
     async function reviewable(pick: ReviewerPick | undefined, miss?: string) {
       const repo = gitRepo();
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate({ model: USUAL });
+      const builder = fakeHelper();
+      const reviewer = fakeHelper({ model: USUAL });
       const decided: WorkShape[] = [];
       const asked: Parameters<ReviewerChooser["pick"]>[] = [];
       const h = setup(builder, {
         routedModel: USUAL,
         onRouteDecide: ({ shape }) => decided.push(shape),
-        crewmates: [reviewer],
+        helpers: [reviewer],
         reviewerChooser: {
           pick: async (...args) => {
             asked.push(args);
@@ -694,7 +696,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       return { ...h, repo, view, taskId, decided, asked, reviews };
     }
 
-    it("asks the question when the first mate starts a review, and routes with the pick it answers", async () => {
+    it("asks the question when the GM starts a review, and routes with the pick it answers", async () => {
       const h = await reviewable(
         { mode: "prefer", key: FABLE_KEY, why: "its allowance is spent", source: "jev/jev-1" },
         "its allowance is spent",
@@ -710,7 +712,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         const [, repoId, input] = h.asked[0] ?? [];
         expect(repoId).toBe(h.view.id);
         expect(input).toMatchObject({
-          started: "first-mate",
+          started: "gm",
           usual: `${USUAL.id} (${USUAL_KEY})`,
           builder: { title: "Fix the meter test", rigor: "Careful" },
           models: [{ key: FABLE_KEY, name: FABLE.id, levels: ["premium"] }],
@@ -761,16 +763,16 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     });
   });
 
-  // The captain's answer on INF-3075's review of INF-3060: a review whose
+  // The person's answer on a review of an earlier task: a review whose
   // start failed stays open with its working copy, as a failed spawn does.
   it("keeps a review whose start failed open for start_now, which starts it at the same head", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, workspace, sessions, ops } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -835,8 +837,8 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
   it("runs the review: host brief, no hold, findings idle, pass closes the review", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const mergePullRequest = vi.fn(async () => ({
         ok: true,
         text: "Change #55 is in on GitHub.",
@@ -845,7 +847,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         builder,
         {
           routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-          crewmates: [reviewer],
+          helpers: [reviewer],
           mergePullRequest,
         },
       );
@@ -868,12 +870,12 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       // builder's branch at its committed head.
       vi.mocked(workspace.branchHead).mockResolvedValue(HEAD);
 
-      // No host hold reads the care's name (INF-1876): a completion card
-      // before the review is the crew's own judgment, which the care guidance
+      // No host hold reads the care's name: a completion card
+      // before the review is the studio's own judgment, which the care guidance
       // carries. Its body carries the evidence contract (phase 3), so once
       // the review passes the same card publishes.
       const premature = () =>
-        (specs[0] as CrewmateSpec).onCard?.({
+        (specs[0] as HelperSpec).onCard?.({
           requiredActions: [],
           title: "The meter test is steady",
           body: completionBody(
@@ -920,10 +922,10 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(brief).toContain(
         "You are reviewing, not building: change nothing, commit nothing, push nothing.",
       );
-      expect(brief).toContain(`Review branch fm/task-${builderId} at head ${HEAD}`);
-      // INF-29: the brief names the assigned commit, not the live branch.
+      expect(brief).toContain(`Review branch heygm/task-${builderId} at head ${HEAD}`);
+      // The brief names the assigned commit, not the live branch.
       expect(brief).toContain(`git diff <default>...${HEAD}`);
-      expect(brief).not.toContain(`git diff <default>...fm/task-${builderId}`);
+      expect(brief).not.toContain(`git diff <default>...heygm/task-${builderId}`);
       expect(brief).toContain(
         `Changed-file checklist at ${HEAD} (committed paths against the default branch):\n- "src/meter.ts"\n- "tests/meter.test.ts"`,
       );
@@ -932,20 +934,20 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       // No rigor section on a review: it ships nothing.
       expect(brief).not.toContain("Care:");
       // Its basis is the change it reads, not an answer it builds on: it
-      // reads no builder's hand-over (INF-6639's review).
+      // reads no builder's hand-over (a review).
       expect(brief).toContain("This work is grounded in");
       expect(brief).not.toContain(BUILDER_HANDOFF_WORDS);
       expect(review?.shape?.rigor).toBeUndefined();
-      // No hold: the review carries no edge onto the builder (INF-1876).
+      // No hold: the review carries no edge onto the builder.
       expect(tasks.graph.blockersHoldingClose(builderId)).toEqual([]);
       // No cache of the join on the builder: the parent edge is the one.
       const opened = tasks.get(builderId);
       expect(opened?.delivery).not.toHaveProperty("reviewTaskId");
       expect(opened && tasks.graph.verdictReviewOf(opened)).toBeUndefined();
-      expect(supervisor.facts.crewStatus(builderId)[0]?.review).toBe(
+      expect(supervisor.facts.studioStatus(builderId)[0]?.review).toBe(
         `review open (${review?.key})`,
       );
-      expect(supervisor.facts.crewStatus(reviewId)[0]?.review).toBe(
+      expect(supervisor.facts.studioStatus(reviewId)[0]?.review).toBe(
         `reviews ${tasks.get(builderId)?.key}`,
       );
       // No refusal of the host's: the review is a delivery child, never
@@ -953,9 +955,9 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(tasks.graph.blockerRefusal(builderId)).toBeUndefined();
       expect(mergePullRequest).not.toHaveBeenCalled();
       // The builder is idle while its reviewer reads: the open review is a
-      // witness the ladder alone reads (INF-1876), so however long the
+      // witness the ladder alone reads, so however long the
       // review takes, no nudge reaches the builder and no idle wake the
-      // Firstmate - the verdict is what moves it.
+      // GM - the verdict is what moves it.
       const promptsBeforeReview = builder.promptCalls.length;
       supervisor.watch.reconcileIdle(Date.now() + 200 * 60_000);
       await tick();
@@ -964,7 +966,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(ops.filter((line) => line.includes("has been idle for"))).toEqual([]);
 
       // Findings: recorded on the builder, the reviewer idle and steerable,
-      // the wake to the Firstmate direct - supervision never sees it.
+      // the wake to the GM direct - supervision never sees it.
       await reviewTurn(
         { tasks, specs },
         reviewer,
@@ -995,9 +997,9 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       });
       const recorded = tasks.get(builderId);
       expect(recorded && tasks.graph.verdictReviewOf(recorded)?.id).toBe(reviewId);
-      // INF-4338's direction D: the ask-user finding goes back to the
-      // reviewer with the builder's goal and the card rules, and the first
-      // mate hears nothing of it. The auto-fix finding goes to the builder
+      // The ask-user finding goes back to the
+      // reviewer with the builder's goal and the card rules, and the
+      // GM hears nothing of it. The auto-fix finding goes to the builder
       // with the fix rules; the brief names the care and nothing it asks.
       expect(ops.filter((line) => line.includes("with verdict findings"))).toEqual([]);
       const cardAsk = reviewer.promptCalls.at(-1) ?? "";
@@ -1007,7 +1009,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(received(builder)).toContain("F1 error src/meter.test.ts:12");
       expect(builder.promptCalls[0]).toContain(renderRigorSection("reviewed"));
       expect(inbox.allFor("supervision")).toHaveLength(0);
-      expect(supervisor.facts.crewStatus(builderId)[0]?.review).toBe(
+      expect(supervisor.facts.studioStatus(builderId)[0]?.review).toBe(
         `review open (${review?.key})`,
       );
       expect(tasks.graph.blockerRefusal(builderId)).toBeUndefined();
@@ -1027,14 +1029,14 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           { id: "change", label: "Change it" },
         ],
       };
-      (specs[1] as CrewmateSpec).onCard?.(findingInput);
+      (specs[1] as HelperSpec).onCard?.(findingInput);
       await reportTurn(reviewer, reviewId, "The card is up.");
       const findingCard = supervisor.cards
         .snapshot()
         .find((entry) => entry.title === "Review of the meter fix");
       expect(findingCard).toMatchObject({
         taskId: reviewId,
-        author: "crewmate",
+        author: "helper",
         reviewTaskId: reviewId,
       });
       expect(findingCard?.body).toContain(SETTLE_FACTS_OPEN);
@@ -1046,7 +1048,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       supervisor.cardActions.replyToCard(findingCard?.id ?? "", "Where does Later show?");
       await tick();
       expect(reviewer.promptCalls.at(-1)).toContain("Where does Later show?");
-      (specs[1] as CrewmateSpec).onCard?.({
+      (specs[1] as HelperSpec).onCard?.({
         ...findingInput,
         reply: "On the empty meter, before its first reading.",
         answersMessage: askedOn(supervisor, findingCard?.id ?? ""),
@@ -1062,8 +1064,8 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       // An unchanged report cannot commission another review turn.
       expect(reviewer.promptCalls).toHaveLength(3);
       // The click goes to the builder with the review history, and no
-      // first mate turn sits between.
-      // What waits in the card's field goes with the click, in the same hand-off (INF-5608);
+      // GM turn sits between.
+      // What waits in the card's field goes with the click, in the same hand-off;
       // its file's words spill to the overflow folder as a reply's do.
       initOverflowDir(scratchDir("review-overflow-"));
       const beforeChoice = ops.length;
@@ -1144,15 +1146,15 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       // own lane was purged with its close.
       expect(ops.filter((line) => line.includes("passed at 0123456"))).toEqual([]);
       expect(received(builder)).toContain("The review passed. Follow your brief's delivery");
-      // The crew list names the version the pass read (INF-3141).
-      expect(supervisor.facts.crewStatus(builderId)[0]?.review).toBe("review passed at 0123456");
+      // The studio list names the version the pass read.
+      expect(supervisor.facts.studioStatus(builderId)[0]?.review).toBe("review passed at 0123456");
       expect(tasks.graph.blockersHoldingClose(builderId)).toEqual([]);
 
       // After the pass the builder pushes and opens the PR (the new
       // ordering); the completion card then publishes, with the review
       // beside CI in the host's facts strip - the verdict on the status
       // line, and on rest the version it read, the risk and the risk note
-      // (INF-3709's plan) - and the merge goes through.
+      // (a plan) - and the merge goes through.
       seedDelivery(tasks, builderId, {
         prUrl: "https://github.com/o/r/pull/55",
         prNumber: 55,
@@ -1166,13 +1168,13 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       const card = cards().find((entry) => entry.id === cardId);
       expect(card?.body).toMatch(
         new RegExp(
-          `<span class="inf-foot-k" data-inf-said="[^"]+">Review</span> <span class="${SETTLE_FACT_VALUE_CLASS}"><span data-inf-said="[^"]+">${REVIEW_WORDS.pass}</span></span>`,
+          `<span class="gm-foot-k" data-gm-said="[^"]+">Review</span> <span class="${SETTLE_FACT_VALUE_CLASS}"><span data-gm-said="[^"]+">${REVIEW_WORDS.pass}</span></span>`,
         ),
       );
       // The review risk note remains; retired findings counts do not ride it.
       expect(card?.body).toContain('title="Passed 0123456 · risk low. one test file changed."');
       expect(
-        await supervisor.settling.settle.settleTask(builderId, "merge-pr", undefined, "captain"),
+        await supervisor.settling.settle.settleTask(builderId, "merge-pr", undefined, "person"),
       ).toContain("Change #55");
       expect(mergePullRequest).toHaveBeenCalledTimes(1);
       expect(tasks.get(builderId)).toMatchObject({ status: "done", closedReason: "merged" });
@@ -1181,18 +1183,18 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  // INF-5004: a builder whose reviewer asked the captain a question waited
+  // A builder whose reviewer asked the person a question waited
   // on that card, yet was reported stuck, nudged, woken about and refused
   // for naming the card, because supervision read only cards kept on the
   // builder's own task.
   it("counts the reviewer's question card as the builder's: its wait names the card, and nothing nudges or wakes while it is up", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, ops, specs, sorts, workspace } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -1212,7 +1214,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         shape: { review_of: builderId },
       });
       await tick();
-      // One finding the builder fixes, one its reviewer asks the captain about.
+      // One finding the builder fixes, one its reviewer asks the person about.
       await reviewTurn({ tasks, specs }, reviewer, 1, reviewId, "Two findings.", {
         code: "findings",
         findings: [
@@ -1228,7 +1230,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         ],
         risk: { level: "low", why: "one line of copy." },
       });
-      (specs[1] as CrewmateSpec).onCard?.({
+      (specs[1] as HelperSpec).onCard?.({
         id: "review-meter",
         title: "Review of the meter fix",
         body: "<p>Keep the Later copy?</p>",
@@ -1242,19 +1244,19 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         .snapshot()
         .find((entry) => entry.title === "Review of the meter fix");
       expect(findingCard).toMatchObject({ taskId: reviewId, reviewTaskId: reviewId });
-      expect(tasks.get(builderId)?.gate).toMatchObject({ kind: "captain", ref: findingCard?.id });
+      expect(tasks.get(builderId)?.gate).toMatchObject({ kind: "person", ref: findingCard?.id });
 
       // The builder's wait names its reviewer's card, by the id the
       // reviewer gave it: accepted, and the receipt promises no wake.
       const beforeReport = { ops: ops.length, sorts: sorts.length };
-      const receipt = await (specs[0] as CrewmateSpec).onReport?.(
+      const receipt = await (specs[0] as HelperSpec).onReport?.(
         "Waiting on the user's answer on the reviewer's card.",
         undefined,
         { wait: { reason: "Answer the reviewer's question", cardId: "review-meter" } },
       );
       expect(receipt).toContain("Your task now waits on the user");
       expect(receipt).not.toContain("GM is woken");
-      const named = await (specs[0] as CrewmateSpec).onReport?.(
+      const named = await (specs[0] as HelperSpec).onReport?.(
         "Waiting on the user's answer on the reviewer's card.",
         undefined,
         {
@@ -1265,19 +1267,19 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(named).toContain("your task's own review, so no wait was recorded on it");
       expect(tasks.graph.liveBlocks(builderId)).toEqual([]);
       await reportTurn(builder, builderId, "Waiting on the user's answer on the reviewer's card.");
-      expect(tasks.get(builderId)?.delivery?.captainWait).toMatchObject({
+      expect(tasks.get(builderId)?.delivery?.personWait).toMatchObject({
         cardId: findingCard?.id,
       });
-      expect(sorts.slice(beforeReport.sorts).map((sort) => sort.rule)).toEqual(["captain-card"]);
+      expect(sorts.slice(beforeReport.sorts).map((sort) => sort.rule)).toEqual(["person-card"]);
       expect(ops.slice(beforeReport.ops)).toEqual([]);
       // The dot reads Waiting on you.
       expect(supervisor.postures.workPosture(tasks.get(builderId) as TaskRecord)).toEqual({
         state: "idle",
-        reason: "captain",
+        reason: "person",
       });
 
       // However long the card stays up, nothing nudges the builder or wakes
-      // the first mate about it.
+      // the GM about it.
       const prompts = builder.promptCalls.length;
       const idleSince = tasks.get(builderId)?.idleSince ?? Date.now();
       for (const minutes of [11, 22, 45]) {
@@ -1285,16 +1287,16 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         await tick();
       }
       expect(builder.promptCalls).toHaveLength(prompts);
-      expect(sorts.slice(beforeReport.sorts).map((sort) => sort.rule)).toEqual(["captain-card"]);
+      expect(sorts.slice(beforeReport.sorts).map((sort) => sort.rule)).toEqual(["person-card"]);
       expect(ops.slice(beforeReport.ops)).toEqual([]);
 
       // A builder that reports finished hears that the card still holds its
       // task, and no promise about who reads the report; with its review
-      // last returning findings, the turn's sort still wakes the first mate (row 0c).
-      await supervisor.steer.steerCrewmate(builderId, "Say where the fix stands.");
+      // last returning findings, the turn's sort still wakes the GM (row 0c).
+      await supervisor.steer.steerHelper(builderId, "Say where the fix stands.");
       await tick();
       const beforeFinished = { ops: ops.length, sorts: sorts.length };
-      const finished = await (specs[0] as CrewmateSpec).onReport?.(
+      const finished = await (specs[0] as HelperSpec).onReport?.(
         "Done once the user answers the reviewer.",
         undefined,
         { finished: true },
@@ -1318,10 +1320,10 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  it("INF-125 and INF-148: a completion keeps unchanged code clearance, and the proof's version is a recorded fact (INF-1876)", async () => {
+  it("a completion keeps unchanged code clearance, and the proof's version is a recorded fact", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
+      const builder = fakeHelper();
       const { supervisor, tasks, repos, specs, cards } = setup(builder, { realWorkspace: true });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -1331,7 +1333,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         repoId: view.id,
         shape: { rigor_ask: "reviewed" },
       });
-      // Its working copy is made behind the spawn's answer (INF-3060).
+      // Its working copy is made behind the spawn's answer.
       await started;
       await tick();
       await reportTurn(builder, taskId, BUILDER_REPORT);
@@ -1397,11 +1399,11 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
   it("retires the review with the builder: a discard cascades, the parent is fixed, no orphaned reviewer", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, workspace, specs } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -1429,10 +1431,10 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
 
       // The join is the parent edge, and the host keeps it: a re-parent
       // would silently sever the verdict path.
-      expect(() => tasks.setParent(reviewId, null, "firstmate")).toThrow(/its parent is fixed/);
+      expect(() => tasks.setParent(reviewId, null, "gm")).toThrow(/its parent is fixed/);
 
       // The discard raises no children-open refusal for the review - a
-      // delivery child is not the captain's planned work - and the cascade
+      // delivery child is not the person's planned work - and the cascade
       // retires it with the builder: closed superseded, silently, its
       // worktree removed with its own close.
       expect(await supervisor.settling.settle.settleTask(builderId, "discard", true)).toContain(
@@ -1453,7 +1455,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           .mocked(workspace.removeTaskWorktree)
           .mock.calls.some(([args]) => args.taskId === reviewId),
       ).toBe(true);
-      expect(supervisor.facts.crewStatus(reviewId)).toEqual([]);
+      expect(supervisor.facts.studioStatus(reviewId)).toEqual([]);
     } finally {
       repo.dispose();
     }
@@ -1462,12 +1464,12 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
   it("places the reviewer away from the builder's provider (R9): the router is asked to avoid it", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const asked: { taskId: string; avoidProvider?: string }[] = [];
       const { supervisor, tasks, repos, workspace } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
         onRouteDecide: (args) =>
           asked.push({
             taskId: args.taskId,
@@ -1510,11 +1512,11 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
   it("records nothing on a report with no typed review record: an acknowledgment is not a verdict and spends no round", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, ops, workspace, specs } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -1552,13 +1554,13 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       // Nothing to hold: failing toward the human costs no round, and the
       // review stays open.
       expect(tasks.graph.blockersHoldingClose(builderId)).toEqual([]);
-      expect(supervisor.facts.crewStatus(builderId)[0]?.review).toBe(
+      expect(supervisor.facts.studioStatus(builderId)[0]?.review).toBe(
         `review open (${tasks.get(reviewId)?.key})`,
       );
 
-      // Info findings ride a clear review: info never blocks (the
-      // no-mistakes rule), so the review closes and the hold releases.
-      await supervisor.steer.steerCrewmate(reviewId, `re-review at head ${HEAD}`);
+      // Info findings ride a clear review: info never blocks,
+      // so the review closes and the hold releases.
+      await supervisor.steer.steerHelper(reviewId, `re-review at head ${HEAD}`);
       await tick();
       seedDelivery(tasks, builderId, {
         liveValidation: noSurfaceProof(tasks.get(reviewId)!.delivery!.headSha!, reviewId),
@@ -1613,13 +1615,13 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  // INF-288: a builder on another computer is reviewed where it runs. The
-  // crew supervisor's third step (INF-2625's plan) moves this read out of
+  // A builder on another computer is reviewed where it runs. The
+  // studio supervisor's third step (a plan) moves this read out of
   // the supervisor; this pins it first.
   it("reads a placed builder's review target and kept proof on its computer, and refuses while that computer is out of reach", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
+      const builder = fakeHelper();
       const reachable = { now: false };
       const copied: string[][] = [];
       const revisionArgs: unknown[][] = [];
@@ -1645,7 +1647,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           copied.push([device, id, name, file]);
           return `/${device}/${id}/${name}`;
         },
-      } as unknown as CrewMachines;
+      } as unknown as StudioMachines;
       const { supervisor, tasks, repos, paths } = setup(builder, { machines });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -1666,7 +1668,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       });
       const transcript = "pnpm test src/meter.test.ts: 10 of 10 passed\n";
       const file = `${builderId}-meter-run.txt`;
-      const pictures = crewmateCardPicturesDir(paths, builderId);
+      const pictures = helperCardPicturesDir(paths, builderId);
       mkdirSync(pictures, { recursive: true });
       writeFileSync(join(pictures, file), transcript);
       const proof = noSurfaceProof(HEAD);
@@ -1734,14 +1736,14 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  it("names the fix rules on every findings wake: no brief carries them (INF-1876)", async () => {
+  it("names the fix rules on every findings wake: no brief carries them", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, ops, workspace, specs } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -1754,7 +1756,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(builder.promptCalls[0]).toContain(renderRigorSection("standard"));
       expect(builder.promptCalls[0]).not.toContain(REVIEW_FIX_RULES);
       await reportTurn(builder, builderId, BUILDER_REPORT);
-      tasks.updateFields(builderId, { policies: { rigor: "reviewed" } }, "firstmate");
+      tasks.updateFields(builderId, { policies: { rigor: "reviewed" } }, "gm");
       supervisor.policiesChanged(builderId, { rigor: "reviewed" });
       vi.mocked(workspace.branchHead).mockResolvedValue(HEAD);
       const { taskId: reviewId } = await supervisor.intake.commission({

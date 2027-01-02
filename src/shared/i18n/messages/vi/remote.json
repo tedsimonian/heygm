@@ -82,7 +82,7 @@
   "remoteLoginNothingChangedThere": "Không có gì thay đổi ở đó.",
   "remoteLoginNothingChangedThereAskAgain": "Không có gì thay đổi ở đó. Hãy hỏi lại.",
   "remoteLoginNothingThere": "{device} không có gì của GM của bạn để gỡ bỏ.",
-  "remoteLoginOtherFirstMateNext": "Hãy gỡ bỏ máy khỏi GM đó, sau đó hỏi lại.",
+  "remoteLoginOtherGmNext": "Hãy gỡ bỏ máy khỏi GM đó, sau đó hỏi lại.",
   "remoteLoginOtherSystem": "HeyGM không thể chạy trên hệ thống của {address}.",
   "remoteLoginOtherSystemNext": "HeyGM chạy công việc trên máy Mac và trên máy tính Linux có chip x64 hoặc ARM64. Không có gì thay đổi ở đó.",
   "remoteLoginOutOfReach": "{name} đang ngoài tầm với, nên {computer} chưa thể cập nhật máy lúc này.",

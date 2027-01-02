@@ -43,9 +43,9 @@ export class TaskPlacement {
   constructor(private readonly writer: TaskWriter) {}
 
   /**
-   * The task's stay now (docs/helper.md, "A task's stay"): its number, 0
+   * The task's stay now (docs/work-mode.md, "A task's stay"): its number, 0
    * before its first start, and the computer it is on, by its device id or
-   * null for the first mate's own.
+   * null for the GM's own.
    */
   stayOf(id: string): TaskStay {
     const execution = this.writer.store.execution;
@@ -55,7 +55,7 @@ export class TaskPlacement {
   }
 
   /**
-   * Where the task's stay stands (docs/helper/stay-holder.md): its
+   * Where the task's stay stands (docs/work-mode/stay-holder.md): its
    * number, `open`, `ending` with what took it, or `ended`. A home without
    * the state columns reads every stay as open.
    */
@@ -148,7 +148,7 @@ export class TaskPlacement {
   }
 
   /**
-   * Ends a move that did not cross (docs/helper/move-ending.md):
+   * Ends a move that did not cross (docs/work-mode/move-ending.md):
    * in one write, the record's move becomes `next` (null when nothing is
    * left of it, `undoing` while what it made on its destination goes) with
    * its timeline line, the stay the move took is given back open, and the
@@ -160,7 +160,7 @@ export class TaskPlacement {
     input: {
       next: ComputerMove | null;
       ending: MoveEnding;
-      line?: { text: string; said?: Said; actor: "captain" | "firstmate" | "host"; feed?: boolean };
+      line?: { text: string; said?: Said; actor: "person" | "gm" | "host"; feed?: boolean };
       cancel?: MoveCancel;
       cancelled?: boolean;
     },
@@ -205,7 +205,7 @@ export class TaskPlacement {
 
   /**
    * A task's conversation changed between its builder and a repair
-   * (INF-10951 part 2, `repairLane.ts`): the record names the model and
+   * (`repairLane.ts`): the record names the model and
    * account the conversation about to open runs on, and its resume pointer
    * the conversation it reopens; a fresh one's open records its own.
    */
@@ -231,7 +231,7 @@ export class TaskPlacement {
   }
 
   /**
-   * A started task moved to another provider between turns (INF-849): the
+   * A started task moved to another provider between turns: the
    * record names the model and account that serve it from here on, and one
    * timeline row and feed line, written as whoever asked, says so - the
    * host when the task routed again on its own because its model left every
@@ -242,7 +242,7 @@ export class TaskPlacement {
     input: {
       model: { provider: string; id: string };
       accountId: string | null;
-      actor: "captain" | "firstmate" | "host";
+      actor: "person" | "gm" | "host";
       text: string;
       /** The line as a fact beside its English (docs/i18n.md, "Saved facts"). */
       said?: Said;
@@ -283,7 +283,7 @@ export class TaskPlacement {
 
   /**
    * A started task's move to another computer as it stands
-   * (docs/helper.md, "Moving a started task"), or null once none does. A
+   * (docs/work-mode.md, "Moving a started task"), or null once none does. A
    * `line` is one timeline row, and a feed line with `feed`, written as
    * whoever acted. Its key, branch, working copy and history stay.
    * A move set ends a cancel still waiting to be confirmed (`MoveCancel`):
@@ -295,7 +295,7 @@ export class TaskPlacement {
   setComputerMove(
     id: string,
     move: ComputerMove | null,
-    line?: { text: string; said?: Said; actor: "captain" | "firstmate" | "host"; feed?: boolean },
+    line?: { text: string; said?: Said; actor: "person" | "gm" | "host"; feed?: boolean },
     cancel?: MoveCancel,
     cancelled?: boolean,
   ): void {
@@ -335,9 +335,9 @@ export class TaskPlacement {
   }
 
   /**
-   * The captain's keep of the task in its computer's heavy-run line
+   * The person's keep of the task in its computer's heavy-run line
    * (`WorkShape.line_kept`, docs/heavy-runs.md "A keep"), with its one feed
-   * line, written as the first mate. A later keep replaces it.
+   * line, written as the GM. A later keep replaces it.
    */
   keepInLine(id: string, keep: Omit<LineKeep, "at">, line: { text: string; said: Said }): void {
     const at = this.writer.now();
@@ -351,7 +351,7 @@ export class TaskPlacement {
       this.writer.addEvent({
         taskId: id,
         at,
-        actor: "firstmate",
+        actor: "gm",
         kind: "note",
         text: line.text,
         data: { news: true, lineKept: kept, said: line.said },
@@ -361,7 +361,7 @@ export class TaskPlacement {
   }
 
   /**
-   * A switch to another model waiting for its crewmate's turn to end
+   * A switch to another model waiting for its helper's turn to end
    * (docs/task-record.md, "Switching a started task to another model"), or
    * null once none waits. It replaces one already waiting. A `line` is one
    * timeline row in the Activity tab, never a feed line, written as whoever
@@ -370,7 +370,7 @@ export class TaskPlacement {
   setModelSwitch(
     id: string,
     next: ModelSwitch | null,
-    line?: { text: string; said?: Said; actor: "captain" | "firstmate" | "host" },
+    line?: { text: string; said?: Said; actor: "person" | "gm" | "host" },
     /** A choice kept with no switch, as `recordMove`'s: each key given is written. */
     choice?: Partial<Pick<WorkShape, "override_model_id" | "premium_ask" | "level_ask">>,
   ): ModelSwitch | undefined {
@@ -404,7 +404,7 @@ export class TaskPlacement {
   }
 
   /**
-   * A change of effort waiting for its crewmate's turn to end
+   * A change of effort waiting for its helper's turn to end
    * (docs/task-record.md, "Changing a started task's effort"), or null once
    * none waits. It replaces one already waiting. A `line` is one timeline
    * row in the Activity tab, written as whoever acted, a feed line only
@@ -419,7 +419,7 @@ export class TaskPlacement {
     line?: {
       text: string;
       said?: Said;
-      actor: "captain" | "firstmate" | "host";
+      actor: "person" | "gm" | "host";
       feed?: boolean;
       reasoning?: { model: string; reasoning: Reasoning };
     },
@@ -531,7 +531,7 @@ export class TaskPlacement {
    * runs on `deviceId`. It begins the task's next stay (`stayOf`), open,
    * and writes the move's one ending (`endMoveStaying`). Its line
    * is a quiet timeline row, never news or a feed line: a landed move is the
-   * app's own step (INF-14952, part C).
+   * app's own step.
    */
   commitComputerMove(
     id: string,
@@ -541,7 +541,7 @@ export class TaskPlacement {
       worktreeDir: string;
       branch: string;
       move: ComputerMove;
-      actor: "captain" | "firstmate" | "host";
+      actor: "person" | "gm" | "host";
       text: string;
       /** The line's words as a saved fact (docs/i18n.md, "Saved facts"). */
       said?: Said;
@@ -566,7 +566,7 @@ export class TaskPlacement {
       // What this Mac brought home was the computer it left: the next one's starts afresh.
       shape = withShapeKey(shape, "home_copy", undefined);
       // A move the app asked keeps its hours mark, unpaused there; one the
-      // captain asked names the computer, so neither the hours nor a wait
+      // person asked names the computer, so neither the hours nor a wait
       // moves it on.
       const byApp = input.move.hours !== undefined || input.move.waited !== undefined;
       const watch = record.shape?.hours_watch;
@@ -613,7 +613,7 @@ export class TaskPlacement {
 
   /**
    * What the app keeps of a started Automatic task for its computer's own
-   * work hours (`WorkShape.hours_watch`, docs/helper/computer-work-hours.md),
+   * work hours (`WorkShape.hours_watch`, docs/work-mode/computer-work-hours.md),
    * null for nothing, with one Activity and feed line in the app's words
    * when given.
    */
@@ -660,7 +660,7 @@ export class TaskPlacement {
 
   /**
    * A task the work service on this same computer ran, taken over by the
-   * first mate arriving here (docs/devices.md, "The work already there"):
+   * GM arriving here (docs/devices.md, "The work already there"):
    * it runs on this computer from now on, its working copy where it was and
    * its conversation file in its folder here. An open task with a
    * conversation opens a new one told what changed (`move`); one not
@@ -795,7 +795,7 @@ export class TaskPlacement {
 
   /**
    * The host's stamp and the tier it computes to (S3), written onto the
-   * record as it stands (INF-416 piece F). The stamp carries only the
+   * record as it stands. The stamp carries only the
    * fields the host owns (`HOST_STAMP_FIELDS`); a model, a basis or any
    * other field a person owns stays, including one cleared while the
    * stamp was in flight. Deliberately quiet - a shape explains a routing
@@ -1024,7 +1024,7 @@ export class TaskPlacement {
   /**
    * A computer that runs work is being removed: each live task's own Runs
    * on that names it is forgotten, as each project's moves home
-   * (docs/helper.md, "A task's own Runs on"). Answers their ids.
+   * (docs/work-mode.md, "A task's own Runs on"). Answers their ids.
    */
   forgetRunsOn(deviceId: string): string[] {
     const at = this.writer.now();
@@ -1089,7 +1089,7 @@ export class TaskPlacement {
   }
 
   /**
-   * Re-hold an open row (a captain answer routed it to another wait), with
+   * Re-hold an open row (a person answer routed it to another wait), with
    * its status line as words, or as a fact the record words in the reader's
    * language.
    */

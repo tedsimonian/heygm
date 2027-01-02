@@ -7,7 +7,7 @@ import { messageOf, NOTE_STYLE } from "./automationParts";
 
 /**
  * A watch's Preview (docs/automation.md, "Watches"): Read it once makes the
- * rule's read one time, on the captain's press only, so typing a path never
+ * rule's read one time, on the person's press only, so typing a path never
  * reads the host, and shows the answer's first lines as the watch would
  * compare them.
  */
@@ -67,7 +67,7 @@ export function WatchPreview({
             })}
           </span>
           <ol
-            className="inf-mono"
+            className="gm-mono"
             style={{
               margin: 0,
               paddingInlineStart: "var(--space-5)",

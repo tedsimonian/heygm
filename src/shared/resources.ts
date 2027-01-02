@@ -20,13 +20,17 @@ export const RESOURCE_MAX_SAMPLE_MS = 5_000;
 export const RESOURCE_MAX_AGE_MS = 10_000;
 export { RESOURCE_READ_TIMEOUT_MS } from "./resourceReadTimeout";
 export const RESOURCE_OBSERVATIONS_SINCE = "6.3.0";
-export const DISK_ORDER = "inf:computer:disk";
-export const RESOURCE_ORDER = "inf:computer:resources";
+export const DISK_ORDER = "gm:computer:disk";
+export const RESOURCE_ORDER = "gm:computer:resources";
 
 const bytes = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
-/** macOS `kern.memorystatus_vm_pressure_level`. The one memory figure counts inactive memory only while this is normal. */
-export const macMemoryPressureSchema = z.enum(["normal", "warning", "critical"]);
-export type MacMemoryPressure = z.infer<typeof macMemoryPressureSchema>;
+/**
+ * macOS's `kern.memorystatus_vm_pressure_level`, or the level a Linux computer works out
+ * (src/core/placed/linuxPressure.ts). On a Mac, the one memory figure counts inactive memory only
+ * while this is normal.
+ */
+export const memoryPressureSchema = z.enum(["normal", "warning", "critical"]);
+export type MemoryPressure = z.infer<typeof memoryPressureSchema>;
 export const resourceMemorySchema = z.object({
   totalBytes: bytes.positive(),
   /** Swap occupancy, not part of installed memory or the placement allowance. */
@@ -40,8 +44,8 @@ export const resourceMemorySchema = z.object({
   /** macOS inactive and speculative pages. Absent on Linux, an older computer, or a failed read. */
   inactiveBytes: bytes.optional(),
   speculativeBytes: bytes.optional(),
-  /** Absent when macOS did not report a pressure level with this sample. */
-  memoryPressure: macMemoryPressureSchema.optional(),
+  /** Absent on Windows, an older computer, or when macOS did not report a level with this sample. */
+  memoryPressure: memoryPressureSchema.optional(),
   /**
    * The one WSL 2 machine on a Windows reading. Absent when the table lists
    * none or more than one, and its Linux figures are absent until this sample
@@ -64,7 +68,7 @@ export type ResourceMemory = z.infer<typeof resourceMemorySchema>;
 export type ResourceMemoryGate = { lineHoldsRun: () => boolean };
 
 export const FSEVENTSD_NOTICE_BYTES = 1024 ** 3;
-/** The opt-in root job's fixed limit (INF-8106's plan, part fseventsd-auto-restart). */
+/** The opt-in root job's fixed limit (a plan, part fseventsd-auto-restart). */
 export const FSEVENTSD_AUTO_RESTART_BYTES = 2 * 1024 ** 3;
 const pidSchema = z
   .number()
@@ -98,13 +102,13 @@ export const fseventsdReadingSchema = z.object({
   automatic: fseventsdAutomaticSchema.optional(),
 });
 export type FseventsdReading = z.infer<typeof fseventsdReadingSchema>;
-export const FSEVENTSD_RESTART_ORDER = "inf:computer:fseventsd-restart";
+export const FSEVENTSD_RESTART_ORDER = "gm:computer:fseventsd-restart";
 export const fseventsdRestartResultSchema = z.union([
   z.object({ status: z.literal("requested"), footprintBytes: bytes }),
   z.enum(["changed", "cancelled", "failed", "unknown"]),
 ]);
 export type FseventsdRestartResult = z.infer<typeof fseventsdRestartResultSchema>;
-export const FSEVENTSD_AUTO_OFF_ORDER = "inf:computer:fseventsd-auto-off";
+export const FSEVENTSD_AUTO_OFF_ORDER = "gm:computer:fseventsd-auto-off";
 export const fseventsdAutoOffResultSchema = z.enum(["off", "cancelled", "failed"]);
 export type FseventsdAutoOffResult = z.infer<typeof fseventsdAutoOffResultSchema>;
 
@@ -123,7 +127,7 @@ const processShareSchema = z.object({
   cpuCores: z.number().nonnegative().optional(),
 });
 /**
- * A machine open tasks tie (docs/helper.md, "A task's machines"), such as a
+ * A machine open tasks tie (docs/work-mode.md, "A task's machines"), such as a
  * simulator, emulator, container or virtual machine, with the programs it
  * started. One task means its size is inside that task's share; two or more
  * mean it is shared and its size is inside `other`.
@@ -247,7 +251,7 @@ export const RESOURCE_DEMAND_RENEW_MS = 5_000;
 export const RESOURCE_DEMAND_LEASE_MS = 15_000;
 /**
  * The round's wait while a task record's Use cell is all that asks and no
- * crew work goes on: an idle Use cell's figure may be two seconds older, and
+ * studio work goes on: an idle Use cell's figure may be two seconds older, and
  * each round starts the process listing. Below the sampler's five-second
  * reuse window, so each round still measures on from the last.
  */
@@ -335,7 +339,7 @@ export function validMemoryUsedBytes(
 
 /**
  * What a panel is given for `computers.resources`: installed memory, the one
- * figure, Mac pressure and known disks. The raw counts stay on the published reading and
+ * figure, memory pressure and known disks. The raw counts stay on the published reading and
  * never reach a panel, so a panel cannot compute its own RAM used.
  */
 export function panelComputerResources(view: ComputerResourcesView): PanelComputerResources {

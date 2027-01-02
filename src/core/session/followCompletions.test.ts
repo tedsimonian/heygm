@@ -1,7 +1,7 @@
 /**
- * INF-14726: a follower pass hands its completions on only once the
+ * A follower pass hands its completions on only once the
  * database thread keeps them, so a work computer's turn end waits for the
- * follower (docs/helper.md, docs/tool-repetition.md). The rule: `caughtUp`
+ * follower (docs/work-mode.md, docs/tool-repetition.md). The rule: `caughtUp`
  * settles only once a pass begun after it was asked has finished, and every
  * wait settles once the passes finish, however the session's events, the
  * waits and the passes' ends interleave.
@@ -122,7 +122,7 @@ describe("waiting for the completion follower", () => {
 });
 
 /**
- * INF-14958's review: a work computer's session host closes its sessions,
+ * A review: a work computer's session host closes its sessions,
  * writes a stopped turn's end and closes its outboxes after the follower's
  * stop, and the stop ends in the journal's last write, which a full disk
  * or a restarted database thread can refuse. The stop and the wait still

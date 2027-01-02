@@ -8,7 +8,7 @@ import { commands } from "vitest/browser";
 import { cardBodyMarkup, cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 
 /**
- * INF-3107 (the captain's Approve and build: "tapped diagrams now open the
+ * An earlier task (the person's Approve and build: "tapped diagrams now open the
  * viewer"): which drawings in a card body open the picture viewer, through
  * the real bridge script, the real card stylesheet and a sandboxed frame as
  * the window draws it. The test plays the host the way FrameController
@@ -120,7 +120,7 @@ async function mounted(annotations = false, card = DIAGRAMS): Promise<Heard[]> {
     heard.push(data);
     if (data.type === "ready") {
       const post = (message: object) =>
-        frame.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, ...message }, "*");
+        frame.contentWindow?.postMessage({ gm: FRAME_BRIDGE_VERSION, ...message }, "*");
       post({ type: "keys", pictures: true, escape: false });
       post({ type: "initialize", document: data.document });
       if (annotations)
@@ -249,8 +249,8 @@ test("Enter on a focused drawing opens it after the text selection is gone", asy
 });
 
 /**
- * Intent: INF-5609's welcome keeps its first mate when its picture opens. The
- * app's stage part hides the still and draws the live first mate beside the
+ * Intent: An earlier task's welcome keeps its GM when its picture opens. The
+ * app's stage part hides the still and draws the live GM beside the
  * drawing, which does not travel, so the picture shows the still instead.
  */
 test("a still the stage drew over shows in the opened picture", async () => {
@@ -260,7 +260,7 @@ test("a still the stage drew over shows in the opened picture", async () => {
     const still = document.createElementNS("http://www.w3.org/2000/svg", "circle");
     const attributes: [string, string][] = [
       ["id", "still"],
-      ["data-inf-stage-still", ""],
+      ["data-gm-stage-still", ""],
       ["cx", "500"],
       ["cy", "60"],
       ["r", "30"],
@@ -324,9 +324,9 @@ const selectParagraphWords = (words: string) =>
   }, words);
 
 /**
- * Intent: the captain's report that dragging to select words in a drawing
+ * Intent: the person's report that dragging to select words in a drawing
  * opened the larger view, and the approved answer that one click opens it,
- * which on its words waits for the double-click time (the captain's "Wait on
+ * which on its words waits for the double-click time (the person's "Wait on
  * words" for outside issue #466). The browser's own mouse drags, because a
  * script's synthetic click never meets the release that ends a selection.
  */
@@ -448,7 +448,7 @@ test("a drag that selects words in a diagram keeps them and opens nothing; a cli
   }
 });
 
-/** Intent: the captain’s choice to repair a text drag that ends on the box past the last letter. */
+/** Intent: the person’s choice to repair a text drag that ends on the box past the last letter. */
 test("a mouse drag ending on the box past the label keeps its words and leaves the viewer shut", async () => {
   const command = "git pull --ff-only";
   const heard = await mounted(true);
@@ -487,7 +487,7 @@ test("a drag released on the box past a label under a heading keeps exactly the 
 });
 
 /**
- * Intent: the captain's choice "Wait on words" for outside issue #466: a
+ * Intent: the person's choice "Wait on words" for outside issue #466: a
  * double- or triple-click on a diagram's words selects them and leaves the
  * viewer shut, in SVG text and in a text box's list.
  */

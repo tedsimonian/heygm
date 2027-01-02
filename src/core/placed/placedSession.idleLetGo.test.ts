@@ -1,6 +1,6 @@
 /**
  * The home sends the idle form of the detach order only to a computer that
- * lists it (`idle-let-go.md`; the approved plan of INF-7775, part A): an
+ * lists it (`idle-let-go.md`; the approved plan of an earlier task): an
  * older computer reads that order as a plain detach, which can cut the
  * client's background work, so it is never asked and keeps its client.
  */
@@ -44,7 +44,7 @@ describe("a waiting client held on a computer that runs work", () => {
     expect(await kept.placed.letGoIdle()).toBe(false);
     expect(kept.orders).toEqual([
       {
-        channel: "inf:session:detach",
+        channel: "gm:session:detach",
         args: [{ orderId: expect.stringMatching(/^detach:/), task: "t-1", idle: true }],
       },
     ]);

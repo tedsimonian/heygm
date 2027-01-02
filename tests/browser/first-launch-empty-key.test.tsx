@@ -31,13 +31,13 @@ const KEY: AuthPromptView = {
 test("An empty key cannot be sent, and Escape cancels the page that asks for a key", async () => {
   const bridge = fakeBridge({
     ...freshHome(),
-    "inf:auth:providers": () => [
+    "gm:auth:providers": () => [
       provider("openai-codex", "Codex", "oauth"),
       provider("openrouter", "OpenRouter", "api_key"),
     ],
-    "inf:auth:missing-clients": ["codex"],
-    "inf:accounts:add": () => new Promise(() => {}),
-    "inf:auth:prompt-reply": { ok: true },
+    "gm:auth:missing-clients": ["codex"],
+    "gm:accounts:add": () => new Promise(() => {}),
+    "gm:auth:prompt-reply": { ok: true },
   });
   await openSize();
   await openWindow(bridge);
@@ -46,17 +46,17 @@ test("An empty key cannot be sent, and Escape cancels the page that asks for a k
   // Codex signs in without its client, so nothing here offers to install one.
   expect(document.querySelector('[data-install-client="codex"]')).toBeNull();
   await userEvent.click(row);
-  bridge.push("inf:auth:prompt", KEY);
+  bridge.push("gm:auth:prompt", KEY);
 
-  const field = (await shown('.fm-gate input[type="password"]')) as HTMLInputElement;
-  const submit = await shown('.fm-gate button[type="submit"]');
+  const field = (await shown('.gm-gate input[type="password"]')) as HTMLInputElement;
+  const submit = await shown('.gm-gate button[type="submit"]');
   await expect.poll(() => document.activeElement).toBe(field);
   expect((submit as HTMLButtonElement).disabled).toBe(true);
   await userEvent.keyboard("{Enter}");
   await userEvent.keyboard("  {Enter}");
-  expect(bridge.requests("inf:auth:prompt-reply")).toEqual([]);
+  expect(bridge.requests("gm:auth:prompt-reply")).toEqual([]);
 
   // Section: Escape is the key page's Cancel.
   await userEvent.keyboard("{Escape}");
-  await expect.poll(() => bridge.requests("inf:auth:prompt-reply")).toEqual([["key-1", null]]);
+  await expect.poll(() => bridge.requests("gm:auth:prompt-reply")).toEqual([["key-1", null]]);
 });

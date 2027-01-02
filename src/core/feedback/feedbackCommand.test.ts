@@ -7,7 +7,7 @@ import { type FeedbackHost, taskFeedback } from "./feedbackCommand";
 /**
  * Intent: the approved /feedback plan's draft - the host checks the words,
  * adds the typed diagnostics and the hidden mark, and keeps the draft for
- * the captain's click with a GitHub sign-in, or answers a filled-in
+ * the person's click with a GitHub sign-in, or answers a filled-in
  * new-issue link of at most 8,000 characters without one. Nothing is sent
  * here: the one effect is keeping a write. The facts are shaped as a Mac
  * with a phone and a long-running task reads them.
@@ -52,7 +52,7 @@ function host(signedIn: boolean) {
     diagnostics: (taskKey) =>
       taskKey === undefined
         ? { ...FACTS, task: undefined }
-        : taskKey === "INF-812"
+        : taskKey === "HGM-812"
           ? FACTS
           : { unknownTask: taskKey },
     held: async () => [{ kind: "sign-in", value: "mtorres-dev" }],
@@ -76,7 +76,7 @@ describe("the feedback command's draft", () => {
       kind: "bug",
       title: "Reply box loses focus while checks run",
       body: WORDS,
-      task: "INF-812",
+      task: "HGM-812",
     });
     expect(answer.refused).toBeUndefined();
     expect(answer.data).toMatchObject({ ask: "ask-1" });
@@ -144,7 +144,7 @@ describe("the feedback command's draft", () => {
       kind: "idea",
       title: "Let me pin a card",
       body: words,
-      task: "INF-812",
+      task: "HGM-812",
     });
     expect(kept).toEqual([]);
     const link = String(answer.data?.link);
@@ -193,7 +193,7 @@ describe("the feedback command's draft", () => {
 
   it("refuses a task the record does not hold", async () => {
     const { fake } = host(true);
-    const answer = await taskFeedback(fake, "task-1").diagnostics({ task: "INF-9" });
+    const answer = await taskFeedback(fake, "task-1").diagnostics({ task: "HGM-9" });
     expect(answer.refused).toBe("invalid");
   });
 });

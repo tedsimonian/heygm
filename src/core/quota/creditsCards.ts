@@ -18,7 +18,7 @@ import {
 
 /**
  * Keep going on credits at the home (docs/quota.md "Keep going on credits"):
- * each account's switch, the crew's run-out card that offers it and the feed
+ * each account's switch, the studio's run-out card that offers it and the feed
  * lines that say it started spending or ran out, for this Mac's own accounts
  * and for each computer that runs work's. A computer's switch is saved on
  * that computer, so the home only sends it there and reads its rows back.
@@ -51,7 +51,7 @@ export type CreditsCardsOptions = {
   };
   /** One feed line. */
   note: (text: string) => void;
-  /** Persistent offer-decline record at the home (`OfferAnswers`, INF-9313 part 2). */
+  /** Persistent offer-decline record at the home (`OfferAnswers`). */
   offerAnswers?: Pick<OfferAnswers, "isDeclined" | "clear">;
   now: () => number;
 };
@@ -72,7 +72,7 @@ export class CreditsCards {
   }
 
   /**
-   * A committed crew decision dropped a level or waits on these providers'
+   * A committed studio decision dropped a level or waits on these providers'
    * spent allowance, on this Mac or on `deviceId`: the run-out card, once
    * per spent allowance of an account.
    */
@@ -131,7 +131,7 @@ export class CreditsCards {
     const now = this.options.now();
     for (const accountId of answeredOfferAccounts(snapshot, now)) {
       this.offeredHere.delete(accountId);
-      // A Claude switch no holds until that account's allowance answers again (INF-9313 part 2).
+      // A Claude switch no holds until that account's allowance answers again.
       this.options.offerAnswers?.clear("claude-switch", accountId);
     }
     // Keep going on credits: started spending, ran out, answers again.

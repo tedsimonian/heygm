@@ -2,7 +2,7 @@ import Foundation
 import Network
 import Observation
 
-/// INF-1312: a computer on this network that takes a sign-in, announced with Remote Login on or answering the sweep.
+/// A computer on this network that takes a sign-in, announced with Remote Login on or answering the sweep.
 struct NearbyComputer: Identifiable, Equatable {
     var id: String { "\(host):\(port)" }
     let name: String
@@ -12,7 +12,7 @@ struct NearbyComputer: Identifiable, Equatable {
     var swept = false
 }
 
-/// INF-1312: Join by its address lists the computers on this network with Remote Login on (`_ssh._tcp`), as the Mac's
+/// Join by its address lists the computers on this network with Remote Login on (`_ssh._tcp`), as the Mac's
 /// own By its address list does (`src/shared/nearbyMacs.ts`), while its sheet is open and the app is in front.
 /// Only on the person's yes does it also try each address on this network for a sign-in banner.
 /// Like Nearby on the welcome screen, it says where to try, never who to trust: the sign-in still asks for the fingerprint.

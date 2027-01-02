@@ -1,19 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { fakeCrewmate, intentOf, setup } from "../../../tests/helpers/crewHarness";
+import { fakeHelper, intentOf, setup } from "../../../tests/helpers/studioHarness";
 import { seedProject } from "../workspace/seedProject";
 
-// The Dec 6 session audit's finding 2: the first mate passed a project's
+// The Dec 6 session audit's finding 2: the GM passed a project's
 // name, then its project id, as repo_id; the refusal named no id that
 // passes and advised leaving repo_id out, which filed ten tasks in Scratch.
 const SCRATCH_LINE =
   "Leaving repo_id out files the task in Scratch, the personal workspace, not in any project.";
 
 function withProjects() {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   seedProject(h.db, {
     id: "b3483155",
     name: "heygm",
-    key: "INF",
+    key: "HGM",
     path: "/projects/heygm",
   });
   seedProject(h.db, { id: "7c01d2e4", name: "meter", key: "MTR", path: "/projects/meter" });
@@ -34,7 +34,7 @@ function withProjects() {
 describe("an unknown repo_id's refusal names the repo_id that passes", () => {
   it("names the project's repo_id when the value is its name, its key or its project id", async () => {
     const { refusal } = withProjects();
-    for (const asked of ["heygm", "INF", "proj-b3483155"]) {
+    for (const asked of ["heygm", "HGM", "proj-b3483155"]) {
       expect(await refusal(asked)).toBe(
         `Unknown repo_id "${asked}". It names b3483155 (heygm): pass that repo_id. ${SCRATCH_LINE}`,
       );
@@ -56,8 +56,8 @@ describe("an unknown repo_id's refusal names the repo_id that passes", () => {
       project: "proj-b3483155",
       path: "/projects/heygm-site",
     });
-    expect(await refusal("INF")).toBe(
-      `Unknown repo_id "INF". It names b3483155 (heygm), e91a5f30 (heygm-site): pass one of those repo_ids. ${SCRATCH_LINE}`,
+    expect(await refusal("HGM")).toBe(
+      `Unknown repo_id "HGM". It names b3483155 (heygm), e91a5f30 (heygm-site): pass one of those repo_ids. ${SCRATCH_LINE}`,
     );
   });
 });

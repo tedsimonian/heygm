@@ -1,14 +1,14 @@
 import type { HomeConnection } from "@core/connection/connection";
 import type { AddressSignIn } from "@core/devices/addressSignIn";
 import type { JoinedHome } from "@core/devices/joinedHome";
-import type { Launcher } from "@core/helper/serviceLifecycle";
-import type { InBackground } from "@core/helper/words";
 import type { HomeHandOver } from "@core/homeMove/outgoing";
 import type { HostCapabilities, HostNotifications } from "@core/host";
 import type { Core } from "@core/index";
 import type { ComputerDictation } from "@core/storage/computerDictation";
 import type { ClientTailscaleDialer } from "@core/tailscale/clientDialer";
 import type { UpdateChecker } from "@core/update/updateChecker";
+import type { Launcher } from "@core/workMode/serviceLifecycle";
+import type { InBackground } from "@core/workMode/words";
 import type { DictationKey } from "@shared/dictation";
 import type { PushChannel } from "@shared/ipc";
 import type { KeySystem } from "@shared/platform";
@@ -23,8 +23,8 @@ export type HomeMode = {
   core: Core;
   connection: HomeConnection;
   /**
-   * The window here as a view of this first mate, over the local door
-   * (docs/view.md, "The window on the first mate's own computer"); none
+   * The window here as a view of this GM, over the local door
+   * (docs/view.md, "The window on the GM's own computer"); none
    * with no window, or while the door could not open.
    */
   window: LocalWindow | null;
@@ -32,12 +32,12 @@ export type HomeMode = {
   stopSsh: () => Promise<void>;
   detach: () => void;
   /**
-   * Another kept first mate the window shows while this one keeps running
-   * (docs/view.md, "Several first mates"); null while it shows this one.
+   * Another kept GM the window shows while this one keeps running
+   * (docs/view.md, "Several GMs"); null while it shows this one.
    */
   shown: { id: string; view: ViewBackend } | null;
 };
-/** A view of one kept first mate, by its id on the list (`FirstMates`), with no core here. */
+/** A view of one kept GM, by its id on the list (`Gms`), with no core here. */
 export type ViewMode = {
   kind: "view";
   id: string;
@@ -45,7 +45,7 @@ export type ViewMode = {
   dictation: ComputerDictation;
 };
 /**
- * The window opened while a command runs this computer's first mate in
+ * The window opened while a command runs this computer's GM in
  * another program (docs/run.md, "The window opened beside it"): a view of
  * it over its local door, with no core here (`BesideWindow`).
  */
@@ -53,8 +53,8 @@ export type BesideMode = {
   kind: "beside";
   beside: BesideWindow;
   /**
-   * Another kept first mate the window shows while the command's first mate
-   * keeps running, as `HomeMode.shown` (docs/view.md, "Several first mates").
+   * Another kept GM the window shows while the command's GM
+   * keeps running, as `HomeMode.shown` (docs/view.md, "Several GMs").
    */
   shown: { id: string; view: ViewBackend } | null;
 };
@@ -73,7 +73,7 @@ export type ShellOptions = {
   /** This computer's key reminder, once the window's profile has one (`./keyReminders.ts`). */
   keyReminders?: () => WindowKeyReminders | null;
   /**
-   * This user's work folder (docs/helper.md, "Where it keeps its data"): a
+   * This user's work folder (docs/work-mode.md, "Where it keeps its data"): a
    * Mac that runs its home's work keeps its grant there, which this app
    * controls that home with, and one that joined here sets its work up
    * there, in the background. None when absent.
@@ -89,18 +89,18 @@ export type ShellOptions = {
   };
   /**
    * Starts this Mac's own core. A process starts it at most once.
-   * `onHomeMoved` hears the first mate move to another computer.
+   * `onHomeMoved` hears the GM move to another computer.
    */
   startCore: (hooks?: { onHomeMoved?: (handOver: HomeHandOver | null) => void }) => Promise<Core>;
   /**
-   * A first mate started by a command with no window ends its run once it
-   * moved to another computer (docs/devices.md, "Moving the first mate"):
+   * A GM started by a command with no window ends its run once it
+   * moved to another computer (docs/devices.md, "Moving the GM"):
    * `moved` for good, with nothing here to start it again, or `restart`
    * for a move that failed after it stopped. Absent, the app starts again.
    */
   endRun?: (how: "moved" | "restart") => void;
   /**
-   * A first mate started by a command with no window: it never opens a grant
+   * A GM started by a command with no window: it never opens a grant
    * waiting in the work folder, which only a window opens, following along
    * beside it, so the command and the window never both take it (docs/view.md,
    * "Following along").
@@ -115,9 +115,9 @@ export type ShellOptions = {
   /** Serves a started core to paired devices, and to this computer's window through the local door. */
   startConnection: (core: Core) => HomeConnection;
   /**
-   * The local door's folder, which the window reads to reach its first mate
+   * The local door's folder, which the window reads to reach its GM
    * over the connection (docs/connection.md, "The local door"). Absent, as
-   * for a first mate started by a command with no window, nothing here
+   * for a GM started by a command with no window, nothing here
    * dials it and the core's pushes go straight to `broadcast`.
    */
   localDoor?: (core: Core) => string;
@@ -127,13 +127,13 @@ export type ShellOptions = {
    */
   localWindow?: Pick<LocalWindowOptions, "link"> & { readyMs?: number };
   /**
-   * A command runs this computer's first mate in another program
+   * A command runs this computer's GM in another program
    * (docs/run.md, "The window opened beside it"): the window joins it over
    * its local door and this process starts no core.
    */
   beside?: BesideOptions;
   broadcast: (channel: PushChannel, payload: unknown) => void;
-  /** Join by its address with no first mate here (`shellSignIn`); absent, such a computer joins by link alone. */
+  /** Join by its address with no GM here (`shellSignIn`); absent, such a computer joins by link alone. */
   signIn?: () => AddressSignIn;
   /** This Mac's Notification Center: a view posts the other Mac's cards here. */
   notifications: HostNotifications;
@@ -148,7 +148,7 @@ export type ShellOptions = {
   restartWindows: () => void;
   /**
    * Starts the app again in a new process, for a core that already ran in
-   * this one; `startHere` as this computer's own first mate, whatever
+   * this one; `startHere` as this computer's own GM, whatever
    * started the command the window stood beside (docs/run.md, "When the
    * command stops").
    */
@@ -156,7 +156,7 @@ export type ShellOptions = {
   /** This Mac's own installed app's update checker, which a view answers its update notice from. */
   updates: UpdateChecker;
   /**
-   * Opens a page in this computer's browser, for a view of a first mate
+   * Opens a page in this computer's browser, for a view of a GM
    * (`ViewBackendOptions.openPage`).
    */
   openPage?: (url: string) => Promise<void>;

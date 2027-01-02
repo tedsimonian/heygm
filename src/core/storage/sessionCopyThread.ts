@@ -13,7 +13,7 @@ import {
  * docs/claude-client.md "The record"). A pass reads what the client
  * appended and appends it to the copy; on a slow disk each of those calls
  * can wait for seconds, and on the main thread every wait held the whole
- * app (INF-14708's lab and the alpha.205 freeze record, where copy appends
+ * app (an earlier task's lab and the alpha.205 freeze record, where copy appends
  * were the largest named stall).
  *
  * - One thread runs every pass, one at a time, so a copy has one writer
@@ -21,7 +21,7 @@ import {
  * - The passes nobody waits for are handed to the thread one at a time, in
  *   the order asked, so the one pass the main thread waits for (the seat's
  *   turn close) runs behind one other pass at most, never behind every
- *   crewmate's copy asked before it.
+ *   helper's copy asked before it.
  * - The thread calls the file system itself, never through Node's shared
  *   file pool, so a copy waiting on the disk holds up no other file read.
  * - A pass appends only to the copy it measured: one written again whole

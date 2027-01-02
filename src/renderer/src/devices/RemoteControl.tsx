@@ -15,7 +15,7 @@ import {
 import "./remoteControl.css";
 
 /**
- * The app while it controls Firstmate on another Mac (design skill
+ * The app while it controls GM on another Mac (design skill
  * `components/devices/RemoteControl`, docs/view.md): the top line that
  * names that Mac, and the one pill under the top bar that says why changes
  * are off, or that it is back.
@@ -52,7 +52,7 @@ export function RemoteControlLineView({
   const away = line.freshness === "out-of-reach";
   return (
     <div
-      className="fm-remote-line"
+      className="gm-remote-line"
       data-remote-control={mac.contact}
       data-freshness={line.freshness}
       data-catch-up={catchUp ?? undefined}
@@ -66,10 +66,10 @@ export function RemoteControlLineView({
         }
         focusable={!inControl}
       />
-      <span className="fm-remote-name">{line.name}</span>
-      {line.tail && <span className="fm-remote-lead">{line.tail}</span>}
+      <span className="gm-remote-name">{line.name}</span>
+      {line.tail && <span className="gm-remote-lead">{line.tail}</span>}
       {line.when && (
-        <span className="fm-remote-time" data-since="">
+        <span className="gm-remote-time" data-since="">
           {line.when}
         </span>
       )}
@@ -117,7 +117,7 @@ export function ViewPill() {
   if (!mac) return null;
   if (words)
     return (
-      <div className="fm-remote-pill" role="status" data-view-pill={mac.readOnly ?? mac.contact}>
+      <div className="gm-remote-pill" role="status" data-view-pill={mac.readOnly ?? mac.contact}>
         <StatusDot
           tone="warn"
           label={m.devicesRemoteChangesOff()}
@@ -131,7 +131,7 @@ export function ViewPill() {
   if (!back) return null;
   return (
     <div
-      className="fm-remote-pill"
+      className="gm-remote-pill"
       role="status"
       data-view-pill="back"
       data-fading={back === "fading"}

@@ -3,7 +3,7 @@ import os
 import Testing
 @testable import HeyGMKit
 
-/// The widget's record saved off the main thread (docs/ios.md, "The Home Screen widget"; INF-17652's approved plan, "save
+/// The widget's record saved off the main thread (docs/ios.md, "The Home Screen widget"; an approved plan, "save
 /// the widget record on a background queue, newest wins, in order with removal"), checked over every case up to a small
 /// bound on the real kit code. The expected record of each case is worked out from the rule's own words.
 struct PhoneGlanceSavesTests {
@@ -107,7 +107,7 @@ struct PhoneGlanceSavesTests {
         #expect(done.withLock { $0 } == 3)
     }
 
-    /// Live scenario `widget-record-order` of INF-17771, "a save the store refuses": the asker still hears that its change
+    /// Live scenario `widget-record-order` of an earlier task, "a save the store refuses": the asker still hears that its change
     /// is over, nothing is drawn for it, the changes behind it are made, and the refused facts are written when asked again.
     @Test func aRefusedSaveEndsAndTheNextOneIsMade() {
         let kept = Kept(), saver = kept.saver()

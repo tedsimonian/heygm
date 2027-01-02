@@ -1,12 +1,12 @@
 /**
- * Which stack entries the stage keeps mounted, and as what (FI3-596's
+ * Which stack entries the stage keeps mounted, and as what (an earlier task's
  * approved rendering; docs/renderer.md, "Replacement presentation"):
  *
  * - `shown`: the selected entry, in flow. It appears once it is ready.
- * - `outgoing`: the drawing the captain was looking at, kept inert while the
+ * - `outgoing`: the drawing the person was looking at, kept inert while the
  *   shown entry gets ready and through the crossfade, then retired.
  * - `warm`: the entry a close would bring up (`dismissalSuccessor`),
- *   prepared invisibly while the captain reads and promoted in place.
+ *   prepared invisibly while the person reads and promoted in place.
  *
  * The ordinary pair is an outgoing drawing or prepared successor plus the
  * selected entry. An owner may additionally retain one populated document
@@ -57,7 +57,7 @@ export function emptySlots<V>(): StageSlots<V> {
  * prepared), `lastView` the view the previously shown entry was drawn with.
  * Returns the same object when nothing changed.
  *
- * A new selection keeps on screen whatever the captain can see: the
+ * A new selection keeps on screen whatever the person can see: the
  * previous entry when it had appeared, else the drawing already held. An
  * entry that never appeared is dropped, so rapid paging never queues. With
  * nothing on screen to hold, the new entry appears at once, unless it
@@ -97,7 +97,7 @@ export function selectSlots<V>(
   return withOrder(next);
 }
 
-/** A new selection, holding whatever the captain sees now. */
+/** A new selection, holding whatever the person sees now. */
 function select<V>(
   state: StageSlots<V>,
   shown: string | null,

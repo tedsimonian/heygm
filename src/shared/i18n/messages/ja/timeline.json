@@ -1,9 +1,9 @@
 {
   "timelineActorApp": "アプリが記録",
-  "timelineActorCaptain": "あなたが記録",
   "timelineActorCardScript": "カードのスクリプトが記録",
-  "timelineActorCrewmate": "ヘルパーが記録",
-  "timelineActorFirstmate": "GMが記録",
+  "timelineActorGm": "GMが記録",
+  "timelineActorHelper": "ヘルパーが記録",
+  "timelineActorPerson": "あなたが記録",
   "timelineActorUnknown": "記録者不明",
   "timelineBriefRevised": "依頼内容が改訂されました。",
   "timelineCardChoiceRecommended": "{label}（推奨）",

@@ -8,9 +8,9 @@ import { expandDock, nowFrame, nowRow } from "./rails";
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-3750's option B, which the captain chose to start: the window's first
+ * Which the person chose to start: the window's first
  * task board read leaves out the week's closed tasks, and Tasks reads them
- * when the captain opens Done. Promised result: Done still counts the work
+ * when the person opens Done. Promised result: Done still counts the work
  * closed before the window opened, and opening it from the keyboard lists
  * each of those tasks. Data: real TaskService records saved before launch,
  * three closed this week and one still queued. Completion: the Done count,
@@ -34,7 +34,7 @@ test("Done counts the week's closed work before reading it, and lists it once op
   ].map((title, index) => {
     const id = `closed-${index}`;
     seedTask(tasks, { id, title, status: "idle", startPolicy: "on-request" });
-    tasks.close(id, { status: "done", reason: "landed", actor: "captain" });
+    tasks.close(id, { status: "done", reason: "landed", actor: "person" });
     return tasks.get(id)?.key ?? "";
   });
   db.close();

@@ -3,18 +3,17 @@ import { expect, type Page, test } from "@playwright/test";
 import {
   ANSWER_MISSING_ENDED_OPENING,
   ANSWER_MISSING_OPENING,
-} from "../../src/core/orchestrator/captainWakes";
+} from "../../src/core/orchestrator/personWakes";
 import {
   REQUESTED_RESPONSE_OPENING,
   RESPONSE_MISSING_OPENING,
 } from "../../src/core/orchestrator/reportWakes";
 import { closingNoteTitle } from "../../src/core/orchestrator/settleWords";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { openDatabase } from "../../src/core/storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../src/core/storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../src/core/storage/inboxStore";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import { REACT_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -38,26 +37,27 @@ import {
   START_READER_WITH_CARD,
 } from "./scenarios/askedAnswer";
 import { showCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { runFromSearch } from "./windowKeys";
 
 /**
- * A question the first mate asks a crewmate for a captain's message ties
+ * A question the GM asks a helper for a person's message ties
  * the message to that question, and a change the app refuses ties it
  * without making the task its work (docs/task-capture.md, "Tied, not its
  * work" and "Waiting for an answer"). Before, a message that asked a
- * running crewmate something was judged only when the whole task closed.
+ * running helper something was judged only when the whole task closed.
  * Each journey runs the real turn, the real tool layer, the real inbox and
  * the real answer check over a stand-in reader that answers when asked.
  * The one retry is the signal that a message was judged: it is served
- * with the captain's words quoted.
+ * with the person's words quoted.
  */
 
 type Turn = { index: number; segments: { kind: string; body: string }[] };
 
-/** The first mate's turns, in order: each served input once, its tool loop's later legs left out. */
+/** The GM's turns, in order: each served input once, its tool loop's later legs left out. */
 function turns(app: LaunchedApp): Turn[] {
   return (app.mockProvider?.requestBodies() ?? []).flatMap((body, index) => {
-    if (!body.includes(FIRSTMATE_PERSONA)) return [];
+    if (!body.includes(GM_PERSONA)) return [];
     const turn = latestServedTurn(body);
     if (!turn || turn.toolResults.length > 0) return [];
     return [
@@ -74,7 +74,7 @@ function turns(app: LaunchedApp): Turn[] {
 const isRetry = (body: string) =>
   body.includes(ANSWER_MISSING_OPENING) || body.includes(ANSWER_MISSING_ENDED_OPENING);
 
-/** The retry turns served for the captain's message `words`. */
+/** The retry turns served for the person's message `words`. */
 const retriesFor = (app: LaunchedApp, words: string) =>
   turns(app).filter((turn) =>
     turn.segments.some((segment) => isRetry(segment.body) && segment.body.includes(`"${words}"`)),
@@ -89,11 +89,11 @@ const answersTo = (app: LaunchedApp, question: string) =>
     ),
   );
 
-/** The turns that read the captain's own `words`, not a wake quoting them. */
-const captainTurnsOf = (app: LaunchedApp, words: string) =>
+/** The turns that read the person's own `words`, not a wake quoting them. */
+const personTurnsOf = (app: LaunchedApp, words: string) =>
   turns(app).filter((turn) =>
     turn.segments.some(
-      (segment) => segment.body.includes(words) && !segment.body.includes("[fm-op]"),
+      (segment) => segment.body.includes(words) && !segment.body.includes("[gm-op]"),
     ),
   );
 
@@ -101,7 +101,7 @@ const captainTurnsOf = (app: LaunchedApp, words: string) =>
 const readerReported = (app: LaunchedApp, text: string) =>
   (app.mockProvider?.requestBodies() ?? []).filter(
     (body) =>
-      !body.includes(FIRSTMATE_PERSONA) && body.includes(text) && toolCallCount(body, "report") > 0,
+      !body.includes(GM_PERSONA) && body.includes(text) && toolCallCount(body, "report") > 0,
   ).length;
 
 async function say(page: Page, text: string): Promise<void> {
@@ -114,7 +114,7 @@ async function say(page: Page, text: string): Promise<void> {
 /** A message the stand-in answers with a reaction, so every earlier turn has finished first. */
 async function barrier(page: Page, text: string): Promise<void> {
   await say(page, `${REACT_PROMPT_MARKER}: ${text}`);
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
 }
 
 const cardTitles = async (page: Page) =>
@@ -138,7 +138,7 @@ async function launch(name: string) {
     const task = reader();
     return task !== undefined && !TaskService.isClosed(task);
   };
-  /** Keep the order of the first mate's turns as evidence, each summarized. */
+  /** Keep the order of the GM's turns as evidence, each summarized. */
   const keep = () =>
     writeFileSync(
       test.info().outputPath(`${name}-turns.json`),
@@ -156,13 +156,13 @@ async function launch(name: string) {
   return { app, page: app.page, tasks, inbox, db, reader, open, keep };
 }
 
-/** The captain's first message starts the reader; it reports once before any question. */
+/** The person's first message starts the reader; it reports once before any question. */
 async function startReader(app: LaunchedApp, page: Page): Promise<void> {
   await say(page, START_READER);
   await expect
     .poll(() => readerReported(app, "Reading the gas meter."), { timeout: 60_000 })
     .toBeGreaterThan(0);
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
 }
 
 test("an answer to a question asked for a message ends its wait while the task stays open", async () => {
@@ -249,13 +249,13 @@ test("a question the reader never answers keeps the message waiting until the re
     // it is the message's answer, with no retry and no notice.
     const noteTitle = closingNoteTitle(key, "dropped");
     await showCard(page, noteTitle);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     expect(retriesFor(app, words)).toEqual([]);
     expect(await notices(page)).toEqual([]);
     const note = (await page.evaluate(() => window.heygm.cards.list())).find(
       (card) => card.title === noteTitle,
     );
-    // The captain's Got it on that note accepts it as the message's answer.
+    // The person's Got it on that note accepts it as the message's answer.
     await runFromSearch(app.app, page, "cards.done");
     await expect
       .poll(
@@ -280,7 +280,7 @@ test("two messages asking one reader each wait for their own answer", async () =
     await expect
       .poll(() => readerReported(app, "Still reading the gas meter."), { timeout: 60_000 })
       .toBeGreaterThan(0);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     const answered = askWords("quiet", "Is the meter still running?");
     await say(page, answered);
     await expect.poll(() => retriesFor(app, answered).length, { timeout: 60_000 }).toBe(1);
@@ -318,14 +318,14 @@ test("after a refused change, the task's own card answers the message", async ()
     await say(page, START_READER_WITH_CARD);
     // The reader's card is held, then the refused change's first step.
     await expect.poll(() => provider.heldThreadAnswers(), { timeout: 60_000 }).toBe(1);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await say(page, REFUSED_CHANGE_HELD);
     await expect.poll(() => provider.heldThreadAnswers(), { timeout: 60_000 }).toBe(2);
     // The reader's card goes up after the message and before its turn ends.
     provider.releaseThreadAnswer(1);
     await expect.poll(() => cardTitles(page), { timeout: 30_000 }).toContain(READER_CARD_TITLE);
     provider.releaseThreadAnswer();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await barrier(page, "thanks");
     expect(retriesFor(app, REFUSED_CHANGE_HELD)).toEqual([]);
     expect(
@@ -353,7 +353,7 @@ test("an answer is read in a turn of its own, and carry on keeps its message tie
     // The asking turn's last step is held until the reader has answered and
     // its turn has ended: its answer and its report both wait on the lane.
     await expect.poll(() => provider.heldThreadAnswers(), { timeout: 60_000 }).toBe(1);
-    const waiting = () => inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.facts?.kind);
+    const waiting = () => inbox.allFor(GM_RECIPIENT).map((row) => row.facts?.kind);
     await expect
       .poll(waiting, { timeout: 60_000 })
       .toEqual(expect.arrayContaining(["requested-response", "report"]));
@@ -361,7 +361,7 @@ test("an answer is read in a turn of its own, and carry on keeps its message tie
     // The turn that reads the answer is held at its carry-on steer.
     await expect.poll(() => answersTo(app, question).length, { timeout: 60_000 }).toBe(1);
     await expect.poll(() => provider.heldThreadAnswers(), { timeout: 60_000 }).toBe(1);
-    // The captain writes while the answer's turn runs, and the words wait on
+    // The person writes while the answer's turn runs, and the words wait on
     // the lane: the message is saved before they are, so the turn is let go
     // only once they are parked.
     await say(page, SHOW_THE_METER);
@@ -370,8 +370,8 @@ test("an answer is read in a turn of its own, and carry on keeps its message tie
       return (
         shown !== undefined &&
         inbox
-          .allFor(FIRSTMATE_RECIPIENT)
-          .some((row) => row.facts?.kind === "captain-turn" && row.facts.askId === shown.id)
+          .allFor(GM_RECIPIENT)
+          .some((row) => row.facts?.kind === "person-turn" && row.facts.askId === shown.id)
       );
     };
     await expect.poll(parked, { timeout: 30_000 }).toBe(true);
@@ -386,9 +386,9 @@ test("an answer is read in a turn of its own, and carry on keeps its message tie
         ),
       );
     await expect.poll(() => reports().length, { timeout: 60_000 }).toBeGreaterThan(0);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
 
-    // The answer was read alone: no other wake and no captain's words beside it.
+    // The answer was read alone: no other wake and no person's words beside it.
     const answers = answersTo(app, question);
     expect(answers).toHaveLength(1);
     expect(answers[0]?.segments).toHaveLength(1);
@@ -396,9 +396,9 @@ test("an answer is read in a turn of its own, and carry on keeps its message tie
     expect(reports()[0]?.index).toBeGreaterThan(answers[0]?.index ?? Number.MAX_SAFE_INTEGER);
     // The carry-on steer kept the tie: the retry came while the reader is open.
     expect(run.open()).toBe(true);
-    // The captain's words came after the answer's turn and its retry, in a turn of their own.
+    // The person's words came after the answer's turn and its retry, in a turn of their own.
     const [retry] = retriesFor(app, words);
-    const [shown] = captainTurnsOf(app, SHOW_THE_METER);
+    const [shown] = personTurnsOf(app, SHOW_THE_METER);
     expect(answers[0]?.index).toBeLessThan(retry?.index ?? -1);
     expect(retry?.index).toBeLessThan(shown?.index ?? -1);
     expect(

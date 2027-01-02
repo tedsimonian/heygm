@@ -1,9 +1,9 @@
 {
   "timelineActorApp": "سجّله التطبيق",
-  "timelineActorCaptain": "سجّلته أنت",
   "timelineActorCardScript": "سجّله النص البرمجي للبطاقة",
-  "timelineActorCrewmate": "سجّله المساعد",
-  "timelineActorFirstmate": "سجّله GM",
+  "timelineActorGm": "سجّله GM",
+  "timelineActorHelper": "سجّله المساعد",
+  "timelineActorPerson": "سجّلته أنت",
   "timelineActorUnknown": "الكاتب غير معروف",
   "timelineBriefRevised": "عُدّل التكليف.",
   "timelineCardChoiceRecommended": "{label} (موصى به)",

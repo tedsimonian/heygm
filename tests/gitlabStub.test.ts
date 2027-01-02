@@ -42,7 +42,7 @@ const sha = (name: string) => createHash("sha1").update(name).digest("hex");
 
 const TITLE = "fix: the meter reads on time";
 const BODY = "## Intent\nThe meter reads on time.";
-const BRANCH = "fm/task-meter";
+const BRANCH = "heygm/task-meter";
 
 let gitlab: GitLabStub | undefined;
 
@@ -173,7 +173,7 @@ describe.each(["gitlab.com", "gitlab.example.com"])(
       const head = sha("meter head");
       const { gitlab, forge } = await forgeOver(host, { [BRANCH]: head });
       await expect(
-        forge.openChange({ branch: "fm/never-pushed", title: TITLE, body: BODY }),
+        forge.openChange({ branch: "heygm/never-pushed", title: TITLE, body: BODY }),
       ).rejects.toMatchObject({ failure: "refused" });
       const opened = await forge.openChange({ branch: BRANCH, title: TITLE, body: BODY });
       expect(opened).toEqual({
@@ -183,7 +183,7 @@ describe.each(["gitlab.com", "gitlab.example.com"])(
         headSha: head,
         title: TITLE,
         body: BODY,
-        // The forge carries the branch a merge request targets (INF-1873).
+        // The forge carries the branch a merge request targets.
         base: "main",
       });
       expect(forge.label(opened)).toBe("!1");
@@ -298,12 +298,12 @@ it("keeps a fork's story notes separate from its merge request text", async () =
   await api.call(
     "PUT",
     `${path}/${created.id}`,
-    JSON.stringify({ body: "The verified crew story." }),
+    JSON.stringify({ body: "The verified studio story." }),
   );
   expect(JSON.parse((await api.call("GET", `${path}?per_page=100`)).body)).toEqual([
-    { ...created, body: "The verified crew story." },
+    { ...created, body: "The verified studio story." },
   ]);
-  expect(stub.comments(number)).toEqual([{ id: created.id, body: "The verified crew story." }]);
+  expect(stub.comments(number)).toEqual([{ id: created.id, body: "The verified studio story." }]);
   expect(stub.requestText(number)).toEqual({ title: "Fix typo", description: BODY });
   // A no-op native write still logs the full API path and must be caught by the journey.
   const nativePath = path.slice(0, -"/notes".length);
@@ -344,7 +344,7 @@ describe("pipelines read as checks on the merge request's head", () => {
     expect(states(failed.items)).toEqual(["pipeline #101 (branch): failure", "test: failure"]);
   });
 
-  // The captain's ask (INF-587): the checks cell counts from GitLab's own start and finish.
+  // The person's ask: the checks cell counts from GitLab's own start and finish.
   it("keeps each job's start and finish as GitLab gives them", async () => {
     const checks = await readingOf([
       {
@@ -384,7 +384,7 @@ describe("pipelines read as checks on the merge request's head", () => {
       },
     ]);
     // Held, not failed: nothing will finish on its own, so nothing is watched;
-    // the job and the pipeline it blocks wait for a person (INF-4552).
+    // the job and the pipeline it blocks wait for a person.
 
     expect(blocked.items.some((item) => item.state === "pending")).toBe(false);
     expect(blocked.items.find((item) => item.name === "approve")).toMatchObject({ manual: true });
@@ -402,7 +402,7 @@ describe("pipelines read as checks on the merge request's head", () => {
     ]);
 
     // GitLab counts a failed or cancelled job it allows to fail as passed with
-    // warnings, so its pipeline succeeds: finished, holding nothing (INF-4557).
+    // warnings, so its pipeline succeeds: finished, holding nothing.
     expect(optional.items.find((item) => item.name === "lint")).toMatchObject({
       state: "neutral",
       failureAllowed: true,
@@ -422,7 +422,7 @@ describe("pipelines read as checks on the merge request's head", () => {
       "audit: neutral",
       "deploy: skipped",
     ]);
-    // GitLab leaves an optional manual job out of the pipeline's status (INF-4552).
+    // GitLab leaves an optional manual job out of the pipeline's status.
     expect(optional.items.find((item) => item.name === "deploy")).not.toHaveProperty("manual");
   });
 
@@ -519,7 +519,7 @@ describe("pipelines read as checks on the merge request's head", () => {
     ]);
   });
 
-  // INF-13724: a merge request pushed seven times, a pipeline for each head, read
+  // A merge request pushed seven times, a pipeline for each head, read
   // "reading incomplete" for good, though no pipeline for an earlier head needed reading.
   it("reads the head's pipeline complete beside any number of pipelines for earlier heads", async () => {
     const pushedSeven = await readingOf([...earlierHeads(7, "branch"), { status: "success" }]);
@@ -540,7 +540,7 @@ describe("pipelines read as checks on the merge request's head", () => {
   });
 
   // A reading opens a bounded number of merged-result commits, newest first; the head's
-  // merged result behind more than it opens must not read green without it (INF-13724).
+  // merged result behind more than it opens must not read green without it.
   it("reads incomplete while the head's merged result lies past the commits a reading opens", async () => {
     const buried = await readingOf([
       { kind: "merge", status: "failed", jobs: [{ name: "test", status: "failed" }] },
@@ -550,7 +550,7 @@ describe("pipelines read as checks on the merge request's head", () => {
     expect(reading(buried)).toEqual({ checks: [], complete: false });
   });
 
-  // The rule docs/forge.md states for a GitLab reading (INF-13724): complete only when it
+  // The rule docs/forge.md states for a GitLab reading: complete only when it
   // counted exactly the pipelines that speak for the head, and incomplete only when a
   // merged result of the merge request that might speak for the head went unopened.
   it("reads complete unless a merged result that might speak for the head went unopened", async () => {
@@ -586,7 +586,7 @@ describe("pipelines read as checks on the merge request's head", () => {
     }
   });
 
-  it("relays an empty pipeline list without inventing a pending check (INF-1177)", async () => {
+  it("relays an empty pipeline list without inventing a pending check", async () => {
     expect(await readingOf([])).toMatchObject({ items: [], complete: true });
   });
 });
@@ -657,10 +657,13 @@ describe.each(["gitlab.com", "gitlab.example.com"])(
 
     it("lists the person's open merge requests with each head pipeline and GitLab's own label", async () => {
       const head = sha("meter head");
-      const { gitlab } = await forgeOver(host, { [BRANCH]: head, "fm/task-other": sha("other") });
+      const { gitlab } = await forgeOver(host, {
+        [BRANCH]: head,
+        "heygm/task-other": sha("other"),
+      });
       gitlab.setPipelines([{ head, status: "failed" }]);
       gitlab.openMergeRequest({ branch: BRANCH, title: TITLE });
-      gitlab.openMergeRequest({ branch: "fm/task-other", title: "docs: a second note" });
+      gitlab.openMergeRequest({ branch: "heygm/task-other", title: "docs: a second note" });
       const rows = await readGitLabOpenChanges({
         host,
         token: async () => GITLAB_STUB_KEY,
@@ -694,11 +697,11 @@ describe.each(["gitlab.com", "gitlab.example.com"])(
   },
 );
 
-// INF-223 / accepted INF-132: a gitlab.com merge request and its completion card share one
+// An earlier task / accepted in an earlier task: a gitlab.com merge request and its completion card share one
 // saved story whose real pictures and recording reach GitLab's own project uploads first.
 describe("a saved story through the real GitLab forge and the stand-in", () => {
   const TASK = "ab12cd34";
-  const STORY_BRANCH = `fm/task-${TASK}`;
+  const STORY_BRANCH = `heygm/task-${TASK}`;
   const HEAD = sha("story head");
   const risk = Object.fromEntries(
     RISK_DIMENSIONS.map((dimension) => [
@@ -866,7 +869,7 @@ describe("a saved story through the real GitLab forge and the stand-in", () => {
     }
   });
 
-  // INF-290 F2/F3, the captain's ruling: a project template's quick actions are the
+  // An earlier task F2/F3, the person's ruling: a project template's quick actions are the
   // project's choice and run; the story's own words never do, and the opening still confirms.
   it("runs only the project template's quick actions and confirms the opening by its story region", async () => {
     const at = await arrange();
@@ -1044,7 +1047,7 @@ describe("a saved story through the real GitLab forge and the stand-in", () => {
     }
   });
 
-  // INF-717: a republished story's new title reaches the merge request, so its squash
+  // A republished story's new title reaches the merge request, so its squash
   // carries the breaking marker; a draft keeps GitLab's marker until it is made ready.
   it("renames a draft merge request to a republished story's title and squashes under it", async () => {
     const at = await arrange();

@@ -6713,41 +6713,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Claude models your plan offers start in Not in use, so helpers spend your plan's Claude allowance only after you place one in a level in Settings.`;
   }
-  function accountsAntigravityWarningCrewOnly() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `يعمل على Antigravity المساعدين فقط، ويُسلَّم كل منهم مهمة كاملة، كما يسمح ردّ Google على متتبّع المشكلات الخاص به. يعمل GM على اشتراك آخر.`;
-      case "cs":
-        return `V Antigravity běží jen pomocníci a každý dostane celý úkol, jak to dovoluje odpověď společnosti Google v jejím systému pro hlášení problémů. Váš GM běží na jiném předplatném.`;
-      case "de":
-        return `Auf Antigravity laufen nur Helfer, jeder mit einer ganzen Aufgabe, wie es Googles Antwort in seinem Issue-Tracker erlaubt. Dein GM läuft auf einem anderen Abo.`;
-      case "es":
-        return `En Antigravity solo trabajan los ayudantes, cada uno con una tarea completa, como permite la respuesta de Google en su gestor de incidencias. Tu GM trabaja en otra suscripción.`;
-      case "fr":
-        return `Seuls les assistants tournent sur Antigravity, chacun avec une tâche entière, comme le permet la réponse de Google dans son suivi des tickets. Votre GM tourne sur un autre abonnement.`;
-      case "ja":
-        return `Antigravity で動くのはヘルパーだけで、それぞれにタスク全体を渡します。これは Google が課題トラッカーでの返答で認めている使い方です。GMは別のサブスクリプションで動きます。`;
-      case "ko":
-        return `Antigravity에서는 도우미만 실행되고, 각 도우미에게 작업 전체를 맡겨요. Google이 이슈 트래커 답변에서 허용한 방식이에요. GM은 다른 구독에서 실행돼요.`;
-      case "pl":
-        return `Na Antigravity działają tylko pomocnicy, z których każdy dostaje całe zadanie, na co pozwala odpowiedź Google w jego rejestrze zgłoszeń. Twój GM działa na innej subskrypcji.`;
-      case "pt-BR":
-        return `Só os ajudantes rodam no Antigravity, cada um com uma tarefa inteira, como a resposta do Google no rastreador de problemas dele permite. Seu GM roda em outra assinatura.`;
-      case "ru":
-        return `На Antigravity работают только помощники, каждый получает задачу целиком, как разрешает ответ Google в его трекере задач. GM работает на другой подписке.`;
-      case "vi":
-        return `Chỉ các trợ thủ chạy trên Antigravity, mỗi người nhận trọn một nhiệm vụ, đúng như câu trả lời của Google trên trình theo dõi vấn đề của họ cho phép. GM của bạn chạy trên một gói đăng ký khác.`;
-      case "zh-Hans":
-        return `Antigravity 上只运行助手，每位助手接手一整项任务，这是 Google 在其问题跟踪器中的回复所允许的。你的 GM 在另一个订阅上运行。`;
-      case "zh-Hant":
-        return `Antigravity 上只執行助手，每位助手接手一整項任務，這是 Google 在其問題追蹤器中的回覆所允許的。你的 GM 在另一個訂閱方案上執行。`;
-      case "en-XA":
-        return `[Öñļý ĥéļþéŕš ŕûñ öñ Åñţîĝŕáṽîţý, éáçĥ ĥáñðéð á ŵĥöļé ţášķ, áš Ĝööĝļé'š ŕéþļý öñ îţš îššûé ţŕáçķéŕ áļļöŵš. Ýöûŕ ĜṀ ŕûñš öñ áñöţĥéŕ šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Only helpers run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.‬`;
-    }
-    return `Only helpers run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.`;
-  }
   function accountsAntigravityWarningFaq() {
     switch (currentLanguage()) {
       case "ar":
@@ -6853,6 +6818,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮HeyGM uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.‬`;
     }
     return `HeyGM uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.`;
+  }
+  function accountsAntigravityWarningStudioOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل على Antigravity المساعدين فقط، ويُسلَّم كل منهم مهمة كاملة، كما يسمح ردّ Google على متتبّع المشكلات الخاص به. يعمل GM على اشتراك آخر.`;
+      case "cs":
+        return `V Antigravity běží jen pomocníci a každý dostane celý úkol, jak to dovoluje odpověď společnosti Google v jejím systému pro hlášení problémů. Váš GM běží na jiném předplatném.`;
+      case "de":
+        return `Auf Antigravity laufen nur Helfer, jeder mit einer ganzen Aufgabe, wie es Googles Antwort in seinem Issue-Tracker erlaubt. Dein GM läuft auf einem anderen Abo.`;
+      case "es":
+        return `En Antigravity solo trabajan los ayudantes, cada uno con una tarea completa, como permite la respuesta de Google en su gestor de incidencias. Tu GM trabaja en otra suscripción.`;
+      case "fr":
+        return `Seuls les assistants tournent sur Antigravity, chacun avec une tâche entière, comme le permet la réponse de Google dans son suivi des tickets. Votre GM tourne sur un autre abonnement.`;
+      case "ja":
+        return `Antigravity で動くのはヘルパーだけで、それぞれにタスク全体を渡します。これは Google が課題トラッカーでの返答で認めている使い方です。GMは別のサブスクリプションで動きます。`;
+      case "ko":
+        return `Antigravity에서는 도우미만 실행되고, 각 도우미에게 작업 전체를 맡겨요. Google이 이슈 트래커 답변에서 허용한 방식이에요. GM은 다른 구독에서 실행돼요.`;
+      case "pl":
+        return `Na Antigravity działają tylko pomocnicy, z których każdy dostaje całe zadanie, na co pozwala odpowiedź Google w jego rejestrze zgłoszeń. Twój GM działa na innej subskrypcji.`;
+      case "pt-BR":
+        return `Só os ajudantes rodam no Antigravity, cada um com uma tarefa inteira, como a resposta do Google no rastreador de problemas dele permite. Seu GM roda em outra assinatura.`;
+      case "ru":
+        return `На Antigravity работают только помощники, каждый получает задачу целиком, как разрешает ответ Google в его трекере задач. GM работает на другой подписке.`;
+      case "vi":
+        return `Chỉ các trợ thủ chạy trên Antigravity, mỗi người nhận trọn một nhiệm vụ, đúng như câu trả lời của Google trên trình theo dõi vấn đề của họ cho phép. GM của bạn chạy trên một gói đăng ký khác.`;
+      case "zh-Hans":
+        return `Antigravity 上只运行助手，每位助手接手一整项任务，这是 Google 在其问题跟踪器中的回复所允许的。你的 GM 在另一个订阅上运行。`;
+      case "zh-Hant":
+        return `Antigravity 上只執行助手，每位助手接手一整項任務，這是 Google 在其問題追蹤器中的回覆所允許的。你的 GM 在另一個訂閱方案上執行。`;
+      case "en-XA":
+        return `[Öñļý ĥéļþéŕš ŕûñ öñ Åñţîĝŕáṽîţý, éáçĥ ĥáñðéð á ŵĥöļé ţášķ, áš Ĝööĝļé'š ŕéþļý öñ îţš îššûé ţŕáçķéŕ áļļöŵš. Ýöûŕ ĜṀ ŕûñš öñ áñöţĥéŕ šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only helpers run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.‬`;
+    }
+    return `Only helpers run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.`;
   }
   function accountsAntigravityWarningSuspend() {
     switch (currentLanguage()) {
@@ -10279,41 +10279,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `- (a summary of each event that arrived)`;
   }
-  function settingsAutomationFirstMateGets() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `ما يتلقاه GM`;
-      case "cs":
-        return `Váš GM dostane`;
-      case "de":
-        return `Dein GM bekommt`;
-      case "es":
-        return `Tu GM recibe`;
-      case "fr":
-        return `Votre GM reçoit`;
-      case "ja":
-        return `GMが受け取る内容`;
-      case "ko":
-        return `GM이 받는 것`;
-      case "pl":
-        return `Twój GM dostaje`;
-      case "pt-BR":
-        return `Seu GM recebe`;
-      case "ru":
-        return `Ваш GM получит`;
-      case "vi":
-        return `GM của bạn sẽ nhận`;
-      case "zh-Hans":
-        return `你的 GM 会收到`;
-      case "zh-Hant":
-        return `你的 GM 會收到`;
-      case "en-XA":
-        return `[Ýöûŕ ĜṀ ĝéţš ~~~~]`;
-      case "ar-XB":
-        return `‮Your GM gets‬`;
-    }
-    return `Your GM gets`;
-  }
   function settingsAutomationFri() {
     switch (currentLanguage()) {
       case "ar":
@@ -10348,6 +10313,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Fri‬`;
     }
     return `Fri`;
+  }
+  function settingsAutomationGmGets() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يتلقاه GM`;
+      case "cs":
+        return `Váš GM dostane`;
+      case "de":
+        return `Dein GM bekommt`;
+      case "es":
+        return `Tu GM recibe`;
+      case "fr":
+        return `Votre GM reçoit`;
+      case "ja":
+        return `GMが受け取る内容`;
+      case "ko":
+        return `GM이 받는 것`;
+      case "pl":
+        return `Twój GM dostaje`;
+      case "pt-BR":
+        return `Seu GM recebe`;
+      case "ru":
+        return `Ваш GM получит`;
+      case "vi":
+        return `GM của bạn sẽ nhận`;
+      case "zh-Hans":
+        return `你的 GM 会收到`;
+      case "zh-Hant":
+        return `你的 GM 會收到`;
+      case "en-XA":
+        return `[Ýöûŕ ĜṀ ĝéţš ~~~~]`;
+      case "ar-XB":
+        return `‮Your GM gets‬`;
+    }
+    return `Your GM gets`;
   }
   function settingsAutomationHistory() {
     switch (currentLanguage()) {
@@ -13344,7 +13344,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `To make, change or delete an automation, open Settings → GM and helpers on ${home}.`;
   }
-  function settingsPhoneByFirstMate() {
+  function settingsPhoneByGm() {
     switch (currentLanguage()) {
       case "ar":
         return `من إعداد GM`;
@@ -20227,41 +20227,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `change it on ${site}`;
   }
-  function settingsSubscriptionsCrewPreferredMarkTitle() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `يفضّل عمل المساعدين هذا الحساب`;
-      case "cs":
-        return `Práce pomocníků dává přednost tomuto účtu`;
-      case "de":
-        return `Helfer-Arbeit bevorzugt dieses Konto`;
-      case "es":
-        return `El trabajo de los ayudantes prefiere esta cuenta`;
-      case "fr":
-        return `Le travail des assistants privilégie ce compte`;
-      case "ja":
-        return `ヘルパーの作業はこのアカウントを優先します`;
-      case "ko":
-        return `도우미들의 작업은 이 계정을 우선해요`;
-      case "pl":
-        return `Praca pomocników preferuje to konto`;
-      case "pt-BR":
-        return `O trabalho dos ajudantes prefere esta conta`;
-      case "ru":
-        return `Помощники предпочитают этот аккаунт`;
-      case "vi":
-        return `Công việc của các trợ thủ ưu tiên tài khoản này`;
-      case "zh-Hans":
-        return `助手工作优先使用这个账户`;
-      case "zh-Hant":
-        return `助手工作優先使用這個帳號`;
-      case "en-XA":
-        return `[Ĥéļþéŕ ŵöŕķ þŕéƒéŕš ţĥîš áççöûñţ ~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Helper work prefers this account‬`;
-    }
-    return `Helper work prefers this account`;
-  }
   function settingsSubscriptionsDotNoReading(input) {
     const signedIn = input.signedIn;
     switch (currentLanguage()) {
@@ -20651,7 +20616,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your allowance couldn't be read just now.`;
   }
-  function settingsSubscriptionsFirstmateAccountTag() {
+  function settingsSubscriptionsGmAccountTag() {
     switch (currentLanguage()) {
       case "ar":
         return `GM`;
@@ -20686,7 +20651,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GM`;
   }
-  function settingsSubscriptionsFirstmateAccountTagTitle() {
+  function settingsSubscriptionsGmAccountTagTitle() {
     switch (currentLanguage()) {
       case "ar":
         return `يعمل GM على هذا الحساب`;
@@ -21628,6 +21593,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${account}‮, not active‬`;
     }
     return `${account}, not active`;
+  }
+  function settingsSubscriptionsStudioPreferredMarkTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يفضّل عمل المساعدين هذا الحساب`;
+      case "cs":
+        return `Práce pomocníků dává přednost tomuto účtu`;
+      case "de":
+        return `Helfer-Arbeit bevorzugt dieses Konto`;
+      case "es":
+        return `El trabajo de los ayudantes prefiere esta cuenta`;
+      case "fr":
+        return `Le travail des assistants privilégie ce compte`;
+      case "ja":
+        return `ヘルパーの作業はこのアカウントを優先します`;
+      case "ko":
+        return `도우미들의 작업은 이 계정을 우선해요`;
+      case "pl":
+        return `Praca pomocników preferuje to konto`;
+      case "pt-BR":
+        return `O trabalho dos ajudantes prefere esta conta`;
+      case "ru":
+        return `Помощники предпочитают этот аккаунт`;
+      case "vi":
+        return `Công việc của các trợ thủ ưu tiên tài khoản này`;
+      case "zh-Hans":
+        return `助手工作优先使用这个账户`;
+      case "zh-Hant":
+        return `助手工作優先使用這個帳號`;
+      case "en-XA":
+        return `[Ĥéļþéŕ ŵöŕķ þŕéƒéŕš ţĥîš áççöûñţ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Helper work prefers this account‬`;
+    }
+    return `Helper work prefers this account`;
   }
   function settingsSubscriptionsUseOnCount(input) {
     const count = formatNumber(input.count);
@@ -23382,7 +23382,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Reported categories only`;
   }
-  function settingsUsageScopeFirstmate() {
+  function settingsUsageScopeGm() {
     switch (currentLanguage()) {
       case "ar":
         return `GM`;
@@ -24181,7 +24181,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       )
     ),
     Try: strictObject({
-      // i18n-exempt: the parts page and its refusals, served to a crewmate in English
+      // i18n-exempt: the parts page and its refusals, served to a helper in English
       run: string().regex(/^[\w-]{1,60}\.[jt]s$/, "a file beside the editor, such as drops.js"),
       button: words$1,
       label: words$1,
@@ -24229,7 +24229,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     data: record(string(), json()),
     problems: array(string()),
     /** What each Try part runs, by the name of its file, in a sandboxed frame alone. */
-    tries: record(string(), tryScriptSchema)
+    tries: record(string(), tryScriptSchema),
+    /** The game is a page that can run in the editor with the numbers on the screen. */
+    runs: boolean().optional()
   });
   strictObject({
     repoId: string().min(1).max(64),
@@ -24284,7 +24286,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         context.addIssue({
           code: "custom",
           path: ["checks", index, "id"],
-          // i18n-exempt: served to the crewmate as a tool answer
+          // i18n-exempt: served to the helper as a tool answer
           message: `the id ${check.id} is used twice`
         });
       known.add(check.id);
@@ -24295,7 +24297,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           context.addIssue({
             code: "custom",
             path: ["actions", index, "checks"],
-            // i18n-exempt: served to the crewmate as a tool answer
+            // i18n-exempt: served to the helper as a tool answer
             message: `no check has the id ${check}`
           });
     });
@@ -24372,7 +24374,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const order = number().int().min(0).max(1e3);
   const SECTION_DATA_MAX = 2e4;
   const sectionData = json().refine((data) => JSON.stringify(data).length <= SECTION_DATA_MAX, {
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     message: "A section's data is at most 20,000 characters of JSON."
   });
   const cardSectionDeclarationSchema = strictObject({
@@ -24380,9 +24382,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     title: sectionTitle,
     place: _enum(CARD_SECTION_PLACES),
     order: order.optional(),
-    /** The host record the data comes from, in place of the crewmate (`CARD_SECTION_RECORDS`). */
+    /** The host record the data comes from, in place of the helper (`CARD_SECTION_RECORDS`). */
     from: _enum(CARD_SECTION_RECORDS).optional(),
-    /** A JSON Schema file the data must match: the crewmate's, or the host's for a section drawn from a record. */
+    /** A JSON Schema file the data must match: the helper's, or the host's for a section drawn from a record. */
     schema: string().min(1),
     /** The card template, filled with each value escaped as HTML text. */
     card: string().min(1),
@@ -24439,26 +24441,26 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (declared.length && free.length)
       context.addIssue({
         code: "custom",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         message: `A section is {id, data} or your own {title, place, order?, body, text}, never both; this one gives ${[...declared, ...free].join(", ")}.`
       });
     else if (declared.length && declared.length !== DECLARED_FIELDS.length)
       context.addIssue({
         code: "custom",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         message: "A declared section gives both id and data."
       });
     else if (!declared.length && given(FREE_FIELDS).length !== FREE_FIELDS.length)
       context.addIssue({
         code: "custom",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         message: "Your own section gives title, place, body and text."
       });
     else if (section.data !== void 0 && JSON.stringify(section.data).length > SECTION_DATA_MAX)
       context.addIssue({
         code: "custom",
         path: ["data"],
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         message: "A section's data is at most 20,000 characters of JSON."
       });
   });
@@ -24473,7 +24475,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   union([declaredSectionSchema, stagedFreeSectionSchema]);
   const languageWords = record(string().max(16), string().max(200)).refine((words2) => typeof words2.en === "string", { message: "English words are required." });
   strictObject({
-    /** The declared section's id; absent for the crewmate's own. */
+    /** The declared section's id; absent for the helper's own. */
     id: sectionId.optional(),
     title: sectionTitle,
     place: _enum(CARD_SECTION_PLACES),
@@ -24502,7 +24504,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     label: messageKey,
     help: messageKey,
     effect: string(),
-    /** The captain's From now on may keep this choice as an automation's standing answer. */
+    /** The person's From now on may keep this choice as an automation's standing answer. */
     stands: literal(true).optional(),
     /** The choice a row comes picked with; exactly one per offer. */
     picked: literal(true).optional()
@@ -24552,7 +24554,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     file: string(),
     when: runbookMatchSchema.optional(),
     /**
-     * The card sections every story of a crewmate served this section gives
+     * The card sections every story of a helper served this section gives
      * (docs/runbooks.md, "Card sections"): once a conversation was served it,
      * the host refuses a story without one, so the ask is kept as a fact and
      * never parsed from the section's words.
@@ -24576,14 +24578,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     author: string().min(1).optional(),
     version: string().min(1).optional(),
     panels: array(string()).optional(),
-    firstmate: string().optional(),
+    gm: string().optional(),
     /**
-     * The moment the first mate reads its first-mate guide, as the one line
+     * The moment the GM reads its gm guide, as the one line
      * the guide index serves in its place (docs/runbooks.md, "Serving and
      * switches"); absent, the description stands in.
      */
-    firstmateWhen: string().min(1).optional(),
-    crew: union([runbookSectionSchema, array(runbookSectionSchema)]).optional(),
+    gmWhen: string().min(1).optional(),
+    studio: union([runbookSectionSchema, array(runbookSectionSchema)]).optional(),
     skills: string().optional(),
     parts: string().optional(),
     /**
@@ -24594,7 +24596,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     tools: array(runbookToolSchema).max(RUNBOOK_TOOLS_MAX).optional(),
     projects: array(string()).optional(),
     /**
-     * Patterns of file names: the crew sections and skills reach only a task
+     * Patterns of file names: the studio sections and skills reach only a task
      * whose project tracks a match, or is new (`projectHoldsFile`,
      * docs/runbooks.md, "Reach by file names").
      */
@@ -24620,7 +24622,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardSections: array(cardSectionDeclarationSchema).max(8).optional(),
     /**
      * The kinds of task an unsafe data reader may propose from an open issue,
-     * with the choices its row gives the captain (docs/runbooks.md, "Reader offers").
+     * with the choices its row gives the person (docs/runbooks.md, "Reader offers").
      */
     readerOffers: array(readerOfferDeclarationSchema).max(8).optional()
   });
@@ -24636,7 +24638,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       folder: string(),
       /** The commit it serves, once added, or the one its folder was last read at. */
       commit: string().optional(),
-      /** Its add card is up, waiting for the captain's Add it. */
+      /** Its add card is up, waiting for the person's Add it. */
       asking: literal(true).optional(),
       /**
        * An administrator's `disableRepositorySkills` keeps it from serving
@@ -24648,7 +24650,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       /** The panel folders its manifest lists, each shown while it is on (docs/project-files.md, "Panels"). */
       panels: array(string()).optional(),
       /**
-       * A change to its folder the captain did not merge, or one that asks a
+       * A change to its folder the person did not merge, or one that asks a
        * panel for more, waiting while the version added keeps serving.
        */
       waiting: projectFolderWaitingSchema().optional()
@@ -24709,7 +24711,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * A runbook from a repository's own `.heygm/runbooks/` folder
      * (docs/project-files.md, "Runbooks"), which carries no `source`, so a
      * side from before lists it with yours: the project it serves, the
-     * repository and commit it comes from, and what waits on the captain.
+     * repository and commit it comes from, and what waits on the person.
      */
     project: projectRunbookViewSchema().optional()
   });
@@ -24898,7 +24900,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       /**
        * What the rule waits for, in words (docs/automation.md, "The event
        * screen"): with the event screen on, an event the decision model reads
-       * as plainly not this skips the first mate. Absent, nothing is screened.
+       * as plainly not this skips the GM. Absent, nothing is screened.
        */
       waitsFor: string().min(1).optional()
     })
@@ -24912,13 +24914,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     text: string(),
     at: number(),
     revision: number().int(),
-    by: _enum(["crewmate", "captain"]),
+    by: _enum(["helper", "person"]),
     task: strictObject({ id: string(), key: string(), title: string() }).optional()
   });
   const standingId = string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   const automationStandingStartsSchema = record(standingId, standingId).refine(
     (answers) => Object.keys(answers).length <= 16,
-    // i18n-exempt: a refusal served to the first mate's model
+    // i18n-exempt: a refusal served to the GM's model
     "A rule keeps at most 16 standing answers."
   );
   const automationRuleSchema = strictObject({
@@ -24937,8 +24939,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     nextFire: number().nullable(),
     /** When it last ran, or null if it never has. */
     lastFired: number().nullable(),
-    /** Whether a captain request or edit stands behind the rule (its saved authority). */
-    captainRequested: boolean(),
+    /** Whether a person request or edit stands behind the rule (its saved authority). */
+    personRequested: boolean(),
     /**
      * What an event rule listens for, in its integration's own words ("An
      * item arrives in Stand-in"); absent on a schedule, or while its
@@ -24977,7 +24979,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * brings"), by the id it serves under and its name: it goes when that
      * runbook stops serving. `brought`: the runbook's folder brings it, so
      * nobody edits or deletes it; Pause and Resume still work. Otherwise the
-     * first mate tied a rule it made to the runbook. `builtin`: the runbook is
+     * GM tied a rule it made to the runbook. `builtin`: the runbook is
      * the built-in itself, not a copy, so a side shows its name in the app's
      * words as Settings, Runbooks does; `name` stays its manifest's English.
      */
@@ -25001,8 +25003,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       commit: string()
     }).optional(),
     /**
-     * A change to that file the captain did not merge, which runs only after
-     * their Apply (`inf:automation:apply` with its commit): the file's new
+     * A change to that file the person did not merge, which runs only after
+     * their Apply (`gm:automation:apply` with its commit): the file's new
      * name, schedule and prompt, or `removed` when the change removed the files.
      */
     pending: union([
@@ -25054,7 +25056,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** How many events an event rule's run carries; absent on a scheduled run. */
     events: number().int().optional(),
     /**
-     * How many of those events the event screen kept from the first mate, as
+     * How many of those events the event screen kept from the GM, as
      * plainly not what the rule waits for; the run is then `cancelled` with
      * no reason (docs/automation.md, "The event screen").
      */
@@ -25069,7 +25071,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** The cards that turn showed; `open` while the card is still up. */
     cards: array(strictObject({ id: string(), title: string(), open: boolean() })),
     /**
-     * What the run found: the closing words of the first mate's turn that
+     * What the run found: the closing words of the GM's turn that
      * handled it. Absent while it waits, when it was cancelled, when that turn
      * ended without words, and on a run handled before runs kept them.
      */
@@ -25327,14 +25329,6 @@ ${events}` : prompt;
     name: string().min(1)
   });
   object({ panel: literal(true) });
-  const crewSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
-  object({
-    requested: crewSpeedSchema,
-    sent: crewSpeedSchema,
-    /** Only a provider reply can confirm service. */
-    confirmed: string().optional(),
-    reason: string().optional()
-  });
   const HERE = {
     this: "this computer"
   };
@@ -25425,7 +25419,7 @@ ${events}` : prompt;
         accountsAntigravityWarningClaude(),
         accountsAntigravityWarningSignIn(),
         accountsAntigravityWarningAllowed(),
-        accountsAntigravityWarningCrewOnly(),
+        accountsAntigravityWarningStudioOnly(),
         accountsAntigravityWarningSuspend(),
         accountsAntigravityWarningFaq()
       ];
@@ -25470,6 +25464,14 @@ ${events}` : prompt;
       return ANTIGRAVITY_SIGN_IN_WORDS.notNow;
     }
   };
+  const studioSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
+  object({
+    requested: studioSpeedSchema,
+    sent: studioSpeedSchema,
+    /** Only a provider reply can confirm service. */
+    confirmed: string().optional(),
+    reason: string().optional()
+  });
   const unavailableSchema = object({
     note: string(),
     detail: string(),
@@ -25563,11 +25565,11 @@ ${events}` : prompt;
       name: "Codex",
       tier: "subscription",
       backend: "pi",
-      roles: ["firstmate", "crewmate"],
+      roles: ["gm", "helper"],
       accountMode: "spread",
       // The app's own tool on the Codex backend's search (`createWebSearchTool`,
-      // src/core/pi/codexSearch.ts; INF-10079's plan, part 2).
-      crewSearch: { tool: "web_search" },
+      // src/core/pi/codexSearch.ts; a plan, part 2).
+      studioSearch: { tool: "web_search" },
       // i18n-exempt: a tool's own name
       speedOffer: {
         speeds: ["fast", "ultrafast"],
@@ -25576,9 +25578,9 @@ ${events}` : prompt;
         defaultNamesSpeed: false,
         refusal: "stream-code",
         keepsCostEstimate: false,
-        // i18n-exempt: served to the first mate; the window reads settingsSpeedCostCodex.
+        // i18n-exempt: served to the GM; the window reads settingsSpeedCostCodex.
         costLine: "Codex Fast uses 2× purchased credits, and 2× plan allowance on GPT-6.3 Astra and GPT-6.2 or 2.5× on older models; Ultrafast uses 6× allowance on GPT-6.2 or 8× on older models, and 6× credits, or 3× on GPT-6.2 through February 28, 2027.",
-        // i18n-exempt: served to the first mate
+        // i18n-exempt: served to the GM
         costBrief: "Fast 2× credits, 2× allowance or 2.5× on models before GPT-6.2; Ultrafast 6× allowance on GPT-6.2, 8× on older, 6× credits or 3× on GPT-6.2 through Feb 28, 2027",
         costMessage: "codex"
       }
@@ -25588,11 +25590,11 @@ ${events}` : prompt;
       name: "Grok",
       tier: "subscription",
       backend: "pi",
-      roles: ["firstmate", "crewmate"],
+      roles: ["gm", "helper"],
       accountMode: "spread",
-      crewSearch: null,
-      // xAI priority processing on the same model (INF-13274's plan; measured
-      // on a Grok subscription in INF-13278): every listed model served it,
+      studioSearch: null,
+      // xAI priority processing on the same model (a plan; measured
+      // on a Grok subscription in an earlier task): every listed model served it,
       // the model list names no tiers, and each reply names the tier served.
       speedOffer: {
         speeds: ["fast"],
@@ -25601,12 +25603,12 @@ ${events}` : prompt;
         defaultNamesSpeed: true,
         refusal: "http-body",
         keepsCostEstimate: true,
-        // i18n-exempt: served to the first mate; the window reads settingsSpeedCostGrok.
+        // i18n-exempt: served to the GM; the window reads settingsSpeedCostGrok.
         costLine: "Grok Fast costs 2× the token rate; on a Grok subscription it can draw about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on other models.",
         costBrief: "2× token rate, about 6× subscription credits on Grok 4.5-4.7",
-        // i18n-exempt: served to the first mate
+        // i18n-exempt: served to the GM
         costMessage: "grok",
-        since: "grok-crew-speed"
+        since: "grok-studio-speed"
       }
     },
     {
@@ -25614,57 +25616,57 @@ ${events}` : prompt;
       name: "Claude",
       tier: "subscription",
       backend: "claude",
-      roles: ["firstmate", "crewmate"],
+      roles: ["gm", "helper"],
       accountMode: "spread",
-      crewSearch: { tool: "WebSearch", loadsBy: "ToolSearch" }
+      studioSearch: { tool: "WebSearch", loadsBy: "ToolSearch" }
       // i18n-exempt: the client's tool names
     },
     {
       // Pi offers a device code or a pasted Kimi Code key; the chip starts
-      // the code (INF-838).
+      // the code.
       id: "kimi-coding",
       name: "Kimi Code",
       tier: "subscription",
       backend: "pi",
-      roles: ["firstmate", "crewmate"],
+      roles: ["gm", "helper"],
       accountMode: "spread",
       codeSignIn: { site: "Kimi" },
-      crewSearch: null
+      studioSearch: null
     },
     {
       // Pi's Copilot sign-in presents itself to GitHub as VS Code's Copilot
       // Chat: the client id and editor headers are fixed inside Pi's provider,
-      // outside its login options. The captain chose to proceed through Pi
-      // knowing this (INF-560, 2026-10-19), and later chose a chip with no
+      // outside its login options. The person chose to proceed through Pi
+      // knowing this (2026-10-19), and later chose a chip with no
       // note and a code step that says GitHub asks to approve a Copilot app
-      // (INF-838, 2026-10-22).
+      // (2026-10-22).
       id: "github-copilot",
       name: "Copilot",
       tier: "subscription",
       backend: "pi",
-      roles: ["firstmate", "crewmate"],
+      roles: ["gm", "helper"],
       accountMode: "spread",
       codeSignIn: { site: "GitHub", enterprise: true },
-      crewSearch: null
+      studioSearch: null
     },
     {
-      // Pi's own provider: a pasted OpenCode key, the only way in (INF-6873).
+      // Pi's own provider: a pasted OpenCode key, the only way in.
       id: OPENCODE_GO_PROVIDER_ID,
       name: "OpenCode Go",
       // i18n-exempt: a product's own name
       tier: "subscription",
       backend: "pi",
-      roles: ["firstmate", "crewmate"],
+      roles: ["gm", "helper"],
       accountMode: "spread",
       keySignIn: { site: "OpenCode Console" },
       // i18n-exempt: a product's own page name
-      crewSearch: null
+      studioSearch: null
     },
     {
       // Google's own installed Antigravity program, in its mode for other
-      // apps, on the person's own sign-in (INF-3776): crewmates only, each
+      // apps, on the person's own sign-in: helpers only, each
       // handed a whole task on the program as Google ships it, the use Google's
-      // terms and its reply on agy issue #2065 allow. The first mate never
+      // terms and its reply on agy issue #2065 allow. The GM never
       // runs on it: as the orchestrator it would be the external agent loop
       // the terms forbid (docs/antigravity-client.md, "Google's terms").
       id: ANTIGRAVITY_PROVIDER_ID,
@@ -25672,11 +25674,11 @@ ${events}` : prompt;
       // i18n-exempt: a product's own name
       tier: "subscription",
       backend: "antigravity",
-      roles: ["crewmate"],
+      roles: ["helper"],
       accountMode: "one_active",
       signInWarning: ANTIGRAVITY_SIGN_IN_WARNING,
-      // The program's own search tool (INF-10079).
-      crewSearch: { tool: "search_web" }
+      // The program's own search tool.
+      studioSearch: { tool: "search_web" }
       // i18n-exempt: a tool's own name
     },
     {
@@ -25684,18 +25686,18 @@ ${events}` : prompt;
       name: "OpenRouter",
       tier: "key",
       backend: "pi",
-      roles: ["firstmate", "crewmate"],
+      roles: ["gm", "helper"],
       accountMode: "spread",
-      crewSearch: null
+      studioSearch: null
     },
     {
       id: BEDROCK_PROVIDER_ID,
       name: "Amazon Bedrock",
       tier: "key",
       backend: "pi",
-      roles: ["firstmate", "crewmate"],
+      roles: ["gm", "helper"],
       accountMode: "spread",
-      crewSearch: null
+      studioSearch: null
     }
   ];
   const API_KEY_LABEL = "API key";
@@ -25712,7 +25714,7 @@ ${events}` : prompt;
     level: _enum(["off", "minimal", "low", "medium", "high", "xhigh", "max", "default"]),
     lower: _enum(["quick", "capped"]).optional(),
     /**
-     * The session runs OpenAI's Persistent level: opened at Max, its crew
+     * The session runs OpenAI's Persistent level: opened at Max, its studio
      * requests sent as Persistent (docs/model-lists.md, "Persistent"). Only
      * with `level` max, so a reader that knows no Persistent names Max.
      */
@@ -25753,7 +25755,7 @@ ${events}` : prompt;
     /** Choices survive membership changes; absent means inherit. */
     reasoning: reasoningOverridesSchema.optional(),
     /** Per offering, shared by every account; absent means Standard. */
-    speed: record(string(), crewSpeedSchema).optional(),
+    speed: record(string(), studioSpeedSchema).optional(),
     /**
      * offering → the levels whose reasoning choice is Persistent. Each such
      * level's `reasoning` choice is Max, so a version that knows no Persistent
@@ -25788,15 +25790,15 @@ ${events}` : prompt;
     /** empty = off (in no slot); may carry more than one. */
     slots: array(slotSchema),
     reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
-    speed: crewSpeedSchema.optional(),
+    speed: studioSpeedSchema.optional(),
     /** Union of fresh account capabilities, not a promise about a routed account. */
-    speeds: array(crewSpeedSchema).optional(),
+    speeds: array(studioSpeedSchema).optional(),
     /**
-     * The speed this model's newest reply to a faster crew request served, on
+     * The speed this model's newest reply to a faster studio request served, on
      * any account, within the last 24 hours, for a provider whose replies are
      * its speed availability (Grok). Absent: no such reply is fresh.
      */
-    servedSpeed: crewSpeedSchema.optional(),
+    servedSpeed: studioSpeedSchema.optional(),
     reasoning: partialRecord(
       slotSchema,
       object({
@@ -26015,7 +26017,7 @@ ${events}` : prompt;
     spendPriority: number().optional(),
     /**
      * Whether every window bounding this scope is projected, at its observed
-     * burn, to last until its reset (INF-898): true lasts, false runs out
+     * burn, to last until its reset: true lasts, false runs out
      * first (or is spent). Absent means the runway is unknown.
      */
     lastsThroughReset: boolean().optional(),
@@ -26261,7 +26263,7 @@ ${events}` : prompt;
      * as the token command it needs. Changing it checks no model.
      */
     allowanceReader: allowanceReaderCommandSchema.optional(),
-    /** Absent in connections saved before FI3-974. */
+    /** Absent in connections saved before an earlier task. */
     headers: array(customHeaderInputSchema).max(CUSTOM_API_MAX_HEADERS).default([]),
     approvedDestination: string().max(4096),
     // Legacy field name retained for saved-data compatibility; approves HTTP in any mode.
@@ -26290,7 +26292,7 @@ ${events}` : prompt;
      */
     file: string().min(1).max(256).optional(),
     /**
-     * The first mate's computer's connection this one was approved from on a
+     * The GM's computer's connection this one was approved from on a
      * computer that runs work (its account id there), so that connection's
      * later edits reach it. A connection follows the file or the home, never both.
      */
@@ -26298,8 +26300,8 @@ ${events}` : prompt;
   });
   const customApiConnectInputSchema = customApiInputSchema.omit({ mode: true }).extend({
     /**
-     * On a computer that runs work, Use or Approve again from one of the first
-     * mate's computer's connections: each model line whose check counts there,
+     * On a computer that runs work, Use or Approve again from one of the
+     * GM's computer's connections: each model line whose check counts there,
      * as that computer holds it, with what its check found. Never a key, a
      * secret or a fingerprint. Once the first of them passes its own check
      * here, each other one that this computer's model list names and whose
@@ -26379,7 +26381,7 @@ ${events}` : prompt;
      */
     file: object({ name: string(), state: _enum(["current", "changed", "missing"]) }).optional(),
     /**
-     * A connection approved from the first mate's computer's own, on a computer
+     * A connection approved from the GM's computer's own, on a computer
      * that runs work: its account id there, and whether what that computer
      * last sent still says what was approved here, as `file` says.
      */
@@ -26391,7 +26393,7 @@ ${events}` : prompt;
         readsPictures: boolean().optional(),
         /** Its check saw it reason with no reasoning level sent. */
         reasonsOnItsOwn: boolean().optional(),
-        /** Its check that counts here is the first mate's computer's, taken on Use or Approve again. */
+        /** Its check that counts here is the GM's computer's, taken on Use or Approve again. */
         checkedOnHome: boolean().optional(),
         /**
          * Neither the person nor the catalog prices its input or output, so its
@@ -26459,7 +26461,7 @@ ${events}` : prompt;
     exceptionOffered: boolean().optional()
   });
   function isCustomApiProvider(provider) {
-    return /^fm-custom-[a-f0-9]{16}$/.test(provider);
+    return /^gm-custom-[a-f0-9]{16}$/.test(provider);
   }
   const DECISION_CARDS = ["ask", "recommend", "choose"];
   const decisionCardsSchema = _enum(DECISION_CARDS);
@@ -26513,7 +26515,7 @@ ${events}` : prompt;
      */
     admitted: number().optional(),
     /**
-     * This version came back after the task's crewmate was told to rebuild an earlier one, so it
+     * This version came back after the task's helper was told to rebuild an earlier one, so it
      * goes behind the changes already waiting (docs/forge.md, "A change rebuilt while it waits").
      * An older app ignores it and orders it by `at`.
      */
@@ -26573,7 +26575,7 @@ ${events}` : prompt;
      * the other changes among them, carried as its own difference from `head`,
      * never whole; once any of those is neither ahead of it at that version nor
      * merged at it, that difference still goes while it combines, and the
-     * change is left out for its crewmate to rebuild when it clashes. This
+     * change is left out for its helper to rebuild when it clashes. This
      * change's own earlier version may be among them: it never waits for that
      * one, whose files in `head` go with it (`ownWork`,
      * `src/core/batches/ownEarlier.ts`).
@@ -26747,7 +26749,7 @@ ${events}` : prompt;
     holds: number().int().positive().optional(),
     /**
      * The task repairing its hold, by id (docs/forge.md, "A held batch"): the
-     * one task the first mate started with the `repairs_batch` mark, or the
+     * one task the GM started with the `repairs_batch` mark, or the
      * last task whose `check_change` batch declaration answered the hold. Kept
      * while that task is open and the batch is, through a combine on the same
      * pull request, so a later hold names it; the app judges nothing from it.
@@ -26763,9 +26765,9 @@ ${events}` : prompt;
     /** Legacy read-only field mapped into `BatchRecord.repairSet.fixes[].trial` on read. */
     trial: batchTrialSchema.optional(),
     /**
-     * Its members whose crewmates had not yet answered the captain's newer words when the batch
+     * Its members whose helpers had not yet answered the person's newer words when the batch
      * was ready to merge at this version, each since the first pass that found it so (docs/forge.md,
-     * "Words to a change's crewmate"): nothing is sent while one stands, and one still standing
+     * "Words to a change's helper"): nothing is sent while one stands, and one still standing
      * `WORDS_WAIT_MS` later leaves the batch. A combine starts without it.
      */
     waits: array(object({ taskId: string(), since: number() })).optional(),
@@ -26846,7 +26848,7 @@ ${events}` : prompt;
      */
     ahead: string().optional(),
     /**
-     * The open batch's version its crewmate was told to rebuild it on, and
+     * The open batch's version its helper was told to rebuild it on, and
      * that batch's branch: while that batch is open nothing else is asked,
      * since the rebuilt version goes in line behind it.
      */
@@ -26882,7 +26884,7 @@ ${events}` : prompt;
     ended: number(),
     outcome: _enum(["merged", "closed"]),
     /**
-     * Closed by the captain's Stop (docs/forge.md, "Batch controls"). Optional, so an
+     * Closed by the person's Stop (docs/forge.md, "Batch controls"). Optional, so an
      * older app reads the batch as closed.
      */
     stopped: literal(true).optional(),
@@ -26924,8 +26926,8 @@ ${events}` : prompt;
     /** Only this kept approval, not a later click at the same version, declined its old rebuild. */
     restoredApproval: string().optional(),
     /**
-     * Each version the crewmate was told before `on` for this task, with the
-     * changes it carried, oldest first: a version the crewmate rebuilt on one
+     * Each version the helper was told before `on` for this task, with the
+     * changes it carried, oldest first: a version the helper rebuilt on one
      * of them before the newer tell reached it still goes behind those changes.
      * Kept until the task closes.
      */
@@ -27041,7 +27043,7 @@ ${events}` : prompt;
      */
     formed: number().optional(),
     /**
-     * New batches are paused by the captain since `at` (epoch ms; docs/forge.md, "Batch
+     * New batches are paused by the person since `at` (epoch ms; docs/forge.md, "Batch
      * controls"): no batch forms from the line, whatever the gap, until Resume or Start now.
      * A held batch's repair never reads it. An older app ignores it and forms as before.
      */
@@ -27060,10 +27062,10 @@ ${events}` : prompt;
      */
     endedVersions: array(object({ head: string(), at: number(), tasks: array(string()) })).optional(),
     /**
-     * The last open batch version each task's crewmate was told to rebuild
+     * The last open batch version each task's helper was told to rebuild
      * its change on (docs/forge.md, "A change rebuilt on an open batch"), at
      * the version that clashed, with the changes that batch version carries:
-     * the crewmate hears once per clashing version and set of changes, and a
+     * the helper hears once per clashing version and set of changes, and a
      * repair declared on that version goes in line as built on them. Kept
      * until the task closes.
      */
@@ -27083,7 +27085,7 @@ ${events}` : prompt;
     workflows: array(object({ workflow: number(), event: string(), name: string() })).optional(),
     /**
      * The refs, outside the project's branches, where the app published a
-     * practice version for a crewmate to rebuild on, until it deletes each
+     * practice version for a helper to rebuild on, until it deletes each
      * once no told rebuild names it.
      */
     practiced: array(string()).optional(),
@@ -27115,7 +27117,7 @@ ${events}` : prompt;
     control: _enum(["start-now", "pause", "resume"]),
     /** When it was asked (epoch ms): a pause counts from it. */
     at: number(),
-    /** The first mate asked, so it hears of a start that fails. */
+    /** The GM asked, so it hears of a start that fails. */
     wake: literal(true).optional()
   });
   const batchAsksSchema = object({
@@ -27126,7 +27128,7 @@ ${events}` : prompt;
       at: number(),
       /** Why, in English, or as the host or git said it. */
       reason: string(),
-      /** The app's own words for why, which a view says in the captain's language. */
+      /** The app's own words for why, which a view says in the person's language. */
       said: saidSchema.optional()
     }).optional()
   });
@@ -27179,7 +27181,7 @@ ${events}` : prompt;
         /** When the next batch may form under the gap (epoch ms), or null for at once. */
         nextBatchAt: number().nullable(),
         /**
-         * When the captain paused new batches (epoch ms), or null while they form. Optional,
+         * When the person paused new batches (epoch ms), or null while they form. Optional,
          * as `head` and `stopped` below: a home from before batch controls sends none.
          */
         paused: number().nullable().optional(),
@@ -27250,8 +27252,8 @@ ${events}` : prompt;
           /** The declared fixes for its hold, by key. */
           fixKeys: array(string()),
           /**
-           * The members it waits for, ready to merge, whose crewmates have not yet answered the
-           * captain's newer words (`OpenBatch.waits`); absent with none, and from an older home.
+           * The members it waits for, ready to merge, whose helpers have not yet answered the
+           * person's newer words (`OpenBatch.waits`); absent with none, and from an older home.
            */
           waits: array(batchTaskSchema.extend({ since: number() })).optional(),
           /**
@@ -27268,8 +27270,8 @@ ${events}` : prompt;
           checks: batchChecksReadingSchema.nullable(),
           /**
            * The task repairing its hold (`OpenBatch.repair`), or a held batch of
-           * one's own change, whose crewmate repairs it; null with neither.
-           * `own` marks that change's own crewmate, `fixing` a repair that
+           * one's own change, whose helper repairs it; null with neither.
+           * `own` marks that change's own helper, `fixing` a repair that
            * declared its change the hold's fix.
            */
           repair: batchTaskSchema.extend({
@@ -27313,7 +27315,7 @@ ${events}` : prompt;
             /** The open review, or repair assessment, of its task; null with none. */
             review: batchTaskSchema.nullable(),
             /**
-             * The captain's approval of its task stands at a version newer than
+             * The person's approval of its task stands at a version newer than
              * the one left out, and its newest run waits on that version's
              * checks: it goes in line again once they pass.
              */
@@ -27325,7 +27327,7 @@ ${events}` : prompt;
         finished: array(
           finishedBatchSchema.omit({ members: true, url: true, stopped: true }).extend({
             url: string().nullable(),
-            /** Closed by the captain's Stop. */
+            /** Closed by the person's Stop. */
             stopped: boolean().optional(),
             members: array(batchTaskSchema)
           })
@@ -27380,7 +27382,7 @@ ${events}` : prompt;
      * token the person makes on their Atlassian account with Bitbucket's
      * scopes, sent as a bearer token; its pull requests are `#N` under
      * `pull-requests/`. The scopes are the ones the app reads and writes
-     * with once the crew's reach is built too, so one key serves them all.
+     * with once the studio's reach is built too, so one key serves them all.
      */
     bitbucket: {
       kind: "bitbucket",
@@ -27511,7 +27513,7 @@ ${events}` : prompt;
     power: awakePowerSchema,
     can: boolean()
   });
-  const AWAKE_ORDER = "inf:computer:awake";
+  const AWAKE_ORDER = "gm:computer:awake";
   ({
     [AWAKE_ORDER]: {
       request: tuple([awakeRuleSchema])
@@ -27537,10 +27539,10 @@ ${events}` : prompt;
   const abilityFixedSchema = _enum([
     "phone",
     "another-user",
-    "own-first-mate",
+    "own-gm",
     "same-computer",
     "joined-before",
-    "runs-first-mate",
+    "runs-gm",
     "runner-work",
     "policy"
   ]);
@@ -27619,13 +27621,13 @@ ${events}` : prompt;
     privateNetwork: literal(true).optional()
   });
   ({
-    "inf:tailscale:status": {
+    "gm:tailscale:status": {
       request: tuple([])
     },
-    "inf:tailscale:set": {
+    "gm:tailscale:set": {
       request: tuple([strictObject({ enabled: boolean() })])
     },
-    "inf:tailscale:logout": {
+    "gm:tailscale:logout": {
       request: tuple([])
     }
   });
@@ -27737,7 +27739,7 @@ ${events}` : prompt;
      * channels"). Absent before a first answer, and from an older core.
      */
     checkedAt: number().optional(),
-    /** The crew's work around this update, while there is any to save or resume. */
+    /** The studio's work around this update, while there is any to save or resume. */
     work: updateWorkSchema.optional(),
     /** Sent only by an older core (`updateLetGoSchema`). */
     letGo: updateLetGoSchema.optional(),
@@ -27887,9 +27889,9 @@ ${events}` : prompt;
     "devices",
     "personal-workspace",
     "task-channel",
-    "crew-plugins",
+    "studio-plugins",
     "local-orchestrator",
-    "firstmate-wiring",
+    "gm-wiring",
     "door",
     "connected"
   ];
@@ -27921,7 +27923,7 @@ ${events}` : prompt;
     /**
      * Set when this window started the program itself (docs/run.md, "The
      * window starts it"): the person never ran a command, so the line speaks
-     * of their first mate, and Start it here starts that program again.
+     * of their GM, and Start it here starts that program again.
      */
     byWindow: literal(true).optional(),
     /**
@@ -27983,11 +27985,11 @@ ${events}` : prompt;
       }).nullable(),
       /**
        * The times the window here read everything again after a gap in what
-       * its first mate told it over the local door; absent until the first.
+       * its GM told it over the local door; absent until the first.
        */
       caughtUp: number().int().positive().optional(),
       /**
-       * The times the window's link to its first mate over the local door came
+       * The times the window's link to its GM over the local door came
        * back after a drop, replayed or not; absent until the first. The window
        * asks its one-time reads again on each.
        */
@@ -27995,12 +27997,12 @@ ${events}` : prompt;
       /**
        * The window was opened beside HeyGM started by a command, which no
        * longer runs (`./commandNotice.ts`): absent while it runs, and in a
-       * window whose own program runs the first mate.
+       * window whose own program runs the GM.
        */
       command: commandNoticeSchema.optional(),
       /**
-       * This computer's work takes work for the first mate on `name`, which
-       * turned off its Can control your first mate (docs/view.md, "A computer
+       * This computer's work takes work for the GM on `name`, which
+       * turned off its Can control your GM (docs/view.md, "A computer
        * that cannot control"): with `control` false the window says so; once
        * it is turned back on while this window runs, `control` is true and the
        * window offers Control it from here, with no new link.
@@ -28008,7 +28010,7 @@ ${events}` : prompt;
       workFor: strictObject({ name: string().min(1).max(256), control: boolean() }).optional(),
       /**
        * The window stands beside HeyGM started by a command, which runs
-       * the first mate in a program of its own (docs/run.md, "Quit and Stop"):
+       * the GM in a program of its own (docs/run.md, "Quit and Stop"):
        * quitting closes only the window, and Settings → General offers Stop.
        */
       byCommand: literal(true).optional()
@@ -28022,116 +28024,116 @@ ${events}` : prompt;
       contact: viewContactSchema,
       readOnly: _enum(["newer-there", "older-there"]).nullable(),
       /**
-       * The first mate there refused this computer's window because its Can
-       * control your first mate is off (docs/devices.md, "What a computer can
+       * The GM there refused this computer's window because its Can
+       * control your GM is off (docs/devices.md, "What a computer can
        * do"): the window says so, and is let in again once it is on.
        */
       controlOff: literal(true).optional(),
       /**
-       * While `readOnly`, the first mate there still hears this Mac's
+       * While `readOnly`, the GM there still hears this Mac's
        * plain-text messages (the `messages-while-reading` contract change), so
        * the message box stays on (docs/view.md, "Two versions apart").
        */
       messagesWhileReading: literal(true).optional(),
       /**
-       * The first mate there answers its own update's requests
-       * (`inf:home-update:*`, the `home-update` contract change), so Settings
-       * → General offers its Update row (docs/view.md, "Updating the first
-       * mate's computer").
+       * The GM there answers its own update's requests
+       * (`gm:home-update:*`, the `home-update` contract change), so Settings
+       * → General offers its Update row (docs/view.md, "Updating the
+       * GM's computer").
        */
       homeUpdates: literal(true).optional(),
       /**
-       * The first mate there also checks for updates and changes its update
-       * channel when this Mac asks (`inf:home-update:check` and `:channel`,
+       * The GM there also checks for updates and changes its update
+       * channel when this Mac asks (`gm:home-update:check` and `:channel`,
        * the `home-update-check` contract change), so its update row offers
        * Check for updates and the Update channel row sets that computer's channel.
        */
       homeUpdateChecks: literal(true).optional(),
       /**
-       * The first mate's computer resets itself when this Mac's Reset
-       * HeyGM row asks (`inf:home-reset:start`, the `home-reset` contract
+       * The GM's computer resets itself when this Mac's Reset
+       * HeyGM row asks (`gm:home-reset:start`, the `home-reset` contract
        * change), so Settings → General offers that row (docs/reset.md).
        */
       homeResets: literal(true).optional(),
-      /** Login, panel recovery and runbook files on the first mate's computer. */
+      /** Login, panel recovery and runbook files on the GM's computer. */
       homeSettings: literal(true).optional(),
       /** The home checks the steps this computer can run over its own SSH. */
       adminSteps: literal(true).optional(),
       /**
-       * The first mate takes a whole set of pictures in one message (the
+       * The GM takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may
        * carry more than four (docs/composer.md, "Paste and limits").
        */
       pictureSets: literal(true).optional(),
       /**
-       * The first mate takes any attached file up to 25 MB together in one
+       * The GM takes any attached file up to 25 MB together in one
        * message (the `message-any-files` contract change), so a view turns
        * non-text or >5 MB files into chips instead of refusing them
        * (docs/composer.md, "Files").
        */
       anyFiles: literal(true).optional(),
       /**
-       * The first mate's computer takes a panel's setting change from this
+       * The GM's computer takes a panel's setting change from this
        * window (the `panel-settings-from-a-view` contract change), so its
        * panels get the settings they were granted (docs/ui-plugins.md,
        * "Changing settings").
        */
       panelSettings: literal(true).optional(),
-      /** The first mate targets this window for a panel's dictation changes (`window-dictation`). */
+      /** The GM targets this window for a panel's dictation changes (`window-dictation`). */
       windowDictation: literal(true).optional(),
       /**
-       * The first mate takes >25 MB file references in one message (the
+       * The GM takes >25 MB file references in one message (the
        * `message-file-references` contract change), so a computer that runs work
        * may attach files up to 1 GB by reference without copying them at send
        * (docs/composer.md, "Files").
        */
       fileReferences: literal(true).optional(),
       /**
-       * The first mate's computer names each browser sign-in's attempt (the
+       * The GM's computer names each browser sign-in's attempt (the
        * `integration-sign-in-attempts` contract change), so Settings →
        * Integrations may cancel or reopen one attempt alone (docs/integrations.md).
        */
       signInAttempts: literal(true).optional(),
       /**
-       * The first mate's computer takes the person's own app for an MCP
+       * The GM's computer takes the person's own app for an MCP
        * server's sign-in (the `mcp-own-app` contract change), so Settings →
        * Integrations offers its fields (docs/integrations.md, "An app of your own").
        */
       mcpOwnApps: literal(true).optional(),
       /**
-       * The first mate's computer takes a key for an MCP server at an address
+       * The GM's computer takes a key for an MCP server at an address
        * (the `mcp-web-key` contract change), so Settings → Integrations offers
        * the game tools that need one (docs/integrations.md, "Game tools").
        */
       mcpWebKeys: literal(true).optional(),
       /**
-       * The first mate's computer knows X's row (the `x-integration` contract
+       * The GM's computer knows X's row (the `x-integration` contract
        * change), so Settings → Integrations offers X's setup and a kept app
        * (docs/integrations.md, "X").
        */
       xIntegration: literal(true).optional(),
       homeUsageTaskSort: literal(true).optional(),
       /**
-       * What this Mac's cards ask of the first mate there, read from its latest
+       * What this Mac's cards ask of the GM there, read from its latest
        * welcome so showing, seeing or answering a card asks nothing more
        * (docs/view.md, "What the cards there read"): notes on a card
        * (`card-annotations`), a note's place (`card-note-places`), a button
-       * that carries the field (`choice-attachments`), the Crewmate tab's
-       * files (`crewmate-tab-files`), the exact update seen
+       * that carries the field (`choice-attachments`), the Helper tab's
+       * files (`helper-tab-files`), the exact update seen
        * (`card-current-update-seen`), shared card drafts (`card-drafts`) and
        * the model menu on a card's review buttons (`review-model-menu`).
        */
       cardAnnotations: literal(true).optional(),
       notePlaces: literal(true).optional(),
       choiceAttachments: literal(true).optional(),
-      crewmateFiles: literal(true).optional(),
+      helperFiles: literal(true).optional(),
       seenUpdates: literal(true).optional(),
       cardDrafts: literal(true).optional(),
       reviewModelMenu: literal(true).optional(),
       heardAt: number().int().nonnegative().nullable(),
       caughtUp: number().int().nonnegative(),
       /**
-       * The times this Mac's link to the first mate there came back after a
+       * The times this Mac's link to the GM there came back after a
        * drop, replayed or not; absent until the first. The window asks its
        * one-time reads again on each.
        */
@@ -28144,22 +28146,22 @@ ${events}` : prompt;
       replaying: literal(true).optional(),
       runsWork: boolean().optional(),
       /**
-       * The first mate there is too old to answer what every view now asks
+       * The GM there is too old to answer what every view now asks
        * (the `every-view-asks` contract change), so its settings and sign-ins
-       * wait for an update there (docs/view.md, "A first mate on an older version").
+       * wait for an update there (docs/view.md, "A GM on an older version").
        */
       needsUpdateThere: literal(true).optional(),
       /**
-       * The first mate there is too old to show a task's browser here (the
+       * The GM there is too old to show a task's browser here (the
        * `browser-from-any-view` contract change), so its view says to update
        * HeyGM there (docs/view.md, "A task's browser on a view").
        */
       browserNeedsUpdateThere: literal(true).optional(),
       /**
-       * The first mate there cannot take a sign-in's return from this computer
+       * The GM there cannot take a sign-in's return from this computer
        * (the `sign-in-return` contract change), so a sign-in whose page comes
        * back to that computer waits for an update there (docs/view.md, "A
-       * sign-in that returns to the first mate's computer").
+       * sign-in that returns to the GM's computer").
        */
       returnsNeedUpdateThere: literal(true).optional(),
       /**
@@ -28169,55 +28171,55 @@ ${events}` : prompt;
        */
       signInReturn: strictObject({ id: string().min(1).max(64), caught: boolean() }).optional(),
       /**
-       * The first mate there does not answer a view its computers, phones
+       * The GM there does not answer a view its computers, phones
        * and Knowledge (the `devices-from-a-view` contract change), so Devices
-       * waits for an update there (docs/view.md, "A first mate on an older version").
+       * waits for an update there (docs/view.md, "A GM on an older version").
        */
       devicesNeedUpdateThere: literal(true).optional(),
       /** The home lists `move-from-a-view`: this window can offer the move, copy and keep-one controls. */
       moveFromView: literal(true).optional(),
       /**
-       * This computer dials the first mate at addresses it keeps, rather than
+       * This computer dials the GM at addresses it keeps, rather than
        * only through that computer's own SSH, so while it is out of reach
        * Settings -> Devices offers Reach it at another address (docs/view.md,
-       * "Out of reach: another address"). Absent when Can control your first
-       * mate is off: the home refuses this window's hello at every address.
+       * "Out of reach: another address"). Absent when Can control your
+       * GM is off: the home refuses this window's hello at every address.
        */
       reachesAnother: literal(true).optional(),
       /**
-       * The first mate there does not answer Settings -> Secrets from a view
+       * The GM there does not answer Settings -> Secrets from a view
        * (the `secrets-from-a-view` contract change), so Secrets says to update
        * HeyGM there (docs/view.md, "Settings on a view").
        */
       secretsNeedUpdateThere: literal(true).optional(),
       /**
-       * This Mac keeps a copy of the first mate's record and the first mate
+       * This Mac keeps a copy of the GM's record and the GM
        * is out of reach: Take over, with what it is based on (docs/devices.md,
        * "Taking over"). Absent while that Mac is in reach, or this Mac keeps
        * no whole copy.
        */
       takeOver: takeOverOfferSchema.optional(),
       /**
-       * This Mac's own work half is not running, or has not reached the first
-       * mate's computer, and why (docs/view.md, "A Mac that runs work"): the
+       * This Mac's own work half is not running, or has not reached the
+       * GM's computer, and why (docs/view.md, "A Mac that runs work"): the
        * window's notice says so with Try again. Absent while it runs and is
        * in reach, or is still being set up.
        */
       workSetup: deviceWorkSetupSchema.optional(),
       /**
-       * A second first mate answered with the same home number but another
+       * A second GM answered with the same home number but another
        * takeover (docs/devices.md, "Two homes with one number"): this Mac
        * refused it and stays with the one it knew; its name when it said one.
        */
       twoHomes: strictObject({ name: string().max(200).nullable() }).optional(),
       /**
-       * This Mac was the first mate's home until a computer that kept a copy
+       * This Mac was the GM's home until a computer that kept a copy
        * took over (docs/devices.md, "An old home that returns"): what it saved
        * after that copy, which never reached it. Absent otherwise.
        */
       steppedDown: steppedDownSchema.optional(),
       /**
-       * The first mate's computer removed the entry this window held while this
+       * The GM's computer removed the entry this window held while this
        * Mac's work still runs for it as another, so the window carries on as
        * that one (docs/view.md, "A Mac that runs work"): when it did. Absent
        * otherwise.
@@ -28363,8 +28365,8 @@ ${events}` : prompt;
     /** When it joined, in milliseconds since the epoch. */
     pairedAt: number().int().nonnegative(),
     /**
-     * What the captain allows it (docs/devices.md, "What a computer can do"):
-     * Can control your first mate and Can take work. A view that does not
+     * What the person allows it (docs/devices.md, "What a computer can do"):
+     * Can control your GM and Can take work. A view that does not
      * list `device-abilities` is sent the row without it, with the narrower
      * kind the saved list keeps.
      */
@@ -28390,20 +28392,20 @@ ${events}` : prompt;
     /**
      * Retired: an older home's mark on its own computer's work service, which
      * a home that lists `work-joins-home` takes over at its start instead
-     * (docs/devices.md, "Work a move left beside the first mate") and never sends.
+     * (docs/devices.md, "Work a move left beside the GM") and never sends.
      */
     homeWork: literal(true).optional(),
     /**
-     * This computer's own work service, whose work could not join the first
-     * mate at its start and was put back: it runs as before, and the first
-     * mate tries again after its next update. A view that does not list
+     * This computer's own work service, whose work could not join the
+     * GM at its start and was put back: it runs as before, and the
+     * GM tries again after its next update. A view that does not list
      * `work-joins-home` is sent the list without it.
      */
     joinFailed: literal(true).optional(),
     /**
      * The address its person added it at over Remote Login, such as
      * `sam@mini.local` (docs/devices.md, "Adding a computer by its address"): the
-     * home updates Firstmate there, and removes what it set up there, the same
+     * home updates GM there, and removes what it set up there, the same
      * way. Absent on a device added by a link or a command.
      */
     remoteLogin: string().min(1).max(255).optional(),
@@ -28418,10 +28420,10 @@ ${events}` : prompt;
     chip: deviceChipSchema.optional(),
     // What the home reads of each device right now, for Settings -> Devices
     // (docs/devices.md, "Your devices"); never saved in the list.
-    /** It is in reach: a computer that runs work takes work, a Mac that controls this Firstmate is connected. */
+    /** It is in reach: a computer that runs work takes work, a Mac that controls this GM is connected. */
     inReach: boolean().optional(),
     /**
-     * Connected now on another version of Firstmate than this Mac's, whether
+     * Connected now on another version of GM than this Mac's, whether
      * or not it takes work; absent while it runs this Mac's version, and while
      * it is out of reach, when the home cannot tell.
      */
@@ -28445,12 +28447,12 @@ ${events}` : prompt;
      * line goes when this is newer than the line (protocol 8.17).
      */
     connectedAt: number().int().nonnegative().optional(),
-    /** Firstmate is open on it, controlling this Firstmate now. */
+    /** GM is open on it, controlling this GM now. */
     controlling: boolean().optional(),
     /** Another user on this Mac, out of reach since this Mac restarted: nobody has logged in as it since. */
     restartedSince: boolean().optional(),
     /**
-     * What its crew's work is doing around its update (docs/devices.md,
+     * What its studio's work is doing around its update (docs/devices.md,
      * "Saving work before an update"): `saving` before anything there stops,
      * naming the tasks it waits for, while Update later can let the update
      * go; `resuming` after it, until each turn it stopped has started again.
@@ -28460,7 +28462,7 @@ ${events}` : prompt;
     updateLetGo: updateLetGoSchema.optional(),
     /**
      * The home follows its update now (docs/devices.md, "Updating"): from its
-     * crew's pause until the update ends, while it was heard from in the last
+     * studio's pause until the update ends, while it was heard from in the last
      * `UPDATE_RETURN_MS`. Every place that names it says updating rather than
      * out of reach. A view that does not list `computer-updating` is sent the
      * list without it.
@@ -28469,7 +28471,7 @@ ${events}` : prompt;
     /**
      * The update the home follows (`updating`) is a restart (docs/devices.md,
      * "Restarting"): every place that names it says restarting, except the
-     * center crew animation, which says updating. A view that does not list
+     * center studio animation, which says updating. A view that does not list
      * `computer-restarting` is sent the list without it, and reads this
      * computer updating.
      */
@@ -28556,19 +28558,19 @@ ${events}` : prompt;
     /**
      * Where its removal stands: waiting until it is back, bringing its
      * unmerged work here, then taking it off the list so it removes what
-     * Firstmate set up there.
+     * GM set up there.
      */
     removal: deviceRemovalStageSchema.optional(),
     /**
      * A computer that runs work, joined again under a new key (docs/devices.md,
      * "Joined again"): the ids of earlier entries that run work, are out of
      * reach, have its name and user, joined before it, and still hold tasks
-     * or projects. A fact the home states; only the captain's click acts on it.
+     * or projects. A fact the home states; only the person's click acts on it.
      */
     earlier: array(string().min(1).max(64)).max(16).optional(),
     /**
      * Out of reach with started tasks that can move: how many the home can
-     * carry on to another computer (`inf:devices:carry-on`). An independent
+     * carry on to another computer (`gm:devices:carry-on`). An independent
      * review follows its builder, so it is not counted; Remove now stops it.
      * Absent from a home without that change.
      */
@@ -28667,7 +28669,7 @@ ${events}` : prompt;
     /**
      * For a computer that runs work: whether it runs on its home's own Mac, as
      * the home found where it joined from (`onThisMac` on the home's list) and
-     * says in each welcome (docs/helper.md, "In the background"). Absent until
+     * says in each welcome (docs/work-mode.md, "In the background"). Absent until
      * the home has said it.
      */
     onHomeMac: boolean().optional()
@@ -28686,9 +28688,9 @@ ${events}` : prompt;
   strictObject({
     name: string().min(1).max(256),
     chosen: deviceNameSchema.optional(),
-    /** Whether this computer stays awake while its crew works (`computer-awake.md`). */
+    /** Whether this computer stays awake while its studio works (`computer-awake.md`). */
     awake: awakeLineSchema.optional(),
-    /** Whether the first mate's computer's System resource scheduler is on (`load-scheduler.md`). */
+    /** Whether the GM's computer's System resource scheduler is on (`load-scheduler.md`). */
     scheduler: boolean().optional(),
     /** The hours this computer takes work the app places on its own (`computer-work-hours.md`); absent is any time. */
     workHours: workHoursSchema.optional()
@@ -28760,8 +28762,8 @@ ${events}` : prompt;
     /** Absent while the run is inside its ask, and from an older computer (`heavy-run-over-ask.md`). */
     overAsk: loadOverAskSchema.optional()
   });
-  const crewBytesSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
-  const crewMemoryEventSchema = object({
+  const studioBytesSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+  const studioMemoryEventSchema = object({
     /** Unique to this event on the computer that saw it, across its restarts. */
     id: string().min(1).max(64),
     taskId: string().min(1),
@@ -28774,10 +28776,10 @@ ${events}` : prompt;
     /** The command or program the app started for the task, capped; absent when none could be named. */
     program: string().max(200).optional(),
     /** The stopped program's last measured memory, or the held task's programs' memory together. */
-    memoryBytes: crewBytesSchema,
-    ceilingBytes: crewBytesSchema,
+    memoryBytes: studioBytesSchema,
+    ceilingBytes: studioBytesSchema,
     /** Milliseconds since that computer saw it, on its own clock. */
-    agoMs: crewBytesSchema
+    agoMs: studioBytesSchema
   });
   const captureStopSchema = object({
     /** Unique to this stop on the computer that made it, across its restarts. */
@@ -28789,17 +28791,17 @@ ${events}` : prompt;
     /** The program's file name, without its folder. */
     program: string().max(200),
     /** Milliseconds since that computer stopped it, on its own clock. */
-    agoMs: crewBytesSchema
+    agoMs: studioBytesSchema
   });
   const LOAD_STOP_CAUSES = ["disk-full", "not-writable", "unreadable", "other"];
   const loadSnapshotSchema = object({
     runs: array(loadRunSchema),
     /**
-     * Where the computer holds task programs under the crew's memory ceiling:
+     * Where the computer holds task programs under the studio's memory ceiling:
      * the ceiling and what its kernel did there in the last ten minutes. Absent
      * elsewhere and from an older computer.
      */
-    crew: object({ ceilingBytes: crewBytesSchema, events: array(crewMemoryEventSchema).max(200) }).optional(),
+    studio: object({ ceilingBytes: studioBytesSchema, events: array(studioMemoryEventSchema).max(200) }).optional(),
     /** The programs this Mac's app stopped for opening a device in the last ten minutes; absent when none, and from an older computer. */
     captureStops: array(captureStopSchema).max(50).optional(),
     /**
@@ -28866,7 +28868,7 @@ ${events}` : prompt;
      */
     stay: staySchema.optional()
   });
-  const LOAD_ORDER = "inf:computer:load";
+  const LOAD_ORDER = "gm:computer:load";
   ({
     [LOAD_ORDER]: {
       request: tuple([
@@ -29012,7 +29014,7 @@ ${events}` : prompt;
     closedAt: number(),
     bytes: number().nonnegative()
   });
-  const KEPT_FILES_ORDER = "inf:computer:kept-files";
+  const KEPT_FILES_ORDER = "gm:computer:kept-files";
   ({
     [KEPT_FILES_ORDER]: {
       request: tuple([
@@ -29041,7 +29043,7 @@ ${events}` : prompt;
     id: string().regex(/^s[1-9][0-9]*$/),
     label: stopLabelSchema,
     command: stopCommandSchema,
-    /** The folder the crewmate's shell was in when it registered the stop. */
+    /** The folder the helper's shell was in when it registered the stop. */
     cwd: string().max(4096).optional(),
     /** When it was registered, in ms since the epoch. */
     at: number().int().nonnegative()
@@ -29052,7 +29054,7 @@ ${events}` : prompt;
     check: stopCommandSchema,
     remove: stopCommandSchema,
     folder: string().min(1).max(4096),
-    /** The system account the job runs as: the one the crewmate's shell runs as there. */
+    /** The system account the job runs as: the one the helper's shell runs as there. */
     account: string().max(256),
     cwd: string().max(4096).optional(),
     at: number().int().nonnegative()
@@ -29162,7 +29164,7 @@ ${events}` : prompt;
     ),
     kept: array(taskIdSchema)
   });
-  const LEFT_BEHIND_ORDER = "inf:computer:left-behind";
+  const LEFT_BEHIND_ORDER = "gm:computer:left-behind";
   ({
     [LEFT_BEHIND_ORDER]: {
       request: tuple([])
@@ -29208,7 +29210,7 @@ ${events}` : prompt;
     removed: boolean(),
     job: keptJobViewSchema.optional()
   });
-  const KEPT_JOB_ORDER = "inf:computer:kept-job";
+  const KEPT_JOB_ORDER = "gm:computer:kept-job";
   ({
     [KEPT_JOB_ORDER]: {
       request: tuple([
@@ -29228,10 +29230,10 @@ ${events}` : prompt;
   const RESOURCE_SAMPLE_MS = 250;
   const RESOURCE_MAX_SAMPLE_MS = 5e3;
   const RESOURCE_MAX_AGE_MS = 1e4;
-  const DISK_ORDER = "inf:computer:disk";
-  const RESOURCE_ORDER = "inf:computer:resources";
+  const DISK_ORDER = "gm:computer:disk";
+  const RESOURCE_ORDER = "gm:computer:resources";
   const bytes = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
-  const macMemoryPressureSchema = _enum(["normal", "warning", "critical"]);
+  const memoryPressureSchema = _enum(["normal", "warning", "critical"]);
   const resourceMemorySchema = object({
     totalBytes: bytes.positive(),
     /** Swap occupancy, not part of installed memory or the placement allowance. */
@@ -29245,8 +29247,8 @@ ${events}` : prompt;
     /** macOS inactive and speculative pages. Absent on Linux, an older computer, or a failed read. */
     inactiveBytes: bytes.optional(),
     speculativeBytes: bytes.optional(),
-    /** Absent when macOS did not report a pressure level with this sample. */
-    memoryPressure: macMemoryPressureSchema.optional(),
+    /** Absent on Windows, an older computer, or when macOS did not report a level with this sample. */
+    memoryPressure: memoryPressureSchema.optional(),
     /**
      * The one WSL 2 machine on a Windows reading. Absent when the table lists
      * none or more than one, and its Linux figures are absent until this sample
@@ -29279,12 +29281,12 @@ ${events}` : prompt;
     cpuPercent: number().nonnegative(),
     automatic: fseventsdAutomaticSchema.optional()
   });
-  const FSEVENTSD_RESTART_ORDER = "inf:computer:fseventsd-restart";
+  const FSEVENTSD_RESTART_ORDER = "gm:computer:fseventsd-restart";
   union([
     object({ status: literal("requested"), footprintBytes: bytes }),
     _enum(["changed", "cancelled", "failed", "unknown"])
   ]);
-  const FSEVENTSD_AUTO_OFF_ORDER = "inf:computer:fseventsd-auto-off";
+  const FSEVENTSD_AUTO_OFF_ORDER = "gm:computer:fseventsd-auto-off";
   _enum(["off", "cancelled", "failed"]);
   const heldBytesSchema = bytes.optional();
   const processShareSchema = object({
@@ -29555,7 +29557,7 @@ ${events}` : prompt;
      * cut-offs"): its class, when it was seen, and a spent allowance's reset
      * (epoch ms). A computer that runs work tells its home this with its
      * sign-ins, so a task there waits as one on the home's own accounts does
-     * (docs/helper.md, "Its own sign-ins"). Absent when none stands.
+     * (docs/work-mode.md, "Its own sign-ins"). Absent when none stands.
      * `credits` marks a refusal for want of usage credits (`CutOff.credits`).
      */
     cutOff: object({
@@ -29930,28 +29932,28 @@ ${events}` : prompt;
     ),
     /**
      * The kinds of server it signs in to by an address there, with a key or,
-     * for GitLab, a browser code (`inf:sign-ins:forge-key`,
-     * `inf:sign-ins:forge-browser`): GitHub Enterprise and GitLab. Absent from
+     * for GitLab, a browser code (`gm:sign-ins:forge-key`,
+     * `gm:sign-ins:forge-browser`): GitHub Enterprise and GitLab. Absent from
      * a computer without `computer-forge-servers`, which signs in to
      * github.com alone.
      */
     servers: array(forgeServerViewSchema).optional(),
     /**
      * GitHub CLI is installed there, so its GitHub row offers "Use GitHub CLI"
-     * (`inf:sign-ins:forge-cli`). An older computer that leaves it out
+     * (`gm:sign-ins:forge-cli`). An older computer that leaves it out
      * offers the code alone; major 15 includes this capability.
      */
     githubCli: boolean().optional()
   });
   const computerServedModelSchema = object({
-    speeds: array(crewSpeedSchema).optional(),
+    speeds: array(studioSpeedSchema).optional(),
     speedsUntil: number().int().nonnegative().optional(),
     /**
-     * The speed a reply to a faster crew request last served on this account
+     * The speed a reply to a faster studio request last served on this account
      * and model, and when, for a provider whose replies are its speed
-     * availability (Grok, `grok-crew-speed.md`). An older computer sends none.
+     * availability (Grok, `grok-studio-speed.md`). An older computer sends none.
      */
-    servedSpeed: crewSpeedSchema.optional(),
+    servedSpeed: studioSpeedSchema.optional(),
     servedSpeedAt: number().int().nonnegative().optional(),
     /**
      * Until when the account's own list, as that computer read it, names
@@ -29973,7 +29975,7 @@ ${events}` : prompt;
      * The ids a Codex or Grok account's own model list named in its last
      * successful read there; `models` is Pi's catalog for it, unnarrowed. The
      * home narrows `models` by it behind its own rail, which protects the
-     * models the captain kept (`narrowServedThere`). Absent before a read,
+     * models the person kept (`narrowServedThere`). Absent before a read,
      * after a failed one, and from a computer older than protocol 8.7.
      */
     accountList: array(string().min(1).max(ACCOUNT_LIST_ID_MAX)).max(SERVED_MODELS_MAX).optional(),
@@ -30021,7 +30023,7 @@ ${events}` : prompt;
     /**
      * Each of its accounts a turn there was refused for its limit on while
      * that computer's run lasts, with when (`OwnAllowance.refusedForLimit`),
-     * for the first mate's allowance line. Absent from a computer older than
+     * for the GM's allowance line. Absent from a computer older than
      * `reported-limit-refusals`, and when none was refused.
      */
     limitRefused: array(limitRefusalSchema).max(LIMIT_REFUSALS_MAX).optional(),
@@ -30034,7 +30036,7 @@ ${events}` : prompt;
     antigravityMoved: antigravityMovedSchema.optional()
   });
   const signInStepSchema = discriminatedUnion("kind", [
-    /** It waits for the captain: a choice, a code to paste back, or a key. */
+    /** It waits for the person: a choice, a code to paste back, or a key. */
     object({ kind: literal("prompt"), prompt: authPromptSchema }),
     /** Where it is: a link to open, a code to read, progress. */
     object({ kind: literal("notice"), notice: authNoticeSchema }),
@@ -30051,7 +30053,7 @@ ${events}` : prompt;
       accountId: string().optional(),
       /**
        * What using one of the account's saved Codex resets came to
-       * (`inf:sign-ins:use-saved-reset`), on a use that ended with a clear
+       * (`gm:sign-ins:use-saved-reset`), on a use that ended with a clear
        * answer; its outcome is then `signed-in`, which an older view reads as
        * a flow that ended as asked.
        */
@@ -30061,22 +30063,22 @@ ${events}` : prompt;
     })
   ]);
   ({
-    "inf:sign-ins:missing-clients": {
+    "gm:sign-ins:missing-clients": {
       request: tuple([])
     },
-    "inf:sign-ins:install-client": {
+    "gm:sign-ins:install-client": {
       request: tuple([setupClient])
     },
-    "inf:sign-ins:list": {
+    "gm:sign-ins:list": {
       request: tuple([])
     },
     /**
      * Starts a sign-in there: a new account, or `accountId` again, with
      * `another` with another account of its provider's
      * (`computer-sign-in-another.md`). It answers
-     * once it has started; its steps and its end come as `inf:work:sign-in`.
+     * once it has started; its steps and its end come as `gm:work:sign-in`.
      */
-    "inf:sign-ins:start": {
+    "gm:sign-ins:start": {
       request: tuple([
         object({
           signInId: signInIdSchema,
@@ -30088,8 +30090,8 @@ ${events}` : prompt;
         })
       ])
     },
-    /** What the captain typed or chose for one prompt, sent once; `null` stops the sign-in. */
-    "inf:sign-ins:answer": {
+    /** What the person typed or chose for one prompt, sent once; `null` stops the sign-in. */
+    "gm:sign-ins:answer": {
       request: tuple([
         object({
           signInId: signInIdSchema,
@@ -30098,17 +30100,17 @@ ${events}` : prompt;
         })
       ])
     },
-    "inf:sign-ins:cancel": {
+    "gm:sign-ins:cancel": {
       request: tuple([object({ signInId: signInIdSchema })])
     },
     /**
      * Signs that computer out of one account: its store there is deleted.
      * For a Claude account it answers what became of that computer's own
-     * Claude login (`login`): signed out when Firstmate made it there from a
+     * Claude login (`login`): signed out when GM made it there from a
      * pasted code, kept when it did not. A computer older than this answers
      * without it.
      */
-    "inf:sign-ins:remove": {
+    "gm:sign-ins:remove": {
       request: tuple([object({ accountId: string().min(1).max(256) })]),
       response: okSchema.extend({ login: machineLoginOutcomeSchema.optional() })
     },
@@ -30116,9 +30118,9 @@ ${events}` : prompt;
      * Starts the computer's own sign-in where projects live (GitHub's device
      * flow), there, from `FORGE_SIGN_INS_SINCE`. Its code to read comes as a
      * `notice` step and its end as `ended`; nothing is typed, and
-     * `inf:sign-ins:cancel` stops it.
+     * `gm:sign-ins:cancel` stops it.
      */
-    "inf:sign-ins:forge": {
+    "gm:sign-ins:forge": {
       request: tuple([object({ signInId: signInIdSchema, host: forgeSignInTargetSchema })])
     },
     /**
@@ -30128,7 +30130,7 @@ ${events}` : prompt;
      * program's path. No token crosses; the answer says only whether it was
      * kept. Offered where its forges say `githubCli`.
      */
-    "inf:sign-ins:forge-cli": {
+    "gm:sign-ins:forge-cli": {
       request: tuple([object({ host: forgeHostSchema })])
     },
     /**
@@ -30138,19 +30140,19 @@ ${events}` : prompt;
      * in that computer's store; the answer says whether the host answered for
      * it, never the key.
      */
-    "inf:sign-ins:forge-key": {
+    "gm:sign-ins:forge-key": {
       request: tuple([forgeKeySignInSchema])
     },
     /**
      * Starts GitLab's browser code sign-in there with a public application the
      * person registered on that host, from `computer-forge-servers`. Its code
      * to read comes as a `notice` step and its end as `ended`, as
-     * `inf:sign-ins:forge`'s do.
+     * `gm:sign-ins:forge`'s do.
      */
-    "inf:sign-ins:forge-browser": {
+    "gm:sign-ins:forge-browser": {
       request: tuple([forgeBrowserSignInSchema.extend({ signInId: signInIdSchema })])
     },
-    "inf:sign-ins:commit-identity": {
+    "gm:sign-ins:commit-identity": {
       request: tuple([
         forgeSignInTargetSchema,
         commitIdentitySchema.nullable(),
@@ -30158,7 +30160,7 @@ ${events}` : prompt;
       ])
     },
     /** Signs that computer out where a project lives: its sign-in there is deleted. */
-    "inf:sign-ins:forge-out": {
+    "gm:sign-ins:forge-out": {
       request: tuple([object({ host: forgeSignInTargetSchema })])
     },
     /**
@@ -30166,37 +30168,37 @@ ${events}` : prompt;
      * from `CUSTOM_API_SIGN_INS_SINCE`. The address is read here, so localhost
      * is this computer. The key and headers ride once inside `custom-connect`
      * and are kept only in this computer's store. Disconnect reuses
-     * `inf:sign-ins:remove`.
+     * `gm:sign-ins:remove`.
      */
-    "inf:sign-ins:custom-address": {
+    "gm:sign-ins:custom-address": {
       request: tuple([string().max(4096)])
     },
-    "inf:sign-ins:custom-profiles": {
+    "gm:sign-ins:custom-profiles": {
       request: tuple([])
     },
-    "inf:sign-ins:custom-review": {
+    "gm:sign-ins:custom-review": {
       request: tuple([
         string().max(4096),
         customNetworkModeSchema,
         string().max(65536).optional()
       ])
     },
-    "inf:sign-ins:custom-connect": {
+    "gm:sign-ins:custom-connect": {
       request: tuple([customApiConnectInputSchema])
     },
-    "inf:sign-ins:custom-check": {
+    "gm:sign-ins:custom-check": {
       request: tuple([string().min(1).max(128), string().min(1).max(256)])
     },
-    "inf:sign-ins:custom-discover": {
+    "gm:sign-ins:custom-discover": {
       request: tuple([string().min(1).max(128)])
     },
-    "inf:sign-ins:custom-cancel": {
+    "gm:sign-ins:custom-cancel": {
       request: tuple([string().min(1).max(128)])
     },
-    "inf:sign-ins:custom-save": {
+    "gm:sign-ins:custom-save": {
       request: tuple([string().min(1).max(128), boolean()])
     },
-    "inf:sign-ins:custom-recheck": {
+    "gm:sign-ins:custom-recheck": {
       request: tuple([string().min(1).max(256)])
     },
     /**
@@ -30205,7 +30207,7 @@ ${events}` : prompt;
      * `custom-connection-from-home`: whole each time, so one left out is gone
      * from the home. No key or secret header value crosses.
      */
-    "inf:sign-ins:custom-definitions": {
+    "gm:sign-ins:custom-definitions": {
       request: tuple([array(customHomeDefinitionSchema).max(32)])
     },
     /**
@@ -30214,7 +30216,7 @@ ${events}` : prompt;
      * `computer-keep-going`. Only the account id and the switch cross; its
      * rows reach the home as that computer's sign-ins, whole.
      */
-    "inf:sign-ins:keep-going": {
+    "gm:sign-ins:keep-going": {
       request: tuple([object({ accountId: string().min(1).max(256), on: boolean() })])
     },
     /**
@@ -30224,7 +30226,7 @@ ${events}` : prompt;
      * the person's Save, and its rows reach the home as that computer's
      * sign-ins, whole.
      */
-    "inf:sign-ins:allowance-reader": {
+    "gm:sign-ins:allowance-reader": {
       request: tuple([
         object({
           accountId: string().min(1).max(256),
@@ -30239,7 +30241,7 @@ ${events}` : prompt;
      * projects. Its rows reach the home as that computer's sign-ins, whole,
      * and the home's routing reads the limit from them.
      */
-    "inf:sign-ins:use-on": {
+    "gm:sign-ins:use-on": {
       request: tuple([
         object({ accountId: string().min(1).max(256), projects: useOnSchema.nullable() })
       ])
@@ -30247,15 +30249,15 @@ ${events}` : prompt;
     /**
      * Records that the provider refused one of that computer's own accounts
      * (`AccountVault.noteCutOff` with `refused`), saved only there, from the
-     * contract change `computer-account-refusal`: the first mate read a
-     * crewmate's report as its provider's refusal. Its rows reach the home as
-     * that computer's sign-ins, whole, so the home routes no crew work there.
+     * contract change `computer-account-refusal`: the GM read a
+     * helper's report as its provider's refusal. Its rows reach the home as
+     * that computer's sign-ins, whole, so the home routes no studio work there.
      */
-    "inf:sign-ins:hold-refused": {
+    "gm:sign-ins:hold-refused": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
     },
-    /** Ends a refusal on one of that computer's own accounts on the captain's word (`AccountVault.tryAgain`). */
-    "inf:sign-ins:try-again": {
+    /** Ends a refusal on one of that computer's own accounts on the person's word (`AccountVault.tryAgain`). */
+    "gm:sign-ins:try-again": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
     },
     /**
@@ -30263,7 +30265,7 @@ ${events}` : prompt;
      * own accounts: runs the command once there and answers what it read,
      * saving nothing (the contract change `allowance-reader`).
      */
-    "inf:sign-ins:allowance-reader-check": {
+    "gm:sign-ins:allowance-reader-check": {
       request: tuple([object({ command: allowanceReaderCommandSchema })])
     },
     /**
@@ -30274,11 +30276,11 @@ ${events}` : prompt;
      * `model-check-on-computers`. That computer keeps no Models board, so the
      * home adds the models its board marks new.
      */
-    "inf:sign-ins:model-check": {
+    "gm:sign-ins:model-check": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
     },
     /** Extends a limited account’s list on its own computer (`project-setup-account-choices`). */
-    "inf:sign-ins:allow-new-project": {
+    "gm:sign-ins:allow-new-project": {
       request: tuple([
         strictObject({
           accountId: string().min(1).max(256),
@@ -30292,7 +30294,7 @@ ${events}` : prompt;
      * `computer-account-settings`. Its rows reach the home as that computer's
      * sign-ins, whole, so its routing there reads the same switch and pin.
      */
-    "inf:sign-ins:rename": {
+    "gm:sign-ins:rename": {
       request: tuple([
         object({
           accountId: string().min(1).max(256),
@@ -30300,11 +30302,11 @@ ${events}` : prompt;
         })
       ])
     },
-    "inf:sign-ins:set-enabled": {
+    "gm:sign-ins:set-enabled": {
       request: tuple([object({ accountId: string().min(1).max(256), enabled: boolean() })])
     },
-    /** One account per provider crew work prefers there; null clears it. */
-    "inf:sign-ins:pin": {
+    /** One account per provider studio work prefers there; null clears it. */
+    "gm:sign-ins:pin": {
       request: tuple([
         object({
           providerId: string().min(1).max(256),
@@ -30316,10 +30318,10 @@ ${events}` : prompt;
      * Uses one of that computer's own Codex accounts' saved resets there
      * (docs/codex-client.md), from the contract change `use-saved-reset`. It
      * answers once it has started; with `signIn`, Codex may sign in to the
-     * account, its link and paste-back prompt coming as `inf:work:sign-in`
+     * account, its link and paste-back prompt coming as `gm:work:sign-in`
      * steps, and the end is a `signed-in` step carrying `savedReset`.
      */
-    "inf:sign-ins:use-saved-reset": {
+    "gm:sign-ins:use-saved-reset": {
       request: tuple([
         object({
           signInId: signInIdSchema,
@@ -30333,10 +30335,10 @@ ${events}` : prompt;
      * on or off there (docs/quota.md, "Saved resets on their own"), from the
      * contract change `auto-saved-resets`. It answers once it has started;
      * turning it on with `signIn` lets Codex sign in to the account first, its
-     * link and paste-back prompt coming as `inf:work:sign-in` steps, and the
+     * link and paste-back prompt coming as `gm:work:sign-in` steps, and the
      * end is a `signed-in` step once the switch is saved.
      */
-    "inf:sign-ins:use-saved-resets": {
+    "gm:sign-ins:use-saved-resets": {
       request: tuple([
         object({
           signInId: signInIdSchema,
@@ -30351,15 +30353,15 @@ ${events}` : prompt;
      * tick (`computer-account-settings`); the reading reaches the home as
      * that computer's sign-ins, whole, and this answers once it is read.
      */
-    "inf:sign-ins:read-allowance": {
+    "gm:sign-ins:read-allowance": {
       request: tuple([])
     }
   });
   ({
-    "inf:work:sign-in": {
+    "gm:work:sign-in": {
       request: tuple([object({ signInId: signInIdSchema, step: signInStepSchema })])
     },
-    "inf:work:sign-ins": {
+    "gm:work:sign-ins": {
       request: tuple([computerSignInsSchema])
     }
   });
@@ -30536,7 +30538,7 @@ ${events}` : prompt;
   const placementRejectionSchema = _enum([
     "requirements-invalid",
     "out-of-reach",
-    "older-firstmate",
+    "older-gm",
     "work-disabled",
     "outside-hours",
     "bound-elsewhere",
@@ -30694,7 +30696,7 @@ ${events}` : prompt;
   object({
     from: string().min(1),
     to: string().min(1),
-    by: _enum(["captain", "firstmate"]),
+    by: _enum(["person", "gm"]),
     at: number(),
     phase: _enum(["waiting", "moving", "retiring", "undoing"]),
     fromDir: string().optional(),
@@ -30715,7 +30717,7 @@ ${events}` : prompt;
   });
   object({
     watched: literal(true).optional(),
-    /** The captain's Start now placed it, or a move for the hours was cancelled: its computer's own hours never keep it off until it closes or the app moves it. */
+    /** The person's Start now placed it, or a move for the hours was cancelled: its computer's own hours never keep it off until it closes or the app moves it. */
     startNow: literal(true).optional(),
     moved: number().optional(),
     paused: object({
@@ -30842,8 +30844,8 @@ ${events}` : prompt;
     autonomy: boolean().optional(),
     /**
      * Settings → Projects' Decision cards (docs/fleet.md, "Decision cards"):
-     * who answers a crewmate's decision card in this repository. Only
-     * Settings and the first mate on the captain's exact words write it;
+     * who answers a helper's decision card in this repository. Only
+     * Settings and the GM on the person's exact words write it;
      * a repository's own settings file never does (`PROJECT_FILE_GRANTS`).
      */
     decisionCards: decisionCardsSchema.optional(),
@@ -30867,14 +30869,14 @@ ${events}` : prompt;
     batchGap: batchGapSchema.nullable().optional(),
     /**
      * Settings → Projects' Disclose AI assistance (docs/forge.md, "Disclosing AI
-     * assistance"): the line that opens what the crew posts to an
+     * assistance"): the line that opens what the studio posts to an
      * outside contributor, an empty string to post none, or null for the
      * default line.
      */
     contributorDisclosure: contributorDisclosureSchema.nullable().optional(),
     /**
      * Settings → Projects' Merges need a review (docs/forge.md, "A project
-     * whose merges need a review"): true opens the crew's pull requests as
+     * whose merges need a review"): true opens the studio's pull requests as
      * drafts that the merge click sends for review; false opens them ready,
      * and the app records nothing more on its own.
      */
@@ -30895,7 +30897,7 @@ ${events}` : prompt;
      */
     forgeAccount: string().min(1).max(100).nullable().optional()
   }).strict().refine((patch) => Object.values(patch).some((value) => value !== void 0), {
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     message: "pass delivery, autonomy, decisionCards, rigor, costLimit, scope, name, path, origin, requireChecks, batchGap, contributorDisclosure, reviewGate, workingBranch, forgeAccount, or several"
   });
   const noChecksRecordSchema = object({
@@ -30915,7 +30917,7 @@ ${events}` : prompt;
     id: string(),
     /** The fleet name (unique; names the fleet-root entry), shown in surfaces. */
     name: string(),
-    /** What work belongs here, in the captain's words; personal takes no scope. */
+    /** What work belongs here, in the person's words; personal takes no scope. */
     scope: string().nullable().optional(),
     /** The repo's real working directory (external for adopted repos). */
     path: string(),
@@ -30943,7 +30945,7 @@ ${events}` : prompt;
     /** On = the agent may land green finished work on this repo by itself. */
     autonomy: boolean(),
     /**
-     * Who answers a crewmate's decision card here (docs/fleet.md, "Decision
+     * Who answers a helper's decision card here (docs/fleet.md, "Decision
      * cards"). A home with the setting always sends it; its absence means an
      * older home, which reads `ask` and gets no Decision cards row, so no
      * window sends it a patch it would refuse.
@@ -30959,7 +30961,7 @@ ${events}` : prompt;
     costLimit: costLimitSchema.nullable().optional(),
     /**
      * Where the project's next task starts (multi-machine piece 11,
-     * docs/helper.md "Runs on"): the id of a paired computer that runs work,
+     * docs/work-mode.md "Runs on"): the id of a paired computer that runs work,
      * or null for this Mac.
      */
     runsOn: string().nullable(),
@@ -30987,7 +30989,7 @@ ${events}` : prompt;
      */
     batchGap: batchGapSchema.optional(),
     /**
-     * The project's own line opening what the crew posts to an outside
+     * The project's own line opening what the studio posts to an outside
      * contributor, or an empty string for none (docs/forge.md, "Disclosing AI
      * assistance"); absent, the default line.
      */
@@ -31011,7 +31013,7 @@ ${events}` : prompt;
     /**
      * The settings its own `.heygm/settings.json` sets, which `scope`,
      * `rigor` and `noChecks` above already read, and a change to it waiting
-     * for the captain's Apply (docs/project-files.md, "Settings"); absent
+     * for the person's Apply (docs/project-files.md, "Settings"); absent
      * while the file sets nothing and nothing waits.
      */
     fileSettings: repoFileSettingsSchema.optional()
@@ -31234,7 +31236,7 @@ ${events}` : prompt;
       bytes: number().int().positive().max(REFERENCED_FILE_MAX_BYTES),
       sha256: string().length(64)
     }),
-    /** A non-picture file over 1 GB: too large for a crewmate to copy. */
+    /** A non-picture file over 1 GB: too large for a helper to copy. */
     object({ kind: literal("over-limit"), name: string().max(120) }),
     /** Legacy unsupported path fallback. */
     object({
@@ -31285,7 +31287,7 @@ ${events}` : prompt;
     words: string().optional()
   };
   const REPLY_EMOTES = ["nod", "salute", "tick", "tuck", "aww"];
-  const FIRSTMATE_EMOTES = [
+  const GM_EMOTES = [
     "greet",
     "celebrate",
     "ponder",
@@ -31312,7 +31314,7 @@ ${events}` : prompt;
     /** Typed, never inferred from the words. Absent is unknown, and the line stays. */
     eligibility: lastTurnEligibilitySchema.optional(),
     /**
-     * The captain took the message back before any turn read it, so nothing
+     * The person took the message back before any turn read it, so nothing
      * answered it (docs/task-capture.md, "Taking back a message"). The window
      * words the line from this in its own language when it shows it; `text`
      * keeps the same catalog words in English for a reader that words nothing
@@ -31320,14 +31322,14 @@ ${events}` : prompt;
      */
     withdrawn: literal(true).optional(),
     /**
-     * The Firstmate's closing words as it wrote them, line breaks kept, when
+     * The GM's closing words as it wrote them, line breaks kept, when
      * they differ from the one-line `text`: the conversation shows them
      * (docs/composer.md "The conversation"). Absent, it shows `text`.
      */
     words: string().optional()
   });
   const lastRoundSchema = object({
-    /** The captain's words; empty for a message that was only pictures. */
+    /** The person's words; empty for a message that was only pictures. */
     you: string(),
     /**
      * The text files the message sent, by name and size (docs/composer.md,
@@ -31335,15 +31337,15 @@ ${events}` : prompt;
      */
     files: sentFilesSchema.optional(),
     /**
-     * With `files`: what the captain typed, without the previews `you` holds
-     * for the Firstmate's reading. A view shows these words and the files.
+     * With `files`: what the person typed, without the previews `you` holds
+     * for the GM's reading. A view shows these words and the files.
      */
     words: string().optional(),
-    /** The Firstmate's reply line, or null while none has been given. */
+    /** The GM's reply line, or null while none has been given. */
     reply: lastTurnReplySchema.nullable(),
-    /** The message came from the captain's own command, `heygm-axi`, not the window. */
+    /** The message came from the person's own command, `heygm-axi`, not the window. */
     through: throughSchema.optional(),
-    /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+    /** Spoken on a call with the GM (docs/live-voice.md), not typed. */
     spoken: literal(true).optional(),
     /** The call's turn it was spoken in (docs/live-voice.md, "Turns"); absent from an older core. */
     callTurn: string().optional(),
@@ -31354,7 +31356,7 @@ ${events}` : prompt;
      * window runs from it (`TAKE_BACK_WINDOW_MS`). Absent from an older core.
      */
     sentAt: number().optional(),
-    /** The captain took the message back (docs/task-capture.md, "Taking back a message"). */
+    /** The person took the message back (docs/task-capture.md, "Taking back a message"). */
     takenBack: literal(true).optional()
   });
   lastRoundSchema.extend({
@@ -31421,12 +31423,12 @@ ${events}` : prompt;
     "unavailable",
     "unknown"
   ]);
-  discriminatedUnion("firstmate", [
+  discriminatedUnion("gm", [
     strictObject({
-      firstmate: literal("joined"),
+      gm: literal("joined"),
       background: backgroundStateSchema,
       /**
-       * It left another Firstmate first, as the home's captain agreed (`leave`):
+       * It left another GM first, as the home's person agreed (`leave`):
        * how many working copies it kept for their unmerged work, and how many
        * things it could not remove.
        */
@@ -31435,36 +31437,36 @@ ${events}` : prompt;
         unremoved: number().int().nonnegative().max(64)
       }).optional()
     }),
-    strictObject({ firstmate: literal("updated"), background: backgroundStateSchema }),
+    strictObject({ gm: literal("updated"), background: backgroundStateSchema }),
     /**
      * The person here allows the update the home asked about before it installs
      * anything (`work update --from-home --ask`); nothing changed yet.
      */
-    strictObject({ firstmate: literal("allowed") }),
+    strictObject({ gm: literal("allowed") }),
     /** Its background's run stopped and started again, with nothing changed (`work restart`). */
-    strictObject({ firstmate: literal("restarted") }),
+    strictObject({ gm: literal("restarted") }),
     strictObject({
-      firstmate: literal("removed"),
+      gm: literal("removed"),
       kept: array(string().max(4096)).max(64),
       /** Kept because its work history could not be read, not known to be empty. */
       unreadable: array(string().max(4096)).max(64).optional(),
       /** What it meant to remove and could not yet. */
       unremoved: array(string().max(4096)).max(64).optional()
     }),
-    strictObject({ firstmate: literal("refused"), reason: string().min(1).max(64) })
+    strictObject({ gm: literal("refused"), reason: string().min(1).max(64) })
   ]);
   strictObject({
-    /** The captain agreed to leave the other Firstmate that user runs work for. */
+    /** The person agreed to leave the other GM that user runs work for. */
     leave: literal(true).optional(),
     /**
-     * The check line the captain said was that Mac. Absent, a Mac this Mac has
+     * The check line the person said was that Mac. Absent, a Mac this Mac has
      * not checked answers the question instead of signing in.
      */
     confirm: string().min(1).max(160).optional(),
     /**
-     * That user's password there, typed once by the captain after the Mac did
-     * not let the captain's key in (docs/devices.md, "The password, once").
-     * Firstmate types it only to let its own key in, after the check line, and
+     * That user's password there, typed once by the person after the Mac did
+     * not let the person's key in (docs/devices.md, "The password, once").
+     * GM types it only to let its own key in, after the check line, and
      * keeps none of it.
      */
     password: string().min(1).max(1024).optional(),
@@ -31582,7 +31584,7 @@ ${events}` : prompt;
       "guidance",
       "settlement",
       "timed-wait",
-      "captain",
+      "person",
       "inactive",
       "access",
       "dependency",
@@ -31591,7 +31593,7 @@ ${events}` : prompt;
     /** Present on `access` while a typed cut-off stands on the task's account. */
     hold: accountHoldSchema.optional(),
     /**
-     * A crewmate failing at its provider (docs/inbox.md): `retrying` on the
+     * A helper failing at its provider (docs/inbox.md): `retrying` on the
      * guidance posture while the app retries on its own, `stuck` once the same
      * refusal stopped the retry. Older views ignore it and keep the reason's words.
      */
@@ -31617,14 +31619,14 @@ ${events}` : prompt;
      */
     maintainers: boolean().optional(),
     /**
-     * What a card of it the captain put off waits for, when nothing nearer
-     * moves it (`PutOffUntil`'s kind): `date`, `event` or the captain's `word`.
+     * What a card of it the person put off waits for, when nothing nearer
+     * moves it (`PutOffUntil`'s kind): `date`, `event` or the person's `word`.
      * A put-off until another task's close reads as that task's wait instead.
      */
     putOff: _enum(["date", "event", "word"]).optional(),
     /**
-     * Who outside the captain and crew holds its next move, in their own words:
-     * an event put-off's integration, or the owner its crewmate declared outside.
+     * Who outside the person and studio holds its next move, in their own words:
+     * an event put-off's integration, or the owner its helper declared outside.
      */
     outside: string().optional(),
     /**
@@ -31762,7 +31764,7 @@ ${events}` : prompt;
     serverReason: string().optional(),
     /**
      * A Claude Code policy left the client in neither permission bypass nor
-     * auto mode, so a crewmate's commands and edits would each wait for a yes
+     * auto mode, so a helper's commands and edits would each wait for a yes
      * nobody can give: the turn stopped before its work (docs/claude-client.md, "A
      * policy that turns bypass off"). Absent on an older side.
      */
@@ -31782,12 +31784,12 @@ ${events}` : prompt;
      */
     unexpected: literal(true).optional(),
     /**
-     * The Firstmate's seat paused on this cut-off: its pause line and card
+     * The GM's seat paused on this cut-off: its pause line and card
      * speak for the failure. Absent when the cut-off paused nothing (a
      * spent allowance with no known reset), which is an ordinary failure.
      */
     paused: boolean().optional(),
-    crewmate: string().optional(),
+    helper: string().optional(),
     title: string().optional()
   });
   discriminatedUnion("type", [
@@ -31796,7 +31798,7 @@ ${events}` : prompt;
       taskId: string(),
       title: string(),
       machineId: string(),
-      crewmate: string()
+      helper: string()
     }),
     object({ type: literal("assistant_delta"), taskId: string(), text: string() }),
     object({ type: literal("thinking_delta"), taskId: string(), text: string() }),
@@ -31827,7 +31829,7 @@ ${events}` : prompt;
     /**
      * A turn that ended in a provider error (Pi resolves these instead of
      * throwing, so without this event the failure would be invisible). The
-     * supervisor enriches crewmate ones with the crewmate name and task title.
+     * supervisor enriches helper ones with the helper name and task title.
      */
     turnFailedSchema,
     object({
@@ -31841,7 +31843,7 @@ ${events}` : prompt;
       type: literal("task_report"),
       taskId: string(),
       title: string(),
-      crewmate: string(),
+      helper: string(),
       /** First sentence of the report, capped, for the feed line. */
       summary: string().optional()
     }),
@@ -31856,12 +31858,12 @@ ${events}` : prompt;
     /** The fleet changed (agent-operated); display surfaces refresh on these. */
     object({
       type: literal("repo_setup"),
-      actor: _enum(["captain", "firstmate"]).optional(),
+      actor: _enum(["person", "gm"]).optional(),
       repoId: string(),
       name: string(),
       path: string(),
       kind: repoSetupKindSchema,
-      /** The project it joined, by name, when that project holds another repository (INF-4220). */
+      /** The project it joined, by name, when that project holds another repository. */
       project: string().optional()
     }),
     object({
@@ -31874,8 +31876,8 @@ ${events}` : prompt;
        * English (docs/i18n.md, "Saved facts").
        */
       said: saidSchema.optional(),
-      actor: _enum(["captain", "firstmate"]).optional(),
-      /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
+      actor: _enum(["person", "gm"]).optional(),
+      /** The panel the person changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
       panel: string().optional(),
       /**
        * That title as a saved fact, for one of the app's own panels, so the line names
@@ -31891,7 +31893,7 @@ ${events}` : prompt;
     }),
     object({
       type: literal("repo_unregistered"),
-      actor: _enum(["captain", "firstmate"]).optional(),
+      actor: _enum(["person", "gm"]).optional(),
       repoId: string(),
       name: string()
     }),
@@ -31935,14 +31937,14 @@ ${events}` : prompt;
       type: literal("runbooks_changed")
     }),
     /**
-     * A project's Runs on changed (docs/helper.md, "Runs on"): where its next
+     * A project's Runs on changed (docs/work-mode.md, "Runs on"): where its next
      * task starts, a computer that runs work by its id or null for this Mac.
      * `text` is the whole feed line, in the design skill's words.
      */
     object({
       type: literal("repo_runs_on"),
-      actor: _enum(["captain", "firstmate"]).optional(),
-      /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
+      actor: _enum(["person", "gm"]).optional(),
+      /** The panel the person changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
       panel: string().optional(),
       /**
        * That title as a saved fact, for one of the app's own panels, so the line names
@@ -31984,8 +31986,8 @@ ${events}` : prompt;
       can: deviceAbilitySchema.optional()
     }),
     /**
-     * A step of adding a Mac by its address, updating Firstmate there, or
-     * removing what Firstmate set up there, over Remote Login (docs/devices.md,
+     * A step of adding a Mac by its address, updating GM there, or
+     * removing what GM set up there, over Remote Login (docs/devices.md,
      * "Adding a computer by its address"). `text` is the whole feed line, in the
      * design skill's words; a refusal is two of them, each `warn`. `stage`
      * and `deviceId` are typed facts Settings -> Devices follows; nothing of a
@@ -32003,7 +32005,7 @@ ${events}` : prompt;
       tone: _enum(["info", "warn"]),
       /** The line as a saved fact, worded in each reader's language (docs/i18n.md, "Saved facts"); `text` is its English. */
       said: saidSchema.optional(),
-      /** How far the copy of Firstmate has gone there, while it is set up or found again. */
+      /** How far the copy of GM has gone there, while it is set up or found again. */
       copy: remoteLoginCopySchema.optional(),
       /**
        * The run of lines this one belongs to (`feedRunSchema`): each later
@@ -32027,7 +32029,7 @@ ${events}` : prompt;
       tone: _enum(["info", "warn"])
     }),
     /**
-     * One step of updating Firstmate on a computer that runs work over the
+     * One step of updating GM on a computer that runs work over the
      * connection (docs/devices.md, "Updating over the connection"): what the
      * feed says, and each refusal's two `warn` lines. Nothing secret rides it.
      */
@@ -32041,7 +32043,7 @@ ${events}` : prompt;
       /** The line as a saved fact, worded in each reader's language (docs/i18n.md, "Saved facts"); `text` is its English. */
       said: saidSchema.optional(),
       /**
-       * How far Firstmate has gone there (docs/devices.md, "Downloading over
+       * How far GM has gone there (docs/devices.md, "Downloading over
        * the connection"): its download's count, this computer's send's, or
        * starting it again.
        */
@@ -32060,10 +32062,10 @@ ${events}` : prompt;
       kind: deviceKindSchema
     }),
     /**
-     * The captain turned one of a computer's switches (docs/devices.md, "What a
-     * computer can do"): Can control your first mate or Can take work.
+     * The person turned one of a computer's switches (docs/devices.md, "What a
+     * computer can do"): Can control your GM or Can take work.
      * `changedOn` names the computer whose window turned it, when that is not
-     * the first mate's own.
+     * the GM's own.
      */
     object({
       type: literal("device_ability"),
@@ -32074,10 +32076,10 @@ ${events}` : prompt;
       changedOn: string().optional()
     }),
     /**
-     * The captain turned a computer's System resource scheduler on or off
+     * The person turned a computer's System resource scheduler on or off
      * (docs/heavy-runs.md, "When the scheduler is off"). `deviceId` is absent
-     * for the first mate's own computer; `changedOn` names the computer whose
-     * window turned it, when that is not the first mate's own.
+     * for the GM's own computer; `changedOn` names the computer whose
+     * window turned it, when that is not the GM's own.
      */
     object({
       type: literal("device_scheduler"),
@@ -32090,7 +32092,7 @@ ${events}` : prompt;
      * A server the system had paused was woken by its guard, or ended by it
      * and started again (docs/run.md, "When the system pauses it"), after
      * `silentMs` without a sign of life. `deviceId` and `name` are absent for
-     * the first mate's own computer.
+     * the GM's own computer.
      */
     object({
       type: literal("server_silent"),
@@ -32103,7 +32105,7 @@ ${events}` : prompt;
      * A paired computer out of reach when HeyGM was reset came back and
      * heard it was removed, or stayed out of reach for the 30 days the reset
      * waits (docs/reset.md, "Computers out of reach"). `name` is how the old
-     * first mate's list named it.
+     * GM's list named it.
      */
     object({
       type: literal("device_reset_removal"),
@@ -32113,9 +32115,9 @@ ${events}` : prompt;
     }),
     /**
      * A computer that runs work signed in to one of its own subscriptions
-     * (docs/helper.md, "Its own sign-ins"). `who` is how the home names it -
+     * (docs/work-mode.md, "Its own sign-ins"). `who` is how the home names it -
      * its own name, or the macOS user it runs as here - and `provider` the
-     * subscription's name; nothing the captain typed rides it.
+     * subscription's name; nothing the person typed rides it.
      */
     object({
       type: literal("device_signed_in"),
@@ -32124,9 +32126,9 @@ ${events}` : prompt;
       provider: string()
     }),
     /**
-     * The captain signed a computer that runs work out of one of its own
+     * The person signed a computer that runs work out of one of its own
      * subscriptions (Disconnect). For Claude, `login` is what became of that
-     * computer's own Claude login: signed out when Firstmate made it there
+     * computer's own Claude login: signed out when GM made it there
      * from a pasted code, kept when it did not; absent when the computer did
      * not say.
      */
@@ -32138,13 +32140,13 @@ ${events}` : prompt;
       login: machineLoginOutcomeSchema.optional()
     }),
     /**
-     * A short FYI line from the Firstmate agent for the activity feed. One
+     * A short FYI line from the GM agent for the activity feed. One
      * that names its task is a row on that task's record, which the feed
      * reads back (docs/task-record.md, "What Activity holds"), so it never
      * reaches a client as itself.
      */
     object({
-      type: literal("firstmate_note"),
+      type: literal("gm_note"),
       text: string(),
       taskId: string().optional(),
       /** A task-less host notice may carry a physical warning; older views still receive its text. */
@@ -32154,17 +32156,17 @@ ${events}` : prompt;
     }),
     /**
      * A character reaction, drained by the character renderer: one the
-     * Firstmate wrote as an emote mark in its words, or a reply emote the host
-     * fired for a captain turn's steer (nod), note (tuck) or personalize
+     * GM wrote as an emote mark in its words, or a reply emote the host
+     * fired for a person turn's steer (nod), note (tuck) or personalize
      * (tick). A mark carries no words; `text` is only on a reply the host
      * fired, the app's own words (`AUTOMATIC_EMOTE_WORDS`) already clean by
      * the shared rule (`emoteWords`), marked `automatic`. The
      * window shows them only as the turn's reply line, which the core chooses
-     * and sends as `firstmate_reply`.
+     * and sends as `gm_reply`.
      */
     object({
-      type: literal("firstmate_emote"),
-      emote: _enum(FIRSTMATE_EMOTES),
+      type: literal("gm_emote"),
+      emote: _enum(GM_EMOTES),
       text: string().refine((text) => {
         const words2 = emoteWords(text);
         return words2.kind === "words" && words2.text === text;
@@ -32177,17 +32179,17 @@ ${events}` : prompt;
      */
     object({ type: literal("memory_noted"), text: string() }),
     /**
-     * The Firstmate applied a preference on the captain's word (talk-to-
+     * The GM applied a preference on the person's word (talk-to-
      * personalize Step 1: theme, a panel's rail or visibility, a surface
      * removed). One feed line, never a card; the
      * text is the whole line. Catalog actions stamp their actor; older events
-     * without one retain the Firstmate personalization wording.
+     * without one retain the GM personalization wording.
      */
     object({
       type: literal("personalized"),
       text: string(),
-      actor: _enum(["captain", "firstmate"]).optional(),
-      /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
+      actor: _enum(["person", "gm"]).optional(),
+      /** The panel the person changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
       panel: string().optional(),
       /**
        * That title as a saved fact, for one of the app's own panels, so the line names
@@ -32201,7 +32203,7 @@ ${events}` : prompt;
        */
       said: saidSchema.optional(),
       /**
-       * The captain's settled run this line belongs to (docs/orchestrator-contract.md,
+       * The person's settled run this line belongs to (docs/orchestrator-contract.md,
        * "Settled runs"): a later step of the same run rewrites the run's line
        * in place while it is still Activity's newest, and `withdrawn` takes
        * the line away because the run came back where it started.
@@ -32209,25 +32211,25 @@ ${events}` : prompt;
       run: feedRunSchema.optional()
     }),
     /**
-     * A closed card was brought forward as a read-only past card (FI3-579
-     * piece 4, `inf:cards:show-past`). The shell opens its held entry; nothing
+     * A closed card was brought forward as a read-only past card (an earlier task
+     * piece 4, `gm:cards:show-past`). The shell opens its held entry; nothing
      * is stored and no card is raised.
      */
     object({ type: literal("past_card_shown"), cardId: string() }),
     /**
      * A card still on the stack was brought to its front (What's new,
-     * `inf:release-notes:show`). The shell shows it; nothing is stored.
+     * `gm:release-notes:show`). The shell shows it; nothing is stored.
      */
     object({ type: literal("open_card_shown"), cardId: string() }),
     /**
-     * The first mate opened a task's record in the captain's window
-     * (`show-task`, `inf:tasks:show`). The shell opens it; nothing is stored.
+     * The GM opened a task's record in the person's window
+     * (`show-task`, `gm:tasks:show`). The shell opens it; nothing is stored.
      * A window from before ignores a type it does not know.
      */
     object({ type: literal("task_record_shown"), taskId: string() }),
     /**
-     * The first mate opened Settings in the captain's window on a section and
-     * what it shows (`show-settings`, `inf:settings:show`), as a panel's
+     * The GM opened Settings in the person's window on a section and
+     * what it shows (`show-settings`, `gm:settings:show`), as a panel's
      * `point.openSettings` does. Nothing is stored.
      */
     object({
@@ -32236,7 +32238,7 @@ ${events}` : prompt;
       item: string().optional()
     }),
     /**
-     * A task's own browser changed for the captain (docs/task-browser.md, "The
+     * A task's own browser changed for the person (docs/task-browser.md, "The
      * view"): it opened, moved, acted or stopped. Per-task invalidation for
      * `tasks.detail`, which carries its fact; nothing is stored or shown.
      */
@@ -32247,13 +32249,13 @@ ${events}` : prompt;
      * stored or shown, and only an alpha or development build sends it.
      */
     object({ type: literal("knowledge_changed") }),
-    /** The captain submitted a home-input turn (text and/or images). */
+    /** The person submitted a home-input turn (text and/or images). */
     object({
       type: literal("user_turn"),
       text: string(),
-      /** Sent from the captain's own command, `heygm-axi`, not the window. */
+      /** Sent from the person's own command, `heygm-axi`, not the window. */
       through: throughSchema.optional(),
-      /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+      /** Spoken on a call with the GM (docs/live-voice.md), not typed. */
       spoken: literal(true).optional(),
       /** The call's turn it was spoken in (docs/live-voice.md, "Turns"). Absent from an older core. */
       callTurn: string().optional(),
@@ -32262,20 +32264,20 @@ ${events}` : prompt;
       /** When the core accepted the message, in ms since the epoch. Absent from an older core. */
       sentAt: number().optional(),
       /**
-       * The text files it sent and the captain's own words, as the last turn
+       * The text files it sent and the person's own words, as the last turn
        * reads them back (`LastTurn`'s `files` and `words`); `text` names the
        * files for a view that draws no row. Absent from an older core.
        */
       ...sentLineFields
     }),
     /**
-     * The Firstmate's reply line to the captain's last message, sent as the
+     * The GM's reply line to the person's last message, sent as the
      * turn that read it ends and before its busy signal falls (src/shared/
      * lastTurn.ts, docs/composer.md "The last turn"); the same line is kept
      * beside the message for the next launch.
      */
     object({
-      type: literal("firstmate_reply"),
+      type: literal("gm_reply"),
       text: string(),
       problem: boolean().optional(),
       /** Typed completion: absent is unknown, and the line stays. */
@@ -32285,30 +32287,30 @@ ${events}` : prompt;
       /** Taken back before any turn read it (src/shared/lastTurn.ts). */
       withdrawn: literal(true).optional(),
       /**
-       * The message the line stands beside: the newest, or one the captain
+       * The message the line stands beside: the newest, or one the person
        * took back, whose undo the turn did or no turn read (docs/task-capture.md,
        * "Taking back a message"). Absent from an older core, and the line is the newest's.
        */
       askId: string().optional()
     }),
     /**
-     * The Firstmate's words so far in the running model request of the turn
-     * that read the captain's newest message, emote marks taken out, each
+     * The GM's words so far in the running model request of the turn
+     * that read the person's newest message, emote marks taken out, each
      * time more arrive (docs/composer.md "The last turn"). `text` is the
      * whole of them, so a view that missed one draws the next whole. The
-     * reply line (`firstmate_reply`) replaces them when the turn ends; a view
+     * reply line (`gm_reply`) replaces them when the turn ends; a view
      * draws them only beside the message `askId` names, and never keeps them.
      */
     object({
-      type: literal("firstmate_writing"),
+      type: literal("gm_writing"),
       askId: string(),
       text: string()
     }),
     /**
      * A task record changed (task-system P3): per-task invalidation for
      * `tasks.detail`. `seq` is the board sequence the change committed
-     * under, the same one the next board push carries (`inf:tasks` first and
-     * after rows vanish, `inf:tasks:delta` otherwise). Emitted after
+     * under, the same one the next board push carries (`gm:tasks` first and
+     * after rows vanish, `gm:tasks:delta` otherwise). Emitted after
      * the commit, never from memory.
      */
     object({
@@ -32328,7 +32330,7 @@ ${events}` : prompt;
       workPosture: workPostureSchema.optional(),
       /**
        * A work task's served slot as the board reads it (`TaskView.tier`),
-       * for the crew's own model of who is out; null when it never
+       * for the studio's own model of who is out; null when it never
        * routed. Absent on a non-work row.
        */
       tier: slotSchema.nullable().optional(),
@@ -32337,8 +32339,8 @@ ${events}` : prompt;
       /** Actual task placement, not the project's current Runs on. */
       executionDeviceId: string().nullable().optional(),
       /**
-       * A work task's project, so the crew stage grouped by project seats a
-       * starting crewmate before the board, pushed later, names it. Absent from
+       * A work task's project, so the studio stage grouped by project seats a
+       * starting helper before the board, pushed later, names it. Absent from
        * an older core, and on a non-work row.
        */
       projectId: string().optional(),
@@ -32360,7 +32362,7 @@ ${events}` : prompt;
      * A timeline event landed on a task (task-system P3): the feed's source.
      * `text` is the feed-ready line the core authored from the event and its
      * record (src/core/tasks/taskFeed.ts), `feed` whether it belongs in the
-     * global feed (a crewmate's own progress notes do not).
+     * global feed (a helper's own progress notes do not).
      */
     object({
       type: literal("task_event"),
@@ -32371,8 +32373,8 @@ ${events}` : prompt;
       at: number(),
       feed: boolean(),
       /**
-       * Something sent reached the crewmate: words entered its turn, its turn
-       * was stopped, its task closed under it or was edited (INF-759). The
+       * Something sent reached the helper: words entered its turn, its turn
+       * was stopped, its task closed under it or was edited. The
        * center draws one spark out to it then. An announcement of its own,
        * never on a recorded event: `kind` is `reached`, `text` is empty and
        * `feed` false. Absent on every timeline event.
@@ -32382,18 +32384,18 @@ ${events}` : prompt;
       said: saidSchema.optional()
     }),
     /**
-     * The Firstmate agent's own busy state (drives the thinking phase), and
+     * The GM agent's own busy state (drives the thinking phase), and
      * whether it is shortening its conversation now (the character's thinking face);
      * absent means not.
      */
     object({
-      type: literal("firstmate_state"),
+      type: literal("gm_state"),
       busy: boolean(),
       folding: boolean().optional()
     }),
-    /** Live crew strip counts: runtimes plus queued work. */
+    /** Live studio strip counts: runtimes plus queued work. */
     object({
-      type: literal("crew_counts"),
+      type: literal("studio_counts"),
       working: number(),
       idle: number(),
       queued: number()
@@ -32406,7 +32408,7 @@ ${events}` : prompt;
   });
   const USAGE_PERIODS = ["7d", "30d", "all"];
   const usagePeriodSchema = _enum(USAGE_PERIODS);
-  const USAGE_SCOPES = ["all", "task", "firstmate", "other"];
+  const USAGE_SCOPES = ["all", "task", "gm", "other"];
   const usageScopeSchema = _enum(USAGE_SCOPES);
   const usageQuerySchema = strictObject({
     period: usagePeriodSchema,
@@ -32430,8 +32432,8 @@ ${events}` : prompt;
     split: number()
   });
   const usagePlaceSchema = object({
-    kind: _enum(["task", "firstmate", "other"]),
-    /** The task's key, title and project; null for the Firstmate and other work. */
+    kind: _enum(["task", "gm", "other"]),
+    /** The task's key, title and project; null for the GM and other work. */
     task: object({ key: string(), title: string(), project: string().nullable() }).nullable(),
     amount: usageAmountSchema
   });
@@ -32455,7 +32457,7 @@ ${events}` : prompt;
     kinds: array(object({ kind: usageWorkKindSchema.nullable(), amount: usageAmountSchema }))
   });
   const usageWhereSchema = object({
-    firstmate: usageAmountSchema,
+    gm: usageAmountSchema,
     projects: array(usageProjectSchema),
     other: usageAmountSchema
   });
@@ -32472,7 +32474,7 @@ ${events}` : prompt;
     attribution: usageAttributionSchema,
     priceSources: array(usagePriceSourceSchema),
     amount: usageAmountSchema,
-    /** The work it served: the Firstmate, other work, and its largest tasks. */
+    /** The work it served: the GM, other work, and its largest tasks. */
     places: array(usagePlaceSchema),
     /** Its work, by project and kind, over this model's records alone. */
     where: usageWhereSchema
@@ -32493,7 +32495,7 @@ ${events}` : prompt;
     days: array(usageDaySchema),
     models: array(usageModelSchema),
     /**
-     * The Firstmate, other work, and the largest tasks by tokens and by
+     * The GM, other work, and the largest tasks by tokens and by
      * estimate, so either unit can name its own three largest.
      */
     places: array(usagePlaceSchema),
@@ -32894,16 +32896,16 @@ ${events}` : prompt;
     get creditsRefusedHoldText() {
       return settingsSubscriptionsCreditsRefusedHoldText();
     },
-    /** The tag on the one row whose account Firstmate runs on, and its tooltip. */
-    get firstmateAccountTag() {
-      return settingsSubscriptionsFirstmateAccountTag();
+    /** The tag on the one row whose account GM runs on, and its tooltip. */
+    get gmAccountTag() {
+      return settingsSubscriptionsGmAccountTag();
     },
-    get firstmateAccountTagTitle() {
-      return settingsSubscriptionsFirstmateAccountTagTitle();
+    get gmAccountTagTitle() {
+      return settingsSubscriptionsGmAccountTagTitle();
     },
-    /** What the ✱ beside an account's name means: crew work prefers it. */
-    get crewPreferredMarkTitle() {
-      return settingsSubscriptionsCrewPreferredMarkTitle();
+    /** What the ✱ beside an account's name means: studio work prefers it. */
+    get studioPreferredMarkTitle() {
+      return settingsSubscriptionsStudioPreferredMarkTitle();
     }
   };
   function noReaderText(kind) {
@@ -32923,7 +32925,7 @@ ${events}` : prompt;
       return settingsSubscriptionsEmptyNotYet();
     }
   };
-  const CREW_PREFERRED_MARK = "✱";
+  const STUDIO_PREFERRED_MARK = "✱";
   const CREDITS_SITE = {
     claude: "claude.ai",
     codex: "chatgpt.com",
@@ -33194,7 +33196,7 @@ ${events}` : prompt;
   }
   const DEVICE_SIGN_INS_WORDS = {
     own: (where) => settingsDevicesSignInsOwn({ where }),
-    /** It was asked and did not answer; `home` is the first mate's computer as the reader names it. */
+    /** It was asked and did not answer; `home` is the GM's computer as the reader names it. */
     unanswered: (who, home) => settingsDevicesSignInsUnanswered({ who, home }),
     get none() {
       return settingsDevicesSignInsNone();
@@ -33421,7 +33423,7 @@ ${events}` : prompt;
         ...next.length > 1 ? { lines: next } : {}
       },
       ...spec.kind !== "event" && cost ? [{ term: settingsAutomationCost(), value: cost }] : [],
-      { term: settingsAutomationFirstMateGets(), value: review.prompt, prompt: true },
+      { term: settingsAutomationGmGets(), value: review.prompt, prompt: true },
       {
         term: settingsAutomationWhatItSends(),
         value: spec.kind === "event" ? AUTOMATION_SHEET_WORDS.reviewSendsEvents : AUTOMATION_SHEET_WORDS.reviewSends
@@ -33563,7 +33565,7 @@ ${events}` : prompt;
     /**
      * What the Require pull request checks row says under its name: on, that
      * checks hold the merge; off, that the project runs none, since when, and
-     * the task whose crewmate found it.
+     * the task whose helper found it.
      */
     checks: (noChecks) => {
       if (!noChecks) return PROJECT_POLICY_WORDS.checksOn;
@@ -33584,7 +33586,7 @@ ${events}` : prompt;
       return settingsProjectsReviewGate();
     },
     /**
-     * What Merges need a review does: on, that the crew's pull requests open
+     * What Merges need a review does: on, that the studio's pull requests open
      * as drafts the merge click sends for review; off, that they open ready
      * for review.
      */
@@ -33689,8 +33691,8 @@ ${events}` : prompt;
     }
   };
   const SCOPE_WORDS = {
-    get firstmate() {
-      return settingsUsageScopeFirstmate();
+    get gm() {
+      return settingsUsageScopeGm();
     },
     get other() {
       return settingsUsageScopeOther();
@@ -33827,10 +33829,10 @@ ${events}` : prompt;
   function kindWords(kind) {
     return kind === null ? settingsUsageKindOther() : KIND_WORDS[kind];
   }
-  function whereRows(where, unit, withFirstmate) {
+  function whereRows(where, unit, withGm) {
     const ranked = (rows) => rows.sort((a, b) => byValue(a.amount, b.amount, unit) || a.name.localeCompare(b.name));
     return {
-      firstmate: withFirstmate || where.firstmate.records > 0 ? where.firstmate : null,
+      gm: withGm || where.gm.records > 0 ? where.gm : null,
       projects: ranked(
         where.projects.map((project) => ({
           key: project.project?.id ?? "unavailable",
@@ -33879,8 +33881,8 @@ ${events}` : prompt;
     stoppedThere: (reason, home) => settingsPhoneStoppedThere({ reason, home }),
     /** Why a rule its connection's Use on keeps out reads nothing, then where Use on changes. */
     limitedThere: (home) => settingsPhoneUseOnThere({ home }),
-    get byFirstMate() {
-      return settingsPhoneByFirstMate();
+    get byGm() {
+      return settingsPhoneByGm();
     },
     get nextRun() {
       return settingsPhoneNextRun();
@@ -33898,7 +33900,7 @@ ${events}` : prompt;
       return settingsPhoneRunbooksLead();
     }
   };
-  function accountRow(account, quota, providerName, place2, firstmate, now, spend, seat) {
+  function accountRow(account, quota, providerName, place2, gm, now, spend, seat) {
     const view = rowView(account, quotaRowOf(quota, account.id), now);
     const dimmed = saysNotActive(seat, view);
     if (dimmed) view.verdict = { text: settingsSubscriptionsNotActive(), tone: "neutral" };
@@ -33916,8 +33918,8 @@ ${events}` : prompt;
       dotLabel: view.dotLabel,
       marks: [
         // A one-at-a-time provider's account in use shows by its lit stop, in a group.
-        ...account.pinned && !isOneActiveProvider(account.providerId) ? [CREW_PREFERRED_MARK] : [],
-        ...firstmate ? [SUBSCRIPTIONS_WORDS.firstmateAccountTag] : [],
+        ...account.pinned && !isOneActiveProvider(account.providerId) ? [STUDIO_PREFERRED_MARK] : [],
+        ...gm ? [SUBSCRIPTIONS_WORDS.gmAccountTag] : [],
         // Use on's quiet tag, as the computer's row shows it: absent on All projects.
         ...account.useOn ? [settingsSubscriptionsUseOnCount({ count: account.useOn.length })] : []
       ],
@@ -33973,7 +33975,7 @@ ${events}` : prompt;
         snapshot,
         nameIn(providers),
         { who: home, where: placeOn({ computer: home }) },
-        input.firstmateAccount === account.id,
+        input.gmAccount === account.id,
         now,
         snapshot?.spend,
         homeSeats.get(account.id)
@@ -34044,11 +34046,11 @@ ${events}` : prompt;
       ...groups.length > 1 ? { computers: settingsSubscriptionsComputers() } : {},
       groups,
       marks: [
-        ...every.some((row) => row.marks.includes(CREW_PREFERRED_MARK)) ? [{ mark: CREW_PREFERRED_MARK, words: SUBSCRIPTIONS_WORDS.crewPreferredMarkTitle }] : [],
-        ...every.some((row) => row.marks.includes(SUBSCRIPTIONS_WORDS.firstmateAccountTag)) ? [
+        ...every.some((row) => row.marks.includes(STUDIO_PREFERRED_MARK)) ? [{ mark: STUDIO_PREFERRED_MARK, words: SUBSCRIPTIONS_WORDS.studioPreferredMarkTitle }] : [],
+        ...every.some((row) => row.marks.includes(SUBSCRIPTIONS_WORDS.gmAccountTag)) ? [
           {
-            mark: SUBSCRIPTIONS_WORDS.firstmateAccountTag,
-            words: SUBSCRIPTIONS_WORDS.firstmateAccountTagTitle
+            mark: SUBSCRIPTIONS_WORDS.gmAccountTag,
+            words: SUBSCRIPTIONS_WORDS.gmAccountTagTitle
           }
         ] : []
       ],
@@ -34166,7 +34168,7 @@ ${events}` : prompt;
         ...rule.state === "draft" && !rule.stopped ? [AUTOMATION_SHEET_WORDS.draftNote] : [],
         ...rule.runbook ? [automationRunbookNote(rule.runbook)] : [],
         // A rule from a repository's files names its file below instead.
-        ...rule.captainRequested || rule.source ? [] : [PHONE_SETTINGS_WORDS.byFirstMate],
+        ...rule.personRequested || rule.source ? [] : [PHONE_SETTINGS_WORDS.byGm],
         ...fileNotes(rule)
       ],
       facts: [
@@ -34184,7 +34186,7 @@ ${events}` : prompt;
         ...runsNext(rule) ? [{ term: PHONE_SETTINGS_WORDS.nextRun, value: automationNextWords(rule) }] : [],
         ...rule.lastFired !== null ? [{ term: PHONE_SETTINGS_WORDS.lastRan, value: automationDateWords(rule.lastFired) }] : [],
         // The prompt names its scheduled time from the next dates, so it waits for them.
-        ...input.dates === null ? [] : [{ term: settingsAutomationFirstMateGets(), value: prompt, prompt: true }],
+        ...input.dates === null ? [] : [{ term: settingsAutomationGmGets(), value: prompt, prompt: true }],
         ...pendingFacts(rule)
       ],
       ...action ? { action } : {},
@@ -34243,7 +34245,7 @@ ${events}` : prompt;
     const where = whereRows(
       summary.where,
       unit,
-      summary.query.scope === "all" || summary.query.scope === "firstmate"
+      summary.query.scope === "all" || summary.query.scope === "gm"
     );
     const first = summary.days[0]?.date;
     const last = summary.days.at(-1)?.date;
@@ -34295,11 +34297,11 @@ ${events}` : prompt;
         title: settingsUsageWhereHeading(),
         legend: settingsUsageWhereLegend(),
         rows: [
-          ...where.firstmate ? [
+          ...where.gm ? [
             {
-              id: "firstmate",
-              name: SCOPE_WORDS.firstmate,
-              value: formatRecorded(where.firstmate, unit),
+              id: "gm",
+              name: SCOPE_WORDS.gm,
+              value: formatRecorded(where.gm, unit),
               depth: 0
             }
           ] : [],
@@ -34485,7 +34487,7 @@ ${file.after}`);
       // The phone's row has one line beside a runbook it cannot switch: the policy's words ride it.
       ...book.policyOff && !book.error ? { error: settingsRunbooksPersonalPolicy() } : {},
       ...book.policyBlocked && !book.error ? { error: settingsRunbooksBlockedPolicy() } : {},
-      // The policy is the first mate's computer's, and a phone is never that computer, so it names it.
+      // The policy is the GM's computer's, and a phone is never that computer, so it names it.
       ...book.policyLocked && !book.error ? {
         error: hereAs(
           settingsPolicyRefused({

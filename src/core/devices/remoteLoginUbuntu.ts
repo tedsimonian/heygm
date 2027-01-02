@@ -420,7 +420,7 @@ export class RemoteLoginUbuntu {
       return step.refuse("current");
     const secret = options.password ? Buffer.from(options.password, "utf8") : null;
     // The person there is asked for a yes to this update, where its own policy
-    // asks for one, and its crew's work is saved, each once: past the password
+    // asks for one, and its studio's work is saved, each once: past the password
     // question and before the package is sent, or before `work update` when
     // none is installed (docs/managed-policy.md, "A yes on this computer").
     let saved = false;
@@ -487,7 +487,7 @@ export class RemoteLoginUbuntu {
         timeoutMs: this.host.options.sendTimeoutMs ?? SEND_TIMEOUT_MS,
       });
       const outcome = readWorkOutcome(ran.stdout);
-      if (outcome?.firstmate === "updated") {
+      if (outcome?.gm === "updated") {
         if (outcome.background === "unavailable" || outcome.background === "unknown") {
           this.host.options.pairing.noteSystem(device.id, { automaticStartup: outcome.background });
           step.caution([remoteLoginSaid.startup(device, outcome.background)], {

@@ -75,7 +75,7 @@
   "mergeRuleWorkflows": "erforderliche Workflows",
   "mergeSentForReview": "{change} zum Review gesendet; {place} hat {who} gefragt.",
   "mergeSentForReviewUnnamed": "{change} auf {place} zum Review gesendet.",
-  "mergeSetByFirstMate": "Von deinem GM für diese Aufgabe festgelegt.",
+  "mergeSetByGm": "Von deinem GM für diese Aufgabe festgelegt.",
   "mergeSetInProject": "In den Einstellungen dieses Projekts festgelegt.",
   "mergeStartHoldChanged": "Deine Anweisung {id} wurde nach dem Start dieser Aufgabe geändert oder zurückgezogen, daher fragt diese Zusammenführung dich.",
   "mergeStartHoldRisk": "Die Risikobewertungen dieser Änderung erfüllen die Risikoregel deiner Anweisung {id} nicht, daher fragt diese Zusammenführung dich.",

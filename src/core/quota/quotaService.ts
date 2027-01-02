@@ -105,7 +105,7 @@ export class QuotaService {
   /**
    * An account's Keep going on credits switch moved: the last snapshot and
    * its catalog are read again with it, fetching nothing, and pushed again
-   * so routing, the first mate and every surface see it now.
+   * so routing, the GM and every surface see it now.
    */
   restamp(): void {
     if (!this.latestSnapshot) return;

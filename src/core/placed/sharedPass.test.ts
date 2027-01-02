@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { SharedPass } from "./sharedPass";
 
 /**
- * #740 (INF-10486, part listing-off-main-thread): callers that ask while a
+ * #740 (part listing-off-main-thread): callers that ask while a
  * process table pass runs share the next pass, and no caller receives a pass
- * that began before it asked, since a crew shell's claim must see the shell
+ * that began before it asked, since a studio shell's claim must see the shell
  * that started just before it asked.
  *
  * Bounded check on the real SharedPass: every sequence of up to EVENTS

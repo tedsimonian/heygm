@@ -41,7 +41,7 @@ describe("CardService", () => {
     cards.hostCards.raiseHostCard({
       id: "card-consent",
       title: "Add the plugin?",
-      meta: "firstmate",
+      meta: "gm",
       body: "<p>It asks to read your tasks.</p>",
       actions: [{ id: "add", label: "Add it", variant: "primary" }],
     });
@@ -58,70 +58,70 @@ describe("CardService", () => {
     const gatedOn = (id: string) => {
       const row = tasks.capture.openCardTaskFor(id);
       expect(row?.kind).toBe("operation");
-      expect(row?.gate).toEqual({ kind: "captain", ref: id });
+      expect(row?.gate).toEqual({ kind: "person", ref: id });
     };
-    cards.hostCards.addFirstmatePauseCard({
+    cards.hostCards.addGmPauseCard({
       pause: "refused",
       body: "Claude is not answering your GM right now.",
       accountId: "acct_claude",
       providerName: "Claude",
     });
-    cards.hostCards.addFirstmatePauseCard({
+    cards.hostCards.addGmPauseCard({
       pause: "signed_out",
       body: "Claude needs you to sign in again.",
       accountId: "acct_claude",
       providerName: "Claude",
     });
-    cards.hostCards.addFirstmatePauseCard({
+    cards.hostCards.addGmPauseCard({
       pause: "no_headroom",
       body: "Move?",
       providerName: "Claude",
       move: { providerId: "openai-codex", providerName: "Codex" },
     });
-    cards.hostCards.addFirstmateMoveBackCard({
+    cards.hostCards.addGmMoveBackCard({
       providerId: "anthropic-claude",
       providerName: "Claude",
       body: "Claude can serve your GM again.",
     });
     const ids = [
-      "card-fm-refused",
-      "card-fm-no-headroom",
-      "card-fm-flagship-move",
-      "card-fm-move-back",
+      "card-gm-refused",
+      "card-gm-no-headroom",
+      "card-gm-flagship-move",
+      "card-gm-move-back",
     ];
     for (const id of ids) gatedOn(id);
-    expect(cards.get("card-fm-no-headroom")?.title).toBe("Your GM needs you to sign in again");
+    expect(cards.get("card-gm-no-headroom")?.title).toBe("Your GM needs you to sign in again");
 
     // The pause is over: its three cards and their rows go; the way back's card stays.
-    cards.hostCards.withdrawFirstmatePauseCards("serves again");
+    cards.hostCards.withdrawGmPauseCards("serves again");
     for (const id of ids.slice(0, 3)) {
       expect(cards.has(id)).toBe(false);
       expect(tasks.capture.openCardTaskFor(id)).toBeUndefined();
     }
-    gatedOn("card-fm-move-back");
-    cards.hostCards.withdrawHostCard("card-fm-move-back", "moved");
-    expect(tasks.capture.openCardTaskFor("card-fm-move-back")).toBeUndefined();
+    gatedOn("card-gm-move-back");
+    cards.hostCards.withdrawHostCard("card-gm-move-back", "moved");
+    expect(tasks.capture.openCardTaskFor("card-gm-move-back")).toBeUndefined();
   });
 
   // The design skill's footer rule: the card's one primary is its default,
-  // drawn at the right edge, so ⌘1 finds it (INF-404).
+  // drawn at the right edge, so ⌘1 finds it.
   it("marks each paused-seat card's one primary as its default", () => {
     const { make } = setup();
     const cards = make();
-    cards.hostCards.addFirstmatePauseCard({
+    cards.hostCards.addGmPauseCard({
       pause: "refused",
       body: "Claude is not answering your GM right now.",
       accountId: "acct_claude",
       providerName: "Claude",
     });
-    cards.hostCards.addFirstmatePauseCard({
+    cards.hostCards.addGmPauseCard({
       pause: "signed_out",
       body: "Move?",
       accountId: "acct_claude",
       providerName: "Claude",
       move: { providerId: "openai-codex", providerName: "Codex" },
     });
-    cards.hostCards.addFirstmatePauseCard({
+    cards.hostCards.addGmPauseCard({
       pause: "no_headroom",
       body: "Out.",
       providerName: "Codex",
@@ -131,52 +131,52 @@ describe("CardService", () => {
         .get(id)
         ?.actions.filter((action) => action.default)
         .map((action) => [action.id, action.variant]);
-    expect(defaults("card-fm-refused")).toEqual([["try-again", "primary"]]);
-    expect(defaults("card-fm-flagship-move")).toEqual([["move-flagship", "primary"]]);
-    expect(defaults("card-fm-no-headroom")).toEqual([["open-settings", "primary"]]);
+    expect(defaults("card-gm-refused")).toEqual([["try-again", "primary"]]);
+    expect(defaults("card-gm-flagship-move")).toEqual([["move-flagship", "primary"]]);
+    expect(defaults("card-gm-no-headroom")).toEqual([["open-settings", "primary"]]);
   });
 
   it("revises a paused-seat card in place when its words change, and never re-raises a dismissed one on revise (review S3)", () => {
     const { tasks, make } = setup();
     const cards = make();
-    cards.hostCards.addFirstmatePauseCard({
+    cards.hostCards.addGmPauseCard({
       pause: "no_headroom",
       body: "Out.",
       providerName: "Codex",
     });
-    const row = tasks.capture.openCardTaskFor("card-fm-no-headroom");
-    cards.hostCards.addFirstmatePauseCard({
+    const row = tasks.capture.openCardTaskFor("card-gm-no-headroom");
+    cards.hostCards.addGmPauseCard({
       pause: "signed_out",
       body: "Personal needs you to sign in again.",
       accountId: "acct",
       providerName: "Codex",
     });
-    const revised = cards.get("card-fm-no-headroom");
+    const revised = cards.get("card-gm-no-headroom");
     expect(revised?.title).toBe("Your GM needs you to sign in again");
     expect(revised?.actions.map((action) => action.id)).toEqual(["sign-in"]);
     // One question, revised: its row is the same row.
-    expect(tasks.capture.openCardTaskFor("card-fm-no-headroom")?.id).toBe(row?.id);
+    expect(tasks.capture.openCardTaskFor("card-gm-no-headroom")?.id).toBe(row?.id);
 
-    cards.hostCards.withdrawFirstmatePauseCards("dismissed");
-    cards.hostCards.addFirstmatePauseCard(
+    cards.hostCards.withdrawGmPauseCards("dismissed");
+    cards.hostCards.addGmPauseCard(
       { pause: "no_headroom", body: "Out.", providerName: "Codex" },
       { reviseOnly: true },
     );
-    expect(cards.has("card-fm-no-headroom")).toBe(false);
+    expect(cards.has("card-gm-no-headroom")).toBe(false);
   });
 
-  // Intent: INF-9313 part 1 — the move-back offer declares Move back as its
+  // Intent: The move-back offer declares Move back as its
   // primary default and Stay on <current provider> as its declines choice.
   it("gives the move-back card both Move back and Stay on the current provider", () => {
     const { make } = setup();
     const cards = make();
-    cards.hostCards.addFirstmateMoveBackCard({
+    cards.hostCards.addGmMoveBackCard({
       providerId: "openai-codex",
       providerName: "Codex",
       currentProviderName: "Claude",
       body: "Codex can serve your GM again. Your GM stays on Claude until you choose.",
     });
-    const card = cards.get("card-fm-move-back");
+    const card = cards.get("card-gm-move-back");
     expect(card?.title).toBe("Move your GM back to Codex?");
     expect(card?.actions).toEqual([
       {
@@ -195,12 +195,12 @@ describe("CardService", () => {
       },
     ]);
 
-    cards.hostCards.withdrawHostCard("card-fm-move-back", "done");
-    cards.hostCards.addFirstmateMoveBackCard({
+    cards.hostCards.withdrawHostCard("card-gm-move-back", "done");
+    cards.hostCards.addGmMoveBackCard({
       providerId: "openai-codex",
       providerName: "Codex",
       body: "Codex can serve your GM again.",
     });
-    expect(cards.get("card-fm-move-back")?.actions[1]?.label).toBe("Stay on current provider");
+    expect(cards.get("card-gm-move-back")?.actions[1]?.label).toBe("Stay on current provider");
   });
 });

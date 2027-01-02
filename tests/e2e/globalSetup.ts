@@ -23,8 +23,8 @@ import { runDir, tidyRunEvidence } from "./runEvidence";
 export default async function globalSetup(config: FullConfig): Promise<() => Promise<void>> {
   leaveRunnerSession();
   holdRunnerGitSettings();
-  // INF-1541 piece 4 and INF-1664: a local run waits in its computer's load line and holds its
-  // place to the end; in CI, or in a shell with no line, it starts at once (INF-2137).
+  // A local run waits in its computer's load line and holds its
+  // place to the end; in CI, or in a shell with no line, it starts at once.
   const runPlace = await takeHeavyRunPlace("journeys", { workers: config.workers });
   // Voice journeys need the runner to open the microphone (tests/e2e/micPreflight.ts).
   await checkMicrophone();

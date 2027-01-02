@@ -36,7 +36,7 @@ import {
 } from "../src/shared/cards.ts";
 
 /** The episode record's schema: a reader treats another version by its own rules. */
-export const HUMAN_SUPERVISION_SCHEMA = "fm3000.human-supervision.episode/1";
+export const HUMAN_SUPERVISION_SCHEMA = "heygm.human-supervision.episode/1";
 export const HUMAN_SUPERVISION_NORMALIZER = 1;
 
 export const HUMAN_SUPERVISION_FILE = "human-supervision.jsonl";
@@ -417,7 +417,7 @@ const RECORDING_EXTENSIONS = ["mp4", "gif"] as const;
 
 /**
  * Where a picture's or a demo recording's verified copy lives, contained in
- * the userData it was read from: `crewmates/<taskId>/cards/<id>.<ext>`. A
+ * the userData it was read from: `helpers/<taskId>/cards/<id>.<ext>`. A
  * name that is not a minted id, or a file that resolves outside, is never read.
  */
 function pictureSource(
@@ -430,7 +430,7 @@ function pictureSource(
   if (!taskId) return { missing: "invalid-id" };
   const root = resolve(userDataDir);
   for (const extension of extensions) {
-    const candidate = join(root, "crewmates", taskId, "cards", `${id}.${extension}`);
+    const candidate = join(root, "helpers", taskId, "cards", `${id}.${extension}`);
     if (!existsSync(candidate)) continue;
     const real = realpathSync(candidate);
     const within = relative(realpathSync(root), real);
@@ -465,7 +465,7 @@ function eligibilityOf(
 ): EpisodeInteraction["eligibility"] {
   const questions = interaction.questions;
   return {
-    human_source: interaction.actor === "captain" && interaction.source === "chrome",
+    human_source: interaction.actor === "person" && interaction.source === "chrome",
     display_matched: interaction.display?.fidelity === "matched",
     questions: questions
       ? questions.length === 0
@@ -797,7 +797,7 @@ export function buildHumanSupervision(input: {
         : { ...card, chosen_action: card.chosen_action };
     const ending = ended && rowEnding(ended, declaredIds);
     // A row saved with its typed ending says who ended it; an older one is
-    // read by its spelling, where a declared id is the captain's pick.
+    // read by its spelling, where a declared id is the person's pick.
     const typed = ended !== undefined && typedRowEnding(ended) !== undefined;
     const chosen = ending && declaredChoice(ending, declaredIds);
     const interactions: EpisodeInteraction[] = [];
@@ -809,7 +809,7 @@ export function buildHumanSupervision(input: {
         // The final row cannot say through what or which version was on
         // the stage, nor, before its typed ending, who clicked: those are
         // unknown, never assumed.
-        actor: typed ? "captain" : "unknown",
+        actor: typed ? "person" : "unknown",
         source: "unknown",
         offer_id: null,
         basis: "legacy-final-row" as const,

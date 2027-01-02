@@ -150,7 +150,7 @@ One row for each mood the game moves between. Record each track with its mood's 
 | --- | --- | --- | --- |
 `;
 
-/** A mistake the crewmate can put right; its message is what the command prints. */
+/** A mistake the helper can put right; its message is what the command prints. */
 export class AssetRefusal extends Error {}
 
 function firstIssue(error: z.ZodError): string {
@@ -241,7 +241,7 @@ const LOCK_FILE = "art/.assets.lock";
 const LOCK_STALE_MS = 90_000;
 
 /**
- * Runs one change to the records alone. Crewmates add several assets at
+ * Runs one change to the records alone. Helpers add several assets at
  * once, each from a process of its own, and the last to write would
  * otherwise drop the others' records.
  */

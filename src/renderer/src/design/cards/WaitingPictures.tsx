@@ -18,7 +18,7 @@ import { PictureViewer, type ViewerPicture } from "./PictureViewer";
  * thumbnail, or Tab reaching it, shows a peek above the box; a press, Enter
  * or Space opens the picture in the viewer, which pages the box's pictures
  * and takes one out with Remove from message. The main and overlay message
- * box, a card's reply row and the Crewmate tab box draw this same row.
+ * box, a card's reply row and the Helper tab box draw this same row.
  */
 
 /** The peek's picture fits within this box at its own shape (the design skill's VoiceInput, "The peek"). */

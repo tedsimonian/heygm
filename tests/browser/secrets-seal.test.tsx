@@ -15,18 +15,18 @@ test("the restart card and Settings warn about lost approvals before confirming 
   const home = freshHome();
   const computer = "Build server";
   const locked = {
-    ...(home["inf:secrets:view"] as SecretsView),
+    ...(home["gm:secrets:view"] as SecretsView),
     availability: "unavailable",
     seal: "recover",
   } as const;
   const bridge = fakeBridge({
     ...home,
-    "inf:secrets:shown": {
+    "gm:secrets:shown": {
       shown: true,
       restartLock: { id: crypto.randomUUID(), computer, takesPassword: true, seal: "recover" },
     },
-    "inf:secrets:view": locked,
-    "inf:secrets:action": { ...locked, message: SECRETS_KEYRING_WORDS.wrong(computer) },
+    "gm:secrets:view": locked,
+    "gm:secrets:action": { ...locked, message: SECRETS_KEYRING_WORDS.wrong(computer) },
   });
   await openWindow(bridge);
   const card = page.getByRole("region", { name: m.secretsRestartTitle({ computer }), exact: true });
@@ -45,12 +45,12 @@ test("the restart card and Settings warn about lost approvals before confirming 
   };
   await send();
   await expect.element(card).toHaveTextContent(SECRETS_KEYRING_WORDS.wrong(computer));
-  bridge.answer("inf:secrets:shown", { shown: true });
-  bridge.push("inf:secrets:changed", {});
+  bridge.answer("gm:secrets:shown", { shown: true });
+  bridge.push("gm:secrets:changed", {});
   await expect.element(card).not.toBeInTheDocument();
   await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));
   await openSettingsPlace("keys-kept");
   await send();
   const recovery = [{ kind: "unlock", password: { value: attempt, create: false, recover: true } }];
-  await expect.poll(() => bridge.requests("inf:secrets:action")).toEqual([recovery, recovery]);
+  await expect.poll(() => bridge.requests("gm:secrets:action")).toEqual([recovery, recovery]);
 });

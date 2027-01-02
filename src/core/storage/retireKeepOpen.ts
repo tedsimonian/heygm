@@ -54,7 +54,7 @@ export function retireKeepOpen(db: AppDatabase): void {
 
 type LegacyExplain = {
   kind: "card-explain";
-  to: "firstmate" | "crewmate";
+  to: "gm" | "helper";
   source?: "chrome" | "frame";
   card: { id: string; title: string };
   choice: { id: string; label: string; value?: string; answers?: CardAnswer[] };
@@ -80,5 +80,5 @@ function frozenExplain(facts: LegacyExplain): string {
     ? `\n${facts.source === "frame" ? "The script submitted answers" : "The user's answers"} to the card's questions:\n${lines.join("\n")}`
     : "";
   const ask = `${facts.source === "frame" ? "a script" : "the user"} chose "${choice.label}" (${choice.id}) on card "${facts.card.title}" (${facts.card.id}). The card stays open: revise it with emit_card under the same id, keeping its decision and default.${value}${answers}`;
-  return facts.to === "firstmate" ? `[fm-op] ${ask}` : `Card choice: ${ask}`;
+  return facts.to === "gm" ? `[gm-op] ${ask}` : `Card choice: ${ask}`;
 }

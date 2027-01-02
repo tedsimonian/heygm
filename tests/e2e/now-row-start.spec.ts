@@ -11,10 +11,10 @@ import { expandDock, nowFrame, nowRow, nowRowGroup, openGroup, restOnRow } from 
 import { focusedRegion, focusOn, regionAfter } from "./windowKeys";
 
 /**
- * A backlog row's Start in the Tasks panel (INF-1663, the captain's words:
+ * A backlog row's Start in the Tasks panel (the person's words:
  * "when i mouse hover each task row in the tasks panel in the backlog
  * section, i would love it to give me a start button that can just start
- * it", built as direction A of INF-1662), the way the captain uses it: by
+ * it", built as direction A of an earlier task), the way the person uses it: by
  * keys - → from a focused backlog row reaches its Start, ← goes back, Enter
  * starts the task at once and focus follows its row out of the backlog -
  * and by the pointer, where resting on a row shows its Start, Try again on a
@@ -22,7 +22,7 @@ import { focusedRegion, focusOn, regionAfter } from "./windowKeys";
  * reason, and writes nothing.
  *
  * Data: three backlog tasks on request and the task one of them waits on,
- * one of them a start that could not be made, with the stand-in crewmate.
+ * one of them a start that could not be made, with the stand-in helper.
  * Completion: the task's own record (`tasks.detail`) reads it started, or
  * still open with nothing dispatched.
  */
@@ -103,7 +103,7 @@ test("a backlog row's Start starts its task by keys and by the pointer, and a bl
       await page.keyboard.press("ArrowRight");
       await expect(focused(`[data-now-start="rs-keys"]`)).toHaveCount(1);
       await page.keyboard.press("Enter");
-      // Started at once, with no question: its crewmate begins, and focus
+      // Started at once, with no question: its helper begins, and focus
       // follows its row out of the backlog.
       await expect
         .poll(() => status(page, "rs-keys"), { timeout: 30_000 })
@@ -144,7 +144,7 @@ test("a backlog row's Start starts its task by keys and by the pointer, and a bl
       await restOnRow(page, key("rs-again"));
       await expect(start("rs-again")).toHaveCSS("opacity", "1");
       await expect(start("rs-again")).toHaveText(ROW_TRY_AGAIN_LABEL);
-      // The captain's click gives the panel's page the window's focus;
+      // The person's click gives the panel's page the window's focus;
       // Chromium hands a hidden window's native click to a frame unreliably.
       await focusOn(start("rs-again"));
       await start("rs-again").evaluate((button) => (button as HTMLElement).click());

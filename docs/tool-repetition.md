@@ -1,11 +1,13 @@
 # Completed-operation repetition
 
 Repetition observation counts exact completed operations, not whether work is useful.
-For calls that failed, INF-1996's accepted three-total choice holds: the original result plus two unchanged repeats sends one possible-repetition wake directly to the first mate through the lifecycle router and durable inbox.
-For calls that worked, the wake waits for ten identical completions (INF-6091 finding 4): three identical working reads or polls are usually ordinary work, and alerts at three woke the first mate for nothing.
+For calls that failed,
+an earlier task's accepted three-total choice holds:
+the original result plus two unchanged repeats sends one possible-repetition wake directly to the GM through the lifecycle router and durable inbox.
+For calls that worked, the wake waits for ten identical completions: three identical working reads or polls are usually ordinary work, and alerts at three woke the GM for nothing.
 A work computer that does not say whether its calls failed keeps the count of three.
 `REPETITION_WAKE_AT` in `TaskRepetitionStore` holds these counts.
-The first mate judges the evidence against the original task: prescribed repeated tests, rereads and polling may be legitimate, and steering or interruption stays within the original scope.
+The GM judges the evidence against the original task: prescribed repeated tests, rereads and polling may be legitimate, and steering or interruption stays within the original scope.
 There is no automatic interruption, no-edit judgment, spending cap or quiet-time delay.
 
 ## Source and identity
@@ -53,16 +55,18 @@ A crash therefore retries the same notice identity without incrementing counts o
 This is logical notice deduplication through the existing inbox, not an exactly-once promise about model execution.
 
 A work computer retains observations in the existing numbered outbox before acknowledging its local source.
-It writes a turn's end after a follower pass begun at that end has handed on what it found (`caughtUp`), so the home hears a turn's completed operations before its end, unless something else of the task comes first (`docs/helper.md`).
+It writes a turn's end after a follower pass begun at that end has handed on what it found (`caughtUp`),
+so the home hears a turn's completed operations before its end,
+unless something else of the task comes first (`docs/work-mode.md`).
 `PlacedRequests` already waits at event gaps and rejects duplicate delivery before the home consumes observations.
 The work computer always sends these observations, since it takes work only from a home on its own contract major.
 The home never fingerprints its copied transcript again.
 
-The first mate's wake includes the first/latest inspectable calls, count and elapsed time, plus the latest available ledger reading through the existing usage owner.
+The GM's wake includes the first/latest inspectable calls, count and elapsed time, plus the latest available ledger reading through the existing usage owner.
 It also says whether the repeated calls worked or failed: their results are identical, error flag included, so the latest completion's flag holds for every one of them.
-A repeat of calls that worked is said to have worked, so the first mate does not read it as a failure to stop retrying.
+A repeat of calls that worked is said to have worked, so the GM does not read it as a failure to stop retrying.
 A work computer built before the field (`repetition-outcome`) leaves it out, and the wake then says the outcome is not known rather than guessing.
-That reading is the newest of the crewmate's own requests by reading time, with the last recorded row breaking a tie; the existing task/time usage index serves the lookup.
+That reading is the newest of the helper's own requests by reading time, with the last recorded row breaking a tie; the existing task/time usage index serves the lookup.
 A decision question asked about the task, such as the action review of the repeated call, is booked under the task's id and answers before the call runs, so its row is often the task's newest; it names its question, and the reading leaves it out (`UsageStore.latestForTask`, `docs/usage.md`, "What the ledger records").
 That reading is labeled as a reading, not a lifetime total; absent measurements and cost remain unknown.
 Raw pictures and argument values never appear in the wake.

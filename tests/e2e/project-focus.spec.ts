@@ -14,8 +14,7 @@ import { elsewhereWords } from "../../src/shared/projectFocus";
 import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
-import { crewLooks, waitForFirstmateIdle } from "./crew";
-import { askFirstmate, conversation, conversationView, yourBubble } from "./lastTurn";
+import { askGm, conversation, conversationView, yourBubble } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
@@ -39,50 +38,51 @@ import {
   WORK_POSTURE_QUIET_MARKER,
 } from "./scenarios/backgroundPosture";
 import { cardLeave, cardReply, pager, showCard, shownCard, stageAtRest } from "./stack";
+import { studioLooks, waitForGmIdle } from "./studio";
 import { pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
- * Focusing the window on one project from the top bar (INF-1091, the
- * captain's approved plan and answers, docs/project-focus.md), driven by
+ * Focusing the window on one project from the top bar (the
+ * person's approved plan and answers, docs/project-focus.md), driven by
  * keys as a person with a keyboard drives it: Focus on a project opens the
  * pill's row to the right with focus on the checked pill, the arrows move
  * through it and light the project they rest on, Enter picks and folds the
  * row, Esc folds it back, the Tasks panel lists only the focused project's
  * tasks while the pill's tail says what waits elsewhere, other projects'
- * crew dim on the stage, the focus survives a restart, and Show all
+ * studio dim on the stage, the focus survives a restart, and Show all
  * projects lets it go. Under focus the card stack holds other projects'
- * cards back and Activity hides their lines (INF-1098, the captain's
- * answers to INF-1091's questions 2 and 3), and the Conversation card's
+ * cards back and Activity hides their lines (the person's
+ * answers to an earlier task's questions 2 and 3), and the Conversation card's
  * Everything and Cards views and the strip above the message box keep to it
  * too, while All projects brings every round back. A still click on the pill, and
  * the pointer lighting a project, are the browser test's
  * (tests/browser/project-focus-still-click.test.tsx). Every message to the
- * first mate names the filter (INF-6860): from the main box with a project or
- * All projects picked, under a card, kept by a Crewmate tab /feedback line,
+ * GM names the filter: from the main box with a project or
+ * All projects picked, under a card, kept by a Helper tab /feedback line,
  * and from a paired phone as the phone's own focus, or every project at All
- * projects (INF-2820 piece 2, the captain's answer "messages: focus").
+ * projects (the person's answer "messages: focus").
  */
 
 const PROJECTS = [
-  { repoId: "repo-inf", name: "heygm", key: "INF" },
+  { repoId: "repo-gm", name: "heygm", key: "HGM" },
   { repoId: "repo-web", name: "website", key: "WEB" },
   { repoId: "repo-lab", name: "quota-lab", key: "LAB" },
 ] as const;
 
-/** Four finished crewmates across three projects, each kept on the stage. */
+/** Four finished helpers across three projects, each kept on the stage. */
 const WORK = [
-  { id: "inf-1", title: "Fix the Linux window buttons", repoId: "repo-inf" },
-  { id: "inf-2", title: "Add the retry probe", repoId: "repo-inf" },
+  { id: "gm-1", title: "Fix the Linux window buttons", repoId: "repo-gm" },
+  { id: "gm-2", title: "Add the retry probe", repoId: "repo-gm" },
   { id: "web-1", title: "Refresh the pricing page", repoId: "repo-web" },
   { id: "lab-1", title: "Read the quota ledger again", repoId: "repo-lab" },
 ] as const;
 
-/** The tasks that wait on the captain: one in heygm, one in quota-lab. */
-const WAITS_ON = ["inf-1", "lab-1"] as const;
+/** The tasks that wait on the person: one in heygm, one in quota-lab. */
+const WAITS_ON = ["gm-1", "lab-1"] as const;
 
 /**
  * Send words, from the main message box unless `send` says otherwise, and read
- * the project filter line the first mate's input carried (INF-6860, the captain's "are you aware of the
+ * the project filter line the GM's input carried (the person's "are you aware of the
  * project filter i set at the top of the desktop app?").
  */
 async function filterLineFor(
@@ -96,7 +96,7 @@ async function filterLineFor(
 ): Promise<unknown> {
   const { page, mockProvider } = launched;
   if (!mockProvider) throw new Error("The journey launches with the mock provider");
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
   const before = mockProvider.requestBodies().length;
   await send();
   // The input that carries these words, not a wake served beside it.
@@ -148,7 +148,7 @@ function seed(
   for (const work of WORK.filter((w) => repoIds.has(w.repoId))) {
     const worktreeDir = join(userDataDir, "worktrees", work.id);
     mkdirSync(worktreeDir, { recursive: true });
-    // A crewmate that finished and went idle: on the stage, with its model's name.
+    // A helper that finished and went idle: on the stage, with its model's name.
     seedTask(tasks, {
       ...work,
       status: "completed",
@@ -156,7 +156,7 @@ function seed(
       model: { provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID },
     });
   }
-  // A step only the captain can take, set aside: its row waits on the captain.
+  // A step only the person can take, set aside: its row waits on the person.
   for (const source of WAITS_ON.filter((id) =>
     WORK.some((w) => w.id === id && repoIds.has(w.repoId)),
   )) {
@@ -181,19 +181,19 @@ function seed(
       true,
     );
   }
-  for (const row of tasks.listOpen().filter((r) => r.delivery?.captainAction)) {
-    tasks.delivery.presentCaptainAction(row.id);
-    tasks.delivery.deferCaptainAction(row.id);
+  for (const row of tasks.listOpen().filter((r) => r.delivery?.personAction)) {
+    tasks.delivery.presentPersonAction(row.id);
+    tasks.delivery.deferPersonAction(row.id);
   }
   db.close();
 }
 
 /** A decision on a task in each project, and one about no task, raised before the window opens. */
 const CARDS = [
-  { id: "card-inf", taskId: "inf-2", title: "Which test owns the flaky retry?" },
+  { id: "card-gm", taskId: "gm-2", title: "Which test owns the flaky retry?" },
   { id: "card-web", taskId: "web-1", title: "Merge the new pricing page?" },
   { id: "card-lab", taskId: "lab-1", title: "Which ledger row is right?" },
-  { id: "card-mate", title: "Read the release notes before the alpha?" },
+  { id: "card-gm", title: "Read the release notes before the alpha?" },
 ] as const;
 
 function seedCards(userDataDir: string): void {
@@ -203,9 +203,9 @@ function seedCards(userDataDir: string): void {
   CARDS.forEach((card, order) => {
     cards.upsert({
       ...card,
-      author: "taskId" in card ? "crewmate" : "firstmate",
+      author: "taskId" in card ? "helper" : "gm",
       priority: 50,
-      meta: "taskId" in card ? "crewmate" : "Firstmate",
+      meta: "taskId" in card ? "helper" : "GM",
       body: `<p>${card.title}</p>`,
       actions: [
         { id: "yes", label: "Yes", default: true },
@@ -233,10 +233,10 @@ function listedKeys(page: Page): Promise<(string | null)[]> {
     .evaluateAll((rows) => rows.map((row) => row.getAttribute("data-now-key")).sort());
 }
 
-/** How lit a crewmate's model name is on the stage: its anchor's opacity. */
-function crewLight(page: Page, taskId: string): Promise<number> {
+/** How lit a helper's model name is on the stage: its anchor's opacity. */
+function studioLight(page: Page, taskId: string): Promise<number> {
   return page
-    .locator(`[data-crew-model-anchor="${taskId}"]`)
+    .locator(`[data-studio-model-anchor="${taskId}"]`)
     .evaluate((anchor) => Number((anchor as HTMLElement).style.opacity || "1"));
 }
 
@@ -261,12 +261,13 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
         .map((task) => task.key)
         .sort();
     const everyKey = await keysOf(null);
-    const infKeys = await keysOf("INF");
+    const gmKeys = await keysOf("HGM");
     await expandDock(page, "now");
     await expect.poll(() => listedKeys(page)).toEqual(everyKey);
     await expect(pill(page)).toContainText("All projects");
     await expect(pill(page)).toHaveAttribute("aria-expanded", "false");
-    for (const work of WORK) await expect.poll(() => crewLight(page, work.id)).toBeGreaterThan(0.6);
+    for (const work of WORK)
+      await expect.poll(() => studioLight(page, work.id)).toBeGreaterThan(0.6);
 
     await test.step("Focus on a project opens the row on the checked pill, and the arrows light the project they rest on", async () => {
       await pressWindowKey(app, "p", ["meta", "shift"]);
@@ -274,9 +275,9 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       await expect(option(page, "all")).toBeFocused();
       await expect(option(page, "all")).toHaveAttribute("aria-checked", "true");
       await page.keyboard.press("ArrowRight");
-      await expect(option(page, "INF")).toBeFocused();
-      await expect.poll(() => crewLight(page, "lab-1")).toBeLessThan(0.4);
-      await expect.poll(() => crewLight(page, "inf-2")).toBeGreaterThan(0.6);
+      await expect(option(page, "HGM")).toBeFocused();
+      await expect.poll(() => studioLight(page, "lab-1")).toBeLessThan(0.4);
+      await expect.poll(() => studioLight(page, "gm-2")).toBeGreaterThan(0.6);
       await expect.poll(() => listedKeys(page)).toEqual(everyKey);
     });
 
@@ -285,24 +286,24 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       await expect(row(page)).toHaveCount(0);
       await expect(pill(page)).toBeFocused();
       await expect(pill(page)).toContainText("All projects");
-      await expect.poll(() => crewLight(page, "lab-1")).toBeGreaterThan(0.6);
+      await expect.poll(() => studioLight(page, "lab-1")).toBeGreaterThan(0.6);
     });
 
-    await test.step("Enter on a project picks it: the row folds, Tasks lists only its tasks and the others' crew dim", async () => {
+    await test.step("Enter on a project picks it: the row folds, Tasks lists only its tasks and the others' studio dim", async () => {
       await pressKey(pill(page), "Enter");
       await expect(row(page)).toBeVisible();
       await expect(option(page, "all")).toBeFocused();
       await page.keyboard.press("ArrowRight");
-      await expect(option(page, "INF")).toBeFocused();
+      await expect(option(page, "HGM")).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(row(page)).toHaveCount(0);
       await expect(pill(page)).toContainText("heygm");
       await expect(pill(page)).toHaveAttribute("data-pf-focused", "");
-      await expect.poll(() => listedKeys(page)).toEqual(infKeys);
+      await expect.poll(() => listedKeys(page)).toEqual(gmKeys);
       await expect(page.locator("[data-project-focus-elsewhere]")).toHaveText(elsewhereWords(1));
-      await expect.poll(() => crewLight(page, "lab-1")).toBeLessThan(0.4);
-      await expect.poll(() => crewLight(page, "web-1")).toBeLessThan(0.4);
-      await expect.poll(() => crewLight(page, "inf-1")).toBeGreaterThan(0.6);
+      await expect.poll(() => studioLight(page, "lab-1")).toBeLessThan(0.4);
+      await expect.poll(() => studioLight(page, "web-1")).toBeLessThan(0.4);
+      await expect.poll(() => studioLight(page, "gm-1")).toBeGreaterThan(0.6);
     });
 
     await test.step("the focus survives a restart", async () => {
@@ -311,13 +312,13 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       ({ app, page } = launched);
       await expect(pill(page)).toContainText("heygm");
       await expandDock(page, "now");
-      await expect.poll(() => listedKeys(page)).toEqual(infKeys);
+      await expect.poll(() => listedKeys(page)).toEqual(gmKeys);
     });
 
     await test.step("a message from the main box names the focused project as the filter", async () => {
       expect(await filterLineFor(launched, "Fix the login bug")).toEqual(
         expect.stringMatching(
-          /^INF "heygm" - the project filter at the top of the user's window\./,
+          /^HGM "heygm" - the project filter at the top of the user's window\./,
         ),
       );
     });
@@ -327,7 +328,7 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       await expect(pill(page)).toContainText("All projects");
       await expect(pill(page)).not.toHaveAttribute("data-pf-focused", "");
       await expect.poll(() => listedKeys(page)).toEqual(everyKey);
-      await expect.poll(() => crewLight(page, "lab-1")).toBeGreaterThan(0.6);
+      await expect.poll(() => studioLight(page, "lab-1")).toBeGreaterThan(0.6);
     });
 
     await test.step("a message with All projects picked says All projects", async () => {
@@ -355,24 +356,24 @@ test("under focus the stack holds other projects' cards back and Activity hides 
       .toBe(WORK.length + WAITS_ON.length);
     await expect(pager(page, CARDS.length)).toBeVisible();
     await expandDock(page, "activity");
-    await expect.poll(() => feedProjects(page)).toEqual(["INF", "LAB", "WEB"]);
+    await expect.poll(() => feedProjects(page)).toEqual(["HGM", "LAB", "WEB"]);
 
     await test.step("focusing on heygm holds the other projects' cards back and hides their lines", async () => {
       await pressWindowKey(app, "p", ["meta", "shift"]);
       await expect(option(page, "all")).toBeFocused();
       await page.keyboard.press("ArrowRight");
-      await expect(option(page, "INF")).toBeFocused();
+      await expect(option(page, "HGM")).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(row(page)).toHaveCount(0);
-      // heygm's card and the first mate's own stay; nothing was closed.
+      // heygm's card and the GM's own stay; nothing was closed.
       await expect(pager(page, 2)).toBeVisible();
       await showCard(page, CARDS[0].title);
       await showCard(page, CARDS[3].title);
       expect((await openCards()).sort()).toEqual(CARDS.map((card) => card.id).sort());
-      await expect.poll(() => feedProjects(page)).toEqual(["INF"]);
+      await expect.poll(() => feedProjects(page)).toEqual(["HGM"]);
     });
 
-    await test.step("a reply under the first mate's card carries the focused project as the filter", async () => {
+    await test.step("a reply under the GM's card carries the focused project as the filter", async () => {
       await showCard(page, CARDS[3].title);
       const words = "Only the heygm ones";
       expect(
@@ -382,49 +383,49 @@ test("under focus the stack holds other projects' cards back and Activity hides 
         }),
       ).toEqual(
         expect.stringMatching(
-          /^INF "heygm" - the project filter at the top of the user's window\./,
+          /^HGM "heygm" - the project filter at the top of the user's window\./,
         ),
       );
     });
 
-    await test.step("a Crewmate tab /feedback line, which states no filter, keeps the reply's", async () => {
+    await test.step("a Helper tab /feedback line, which states no filter, keeps the reply's", async () => {
       const words = `${FEEDBACK_WORD} The retry probe stalls`;
       expect(
         await filterLineFor(launched, words, () =>
-          page.evaluate((text) => window.heygm.task.steer("inf-2", text), words),
+          page.evaluate((text) => window.heygm.task.steer("gm-2", text), words),
         ),
       ).toEqual(
         expect.stringMatching(
-          /^INF "heygm" - the project filter at the top of the user's window\./,
+          /^HGM "heygm" - the project filter at the top of the user's window\./,
         ),
       );
     });
 
     await test.step("a message from a paired phone says the phone's own focus, whatever the window picked", async () => {
-      // INF-2820 piece 2, the captain's answer "messages: focus": a phone focused on a project names it; at All
-      // projects it covers every project (INF-6860: "Every project: say it came from the phone, which shows them all").
+      // The person's answer "messages: focus": a phone focused on a project names it; at All
+      // projects it covers every project ("Every project: say it came from the phone, which shows them all").
       const { link } = await page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
       const phone = await connectClient(
         await claimLink(link, { kind: "mac", name: "A phone", system: "ios" }),
       );
       try {
-        const infId = (await page.evaluate(() => window.heygm.tasks.board())).projects.find(
-          (project) => project.key === "INF",
+        const gmId = (await page.evaluate(() => window.heygm.tasks.board())).projects.find(
+          (project) => project.key === "HGM",
         )?.id;
-        if (!infId) throw new Error("The board lists the heygm project");
+        if (!gmId) throw new Error("The board lists the heygm project");
         const focused = "What waits on me today? focused";
         expect(
           await filterLineFor(launched, focused, () =>
-            phone.invoke("inf:converse", [{ text: focused, focusedProjectId: infId }]),
+            phone.invoke("gm:converse", [{ text: focused, focusedProjectId: gmId }]),
           ),
         ).toEqual(
           expect.stringMatching(
-            /^INF "heygm" - the project filter on the user's phone, which they wrote from\./,
+            /^HGM "heygm" - the project filter on the user's phone, which they wrote from\./,
           ),
         );
         const all = "What waits on me today? all";
         expect(
-          await filterLineFor(launched, all, () => phone.invoke("inf:converse", [{ text: all }])),
+          await filterLineFor(launched, all, () => phone.invoke("gm:converse", [{ text: all }])),
         ).toEqual(
           expect.stringMatching(
             /^every project - the user's latest message came from their phone, whose project filter is at All projects/,
@@ -441,7 +442,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
       await expect(pager(page, CARDS.length)).toBeVisible();
       await showCard(page, CARDS[1].title);
       await showCard(page, CARDS[2].title);
-      await expect.poll(() => feedProjects(page)).toEqual(["INF", "LAB", "WEB"]);
+      await expect.poll(() => feedProjects(page)).toEqual(["HGM", "LAB", "WEB"]);
     });
   } finally {
     await launched.close();
@@ -470,7 +471,7 @@ function stripCards(page: Page): Promise<(string | null)[]> {
 }
 
 test("under focus the Conversation card and the strip keep to the focused project, and All projects brings every round back", async () => {
-  // The captain's words: "Project selection should consistently scope the
+  // The person's words: "Project selection should consistently scope the
   // entire workspace to the selected project, including conversation
   // history, pending decisions, answered cards ... Selecting All projects
   // should restore the global view."
@@ -485,10 +486,10 @@ test("under focus the Conversation card and the strip keep to the focused projec
       .poll(async () => (await page.evaluate(() => window.heygm.tasks.board())).tasks.length)
       .toBe(WORK.length + WAITS_ON.length);
     await expect(pager(page, CARDS.length)).toBeVisible();
-    const [infCard, webCard, labCard, mateCard] = CARDS;
+    const [appCard, webCard, labCard, gmCard] = CARDS;
     const message = "How far along is the pricing page?";
     const openConversation = async () => {
-      await runFromSearch(app, page, "firstmate.reply");
+      await runFromSearch(app, page, "gm.reply");
       await expect(conversation(page)).toBeVisible();
       await conversationView(page, m.shellConversationEverything()).click();
       await expect(conversation(page)).toHaveAttribute("data-conversation", "everything");
@@ -499,10 +500,10 @@ test("under focus the Conversation card and the strip keep to the focused projec
       await stageAtRest(page);
     };
 
-    await test.step("with All projects the captain sends a message, replies under the website card and presses Not yet on the quota-lab card", async () => {
-      await askFirstmate(page, message, 60_000);
+    await test.step("with All projects the person sends a message, replies under the website card and presses Not yet on the quota-lab card", async () => {
+      await askGm(page, message, 60_000);
       await showCard(page, webCard.title);
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
       await cardReply(page).field.fill("Use the blue banner on the pricing page");
       await cardReply(page).send.click();
       await expect
@@ -510,7 +511,7 @@ test("under focus the Conversation card and the strip keep to the focused projec
           readSavedData(
             userDataDir,
             (db) =>
-              db.prepare("SELECT card_id FROM card_messages WHERE who = 'captain'").all() as {
+              db.prepare("SELECT card_id FROM card_messages WHERE who = 'person'").all() as {
                 card_id: string;
               }[],
           ),
@@ -522,7 +523,7 @@ test("under focus the Conversation card and the strip keep to the focused projec
         .getByRole("button", { name: "Not yet", exact: true })
         .click();
       await expect(shownCard(page, labCard.title)).toHaveCount(0);
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
       await expect.poll(() => stripCards(page)).toEqual([labCard.id]);
     });
 
@@ -530,17 +531,17 @@ test("under focus the Conversation card and the strip keep to the focused projec
       await pressWindowKey(app, "p", ["meta", "shift"]);
       await expect(option(page, "all")).toBeFocused();
       await page.keyboard.press("ArrowRight");
-      await expect(option(page, "INF")).toBeFocused();
+      await expect(option(page, "HGM")).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(pill(page)).toContainText("heygm");
       // Each check stands alone, so one run says every surface that still shows another project.
       const soft = expect.configure({ soft: true });
       await openConversation();
-      // The message the first mate filed as a question in Scratch is about no project, so it stays.
+      // The message the GM filed as a question in Scratch is about no project, so it stays.
       await soft(conversation(page).locator("[data-conversation-you]")).toHaveText([message]);
       soft(await conversationCards(page)).toEqual([]);
       await conversationView(page, m.shellConversationCards()).click();
-      await soft.poll(() => conversationCards(page, "waiting")).toEqual([mateCard.id, infCard.id]);
+      await soft.poll(() => conversationCards(page, "waiting")).toEqual([gmCard.id, appCard.id]);
       soft(await conversationCards(page, "answered")).toEqual([]);
       await closeConversation();
       // The quota-lab press was the newest round; under focus the message is.
@@ -557,7 +558,7 @@ test("under focus the Conversation card and the strip keep to the focused projec
       await conversationView(page, m.shellConversationCards()).click();
       await expect
         .poll(() => conversationCards(page, "waiting"))
-        .toEqual([mateCard.id, webCard.id, infCard.id]);
+        .toEqual([gmCard.id, webCard.id, appCard.id]);
       expect(await conversationCards(page, "answered")).toEqual([labCard.id]);
       await closeConversation();
     });
@@ -567,8 +568,8 @@ test("under focus the Conversation card and the strip keep to the focused projec
 });
 
 test("with one project and an idle workspace the top bar shows no pill, and a workspace task gives the workspace one", async () => {
-  // INF-1292: one project of yours plus the app's own workspace showed the
-  // pill; the captain chose "while it has a task the Tasks panel lists, as
+  // One project of yours plus the app's own workspace showed the
+  // pill; the person chose "while it has a task the Tasks panel lists, as
   // Scratch does".
   test.setTimeout(180_000);
   const userDataDir = scratchDir("heygm-project-focus-one-");
@@ -581,7 +582,7 @@ test("with one project and an idle workspace the top bar shows no pill, and a wo
     // The app registered its own workspace, and the board says which it is.
     const workspace = (await board()).projects.find((p) => p.repo?.kind === "personal");
     expect(workspace?.repo?.name).toBe("personal");
-    await expect(page.locator("[data-crew-model-anchor]")).toHaveCount(2);
+    await expect(page.locator("[data-studio-model-anchor]")).toHaveCount(2);
     await expect(pill(page)).toHaveCount(0);
 
     await test.step("a task in the workspace's backlog gives it a pill beside the project's", async () => {
@@ -604,7 +605,7 @@ test("with one project and an idle workspace the top bar shows no pill, and a wo
       await pressWindowKey(app, "p", ["meta", "shift"]);
       await expect(row(page)).toBeVisible();
       await expect(option(page, workspace?.key ?? "")).toBeVisible();
-      await expect(option(page, "INF")).toBeVisible();
+      await expect(option(page, "HGM")).toBeVisible();
       await expect(page.locator("[data-project-focus-option]")).toHaveCount(3);
     });
   } finally {
@@ -613,8 +614,8 @@ test("with one project and an idle workspace the top bar shows no pill, and a wo
 });
 
 /**
- * In heygm: a crewmate waiting on its checks, one with nothing
- * continuing, and one whose decision waits on the captain.
+ * In heygm: a helper waiting on its checks, one with nothing
+ * continuing, and one whose decision waits on the person.
  */
 function seedSplit(userDataDir: string): void {
   const db = openDatabase(userDataDir);
@@ -640,7 +641,7 @@ function seedSplit(userDataDir: string): void {
   ] as const) {
     const worktreeDir = join(userDataDir, "worktrees", id);
     mkdirSync(worktreeDir, { recursive: true });
-    seedTask(tasks, { id, title, repoId: "repo-inf", status: "idle", worktreeDir });
+    seedTask(tasks, { id, title, repoId: "repo-gm", status: "idle", worktreeDir });
   }
   const head = repo(join(userDataDir, "worktrees", "checks"));
   const sha = execFileSync("git", ["-C", head, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
@@ -654,9 +655,9 @@ function seedSplit(userDataDir: string): void {
   new CardStore(db).upsert({
     id: "card-choice",
     taskId: "choice",
-    author: "crewmate",
+    author: "helper",
     title: "Which map should we use?",
-    meta: "crewmate",
+    meta: "helper",
     body: "<p>Choose the map.</p>",
     priority: 50,
     actions: [
@@ -672,10 +673,10 @@ function seedSplit(userDataDir: string): void {
 const count = (page: Page, which: string): Locator =>
   pill(page).locator(`[data-pf-count="${which}"]`);
 
-test("the pill and the collapsed Tasks summary count crew working now apart from idle Working, as the stage paints them", async () => {
-  // INF-9261's plan, the captain's "Split by color: ember counts crew
+test("the pill and the collapsed Tasks summary count studio working now apart from idle Working, as the stage paints them", async () => {
+  // A plan, the person's "Split by color: ember counts studio
   // working now, cyan the rest": the background job is the one ember
-  // crewmate; the checks wait, banked cyan, and the crewmate with nothing
+  // helper; the checks wait, banked cyan, and the helper with nothing
   // continuing count idle; the decision counts waiting on you.
   test.setTimeout(180_000);
   const userDataDir = scratchDir("heygm-project-focus-split-");
@@ -711,9 +712,9 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
           }
         ).dir,
     );
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
 
-    const pictures = process.env.FM_SPLIT_PICTURES;
+    const pictures = process.env.GM_SPLIT_PICTURES;
     if (pictures) {
       mkdirSync(pictures, { recursive: true });
       await regionShot(pill(page), join(pictures, "pill-folded.png"));
@@ -733,17 +734,17 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
     await expect
       .poll(() => dockSummaryParts(page, "now"))
       .toEqual(["1 waiting", "1 working", "2 idle"]);
-    // The stage shows the job's crewmate at work, and only it; its spoken
-    // count keeps the checks wait among the working (INF-676). The stage
+    // The stage shows the job's helper at work, and only it; its spoken
+    // count keeps the checks wait among the working. The stage
     // is hidden while a card is shown, so the decision is put away first;
-    // it still waits on the captain.
+    // it still waits on the person.
     await cardLeave(page).click();
     await stageAtRest(page);
     await expect(count(page, "waiting")).toHaveText("1");
     await expect
-      .poll(async () => Object.values(await crewLooks(page)).filter((look) => look === "working"))
+      .poll(async () => Object.values(await studioLooks(page)).filter((look) => look === "working"))
       .toHaveLength(1);
-    await expect(page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
+    await expect(page.locator('canvas[data-studio-layer="near"]')).toHaveAttribute(
       "aria-label",
       /2 working/,
     );
@@ -752,14 +753,14 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
     await expect(row(page)).toBeVisible();
     const optionCount = (key: string, which: string) =>
       option(page, key).locator(`[data-pf-count="${which}"]`);
-    await expect(optionCount("INF", "waiting")).toHaveText("1");
-    await expect(optionCount("INF", "working")).toHaveCount(0);
-    await expect(optionCount("INF", "idle")).toHaveText("2");
+    await expect(optionCount("HGM", "waiting")).toHaveText("1");
+    await expect(optionCount("HGM", "working")).toHaveCount(0);
+    await expect(optionCount("HGM", "idle")).toHaveText("2");
     await expect(optionCount("WEB", "working")).toHaveText("1");
     await expect(optionCount("WEB", "idle")).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(row(page)).toHaveCount(0);
-    if (process.env.FM_SPLIT_HERO)
+    if (process.env.GM_SPLIT_HERO)
       await heroShot(app, page, { region: pill(page), name: "project-pill-split-counts" });
   } finally {
     if (jobDir) writeFileSync(join(jobDir, ".posture-release"), "done");
@@ -768,7 +769,7 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
 });
 
 /**
- * INF-12223, the captain's ask: "can panels in heygm be associated with
+ * The person's ask: "can panels in heygm be associated with
  * some projects, so when i use the project filter control at the top, only
  * related panels would show?" Settings → Panels sets Tasks to one project
  * with the projects picker, by keys; a focus on another project takes Tasks
@@ -829,7 +830,7 @@ test("a panel set to one project leaves its rail under a focus on another, says 
     });
 
     await test.step("a focus on heygm takes Tasks off its rail, still mounted, and its row says why", async () => {
-      await pick(page, "INF");
+      await pick(page, "HGM");
       await expect(pill(page)).toContainText("heygm");
       await expect(tasksPanel(page)).toHaveAttribute("data-side-panel-off-rail", "");
       await expect(tasksPanel(page)).toBeHidden();
@@ -850,14 +851,14 @@ test("a panel set to one project leaves its rail under a focus on another, says 
       await expect(tasksPanel(page)).toBeVisible();
       await expect(tasksPanel(page)).not.toHaveAttribute("data-side-panel-off-rail", "");
       await expect(nowFrame(page).locator("body")).toHaveCount(1);
-      await pick(page, "INF");
+      await pick(page, "HGM");
       await expect(tasksPanel(page)).toBeHidden();
       await runFromSearch(app, page, "project-focus.clear");
       await expect(tasksPanel(page)).toBeVisible();
     });
 
     await test.step("the choice survives a restart", async () => {
-      await pick(page, "INF");
+      await pick(page, "HGM");
       await expect(tasksPanel(page)).toBeHidden();
       await launched.close();
       launched = await launchApp({ userDataDir, withMockProvider: true });

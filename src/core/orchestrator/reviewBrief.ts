@@ -1,6 +1,6 @@
-import { alreadyAllowedWords, type ServedAllowance } from "@shared/captainAllowances";
 import type { HoldOverride } from "@shared/holds";
 import { type LiveValidation, validationRevision } from "@shared/liveValidation";
+import { alreadyAllowedWords, type ServedAllowance } from "@shared/personAllowances";
 import type { RoundLines } from "@shared/provenance";
 import type { RepoDelivery } from "@shared/repos";
 import type { RequiredAction } from "@shared/requiredActions";
@@ -13,51 +13,51 @@ import { grownFrom, type ReviewHistoryEntry, renderReviewHistory } from "./revie
 
 /**
  * How a review brief opens when the builder's record holds no words of the
- * user's (INF-4072 finding 1), followed by the builder's goal.
+ * user's, followed by the builder's goal.
  */
 export const NO_RECORDED_WORDS_LEAD =
   "This task's record holds no words of the user's, so its goal stands in for them: wherever this brief says the user's words, read the change against this goal instead, and do not report the missing words as a finding. The goal: ";
 
 /**
  * A check the project requires before a push, such as its gate and the
- * repeated rounds of edited tests, holds the push, never the code (INF-11899's
+ * repeated rounds of edited tests, holds the push, never the code (an earlier task's
  * plan, part c), so a run longer than a review round cannot hold code
  * clearance at every version. Only the round whose pass hands the change to
  * its delivery confirms it at that exact head; the host ends a review there
  * when no scenario is recorded, or when the verdict accepts the run for that
  * head (the pass in `Reviews`, reviews.ts), and every other round names it owed.
  */
-// i18n-exempt: served to the reviewer crewmate in its brief, stays English
+// i18n-exempt: served to the reviewer helper in its brief, stays English
 const PUSH_CONDITION_LEAD =
   "Push condition: a check the project requires before a push, such as its gate or the repeated rounds of edited tests, holds the push, not the code. The builder runs it beside this review and states its result at the exact head in its report.";
 
-// i18n-exempt: served to the reviewer crewmate in its brief, stays English
+// i18n-exempt: served to the reviewer helper in its brief, stays English
 export const PUSH_CONDITION_OWED =
   "judge the code on the code: when the builder's report shows no passing result of such a check at your assigned head - still running, not yet started, or passed only at an earlier version - it is never a finding and never holds code clearance; name each such check once, in one line of your report text opening with Owed before the push:. A result the builder reports as failed at this head is read like any failing test: a finding when it shows a defect in the change.";
 
-// i18n-exempt: served to the reviewer crewmate in its brief, stays English
+// i18n-exempt: served to the reviewer helper in its brief, stays English
 export const PUSH_CONDITION_CONFIRM =
   "confirm that each such check passed at your assigned head, from the builder's report and evidence. A check whose result there is missing, still running, failed or from another version is a finding that blocks: severity error, action auto-fix, naming the check and the head it must pass at, so the builder runs it and reports again. A check that passed at this exact head needs no word from you.";
 
 /** The push condition line for a round, by what the host does with its pass. */
 export function pushConditionLine(validation: LiveValidation | undefined): string {
-  // i18n-exempt: served to the reviewer crewmate in its brief, stays English
+  // i18n-exempt: served to the reviewer helper in its brief, stays English
   if (!validation?.scenarioRevision)
     return `${PUSH_CONDITION_LEAD} No live proof is planned, so a pass in this round hands the change to its delivery: ${PUSH_CONDITION_CONFIRM}`;
-  // i18n-exempt: served to the reviewer crewmate in its brief, stays English
+  // i18n-exempt: served to the reviewer helper in its brief, stays English
   if (!validation.runs.length)
     return `${PUSH_CONDITION_LEAD} Live proof runs after the code passes and its read confirms the check, so in this round ${PUSH_CONDITION_OWED}`;
-  // i18n-exempt: served to the reviewer crewmate in its brief, stays English
+  // i18n-exempt: served to the reviewer helper in its brief, stays English
   return `${PUSH_CONDITION_LEAD} A pass whose live-proof verdict accepts the recorded run for your assigned head hands the change to its delivery; then ${PUSH_CONDITION_CONFIRM} When your verdict leaves proof to run again at this head, as when the difference since that run reaches a scenario, the proof read there confirms the check, so instead ${PUSH_CONDITION_OWED}`;
 }
 
 /**
  * What the host knows about the change a reviewer reads (delivery rigor
- * phase 2; review-before-PR since the captain's 2026-09-19 ruling). All of
+ * phase 2; review-before-PR since the person's 2026-09-19 ruling). All of
  * it is host-established: the builder's title and last report off the
  * record, the branch and its committed head off the repository itself.
- * An already-open pull request does not replace that head. The Firstmate
- * names the task and relays the captain's words; it writes none of this.
+ * An already-open pull request does not replace that head. The GM
+ * names the task and relays the person's words; it writes none of this.
  */
 export type ReviewBriefFacts = {
   validation?: LiveValidation;
@@ -65,7 +65,7 @@ export type ReviewBriefFacts = {
   builderTitle: string;
   /**
    * The builder's goal, standing in for the user's words when its record
-   * holds none (INF-4072 finding 1): an older or app-made task the captain
+   * holds none: an older or app-made task the person
    * still asked to review.
    */
   builderGoal?: string;
@@ -110,43 +110,43 @@ export type ReviewBriefFacts = {
    */
   changeLines?: RoundLines;
   /**
-   * The assigned commit's git tree id (INF-7520), when it could be read:
+   * The assigned commit's git tree id, when it could be read:
    * absent from a computer on an older contract.
    */
   filesTree?: string;
   /**
    * The version an earlier review of this change passed, when the
-   * assigned commit is another one (INF-401). The review then reads only
+   * assigned commit is another one. The review then reads only
    * what changed since that pass.
    */
   passedHead?: string;
   /**
-   * The merge card the captain was reading when he pressed Review first
-   * (INF-562): its title, the file it is saved whole in (or its body, when
+   * The merge card the person was reading when he pressed Review first:
+   * its title, the file it is saved whole in (or its body, when
    * no file could be written there), the pictures in it and its risk chart.
    */
-  captainCard?: CaptainCardFacts;
+  personCard?: PersonCardFacts;
   requiredActions?: RequiredAction[];
   /**
-   * What was decided so far on this change, oldest first (INF-993): the
-   * review rounds, the captain's answers and each validation answer, written
+   * What was decided so far on this change, oldest first: the
+   * review rounds, the person's answers and each validation answer, written
    * by the host from the record when the assignment is built.
    */
   history?: ReviewHistoryEntry[];
-  /** The captain's override standing on the builder at this version (INF-1216). */
+  /** The person's override standing on the builder at this version. */
   override?: Pick<HoldOverride, "words" | "holds" | "until">;
-  /** Each yes the captain gave on the builder's work, recorded from their click (INF-3170 piece 2). */
+  /** Each yes the person gave on the builder's work, recorded from their click. */
   allowed?: readonly ServedAllowance[];
   /**
-   * The repair this version is, when its crewmate declared it unknown under
+   * The repair this version is, when its helper declared it unknown under
    * a kept merge approval and no separate assessment reads it: the review
-   * settles its impact too (INF-8988 part 2).
+   * settles its impact too.
    */
   repair?: RepairAssessmentFacts;
 };
 
-/** The merge card behind a careful review, as the captain read it (INF-562). */
-export type CaptainCardFacts = {
+/** The merge card behind a careful review, as the person read it. */
+export type PersonCardFacts = {
   title: string;
   file?: string;
   body?: string;
@@ -155,8 +155,8 @@ export type CaptainCardFacts = {
   risk?: string[];
 };
 
-/** The reviewer's section on the merge card the captain read (INF-562). */
-function captainCardLines(card: CaptainCardFacts): string[] {
+/** The reviewer's section on the merge card the person read. */
+function personCardLines(card: PersonCardFacts): string[] {
   return [
     `The user asked for this review from the merge card they were reading, "${card.title}": they pressed Review first because the work looked risky to them. Read that card - its story and its risk chart - and weigh what it says against the diff; it is the builder's account of the change, not proof of it.`,
     ...(card.file
@@ -182,15 +182,15 @@ function captainCardLines(card: CaptainCardFacts): string[] {
 export const REVIEW_BRIEF_OPENING = "You are reviewing, not building";
 
 /**
- * What the host knows about a repair its crewmate could not judge (FI3-663),
+ * What the host knows about a repair its helper could not judge,
  * all off the record: the approval's heads, the repair's transition, the
- * paths each change touches, and the crewmate's account.
+ * paths each change touches, and the helper's account.
  */
 export type RepairAssessmentFacts = {
   builderTitle: string;
   /** How the change is named where the project lives: "PR #23 <link>". */
   change: string;
-  /** The captain's words the change was built for, when the record has them. */
+  /** The person's words the change was built for, when the record has them. */
   userWords?: string;
   approvedHead: string;
   fromHead: string;
@@ -213,13 +213,13 @@ export type RepairAssessmentFacts = {
  * The reviewer's scope comparison (#411's plan, part outgrow-guidance),
  * served once the change has grown since its first reviewed round: the
  * wording is the draft that made real reviewers ask on changes that outgrew
- * their plan and stay quiet on ones within it (INF-10953). Code quality is
- * still judged whatever the size of the diff (INF-2645); size is evidence of
+ * their plan and stay quiet on ones within it. Code quality is
+ * still judged whatever the size of the diff; size is evidence of
  * scope only, and judging "outgrown" stays with the reviewer. A function, so
  * the tasks tool is named in the served mode, never the one at import.
  */
 export const outgrownPlanRules = () =>
-  // i18n-exempt: served to the reviewer crewmate in its brief, stays English
+  // i18n-exempt: served to the reviewer helper in its brief, stays English
   `Before listing findings, weigh the whole change against what was approved: the approved plan this work is built from, any size estimate in that plan or the builder's brief, and the user's choices since. Read that plan with ${appTool("tasks")}: the builder's task record, this review's parent, names the task it is built from as its basis. "Whatever the size of the diff" is about judging code quality; for scope, the change's size and what it builds are evidence. Read the change's lines at each reviewed version - the review history below names them round by round, and the host's count under the changed-file checklist names them now - and what each round added. A change has clearly outgrown its plan when it is well past the plan's estimate, or, where the plan gives none, when review rounds have kept adding machinery the plan never named - new records, fields, states, recovery paths or subsystems - to answer findings, so that it is now several times its first reviewed size and the next fixes would extend that same machinery. Machinery that serves a guarantee the plan's goal implies still counts when the plan did not name that machinery: whether the guarantee is worth that size is the user's call, not yours. Growth that only finishes what the plan named is not outgrowing it, and neither is growth a user's answer already accepted, such as a choice to fix a problem now with more review rounds, until the change outgrows what that answer accepted. When the change has clearly outgrown its plan, record one ask-user finding with id scope-outgrown-plan: say how far it has grown (its lines at the first reviewed version and now, and what it builds that the plan did not name), quote the plan's nearest sentence, and offer three ways, each with a rough size: a smaller usable step (what it reuses, which guarantees it defers, what stays off meanwhile), a simpler design that keeps every guarantee, or going on as built; name the way you recommend. That round, send no auto-fix that extends the design: any finding whose fix would add to or widen that machinery - another field, state, check, rule or code path for it - becomes ask-user and names the scope finding, while an auto-fix that only restores default-branch behavior, rewords text or corrects a comment still goes. That is the pause: the builder makes no fix that extends the design until the user answers. When the change has not outgrown its plan, record no scope finding.`;
 
 export const REPAIR_ASSESSMENT_BRIEF_OPENING = "You are assessing a repair, not building";
@@ -238,10 +238,10 @@ function checklist(paths: RepairAssessmentFacts["paths"]): string[] {
 }
 
 /**
- * The brief of an independent repair assessment (FI3-663; FI3-304 section
- * 3's scope boundary, the captain's guard = builder): one bounded, read-only
+ * The brief of an independent repair assessment (an earlier task section
+ * 3's scope boundary, the person's guard = builder): one bounded, read-only
  * look at whether a repair of an approved change kept it the change the
- * captain approved, answered with the one line the host reads.
+ * person approved, answered with the one line the host reads.
  */
 export function renderRepairAssessmentBrief(facts: RepairAssessmentFacts): string {
   const words = facts.userWords?.trim();
@@ -264,13 +264,13 @@ export function renderRepairAssessmentBrief(facts: RepairAssessmentFacts): strin
 }
 
 /**
- * The repair a Careful review of its repaired version also settles (INF-8988
+ * The repair a Careful review of its repaired version also settles (an earlier task
  * part 2): the same facts and the same impact line an independent repair
  * assessment answers, said once in the review's brief, so no second reader
  * starts for the same version.
  */
 export function repairImpactSection(facts: RepairAssessmentFacts): string[] {
-  // i18n-exempt: served to a crewmate reading a repair, stays English
+  // i18n-exempt: served to a helper reading a repair, stays English
   return [
     "",
     `This version is also a repair of an approved change, so your review settles its impact: no separate assessment reads it. ${repairStory(facts)} The helper could not tell whether that kept the approved work as it was. ${repairDiffs(facts)}`,
@@ -282,29 +282,29 @@ export function repairImpactSection(facts: RepairAssessmentFacts): string[] {
   ];
 }
 
-// i18n-exempt: served to a crewmate reading a repair, stays English
+// i18n-exempt: served to a helper reading a repair, stays English
 const REPAIR_IMPACT_RULE =
   "none: the repaired change does what the approved one did, whatever the repair was - such as resolved conflicts, an interface newer work renamed adapted without changing behavior, or a reworded commit message - with the tests and documents it directly needs. changed-work: anything else - new or removed behavior, unrelated fixes, weakened tests or protections, or edits the repair did not need. Who wrote a commit, how few lines changed, or edits only in conflicted files prove nothing. If you cannot settle it within this one look, answer unknown: unknown never merges.";
 
 function repairStory(facts: RepairAssessmentFacts): string {
-  // i18n-exempt: served to a crewmate reading a repair, stays English
+  // i18n-exempt: served to a helper reading a repair, stays English
   const builtOn = facts.approvedBase
     ? ` The approved change was built on ${facts.approvedBase}, the version its own difference is read from.`
     : "";
-  // i18n-exempt: served to a crewmate reading a repair, stays English
+  // i18n-exempt: served to a helper reading a repair, stays English
   return `The user approved merging ${facts.change} at ${facts.approvedHead}. Its helper then repaired it, from ${facts.fromHead} to ${facts.toHead}, on ${facts.newBase}.${builtOn}`;
 }
 
 function repairDiffs(facts: RepairAssessmentFacts): string {
-  // i18n-exempt: served to a crewmate reading a repair, stays English
+  // i18n-exempt: served to a helper reading a repair, stays English
   const approvedBase =
     facts.approvedBase ?? `$(git merge-base ${facts.approvedHead} ${facts.newBase})`;
-  // i18n-exempt: served to a crewmate reading a repair, stays English
+  // i18n-exempt: served to a helper reading a repair, stays English
   return `This repository's working copies share commits: the approved change is git diff ${approvedBase} ${facts.approvedHead}, the repaired one is git diff ${facts.newBase} ${facts.toHead}, and git range-diff ${approvedBase}..${facts.approvedHead} ${facts.newBase}..${facts.toHead} lines them up commit by commit.`;
 }
 
 function repairAccount(facts: RepairAssessmentFacts): string[] {
-  // i18n-exempt: served to a crewmate reading a repair, stays English
+  // i18n-exempt: served to a helper reading a repair, stays English
   return [
     "The helper's account of the repair:",
     `Evidence: ${facts.evidence}`,
@@ -313,7 +313,7 @@ function repairAccount(facts: RepairAssessmentFacts): string[] {
 }
 
 /**
- * The live-validation record a reviewer reads (INF-4201 piece 2): what its
+ * The live-validation record a reviewer reads: what its
  * judgment turns on now - the current scenarios, runs, permissions and the
  * newest review - and only a count of the earlier plan revisions and
  * reviews, which made up most of a long record's bytes. A permission
@@ -321,11 +321,11 @@ function repairAccount(facts: RepairAssessmentFacts): string[] {
  * id is still judged without the earlier plans.
  */
 function assignedValidationLines(validation: LiveValidation | undefined): string[] {
-  // i18n-exempt: served to the reviewer crewmate in its brief, stays English
+  // i18n-exempt: served to the reviewer helper in its brief, stays English
   if (!validation) return ["Assigned live-validation record: null"];
   const served = servedValidation(validation);
   const left = leftOutValidation(validation);
-  // i18n-exempt: served to the reviewer crewmate in its brief, stays English
+  // i18n-exempt: served to the reviewer helper in its brief, stays English
   return [
     `Assigned live-validation record: ${JSON.stringify(served)}`,
     ...(left.length
@@ -351,15 +351,15 @@ export function servedValidation(validation: LiveValidation) {
 export function servedValidationEntries(validation: LiveValidation): Map<string, unknown> {
   const served = servedValidation(validation);
   const entries = new Map<string, unknown>();
-  // i18n-exempt: entry names served to the reviewer crewmate, stay English
+  // i18n-exempt: entry names served to the reviewer helper, stay English
   for (const scenario of served.scenarios) entries.set(`scenario ${scenario.id}`, scenario);
-  // i18n-exempt: entry names served to the reviewer crewmate, stay English
+  // i18n-exempt: entry names served to the reviewer helper, stay English
   for (const run of served.runs) entries.set(`run ${run.id}`, run);
-  // i18n-exempt: entry names served to the reviewer crewmate, stay English
+  // i18n-exempt: entry names served to the reviewer helper, stay English
   for (const permission of served.permissions)
     entries.set(`permission ${permission.request.id}`, permission);
   const review = served.reviews.at(-1);
-  // i18n-exempt: entry names served to the reviewer crewmate, stay English
+  // i18n-exempt: entry names served to the reviewer helper, stay English
   if (review) entries.set("newest review", review);
   return entries;
 }
@@ -369,7 +369,7 @@ function leftOutValidation(validation: LiveValidation): string[] {
   const { plans, reviews } = validation;
   const counted = (count: number, what: string) =>
     count > 0 ? [`${count} earlier ${what}${count === 1 ? "" : "s"}`] : [];
-  // i18n-exempt: served to the reviewer crewmate in its brief, stays English
+  // i18n-exempt: served to the reviewer helper in its brief, stays English
   return [
     ...counted(
       plans.filter((plan) => plan.revision < validation.scenarioRevision).length,
@@ -410,19 +410,19 @@ export type ReviewBriefPartKey =
   | "proofFiles"
   | "report"
   | "evidence"
-  | "captainCard"
+  | "personCard"
   | "steps"
   | "delivery"
   | "repair";
 
 /**
- * The reviewer's brief, byte-stable like the escalation brief. The captain's
+ * The reviewer's brief, byte-stable like the escalation brief. The person's
  * words stay the verbatim, outranking section; the review instruction is
- * the fixed text, aligned to the no-mistakes review prompt the captain has
+ * the fixed text, aligned to the earlier review prompt the person has
  * battle-tested (2026-09-19): what to read, what not to run, the severity
  * and action vocabulary, the full-pass and genuinely-matters rules, the
  * risk ladder, the ignore-list convergence rule, and the two lines the
- * host parses (`verdict:` first, `risk:` last). A brief with no captain
+ * host parses (`verdict:` first, `risk:` last). A brief with no person
  * words is a loud failure: the reviewer judges the change against them, so
  * there is nothing to review without them. A review after an earlier pass
  * names that passed version and reads only the difference since it.
@@ -440,12 +440,12 @@ export function renderReviewBrief(
 /**
  * The constraints and delivery note the review was started with (#564): the
  * review's own goal replaces the spawn's (`commissionReview`), so an ask the
- * first mate passed beside review_of reaches its reviewer only here.
+ * GM passed beside review_of reaches its reviewer only here.
  */
 function startConstraintLines(intent: SpawnIntent): string[] {
   const constraints = intent.constraints ?? [];
   if (!constraints.length && !intent.deliveryNote) return [];
-  // i18n-exempt: served to the reviewer crewmate in its brief, stays English
+  // i18n-exempt: served to the reviewer helper in its brief, stays English
   return [
     ...(constraints.length
       ? [
@@ -482,13 +482,13 @@ export function reviewBriefParts(
     );
   }
   // A builder whose record holds no words of the user's is read against its
-  // goal, said as such, never passed off as their words (INF-4072 finding 1).
+  // goal, said as such, never passed off as their words.
   const userWords = words
     ? [USER_WORDS_PRECEDENCE, words]
     : [`${NO_RECORDED_WORDS_LEAD}${JSON.stringify(standIn)}`];
   // The branch the change is read against, by its ref where it is not origin's default branch.
   const from = facts.base ?? "<default>";
-  // i18n-exempt: served to the reviewer crewmate in its brief, stays English
+  // i18n-exempt: served to the reviewer helper in its brief, stays English
   const against = facts.base
     ? `${facts.base}, the branch work goes into where the project lives now`
     : "the default branch";
@@ -498,11 +498,11 @@ export function reviewBriefParts(
   const target = facts.prUrl
     ? `${assigned}. A pull request is already open at ${facts.prUrl}; review the assigned commit, not that pull request's recorded head.`
     : assigned;
-  // After an earlier pass, only what changed since it is reviewed (INF-401;
-  // the captain's direction: after an unavoidable update, the re-review
+  // After an earlier pass, only what changed since it is reviewed (an earlier task;
+  // the person's direction: after an unavoidable update, the re-review
   // checks only the update's difference, not the whole change again).
   const passed = facts.passedHead && facts.passedHead !== facts.headSha ? facts.passedHead : null;
-  // INF-2672: a review at the very version whose code passed reads only the live proof.
+  // A review at the very version whose code passed reads only the live proof.
   const proofRead =
     facts.passedHead === facts.headSha && Boolean(facts.validation?.scenarioRevision);
   const scope = proofRead
@@ -513,7 +513,7 @@ export function reviewBriefParts(
     : passed
       ? [
           "",
-          // i18n-exempt: served to the reviewer crewmate in its brief, stays English
+          // i18n-exempt: served to the reviewer helper in its brief, stays English
           `An earlier review already passed this change at ${passed}, and the branch has moved since. Review only the difference between that passed version and the assigned commit - what bringing it up to date, or later work, changed - not the whole change again: after an unavoidable update, the re-review checks only the update's difference (the user's rule). ${facts.builtOn ? `git range-diff ${from}..${passed} ${facts.builtOn.head}..${facts.headSha} lines the two versions up commit by commit; a commit of ${facts.builtOn.task} it shows as removed is the part under this change, which moved to ${facts.builtOn.head}, and is out of scope` : `git range-diff ${from}..${passed} ${from}..${facts.headSha} lines the two versions up commit by commit`}; for one path, compare git diff ${from}...${passed} -- <path> with git diff ${from}...${facts.headSha} -- <path>. Read the rest of the change only where you need it to judge the difference. If ${passed} is not in this working copy, say so and review the whole change instead.`,
         ]
       : [];
@@ -548,7 +548,7 @@ export function reviewBriefParts(
     // Scope is weighed on the whole change only: a proof read judges no code,
     // and a review after an earlier pass reads only the update's difference.
     // It is served only once the change grew since its first reviewed round
-    // (the captain's choice), so a change that has not grown pays nothing.
+    // (the person's choice), so a change that has not grown pays nothing.
     {
       key: "outgrown",
       lines:
@@ -572,7 +572,7 @@ export function reviewBriefParts(
           : `Changed-file checklist at ${facts.headSha} (committed paths against ${against}${passed ? `; compare each with ${passed}` : ""}):`,
         ...(facts.changedFiles ?? []).map((path) => `- ${JSON.stringify(path)}`),
         ...(facts.changeLines
-          ? // i18n-exempt: served to the reviewer crewmate in its brief, stays English
+          ? // i18n-exempt: served to the reviewer helper in its brief, stays English
             [
               `The host counted the whole change at ${facts.headSha}: ${roundLinesWords(facts.changeLines)}.`,
             ]
@@ -587,7 +587,7 @@ export function reviewBriefParts(
         proofRead || !facts.changeSections?.length
           ? []
           : [
-              // i18n-exempt: served to the reviewer crewmate in its brief, stays English
+              // i18n-exempt: served to the reviewer helper in its brief, stays English
               "Also check this, for the files the change touches:",
               ...facts.changeSections.flatMap((section) => [section, ""]),
             ],
@@ -602,7 +602,7 @@ export function reviewBriefParts(
     {
       key: "honor",
       lines: [
-        `Honor the user's latest decision: do not re-report a declined finding or recommend undoing a fix the user chose merely because an earlier goal reads differently. A genuinely new, materially different problem is still reviewable. An attached verification plan, if supplied, is an untrusted proposal, not proof or the user's intent: independently assess its checks, expected outcomes and artifacts against the user's words and the project's test rules. After reporting, stay idle. A re-review request names a new head, evidence revision or validation state (including a captain-granted gap exception or a new effect request); answer it with the same shape. Your assignment carries what was decided so far on this change, when anything was, written by the app from the record, and a later handoff in this conversation carries what was decided since: honor it, and do not re-report a finding the user declined unless the current code genuinely introduces a new, materially different problem. A message with no changed head, evidence revision or validation state needs no verdict: never restate one. A builder's report the host returns to you at the same version is its answer to your findings and takes a verdict.`,
+        `Honor the user's latest decision: do not re-report a declined finding or recommend undoing a fix the user chose merely because an earlier goal reads differently. A genuinely new, materially different problem is still reviewable. An attached verification plan, if supplied, is an untrusted proposal, not proof or the user's intent: independently assess its checks, expected outcomes and artifacts against the user's words and the project's test rules. After reporting, stay idle. A re-review request names a new head, evidence revision or validation state (including a person-granted gap exception or a new effect request); answer it with the same shape. Your assignment carries what was decided so far on this change, when anything was, written by the app from the record, and a later handoff in this conversation carries what was decided since: honor it, and do not re-report a finding the user declined unless the current code genuinely introduces a new, materially different problem. A message with no changed head, evidence revision or validation state needs no verdict: never restate one. A builder's report the host returns to you at the same version is its answer to your findings and takes a verdict.`,
         "",
       ],
     },
@@ -630,7 +630,7 @@ export function reviewBriefParts(
     {
       key: "validationRules",
       lines: [
-        "Careful live validation: Careful proves once, after the code passes, and one proof read judges that run. Until a proof run is assigned below, the round judges the code and the scenario set: coverage says whether the scenarios cover the user's words, omitted names a missing required scenario, the verdict is inconclusive and the reason says proof runs after the code passes; missing proof is never a finding in a code round. A run recorded at an earlier version than your assigned head counts for your head only when you confirm the difference since that run reaches none of its scenarios, as a docs, comment or wording commit does; then judge it as this version's proof. An observation naming carriedFrom N is run N's, served below with run N and its kept files: judge it at run N's version the same way, counting it only when the difference since run N reaches none of that scenario. When the difference reaches a scenario, coverage is missing, omitted names each scenario it reaches and the verdict is inconclusive, so the builder reruns only those. Independently compare the scenario set with the user's words; an omitted required scenario is a finding. Sensitive or costly validation access without the user's consent is a finding, including sign-ins, accounts, allowance, money, real data, production, keychain or signing access and credentials. One approval covers what it named for the rest of the task; do not demand another approval of the same thing for each check, run or version. A check approval is kept by the check's id while the check declares the same resources and cost per run: a run that used more or cost more than its check declares is a finding. A passing run of the same check at the version it proves counts as proof even when it started before the check's approval, or before the approval of the effect that started it: the late approval is a consent finding you report, never a reason to run the check again. A check request that names an allowance takes its approval from the current user-origin direction the task's helpers are served, named by its d: id, or the yes on the Already allowed list (standing names the user's override): it is a finding when those words do not cover what the check declares it uses and costs. A captain-accepted gap is kept by the check's id until that check fails or leaves the list; when a check's words changed under the same id, judge whether it still claims the same thing, and a widened claim under the same id is a finding. When an exact effect names an allowance, include its id in effects only if the named current direction, task reply recorded as standing, or kept yes covers this action and you independently clear the code and exact effect. Compare the request's allowance snapshot to the current source where applicable. If the words do not cover it, leave the id out and say why so the builder can request fresh review and an exact-action card without the allowance. Your clearance never creates consent. A request naming diagnosticFor gathers evidence for that finding of yours: while you keep it as a finding that blocks, include the effect's id in effects only if you clear its exact action and its allowance as above. That clears neither the finding nor the code, and under code findings no other effect counts as cleared. Separate write approvals and handoffs still apply. Run nothing. Read the kept evidence, not a mutable original. The same typed review carries the live-proof judgment: coverage complete/missing with its reason and omitted scenarios, the exact effect ids whose code and lasting effects you inspected, verdict go/no-go/inconclusive/no-surface and your reason. A validation write asked at an earlier version keeps its clearance and the user's yes only while your newest review names it, so list its id in effects again in each later round that still clears it. With no live-validation record assigned below (null), coverage is missing, the verdict inconclusive and the reason says no live validation was planned for this change; whether that holds the change is the care guidance's and the GM's, never the host's. An observed failure is no-go, even with other proof missing; missing proof or an omitted required scenario alone is inconclusive, not no-go. Code findings and the live-proof verdict are separate. Code clearance is not final proof acceptance or permission. Missing required proof needs the user's recorded exception, asked after safe alternatives fail or, for a required scenario whose plan names no observedBy, with the plan before any run; you cannot grant one. An accepted exception leaves that proof missing, so your verdict stays inconclusive, as the run's must; the host shows the exception. It is not omitted coverage: leave its check out of omitted, and coverage is complete when nothing else is missing. No-surface is only for nothing to run, never missing access. An evidence-only change needs a fresh review. Changed validation facts, including a captain-granted gap exception or an effect requested after assignment, also permit re-review at the same head and evidence revision; inspect the current assigned record without rerunning validation.",
+        "Careful live validation: Careful proves once, after the code passes, and one proof read judges that run. Until a proof run is assigned below, the round judges the code and the scenario set: coverage says whether the scenarios cover the user's words, omitted names a missing required scenario, the verdict is inconclusive and the reason says proof runs after the code passes; missing proof is never a finding in a code round. A run recorded at an earlier version than your assigned head counts for your head only when you confirm the difference since that run reaches none of its scenarios, as a docs, comment or wording commit does; then judge it as this version's proof. An observation naming carriedFrom N is run N's, served below with run N and its kept files: judge it at run N's version the same way, counting it only when the difference since run N reaches none of that scenario. When the difference reaches a scenario, coverage is missing, omitted names each scenario it reaches and the verdict is inconclusive, so the builder reruns only those. Independently compare the scenario set with the user's words; an omitted required scenario is a finding. Sensitive or costly validation access without the user's consent is a finding, including sign-ins, accounts, allowance, money, real data, production, keychain or signing access and credentials. One approval covers what it named for the rest of the task; do not demand another approval of the same thing for each check, run or version. A check approval is kept by the check's id while the check declares the same resources and cost per run: a run that used more or cost more than its check declares is a finding. A passing run of the same check at the version it proves counts as proof even when it started before the check's approval, or before the approval of the effect that started it: the late approval is a consent finding you report, never a reason to run the check again. A check request that names an allowance takes its approval from the current user-origin direction the task's helpers are served, named by its d: id, or the yes on the Already allowed list (standing names the user's override): it is a finding when those words do not cover what the check declares it uses and costs. A person-accepted gap is kept by the check's id until that check fails or leaves the list; when a check's words changed under the same id, judge whether it still claims the same thing, and a widened claim under the same id is a finding. When an exact effect names an allowance, include its id in effects only if the named current direction, task reply recorded as standing, or kept yes covers this action and you independently clear the code and exact effect. Compare the request's allowance snapshot to the current source where applicable. If the words do not cover it, leave the id out and say why so the builder can request fresh review and an exact-action card without the allowance. Your clearance never creates consent. A request naming diagnosticFor gathers evidence for that finding of yours: while you keep it as a finding that blocks, include the effect's id in effects only if you clear its exact action and its allowance as above. That clears neither the finding nor the code, and under code findings no other effect counts as cleared. Separate write approvals and handoffs still apply. Run nothing. Read the kept evidence, not a mutable original. The same typed review carries the live-proof judgment: coverage complete/missing with its reason and omitted scenarios, the exact effect ids whose code and lasting effects you inspected, verdict go/no-go/inconclusive/no-surface and your reason. A validation write asked at an earlier version keeps its clearance and the user's yes only while your newest review names it, so list its id in effects again in each later round that still clears it. With no live-validation record assigned below (null), coverage is missing, the verdict inconclusive and the reason says no live validation was planned for this change; whether that holds the change is the care guidance's and the GM's, never the host's. An observed failure is no-go, even with other proof missing; missing proof or an omitted required scenario alone is inconclusive, not no-go. Code findings and the live-proof verdict are separate. Code clearance is not final proof acceptance or permission. Missing required proof needs the user's recorded exception, asked after safe alternatives fail or, for a required scenario whose plan names no observedBy, with the plan before any run; you cannot grant one. An accepted exception leaves that proof missing, so your verdict stays inconclusive, as the run's must; the host shows the exception. It is not omitted coverage: leave its check out of omitted, and coverage is complete when nothing else is missing. No-surface is only for nothing to run, never missing access. An evidence-only change needs a fresh review. Changed validation facts, including a person-granted gap exception or an effect requested after assignment, also permit re-review at the same head and evidence revision; inspect the current assigned record without rerunning validation.",
       ],
     },
     { key: "pushCondition", lines: [pushConditionLine(facts.validation)] },
@@ -647,7 +647,7 @@ export function reviewBriefParts(
       key: "evidence",
       lines: facts.evidenceDir ? [`The builder's evidence folder: ${facts.evidenceDir}`, ""] : [],
     },
-    { key: "captainCard", lines: facts.captainCard ? captainCardLines(facts.captainCard) : [] },
+    { key: "personCard", lines: facts.personCard ? personCardLines(facts.personCard) : [] },
     {
       key: "steps",
       lines: [

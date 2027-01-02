@@ -31,7 +31,7 @@ import {
 import { scratchDir } from "./helpers/scratchDirs.ts";
 import { restartCase, restartStory } from "./helpers/taskRestartCase.ts";
 
-// INF-9218's approved plan, part upfront-picture-words: a whole builder task runs again from its real
+// An approved plan, part upfront-picture-words: a whole builder task runs again from its real
 // brief in a disposable copy of its real repository at its real base, with no remote, a scratch home
 // and no sign-in, under nested arms of candidate wording, until its first accepted story or its own
 // limits. These prove a case's working copy cannot reach where the project lives, the production
@@ -97,7 +97,7 @@ describe("a task-restart case's working copy", () => {
         BASE,
       ]);
       const shell = (command: string) =>
-        spawnSync(join(folders.bin, "heygm-crew-shell"), ["-c", command], {
+        spawnSync(join(folders.bin, "heygm-studio-shell"), ["-c", command], {
           cwd: folders.copy,
           encoding: "utf8",
           env: { PATH: `${folders.bin}:/usr/bin:/bin`, CLAUDE_CODE_SHELL: "/bin/bash" },
@@ -211,8 +211,8 @@ describe("a task-restart sheet under its own case limits", () => {
       },
       registryHash: () => "unchanged-disposable-registry",
       scratch: () => scratchDir("eval-case-"),
-      crewClient: () => true,
-      crewFolder: disposableClaudeFolder(root),
+      studioClient: () => true,
+      studioFolder: disposableClaudeFolder(root),
       // The whole-task environment, as the runner gives a live case, on the boxed client.
       factory: async (role: AccountModel, _dir: string, clock: Ticker, folder?: string) =>
         claudeConnection(role, folder!, clock, () => ({
@@ -222,7 +222,7 @@ describe("a task-restart sheet under its own case limits", () => {
     };
     const dry = await runEvaluation(opts, deps);
     const live = await runEvaluation(
-      { ...opts, live: true, claudeCrewTurn: true, approvedHash: dry.sheetHash },
+      { ...opts, live: true, claudeStudioTurn: true, approvedHash: dry.sheetHash },
       deps,
     );
     const first = JSON.parse(readFileSync(join(opts.out, `${cases[0]!.id}.json`), "utf8"));
@@ -310,8 +310,8 @@ async function runWaitingCase(waiting: (finished: string) => void) {
     },
     registryHash: () => "unchanged-disposable-registry",
     scratch: () => scratchDir("eval-case-"),
-    crewClient: () => true,
-    crewFolder: disposableClaudeFolder(root),
+    studioClient: () => true,
+    studioFolder: disposableClaudeFolder(root),
     factory: async (role: AccountModel, _dir: string, clock: Ticker, folder?: string) => {
       const connection = claudeConnection(role, folder!, clock, () => ({
         ...workspaceClaudeEnv({ HOME: home, CFFIXED_USER_HOME: home, PATH: process.env.PATH }),
@@ -344,7 +344,7 @@ async function runWaitingCase(waiting: (finished: string) => void) {
   };
   const dry = await runEvaluation(opts, deps);
   await runEvaluation(
-    { ...opts, live: true, claudeCrewTurn: true, approvedHash: dry.sheetHash },
+    { ...opts, live: true, claudeStudioTurn: true, approvedHash: dry.sheetHash },
     deps,
   );
   const record = JSON.parse(readFileSync(join(opts.out, `${cases[0]!.id}.json`), "utf8"));
@@ -364,7 +364,7 @@ async function runWaitingCase(waiting: (finished: string) => void) {
   };
 }
 
-// INF-17754: a builder told that its background command wakes it ends its turn there, and the runner
+// A builder told that its background command wakes it ends its turn there, and the runner
 // used to end a whole-task case with that turn. The case goes on in the client's own turn and ends at
 // the story that turn files.
 describe("a task-restart case whose builder waits for background work", () => {

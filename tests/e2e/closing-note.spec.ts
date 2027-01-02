@@ -4,7 +4,6 @@ import { basename, join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { closingNoteTitle, droppedLine } from "../../src/core/orchestrator/settleWords";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -13,16 +12,17 @@ import { heroShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { expandDock, feedLine, startedLine, taskKey } from "./rails";
 import { expectNoCard, showCard, shownCard, shownEntry } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { runFromSearch } from "./windowKeys";
 
 /**
- * INF-547, the captain's words: "the tasks were done but i never got any
- * update". A task a crewmate worked on that the first mate closes without
- * the captain's click leaves them one note in the first mate's own sentence
+ * The person's words: "the tasks were done but i never got any
+ * update". A task a helper worked on that the GM closes without
+ * the person's click leaves them one note in the GM's own sentence
  * when nothing else of the task is on their stack, and it goes only when they
  * close it. Activity's line for a drop says "Dropped:" and the same
  * sentence. The promised result is the note and the line after one
- * first-mate discard of started work; the data is a real project folder with
+ * gm discard of started work; the data is a real project folder with
  * one commissioned task; the completion signals are the task's dropped
  * record and the note on the stack; it needs only the hermetic launcher and
  * shares nothing with another test.
@@ -40,7 +40,7 @@ function initGitRepo(): string {
   return dir;
 }
 
-test("a first mate's drop of started work leaves its note until the captain closes it", async () => {
+test("a GM's drop of started work leaves its note until the person closes it", async () => {
   test.setTimeout(3 * 60_000);
   let app: LaunchedApp = await launchApp({ withMockProvider: true });
   const sentence = MOCK_CLOSING_SENTENCES.discard;
@@ -52,17 +52,17 @@ test("a first mate's drop of started work leaves its note until the captain clos
     let key = "";
     let noteTitle = "";
 
-    await test.step("the first mate drops a task its crewmate started", async () => {
+    await test.step("the GM drops a task its helper started", async () => {
       const { page } = app;
       const input = promptInput(page);
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
       await input.click();
       await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
       await input.press("Enter");
       key = await taskKey(page, title);
       await expandDock(page, "activity");
       await expect(startedLine(page, key)).toBeVisible({ timeout: 30_000 });
-      await waitForFirstmateIdle(page, 30_000);
+      await waitForGmIdle(page, 30_000);
       await input.click();
       await input.fill(`${DISCARD_PROMPT_MARKER}${title}`);
       await input.press("Enter");
@@ -77,14 +77,14 @@ test("a first mate's drop of started work leaves its note until the captain clos
         .toBe("dropped");
     });
 
-    await test.step("its note says what became of the work, in the first mate's sentence", async () => {
+    await test.step("its note says what became of the work, in the GM's sentence", async () => {
       const { page } = app;
       noteTitle = closingNoteTitle(key, "dropped");
       await expect(shownCard(page, noteTitle)).toBeVisible({ timeout: 30_000 });
       await expect(cardBody(page, noteTitle).locator("body")).toContainText(sentence);
       const [note, ...others] = await page.evaluate(() => window.heygm.cards.list());
       expect(others).toEqual([]);
-      expect(note).toMatchObject({ author: "firstmate", title: noteTitle, actions: [] });
+      expect(note).toMatchObject({ author: "gm", title: noteTitle, actions: [] });
     });
 
     await test.step("Activity's line for the drop reads Dropped: and the same sentence", async () => {
@@ -107,7 +107,7 @@ test("a first mate's drop of started work leaves its note until the captain clos
     });
 
     await test.step("the keyboard closes it, and it stays closed", async () => {
-      // The note's Got it closes it; the minus only puts it aside (INF-2794).
+      // The note's Got it closes it; the minus only puts it aside.
       await runFromSearch(app.app, app.page, "cards.done");
       await expectNoCard(app.page, noteTitle);
       await expect.poll(() => app.page.evaluate(() => window.heygm.cards.list())).toEqual([]);

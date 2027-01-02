@@ -22,9 +22,9 @@ export function DiaryFact({ diary }: { diary: ShownDiary }) {
   return (
     <>
       {picture ? (
-        <img src={picture} alt="" className="fm-diary-chip" />
+        <img src={picture} alt="" className="gm-diary-chip" />
       ) : (
-        <i className="fm-lamp" data-tone="work" aria-hidden="true" />
+        <i className="gm-lamp" data-tone="work" aria-hidden="true" />
       )}
       {diary.newest ? m.gameDiaryRuns() : m.gameDiaryBuilding()}
     </>
@@ -64,9 +64,9 @@ export function GameDiaryTray({ diary }: { diary: ShownDiary }) {
         </Button>
       }
     >
-      <div className="fm-tray-rows fm-diary">
-        <div className="fm-diary-view">
-          <div className="fm-diary-screen" data-game-shot={shown?.id}>
+      <div className="gm-tray-rows gm-diary">
+        <div className="gm-diary-view">
+          <div className="gm-diary-screen" data-game-shot={shown?.id}>
             {picture && shown ? (
               <img src={picture} alt={minuteWords(diary, shown)} />
             ) : (
@@ -74,7 +74,7 @@ export function GameDiaryTray({ diary }: { diary: ShownDiary }) {
             )}
           </div>
           {shots.length > 1 && (
-            <ul className="fm-diary-shots">
+            <ul className="gm-diary-shots">
               {shots.toReversed().map((shot) => (
                 <li key={shot.id}>
                   <button
@@ -90,13 +90,13 @@ export function GameDiaryTray({ diary }: { diary: ShownDiary }) {
             </ul>
           )}
         </div>
-        <p className="fm-diary-now" role="status">
-          <i className="fm-lamp" data-tone={newest ? "done" : "work"} aria-hidden="true" />
+        <p className="gm-diary-now" role="status">
+          <i className="gm-lamp" data-tone={newest ? "done" : "work"} aria-hidden="true" />
           <b>{newest ? m.gameDiaryRuns() : m.gameDiaryBuilding()}</b>
           {older ? m.gameDiaryOlder() : newest && working && m.gameDiaryMore()}
         </p>
       </div>
-      <div className="fm-work-acts fm-diary-acts">
+      <div className="gm-work-acts gm-diary-acts">
         {canPlay && (
           <Button
             pending={opening}
@@ -126,5 +126,5 @@ export function GameDiaryTray({ diary }: { diary: ShownDiary }) {
 
 function Thumb({ taskId, id }: { taskId: string; id: number }) {
   const picture = useShot(taskId, id);
-  return picture ? <img src={picture} alt="" /> : <span className="fm-diary-thumb" />;
+  return picture ? <img src={picture} alt="" /> : <span className="gm-diary-thumb" />;
 }

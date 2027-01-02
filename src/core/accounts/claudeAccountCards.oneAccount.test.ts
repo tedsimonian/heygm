@@ -6,7 +6,7 @@ import { pinOneActiveOnPause } from "../pi/oneActiveRegistry";
 import { ClaudeAccountCards } from "./claudeAccountCards";
 
 /**
- * Intent: the captain's words "our antigravity integration should just use
+ * Intent: the person's words "our antigravity integration should just use
  * whatever sign-in that lives with their agy cli. we should not separately
  * manage sign-ins ... disable the multi-account feature all together", with
  * the approved plan's cards: no card asks to move an Antigravity account into

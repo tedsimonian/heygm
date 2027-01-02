@@ -16,9 +16,9 @@ import type { KindClassifier } from "../../src/core/routing/kindClassifier";
 import { ScheduleStore } from "../../src/core/storage/scheduleStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { seedProject } from "../../src/core/workspace/seedProject";
-import { fakeCrewmate, setup } from "./crewHarness";
 import { freshDatabase } from "./database";
 import { scratchDir } from "./scratchDirs";
+import { fakeHelper, setup } from "./studioHarness";
 import { seedDelivery } from "./taskDelivery";
 
 export const IDENTITY = ["-c", "user.name=Test", "-c", "user.email=test@localhost"];
@@ -27,8 +27,8 @@ export const git = (dir: string, ...args: string[]) =>
 
 /** Project shop with its origin, an upstream clone that merges and tags, and its folder. */
 export function shop(classifier?: KindClassifier) {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate, { realWorkspace: true, ...(classifier ? { classifier } : {}) });
+  const helper = fakeHelper();
+  const h = setup(helper, { realWorkspace: true, ...(classifier ? { classifier } : {}) });
   const origin = scratchDir("heygm-tag-origin-");
   git(origin, "init", "--bare", "--initial-branch=main");
   const upstream = scratchDir("heygm-tag-upstream-");
@@ -79,5 +79,5 @@ export function shop(classifier?: KindClassifier) {
     await scheduler.settled();
     return notify.mock.calls.map(([wake]) => JSON.stringify(wake));
   };
-  return { ...h, crewmate, folder, upstream, merge, tag, scheduler, wait, look, notify };
+  return { ...h, helper, folder, upstream, merge, tag, scheduler, wait, look, notify };
 }

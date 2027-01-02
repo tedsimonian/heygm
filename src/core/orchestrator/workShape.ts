@@ -13,7 +13,7 @@ import {
 } from "@shared/routingPolicy";
 import { seatWords } from "../axi/appToolWords";
 import { recordsCopy } from "../computers/recordsCopy";
-import { withoutFirstmateHint } from "../overflow";
+import { withoutGmHint } from "../overflow";
 import { CLASSIFY_TIMEOUT_MS } from "../routing/decisionKindClassifier";
 import { KIND_SOURCE, type KindInput, resolveKind } from "../routing/kindClassifier";
 import { escalationFloor } from "../routing/policy";
@@ -23,9 +23,7 @@ import { resultSchemaRefusal } from "../tasks/taskResult";
 import type { TaskService } from "../tasks/taskService";
 import { branchNameRefusal } from "../workspace/taskBranches";
 import { keptRefFor } from "../workspace/workspaceService";
-import { carriedLines } from "./captainWakes";
 import type { CardService } from "./cardService";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import {
   assertDeliverableConstraints,
   type BasisBriefFacts,
@@ -33,15 +31,17 @@ import {
   type EscalationBriefFacts,
   type SpawnIntent,
 } from "./intentBrief";
+import { carriedLines } from "./personWakes";
 import {
   answersWithAuthorWordsMarked,
-  crewmateWriterOf,
+  helperWriterOf,
   readerDataAnswer,
   readerDataLine,
   readerSavedLine,
   servedTaskTitle,
 } from "./readerData";
 import { servedReplyLine } from "./readerReplies";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
 /** The task's prepared routing wins; local-only delivery never contributes to a host. */
 export function contributionForTask(
@@ -68,7 +68,7 @@ export function taskContributesUpstream(
  * a contribution through a fork. `change` "own" asks about the task's own
  * branch, which a pull request selected by number leaves batched: a held
  * batch's repair selects the batch's pull request to read its checks, and
- * its own branch still joins that batch as its fix (INF-6910).
+ * its own branch still joins that batch as its fix.
  */
 export function mergesInOwnBatch(
   record: TaskRecord | undefined,
@@ -82,8 +82,8 @@ export function mergesInOwnBatch(
 }
 
 /**
- * A resolved escalation (S4): the attempt the captain rejected, the stamp
- * the tier table reads for R1b, and the facts the fresh crewmate's brief
+ * A resolved escalation (S4): the attempt the person rejected, the stamp
+ * the tier table reads for R1b, and the facts the fresh helper's brief
  * is rendered from. Built once, before anything is created, so every
  * refusal happens before a row exists.
  */
@@ -94,7 +94,7 @@ export type EscalationPlan = {
 };
 
 /** What a source's facts read: its record, its card's saved answers and where pictures live. */
-type SourceOptions = Pick<CrewSupervisorOptions, "tasks" | "cardStore" | "paths">;
+type SourceOptions = Pick<StudioSupervisorOptions, "tasks" | "cardStore" | "paths">;
 
 type SourceCards = Pick<
   CardService,
@@ -104,11 +104,11 @@ type SourceCards = Pick<
 /**
  * The escalation an `escalate_from` asks for (S4, report section 4).
  * Every check that can refuse runs here, before a row exists, and every
- * refusal is a loud tool error the Firstmate reads in conversation:
+ * refusal is a loud tool error the GM reads in conversation:
  *
- * - the named task must exist and be crewmate work;
+ * - the named task must exist and be helper work;
  * - it must really have run (Q1's "never on first dispatch"): a row that
- *   never started produced no result for the captain to reject;
+ *   never started produced no result for the person to reject;
  * - the lineage may spend `maxEscalations` rungs, and nothing sits above
  *   premium - both refusals come from the policy, not from here.
  */
@@ -138,10 +138,10 @@ export function resolveEscalation(
   const floor = escalationFloor(previous.difficulty ?? "medium", attempt);
   if ("refused" in floor) {
     throw new Error(
-      `Cannot escalate ${handle}: ${floor.refused}. Ask the user which model to try instead and pass it as override_model_id. ${seatWords(softHoldWords("escalation", "firstmate"))}`,
+      `Cannot escalate ${handle}: ${floor.refused}. Ask the user which model to try instead and pass it as override_model_id. ${seatWords(softHoldWords("escalation", "gm"))}`,
     );
   }
-  // R1a outranks R1b: the captain's premium click still spends a bounded
+  // R1a outranks R1b: the person's premium click still spends a bounded
   // escalation, but its brief, record and feed name the tier it serves.
   const servedFloor = premiumAsk ? "premium" : floor.floor;
   return {
@@ -188,12 +188,12 @@ export function areaOf(
 }
 
 /**
- * The shape the tier is computed from (S2). The Firstmate supplies the
+ * The shape the tier is computed from (S2). The GM supplies the
  * facts only it can see; the host adds the two it must not be trusted
  * for:
  *
  * - the KIND, which a classifier establishes (S3). Until then every
- *   shape is `unclear`, which R8 routes high - the captain's own call
+ *   shape is `unclear`, which R8 routes high - the person's own call
  *   (Q5 A) that an unknown piece of work is worth the stronger model.
  * - the BASIS verdict. A named basis buys a cheaper tier only when it
  *   resolves to a real task that is done or has reported something; an
@@ -218,25 +218,25 @@ export function workShape(
     // edge points at rather than being restated here as if this row had
     // measured them. The previous row's `premium_ask` is deliberately NOT
     // inherited either: R1a outranks R1b, so a stale ask would decide this
-    // attempt's tier in place of the ladder. A premium ask the captain
+    // attempt's tier in place of the ladder. A premium ask the person
     // repeats in the rejection arrives on this spawn as its own fact.
     const inherited = escalation.previous.shape;
     const basisRef = basis ?? inherited?.basis;
     const deliveryAsk = ask?.delivery_ask ?? inherited?.delivery_ask;
-    // The captain's word on who merges this work is a property of the
+    // The person's word on who merges this work is a property of the
     // work, not of the attempt that failed, so it rides the lineage the
     // way the posture does.
     const autonomyAsk = ask?.autonomy_ask ?? inherited?.autonomy_ask;
     // The direction behind it goes with it, so a retry still holds as it did.
     const autonomyDirection =
       ask?.autonomy_ask !== undefined ? ask.autonomy_direction : inherited?.autonomy_direction;
-    // So is the captain's word on where it runs (docs/helper.md, "A
+    // So is the person's word on where it runs (docs/work-mode.md, "A
     // task's own Runs on").
     const runsOnAsk = ask?.runs_on_ask ?? inherited?.runs_on_ask;
-    // Whether the work is one of the Firstmate's own steps does not change
+    // Whether the work is one of the GM's own steps does not change
     // with the attempt either.
     const internalStep = ask?.internal_step ?? inherited?.internal_step;
-    // So does working in the project's folder (INF-567).
+    // So does working in the project's folder.
     const inFolder = ask?.in_folder || isFolderWork(inherited?.in_place);
     // A stronger-model retry of an unsafe data reader reads the same strangers' words.
     const unsafeDataReader = ask?.unsafe_data_reader || inherited?.unsafe_data_reader;
@@ -285,7 +285,7 @@ export function workShape(
     ...(ask?.intelligence ? { intelligence: ask.intelligence } : {}),
     ...(ask?.area ? { area: ask.area } : {}),
     kind: ask?.kind ?? "unclear",
-    kind_source: ask?.kind ? "firstmate:declared" : "none",
+    kind_source: ask?.kind ? "gm:declared" : "none",
     ...(ask?.premium_ask ? { premium_ask: true as const } : {}),
     ...(ask?.override_model_id ? { override_model_id: ask.override_model_id } : {}),
     ...(ask?.override_speed ? { override_speed: ask.override_speed } : {}),
@@ -313,8 +313,8 @@ export function workShape(
 /**
  * Establish the shape's KIND (S3). Three shapes are never classified,
  * because the table decides them ABOVE the kind and a call could only
- * cost quota without changing the outcome: the captain named a model
- * (R0), the captain asked for premium (R1a), or this is an escalation
+ * cost quota without changing the outcome: the person named a model
+ * (R0), the person asked for premium (R1a), or this is an escalation
  * rung (R1b). Each records WHY it was skipped rather than leaving the
  * stopgap `none`, so the audit row never has to guess.
  *
@@ -322,13 +322,13 @@ export function workShape(
  * and its abstentions both come back `unclear`, carrying their reason as
  * `kind_source`, and R8 routes them high exactly as S2 did.
  *
- * `declared` says the intent is the Firstmate's own, whose `read-only`
+ * `declared` says the intent is the GM's own, whose `read-only`
  * constraint decides the deliverable, so the classifier picks only within
- * that branch (INF-1430 piece 1). A crewmate's filed follow-up declares
+ * that branch. A helper's filed follow-up declares
  * nothing: its kind decides its deliverable, so every kind is offered.
  */
 export async function classifyShape(
-  options: Pick<CrewSupervisorOptions, "classifier" | "repos" | "tasks">,
+  options: Pick<StudioSupervisorOptions, "classifier" | "repos" | "tasks">,
   taskId: string,
   title: string,
   intent: SpawnIntent,
@@ -338,7 +338,7 @@ export async function classifyShape(
 ): Promise<WorkShape> {
   if (shape.deliverable === "operation" || deliverableFor(intent, undefined) === "operation")
     return { ...shape, kind: "unclear", kind_source: `${KIND_SOURCE.skipped}operation` };
-  if (shape.kind_source === "firstmate:declared") return shape;
+  if (shape.kind_source === "gm:declared") return shape;
   const skip = shape.override_model_id
     ? "override"
     : shape.premium_ask
@@ -365,7 +365,7 @@ export async function classifyShape(
 
 /** The bounded facts the classifier is given: no transcript, no repo map. */
 function classifierInput(
-  options: Pick<CrewSupervisorOptions, "repos" | "tasks">,
+  options: Pick<StudioSupervisorOptions, "repos" | "tasks">,
   taskId: string,
   title: string,
   intent: SpawnIntent,
@@ -392,7 +392,7 @@ function classifierInput(
     goal: intent.goal,
     userWords: intent.userWords,
     // The branch the classifier picks within: the read-only declaration,
-    // never the kind it is about to give (INF-1430 piece 1).
+    // never the kind it is about to give.
     ...(declared ? { deliverable: deliverableFor(intent, undefined) as "answer" | "change" } : {}),
     ...(constraints ? { constraints } : {}),
     ...(repo
@@ -419,8 +419,8 @@ function classifierInput(
 
 /**
  * Stamp what the work DELIVERS on its shape (Task B). Derived by the host
- * from the typed `read-only` constraint the Firstmate declared
- * (`deliverableFor`), or from the kind for a crewmate's follow-up, which
+ * from the typed `read-only` constraint the GM declared
+ * (`deliverableFor`), or from the kind for a helper's follow-up, which
  * carries no declaration, and re-derived wherever the kind moves. A
  * `review` task keeps whatever the derivation says; it is ungated for its
  * kind either way.
@@ -434,7 +434,7 @@ export function withDeliverable(shape: WorkShape, intent: SpawnIntent | undefine
     isFolderWork(shape.in_place) || shape.deliverable === "operation"
       ? "operation"
       : deliverableFor(intent, shape.kind);
-  // A typed result would reach the first mate as the reader's unmarked words.
+  // A typed result would reach the GM as the reader's unmarked words.
   if (shape.unsafe_data_reader && (deliverable !== "answer" || shape.result_schema))
     throw new Error(UNSAFE_DATA_READER_ANSWERS);
   return { ...shape, deliverable };
@@ -442,14 +442,14 @@ export function withDeliverable(shape: WorkShape, intent: SpawnIntent | undefine
 
 /** Why an unsafe data reader in the personal workspace is refused before it starts. */
 export const UNSAFE_DATA_READER_PROJECT =
-  // i18n-exempt: a refusal served to the first mate
+  // i18n-exempt: a refusal served to the GM
   "An unsafe data reader never runs in the personal workspace, whose files are the user's own: name another project as repo_id, or none for an empty folder of its own.";
 
 /** Why an unsafe data reader that would deliver anything but an answer is refused before it starts. */
 export const UNSAFE_DATA_READER_ANSWERS_RULE =
-  // i18n-exempt: a refusal served to the first mate
+  // i18n-exempt: a refusal served to the GM
   "An unsafe data reader only answers in words: give it the read-only constraint, and neither operation, in_folder nor result_schema.";
-// i18n-exempt: a refusal served to the first mate
+// i18n-exempt: a refusal served to the GM
 export const UNSAFE_DATA_READER_ANSWERS = `${UNSAFE_DATA_READER_ANSWERS_RULE} Nothing was started.`;
 
 /** What a record's shape says it delivers; a pre-axis row shipped a change. */
@@ -482,7 +482,7 @@ export function withBasisVerdict(tasks: TaskService, shape: WorkShape): WorkShap
 /**
  * The answer a change is built on (Task B, F3 A). A verified basis is a
  * task whose answer the host can hand over verbatim - its report and the
- * card the captain read - so the builder starts from the finding instead
+ * card the person read - so the builder starts from the finding instead
  * of being told to go and repeat it. Nothing here judges: `basisHolds`
  * decides the basis counts, and an unverified one buys neither a cheaper
  * tier nor this section.
@@ -512,8 +512,8 @@ export function sourceFacts(
   const reader = basis.shape?.unsafe_data_reader === true;
   const at = Date.now();
   const mark = (words: string) => (reader ? readerDataLine(words, at) : words);
-  // Its option labels in the captain's answers, marked the same each time so
-  // a label equal to its value reads once; the captain's words stay as written.
+  // Its option labels in the person's answers, marked the same each time so
+  // a label equal to its value reads once; the person's words stay as written.
   const authorWords = (answers: readonly CardAnswer[]) =>
     reader && card
       ? answersWithAuthorWordsMarked(answers, (words) => readerSavedLine(`card:${card.id}`, words))
@@ -530,7 +530,7 @@ export function sourceFacts(
       : undefined;
   const keptRef = change && !branch ? keptRefOf(options.tasks, basis.id) : undefined;
   // Each reply reaches the builder with the notes and settings it was sent
-  // with, as its author read it then; the thread shows them apart (FI3-617).
+  // with, as its author read it then; the thread shows them apart.
   // The reader's own lines are marked whole, a reply under its card has the
   // card's words in it marked (`servedReplyLine`).
   const thread = card
@@ -540,16 +540,16 @@ export function sourceFacts(
         .map((message) => ({
           who: message.who,
           text:
-            crewmateWriterOf(card, message) === basis.id
+            helperWriterOf(card, message) === basis.id
               ? mark(
                   replyWithSettings(
-                    withoutFirstmateHint(cardMessageText(message)),
+                    withoutGmHint(cardMessageText(message)),
                     message.answers && authorWords(message.answers),
                   ),
                 )
               : servedReplyLine(options.tasks, card, {
                   ...message,
-                  text: withoutFirstmateHint(message.text),
+                  text: withoutGmHint(message.text),
                 }),
         }))
     : [];
@@ -559,13 +559,13 @@ export function sourceFacts(
   const offer = resolution?.offer ?? resolution?.card;
   const choice = offer?.actions.find((entry) => entry.id === resolution?.action)?.label;
   // Current submissions on that card (actions or replies) supersede
-  // legacy resolution-only answers, including Firstmate-authored replies.
+  // legacy resolution-only answers, including Gm-authored replies.
   const submitted = card
     ? options.cardStore
         .observations(card.id)
         .filter(
           (event) =>
-            (event.kind === "action" || event.kind === "message_ref") && event.actor === "captain",
+            (event.kind === "action" || event.kind === "message_ref") && event.actor === "person",
         )
         .map((event) =>
           cardAnswersSchema.safeParse((event.payload as { answers?: unknown }).answers),
@@ -575,17 +575,17 @@ export function sourceFacts(
     : undefined;
   const latest = submitted?.success ? submitted.data : resolution?.answers;
   const answers = latest ? cardAnswerLines(authorWords(latest)) : undefined;
-  // What the captain's field sent with the closing choice (`choice-attachments.md`):
+  // What the person's field sent with the closing choice (`choice-attachments.md`):
   // its notes and files as words here, its pictures among the brief's own.
   const sent = resolution?.carried;
   const carried = sent
-    ? carriedLines({ ...sent, ...(sent.files ? { files: withoutFirstmateHint(sent.files) } : {}) })
+    ? carriedLines({ ...sent, ...(sent.files ? { files: withoutGmHint(sent.files) } : {}) })
     : [];
   const result = options.tasks.latestResult(basis.id);
   const unmarkedBody = offer?.body ?? card?.body;
   // The body may be saved whole in a file, so it carries its own reminder.
   const rawBody = unmarkedBody && reader ? readerDataAnswer(unmarkedBody, at) : unmarkedBody;
-  const cardBody = rawBody ? cardPictureFiles(rawBody, options.paths.crewmatesDir) : undefined;
+  const cardBody = rawBody ? cardPictureFiles(rawBody, options.paths.helpersDir) : undefined;
   return {
     key: basis.key || basis.id,
     taskId: basis.id,
@@ -610,7 +610,7 @@ export function sourceFacts(
 }
 
 /**
- * Where a task that branches from another starts (INF-799 piece 1,
+ * Where a task that branches from another starts (an earlier task,
  * `branch_from`): that task's branch head while its working copy is
  * present on this Mac, else the kept ref its work was saved on. Answers a
  * refusal in words when the named task is unknown, is this task, is in
@@ -643,7 +643,7 @@ export function branchFromSource(
   const kept = keptRefOf(tasks, source.id);
   if (kept) return { task: source, ref: kept };
   if (source.workspaceState === "present" && source.deviceId) {
-    // INF-3718: say what works now, not only the wait for its work to come home.
+    // Say what works now, not only the wait for its work to come home.
     const change =
       source.delivery?.prUrl && source.delivery.prNumber !== undefined
         ? `its pull request ${source.delivery.changeLabel ?? source.delivery.prUrl}`
@@ -669,7 +669,7 @@ export function restartWork(tasks: TaskService, record: TaskRecord) {
 }
 
 /**
- * A `branch_from` source whose crewmate has closed while its working copy
+ * A `branch_from` source whose helper has closed while its working copy
  * is still on the computer that ran it, with nothing of it saved here yet:
  * its work is on its way home (`PlacedCopies.retire`), which saves it on
  * the source's kept ref and only then marks the copy removed. A task that
@@ -685,7 +685,7 @@ export function sourceComingHome(
 ): { task: TaskRecord; deviceId: string } | undefined {
   const source = tasks.resolve(ref.trim());
   if (!source || source.id === selfId || source.repoId !== repoId) return undefined;
-  // Open and active work is not closed: its crewmate may still commit there.
+  // Open and active work is not closed: its helper may still commit there.
   if (source.status === "open" || source.status === "active") return undefined;
   if (source.workspaceState !== "present" || !source.deviceId) return undefined;
   if (keptRefOf(tasks, source.id)) return undefined;
@@ -725,7 +725,7 @@ export function mergeFromSources(
     if (named) return { refused: named };
     if (!task) continue;
     const key = task.key || task.id;
-    // i18n-exempt: tool text served to the first mate or a program's crewmate, never shown to a person
+    // i18n-exempt: tool text served to the GM or a program's helper, never shown to a person
     if (task.status === "open" || task.status === "active")
       return {
         refused: `merge_from ${key} is still ${task.status}: a task that combines others starts only once each has closed.`,
@@ -751,9 +751,9 @@ function mergeFromRefusal(
   repoId: string | null,
   selfId: string | undefined,
 ): string | undefined {
-  // i18n-exempt: tool text served to the first mate or a program's crewmate, never shown to a person
+  // i18n-exempt: tool text served to the GM or a program's helper, never shown to a person
   if (!task) return `Unknown merge_from "${ref}": name a task by its key.`;
-  // i18n-exempt: tool text served to the first mate or a program's crewmate, never shown to a person
+  // i18n-exempt: tool text served to the GM or a program's helper, never shown to a person
   if (task.id === selfId) return "A task cannot combine its own work.";
   if (task.repoId === repoId) return undefined;
   const projectId =
@@ -779,7 +779,7 @@ export function mergeFromWaits(tasks: TaskService, refs: readonly string[] | und
 }
 
 /**
- * The `merge_from` a program part or the first mate's task is filed with: each listed task by key,
+ * The `merge_from` a program part or the GM's task is filed with: each listed task by key,
  * in the order listed, refused in words when one is unknown, repeated,
  * this task or in another repository. Whether each has saved work is read
  * at the start (`mergeFromSources`), since a listed part may still run.
@@ -790,16 +790,16 @@ export function mergeFromShape(
   repoId: string | null,
   selfId?: string,
 ): { merge_from: string[] } | { refused: string } {
-  // i18n-exempt: tool text served to the first mate or a program's crewmate, never shown to a person
+  // i18n-exempt: tool text served to the GM or a program's helper, never shown to a person
   if (refs.length < 2) return { refused: "merge_from names two or more tasks." };
   const keys: string[] = [];
   for (const ref of refs) {
     const task = tasks.resolve(ref.trim());
     const refused = mergeFromRefusal(tasks, ref, task, repoId, selfId);
-    // i18n-exempt: tool text served to the first mate or a program's crewmate, never shown to a person
+    // i18n-exempt: tool text served to the GM or a program's helper, never shown to a person
     if (refused || !task) return { refused: refused ?? `Unknown merge_from "${ref}".` };
     const key = task.key || task.id;
-    // i18n-exempt: tool text served to the first mate or a program's crewmate, never shown to a person
+    // i18n-exempt: tool text served to the GM or a program's helper, never shown to a person
     if (keys.includes(key)) return { refused: `merge_from names ${key} twice.` };
     keys.push(key);
   }
@@ -807,7 +807,7 @@ export function mergeFromShape(
 }
 
 /**
- * The typed hand-off a new task declares (INF-799 piece 1): its result
+ * The typed hand-off a new task declares: its result
  * shape, checked to be a JSON Schema with an object at its root, and the
  * task it branches from, checked to hold a branch or saved work in the
  * same project and stored by key, or to be closed with that work still on
@@ -832,7 +832,7 @@ export function handOffShape(
   const merging: { merge_from?: string[] } | { refused: string } =
     mergeRefs.length > 0 ? mergeFromShape(tasks, mergeRefs, repoId, selfId) : {};
   if ("refused" in merging) return merging;
-  // The first mate's branch name is taken as written or refused in words,
+  // The GM's branch name is taken as written or refused in words,
   // never rewritten to fit (docs/architecture.md, "A task's branch").
   const branch = ask?.branch;
   const branchRefused = branch === undefined ? undefined : branchNameRefusal(branch);

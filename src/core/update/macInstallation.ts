@@ -1,8 +1,8 @@
 import receipt from "../../../packaging/mac-installation.json" with { type: "json" };
 import type { UpdateChannel } from "../../shared/updateChannel";
-import { FIRSTMATE_TAP, HEYGM_TAP, type TapNames } from "./updateChannels";
+import { TAP, type TapNames } from "./updateChannels";
 
-/** INF-643: ownership belongs to this installed copy, never its shared data folder. */
+/** Ownership belongs to this installed copy, never its shared data folder. */
 export type MacInstallation =
   | { kind: "direct" }
   | { kind: "homebrew"; channel: UpdateChannel; tap: TapNames }
@@ -18,11 +18,9 @@ export function homebrewInstallationReceipt(channel: UpdateChannel, tap: TapName
 
 export function parseMacInstallation(value: string): MacInstallation {
   if (value === receipt.direct) return { kind: "direct" };
-  for (const tap of [HEYGM_TAP, FIRSTMATE_TAP]) {
-    for (const channel of ["stable", "alpha"] as const) {
-      if (value === homebrewInstallationReceipt(channel, tap))
-        return { kind: "homebrew", channel, tap };
-    }
+  for (const channel of ["stable", "alpha"] as const) {
+    if (value === homebrewInstallationReceipt(channel, TAP))
+      return { kind: "homebrew", channel, tap: TAP };
   }
   // Missing or unreadable ownership is not permission to replace a Homebrew copy.
   return { kind: "unknown" };

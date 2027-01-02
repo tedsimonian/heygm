@@ -1,24 +1,24 @@
 // The ambient music's composer (docs/ambient-music.md). A style
-// (./styles/) is data - its key, tempo, chord walk, layers at each crew
+// (./styles/) is data - its key, tempo, chord walk, layers at each studio
 // level and voices - and one compose function that writes a bar's notes;
 // the composer walks the style's chords and hands each bar to it.
 //
 // DOM-free, seeded and time-injected, like the notice pulse
-// (../character/notice.ts): from a seed, the crew level and the bar's
+// (../character/notice.ts): from a seed, the studio level and the bar's
 // events it returns each bar's notes in beats, and the player
 // (./player.ts) turns them into sound. One seed gives the same bars.
 
 /**
- * How much of the crew is working: 0 nobody, 1 one or two crewmates, 2
+ * How much of the studio is working: 0 nobody, 1 one or two helpers, 2
  * three or more.
  */
-export type CrewLevel = 0 | 1 | 2;
+export type StudioLevel = 0 | 1 | 2;
 
-export function crewLevel(working: number): CrewLevel {
+export function studioLevel(working: number): StudioLevel {
   return working >= 3 ? 2 : working >= 1 ? 1 : 0;
 }
 
-/** The layers whose loudness follows the crew level. */
+/** The layers whose loudness follows the studio level. */
 export const LAYERS = [
   "pad",
   "keys",
@@ -62,9 +62,9 @@ export type Chord = {
 
 export type Bar = {
   index: number;
-  level: CrewLevel;
+  level: StudioLevel;
   chord: string;
-  /** 0 calm .. 1 the crew working: the pad's warmth and opening. */
+  /** 0 calm .. 1 the studio working: the pad's warmth and opening. */
   heat: number;
   /** The pad's notes, low and wide. */
   pad: number[];
@@ -100,7 +100,7 @@ export type Score = {
   keys: { lo: number; hi: number; c: [number, number]; start: number[] };
   /** The pad's lowest notes, one for each of its voices, and which chord tones it plays. */
   pad: { anchors: number[]; tones?: number[] };
-  levels: Record<CrewLevel, { heat: number; layers: Record<Layer, number> }>;
+  levels: Record<StudioLevel, { heat: number; layers: Record<Layer, number> }>;
   /** The cues: a shift in semitones, the chime's ring in seconds and loudness, the sparks' run and ring, and each cue's level in dB. */
   cue: {
     shift?: number;
@@ -191,9 +191,9 @@ export class BarContext {
     private readonly c: Composer,
     readonly s: Score,
     readonly index: number,
-    readonly level: CrewLevel,
-    /** The crew level the bar before played. */
-    readonly was: CrewLevel,
+    readonly level: StudioLevel,
+    /** The studio level the bar before played. */
+    readonly was: StudioLevel,
     readonly layers: Record<Layer, number>,
     readonly chord: Chord,
     /** The chord's pitch classes. */
@@ -399,7 +399,7 @@ export class Composer {
   private chordName: string;
   private chordBars = 1;
   private barInChord = 0;
-  private previous: CrewLevel | null = null;
+  private previous: StudioLevel | null = null;
   /** The chords a merge steers to, played before the walk goes on. */
   private resolving: string[] = [];
   private lastChimeBar = -Infinity;
@@ -480,7 +480,7 @@ export class Composer {
     }));
   }
 
-  bar(level: CrewLevel): Bar {
+  bar(level: StudioLevel): Bar {
     const s = this.s;
     const index = this.index;
     this.index += 1;

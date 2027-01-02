@@ -20,7 +20,7 @@ import { askPersonWord } from "./personWord";
 import { PERSON_WORD_ARG, WORD_REQUESTER_ARG, WORD_TEMP_DIR } from "./personWordArg";
 
 /**
- * The review of INF-5409: a refused window launch hears the person's answer from a copy of the
+ * The review of an earlier task: a refused window launch hears the person's answer from a copy of the
  * program (`askPersonWord`), so only a press the copy said in full, that its box could say, and
  * ended on cleanly counts, a copy that cannot be made or show its box still settles once, and the
  * copy ends with the launch that asked for it. Its profile is a folder the app made in the data
@@ -397,7 +397,7 @@ describe("a refused launch's copy that shows a word", () => {
   });
 
   it("shows a second launch's question through the next recorded profile while the first is held", async () => {
-    // The review of INF-4930: two launches refused at once each ask the person their own Leave it
+    // The review of an earlier task: two launches refused at once each ask the person their own Leave it
     // or Open here, rather than the second counting as Leave it unshown; a second Dock word says
     // nothing the first does not, and its launch says it in output.
     const dataDir = dataFolder();

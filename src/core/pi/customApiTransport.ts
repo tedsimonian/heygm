@@ -35,8 +35,8 @@ export const CUSTOM_API_BYTES_PER_TOKEN = 3;
 const ERROR_CLASSIFY_BYTES = 16 * 1024;
 
 /**
- * The largest generation request for a model with this documented context
- * (FI3-563), so a large-context model is never cut off at a fixed size before
+ * The largest generation request for a model with this documented context,
+ * so a large-context model is never cut off at a fixed size before
  * its own limit. The cap allows three bytes per token, and twice that on the
  * wire, where a tool call's arguments travel as JSON text inside JSON. The
  * 1 MiB every request may use covers the model name and fixed fields. Picture
@@ -61,13 +61,13 @@ export type CustomApiReplyLimits = Readonly<{
   replyBytes: number;
 }>;
 const LIST_LIMITS: CustomApiReplyLimits = { totalMs: 15_000, replyBytes: MAX_BYTES };
-/** FI3-337's connection check: each generation request within 60 seconds and 1 MiB. */
+/** An earlier task's connection check: each generation request within 60 seconds and 1 MiB. */
 export const CUSTOM_API_CHECK_LIMITS: CustomApiReplyLimits = {
   totalMs: 60_000,
   replyBytes: MAX_BYTES,
 };
 /**
- * A real turn (FI3-490) may stream a long reply for as long as the server
+ * A real turn may stream a long reply for as long as the server
  * keeps sending. Five silent minutes is Pi's own HTTP idle default for its
  * built-in providers, long enough for a slow server to read a large context
  * before its first token. The hour and the 64 MiB, room for a 128k-token reply

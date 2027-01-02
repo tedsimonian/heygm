@@ -4,7 +4,7 @@
  */
 export type RecordFact =
   | "deliverable"
-  | "crewmate"
+  | "helper"
   | "project"
   | "branch"
   | "into"

@@ -68,7 +68,7 @@ class PhoneMoveReachTest {
         try { transport.dial(address, 1_000) } finally { transport.close() }
     }
 
-    private fun frame(id: String = "ask-1", device: String = "phone", channel: String = "inf:devices:reach", addresses: List<String>, pin: String) =
+    private fun frame(id: String = "ask-1", device: String = "phone", channel: String = "gm:devices:reach", addresses: List<String>, pin: String) =
         JsonObject(mapOf(
             "id" to JsonPrimitive(id), "deviceId" to JsonPrimitive(device), "channel" to JsonPrimitive(channel),
             "args" to JsonArray(listOf(JsonObject(mapOf("addresses" to JsonArray(addresses.map(::JsonPrimitive)), "pin" to JsonPrimitive(pin))))),
@@ -102,7 +102,7 @@ class PhoneMoveReachTest {
         val fine = listOf("192.168.1.30:47623")
         assertNotNull(PhoneMoveReach.ask(frame(addresses = fine, pin = pin), "phone"))
         assertNull(PhoneMoveReach.ask(frame(device = "air", addresses = fine, pin = pin), "phone"))
-        assertNull(PhoneMoveReach.ask(frame(channel = "inf:settings:get", addresses = fine, pin = pin), "phone"))
+        assertNull(PhoneMoveReach.ask(frame(channel = "gm:settings:get", addresses = fine, pin = pin), "phone"))
         assertNull(PhoneMoveReach.ask(frame(addresses = emptyList(), pin = pin), "phone"))
         assertNull(PhoneMoveReach.ask(frame(addresses = listOf("192.168.1.30"), pin = pin), "phone"))
         assertNull(PhoneMoveReach.ask(frame(addresses = fine, pin = ""), "phone"))

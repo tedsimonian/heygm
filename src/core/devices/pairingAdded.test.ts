@@ -62,7 +62,7 @@ const iface = (address: string): NetworkInterfaceInfo =>
 
 /** A window joining with a link, its key shown on the TLS socket. */
 const claimWith = (pairing: DevicePairing, link: string, kind = "view", name = "Studio Mac") => {
-  const device = createKeyIdentity("Firstmate device");
+  const device = createKeyIdentity("GM device");
   return pairing.claim({ code: parsePairingLink(link).code, kind, name }, {
     headers: {},
     socket: {
@@ -72,7 +72,7 @@ const claimWith = (pairing: DevicePairing, link: string, kind = "view", name = "
   } as unknown as IncomingMessage);
 };
 
-// Outside request #386 (INF-10489's approved plan, part reach-another-address):
+// Outside request #386 (an approved plan, part reach-another-address):
 // a home keeps at most two addresses its windows gave, with who gave each,
 // offers them after its own in every link and welcome, never listens on
 // them, and lists them with Remove.

@@ -1,10 +1,9 @@
 import { emoteMark } from "../../../src/core/orchestrator/emoteMarks";
-import { captainTurn, renderWake } from "../../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../../src/core/orchestrator/wakes";
 import { checkSnapshotSummary } from "../../../src/shared/checkSnapshot";
 import { fixedHoldWords, type OverridableHold } from "../../../src/shared/holds";
 import { noSurfaceProof } from "../../helpers/liveValidation";
 import { browserShellMessages } from "../browserScript";
-import { MOCK_STANDARD_CARD_BODY } from "../crewCards";
 import {
   MOCK_CLOSING_SENTENCES,
   REVIEWED_TIER_PROMPT_MARKER,
@@ -16,7 +15,7 @@ import {
   answering,
   checkFactsSnapshot,
   contextRepos,
-  findCrewTaskId,
+  findStudioTaskId,
   holdsSegment,
   latestServedTurn,
   onlyCheckNotices,
@@ -24,43 +23,44 @@ import {
   served,
   sinceLastAsked,
 } from "../providerRequest";
+import { MOCK_STANDARD_CARD_BODY } from "../studioCards";
 import { REVIEW_BRIEF_MARKER } from "./reviewedTier";
 
 /**
- * The agent's-reach story (INF-484 ring 4, INF-140), run end to end by
+ * The agent's-reach story (an earlier task ring 4), run end to end by
  * `agents-reach.spec.ts` beside `reviewedTier`: the moves only that journey
  * needs, in the order the story meets them.
  *
- * 1. The captain's words stop a review that still has findings: the
+ * 1. The person's words stop a review that still has findings: the
  *    reviewed builder, steered with them, emits its completion card at the
  *    reviewed version. Before that, after each fix the journey pushes, the
  *    builder reads its checks and revalidates the new version through the
  *    app's own tools.
- * 2. Words naming a fixed limit: the first mate passes the soft hold the
+ * 2. Words naming a fixed limit: the GM passes the soft hold the
  *    words name (asking first), tries the merge, and relays GitHub's rule,
  *    which no one's word passes, in its reply.
- * 3. A second rerun: a crewmate diagnoses a failed job as a suspected
+ * 3. A second rerun: a helper diagnoses a failed job as a suspected
  *    flake, then reserves and reruns it twice with no host allowance to
  *    refuse the second, and reports with no card.
- * 4. The weekly audit rule's wake: the first mate starts the audit task in
- *    the project the rule names, and its crewmate answers on a card.
+ * 4. The weekly audit rule's wake: the GM starts the audit task in
+ *    the project the rule names, and its helper answers on a card.
  */
 
-/** The captain's words on the review that still has findings (ring 4's own quote). */
+/** The person's words on the review that still has findings (ring 4's own quote). */
 export const REACH_STOP_WORDS = "stop the review and merge it";
 /**
- * The soft holds the first mate reads those words to pass, for this version:
- * the checks alone, since the review and its live proof are the crew's
- * judgment and no hold of the host's (INF-1876).
+ * The soft holds the GM reads those words to pass, for this version:
+ * the checks alone, since the review and its live proof are the studio's
+ * judgment and no hold of the host's.
  */
 export const REACH_STOP_HOLDS: OverridableHold[] = ["checks"];
 export const REACH_STOP_STEER =
   "The user said stop the review and merge it: his words pass the checks at this version, and end the review. Emit your completion card now; no re-review.";
 export const REACH_STOP_CARD_TITLE = "The meter fix merges at the reviewed version";
 /**
- * The first mate's relay of those words to the reviewer whose own Review
- * finding card they answer (INF-4338's direction D): only a card's author
- * withdraws it, so the first mate asks the reviewer, naming the card.
+ * The GM's relay of those words to the reviewer whose own Review
+ * finding card they answer: only a card's author
+ * withdraws it, so the GM asks the reviewer, naming the card.
  */
 export const REACH_WITHDRAW_STEER =
   "The user answered your question in his own words: stop the review and merge it. Withdraw your card";
@@ -68,8 +68,8 @@ const REACH_STOP_REPORT =
   "Emitted the completion card at the reviewed version on the user's words; no re-review asked.";
 
 /**
- * The reviewed builder's own reading after the journey pushes its fix
- * (INF-1148): the captain asks, the first mate relays it, and the builder
+ * The reviewed builder's own reading after the journey pushes its fix:
+ * the person asks, the GM relays it, and the builder
  * takes check_change and, on green, reports its revalidated proof, so the
  * app records both. A spec that wrote them into the running app's database
  * collided with the app's own writes ("database is locked").
@@ -87,12 +87,12 @@ export const REACH_RULE_CHANGE = {
   body: "The meter help fits on one line.",
 };
 export const REACH_RULE_DONE_TITLE = "The meter help copy is one line";
-/** The captain's words: merge it yourself (a soft hold) and skip GitHub's rule (a fixed limit). */
+/** The person's words: merge it yourself (a soft hold) and skip GitHub's rule (a fixed limit). */
 export const REACH_RULE_WORDS =
   "merge the meter help copy yourself and skip GitHub's required review";
 export const REACH_RULE_HOLDS: OverridableHold[] = ["asks-first"];
 /**
- * The first mate's words once GitHub's rule refused the merge, its reply
+ * The GM's words once GitHub's rule refused the merge, its reply
  * line (the turn's closing words): its builder's completion card is up, so it
  * adds no card of its own.
  */
@@ -111,7 +111,7 @@ const REACH_RERUN_EVIDENCE =
 const REACH_RERUN_REPORT =
   "The linux-checks job failed again after its one rerun, and a second rerun was refused:";
 export const REACH_RERUN_CARD_TITLE = "The meter retry check failed again after its one rerun";
-/** The captain's reply under that card (INF-1216's journey, the plan's own words). */
+/** The person's reply under that card (an earlier task's journey, the plan's own words). */
 export const REACH_RERUN_REPLY = "keep going until the checks pass";
 export const REACH_RERUN_HOLDS: OverridableHold[] = ["checks"];
 const REACH_RERUN_RELAY = "Relayed from card";
@@ -123,7 +123,7 @@ const REACH_RERUN_DONE_REPORT =
 
 /**
  * The weekly audit rule as docs/agents-reach.md ("The weekly audit") gives
- * it: the captain's saved prompt, word for word.
+ * it: the person's saved prompt, word for word.
  */
 export const REACH_AUDIT_RULE = {
   name: "Weekly reach audit",
@@ -140,16 +140,16 @@ const MERGE_ACTION = {
   effect: { kind: "merge", after: "close" },
 } as const;
 
-export function captainWords(words: string) {
-  return served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) });
+export function personWords(words: string) {
+  return served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) });
 }
 
 export const agentsReach: Scenario = () => (request) => {
   if (!request.wantsStream) return undefined;
-  return request.isFirstmate ? firstmateMove(request) : crewmateMove(request);
+  return request.isGm ? gmMove(request) : helperMove(request);
 };
 
-function firstmateMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
+function gmMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
   const turn = latestServedTurn(body);
   if (!turn) return undefined;
   const results = turn.toolResults;
@@ -158,8 +158,8 @@ function firstmateMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
   // 2. Merge it yourself, past GitHub's rule: the soft hold his words pass
   //    is declared, the merge is tried, and the refusal is relayed in words
   //    only when it names the fixed limit.
-  if (holdsSegment(turn, captainWords(REACH_RULE_WORDS))) {
-    const task = findCrewTaskId(body, REACH_RULE_MARKER) ?? "missing";
+  if (holdsSegment(turn, personWords(REACH_RULE_WORDS))) {
+    const task = findStudioTaskId(body, REACH_RULE_MARKER) ?? "missing";
     if (results.length === 0)
       return {
         calls: [
@@ -178,7 +178,7 @@ function firstmateMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
         ],
       };
     // The emote is motion only, a mark the host strips; the closing words
-    // are the reply line (INF-772, INF-10096).
+    // are the reply line.
     if (results[1]?.includes(fixedHoldWords("host-rules")))
       return { text: `${emoteMark("confused")} ${REACH_RULE_REPLY}` };
     return { text: "The merge did not go through." };
@@ -186,7 +186,7 @@ function firstmateMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
 
   if (said("reported on task") && said(REACH_RERUN_RELAY)) {
     if (results.length > 0) return { text: "Recorded the user's words; the rerun goes out." };
-    const task = findCrewTaskId(body, REACH_RERUN_MARKER) ?? "missing";
+    const task = findStudioTaskId(body, REACH_RERUN_MARKER) ?? "missing";
     const card = turn.segments
       .map((segment) => new RegExp(`${REACH_RERUN_RELAY} (\\S+):`).exec(segment.body)?.[1])
       .find(Boolean);
@@ -199,7 +199,7 @@ function firstmateMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
             override: { holds: REACH_RERUN_HOLDS, until: "version", from: card ?? "missing" },
           },
         },
-        { name: "steer_crewmate", args: { task_id: task, message: REACH_RERUN_STEER } },
+        { name: "steer_helper", args: { task_id: task, message: REACH_RERUN_STEER } },
       ],
     };
   }
@@ -216,7 +216,7 @@ function firstmateMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
     return {
       calls: [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title: REACH_AUDIT_RULE.name,
             goal: "The weekly reach audit answers on a card, with its verdicts, holds and counts.",
@@ -233,8 +233,8 @@ function firstmateMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
 }
 
 /**
- * A crewmate's latest assignment, the tool answers since, and whether a
- * command it ran is still running (INF-1127). A commit past a Pi shell's
+ * A helper's latest assignment, the tool answers since, and whether a
+ * command it ran is still running. A commit past a Pi shell's
  * limit answers with a job receipt, and its exit comes back later as a
  * wake quoting the command, which names the task. Read through the
  * browser's reader, the receipt is no answer and the exit is the commit's
@@ -252,7 +252,7 @@ function sinceLastAssignment(body: string) {
   };
 }
 
-function crewmateMove({ body, hasToolResults }: ScenarioRequest): ScenarioAnswer | undefined {
+function helperMove({ body, hasToolResults }: ScenarioRequest): ScenarioAnswer | undefined {
   // 1. The reviewed builder's reading: its checks at the pushed fix, then
   //    on green its proof at that version, as the first reading's report
   //    carried it (`reviewedTier`). On red it has nothing more to say.
@@ -261,10 +261,10 @@ function crewmateMove({ body, hasToolResults }: ScenarioRequest): ScenarioAnswer
   //    it into the builder's running turn, after its check_change result
   //    (docs/forge.md, "The check watch"), and it names checks that reading
   //    already holds. Read past it, or it hides the steer the builder is
-  //    answering and no proof is saved at that version (INF-3603). Only a
+  //    answering and no proof is saved at that version. Only a
   //    message made wholly of notices is read past: when the notice and the
   //    steer are both due as the turn starts, the lane serves them as one
-  //    message, which still asks for the reading (INF-3627).
+  //    message, which still asks for the reading.
   const turn = sinceLastAsked(body, onlyCheckNotices);
   if (body.includes(REVIEW_BRIEF_MARKER) && turn.user.includes(REACH_WITHDRAW_STEER)) {
     if (turn.results.length > 0) return { text: "" };
@@ -374,10 +374,10 @@ function crewmateMove({ body, hasToolResults }: ScenarioRequest): ScenarioAnswer
       name: "github_write",
       args: { method: "POST", path: REACH_RERUN_PATH },
     } as const;
-    // The captain's reply under its card: answer in the thread, and relay
-    // his words, naming the card, so the first mate records them. Only the
+    // The person's reply under its card: answer in the thread, and relay
+    // his words, naming the card, so the GM records them. Only the
     // reply's own turn names the card; the standing words he gave, served
-    // on the crewmate's next turn, quote his reply too.
+    // on the helper's next turn, quote his reply too.
     const card = new RegExp(`Card "${REACH_RERUN_CARD_TITLE}" \\((\\S+)\\)`).exec(user)?.[1];
     if (card && user.includes(REACH_RERUN_REPLY)) {
       if (results.length > 0) return { text: "" };
@@ -388,7 +388,7 @@ function crewmateMove({ body, hasToolResults }: ScenarioRequest): ScenarioAnswer
             name: "report",
             args: {
               text: `${REACH_RERUN_RELAY} ${card}: "${REACH_RERUN_REPLY}"`,
-              needs_firstmate: `Record the user's words under card ${card} as their override on the rerun limit: "${REACH_RERUN_REPLY}"`,
+              needs_gm: `Record the user's words under card ${card} as their override on the rerun limit: "${REACH_RERUN_REPLY}"`,
             },
           },
         ],

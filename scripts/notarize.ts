@@ -27,7 +27,7 @@ import { pathToFileURL } from "node:url";
  * release can check out this one file.
  */
 
-// Recorded transport failures: Foundation's URL errors (INF-816) and the HTTP
+// Recorded transport failures: Foundation's URL errors and the HTTP
 // client's timeouts - the connect timeout that broke off alpha run
 // 43170881035's disk image upload, and the read timeout Apple's forums report
 // from the same upload. A rejection or an authentication error is not a

@@ -20,7 +20,7 @@ import "./private.css";
  */
 
 /** The highlight's name, which `private.css` draws as a bar. */
-export const PRIVATE_HIGHLIGHT = "inf-private";
+export const PRIVATE_HIGHLIGHT = "gm-private";
 /**
  * Never read: code a page runs, and the parts a person types in. Text fields
  * draw dots instead (`FIELDS`); a list box and an editable region draw
@@ -31,9 +31,9 @@ const SKIP = "script,style,noscript,template,textarea,input,select,[contentedita
 /** The fields whose words draw as dots while they hold a detail and have no focus. */
 const FIELDS =
   "textarea,input:not([type]),input[type=text],input[type=email],input[type=search],input[type=url]";
-const FIELD_MARK = "data-inf-private-field";
+const FIELD_MARK = "data-gm-private-field";
 /** A figure's text element holding a hidden detail (`private.css`). */
-const FIGURE_MARK = "data-inf-private-figure";
+const FIGURE_MARK = "data-gm-private-figure";
 
 type Hidden = OnScreenDetail & { node: Text; range: Range };
 
@@ -223,7 +223,7 @@ function hiddenAt(x: number, y: number): Hidden | null {
 function anchorOn(box: DOMRect): HTMLElement {
   if (!anchor?.isConnected) {
     anchor = document.createElement("div");
-    anchor.setAttribute("data-inf-private-anchor", "");
+    anchor.setAttribute("data-gm-private-anchor", "");
     anchor.setAttribute("aria-hidden", "true");
     Object.assign(anchor.style, { position: "fixed", pointerEvents: "none", visibility: "hidden" });
     document.body.append(anchor);
@@ -241,7 +241,7 @@ function point(detail: Hidden | null): void {
   if (detail === pointing) return;
   if (anchor) labelLeave(anchor);
   pointing = detail;
-  document.documentElement.toggleAttribute("data-inf-private-pointing", detail !== null);
+  document.documentElement.toggleAttribute("data-gm-private-pointing", detail !== null);
   if (!detail) return;
   const box =
     [...detail.range.getClientRects()].find(

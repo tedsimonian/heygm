@@ -17,7 +17,7 @@ import {
   resultText,
   type Step,
 } from "./refusalReplay.ts";
-import { CLIENT_ENDED, claudeAccountFolder, claudeCrewClient, claudeCrewFolder } from "./runner.ts";
+import { CLIENT_ENDED, claudeAccountFolder, claudeStudioClient, claudeStudioFolder } from "./runner.ts";
 
 /** Why a call is refused: it ends the case. */
 const STOP = "This replay ends at your next step; no tool runs.";
@@ -203,21 +203,21 @@ export type LiveCase = { id: string; fork: () => Fork };
 
 /**
  * Run a round's cases in order on the named account's own Claude folder, only under the Claude
- * crewmate's client and only when that folder is the one the client runs in (`claudeAccountFolder`):
+ * helper's client and only when that folder is the one the client runs in (`claudeAccountFolder`):
  * the running app leases that folder, and no other, for the client's life (docs/account-evaluation.md,
- * "The Claude crewmate's client"). A round refused there touches no Claude folder. Once the client
- * ends, no later case opens. A failed case stops the round: no automatic retry on the captain's
+ * "The Claude helper's client"). A round refused there touches no Claude folder. Once the client
+ * ends, no later case opens. A failed case stops the round: no automatic retry on the person's
  * account.
  */
 export async function replayLive<C extends LiveCase>(
   cases: readonly C[],
   input: { userData: string; account: string; model: string; scratchRoot: string },
   onAnswer: (c: C, answer: ReplayAnswer) => void,
-  deps: { underClient?: () => boolean; crewFolder?: string; replay?: typeof replayOnce } = {},
+  deps: { underClient?: () => boolean; studioFolder?: string; replay?: typeof replayOnce } = {},
 ): Promise<"finished" | "failed" | typeof CLIENT_ENDED> {
-  const underClient = deps.underClient ?? claudeCrewClient();
+  const underClient = deps.underClient ?? claudeStudioClient();
   if (!underClient()) throw new Error("A live refusal replay must run under the Claude helper's own client");
-  const configDir = claudeAccountFolder(input.userData, input.account, deps.crewFolder ?? claudeCrewFolder());
+  const configDir = claudeAccountFolder(input.userData, input.account, deps.studioFolder ?? claudeStudioFolder());
   const replay = deps.replay ?? replayOnce;
   sweepForks(configDir, input.scratchRoot);
   try {

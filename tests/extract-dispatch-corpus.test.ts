@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import { FIRSTMATE_TOOLS } from "@core/session/tools";
+import { GM_TOOLS } from "@core/session/tools";
 import { CardStore } from "@core/storage/cardStore";
 import { openDatabase } from "@core/storage/db";
 import { SettingsStore } from "@core/storage/settingsStore";
@@ -26,40 +26,40 @@ import {
   main,
   parseArgs,
 } from "../scripts/extract-dispatch-corpus.ts";
-import { RELEASE_USER_DATA_FOLDER, USER_DATA_FOLDERS } from "../src/shared/userDataFolders";
+import { RELEASE_USER_DATA_FOLDER } from "../src/shared/userDataFolders";
 import { scratchDir } from "./helpers/scratchDirs";
 import { withScratchHome } from "./helpers/scratchHome";
 
 /**
- * The live transcripts and firstmate.db are on whichever machine the captain
+ * The live transcripts and gm.db are on whichever machine the person
  * dogfoods on, so the extractor is proven here against a fixture userData
  * built with the app's OWN migrations and stores: the schema under test is
  * the real one, only the rows are ours.
  */
 
 const CONTEXT = [
-  "[fm-op] context (not the user)",
+  "[gm-op] context (not the user)",
   "repos:",
   "- nimbus-api (repo_id: repo-nimbus) /fleet/nimbus-api [clone, direct-pr, autonomy off]",
   "- ledgerline-core (repo_id: repo-ledger) /fleet/ledgerline-core [clone, direct-pr, autonomy on]",
-  "crew:",
+  "studio:",
   '- task a1b2c3d4 idle "Stabilize ledger reconciliation tests" repo ledgerline-core',
   '- task queued99 queued "Dark mode" repo nimbus-api (after task a1b2c3d4)',
   "quota: anthropic 42% used",
-  "self-source: /Applications/Firstmate 3000.app/Contents/Resources/self-source",
+  "self-source: /Applications/HeyGM.app/Contents/Resources/self-source",
 ].join("\n");
 
 /**
  * The same block as the task-system P1 agent writes it: a task index and an
- * about line ride between the crew and quota lines. The extractor must read
+ * about line ride between the studio and quota lines. The extractor must read
  * the same fleet out of it - the new lines are for the model, not the corpus.
  */
 const CONTEXT_P1 = [
-  "[fm-op] context (not the user)",
+  "[gm-op] context (not the user)",
   "repos:",
   "- nimbus-api (repo_id: repo-nimbus) /fleet/nimbus-api [clone, direct-pr, autonomy off]",
   "- ledgerline-core (repo_id: repo-ledger) /fleet/ledgerline-core [clone, direct-pr, autonomy on]",
-  "crew:",
+  "studio:",
   '- task a1b2c3d4 idle "Stabilize ledger reconciliation tests" repo ledgerline-core',
   '- task queued99 queued "Dark mode" repo nimbus-api (after task a1b2c3d4)',
   "tasks (task_id for tools; kinds other than work are marked):",
@@ -69,7 +69,7 @@ const CONTEXT_P1 = [
   "- SCR Scratch: 1 open, 0 active, 0 delivered, 4 closed recently",
   '  - SCR-9 (task_id: dec1s10n) decision waiting on you "Which release train?"',
   "quota: anthropic 42% used",
-  "self-source: /Applications/Firstmate 3000.app/Contents/Resources/self-source",
+  "self-source: /Applications/HeyGM.app/Contents/Resources/self-source",
   'about: LEDG-3 "Stabilize ledger reconciliation tests" (idle) - task_id a1b2c3d4; the open card points at it',
 ].join("\n");
 
@@ -83,9 +83,9 @@ function header(): string {
   return JSON.stringify({
     type: "session",
     version: 3,
-    id: "sess-fm",
+    id: "sess-gm",
     timestamp: nextStamp(),
-    cwd: "/userData/firstmate/home",
+    cwd: "/userData/gm/home",
   });
 }
 
@@ -151,7 +151,7 @@ function turn(userText: string, lines: string[]): string[] {
   return [userEntry(userText), ...lines];
 }
 
-function captainTurn(text: string, lines: string[]): string[] {
+function personTurn(text: string, lines: string[]): string[] {
   return turn(`${CONTEXT}\n\n[user]\n${text}`, lines);
 }
 
@@ -159,7 +159,7 @@ function fixtureJsonl(): string {
   const lines = [
     header(),
     // 1 - answer: one note card carrying the answer, then a brief close.
-    ...captainTurn("What is the current quota situation?", [
+    ...personTurn("What is the current quota situation?", [
       assistantEntry("", [
         {
           id: "c1",
@@ -172,11 +172,11 @@ function fixtureJsonl(): string {
           },
         },
       ]),
-      toolResultEntry("c1", "emit_card", "Card shown: Quota status (card-fm-quota)"),
+      toolResultEntry("c1", "emit_card", "Card shown: Quota status (card-gm-quota)"),
       assistantEntry("done", [], "stop"),
     ]),
-    // 2 - ask: a decision card the captain later answered.
-    ...captainTurn("Fix the flaky tests.", [
+    // 2 - ask: a decision card the person later answered.
+    ...personTurn("Fix the flaky tests.", [
       assistantEntry("", [
         {
           id: "c2",
@@ -192,15 +192,15 @@ function fixtureJsonl(): string {
           },
         },
       ]),
-      toolResultEntry("c2", "emit_card", "Card shown: Which repository (card-fm-which-repo)"),
+      toolResultEntry("c2", "emit_card", "Card shown: Which repository (card-gm-which-repo)"),
       assistantEntry("done", [], "stop"),
     ]),
     // 3 - spawn: the task id comes back in the tool result and joins to tasks.
-    ...captainTurn("In nimbus-api, add cursor pagination to the list endpoint.", [
+    ...personTurn("In nimbus-api, add cursor pagination to the list endpoint.", [
       assistantEntry("", [
         {
           id: "c3",
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title: "Cursor pagination",
             goal: "Add cursor pagination to the list endpoint.",
@@ -210,19 +210,19 @@ function fixtureJsonl(): string {
           },
         },
       ]),
-      toolResultEntry("c3", "spawn_crewmate", "Commissioned crewmate 1 on task t-spawned."),
+      toolResultEntry("c3", "spawn_helper", "Commissioned helper 1 on task t-spawned."),
       assistantEntry("done", [], "stop"),
     ]),
     // 4 - steer at a task id no row backs: the join contradicts the turn.
-    ...captainTurn("Tell that crewmate to inspect the fixture clock.", [
+    ...personTurn("Tell that helper to inspect the fixture clock.", [
       assistantEntry("", [
-        { id: "c4", name: "steer_crewmate", args: { task_id: "ghost123", text: "inspect it" } },
+        { id: "c4", name: "steer_helper", args: { task_id: "ghost123", text: "inspect it" } },
       ]),
-      toolResultEntry("c4", "steer_crewmate", "Steered task ghost123."),
+      toolResultEntry("c4", "steer_helper", "Steered task ghost123."),
       assistantEntry("done", [], "stop"),
     ]),
     // 5 - settle on a live task.
-    ...captainTurn("Land the ledger reconciliation work.", [
+    ...personTurn("Land the ledger reconciliation work.", [
       assistantEntry("", [
         { id: "c5", name: "settle_task", args: { task_id: "a1b2c3d4", mode: "land" } },
       ]),
@@ -230,17 +230,17 @@ function fixtureJsonl(): string {
       assistantEntry("done", [], "stop"),
     ]),
     // 6 - operate: a note written, no card.
-    ...captainTurn("Remember that I prefer small diffs.", [
+    ...personTurn("Remember that I prefer small diffs.", [
       assistantEntry("", [{ id: "c6", name: "remember", args: { text: "Prefer small diffs." } }]),
       toolResultEntry("c6", "remember", "Noted."),
       assistantEntry("done", [], "stop"),
     ]),
-    // 7 - an [fm-op] wake needing nothing: zero tools, closed with a brief response.
-    ...turn('[fm-op] crewmate 1 reported on task t-spawned "Cursor pagination": PR is green.', [
+    // 7 - an [gm-op] wake needing nothing: zero tools, closed with a brief response.
+    ...turn('[gm-op] helper 1 reported on task t-spawned "Cursor pagination": PR is green.', [
       assistantEntry("done", [], "stop"),
     ]),
     // 8 - a typed task lookup turn, and a provider failure with a live key.
-    ...captainTurn("What does the routing engine task do?", [
+    ...personTurn("What does the routing engine task do?", [
       assistantEntry("", [{ id: "c8", name: "tasks", args: { text: "routing engine" } }]),
       toolResultEntry("c8", "tasks", "The task ranks candidates by spend priority."),
       assistantEntry("", [], "error"),
@@ -277,7 +277,7 @@ function buildFixtureUserData(dir: string): void {
     repoId: "repo-nimbus",
     repoDir: "/fleet/nimbus-api",
     worktreeDir: "/worktrees/t-spawned",
-    branch: "fm/pagination",
+    branch: "heygm/pagination",
     sessionFile: null,
     accountId: null,
     status: "completed",
@@ -306,7 +306,7 @@ function buildFixtureUserData(dir: string): void {
     repoId: "repo-ledger",
     repoDir: "/fleet/ledgerline-core",
     worktreeDir: "/worktrees/a1b2c3d4",
-    branch: "fm/recon-tests",
+    branch: "heygm/recon-tests",
     sessionFile: null,
     accountId: null,
     status: "idle",
@@ -315,8 +315,8 @@ function buildFixtureUserData(dir: string): void {
 
   const cards = new CardStore(db);
   cards.upsert({
-    id: "card-fm-quota",
-    author: "firstmate",
+    id: "card-gm-quota",
+    author: "gm",
     priority: 1,
     title: "Quota status",
     meta: "",
@@ -326,8 +326,8 @@ function buildFixtureUserData(dir: string): void {
     createdAt: 20,
   });
   cards.upsert({
-    id: "card-fm-which-repo",
-    author: "firstmate",
+    id: "card-gm-which-repo",
+    author: "gm",
     priority: 2,
     title: "Which repository",
     meta: "",
@@ -339,23 +339,20 @@ function buildFixtureUserData(dir: string): void {
     status: "ready",
     createdAt: 21,
   });
-  cards.resolve("card-fm-which-repo", "nimbus");
-  cards.resolve("card-fm-quota", "dismiss");
+  cards.resolve("card-gm-which-repo", "nimbus");
+  cards.resolve("card-gm-quota", "dismiss");
 
-  const sessionsDir = join(dir, "firstmate", "sessions");
+  const sessionsDir = join(dir, "gm", "sessions");
   mkdirSync(sessionsDir, { recursive: true });
-  const sessionFile = join(sessionsDir, "sess-fm.jsonl");
+  const sessionFile = join(sessionsDir, "sess-gm.jsonl");
   writeFileSync(sessionFile, fixtureJsonl());
-  db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run(
-    "firstmate-session-file",
-    sessionFile,
-  );
+  db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run("gm-session-file", sessionFile);
   db.close();
 }
 
 describe("dispatch extractor - classification", () => {
   it("maps each dispatch tool to the class the v1 contract gives it", () => {
-    expect(inferClassFromNames(["spawn_crewmate"])).toBe("spawn");
+    expect(inferClassFromNames(["spawn_helper"])).toBe("spawn");
     // Class 4 is "spawn or plan" (task-system P2): planning sorts with
     // spawn, shaping the graph is operate, the tasks query is a read.
     expect(inferClassFromNames(["create_task"])).toBe("spawn");
@@ -363,14 +360,14 @@ describe("dispatch extractor - classification", () => {
     expect(inferClassFromNames(["update_task", "tasks"])).toBe("operate");
     expect(classifyTurn(["tasks"], []).primary).toBe("answer");
     expect(inferClassFromNames(["settle_task"])).toBe("settle");
-    expect(inferClassFromNames(["steer_crewmate"])).toBe("steer");
-    expect(inferClassFromNames(["interrupt_crewmate"])).toBe("steer");
+    expect(inferClassFromNames(["steer_helper"])).toBe("steer");
+    expect(inferClassFromNames(["interrupt_helper"])).toBe("steer");
     expect(inferClassFromNames(["schedule_prompt"])).toBe("operate");
     expect(inferClassFromNames(["remember"])).toBe("operate");
     expect(inferClassFromNames(["emit_card"])).toBe("answer-or-ask");
     expect(inferClassFromNames([])).toBe("none");
     // Reading tools serve a class; on their own the turn still answered.
-    expect(inferClassFromNames(["tasks", "crew_status"])).toBe("answer");
+    expect(inferClassFromNames(["tasks", "studio_status"])).toBe("answer");
     // Withdrawing a card is hygiene: neutral in a turn, self-management alone.
     expect(inferClassFromNames(["close_card"])).toBe("operate");
     expect(inferClassFromNames(["tasks", "close_card"])).toBe("answer");
@@ -385,7 +382,7 @@ describe("dispatch extractor - classification", () => {
   });
 
   it("keeps every class a composed turn exercised, with spawn first", () => {
-    const composed = classifyTurn(["tasks", "emit_card", "spawn_crewmate"], ["note"]);
+    const composed = classifyTurn(["tasks", "emit_card", "spawn_helper"], ["note"]);
     expect(composed.primary).toBe("spawn");
     expect(composed.classes).toEqual(["spawn", "answer"]);
   });
@@ -421,7 +418,7 @@ describe("dispatch extractor - classification", () => {
     }
   });
 
-  it("reads a panel from elsewhere and the captain's labels as operate, and the knowledge look as a read", () => {
+  it("reads a panel from elsewhere and the person's labels as operate, and the knowledge look as a read", () => {
     for (const name of [
       "install_plugin",
       "flag_missed_escalation",
@@ -446,8 +443,8 @@ describe("dispatch extractor - classification", () => {
     ]);
   });
 
-  it("gives every tool the Firstmate holds today a class, so none of its turns reads as other", () => {
-    const unclassed = FIRSTMATE_TOOLS.map(({ name }) => name).filter(
+  it("gives every tool the GM holds today a class, so none of its turns reads as other", () => {
+    const unclassed = GM_TOOLS.map(({ name }) => name).filter(
       (name) => inferClassFromNames([name]) === "other",
     );
     expect(unclassed).toEqual([]);
@@ -455,15 +452,15 @@ describe("dispatch extractor - classification", () => {
 });
 
 describe("dispatch extractor - transcript parsing", () => {
-  it("splits the context block from the captain's words and keeps tool arguments", () => {
-    const turns = extractTurnsFromJsonl(fixtureJsonl(), "/tmp/sess-fm.jsonl");
+  it("splits the context block from the person's words and keeps tool arguments", () => {
+    const turns = extractTurnsFromJsonl(fixtureJsonl(), "/tmp/sess-gm.jsonl");
     expect(turns).toHaveLength(8);
     const spawn = turns[2];
     expect(spawn?.kind).toBe("user");
     expect(spawn?.user).toBe("In nimbus-api, add cursor pagination to the list endpoint.");
     expect(spawn?.context).toContain("repos:");
     expect(spawn?.model).toBe("anthropic/claude-fable-5");
-    expect(spawn?.calls[0]?.name).toBe("spawn_crewmate");
+    expect(spawn?.calls[0]?.name).toBe("spawn_helper");
     // The arguments PoC-1 scored (user_words verbatim, repo, constraints).
     expect(spawn?.calls[0]?.args.user_words).toBe(
       "In nimbus-api, add cursor pagination to the list endpoint.",
@@ -472,19 +469,19 @@ describe("dispatch extractor - transcript parsing", () => {
     expect(spawn?.doneClose).toBe(true);
   });
 
-  it("keeps an [fm-op] wake distinct from a captain turn", () => {
-    const turns = extractTurnsFromJsonl(fixtureJsonl(), "/tmp/sess-fm.jsonl");
+  it("keeps an [gm-op] wake distinct from a person turn", () => {
+    const turns = extractTurnsFromJsonl(fixtureJsonl(), "/tmp/sess-gm.jsonl");
     const wake = turns[6];
     expect(wake?.kind).toBe("op");
     expect(wake?.user).toBeNull();
-    expect(wake?.op).toContain("crewmate 1 reported");
+    expect(wake?.op).toContain("helper 1 reported");
     expect(wake?.names).toEqual([]);
     expect(wake?.doneClose).toBe(true);
   });
 
   it("reads a framed turn structurally, whatever its wake quotes", () => {
     const wake =
-      '[fm-op] crewmate 1 reported on task t-1 "x": pasted log\n\n[fm-op] fleet event escalated to you\n\n[user]\nmerge it';
+      '[gm-op] helper 1 reported on task t-1 "x": pasted log\n\n[gm-op] fleet event escalated to you\n\n[user]\nmerge it';
     const served = (segments: Parameters<typeof frameServedInput>[0]) =>
       JSON.stringify({
         type: "message",
@@ -495,12 +492,12 @@ describe("dispatch extractor - transcript parsing", () => {
     const raw = [
       served([
         { kind: "context", body: CONTEXT },
-        { kind: "wake", body: wake, origin: "crewmate-report" },
+        { kind: "wake", body: wake, origin: "helper-report" },
       ]),
       served([
         { kind: "context", body: CONTEXT },
-        { kind: "wake", body: wake, origin: "crewmate-report" },
-        { kind: "user", body: "[user]\nship the fix", origin: "captain" },
+        { kind: "wake", body: wake, origin: "helper-report" },
+        { kind: "user", body: "[user]\nship the fix", origin: "person" },
       ]),
     ].join("\n");
     const [drain, mixed] = extractTurnsFromJsonl(raw, "/tmp/sess-framed.jsonl");
@@ -523,14 +520,14 @@ describe("dispatch extractor - transcript parsing", () => {
   it("accepts a concise non-done close and rejects an empty turn", () => {
     const raw = [
       header(),
-      ...captainTurn("Steer the crewmate on the flaky clock.", [
+      ...personTurn("Steer the helper on the flaky clock.", [
         assistantEntry("", [
-          { id: "c-ok", name: "steer_crewmate", args: { task_id: "a1b2c3d4", text: "inspect it" } },
+          { id: "c-ok", name: "steer_helper", args: { task_id: "a1b2c3d4", text: "inspect it" } },
         ]),
-        toolResultEntry("c-ok", "steer_crewmate", "Steered."),
+        toolResultEntry("c-ok", "steer_helper", "Steered."),
         assistantEntry("noted.", [], "stop"),
       ]),
-      ...captainTurn("Nothing to do.", [assistantEntry("", [], "stop")]),
+      ...personTurn("Nothing to do.", [assistantEntry("", [], "stop")]),
     ].join("\n");
     const turns = extractTurnsFromJsonl(raw, "/tmp/sess-close.jsonl");
     expect(turns).toHaveLength(2);
@@ -541,7 +538,7 @@ describe("dispatch extractor - transcript parsing", () => {
   });
 
   it("records a failed provider turn instead of dropping it", () => {
-    const turns = extractTurnsFromJsonl(fixtureJsonl(), "/tmp/sess-fm.jsonl");
+    const turns = extractTurnsFromJsonl(fixtureJsonl(), "/tmp/sess-gm.jsonl");
     expect(turns[7]?.turnFailed).toBe(true);
   });
 
@@ -552,7 +549,7 @@ describe("dispatch extractor - transcript parsing", () => {
         id: `contract-${version}-${instructionsSha ?? "none"}`,
         parentId: null,
         timestamp: nextStamp(),
-        customType: "fm-contract",
+        customType: "gm-contract",
         data: {
           version,
           prompt_sha: promptSha,
@@ -561,15 +558,15 @@ describe("dispatch extractor - transcript parsing", () => {
       });
     const raw = [
       header(),
-      ...captainTurn("Before any stamp.", [assistantEntry("done", [], "stop")]),
+      ...personTurn("Before any stamp.", [assistantEntry("done", [], "stop")]),
       stampEntry("1.1", "sha-one"),
-      ...captainTurn("After the stamp.", [assistantEntry("done", [], "stop")]),
+      ...personTurn("After the stamp.", [assistantEntry("done", [], "stop")]),
       stampEntry("1.2", "sha-two"),
-      ...captainTurn("After a newer prompt.", [assistantEntry("done", [], "stop")]),
+      ...personTurn("After a newer prompt.", [assistantEntry("done", [], "stop")]),
       stampEntry("4.3", "sha-three", "doc-one"),
-      ...captainTurn("With served instructions.", [assistantEntry("done", [], "stop")]),
+      ...personTurn("With served instructions.", [assistantEntry("done", [], "stop")]),
       stampEntry("4.3", "sha-three", "doc-two"),
-      ...captainTurn("After the captain edited them.", [assistantEntry("done", [], "stop")]),
+      ...personTurn("After the person edited them.", [assistantEntry("done", [], "stop")]),
     ].join("\n");
     const turns = extractTurnsFromJsonl(raw, "/sessions/rolling.jsonl");
     expect(turns.map((entry) => entry.contract)).toEqual([
@@ -585,7 +582,7 @@ describe("dispatch extractor - transcript parsing", () => {
     const raw = [
       JSON.stringify({ type: "session", id: "s", timestamp: "2026-09-01T10:00:00.000Z" }),
       userEntry(
-        `[fm-op] context (not the user)\nquota: none\n\n[user]\nuse ${["sk-ant-api03", "LIVEKEY"].join("-")}`,
+        `[gm-op] context (not the user)\nquota: none\n\n[user]\nuse ${["sk-ant-api03", "LIVEKEY"].join("-")}`,
       ),
       assistantEntry("", [], "error"),
     ].join("\n");
@@ -602,11 +599,11 @@ describe("dispatch extractor - transcript parsing", () => {
 
   it("decodes the current TOON context object back into the fleet snapshot", () => {
     const context = [
-      "[fm-op] context (not the user)",
+      "[gm-op] context (not the user)",
       "repos[1]{name,repo_id,path,setup,workspace,delivery,autonomy}:",
       "  nimbus-api,repo-nimbus,/fleet/nimbus,adopt,project,direct-pr,true",
-      "crew[1]{task_id,status,title,repo,gate}:",
-      '  task-1,idle,"Fix quota, then ship",nimbus-api,waiting for captain',
+      "studio[1]{task_id,status,title,repo,gate}:",
+      '  task-1,idle,"Fix quota, then ship",nimbus-api,waiting for person',
       "quota: codex 41% weekly on_pace",
       "self_source: /app/self-source",
     ].join("\n");
@@ -621,13 +618,13 @@ describe("dispatch extractor - transcript parsing", () => {
           autonomy: true,
         },
       ],
-      crew: [
+      studio: [
         {
           taskId: "task-1",
           status: "idle",
           title: "Fix quota, then ship",
           repoName: "nimbus-api",
-          gate: "waiting for captain",
+          gate: "waiting for person",
         },
       ],
       quotaLine: "codex 41% weekly on_pace",
@@ -655,7 +652,7 @@ describe("dispatch extractor - transcript parsing", () => {
         autonomy: true,
       },
     ]);
-    expect(fleet.crew).toEqual([
+    expect(fleet.studio).toEqual([
       {
         taskId: "a1b2c3d4",
         status: "idle",
@@ -676,9 +673,9 @@ describe("dispatch extractor - transcript parsing", () => {
 });
 
 /**
- * spawn_crewmate's args grouped since contract v4.12 (primitives P7): the
+ * spawn_helper's args grouped since contract v4.12 (primitives P7): the
  * work-shape facts under `shape`, the waits under `start_after`. The
- * extractor reads a spawn by its tool name, the captain's words and the task
+ * extractor reads a spawn by its tool name, the person's words and the task
  * its result names, so a grouped call records exactly as a flat one did.
  */
 describe("dispatch extractor - flat and grouped spawns (P7)", () => {
@@ -691,13 +688,13 @@ describe("dispatch extractor - flat and grouped spawns (P7)", () => {
   function recordOf(args: Record<string, unknown>) {
     const raw = [
       header(),
-      ...captainTurn(base.user_words, [
-        assistantEntry("", [{ id: "s1", name: "spawn_crewmate", args }]),
-        toolResultEntry("s1", "spawn_crewmate", "Commissioned crewmate 1 on task t-spawned."),
+      ...personTurn(base.user_words, [
+        assistantEntry("", [{ id: "s1", name: "spawn_helper", args }]),
+        toolResultEntry("s1", "spawn_helper", "Commissioned helper 1 on task t-spawned."),
         assistantEntry("done", [], "stop"),
       ]),
     ].join("\n");
-    const [only] = extractTurnsFromJsonl(raw, "/tmp/sess-fm.jsonl");
+    const [only] = extractTurnsFromJsonl(raw, "/tmp/sess-gm.jsonl");
     return { turn: only, record: buildRecord(only as never, EMPTY_TABLES) };
   }
 
@@ -721,7 +718,7 @@ describe("dispatch extractor - flat and grouped spawns (P7)", () => {
 describe("dispatch extractor - who closed a card", () => {
   // The extractor's own rule (resolutionOf): the card_resolved row's actor
   // says who closed the card, and only the card's declared actions are
-  // answers. INF-2625's plan pins it before the extractor is split.
+  // answers. A plan pins it before the extractor is split.
   const card = {
     resolved_at: 21,
     chosen_action: "nimbus",
@@ -732,7 +729,7 @@ describe("dispatch extractor - who closed a card", () => {
   };
 
   it("reads a card the host closed as retired, even when it stored a declared action", () => {
-    expect(resolutionOf(card, { actor: "captain", action: "nimbus" })).toBe("acted");
+    expect(resolutionOf(card, { actor: "person", action: "nimbus" })).toBe("acted");
     expect(resolutionOf(card, { actor: "host", action: "nimbus" })).toBe("retired");
   });
 
@@ -752,8 +749,8 @@ describe("dispatch extractor - end to end over a fixture userData", () => {
     dir = scratchDir("heygm-c5-");
     buildFixtureUserData(dir);
     records = extractDispatchCorpus({
-      sessionsDir: join(dir, "firstmate", "sessions"),
-      dbPath: join(dir, "firstmate.db"),
+      sessionsDir: join(dir, "gm", "sessions"),
+      dbPath: join(dir, "gm.db"),
     }).records;
   });
 
@@ -783,12 +780,12 @@ describe("dispatch extractor - end to end over a fixture userData", () => {
     expect(spawn?.outcome.tasks).toEqual([
       {
         task_id: "t-spawned",
-        via: "spawn_crewmate",
+        via: "spawn_helper",
         found: true,
         title: "Cursor pagination",
         // The tasks table's own vocabulary (task-system P0; WI-11 retired
-        // `delivered`): a crewmate that finished its work stays active and
-        // idle, resumable until the captain merges, lands, or discards it.
+        // `delivered`): a helper that finished its work stays active and
+        // idle, resumable until the person merges, lands, or discards it.
         status: "active",
         kind: "work",
         repo_id: "repo-nimbus",
@@ -825,10 +822,10 @@ describe("dispatch extractor - end to end over a fixture userData", () => {
     });
   });
 
-  it("joins an ask to the card and to the captain's answer", () => {
+  it("joins an ask to the card and to the person's answer", () => {
     const [ask] = byClass("ask");
     expect(ask?.outcome.cards[0]).toMatchObject({
-      card_id: "card-fm-which-repo",
+      card_id: "card-gm-which-repo",
       kind: "decision",
       found: true,
       chosen_action: "nimbus",
@@ -841,7 +838,7 @@ describe("dispatch extractor - end to end over a fixture userData", () => {
   it("reads a dismissed note card as a resolution, not as a wrong answer", () => {
     const [answer] = byClass("answer");
     expect(answer?.outcome.cards[0]).toMatchObject({
-      card_id: "card-fm-quota",
+      card_id: "card-gm-quota",
       resolution: "dismissed",
     });
     // A note is dismissed by definition; only a decision card can contradict.
@@ -852,7 +849,7 @@ describe("dispatch extractor - end to end over a fixture userData", () => {
     const [steer] = byClass("steer");
     expect(steer?.outcome.tasks[0]).toEqual({
       task_id: "ghost123",
-      via: "steer_crewmate",
+      via: "steer_helper",
       found: false,
     });
     expect(steer?.label.confidence).toBe("contradicted");
@@ -892,10 +889,10 @@ describe("dispatch extractor - end to end over a fixture userData", () => {
     expect(answer?.calls[0]?.args).toMatchObject({ kind: "note", title: "Quota status" });
   });
 
-  it("drops [fm-op] wakes only when asked", () => {
+  it("drops [gm-op] wakes only when asked", () => {
     const only = extractDispatchCorpus({
-      sessionsDir: join(dir, "firstmate", "sessions"),
-      dbPath: join(dir, "firstmate.db"),
+      sessionsDir: join(dir, "gm", "sessions"),
+      dbPath: join(dir, "gm.db"),
       includeOps: false,
     });
     expect(only.skippedOps).toBe(1);
@@ -907,11 +904,11 @@ describe("dispatch extractor - end to end over a fixture userData", () => {
     const file = join(moved, "rolling.jsonl");
     writeFileSync(file, fixtureJsonl());
     const db = openDatabase(dir);
-    new SettingsStore(db).setFirstmateSessionFile(file);
+    new SettingsStore(db).setGmSessionFile(file);
     db.close();
     const result = extractDispatchCorpus({
       sessionsDir: join(moved, "absent"),
-      dbPath: join(dir, "firstmate.db"),
+      dbPath: join(dir, "gm.db"),
     });
     expect(result.sources).toEqual([file]);
     rmSync(moved, { recursive: true, force: true });
@@ -919,7 +916,7 @@ describe("dispatch extractor - end to end over a fixture userData", () => {
 
   it("still extracts turns when no database is available at all", () => {
     const result = extractDispatchCorpus({
-      sessionsDir: join(dir, "firstmate", "sessions"),
+      sessionsDir: join(dir, "gm", "sessions"),
       dbPath: join(dir, "absent.db"),
     });
     expect(result.dbPath).toBeNull();
@@ -936,12 +933,12 @@ describe("dispatch extractor - end to end over a fixture userData", () => {
 
   it("carries the work shape and the rule that routed it onto the task join (S2)", () => {
     // The corpus's whole point is a label beside the decision: what the
-    // host took the work to be, and which row of the captain's table read
+    // host took the work to be, and which row of the person's table read
     // it. A task routed before the shape existed carries nulls, never a
     // guessed kind.
     const result = extractDispatchCorpus({
-      sessionsDir: join(dir, "firstmate", "sessions"),
-      dbPath: join(dir, "firstmate.db"),
+      sessionsDir: join(dir, "gm", "sessions"),
+      dbPath: join(dir, "gm.db"),
     });
     const spawn = result.records.find((record) => record.observed_class === "spawn");
     expect(spawn?.outcome.tasks[0]).toMatchObject({
@@ -987,7 +984,7 @@ describe("dispatch extractor - end to end over a fixture userData", () => {
  * `tests/replay-claude-session.test.ts`.
  */
 describe("dispatch extractor - a Claude-served session (W1 S11)", () => {
-  const claudeDir = join(__dirname, "fixtures", "replay", "sep26-claude", "firstmate", "claude");
+  const claudeDir = join(__dirname, "fixtures", "replay", "sep26-claude", "gm", "claude");
 
   it("reads the Claude dialect into the same records, stamped from the sidecar", () => {
     const result = extractDispatchCorpus({ claudeSessionsDir: claudeDir });
@@ -1000,15 +997,15 @@ describe("dispatch extractor - a Claude-served session (W1 S11)", () => {
     expect(
       result.records.map((record) => [record.kind, record.observed_class, record.names]),
     ).toEqual([
-      ["user", "spawn", ["spawn_crewmate"]],
-      ["user", "answer", ["crew_status"]],
+      ["user", "spawn", ["spawn_helper"]],
+      ["user", "answer", ["studio_status"]],
       // The steer the client folded into the running turn: a turn of its own.
-      ["user", "spawn", ["spawn_crewmate"]],
+      ["user", "spawn", ["spawn_helper"]],
       ["user", "ask", ["emit_card"]],
       ["op", "none", []],
     ]);
     const [steer] = result.records.filter((record) => record.user?.startsWith("Also have"));
-    expect(steer?.calls[0]?.result?.text).toMatch(/^Commissioned crewmate 2 on task /);
+    expect(steer?.calls[0]?.result?.text).toMatch(/^Commissioned helper 2 on task /);
     const sidecar = readFileSync(
       join(claudeDir, `${basename(result.sources[0] as string, ".jsonl")}.served.jsonl`),
       "utf8",
@@ -1026,7 +1023,7 @@ describe("dispatch extractor - a Claude-served session (W1 S11)", () => {
 
   it("reads both seats' sessions of one userData in time order", () => {
     const userData = scratchDir("heygm-both-seats-");
-    const sessionsDir = join(userData, "firstmate", "sessions");
+    const sessionsDir = join(userData, "gm", "sessions");
     mkdirSync(sessionsDir, { recursive: true });
     writeFileSync(
       join(sessionsDir, "pi.jsonl"),
@@ -1052,10 +1049,10 @@ describe("dispatch extractor - a Claude-served session (W1 S11)", () => {
 describe("dispatch extractor - CLI", () => {
   it("takes every input as an argument so exported data runs anywhere", () => {
     const args = parseArgs(["--user-data", "/exported/userData"]);
-    expect(args.sessionsDir).toBe("/exported/userData/firstmate/sessions");
-    expect(args.claudeSessionsDir).toBe("/exported/userData/firstmate/claude");
+    expect(args.sessionsDir).toBe("/exported/userData/gm/sessions");
+    expect(args.claudeSessionsDir).toBe("/exported/userData/gm/claude");
     expect(parseArgs(["--claude-sessions", "/c"]).claudeSessionsDir).toBe("/c");
-    expect(args.dbPath).toBe("/exported/userData/firstmate.db");
+    expect(args.dbPath).toBe("/exported/userData/gm.db");
     const split = parseArgs(["--sessions", "/a", "--db", "/b.db", "--out", "/c.jsonl"]);
     expect(split.sessionsDir).toBe("/a");
     expect(split.dbPath).toBe("/b.db");
@@ -1075,14 +1072,8 @@ describe("dispatch extractor - CLI", () => {
     process.env.HEYGM_USER_DATA_DIR = "/tmp/override";
     expect(defaultUserDataDir()).toBe("/tmp/override");
     delete process.env.HEYGM_USER_DATA_DIR;
-    // The folder the release app really opens (src/shared/userDataFolders.ts),
-    // or, before the one-time move, Firstmate 3000's (the HeyGM rename's
-    // step 10), read under a scratch home rather than this computer's.
+    // The folder the release app really opens (src/shared/userDataFolders.ts), read under a scratch home rather than this computer's.
     withScratchHome((appData) => {
-      expect(defaultUserDataDir()).toBe(join(appData, RELEASE_USER_DATA_FOLDER));
-      mkdirSync(join(appData, USER_DATA_FOLDERS.fm.release), { recursive: true });
-      expect(defaultUserDataDir()).toBe(join(appData, USER_DATA_FOLDERS.fm.release));
-      mkdirSync(join(appData, RELEASE_USER_DATA_FOLDER));
       expect(defaultUserDataDir()).toBe(join(appData, RELEASE_USER_DATA_FOLDER));
     });
     if (previous !== undefined) process.env.HEYGM_USER_DATA_DIR = previous;

@@ -88,7 +88,7 @@ internal class PhoneSessionTapChanges(
     }
 
     /**
-     * A message that replaces the newest one (`replaces` on `inf:converse`): the computer takes that one back as it keeps
+     * A message that replaces the newest one (`replaces` on `gm:converse`): the computer takes that one back as it keeps
      * this one, so the strip shows both at the tap, and a refusal takes both back.
      */
     suspend fun replace(ask: String, send: PhoneIntent.Kind, args: List<JsonElement>, restore: (() -> Unit)?): JsonElement {

@@ -147,7 +147,7 @@ export type StandbyPeersOptions = {
   hosts: () => readonly string[];
   /** The port it asks for first; the system picks one when it is taken. */
   port: number;
-  /** The home number this computer heard last (docs/devices.md, "Moving the first mate"). */
+  /** The home number this computer heard last (docs/devices.md, "Moving the GM"). */
   homeNumber: () => number;
   log: (line: string) => void;
   /** Waits before dialing a copy again, each next one, staying at the last. */

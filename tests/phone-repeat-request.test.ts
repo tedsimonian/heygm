@@ -12,10 +12,10 @@ import {
 } from "../scripts/phone-repeat-request";
 import { jobStarts, loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
 
-// Fix 4 of the Dec 22 daily velocity review, the captain's pick "Repo rule: phone requests refuse a repeat whole
+// Fix 4 of the Dec 22 daily velocity review, the person's pick "Repo rule: phone requests refuse a repeat whole
 // request after a failure": a tmp/ branch's phone or Android request of no named parts is refused while the branch's
 // newest such request failed in a check job (docs/testing.md, "A retry after a failed phone request").
-// Fix 3 of the Dec 23 daily velocity review, the captain's pick "Repo rule: refuse a same-head whole phone request on
+// Fix 3 of the Dec 23 daily velocity review, the person's pick "Repo rule: refuse a same-head whole phone request on
 // any branch": on every branch but main, a whole request is refused when the branch's earlier request of the same
 // inputs at the same version passed or failed in a check job.
 
@@ -357,7 +357,7 @@ describe("a same-head repeat of a whole phone request on any branch", () => {
     expect(requestMark("phone", ref, affected, "task reason")).toBe(AFFECTED_MARK);
     expect(requestMark("phone", ref, joinRead, "task reason")).toBe(JOIN_READ_MARK);
     expect(
-      requestMark("phone", ref, { ...affected, task: "INF-1", reason: "again" }, "task reason"),
+      requestMark("phone", ref, { ...affected, task: "HGM-1", reason: "again" }, "task reason"),
     ).toBe(AFFECTED_MARK);
   });
 

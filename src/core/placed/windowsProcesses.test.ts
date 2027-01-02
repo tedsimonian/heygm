@@ -8,8 +8,8 @@ import {
 } from "./windowsProcesses";
 
 // Windows has no process groups, so a program's group is the smallest job the
-// app made that holds it (INF-4253). Numbers are shaped like the Windows live
-// proof's: a crewmate shell 15884 led a job, and a heavy run it started, led by
+// app made that holds it. Numbers are shaped like the Windows live
+// proof's: a helper shell 15884 led a job, and a heavy run it started, led by
 // 16020, leads a job made later inside it, which also holds the run's 16100.
 const SHELL_BIRTH = "win:134077411306182311";
 const RUN_BIRTH = "win:134077411952230017";

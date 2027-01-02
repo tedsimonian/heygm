@@ -15,7 +15,7 @@ import { appProcesses, type InstalledApp, launchInstalled } from "./installedApp
 /**
  * An installed Linux package on a clean copy of its system
  * (docs/linux-packages.md, "The checks"): it opens with Chromium's sandbox
- * on, reports the version the package carries, and runs a crew turn on a
+ * on, reports the version the package carries, and runs a studio turn on a
  * project with the system's own git, the way a person's first task does.
  */
 
@@ -41,7 +41,7 @@ function project(): string {
   return dir;
 }
 
-test("the installed package opens sandboxed, reports its version and runs a crew turn with the system's git", async () => {
+test("the installed package opens sandboxed, reports its version and runs a studio turn with the system's git", async () => {
   test.setTimeout(3 * 60_000);
   const { page } = launched;
 
@@ -67,7 +67,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
   });
 
   await test.step("the package carries a fresh-confirmation policy, not a retained approval", async () => {
-    // INF-1109: check the installed payload, not source text; this is not a live human-confirmation proof.
+    // Check the installed payload, not source text; this is not a live human-confirmation proof.
     const policy = process.env.HEYGM_INSTALLED_SECRET_POLICY;
     if (!policy) {
       // An AppImage cannot install system policy or silently substitute another authorization method.
@@ -106,7 +106,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
     }
   });
 
-  // INF-3042: Nix must resolve libsecret from the packaged native module,
+  // Nix must resolve libsecret from the packaged native module,
   // not merely place the library in the executable's runpath. No service call.
   const nativeModule = process.env.HEYGM_INSTALLED_SECRET_MODULE;
   if (nativeModule) {
@@ -166,7 +166,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
     });
   }
 
-  await test.step("a crewmate takes a task on a project and reports", async () => {
+  await test.step("a helper takes a task on a project and reports", async () => {
     const repo = project();
     await page.evaluate((path) => window.heygm.repos.setup({ kind: "adopt", path }), repo);
     const title = `tidy the readme in ${basename(repo)}`;
@@ -193,7 +193,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
     const evidence = process.env.HEYGM_INSTALLED_EVIDENCE;
     if (evidence) {
       mkdirSync(evidence, { recursive: true });
-      await page.screenshot({ path: join(evidence, "crew-turn.png"), animations: "disabled" });
+      await page.screenshot({ path: join(evidence, "studio-turn.png"), animations: "disabled" });
     }
   });
 });

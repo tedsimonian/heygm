@@ -1,9 +1,9 @@
 import Foundation
 
-/// INF-11143: Swipe to decide's one deck order. The cards drawn under the shown card are the ones after it in stack order,
+/// Swipe to decide's one deck order. The cards drawn under the shown card are the ones after it in stack order,
 /// going round, less the hidden ones (a choice held for Undo, a card whose send has not yet left the stack); the card that
 /// comes up when the shown card leaves the deck, by a throw, a menu pick, a tapped button, putting it aside or closing on
-/// the computer, is the card drawn under it. Unread cards wait for "N new", as the count and chevrons go (the captain's
+/// the computer, is the card drawn under it. Unread cards wait for "N new", as the count and chevrons go (the person's
 /// answer to the plan's next-card question). The row, with Swipe to decide off, keeps the Mac's rule
 /// (`PhoneCardDeparture`).
 public enum PhoneCardDeckOrder {
@@ -39,7 +39,7 @@ public enum PhoneCardDeckOrder {
     }
 }
 
-/// INF-11143: the deck's throws and tapped fly-offs in flight. Each flight carries a token; Undo, a chevron, the count's
+/// The deck's throws and tapped fly-offs in flight. Each flight carries a token; Undo, a chevron, the count's
 /// menu, turning the switch off and the shown card closing cancel it, and a flight that lands with a token that is no
 /// longer current does nothing: it never holds or sends its choice.
 public struct PhoneSwipeFlights: Equatable, Sendable {
@@ -71,7 +71,7 @@ public struct PhoneSwipeFlights: Equatable, Sendable {
     }
 }
 
-/// INF-11143: why a throw resists on a card that cannot take a press right now, for the reason pill's words.
+/// Why a throw resists on a card that cannot take a press right now, for the reason pill's words.
 public enum PhoneSwipeWait: Equatable, Sendable {
     /// The phone cannot send changes to its computer.
     case outOfReach

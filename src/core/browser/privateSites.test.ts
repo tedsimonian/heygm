@@ -6,7 +6,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { PrivateSites } from "./privateSites";
 
 /**
- * The captain's private sites list for task browsers (INF-3116, answers A
+ * The person's private sites list for task browsers (answers A
  * and 3; docs/task-browser.md, "Private sites"): names and suffixes of two or
  * more parts, never an address, kept at the home in one file.
  */
@@ -63,7 +63,7 @@ describe("the private sites list", () => {
   it("keeps each entry once, in one file only the person can read, until it is removed", () => {
     const file = join(scratchDir("heygm-private-sites-"), "private-sites.json");
     const store = new PrivateSites(file);
-    // INF-3129 review, the captain's ruling: each real change is heard, so a Remove reaches open browsers.
+    // An earlier task review, the person's ruling: each real change is heard, so a Remove reaches open browsers.
     const heard: string[][] = [];
     store.onChange((sites) => heard.push(sites));
     expect(store.list()).toEqual([]);

@@ -1,9 +1,9 @@
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { powerShellWord } from "@core/devices/joinCommand";
-import { bootPlist, bootUnit, runAgentEnv } from "@core/helper/background";
-import { type SystemdRuntime, systemdRuntime } from "@core/helper/linuxStartup";
-import { loginAgentFile, sessionAgentFile } from "@core/helper/runAgent";
+import { bootPlist, bootUnit, runAgentEnv } from "@core/workMode/background";
+import { type SystemdRuntime, systemdRuntime } from "@core/workMode/linuxStartup";
+import { loginAgentFile, sessionAgentFile } from "@core/workMode/runAgent";
 import {
   type Launchctl,
   type Launcher,
@@ -11,7 +11,7 @@ import {
   systemdLifecycle,
   wantedBy,
   writeAgent,
-} from "@core/helper/serviceLifecycle";
+} from "@core/workMode/serviceLifecycle";
 import {
   registerRunTask,
   removeRunTask,
@@ -19,8 +19,8 @@ import {
   runTaskXml,
   type Schtasks,
   startRunTask,
-} from "@core/helper/windowsTask";
-import { lingerStays } from "@core/helper/words";
+} from "@core/workMode/windowsTask";
+import { lingerStays } from "@core/workMode/words";
 import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import type { StartEntry } from "./besideRun";
@@ -36,21 +36,21 @@ import { readRunSettings } from "./runSettings";
 import { commandWords } from "./workCommand";
 
 /**
- * `heygm start-at-boot` (docs/run.md, "Starting at boot"; INF-1228's
- * approved plan, piece 7, the captain's answer boot=both: "start-at-boot
+ * `heygm start-at-boot` (docs/run.md, "Starting at boot"; an earlier task's
+ * approved plan, piece 7, the person's answer boot=both: "start-at-boot
  * writes what the account may and prints the one administrator line"). On
  * Linux it sets up `<app> run` as this user's own systemd service and has
  * the user linger where systemd lets them, so it starts at boot with nobody
  * logged in; where it does not, it prints the one line an administrator
  * runs, as the Linux join does (`afterLogout`). Where systemd does not run,
  * or whether it does cannot be read, it sets nothing up and promises
- * nothing (INF-1601). On a Mac it writes a login
+ * nothing. On a Mac it writes a login
  * agent in this user's own session and asks for automatic log in, so it
  * starts whenever the Mac starts and can use the login keychain; a system job
- * started before anyone logs in never can (the captain's choice on INF-1659,
- * replacing INF-1362's administrator line). On Windows it registers a task
+ * started before anyone logs in never can (the person's choice on an earlier task,
+ * replacing an earlier task's administrator line). On Windows it registers a task
  * in this user's own Task Scheduler that starts it whenever they sign in
- * (INF-4243's plan, piece 5; @core/helper/windowsTask). `heygm help
+ * (a plan, piece 5; @core/workMode/windowsTask). `heygm help
  * run` prints the other ways to start the command.
  */
 
@@ -442,7 +442,7 @@ async function macStartNow(context: BootContext, agent: string, domain: string):
 /**
  * Windows' start at sign-in: a task in this user's own Task Scheduler,
  * registered from the data folder's `run-task.xml`, that runs `<app> run`
- * as them whenever they sign in, in that session (@core/helper/windowsTask).
+ * as them whenever they sign in, in that session (@core/workMode/windowsTask).
  * It is the task the window's own starter registers too, so the window's
  * Start at login reads it as on. Task Scheduler never starts the run again
  * after it ends, so the next sign-in or the window starts it. It starts the
@@ -536,7 +536,7 @@ export function helpCommand(argv: readonly string[], defaultApp: boolean): strin
 
 /**
  * `heygm help` and `heygm help run`: the commands, and two ways to
- * start `run`: by hand, and through start-at-boot (INF-1228's plan, piece 7:
+ * start `run`: by hand, and through start-at-boot (a plan, piece 7:
  * "heygm help run prints examples for other setups"). Whatever starts
  * the command owns when, as whom and how often it starts (docs/run.md, "Who
  * owns what"), so these are examples, each starting the same command.

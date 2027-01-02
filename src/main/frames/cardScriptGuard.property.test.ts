@@ -1,13 +1,18 @@
 import { createHash } from "node:crypto";
+import { createContext, runInContext } from "node:vm";
 import { frameCsp } from "@shared/plugins/containment";
 import { guardFrameScripts } from "@shared/plugins/frameBodyGuard";
 import { FRAME_BRIDGE_SCRIPT } from "@shared/plugins/frameScript";
-import { CLASSIC_WEBRTC_GUARD, MODULE_WEBRTC_GUARD } from "@shared/plugins/frameWebRtc";
+import {
+  CLASSIC_WEBRTC_GUARD,
+  guardScript,
+  MODULE_WEBRTC_GUARD,
+} from "@shared/plugins/frameWebRtc";
 import { describe, expect, it } from "vitest";
 import { FrameMountRegistry } from "./frameMounts";
 
 /**
- * Formal verification (property test), INF-14701's rule: "every script a
+ * Formal verification (property test), an earlier task's rule: "every script a
  * card's frame lets run opens with the WebRTC guard, and every script the
  * card's author wrote to run still runs, behind the guard". A card's own
  * script could otherwise run any pinned text again in a frame it makes,
@@ -227,13 +232,39 @@ function cardMarkup(r: Random): Part {
 function opensWithGuard(text: string): boolean {
   if (text.startsWith(CLASSIC_WEBRTC_GUARD) || text.startsWith(MODULE_WEBRTC_GUARD)) return true;
   const directive =
-    /^(?:\s|\/\/[^\n]*|\/\*[\s\S]*?\*\/)*(["'])use strict\1[ \t]*;/.exec(text)?.[0] ?? null;
+    /^(?:\s|\/\/[^\n]*\n|\/\*[^*]*\*+(?:[^*/][^*]*\*+)*\/)*(["'])use strict\1[ \t]*;/.exec(
+      text,
+    )?.[0] ?? null;
   return directive !== null && text.slice(directive.length).startsWith(CLASSIC_WEBRTC_GUARD);
 }
 
 describe("every script a card's frame lets run opens with the WebRTC guard", () => {
   it("the bridge, the one script the host adds to every frame, opens with it", () => {
     expect(opensWithGuard(FRAME_BRIDGE_SCRIPT)).toBe(true);
+  });
+
+  it("whatever words the comments before its first line hold", () => {
+    for (const comment of [
+      '// "use strict";\n',
+      "// 'use strict'\n",
+      '/* chart */ // "use strict";\n',
+      '/* "use strict"; */ ',
+      '/* "use strict";\n */',
+      '/** tide **/ // "use strict"; /* \n',
+    ]) {
+      const text = `${comment}seen = typeof RTCPeerConnection;`;
+      const realm = createContext({ RTCPeerConnection: class {}, seen: "" });
+      runInContext(guardScript("classic", text), realm);
+      expect(realm.seen, text).toBe("undefined");
+    }
+  });
+
+  it("at once, whatever the length of those comments", () => {
+    for (const comments of [`${"//".repeat(25)}\n`, "/**/".repeat(31)]) {
+      const before = performance.now();
+      expect(guardScript("classic", `${comments}x`)).toBe(`${CLASSIC_WEBRTC_GUARD}${comments}x`);
+      expect(performance.now() - before).toBeLessThan(1_000);
+    }
   });
 
   it(`across ${RUNS} generated card bodies (seed ${SEED})`, () => {

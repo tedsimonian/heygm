@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { RunsOnControl } from "./RunsOn";
 
-/** Projects -> Runs on names why a computer cannot take work now; one whose connection is being made says connecting (captain, INF-49). */
+/** Projects -> Runs on names why a computer cannot take work now; one whose connection is being made says connecting (person). */
 const mini: DeviceSignIns = {
   deviceId: "mini",
   name: "Mac mini",

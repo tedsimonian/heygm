@@ -2,11 +2,11 @@ import SwiftUI
 import XCTest
 @testable import HeyGM
 
-/// INF-589 item 18, approved by the captain: the phone's character greets when the app opens or joins,
+/// Approved by the person: the phone's character greets when the app opens or joins,
 /// and nods when a reply is sent, with the Mac character's own rules (src/renderer/src/character/machine.ts).
-/// INF-1066 expands the approved repertoire, retaining greeting, interruption and live-only coverage.
+/// An earlier task expands the approved repertoire, retaining greeting, interruption and live-only coverage.
 /// Inputs replay what the phone hears in a real turn:
-/// firstmate_state busy, the first mate's firstmate_emote nod during the turn, then busy ending.
+/// gm_state busy, the GM's gm_emote nod during the turn, then busy ending.
 @MainActor final class PhoneCharacterTests: XCTestCase {
     func testGreetsOnceOnFirstSightAndAgainAfterAJoin() {
         CharacterCues.greetingPending = true
@@ -49,7 +49,7 @@ import XCTest
         XCTAssertEqual(machine.update(now: 8).mode, .idle, "A turn with no reply ends without a nod")
     }
 
-    /// INF-790: a starting turn keeps the emote playing and the ember shows the turn, as on the Mac.
+    /// A starting turn keeps the emote playing and the ember shows the turn, as on the Mac.
     func testATurnHeatsAnEmoteAndListeningInterruptsIt() {
         var machine = CharacterMachine(now: 0)
         machine.request(.greet, now: 0)
@@ -63,11 +63,11 @@ import XCTest
         XCTAssertFalse(machine.request(.nod, now: 3.3), "No emote plays over listening")
     }
 
-    /// The captain's ask: closing the last card plays a random fidget, on the phone as on the Mac (machine.ts stageCleared).
+    /// The person's ask: closing the last card plays a random fidget, on the phone as on the Mac (machine.ts stageCleared).
     func testStageClearedFidgetsNowOrRightAfterAnEmoteAndAttentionWins() {
         var machine = CharacterMachine(now: 0, random: { 0.5 })
         XCTAssertTrue(machine.stageCleared(now: 1))
-        XCTAssertEqual(machine.update(now: 1).mode, .fidget, "An idle first mate fidgets at once")
+        XCTAssertEqual(machine.update(now: 1).mode, .fidget, "An idle GM fidgets at once")
         XCTAssertNotNil(machine.variant)
 
         var greeting = CharacterMachine(now: 0)
@@ -78,7 +78,7 @@ import XCTest
 
         var typing = CharacterMachine(now: 0)
         typing.setInputs(listening: true, busy: false, now: 0)
-        XCTAssertFalse(typing.stageCleared(now: 0.1), "Nothing plays while the captain types")
+        XCTAssertFalse(typing.stageCleared(now: 0.1), "Nothing plays while the person types")
         typing.setInputs(listening: false, busy: false, now: 0.2)
         typing.request(.greet, now: 0.2)
         typing.stageCleared(now: 0.3)
@@ -91,7 +91,7 @@ import XCTest
     func testThisPhonesPressOnTheLastCardFidgetsTheNextSceneAfterAnyGreeting() {
         let now = Date()
         CharacterCues.pressed("last", at: now)
-        XCTAssertTrue(CharacterCues.clearedByPress(["last"], at: now.addingTimeInterval(15)), "A card leaving within 15 s is the captain's")
+        XCTAssertTrue(CharacterCues.clearedByPress(["last"], at: now.addingTimeInterval(15)), "A card leaving within 15 s is the person's")
         XCTAssertFalse(CharacterCues.clearedByPress(["last"], at: now.addingTimeInterval(15.1)))
         XCTAssertFalse(CharacterCues.clearedByPress(["withdrawn"], at: now), "A card withdrawn or closed elsewhere stays still")
         XCTAssertFalse(CharacterCues.clearedByPress([], at: now), "A stage that held no card stays still")
@@ -154,7 +154,7 @@ import XCTest
         }
     }
 
-    /// INF-3011, the captain's pick: the cinch plays for the whole shortening, as the Mac's does, its numbers the Mac's.
+    /// The person's pick: the cinch plays for the whole shortening, as the Mac's does, its numbers the Mac's.
     func testNativeCinchMatchesDesktopReadings() throws {
         struct Reading: Decodable {
             struct Frame: Decodable { let phase: String; let k, vis, lift, holdS, u: Double }
@@ -241,10 +241,10 @@ import XCTest
         clock.setRunning(false)
     }
 
-    /// INF-8768: people feel unwell watching the first mate spin while it listens, and the captain asked for the spin
+    /// People feel unwell watching the GM spin while it listens, and the person asked for the spin
     /// to become the calm slow breath. The rings hold the app icon's pose, so the drawing four seconds in and nine
     /// seconds in differ only by the slow breath's light.
-    func testTheFirstMateListensInTheIconsPose() throws {
+    func testTheGmListensInTheIconsPose() throws {
         CharacterCues.greetingPending = false
         let motion = CharacterMotion()
         var early: CharacterPose?, late = CharacterPose()
@@ -266,9 +266,9 @@ import XCTest
         XCTAssertEqual(differing(held, try pixels(late)), 0, "The rings stand where they stood")
     }
 
-    /// The approved call plan's "it should feel like a phone call with the first mate", and the desktop's own rule for its
+    /// The approved call plan's "it should feel like a phone call with the GM", and the desktop's own rule for its
     /// character: it listens while a call is on, its ember burns while its turn runs, and both end with their cause.
-    func testOnACallTheFirstMateListensAndItsTurnLightsTheEmber() {
+    func testOnACallTheGmListensAndItsTurnLightsTheEmber() {
         CharacterCues.greetingPending = false
         let motion = CharacterMotion()
         var time = 0.0
@@ -279,7 +279,7 @@ import XCTest
         let quiet = run(onCall: true, busy: false)
         XCTAssertEqual(quiet.mode, .listening); XCTAssertEqual(quiet.heat, 0, accuracy: 0.01)
         let answering = run(onCall: true, busy: true)
-        XCTAssertEqual(answering.mode, .listening, "A turn on a call never spins the first mate")
+        XCTAssertEqual(answering.mode, .listening, "A turn on a call never spins the GM")
         XCTAssertEqual(answering.heat, 1, accuracy: 0.01)
         let after = run(onCall: false, busy: true)
         XCTAssertEqual(after.mode, .working, "A turn still running when the call ends shows as work"); XCTAssertEqual(after.heat, 1, accuracy: 0.01)

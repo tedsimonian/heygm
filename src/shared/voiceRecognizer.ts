@@ -63,7 +63,7 @@ export function speechDevice(providers: readonly string[]): SpeechDevice | null 
 
 /**
  * Where this computer transcribes: nowhere without a graphics card, so
- * dictation hides rather than falling back to the processor (the captain's
+ * dictation hides rather than falling back to the processor (the person's
  * answer for a computer with no suitable card); in the voice helper when its
  * speech library lists a graphics provider; otherwise in the window, whose
  * own graphics adapter then decides (`detectVoiceSupport`).
@@ -98,7 +98,7 @@ export type RecognizerResponse =
 
 /**
  * What a speech library's error says when the graphics card could not hold
- * the model, which asks for about 2.45 GiB of device memory (INF-13369).
+ * the model, which asks for about 2.45 GiB of device memory.
  * Dawn reports the refused allocation (`VK_ERROR_OUT_OF_DEVICE_MEMORY` on
  * Vulkan) only on standard error and hands ONNX Runtime an invalid buffer,
  * so the error a request gets names the first command that touched one:
@@ -181,7 +181,7 @@ function outputText(output: unknown): string {
  * language Whisper hears in its first 30 s, and <|transcribe|>.
  * transformers.js leaves Whisper's language detection unimplemented and
  * decodes in English when it is named no language, which turned Mandarin
- * dictation into an English translation (INF-608). This is the detection
+ * dictation into an English translation. This is the detection
  * Whisper's own transcription runs: one decoder step after
  * <|startoftranscript|>, its choice limited to the language tokens. The
  * prompt carries the token itself, so a language the library has no name
@@ -321,7 +321,7 @@ export const RECOGNIZER_IDLE_MS = 3 * 60_000;
  * (#1517, #1686): the same for every request, which gives a slow graphics
  * card more room to load the model or work through a 120 s piece
  * (`recordingPieces.ts`; no slow card was measured), while a pass that never
- * ends is ended (the captain chose one 4-minute limit over a shorter one for
+ * ends is ended (the person chose one 4-minute limit over a shorter one for
  * transcriptions).
  */
 export const RECOGNIZER_LIMIT_MS = 4 * 60_000;

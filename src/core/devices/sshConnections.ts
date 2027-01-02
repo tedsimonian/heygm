@@ -1,6 +1,6 @@
 import { HERE } from "@shared/deviceNames";
 import type { DeviceSsh, DeviceView, SshStopReason } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { RemoteLoginRefusal } from "@shared/remoteLogin";
 import {
   controllerSaysSchema,
@@ -21,13 +21,13 @@ import { sshRefusal } from "./sshRefusal";
 
 /**
  * This Mac's own SSH connection to each computer it added by its address
- * (docs/devices.md, "Through the home's SSH"; FI3-970): the home keeps one
+ * (docs/devices.md, "Through the home's SSH"): the home keeps one
  * per computer while it runs, and the computer's work reaches this Mac only
  * through it.
  *
- * Each connection is the captain's own SSH, as the master of a control
+ * Each connection is the person's own SSH, as the master of a control
  * socket only this user can reach (`SshMaster`), whose own session runs the
- * controller there (`work connect --from-home`, docs/helper.md "Through the
+ * controller there (`work connect --from-home`, docs/work-mode.md "Through the
  * home's SSH"). The controller makes a private socket there and says where;
  * this Mac forwards it to its own loopback listener over the control socket;
  * the controller checks this Mac answers through it and publishes the route
@@ -44,7 +44,7 @@ import { sshRefusal } from "./sshRefusal";
  * not try at once, and from the start again once one stayed up. What only
  * a person can mend - a Mac this Mac never reached, one that answers unlike
  * before, a key refused, Remote Login that will not carry the connection,
- * Firstmate gone there or another Firstmate's - stops it until Try again.
+ * GM gone there or another GM's - stops it until Try again.
  * A key that is locked, or whose app did not answer, did not approve it or
  * is not open, stops it too, but is tried again quietly when this Mac wakes
  * and every five minutes, since the person mends it by unlocking, approving
@@ -54,13 +54,13 @@ import { sshRefusal } from "./sshRefusal";
  * reach once at once.
  *
  * A computer taken off the list keeps its connection until it heard it was
- * removed or a moment passed, then what Firstmate set up there is removed
+ * removed or a moment passed, then what GM set up there is removed
  * over SSH, checked to be this home's and that computer's first, and tried
  * again for thirty days while it cannot be (`DevicePairing.sshCleanups`).
  */
 
 /** A change in a connection the feed says once (`sshConnectionWords`). */
-export type DeviceConnectionEvent = Extract<FmEvent, { type: "device_connection" }>;
+export type DeviceConnectionEvent = Extract<GmEvent, { type: "device_connection" }>;
 
 /** How a removal over SSH went: removed, or nothing of this home's was there; or not yet. */
 export type CleanUpThere = "done" | "failed";
@@ -93,12 +93,12 @@ export type SshConnectionsOptions = {
   /** Hears each computer come into reach and go. */
   onWorkDevice: (listener: (contact: WorkDeviceContact) => void) => () => void;
   /**
-   * Removes what Firstmate set up on a computer this Mac removed, over SSH
+   * Removes what GM set up on a computer this Mac removed, over SSH
    * (`RemoteLogin.cleanUpThere`): `done` once nothing of this home's is left
    * there, `failed` to try again later.
    */
   cleanUpThere: (cleanup: SshCleanup) => Promise<CleanUpThere>;
-  /** One feed line for a change the captain should hear of once. */
+  /** One feed line for a change the person should hear of once. */
   emit: (event: DeviceConnectionEvent) => void;
   /** A connection's state changed: Devices reads it again. */
   changed: () => void;
@@ -115,7 +115,7 @@ export type SshConnectionsOptions = {
   stableMs?: number;
   /** How long a connection may read connecting before it reads reconnecting. */
   connectingMs?: number;
-  /** Waits between tries to remove what Firstmate set up on a removed computer; the last repeats. */
+  /** Waits between tries to remove what GM set up on a removed computer; the last repeats. */
   cleanupRetryMs?: readonly number[];
   /** How long a removed computer's connection is kept for it to hear it was removed. */
   revocationWaitMs?: number;
@@ -140,7 +140,7 @@ const REVOCATION_WAIT_MS = 15_000;
 export const CLEANUP_HORIZON_MS = 30 * 24 * 60 * 60 * 1000;
 
 /**
- * Why a connection stops that the person mends outside Firstmate, by
+ * Why a connection stops that the person mends outside GM, by
  * unlocking the key or its app, approving it there, or opening that app:
  * it is tried again quietly when this Mac wakes and every few minutes,
  * besides Try again, and the feed says it once.
@@ -308,7 +308,7 @@ export class SshConnections {
       if (deviceId ? line.deviceId !== deviceId : line.phase !== "stopped") continue;
       if (line.phase === "held" || line.phase === "closed") continue;
       if (line.phase === "connecting" || line.phase === "up") continue;
-      // A Mac that left for another Firstmate is not coming back.
+      // A Mac that left for another GM is not coming back.
       if (line.reason === "other-home") continue;
       line.failures = 0;
       line.reason = undefined;
@@ -331,7 +331,7 @@ export class SshConnections {
    * One at a time per computer.
    *
    * With `keepUp` the connection stays as it is until the operation calls
-   * `cut`: an update saves the crew's work there over that connection first
+   * `cut`: an update saves the studio's work there over that connection first
    * (docs/devices.md, "Saving work before an update"), which a connection
    * already ended could not ask. It ends after the operation if the operation
    * never called `cut`, so an update refused early still starts its
@@ -550,7 +550,6 @@ export class SshConnections {
     this.options.changed();
     let stopFor: SshStopReason | null = null;
     let routed = false;
-    let movedAway = false;
     let master: SshMaster;
     // What this attempt's controller says counts only while the line is still
     // its own: once an operation holds the line, or it closed, a late word -
@@ -560,12 +559,12 @@ export class SshConnections {
     const said = async (text: string) => {
       const message = readSshMessage(controllerSaysSchema, text);
       if (!message || !ours()) return;
-      switch (message.firstmate) {
+      switch (message.gm) {
         case "socket": {
           await this.options.settled();
           if (!ours()) return;
           if (await master.forward(message.socket, port)) {
-            master.write(sshMessageLine({ firstmate: "forwarded", v: SSH_MESSAGE_VERSION }));
+            master.write(sshMessageLine({ gm: "forwarded", v: SSH_MESSAGE_VERSION }));
             return;
           }
           // Still connected, SSH there would not carry it: only a person mends that.
@@ -585,7 +584,7 @@ export class SshConnections {
           line.upAt = this.now();
           this.agent(line, message.agent);
           line.beat = setInterval(
-            () => master.write(sshMessageLine({ firstmate: "beat", v: SSH_MESSAGE_VERSION })),
+            () => master.write(sshMessageLine({ gm: "beat", v: SSH_MESSAGE_VERSION })),
             this.options.beatMs ?? BEAT_MS,
           );
           line.beat.unref?.();
@@ -596,7 +595,6 @@ export class SshConnections {
           this.options.changed();
           return;
         case "refused":
-          movedAway = message.reason === "moved";
           stopFor = stopForRefusal(message.reason);
           return;
       }
@@ -618,7 +616,7 @@ export class SshConnections {
         return;
       }
     }
-    // The remembered check, and Firstmate's own key where it is let in.
+    // The remembered check, and GM's own key where it is let in.
     const trusted = this.options.pairing.sshOptions(line.address);
     try {
       master = new SshMaster({
@@ -629,7 +627,7 @@ export class SshConnections {
           "/bin/sh",
           "-c",
           CONNECT,
-          "firstmate",
+          "gm",
           ...farFolderArgs(this.options.flavor),
           this.options.pairing.identity().pin,
           line.deviceId,
@@ -659,10 +657,7 @@ export class SshConnections {
       if (line.upAt !== null && this.now() - line.upAt >= (this.options.stableMs ?? STABLE_MS))
         line.failures = 0;
       line.upAt = null;
-      // Its work's folder moved: made again by design, so connecting, not a drop.
-      // Its tries keep backing off: a far end that keeps ending this way is not coming up.
-      if (movedAway) this.startConnecting(line, true);
-      else line.fresh = false;
+      line.fresh = false;
       line.agent = "unknown";
       line.toldNotStarted = false;
       // Past what stopped it: dropped like any other, so tried again as one.
@@ -778,7 +773,7 @@ export class SshConnections {
   }
 
   /**
-   * Removes what Firstmate set up on a computer this Mac removed: once its
+   * Removes what GM set up on a computer this Mac removed: once its
    * connection let go, then again after each wait while it cannot, for
    * thirty days, after which the feed says it stays there.
    */

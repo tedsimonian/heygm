@@ -9,11 +9,11 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 
 /**
- * A Mac controlling another finds it again after its address moved (INF-4207
+ * A Mac controlling another finds it again after its address moved (an earlier task
  * piece 1, "Find the home on any route": a window keeps every address the home
  * offers and, once none answers, listens for the home's announcement on the
  * local network, checking each route against the home's key; docs/devices.md,
- * "Finding the home again"). The Mac where Firstmate lives starts again at
+ * "Finding the home again"). The Mac where GM lives starts again at
  * another port, as when its network changed; no address the view keeps names
  * it. The view's dns-sd is a stand-in that hears only what the journey
  * announces, so nothing listens on this Mac's own network: first another

@@ -12,9 +12,9 @@ import {
 } from "../scripts/second-copies";
 
 /**
- * The second-copies ledger (INF-8661's plan, part 1, the captain's approved
+ * The second-copies ledger (a plan, part 1, the person's approved
  * "refuse new second copies": a count may only fall and a new entry needs a
- * listed reason; docs/helper.md, "A new feature"). `pnpm check` runs it over
+ * listed reason; docs/work-mode.md, "A new feature"). `pnpm check` runs it over
  * the tree; here, over a fixture tree of the code's own lines, what it counts
  * and what it refuses.
  */
@@ -62,7 +62,7 @@ describe("the second-copies ledger", () => {
     // A base that holds the baseline readings: what a part merges only falls against it.
     flags: {},
   });
-  const POINTER = 'docs/helper.md, "A new feature"';
+  const POINTER = 'docs/work-mode.md, "A new feature"';
 
   it("counts a line that tests a place or compares it with the home, never a lookup by id or a comment", () => {
     expect(placeBranchesIn(fixture[PUBLICATION] as string)).toEqual([2, 3]);
@@ -284,7 +284,7 @@ describe("the second-copies ledger", () => {
     expect(placeBases("devices")).toEqual([]);
   });
   /**
-   * INF-11366's plan, part 8 (guard-reads): later tests of a derived place flag,
+   * A plan, part 8 (guard-reads): later tests of a derived place flag,
    * place names and Here and There twins, each held at today's count and
    * refused only on a rise.
    */
@@ -412,7 +412,7 @@ describe("the second-copies ledger", () => {
   });
 
   describe("the reads of an area's stores", () => {
-    // INF-11366's plan, part 9: a rule reads an area's shape through the computer port, never its store.
+    // A plan, part 9: a rule reads an area's shape through the computer port, never its store.
     const ROUTER = "src/core/routing/accountRouter.ts";
     const SETTINGS = "src/core/dispatcher.ts";
     const COPY_RULE = "src/core/orchestrator/taskClose.ts";
@@ -427,7 +427,7 @@ describe("the second-copies ledger", () => {
         "  // vault.views() in a comment, and 'quota.latest(' in a string, count for nothing",
         '  const note = "read quota.latest() here";',
       ].join("\n"),
-      [SETTINGS]: '    "inf:accounts:list": () => services.vault.views(),',
+      [SETTINGS]: '    "gm:accounts:list": () => services.vault.views(),',
       [COPY_RULE]: "  const folder = record.worktreeDir;",
       // An adapter folder reads its own store: that is how the shape is built.
       [PLACED_COPIES]: "  const rows = vault.views();\n  const folder = record.worktreeDir;",

@@ -1,9 +1,9 @@
 /**
- * How the crew takes in work on a real project folder (`TaskIntake`):
+ * How the studio takes in work on a real project folder (`TaskIntake`):
  * the settle facts naming a change's pull request and checks, task-level
  * delivery overrides, typed results, branch_from and merge_from.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) and reads what it answers, the cards and the record.
  * The cases drive real git.
  */
 
@@ -12,31 +12,31 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { SETTLE_FACT_VALUE_CLASS } from "@shared/cards";
 import { describe, expect, it, vi } from "vitest";
+import { fakeSessionFactory } from "../../../tests/helpers/fakeSession";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   completionBody,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   SETTLE_DISCARD,
   SETTLE_MERGE,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
-import { fakeSessionFactory } from "../../../tests/helpers/fakeSession";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { hostEnv } from "../hostEnv";
-import { crewmateHandoverDir, crewmateTempDir } from "../paths";
-import { NOTHING_SPAWNED } from "../pi/crewTools";
+import { helperHandoverDir, helperTempDir } from "../paths";
+import { NOTHING_SPAWNED } from "../pi/studioTools";
 import type { ModelRuntime } from "../pi/types";
 import { SettingsStore } from "../storage/settingsStore";
 import { keepHandoverFiles } from "../tasks/handoverFiles";
 import { seedTask } from "../tasks/seedTask";
 import { RESULT_WORDS } from "../tasks/taskResult";
 import { branchNameRefusal } from "../workspace/taskBranches";
-import type { CrewmateSpec } from "./crewSession";
-import { FirstmateAgent } from "./firstmateAgent";
+import { GmAgent } from "./gmAgent";
+import type { HelperSpec } from "./studioSession";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -44,7 +44,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 describe("the task graph (task-system P2)", () => {
   it("names the project, PR number and CI state on a direct-pr task's settle card", async () => {
@@ -52,11 +52,11 @@ describe("the task graph (task-system P2)", () => {
     // It lives on GitHub: the proposed change gets a link in the strip.
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/r.git"]);
     try {
-      const crewmate = fakeCrewmate();
-      const { supervisor, specs, cards, tasks, repos } = setup(crewmate);
-      const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "firstmate-3000" });
+      const helper = fakeHelper();
+      const { supervisor, specs, cards, tasks, repos } = setup(helper);
+      const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "heygm" });
       repos.configure(repo.id, { delivery: "direct-pr", rigor: "quick" });
-      // The captain asked for standard care on a quick-care project: the
+      // The person asked for standard care on a quick-care project: the
       // completion strip must read the tier stamped on the task, not the
       // project's standing setting.
       const { taskId } = await supervisor.intake.commission({
@@ -67,7 +67,7 @@ describe("the task graph (task-system P2)", () => {
       });
       await tick();
       const emit = () =>
-        (specs[0] as CrewmateSpec).onCard?.({
+        (specs[0] as HelperSpec).onCard?.({
           requiredActions: [],
           id: "done",
           title: "The smoke test is fixed",
@@ -91,16 +91,16 @@ describe("the task graph (task-system P2)", () => {
       const body = () => cards().find((card) => card.title === "The smoke test is fixed")?.body;
       // Before any CI read the strip says so, instead of inventing a state.
       expect(body()).toContain(
-        `<span data-fact="project"><span class="${SETTLE_FACT_VALUE_CLASS}">firstmate-3000</span></span>`,
+        `<span data-fact="project"><span class="${SETTLE_FACT_VALUE_CLASS}">heygm</span></span>`,
       );
-      // The rigor level shows only when it is not Default (the captain's
-      // answer on INF-3709's plan).
+      // The rigor level shows only when it is not Default (the person's
+      // answer on a plan).
       expect(body()).not.toContain('data-fact="care"');
       expect(body()).not.toContain(">Goes in<");
       expect(body()).not.toContain(">On its own<");
       expect(body()).toContain("not read yet");
-      // The branch dropped off the facts at v2.7 (captain, 2026-09-19).
-      expect(body()).not.toContain(`fm/task-${taskId}`);
+      // The branch dropped off the facts at v2.7 (person, 2026-09-19).
+      expect(body()).not.toContain(`heygm/task-${taskId}`);
       seedDelivery(tasks, taskId, {
         prUrl: "https://github.com/o/r/pull/55",
         prNumber: 55,
@@ -111,14 +111,14 @@ describe("the task graph (task-system P2)", () => {
       });
       // A revision under the same id re-renders the facts from the record:
       // the PR is its number, never the raw URL; the checks' state and how
-      // long ago they finished show in the open, and how long they took
-      // (INF-587), their start and the reading ride the state's title
-      // (INF-3709's plan: counts and durations on rest).
+      // long ago they finished show in the open, and how long they took,
+      // their start and the reading ride the state's title
+      // (a plan: counts and durations on rest).
       emit();
       await tick();
-      // Each of the strip's own words carries its fact (INF-17000).
+      // Each of the strip's own words carries its fact.
       const finishedAge =
-        /passed<\/span><span class="inf-foot-age"> · <span data-inf-said="[^"]+">6m ago<\/span><\/span>/;
+        /passed<\/span><span class="gm-foot-age"> · <span data-gm-said="[^"]+">6m ago<\/span><\/span>/;
       expect(body()).toContain('<a href="https://github.com/o/r/pull/55">#55</a>');
       expect(body()).toMatch(finishedAge);
       expect(body()).toMatch(/title="Passed in 14m · started [^"]+ · read [^"]+"/);
@@ -142,15 +142,15 @@ describe("the task graph (task-system P2)", () => {
     }
   });
 
-  it("crew_status names where each change goes in the person's word for the host, and nothing for work kept here (git integration PR 1.3)", async () => {
+  it("studio_status names where each change goes in the person's word for the host, and nothing for work kept here (git integration PR 1.3)", async () => {
     const hosted = (name: string, origin?: string) => {
       const dir = scratchDir(`heygm-goes-in-${name}-`);
       execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
       if (origin) execFileSync("git", ["-C", dir, "remote", "add", "origin", origin]);
       return dir;
     };
-    const crewmate = fakeCrewmate();
-    const { supervisor, repos, tasks } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, repos, tasks } = setup(helper);
     const onGitHub = await repos.setup({
       kind: "adopt",
       path: hosted("gh", "https://github.com/o/meter.git"),
@@ -182,10 +182,10 @@ describe("the task graph (task-system P2)", () => {
       local: (await commission(local.repo.id, "Draw the sketch")).taskId,
     };
     await tick();
-    const entry = (taskId: string) => supervisor.facts.crewStatus(taskId)[0];
+    const entry = (taskId: string) => supervisor.facts.studioStatus(taskId)[0];
     expect(entry(ids.github)).toMatchObject({ delivery: "direct-pr", goesIn: "GitHub" });
     expect(entry(ids.plain)).toMatchObject({ delivery: "direct-pr", goesIn: "git.example.com" });
-    // A project on GitHub the captain keeps on this Mac never names it.
+    // A project on GitHub the person keeps on this Mac never names it.
     expect(entry(ids.kept)?.delivery).toBe("local-only");
     expect(entry(ids.kept)).not.toHaveProperty("goesIn");
     expect(entry(ids.local)).not.toHaveProperty("goesIn");
@@ -203,7 +203,7 @@ describe("the task graph (task-system P2)", () => {
       "ledgeridle",
       "merge-pr",
       undefined,
-      "captain",
+      "person",
     );
     expect(refusal).toContain("git.example.com is not reachable from here");
     expect(refusal).not.toContain("GitHub");
@@ -220,8 +220,8 @@ describe("the task graph (task-system P2)", () => {
       "ssh://git@git.example.com/me/meter.git",
     ]);
     try {
-      const crewmate = fakeCrewmate();
-      const { supervisor, specs, cards, tasks, repos } = setup(crewmate);
+      const helper = fakeHelper();
+      const { supervisor, specs, cards, tasks, repos } = setup(helper);
       const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "meter" });
       expect(repo.delivery).toBe("direct-pr");
       const { taskId } = await supervisor.intake.commission({
@@ -233,11 +233,11 @@ describe("the task graph (task-system P2)", () => {
       await tick();
       // What check_pr_ci records for a working copy sent up to a plain host.
       seedDelivery(tasks, taskId, {
-        changeLabel: `fm/task-${taskId}`,
+        changeLabel: `heygm/task-${taskId}`,
         ci: "green",
         ciAt: Date.now(),
       });
-      const intermediate = (specs[0] as CrewmateSpec).onCard?.({
+      const intermediate = (specs[0] as HelperSpec).onCard?.({
         id: "question",
         title: "Which meter?",
         body: "<p>Which meter needs attention?</p><p>The readings differ.</p>",
@@ -246,8 +246,8 @@ describe("the task graph (task-system P2)", () => {
           { id: "second", label: "The second meter" },
         ],
       });
-      expect(intermediate).toContain(`No button on this card can merge fm/task-${taskId}`);
-      const completion = (specs[0] as CrewmateSpec).onCard?.({
+      expect(intermediate).toContain(`No button on this card can merge heygm/task-${taskId}`);
+      const completion = (specs[0] as HelperSpec).onCard?.({
         requiredActions: [],
         id: "done",
         title: "The meter is fixed",
@@ -262,11 +262,11 @@ describe("the task graph (task-system P2)", () => {
       const body = cards().find((card) => card.title === "The meter is fixed")?.body ?? "";
       expect(body).toMatch(
         new RegExp(
-          `<span data-fact="care"><span class="${SETTLE_FACT_VALUE_CLASS}"><span data-inf-said="[^"]+">Quick rigor</span></span></span>`,
+          `<span data-fact="care"><span class="${SETTLE_FACT_VALUE_CLASS}"><span data-gm-said="[^"]+">Quick rigor</span></span></span>`,
         ),
       );
       expect(body).toContain(
-        `<span data-fact="change"><span class="${SETTLE_FACT_VALUE_CLASS}">fm/task-${taskId}</span></span>`,
+        `<span data-fact="change"><span class="${SETTLE_FACT_VALUE_CLASS}">heygm/task-${taskId}</span></span>`,
       );
       expect(body).not.toContain("GitHub");
       expect(body).not.toContain("<a ");
@@ -277,11 +277,11 @@ describe("the task graph (task-system P2)", () => {
 });
 
 describe("task-level delivery override", () => {
-  it("inherits the repository when the captain said nothing about delivery", async () => {
+  it("inherits the repository when the person said nothing about delivery", async () => {
     const repo = gitRepo("meterlab");
     try {
-      const crewmate = fakeCrewmate();
-      const { supervisor, repos } = setup(crewmate);
+      const helper = fakeHelper();
+      const { supervisor, repos } = setup(helper);
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
       const { taskId } = await supervisor.intake.commission({
@@ -292,17 +292,17 @@ describe("task-level delivery override", () => {
       await tick();
       expect(supervisor.facts.taskDelivery(taskId)).toBe("direct-pr");
       expect(repos.get(view.id)?.delivery).toBe("direct-pr");
-      expect(crewmate.promptCalls[0]).toContain("Delivery: direct-pr");
+      expect(helper.promptCalls[0]).toContain("Delivery: direct-pr");
     } finally {
       repo.dispose();
     }
   });
 
-  it("ships one task local-only on a direct-pr repo when the captain asked, and leaves the repo alone", async () => {
+  it("ships one task local-only on a direct-pr repo when the person asked, and leaves the repo alone", async () => {
     const repo = gitRepo("meterlab");
     try {
-      const crewmate = fakeCrewmate();
-      const { supervisor, tasks, repos } = setup(crewmate);
+      const helper = fakeHelper();
+      const { supervisor, tasks, repos } = setup(helper);
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
       const { taskId } = await supervisor.intake.commission({
@@ -315,8 +315,8 @@ describe("task-level delivery override", () => {
       expect(tasks.get(taskId)?.shape).toMatchObject({ delivery_ask: "local-only" });
       expect(supervisor.facts.taskDelivery(taskId)).toBe("local-only");
       expect(repos.get(view.id)?.delivery).toBe("direct-pr");
-      expect(crewmate.promptCalls[0]).toContain("Delivery: local-only");
-      expect(crewmate.promptCalls[0]).not.toContain("Delivery: direct-pr");
+      expect(helper.promptCalls[0]).toContain("Delivery: local-only");
+      expect(helper.promptCalls[0]).not.toContain("Delivery: direct-pr");
     } finally {
       repo.dispose();
     }
@@ -333,8 +333,8 @@ describe("task-level delivery override", () => {
       "https://example.com/owner/meterlab.git",
     ]);
     try {
-      const crewmate = fakeCrewmate();
-      const { supervisor, repos } = setup(crewmate);
+      const helper = fakeHelper();
+      const { supervisor, repos } = setup(helper);
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "local-only" });
       expect(repos.get(view.id)?.origin).toBeTruthy();
@@ -346,9 +346,9 @@ describe("task-level delivery override", () => {
       });
       await tick();
       expect(supervisor.facts.taskDelivery(taskId)).toBe("direct-pr");
-      expect(supervisor.facts.crewStatus(taskId)[0]?.delivery).toBe("direct-pr");
+      expect(supervisor.facts.studioStatus(taskId)[0]?.delivery).toBe("direct-pr");
       expect(repos.get(view.id)?.delivery).toBe("local-only");
-      expect(crewmate.promptCalls[0]).toContain("Delivery: direct-pr");
+      expect(helper.promptCalls[0]).toContain("Delivery: direct-pr");
     } finally {
       repo.dispose();
     }
@@ -357,8 +357,8 @@ describe("task-level delivery override", () => {
   it("refuses a direct-pr ask with no repo, and on a repo with no remote", async () => {
     const repo = gitRepo("meterlab");
     try {
-      const crewmate = fakeCrewmate();
-      const { supervisor, repos } = setup(crewmate);
+      const helper = fakeHelper();
+      const { supervisor, repos } = setup(helper);
       await expect(
         supervisor.intake.commission({
           title: "Scratch PR",
@@ -376,7 +376,7 @@ describe("task-level delivery override", () => {
           shape: { delivery_ask: "direct-pr" },
         }),
       ).rejects.toThrow(/remote/);
-      expect(crewmate.promptCalls).toEqual([]);
+      expect(helper.promptCalls).toEqual([]);
       // Restating direct-pr needs a truthful approved address, just as its first choice does.
       const origin = scratchDir("delivery-override-origin-");
       execFileSync("git", ["-C", origin, "init", "--bare", "--initial-branch=main"], {
@@ -402,8 +402,8 @@ describe("task-level delivery override", () => {
   it("escalates with the previous task's delivery_ask so the brief matches", async () => {
     const repo = gitRepo("meterlab");
     try {
-      const crewmate = fakeCrewmate();
-      const { supervisor, tasks, repos } = setup(crewmate, {
+      const helper = fakeHelper();
+      const { supervisor, tasks, repos } = setup(helper, {
         routedModel: { provider: "openai-codex", id: "gpt-6-astra" },
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
@@ -415,7 +415,7 @@ describe("task-level delivery override", () => {
         difficulty: "medium",
         repoId: view.id,
         worktreeDir: "/w/attempt1",
-        branch: "fm/task-attempt1",
+        branch: "heygm/task-attempt1",
         shape: {
           kind: "fix",
           kind_source: "classifier:test",
@@ -432,8 +432,8 @@ describe("task-level delivery override", () => {
       await tick();
       expect(tasks.get(taskId)?.shape?.delivery_ask).toBe("local-only");
       expect(supervisor.facts.taskDelivery(taskId)).toBe("local-only");
-      expect(crewmate.promptCalls[0]).toContain("Delivery: local-only");
-      expect(crewmate.promptCalls[0]).not.toContain("Delivery: direct-pr");
+      expect(helper.promptCalls[0]).toContain("Delivery: local-only");
+      expect(helper.promptCalls[0]).not.toContain("Delivery: direct-pr");
     } finally {
       repo.dispose();
     }
@@ -450,9 +450,9 @@ describe("task-level delivery override", () => {
       "https://example.com/owner/meterlab.git",
     ]);
     try {
-      const asked = fakeCrewmate();
-      const noted = fakeCrewmate();
-      const { supervisor, tasks, repos } = setup(asked, { crewmates: [noted] });
+      const asked = fakeHelper();
+      const noted = fakeHelper();
+      const { supervisor, tasks, repos } = setup(asked, { helpers: [noted] });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "local-only" });
 
@@ -489,11 +489,11 @@ describe("task-level delivery override", () => {
   });
 });
 
-// INF-799 piece 1, the captain's Approve and build on "Plan task-graph
+// The person's Approve and build on "Plan task-graph
 // programs, typed results first": answer 4, the host checks a step's result
 // and refuses a mismatch naming the first failing field; answer 3, a step
 // delivers its branch and its typed result, and the next one branches from it.
-describe("typed results and branch_from (INF-799 piece 1)", () => {
+describe("typed results and branch_from", () => {
   const REAL_GIT_WAIT = { timeout: 20_000, interval: 25 };
   /** What a review program's finder hands on: the files it found and why. */
   const FINDINGS = {
@@ -510,30 +510,30 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
   };
 
   async function finder() {
-    const crewmate = fakeCrewmate();
-    const harness = setup(crewmate);
+    const helper = fakeHelper();
+    const harness = setup(helper);
     const { taskId } = await harness.supervisor.intake.commission({
       title: "Find where results are rendered",
       intent: intentOf("Find where a typed result is rendered."),
       shape: { result_schema: FINDINGS },
     });
     await tick();
-    const report = async (declared?: Parameters<NonNullable<CrewmateSpec["onReport"]>>[2]) => {
+    const report = async (declared?: Parameters<NonNullable<HelperSpec["onReport"]>>[2]) => {
       try {
         return await harness.specs[0]!.onReport!("Found the two renderers.", undefined, declared);
       } catch (error) {
         return (error as Error).message;
       }
     };
-    return { ...harness, crewmate, taskId, report };
+    return { ...harness, helper, taskId, report };
   }
 
   it("prints the result shape in the brief and refuses a report that misses or misfits it, naming the first failing field", async () => {
-    const { crewmate, report } = await finder();
-    expect(crewmate.promptCalls[0]).toContain(
+    const { helper, report } = await finder();
+    expect(helper.promptCalls[0]).toContain(
       "Result shape: your report carries a typed result, the result field of the report tool",
     );
-    expect(crewmate.promptCalls[0]).toContain(JSON.stringify(FINDINGS));
+    expect(helper.promptCalls[0]).toContain(JSON.stringify(FINDINGS));
     expect(await report()).toContain("Report refused: result is missing.");
     expect(await report({ result: { files: [42], summary: FOUND.summary } })).toContain(
       "Report refused: result.files[0] ",
@@ -541,11 +541,11 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
     expect(await report({ result: { files: FOUND.files } })).toContain(
       "Report refused: result.summary is missing.",
     );
-    // A report that hands the turn on to the first mate is taken without one.
-    expect(await report({ needsFirstmate: "start the verifier" })).toContain("Reported.");
+    // A report that hands the turn on to the GM is taken without one.
+    expect(await report({ needsGm: "start the verifier" })).toContain("Reported.");
   });
 
-  it("takes a report waiting on the captain without a result", async () => {
+  it("takes a report waiting on the person without a result", async () => {
     const { report } = await finder();
     expect(await report({ wait: { reason: "He picks which renderer to cap." } })).toContain(
       "Reported.",
@@ -553,10 +553,10 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
   });
 
   it("keeps a fitting result on the report and the record, reads it by key, and carries it on the wake", async () => {
-    const { crewmate, specs, tasks, ops, taskId, report } = await finder();
+    const { helper, specs, tasks, ops, taskId, report } = await finder();
     expect(await report({ result: FOUND })).toContain("Reported.");
-    crewmate.emit({ type: "turn_end", taskId });
-    crewmate.finishPrompt();
+    helper.emit({ type: "turn_end", taskId });
+    helper.finishPrompt();
     await tick();
     const event = tasks
       .timeline(taskId)
@@ -570,10 +570,10 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
   });
 
   it("prints a basis's result in the next brief, after its report", async () => {
-    const { supervisor, tasks, crewmate, taskId, report } = await finder();
+    const { supervisor, tasks, helper, taskId, report } = await finder();
     await report({ result: FOUND });
-    crewmate.emit({ type: "turn_end", taskId });
-    crewmate.finishPrompt();
+    helper.emit({ type: "turn_end", taskId });
+    helper.finishPrompt();
     await tick();
     tasks.close(taskId, { status: "done", reason: "answered", actor: "host" });
     await supervisor.intake.commission({
@@ -582,13 +582,13 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
       shape: { basis: tasks.get(taskId)!.key },
     });
     await tick();
-    expect(crewmate.promptCalls.at(-1)).toContain(
+    expect(helper.promptCalls.at(-1)).toContain(
       `Found the two renderers.\n\n${RESULT_WORDS}\n${JSON.stringify(FOUND)}`,
     );
   });
 
   it("refuses a result shape without an object at its root, filing nothing", async () => {
-    const { supervisor, tasks } = setup(fakeCrewmate());
+    const { supervisor, tasks } = setup(fakeHelper());
     expect(() =>
       supervisor.intake.plan({
         title: "Count findings",
@@ -617,8 +617,8 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
      * project or, with `project` false, in the default workspace.
      */
     async function firstStage({ project = true } = {}) {
-      const crewmate = fakeCrewmate();
-      const harness = setup(crewmate, { realWorkspace: true });
+      const helper = fakeHelper();
+      const harness = setup(helper, { realWorkspace: true });
       const repoId = project
         ? (
             await harness.repos.setup({
@@ -638,8 +638,8 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
         if (!current?.worktreeDir || !existsSync(current.worktreeDir)) throw new Error("not yet");
         return current;
       }, REAL_GIT_WAIT);
-      await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
-      crewmate.finishPrompt();
+      await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
+      helper.finishPrompt();
       await vi.waitFor(
         () => expect(harness.tasks.get(taskId)?.activity).toBe("idle"),
         REAL_GIT_WAIT,
@@ -648,7 +648,7 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
       git(first.worktreeDir, "add", "meter.ts");
       git(first.worktreeDir, "commit", "-m", "refactor: migrate the meter");
       const head = git(first.worktreeDir, "rev-parse", "HEAD");
-      return { ...harness, crewmate, repoId, first, head };
+      return { ...harness, helper, repoId, first, head };
     }
 
     async function startSecond(harness: Awaited<ReturnType<typeof firstStage>>, from: string) {
@@ -668,21 +668,21 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
 
     it("starts the next stage's working copy at the first stage's branch head", async () => {
       const harness = await firstStage();
-      const { tasks, crewmate, first, head } = harness;
+      const { tasks, helper, first, head } = harness;
       const second = await startSecond(harness, first.id);
       expect(tasks.get(second.id)?.shape?.branch_from).toBe(first.key);
       expect(git(second.worktreeDir, "rev-parse", "HEAD")).toBe(head);
-      await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
-      expect(crewmate.promptCalls[1]).toContain(
+      await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
+      expect(helper.promptCalls[1]).toContain(
         `Your working copy starts at ${first.key} "Migrate the meter module"'s last commit (${first.branch}), not at the default branch`,
       );
     });
 
-    // INF-1754: a default-workspace task branching from another one began at
+    // A default-workspace task branching from another one began at
     // the default workspace's own commit, without the source's work.
     it("starts a default-workspace task's working copy at the default-workspace task it branches from", async () => {
       const harness = await firstStage({ project: false });
-      const { tasks, crewmate, first, head } = harness;
+      const { tasks, helper, first, head } = harness;
       expect(first.repoId).toBeNull();
       const second = await startSecond(harness, first.key);
       expect(second.repoId).toBeNull();
@@ -691,13 +691,13 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
         "export const meter = 2;\n",
       );
       expect(tasks.get(second.id)?.shape?.branch_from).toBe(first.key);
-      await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
-      expect(crewmate.promptCalls[1]).toContain(
+      await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
+      expect(helper.promptCalls[1]).toContain(
         `Your working copy starts at ${first.key} "Migrate the meter module"'s last commit (${first.branch}), not at the default branch`,
       );
     });
 
-    it("INF-1550: takes over a host-blocked branch without a merge or captain card, keeping the origin's evidence", async () => {
+    it("takes over a host-blocked branch without a merge or person card, keeping the origin's evidence", async () => {
       const h = await firstStage();
       h.tasks.delivery.recordChangeEvidence(h.first.id, {
         ciRepair: {
@@ -721,7 +721,7 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
         if (!task?.worktreeDir || !existsSync(task.worktreeDir)) throw new Error("not started");
         return task;
       }, REAL_GIT_WAIT);
-      await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
+      await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
       expect(git(next.worktreeDir, "rev-parse", "HEAD")).toBe(h.head);
       expect(readFileSync(join(next.worktreeDir, "meter.ts"), "utf8")).toBe(
         "export const meter = 2;\n",
@@ -743,7 +743,7 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
       );
     });
 
-    it("INF-1550 F9: runs the served spawn, file-steer and relationship tools for an immediate takeover", async () => {
+    it("HGM-1550 F9: runs the served spawn, file-steer and relationship tools for an immediate takeover", async () => {
       const h = await firstStage();
       h.tasks.delivery.recordChangeEvidence(h.first.id, {
         ciRepair: {
@@ -761,15 +761,15 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
         artifact,
         "The host record refused further work; the committed meter change is retained.\n",
       );
-      const [kept] = await keepHandoverFiles([artifact], crewmateHandoverDir(h.paths, h.first.id));
+      const [kept] = await keepHandoverFiles([artifact], helperHandoverDir(h.paths, h.first.id));
       if (!kept) throw new Error("the source reading was not retained");
       const seat = fakeSessionFactory("pi");
-      const firstmate = new FirstmateAgent({
+      const gm = new GmAgent({
         paths: h.paths,
         inbox: h.inbox,
         settings: new SettingsStore(h.db),
         modelRuntime: {} as ModelRuntime,
-        availableModels: () => [{ provider: "fm-mock", id: "mock-1" }],
+        availableModels: () => [{ provider: "gm-mock", id: "mock-1" }],
         quotaModels: () => undefined,
         quotaLine: () => "",
         repos: h.repos,
@@ -780,7 +780,7 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
         seats: { pi: seat },
       });
       try {
-        await firstmate.rebind("isolated-takeover");
+        await gm.rebind("isolated-takeover");
         const tools = seat.specs[0]?.tools;
         const run = async (name: string, args: Record<string, unknown>) => {
           const tool = tools?.find((entry) => entry.name === name);
@@ -790,7 +790,7 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
           return result;
         };
         const title = "Take over: blocked meter branch";
-        await run("spawn_crewmate", {
+        await run("spawn_helper", {
           title,
           goal: original.intent!.goal,
           user_words: original.intent!.userWords,
@@ -803,8 +803,8 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
           if (!task?.worktreeDir || !existsSync(task.worktreeDir)) throw new Error("not started");
           return task;
         }, REAL_GIT_WAIT);
-        await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
-        await run("steer_crewmate", {
+        await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
+        await run("steer_helper", {
           task_id: next.id,
           message:
             "Continue the existing authorized meter change and inspect the retained host reading.",
@@ -813,8 +813,8 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
         await run("link_tasks", { from: h.first.key, to: next.key, type: "related" });
         // The old task waits for its successor, never the other way round.
         await run("link_tasks", { from: next.key, to: h.first.key, type: "blocks" });
-        const delivered = join(crewmateTempDir(h.paths, next.id), "handover", kept.file);
-        // The steer answers before the files cross, which they do next (INF-3060).
+        const delivered = join(helperTempDir(h.paths, next.id), "handover", kept.file);
+        // The steer answers before the files cross, which they do next.
         await vi.waitFor(() => expect(existsSync(delivered)).toBe(true), REAL_GIT_WAIT);
         expect(readFileSync(delivered)).toEqual(readFileSync(artifact));
         expect(git(next.worktreeDir!, "rev-parse", "HEAD")).toBe(h.head);
@@ -841,18 +841,18 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
             originWaitsForSuccessor: h.tasks.graph
               .blockers(h.first.id)
               .some((task) => task.id === next.id),
-            captainCards: h.supervisor.cards.snapshot().length,
+            personCards: h.supervisor.cards.snapshot().length,
           }),
         );
       } finally {
-        firstmate.dispose();
+        gm.dispose();
       }
     });
 
     it("starts at the kept ref once the first stage's working copy is gone", async () => {
       const harness = await firstStage();
       const { supervisor, tasks, first, head } = harness;
-      await supervisor.sessions.interruptCrewmate(first.id, "cancel");
+      await supervisor.sessions.interruptHelper(first.id, "cancel");
       await vi.waitFor(
         () => expect(tasks.get(first.id)?.workspaceState).not.toBe("present"),
         REAL_GIT_WAIT,
@@ -879,7 +879,7 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
             repoId: project,
             shape: { branch_from },
           });
-      expect(plan("INF-404")).toThrow('Unknown branch_from "INF-404"');
+      expect(plan("HGM-404")).toThrow('Unknown branch_from "HGM-404"');
       const { repo: other } = await repos.setup({
         kind: "adopt",
         path: projectRepo(),
@@ -902,18 +902,18 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
           title: "Migrate the callers now",
           intent: intentOf("Migrate the callers."),
           repoId,
-          shape: { branch_from: "INF-404" },
+          shape: { branch_from: "HGM-404" },
         }),
-      ).rejects.toThrow(`${NOTHING_SPAWNED} Unknown branch_from "INF-404"`);
-      // A started task's shape is the one its crewmate was briefed with.
-      expect(() => tasks.updateFields(first.id, { resultSchema: FINDINGS }, "firstmate")).toThrow(
+      ).rejects.toThrow(`${NOTHING_SPAWNED} Unknown branch_from "HGM-404"`);
+      // A started task's shape is the one its helper was briefed with.
+      expect(() => tasks.updateFields(first.id, { resultSchema: FINDINGS }, "gm")).toThrow(
         "A result shape, branch_from or branch can only change on open work that has not started.",
       );
       expect(tasks.list()).toHaveLength(count);
     });
   });
 
-  // INF-10622 part firstmate-merge-from, the captain's "Yes, the first mate's
+  // An earlier task part gm-merge-from, the person's "Yes, the GM's
   // tasks take a list too" on the plan for parts that combine.
   describe("merge_from", { timeout: 60_000 }, () => {
     function git(dir: string, ...args: string[]) {
@@ -925,8 +925,8 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
     }
 
     it("waits for each listed task, then starts at the branch work goes into and names each saved commit, begun at two default-branch versions", async () => {
-      const crewmate = fakeCrewmate();
-      const h = setup(crewmate, { realWorkspace: true });
+      const helper = fakeHelper();
+      const h = setup(helper, { realWorkspace: true });
       const { dir } = gitRepo();
       writeFileSync(join(dir, "meter.ts"), "export const meter = 1;\n");
       writeFileSync(join(dir, "gauge.ts"), "export const gauge = 1;\n");
@@ -934,7 +934,7 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
       git(dir, "commit", "-m", "feat: the meter and gauge");
       const { repo } = await h.repos.setup({ kind: "adopt", path: dir, name: "meterlab" });
 
-      /** A task the first mate spawned, its crewmate's turn over and one commit made. */
+      /** A task the GM spawned, its helper's turn over and one commit made. */
       const stage = async (title: string, file: string, turn: number) => {
         const { taskId } = await h.supervisor.intake.commission({
           title,
@@ -946,8 +946,8 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
           if (!current?.worktreeDir || !existsSync(current.worktreeDir)) throw new Error("not yet");
           return current;
         }, REAL_GIT_WAIT);
-        await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(turn), REAL_GIT_WAIT);
-        crewmate.finishPrompt();
+        await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(turn), REAL_GIT_WAIT);
+        helper.finishPrompt();
         await vi.waitFor(() => expect(h.tasks.get(taskId)?.activity).toBe("idle"), REAL_GIT_WAIT);
         const base = git(started.worktreeDir, "rev-parse", "HEAD");
         writeFileSync(join(started.worktreeDir, file), `export const ${file.slice(0, -3)} = 2;\n`);
@@ -988,7 +988,7 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
         await h.supervisor.settling.closing.closeTask(stage.task.id, {
           status: "done",
           reason: "answered",
-          actor: "captain",
+          actor: "person",
         });
       const saved = (id: string) =>
         h.tasks
@@ -1009,8 +1009,8 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
       }, REAL_GIT_WAIT);
       // It starts at the branch work goes into as it stands, not at either task's commit.
       expect(git(started.worktreeDir, "rev-parse", "HEAD")).toBe(v2);
-      await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(3), REAL_GIT_WAIT);
-      const brief = crewmate.promptCalls[2] ?? "";
+      await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(3), REAL_GIT_WAIT);
+      const brief = helper.promptCalls[2] ?? "";
       expect(brief).toContain(
         "Combining tasks: your task brings together the work of 2 earlier tasks. Your working copy starts at the branch work goes into, not at any task's commit.",
       );
@@ -1018,7 +1018,7 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
         `Bring in each task's work in this order, each as one commit of its own that names the task, for example git merge --squash <commit> and then git commit: 1. ${meter.task.key} "Cap the meter": ${saved(meter.task.id)}; 2. ${gauge.task.key} "Cap the gauge": ${saved(gauge.task.id)}.`,
       );
 
-      // What the brief asks, as a crewmate runs it: each task one commit of its own.
+      // What the brief asks, as a helper runs it: each task one commit of its own.
       for (const [id, subject] of [
         [meter.task.id, "feat: bring in the meter's cap"],
         [gauge.task.id, "feat: bring in the gauge's cap"],
@@ -1047,16 +1047,16 @@ describe("a task's branch name", { timeout: 60_000 }, () => {
   const REAL_GIT_WAIT = { timeout: 20_000, interval: 25 };
 
   it("keeps an exact supplied name, generates an omitted name and refuses invalid refs without rewriting them", async () => {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate, { realWorkspace: true });
+    const helper = fakeHelper();
+    const h = setup(helper, { realWorkspace: true });
     const { repo } = await h.repos.setup({ kind: "adopt", path: gitRepo().dir, name: "meterlab" });
     const seat = fakeSessionFactory("pi");
-    const firstmate = new FirstmateAgent({
+    const gm = new GmAgent({
       paths: h.paths,
       inbox: h.inbox,
       settings: new SettingsStore(h.db),
       modelRuntime: {} as ModelRuntime,
-      availableModels: () => [{ provider: "fm-mock", id: "mock-1" }],
+      availableModels: () => [{ provider: "gm-mock", id: "mock-1" }],
       quotaModels: () => undefined,
       quotaLine: () => "",
       repos: h.repos,
@@ -1067,7 +1067,7 @@ describe("a task's branch name", { timeout: 60_000 }, () => {
       seats: { pi: seat },
     });
     try {
-      await firstmate.rebind("branch-names");
+      await gm.rebind("branch-names");
       const run = async (name: string, args: Record<string, unknown>) => {
         const tool = seat.specs[0]?.tools?.find((entry) => entry.name === name);
         if (!tool) throw new Error(`the production GM did not serve ${name}`);
@@ -1106,7 +1106,7 @@ describe("a task's branch name", { timeout: 60_000 }, () => {
       await run("update_task", { task: planned.id, branch: "" });
       expect(h.tasks.get(planned.id)?.shape?.branch).toBeUndefined();
 
-      await run("spawn_crewmate", {
+      await run("spawn_helper", {
         ...ask("Name branches from the naming runbook"),
         branch: "heygm/branch-names-runbook",
       });
@@ -1114,12 +1114,12 @@ describe("a task's branch name", { timeout: 60_000 }, () => {
       expect(named.branch).toBe("heygm/branch-names-runbook");
       expect(gitIn(named.worktreeDir, "symbolic-ref", "--short", "HEAD")).toBe(named.branch);
 
-      await run("spawn_crewmate", ask("Count every press of the meter"));
+      await run("spawn_helper", ask("Count every press of the meter"));
       const unnamed = await started("Count every press of the meter");
       expect(unnamed.branch).toBe(`heygm/count-every-press-of-the-meter-${unnamed.id.slice(0, 4)}`);
       expect(gitIn(unnamed.worktreeDir, "symbolic-ref", "--short", "HEAD")).toBe(unnamed.branch);
     } finally {
-      firstmate.dispose();
+      gm.dispose();
     }
   });
 });

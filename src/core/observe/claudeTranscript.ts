@@ -14,7 +14,7 @@ import {
 
 /**
  * Claude's own session JSONL → Observe turns, the same vocabulary the Pi
- * parser produces so the pane reads identically for a crewmate on either
+ * parser produces so the pane reads identically for a helper on either
  * backend. The file is the one Claude's client writes for a run of ours
  * (src/core/claude/claudeTranscript.ts locates it); HeyGM never writes
  * it, so this is a reader over a vendor shape, kept deliberately loose:
@@ -22,7 +22,7 @@ import {
  * - one line per content block: an assistant message is split over several
  *   lines that share `message.id` and repeat the same `usage`, so usage is
  *   emitted once per message, after its last block;
- * - `user` lines carry captain/host text (string or text parts) or
+ * - `user` lines carry person/host text (string or text parts) or
  *   `tool_result` parts, whose tool name is joined from the earlier
  *   `tool_use` id;
  * - `isApiErrorMessage` marks the provider-failed turn (the only error

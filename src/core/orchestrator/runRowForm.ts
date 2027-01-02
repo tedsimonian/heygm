@@ -44,7 +44,7 @@ export type RowForm = {
 };
 
 /** The prefix of every name the run card gives a row's fields. */
-export const RUN_ROW_FIELD = "inf-run-";
+export const RUN_ROW_FIELD = "gm-run-";
 
 type Identity = { id: string; offerId?: string; lifecycleId?: string };
 
@@ -104,7 +104,7 @@ const wordsOf = (node: Node): string => textOf(node).replace(/\s+/g, " ").trim()
  * as written. A control the frame never reads - disabled by its own
  * attribute, inside a template, or one it never sends - asks nothing. The
  * card's own style sheets are left out: in the run card's one frame a sheet
- * would restyle every row and the run card's own words (INF-16969).
+ * would restyle every row and the run card's own words.
  */
 export function rowForm(card: Identity & { body: string }): RowForm {
   const document = parseDocument(card.body, {
@@ -198,7 +198,7 @@ function read(
     })(node);
     // A disabled option still sends its value when it is selected.
     for (const option of options) {
-      if ("data-inf-write-in" in (option.attribs ?? {})) {
+      if ("data-gm-write-in" in (option.attribs ?? {})) {
         asked.writeIn = true;
         continue;
       }
@@ -217,7 +217,7 @@ function read(
       radioGroups.add(asked);
       asked.sources++;
     }
-    if ("data-inf-write-in" in attribs) {
+    if ("data-gm-write-in" in attribs) {
       asked.writeIn = true;
       return;
     }

@@ -8,7 +8,7 @@ import { git } from "./git";
 import { leftoverHoldsMore, taskOfBranch } from "./taskBranches";
 
 /**
- * What a move's rehearsal refuses (docs/helper.md, "A move's rehearsal"):
+ * What a move's rehearsal refuses (docs/work-mode.md, "A move's rehearsal"):
  * what the computer it moves to reads of its own disk and repositories
  * (`LANDING_REFUSED_THERE`), and what the home reads of it - whether it is
  * in reach and on a build that takes the move, whether an account there
@@ -55,7 +55,7 @@ export function diskFreeBytes(dir: string): number {
 /** The words of a rehearsal refused for disk space where the work goes. */
 export function spaceWords(free: number, need: number): string {
   return englishOf(
-    said("crewmateMoveRefusedSpace", { free: gigabytes(free), need: gigabytes(need) }),
+    said("helperMoveRefusedSpace", { free: gigabytes(free), need: gigabytes(need) }),
   );
 }
 

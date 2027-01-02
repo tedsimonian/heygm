@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { firstmatePauseTitle } from "../../src/core/orchestrator/hostCards";
+import { gmPauseTitle } from "../../src/core/orchestrator/hostCards";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { SAVED_RESETS_PAGE } from "../../src/shared/quota";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -26,17 +26,17 @@ import { starterFor } from "./starters";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * Saved resets (INF-5369 piece 6, docs/quota.md "Saved resets"): the first
- * mate runs on Codex, whose allowance is spent while ChatGPT says the account
+ * Saved resets (docs/quota.md "Saved resets"): the
+ * GM runs on Codex, whose allowance is spent while ChatGPT says the account
  * holds a saved reset that would refill it now. The spent-allowance card says
- * so, Enter on its link opens ChatGPT's usage page, where the captain uses
+ * so, Enter on its link opens ChatGPT's usage page, where the person uses
  * the reset, and the account's Subscriptions row says the count. The card's
- * Use a saved reset (INF-5478's plan, piece 1; docs/codex-client.md) uses one
+ * Use a saved reset (a plan, piece 1; docs/codex-client.md) uses one
  * through the Codex CLI, here a stand-in (`mockCodexClient.ts`), signing it
  * in on the account's row first, or at once when Codex already keeps the
  * account's sign-in. The system browser is a recorder here. With the
  * account's Use saved resets on their own turned on from its row by keys
- * (piece 2, docs/quota.md "Saved resets on their own"), the spent first mate
+ * (piece 2, docs/quota.md "Saved resets on their own"), the spent GM
  * has a reset used with no click once the decision model, here a Jev
  * stand-in (`jevStandIn.ts`), answers use.
  */
@@ -87,14 +87,14 @@ function spentReadings(now: number, held = HELD): string {
 const recordOpens = (launched: LaunchedApp) =>
   launched.app.evaluate(({ shell }) => {
     const recorded: string[] = [];
-    (globalThis as { __fmOpened?: string[] }).__fmOpened = recorded;
+    (globalThis as { __gmOpened?: string[] }).__gmOpened = recorded;
     shell.openExternal = async (url: string) => {
       recorded.push(url);
     };
   });
 
 const opened = (launched: LaunchedApp) =>
-  launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+  launched.app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
 
 test("a spent Codex seat's card says its saved reset and opens ChatGPT's usage page by key, and its row says the count", async () => {
   test.setTimeout(3 * 60_000);
@@ -113,12 +113,12 @@ test("a spent Codex seat's card says its saved reset and opens ChatGPT's usage p
       (account) => account.id === CODEX_SEAT_ACCOUNT,
     );
     await page.evaluate(
-      (id) => window.heygm.settings.setFirstmateModel({ provider: "openai-codex", id }),
+      (id) => window.heygm.settings.setGmModel({ provider: "openai-codex", id }),
       starterFor("openai-codex", "high"),
     );
     await say(page, "sound the channel");
 
-    const title = firstmatePauseTitle("no_headroom", "Codex");
+    const title = gmPauseTitle("no_headroom", "Codex");
     await expect(shownCard(page, title)).toBeVisible({ timeout: 45_000 });
     const body = cardBody(page, title);
     await expect(
@@ -186,12 +186,12 @@ test("Use a saved reset on a spent Codex seat's card signs Codex in on the accou
       (account) => account.id === CODEX_SEAT_ACCOUNT,
     )?.label;
     await page.evaluate(
-      (id) => window.heygm.settings.setFirstmateModel({ provider: "openai-codex", id }),
+      (id) => window.heygm.settings.setGmModel({ provider: "openai-codex", id }),
       starterFor("openai-codex", "high"),
     );
     await say(page, "sound the channel");
 
-    const title = firstmatePauseTitle("no_headroom", "Codex");
+    const title = gmPauseTitle("no_headroom", "Codex");
     await expect(shownCard(page, title)).toBeVisible({ timeout: 45_000 });
     // Codex keeps no sign-in for the account yet, so Enter lands on its row, which starts the use there.
     await pressKey(
@@ -222,7 +222,7 @@ test("Use a saved reset on a spent Codex seat's card signs Codex in on the accou
     await leaveSettings(page);
     await expect(
       feedLineOf(page, {
-        type: "firstmate_note",
+        type: "gm_note",
         text: m.accountsSavedResetUsed({ account: `Codex · ${label}`, count: 1 }),
       }),
     ).toBeVisible({ timeout: 30_000 });
@@ -273,12 +273,12 @@ test("Use a saved reset on a spent Codex seat's card, with Codex already signed 
       (account) => account.id === CODEX_SEAT_ACCOUNT,
     )?.label;
     await page.evaluate(
-      (id) => window.heygm.settings.setFirstmateModel({ provider: "openai-codex", id }),
+      (id) => window.heygm.settings.setGmModel({ provider: "openai-codex", id }),
       starterFor("openai-codex", "high"),
     );
     await say(page, "sound the channel");
 
-    const title = firstmatePauseTitle("no_headroom", "Codex");
+    const title = gmPauseTitle("no_headroom", "Codex");
     await expect(shownCard(page, title)).toBeVisible({ timeout: 45_000 });
     await pressKey(
       shownCard(page, title).getByRole("button", { name: m.cardUseSavedReset(), exact: true }),
@@ -286,7 +286,7 @@ test("Use a saved reset on a spent Codex seat's card, with Codex already signed 
     );
     await expect(
       feedLineOf(page, {
-        type: "firstmate_note",
+        type: "gm_note",
         text: m.accountsSavedResetUsed({ account: `Codex · ${label}`, count: 1 }),
       }),
     ).toBeVisible({ timeout: 30_000 });
@@ -306,7 +306,7 @@ test("Use a saved reset on a spent Codex seat's card, with Codex already signed 
   }
 });
 
-test("Use saved resets on their own, turned on from a Codex row by keys, uses the reset that expires first when the first mate's allowance runs out", async () => {
+test("Use saved resets on their own, turned on from a Codex row by keys, uses the reset that expires first when the GM's allowance runs out", async () => {
   test.setTimeout(3 * 60_000);
   const now = Date.now();
   const second = Math.floor(now / 1000);
@@ -347,7 +347,7 @@ test("Use saved resets on their own, turned on from a Codex row by keys, uses th
       (account) => account.id === CODEX_SEAT_ACCOUNT,
     )?.label;
 
-    // The captain turns the switch on from the account's row menu, by keys.
+    // The person turns the switch on from the account's row menu, by keys.
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await openSettingsPlace(page, "accounts");
     const row = page.locator(`[data-account-row="${CODEX_SEAT_ACCOUNT}"]`);
@@ -375,15 +375,15 @@ test("Use saved resets on their own, turned on from a Codex row by keys, uses th
     );
     await leaveSettings(page);
 
-    // The first mate on Codex runs out; its decision answers use, and the reset is used with no click.
+    // The GM on Codex runs out; its decision answers use, and the reset is used with no click.
     await page.evaluate(
-      (id) => window.heygm.settings.setFirstmateModel({ provider: "openai-codex", id }),
+      (id) => window.heygm.settings.setGmModel({ provider: "openai-codex", id }),
       starterFor("openai-codex", "high"),
     );
     await say(page, "sound the channel");
     await expect(
       feedLineOf(page, {
-        type: "firstmate_note",
+        type: "gm_note",
         text: m.accountsSavedResetUsedAuto({ account: `Codex · ${label}`, count: 1 }),
       }),
     ).toBeVisible({ timeout: 45_000 });
@@ -397,7 +397,7 @@ test("Use saved resets on their own, turned on from a Codex row by keys, uses th
     // It was asked once, with the waiting work and the resets that apply now.
     const asked = jev.asked.filter((question) => question.id === "reset");
     expect(asked).toHaveLength(1);
-    expect(asked[0]?.state.waiting_work).toBe("first mate");
+    expect(asked[0]?.state.waiting_work).toBe("GM");
     expect(String(asked[0]?.state.saved_resets_that_apply_now)).toBe("2");
   } finally {
     await launched?.close();

@@ -15,13 +15,13 @@ import {
 import { GOOGLE_SCOPES } from "./client";
 
 /**
- * INF-7012's approved plan, piece 3, from INF-6447's piece 2: Docs and
+ * An approved plan, piece 3, from an earlier task: Docs and
  * Sheets join the Google row through Google's Docs, Sheets and Drive MCP
- * servers. The crew makes a doc or a spreadsheet, adds to a doc and
+ * servers. The studio makes a doc or a spreadsheet, adds to a doc and
  * replaces text in it, reads a spreadsheet, sets its cells and adds rows.
- * Every change waits for the captain at Asks you, Allow for the rest of
+ * Every change waits for the person at Asks you, Allow for the rest of
  * this task covers one doc or one spreadsheet, and no action deletes,
- * moves or shares. The captain's answer 2a on INF-6447, "Keep Gmail and
+ * moves or shares. The person's answer 2a on an earlier task, "Keep Gmail and
  * Calendar; Drive waits for a new sign-in", holds for Docs and Sheets too.
  *
  * Google is the stand-in (`tests/helpers/googleStandIn.ts`, its Docs and
@@ -70,7 +70,7 @@ const budget = (): StandInDriveFile => ({
         ["Permits", 180, false],
       ],
     },
-    { sheetId: 7, title: "Crew rates", rows: [["Name", "Day rate"]] },
+    { sheetId: 7, title: "Studio rates", rows: [["Name", "Day rate"]] },
   ],
 });
 
@@ -97,8 +97,8 @@ const call = (world: GoogleWorld, action: string, input: unknown) =>
   world.integrations.forTask("task-1").call("Google", action, input, undefined, REASON);
 
 /**
- * The crew calls a change, which waits at Asks you having sent nothing; the
- * captain answers it with Send, or with Allow for the rest of this task.
+ * The studio calls a change, which waits at Asks you having sent nothing; the
+ * person answers it with Send, or with Allow for the rest of this task.
  * Answers what Google said back.
  */
 async function approved(
@@ -121,7 +121,7 @@ async function approved(
 const fileOf = (world: GoogleWorld, id: string) => world.google.files.get(id);
 
 describe("Docs on the Google row", () => {
-  it("makes a doc from Markdown in a folder through Drive, after the captain's approval", async () => {
+  it("makes a doc from Markdown in a folder through Drive, after the person's approval", async () => {
     const world = await signedIn();
     const made = await approved(world, "create_document", {
       title: "Call sheet, Oct 24",
@@ -254,7 +254,7 @@ describe("Sheets on the Google row", () => {
       link: "https://docs.google.com/spreadsheets/d/1ShEeTbUdGeT/edit",
       tabs: [
         { name: "Costs", rows: 1000, columns: 26 },
-        { name: "Crew rates", rows: 1000, columns: 26 },
+        { name: "Studio rates", rows: 1000, columns: 26 },
       ],
     });
     expect(
@@ -309,7 +309,7 @@ describe("Sheets on the Google row", () => {
     ]);
   });
 
-  it("answers a spreadsheet Drive made even when adding its tabs fails, so the crew does not make a second", async () => {
+  it("answers a spreadsheet Drive made even when adding its tabs fails, so the studio does not make a second", async () => {
     const world = await signedIn();
     world.google.knobs.off.add("sheets");
     const made = await approved(world, "create_spreadsheet", {
@@ -355,7 +355,7 @@ describe("Sheets on the Google row", () => {
     expect(
       await approved(world, "append_rows", {
         id: "1ShEeTbUdGeT",
-        tab: "Crew rates",
+        tab: "Studio rates",
         rows: [
           ["Lena", 650],
           ["Marco", 500],
@@ -363,13 +363,13 @@ describe("Sheets on the Google row", () => {
       }),
     ).toEqual({
       id: "1ShEeTbUdGeT",
-      range: "'Crew rates'!A2:B3",
+      range: "'Studio rates'!A2:B3",
       rows: 2,
       link: "https://docs.google.com/spreadsheets/d/1ShEeTbUdGeT/edit",
     });
     expect(world.google.calls("sheets").at(-1)).toMatchObject({
       tool: "append_values",
-      args: { spreadsheetId: "1ShEeTbUdGeT", range: "'Crew rates'" },
+      args: { spreadsheetId: "1ShEeTbUdGeT", range: "'Studio rates'" },
     });
     expect(fileOf(world, "1ShEeTbUdGeT")?.tabs?.[1]?.rows).toEqual([
       ["Name", "Day rate"],
@@ -407,7 +407,7 @@ describe("Checking Docs and Sheets on the row", () => {
     world.google.knobs.off.clear();
     await world.integrations.check("google");
     expect(row()?.client).not.toHaveProperty("mcp");
-    // The probe names no file of the captain's: Google answers "not found" for its id.
+    // The probe names no file of the person's: Google answers "not found" for its id.
     // Three probes ran: the sign-in's and each Check now.
     expect(world.google.calls("docs").map((entry) => entry.args)).toEqual(
       Array(3).fill({ documentId: "heygm-probe" }),
@@ -464,7 +464,7 @@ describe("Docs and Sheets at Asks you", () => {
     ).toBe("refused");
   });
 
-  // The captain's answer 2a on INF-6447: "Keep Gmail and Calendar; Drive waits for a new sign-in".
+  // The person's answer 2a on an earlier task: "Keep Gmail and Calendar; Drive waits for a new sign-in".
   it("refuses every Docs and Sheets action before any card when the sign-in left Drive out", async () => {
     const world = await signedIn(GOOGLE_SCOPES.filter((scope) => scope !== DRIVE));
     world.integrations.setRule("google", "read_sheet", false);
@@ -487,12 +487,12 @@ describe("Docs and Sheets at Asks you", () => {
   });
 });
 
-// INF-8374: after the captain's Allow once on Google's question, the action runs
+// After the person's Allow once on Google's question, the action runs
 // again with that answer. The task asked that it reuse every call that finished,
 // so create_spreadsheet and create_document "must never make a second file".
 describe("Google's questions inside a Docs or Sheets action", () => {
   /**
-   * The captain approves the crew's call, then answers each question Google
+   * The person approves the studio's call, then answers each question Google
    * asks with Allow once. Answers each question's service and tool, in order,
    * and the last outcome's answer.
    */
@@ -548,9 +548,9 @@ describe("Google's questions inside a Docs or Sheets action", () => {
   });
 
   /**
-   * The crew asks for a spreadsheet and the captain approves it; Sheets then
+   * The studio asks for a spreadsheet and the person approves it; Sheets then
    * asks before naming its tabs, after Drive made the file. Answers the
-   * question's ask and the outcome that told the crew of it.
+   * question's ask and the outcome that told the studio of it.
    */
   async function askedAfterTheFile(world: GoogleWorld) {
     world.google.knobs.confirm.add("update_spreadsheet");
@@ -571,9 +571,9 @@ describe("Google's questions inside a Docs or Sheets action", () => {
     return { question: question?.id ?? "", sent, file: file?.id ?? "" };
   }
 
-  // The review of the fix for the captain's report of a question asked again
-  // after Allow: a question that never runs still tells the crew the sheet exists.
-  it("tells the crew the spreadsheet Drive made exists when the captain says Not now to Sheets", async () => {
+  // The review of the fix for the person's report of a question asked again
+  // after Allow: a question that never runs still tells the studio the sheet exists.
+  it("tells the studio the spreadsheet Drive made exists when the person says Not now to Sheets", async () => {
     const world = await signedIn();
     const { question, sent, file } = await askedAfterTheFile(world);
     expect(sent.outcome.kind === "refused" && sent.outcome.why).toContain(

@@ -4,22 +4,23 @@
  * the request leaves, kept read-only through refused reads, ended
  * approvals, the next merge card's click and a quit, and the merged version
  * told against the version the original send was approved at.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
- * The kept merge fixture (tests/helpers/crewHarnessGit.ts) is a real project
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) and reads what it answers, the cards and the record.
+ * The kept merge fixture (tests/helpers/studioHarnessGit.ts) is a real project
  * folder.
  */
 
 import { execFileSync } from "node:child_process";
 import { describe, expect, it, vi } from "vitest";
+import { deferred } from "../../../tests/helpers/deferred";
 import {
   completionBody,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reboot,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import {
   APPROVED,
   approved,
@@ -28,11 +29,10 @@ import {
   REPAIRED,
   repair,
   repairTurn,
-} from "../../../tests/helpers/crewHarnessGit";
-import { deferred } from "../../../tests/helpers/deferred";
+} from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { ForgeError, ForgeWriteError, unconfirmedMerge } from "../forge";
-import { captainMergeCommits } from "../projectFiles/captainMerges";
+import { personMergeCommits } from "../projectFiles/personMerges";
 import { ChangeStore } from "../storage/changeStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
@@ -45,10 +45,10 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-describe("a kept merge whose outcome is unknown on a host naming no version (INF-5193)", () => {
-  // INF-5193 (the review of Bitbucket's merge): a merge sent to a host
+describe("a kept merge whose outcome is unknown on a host naming no version", () => {
+  // An earlier task (the review of Bitbucket's merge): a merge sent to a host
   // whose merge names no version may still go in after an open read, so
   // the attempt stays read-only across runs until a read shows it merged.
   it("keeps an unknown merge on a host naming no version read-only, then spends the approval once it reads merged", async () => {
@@ -62,7 +62,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
     expect(h.authorization()?.attempt?.head).toBe(APPROVED);
     h.forge.refuse = undefined;
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await tick();
     await h.supervisor.settling.kept.runMergeAuthorization(h.taskId);
     expect(h.forge.sends).toBe(1);
@@ -80,7 +80,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     await h.supervisor.disposeAll();
   });
 
-  // INF-5193: a failure before the merge request left sent nothing, so
+  // A failure before the merge request left sent nothing, so
   // the approval is not held as a merge whose outcome is unknown.
   it.each([
     ["the task's own pull request", false],
@@ -99,7 +99,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     10_000,
   );
 
-  // INF-5193: on a host whose merge names no version, the approval's last
+  // On a host whose merge names no version, the approval's last
   // check and its attempt record run as the request leaves, so a merge
   // interrupted while it still reads holds no attempt, and an approval
   // that ends during those reads sends nothing.
@@ -144,7 +144,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     },
   );
 
-  // INF-5193: the captain's newer guidance can arrive while a merge on a
+  // The person's newer guidance can arrive while a merge on a
   // host naming no version still reads; it is read again as the request
   // leaves, so it holds the merge and sends nothing.
   it.each([
@@ -156,7 +156,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
       const h = await approved({ referenced });
       h.forge.mergeNamesNoVersion = true;
       h.forge.beforeLeaving = async () => {
-        await h.supervisor.steer.steerCrewmate(h.taskId, "Keep the same approved work", "captain");
+        await h.supervisor.steer.steerHelper(h.taskId, "Keep the same approved work", "person");
       };
       h.supervisor.cardActions.act(h.card.id, "merge");
       await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("guidance"));
@@ -166,10 +166,10 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     },
   );
 
-  // INF-5193: the host's own reference to a merge it took is kept; a
+  // The host's own reference to a merge it took is kept; a
   // refusal of its read does not say the merge failed (the task may not
   // be this pull request's), so the merge stays unsent and read-only, even
-  // through the captain's new approval, until the pull request reads merged.
+  // through the person's new approval, until the pull request reads merged.
   it("keeps a merge the host took read-only through a refused read and a new approval, until it reads merged", async () => {
     const h = await approved({ referenced: true });
     h.forge.mergeNamesNoVersion = true;
@@ -177,7 +177,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     h.supervisor.cardActions.act(h.card.id, "merge");
     await vi.waitFor(() => expect(h.authorization()?.attempt?.task).toBe("7/merge-task-1"));
     h.forge.refuse = undefined;
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await tick();
     await h.supervisor.settling.kept.runMergeAuthorization(h.taskId);
     expect(h.forge.sends).toBe(1);
@@ -219,7 +219,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     await h.supervisor.disposeAll();
   });
 
-  // INF-5193: a merge whose outcome is unknown stays with its pull
+  // A merge whose outcome is unknown stays with its pull
   // request through another pull request's approval, so approving it again
   // sends nothing; and the version Bitbucket merged is told against the
   // version the original send was approved at, not a later approval's.
@@ -230,7 +230,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     h.supervisor.cardActions.act(h.card.id, "merge");
     await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
     h.forge.refuse = undefined;
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await tick();
     const first = h.authorization()?.review;
     if (!first) throw new Error("Missing review");
@@ -251,7 +251,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     seedDelivery(h.tasks, h.taskId, {
       mergeReviews: [
         ...reviews,
-        { ...first, id: "review-other", number: 8, branch: "fm/task-other" },
+        { ...first, id: "review-other", number: 8, branch: "heygm/task-other" },
       ],
     });
     expect(approve("review-other")).toBe("standing");
@@ -288,7 +288,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     await h.supervisor.disposeAll();
   });
 
-  // INF-5193 (the review of Bitbucket's proof): a numbered pull request that
+  // An earlier task (the review of Bitbucket's proof): a numbered pull request that
   // merged at a push made during its merge ends the approval with its outcome
   // known, so its send reserves the pull request no more and is told once.
   it("releases a numbered pull request's send once it merged at a later push, and tells it once", async () => {
@@ -321,9 +321,9 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     await h.supervisor.disposeAll();
   });
 
-  // INF-5193 (the review of Bitbucket's merge): a merge whose outcome is
+  // An earlier task (the review of Bitbucket's merge): a merge whose outcome is
   // unknown outlives an approval that guidance or a repair ends, and the
-  // captain's click on the next merge card reads it back and sends nothing.
+  // person's click on the next merge card reads it back and sends nothing.
   it.each([
     ["the task's own pull request", "guidance", false],
     ["a numbered pull request", "guidance", true],
@@ -338,13 +338,13 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
       h.supervisor.cardActions.act(h.card.id, "merge");
       await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
       h.forge.refuse = undefined;
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await tick();
       expect(h.forge.sends).toBe(1);
       if (end === "guidance") {
-        await h.supervisor.steer.steerCrewmate(h.taskId, "Add a footer as well", "captain");
+        await h.supervisor.steer.steerHelper(h.taskId, "Add a footer as well", "person");
         await h.declare({
-          captainGuidance: {
+          personGuidance: {
             mark: 1,
             impact: "changed-work",
             evidence: "The user asks for more work.",
@@ -390,7 +390,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
       expect(h.authorization()?.attempt?.head).toBe(APPROVED);
       expect(h.forge.sends).toBe(1);
       h.forge.merged = true;
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await tick();
       await h.supervisor.settling.kept.runMergeAuthorization(h.taskId);
       await vi.waitFor(() => expect(h.authorization()?.status).toBe("consumed"));
@@ -399,7 +399,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     },
   );
 
-  // INF-5193: the app quit after the captain's click sent the merge, so
+  // The app quit after the person's click sent the merge, so
   // the click is still pending at the next launch; it is not sent again,
   // whether its approval still stands (the kept run reads that merge back,
   // by the host's own reference to it) or was withdrawn after it left.
@@ -413,7 +413,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
       await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
       expect(h.authorization()?.attempt?.task).toBe("7/merge-task-1");
       h.forge.refuse = undefined;
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await tick();
       expect(h.forge.sends).toBe(1);
       if (approval === "was withdrawn")
@@ -423,9 +423,9 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
           "the user withdrew it",
         );
       if (approval === "was ended by guidance") {
-        await h.supervisor.steer.steerCrewmate(h.taskId, "Add a footer as well", "captain");
+        await h.supervisor.steer.steerHelper(h.taskId, "Add a footer as well", "person");
         await h.declare({
-          captainGuidance: {
+          personGuidance: {
             mark: 1,
             impact: "changed-work",
             evidence: "The user asks for more work.",
@@ -436,13 +436,13 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
       const seen = h.tasks.timeline(h.taskId).length;
       h.tasks.delivery.setPendingSettle(h.taskId, {
         mode: "merge-pr",
-        actor: "captain",
+        actor: "person",
         requestedAt: Date.now(),
         proceedWithOpen: false,
       });
       const tasks = new TaskService({ db: h.db, strict: true });
       const delivery = createChangeDelivery({ tasks, repos: h.repos, forgeFor: () => h.forge });
-      const resumed = fakeCrewmate();
+      const resumed = fakeHelper();
       const supervisor = reboot(
         { paths: h.paths, db: h.db, workspace: h.workspace },
         vi.fn(async () => resumed),
@@ -455,7 +455,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
             delivery.merges.pullState(id, number, mergeTask, place),
         },
       );
-      supervisor.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+      supervisor.setGmHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
       await vi.waitFor(() => expect(tasks.get(h.taskId)?.pendingSettle).toBeNull());
       await tick();
       expect(tasks.get(h.taskId)?.delivery?.mergeAuthorization).toMatchObject({
@@ -490,7 +490,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     },
   );
 
-  // A merge GitHub took and could not confirm outlives an approval the captain withdrew; GitHub's
+  // A merge GitHub took and could not confirm outlives an approval the person withdrew; GitHub's
   // result, read later by the id GitHub gave, saying that merge failed means nothing went in, so
   // the send holds the pull request no more, and nothing is sent again.
   it("leaves a withdrawn approval's unconfirmed send once GitHub says the merge it took failed, and sends nothing", async () => {
@@ -500,7 +500,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     h.supervisor.cardActions.act(h.card.id, "merge");
     await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
     h.forge.refuse = undefined;
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await tick();
     h.supervisor.settling.approvals.endAuthorization(h.taskId, "revoked", "the user withdrew it");
     const now = Date.now();
@@ -523,7 +523,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     h.supervisor.cardActions.act(h.card.id, "merge");
     await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
     h.forge.refuse = undefined;
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await tick();
     h.supervisor.settling.approvals.endAuthorization(h.taskId, "revoked", "the user withdrew it");
     expect(h.authorization()?.attempt?.task).toBe(reference);
@@ -539,18 +539,18 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     await h.supervisor.disposeAll();
   });
 
-  // INF-5193: the first mate's own merge call, permitted with autonomy on,
+  // The GM's own merge call, permitted with autonomy on,
   // runs under no kept approval, so on a host whose merge names no version it
   // is refused at the send: it could neither see a merge sent earlier whose
   // outcome is unknown nor record its own.
-  it("refuses the first mate's own merge on a host naming no version, while an earlier merge is unknown, and sends nothing", async () => {
+  it("refuses the GM's own merge on a host naming no version, while an earlier merge is unknown, and sends nothing", async () => {
     const h = await approved();
     h.forge.mergeNamesNoVersion = true;
     h.forge.refuse = unconfirmedMerge("The host took the merge", "7/merge-task-1");
     h.supervisor.cardActions.act(h.card.id, "merge");
     await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
     h.forge.refuse = undefined;
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await tick();
     vi.spyOn(h.supervisor.facts, "taskAutonomy").mockReturnValue(true);
     const text = await h.supervisor.settling.settle.settleTask(h.taskId, "merge-pr");
@@ -563,7 +563,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     await h.supervisor.disposeAll();
   });
 
-  // INF-5193: a kept approval's own send refuses at the send while it holds
+  // A kept approval's own send refuses at the send while it holds
   // a merge sent earlier that was never read back, and that refusal is a
   // wait on the outcome that keeps the earlier attempt; a stop before the
   // send, such as a moved branch, keeps it too, since only the attempt a
@@ -577,7 +577,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
       h.supervisor.cardActions.act(h.card.id, "merge");
       await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
       h.forge.refuse = undefined;
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await tick();
       const earlier = h.authorization()?.attempt;
       expect(earlier?.task).toBe("7/merge-task-1");
@@ -594,7 +594,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     },
   );
 
-  // INF-5193: a second task that approves the same pull request sends no
+  // A second task that approves the same pull request sends no
   // merge while another task holds a merge of it whose outcome is unknown.
   it("sends no merge of a pull request another task sent a merge of whose outcome is unknown", async () => {
     const h = await approved();
@@ -620,12 +620,12 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     expect(h.tasks.get("task-earlier")?.delivery?.mergeAuthorization?.attempt?.token).toBe(
       "sent-earlier",
     );
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await tick();
     await h.supervisor.disposeAll();
   });
 
-  // INF-5193: a merge whose outcome is unknown outlives its task's close,
+  // A merge whose outcome is unknown outlives its task's close,
   // and the pull request stays reserved from another task's approval of
   // it, saved under another spelling of the same repository, until a read
   // in the repository the first approval pinned settles it.
@@ -636,7 +636,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     h.supervisor.cardActions.act(h.card.id, "merge");
     await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
     h.forge.refuse = undefined;
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await tick();
     await h.supervisor.settling.closing.closeTask(h.taskId, {
       status: "dropped",
@@ -659,7 +659,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
       repoId: repo.id,
     });
     await tick();
-    await h.checkService.checkTool.checkForCrew(second, { pull: 7 });
+    await h.checkService.checkTool.checkForStudio(second, { pull: 7 });
     const review = h.tasks.get(second)?.delivery?.mergeReviews?.[0];
     if (!review) throw new Error("Missing the second task's review");
     expect(review).toMatchObject({ owner: "O", name: "R" });
@@ -696,7 +696,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     await h.supervisor.disposeAll();
   });
 
-  // INF-5193 (the review of Bitbucket's merge): a send whose task closed is
+  // An earlier task (the review of Bitbucket's merge): a send whose task closed is
   // read where its approval pinned it, even once the task's own project
   // delivers no pull requests or is no longer managed, and a later push
   // that went in with it is told against the version that send approved.
@@ -712,7 +712,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
       h.supervisor.cardActions.act(h.card.id, "merge");
       await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
       h.forge.refuse = undefined;
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await tick();
       await h.supervisor.settling.closing.closeTask(h.taskId, {
         status: "dropped",
@@ -745,7 +745,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     },
   );
 
-  // INF-5193 (the review of Bitbucket's merge): a project repointed to
+  // An earlier task (the review of Bitbucket's merge): a project repointed to
   // another host while its task still publishes under the old origin never
   // answers for the pinned repository; a managed project still pointing
   // there, under another spelling, does.
@@ -761,7 +761,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     h.supervisor.cardActions.act(h.card.id, "merge");
     await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
     h.forge.refuse = undefined;
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await tick();
     await h.supervisor.settling.closing.closeTask(h.taskId, {
       status: "dropped",
@@ -790,7 +790,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     await h.supervisor.disposeAll();
   });
 
-  // INF-5193: a read with no state Bitbucket names is unreadable, so it
+  // A read with no state Bitbucket names is unreadable, so it
   // releases no reservation and lets no second merge be sent.
   it("keeps a closed task's unknown merge reserved through a read with no state Bitbucket names", async () => {
     const h = await approved({ referenced: true });
@@ -799,7 +799,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     h.supervisor.cardActions.act(h.card.id, "merge");
     await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
     h.forge.refuse = undefined;
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await tick();
     await h.supervisor.settling.closing.closeTask(h.taskId, {
       status: "dropped",
@@ -824,7 +824,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     await h.supervisor.disposeAll();
   });
 
-  // INF-5193: the read right after a merge whose answer never came asks the
+  // The read right after a merge whose answer never came asks the
   // repository the approval pinned, never another managed project whose
   // pull request of the same number was selected while the merge was out.
   it("reads a merge whose answer never came back at once in the repository its approval pinned", async () => {
@@ -867,12 +867,12 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     expect(h.authorization()).toMatchObject({ status: "standing", attempt: { head: APPROVED } });
     expect(h.forge.sends).toBe(1);
     h.forge.refuse = undefined;
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await tick();
     await h.supervisor.disposeAll();
   });
 
-  // INF-5193: the read-back of a merge whose outcome is unknown asks the
+  // The read-back of a merge whose outcome is unknown asks the
   // repository the approval pinned, never another managed project whose
   // pull request of the same number is the one selected now.
   it("reads an unknown merge back in the repository its approval pinned, not another project's pull request of the same number", async () => {
@@ -887,7 +887,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     h.supervisor.cardActions.act(h.card.id, "merge");
     await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
     h.forge.refuse = undefined;
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await tick();
     // Another managed project, whose pull request #7 merged, is selected now.
     const { dir } = gitRepo("other");
@@ -947,7 +947,7 @@ it.each(
     await h.supervisor.disposeAll();
     const tasks = new TaskService({ db: h.db, strict: true });
     const delivery = createChangeDelivery({ tasks, repos: h.repos, forgeFor: () => h.forge });
-    const resumed = fakeCrewmate();
+    const resumed = fakeHelper();
     const supervisor = reboot(
       { paths: h.paths, db: h.db, workspace: h.workspace },
       vi.fn(async () => resumed),
@@ -962,7 +962,7 @@ it.each(
           delivery.merges.pullState(id, number, mergeTask, place),
       },
     );
-    supervisor.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+    supervisor.setGmHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
     await supervisor.settling.kept.runMergeAuthorization(h.taskId);
     expect(h.forge.sends).toBe(1);
     expect(tasks.get(h.taskId)?.delivery?.mergeAuthorization).toMatchObject({
@@ -1006,7 +1006,7 @@ it.each([false, true])(
     await arrived.promise;
     const token = h.authorization()?.attempt?.token;
     expect(token).toBeTypeOf("string");
-    await h.supervisor.sessions.interruptCrewmate(h.taskId, "interrupt");
+    await h.supervisor.sessions.interruptHelper(h.taskId, "interrupt");
     const revoked = structuredClone(h.authorization());
     expect(revoked).toMatchObject({ status: "revoked", attempt: { token } });
     release.resolve();
@@ -1032,7 +1032,7 @@ it.each([false, true])(
     await h.supervisor.disposeAll();
     const tasks = new TaskService({ db: h.db, strict: true });
     const delivery = createChangeDelivery({ tasks, repos: h.repos, forgeFor: () => h.forge });
-    const resumed = fakeCrewmate();
+    const resumed = fakeHelper();
     const supervisor = reboot(
       { paths: h.paths, db: h.db, workspace: h.workspace },
       vi.fn(async () => resumed),
@@ -1047,7 +1047,7 @@ it.each([false, true])(
           delivery.merges.pullState(id, number, mergeTask, place),
       },
     );
-    supervisor.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+    supervisor.setGmHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
     await supervisor.settling.kept.runMergeAuthorization(h.taskId);
     expect(tasks.get(h.taskId)?.delivery?.mergeAuthorization).toMatchObject({
       attempt: { token, unbound: true },
@@ -1064,19 +1064,19 @@ it.each([false, true])(
   },
 );
 
-// Intent: INF-15296, filed from INF-15113: the read-backs "label such a
+// Intent: Filed from an earlier task: the read-backs "label such a
 // merge already, the same as one someone made on the host, so its
 // .heygm change waits for Apply although the app sent it". A merge the
-// app sent whose answer never came counts as the captain's for project files
+// app sent whose answer never came counts as the person's for project files
 // when a later read finds it merged at the version the app sent; a read that
 // finds a later push merged, or a pull request found merged with nothing
 // sent, waits for Apply. Bounded check: every way that read comes - in the
 // same merge at once or on its next try, or on the kept approval's next run
 // after it waited on the outcome - for the task's own and a numbered pull
 // request, at both versions the read can find, through the real merge, kept
-// approval, change record and captainMergeCommits; the pull request merged
+// approval, change record and personMergeCommits; the pull request merged
 // on the host before the click is the case with nothing sent.
-describe("a merge whose answer never came, read back merged (INF-15296)", () => {
+describe("a merge whose answer never came, read back merged", () => {
   const LATER = "laterpush004";
   const routes = [
     "read in the same merge",
@@ -1144,7 +1144,7 @@ describe("a merge whose answer never came, read back merged (INF-15296)", () => 
         h.forge.refuse = undefined;
         h.forge.headSha = head;
         h.forge.merged = true;
-        h.crewmate.finishPrompt();
+        h.helper.finishPrompt();
         await tick();
         await h.supervisor.settling.kept.runMergeAuthorization(h.taskId);
       }
@@ -1156,7 +1156,7 @@ describe("a merge whose answer never came, read back merged (INF-15296)", () => 
 
       const repoId = h.tasks.get(h.taskId)?.repoId ?? "";
       const changes = new ChangeStore(h.db).list().filter((one) => one.taskId === h.taskId);
-      const counted = captainMergeCommits(changes, repoId);
+      const counted = personMergeCommits(changes, repoId);
       expect({
         sends: h.forge.sends,
         result:
@@ -1171,20 +1171,20 @@ describe("a merge whose answer never came, read back merged (INF-15296)", () => 
   );
 });
 
-// Intent: INF-15371, filed from INF-15296: a pull request "the host's merge
+// Intent: Filed from an earlier task: a pull request "the host's merge
 // queue merged after the app handed it over" was read as found already made,
 // "so the change's .heygm edit waits for Apply although the app sent the
 // merge". A merge the app handed to the host's own merge queue under a kept
-// approval counts as the captain's for project files when the queue merges it
+// approval counts as the person's for project files when the queue merges it
 // at the version handed over; one merged at a later push, or merged after the
 // app read that the host removed it from the queue, waits for Apply.
 // Bounded check: every state the queue's merge is read in - before the next
 // run reads the checks, or between its read of the queue and of the pull
 // request - for the task's own and a numbered pull request, at each of those
 // three versions, through the real merge, kept approval, change record and
-// captainMergeCommits. A merge of a later push is read on a host whose merge
+// personMergeCommits. A merge of a later push is read on a host whose merge
 // names no version, the one kind whose queue can put one in.
-describe("a merge the host's merge queue made after the app handed it over (INF-15371)", () => {
+describe("a merge the host's merge queue made after the app handed it over", () => {
   const LATER = "laterpush004";
   const timings = ["before the run reads its checks", "as the run reads the queue"] as const;
   const kinds = ["the task's own pull request", "a numbered pull request"] as const;
@@ -1207,7 +1207,7 @@ describe("a merge the host's merge queue made after the app handed it over (INF-
       const expected = found === "the version handed over" ? "counts" : "waits";
       const h = await approved({ referenced: kind === "a numbered pull request" });
       const idle = async () => {
-        h.crewmate.finishPrompt();
+        h.helper.finishPrompt();
         await tick();
       };
       h.forge.hostQueue = true;
@@ -1250,7 +1250,7 @@ describe("a merge the host's merge queue made after the app handed it over (INF-
 
       const repoId = h.tasks.get(h.taskId)?.repoId ?? "";
       const changes = new ChangeStore(h.db).list().filter((one) => one.taskId === h.taskId);
-      const counted = captainMergeCommits(changes, repoId);
+      const counted = personMergeCommits(changes, repoId);
       expect({
         sends: h.forge.sends,
         result:

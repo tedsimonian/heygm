@@ -8,7 +8,7 @@ import type { TaskWindowSummary } from "../tasks/taskWindow";
 
 /**
  * A review window's pages (docs/axi-commands.md, "Reading a review window"):
- * each page holds as many whole items as fit both bands a crewmate reads it
+ * each page holds as many whole items as fit both bands a helper reads it
  * through, so no page is cut or goes to a file and no item is split between
  * pages: the typed tool's whole answer, in characters and UTF-8 bytes, and
  * the shell's, which is smaller, as the command prints the page shaped.
@@ -25,7 +25,7 @@ export function fitsWindowPage(text: string): boolean {
  * The most leading items whose page fits, at least one: `render(count)`
  * draws the page of the first `count`. Pages grow with their items, so the
  * largest count that fits is found by halving, each page tried in a turn of
- * its own, since a draw prints its rows both ways a crewmate reads them.
+ * its own, since a draw prints its rows both ways a helper reads them.
  */
 export async function packWindowPage(
   count: number,
@@ -58,7 +58,7 @@ export function windowRowThatFits(row: TaskQueryRow, around: (row: unknown) => s
   for (const field of fields) {
     if (fitsWindowPage(around({ ...kept, omitted }))) break;
     omitted.push(
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       `${field} (${JSON.stringify(kept[field]).length} characters): read tasks with key ${row.key} and field ${field}`,
     );
     delete kept[field];
@@ -79,10 +79,10 @@ export function renderWindowTasks(input: {
   const shown =
     input.rows.length === 0
       ? ""
-      : // i18n-exempt: served to the crew in English
+      : // i18n-exempt: served to the studio in English
         `, rows ${input.from + 1} to ${input.from + input.rows.length}`;
   return [
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     `${input.total} task${input.total === 1 ? "" : "s"} updated from ${since} to ${until}${shown}, newest first:`,
     ...(input.summary ? [`summary: ${JSON.stringify(input.summary, null, 2)}`] : []),
     JSON.stringify(input.rows, null, 2),

@@ -4,10 +4,10 @@ import { TaskService } from "../tasks/taskService";
 import { openInMemoryDatabase } from "./db";
 import { ORIGIN_EVENT, TaskEventStore } from "./taskEventStore";
 
-// INF-6434: the open-message walk reads each open card's task origin on
-// card clicks, first mate turns and task closes. INF-6435 measured the read
+// The open-message walk reads each open card's task origin on
+// card clicks, GM turns and task closes. An earlier task measured the read
 // searching task_events by (task_id, at) and testing every row of the task,
-// 21,679 rows to return 382 on the captain's record. The read must seek its
+// 21,679 rows to return 382 on the person's record. The read must seek its
 // ask and origin-note rows alone, whatever else the task's history holds.
 it("seeks a task's ask and origin-note events without reading the rest of its history", () => {
   const db = openInMemoryDatabase();
@@ -16,7 +16,7 @@ it("seeks a task's ask and origin-note events without reading the rest of its hi
   try {
     seedTask(tasks, { id: "fix", title: "Fix the stalls", status: "running" });
     tasks.capture.openAsk({ id: "m1", text: "fix the stalls" });
-    tasks.capture.attachAsk("m1", "fix", "tool:spawn_crewmate", true);
+    tasks.capture.attachAsk("m1", "fix", "tool:spawn_helper", true);
     tasks.note("fix", 'Filed while answering the automation "Nightly"', {
       news: false,
       data: { origin: { kind: "automation", ruleId: "nightly", name: "Nightly" } },
@@ -42,7 +42,7 @@ it("seeks a task's ask and origin-note events without reading the rest of its hi
     const plan = (db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all("fix") as { detail: string }[]).map(
       (step) => step.detail,
     );
-    console.info(JSON.stringify({ intent: "INF-6434 origin read", events: 202, plan }));
+    console.info(JSON.stringify({ intent: "HGM-6434 origin read", events: 202, plan }));
     // The compaction index names '$.origin' too, to keep origin notes from
     // folding, so the origin index is the one whose filter is the read's own term.
     const originIndexes = (

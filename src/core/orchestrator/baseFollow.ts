@@ -152,8 +152,8 @@ export async function stackedOnVersions(
 /**
  * The versions of other tasks in this project that `head`, a version of
  * `record`'s change, holds and `beyond` does not, whether or not its own
- * record names one: a crewmate may move its branch onto another task's
- * version by itself (INF-17102). Only a version of work that goes in by
+ * record names one: a helper may move its branch onto another task's
+ * version by itself. Only a version of work that goes in by
  * itself counts (`goesInByItself`), since any other work under the head goes
  * in with it, and never one that carries an earlier version of this change,
  * whose files it would hide. It throws where git cannot read the range, since

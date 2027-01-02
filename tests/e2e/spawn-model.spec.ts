@@ -21,13 +21,13 @@ import {
 } from "./scenarios/namedSpawn";
 
 /**
- * New work on a model the captain names starts on it (FI3-444). The spawn
- * answers once the task is recorded, before any model takes it (INF-3060);
+ * New work on a model the person names starts on it. The spawn
+ * answers once the task is recorded, before any model takes it;
  * a start on the model named is no news, so no wake follows it, and the
- * crew list the Firstmate reads names the model instead (INF-5123). A named model that no computer serves never
- * starts on another model: the task waits and the Firstmate is told once to
- * ask the captain (INF-1429, the captain's "every start waits and asks").
- * The mock Firstmate follows the served tool contract by script; the record,
+ * studio list the GM reads names the model instead. A named model that no computer serves never
+ * starts on another model: the task waits and the GM is told once to
+ * ask the person (the person's "every start waits and asks").
+ * The mock GM follows the served tool contract by script; the record,
  * the routing ledger and the answer it reads back are the real app's. The
  * hermetic app serves one model, so a model it does not define is the one
  * that cannot serve; the answer's wording is `namedModel.test.ts`'s.
@@ -75,7 +75,7 @@ function textOf(content: unknown): string {
     .join("\n");
 }
 
-/** The wake that told the Firstmate a task it started is running, off its requests. */
+/** The wake that told the GM a task it started is running, off its requests. */
 function startedWake(taskId: string): string | undefined {
   for (const body of launched.mockProvider?.requestBodies() ?? []) {
     if (!body.trimStart().startsWith("{")) continue;
@@ -86,7 +86,7 @@ function startedWake(taskId: string): string | undefined {
         .split("\n")
         .find(
           (entry) =>
-            entry.includes(`[fm-op] task ${taskId} `) &&
+            entry.includes(`[gm-op] task ${taskId} `) &&
             entry.includes("which you started, is running now"),
         );
       if (line) return line;
@@ -95,7 +95,7 @@ function startedWake(taskId: string): string | undefined {
   return undefined;
 }
 
-/** The spawn_crewmate call for a task and the answer the Firstmate read back, off its requests. */
+/** The spawn_helper call for a task and the answer the GM read back, off its requests. */
 function spawnExchange(
   title: string,
   taskId: string,
@@ -106,16 +106,14 @@ function spawnExchange(
     const at = messages.findIndex((message) =>
       message.tool_calls?.some(
         (call) =>
-          call.function.name === "spawn_crewmate" &&
+          call.function.name === "spawn_helper" &&
           (JSON.parse(call.function.arguments) as { title?: string }).title === title,
       ),
     );
     const answer = messages.slice(at + 1).find((message) => message.role === "tool")?.content;
     if (at < 0 || typeof answer !== "string" || !answer.includes(`Recorded task ${taskId}`))
       continue;
-    const call = messages[at]?.tool_calls?.find(
-      (entry) => entry.function.name === "spawn_crewmate",
-    );
+    const call = messages[at]?.tool_calls?.find((entry) => entry.function.name === "spawn_helper");
     return { call: JSON.parse(call?.function.arguments ?? "{}"), answer };
   }
   return undefined;
@@ -131,19 +129,19 @@ function routingRules(userDataDir: string, taskId: string): string[] {
   );
 }
 
-/** The model the Firstmate's crew list names for a task, off its newest request that lists it. */
-function crewModel(taskId: string): string | undefined {
+/** The model the GM's studio list names for a task, off its newest request that lists it. */
+function studioModel(taskId: string): string | undefined {
   let model: string | undefined;
   for (const body of launched.mockProvider?.requestBodies() ?? []) {
-    const row = latestContext(body)?.crew?.find((entry) => entry.task_id === taskId);
+    const row = latestContext(body)?.studio?.find((entry) => entry.task_id === taskId);
     if (row?.model) model = row.model;
   }
   return model;
 }
 
 /**
- * The captain asks for new work on a named model; the task starts on it, and
- * the Firstmate reads the model its record says took it.
+ * The person asks for new work on a named model; the task starts on it, and
+ * the GM reads the model its record says took it.
  */
 async function spawnOnNamedModel(
   page: Page,
@@ -166,17 +164,17 @@ async function spawnOnNamedModel(
   const taskId = id;
   const { model, status } = await detail(page, taskId);
   expect(status).not.toBe("open");
-  // It routed by the captain's named model (R0), whether or not it could serve.
+  // It routed by the person's named model (R0), whether or not it could serve.
   expect(routingRules(launched.userDataDir, taskId)).toEqual([ruleIdSchema.enum.R0]);
   await expect.poll(() => spawnExchange(title, taskId) ?? null, { timeout: 30_000 }).not.toBeNull();
   const exchange = spawnExchange(title, taskId);
   if (!exchange || !model) throw new Error(`${title} has no spawn answer or model`);
   expect(exchange.call).toMatchObject({ shape: { override_model_id: named } });
-  // The captain's next words reach the Firstmate with its crew list, which
+  // The person's next words reach the GM with its studio list, which
   // names the model; no wake came before them to say the task started.
   await ask(page, NAMED_SPAWN_FOLLOW_UP_ASK);
-  await expect.poll(() => crewModel(taskId) ?? null, { timeout: 30_000 }).not.toBeNull();
-  const listed = crewModel(taskId) ?? "";
+  await expect.poll(() => studioModel(taskId) ?? null, { timeout: 30_000 }).not.toBeNull();
+  const listed = studioModel(taskId) ?? "";
   expect(startedWake(taskId)).toBeUndefined();
   mkdirSync(test.info().outputPath("spawn-model"), { recursive: true });
   writeFileSync(
@@ -186,7 +184,7 @@ async function spawnOnNamedModel(
   return { id: taskId, model, listed };
 }
 
-test("new work on a model the app serves starts on it, and the crew list names it", async () => {
+test("new work on a model the app serves starts on it, and the studio list names it", async () => {
   const named = `${MOCK_PROVIDER_ID}/${MOCK_MODEL_ID}`;
   const { model, listed } = await spawnOnNamedModel(
     launched.page,
@@ -198,7 +196,7 @@ test("new work on a model the app serves starts on it, and the crew list names i
   expect(listed).toBe(model);
 });
 
-test("new work on a model the app cannot serve waits, says so once, and Firstmate is told once to ask", async () => {
+test("new work on a model the app cannot serve waits, says so once, and GM is told once to ask", async () => {
   const { page } = launched;
   const named = `${MOCK_PROVIDER_ID}/${NAMED_SPAWN_MISSING_MODEL_ID}`;
   await ask(page, NAMED_SPAWN_MISSING_ASK);
@@ -216,7 +214,7 @@ test("new work on a model the app cannot serve waits, says so once, and Firstmat
   if (!id) throw new Error(`${NAMED_SPAWN_MISSING_TITLE} was never recorded`);
   const taskId = id;
   const key = (await board(page)).find((task) => task.id === taskId)?.key ?? taskId;
-  // It routed by the captain's named model (R0), and started on none.
+  // It routed by the person's named model (R0), and started on none.
   expect(routingRules(launched.userDataDir, taskId)[0]).toBe(ruleIdSchema.enum.R0);
 
   const told = renderWake({
@@ -238,9 +236,9 @@ test("new work on a model the app cannot serve waits, says so once, and Firstmat
   await expect.poll(heard, { timeout: 30_000 }).not.toHaveLength(0);
 
   // The ready sweep tries it again on later ticks; it still waits, Activity
-  // keeps one line for the wait, and Firstmate is not told again.
+  // keeps one line for the wait, and GM is not told again.
   const line = feedLineOf(page, {
-    type: "firstmate_note",
+    type: "gm_note",
     taskId,
     text: `"${NAMED_SPAWN_MISSING_TITLE}": ${placementNamedModelWait(named).words}`,
   });

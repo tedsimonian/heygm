@@ -3331,7 +3331,7 @@
       "name": "working with its cards and activity",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -3358,12 +3358,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -3406,7 +3406,7 @@
             "id": 1,
             "at": 1793983200000,
             "kind": "dispatched",
-            "text": "The crewmate started."
+            "text": "The helper started."
           }
         ],
         "plan": null,
@@ -3442,7 +3442,7 @@
           "label": "Activity"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -3453,21 +3453,21 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "working",
+      "studio": "working",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "working, its time read",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -3494,12 +3494,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -3542,7 +3542,7 @@
             "id": 1,
             "at": 1793983200000,
             "kind": "dispatched",
-            "text": "The crewmate started."
+            "text": "The helper started."
           }
         ],
         "plan": null,
@@ -3648,7 +3648,7 @@
           "label": "Activity"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -3659,21 +3659,21 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "working",
+      "studio": "working",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "its time read with no Activity line yet",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -3700,12 +3700,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -3818,7 +3818,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -3829,21 +3829,21 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "working",
+      "studio": "working",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "working, its cards holding files, pictures, a recording and clips",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -3870,12 +3870,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -4029,7 +4029,7 @@
             "id": 1,
             "at": 1793983200000,
             "kind": "dispatched",
-            "text": "The crewmate started."
+            "text": "The helper started."
           }
         ],
         "plan": null,
@@ -4070,7 +4070,7 @@
           "label": "Activity"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -4121,21 +4121,21 @@
         ],
         "count": 9
       },
-      "crew": "working",
+      "studio": "working",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "working, a newer card holding only a picture",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -4162,12 +4162,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -4258,7 +4258,7 @@
           "count": 2
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -4279,21 +4279,21 @@
         "sounds": [],
         "count": 2
       },
-      "crew": "working",
+      "studio": "working",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "working between turns, its live words still coming",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -4320,12 +4320,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -4375,7 +4375,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -4386,21 +4386,21 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "working",
+      "studio": "working",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "held after the app stopped twice",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -4428,12 +4428,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -4480,7 +4480,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -4491,7 +4491,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "The app stopped unexpectedly twice during its turn",
         "guidance": "Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your GM is choosing whether to steer it, restart it in a new conversation or move it to another model.",
@@ -4503,14 +4503,14 @@
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "its plan away for its critique",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -4540,12 +4540,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -4593,7 +4593,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -4604,21 +4604,21 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "working",
+      "studio": "working",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "backlog, never started",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -4641,12 +4641,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -4677,18 +4677,18 @@
           "parts": [],
           "waiting": [
             {
-              "key": "INF-3002",
-              "title": "Wait for INF-3002"
+              "key": "HGM-3002",
+              "title": "Wait for HGM-3002"
             }
           ],
           "underway": [
             {
-              "key": "INF-3003",
-              "title": "Work on INF-3003"
+              "key": "HGM-3003",
+              "title": "Work on HGM-3003"
             },
             {
-              "key": "INF-3004",
-              "title": "Work on INF-3004"
+              "key": "HGM-3004",
+              "title": "Work on HGM-3004"
             }
           ]
         }
@@ -4714,21 +4714,21 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It won't start, and there is no unfinished work to keep. Its record stays. INF-3002 is still waiting on this work. Dropping this task will not start it. 2 tasks are already working (INF-3003, INF-3004) and will not be stopped."
+        "question": "Drop HGM-3001? It won't start, and there is no unfinished work to keep. Its record stays. HGM-3002 is still waiting on this work. Dropping this task will not start it. 2 tasks are already working (HGM-3003, HGM-3004) and will not be stopped."
       }
     },
     {
       "name": "queued behind other work, held by a gate",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -4751,12 +4751,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -4784,7 +4784,7 @@
         "problem": null,
         "asks": [],
         "queueWait": {
-          "line": "Waiting for a free crewmate · since 9:40 AM",
+          "line": "Waiting for a free helper · since 9:40 AM",
           "since": 1793986800000
         },
         "hold": {
@@ -4802,7 +4802,7 @@
       "status": {
         "mark": "queued",
         "word": "Queued",
-        "reason": "Waiting for a free crewmate · since 9:40 AM"
+        "reason": "Waiting for a free helper · since 9:40 AM"
       },
       "notice": null,
       "tabs": [],
@@ -4813,9 +4813,9 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
-        "title": "Waiting for a free crewmate · since 9:40 AM",
+        "title": "Waiting for a free helper · since 9:40 AM",
         "guidance": "It starts once your plan's allowance resets.",
         "urgent": false,
         "danger": false
@@ -4832,7 +4832,7 @@
       "name": "queued, waiting on two tasks",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -4850,20 +4850,20 @@
           "ready": false
         },
         "blockedBy": [
-          "INF-3010",
-          "INF-3011"
+          "HGM-3010",
+          "HGM-3011"
         ],
         "blocks": [],
         "children": {
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -4894,18 +4894,18 @@
           "parts": [],
           "waiting": [
             {
-              "key": "INF-3002",
-              "title": "Wait for INF-3002"
+              "key": "HGM-3002",
+              "title": "Wait for HGM-3002"
             },
             {
-              "key": "INF-3005",
-              "title": "Wait for INF-3005"
+              "key": "HGM-3005",
+              "title": "Wait for HGM-3005"
             }
           ],
           "underway": [
             {
-              "key": "INF-3003",
-              "title": "Work on INF-3003"
+              "key": "HGM-3003",
+              "title": "Work on HGM-3003"
             }
           ]
         }
@@ -4931,9 +4931,9 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
-        "title": "Waiting on INF-3010, INF-3011",
+        "title": "Waiting on HGM-3010, HGM-3011",
         "guidance": "This task is blocked by other work.",
         "urgent": true,
         "danger": false
@@ -4943,14 +4943,14 @@
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It won't start, and there is no unfinished work to keep. Its record stays. 2 tasks are still waiting on this work (INF-3002, INF-3005). Dropping this task will not start them. INF-3003 is already working and will not be stopped."
+        "question": "Drop HGM-3001? It won't start, and there is no unfinished work to keep. Its record stays. 2 tasks are still waiting on this work (HGM-3002, HGM-3005). Dropping this task will not start them. HGM-3003 is already working and will not be stopped."
       }
     },
     {
       "name": "starting",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -4973,12 +4973,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -5031,7 +5031,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
@@ -5042,7 +5042,7 @@
       "name": "still starting",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -5065,12 +5065,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -5123,7 +5123,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
@@ -5134,7 +5134,7 @@
       "name": "checking whether it started",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -5157,12 +5157,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -5215,7 +5215,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
@@ -5226,7 +5226,7 @@
       "name": "could not start",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -5249,12 +5249,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -5282,7 +5282,7 @@
         "problem": null,
         "asks": [],
         "startNotice": {
-          "reason": "No crewmate could start."
+          "reason": "No helper could start."
         },
         "dropEffects": {
           "parts": [],
@@ -5302,7 +5302,7 @@
         "word": "Backlog",
         "reason": ""
       },
-      "notice": "Could not start. No crewmate could start.",
+      "notice": "Could not start. No helper could start.",
       "tabs": [],
       "files": {
         "files": [],
@@ -5311,21 +5311,21 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It won't start, and there is no unfinished work to keep. Its record stays."
+        "question": "Drop HGM-3001? It won't start, and there is no unfinished work to keep. Its record stays."
       }
     },
     {
       "name": "what it waited on was dropped",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -5348,12 +5348,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -5402,7 +5402,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "A task it waits on was dropped",
         "guidance": "Ask your GM about its dependencies before starting.",
@@ -5421,7 +5421,7 @@
       "name": "a parent whose part started",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -5444,12 +5444,12 @@
           "total": 3,
           "closed": 1
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -5479,12 +5479,12 @@
         "dropEffects": {
           "parts": [
             {
-              "key": "INF-3012",
+              "key": "HGM-3012",
               "title": "Sound the channel",
               "started": true
             },
             {
-              "key": "INF-3013",
+              "key": "HGM-3013",
               "title": "Mark the reef",
               "started": false
             }
@@ -5514,7 +5514,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Its 3 parts do the work",
         "guidance": "1 closed, 2 still open.",
@@ -5526,14 +5526,14 @@
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It won't start, and there is no unfinished work to keep. Its record stays. Its part INF-3013 stays planned. Its part INF-3012 has started and keeps working."
+        "question": "Drop HGM-3001? It won't start, and there is no unfinished work to keep. Its record stays. Its part HGM-3013 stays planned. Its part HGM-3012 has started and keeps working."
       }
     },
     {
       "name": "a parent with two open parts",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -5556,12 +5556,12 @@
           "total": 2,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -5591,12 +5591,12 @@
         "dropEffects": {
           "parts": [
             {
-              "key": "INF-3012",
+              "key": "HGM-3012",
               "title": "Sound the channel",
               "started": false
             },
             {
-              "key": "INF-3013",
+              "key": "HGM-3013",
               "title": "Mark the reef",
               "started": false
             }
@@ -5626,7 +5626,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Its 2 parts do the work",
         "guidance": "0 closed, 2 still open.",
@@ -5638,14 +5638,14 @@
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It won't start, and there is no unfinished work to keep. Its record stays. Its 2 parts (INF-3012, INF-3013) stay planned."
+        "question": "Drop HGM-3001? It won't start, and there is no unfinished work to keep. Its record stays. Its 2 parts (HGM-3012, HGM-3013) stay planned."
       }
     },
     {
       "name": "a parent whose last part waits in the backlog",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -5668,12 +5668,12 @@
           "total": 3,
           "closed": 2
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -5703,7 +5703,7 @@
         "parts": [
           {
             "id": "t-3041",
-            "key": "INF-3041",
+            "key": "HGM-3041",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -5726,12 +5726,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -5758,7 +5758,7 @@
           },
           {
             "id": "t-3042",
-            "key": "INF-3042",
+            "key": "HGM-3042",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -5781,12 +5781,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -5813,7 +5813,7 @@
           },
           {
             "id": "t-3043",
-            "key": "INF-3043",
+            "key": "HGM-3043",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -5836,12 +5836,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -5890,10 +5890,10 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Its last part waits for your Start",
-        "guidance": "INF-3043 is in your backlog. This task closes by itself once its parts close.",
+        "guidance": "HGM-3043 is in your backlog. This task closes by itself once its parts close.",
         "urgent": false,
         "danger": false
       },
@@ -5909,7 +5909,7 @@
       "name": "a parent whose last part works",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -5932,12 +5932,12 @@
           "total": 3,
           "closed": 2
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -5967,7 +5967,7 @@
         "parts": [
           {
             "id": "t-3041",
-            "key": "INF-3041",
+            "key": "HGM-3041",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -5990,12 +5990,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -6022,7 +6022,7 @@
           },
           {
             "id": "t-3042",
-            "key": "INF-3042",
+            "key": "HGM-3042",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -6045,12 +6045,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -6077,7 +6077,7 @@
           },
           {
             "id": "t-3043",
-            "key": "INF-3043",
+            "key": "HGM-3043",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -6104,12 +6104,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -6158,10 +6158,10 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Waiting for its last part",
-        "guidance": "INF-3043 is working. This task closes by itself once its parts close.",
+        "guidance": "HGM-3043 is working. This task closes by itself once its parts close.",
         "urgent": false,
         "danger": false
       },
@@ -6177,7 +6177,7 @@
       "name": "a parent whose last part waits on you",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -6200,12 +6200,12 @@
           "total": 3,
           "closed": 2
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -6235,7 +6235,7 @@
         "parts": [
           {
             "id": "t-3041",
-            "key": "INF-3041",
+            "key": "HGM-3041",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -6258,12 +6258,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -6290,7 +6290,7 @@
           },
           {
             "id": "t-3042",
-            "key": "INF-3042",
+            "key": "HGM-3042",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -6313,12 +6313,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -6345,7 +6345,7 @@
           },
           {
             "id": "t-3043",
-            "key": "INF-3043",
+            "key": "HGM-3043",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -6356,7 +6356,7 @@
             "activity": "idle",
             "workPosture": {
               "state": "idle",
-              "reason": "captain"
+              "reason": "person"
             },
             "closedReason": null,
             "startPolicy": "on-request",
@@ -6372,12 +6372,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -6426,10 +6426,10 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Its last part is waiting on you",
-        "guidance": "INF-3043 has a card for you. This task closes by itself once its parts close.",
+        "guidance": "HGM-3043 has a card for you. This task closes by itself once its parts close.",
         "urgent": false,
         "danger": false
       },
@@ -6445,7 +6445,7 @@
       "name": "a parent whose last part was interrupted",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -6468,12 +6468,12 @@
           "total": 3,
           "closed": 2
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -6503,7 +6503,7 @@
         "parts": [
           {
             "id": "t-3041",
-            "key": "INF-3041",
+            "key": "HGM-3041",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -6526,12 +6526,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -6558,7 +6558,7 @@
           },
           {
             "id": "t-3042",
-            "key": "INF-3042",
+            "key": "HGM-3042",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -6581,12 +6581,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -6613,7 +6613,7 @@
           },
           {
             "id": "t-3043",
-            "key": "INF-3043",
+            "key": "HGM-3043",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -6636,12 +6636,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -6690,10 +6690,10 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Waiting for its last part",
-        "guidance": "INF-3043 was interrupted. This task closes by itself once its parts close.",
+        "guidance": "HGM-3043 was interrupted. This task closes by itself once its parts close.",
         "urgent": false,
         "danger": false
       },
@@ -6709,7 +6709,7 @@
       "name": "a parent with three open parts",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -6732,12 +6732,12 @@
           "total": 4,
           "closed": 1
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -6767,7 +6767,7 @@
         "parts": [
           {
             "id": "t-3041",
-            "key": "INF-3041",
+            "key": "HGM-3041",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -6790,12 +6790,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -6822,7 +6822,7 @@
           },
           {
             "id": "t-3043",
-            "key": "INF-3043",
+            "key": "HGM-3043",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -6849,12 +6849,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -6881,7 +6881,7 @@
           },
           {
             "id": "t-3044",
-            "key": "INF-3044",
+            "key": "HGM-3044",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -6904,12 +6904,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -6936,7 +6936,7 @@
           },
           {
             "id": "t-3045",
-            "key": "INF-3045",
+            "key": "HGM-3045",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -6959,12 +6959,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -7013,7 +7013,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Waiting for 3 of its 4 parts",
         "guidance": "1 working and 2 in your backlog. This task closes by itself once its parts close.",
@@ -7032,7 +7032,7 @@
       "name": "a parent with an open part and work under a finished part",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -7055,12 +7055,12 @@
           "total": 3,
           "closed": 2
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -7090,7 +7090,7 @@
         "parts": [
           {
             "id": "t-3041",
-            "key": "INF-3041",
+            "key": "HGM-3041",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -7113,12 +7113,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -7145,7 +7145,7 @@
           },
           {
             "id": "t-3042",
-            "key": "INF-3042",
+            "key": "HGM-3042",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -7168,12 +7168,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -7200,7 +7200,7 @@
           },
           {
             "id": "t-3043",
-            "key": "INF-3043",
+            "key": "HGM-3043",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -7223,12 +7223,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -7257,7 +7257,7 @@
         "partsUnderFinished": [
           {
             "id": "t-3046",
-            "key": "INF-3046",
+            "key": "HGM-3046",
             "projectId": "p-har",
             "parentId": "t-3041",
             "kind": "work",
@@ -7284,12 +7284,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -7316,7 +7316,7 @@
           },
           {
             "id": "t-3047",
-            "key": "INF-3047",
+            "key": "HGM-3047",
             "projectId": "p-har",
             "parentId": "t-3041",
             "kind": "work",
@@ -7339,12 +7339,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -7393,7 +7393,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Waiting for 1 of its 3 parts",
         "guidance": "1 in your backlog. Under its finished parts: 1 working and 1 in your backlog. This task closes by itself once its parts close.",
@@ -7412,7 +7412,7 @@
       "name": "a parent whose only open work is under a finished part",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -7435,12 +7435,12 @@
           "total": 2,
           "closed": 2
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -7470,7 +7470,7 @@
         "parts": [
           {
             "id": "t-3041",
-            "key": "INF-3041",
+            "key": "HGM-3041",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -7493,12 +7493,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -7525,7 +7525,7 @@
           },
           {
             "id": "t-3042",
-            "key": "INF-3042",
+            "key": "HGM-3042",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -7548,12 +7548,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -7582,7 +7582,7 @@
         "partsUnderFinished": [
           {
             "id": "t-3046",
-            "key": "INF-3046",
+            "key": "HGM-3046",
             "projectId": "p-har",
             "parentId": "t-3041",
             "kind": "work",
@@ -7609,12 +7609,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -7663,7 +7663,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Waiting for the work under its finished parts",
         "guidance": "Under its finished parts: 1 working.",
@@ -7682,7 +7682,7 @@
       "name": "a running program with an open part",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -7705,12 +7705,12 @@
           "total": 3,
           "closed": 2
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -7741,7 +7741,7 @@
         "parts": [
           {
             "id": "t-3041",
-            "key": "INF-3041",
+            "key": "HGM-3041",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -7764,12 +7764,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -7796,7 +7796,7 @@
           },
           {
             "id": "t-3042",
-            "key": "INF-3042",
+            "key": "HGM-3042",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -7819,12 +7819,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -7851,7 +7851,7 @@
           },
           {
             "id": "t-3043",
-            "key": "INF-3043",
+            "key": "HGM-3043",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -7874,12 +7874,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -7927,7 +7927,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Its 3 parts do the work",
         "guidance": "2 closed, 1 still open.",
@@ -7946,7 +7946,7 @@
       "name": "a parent that starts by itself when nothing holds it",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -7969,12 +7969,12 @@
           "total": 3,
           "closed": 2
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -8004,7 +8004,7 @@
         "parts": [
           {
             "id": "t-3041",
-            "key": "INF-3041",
+            "key": "HGM-3041",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -8027,12 +8027,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -8059,7 +8059,7 @@
           },
           {
             "id": "t-3042",
-            "key": "INF-3042",
+            "key": "HGM-3042",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -8082,12 +8082,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -8114,7 +8114,7 @@
           },
           {
             "id": "t-3043",
-            "key": "INF-3043",
+            "key": "HGM-3043",
             "projectId": "p-har",
             "parentId": "t-3001",
             "kind": "work",
@@ -8137,12 +8137,12 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": {
               "name": "harbour",
-              "branch": "fm/task-3001"
+              "branch": "heygm/task-3001"
             },
             "delivery": null,
             "outcomeSummary": null,
@@ -8190,7 +8190,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Its 3 parts do the work",
         "guidance": "2 closed, 1 still open.",
@@ -8209,7 +8209,7 @@
       "name": "waiting on a task, no time recorded",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -8231,19 +8231,19 @@
           "ready": false
         },
         "blockedBy": [
-          "INF-3010"
+          "HGM-3010"
         ],
         "blocks": [],
         "children": {
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -8274,7 +8274,7 @@
           {
             "id": "w-6",
             "kind": "dependency",
-            "label": "INF-3010"
+            "label": "HGM-3010"
           }
         ]
       },
@@ -8297,7 +8297,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -8308,9 +8308,9 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
-        "title": "Waiting on INF-3010",
+        "title": "Waiting on HGM-3010",
         "guidance": "This task is blocked by other work.",
         "urgent": true,
         "danger": false
@@ -8320,14 +8320,14 @@
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "interrupted",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -8350,12 +8350,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -8382,7 +8382,7 @@
             "id": 1,
             "at": 1793983200000,
             "kind": "dispatched",
-            "text": "The crewmate started."
+            "text": "The helper started."
           }
         ],
         "plan": null,
@@ -8413,7 +8413,7 @@
           "label": "Activity"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -8424,7 +8424,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Work was interrupted",
         "guidance": "The model stopped answering.",
@@ -8436,14 +8436,14 @@
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "interrupted with no problem said",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -8466,12 +8466,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -8518,7 +8518,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -8529,7 +8529,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Work was interrupted",
         "guidance": "Ask your GM how to continue.",
@@ -8541,14 +8541,14 @@
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "waiting on its decision",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -8559,7 +8559,7 @@
         "activity": "idle",
         "workPosture": {
           "state": "idle",
-          "reason": "captain"
+          "reason": "person"
         },
         "closedReason": null,
         "startPolicy": "when-ready",
@@ -8575,12 +8575,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -8648,7 +8648,7 @@
           "count": 2
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -8659,21 +8659,21 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "waiting",
+      "studio": "waiting",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
-      "name": "the first mate's question",
+      "name": "the GM's question",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "decision",
@@ -8696,12 +8696,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -8750,7 +8750,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "waiting",
+      "studio": "waiting",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
@@ -8761,7 +8761,7 @@
       "name": "an answer ready for Done",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -8788,12 +8788,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -8842,7 +8842,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -8853,21 +8853,21 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "a required step ready",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -8890,12 +8890,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -8948,7 +8948,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
@@ -8962,7 +8962,7 @@
       "name": "paused by its report",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -8973,7 +8973,7 @@
         "activity": "idle",
         "workPosture": {
           "state": "idle",
-          "reason": "captain"
+          "reason": "person"
         },
         "closedReason": null,
         "startPolicy": "when-ready",
@@ -8989,12 +8989,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": "It needs the old harbour chart.",
@@ -9021,7 +9021,7 @@
         "closing": null,
         "problem": null,
         "asks": [],
-        "captainWait": true
+        "personWait": true
       },
       "live": null,
       "bar": {
@@ -9042,7 +9042,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -9053,7 +9053,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "waiting",
+      "studio": "waiting",
       "attention": {
         "title": "Work is paused",
         "guidance": "It needs the old harbour chart.",
@@ -9065,14 +9065,14 @@
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "paused with no report",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -9083,7 +9083,7 @@
         "activity": "idle",
         "workPosture": {
           "state": "idle",
-          "reason": "captain"
+          "reason": "person"
         },
         "closedReason": null,
         "startPolicy": "when-ready",
@@ -9099,12 +9099,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -9151,7 +9151,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -9162,7 +9162,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "waiting",
+      "studio": "waiting",
       "attention": {
         "title": "Work is paused",
         "guidance": "No reason has been reported yet.",
@@ -9174,14 +9174,14 @@
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "held by a gate after starting",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -9208,12 +9208,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -9264,7 +9264,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -9275,7 +9275,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Held for the tide",
         "guidance": "It goes on at high tide.",
@@ -9287,14 +9287,14 @@
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "standing waits with no times",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -9321,12 +9321,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -9385,7 +9385,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -9396,7 +9396,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
         "title": "Sounding job; Start at the tide",
         "guidance": "The recorded start time does not promise that work has resumed.",
@@ -9408,14 +9408,14 @@
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "a lone job wait",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -9442,12 +9442,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -9501,7 +9501,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -9512,21 +9512,21 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "a decision wait beside its card",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -9537,7 +9537,7 @@
         "activity": "idle",
         "workPosture": {
           "state": "idle",
-          "reason": "captain"
+          "reason": "person"
         },
         "closedReason": null,
         "startPolicy": "when-ready",
@@ -9553,12 +9553,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -9612,7 +9612,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -9623,21 +9623,21 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "waiting",
+      "studio": "waiting",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "a checks wait",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -9664,12 +9664,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -9723,7 +9723,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -9734,21 +9734,21 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "could not start, starts again once there is room",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -9771,12 +9771,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -9840,7 +9840,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
@@ -9854,7 +9854,7 @@
       "name": "back in the backlog, waiting on a task",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -9876,19 +9876,19 @@
           "ready": false
         },
         "blockedBy": [
-          "INF-3010"
+          "HGM-3010"
         ],
         "blocks": [],
         "children": {
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -9936,7 +9936,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -9947,9 +9947,9 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": {
-        "title": "Waiting on INF-3010",
+        "title": "Waiting on HGM-3010",
         "guidance": "This task is blocked by other work.",
         "urgent": true,
         "danger": false
@@ -9959,14 +9959,14 @@
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "its browser in your hands",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -9993,12 +9993,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -10030,7 +10030,7 @@
           "site": "localhost:5173",
           "url": "http://localhost:5173/",
           "title": "Chart",
-          "control": "captain"
+          "control": "person"
         }
       },
       "live": null,
@@ -10052,7 +10052,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -10063,21 +10063,21 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "paused",
+      "studio": "paused",
       "attention": null,
       "closed": null,
       "fold": "Your 1 message",
       "asks": [],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
       "name": "merged as a pull request",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -10100,12 +10100,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -10153,7 +10153,7 @@
             "id": 1,
             "at": 1793983200000,
             "kind": "dispatched",
-            "text": "The crewmate started."
+            "text": "The helper started."
           }
         ],
         "plan": null,
@@ -10188,7 +10188,7 @@
           "label": "Activity"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -10199,7 +10199,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "closed",
+      "studio": "closed",
       "attention": null,
       "closed": "Added to the game 30m ago as pull request #812. The checks passed.",
       "fold": "Your 1 message",
@@ -10210,7 +10210,7 @@
       "name": "merged as a branch",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -10233,16 +10233,16 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": {
           "mode": "local-only",
-          "changeLabel": "fm/task-3001",
+          "changeLabel": "heygm/task-3001",
           "ci": "no-pr"
         },
         "outcomeSummary": null,
@@ -10285,7 +10285,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -10296,7 +10296,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "closed",
+      "studio": "closed",
       "attention": null,
       "closed": "Added to the game 3h ago.",
       "fold": "Your 1 message",
@@ -10307,7 +10307,7 @@
       "name": "carried on by another task",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -10330,12 +10330,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -10361,7 +10361,7 @@
         "plan": null,
         "closing": {
           "at": 1793894400000,
-          "note": "INF-3020 carries the rest"
+          "note": "HGM-3020 carries the rest"
         },
         "problem": null,
         "asks": []
@@ -10381,7 +10381,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -10392,9 +10392,9 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "closed",
+      "studio": "closed",
       "attention": null,
-      "closed": "INF-3020 carries the rest, closed 1d ago.",
+      "closed": "HGM-3020 carries the rest, closed 1d ago.",
       "fold": "Your 1 message",
       "asks": [],
       "drop": null
@@ -10403,7 +10403,7 @@
       "name": "discarded change",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -10426,12 +10426,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -10481,7 +10481,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -10492,7 +10492,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "closed",
+      "studio": "closed",
       "attention": null,
       "closed": "Discarded 2m ago: Your work is saved. Choose Start again to restore it.",
       "fold": "Your 1 message",
@@ -10503,7 +10503,7 @@
       "name": "dropped with a reason",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -10526,12 +10526,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -10581,7 +10581,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -10592,7 +10592,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "closed",
+      "studio": "closed",
       "attention": null,
       "closed": "Dropped 2h ago: No longer wanted",
       "fold": "Your 1 message",
@@ -10603,7 +10603,7 @@
       "name": "dropped and replaced",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -10626,12 +10626,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -10658,7 +10658,7 @@
         "closing": null,
         "problem": null,
         "asks": [],
-        "replacedBy": "INF-3030"
+        "replacedBy": "HGM-3030"
       },
       "live": null,
       "bar": null,
@@ -10675,7 +10675,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -10686,7 +10686,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "closed",
+      "studio": "closed",
       "attention": null,
       "closed": "Dropped 1m ago.",
       "fold": "Your 1 message",
@@ -10697,7 +10697,7 @@
       "name": "failed",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -10720,12 +10720,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -10772,7 +10772,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -10783,7 +10783,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "closed",
+      "studio": "closed",
       "attention": {
         "title": "Task failed",
         "guidance": "The checks never passed.",
@@ -10799,7 +10799,7 @@
       "name": "done with no reason",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -10822,12 +10822,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -10870,7 +10870,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -10881,7 +10881,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "closed",
+      "studio": "closed",
       "attention": null,
       "closed": "Done 10m ago.",
       "fold": "Your 1 message",
@@ -10892,7 +10892,7 @@
       "name": "a filing not yet started",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -10915,12 +10915,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -10966,7 +10966,7 @@
         ],
         "filing": {
           "why": "The reef moved in the last storm.",
-          "originKey": "INF-2990",
+          "originKey": "HGM-2990",
           "verdict": null
         }
       },
@@ -10991,7 +10991,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "idle",
+      "studio": "idle",
       "attention": null,
       "closed": null,
       "fold": "Your 2 messages",
@@ -11007,7 +11007,7 @@
       "name": "a filing under way, built without a plan",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -11034,12 +11034,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -11074,7 +11074,7 @@
         ],
         "filing": {
           "why": "",
-          "originKey": "INF-2990",
+          "originKey": "HGM-2990",
           "verdict": "Worth doing now"
         }
       },
@@ -11097,7 +11097,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -11108,7 +11108,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "working",
+      "studio": "working",
       "attention": null,
       "closed": null,
       "fold": "Why it was filed, why there was no plan and your 1 message",
@@ -11117,14 +11117,14 @@
       ],
       "drop": {
         "refusal": null,
-        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+        "question": "Drop HGM-3001? It ends the task and keeps a copy of its unfinished work."
       }
     },
     {
-      "name": "a first mate's own operation",
+      "name": "a GM's own operation",
       "row": {
         "id": "t-3001",
-        "key": "INF-3001",
+        "key": "HGM-3001",
         "projectId": "p-har",
         "parentId": null,
         "kind": "operation",
@@ -11151,12 +11151,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "harbour",
-          "branch": "fm/task-3001"
+          "branch": "heygm/task-3001"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -11200,7 +11200,7 @@
           "label": "Info"
         },
         {
-          "kind": "crewmate",
+          "kind": "helper",
           "label": "Helper"
         }
       ],
@@ -11211,7 +11211,7 @@
         "sounds": [],
         "count": 0
       },
-      "crew": "working",
+      "studio": "working",
       "attention": null,
       "closed": null,
       "fold": null,

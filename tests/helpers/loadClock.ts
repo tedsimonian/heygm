@@ -1,5 +1,5 @@
 /**
- * The load clock's core (INF-1083, the captain's choice "a deadline counts
+ * The load clock's core (the person's choice "a deadline counts
  * only the time the test gets to run, capped at 20 times its budget"). Node
  * processes start it on a timer of their own (`budgets.ts`); the browser
  * project's page starts it on a beat its command process answers
@@ -9,7 +9,7 @@
 
 /**
  * The longest a wait may take on the wall clock: 20 times its budget, and
- * never more than 10 minutes (INF-1083, the captain's choice "20 times its
+ * never more than 10 minutes (the person's choice "20 times its
  * budget, at most 10 minutes"). Twenty times covers the load controller's
  * 65-second freeze on a 5-second wait; ten minutes ends an impossible one well
  * before the whole check's own limit.

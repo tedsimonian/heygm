@@ -12,12 +12,12 @@ export const RESTORE_LABEL = m.uiCardRestore();
 export const CARD_MENU_LABEL = m.cardShareMenu();
 
 /**
- * The independent neutral minus that puts a decision card aside (INF-770,
- * revised INF-9684): its name, and the words a decision with Decline shows
+ * The independent neutral minus that puts a decision card aside (an earlier task,
+ * revised an earlier task): its name, and the words a decision with Decline shows
  * on rest ("still waits on you; Decline ends it").
  */
 export const PUT_ASIDE_LABEL = CARD_LEAVE.decision.label;
 export const PUT_ASIDE_REST = CARD_LEAVE.decision.restWords;
 
-/** The same minus with ⌥ held: Put every card aside (INF-4002). */
+/** The same minus with ⌥ held: Put every card aside. */
 export const PUT_EVERY_CARD_ASIDE_LABEL = m.uiCardPutEveryCardAside();

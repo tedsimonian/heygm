@@ -8,8 +8,8 @@ import { PACKAGE_TYPE_FILE } from "./linuxInstall";
 import { buildDownloadUrl, buildUpdateTarget } from "./updateChannels";
 import { createInstalledUpdateChecker } from "./updateChecker";
 
-// INF-12006's approved plan, part B: every copy whose install asks no
-// password follows the first mate's version (docs/view.md, "Following the
+// An approved plan, part B: every copy whose install asks no
+// password follows the GM's version (docs/view.md, "Following the
 // home's version"). An AppImage open on another computer gets that exact
 // version's build and installs it through its rename; a deb or an rpm,
 // whose install asks a password, still answers cannot. A Homebrew copy's
@@ -22,7 +22,7 @@ const OLD_BUILD = "the AppImage this computer runs";
 const sha256Of = (text: string) => createHash("sha256").update(text).digest("hex");
 
 function appImageCopy(published: { sha256: string } | null) {
-  const root = scratchDir("inf-appimage-follow-");
+  const root = scratchDir("gm-appimage-follow-");
   const appImage = join(root, "HeyGM.AppImage");
   writeFileSync(appImage, OLD_BUILD);
   const userDataDir = join(root, "data");
@@ -112,14 +112,14 @@ describe("a deb or an rpm open on another computer", () => {
   it.each(["deb", "rpm"])(
     "answers cannot for a %s, whose install asks a password",
     async (kind) => {
-      const resourcesDir = scratchDir("inf-linux-resources-");
+      const resourcesDir = scratchDir("gm-linux-resources-");
       writeFileSync(join(resourcesDir, PACKAGE_TYPE_FILE), kind);
       const fetchImpl = vi.fn(async () => Response.json({}));
       const updates = createInstalledUpdateChecker({
         app: {
           version: "0.8.18",
           packaged: true,
-          userDataDir: scratchDir("inf-linux-data-"),
+          userDataDir: scratchDir("gm-linux-data-"),
           platform: "linux",
           resourcesDir,
         },

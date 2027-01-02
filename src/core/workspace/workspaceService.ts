@@ -77,13 +77,7 @@ import {
   workTips,
   worktreeTree,
 } from "./unmergedWork";
-import {
-  type KeptWork,
-  keptRefFor,
-  keptRefsFor,
-  OLDER_SEEDED_REF,
-  SEEDED_REF,
-} from "./workspaceRefs";
+import { type KeptWork, keptRefFor, SEEDED_REF } from "./workspaceRefs";
 import { isMatchingWorktree, worktreePlace } from "./worktreePlace";
 import {
   copyToTakeBack,
@@ -96,9 +90,9 @@ import { WorktreeSeeds, type WorktreeSeedsOptions } from "./worktreeSeeds";
 const execFileAsync = promisify(execFile);
 
 /**
- * The work substrate (decision D-8): crewmates operate on git repos,
+ * The work substrate (decision D-8): helpers operate on git repos,
  * worktree per task. Repo-less tasks land in the app-managed default
- * local-only repo (git init on first use), so every crewmate has a real,
+ * local-only repo (git init on first use), so every helper has a real,
  * versioned cwd. Phase 3 adds the user-registered repo registry on top.
  */
 
@@ -112,7 +106,7 @@ export type TaskWorkspace = {
 };
 
 /**
- * The commit a task's branch starts at (captain's board answer, 2026-09-23:
+ * The commit a task's branch starts at (person's board answer, 2026-09-23:
  * "fetch the default branch at dispatch"): the repository's default branch,
  * refreshed from `origin` first. `fetch` says whether that refresh ran and
  * worked; a failed one never fails the dispatch - the task starts from what
@@ -152,7 +146,7 @@ export type WorktreeAcquisition = {
  * How a commissioned worktree got its dependencies (interaction P0, WI-7):
  * from the shared pnpm store alone, from the network after the offline
  * attempt missed, not at all because the repo has no pnpm lockfile, or a
- * failure the crewmate can still recover from itself.
+ * failure the helper can still recover from itself.
  */
 export type DependencyInstall =
   | { outcome: "skipped" }
@@ -161,7 +155,7 @@ export type DependencyInstall =
 
 /**
  * The folders a workspace keeps working copies in: the app's own here, and
- * a computer that runs work's own there (`../helper/workingCopies.ts`).
+ * a computer that runs work's own there (`../workMode/workingCopies.ts`).
  */
 export type WorkspacePaths = Pick<
   AppPaths,
@@ -211,13 +205,10 @@ export {
   KEPT_REF_PREFIX,
   type KeptWork,
   keptRefFor,
-  keptRefsFor,
   keptWorkSaid,
-  OLDER_KEPT_REF_PREFIX,
-  OLDER_SEEDED_REF,
   SEEDED_REF,
   sourceRefFor,
-  sourceRefPatterns,
+  sourceRefPattern,
 } from "./workspaceRefs";
 
 /**
@@ -230,7 +221,7 @@ export type WorktreeRetirement =
   | { outcome: "kept"; reason: string };
 
 /**
- * Where a repair works while its project's folder is missing (INF-572): the
+ * Where a repair works while its project's folder is missing: the
  * folder that held it, or the nearest folder above that which exists.
  */
 export function nearestFolderAbove(path: string): string {
@@ -283,8 +274,8 @@ export class WorkspaceService {
   }
 
   /**
-   * Install a fresh worktree's dependencies before the crewmate's first turn,
-   * so the worktree can build without the crewmate spending a turn on it.
+   * Install a fresh worktree's dependencies before the helper's first turn,
+   * so the worktree can build without the helper spending a turn on it.
    * pnpm's content-addressed store is shared across every worktree on the
    * machine, so `--offline` usually links everything with no network; only
    * when the store is missing a package does the online attempt run. The
@@ -343,7 +334,7 @@ export class WorkspaceService {
 
   /**
    * Every task branch in a repo, with the task it belongs to: each branch
-   * marked as a task's, and each `fm/task-<id>` (`taskBranches.ts`).
+   * marked as a task's, and each `heygm/task-<id>` (`taskBranches.ts`).
    * Read-only: boot reconciliation retires each leftover with
    * `retireTaskBranch`.
    */
@@ -434,7 +425,7 @@ export class WorkspaceService {
    * The change's own lines at a commit, as a sha256 (`readChangeReading`).
    * Null when the commit is not here. A pure update onto newer main or a
    * rebuild on a batch keeps the reading; an edited line, dropped line,
-   * added change or spacing change does not (INF-148, INF-8988). `origin`'s
+   * added change or spacing change does not. `origin`'s
    * default branch is fetched when the reading needs it; a routed one
    * (`routedReviewBase`) was fetched when it was named.
    */
@@ -575,7 +566,7 @@ export class WorkspaceService {
    * `origin`. A task that started before its project moved stays in the
    * clone it started in, whose `origin` still names the former address for
    * every other task there, while the task's own remote follows the
-   * approved one (docs/helper.md, "Independent reviews"). That remote's
+   * approved one (docs/work-mode.md, "Independent reviews"). That remote's
    * copy of the project's working branch when one is named, else its
    * declared default branch, is fetched into the remote's own tracking ref,
    * never `origin`'s, and named. Undefined when the branch follows
@@ -639,7 +630,7 @@ export class WorkspaceService {
 
   /**
    * Lazily creates the default local-only repo with an initial commit. Two
-   * starts at once (a start runs behind the first mate's answer, INF-3060)
+   * starts at once (a start runs behind the GM's answer)
    * share one creation, so neither finds the other's half-made repository.
    * With `format`, the repository is in that object format, as a computer
    * that runs work keeps the home's commits in its own (`createDefaultRepo`).
@@ -677,12 +668,12 @@ export class WorkspaceService {
 
   /**
    * Makes the default repository, or finishes one an earlier launch stopped
-   * before its first commit (INF-3307): a `.git` with no commit has nothing a
+   * before its first commit: a `.git` with no commit has nothing a
    * task's branch can start from. Each step is safe to run again. With
    * `format`, one in the other format is made again while it holds only its
    * first commit and a commit a home sent before, as an earlier version left
-   * a computer that runs work's, made in that computer's own format
-   * (INF-15853); one holding a task's work is refused (`clearOtherFormat`).
+   * a computer that runs work's, made in that computer's own format;
+   * one holding a task's work is refused (`clearOtherFormat`).
    */
   private async createDefaultRepo(dir: string, format?: ObjectFormat): Promise<string> {
     if (format && existsSync(join(dir, ".git")))
@@ -690,7 +681,7 @@ export class WorkspaceService {
       await clearOtherFormat(dir, format, "The default workspace here", async (ref, commit) =>
         ref === "refs/heads/main"
           ? (await git(dir, ["rev-list", "--count", commit])) === "1"
-          : ref === SEEDED_REF || ref === OLDER_SEEDED_REF,
+          : ref === SEEDED_REF,
       );
     if (existsSync(join(dir, ".git"))) {
       try {
@@ -732,7 +723,7 @@ export class WorkspaceService {
    * Creates the task's worktree on the branch the repository already marks
    * as the task's, else on `named` - the name its record holds, one made
    * now from a stem (`taskBranchName`), a moving task's own branch
-   * (`MovingTaskBranch`), `fm/task-<id>` when none - marked as the task's,
+   * (`MovingTaskBranch`), `heygm/task-<id>` when none - marked as the task's,
    * starting at the
    * dispatch base (`dispatchBase`). A warm tree from the pool is taken when
    * one is idle for the repository - moved to the task's path and switched
@@ -790,7 +781,7 @@ export class WorkspaceService {
       // Only an idle copy still at its assigned base may move. A checkout reads
       // a file whose details git saved are stale, as a resting pass leaves every
       // file it shares again (`shareFiles`), where `reset --keep` refuses it
-      // unread (INF-17839). It also refuses an edit that raced the clean check
+      // unread. It also refuses an edit that raced the clean check
       // in `worktreePlace`, and takes the branch along from a detached HEAD.
       if (place.moveTo) await git(cwd, ["checkout", "--quiet", "-B", branch, place.moveTo]);
       else if (place.attach) await git(cwd, ["checkout", "--quiet", branch]);
@@ -874,7 +865,7 @@ export class WorkspaceService {
   /**
    * The checks `createTaskWorktree` runs for a moving task's working copy at
    * `head` on its own `branch` in `repoDir`, read without changing anything
-   * (docs/helper.md, "A move's rehearsal"): where its branch would come
+   * (docs/work-mode.md, "A move's rehearsal"): where its branch would come
    * from, what its folder holds now and what a branch of its name there
    * holds. `unread` is the tip of such a branch while `head` has not arrived
    * here or is not known, which whoever holds `head` reads. A repository not
@@ -890,7 +881,7 @@ export class WorkspaceService {
     const pathTaken: WorktreeRehearsal = {
       refused: {
         kind: "path",
-        text: englishOf(said("crewmateMoveRefusedFolder")),
+        text: englishOf(said("helperMoveRefusedFolder")),
       },
     };
     if (!repoDir || !existsSync(repoDir)) return existsSync(cwd) ? pathTaken : {};
@@ -923,7 +914,7 @@ export class WorkspaceService {
   }
 
   /**
-   * A dispatch base at a named ref of the repository (INF-799 `branch_from`):
+   * A dispatch base at a named ref of the repository (an earlier task `branch_from`):
    * another task's branch or the kept ref its work was saved on. Throws in
    * words when the ref names no commit here.
    */
@@ -993,7 +984,7 @@ export class WorkspaceService {
   }
 
   /**
-   * Where a new task starts (captain's board answer, 2026-09-23: "fetch the
+   * Where a new task starts (person's board answer, 2026-09-23: "fetch the
    * default branch at dispatch"). The branch is the working branch when one
    * is set, otherwise the host default. With an `origin`, it is fetched -
    * bounded, never prompting - and the base is whichever of the local branch
@@ -1087,10 +1078,10 @@ export class WorkspaceService {
   /**
    * Best-effort refresh for a registered managed checkout after host merge.
    * Only a clean folder on the branch work goes into may fast-forward from
-   * origin; every other state is refused with its typed cause (INF-549).
+   * origin; every other state is refused with its typed cause.
    * Such a folder that already holds `reach`, the merged commit, is up to
    * date without a fetch: a batch settles each of its changes in turn, and
-   * the first one's fetch brings the folder past every other's (INF-14571).
+   * the first one's fetch brings the folder past every other's.
    */
   refreshManagedCheckout(
     repoDir: string,
@@ -1100,7 +1091,7 @@ export class WorkspaceService {
   }
 
   /**
-   * The check at each app start (INF-572): fetch the branch work goes into,
+   * The check at each app start: fetch the branch work goes into,
    * then fast-forward only a clean folder on it. Anything else is left or
    * refused with its cause. Anything that cannot be read is `unread`.
    */
@@ -1127,8 +1118,8 @@ export class WorkspaceService {
   }
 
   /**
-   * Whether a project's folder is up to date, read without changing it
-   * (INF-549): clean, on `branch`, and at or past `reach` - or, with no
+   * Whether a project's folder is up to date, read without changing it:
+   * clean, on `branch`, and at or past `reach` - or, with no
    * `reach` known, at or past origin's `branch` as last fetched.
    */
   folderCurrent(repoDir: string, branch: string, reach?: string): Promise<boolean> {
@@ -1141,7 +1132,7 @@ export class WorkspaceService {
    * fetch moved it meanwhile, so a dispatch a merge starts would fail that
    * merge's refresh. The app's own fetches of one repository therefore run
    * one at a time, and a fetch that lost to one outside the app - a
-   * crewmate's own `git fetch` in its worktree, which shares these refs -
+   * helper's own `git fetch` in its worktree, which shares these refs -
    * runs again, up to `FETCH_ATTEMPTS` in all. A failure that left the ref
    * where it was is the fetch's own and throws at once.
    */
@@ -1289,7 +1280,7 @@ export class WorkspaceService {
   }
 
   /**
-   * Whether `commit` is on the project's main line in `repoDir` (INF-3169's
+   * Whether `commit` is on the project's main line in `repoDir` (an earlier task's
    * plan, piece 2): reachable from its checked-out HEAD or a tracked
    * integration ref, the same refs `taskWorkStatus` counts as merged. Null
    * when the commit cannot be found there, so nobody can say. With a task,
@@ -1340,7 +1331,7 @@ export class WorkspaceService {
   }
 
   /**
-   * A closed task's worktree ALWAYS goes (captain, 2026-09-22: "when a task
+   * A closed task's worktree ALWAYS goes (person, 2026-09-22: "when a task
    * closes, its worktree gets cleaned up period. no exceptions"). Whatever
    * it holds that never landed - uncommitted edits, tracked and untracked
    * (ignored files are not work), and branch commits - is first saved as ONE
@@ -1394,7 +1385,7 @@ export class WorkspaceService {
 
   /**
    * Saves what a worktree holds that never landed as one commit - the
-   * worktree's full state (a temporary index, so the crewmate's own index
+   * worktree's full state (a temporary index, so the helper's own index
    * is untouched) whose parents are the checked-out tip, the branch head
    * when it differs, and any earlier save for the same task - and points
    * the task's kept ref at it. An earlier save that already holds that
@@ -1427,14 +1418,11 @@ export class WorkspaceService {
       : await git(repoDir, ["rev-parse", `${tip}^{tree}`]);
     const ref = keptRefFor(taskId);
     let earlier = "";
-    // An earlier save, under Firstmate 3000's name too, stays an ancestor.
-    for (const name of keptRefsFor(taskId)) {
-      try {
-        earlier = await git(repoDir, ["rev-parse", "--verify", "--quiet", `${name}^{commit}`]);
-        if (earlier) break;
-      } catch {
-        // The first save for this task, under this name.
-      }
+    // An earlier save stays an ancestor.
+    try {
+      earlier = await git(repoDir, ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`]);
+    } catch {
+      // The first save for this task.
     }
     if (
       earlier &&
@@ -1486,7 +1474,7 @@ export class WorkspaceService {
    * The workspace a tree under the worktrees area really is, read from git
    * itself - for a tree whose task record is gone. The branch is named
    * only when it is the app's own branch for that task, marked as its or
-   * `fm/task-<name>` (`taskBranches.ts`), so retiring the tree
+   * `heygm/task-<name>` (`taskBranches.ts`), so retiring the tree
    * never deletes a branch the app did not make. Null when the directory
    * is not a checkout of its own.
    */
@@ -1533,10 +1521,10 @@ export class WorkspaceService {
    * worktree and the branch, and this returns: deleting the tree itself -
    * with `node_modules`, tens of thousands of files and many seconds of
    * disk and CPU - happens in the background below the UI, so a settle
-   * never waits on it (character-jank scout, fm3000-character-anim-jank-s1).
+   * never waits on it (character-jank scout, character-anim-jank-s1).
    * A tree the rename cannot move is removed in place, as before.
    * `keepBranch` removes only the tree: the branch is the copy this Mac
-   * holds of a task that runs on another computer (docs/helper.md,
+   * holds of a task that runs on another computer (docs/work-mode.md,
    * "Moving a task off a computer that is out of reach").
    */
   async removeTaskWorktree(
@@ -1546,7 +1534,7 @@ export class WorkspaceService {
     // A task that works in place (the personal workspace, a folder repair)
     // has the repository itself, or the folder above a missing one, as its
     // directory: there is no worktree, and the fallback below would delete
-    // that folder with everything in it (INF-585).
+    // that folder with everything in it.
     if (!workspace.cwd || holds(workspace.cwd, workspace.repoDir)) return;
     // Optional metadata cleanup must not prevent retirement when the project moved or vanished.
     await releaseTaskRemote(workspace.repoDir, workspace.branch).catch((error: unknown) => {
@@ -1576,7 +1564,7 @@ export class WorkspaceService {
         // Only a tree under the worktrees area is deleted without git: any
         // other directory git refused is not this repository's worktree,
         // such as the folder a repair started in before its project's
-        // folder was named somewhere else (INF-585).
+        // folder was named somewhere else.
         if (dirname(resolve(workspace.cwd)) === resolve(this.paths.worktreesDir)) {
           await rm(workspace.cwd, { recursive: true, force: true });
         }

@@ -30,8 +30,11 @@ It takes the setup's per-signal protocols, addresses, time limits (`OTEL_EXPORTE
 An administrator's managed setup comes first (`readManagedReporting`): Claude's own client reports there itself, and every other provider's calls go there too, from the managed tier's reporting keys laid over the launch environment and its own header command; a managed policy helper, whose answer is never known here, leaves it out.
 Otherwise the person's own setup is the destination only where the receiver passes Claude's records on to it.
 The setup is read again at most once a minute, when the reporter asks.
-Settings → Usage names this destination's host as where the crew's usage goes, whichever protocol the setup names (`reporting`).
-Each send's answer counts toward the collector's run of failures beside the receiver's forward (`recordCompanyAnswer`), so the line warns that the crew's usage is not reaching a collector of the person's own setup that keeps refusing, even while no Claude work runs (`docs/usage.md`, "What a person sees").
+Settings → Usage names this destination's host as where the studio's usage goes, whichever protocol the setup names (`reporting`).
+Each send's answer counts toward the collector's run of failures beside the receiver's forward (`recordCompanyAnswer`),
+so the line warns that the studio's usage is not reaching a collector of the person's own setup that keeps refusing,
+even while no Claude work runs (`docs/usage.md`,
+"What a person sees").
 A managed setup's destination is kept (`kept`): the reporter hands its batches to the spool instead of posting them ("Errors, the heartbeat and kept batches" below), and `reporting` says `managed`, so Settings → General names its host among the rows set by the organization (`docs/managed-policy.md`, "In Settings").
 
 ## The person's reporting connection
@@ -64,7 +67,16 @@ Prompts and replies go only when the person turns on the connection's switch ("P
 When the company setup (`companyDestination`) already sends to the same host, over whichever protocol it names, the connection sends nothing there, so a tool never counts the same work twice.
 Hosts are compared by name without the port, since one collector often listens on two.
 Settings → Usage adds a line naming the connection's host (`reporting`'s `connection`).
-When a send does not get through, the line turns to a warning that the crew's usage is not reaching that host and why (`refusal`, `reporting`'s `connectionRefusal`): the collector could not be reached, the connection could not be made secure, which asks the person to have this computer trust a company's own collector and reopen the app, since the computer's list is read once per run, or it answered with a refusal, an HTTP status outside 2xx or a gRPC status other than OK, which points at the address and headers.
+When a send does not get through,
+the line turns to a warning that the studio's usage is not reaching that host and why (`refusal`,
+`reporting`'s `connectionRefusal`):
+the collector could not be reached,
+the connection could not be made secure,
+which asks the person to have this computer trust a company's own collector and reopen the app,
+since the computer's list is read once per run,
+or it answered with a refusal,
+an HTTP status outside 2xx or a gRPC status other than OK,
+which points at the address and headers.
 It warns from the first such send, unlike a company setup's line, because a failed send already lost up to ten minutes of usage and the next try is ten minutes away; the next send that gets through, a save or Remove brings the plain line back.
 Each signal's answer, a collector that never answered included, comes back through the broker, so a send with headers says why as one without does; the signals after one that got no answer share its failure rather than each waiting out its own time limit.
 
@@ -95,7 +107,7 @@ Both are written from the same ledger rows, so every number equals Settings → 
   `session.id`,
   the task's model session,
   and `prompt.id`,
-  a fresh UUID for each first mate or crewmate turn that every call in it shares;
+  a fresh UUID for each GM or helper turn that every call in it shares;
   a call outside a heard turn gets a UUID of its own,
   and one with no session named,
   such as a model question,
@@ -115,27 +127,52 @@ Both are written from the same ledger rows, so every number equals Settings → 
   such as `openai-codex` or `xai`,
   and for a custom connection's model the provider name stated on its line (`docs/custom-api.md`),
   else `anthropic` or `openai` from its protocol,
-  never the connection's `fm-custom-` id.
+  never the connection's `gm-custom-` id.
   Each also carries `user.email` from the person's own Claude Code login when there is one, as Claude's records do, so a per-person panel counts that person's other work too.
 - **The standard format**, OpenTelemetry's conventions for AI calls at version 1.37.0, pinned on every scope's schema address because those names are still marked in development.
   All work, Claude's included: `gen_ai.client.token.usage` as a histogram by `gen_ai.token.type`, provider and model, and `heygm.cost.usage` in estimated US dollars, since the conventions define no cost.
-  `gen_ai.provider.name` names a custom connection's model by the same provider name as Claude Code's `provider`, never the connection's `fm-custom-` id.
+  `gen_ai.provider.name` names a custom connection's model by the same provider name as Claude Code's `provider`, never the connection's `gm-custom-` id.
   The conventions name only `input` and `output` token types; cache reads and writes go as `cache_read` and `cache_creation` rather than folding into input, because a provider's input count may or may not include them.
-  Traces hold one `invoke_agent` span per first mate or crewmate turn, a `chat {model}` span per ledger row, a child of its turn or a trace of its own for a call outside any turn, such as a reply check, and an `execute_tool {name}` child span per tool run; context shortening and provider retries are not tool runs.
+  Traces hold one `invoke_agent` span per GM or helper turn,
+  a `chat {model}` span per ledger row,
+  a child of its turn or a trace of its own for a call outside any turn,
+  such as a reply check,
+  and an `execute_tool {name}` child span per tool run;
+  context shortening and provider retries are not tool runs.
 
-Every metric, event, model call span and turn span is grouped by `heygm.role` (`firstmate`, `crewmate` or `other`) and the task's saved kind of work (`heygm.work_kind`); a tool run's span carries the tool's name and call id.
+Every metric,
+event,
+model call span and turn span is grouped by `heygm.role` (`gm`,
+`helper` or `other`) and the task's saved kind of work (`heygm.work_kind`);
+a tool run's span carries the tool's name and call id.
 Nothing carries a task title or project name, and only a connection with prompts and replies on carries words.
 `service.name` is `heygm` unless the destination's own attributes name another.
 Metrics are delta sums: each batch says only what it adds.
 
-A session ends a step per model call, so a turn is not one session step: it opens at the session's first words or tool run and ends where its owner settles it, when the first mate is no longer busy or a crewmate's task is no longer running; a crewmate step that failed marks its turn failed, while the first mate's failed steps are not broadcast, so its turn is never marked failed.
+A session ends a step per model call,
+so a turn is not one session step:
+it opens at the session's first words or tool run and ends where its owner settles it,
+when the GM is no longer busy or a helper's task is no longer running;
+a helper step that failed marks its turn failed,
+while the GM's failed steps are not broadcast,
+so its turn is never marked failed.
 The ledger keeps no call timing, so a model call's span runs from the previous call in its turn, or the turn's start, to the moment the call was recorded.
 A turn that never ends, such as a session that crashed, is forgotten after six hours; a task that finishes ends its open turn.
 
 ## Prompts and replies
 
 The person's connection has a switch, off by default, that adds each turn's prompts and replies; a company setup never gets them, whatever the switch says.
-With it on (`words` on the destination), each first mate or crewmate turn carries what its task's session records wrote after its previous turn ended, read through the one session reader, so every provider's turn reads alike: Pi's session file, the app's copy of Claude's transcript, or Claude's own file while it holds more than that copy (`crewSessionFiles` for a crewmate, `seatSessionFiles` for the first mate, whose own file is the copy written last across every Claude account's folder, `newestClientTranscript`), since Claude's client writes a turn's tail after the app copied it and a first turn can end before any copy exists.
+With it on (`words` on the destination),
+each GM or helper turn carries what its task's session records wrote after its previous turn ended,
+read through the one session reader,
+so every provider's turn reads alike:
+Pi's session file,
+the app's copy of Claude's transcript,
+or Claude's own file while it holds more than that copy (`studioSessionFiles` for a helper,
+`seatSessionFiles` for the GM,
+whose own file is the copy written last across every Claude account's folder,
+`newestClientTranscript`),
+since Claude's client writes a turn's tail after the app copied it and a first turn can end before any copy exists.
 The words are the prompts and steers the session was sent, and its replies' text and tool calls with their arguments; never its thinking, its instructions or a tool's result, and never Claude's own queued notices or interrupt lines.
 A turn with no task (`other`) carries none.
 Nothing written before the switch was seen on is read: a task's first turn after that starts there.
@@ -153,12 +190,22 @@ A saved switch is ignored by a build without it, which sends no words.
 ## Errors, the heartbeat and kept batches
 
 An administrator's managed Claude Code setup (`readManagedReporting`) also gets what an organization needs to run the app on many computers, and only it: the person's own reporting connection and a company setup in the person's own Claude Code settings keep the rules above and get none of this.
-Each computer reads its own managed setup and sends its own errors and heartbeat there; `createOrgTelemetry` builds it the same way on every computer, from the work mode's `startHelper` and, on the home, `homeOrgTelemetry` (`src/core/usageReport/homeUsageReport.ts`), which also wires the usage ledger and its report into `createServices`.
+Each computer reads its own managed setup and sends its own errors and heartbeat there;
+`createOrgTelemetry` builds it the same way on every computer,
+from the work mode's `startWorkMode` and,
+on the home,
+`homeOrgTelemetry` (`src/core/usageReport/homeUsageReport.ts`),
+which also wires the usage ledger and its report into `createServices`.
 A computer that runs work reads only the managed tier (`managedOnly`), needs no Claude Code sign-in, and sends no usage: the home keeps the ledger and sends every task's usage to its own managed setup.
 
 Errors are `heygm.error` log events in Claude Code's event shape (a body naming the event, `event.name` `error` and `event.timestamp`), where the setup takes logs, batched for five seconds:
-- each failed turn of a session this computer's own session factories opened (`turn_failed`), the first mate's and each crewmate's, with `error.kind` from the event's typed facts and the sign-in rules of `authFailure.ts` (`turnFailureKind`); a session another computer runs comes from other factories, so each failure is sent once, by the computer it ran on;
-- each task whose crewmate's session ends failed, from the home, which keeps the task record (`task_failed`), one whose change had merged and so closed as that merge included;
+- each failed turn of a session this computer's own session factories opened (`turn_failed`),
+  the GM's and each helper's,
+  with `error.kind` from the event's typed facts and the sign-in rules of `authFailure.ts` (`turnFailureKind`);
+  a session another computer runs comes from other factories,
+  so each failure is sent once,
+  by the computer it ran on;
+- each task whose helper's session ends failed, from the home, which keeps the task record (`task_failed`), one whose change had merged and so closed as that merge included;
 - each crash of the app's own processes, a window's or a helper's, from Electron's `render-process-gone` and `child-process-gone` (`process_gone`, `followProcessesGone`): an end the app made itself (`killed`, as each task command's utility process ends once it answers) or a clean exit is not a crash; and at the next start a main process that ended without stopping in order, read from the run note (`ended_without_stop`);
 - batches the spool had to drop (`report_dropped`, with `dropped_count`).
 

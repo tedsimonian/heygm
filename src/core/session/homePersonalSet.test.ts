@@ -7,7 +7,7 @@ import { HomePersonalSet } from "./homePersonalSet";
 import { PERSONAL_SET_BUDGET_BYTES, type PersonalFile, personalFingerprint } from "./personalSet";
 
 /**
- * INF-11292's plan, part personal-hooks: the approved copies of a person's
+ * A plan, part personal-hooks: the approved copies of a person's
  * hooks travel in the personal set, which travels whole in one order and is
  * held to half a connection frame (docs/personal-resources.md, "One set").
  * The copies count against that budget, and one past it stays out, named.

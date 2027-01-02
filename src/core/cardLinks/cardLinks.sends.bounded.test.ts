@@ -15,7 +15,7 @@ import { CardLinks } from "./cardLinks";
 import { ShareServiceClient } from "./shareService";
 
 /**
- * The plan's machine-checked rule (INF-14427, part 3): no part of a card is sent to the share service unless the author
+ * The plan's machine-checked rule: no part of a card is sent to the share service unless the author
  * pressed Create link or Update link. Bounded check: every sequence of up to three of the app's eleven card-link doors,
  * run against the share service's stand-in over real HTTP, records each request and the door it came from; a request
  * that carries a copy - making a link or replacing its card - comes only from Create link or Update link, and every
@@ -51,14 +51,14 @@ const DOORS: readonly Door[] = [
 const LONGEST = 3;
 
 const CARDS = join(import.meta.dirname, "../../../tests/share-page/cards");
-/** The decision card the share page's own tests draw, as a crewmate raised it. */
+/** The decision card the share page's own tests draw, as a helper raised it. */
 const CARD: Card = cardSchema.parse({
   id: "card-webkit-packets",
   status: "ready",
-  author: "crewmate",
+  author: "helper",
   priority: 10,
   title: "WebKit lets a shared card's script send packets out",
-  meta: "crewmate",
+  meta: "helper",
   body: readFileSync(join(CARDS, "decision.html"), "utf8"),
   actions: [
     { id: "warning", label: "Keep the warning page" },
@@ -95,7 +95,7 @@ beforeAll(async () => {
   });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
   address = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-  keys = mkdtempSync(join(tmpdir(), "inf-share-sends-"));
+  keys = mkdtempSync(join(tmpdir(), "gm-share-sends-"));
   db = openInMemoryDatabase();
 });
 

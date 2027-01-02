@@ -11,8 +11,8 @@ import { CardService } from "./cardService";
 import type { SettleServiceHost } from "./settleHost";
 import { createSettleOwners } from "./settleOwners";
 
-// INF-1279: a verified task in the project's folder finishes successfully,
-// without treating the captain's folder as a disposable working copy.
+// A verified task in the project's folder finishes successfully,
+// without treating the person's folder as a disposable working copy.
 const evidence =
   "Read the project files and verified that the existing draft and edits remain intact.";
 const cleanups: (() => void)[] = [];
@@ -28,11 +28,11 @@ function setup(seed: Partial<TaskSeed> = {}) {
     now: () => 1000,
     tasks,
     cardStore: new CardStore(db),
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     broadcastThread: () => {},
@@ -86,7 +86,7 @@ function setup(seed: Partial<TaskSeed> = {}) {
     notifyOp: vi.fn(),
     pokeInbox: vi.fn(),
     sweepGates: vi.fn(async () => {}),
-    broadcastCrewCounts: vi.fn(),
+    broadcastStudioCounts: vi.fn(),
     broadcastEvent: vi.fn(),
     mergePullRequest: vi.fn(),
     closePullRequest: vi.fn(),
@@ -99,8 +99,8 @@ describe("verified folder-work completion", () => {
   it("records done/finished and evidence, keeps a note, and clears a dependent task through the owner", async () => {
     const h = setup();
     seedTask(h.tasks, { id: "next", title: "Use the checked folder", status: "queued" });
-    h.tasks.graph.link(h.task.id, "next", "blocks", "firstmate");
-    const note = h.cards.addFirstmateCard({
+    h.tasks.graph.link(h.task.id, "next", "blocks", "gm");
+    const note = h.cards.addGmCard({
       taskId: h.task.id,
       title: "The folder was checked",
       body: "<p>The draft is intact.</p>",
@@ -133,7 +133,7 @@ describe("verified folder-work completion", () => {
 
   it("leaves a finished closing note rather than a discarded one", async () => {
     const h = setup();
-    // The captain asked for the folder work, so its close answers them.
+    // The person asked for the folder work, so its close answers them.
     h.tasks.capture.openAsk({ id: "ask-folder", text: "tidy the notes folder" });
     h.tasks.capture.attachAsk("ask-folder", h.task.id, "tool:create_task");
     h.tasks.capture.closeAsk("ask-folder", "closed");
@@ -195,14 +195,14 @@ describe("verified folder-work completion", () => {
     );
     h.tasks.close("child", { status: "done", reason: "finished", actor: "host" });
     seedTask(h.tasks, { id: "blocker", title: "Required check", status: "idle" });
-    h.tasks.graph.link("blocker", h.task.id, "blocks", "firstmate", true);
+    h.tasks.graph.link("blocker", h.task.id, "blocks", "gm", true);
     expect((await h.done.close(h.task.id, { why: "finished", evidence })).refusal).toBeDefined();
     expect(h.tasks.get(h.task.id)?.status).toBe("active");
   });
 
-  it("never closes over a question, a captain wait, a job or queued guidance", async () => {
+  it("never closes over a question, a person wait, a job or queued guidance", async () => {
     const h = setup();
-    const question = h.cards.addFirstmateCard({
+    const question = h.cards.addGmCard({
       taskId: h.task.id,
       title: "Keep checking?",
       body: "<p>Continue?</p>",
@@ -214,12 +214,12 @@ describe("verified folder-work completion", () => {
     expect((await h.done.close(h.task.id, { why: "finished", evidence })).text).toContain(
       "Cannot close",
     );
-    h.cards.close(question, { kind: "firstmate" });
-    seedDelivery(h.tasks, h.task.id, { captainWait: { reason: "Read the result", at: 1000 } });
+    h.cards.close(question, { kind: "gm" });
+    seedDelivery(h.tasks, h.task.id, { personWait: { reason: "Read the result", at: 1000 } });
     expect((await h.done.close(h.task.id, { why: "finished", evidence })).text).toContain(
       "Cannot close",
     );
-    seedDelivery(h.tasks, h.task.id, { captainWait: undefined });
+    seedDelivery(h.tasks, h.task.id, { personWait: undefined });
     h.host.hasRunningJobs.mockReturnValue(true);
     expect((await h.done.close(h.task.id, { why: "finished", evidence })).text).toContain(
       "Cannot close",
@@ -252,7 +252,7 @@ describe("verified folder-work completion", () => {
       "Cannot close",
     );
     seedDelivery(h.tasks, h.task.id, { checkBack: undefined });
-    h.tasks.placement.setGate(h.task.id, { kind: "captain", reason: "A decision is pending" });
+    h.tasks.placement.setGate(h.task.id, { kind: "person", reason: "A decision is pending" });
     expect((await h.done.close(h.task.id, { why: "finished", evidence })).text).toContain(
       "Cannot close",
     );
@@ -272,7 +272,7 @@ describe("verified folder-work completion", () => {
     seedDelivery(h.tasks, h.task.id, { prNumber: undefined });
     h.tasks.delivery.setPendingSettle(h.task.id, {
       mode: "land",
-      actor: "captain",
+      actor: "person",
       requestedAt: 1000,
       proceedWithOpen: false,
     });
@@ -297,7 +297,7 @@ describe("verified folder-work completion", () => {
   });
 });
 
-// INF-1430 piece 2 composes the same close owner for an operational effect.
+// An earlier task composes the same close owner for an operational effect.
 describe("verified operation completion", () => {
   it("closes an operation done/finished from reported evidence without a merge", async () => {
     const h = setup({ shape: { kind: "unclear", deliverable: "operation" } });
@@ -311,7 +311,7 @@ describe("verified operation completion", () => {
     const h = setup({ shape: { kind: "unclear", deliverable: "operation" } });
     for (const mode of ["merge-pr", "land"] as const) {
       expect(
-        (await h.settle.settleTaskDetailed(h.task.id, mode, false, false, "captain")).text,
+        (await h.settle.settleTaskDetailed(h.task.id, mode, false, false, "person")).text,
       ).toContain("operation");
     }
     expect(h.tasks.get(h.task.id)?.status).toBe("active");
@@ -328,11 +328,11 @@ describe("verified operation completion", () => {
   });
 });
 
-// INF-1430: ordinary operations retain an isolated copy until their verified close.
+// Ordinary operations retain an isolated copy until their verified close.
 it("retires an operation’s scratch working copy without merging it", async () => {
   const h = setup({
     worktreeDir: "/scratch-operation",
-    branch: "fm/task-operation",
+    branch: "heygm/task-operation",
     shape: { kind: "unclear", deliverable: "operation" },
   });
   const retire = vi.fn(async () => ({ outcome: "removed", kept: null }));
@@ -349,13 +349,13 @@ it("retires an operation’s scratch working copy without merging it", async () 
   expect(h.host.mergePullRequest).not.toHaveBeenCalled();
 });
 
-// INF-2971's finding 4: a work task whose own working copy delivered no
+// A work task whose own working copy delivered no
 // change - a triage whose fix went to another task's branch - closes as
 // finished, not discarded, and a copy holding work names the mode that would.
 describe("a change task that delivered no change", () => {
   const ownCopy = {
     worktreeDir: "/task-copy",
-    branch: "fm/task-triage",
+    branch: "heygm/task-triage",
     shape: { kind: "chore", kind_source: "test", deliverable: "change" },
   } satisfies Partial<TaskSeed>;
 
@@ -403,7 +403,7 @@ describe("a change task that delivered no change", () => {
     expect(h.retire).not.toHaveBeenCalled();
   });
 
-  it("refuses when its crewmate starts a turn during the read", async () => {
+  it("refuses when its helper starts a turn during the read", async () => {
     const h = withCopy({ dirty: false, unlandedCommits: 0 });
     h.read.mockImplementation(async () => {
       h.host.runtimeState.mockReturnValue("streaming");

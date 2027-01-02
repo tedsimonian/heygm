@@ -3,7 +3,7 @@ import type { Slot } from "@shared/modelSlots";
 import type { ModelSwitch, SpentHold } from "@shared/modelSwitch";
 import { resetWhen } from "@shared/modelWhy";
 import type { WorkShape } from "@shared/routingPolicy";
-import type { MoveAsk } from "./crewRuntime";
+import type { MoveAsk } from "./studioRuntime";
 
 /** The ask a saved switch carries out when its moment comes. */
 export function askOf(waiting: ModelSwitch): MoveAsk {
@@ -60,29 +60,29 @@ export function switchChoice(ask: MoveAsk): {
   };
 }
 
-type By = "captain" | "firstmate";
+type By = "person" | "gm";
 type Line = { text: string; said: Said };
 
-/** The Activity line of a switch asked while the crewmate's turn runs. */
+/** The Activity line of a switch asked while the helper's turn runs. */
 export function switchAskedLine(by: By, to: string | SaidPart): Line {
   return saidLine(
-    by === "captain"
-      ? said("crewmateModelSwitchAskedCaptain", { to })
-      : said("crewmateModelSwitchAskedFirstmate", { to }),
+    by === "person"
+      ? said("helperModelSwitchAskedPerson", { to })
+      : said("helperModelSwitchAskedGm", { to }),
   );
 }
 
-/** The Activity line of a carry-on the first mate asked mid-turn that names no model yet. */
+/** The Activity line of a carry-on the GM asked mid-turn that names no model yet. */
 export function carryOnAskedLine(): Line {
-  return saidLine(said("crewmateCarryOnAsked"));
+  return saidLine(said("helperCarryOnAsked"));
 }
 
 /** The Activity line of Keep, which ended a waiting switch. */
 export function switchKeptLine(by: By, running: string, to: string | SaidPart): Line {
   return saidLine(
-    by === "captain"
-      ? said("crewmateModelSwitchKeptCaptain", { running, to })
-      : said("crewmateModelSwitchKeptFirstmate", { running, to }),
+    by === "person"
+      ? said("helperModelSwitchKeptPerson", { running, to })
+      : said("helperModelSwitchKeptGm", { running, to }),
   );
 }
 
@@ -97,25 +97,25 @@ export function modelSwitchedLine(
   { provider }: { provider?: string | undefined },
 ): Line {
   const fact = provider
-    ? by === "captain"
-      ? said("crewmateModelSwitchedProviderCaptain", { from, to, provider })
-      : said("crewmateModelSwitchedProviderFirstmate", { from, to, provider })
-    : by === "captain"
-      ? said("crewmateModelSwitchedCaptain", { from, to })
-      : said("crewmateModelSwitchedFirstmate", { from, to });
+    ? by === "person"
+      ? said("helperModelSwitchedProviderPerson", { from, to, provider })
+      : said("helperModelSwitchedProviderGm", { from, to, provider })
+    : by === "person"
+      ? said("helperModelSwitchedPerson", { from, to })
+      : said("helperModelSwitchedGm", { from, to });
   return saidLine(fact);
 }
 
 /** The spent allowance a carry-on moved off, as a clause of its line. */
 export function spentHoldPart(spent: SpentHold, now: number): SaidPart {
   const { provider, resetsAt, model, limit } = spent;
-  if (resetsAt === undefined) return saidPart("crewmateSpentUnknown", { provider });
+  if (resetsAt === undefined) return saidPart("helperSpentUnknown", { provider });
   // A weekly or monthly reset names its day, so it never reads as today's.
   const time = resetWhen(resetsAt, now);
-  if (limit !== undefined) return saidPart("crewmateSpentLimit", { provider, limit, time });
+  if (limit !== undefined) return saidPart("helperSpentLimit", { provider, limit, time });
   return model !== undefined
-    ? saidPart("crewmateSpentCredits", { provider, time })
-    : saidPart("crewmateSpentUntil", { provider, time });
+    ? saidPart("helperSpentCredits", { provider, time })
+    : saidPart("helperSpentUntil", { provider, time });
 }
 
 /**
@@ -140,14 +140,12 @@ export function spentMoveLine(
     fills[blank] = value;
   }
   const parts = { move: { m, a: fills }, spent: spentHoldPart(spent, now) };
-  return saidLine(
-    whole ? said("crewmateSpentMoveSentence", parts) : said("crewmateSpentMove", parts),
-  );
+  return saidLine(whole ? said("helperSpentMoveSentence", parts) : said("helperSpentMove", parts));
 }
 
 /** Who asked a move, as its lines name them. */
-export function whoAsked(by: "captain" | "firstmate"): string {
-  return by === "captain" ? "the user" : "the GM";
+export function whoAsked(by: "person" | "gm"): string {
+  return by === "person" ? "the user" : "the GM";
 }
 
 export function noSwitchWaiting(handle: string): string {

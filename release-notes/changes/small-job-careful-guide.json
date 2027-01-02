@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "small-job-careful-guide",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A small job can open the guide for careful work",
+      "body": "When you pressed Review first on a small job, its helper could not find the guide for careful work and spent about two minutes looking for it. The guide is now there from the start.",
+      "noPicture": "Nothing on screen changes; the helper finds its guide.",
+      "noDocsSite": "It changes which guides a helper is shown; no page lists them.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

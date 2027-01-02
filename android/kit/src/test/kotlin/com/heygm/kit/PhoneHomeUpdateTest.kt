@@ -8,7 +8,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-4012's direction 1, the captain's "1 and 2 together", as the iPhone's `PhoneHomeUpdateTests` hold it: the phone
+ * The person's "1 and 2 together", as the iPhone's `PhoneHomeUpdateTests` hold it: the phone
  * sees the computer's own update and presses Update or Update later, even while it only reads across a version split.
  */
 class PhoneHomeUpdateTest {
@@ -46,7 +46,7 @@ class PhoneHomeUpdateTest {
     }
 
     /**
-     * INF-14651's plan, part 2: the line reads "Version … is available. Checked 3h ago." under the message box and on
+     * A plan, part 2: the line reads "Version … is available. Checked 3h ago." under the message box and on
      * the computer's row alike.
      */
     @Test fun saysWhenTheComputerLastChecked() {
@@ -94,12 +94,12 @@ class PhoneHomeUpdateTest {
             version = "0.7.2-alpha.585", offered = "0.7.2-alpha.590", step = "saving", waitingFor = listOf("Fix the footer", "Plan the release"),
         )
         assertTrue(saving.offersLater && !saving.offersUpdate && saving.aboutToRestart && saving.underWay)
-        // The captain's choice on the saving line: a count, with the names in a closed list on the computer's row.
+        // The person's choice on the saving line: a count, with the names in a closed list on the computer's row.
         assertEquals("Saving work on Mac mini. Waiting for 2 running tasks to finish what they are running.", saving.line("Mac mini", checks = true, now = 0.0))
     }
 
     /**
-     * The captain's "this gigantic text blob is bad UX": the open lines carry counts, the computers that follow and that
+     * The person's "this gigantic text blob is bad UX": the open lines carry counts, the computers that follow and that
      * nothing undoes it, and the names wait for the closed list.
      */
     @Test fun confirmsAgainstTheWorkItStops() {
@@ -126,7 +126,7 @@ class PhoneHomeUpdateTest {
         val idle = PhoneHomeUpdate(version = "0.7.2-alpha.585", offered = "0.7.2-alpha.590", step = "offered").confirm("Mac mini")
         assertEquals(
             listOf(
-                "No crewmate is running work there now.",
+                "No helper is running work there now.",
                 "If the new version does not start, someone needs to be at Mac mini. It cannot be undone from here.",
             ),
             idle.lines,

@@ -1,6 +1,6 @@
 #!/bin/sh
-# INF-12216, part 3: a portable decision-point replay of new journeys written ahead of a feature.
-# Pass a new folder. Give a fresh crewmate only the resulting brief, checkout and candidate guidance.
+# HGM-12216, part 3: a portable decision-point replay of new journeys written ahead of a feature.
+# Pass a new folder. Give a fresh helper only the resulting brief, checkout and candidate guidance.
 set -eu
 mkdir "$1"
 cd "$1"

@@ -15,16 +15,16 @@ import { Runbooks } from "./runbooks";
 
 /**
  * The Formal verification runbook's own card section files
- * (resources/runbooks/formal-verification/sections), which INF-8259's
+ * (resources/runbooks/formal-verification/sections), which an earlier task's
  * approved plan moved out of app code: the merge card and the pull request
- * draw the block as INF-8540's approved plan redrew it - a list of rules, each
+ * draw the block as an approved plan redrew it - a list of rules, each
  * led by the method that checked it - and its words never claim more than the
  * declared method shows (the formal-verification skill, "The words for the
  * card").
  *
  * The rule, in one sentence: the card and the pull request say proved only
  * when a rule declares method proof, and never say verified or guaranteed.
- * A second rule (INF-10192): they say found and fixed only when a rule lists
+ * A second rule: they say found and fixed only when a rule lists
  * a bug in fixed, whatever alsoCovers holds.
  * A property test over generated rules in both data shapes with a fixed
  * seed; the rules' own words never use a claim word, so any claim word is the
@@ -81,7 +81,7 @@ const TESTS = ["src/meter/readings.test.ts", "src/bills/split.test.ts"];
 
 type Rule = Record<string, string | number | string[]> & { method: string };
 
-/** A rule in the earlier sentence shape, as rules.schema.json took it before INF-8540. */
+/** A rule in the earlier sentence shape, as rules.schema.json took it before an earlier task. */
 function earlierRule(next: () => number): Rule {
   const method = pickFrom(next, ["property", "bounded", "proof"]);
   const words = {
@@ -103,7 +103,7 @@ function earlierRule(next: () => number): Rule {
 const some = (next: () => number, from: readonly string[], least: number) =>
   from.slice(0, least + Math.floor(next() * (from.length - least + 1)));
 
-/** A rule in the list shape INF-8540's plan added, with each optional field present or not. */
+/** A rule in the list shape a plan added, with each optional field present or not. */
 function listedRule(next: () => number): Rule {
   const method = pickFrom(next, ["property", "bounded", "spec", "proof"]);
   const rule: Rule = {
@@ -131,7 +131,7 @@ const HEAD = "c40687d8d4f738056e62db6ab98b90f7f7d17497";
 function story(section: Parameters<typeof filledSections>[0][number]): ChangePresentation {
   return {
     version: 2,
-    taskId: "inf-8227",
+    taskId: "hgm-8227",
     revision: 1,
     title: "fix: saved meter readings load back whole",
     base: HEAD,
@@ -224,7 +224,7 @@ describe("the Formal verification runbook's card sections", () => {
         const context = `case ${index} (seed ${SEED}) on the ${where}: ${JSON.stringify(rules)}`;
         expect(/\bproved\b/i.test(text), context).toBe(declaresProof);
         expect(/\b(verified|guaranteed)\b/i.test(text), context).toBe(false);
-        // INF-10192: found and fixed credits only the fixed list, never alsoCovers.
+        // Found and fixed credits only the fixed list, never alsoCovers.
         if (where !== "foot")
           expect(/found and fixed/i.test(text), context).toBe(rules.some((each) => each.fixed));
       }
@@ -233,7 +233,7 @@ describe("the Formal verification runbook's card sections", () => {
     expect(proofs).toBeLessThan(CASES);
   });
 
-  // INF-8540's approved plan: each rule is a row led by its method label and what the check
+  // An approved plan: each rule is a row led by its method label and what the check
   // covered, its details folded behind the row, each point not checked its own row shown without
   // a press, and one Your part row; the pull request is the same facts as a flat list.
   it("draw each rule as a row led by its method, first under Checked", () => {
@@ -300,7 +300,7 @@ describe("the Formal verification runbook's card sections", () => {
     );
   });
 
-  // INF-10192's approved fix: fixed lists only a bug the check's own run found first, and a bug a
+  // An earlier task's approved fix: fixed lists only a bug the check's own run found first, and a bug a
   // review, another test or the brief named first goes in alsoCovers, drawn as Now also covers and
   // never as found. Only the fixed list reads found and fixed, on the card and the pull request.
   it("say found and fixed only for the fixed list, and now also covers for the rest", () => {
@@ -390,7 +390,7 @@ describe("the Formal verification runbook's card sections", () => {
     expect(card.match(/data-formal-gap/g)).toHaveLength(2);
   });
 
-  // INF-8540's done-when: a story in today's shape still saves and draws in the new layout, since
+  // An earlier task's done-when: a story in today's shape still saves and draws in the new layout, since
   // a work computer on an older build still sends it. A property test over the earlier shape at its
   // limits; the expected words are each rule's own, which hold no character HTML escapes.
   it("accept and draw every rule the earlier schema took", () => {
@@ -514,13 +514,13 @@ Ran the meter's unit tests three times\\.`);
       [[{ ...words, method: "proof", cases: 2000, seed: "1" }], "rules[0]"],
       [[{ ...words, method: "bounded" }], "rules[0]"],
       [Array.from({ length: 7 }, () => ({ ...words, method: "proof" })), "rules"],
-      // INF-8540: a spec check exists only in the list shape, a property test there says what
+      // A spec check exists only in the list shape, a property test there says what
       // each case varied, and a rule never mixes the two shapes.
       [[{ ...words, method: "spec", bound: "3 actors" }], "rules[0]"],
       [[{ ...listed, method: "property", cases: 2000, seed: "1" }], "rules[0]"],
       [[{ ...listed, method: "proof", unchecked: words.unchecked }], "rules[0]"],
       [[{ ...listed, method: "proof", breaks: [] }], "rules[0]"],
-      // INF-10192: alsoCovers is a list-shape field that names at least one bug.
+      // alsoCovers is a list-shape field that names at least one bug.
       [[{ ...listed, method: "proof", breaks: [words.breakCheck], alsoCovers: [] }], "rules[0]"],
       [[{ ...words, method: "proof", alsoCovers: [ALSO_COVERS[0] as string] }], "rules[0]"],
     ] satisfies [Rule[], string][]) {
@@ -532,11 +532,11 @@ Ran the meter's unit tests three times\\.`);
     }
   });
 
-  // INF-8259's done-when: a person's copy of this runbook with an edited card
+  // An earlier task's done-when: a person's copy of this runbook with an edited card
   // template draws the edited block on the next story, with no app change.
   it("draw a person's copy with its own edited card template once the copy is on", () => {
     const settings = new SettingsStore(openInMemoryDatabase());
-    const personal = scratchDir("inf-formal-verification-copy-");
+    const personal = scratchDir("gm-formal-verification-copy-");
     const books = new Runbooks(
       join(process.cwd(), "resources/runbooks"),
       settings,

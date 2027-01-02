@@ -1,11 +1,11 @@
 /**
  * The emulator shapes the Android check runs on (docs/android.md, "Quality without a phone of our own", item 4; docs/testing.md,
- * "The Android check on request"). The crew owns no Android phone, so five emulator setups stand in for a low, mid and high
+ * "The Android check on request"). The studio owns no Android phone, so five emulator setups stand in for a low, mid and high
  * phone, a book-style foldable and a tablet by memory, screen size and refresh rate. Every other part runs on `compact`,
  * the check's original default emulator, which no tier replaces.
  *
  * An emulator draws with a software graphics driver and no heat (docs/android.md, "What a pass proves"), so a shape's
- * `scene` is the lowest crew scene level its run must hold, a regression budget and not a claim about any phone.
+ * `scene` is the lowest studio scene level its run must hold, a regression budget and not a claim about any phone.
  */
 
 export const ANDROID_SHAPES = ["compact", "phone-low", "phone-mid", "phone-high", "foldable", "tablet"] as const;
@@ -35,7 +35,7 @@ export type AndroidShapeSpec = {
    */
   profile?: string;
   screen?: { width: number; height: number; densityDpi: number };
-  /** The level the crew scene is meant to hold on a real phone of this shape (docs/android.md, "Crew scene levels"). */
+  /** The level the studio scene is meant to hold on a real phone of this shape (docs/android.md, "Studio scene levels"). */
   scene: SceneFloor;
   /**
    * The lowest level the emulator run must keep. The emulator draws in software and takes 40 to 550 ms a frame, so every
@@ -102,7 +102,7 @@ export const ANDROID_SHAPE_SPECS: Record<Exclude<AndroidShape, "compact">, Andro
   },
 };
 
-/** The crew scene's levels from finest to plainest, as `SceneLevel` orders them. */
+/** The studio scene's levels from finest to plainest, as `SceneLevel` orders them. */
 export const SCENE_LEVELS = ["full", "light", "lean"] as const;
 
 /** Whether a level is the floor or better. */

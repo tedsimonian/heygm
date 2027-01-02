@@ -5,10 +5,10 @@ import type { RecordBarEnd } from "./recordBar";
 import type { DropEffects } from "./tasks";
 
 /**
- * The captain's Drop task (FI3-243, from the accepted plan FI3-242; in every
- * open state since FI3-565 piece 4). Both are the one drop (INF-3169's piece
+ * The person's Drop task (from the accepted plan an earlier task; in every
+ * open state since an earlier task). Both are the one drop (an earlier task's piece
  * 4, `TaskDrop`): on never-started work the record is dropped/cancelled and
- * its open parts stay planned, never cascaded; on started work its crewmate
+ * its open parts stay planned, never cascaded; on started work its helper
  * stops and a copy of its unfinished work is kept. The
  * top-right minus only hides the record, so its name is not the action that
  * ends the task.
@@ -26,7 +26,7 @@ export const DROP_TASK_LABEL = englishOf(said("recordDropTask"));
 export const DROP_CANCEL_LABEL = m.recordDropCancel();
 export const HIDE_RECORD_LABEL = "Hide";
 
-/** Preset reason. Not a field the captain fills in. */
+/** Preset reason. Not a field the person fills in. */
 export const NO_LONGER_WANTED = "No longer wanted";
 
 /** The record's Activity line for such a close, a fact each reader words in its own language. */
@@ -38,7 +38,7 @@ export const DROP_BEFORE_START = "beforeStart";
 
 export const DROP_REVIEW_STALE = englishOf(said("recordDropReviewStale"));
 
-/** Drop task's one question, saying whether unfinished work is kept (the captain's `end_verb`). */
+/** Drop task's one question, saying whether unfinished work is kept (the person's `end_verb`). */
 export function dropConfirmLead(key: string, started = false): string {
   return started
     ? `Drop ${key}? It ends the task and keeps a copy of its unfinished work.`
@@ -63,7 +63,7 @@ export function dropUnderwayLine(underway: readonly { key: string }[]): string |
 }
 
 /**
- * What a drop does to the task's open parts (INF-3169's one drop): they stay
+ * What a drop does to the task's open parts (an earlier task's one drop): they stay
  * planned, and one that started keeps working.
  */
 export function dropPartsLine(
@@ -128,7 +128,7 @@ export function dropMissingRefusal(taskKey: string): string {
   return `Cannot drop ${taskKey}: that task is not here.`;
 }
 
-/** Keys the captain confirmed, in a stable order. */
+/** Keys the person confirmed, in a stable order. */
 export function dropReviewKeys(effects: {
   parts: readonly { key: string }[];
   waiting: readonly { key: string }[];

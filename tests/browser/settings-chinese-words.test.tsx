@@ -92,16 +92,16 @@ const ENGLISH_LEFT: Record<Tab, readonly string[]> = {
 test("Settings' Intelligence, Runbooks, Integrations and Secrets pages speak Simplified Chinese", async () => {
   await openSize();
   const home = freshHome();
-  const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = home["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const bridge = fakeBridge({
     ...home,
-    "inf:shell:preferences": {
+    "gm:shell:preferences": {
       ...prefs,
       appearance: { ...prefs.appearance, language: "zh-Hans" },
     },
     // One model listed, as once a subscription is connected, so the Models
     // disclosure and the Decisions group inside it draw.
-    "inf:models:slots": {
+    "gm:models:slots": {
       models: [
         {
           provider: "anthropic",
@@ -116,17 +116,17 @@ test("Settings' Intelligence, Runbooks, Integrations and Secrets pages speak Sim
     },
     // A Mac whose protected storage is open with nothing added yet, where task
     // browsers can run, so the signed-in sites and private sites lists show.
-    "inf:secrets:shown": { shown: true },
-    "inf:secrets:view": {
-      ...(home["inf:secrets:view"] as InvokeResponse<"inf:secrets:view">),
+    "gm:secrets:shown": { shown: true },
+    "gm:secrets:view": {
+      ...(home["gm:secrets:view"] as InvokeResponse<"gm:secrets:view">),
       availability: "available",
     },
-    "inf:browser:sign-ins": {
-      ...(home["inf:browser:sign-ins"] as InvokeResponse<"inf:browser:sign-ins">),
+    "gm:browser:sign-ins": {
+      ...(home["gm:browser:sign-ins"] as InvokeResponse<"gm:browser:sign-ins">),
       available: true,
     },
-    "inf:browser:private-sites": {
-      ...(home["inf:browser:private-sites"] as InvokeResponse<"inf:browser:private-sites">),
+    "gm:browser:private-sites": {
+      ...(home["gm:browser:private-sites"] as InvokeResponse<"gm:browser:private-sites">),
       available: true,
     },
   });
@@ -155,13 +155,13 @@ test("Settings' Intelligence, Runbooks, Integrations and Secrets pages speak Sim
   }
   expect(left).toEqual({});
 
-  // GitHub signed in: the first mate's computer's group draws its row and its Commits as row.
-  bridge.answer("inf:integrations:list", {
-    ...(home["inf:integrations:list"] as InvokeResponse<"inf:integrations:list">),
+  // GitHub signed in: the GM's computer's group draws its row and its Commits as row.
+  bridge.answer("gm:integrations:list", {
+    ...(home["gm:integrations:list"] as InvokeResponse<"gm:integrations:list">),
     integrations: [GITHUB_THROUGH_CLI],
   });
-  bridge.answer("inf:forges:list", {
-    ...(home["inf:forges:list"] as InvokeResponse<"inf:forges:list">),
+  bridge.answer("gm:forges:list", {
+    ...(home["gm:forges:list"] as InvokeResponse<"gm:forges:list">),
     signIns: [
       {
         host: "github.com",

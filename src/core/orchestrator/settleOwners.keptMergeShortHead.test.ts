@@ -1,22 +1,22 @@
 /**
- * The captain's kept merge approval (FI3-304) carried to a repair the
- * crewmate names by a short commit id. A crewmate declared its repair to
+ * The person's kept merge approval carried to a repair the
+ * helper names by a short commit id. A helper declared its repair to
  * 3d902d52db; the host accepted it, then the kept merge stopped, saying the
  * branch at 3d902d52dbe9de534acf0bed08549bc571345bb5 was past the approval
- * covering 3d902d52db, the same commit (INF-14504). The declaration now
+ * covering 3d902d52db, the same commit. The declaration now
  * records the whole id of the one commit a short id names, and refuses a
  * short id two commits share.
- * Each case drives a real CrewSupervisor and its CheckChangeTool through the
- * crew harness (tests/helpers/crewHarness.ts); the kept merge fixture
- * (tests/helpers/crewHarnessGit.ts) is a real project folder, and the
+ * Each case drives a real StudioSupervisor and its CheckChangeTool through the
+ * studio harness (tests/helpers/studioHarness.ts); the kept merge fixture
+ * (tests/helpers/studioHarnessGit.ts) is a real project folder, and the
  * repaired versions are real commits in it.
  */
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
-import { kept, NEW_BASE, repair, repairTurn } from "../../../tests/helpers/crewHarnessGit";
+import { fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
+import { kept, NEW_BASE, repair, repairTurn } from "../../../tests/helpers/studioHarnessGit";
 
 // Integration budget (docs/test-cohorts.md): two kept-merge fixtures over real git.
 vi.setConfig({ testTimeout: 30_000 });
@@ -27,14 +27,14 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /** One identity for the commits this file writes, whatever the shell running it sets. */
 const IDENTITY = {
-  GIT_AUTHOR_NAME: "Ada Crew",
+  GIT_AUTHOR_NAME: "Ada Studio",
   GIT_AUTHOR_EMAIL: "ada@example.com",
   GIT_AUTHOR_DATE: "1767225600 +0000",
-  GIT_COMMITTER_NAME: "Ada Crew",
+  GIT_COMMITTER_NAME: "Ada Studio",
   GIT_COMMITTER_EMAIL: "ada@example.com",
   GIT_COMMITTER_DATE: "1767225600 +0000",
 };
@@ -65,7 +65,7 @@ function projectDir(h: Awaited<ReturnType<typeof kept>>): string {
 function twoCommitsSharingAPrefix(dir: string): { prefix: string; ids: [string, string] } {
   git(dir, ["hash-object", "-w", "-t", "tree", "--stdin"], "");
   const text = (n: number) =>
-    `tree ${EMPTY_TREE}\nauthor Ada Crew <ada@example.com> 1767225600 +0000\ncommitter Ada Crew <ada@example.com> 1767225600 +0000\n\nrepair ${n}\n`;
+    `tree ${EMPTY_TREE}\nauthor Ada Studio <ada@example.com> 1767225600 +0000\ncommitter Ada Studio <ada@example.com> 1767225600 +0000\n\nrepair ${n}\n`;
   const seen = new Map<string, number>();
   for (let n = 0; ; n++) {
     const body = text(n);
@@ -83,14 +83,14 @@ function twoCommitsSharingAPrefix(dir: string): { prefix: string; ids: [string, 
   }
 }
 
-/** The crewmate's none declaration of its repair, with `toHead` as it wrote it. */
+/** The helper's none declaration of its repair, with `toHead` as it wrote it. */
 const repairTo = (toHead: string) => {
   const declared = repair("none").conflictRepair;
   if (!declared) throw new Error("the fixture's repair is a conflictRepair");
   return { conflictRepair: { ...declared, toHead } };
 };
 
-describe("a kept merge's repair named by a short commit id (INF-14504)", () => {
+describe("a kept merge's repair named by a short commit id", () => {
   it("merges the branch head the short id names, with no new card", async () => {
     const h = await kept();
     const dir = projectDir(h);

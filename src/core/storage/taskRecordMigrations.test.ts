@@ -32,14 +32,14 @@ describe("migrations 17-19 (the task record, P0)", () => {
   /**
    * A version-16 database with every pre-P0 status value, a parked
    * decision, an after-task gate, and one managed repo - the shape a
-   * captain install carries into the upgrade.
+   * person install carries into the upgrade.
    */
   function seedVersion16(dir: string): void {
     const db = openDatabase(dir, 16);
     expect(appliedVersions(db).at(-1)).toBe(16);
     db.prepare(
       "INSERT INTO repos (id, path, name, added_at, setup_kind, origin, delivery, autonomy) VALUES (?, ?, ?, ?, 'adopt', NULL, 'local-only', 0)",
-    ).run("r1", "/tmp/heygm-fixture/firstmate-3000", "firstmate-3000", 100);
+    ).run("r1", "/tmp/heygm-fixture/heygm", "heygm", 100);
     const insert = db.prepare(
       `INSERT INTO tasks (id, kind, title, prompt, repo_id, repo_dir, worktree_dir, branch, session_file, account_id, difficulty, gate_kind, gate_ref, gate_until, gate_reason, status, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -53,7 +53,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
         repoId,
         "/repo",
         `/worktrees/${id}`,
-        `fm/task-${id}`,
+        `heygm/task-${id}`,
         `/sessions/${id}.jsonl`,
         null,
         null,
@@ -151,7 +151,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
     );
     // A parked decision (R1) held by its card id.
     insert.run(
-      "park-card-fm-1",
+      "park-card-gm-1",
       "decision",
       "Which port?",
       "",
@@ -162,8 +162,8 @@ describe("migrations 17-19 (the task record, P0)", () => {
       null,
       null,
       null,
-      "captain",
-      "card-fm-1",
+      "person",
+      "card-gm-1",
       9_999_999_999_999,
       null,
       "queued",
@@ -192,7 +192,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
       archived_at: number | null;
     }[];
     expect(projects.map((p) => [p.id, p.key, p.kind, p.repo_id])).toEqual([
-      ["proj-r1", "FI3", "repo", "r1"],
+      ["proj-r1", "HEYG", "repo", "r1"],
       ["scratch", "SCR", "scratch", null],
     ]);
     expect(projects.every((p) => p.archived_at === null)).toBe(true);
@@ -214,7 +214,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
     };
     expect(mapped("running1")).toEqual([
       "proj-r1",
-      "FI3-1",
+      "HEYG-1",
       "work",
       "active",
       "running",
@@ -223,7 +223,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
     ]);
     expect(mapped("idle1")).toEqual([
       "proj-r1",
-      "FI3-2",
+      "HEYG-2",
       "work",
       "active",
       "idle",
@@ -243,7 +243,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
     // it maps straight to done/finished, its worktree flag untouched.
     expect(mapped("done1")).toEqual([
       "proj-r1",
-      "FI3-3",
+      "HEYG-3",
       "work",
       "done",
       null,
@@ -263,7 +263,7 @@ describe("migrations 17-19 (the task record, P0)", () => {
     ]);
     expect(mapped("fail1")).toEqual([
       "proj-r1",
-      "FI3-4",
+      "HEYG-4",
       "work",
       "dropped",
       null,
@@ -271,12 +271,12 @@ describe("migrations 17-19 (the task record, P0)", () => {
       "present",
     ]);
     expect(mapped("done2")).toEqual(["scratch", "SCR-3", "work", "done", null, "finished", "none"]);
-    expect(mapped("q-time")).toEqual(["proj-r1", "FI3-5", "work", "open", null, null, "none"]);
-    expect(mapped("q-after")).toEqual(["proj-r1", "FI3-6", "work", "open", null, null, "none"]);
+    expect(mapped("q-time")).toEqual(["proj-r1", "HEYG-5", "work", "open", null, null, "none"]);
+    expect(mapped("q-after")).toEqual(["proj-r1", "HEYG-6", "work", "open", null, null, "none"]);
     expect(mapped("q-gone")).toEqual(["scratch", "SCR-4", "work", "open", null, null, "none"]);
     // The park row P1 made of a deferred decision is closed by migration 28
     // (cards/tasks/agents P0): parked decisions are retired.
-    expect(mapped("park-card-fm-1")).toEqual([
+    expect(mapped("park-card-gm-1")).toEqual([
       "scratch",
       "SCR-5",
       "decision",
@@ -290,9 +290,9 @@ describe("migrations 17-19 (the task record, P0)", () => {
     // its gate cleared (a missing target simply clears).
     expect(rows.get("q-time")).toMatchObject({ gate_kind: "at-time" });
     // The park's hold went with the row (migration 28), logged for reversal.
-    expect(rows.get("park-card-fm-1")).toMatchObject({ gate_kind: null, gate_ref: null });
+    expect(rows.get("park-card-gm-1")).toMatchObject({ gate_kind: null, gate_ref: null });
     expect(db.prepare("SELECT task_id, gate_ref FROM park_row_backfill").all()).toEqual([
-      { task_id: "park-card-fm-1", gate_ref: "card-fm-1" },
+      { task_id: "park-card-gm-1", gate_ref: "card-gm-1" },
     ]);
     expect(rows.get("q-after")).toMatchObject({ gate_kind: null, gate_ref: null });
     expect(rows.get("q-gone")).toMatchObject({ gate_kind: null, gate_ref: null });
@@ -312,14 +312,14 @@ describe("migrations 17-19 (the task record, P0)", () => {
     // Every row has a birth event; the park's close (migration 28) adds one.
     expect(events).toHaveLength(rows.size + 1);
     expect(events.filter((e) => e.kind === "status")).toEqual([
-      { task_id: "park-card-fm-1", kind: "status", actor: "host", feed: 0 },
+      { task_id: "park-card-gm-1", kind: "status", actor: "host", feed: 0 },
     ]);
     expect(events.filter((e) => e.kind !== "status").every((e) => e.kind === "created")).toBe(true);
     expect(events.every((e) => e.actor === "host" && e.feed === 0)).toBe(true);
     // The per-project sequence continues after the backfilled rows.
     expect(projects.find((p) => p.id === "proj-r1")?.next_seq).toBe(7);
     expect(projects.find((p) => p.id === "scratch")?.next_seq).toBe(6);
-    expect(columnNames(db, "captain_asks")).toContain("turn_state");
+    expect(columnNames(db, "person_asks")).toContain("turn_state");
     db.close();
   });
 
@@ -489,7 +489,7 @@ describe("migration 26 (follow-ups stop being children)", () => {
     const link = (from: string, to: string, type: string) =>
       atTwentyFive
         .prepare(
-          "INSERT INTO task_links (from_id, to_id, type, actor, created_at) VALUES (?, ?, ?, 'crewmate', 1)",
+          "INSERT INTO task_links (from_id, to_id, type, actor, created_at) VALUES (?, ?, ?, 'helper', 1)",
         )
         .run(from, to, type);
     task("origin", null, "active");
@@ -560,14 +560,14 @@ describe("migration 28 (parked decisions retire, cards/tasks/agents P0)", () => 
            VALUES (?, ?, 1, 'proj', NULL, 'decision', ?, '', '', '', '', ?, 2, 'on-request', 'none',
              ?, ?, ?, 1, 1)`,
         )
-        .run(id, id.toUpperCase(), id, status, gateRef ? "captain" : null, gateRef, gateUntil);
+        .run(id, id.toUpperCase(), id, status, gateRef ? "person" : null, gateRef, gateUntil);
     // Two parks from before P1 (rows keyed park-<card id>), a P1 decision
     // row Later parked (a gate deadline), a live P1 decision row whose card
     // is on the stack, and a park that already closed.
-    decision("park-card-fm-a", "open", "card-fm-a", 999);
+    decision("park-card-gm-a", "open", "card-gm-a", 999);
     decision("park-card-t1-2", "open", "card-t1-2", 999);
-    decision("d-parked", "open", "card-fm-parked", 777);
-    decision("d-live", "open", "card-fm-live", null);
+    decision("d-parked", "open", "card-gm-parked", 777);
+    decision("d-live", "open", "card-gm-live", null);
     decision("park-old", "done", null, null);
     atTwentySeven.close();
 
@@ -583,8 +583,8 @@ describe("migration 28 (parked decisions retire, cards/tasks/agents P0)", () => 
         id: "d-live",
         status: "open",
         closed_reason: null,
-        gate_kind: "captain",
-        gate_ref: "card-fm-live",
+        gate_kind: "person",
+        gate_ref: "card-gm-live",
         gate_until: null,
       },
       {
@@ -596,7 +596,7 @@ describe("migration 28 (parked decisions retire, cards/tasks/agents P0)", () => 
         gate_until: null,
       },
       {
-        id: "park-card-fm-a",
+        id: "park-card-gm-a",
         status: "dropped",
         closed_reason: "superseded",
         gate_kind: null,
@@ -623,7 +623,7 @@ describe("migration 28 (parked decisions retire, cards/tasks/agents P0)", () => 
     expect(
       upgraded.prepare("SELECT task_id, kind, text, feed FROM task_events ORDER BY task_id").all(),
     ).toEqual(
-      ["d-parked", "park-card-fm-a", "park-card-t1-2"].map((task_id) => ({
+      ["d-parked", "park-card-gm-a", "park-card-t1-2"].map((task_id) => ({
         task_id,
         kind: "status",
         text: "parked decisions are retired; nothing brings this card back",
@@ -640,13 +640,13 @@ describe("migration 28 (parked decisions retire, cards/tasks/agents P0)", () => 
       .prepare("SELECT task_id, gate_ref, gate_until FROM park_row_backfill ORDER BY task_id")
       .all() as { task_id: string; gate_ref: string; gate_until: number }[];
     expect(backfill).toEqual([
-      { task_id: "d-parked", gate_ref: "card-fm-parked", gate_until: 777 },
-      { task_id: "park-card-fm-a", gate_ref: "card-fm-a", gate_until: 999 },
+      { task_id: "d-parked", gate_ref: "card-gm-parked", gate_until: 777 },
+      { task_id: "park-card-gm-a", gate_ref: "card-gm-a", gate_until: 999 },
       { task_id: "park-card-t1-2", gate_ref: "card-t1-2", gate_until: 999 },
     ]);
     const restore = upgraded.prepare(
       `UPDATE tasks SET status = 'open', closed_reason = NULL, closed_at = NULL,
-         gate_kind = 'captain', gate_ref = ?, gate_until = ? WHERE id = ?`,
+         gate_kind = 'person', gate_ref = ?, gate_until = ? WHERE id = ?`,
     );
     for (const row of backfill) restore.run(row.gate_ref, row.gate_until, row.task_id);
     upgraded.exec(`

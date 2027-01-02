@@ -7,18 +7,18 @@ import kotlin.math.floor
 import kotlin.math.max
 
 /**
- * INF-2935 (INF-2928 piece 2): the Mac's task record, read the way its record reads it - the bar (`recordBarOf`,
+ * The Mac's task record, read the way its record reads it - the bar (`recordBarOf`,
  * src/shared/recordBar.ts), the pill's tone and status reason (src/renderer/src/cards/recordFooter.ts, RecordCard.tsx,
  * src/shared/taskWaits.ts), the tabs (src/renderer/src/cards/taskTabs.ts), the attention sentence and closed line
- * (src/shared/recordAttention.ts), the captain's words folded under the goal (RecordHead.tsx), Drop task's question
- * (src/shared/recordDrop.ts), the Crewmate tab's state (crewmateState.ts) and the More row (the record frame's
+ * (src/shared/recordAttention.ts), the person's words folded under the goal (RecordHead.tsx), Drop task's question
+ * (src/shared/recordDrop.ts), the Helper tab's state (helperState.ts) and the More row (the record frame's
  * `paintFacts`). The iPhone's PhoneRecordRules.swift; PhoneRecordRulesTest replays the Mac's own readings, recorded by
  * scripts/generate-phone-scene.ts.
  */
 object PhoneRecord {
     // MARK: The bar
 
-    /** The end slot, at the bar's leading edge: Drop task in every state, or Dismiss on the first mate's question. */
+    /** The end slot, at the bar's leading edge: Drop task in every state, or Dismiss on the GM's question. */
     enum class End(val raw: String) { dropTask("drop-task"), stopTask("stop-task"), dismissQuestion("dismiss-question") }
 
     /** The next slot, at the bar's trailing edge. */
@@ -47,7 +47,7 @@ object PhoneRecord {
     )
 
     /**
-     * The record's Project fact, as the Mac's record writes it (INF-4220): the project's name, with the repository beside
+     * The record's Project fact, as the Mac's record writes it: the project's name, with the repository beside
      * it in a project of several; the repository alone while the board has not named the project.
      */
     fun projectFact(task: PhoneTask, board: PhoneBoard?): String? {
@@ -89,7 +89,7 @@ object PhoneRecord {
         // The bar acts on this task, never on its parts, so it reads the parent's own status (`recordBarOf`).
         val mark = PhoneTaskFacts.status(task, followParts = false).mark
         val parent = task.status == "open" && parts > 0
-        // Start picks started work up from the backlog whatever it waits on: its crewmate goes on waiting.
+        // Start picks started work up from the backlog whatever it waits on: its helper goes on waiting.
         val backlog = task.status == "active" && task.backlogSince != null
         val blocked = !backlog && (task.blockedBy.isNotEmpty() || task.flags?.blocked == true)
         val startable = backlog || (task.status == "open" && !parent && (task.startPolicy == "on-request" || blocked))
@@ -111,7 +111,7 @@ object PhoneRecord {
 
     // MARK: The top row
 
-    /** The pill's tone: accent while the task waits on the captain, danger on an interruption or a failure. */
+    /** The pill's tone: accent while the task waits on the person, danger on an interruption or a failure. */
     fun pillTone(task: PhoneTask): String {
         val mark = PhoneTaskFacts.status(task).mark
         if (mark == "waiting") return "accent"
@@ -167,7 +167,7 @@ object PhoneRecord {
         if (reading.mark == "waiting" && remaining.any { it.kind == "decision" }) return reading.with(reason)
         val posture = task.workPosture?.reason
         val represented = reading.reason.isEmpty() || posture == "checks" || posture == "job" || posture == "dependency" ||
-            (posture == "captain" && waits.any { it.id in owned && it.kind == "decision" }) ||
+            (posture == "person" && waits.any { it.id in owned && it.kind == "decision" }) ||
             posture == "timed-wait" || (posture == "access" && task.workPosture?.hold?.`class` == "no_headroom") ||
             task.status == "open"
         val warning = reading.outOfReach || reading.mark in listOf("starting", "interrupted", "waiting") || task.startNotice != null
@@ -239,7 +239,7 @@ object PhoneRecord {
         data class cards(val number: Int) : Tab
         data class files(val number: Int) : Tab
         data object activity : Tab
-        data object crewmate : Tab
+        data object helper : Tab
 
         val label: String
             get() = when (this) {
@@ -248,7 +248,7 @@ object PhoneRecord {
                 is cards -> PhoneRecordWords.cards
                 is files -> PhoneMessages.taskTabFiles()
                 activity -> PhoneRecordWords.activity
-                crewmate -> PhoneRecordWords.crewmate
+                helper -> PhoneRecordWords.helper
             }
         val id: String
             get() = when (this) {
@@ -257,7 +257,7 @@ object PhoneRecord {
                 is cards -> "cards"
                 is files -> "files"
                 activity -> "activity"
-                crewmate -> "crewmate"
+                helper -> "helper"
             }
         /** The number beside a tab's name: Cards' and Files'. */
         val count: Int?
@@ -271,8 +271,8 @@ object PhoneRecord {
     /**
      * Info, then Timeline once the record has an Activity line and the computer sent where its time went, Cards with its
      * count once the task showed one, Files with its count once a card held a file, picture, recording or sound clip,
-     * Activity once it has a line, Crewmate once a crewmate ran it; none while there is only Info. The captain placed
-     * Files on INF-9315: "Info, Cards, Files, Activity, Crewmate, Browser", and Timeline next to Info on the plan for
+     * Activity once it has a line, Helper once a helper ran it; none while there is only Info. The person placed
+     * Files on an earlier task: "Info, Cards, Files, Activity, Helper, Browser", and Timeline next to Info on the plan for
      * outside request #457. A computer on an older app sends no time, so its records show no Timeline. `files` is the
      * Files tab's count, `PhoneTaskFiles.list(task.cards).count`.
      */
@@ -284,7 +284,7 @@ object PhoneRecord {
         if (cards > 0) tabs += Tab.cards(cards)
         if (files > 0) tabs += Tab.files(files)
         if (activity) tabs += Tab.activity
-        if (task.startedAt != null) tabs += Tab.crewmate
+        if (task.startedAt != null) tabs += Tab.helper
         return if (tabs.size > 1) tabs else emptyList()
     }
 
@@ -334,11 +334,11 @@ object PhoneRecord {
             guidance = PhoneMessages.taskRecordCrashHeldGuidance()
             urgent = true
         } else if (live && task.workPosture?.state == "active") {
-            // Checks, jobs and replies still move without the captain.
+            // Checks, jobs and replies still move without the person.
         } else if (live && hold != null) {
             title = hold.title
             guidance = hold.text
-        } else if (live && (task.flags?.needsYou == true || task.flags?.held == true || task.captainWait == true)) {
+        } else if (live && (task.flags?.needsYou == true || task.flags?.held == true || task.personWait == true)) {
             title = PhoneMessages.phoneRecordAttentionPaused()
             guidance = task.outcomeSummary?.takeIf { it.isNotEmpty() } ?: PhoneMessages.phoneRecordAttentionPausedGuidance()
         } else if (task.status == "open" && children != null && children.total > 0) {
@@ -469,13 +469,13 @@ object PhoneRecord {
         return ClosedLine(ClosedLine.Lead.closed(word, details.takeIf { it.isNotEmpty() }), at, null)
     }
 
-    /** The captain's messages on the task besides the words that started it. */
+    /** The person's messages on the task besides the words that started it. */
     fun asks(task: PhoneTask): List<PhoneTask.Ask> {
         val words = task.intent?.userWords ?: ""
         return task.asks.orEmpty().filter { it.text != words }
     }
 
-    /** The fold under the goal, named by what it holds with how many of the captain's messages are in it. */
+    /** The fold under the goal, named by what it holds with how many of the person's messages are in it. */
     fun wordsFoldName(task: PhoneTask): String? {
         val words = task.intent?.userWords ?: ""
         val count = asks(task).size + if (words.isEmpty()) 0 else 1
@@ -532,7 +532,7 @@ object PhoneRecord {
             "local-only" to PhoneMessages.phoneRecordModeLocal(), "in-place" to PhoneMessages.phoneRecordModeInPlace(),
         )
 
-    /** The record's one closed More row: the crewmate, the branch and the task's policies with where each came from. */
+    /** The record's one closed More row: the helper, the branch and the task's policies with where each came from. */
     fun more(task: PhoneTask): More? {
         val facts = mutableListOf<Fact>()
         fun fact(id: String, term: String, value: String, source: String? = null) {
@@ -540,8 +540,8 @@ object PhoneRecord {
         }
         if (task.deliverable == "operation") fact("deliverable", PhoneMessages.phoneRecordFactResult(), PhoneMessages.phoneRecordFactOperation())
         task.assignee?.let { assignee ->
-            fact("crewmate", PhoneMessages.phoneRecordFactCrewmate(),
-                task.modelLabel?.let { PhoneMessages.phoneRecordFactCrewmateOn(crewmate = assignee, model = it) } ?: assignee)
+            fact("helper", PhoneMessages.phoneRecordFactHelper(),
+                task.modelLabel?.let { PhoneMessages.phoneRecordFactHelperOn(helper = assignee, model = it) } ?: assignee)
         }
         task.repo?.branch?.takeIf { it.isNotEmpty() }?.let { fact("branch", PhoneMessages.phoneRecordFactBranch(), it) }
         task.repo?.into?.takeIf { it.isNotEmpty() }?.let { fact("into", PhoneMessages.recordFactGoesInto(), it) }
@@ -622,9 +622,9 @@ object PhoneRecord {
     // MARK: A card's browser strip
 
     /**
-     * INF-4578 piece 2: when a card's browser strip reads its task's record again for who is driving. The request stays
-     * up while the captain holds its page on the computer, so the strip must follow the take and the return, which the
-     * Mac notes on the record and so moves the board row's `updatedAt`, as well as the crewmate's turn, which moves its
+     * When a card's browser strip reads its task's record again for who is driving. The request stays
+     * up while the person holds its page on the computer, so the strip must follow the take and the return, which the
+     * Mac notes on the record and so moves the board row's `updatedAt`, as well as the helper's turn, which moves its
      * `activity`; a row with neither moved reads nothing again.
      */
     fun browserLineRead(task: PhoneTask?): String = "${task?.activity ?: ""}|${task?.updatedAt?.toString() ?: ""}"
@@ -638,7 +638,7 @@ object PhoneRecord {
 
     /**
      * The strip's line from the task's record, as the iPhone's `PhoneBrowserStrip` reads it: a browser that restarted or
-     * was replaced is no longer the card's (the Mac's `attachmentStanding`); then who holds it, else the crewmate while
+     * was replaced is no longer the card's (the Mac's `attachmentStanding`); then who holds it, else the helper while
      * its turn runs, else nobody (the Mac's `browserDriverOf`). Null for an attachment that is not a task's browser.
      */
     fun browserLine(attachment: JsonElement?, detail: JsonElement?): BrowserLine? {
@@ -650,35 +650,35 @@ object PhoneRecord {
         val posture = detail["workPosture"]
         val driver = fact["control"].text
             ?: if (!posture.isNull) {
-                if (posture["state"].text == "active" && posture["reason"].text == "turn") "crewmate" else "nobody"
-            } else if (detail["activity"].text == "running" || detail["activity"].text == "starting") "crewmate" else "nobody"
+                if (posture["state"].text == "active" && posture["reason"].text == "turn") "helper" else "nobody"
+            } else if (detail["activity"].text == "running" || detail["activity"].text == "starting") "helper" else "nobody"
         return BrowserLine.Driven(site, driver)
     }
 
-    // MARK: The Crewmate tab
+    // MARK: The Helper tab
 
-    enum class CrewState(val raw: String) { working("working"), paused("paused"), waiting("waiting"), idle("idle"), closed("closed") }
+    enum class StudioState(val raw: String) { working("working"), paused("paused"), waiting("waiting"), idle("idle"), closed("closed") }
 
     /**
-     * Where the crewmate stands: its turn running, the captain holding its browser, a card of its waiting on the
-     * captain, idle, or the task closed.
+     * Where the helper stands: its turn running, the person holding its browser, a card of its waiting on the
+     * person, idle, or the task closed.
      */
-    fun crewState(task: PhoneTask, live: PhoneCrewLive?): CrewState {
-        if (task.status == "done" || task.status == "dropped") return CrewState.closed
-        if (task.browser?.state == "open" && task.browser.control == "captain") return CrewState.paused
+    fun studioState(task: PhoneTask, live: PhoneStudioLive?): StudioState {
+        if (task.status == "done" || task.status == "dropped") return StudioState.closed
+        if (task.browser?.state == "open" && task.browser.control == "person") return StudioState.paused
         // A Stop the computer still holds keeps the line on Working, its button saying Stopping, as the Mac's does.
-        if (task.activity == "running" || task.activity == "starting" || task.activity == "stopping" || live?.since != null) return CrewState.working
-        if (task.waitingCardId != null || task.flags?.needsYou == true || task.captainWait == true) return CrewState.waiting
-        return CrewState.idle
+        if (task.activity == "running" || task.activity == "starting" || task.activity == "stopping" || live?.since != null) return StudioState.working
+        if (task.waitingCardId != null || task.flags?.needsYou == true || task.personWait == true) return StudioState.waiting
+        return StudioState.idle
     }
 
     /** The status line's words for each state; none while the task is closed. */
-    fun crewWords(state: CrewState): String? = when (state) {
-        CrewState.working -> PhoneRecordWords.crewWorking
-        CrewState.paused -> PhoneRecordWords.crewPaused
-        CrewState.waiting -> PhoneRecordWords.crewWaiting
-        CrewState.idle -> PhoneRecordWords.crewIdle
-        CrewState.closed -> null
+    fun studioWords(state: StudioState): String? = when (state) {
+        StudioState.working -> PhoneRecordWords.studioWorking
+        StudioState.paused -> PhoneRecordWords.studioPaused
+        StudioState.waiting -> PhoneRecordWords.studioWaiting
+        StudioState.idle -> PhoneRecordWords.studioIdle
+        StudioState.closed -> null
     }
 
     /** How long the turn has run: `42s`, `3m 05s`, `1h 07m`. */

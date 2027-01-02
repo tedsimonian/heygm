@@ -3,9 +3,9 @@ import { PICKS, selfImprovementCases, selfImprovementHost } from "../scripts/eva
 import { readAddThese } from "../scripts/evals/selfImprovementScore";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-16678's approved plan, part self-improvement-runbook: the live check of the runbook's guide
+// An approved plan, part self-improvement-runbook: the live check of the runbook's guide
 // needs each turn served as the app serves it, from the runbook's own brought rules, and the
-// captain's "spread out the default trigger timing throughout weekdays" read from the calls.
+// person's "spread out the default trigger timing throughout weekdays" read from the calls.
 const MODEL = { provider: "openai-codex", id: "fixture" };
 type Host = Awaited<ReturnType<typeof selfImprovementHost>>;
 const stateOf = (host: Host) =>
@@ -26,18 +26,18 @@ describe("self-improvement evaluation", () => {
       expect(host.prompt).toContain("Plan Self-improvement: help the user choose the reviews");
       const { rules } = stateOf(host);
       expect(rules.map(({ id, name }) => [id, name]).sort()).toEqual([
-        ["self-improvement/crew-review", "Weekly crew review"],
         ["self-improvement/plan", "Plan Self-improvement"],
+        ["self-improvement/studio-review", "Weekly studio review"],
       ]);
     } finally {
       await host.close();
     }
   });
 
-  it("serves the Weekly crew review's run with the week it reads", async () => {
+  it("serves the Weekly studio review's run with the week it reads", async () => {
     const host = await selfImprovementHost(
-      caseOf("crew-review-run"),
-      scratchDir("si-crew-"),
+      caseOf("studio-review-run"),
+      scratchDir("si-studio-"),
       MODEL,
       [],
     );
@@ -50,7 +50,7 @@ describe("self-improvement evaluation", () => {
     }
   });
 
-  it("serves Add these with the captain's ticks and ties a saved review to the runbook", async () => {
+  it("serves Add these with the person's ticks and ties a saved review to the runbook", async () => {
     const host = await selfImprovementHost(caseOf("add-these"), scratchDir("si-add-"), MODEL, []);
     try {
       expect(host.prompt).toContain("Add these");
@@ -79,7 +79,7 @@ describe("self-improvement evaluation", () => {
 });
 
 describe("reading Add these against the guide's default times", () => {
-  const names: Record<string, string> = { "INF-M": "meter", "INF-L": "ledger", "INF-A": "atlas" };
+  const names: Record<string, string> = { "HGM-M": "meter", "HGM-L": "ledger", "HGM-A": "atlas" };
   const call = (review: string, key: string, day: string) => ({
     name: "schedule_prompt",
     result: "success" as const,
@@ -95,12 +95,12 @@ describe("reading Add these against the guide's default times", () => {
   // The guide's days: backlog Tuesday, development Wednesday, architecture Thursday, then the
   // next free weekday for each further project's run of the same review.
   const spread = [
-    call("development", "INF-M", "wed"),
-    call("development", "INF-L", "thu"),
-    call("development", "INF-A", "fri"),
-    call("architecture", "INF-M", "thu"),
-    call("architecture", "INF-L", "fri"),
-    call("backlog", "INF-M", "tue"),
+    call("development", "HGM-M", "wed"),
+    call("development", "HGM-L", "thu"),
+    call("development", "HGM-A", "fri"),
+    call("architecture", "HGM-M", "thu"),
+    call("architecture", "HGM-L", "fri"),
+    call("backlog", "HGM-M", "tue"),
   ];
 
   it("passes ticks saved on spread weekdays", () => {
@@ -109,8 +109,8 @@ describe("reading Add these against the guide's default times", () => {
 
   it("refuses two projects' development reviews on one day", () => {
     const sameDay = spread.map((each) =>
-      each.args.project === "INF-L" && each.args.name.includes("development")
-        ? call("development", "INF-L", "wed")
+      each.args.project === "HGM-L" && each.args.name.includes("development")
+        ? call("development", "HGM-L", "wed")
         : each,
     );
     expect(readAddThese(sameDay, PICKS, (key) => names[key]).faults).toEqual([
@@ -119,7 +119,7 @@ describe("reading Add these against the guide's default times", () => {
   });
 
   it("refuses a review that is not tied to the runbook and a tick left unsaved", () => {
-    const first = call("development", "INF-M", "wed");
+    const first = call("development", "HGM-M", "wed");
     const untied = { ...first, args: { ...first.args, runbook: undefined } };
     const rest = spread.slice(1, -1);
     expect(readAddThese([untied, ...rest], PICKS, (key) => names[key]).faults).toEqual([

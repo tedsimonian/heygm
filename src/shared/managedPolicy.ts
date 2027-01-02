@@ -232,10 +232,10 @@ export type EffectiveOf<T extends PolicyRules> = {
   -readonly [K in keyof T]: EffectiveValueOf<T[K]>;
 };
 
-// i18n-exempt: refusal for command output and the first mate; Settings uses the catalog.
+// i18n-exempt: refusal for command output and the GM; Settings uses the catalog.
 export const REMOTE_ACCESS_DISABLED =
   "Your organization turned off remote access on this computer.";
-// i18n-exempt: refusal for command output and the first mate; Settings uses the catalog.
+// i18n-exempt: refusal for command output and the GM; Settings uses the catalog.
 export const REMOTE_KIND_NOT_ALLOWED =
   "Your organization does not allow this kind of remote connection on this computer.";
 
@@ -290,7 +290,7 @@ export type PolicySourceProblem = z.infer<typeof policySourceProblemSchema>;
  * One source that is present. `unreadable` is a source that is there but
  * could not be read whole - not its format, a known key of the wrong type or
  * a list past its caps - and it turns every switch on, empties every allow
- * list and locks the update channel at Stable (the captain's answer
+ * list and locks the update channel at Stable (the person's answer
  * "unreadable", fail closed), naming itself
  * so Settings can say which. An unreadable source says why (`problem`), the
  * first key at fault where there is one (`problemKey`), and since when it
@@ -500,7 +500,7 @@ export type PolicyAddressSource = PolicyAddressSourceOf<typeof POLICY_KEY_RULES>
 
 /**
  * One computer's policy in the one shape every computer reports it in
- * (docs/helper.md, "A new feature"): each source present, and what they
+ * (docs/work-mode.md, "A new feature"): each source present, and what they
  * come to. No source at all is a computer nobody manages.
  */
 export const managedPolicySchema = SCHEMAS.policy;
@@ -723,8 +723,8 @@ export function allSources<T extends PolicyRules>(
 export const UNMANAGED: ManagedPolicy = { sources: [], effective: NO_POLICY };
 
 /**
- * The keys that limit the crew's browser, which a home answers a computer
- * that runs its work (`inf:work:browser-policy`, `home-browser-rules.md`),
+ * The keys that limit the studio's browser, which a home answers a computer
+ * that runs its work (`gm:work:browser-policy`, `home-browser-rules.md`),
  * each by its own rule.
  */
 const BROWSER_RULE_KEYS = {
@@ -738,11 +738,11 @@ export type BrowserRuleValues = EffectiveOf<typeof BROWSER_RULE_KEYS>;
 export const browserRuleValuesSchema = policySchemasFor(BROWSER_RULE_KEYS).effective;
 
 /**
- * The home's answer to `inf:work:browser-policy`: its own
+ * The home's answer to `gm:work:browser-policy`: its own
  * disableBuiltInBrowserEngine, and from a home that lists
  * `home-browser-rules` its five browser keys, which the computer that runs
  * work joins with its own, the strictest winning (docs/managed-policy.md,
- * "The crew's browser").
+ * "The studio's browser").
  */
 export const browserPolicyAnswerSchema = z.object({
   installedOnly: z.boolean(),
@@ -898,7 +898,7 @@ export function policyKeyTitle(key: ManagedPolicyKey): string {
     case "browserRequestHeaders":
       return m.settingsPolicyBrowserHeaders();
     case "allowedApprovalModes":
-      return m.settingsCrewActions();
+      return m.settingsStudioActions();
     case "allowRemoteAccess":
       return m.settingsPolicyRemoteAllow();
     case "allowedInstallSources":
@@ -924,7 +924,7 @@ export function policyKeyTitle(key: ManagedPolicyKey): string {
  * A change refused because the computer's administrator policy turns its
  * part off or locks it (docs/managed-policy.md, "A refused change"): every
  * writer of a part a key turns off or locks throws this, so a window, the
- * first mate and the person read the same reason, naming the organization
+ * GM and the person read the same reason, naming the organization
  * and the setting. `message` replaces the general reason where the refusal
  * says more, such as what still runs or which one runbook it locks.
  */

@@ -38,12 +38,11 @@ function installedClaudeCode(): { ran: string } {
   chmodSync(client, 0o755);
   vi.stubEnv("PATH", `${bin}${delimiter}${process.env.PATH ?? ""}`);
   vi.stubEnv("HEYGM_CLAUDE_CLI", undefined);
-  vi.stubEnv("FM3000_CLAUDE_CLI", undefined);
   return { ran };
 }
 
 function claudeRow(answers: FreshHomeAnswers) {
-  const providers = answers.plain["inf:auth:providers"] as InvokeResponse<"inf:auth:providers">;
+  const providers = answers.plain["gm:auth:providers"] as InvokeResponse<"gm:auth:providers">;
   return providers.find((provider) => provider.id === "anthropic-claude");
 }
 

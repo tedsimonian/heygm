@@ -10,7 +10,7 @@ import { carryProjectTags } from "./taskTags";
 import { keyOrId, type TaskWriter } from "./taskWriter";
 
 /**
- * The repository a task moved into another project works in (INF-4220): the
+ * The repository a task moved into another project works in: the
  * one the move names, else its own when the project holds it, else the
  * project's only one. A project with none (Scratch) gives none, and the task
  * keeps its own. A project of several that the move cannot place the task
@@ -54,15 +54,15 @@ export type ProjectMoveContext = {
 /**
  * Re-key a task into another project (inside the caller's transaction).
  * Only an open row with no workspace may move: a worktree is bound to a
- * repo, and a crewmate's brief already names the project it works in.
+ * repo, and a helper's brief already names the project it works in.
  * The subtree follows, so children never end up in a foreign project.
  * The moved task takes `repoId`, so its working copy, pull request and
- * checks are where it lands (INF-8): the new parent's on a re-parent, as
+ * checks are where it lands: the new parent's on a re-parent, as
  * `create` gives a child, else `moveTargetRepository`'s; where that is none
  * (Scratch, or a parent with none) it keeps its own. Each part takes what
  * its parent takes, as `create` gives a child, unless it is bound to a
  * repository of its own, which it keeps. A removed project takes no task,
- * and a repository with no remote takes no row the captain asked to ship
+ * and a repository with no remote takes no row the person asked to ship
  * as a pull request.
  */
 export function moveIntoProject(
@@ -115,7 +115,7 @@ export function moveIntoProject(
     // Its own branch was checked where it started (`checkTaskInto`), not in the repository it moves to.
     const into = row.shape?.into?.trim();
     if (into && to !== row.repoId)
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       throw new TaskGraphRefusal(
         `Refused: ${keyOrId(row)} goes into the branch ${into} of its own repository, so it cannot move to the ${project.name} project; clear its into first.`,
       );
@@ -156,8 +156,8 @@ export function moveIntoProject(
 /**
  * A part lives in its parent's project, so an update that moved a task into
  * another project and leaves it under a parent there is refused, and the
- * whole update with it (INF-70). Clearing the parent instead would end the
- * parent's wait on its part without a word, so the first mate chooses:
+ * whole update with it. Clearing the parent instead would end the
+ * parent's wait on its part without a word, so the GM chooses:
  * move the parent, whose parts go with it, or clear or replace the parent
  * in the same update. `before` is the task as the update found it, whose
  * key the refusal names because the move rolls back.
@@ -174,9 +174,9 @@ export function refuseApartFromParent(
   const above = keyOrId(parent);
   const where = writer.projects.get(parent.projectId)?.name ?? parent.projectId;
   const movable = parent.status === "open" && !parent.worktreeDir && !parent.placement;
-  // i18n-exempt: a tool answer served to the first mate, not shown to a person
+  // i18n-exempt: a tool answer served to the GM, not shown to a person
   const clear = `${part}'s parent in the same ${seatTool("update_task")} (parent "") to move it on its own`;
-  // i18n-exempt: a tool answer served to the first mate, not shown to a person
+  // i18n-exempt: a tool answer served to the GM, not shown to a person
   throw new TaskGraphRefusal(
     `Refused: ${part} is a part of ${above}, which stays in ${where}, and a part lives in its parent's project. ${
       movable
@@ -188,7 +188,7 @@ export function refuseApartFromParent(
 
 /**
  * As a plan is refused a direct-pr ask with no remote to open it on
- * (CrewSupervisor.resolveSpawnDelivery), a move is refused before anything
+ * (StudioSupervisor.resolveSpawnDelivery), a move is refused before anything
  * is written when a row it takes asks to ship as a pull request and the
  * repository it lands in has none.
  */
@@ -214,7 +214,7 @@ export function refuseRemoteless(
 export type RepositoryTaskSource = { projectId: string; whole: boolean };
 
 /**
- * The tasks a move of repositories takes along (INF-5005), by id: every
+ * The tasks a move of repositories takes along, by id: every
  * task of a project that empties, else those working in a moved repository.
  */
 export function tasksJoining(
@@ -234,7 +234,7 @@ const live = (record: TaskRecord): boolean =>
   record.status === "open" || record.status === "active";
 
 /**
- * Tasks join another project with their repositories (INF-5005, inside the
+ * Tasks join another project with their repositories (inside the
  * caller's transaction, after the repositories moved). Each keeps its key
  * and number, whatever its status, and only its project changes, so
  * nothing written about it names it differently. A project that empties

@@ -74,7 +74,7 @@ async function wheelToRest(page: Page, scroller: Locator): Promise<number> {
 /**
  * Paging back restores the place once the card's body can hold it; it is the
  * reading place still once the stage has finished every move the paging
- * started and drawn the card at rest, where the captain reads on.
+ * started and drawn the card at rest, where the person reads on.
  */
 async function expectPlaceKept(page: Page, scroller: () => Locator, top: number): Promise<void> {
   await expect.poll(() => scroller().evaluate((el) => el.scrollTop)).toBe(top);
@@ -82,7 +82,7 @@ async function expectPlaceKept(page: Page, scroller: () => Locator, top: number)
   expect(await scroller().evaluate((el) => el.scrollTop)).toBe(top);
 }
 
-// INF-513: the captain lost a card's scroll offset by paging away and back.
+// The person lost a card's scroll offset by paging away and back.
 test("paging away from a live card and back keeps its reading place", async () => {
   test.setTimeout(120_000);
   const userDataDir = scratchDir("heygm-scroll-repro-");
@@ -92,8 +92,8 @@ test("paging away from a live card and back keeps its reading place", async () =
   store.upsert({
     id: "read-a",
     title: "Read review A",
-    author: "firstmate",
-    meta: "firstmate",
+    author: "gm",
+    meta: "gm",
     body: long("Review A"),
     actions: [],
     status: "ready",
@@ -103,8 +103,8 @@ test("paging away from a live card and back keeps its reading place", async () =
   store.upsert({
     id: "read-b",
     title: "Read review B",
-    author: "firstmate",
-    meta: "firstmate",
+    author: "gm",
+    meta: "gm",
     body: long("Review B"),
     actions: [],
     status: "ready",
@@ -168,14 +168,14 @@ test("paging away from a task record and back keeps its reading place", async ()
     await expect(recordCard(page)).toHaveAttribute("data-task-record", a.id);
     // The record appears once it is ready, and until then it is unseen and
     // takes no pointer (docs/renderer.md), so a wheel turn meanwhile scrolls
-    // nothing. The captain opens More on the record they see.
+    // nothing. The person opens More on the record they see.
     await expect(shownEntry(page)).toHaveCSS("opacity", "1");
     await openRecordMore(page);
     const scroller = () => recordCard(page).locator("[data-card-body]");
     await expect
       .poll(() => scroller().evaluate((el) => el.scrollHeight - el.clientHeight > 100))
       .toBe(true);
-    // The open row grows the card: the captain scrolls it once it has come
+    // The open row grows the card: the person scrolls it once it has come
     // to rest (docs/e2e-contracts.md).
     await stageAtRest(page);
     const top = await wheelToRest(page, scroller());
@@ -204,7 +204,7 @@ test("paging away from a past card and back keeps its reading place", async () =
     id: "past-long",
     taskId: task.id,
     title: "Long past review",
-    author: "firstmate",
+    author: "gm",
     priority: 50,
     meta: "harbour",
     body: long("Past review"),
@@ -213,7 +213,7 @@ test("paging away from a past card and back keeps its reading place", async () =
     actions: [],
   });
   store.resolve("past-long", "close");
-  tasks.close(task.id, { status: "done", reason: "answered", actor: "captain", text: "answered" });
+  tasks.close(task.id, { status: "done", reason: "answered", actor: "person", text: "answered" });
   db.close();
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -233,7 +233,7 @@ test("paging away from a past card and back keeps its reading place", async () =
     // Playwright reads it as visible at opacity 0: until its body draws, the
     // stage keeps the record's drawing in front of it behind a shield, which
     // takes a wheel turn aimed at the past card even once its body can scroll
-    // (docs/e2e-contracts.md). The captain scrolls it once it has come to rest.
+    // (docs/e2e-contracts.md). The person scrolls it once it has come to rest.
     await stageAtRest(page);
     const scroller = () => cardScroller(page);
     await expect

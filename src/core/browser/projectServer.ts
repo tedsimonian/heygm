@@ -13,7 +13,7 @@ import { projectFile } from "../workspace/projectPage";
  * after the page opened is there on the next load. A request that does not
  * name this server's own address as its host is refused, so a page
  * elsewhere cannot reach it by another name. The browser registers its
- * origin like one the crewmate opened, and the server closes with it.
+ * origin like one the helper opened, and the server closes with it.
  */
 export type ProjectServer = {
   /** `http://127.0.0.1:<port>`: where the folder's files are. */
@@ -22,7 +22,7 @@ export type ProjectServer = {
   close: () => void;
 };
 
-const CONTENT_TYPES: Record<string, string> = {
+export const CONTENT_TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".htm": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",

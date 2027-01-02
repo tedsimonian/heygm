@@ -19,16 +19,11 @@
 # tap. The caveats are the one-paragraph alpha notice and the channel's own
 # paragraph.
 #
-# NAMES=firstmate writes Firstmate 3000's cask of the channel instead, as the
-# old-cask switch publishes it: it installs HeyGM for the people who
-# installed Firstmate 3000 (docs/alpha.md "The old-cask switch").
-#
 # The typed producer is src/core/update/tapPublication.ts, run through
 # scripts/tap-publication.ts; this wrapper keeps the release workflow's
 # interface.
 #
-# Environment: VERSION, SHA256, DOWNLOAD_URL, CHANNEL (optional, stable),
-# NAMES (optional, heygm)
+# Environment: VERSION, SHA256, DOWNLOAD_URL, CHANNEL (optional, stable)
 set -euo pipefail
 
 : "${VERSION:?Missing VERSION}"

@@ -10,7 +10,7 @@ import { newerRound, sentAsMessage } from "@shared/conversation";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { LastTurn } from "@shared/lastTurn";
-import { CAPTAIN_COMMAND } from "@shared/through";
+import { PERSON_COMMAND } from "@shared/through";
 import {
   type KeyboardEvent,
   useCallback,
@@ -38,7 +38,7 @@ import {
   keptConversationVisit,
   useConversationReads,
 } from "./conversationVisit";
-import { MateMark } from "./LastTurn";
+import { GmMark } from "./LastTurn";
 import { conversationHeading } from "./lastTurnWords";
 import { conversationFocus, focusHoldsBack, useProjectFocus } from "./projectFocus";
 import type { ConversationEntry, ConversationView } from "./stack";
@@ -47,13 +47,13 @@ import { replyText } from "./takeBack";
 import "./conversation.css";
 
 /**
- * The conversation (INF-6337's plan, the captain's Approve and build;
- * docs/composer.md "The conversation"): everything the captain did directly
- * - their messages and the first mate's replies, their presses of a card's
+ * The conversation (a plan, the person's Approve and build;
+ * docs/composer.md "The conversation"): everything the person did directly
+ * - their messages and the GM's replies, their presses of a card's
  * buttons and the lines they typed under cards - oldest at the top, the
  * newest at the foot, read a page at a time from the core
- * (`inf:conversation:thread`). Its Cards view lists the cards waiting on
- * them, then the cards they answered. Reading it tells the first mate
+ * (`gm:conversation:thread`). Its Cards view lists the cards waiting on
+ * them, then the cards they answered. Reading it tells the GM
  * nothing. Under a project focus the core reads only that project's rounds
  * and those about no project, and Waiting on you holds back the cards the
  * stack holds back (docs/project-focus.md).
@@ -136,7 +136,7 @@ function fallbackRounds(turn: LastTurn | null): ConversationRound[] {
 /** Where a reader is brought: the newest end, the strip's older message, a pressed round, or the Cards view's top (only a view press sets that). */
 type Landing = "newest" | "older" | "top" | { round: string };
 
-/** Where switching to a view brings the reader: Everything at its newest round, Cards at the cards waiting on the captain. */
+/** Where switching to a view brings the reader: Everything at its newest round, Cards at the cards waiting on the person. */
 const VIEW_START: Record<ConversationView, Landing> = { everything: "newest", cards: "top" };
 
 function landingOf(entry: ConversationEntry): Landing {
@@ -146,7 +146,7 @@ function landingOf(entry: ConversationEntry): Landing {
 
 /**
  * Marks the round an open landed on, and only it; conversation.css outlines
- * it for a moment (INF-6337's plan: "outlined for a moment"). The mark is
+ * it for a moment (a plan: "outlined for a moment"). The mark is
  * set again, not kept, so landing on the same round twice outlines it twice.
  */
 function landOn(node: HTMLElement): void {
@@ -197,7 +197,7 @@ function stepTiles(event: KeyboardEvent<HTMLButtonElement>): void {
   if (to) focusWithRing(to);
 }
 
-/** A card the captain acted on, drawn small: its kind's chip, its title and its task's key. */
+/** A card the person acted on, drawn small: its kind's chip, its title and its task's key. */
 function CardTile({
   card,
   onOpen,
@@ -237,12 +237,12 @@ function You({
   words: string;
   /** A live turn's words in their inks, drawn in place of `words`; none yet, its mark stands alone. */
   parts?: readonly TurnPart[] | undefined;
-  /** The captain is heard and no word of theirs is written yet: the mark's bars move. */
+  /** The person is heard and no word of theirs is written yet: the mark's bars move. */
   hearing?: boolean;
   through?: boolean;
-  /** The captain said it on a call (docs/live-voice.md): the voice mark stands before the words. */
+  /** The person said it on a call (docs/live-voice.md): the voice mark stands before the words. */
   spoken?: boolean;
-  /** The captain took it back: struck, after a quiet Reverted mark. */
+  /** The person took it back: struck, after a quiet Reverted mark. */
   takenBack?: boolean;
   /** The words of the message it replaced, folded under an Edited mark. */
   replaces?: string | undefined;
@@ -256,7 +256,7 @@ function You({
       <div className="conversation-you">
         {through && (
           <span className="conversation-through">
-            {m.shellLastTurnFromCommand({ command: CAPTAIN_COMMAND })}
+            {m.shellLastTurnFromCommand({ command: PERSON_COMMAND })}
           </span>
         )}
         {takenBack && (
@@ -293,23 +293,23 @@ function You({
   );
 }
 
-function Mate({
+function Gm({
   words,
   problem = false,
   working = false,
-  who = "firstmate",
+  who = "gm",
 }: {
   words: string | null;
   problem?: boolean;
   working?: boolean;
-  who?: "firstmate" | "crewmate";
+  who?: "gm" | "helper";
 }) {
   return (
-    <div className="conversation-mate" data-conversation-mate={who}>
-      {who === "firstmate" ? (
-        <MateMark working={working} />
+    <div className="conversation-gm" data-conversation-gm={who}>
+      {who === "gm" ? (
+        <GmMark working={working} />
       ) : (
-        <span className="conversation-crew">{m.shellConversationCrewmate()}</span>
+        <span className="conversation-studio">{m.shellConversationHelper()}</span>
       )}
       <div
         className="conversation-words"
@@ -330,14 +330,14 @@ function TurnView({
 }: {
   parts: readonly MessageRound[];
   live: DrawnTurn | undefined;
-  /** The first mate works on the turn's newest message. */
+  /** The GM works on the turn's newest message. */
   working: boolean;
 }) {
   const standing = parts.filter((part) => !part.takenBack);
   const takenBack = parts.length > 0 && standing.length === 0;
   const spoken = live && !takenBack ? turnWords(live.turn) : null;
   const line = live ? turnLine(live) : null;
-  // A request the captain took back says nothing beside one that stands.
+  // A request the person took back says nothing beside one that stands.
   const said = takenBack ? parts : standing;
   const replies = said.flatMap((part) => (part.reply ? [{ id: part.id, reply: part.reply }] : []));
   const busy = live ? live.turn.working : working;
@@ -355,7 +355,7 @@ function TurnView({
         />
       )}
       {replies.map(({ id, reply }, index) => (
-        <Mate
+        <Gm
           key={id}
           words={replyText(reply, reply.words ?? reply.text)}
           problem={reply.problem === true}
@@ -363,9 +363,9 @@ function TurnView({
         />
       ))}
       {replies.length > 0 ? null : line && line.kind !== "working" ? (
-        <Mate words={line.text} working={working} />
+        <Gm words={line.text} working={working} />
       ) : busy ? (
-        <Mate words={null} working />
+        <Gm words={null} working />
       ) : null}
     </>
   );
@@ -378,7 +378,7 @@ function RoundView({
   onOpen,
 }: {
   round: ConversationRound;
-  /** The first mate works on this message: its mark spins, and the working words stand in for a reply. */
+  /** The GM works on this message: its mark spins, and the working words stand in for a reply. */
   working: boolean;
   writing: string | null;
   onOpen: (cardId: string) => void;
@@ -397,13 +397,13 @@ function RoundView({
           files={round.files}
         />
         {reply ? (
-          <Mate
+          <Gm
             words={replyText(reply, reply.words ?? reply.text)}
             problem={reply.problem === true}
             working={working}
           />
         ) : working ? (
-          <Mate words={writing} working />
+          <Gm words={writing} working />
         ) : null}
       </>
     );
@@ -433,15 +433,15 @@ function RoundView({
         files={round.files}
       />
       {answer ? (
-        <Mate words={answer.text} who={answer.who} />
+        <Gm words={answer.text} who={answer.who} />
       ) : reply ? (
-        <Mate
+        <Gm
           words={replyText(reply, reply.words ?? reply.text)}
           problem={reply.problem === true}
           working={working}
         />
       ) : working ? (
-        <Mate words={null} working />
+        <Gm words={null} working />
       ) : null}
     </>
   );
@@ -473,7 +473,7 @@ function Everything({
   shown: readonly Shown[];
   newestMessage: string | undefined;
   busy: boolean;
-  /** The answer to the newest message so far, while the first mate writes it. */
+  /** The answer to the newest message so far, while the GM writes it. */
   writing: string | null;
   onOpen: (cardId: string) => void;
   drawn: DrawnRounds;
@@ -542,7 +542,7 @@ function Everything({
 
 type Answered = { card: RoundCard; at: number; words: string };
 
-/** The cards the captain answered, newest first, each once with its newest act. */
+/** The cards the person answered, newest first, each once with its newest act. */
 function answeredCards(rounds: readonly ConversationRound[], waiting: ReadonlySet<string>) {
   const seen = new Set<string>();
   const answered: Answered[] = [];
@@ -625,7 +625,7 @@ export function ConversationCard({
   entry: ConversationEntry;
   width: number | string;
   onDrawn?: () => void;
-  /** Whether this copy is the one the captain reads, not an unseen one, such as a drawing on its way out. */
+  /** Whether this copy is the one the person reads, not an unseen one, such as a drawing on its way out. */
   shown?: boolean;
   /**
    * Whether its head draws the corner's buttons: in its own column where it
@@ -643,8 +643,8 @@ export function ConversationCard({
   const turn = useShellStore((s) => s.lastTurn);
   const seq = useShellStore((s) => s.lastTurnSeq);
   const replySeq = useShellStore((s) => s.lastTurnReplySeq);
-  const busy = useShellStore((s) => s.firstmateBusy);
-  const writing = useShellStore((s) => s.firstmateWriting);
+  const busy = useShellStore((s) => s.gmBusy);
+  const writing = useShellStore((s) => s.gmWriting);
   const cards = useShellStore((s) => s.cards);
   const [view, setView] = useState<ConversationView>(entry.view ?? "everything");
   // A visit read under another focus holds other rounds: read afresh.
@@ -750,8 +750,8 @@ export function ConversationCard({
     if (entry.view) setView(entry.view);
   }, [entry]);
 
-  // The newest page, read again whenever something the captain did or the
-  // first mate said may have added a round; rounds read earlier stay. A new
+  // The newest page, read again whenever something the person did or the
+  // GM said may have added a round; rounds read earlier stay. A new
   // focus starts the reading over, since the rounds read hold other projects.
   // biome-ignore lint/correctness/useExhaustiveDependencies: each is a sign of a new round, read by id
   useEffect(() => {
@@ -908,7 +908,7 @@ export function ConversationCard({
     return () => element.removeEventListener("scroll", onScroll);
   }, [view, readEarlier]);
 
-  // Cards waiting on the captain: every live card the stack shows, those put
+  // Cards waiting on the person: every live card the stack shows, those put
   // aside included, newest first. A card its author ended, or one still
   // waiting on its author's first close-out, waits on nothing of theirs.
   const waiting = cards
@@ -950,7 +950,7 @@ export function ConversationCard({
     return (
       <div
         ref={bodyRef}
-        className="fm-side-messages"
+        className="gm-side-messages"
         role="log"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a scroller the arrow keys read
         tabIndex={0}

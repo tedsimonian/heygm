@@ -6,20 +6,20 @@ import { isAppToolCommand } from "./appToolRegistry";
 import { withAppToolWords } from "./appToolWords";
 import { type AssetsOp, assetsAxi } from "./assetCommands";
 import { browserAxi } from "./browserCommands";
-import { captainAxi, withRenamedNotice } from "./captainCommands";
 import { runTaskAxiCli, type TaskAxiCli } from "./cli";
 import { type FeedbackOp, feedbackAxi } from "./feedbackCommands";
 import { type FilesOp, filesAxi } from "./fileCommands";
 import { integrationsAxi } from "./integrationCommands";
 import { type LoadOp, loadAxi } from "./loadCommands";
+import { personAxi, withRenamedNotice } from "./personCommands";
 import type {
   AxiChildMessage,
   AxiParentMessage,
   AxiRunMessage,
   BrowserOp,
-  CaptainOp,
   InboxOp,
   IntegrationOp,
+  PersonOp,
 } from "./protocol";
 import { type SecretsOp, secretsAxi } from "./secretsCommands";
 import { type StopsOp, stopsAxi } from "./stopCommands";
@@ -78,7 +78,7 @@ type Connection = {
       | BrowserOp
       | IntegrationOp
       | InboxOp
-      | CaptainOp
+      | PersonOp
       | SecretsOp
       | LoadOp
       | FilesOp
@@ -97,9 +97,9 @@ const TOOLS: Record<
   "heygm-browser-axi": browserAxi as never,
   "heygm-integrations-axi": integrationsAxi as never,
   "heygm-secrets-axi": secretsAxi as never,
-  [HEYGM_COMMAND]: captainAxi as never,
-  // The old name, until the captain retires it: the same command, with a notice.
-  [INBOX_COMMAND]: captainAxi as never,
+  [HEYGM_COMMAND]: personAxi as never,
+  // The old name, until the person retires it: the same command, with a notice.
+  [INBOX_COMMAND]: personAxi as never,
   "heygm-load-axi": loadAxi as never,
   "heygm-files-axi": filesAxi as never,
   "heygm-stops-axi": stopsAxi as never,

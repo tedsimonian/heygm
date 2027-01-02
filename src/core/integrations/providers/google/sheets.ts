@@ -6,11 +6,11 @@ import { answer, DRIVE_READ_CHARS, fileIdSchema } from "./drive";
 import { GoogleAsksToConfirm, type GoogleTool } from "./mcp";
 
 /**
- * Sheets on the Google row (docs/integrations.md, "Google"; INF-6447 piece
+ * Sheets on the Google row (docs/integrations.md, "Google"; an earlier task piece
  * 2): read a spreadsheet's tabs or a range, make a spreadsheet, set cells
  * and add rows. A new spreadsheet is made by Drive's MCP server; everything
  * else goes through Sheets' MCP server. Every change waits for the
- * captain's approval; no action deletes, clears, moves or shares.
+ * person's approval; no action deletes, clears, moves or shares.
  */
 
 /** The most rows one change writes, and cells in a row: a few thousand rows of a working tracker. */
@@ -19,7 +19,7 @@ const MOST_CELLS_A_ROW = 200;
 /** The most tabs a new spreadsheet is made with. */
 const MOST_TABS = 20;
 
-// i18n-exempt: served to the crew, which stays English
+// i18n-exempt: served to the studio, which stays English
 const oneLine = (most: number) =>
   z
     .string()
@@ -38,7 +38,7 @@ export const SHEETS_ACTIONS: readonly IntegrationActionSpec[] = [
     name: "read_sheet",
     label: "Read a Google Sheet",
     effect: "reads",
-    // i18n-exempt: served to the crew, which stays English
+    // i18n-exempt: served to the studio, which stays English
     description: `Read a Google Sheet by its id. Without range, the answer lists its tabs, each with its rows and columns. With range in A1 notation (Budget!A1:D40; the first tab when no tab is named), it answers the cells' values as the sheet shows them, row by row, with empty trailing cells left out, cut after ${servedNumber(DRIVE_READ_CHARS)} characters, when cut says so.`,
     input: z.strictObject({ id: fileIdSchema, range: rangeSchema.optional() }),
   },
@@ -47,7 +47,7 @@ export const SHEETS_ACTIONS: readonly IntegrationActionSpec[] = [
     label: "Create a Google Sheet",
     effect: "changes",
     scope: newGoogleFileScope("spreadsheet"),
-    // i18n-exempt: served to the crew, which stays English
+    // i18n-exempt: served to the studio, which stays English
     description: `Create a Google Sheet named title, at the top of My Drive or in folder, a folder's id from search_files. tabs names its tabs in order (one tab when omitted). rows fill the first tab from A1, entered as if typed, so numbers, dates and formulas starting with = are read as such; each cell is text, a number, true or false, or null to leave it empty. The answer names the new sheet's id and link. Its approval state controls whether the host asks.`,
     input: z
       .strictObject({
@@ -58,7 +58,7 @@ export const SHEETS_ACTIONS: readonly IntegrationActionSpec[] = [
       })
       .refine(
         (v) => !v.tabs || new Set(v.tabs.map((tab) => tab.toLowerCase())).size === v.tabs.length,
-        // i18n-exempt: served to the crew, which stays English
+        // i18n-exempt: served to the studio, which stays English
         { message: "each tab needs its own name" },
       ),
   },
@@ -67,7 +67,7 @@ export const SHEETS_ACTIONS: readonly IntegrationActionSpec[] = [
     label: "Update cells in a Google Sheet",
     effect: "changes",
     scope: googleFileScope("spreadsheet"),
-    // i18n-exempt: served to the crew, which stays English
+    // i18n-exempt: served to the studio, which stays English
     description:
       "Set the cells of a range in a Google Sheet by its id: range in A1 notation (Budget!B2:D4) and rows of values from its top left cell. entered is typed when omitted, which reads each value as if typed, so numbers, dates and formulas starting with = become such; exact keeps each value as given, so =1+1 and 0012 stay text. A cell is text, a number, true or false, or null to leave it as it is. The answer names the range changed and how many cells. Its approval state controls whether the host asks, for each spreadsheet.",
     input: z.strictObject({
@@ -82,7 +82,7 @@ export const SHEETS_ACTIONS: readonly IntegrationActionSpec[] = [
     label: "Add rows to a Google Sheet",
     effect: "changes",
     scope: googleFileScope("spreadsheet"),
-    // i18n-exempt: served to the crew, which stays English
+    // i18n-exempt: served to the studio, which stays English
     description:
       "Add rows to a Google Sheet by its id, right after the last filled row of the table found in tab (a tab's name) or range (A1 notation); name one. Nothing already there is overwritten. Each value is entered as if typed, so numbers, dates and formulas starting with = are read as such; update_cells with entered exact sets text such as 0012 after. A cell is text, a number, true or false, or null to leave it empty. The answer names the range the rows went into. Its approval state controls whether the host asks, for each spreadsheet.",
     input: z
@@ -93,7 +93,7 @@ export const SHEETS_ACTIONS: readonly IntegrationActionSpec[] = [
         rows: rowsSchema,
       })
       .refine((v) => (v.tab === undefined) !== (v.range === undefined), {
-        // i18n-exempt: served to the crew, which stays English
+        // i18n-exempt: served to the studio, which stays English
         message: "name exactly one of tab or range",
       }),
   },
@@ -214,7 +214,7 @@ export async function runSheetsAction(
         ...(v.folder ? { folder: v.folder } : {}),
       };
       // The sheet now exists: a later step that fails is answered beside it. One
-      // Google stops to ask about goes to the captain, and the retry their answer
+      // Google stops to ask about goes to the person, and the retry their answer
       // runs takes create_file's answer from this run (`GoogleRun`), so it makes no second sheet.
       try {
         if (v.tabs) {
@@ -253,7 +253,7 @@ export async function runSheetsAction(
         if (error instanceof GoogleAsksToConfirm) throw error;
         return answer({
           ...named,
-          // i18n-exempt: words served to the crew, which stay English
+          // i18n-exempt: words served to the studio, which stay English
           incomplete: `The spreadsheet was made, but its tabs and rows were not all added: ${error instanceof Error ? error.message : String(error)} update_cells and append_rows can fill the tabs it has; a missing tab is added in Google Sheets.`,
         });
       }

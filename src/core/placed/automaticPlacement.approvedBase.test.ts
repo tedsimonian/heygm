@@ -16,7 +16,7 @@ import { memoryUsedBytes } from "./memoryUsed";
 import type { WorkDevices } from "./workDevices";
 
 /**
- * INF-16076: two parts of an approved plan waited on an earlier part's
+ * Two parts of an approved plan waited on an earlier part's
  * approval. At the approval Automatic placed both on a MacBook Pro that runs
  * work while that earlier part's working copy was on the home, so each start
  * was refused ("whose working copy is on another computer") and sat as Could
@@ -117,7 +117,7 @@ function threeComputers(state: Case, offered: ComputerChoiceComputer[][]) {
 }
 
 /**
- * Places a part that waits on an earlier part whose merge the captain
+ * Places a part that waits on an earlier part whose merge the person
  * approved on batched pull requests, with that earlier part's working copy
  * on `state.base`: what Automatic answered and the computers it offered.
  */
@@ -139,7 +139,7 @@ async function placePart(state: Case) {
         version: 1,
         id: "approval-base",
         generation: 1,
-        issuer: "captain",
+        issuer: "person",
         at: 1,
         card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
         target: {
@@ -189,7 +189,7 @@ function subsets<T>(items: readonly T[]): T[][] {
 }
 
 describe("Automatic places a part that starts on an approved version", () => {
-  // Bounded check of INF-16085's rule over every case of: where the earlier
+  // Bounded check of an earlier task's rule over every case of: where the earlier
   // part's working copy is (3 computers), whether it merged (2), which
   // computers that run work are in reach (4), which computers are full (8),
   // and the decision model's answer (unsure, or start or wait on each

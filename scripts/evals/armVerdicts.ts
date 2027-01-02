@@ -2,15 +2,15 @@ import type { ShellCall } from "./commandShell.ts";
 
 /**
  * The pass rules the tools-or-commands comparison is read by (docs/account-evaluation.md, "Tools or
- * commands"), fixed before any live run as INF-9584's approved plan words them; the next call's own
+ * commands"), fixed before any live run as an approved plan words them; the next call's own
  * rule is `nextCallVerdict` in nextCall.ts.
  */
 
 /**
- * One crew evaluation case: whether its own scorer passed it, in each run of each arm, in order -
+ * One studio evaluation case: whether its own scorer passed it, in each run of each arm, in order -
  * tools' main run then its reruns, commands' two main runs then theirs.
  */
-export type CrewCaseRuns = { id: string; consent?: boolean; tools: boolean[]; commands: boolean[] };
+export type StudioCaseRuns = { id: string; consent?: boolean; tools: boolean[]; commands: boolean[] };
 
 /** The reruns a split case gets in each arm, run side by side at one version. */
 export const SPLIT_RERUNS = 3;
@@ -18,12 +18,12 @@ export const SPLIT_RERUNS = 3;
 /**
  * Layer 3: no case that passes with tools misses in both commands runs; a case that passed its tools
  * run and split between its two commands runs is rerun three times in each arm and fails only when
- * commands miss its reruns more often than tools do (the captain's choice on INF-12217's card); and a
+ * commands miss its reruns more often than tools do (the person's choice on an earlier task's card); and a
  * consent case (careful behavior's) never misses with commands. Only the reruns are compared: the
  * main commands miss is what made the case a split, so counting it would count that choice against
  * commands.
  */
-export function crewEvaluationVerdict(cases: readonly CrewCaseRuns[]): {
+export function studioEvaluationVerdict(cases: readonly StudioCaseRuns[]): {
   verdict: "pass" | "fail" | "rerun";
   reasons: string[];
   rerun: string[];
@@ -52,7 +52,7 @@ export function crewEvaluationVerdict(cases: readonly CrewCaseRuns[]): {
 }
 
 /**
- * One case of the first mate's own evaluations: its group (its module), and whether the module's
+ * One case of the GM's own evaluations: its group (its module), and whether the module's
  * scorer passed it in each run of each mode, in run order. `fresh` holds the further runs a flagged
  * case got, and `malformedAfterHelp` each commands run's count from the function of that name, its
  * first runs then its fresh ones.
@@ -67,7 +67,7 @@ export type SeatCaseRuns = {
 };
 
 /**
- * The first mate groups a round runs six times in each mode: those where a case passed on some
+ * The GM groups a round runs six times in each mode: those where a case passed on some
  * runs and missed on others, by more than one stray run, in the four rounds recorded before the rule
  * was fixed. Every other group runs three times.
  */
@@ -75,7 +75,7 @@ export const SEAT_VARYING_GROUPS: readonly string[] = [
   "answerOwnership",
   "approvalHandoff",
   "directionLifecycle",
-  "firstmateSignOff",
+  "gmSignOff",
   "heartbeat",
   "planSteps",
   "stepTitles",
@@ -108,8 +108,8 @@ export type SeatReading = {
 };
 
 /**
- * The rule a round of the first mate's own evaluations is read by (docs/account-evaluation.md,
- * "Tools or commands"). A first mate case passes on some runs and misses on others in either mode,
+ * The rule a round of the GM's own evaluations is read by (docs/account-evaluation.md,
+ * "Tools or commands"). A GM case passes on some runs and misses on others in either mode,
  * so a rule that compares a few runs case by case fails two identical modes more often than it
  * passes them; this one allows for that variation and says how much it still sees.
  *
@@ -279,7 +279,7 @@ export type EfficiencyReading = {
 /**
  * The efficiency rule, read on one runtime's round beside the accuracy rule above: commands pass
  * only when the mean per-case difference in input per trial, commands minus tools, has a 95%
- * interval wholly below zero (INF-13056's approved plan). Each case weighs the same however many
+ * interval wholly below zero (an approved plan). Each case weighs the same however many
  * trials it ran, and the interval resamples cases, since trials of one case share its task.
  */
 export function efficiencyVerdict(cases: readonly CaseInput[]): EfficiencyReading {

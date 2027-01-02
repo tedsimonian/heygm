@@ -1,9 +1,9 @@
-import type { CrewSpeed } from "@shared/crewSpeed";
 import * as m from "@shared/i18n/messages.generated";
 import type { ReasoningPick, Slot, SlotModelView } from "@shared/modelSlots";
 import { offeringKey, SLOTS } from "@shared/modelSlots";
 import { reasoningWord } from "@shared/reasoning";
 import { levelDefaultReasoning } from "@shared/routingPolicy";
+import type { StudioSpeed } from "@shared/studioSpeed";
 import type React from "react";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -51,7 +51,7 @@ const SLOT_HINT: Record<Slot, () => string> = {
 /**
  * What an empty level's work does instead. On demand is the one that never
  * falls lower on its own: an ask for it waits until an on demand model can
- * serve it or the captain starts it lower (docs/architecture.md §6, "Degradation").
+ * serve it or the person starts it lower (docs/architecture.md §6, "Degradation").
  */
 const EMPTY_HINT: Record<Slot, () => string> = {
   premium: m.settingsLevelsEmptyPremium,
@@ -170,7 +170,7 @@ function pillNote(model: SlotModelView): string | undefined {
  */
 function pillName(inside: Element, key: string, level: LevelTarget | null): HTMLElement | null {
   const board = inside.closest("[data-models-board]");
-  const name = `[data-model-row="${CSS.escape(key)}"] > .fm-models-chip-name`;
+  const name = `[data-model-row="${CSS.escape(key)}"] > .gm-models-chip-name`;
   return (
     (level && board?.querySelector<HTMLElement>(`[data-slot-group="${level}"] ${name}`)) ||
     (board?.querySelector<HTMLElement>(name) ?? null)
@@ -204,7 +204,7 @@ export function ModelLevels({
   onTogglePin: (model: SlotModelView) => void;
   /** Resolves false when the write was refused, so a move stops after its first half. */
   onSetSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<boolean>;
-  onSetSpeed?: (key: string, speed: CrewSpeed) => Promise<boolean>;
+  onSetSpeed?: (key: string, speed: StudioSpeed) => Promise<boolean>;
   onSetReasoning?: (key: string, slot: Slot, value: ReasoningPick | null) => Promise<boolean>;
 }) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
@@ -360,13 +360,13 @@ export function ModelLevels({
       <>
         {parts.provider && <span>{parts.provider}</span>}
         {(parts.label || isPinned(model)) && (
-          <span className="fm-models-chip-label">
+          <span className="gm-models-chip-label">
             {parts.label}
             {isPinned(model) ? " ✱" : ""}
           </span>
         )}
-        {model.place && <span className="fm-models-place">{model.place}</span>}
-        {model.isNew && <span className="fm-models-new">{m.settingsLevelsNew()}</span>}
+        {model.place && <span className="gm-models-place">{model.place}</span>}
+        {model.isNew && <span className="gm-models-new">{m.settingsLevelsNew()}</span>}
       </>
     );
   };
@@ -377,14 +377,14 @@ export function ModelLevels({
     return (
       <span
         key={key}
-        className="fm-models-chip"
+        className="gm-models-chip"
         data-model-row={key}
         data-selected={selectedKey === key ? "" : undefined}
         data-pinned={pinned ? "" : undefined}
         data-picked={drag?.key === key && drag.from === level ? "" : undefined}
       >
         <PillName
-          className="fm-models-chip-name"
+          className="gm-models-chip-name"
           aria-label={pinned ? `${model.label} ✱` : model.label}
           words={
             model.isNew
@@ -415,7 +415,7 @@ export function ModelLevels({
         </PillName>
         {level !== "off" && (
           <PillRemove
-            className="fm-models-chip-x"
+            className="gm-models-chip-x"
             aria-label={m.settingsLevelsPillRemove({
               model: model.label,
               level: levelList([level]),
@@ -432,7 +432,7 @@ export function ModelLevels({
 
   const dropHint = (plan: DropPlan | null) =>
     plan && (
-      <span className="fm-models-drop" data-drop-hint="">
+      <span className="gm-models-drop" data-drop-hint="">
         {plan.label}
       </span>
     );
@@ -479,7 +479,7 @@ export function ModelLevels({
           {model.providerLabel}
         </span>
         <span
-          className="fm-models-mono"
+          className="gm-models-mono"
           style={{ fontSize: "var(--text-sm)", flex: 1, minWidth: 0 }}
         >
           {model.label}
@@ -493,14 +493,14 @@ export function ModelLevels({
     return (
       <div
         key={slot}
-        className="fm-models-lane"
+        className="gm-models-lane"
         data-slot-group={slot}
         data-drop-level={slot}
         data-drop={plan?.kind}
       >
-        <div className="fm-models-lane-head">
+        <div className="gm-models-lane-head">
           <SlotBadge slot={slot} />
-          <span className="fm-models-hint">
+          <span className="gm-models-hint">
             {SLOT_HINT[slot]()}
             <br />
             {m.settingsLevelsDefaultReasoning({
@@ -512,7 +512,7 @@ export function ModelLevels({
             size="sm"
             disabled={addableModels.length === 0 && byName.length === 0}
             aria-expanded={pickerOpen}
-            aria-controls={`fm-slot-picker-${slot}`}
+            aria-controls={`gm-slot-picker-${slot}`}
             onClick={() => {
               setAddingTo(pickerOpen ? null : slot);
               setPickerQuery("");
@@ -521,23 +521,23 @@ export function ModelLevels({
             {m.settingsLevelsAddModel()}
           </Button>
         </div>
-        <div className="fm-models-chips">
+        <div className="gm-models-chips">
           {rows.map((model) => (
-            <div key={offeringKey(model)} className="fm-models-reasoning-row">
+            <div key={offeringKey(model)} className="gm-models-reasoning-row">
               {pill(model, slot)}
               <ReasoningControl model={model} slot={slot} onSave={onSetReasoning} />
             </div>
           ))}
           {rows.length === 0 && !plan && (
-            <span className="fm-models-hint">{EMPTY_HINT[slot]()}</span>
+            <span className="gm-models-hint">{EMPTY_HINT[slot]()}</span>
           )}
           {dropHint(plan)}
         </div>
         {pickerOpen && (
           <fieldset
-            id={`fm-slot-picker-${slot}`}
+            id={`gm-slot-picker-${slot}`}
             aria-label={m.settingsLevelsPickerLabel({ level: levelList([slot]) })}
-            className="fm-subs-scroll"
+            className="gm-subs-scroll"
             style={{
               border: 0,
               borderTop: "1px solid var(--line-1)",
@@ -573,7 +573,7 @@ export function ModelLevels({
             {moreMatches.length > 0 && (
               <>
                 <span
-                  className="fm-models-label"
+                  className="gm-models-label"
                   style={{ padding: "var(--space-2) var(--space-2) var(--space-1)" }}
                 >
                   {m.settingsLevelsPickerMore()}
@@ -582,7 +582,7 @@ export function ModelLevels({
               </>
             )}
             {query && listedMatches.length === 0 && moreMatches.length === 0 && (
-              <div className="fm-models-hint" style={{ padding: "var(--space-1) var(--space-2)" }}>
+              <div className="gm-models-hint" style={{ padding: "var(--space-1) var(--space-2)" }}>
                 {m.settingsLevelsPickerNone()}
               </div>
             )}
@@ -596,7 +596,7 @@ export function ModelLevels({
     const key = offeringKey(model);
     return (
       <aside
-        className="fm-models-panel"
+        className="gm-models-panel"
         data-model-panel={key}
         aria-label={m.settingsLevelsPanelLabel({ model: model.label })}
         onKeyDown={(event) => {
@@ -607,8 +607,8 @@ export function ModelLevels({
           pillName(event.currentTarget, key, openedFrom.current)?.focus();
         }}
       >
-        <div className="fm-models-panel-head">
-          <div className="fm-models-panel-name">
+        <div className="gm-models-panel-head">
+          <div className="gm-models-panel-name">
             <span>{model.providerLabel}</span>
             <span>{model.label}</span>
           </div>
@@ -621,13 +621,13 @@ export function ModelLevels({
             ×
           </IconButton>
         </div>
-        <p className="fm-models-panel-used">{usedLine(model)}</p>
+        <p className="gm-models-panel-used">{usedLine(model)}</p>
         <fieldset
           aria-label={m.settingsLevelsPanelLevels()}
-          className="fm-models-checks"
+          className="gm-models-checks"
           style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}
         >
-          <span className="fm-models-label">{m.settingsLevelsPanelLevels()}</span>
+          <span className="gm-models-label">{m.settingsLevelsPanelLevels()}</span>
           {SLOTS.map((slot) => {
             const used = model.slots.includes(slot);
             return (
@@ -641,21 +641,21 @@ export function ModelLevels({
                   model: model.label,
                   level: levelList([slot]),
                 })}
-                className="fm-models-check"
+                className="gm-models-check"
                 style={{ "--level": SLOT_COLOR[slot] } as React.CSSProperties}
                 onClick={() => void onSetSlotMembership(key, slot, !used)}
               >
-                <span className="fm-models-box" />
+                <span className="gm-models-box" />
                 <SlotBadge slot={slot} />
               </button>
             );
           })}
         </fieldset>
         <SpeedControl model={model} onSave={onSetSpeed} />
-        <div className="fm-models-panel-row">
+        <div className="gm-models-panel-row">
           <div>
             <span>
-              {m.settingsLevelsAlwaysUse()} <span className="fm-models-star">✱</span>
+              {m.settingsLevelsAlwaysUse()} <span className="gm-models-star">✱</span>
             </span>
             <span>{m.settingsLevelsAlwaysUseNote()}</span>
           </div>
@@ -665,7 +665,7 @@ export function ModelLevels({
             onChange={() => onTogglePin(model)}
           />
         </div>
-        <div className="fm-models-panel-row">
+        <div className="gm-models-panel-row">
           <div>
             <span>{m.settingsLevelsRemoveAll()}</span>
             <span>{removeAllLine(model)}</span>
@@ -688,7 +688,7 @@ export function ModelLevels({
   const second = alwaysUse[1];
   const offPlan = planOver("off");
   const named = (model: SlotModelView) => (
-    <span className="fm-models-mono">{`${providerPrefix(model)} ${model.label}`.trim()}</span>
+    <span className="gm-models-mono">{`${providerPrefix(model)} ${model.label}`.trim()}</span>
   );
   const withModels = (sentence: string) =>
     sentence.split(/(\uE000|\uE001)/).map((part, index) => {
@@ -698,10 +698,10 @@ export function ModelLevels({
     });
 
   return (
-    <div className="fm-models-wrap">
+    <div className="gm-models-wrap">
       {first && (
-        <div className="fm-models-banner" data-models-banner="">
-          <span className="fm-models-star">✱</span>
+        <div className="gm-models-banner" data-models-banner="">
+          <span className="gm-models-star">✱</span>
           <span>{withModels(alwaysUseBanner(FIRST_MARK, second ? SECOND_MARK : undefined))}</span>
           <Button
             variant="ghost"
@@ -714,30 +714,30 @@ export function ModelLevels({
         </div>
       )}
       <div
-        className="fm-models-board"
+        className="gm-models-board"
         data-models-board=""
         data-panel={selected ? "" : undefined}
         data-dragging={drag ? "" : undefined}
       >
-        <div className="fm-models-lanes">
-          <span className="fm-models-hint" id={BOARD_HINT_ID}>
+        <div className="gm-models-lanes">
+          <span className="gm-models-hint" id={BOARD_HINT_ID}>
             {m.settingsLevelsBoardHint({ key: thisDesktop().mac ? "⌥" : "Alt" })}
           </span>
           {SLOTS.map(lane)}
           <div
-            className="fm-models-lane"
+            className="gm-models-lane"
             data-slot-group="off"
             data-drop-level="off"
             data-drop={offPlan?.kind}
           >
-            <div className="fm-models-lane-head">
-              <span className="fm-models-label">{m.settingsLevelsNotInUse()}</span>
-              <span className="fm-models-hint">{m.settingsLevelsNotInUseHint()}</span>
+            <div className="gm-models-lane-head">
+              <span className="gm-models-label">{m.settingsLevelsNotInUse()}</span>
+              <span className="gm-models-hint">{m.settingsLevelsNotInUseHint()}</span>
             </div>
-            <div className="fm-models-chips">
+            <div className="gm-models-chips">
               {notInUse.map((model) => pill(model, "off"))}
               {notInUse.length === 0 && !offPlan && (
-                <span className="fm-models-hint">
+                <span className="gm-models-hint">
                   {/* Unlisted models are in no level either, so never claim all are placed. */}
                   {byName.length > 0
                     ? m.settingsLevelsAllPlacedShown()
@@ -755,7 +755,7 @@ export function ModelLevels({
         createPortal(
           <span
             ref={ghost}
-            className="fm-models-chip fm-models-ghost"
+            className="gm-models-chip gm-models-ghost"
             data-pinned={isPinned(dragged) ? "" : undefined}
             aria-hidden="true"
             style={{
@@ -764,8 +764,8 @@ export function ModelLevels({
               width: press.current?.width,
             }}
           >
-            <span className="fm-models-chip-name">{face(dragged)}</span>
-            {drag.from !== "off" && <span className="fm-models-chip-x">×</span>}
+            <span className="gm-models-chip-name">{face(dragged)}</span>
+            {drag.from !== "off" && <span className="gm-models-chip-x">×</span>}
           </span>,
           document.body,
         )}

@@ -65,13 +65,13 @@ function seeded(seed: number): () => number {
   };
 }
 
-// The record-packs part of INF-9988's plan: a record of 1.39 million small
+// The record-packs part of a plan: a record of 1.39 million small
 // files took 12.7 hours to reach 88%, one file per round trip.
 describe("the record crossing in packs", () => {
   it("sends many small files to an order, each landing whole, with eight orders at most on their way and progress said once per order", async () => {
     const old = oldHome();
-    // Evidence files of a crewmate as a record holds them: a thousand of 40 KB, and five thousand short ones.
-    const evidence = join(old.userData, "crewmates", "task-1", "evidence");
+    // Evidence files of a helper as a record holds them: a thousand of 40 KB, and five thousand short ones.
+    const evidence = join(old.userData, "helpers", "task-1", "evidence");
     mkdirSync(evidence, { recursive: true });
     const written = new Map<string, Buffer>();
     for (let n = 0; n < 1000; n++)
@@ -122,7 +122,7 @@ describe("the record crossing in packs", () => {
     expect(await finished(progress)).toMatchObject({ stage: "moved" });
     const differing = [...written].filter(
       ([name, bytes]) =>
-        !readFileSync(join(to.homeData, "crewmates", "task-1", "evidence", name)).equals(bytes),
+        !readFileSync(join(to.homeData, "helpers", "task-1", "evidence", name)).equals(bytes),
     );
     expect(differing.map(([name]) => name)).toEqual([]);
     // 40 MB and 5,000 more files cross in a few dozen orders, never 6,000.
@@ -147,7 +147,7 @@ describe("the record crossing in packs", () => {
     const move = randomUUID();
     const files = join(to.homeData, "work", HOME_ARRIVING_DIR, move, "files");
     const notes = { path: "knowledge/notes.md", bytes: Buffer.from("# Notes\n") };
-    const turns = { path: "crewmates/task-1/sessions/one.jsonl", bytes: Buffer.from('{"a":1}\n') };
+    const turns = { path: "helpers/task-1/sessions/one.jsonl", bytes: Buffer.from('{"a":1}\n') };
     const damaged = await packOf(
       move,
       [notes, turns],
@@ -237,7 +237,7 @@ describe("the record crossing in packs", () => {
   it("lets the packs on their way end before the destination's folder goes when the move is cancelled during the record copy", async () => {
     const old = oldHome();
     // Forty files of a quarter order each: more packs than may be on their way at once.
-    const evidence = join(old.userData, "crewmates", "task-1", "evidence");
+    const evidence = join(old.userData, "helpers", "task-1", "evidence");
     mkdirSync(evidence, { recursive: true });
     for (let n = 0; n < 40; n++)
       writeFileSync(join(evidence, `run-${n}.log`), randomBytes(PACK_BYTES / 4 - 1));
@@ -324,7 +324,7 @@ describe("the record crossing in packs", () => {
                 0,
                 size,
               );
-        files.push({ path: `crewmates/task-${pick(4)}/evidence/${n}-${pick(1e6)}.bin`, bytes });
+        files.push({ path: `helpers/task-${pick(4)}/evidence/${n}-${pick(1e6)}.bin`, bytes });
       }
       expect(await to.incoming.answer(HOME_PACK_ORDER, [await packOf(move, files)])).toEqual({
         kept: files.length,

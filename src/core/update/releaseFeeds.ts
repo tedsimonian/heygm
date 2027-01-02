@@ -64,7 +64,7 @@ export function versionFeed(text: string, version: string): unknown {
   return JSON.parse(macFeed(manifest));
 }
 
-/** INF-640: verified immutable artifacts first, then one atomic, forward-only channel commit. */
+/** Verified immutable artifacts first, then one atomic, forward-only channel commit. */
 export function releaseFeedFiles(options: {
   currentTargets?: unknown;
   currentBuilds?: unknown;

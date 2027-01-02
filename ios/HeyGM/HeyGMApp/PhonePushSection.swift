@@ -1,8 +1,8 @@
 import HeyGMKit
 import SwiftUI
 
-/// INF-4794: Notifications, saying whether this phone gets a notification for each card while HeyGM is closed,
-/// with iOS's own Settings as the one switch (docs/ios.md, "Card pushes"). INF-14041 gave it its own page under
+/// Notifications, saying whether this phone gets a notification for each card while HeyGM is closed,
+/// with iOS's own Settings as the one switch (docs/ios.md, "Card pushes"). An earlier task gave it its own page under
 /// This phone, whose title names it, so it draws no heading of its own.
 struct PhonePushSection: View {
     let session: ReadOnlySession

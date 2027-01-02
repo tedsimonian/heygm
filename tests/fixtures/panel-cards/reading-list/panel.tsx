@@ -1,5 +1,5 @@
-import type { PanelProps } from "@firstmate/contracts";
-import { Button, Input, MicroLabel, Row } from "@firstmate/ui";
+import type { PanelProps } from "@heygm/contracts";
+import { Button, Input, MicroLabel, Row } from "@heygm/ui";
 import { useEffect, useState } from "react";
 import { notesId, PIECES } from "./pieces";
 
@@ -21,7 +21,7 @@ export default function Panel({ id, cards, asks, store, rail }: PanelProps) {
       }),
     [asks],
   );
-  // Raised on its own, from no click of the captain's: it waits behind.
+  // Raised on its own, from no click of the person's: it waits behind.
   useEffect(
     () =>
       store.subscribe((key) => {

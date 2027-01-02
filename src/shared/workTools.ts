@@ -5,26 +5,26 @@ import {
   stagedChangePresentationSchema,
 } from "./changePresentation";
 import { checkChangeInputSchema } from "./checkRepair";
-import { crewResponseSchema } from "./crewResponses";
-import { CREW_STOP_OWNERS } from "./crewStopOwners";
 import { keptValidationInputSchema } from "./liveValidation";
 import { putOffUntilSchema } from "./putOff";
 import { keptRecoveryWaySchema, workWaitSchema } from "./recovery";
 import { requiredActionRevisionInputSchema } from "./requiredActions";
 import { SQL_LIMITS, sqlAnswerSchema } from "./sql";
+import { studioResponseSchema } from "./studioResponses";
+import { STUDIO_STOP_OWNERS } from "./studioStopOwners";
 import { placedCardAnswerSchema, placedCardSchema } from "./workCards";
 import { asked } from "./workIdentity";
 import { knowledgeReadInputSchema, recordKnowledgeInputSchema } from "./workKnowledge";
 
 /**
- * The crewmate tools a computer that runs work serves by asking its home,
- * each declared once (docs/helper.md, "A crewmate tool there"). An entry is
+ * The helper tools a computer that runs work serves by asking its home,
+ * each declared once (docs/work-mode.md, "A helper tool there"). An entry is
  * one work request: the tool that asks it, the host callback the home
- * answers it with (`slot`, a `CrewmateToolDelegate` member, or a member of
+ * answers it with (`slot`, a `HelperToolDelegate` member, or a member of
  * its knowledge binding), the request fields that callback takes as its
  * arguments in order (`carries`, or `"fields"` for the request's own fields
  * as one object), the request's effect and its shapes. From these the
- * computer's forwarders (src/core/helper/toolCallbacks.ts), the home's
+ * computer's forwarders (src/core/workMode/toolCallbacks.ts), the home's
  * answers (src/core/placed/placedCallbacks.ts), the tools a conversation
  * there serves and the home's limit on each request are derived, and
  * `PlacedToolFieldCoverage` (src/core/session/toolCrossing.ts) fails the build
@@ -36,7 +36,7 @@ export const toolTextSchema = z.object({ text: z.string() });
 
 /**
  * A file one task hands another, by its kept name (`handover-files.md`,
- * INF-992): its sha256's first sixteen digits, then its own name reduced
+ * an earlier task): its sha256's first sixteen digits, then its own name reduced
  * to letters, digits, `_` and `-`, with one extension.
  */
 export const HANDOVER_FILE_NAME = /^[0-9a-f]{16}-[A-Za-z0-9_-]{1,100}\.[A-Za-z0-9]{1,16}$/;
@@ -66,7 +66,7 @@ export type WorkToolRequest = {
 };
 
 export const WORK_TOOL_REQUESTS = {
-  "inf:work:card": {
+  "gm:work:card": {
     tool: "emit_card",
     slot: "onCard",
     carries: ["card"],
@@ -74,7 +74,7 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ card: placedCardSchema }),
     response: placedCardAnswerSchema,
   },
-  "inf:work:close-card": {
+  "gm:work:close-card": {
     tool: "close_card",
     slot: "onCloseCard",
     carries: "fields",
@@ -82,7 +82,7 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ cardId: z.string(), reason: z.string().optional() }),
     response: toolTextSchema,
   },
-  "inf:work:followup": {
+  "gm:work:followup": {
     tool: "file_followup",
     slot: "onFollowup",
     carries: ["input"],
@@ -107,7 +107,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:start-program": {
+  "gm:work:start-program": {
     tool: "start_program",
     slot: "onStartProgram",
     carries: ["input"],
@@ -126,7 +126,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:progress": {
+  "gm:work:progress": {
     tool: "note_progress",
     slot: "onProgress",
     carries: ["text", "plan"],
@@ -145,7 +145,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:report": {
+  "gm:work:report": {
     tool: "report",
     slot: "onReport",
     carries: ["text", "summary", "declared"],
@@ -155,15 +155,15 @@ export const WORK_TOOL_REQUESTS = {
       summary: z.string().optional(),
       declared: z
         .object({
-          responses: z.array(crewResponseSchema).optional(),
+          responses: z.array(studioResponseSchema).optional(),
           validation: keptValidationInputSchema.optional(),
           workWait: workWaitSchema.optional(),
           recoveryWays: z.array(keptRecoveryWaySchema).optional(),
           wait: z.object({ reason: z.string(), cardId: z.string().optional() }).optional(),
           finished: z.boolean().optional(),
-          needsFirstmate: z.string().optional(),
-          /** Where the captain typed the words it passes on (major 15); the home reads them. */
-          captainWordsFrom: z.string().optional(),
+          needsGm: z.string().optional(),
+          /** Where the person typed the words it passes on (major 15); the home reads them. */
+          personWordsFrom: z.string().optional(),
           /** When it looks at its running job again (major 15); the home keeps it. */
           checkBack: z.object({ minutes: z.number(), waitingFor: z.string() }).optional(),
           /** The report's typed result (`report-result.md`); the home checks it. */
@@ -172,13 +172,13 @@ export const WORK_TOOL_REQUESTS = {
           files: z.array(handoverFileSchema).optional(),
           /** The tasks its task waits on (`report-waits-on.md`); the home resolves and links them. */
           waitsOn: z.array(z.string()).optional(),
-          /** A stop the crew declares (`crew-stop.md`); the home moves the task to the backlog. */
+          /** A stop the studio declares (`studio-stop.md`); the home moves the task to the backlog. */
           stop: z
             .object({
               why: z.string(),
               until: z.string(),
-              /** Who ends the wait (`crew-stop-owner.md`); the home keeps it on the stop. */
-              owner: z.enum(CREW_STOP_OWNERS).optional(),
+              /** Who ends the wait (`studio-stop-owner.md`); the home keeps it on the stop. */
+              owner: z.enum(STUDIO_STOP_OWNERS).optional(),
             })
             .optional(),
         })
@@ -186,7 +186,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:reply": {
+  "gm:work:reply": {
     tool: "reply",
     slot: "onReply",
     carries: "fields",
@@ -196,21 +196,21 @@ export const WORK_TOOL_REQUESTS = {
       cardId: z.string(),
       text: z.string(),
       interim: z.boolean().optional(),
-      /** Major 15: the captain message it answers, its operation and response. */
+      /** Major 15: the person message it answers, its operation and response. */
       answersMessage: z.number().int().optional(),
-      /** The captain's message says they are done with the answer. */
+      /** The person's message says they are done with the answer. */
       signsOff: z.boolean().optional(),
-      /** What the captain's message decided, settling the card (`reply-settles.md`). */
+      /** What the person's message decided, settling the card (`reply-settles.md`). */
       settles: z.string().optional(),
-      /** When the captain's message asked to see the card again, putting it off (`reply-puts-off.md`). */
+      /** When the person's message asked to see the card again, putting it off (`reply-puts-off.md`). */
       putsOff: putOffUntilSchema.optional(),
       operationId: z.string().optional(),
-      response: crewResponseSchema.optional(),
+      response: studioResponseSchema.optional(),
     }),
     response: toolTextSchema,
   },
   /** Correct a required action's words (major 15); an older home lacks it. */
-  "inf:work:revise-required-action": {
+  "gm:work:revise-required-action": {
     tool: "revise_required_action",
     slot: "onReviseRequiredAction",
     carries: ["input"],
@@ -219,7 +219,7 @@ export const WORK_TOOL_REQUESTS = {
     response: toolTextSchema,
   },
   /** Read one card before revising or answering it (major 15); an older home lacks it. */
-  "inf:work:read-card": {
+  "gm:work:read-card": {
     tool: "tasks",
     slot: "onReadCard",
     carries: ["cardId"],
@@ -227,7 +227,7 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ cardId: z.string().min(1) }),
     response: toolTextSchema,
   },
-  "inf:work:tasks": {
+  "gm:work:tasks": {
     tool: "tasks",
     slot: "onQueryTasks",
     carries: ["input"],
@@ -280,8 +280,8 @@ export const WORK_TOOL_REQUESTS = {
       summary: z.record(z.string(), z.unknown()).optional(),
     }),
   },
-  /** The captain's own rounds in a review window (`review-window-reads.md`); an older home lacks it. */
-  "inf:work:conversation": {
+  /** The person's own rounds in a review window (`review-window-reads.md`); an older home lacks it. */
+  "gm:work:conversation": {
     tool: "conversation",
     slot: "onReadConversation",
     carries: ["input"],
@@ -300,12 +300,12 @@ export const WORK_TOOL_REQUESTS = {
     }),
   },
   /**
-   * sql: the home runs a crewmate's read-only query over the record's views
+   * sql: the home runs a helper's read-only query over the record's views
    * on its agents' query process and answers the engine's rows, which the
    * computer that runs work shows or writes with `--out` itself
    * (`agent-sql.md`; docs/ui-plugins.md, "Agents' queries").
    */
-  "inf:work:sql": {
+  "gm:work:sql": {
     tool: "sql",
     slot: "onSql",
     carries: ["input"],
@@ -318,7 +318,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: sqlAnswerSchema,
   },
-  "inf:work:read-workflow": {
+  "gm:work:read-workflow": {
     tool: "read_workflow",
     slot: "onReadWorkflow",
     carries: ["input"],
@@ -336,7 +336,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:github-read": {
+  "gm:work:github-read": {
     tool: "github_read",
     slot: "onGithubRead",
     carries: ["input"],
@@ -351,7 +351,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:github-write": {
+  "gm:work:github-write": {
     tool: "github_write",
     slot: "onGithubWrite",
     carries: ["input"],
@@ -376,7 +376,7 @@ export const WORK_TOOL_REQUESTS = {
    * open_change: the home offers the task's branch where the project lives,
    * with its own sign-in, once it has brought the branch home.
    */
-  "inf:work:prepare-change": {
+  "gm:work:prepare-change": {
     tool: "prepare_change",
     slot: "onPrepareChange",
     carries: ["input"],
@@ -384,7 +384,7 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ input: stagedChangePresentationSchema }),
     response: toolTextSchema,
   },
-  "inf:work:open-change": {
+  "gm:work:open-change": {
     tool: "open_change",
     slot: "onOpenChange",
     carries: ["input"],
@@ -396,7 +396,7 @@ export const WORK_TOOL_REQUESTS = {
    * show_merge_card: the home walks the steps up to
    * the merge card and shows it, or answers the one thing missing.
    */
-  "inf:work:show-merge-card": {
+  "gm:work:show-merge-card": {
     tool: "show_merge_card",
     slot: "onShowMergeCard",
     carries: ["input"],
@@ -404,8 +404,8 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ input: showMergeCardInputSchema }),
     response: toolTextSchema,
   },
-  /** check_change: the home reads the change's checks, and records what the crewmate declared. */
-  "inf:work:check-change": {
+  /** check_change: the home reads the change's checks, and records what the helper declared. */
+  "gm:work:check-change": {
     tool: "check_change",
     slot: "onCheckChange",
     carries: ["input"],
@@ -415,10 +415,10 @@ export const WORK_TOOL_REQUESTS = {
   },
   /**
    * download_artifact: the home downloads it with its own sign-in and
-   * writes it into the task's working copy here (`inf:working-copy:artifact`)
+   * writes it into the task's working copy here (`gm:working-copy:artifact`)
    * before it answers.
    */
-  "inf:work:download-artifact": {
+  "gm:work:download-artifact": {
     tool: "download_artifact",
     slot: "onDownloadArtifact",
     carries: ["input"],
@@ -440,11 +440,11 @@ export const WORK_TOOL_REQUESTS = {
     response: toolTextSchema,
   },
   /**
-   * knowledge: the home reads its own knowledge for the crewmate, as the
-   * reader it binds for a crewmate of its own (docs/knowledge.md, "Who has
+   * knowledge: the home reads its own knowledge for the helper, as the
+   * reader it binds for a helper of its own (docs/knowledge.md, "Who has
    * it"), from `KNOWLEDGE_THERE_SINCE` on.
    */
-  "inf:work:knowledge": {
+  "gm:work:knowledge": {
     tool: "knowledge",
     slot: "knowledge.read",
     carries: ["input"],
@@ -453,10 +453,10 @@ export const WORK_TOOL_REQUESTS = {
     response: toolTextSchema,
   },
   /**
-   * record_knowledge: the home writes its own knowledge for the crewmate, under the same rules.
+   * record_knowledge: the home writes its own knowledge for the helper, under the same rules.
    * It repeats safely: knowledge keeps its own request id, so a cut-off is asked again.
    */
-  "inf:work:record-knowledge": {
+  "gm:work:record-knowledge": {
     tool: "record_knowledge",
     slot: "knowledge.record",
     carries: ["input"],
@@ -471,7 +471,7 @@ export const WORK_TOOL_REQUESTS = {
    * answers each under the reader's own rules and fences, so a reader held
    * on a computer that lists `fenced-reader.md` is served them there.
    */
-  "inf:work:reader-integrations": {
+  "gm:work:reader-integrations": {
     tool: "integrations",
     slot: "onIntegrations",
     carries: ["input"],
@@ -479,7 +479,7 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ input: z.object({ name: z.string().optional() }) }),
     response: toolTextSchema,
   },
-  "inf:work:reader-use-integration": {
+  "gm:work:reader-use-integration": {
     tool: "use_integration",
     slot: "onUseIntegration",
     carries: ["input"],
@@ -494,7 +494,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:web-read": {
+  "gm:work:web-read": {
     tool: "web_read",
     slot: "onWebRead",
     carries: ["input"],
@@ -504,7 +504,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-} as const satisfies Record<`inf:work:${string}`, WorkToolRequest>;
+} as const satisfies Record<`gm:work:${string}`, WorkToolRequest>;
 
 export type WorkToolChannel = keyof typeof WORK_TOOL_REQUESTS;
 /** A tool a computer that runs work serves by asking its home. */

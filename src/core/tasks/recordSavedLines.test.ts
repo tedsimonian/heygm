@@ -16,7 +16,7 @@ import { TIMELINE_CAP, TIMELINE_KEEP } from "./timelineCompaction";
 const NBSP = " ";
 
 /**
- * INF-15288: the Activity lines a task's own writers save - a link, an
+ * The Activity lines a task's own writers save - a link, an
  * interrupt, a turn's problem, a hold and its end, a close and a drop -
  * and the lines about another task read in the window's language, while
  * the English agents read stays as it was. Written through the writers and
@@ -57,7 +57,7 @@ const summaries = (detail: TaskDetail): Map<number, string> =>
 
 /**
  * Every line of the record's Activity in time order, folded ones included,
- * but the task's own creation and start, which INF-15271 words.
+ * but the task's own creation and start, which an earlier task words.
  */
 const lines = (detail: TaskDetail): TaskActivityLine[] =>
   detail.activityLog
@@ -65,7 +65,7 @@ const lines = (detail: TaskDetail): TaskActivityLine[] =>
     .filter((line) => line.from || (line.kind !== "created" && line.kind !== "dispatched"))
     .sort((a, b) => a.at - b.at || a.id - b.id);
 
-describe("a record's saved Activity lines in the window's language (INF-15288)", () => {
+describe("a record's saved Activity lines in the window's language", () => {
   it("words a task's links, interrupt, problem, hold and drop, and the lines about the tasks it links to", () => {
     const { tasks, detail, at } = setup();
     const task = seedTask(tasks, {
@@ -90,8 +90,8 @@ describe("a record's saved Activity lines in the window's language (INF-15288)",
         assignee,
       });
     start(task.id, "helper 12");
-    tasks.graph.link(followUp.id, task.id, "discovered-from", "crewmate");
-    tasks.graph.link(blocker.id, task.id, "blocks", "firstmate");
+    tasks.graph.link(followUp.id, task.id, "discovered-from", "helper");
+    tasks.graph.link(blocker.id, task.id, "blocks", "gm");
     start(blocker.id, "helper 13");
     seedDelivery(
       tasks,
@@ -100,9 +100,9 @@ describe("a record's saved Activity lines in the window's language (INF-15288)",
       { kind: "pr_opened", text: "PR #77 https://github.com/o/r/pull/77" },
     );
     tasks.close(blocker.id, { status: "done", reason: "merged", actor: "host" });
-    tasks.graph.unlink(blocker.id, task.id, "blocks", "firstmate");
+    tasks.graph.unlink(blocker.id, task.id, "blocks", "gm");
     tasks.turns.recordInterrupt(task.id, {
-      actor: "captain",
+      actor: "person",
       mode: "interrupt",
       effect: "requested",
       via: "tool",
@@ -120,7 +120,7 @@ describe("a record's saved Activity lines in the window's language (INF-15288)",
     tasks.close(followUp.id, { status: "done", reason: "finished", actor: "host" });
     tasks.dropWithChildren(task.id, {
       reason: "The release moved to next week.",
-      actor: "firstmate",
+      actor: "gm",
     });
 
     const record = detail(task.id);
@@ -189,8 +189,8 @@ describe("a record's host lines in the window's language", () => {
       title: "Check the practice release on both computers",
       status: "queued",
     });
-    tasks.setParent(task.id, umbrella.id, "firstmate");
-    tasks.setParent(task.id, null, "firstmate");
+    tasks.setParent(task.id, umbrella.id, "gm");
+    tasks.setParent(task.id, null, "gm");
     tasks.turns.recordEscalation({
       from: { id: task.id, key: task.key },
       to: { id: retry.id, key: retry.key },
@@ -199,7 +199,7 @@ describe("a record's host lines in the window's language", () => {
     });
     const was = task.key;
     const scratch = tasks.projects.scratch();
-    const moved = tasks.moveToProject(task.id, scratch.id, "firstmate");
+    const moved = tasks.moveToProject(task.id, scratch.id, "gm");
     const chatty = seedTask(tasks, {
       id: "chatty",
       title: "Watch the nightly run",
@@ -255,15 +255,15 @@ describe("a record's host lines in the window's language", () => {
       startPolicy: "on-request",
       prompt: "Goal: The practice release passes.",
     });
-    expect(tasks.starts.setQueued(task.id, "queue-task", { actor: "captain" }).ok).toBe(true);
-    expect(tasks.starts.setQueued(task.id, "unqueue-task", { actor: "captain" }).ok).toBe(true);
+    expect(tasks.starts.setQueued(task.id, "queue-task", { actor: "person" }).ok).toBe(true);
+    expect(tasks.starts.setQueued(task.id, "unqueue-task", { actor: "person" }).ok).toBe(true);
     const why =
       "The installer needs a Windows runner.\nIt waits for the runner the release check uses.";
     tasks.note(
       task.id,
       said("recordNoteTaskFiledWhileWorking", {
         title: "Ship the practice release",
-        key: "INF-7",
+        key: "HGM-7",
         why,
       }),
       { news: true },
@@ -271,19 +271,19 @@ describe("a record's host lines in the window's language", () => {
 
     const record = detail(task.id);
     const notes = lines(record).filter((line) => line.kind === "note");
-    const filed = `filed while working on "Ship the practice release" (INF-7): ${why}`;
+    const filed = `filed while working on "Ship the practice release" (HGM-7): ${why}`;
     expect(notes.map((line) => line.text)).toEqual([QUEUED_ACTIVITY, UNQUEUED_ACTIVITY, filed]);
     for (const line of notes) expect(line.said && englishOf(line.said)).toBe(line.text);
     const drawn = summaries(record);
     expect(notes.map((line) => drawn.get(line.id))).toEqual([
       QUEUED_ACTIVITY,
       UNQUEUED_ACTIVITY,
-      'filed while working on "Ship the practice release" (INF-7): The installer needs a Windows runner.',
+      'filed while working on "Ship the practice release" (HGM-7): The installer needs a Windows runner.',
     ]);
 
     const worded = inLanguage("fr", () => wordedActivity(detail(task.id)));
     const shown = lines(worded).filter((line) => line.kind === "note");
-    const filedFrench = `classée pendant le travail sur «${NBSP}Ship the practice release${NBSP}» (INF-7)${NBSP}: `;
+    const filedFrench = `classée pendant le travail sur «${NBSP}Ship the practice release${NBSP}» (HGM-7)${NBSP}: `;
     expect(shown.map((line) => line.text)).toEqual([
       "Vous avez mis cette tâche en attente. Elle démarre d’elle-même quand plus rien ne la retient.",
       "Vous avez remis cette tâche dans la réserve. Elle attend votre feu vert.",

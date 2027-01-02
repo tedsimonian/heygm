@@ -1,4 +1,4 @@
-/* The native half of the approved INF-2228 launch receipt. No argv or environment
+/* The native half of the approved HGM-2228 launch receipt. No argv or environment
  * leaves this process tree. A shell asynchronous payload would inherit ignored
  * SIGINT; fork/exec preserves the caller's dispositions instead. No new group. */
 #include <errno.h>

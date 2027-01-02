@@ -2,7 +2,7 @@ import { emptyValidation } from "@shared/liveValidation";
 import { describe, expect, it } from "vitest";
 import { deliveringFromAnotherBranch, original } from "../../../tests/helpers/savedStory";
 
-// The captain's Review first asks for one review. The review writes the
+// The person's Review first asks for one review. The review writes the
 // change's first live validation record, which once read as proof still owed,
 // so the merge card never came back after the pass (the whole order runs in
 // reviewFirst.local.git.test.ts).
@@ -48,7 +48,7 @@ describe("show_merge_card after Review first", () => {
   it("keeps waiting for proof on a reviewed change nobody sent to one review", async () => {
     const { at, story } = await passed(false);
     const walk = await at.service.mergeCard.walk(TASK, story);
-    expect(walk.stop).toMatchObject({ step: "proof", by: "crewmate" });
+    expect(walk.stop).toMatchObject({ step: "proof", by: "helper" });
   });
 
   it("waits for proof once a scenario is planned after Review first", async () => {
@@ -58,11 +58,11 @@ describe("show_merge_card after Review first", () => {
       {
         kind: "plan",
         previousRevision: emptyValidation().scenarioRevision,
-        reason: "The captain asked to see it run.",
+        reason: "The person asked to see it run.",
         scenarios: [
           {
             id: "play",
-            source: "The captain's words",
+            source: "The person's words",
             importance: "required",
             action: "Play the change",
             expected: "It works",

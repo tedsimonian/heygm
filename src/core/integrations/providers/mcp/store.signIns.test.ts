@@ -5,7 +5,7 @@ import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
 import { type McpSavedSignIn, McpSignInStore } from "./store";
 
 /**
- * #748, as INF-12076 reproduced it: a scope longer than 2,048 characters must
+ * #748, as an earlier task reproduced it: a scope longer than 2,048 characters must
  * not make the sign-ins file unreadable, and one record that does not fit
  * costs only its server. The lengths and the damaged shapes are the cases
  * of those rules, not a sample.

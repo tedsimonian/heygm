@@ -52,7 +52,7 @@ it("does not assign a later same-title commit without the host's merge endpoint"
   expect([...unknown]).toEqual([[PARSER.taskId, undefined]]);
 });
 
-// Intent: INF-18540, whose defect began with one failed fetch: a read that never reached the
+// Intent: Whose defect began with one failed fetch: a read that never reached the
 // default branch says so, and is never taken for changes that landed nowhere.
 it("throws when the default branch cannot be fetched, rather than name no commit", async () => {
   const at = host();

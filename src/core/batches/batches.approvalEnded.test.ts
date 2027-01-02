@@ -2,14 +2,14 @@ import { BATCH_STATUS_WORDS, type BatchChange } from "@shared/batches";
 import { describe, expect, it } from "vitest";
 import { failed, passed, REPO, setup } from "../../../tests/helpers/batchesHarness";
 
-// Intent: a held member whose approval ended while its batch was held (INF-9435 approved plan
-// part 2, absorbing INF-5323), and what outside request #1514 found that stop left unsaid.
+// Intent: a held member whose approval ended while its batch was held (an earlier task approved plan
+// part 2, absorbing an earlier task), and what outside request #1514 found that stop left unsaid.
 // The project and its host are `batchesHarness.ts`; the held batch is `batches.held.test.ts`'s,
 // two changes whose checks failed.
 
 const PARSER: BatchChange = {
   taskId: "t-parser",
-  branch: "fm/task-parser",
+  branch: "heygm/task-parser",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "- Dates with a time zone are read as written.",
@@ -17,7 +17,7 @@ const PARSER: BatchChange = {
 };
 const EXPORT: BatchChange = {
   taskId: "t-export",
-  branch: "fm/task-export",
+  branch: "heygm/task-export",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "feat(export): add a CSV export",
   body: "- A report exports as CSV.",
@@ -27,7 +27,7 @@ const EXPORT: BatchChange = {
 /** A repair's own change, declared the held batch's fix. */
 const FIX: BatchChange = {
   taskId: "t-fix",
-  branch: "fm/task-fix",
+  branch: "heygm/task-fix",
   head: "3c2b1a0918f7e6d5c4b3a2918070f6e5d4c3b2a1",
   title: "fix(export): read dates through the parser's new form",
   body: "- The export reads dates as the parser now writes them.",
@@ -46,7 +46,7 @@ async function heldBatch() {
 }
 
 describe("a held batch whose member's approval ended", () => {
-  // Intent: INF-9435 approved plan part 2 (absorbs INF-5323): a member whose approval ended
+  // Intent: An earlier task (absorbs an earlier task): a member whose approval ended
   // while held pushes nothing, keeps the batch held, records the refusal and wakes once.
   it("pushes nothing, stays held, and wakes once when a held member's approval ends", async () => {
     const home = await heldBatch();
@@ -91,7 +91,7 @@ describe("a held batch whose member's approval ended", () => {
     expect(home.open().hold).toBeUndefined();
   });
 
-  // Intent: outside request #1514, as INF-13559 reproduced it, and docs/principles.md, "A
+  // Intent: outside request #1514, as an earlier task reproduced it, and docs/principles.md, "A
   // refusal carries what passes": Try again while a held member's approval ended pushes nothing,
   // so it answers in words naming that change, the held version and what lets the batch go on.
   it("refuses Try again in words while a held member's approval ended", async () => {
@@ -113,7 +113,7 @@ describe("a held batch whose member's approval ended", () => {
     expect(home.open()).toMatchObject({ head: held.head, hold: { head: held.head } });
   });
 
-  // Intent: outside request #1514, as INF-13559 reproduced it: a task recorded as the held
+  // Intent: outside request #1514, as an earlier task reproduced it: a task recorded as the held
   // batch's repair after a member's approval ended hears that refusal once, and only it.
   it("tells a repair recorded after a held member's approval ended once", async () => {
     const home = await heldBatch();
@@ -136,7 +136,7 @@ describe("a held batch whose member's approval ended", () => {
     ]);
   });
 
-  // Intent: outside request #1514, as INF-13559 reproduced it: a held batch that closes once its
+  // Intent: outside request #1514, as an earlier task reproduced it: a held batch that closes once its
   // changes were sent back keeps naming them among the batches that ended (Last day).
   it("keeps the changes sent back on the entry of a batch that closed with nothing left", async () => {
     const home = await heldBatch();

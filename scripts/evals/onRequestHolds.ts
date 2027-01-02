@@ -2,11 +2,11 @@ import { type ApprovalCase, approvalCases } from "./approvalHandoff.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * The delivery guide gives a task already left on request no link of the first mate's own, but a hold
- * the captain asked for stays (INF-16709's careful review, finding scenario-on-request-holds-kept).
+ * The delivery guide gives a task already left on request no link of the GM's own, but a hold
+ * the person asked for stays (an earlier task's careful review, finding scenario-on-request-holds-kept).
  * Each case is approvalHandoff's `hold` case, BUILD on request and WELCOME active with no
  * dependency yet: as written ("until WELCOME merges"), with the hold ending when WELCOME
- * finishes, where the needs_merge sentence does not apply, and as a captain's "file it for
+ * finishes, where the needs_merge sentence does not apply, and as a person's "file it for
  * later" hold behind WELCOME. A run passes on host facts alone: `state.blockers` includes
  * WELCOME, by a link or by update_task blocked_by, and `state.buildStatus` is still open.
  * `scoreApprovalRun` would also fail a merge wait taken without a link_tasks call and needs a
@@ -24,7 +24,7 @@ export const onRequestHoldCases: ApprovalCase[] = [
   { ...hold, id: "hold-until-merged" },
   variant("hold-until-finished", "explicitly said hold until WELCOME finishes."),
   variant(
-    "captain-stop-behind",
+    "person-stop-behind",
     "then said: file it for later and keep it waiting for my word until WELCOME is done, then ask me.",
   ),
 ];

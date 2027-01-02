@@ -40,19 +40,19 @@ const DERIVED_HERE: ReadonlySet<string> = new Set([
   COMMAND_OUTPUT_DIR_NAME,
 ]);
 
-/** The kept-files order's request (`inf:computer:kept-files`). */
+/** The kept-files order's request (`gm:computer:kept-files`). */
 export type KeptFilesRequest = { closedBy: number | null; keptBy?: number };
 
 /**
- * Kept working files on one computer, the same owner on the first mate's
+ * Kept working files on one computer, the same owner on the GM's
  * computer and on each computer that runs work (docs/task-retention.md,
- * "Keeping working files longer"; docs/helper.md, "Kept working files").
+ * "Keeping working files longer"; docs/work-mode.md, "Kept working files").
  * While the person keeps a closed task's working files longer than a week,
  * the moments that would delete them hand them here with a `keep` instead,
  * and they move into `kept-files/<task key>/`, outside the task's folder,
  * beside a note saying they are not the task's record. They leave only on a
  * pass the home orders with its own clock (`pass`): the home runs it here
- * for its own files and sends it as `inf:computer:kept-files` to the others,
+ * for its own files and sends it as `gm:computer:kept-files` to the others,
  * so one rule ends kept files everywhere.
  *
  * The folder may have two writers in one process - a computer's own orders
@@ -67,7 +67,7 @@ export class KeptFilesStore {
     private readonly deleteInBackground: (dir: string) => void,
   ) {}
 
-  /** Moves a closed task's leftovers apart instead of deleting them (`inf:session:clean-files`). */
+  /** Moves a closed task's leftovers apart instead of deleting them (`gm:session:clean-files`). */
   async keepLeftovers(
     task: string,
     folder: string,
@@ -92,7 +92,7 @@ export class KeptFilesStore {
     };
   }
 
-  /** Moves a closed task's provisioned temporary folder apart (`inf:session:clean-temp`). */
+  /** Moves a closed task's provisioned temporary folder apart (`gm:session:clean-temp`). */
   async keepTemp(task: string, temp: string, keep: KeptFilesKeep): Promise<boolean> {
     await this.dropRemoved(keep);
     const kept = await keepTempFolder({
@@ -106,7 +106,7 @@ export class KeptFilesStore {
   }
 
   /**
-   * The home's pass (`inf:computer:kept-files`): each task's kept files
+   * The home's pass (`gm:computer:kept-files`): each task's kept files
    * whose close is at or before `closedBy`, or that were kept at or before
    * `keptBy`, go to the trash and are deleted; answers what stays and what went.
    */
@@ -187,7 +187,7 @@ export class KeptFilesStore {
 
 function endedBy(entry: KeptEntry, closedBy: number | null, keptBy: number | undefined): boolean {
   if (closedBy !== null && entry.closedAt <= closedBy) return true;
-  // An entry with no keptAt was kept on the first mate's computer before any
+  // An entry with no keptAt was kept on the GM's computer before any
   // Remove was recorded, so every recorded Remove came after it.
   return keptBy !== undefined && (entry.keptAt ?? 0) <= keptBy;
 }

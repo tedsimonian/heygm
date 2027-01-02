@@ -7,7 +7,7 @@ import type { DesktopInhibitor } from "./host/desktopSleepInhibit";
 import { LINUX_HOLD_LOOK_MS } from "./linuxAwakeHold";
 
 /**
- * INF-14680: on Linux the captain chose "the desktop's own blocker;
+ * On Linux the person chose "the desktop's own blocker;
  * systemd's idle lock where none exists"; where neither is, the row says
  * HeyGM cannot keep the computer awake. A real child stands in for
  * `systemd-inhibit`, so the pipe, the exit and the stop are the real ones; a

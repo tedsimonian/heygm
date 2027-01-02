@@ -60,7 +60,7 @@ function textRead(db: AppDatabase, read: () => void): number {
     .reduce<number>((sum, value) => sum + (typeof value === "string" ? value.length : 0), 0);
 }
 
-// INF-17244: a batch of dozens of changes saves half a megabyte, and copying it out for each
+// A batch of dozens of changes saves half a megabyte, and copying it out for each
 // project read held the window for a quarter of an alpha's stalled time.
 describe("a project's saved batch record", () => {
   it("leaves the database once, however often the project is read alone or in the list", () => {
@@ -97,7 +97,7 @@ describe("a project's saved batch record", () => {
 
   it("follows a record another connection saved", () => {
     const dir = scratchDir("heygm-batch-connections-");
-    writeFileSync(join(dir, "firstmate.db"), kept(freshDatabase()).serialize());
+    writeFileSync(join(dir, "gm.db"), kept(freshDatabase()).serialize());
     const here = withProject(kept(openDatabase(dir)));
     here.recordBatch("meter", lineOf("first"));
     expect(titles(here)).toEqual(["first"]);

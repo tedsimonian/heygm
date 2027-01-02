@@ -4,13 +4,13 @@ import { describe, expect, it } from "vitest";
 import { taskProtocolFixture } from "../../../tests/helpers/taskProtocol";
 
 /**
- * The board read without its closed rows (INF-3750's option B, which the
- * captain chose to start: every view's first board read leaves out the week's
+ * The board read without its closed rows (which the
+ * person chose to start: every view's first board read leaves out the week's
  * closed tasks and reads them later, when it needs them). Read from a real
  * record through the real writer, so a view coming back reads the live work
  * and what it hangs on, and counts the Done rows it left out.
  */
-describe("the board without its closed rows (INF-3750, option B)", () => {
+describe("the board without its closed rows", () => {
   function record() {
     const f = taskProtocolFixture();
     const { tasks, tick } = f;
@@ -19,7 +19,7 @@ describe("the board without its closed rows (INF-3750, option B)", () => {
       tick();
     };
     const done = (id: string) => {
-      tasks.close(id, { status: "done", reason: "landed", actor: "captain" });
+      tasks.close(id, { status: "done", reason: "landed", actor: "person" });
       tick();
     };
     work("live");
@@ -35,18 +35,18 @@ describe("the board without its closed rows (INF-3750, option B)", () => {
     work("done-scratch", { repoId: null });
     done("done-scratch");
     work("dropped");
-    tasks.close("dropped", { status: "dropped", reason: "discarded", actor: "captain" });
+    tasks.close("dropped", { status: "dropped", reason: "discarded", actor: "person" });
     tick();
     work("pinned-done");
     done("pinned-done");
-    tasks.setPinned("pinned-done", true, { actor: "captain" });
+    tasks.setPinned("pinned-done", true, { actor: "person" });
     tick();
     work("carded");
     done("carded");
     f.cards.push({
       id: "card-carded",
       taskId: "carded",
-      author: "crewmate",
+      author: "helper",
       priority: 2,
       title: "What was built",
       meta: "",
@@ -94,10 +94,10 @@ describe("the board without its closed rows (INF-3750, option B)", () => {
     const lesser = f.protocol.board({ closed: false });
     await f.settle();
     const pushed = f.deltas().length;
-    f.tasks.close("live", { status: "done", reason: "landed", actor: "captain" });
+    f.tasks.close("live", { status: "done", reason: "landed", actor: "person" });
     f.tick();
     // A left-out row that changes comes back, and is no longer counted as left out.
-    f.tasks.setPinned("done-a", true, { actor: "captain" });
+    f.tasks.setPinned("done-a", true, { actor: "person" });
     await f.settle();
     let board = lesser;
     for (const delta of f.deltas().slice(pushed)) {
@@ -115,7 +115,7 @@ describe("the board without its closed rows (INF-3750, option B)", () => {
     expect(Object.values(board.closedLeftOut?.done ?? {}).flat()).toEqual(["done-scratch"]);
   });
 
-  // The captain's answer on INF-11309's review: "Take closed plans out of
+  // The person's answer on a review: "Take closed plans out of
   // Done after seven days unless pinned"; the count of left-out Done rows
   // matches the Done group the whole board lists.
   it("counts no task closed before the week among the Done rows it left out", () => {
@@ -125,9 +125,9 @@ describe("the board without its closed rows (INF-3750, option B)", () => {
     f.tick();
     f.tasks.create({ id: "part", title: "part", prompt: "p", repoId: "r1", parentId: "old-plan" });
     f.tick();
-    f.tasks.close("old-plan", { status: "done", reason: "answered", actor: "captain" });
+    f.tasks.close("old-plan", { status: "done", reason: "answered", actor: "person" });
     f.tick(8 * DAY);
-    f.tasks.close("part", { status: "done", reason: "landed", actor: "captain" });
+    f.tasks.close("part", { status: "done", reason: "landed", actor: "person" });
     f.tick();
     const whole = f.protocol.board();
     expect(whole.tasks.map((task) => task.id).sort()).toEqual(["old-plan", "part"]);

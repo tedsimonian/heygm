@@ -46,10 +46,10 @@ export type JobExit = {
    * It never exited where it ran: the run of the computer that runs work
    * ended first, and its next start says so once (`SessionHost`). `quit`:
    * that run's own stop killed it, `durationMs` in, or the home's quit
-   * ended the Claude client it ran in (`CrewSupervisor`). `crash`: the run
+   * ended the Claude client it ran in (`StudioSupervisor`). `crash`: the run
    * ended without its stop, so the command may have run on, even to the
    * end. `client`: a Claude client's background task, which ended with its
-   * client while HeyGM ran on (`CrewSupervisor`, `SessionHost`).
+   * client while HeyGM ran on (`StudioSupervisor`, `SessionHost`).
    */
   interrupted?: "quit" | "crash" | "client";
   /** Its owner stopped it by its id (`JobManager.stopOwned`): it exited, on that stop's signal. */
@@ -113,7 +113,7 @@ export type BashOutcome =
   | { kind: "done"; exitCode: number | null; output: string }
   | { kind: "job"; jobId: string; tail: string };
 
-/** The captain's synchronous cap (R2, round-2 decision): 3 seconds. */
+/** The person's synchronous cap (R2, round-2 decision): 3 seconds. */
 export const SYNC_CAP_MS = 3000;
 
 /** Keep the tail; a command that prints megabytes keeps its last words. */
@@ -177,8 +177,8 @@ export type JobManagerOptions = {
    * Whether its commands run below the UI (`atUtilityQos`), as they do on
    * the Mac whose window draws the character: the home's own, and another
    * user's work there. A separate Mac that runs work draws none, so its
-   * crewmates' builds and tests run at the run's own priority instead
-   * (docs/helper.md, "Holding a conversation"). Absent means below.
+   * helpers' builds and tests run at the run's own priority instead
+   * (docs/work-mode.md, "Holding a conversation"). Absent means below.
    */
   belowUi?: boolean;
   /** The system it runs on (tests); absent reads this computer's. */
@@ -192,8 +192,8 @@ export type JobManagerOptions = {
   posixBash?: (searchPath: string | undefined) => string | undefined;
   /**
    * Where each shell's own process group is kept for its owner, after the
-   * shell ends, so a program it left running is still known as the crew's
-   * (docs/axi-commands.md, "Never the crew's"). The home keeps them, where
+   * shell ends, so a program it left running is still known as the studio's
+   * (docs/axi-commands.md, "Never the studio's"). The home keeps them, where
    * the HeyGM command's door reads them; absent keeps none.
    */
   shellGroups?: Pick<ShellGroups, "add">;
@@ -212,17 +212,17 @@ export const NO_GIT_BASH =
  * What a command on a Mac or Linux answers when the computer has no bash,
  * neither at `/bin/bash` nor on the search path, without starting anything.
  */
-// i18n-exempt: the command's output, served to the crewmate's model, which stays English
+// i18n-exempt: the command's output, served to the helper's model, which stays English
 export const NO_BASH =
   "This command did not run: helpers' commands run in bash, and this computer has none at /bin/bash or on its search path, so install bash and run it again.";
 
 /**
- * The bash a crewmate's commands run in on a Mac or Linux: `/bin/bash`
+ * The bash a helper's commands run in on a Mac or Linux: `/bin/bash`
  * where it exists, so a Mac keeps the system's bash even when Homebrew's
  * comes first on the search path, and otherwise the first `bash` on the
  * search path the command runs with. NixOS has no `/bin/bash`: its bash
  * is in the system profile (`/run/current-system/sw/bin`), which the
- * person's login search path names (INF-10275). Absent: there is none.
+ * person's login search path names. Absent: there is none.
  */
 export function posixBash(
   searchPath: string | undefined,
@@ -292,11 +292,11 @@ export class JobManager {
     const startedAt = this.now();
     // The channel compares this stamp with `Date.now()`, not the ticker.
     const shellStartedAt = Date.now();
-    // A crewmate's builds and tests run below the UI (../utilityQos.ts),
+    // A helper's builds and tests run below the UI (../utilityQos.ts),
     // where there is one. Its stderr is its stdout, joined by a `sh` that
     // then becomes bash, so the output reads in the order the command wrote
     // it: read from two pipes, a line written earlier on one landed after a
-    // later line on the other whenever the app reached them late (INF-689).
+    // later line on the other whenever the app reached them late.
     // The command itself is bash's, word for word, so its errors quote it.
     // Windows has no /bin/sh: Git Bash joins the output there, then becomes
     // its own bash, and with none to run in the command answers at once.
@@ -325,7 +325,7 @@ export class JobManager {
     const qos =
       this.options.belowUi === false ? { file: sh, args: shell } : atUtilityQos(sh, shell);
     // On Linux the system's out-of-memory killer picks it before the app, and it
-    // runs in its task's group under the crew's ceiling (../taskPrograms.ts).
+    // runs in its task's group under the studio's ceiling (../taskPrograms.ts).
     const command = asTaskProgram(qos.file, qos.args, platform, {
       owner: input.ownerId,
       label: input.command,
@@ -350,7 +350,7 @@ export class JobManager {
       // Detached, the shell leads a group numbered after it, which a program
       // it starts in the background stays in after the shell ends. On
       // Windows the shell leads a job instead, numbered after it the same way.
-      // Inside the crew job, under the crew's memory ceiling (../placed/windowsCrew.ts).
+      // Inside the studio job, under the studio's memory ceiling (../placed/windowsStudio.ts).
       led = windows
         ? windowsJobs.lead(child.pid, undefined, { owner: input.ownerId, label: input.command })
         : undefined;
@@ -515,7 +515,7 @@ export class JobManager {
   }
 
   /**
-   * The owner stops one of its own jobs by its id (INF-11899 part H): a job
+   * The owner stops one of its own jobs by its id: a job
    * of another owner, or one that already ended, answers as none, so an
    * owner never learns of another's job. The job's own group takes a
    * termination signal, and so does each group a program under it leads: a
@@ -660,7 +660,7 @@ export class JobManager {
    * The owner ended (cancel, discard): its jobs die and stay quiet, and no
    * later boot has anything to say about them. A command still inside its
    * limit is as quiet from now on, and dies too only with `inLimit`: a close
-   * the crewmate's own report asked for comes from such a command, and the
+   * the helper's own report asked for comes from such a command, and the
    * rest of its command line still runs (a close's sweep of the programs
    * holding its folders ends what lingers). A purge sweeps nothing, so it
    * ends them here.
@@ -800,7 +800,7 @@ function endSpill(output: JobOutput): void {
   if (!output.overflowFile || output.leftOut === 0) return;
   appendOverflow(
     output.overflowFile,
-    // i18n-exempt: the command's output, served to the crewmate's model, which stays English
+    // i18n-exempt: the command's output, served to the helper's model, which stays English
     `\n[${output.leftOut} bytes left out here: the command printed more than this file takes]\n${output.text}`,
   );
 }
@@ -813,8 +813,8 @@ function renderOutput(output: JobOutput): string {
 }
 
 /**
- * A job's exit as the typed wake its owner hears (R2): the Firstmate's
- * `[fm-op]` or a crewmate's `[job]` turn, worded by `renderWake`. The
+ * A job's exit as the typed wake its owner hears (R2): the GM's
+ * `[gm-op]` or a helper's `[job]` turn, worded by `renderWake`. The
  * command is cut to its excerpt and the tail capped here, once, because
  * a long tail spills to an overflow file.
  */
@@ -839,9 +839,9 @@ export function jobExitWake(exit: JobExit, to: WakeLane): TypedWake {
 }
 
 /**
- * A job's end on its crewmate's lane, which keeps it once by its job's id
+ * A job's end on its helper's lane, which keeps it once by its job's id
  * however often the computer running it tells it (`JobEnds`).
  */
-export function crewmateJobEndWake(end: JobExit): TypedWake & { once: string } {
-  return { ...jobExitWake(end, "crewmate"), once: `job-end:${end.jobId}` };
+export function helperJobEndWake(end: JobExit): TypedWake & { once: string } {
+  return { ...jobExitWake(end, "helper"), once: `job-end:${end.jobId}` };
 }

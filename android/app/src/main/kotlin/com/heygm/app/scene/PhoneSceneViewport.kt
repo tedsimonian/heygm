@@ -9,7 +9,7 @@ import kotlin.math.min
  * a scroll place is the top-left corner of the window onto the content.
  */
 class PhoneSceneViewport(
-    /** The scene's own size and the first mate's place in it, as the roster lays them out. */
+    /** The scene's own size and the GM's place in it, as the roster lays them out. */
     val scene: PenSize,
     val sceneHome: Pt,
     /** The window the scene shows through. */

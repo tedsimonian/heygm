@@ -183,7 +183,7 @@ function listed(policy: ManagedPolicy): string[] {
   return [...new Set(allSources(policy).flatMap((source) => source.values[KEY] ?? []))];
 }
 
-// i18n-exempt: the tool answer served to the first mate, a model; the click's note is `refusedAtClick`.
+// i18n-exempt: the tool answer served to the GM, a model; the click's note is `refusedAtClick`.
 export const refusalWords = (entries: readonly string[]) =>
   entries.length > 0
     ? `your organization's policy (allowedInstallSources) allows adding runbooks and panels only from ${entries.join(", ")}.`

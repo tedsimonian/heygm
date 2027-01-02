@@ -4,9 +4,9 @@ import { type HomeAtStarted, homeAtRefusalLines, homeConnectLines } from "./home
 import * as m from "./i18n/messages.generated";
 
 /**
- * INF-6207's approved plan, part 2, "Stops": every stop says what stopped
+ * An approved plan, part 2, "Stops": every stop says what stopped
  * it and what to try, ending at setting it up with commands where asking
- * again cannot help, and a stop after the first mate started there says it
+ * again cannot help, and a stop after the GM started there says it
  * keeps running.
  */
 

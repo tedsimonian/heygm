@@ -21,8 +21,8 @@ export type { SessionMirrorOutcome } from "./sessionCopyThread";
 /**
  * A Claude-served rolling session's durable record (W1 S6): the app's own
  * copy of the client's transcript, one JSONL file per session in the spec's
- * record dir - the seat's `userData/firstmate/claude/`, a crewmate's
- * `crewmates/<task>/sessions/` - and beside each one a sidecar
+ * record dir - the seat's `userData/gm/claude/`, a helper's
+ * `helpers/<task>/sessions/` - and beside each one a sidecar
  * `<sessionId>.served.jsonl` carrying what the transcript cannot: the
  * contract that served the session, when its spec stamps one, and where
  * each prompt landed.
@@ -210,7 +210,7 @@ export class SessionRecordStore {
       const bytes = Buffer.concat([copy.partial, fresh]);
       const end = bytes.lastIndexOf(0x0a);
       // A copy of the unfinished line, never a view: a view keeps the whole
-      // read alive for as long as the copy is held (INF-2392).
+      // read alive for as long as the copy is held.
       copy.partial = end < 0 ? bytes : Buffer.from(bytes.subarray(end + 1));
       if (end >= 0) {
         for (const entry of parseLines(bytes.subarray(0, end).toString("utf8"))) {
@@ -226,7 +226,7 @@ export class SessionRecordStore {
    * Let go of the session's parsed entries: its session ended, or a renewal
    * moved it to a new id. The copy on disk stays; a later `index` reads it
    * again from its start. Without this, every session the app ever read
-   * stayed parsed in memory for as long as the app ran (INF-2392).
+   * stayed parsed in memory for as long as the app ran.
    */
   release(sessionId: string): void {
     this.parsed.delete(this.transcriptPath(sessionId));
@@ -238,7 +238,7 @@ export class SessionRecordStore {
 
   /**
    * Read what the copy gained since the last read without holding the main
-   * thread (INF-2408): the bytes are read off it, and their lines are parsed
+   * thread: the bytes are read off it, and their lines are parsed
    * one per turn of the event loop. Each line parsed moves the copy on by
    * itself, so an `index` in between carries on from where the read stands.
    * One read runs per copy at a time; a second waits for it and reads what
@@ -293,7 +293,7 @@ export class SessionRecordStore {
     }
     if (!ours(at)) return;
     copy.offset = start + fresh.length;
-    // A copy of the unfinished line, never a view of the whole read (INF-2392).
+    // A copy of the unfinished line, never a view of the whole read.
     copy.partial = Buffer.from(bytes.subarray(from));
   }
 

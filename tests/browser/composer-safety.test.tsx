@@ -8,16 +8,16 @@ import { base64, messageBox, pastePictures, picturePng } from "./prompt";
 import { openWindow } from "./window";
 
 /**
- * Nothing the captain typed or pasted disappears without being sent
- * (fm3000-multiline-input-s1, PR 1). The test drives the real message box
+ * Nothing the person typed or pasted disappears without being sent
+ * (multiline-input-s1, PR 1). The test drives the real message box
  * and reads what the window sent the core: a draft the app refused is still
  * in the field, the quiet line under it says why, and no turn carried it.
- * One window, as the captain keeps one: each part leaves the box empty.
+ * One window, as the person keeps one: each part leaves the box empty.
  */
 
 function turnsWith(bridge: FakeBridge, marker: string) {
   return bridge
-    .requests("inf:converse")
+    .requests("gm:converse")
     .map(([turn]) => turn)
     .filter((turn) => (typeof turn === "string" ? turn : (turn.text ?? "")).includes(marker));
 }
@@ -52,7 +52,7 @@ const chips = () => document.querySelectorAll("[data-voice-input-attachment]");
 
 test("nothing typed or pasted in the message box disappears without being sent", async () => {
   const bridge = fakeBridge(subscribed(freshHome()));
-  bridge.answer("inf:converse", { ok: true });
+  bridge.answer("gm:converse", { ok: true });
   await openWindow(bridge);
   await expect.poll(() => messageBox()?.disabled).toBe(false);
   const png = await picturePng();
@@ -77,7 +77,7 @@ test("nothing typed or pasted in the message box disappears without being sent",
     expect(notices()).toHaveLength(0);
   }
 
-  // Where the first mate lives a message takes a whole set (docs/composer.md, "Paste and limits"):
+  // Where the GM lives a message takes a whole set (docs/composer.md, "Paste and limits"):
   // nine pictures stay and send, and one past 25 MB together is refused while the rest stay.
   {
     pastePictures(

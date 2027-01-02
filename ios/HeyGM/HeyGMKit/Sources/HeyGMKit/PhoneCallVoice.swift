@@ -1,6 +1,6 @@
 import AVFAudio
 
-/// The first mate's voice on a call's audio engine (docs/live-voice.md, "From a phone"), called on one queue, the
+/// The GM's voice on a call's audio engine (docs/live-voice.md, "From a phone"), called on one queue, the
 /// call's own.
 ///
 /// iOS stops the engine whenever the call's route changes. Its player then goes on saying it plays, but once the engine

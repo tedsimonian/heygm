@@ -14,7 +14,7 @@ import { JevDecisionModel } from "./jev/jevClient";
 import { DecisionKeyStore } from "./jev/jevKeyStore";
 
 /**
- * Intent: INF-11679 - the key a person gives a native decision model lives in
+ * Intent: The key a person gives a native decision model lives in
  * Secrets, and each decision uses it without asking, because turning the
  * model on with its key is the consent; a key an earlier version kept in its
  * own file keeps working and moves into Secrets. Secrets is the real
@@ -332,7 +332,7 @@ describe("an earlier version's key file", () => {
 });
 
 /**
- * The rule, from INF-11679's constraint that existing saved keys keep
+ * The rule, from an earlier task's constraint that existing saved keys keep
  * working after the move: whatever step a move stops at - before it saves
  * the reference, before it keeps the key, before it removes the file, or not
  * at all - and however often it stops, the key keeps answering meanwhile,

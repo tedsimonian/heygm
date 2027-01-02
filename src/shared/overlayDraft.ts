@@ -54,13 +54,13 @@ export const lentDraftSchema = z.strictObject({
 });
 export type LentDraft = z.infer<typeof lentDraftSchema>;
 
-/** The window was asked for its draft (`ask`): it answers with `inf:composer:lent`. */
+/** The window was asked for its draft (`ask`): it answers with `gm:composer:lent`. */
 export const lendAskSchema = z.strictObject({ ask: z.number().int().positive() });
 
 /**
  * Words the overlay handed back with no window to take them are kept in
- * memory, and so are words a window gives back with `inf:composer:keep`
+ * memory, and so are words a window gives back with `gm:composer:keep`
  * because it was typed in as they came: a window whose box is empty takes
- * them with `inf:composer:take-kept`.
+ * them with `gm:composer:take-kept`.
  */
 export const keptDraftSchema = mainDraftSchema.nullable();

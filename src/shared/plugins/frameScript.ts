@@ -37,25 +37,24 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  * the D-9 card-body bridge and replaces it for every frame the host opens -
  * card bodies (srcdoc) and template mounts (the app-frame vehicle) alike.
  *
- * Inside the frame it exposes exactly `window.inf` and nothing more - the
- * same bridge also as `window.fm`, Firstmate 3000's name for it, which a
- * card or panel written before the HeyGM rename calls:
+ * Inside the frame it exposes exactly `window.gm` and nothing more, also
+ * under each other spelling this build reads (`SPELLINGS`):
  *
- * - `inf.subscribe(read, args, onValue, onError?)` - a read-catalog
+ * - `gm.subscribe(read, args, onValue, onError?)` - a read-catalog
  *   subscription. The host executes the read, pushes the first value and
  *   every later one as `data` messages (a failed re-read reaches `onError`
  *   the same way), and answers the request once the subscription is
  *   accepted. The frame never holds IPC and never composes a query: `read`
  *   must be a name the plugin declared and `args` must parse against the
  *   catalog's own schema.
- * - `inf.action(id, value?)` - a declared action, optionally with a bounded
+ * - `gm.action(id, value?)` - a declared action, optionally with a bounded
  *   value.
- * - `inf.fetch(alias, request)` - a mediated outbound request. Async and
+ * - `gm.fetch(alias, request)` - a mediated outbound request. Async and
  *   correlated from birth (proposal section 7.5): the host answers it, and
  *   until a grant is served (phase 3) the answer is a refusal.
- * - `inf.theme` / `inf.onTheme(cb)` - theme as data, not a rebuild; the bridge
+ * - `gm.theme` / `gm.onTheme(cb)` - theme as data, not a rebuild; the bridge
  *   applies `data-theme` itself so token CSS follows without template code.
- * - `inf.store(request)` / `inf.onStore(cb)` - the panel's own slice of the
+ * - `gm.store(request)` / `gm.onStore(cb)` - the panel's own slice of the
  *   extension store (one plugin vehicle, Phase A item 4: an added panel's
  *   `PanelProps.store` in the frame realm). The request names an operation
  *   and a key, never whose slice: the host binds the slice to the mount, so
@@ -67,30 +66,30 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  *   is told one; a told frame also caps every `width="100%"` drawing at its
  *   own viewBox width in px - then and whenever the document resizes - so a
  *   510-unit drawing draws at 1:1 in a wide card instead of growing with it
- *   (the captain's Q7 A of 2026-09-28). While the card is maximized the
- *   document also carries `data-inf-maximized`, `reading` or `preview` as the
+ *   (the person's Q7 A of 2026-09-28). While the card is maximized the
+ *   document also carries `data-gm-maximized`, `reading` or `preview` as the
  *   host reads the body, the card stylesheet's mark for centering the body in
  *   a wide window.
- * - `inf.state` / `inf.onState(cb)` - VIEW state the host pushes down, the one
+ * - `gm.state` / `gm.onState(cb)` - VIEW state the host pushes down, the one
  *   channel that runs host to frame without a read behind it (the now
  *   panel's selected row, task-system P4): the shell owns which row is
  *   open, because it owns the pane docked beside it, and a panel cannot
  *   learn that from the core. It is not app data - it is never persisted,
  *   never invalidated, and a frame that ignores it loses nothing - so it
  *   rides the theme's shape rather than the read catalog's.
- *   `inf.birthState` keeps the state the host pushed at the document's
+ *   `gm.birthState` keeps the state the host pushed at the document's
  *   birth, which later pushes never replace, so a page that starts reading
  *   late can still tell what the host pushed after it was born.
- * - `inf.expand(element, state)` - a part marked `data-inf-expand` asks to
+ * - `gm.expand(element, state)` - a part marked `data-gm-expand` asks to
  *   open full screen with its state (at most FRAME_EXPAND_STATE_MAX bytes of
- *   JSON), false where the host opens none; `inf.expanded(element)` reads the
+ *   JSON), false where the host opens none; `gm.expanded(element)` reads the
  *   state back in the copy, and the part hears the last one as an
- *   `inf-expanded` event (docs/card-authoring.md, "A part full screen").
- * - `inf.stage(name, value, apply?)` - a JSON snapshot staged under a name
+ *   `gm-expanded` event (docs/card-authoring.md, "A part full screen").
+ * - `gm.stage(name, value, apply?)` - a JSON snapshot staged under a name
  *   beside the body's own form (inline decisions, contract 4.22). It joins
  *   the form's answers, the card's unsent draft included, and is submitted
  *   only with them. `apply(value)` sets the preview's own controls to a
- *   snapshot, as the captain would; the bridge calls it for another
+ *   snapshot, as the person would; the bridge calls it for another
  *   window's setting and one restored at the body's birth, and sends only
  *   what the preview stages back, so a preview that gave none, or whose
  *   apply fails, keeps what it shows.
@@ -105,37 +104,36 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  * host rounds it as its layout needs (a card body up to a whole pixel, a
  * panel in the frame realm not at all, so it lays out exactly as the same
  * panel does in the app's window). `resize` and `link` are one-way notifications
- * kept from v1; `data-inf-action` clicks and `window.infAction` (and
- * Firstmate 3000's `data-fm-action` and `window.fmAction`) stay for the
+ * kept from v1; `data-gm-action` clicks and `window.gmAction` stay for the
  * agent-authored card bodies that already use them. `image` is their
  * sibling (card pictures, phase 3 of the locked plan): a click on ANY
  * `<img>` posts the clicked index and every picture of the body a press
- * opens, in reading order (INF-7148) - never one in a control, a demo's
+ * opens, in reading order - never one in a control, a demo's
  * poster or the other theme's hidden copy - each with its src, alt, natural
  * size and the column or heading that names its place, so the host can open
  * the picture viewer with no code in the body. A click on a diagram - the outermost
  * inline drawing in a figure, or one drawn the width of what holds it - or
  * Enter or Space on one, posts the same message with one picture: the
  * drawing as it stands, its look written on each element, as an SVG picture
- * the host shows like any other (INF-3107). A click on a group's "+N" tile (the
+ * the host shows like any other. A click on a group's "+N" tile (the
  * figure's `::after`, laid out by the frame stylesheet beside the last
  * thumbnail or on the line under it) opens that set at the first picture
  * the strip does not show. A picture inside a control - a link, a button, a
- * summary, a label, a `data-inf-action` element - is that control's, and a
+ * summary, a label, a `data-gm-action` element - is that control's, and a
  * body script that already handled the click (`preventDefault`) keeps it.
  * `demo` is the picture's twin for a demo recording (docs/card-authoring.md
  * "Demo recordings"): the bridge draws a Play button with the recording's
- * length under each `figure[data-inf-demo]` poster the host verified, and a
+ * length under each `figure[data-gm-demo]` poster the host verified, and a
  * click on it - or on the poster, which opens it paused - posts the
  * recording's served name, the poster, the caption and whether to play, so
  * the host plays it in the picture viewer. The body itself never loads the
  * recording: its policy loads no media. `log` is the demo's sibling for a
  * kept proof log (docs/card-authoring.md "Proof logs"): a click on a
- * `data-inf-log` control - or Enter or Space on it, since it is a button -
+ * `data-gm-log` control - or Enter or Space on it, since it is a button -
  * posts the log's served name, the control's words and the size the host
  * wrote, so the host opens it in its log reader over the card; the body never
  * holds the log's text. `draft` is the link's sibling for
- * the app's own message box (FI3-1164): a click on a `data-inf-draft`
+ * the app's own message box: a click on a `data-gm-draft`
  * control - a starter on the welcome - posts its words, one line, which the
  * host puts at the start of the message box, caret after them, sending
  * nothing, and only from a frame that holds the window's focus, as a link
@@ -163,7 +161,7 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  * own click for a press it already clicked. A phone's host says `press-moved` when its own scroller
  * or swipe took the press, which then does nothing of its own.
  *
- * A block of exact text to take out of the app, marked `data-inf-copy`,
+ * A block of exact text to take out of the app, marked `data-gm-copy`,
  * gets the bridge's own Copy in its corner: `FRAME_COPY_SCRIPT`
  * (./frameCopyScript.ts) copies the block's shown text, as plain text, on a
  * person's press alone, and asks the host with the one-way `copy` only where
@@ -181,10 +179,10 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  * from saying it. The one-way `pressed` says, the same way, that a press
  * began in the frame's window - a pointer going down, or a key that is not
  * a held key repeating - which the window's page does not hear either: a
- * card the captain pointed at before it takes focus only if he began no
+ * card the person pointed at before it takes focus only if he began no
  * press since (docs/keyboard.md, "Cards and frames").
  *
- * A document's MARKUP can be refreshed in place (FI3-1093): the host's
+ * A document's MARKUP can be refreshed in place: the host's
  * `markup` message carries the body's markup anew, and the bridge rewrites
  * only what differs from the document - an attribute, a text, an element
  * that is not the one in its place - so every node that did not change is
@@ -196,7 +194,7 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  * morphing a document still being parsed would let the parser append its
  * remaining nodes a second time. The parsed markup is inert: nothing runs.
  *
- * A card's page is born HELD (FI3-871; docs/renderer.md, "Held
+ * A card's page is born HELD (docs/renderer.md, "Held
  * preparation"): `FRAME_HOLD_SCRIPT` (./frameHoldScript.ts) holds its
  * scripts and animations until the host's `activate`.
  *
@@ -247,7 +245,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   var theme = document.documentElement.getAttribute("data-theme") || "dark";
   var form = { on: false, locked: false, fill: null, filling: false, applying: false, staged: {}, appliers: {}, waiting: {}, unshown: {}, touched: {}, first: new WeakMap(), last: "", steps: undefined, fields: new WeakMap(), counts: new WeakMap(), current: null, page: undefined };
   var KEY_IN_TEXT = new RegExp(${JSON.stringify(`${TASK_KEY_IN_TEXT}|${KNOWLEDGE_ID_IN_TEXT}`)}, "g");
-  var UNLINKED = "a, button, summary, input, select, option, textarea, script, style, svg, [role=button], [data-inf-action], [data-inf-draft], [contenteditable]";
+  var UNLINKED = "a, button, summary, input, select, option, textarea, script, style, svg, [role=button], [data-gm-action], [data-gm-draft], [contenteditable]";
   var ADDRESS_IN_TEXT = new RegExp(${JSON.stringify(URL_IN_TEXT)}, "gi");
   var ADDRESS_TRAILING = ${JSON.stringify(URL_TRAILING_PUNCTUATION)};
   var ADDRESS_CLOSERS = ${JSON.stringify(URL_CLOSERS)};
@@ -260,9 +258,8 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   var caps = { pictures: false, escape: false, expand: false, sound: false };
   var held = { element: null, start: null, end: null, direction: null };
   var listen = EventTarget.prototype.addEventListener;
-  // A hook in another spelling of the app's code names - Firstmate 3000's
-  // data-fm-action, fm-mono - reads as this build's own too, so a card
-  // written before the HeyGM rename works here (src/shared/codeNames.ts). Every
+  // A hook in another spelling of the app's code names reads as this
+  // build's own too, so an older card works here (src/shared/codeNames.ts). Every
   // element is read as it arrives and again as such an attribute changes; the
   // author's own attributes and classes stay as written.
   var OWN = ${JSON.stringify(OWN_SPELLING)};
@@ -343,7 +340,7 @@ ${FRAME_HOLD_SCRIPT}
     });
   }
   function post(message) {
-    message.fm = VERSION;
+    message.gm = VERSION;
     message.document = documentId;
     parent.postMessage(message, "*");
   }
@@ -415,8 +412,8 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       // A reader owns a keyed disclosure's open state through live refreshes.
       // A new identity (for example a changed version or evidence) resets it.
       if (name === "open" && element.tagName === "DETAILS" &&
-          element.hasAttribute("data-inf-disclosure") &&
-          element.getAttribute("data-inf-disclosure") === source.getAttribute("data-inf-disclosure")) continue;
+          element.hasAttribute("data-gm-disclosure") &&
+          element.getAttribute("data-gm-disclosure") === source.getAttribute("data-gm-disclosure")) continue;
       if (!source.hasAttribute(name)) element.removeAttribute(name);
     }
     for (i = 0; i < source.attributes.length; i++) {
@@ -455,7 +452,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
   window.addEventListener("message", function (event) {
     if (event.source !== parent) return;
     var data = event.data;
-    if (!data || data.fm !== VERSION || typeof data.type !== "string") return;
+    if (!data || data.gm !== VERSION || typeof data.type !== "string") return;
     if (data.type === "initialize") {
       if (data.document !== documentId) return;
       var born = document.readyState === "loading"
@@ -464,8 +461,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       // A host whose pictures can arrive long after the body (a phone's
       // come over its connection) has the drawing wait only for the fonts
       // its layout asked for: WebKit resolves document.fonts.ready only
-      // after the page's load event, which waits for every picture
-      // (INF-1562).
+      // after the page's load event, which waits for every picture.
       var latePictures = data.latePictures === true;
       var rebuild = data.rebuildAccessibility === true;
       born.then(function () {
@@ -563,7 +559,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       var back = expandable()[data.index];
       var detail;
       try { detail = back && JSON.parse(data.state); } catch (e) { return; }
-      if (back) back.dispatchEvent(new CustomEvent("inf-expanded", { detail: detail }));
+      if (back) back.dispatchEvent(new CustomEvent("gm-expanded", { detail: detail }));
     } else if (data.type === "focus") {
       returnFocus();
     } else if (data.type === "move") {
@@ -597,9 +593,9 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       if (data.document === documentId) selectedAnnotation(true);
     } else if (data.type === "reveal") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.start)) return;
-      var stamp = document.querySelector("[data-inf-revision-offer]");
-      if (!stamp || stamp.getAttribute("data-inf-revision-offer") !== data.offerId) return;
-      var targets = document.querySelectorAll('[data-inf-target="' + data.start + '"]');
+      var stamp = document.querySelector("[data-gm-revision-offer]");
+      if (!stamp || stamp.getAttribute("data-gm-revision-offer") !== data.offerId) return;
+      var targets = document.querySelectorAll('[data-gm-target="' + data.start + '"]');
       var target = targets.length === 1 ? targets[0] : null;
       if (!target) { post({ type: "revealed", seq: data.seq, offerId: data.offerId }); return; }
       var ancestor = target.parentElement;
@@ -611,13 +607,13 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
         if (data.span && !range) { post({type: "revealed", seq: data.seq, offerId: data.offerId}); return; }
         var rect = (range || target).getBoundingClientRect();
         if (!target.getClientRects().length) { post({type: "revealed", seq: data.seq, offerId: data.offerId}); return; }
-        document.querySelectorAll("[data-inf-revision-highlight]").forEach(function (el) { el.removeAttribute("data-inf-revision-highlight"); });
+        document.querySelectorAll("[data-gm-revision-highlight]").forEach(function (el) { el.removeAttribute("data-gm-revision-highlight"); });
         if (range && globalThis.CSS && CSS.highlights) {
-          CSS.highlights.set("inf-point-reveal", new Highlight(range));
-          setTimeout(function () { CSS.highlights.delete("inf-point-reveal"); }, 1000);
+          CSS.highlights.set("gm-point-reveal", new Highlight(range));
+          setTimeout(function () { CSS.highlights.delete("gm-point-reveal"); }, 1000);
         } else {
-          target.setAttribute("data-inf-revision-highlight", "");
-          setTimeout(function () { target.removeAttribute("data-inf-revision-highlight"); }, 1000);
+          target.setAttribute("data-gm-revision-highlight", "");
+          setTimeout(function () { target.removeAttribute("data-gm-revision-highlight"); }, 1000);
         }
         if (data.keyboard) { if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1"); target.focus({preventScroll: true}); }
         // A note on a place opens the viewer at its picture: the host asks which pictures that is.
@@ -642,22 +638,22 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       sized = true;
       document.documentElement.setAttribute("data-width", String(data.width));
       if (data.maximized === "reading" || data.maximized === "preview") {
-        document.documentElement.setAttribute("data-inf-maximized", data.maximized);
+        document.documentElement.setAttribute("data-gm-maximized", data.maximized);
       } else {
-        document.documentElement.removeAttribute("data-inf-maximized");
+        document.documentElement.removeAttribute("data-gm-maximized");
       }
-      if (Number.isFinite(data.picture)) document.documentElement.style.setProperty("--inf-picture-room", data.picture + "px");
+      if (Number.isFinite(data.picture)) document.documentElement.style.setProperty("--gm-picture-room", data.picture + "px");
       capFigures();
     } else if (data.type === "inset") {
       // The box the card's chrome holds over this document's top right: the
-      // stylesheet's [data-inf-inset] spacer keeps the first lines clear of it.
+      // stylesheet's [data-gm-inset] spacer keeps the first lines clear of it.
       var box = document.documentElement.style;
-      box.setProperty("--inf-inset-width", Math.max(0, Number(data.width) || 0) + "px");
-      box.setProperty("--inf-inset-height", Math.max(0, Number(data.height) || 0) + "px");
+      box.setProperty("--gm-inset-width", Math.max(0, Number(data.width) || 0) + "px");
+      box.setProperty("--gm-inset-height", Math.max(0, Number(data.height) || 0) + "px");
     } else if (data.type === "text-scale") {
       // A phone's Text Size changed while this page shows: its own rule reads the factor (docs/ios.md, "Text size").
       if (typeof data.scale === "number" && isFinite(data.scale) && data.scale > 0) {
-        document.documentElement.style.setProperty("--inf-text-scale", String(data.scale));
+        document.documentElement.style.setProperty("--gm-text-scale", String(data.scale));
       }
     } else if (data.type === "press-moved") {
       // A phone's own scroller or swipe took the finger's press (FRAME_PRESS_SCRIPT).
@@ -669,7 +665,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       visualEnd(false, true);
       if (typeof data.html === "string") refreshMarkup(data.html);
     } else if (data.type === "theme") {
-      // The message also carries the window's privacy, which moves on every Esc; the look and inf.onTheme change only
+      // The message also carries the window's privacy, which moves on every Esc; the look and gm.onTheme change only
       // when the theme or the color sheet does (docs/card-authoring.md).
       var changed = data.theme !== theme;
       theme = data.theme;
@@ -677,10 +673,10 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       if (document.body && document.body.getAttribute("data-theme") !== theme) document.body.setAttribute("data-theme", theme);
       // The window's color theme (docs/themes.md): one sheet, last in the head, over the birth rule.
       if (typeof data.colors === "string") {
-        var sheet = document.getElementById("inf-color-theme");
+        var sheet = document.getElementById("gm-color-theme");
         if (!sheet) {
           sheet = document.createElement("style");
-          sheet.id = "inf-color-theme";
+          sheet.id = "gm-color-theme";
         }
         if (sheet.textContent !== data.colors) {
           sheet.textContent = data.colors;
@@ -694,7 +690,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       wordsSet(data.words);
     }
   });
-  var fm = {
+  var gm = {
     version: VERSION,
     get theme() { return theme; },
     get state() { return state; },
@@ -753,7 +749,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
     },
     // One of the body's own drawings in the picture viewer, as it stands, when
     // its script asks: a playable preview's drawings are its controls, which a
-    // press opens nothing from (INF-3107), so its own Full screen asks here.
+    // press opens nothing from, so its own Full screen asks here.
     picture: function (drawing) {
       if (!caps.pictures || !drawing || drawing.localName !== "svg") return;
       post({ type: "image", index: 0, pictures: [drawingPicture(drawing)], asked: true });
@@ -771,13 +767,12 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       if (form.on) readForm();
     }
   };
-  Object.freeze(fm);
-  // The same bridge under every spelling's name: window.inf, and window.fm
-  // for a body written before the HeyGM rename.
-  ${SPELLINGS.map((spelling) => `window.${spelling} = fm;`).join(" ")}
+  Object.freeze(gm);
+  // The same bridge under every spelling's name.
+  ${SPELLINGS.map((spelling) => `window.${spelling} = gm;`).join(" ")}
   ${SPELLINGS.map(
     (spelling) =>
-      `window.${spelling}Action = function (id) { fm.action(id).catch(function () {}); };`,
+      `window.${spelling}Action = function (id) { gm.action(id).catch(function () {}); };`,
   ).join(" ")}
 ${FRAME_PICTURE_SCRIPT}
 ${FRAME_COMPARE_SCRIPT}${FRAME_PRESS_SCRIPT}
@@ -844,26 +839,26 @@ ${FRAME_COPY_SCRIPT}  var pressed = { ends: [], x: 0, y: 0, mouse: false, drag: 
     // Only mouse travel counts: a held touch can move farther than this and still be a press.
     var selecting = (pressed.mouse && movedFromPress(event)) || selectionMoved(selectionEnds(getSelection()));
     var target = event.target;
-    var action = target && target.closest ? target.closest("[data-inf-action]") : null;
+    var action = target && target.closest ? target.closest("[data-gm-action]") : null;
     if (action) {
       event.preventDefault();
-      window.infAction(action.getAttribute("data-inf-action"));
+      window.gmAction(action.getAttribute("data-gm-action"));
       return;
     }
-    var draft = target && target.closest ? target.closest("[data-inf-draft]") : null;
+    var draft = target && target.closest ? target.closest("[data-gm-draft]") : null;
     if (draft) {
       event.preventDefault();
-      post({ type: "draft", text: draft.getAttribute("data-inf-draft"), starter: draft.getAttribute("data-welcome-starter") || undefined });
+      post({ type: "draft", text: draft.getAttribute("data-gm-draft"), starter: draft.getAttribute("data-welcome-starter") || undefined });
       return;
     }
-    var log = target && target.closest ? target.closest("[data-inf-log]") : null;
+    var log = target && target.closest ? target.closest("[data-gm-log]") : null;
     if (log) {
       event.preventDefault();
       post({
         type: "log",
-        src: log.getAttribute("data-inf-log") || "",
+        src: log.getAttribute("data-gm-log") || "",
         name: (log.textContent || "").replace(/\\s+/g, " ").trim().slice(0, ${FRAME_LOG_NAME_MAX}),
-        bytes: Math.max(0, Math.round(Number(log.getAttribute("data-inf-log-bytes"))) || 0)
+        bytes: Math.max(0, Math.round(Number(log.getAttribute("data-gm-log-bytes"))) || 0)
       });
       return;
     }
@@ -889,9 +884,9 @@ ${FRAME_COPY_SCRIPT}  var pressed = { ends: [], x: 0, y: 0, mouse: false, drag: 
       return;
     }
     if (event.defaultPrevented || !target || !target.closest) return;
-    var play = target.closest("[data-inf-demo-play]");
+    var play = target.closest("[data-gm-demo-play]");
     if (play) {
-      var playing = demoOf(play.closest("figure[data-inf-demo]"));
+      var playing = demoOf(play.closest("figure[data-gm-demo]"));
       if (playing) showDemo(playing, true);
       return;
     }
@@ -917,7 +912,7 @@ ${FRAME_COPY_SCRIPT}  var pressed = { ends: [], x: 0, y: 0, mouse: false, drag: 
         return;
       }
     }
-    if (target.classList.contains("inf-pictures")) {
+    if (target.classList.contains("gm-pictures")) {
       var more = moreTileIndex(target, event.clientX, event.clientY);
       if (more >= 0) openPicture(groupPictures(target)[more]);
     }
@@ -928,7 +923,7 @@ ${FRAME_COPY_SCRIPT}  var pressed = { ends: [], x: 0, y: 0, mouse: false, drag: 
   document.addEventListener("auxclick", function (event) {
     if (event.button !== 1) return;
     var target = event.target;
-    if (!target || !target.closest || target.closest("[data-inf-action], [data-inf-draft], [data-inf-log]")
+    if (!target || !target.closest || target.closest("[data-gm-action], [data-gm-draft], [data-gm-log]")
       || keyLink(target) || entryLink(target)) return;
     var link = target.closest("a[href]");
     if (!link) return;
@@ -948,11 +943,11 @@ ${FRAME_FORM_SCRIPT}
   // them, so the window can tell whether every fact fits beside the buttons.
   // Laid out at that width for the moment of the reading: a state cut by an
   // ellipsis or wrapped to a second line reads whole. None for facts that say
-  // why something needs the captain, which take lines of their own.
+  // why something needs the person, which take lines of their own.
   function factsLine() {
-    var strip = document.querySelector("body > .inf-facts:only-child");
-    if (!strip || !strip.querySelector(".inf-foot-line")) return undefined;
-    if (strip.querySelector(".inf-foot-line ~ *")) return undefined;
+    var strip = document.querySelector("body > .gm-facts:only-child");
+    if (!strip || !strip.querySelector(".gm-foot-line")) return undefined;
+    if (strip.querySelector(".gm-foot-line ~ *")) return undefined;
     var edges = document.documentElement.clientWidth - strip.getBoundingClientRect().width;
     var kept = strip.style.width;
     strip.style.width = "max-content";
@@ -1066,7 +1061,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   ["focus", "blur"].forEach(function (type) {
     window.addEventListener(type, function (event) {
       if (apply(targetOf, event, []) !== window) return;
-      host.postMessage({ fm: VERSION, type: "focused", document: documentId, focused: type === "focus" }, "*");
+      host.postMessage({ gm: VERSION, type: "focused", document: documentId, focused: type === "focus" }, "*");
       if (type === "focus") reportTypingFocus();
     }, true);
   });
@@ -1074,12 +1069,12 @@ ${FRAME_KEYBOARD_SCRIPT}
   // so, the same way, before the press's own click or key is sent.
   var repeatOf = Object.getOwnPropertyDescriptor(KeyboardEvent.prototype, "repeat").get;
   window.addEventListener("pointerdown", function () {
-    host.postMessage({ fm: VERSION, type: "pressed", document: documentId }, "*");
+    host.postMessage({ gm: VERSION, type: "pressed", document: documentId }, "*");
   }, true);
   // Visual mode's key listener, ahead of this one, says the press itself (FRAME_VISUAL_SCRIPT).
   function framePressed(event) {
     if (apply(repeatOf, event, [])) return;
-    host.postMessage({ fm: VERSION, type: "pressed", document: documentId }, "*");
+    host.postMessage({ gm: VERSION, type: "pressed", document: documentId }, "*");
   }
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
@@ -1090,4 +1085,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-P4ndMskgpNhnfaWYgHf9NLRyiNyLA4Yz5Ev1SPPwptA=";
+export const FRAME_BRIDGE_SHA256 = "sha256-G/BeQQmwgSwPhbBDL6V+bV5bMVwmTHLi4YFPPE2yOWU=";

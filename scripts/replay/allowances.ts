@@ -1,5 +1,5 @@
 /**
- * The accounts a recording says its crewmates ran on (`allowances` in its
+ * The accounts a recording says its helpers ran on (`allowances` in its
  * `tables.json`), each serving one model at one level with a share of its
  * allowance left, and some of them running out at a recorded moment
  * (`./engine.ts`). The real router, level board and cut-off contract read
@@ -7,7 +7,7 @@
  * does live. A recording with none routes nothing, as before.
  */
 
-import type { CrewSupervisorOptions } from "../../src/core/orchestrator/crewSupervisorOptions.ts";
+import type { StudioSupervisorOptions } from "../../src/core/orchestrator/studioSupervisorOptions.ts";
 import type { QuotaService } from "../../src/core/quota/quotaService.ts";
 import { ModelSlots } from "../../src/core/routing/modelSlots.ts";
 import { Router } from "../../src/core/routing/router.ts";
@@ -18,7 +18,7 @@ import { numberColumn, type RecordedTables, stringColumn } from "../recorded-tab
 
 type Allowance = {
   accountId: string;
-  /** The provider as the captain names it. */
+  /** The provider as the person names it. */
   label: string;
   model: { provider: string; id: string };
   slot: Slot;
@@ -50,7 +50,7 @@ function readAllowances(tables: RecordedTables): Allowance[] {
 export function recordedAllowances(
   tables: RecordedTables,
   stores: { settings: SettingsStore; decisions: DecisionStore },
-): Pick<CrewSupervisorOptions, "router" | "accounts" | "serveability"> {
+): Pick<StudioSupervisorOptions, "router" | "accounts" | "serveability"> {
   const rows = readAllowances(tables);
   if (rows.length === 0) return {};
   const slots = new ModelSlots({

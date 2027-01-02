@@ -34,7 +34,7 @@ import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
  * Find in this card (docs/keyboard.md, "Finding in the shown card"; the
- * captain's ask: "cmd + f search functionality within cards"): ⌘F opens a
+ * person's ask: "cmd + f search functionality within cards"): ⌘F opens a
  * find field in the shown card's head that counts the card's matches in
  * reading order - title, body, folded sections, thread - and brings the
  * current one into sight, opening the folded section that holds it. One Esc
@@ -72,7 +72,7 @@ const NEIGHBOR_BODY =
   "<details><summary>More</summary><p>A nested keyboard note.</p></details>" +
   "<p hidden>A hidden keyboard note.</p>" +
   "</details>" +
-  `<div class="inf-facts" data-facts><span>${NEIGHBOR_FACTS}</span></div>`;
+  `<div class="gm-facts" data-facts><span>${NEIGHBOR_FACTS}</span></div>`;
 
 // A task whose record holds the words in its title and Activity, until the host adds another.
 const RECORD_TITLE = "Map the keyboard";
@@ -100,8 +100,8 @@ const litMatches = (element: Element) => {
     ) as Range[];
   const outside = (ranges: Range[]) =>
     ranges.filter((range) => !element.contains(range.startContainer)).length;
-  const every = named("inf-find");
-  const current = named("inf-find-current");
+  const every = named("gm-find");
+  const current = named("gm-find-current");
   return { every: every.length, current: current.length, outside: outside(every) };
 };
 
@@ -149,7 +149,7 @@ async function currentInSight(page: Page, title: string): Promise<boolean> {
   const box = await cardBody(page, title)
     .locator("body")
     .evaluate(() => {
-      const [range] = [...(CSS.highlights.get("inf-find-current") ?? [])] as Range[];
+      const [range] = [...(CSS.highlights.get("gm-find-current") ?? [])] as Range[];
       return range ? range.getBoundingClientRect().toJSON() : null;
     });
   if (!box) return false;
@@ -186,8 +186,8 @@ test("⌘F finds words across a card's title, body, folded section and thread", 
     const store = new CardStore(db);
     store.upsert({
       id: "card-find",
-      author: "firstmate",
-      meta: "first mate",
+      author: "gm",
+      meta: "GM",
       priority: 30,
       title: TITLE,
       body: BODY,
@@ -200,14 +200,14 @@ test("⌘F finds words across a card's title, body, folded section and thread", 
     });
     store.appendMessage({
       cardId: "card-find",
-      who: "captain",
+      who: "person",
       text: "Does the keyboard map change?",
     });
-    store.appendMessage({ cardId: "card-find", who: "firstmate", text: "Only one new row." });
+    store.appendMessage({ cardId: "card-find", who: "gm", text: "Only one new row." });
     store.upsert({
       id: "card-find-neighbor",
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       priority: 20,
       title: NEIGHBOR,
       body: NEIGHBOR_BODY,
@@ -443,7 +443,7 @@ test("a task record the host updates while Find is open is found again", async (
     const lit = await litIn(recordFrame(page).locator("body"));
     expect(lit.every).toBeGreaterThan(0);
 
-    // The first mate records a verdict on the task: the shown Activity tab
+    // The GM records a verdict on the task: the shown Activity tab
     // gains a row the host writes in place, and Find counts it without
     // being opened again.
     await focusOn(promptInput(page));
@@ -493,8 +493,8 @@ test("the Emacs preset's own keys open Find and step through the matches", async
     const store = new CardStore(db);
     store.upsert({
       id: "card-find",
-      author: "firstmate",
-      meta: "first mate",
+      author: "gm",
+      meta: "GM",
       priority: 30,
       title: TITLE,
       body: BODY,
@@ -504,7 +504,7 @@ test("the Emacs preset's own keys open Find and step through the matches", async
     });
     store.appendMessage({
       cardId: "card-find",
-      who: "captain",
+      who: "person",
       text: "Does the keyboard map change?",
     });
   } finally {

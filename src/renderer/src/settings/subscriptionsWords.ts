@@ -40,16 +40,16 @@ export const SUBSCRIPTIONS_WORDS = {
   get creditsRefusedHoldText() {
     return m.settingsSubscriptionsCreditsRefusedHoldText();
   },
-  /** The tag on the one row whose account Firstmate runs on, and its tooltip. */
-  get firstmateAccountTag() {
-    return m.settingsSubscriptionsFirstmateAccountTag();
+  /** The tag on the one row whose account GM runs on, and its tooltip. */
+  get gmAccountTag() {
+    return m.settingsSubscriptionsGmAccountTag();
   },
-  get firstmateAccountTagTitle() {
-    return m.settingsSubscriptionsFirstmateAccountTagTitle();
+  get gmAccountTagTitle() {
+    return m.settingsSubscriptionsGmAccountTagTitle();
   },
-  /** What the ✱ beside an account's name means: crew work prefers it. */
-  get crewPreferredMarkTitle() {
-    return m.settingsSubscriptionsCrewPreferredMarkTitle();
+  /** What the ✱ beside an account's name means: studio work prefers it. */
+  get studioPreferredMarkTitle() {
+    return m.settingsSubscriptionsStudioPreferredMarkTitle();
   },
 } as const;
 
@@ -61,7 +61,7 @@ export function noReaderText(kind: AccountView["kind"]): string {
 }
 
 /**
- * What a row with no window says, one line per situation the captain must
+ * What a row with no window says, one line per situation the person must
  * tell apart (`emptyQuotaText`): the sign-in itself needs redoing, the
  * provider asked us to slow down, the allowance could not be read just now,
  * or none has been read yet. None of them is ever a meter.
@@ -81,8 +81,8 @@ export const EMPTY_QUOTA_TEXT = {
   },
 } as const;
 
-/** The mark beside an account crew work prefers, on the computer's row and the phone's alike. */
-export const CREW_PREFERRED_MARK = "✱";
+/** The mark beside an account studio work prefers, on the computer's row and the phone's alike. */
+export const STUDIO_PREFERRED_MARK = "✱";
 
 export const PERSONAL_RESOURCES_WORDS = {
   get title() {

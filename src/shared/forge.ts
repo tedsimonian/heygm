@@ -54,7 +54,7 @@ export const GITHUB_COM = "github.com";
 /**
  * The kinds whose proposed change is a numbered request the app opens,
  * reads and merges through the host's API, with readiness and a kept merge
- * approval (FI3-304): GitHub's and Bitbucket's pull requests and GitLab's
+ * approval: GitHub's and Bitbucket's pull requests and GitLab's
  * merge requests.
  * Every other kind sends a branch up, or keeps the work on this Mac. The
  * forge seam binds exactly these kinds to a forge with `pull`
@@ -71,7 +71,7 @@ export function changeNumberLabel(kind: ForgeKind | undefined, number: number): 
 
 /**
  * The page where the project lives that shows what a pushed branch adds to
- * the branch it builds on: GitHub's and GitLab's compare page (INF-4196).
+ * the branch it builds on: GitHub's and GitLab's compare page.
  * A batched change has no pull request of its own, so this is the page its
  * merge card and Info tab link. A server whose pages differ from its
  * public host's (Bitbucket Data Center) names its own compare page. Null

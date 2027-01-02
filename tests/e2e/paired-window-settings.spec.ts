@@ -17,7 +17,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
 import { panelBody } from "./frames";
 import { seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
@@ -28,10 +28,10 @@ import { readSavedData } from "./savedData";
 import { clickInBody } from "./stack";
 
 /**
- * The captain's pick on the Settings parity review (add-window-target): the
- * first mate changes a window's own setting at the Mac the captain names. A
- * second app controls the first mate's app here (docs/view.md, "What the
- * first mate asks of a window"); asked for that Mac by name, the first mate
+ * The person's pick on the Settings parity review (add-window-target): the
+ * GM changes a window's own setting at the Mac the person names. A
+ * second app controls the GM's app here (docs/view.md, "What the
+ * GM asks of a window"); asked for that Mac by name, the GM
  * changes that window's usage unit and key reminder, and leaves its own
  * computer's alone; asked with no computer named, it changes its own window's
  * key reminder and leaves the other's alone. Each change leaves one Activity
@@ -47,7 +47,7 @@ const usageUnit = async (page: Page) =>
   DEFAULT_USAGE_UNIT;
 const reminders = async (page: Page) =>
   (await page.evaluate(() => window.heygm.keyboard.reminders())).on;
-/** The first mate's computer's saved usage unit, read-only while its core runs. */
+/** The GM's computer's saved usage unit, read-only while its core runs. */
 const savedHomeUnit = (userDataDir: string) =>
   readSavedData(userDataDir, (db) => {
     const row = db.prepare("SELECT value FROM settings WHERE key = 'appearance'").get() as
@@ -55,7 +55,7 @@ const savedHomeUnit = (userDataDir: string) =>
       | undefined;
     return (row ? JSON.parse(row.value).usageUnit : undefined) ?? DEFAULT_USAGE_UNIT;
   });
-/** A Mac's own look while it controls the first mate's, as it saved it. */
+/** A Mac's own look while it controls the GM's, as it saved it. */
 const savedViewUnit = (userDataDir: string) =>
   new JoinedHome(join(userDataDir, "joined"), () => {}).look()?.appearance.usageUnit ??
   DEFAULT_USAGE_UNIT;
@@ -65,7 +65,7 @@ const savedReminders = (userDataDir: string) => {
   return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).on !== false : true;
 };
 
-test("the first mate changes the named Mac's own usage unit and key reminder at its window, and its own at its own", async () => {
+test("the GM changes the named Mac's own usage unit and key reminder at its window, and its own at its own", async () => {
   test.setTimeout(180_000);
   const opened: LaunchedApp[] = [];
   try {
@@ -86,7 +86,7 @@ test("the first mate changes the named Mac's own usage unit and key reminder at 
       "in-reach",
     );
     const ask = (change: Record<string, unknown>) =>
-      askFirstmate(home.page, APP_CATALOG_PROMPT_MARKER + JSON.stringify(change));
+      askGm(home.page, APP_CATALOG_PROMPT_MARKER + JSON.stringify(change));
 
     await test.step("the usage unit changes on Studio alone, with one line naming it", async () => {
       expect(await usageUnit(studio.page)).not.toBe("tokens");
@@ -140,11 +140,11 @@ const LOOK = "look";
 const LOOK_FIXTURE = join(process.cwd(), "tests", "fixtures", "panel-settings", LOOK);
 
 /**
- * A first mate's computer with a batched project whose change waits in line
+ * A GM's computer with a batched project whose change waits in line
  * for its next batch, a 3-hour gap after the last one keeping it there, and
- * the look fixture as one of the captain's own panels; launched against a
+ * the look fixture as one of the person's own panels; launched against a
  * disposable GitHub. The waiting change is a real commit on its own branch
- * with the captain's kept approval, as a batch's line carries it.
+ * with the person's kept approval, as a batch's line carries it.
  */
 async function launchBatchedHome(): Promise<{
   home: LaunchedApp;
@@ -194,7 +194,7 @@ async function launchBatchedHome(): Promise<{
       version: 1,
       id: "approval-parser",
       generation: 1,
-      issuer: "captain",
+      issuer: "person",
       at: now - 60 * 60_000,
       card: { id: "card-parser", offerId: "offer-parser", actionId: "merge" },
       target: {
@@ -241,13 +241,13 @@ const homePaused = async (page: Page) =>
   (await page.evaluate(() => window.heygm.repos.list())).find((repo) => repo.id === REPO)?.batch
     ?.paused?.at ?? null;
 
-// The captain asked why the Batches panel on another device shows no Start or Pause buttons, and
+// The person asked why the Batches panel on another device shows no Start or Pause buttons, and
 // approved the plan's part 1 (panel setting changes from another computer's window): Pause and
-// Resume in the Batches panel of a Mac that controls the first mate's change the first mate's
-// batch record and Activity names the panel; and, as the captain answered for a window's own
+// Resume in the Batches panel of a Mac that controls the GM's change the GM's
+// batch record and Activity names the panel; and, as the person answered for a window's own
 // setting ("That computer's own look changes"), the look fixture's Light press changes that Mac's
-// own theme, leaves the first mate's computer's alone, and Activity names the panel and Studio.
-test("a Mac that controls the first mate's changes the settings its panels were granted", async () => {
+// own theme, leaves the GM's computer's alone, and Activity names the panel and Studio.
+test("a Mac that controls the GM's changes the settings its panels were granted", async () => {
   test.setTimeout(240_000);
   const opened: LaunchedApp[] = [];
   const { home, github } = await launchBatchedHome();
@@ -266,7 +266,7 @@ test("a Mac that controls the first mate's changes the settings its panels were 
     );
     await resizeWindow(studio.app, studio.page, { width: 1400, height: 900 });
 
-    await test.step("Pause and Resume in Studio's Batches panel change the first mate's batches, and Activity names the panel", async () => {
+    await test.step("Pause and Resume in Studio's Batches panel change the GM's batches, and Activity names the panel", async () => {
       const panel = studio.page.locator(`[data-side-panel="${BATCHES}"]`);
       await expect(panel).toBeAttached({ timeout: 30_000 });
       if ((await panel.getAttribute("data-side-panel-collapsed")) !== null)
@@ -280,7 +280,7 @@ test("a Mac that controls the first mate's changes the settings its panels were 
       expect(await homePaused(home.page)).toBeNull();
       const pressedAt = Date.now();
       // Chromium can drop native pointer input in a window behind another (docs/testing.md,
-      // "The lint"), and here two windows are open; the captain's focus is in the frame either way.
+      // "The lint"), and here two windows are open; the person's focus is in the frame either way.
       await clickInBody(at("pause"));
       await expect.poll(() => homePaused(home.page)).not.toBeNull();
       await expect(body.locator("[data-batches-paused]")).toBeVisible();
@@ -289,7 +289,7 @@ test("a Mac that controls the first mate's changes the settings its panels were 
         test.info().outputPath("evidence", "studio-batches-paused.png"),
       );
       const named = englishOf(
-        said("feedCaptainSetInPanel", { text: "", panel: batchesManifest.title }),
+        said("feedPersonSetInPanel", { text: "", panel: batchesManifest.title }),
       );
       await expect
         .poll(async () =>
@@ -303,7 +303,7 @@ test("a Mac that controls the first mate's changes the settings its panels were 
       await expect(body.locator("[data-batches-paused]")).toHaveCount(0);
     });
 
-    await test.step("Light in Studio's look panel changes Studio's own theme, leaves the first mate's, and Activity names Studio", async () => {
+    await test.step("Light in Studio's look panel changes Studio's own theme, leaves the GM's, and Activity names Studio", async () => {
       const appearance = (page: Page) => page.evaluate(() => window.heygm.settings.getAppearance());
       const homeTheme = (await appearance(home.page)).theme;
       expect((await appearance(studio.page)).theme).not.toBe("light");
@@ -313,8 +313,8 @@ test("a Mac that controls the first mate's changes the settings its panels were 
       await expect(look.locator('[data-look-said="light"]')).toHaveText("changed");
       await expect.poll(async () => (await appearance(studio.page)).theme).toBe("light");
       expect((await appearance(home.page)).theme).toBe(homeTheme);
-      // As the first mate's change of a window's own setting does, the line names that computer.
-      const named = englishOf(said("feedCaptainSetInPanel", { text: "", panel: "Look" }));
+      // As the GM's change of a window's own setting does, the line names that computer.
+      const named = englishOf(said("feedPersonSetInPanel", { text: "", panel: "Look" }));
       await expect
         .poll(async () =>
           (await home.page.evaluate(() => window.heygm.feed.recent()))

@@ -47,7 +47,7 @@ import {
 function task(overrides: Partial<PanelTaskRow> = {}): PanelTaskRow {
   return {
     id: "t1",
-    key: "FI3-12",
+    key: "PI3-12",
     projectId: "proj-r1",
     parentId: null,
     kind: "work",
@@ -77,9 +77,9 @@ function task(overrides: Partial<PanelTaskRow> = {}): PanelTaskRow {
 function project(overrides: Partial<PanelProject> = {}): PanelProject {
   return {
     id: "proj-r1",
-    key: "FI3",
-    name: "firstmate-3000",
-    repo: { name: "firstmate-3000" },
+    key: "PI3",
+    name: "heygm",
+    repo: { name: "heygm" },
     archived: false,
     counts: { needsYou: 0, waitingOnYou: 0, open: 0, active: 1, doneRecent: 0 },
     ...overrides,
@@ -116,17 +116,17 @@ describe("the Tasks panel's rows", () => {
   });
 
   it("keeps a parent tree together under working when any child is working", () => {
-    const parent = task({ id: "parent", key: "FI3-20", status: "open", activity: null });
+    const parent = task({ id: "parent", key: "PI3-20", status: "open", activity: null });
     const child = task({
       id: "child",
-      key: "FI3-21",
+      key: "PI3-21",
       parentId: "parent",
       status: "active",
       activity: "running",
     });
     const sibling = task({
       id: "sibling",
-      key: "FI3-22",
+      key: "PI3-22",
       parentId: "parent",
       status: "open",
       activity: null,
@@ -134,9 +134,9 @@ describe("the Tasks panel's rows", () => {
     const rows = rowsOf(board({ tasks: [parent, child, sibling] }), noFilter);
     expect([...rows.keys()]).toEqual(["working"]);
     expect(rows.get("working")?.map((row) => [row.task.key, row.depth])).toEqual([
-      ["FI3-20", 0],
-      ["FI3-21", 1],
-      ["FI3-22", 1],
+      ["PI3-20", 0],
+      ["PI3-21", 1],
+      ["PI3-22", 1],
     ]);
   });
 
@@ -144,19 +144,19 @@ describe("the Tasks panel's rows", () => {
     const rows = rowsOf(
       board({
         tasks: [
-          task({ id: "a", key: "FI3-1", priority: 2, createdAt: 5 }),
-          task({ id: "b", key: "FI3-2", priority: 1, createdAt: 9 }),
-          task({ id: "c", key: "FI3-3", priority: 2, createdAt: 1 }),
-          task({ id: "d", key: "FI3-4", status: "done", activity: null, closedAt: 10 }),
-          task({ id: "e", key: "FI3-5", status: "done", activity: null, closedAt: 20 }),
+          task({ id: "a", key: "PI3-1", priority: 2, createdAt: 5 }),
+          task({ id: "b", key: "PI3-2", priority: 1, createdAt: 9 }),
+          task({ id: "c", key: "PI3-3", priority: 2, createdAt: 1 }),
+          task({ id: "d", key: "PI3-4", status: "done", activity: null, closedAt: 10 }),
+          task({ id: "e", key: "PI3-5", status: "done", activity: null, closedAt: 20 }),
           // Closed chit-chat never lists.
-          task({ id: "f", key: "FI3-6", kind: "question", status: "done", activity: null }),
+          task({ id: "f", key: "PI3-6", kind: "question", status: "done", activity: null }),
         ],
       }),
       noFilter,
     );
-    expect(rows.get("working")?.map((row) => row.task.key)).toEqual(["FI3-2", "FI3-3", "FI3-1"]);
-    expect(rows.get("landed")?.map((row) => row.task.key)).toEqual(["FI3-5", "FI3-4"]);
+    expect(rows.get("working")?.map((row) => row.task.key)).toEqual(["PI3-2", "PI3-3", "PI3-1"]);
+    expect(rows.get("landed")?.map((row) => row.task.key)).toEqual(["PI3-5", "PI3-4"]);
     expect([...rows.keys()].sort()).toEqual(["landed", "working"]);
   });
 
@@ -165,14 +165,14 @@ describe("the Tasks panel's rows", () => {
     const rows = rowsOf(
       board({
         tasks: [
-          task({ ...open, id: "q", key: "FI3-30" }),
-          task({ ...open, id: "qb", key: "FI3-31", flags: { ...task().flags, blocked: true } }),
-          task({ ...open, id: "qh", key: "FI3-32", flags: { ...task().flags, held: true } }),
-          task({ ...open, id: "b", key: "FI3-33", startPolicy: "on-request" }),
+          task({ ...open, id: "q", key: "PI3-30" }),
+          task({ ...open, id: "qb", key: "PI3-31", flags: { ...task().flags, blocked: true } }),
+          task({ ...open, id: "qh", key: "PI3-32", flags: { ...task().flags, held: true } }),
+          task({ ...open, id: "b", key: "PI3-33", startPolicy: "on-request" }),
           task({
             ...open,
             id: "bb",
-            key: "FI3-34",
+            key: "PI3-34",
             startPolicy: "on-request",
             flags: { ...task().flags, blocked: true },
           }),
@@ -180,8 +180,8 @@ describe("the Tasks panel's rows", () => {
       }),
       noFilter,
     );
-    expect(rows.get("queued")?.map((row) => row.task.key)).toEqual(["FI3-30", "FI3-31", "FI3-32"]);
-    expect(rows.get("backlog")?.map((row) => row.task.key)).toEqual(["FI3-33", "FI3-34"]);
+    expect(rows.get("queued")?.map((row) => row.task.key)).toEqual(["PI3-30", "PI3-31", "PI3-32"]);
+    expect(rows.get("backlog")?.map((row) => row.task.key)).toEqual(["PI3-33", "PI3-34"]);
   });
 
   it("filters by key or title and by project, and offers chips only for two projects with rows", () => {
@@ -191,19 +191,19 @@ describe("the Tasks panel's rows", () => {
     });
     const keys = (filter: { query: string; projectId: string | null }) =>
       [...rowsOf(current, filter).values()].flat().map((row) => row.task.key);
-    expect(keys(noFilter)).toEqual(["FI3-12", "SCR-4"]);
+    expect(keys(noFilter)).toEqual(["PI3-12", "SCR-4"]);
     expect(keys({ query: "scr-", projectId: null })).toEqual(["SCR-4"]);
-    expect(keys({ query: "row chrome", projectId: null })).toEqual(["FI3-12"]);
+    expect(keys({ query: "row chrome", projectId: null })).toEqual(["PI3-12"]);
     expect(keys({ query: "", projectId: "scratch" })).toEqual(["SCR-4"]);
     expect(projectChipsOf(current)).toEqual([
       { id: null, key: "All projects" },
-      { id: "proj-r1", key: "FI3" },
+      { id: "proj-r1", key: "PI3" },
       { id: "scratch", key: "SCR" },
     ]);
     expect(projectChipsOf(board({ projects: [project(), scratch] }))).toEqual([]);
   });
 
-  // Issue #617 (INF-9631): removed/archived projects never get a filter chip,
+  // Issue #617: removed/archived projects never get a filter chip,
   // while their closed tasks stay listed under All projects with their keys intact.
   it("skips archived projects in projectChipsOf while keeping their closed tasks under All projects", () => {
     const led = project({ id: "proj-led", key: "LED", name: "ledger-app" });
@@ -334,37 +334,37 @@ describe("the Tasks panel's rows", () => {
     }
   });
 
-  it("finds a title with a curly apostrophe or quote from the plain one typed (FI3-930)", () => {
+  it("finds a title with a curly apostrophe or quote from the plain one typed", () => {
     const current = board({
       projects: [project()],
       tasks: [
-        task({ title: "Keep the captain’s “Later” group" }),
-        task({ id: "t2", key: "FI3-13", title: "Don't rename it" }),
+        task({ title: "Keep the person’s “Later” group" }),
+        task({ id: "t2", key: "PI3-13", title: "Don't rename it" }),
       ],
     });
     const keys = (query: string) =>
       [...rowsOf(current, { query, projectId: null }).values()].flat().map((row) => row.task.key);
-    expect(keys("captain's")).toEqual(["FI3-12"]);
-    expect(keys('"later"')).toEqual(["FI3-12"]);
-    expect(keys("don’t")).toEqual(["FI3-13"]);
+    expect(keys("person's")).toEqual(["PI3-12"]);
+    expect(keys('"later"')).toEqual(["PI3-12"]);
+    expect(keys("don’t")).toEqual(["PI3-13"]);
   });
 
   it("reads the trailing chrome as the project's name, never the task key", () => {
     const current = board({ projects: [project(), scratch] });
-    expect(projectNameOf(current, task())).toBe("firstmate-3000");
+    expect(projectNameOf(current, task())).toBe("heygm");
     expect(projectNameOf(current, task({ projectId: "scratch" }))).toBe("Scratch");
     expect(projectNameOf(current, task({ projectId: "gone" }))).toBe("");
   });
 
-  // INF-8452's review: the captain's answer "Show it under Working, marked
-  // first mate, Start off" names the row's mark as well as its group.
-  it("marks a task assigned to the first mate, handed or not, with the word GM", () => {
+  // A review: the person's answer "Show it under Working, marked
+  // GM, Start off" names the row's mark as well as its group.
+  it("marks a task assigned to the GM, handed or not, with the word GM", () => {
     const open = { status: "open" as const, activity: null };
-    expect(wordOf(task({ ...open, firstmate: "handed" }))).toBe("GM");
-    expect(wordOf(task({ ...open, firstmate: "assigned" }))).toBe("GM");
+    expect(wordOf(task({ ...open, gm: "handed" }))).toBe("GM");
+    expect(wordOf(task({ ...open, gm: "assigned" }))).toBe("GM");
     expect(wordOf(task({ ...open }))).toBe("");
     expect(
-      wordOf(task({ ...open, firstmate: "assigned", flags: { ...task().flags, blocked: true } })),
+      wordOf(task({ ...open, gm: "assigned", flags: { ...task().flags, blocked: true } })),
     ).toBe("blocked");
   });
 
@@ -373,7 +373,7 @@ describe("the Tasks panel's rows", () => {
     expect(wordOf(task({ ...open, flags: { ...task().flags, blocked: true } }))).toBe("blocked");
     expect(wordOf(task({ ...open, flags: { ...task().flags, held: true } }))).toBe("held");
     expect(wordOf(task({ flags: { ...task().flags, blocked: true } }))).toBe("");
-    // INF-676: the row shows no reason, so the checks watch carries its own word.
+    // The row shows no reason, so the checks watch carries its own word.
     const active = { status: "active" as const, activity: "idle" as const };
     expect(
       wordOf(
@@ -391,30 +391,30 @@ describe("the Tasks panel's rows", () => {
         } as Partial<PanelTaskRow>),
       ),
     ).toBe("");
-    // INF-38: a started crewmate idle on the tasks it waits on says so.
+    // A started helper idle on the tasks it waits on says so.
     expect(
       wordOf(
         task({
           ...active,
-          blockedBy: ["FI3-12"],
+          blockedBy: ["PI3-12"],
           workPosture: { state: "idle", reason: "dependency" },
         } as Partial<PanelTaskRow>),
       ),
     ).toBe("waiting");
     const filed = task({
       ...open,
-      foundOn: "FI3-12",
+      foundOn: "PI3-12",
       filingNew: true,
     });
-    expect(wordOf(filed)).toBe("found on FI3-12");
+    expect(wordOf(filed)).toBe("found on PI3-12");
     expect(
-      wordOf(task({ ...open, foundOn: "FI3-12", flags: { ...task().flags, blocked: true } })),
+      wordOf(task({ ...open, foundOn: "PI3-12", flags: { ...task().flags, blocked: true } })),
     ).toBe("blocked");
     expect(newFilingCount([{ task: filed, group: "backlog", depth: 0 }])).toBe(1);
     expect(
       newFilingCount([
         {
-          task: task({ ...open, foundOn: "FI3-12", filingNew: false }),
+          task: task({ ...open, foundOn: "PI3-12", filingNew: false }),
           group: "backlog",
           depth: 0,
         },
@@ -436,17 +436,17 @@ describe("the Tasks panel's rows", () => {
   });
 });
 
-describe("the earlier group (FI3-579 piece 3)", () => {
+describe("the earlier group", () => {
   const old = task({
     id: "old",
-    key: "FI3-81",
+    key: "PI3-81",
     status: "done",
     closedAt: 5,
     title: "Idle cleanup",
   });
   const dropped = task({
     id: "dropped",
-    key: "FI3-80",
+    key: "PI3-80",
     status: "dropped",
     closedAt: 9,
     projectId: "proj-r2",
@@ -479,17 +479,17 @@ describe("the earlier group (FI3-579 piece 3)", () => {
 });
 
 /**
- * The captain's words (INF-3127): "when a task is pinned, it always show in a
+ * The person's words: "when a task is pinned, it always show in a
  * "pinned" section in the tasks panel at the top, no matter what state it's
- * in"; and on the plan card, listed in Pinned alone. INF-11097's plan, the
- * captain's answer to question 2, ranks it "By priority, then the order you
+ * in"; and on the plan card, listed in Pinned alone. A plan, the
+ * person's answer to question 2, ranks it "By priority, then the order you
  * pinned them", newest last.
  */
-describe("the Pinned group (INF-3127)", () => {
-  const working = task({ id: "w", key: "FI3-30", status: "active", priority: 1, pinnedAt: 30 });
+describe("the Pinned group", () => {
+  const working = task({ id: "w", key: "PI3-30", status: "active", priority: 1, pinnedAt: 30 });
   const backlog = task({
     id: "b",
-    key: "FI3-31",
+    key: "PI3-31",
     status: "open",
     activity: null,
     startPolicy: "on-request",
@@ -498,27 +498,27 @@ describe("the Pinned group (INF-3127)", () => {
   // Closed long ago: the board lists it for its pin alone.
   const oldDone = task({
     id: "d",
-    key: "FI3-32",
+    key: "PI3-32",
     status: "done",
     activity: null,
     closedAt: 1,
     title: "Retire the old page",
     pinnedAt: 20,
   });
-  const unpinned = task({ id: "u", key: "FI3-33", status: "active" });
+  const unpinned = task({ id: "u", key: "PI3-33", status: "active" });
 
   it("lists every pinned task first and alone, by priority, then in the order it was pinned", () => {
     const rows = rowsOf(board({ tasks: [working, backlog, oldDone, unpinned] }), noFilter);
     expect([...rows.keys()][0]).toBe("pinned");
-    // FI3-30 is high, pinned last; the two normal ones follow in the order pinned.
+    // An earlier task is high, pinned last; the two normal ones follow in the order pinned.
     expect(rows.get("pinned")?.map((row) => [row.task.key, row.group, row.depth])).toEqual([
-      ["FI3-30", "pinned", 0],
-      ["FI3-31", "pinned", 0],
-      ["FI3-32", "pinned", 0],
+      ["PI3-30", "pinned", 0],
+      ["PI3-31", "pinned", 0],
+      ["PI3-32", "pinned", 0],
     ]);
     // Each keeps where it would list unpinned, which its Start and wait line follow.
     expect(rows.get("pinned")?.map((row) => row.home)).toEqual(["working", "backlog", "landed"]);
-    expect(rows.get("working")?.map((row) => row.task.key)).toEqual(["FI3-33"]);
+    expect(rows.get("working")?.map((row) => row.task.key)).toEqual(["PI3-33"]);
     expect(rows.has("backlog")).toBe(false);
     expect(rows.has("landed")).toBe(false);
   });
@@ -528,7 +528,7 @@ describe("the Pinned group (INF-3127)", () => {
       query: "retire",
       projectId: null,
     });
-    expect(rows.get("pinned")?.map((row) => row.task.key)).toEqual(["FI3-32"]);
+    expect(rows.get("pinned")?.map((row) => row.task.key)).toEqual(["PI3-32"]);
     expect(rowsOf(board({ tasks: [unpinned] }), noFilter).has("pinned")).toBe(false);
   });
 
@@ -541,23 +541,23 @@ describe("the Pinned group (INF-3127)", () => {
 });
 
 /**
- * The captain's words (INF-3512): "when pinning a parent task, i think all
+ * The person's words: "when pinning a parent task, i think all
  * child tasks should move with it into the pinned section (only at
  * presentation layer, child tasks aren't really "pinned" in their data)".
- * The board is the captain's own case: a working parent, pinned, whose
+ * The board is the person's own case: a working parent, pinned, whose
  * parts were listing at the top level of Working beside unrelated work.
  */
-describe("a pinned task's parts in Pinned (INF-3512)", () => {
+describe("a pinned task's parts in Pinned", () => {
   const parent = task({
     id: "p",
-    key: "FI3-1354",
+    key: "PI3-1354",
     title: "Every window reaches its frame",
     createdAt: 10,
     pinnedAt: 500,
   });
   const devices = task({
     id: "c1",
-    key: "FI3-1357",
+    key: "PI3-1357",
     title: "Devices, phones and the home window",
     parentId: "p",
     activity: "running",
@@ -565,14 +565,14 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
   });
   const home = task({
     id: "c2",
-    key: "FI3-1359",
+    key: "PI3-1359",
     title: "The home window becomes the frame",
     parentId: "p",
     createdAt: 12,
   });
   const beside = task({
     id: "c3",
-    key: "FI3-1360",
+    key: "PI3-1360",
     title: "Opening HeyGM beside a window",
     parentId: "p",
     priority: 1,
@@ -581,7 +581,7 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
   // A part of a part, and parts in other states: one not started, one done this week, one dropped.
   const deep = task({
     id: "g1",
-    key: "FI3-1362",
+    key: "PI3-1362",
     title: "Measure the frame",
     parentId: "c2",
     activity: "running",
@@ -589,7 +589,7 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
   });
   const later = task({
     id: "c4",
-    key: "FI3-1361",
+    key: "PI3-1361",
     title: "The window starts the companion",
     parentId: "p",
     status: "open",
@@ -599,7 +599,7 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
   });
   const done = task({
     id: "c5",
-    key: "FI3-1363",
+    key: "PI3-1363",
     title: "Name the frame",
     parentId: "p",
     status: "done",
@@ -609,7 +609,7 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
   });
   const dropped = task({
     id: "c6",
-    key: "FI3-1364",
+    key: "PI3-1364",
     title: "Draw a second frame",
     parentId: "p",
     status: "dropped",
@@ -617,7 +617,7 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
     closedAt: 450,
     createdAt: 17,
   });
-  const other = task({ id: "o", key: "FI3-1400", title: "Survey the reef", createdAt: 20 });
+  const other = task({ id: "o", key: "PI3-1400", title: "Survey the reef", createdAt: 20 });
   const tasks = [parent, devices, home, beside, deep, later, done, dropped, other];
   const listed = (rows: Map<string, NowRow[]>, group: string) =>
     rows.get(group as never)?.map((row) => [row.task.key, row.depth]);
@@ -625,33 +625,33 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
   it("lists them under it in Pinned, by priority then age, and in no other group", () => {
     const rows = rowsOf(board({ tasks }), noFilter);
     expect(listed(rows, "pinned")).toEqual([
-      ["FI3-1354", 0],
-      ["FI3-1360", 1],
-      ["FI3-1357", 1],
-      ["FI3-1359", 1],
-      ["FI3-1362", 2],
-      ["FI3-1361", 1],
+      ["PI3-1354", 0],
+      ["PI3-1360", 1],
+      ["PI3-1357", 1],
+      ["PI3-1359", 1],
+      ["PI3-1362", 2],
+      ["PI3-1361", 1],
     ]);
     // Only the unrelated work stays in Working; the dropped part lists nowhere, as it never did.
-    expect(listed(rows, "working")).toEqual([["FI3-1400", 0]]);
+    expect(listed(rows, "working")).toEqual([["PI3-1400", 0]]);
     expect(rows.has("backlog")).toBe(false);
     const listedKeys = [...rows.values()].flat().map((row) => row.task.key);
-    expect(listedKeys).not.toContain("FI3-1364");
+    expect(listedKeys).not.toContain("PI3-1364");
     expect(new Set(listedKeys).size).toBe(listedKeys.length);
   });
 
   it("keeps each part unpinned, reading where it would list otherwise", () => {
     const pinned = rowsOf(board({ tasks }), noFilter).get("pinned") ?? [];
     expect(pinned.filter((row) => isPinned(row.task)).map((row) => row.task.key)).toEqual([
-      "FI3-1354",
+      "PI3-1354",
     ]);
     expect(pinned.map((row) => [row.task.key, row.home])).toEqual([
-      ["FI3-1354", "working"],
-      ["FI3-1360", "working"],
-      ["FI3-1357", "working"],
-      ["FI3-1359", "working"],
-      ["FI3-1362", "working"],
-      ["FI3-1361", "working"],
+      ["PI3-1354", "working"],
+      ["PI3-1360", "working"],
+      ["PI3-1357", "working"],
+      ["PI3-1359", "working"],
+      ["PI3-1362", "working"],
+      ["PI3-1361", "working"],
     ]);
   });
 
@@ -662,58 +662,58 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
     const rows = rowsOf(board({ tasks: unpinned }), noFilter);
     expect(rows.has("pinned")).toBe(false);
     expect(listed(rows, "working")).toEqual([
-      ["FI3-1354", 0],
-      ["FI3-1360", 1],
-      ["FI3-1357", 1],
-      ["FI3-1359", 1],
-      ["FI3-1362", 2],
-      ["FI3-1361", 1],
-      ["FI3-1400", 0],
+      ["PI3-1354", 0],
+      ["PI3-1360", 1],
+      ["PI3-1357", 1],
+      ["PI3-1359", 1],
+      ["PI3-1362", 2],
+      ["PI3-1361", 1],
+      ["PI3-1400", 0],
     ]);
-    expect(listed(rows, "landed")).toEqual([["FI3-1363", 0]]);
+    expect(listed(rows, "landed")).toEqual([["PI3-1363", 0]]);
   });
 
   it("lists a part pinned itself once, under its parent, and at the top alone once its parent is unpinned", () => {
     const pinnedPart = { ...home, pinnedAt: 100 };
     const both = rowsOf(board({ tasks: [parent, pinnedPart, deep, other] }), noFilter);
     expect(listed(both, "pinned")).toEqual([
-      ["FI3-1354", 0],
-      ["FI3-1359", 1],
-      ["FI3-1362", 2],
+      ["PI3-1354", 0],
+      ["PI3-1359", 1],
+      ["PI3-1362", 2],
     ]);
     const partAlone = rowsOf(
       board({ tasks: [{ ...parent, pinnedAt: undefined }, pinnedPart, deep, other] }),
       noFilter,
     );
     expect(listed(partAlone, "pinned")).toEqual([
-      ["FI3-1359", 0],
-      ["FI3-1362", 1],
+      ["PI3-1359", 0],
+      ["PI3-1362", 1],
     ]);
     expect(listed(partAlone, "working")).toEqual([
-      ["FI3-1354", 0],
-      ["FI3-1400", 0],
+      ["PI3-1354", 0],
+      ["PI3-1400", 0],
     ]);
   });
 
   it("narrows by a search like any group, a part moving up where its parent is hidden", () => {
     const rows = rowsOf(board({ tasks }), { query: "frame", projectId: null });
     expect(listed(rows, "pinned")).toEqual([
-      ["FI3-1354", 0],
-      ["FI3-1359", 1],
-      ["FI3-1362", 2],
+      ["PI3-1354", 0],
+      ["PI3-1359", 1],
+      ["PI3-1362", 2],
     ]);
     const parts = rowsOf(board({ tasks }), { query: "measure", projectId: null });
-    expect(listed(parts, "pinned")).toEqual([["FI3-1362", 0]]);
+    expect(listed(parts, "pinned")).toEqual([["PI3-1362", 0]]);
     expect(parts.has("working")).toBe(false);
   });
 
-  // The captain's words: "in the pinned section of the tasks panel, we should
+  // The person's words: "in the pinned section of the tasks panel, we should
   // not show already completed children that aren't pinned themselves".
   it("leaves a finished part in Done unless it is pinned itself, its open parts moving up in its place", () => {
     // A part the finished one kept open when it was settled.
     const keptOpen = task({
       id: "g2",
-      key: "FI3-1365",
+      key: "PI3-1365",
       title: "Word the frame's name",
       parentId: "c5",
       status: "open",
@@ -723,18 +723,18 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
     });
     const rows = rowsOf(board({ tasks: [...tasks, keptOpen] }), noFilter);
     expect(listed(rows, "pinned")).toEqual([
-      ["FI3-1354", 0],
-      ["FI3-1360", 1],
-      ["FI3-1357", 1],
-      ["FI3-1359", 1],
-      ["FI3-1362", 2],
-      ["FI3-1361", 1],
-      ["FI3-1365", 1],
+      ["PI3-1354", 0],
+      ["PI3-1360", 1],
+      ["PI3-1357", 1],
+      ["PI3-1359", 1],
+      ["PI3-1362", 2],
+      ["PI3-1361", 1],
+      ["PI3-1365", 1],
     ]);
-    expect(listed(rows, "landed")).toEqual([["FI3-1363", 0]]);
+    expect(listed(rows, "landed")).toEqual([["PI3-1363", 0]]);
     const pinnedDone = tasks.map((row) => (row === done ? { ...done, pinnedAt: 600 } : row));
     const both = rowsOf(board({ tasks: pinnedDone }), noFilter);
-    expect(listed(both, "pinned")?.at(-1)).toEqual(["FI3-1363", 1]);
+    expect(listed(both, "pinned")?.at(-1)).toEqual(["PI3-1363", 1]);
     expect(both.has("landed")).toBe(false);
   });
 
@@ -743,7 +743,7 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
   it("lists a pinned plan closed as answered at the top of Pinned, its live parts under it", () => {
     const plan = task({
       id: "plan",
-      key: "FI3-1370",
+      key: "PI3-1370",
       title: "Plan the frame",
       status: "done",
       activity: null,
@@ -752,16 +752,16 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
       createdAt: 30,
       pinnedAt: 700,
     });
-    const building = { ...devices, id: "pp1", key: "FI3-1371", parentId: "plan" };
-    const queued = { ...later, id: "pp2", key: "FI3-1372", parentId: "plan" };
+    const building = { ...devices, id: "pp1", key: "PI3-1371", parentId: "plan" };
+    const queued = { ...later, id: "pp2", key: "PI3-1372", parentId: "plan" };
     const rows = rowsOf(board({ tasks: [plan, building, queued, other] }), noFilter);
     expect(listed(rows, "pinned")).toEqual([
-      ["FI3-1370", 0],
-      ["FI3-1371", 1],
-      ["FI3-1372", 1],
+      ["PI3-1370", 0],
+      ["PI3-1371", 1],
+      ["PI3-1372", 1],
     ]);
     expect(rows.has("landed")).toBe(false);
-    expect(listed(rows, "working")).toEqual([["FI3-1400", 0]]);
+    expect(listed(rows, "working")).toEqual([["PI3-1400", 0]]);
   });
 
   // docs/task-record.md, "Minimized cards in Tasks": the board keeps a
@@ -770,24 +770,24 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
     const at = 4 * 7 * 24 * 60 * 60 * 1000;
     const aside = task({
       id: "aside",
-      key: "FI3-1390",
+      key: "PI3-1390",
       status: "done",
       activity: null,
       closedAt: 1,
       minimizedCardId: "card-9",
     });
     const rows = rowsOf({ ...board({ tasks: [aside, other] }), at }, noFilter);
-    expect(listed(rows, "waiting")).toEqual([["FI3-1390", 0]]);
+    expect(listed(rows, "waiting")).toEqual([["PI3-1390", 0]]);
   });
 
-  // The captain's answer on INF-11309's review: "Take closed plans out of Done
+  // The person's answer on a review: "Take closed plans out of Done
   // after seven days unless pinned".
   it("lists an unpinned plan answered before the week in no group, its live parts in their own", () => {
     const week = 7 * 24 * 60 * 60 * 1000;
     const at = 4 * week;
     const plan = task({
       id: "plan",
-      key: "FI3-1370",
+      key: "PI3-1370",
       title: "Plan the frame",
       status: "done",
       activity: null,
@@ -795,25 +795,25 @@ describe("a pinned task's parts in Pinned (INF-3512)", () => {
       closedAt: at - week - 1,
       createdAt: 30,
     });
-    const building = { ...devices, id: "pp1", key: "FI3-1371", parentId: "plan" };
+    const building = { ...devices, id: "pp1", key: "PI3-1371", parentId: "plan" };
     const rows = rowsOf({ ...board({ tasks: [plan, building, other] }), at }, noFilter);
     expect(rows.has("landed")).toBe(false);
     expect(listed(rows, "working")).toEqual([
-      ["FI3-1371", 0],
-      ["FI3-1400", 0],
+      ["PI3-1371", 0],
+      ["PI3-1400", 0],
     ]);
     const pinned = rowsOf(
       { ...board({ tasks: [{ ...plan, pinnedAt: at - 1 }, building, other] }), at },
       noFilter,
     );
     expect(listed(pinned, "pinned")).toEqual([
-      ["FI3-1370", 0],
-      ["FI3-1371", 1],
+      ["PI3-1370", 0],
+      ["PI3-1371", 1],
     ]);
   });
 });
 
-// INF-3750's option B, which the captain chose to start: the first board read
+// Which the person chose to start: the first board read
 // leaves out the week's closed rows, and Done counts them until it reads them.
 describe("a board read without its closed rows", () => {
   const lesser = board({
@@ -859,7 +859,7 @@ describe("what the collapsed panel says it holds", () => {
     ).toEqual([{ text: "2 waiting", strong: true }, { text: "1 working" }]);
   });
 
-  // INF-8181's plan: who moves next comes first, and a zero waiting count
+  // A plan: who moves next comes first, and a zero waiting count
   // never pushes a start that failed off the narrowest rail.
   it("says what could not start before what works, a zero waiting count only on rest", () => {
     const failed = (id: string) =>
@@ -880,7 +880,7 @@ describe("what the collapsed panel says it holds", () => {
       { text: "1 could not start" },
       { text: "1 working" },
     ]);
-    // INF-9261: with idle Working it says all four, the most a rail takes.
+    // With idle Working it says all four, the most a rail takes.
     expect(
       summaryOf(board({ tasks: [failed("f"), working, task({ id: "i", activity: "idle" })] })),
     ).toEqual([
@@ -891,18 +891,18 @@ describe("what the collapsed panel says it holds", () => {
     ]);
   });
 
-  it("counts working by each task's own state, not the tree the Working group shows (FI3-1049)", () => {
-    const parent = task({ id: "p", key: "FI3-20", status: "open", activity: null });
-    const child = task({ id: "c", key: "FI3-21", parentId: "p", activity: "running" });
-    const sibling = task({ id: "s", key: "FI3-22", parentId: "p", status: "open", activity: null });
-    const done = task({ id: "d", key: "FI3-23", parentId: "p", status: "done", activity: null });
+  it("counts working by each task's own state, not the tree the Working group shows", () => {
+    const parent = task({ id: "p", key: "PI3-20", status: "open", activity: null });
+    const child = task({ id: "c", key: "PI3-21", parentId: "p", activity: "running" });
+    const sibling = task({ id: "s", key: "PI3-22", parentId: "p", status: "open", activity: null });
+    const done = task({ id: "d", key: "PI3-23", parentId: "p", status: "done", activity: null });
     const current = board({ tasks: [parent, child, sibling, done] });
     // The Working group shows the live tree beside its working child...
     expect(
       rowsOf(current, noFilter)
         .get("working")
         ?.map((row) => row.task.key),
-    ).toEqual(["FI3-20", "FI3-21", "FI3-22"]);
+    ).toEqual(["PI3-20", "PI3-21", "PI3-22"]);
     // ...and the summary counts only the one task that is working.
     expect(summaryOf(current)).toEqual([{ text: "0 waiting" }, { text: "1 working" }]);
   });
@@ -927,7 +927,7 @@ describe("what the collapsed panel says it holds", () => {
     ]);
   });
 
-  it("counts only the focused project's tasks while the window is focused on one (INF-1091)", () => {
+  it("counts only the focused project's tasks while the window is focused on one", () => {
     const current = board({
       projects: [project(), scratch],
       tasks: [
@@ -950,7 +950,7 @@ describe("what the collapsed panel says it holds", () => {
     ]);
   });
 
-  // INF-9261's plan, the captain's "Split by color: ember counts crew working now, cyan the rest": the rest of Working
+  // A plan, the person's "Split by color: ember counts studio working now, cyan the rest": the rest of Working
   // splits by each row's mark, and the idle part is said only while any task is idle.
   it("says how many work now and how many stand idle, by each row's mark", () => {
     const posture = (id: string, workPosture: object) =>
@@ -997,7 +997,7 @@ describe("what a row says after its title about its computer", () => {
     expect(reach(task({ place }))).toMatchObject({ outOfReach: false, connecting: false });
   });
 
-  // The captain's ask: an updating work computer reads updating, never the scary out of reach.
+  // The person's ask: an updating work computer reads updating, never the scary out of reach.
   it("says updating, in the quiet color, while its computer is being updated, whatever its reach", () => {
     const place = { name: "Mac mini", where: "on Mac mini" };
     for (const reach of ["out-of-reach", "in-reach", "connecting"] as const)
@@ -1012,7 +1012,7 @@ describe("what a row says after its title about its computer", () => {
     });
   });
 
-  // INF-1810 finding 7: connected and catching up is not out of reach.
+  // Connected and catching up is not out of reach.
   it("says catching up, in the quiet color, while its connected computer is catching up", () => {
     const place = { name: "Mac mini", where: "on Mac mini", reach: "in-reach" as const };
     const catching = rowTrailing(task({ place: { ...place, catchingUpSince: 1_000 } }));
@@ -1030,8 +1030,8 @@ describe("what a row says after its title about its computer", () => {
   });
 });
 
-describe("where a task that could not start lists (INF-8181)", () => {
-  // The captain's answer "First in Backlog: the board's column and list, and
+describe("where a task that could not start lists", () => {
+  // The person's answer "First in Backlog: the board's column and list, and
   // the panel's group even while folded".
   const failed = (overrides: Partial<PanelTaskRow>) =>
     ({
@@ -1042,10 +1042,10 @@ describe("where a task that could not start lists (INF-8181)", () => {
     task({ status: "open", activity: null, startPolicy: "on-request", ...overrides });
   const current = board({
     tasks: [
-      waits({ id: "a", key: "FI3-1", priority: 0, createdAt: 1 }),
-      failed({ id: "b", key: "FI3-2", priority: 3, createdAt: 5 }),
-      waits({ id: "c", key: "FI3-3", priority: 2, createdAt: 0 }),
-      failed({ id: "d", key: "FI3-4", priority: 1, createdAt: 9 }),
+      waits({ id: "a", key: "PI3-1", priority: 0, createdAt: 1 }),
+      failed({ id: "b", key: "PI3-2", priority: 3, createdAt: 5 }),
+      waits({ id: "c", key: "PI3-3", priority: 2, createdAt: 0 }),
+      failed({ id: "d", key: "PI3-4", priority: 1, createdAt: 9 }),
     ],
   });
 
@@ -1054,16 +1054,16 @@ describe("where a task that could not start lists (INF-8181)", () => {
       rowsOf(current, noFilter)
         .get("backlog")
         ?.map((row) => row.task.key),
-    ).toEqual(["FI3-4", "FI3-2", "FI3-1", "FI3-3"]);
+    ).toEqual(["PI3-4", "PI3-2", "PI3-1", "PI3-3"]);
   });
 
   it("still lists in Backlog while the group is folded, and nothing else does", () => {
     const rows = rowsOf(current, noFilter).get("backlog") ?? [];
-    expect(foldedRowsOf("backlog", rows).map((row) => row.task.key)).toEqual(["FI3-4", "FI3-2"]);
+    expect(foldedRowsOf("backlog", rows).map((row) => row.task.key)).toEqual(["PI3-4", "PI3-2"]);
     expect(foldedRowsOf("queued", rows)).toEqual([]);
   });
 
-  // INF-13309's finding 3: a failed start says why on its row, in Backlog too.
+  // A failed start says why on its row, in Backlog too.
   it("says why under its row in Backlog, where a waiting row stays one line", () => {
     const line = "Could not start. its working copy could not be made · since Nov 6, 8:10 AM";
     const queueWait = { line, since: 0 };
@@ -1077,7 +1077,7 @@ describe("where a task that could not start lists (INF-8181)", () => {
   });
 });
 
-describe("a backlog row's Start (INF-1663)", () => {
+describe("a backlog row's Start", () => {
   // Backlog work as the board lists it, with the moves the host derives from
   // the record's own rule, as `tasks.board` carries them.
   const backlog = (
@@ -1104,14 +1104,14 @@ describe("a backlog row's Start (INF-1663)", () => {
 
   it("says why it cannot start: what it waits on, or its parts", () => {
     const blocked = backlog({
-      blockedBy: ["FI3-3"],
+      blockedBy: ["PI3-3"],
       flags: { blocked: true, held: false, needsYou: false, ready: false },
     });
     expect(rowStartOf(blocked)).toEqual({
       label: RECORD_NEXT_LABELS.start,
       reason: blocked.moves?.["start-task"].ok === false ? blocked.moves["start-task"].text : "",
     });
-    expect(rowStartOf(blocked)?.reason).toContain("FI3-3");
+    expect(rowStartOf(blocked)?.reason).toContain("PI3-3");
     const parent = backlog({ children: { total: 2, closed: 0 } });
     expect(rowStartOf(parent)?.reason).toBeTruthy();
   });
@@ -1138,15 +1138,15 @@ it("names each pending batch state without moving it to the Queued group", () =>
 });
 
 /**
- * A parent's progress and its collapse (INF-3823's plan, direction B, with
- * the captain's answers: "None. Everything starts expanded as today, and a
+ * A parent's progress and its collapse (a plan, direction B, with
+ * the person's answers: "None. Everything starts expanded as today, and a
  * task stays collapsed once you collapse it." and "Every task filed under
  * it, reviews and dropped ones included, as the app counts today.").
  */
-describe("a task with parts (INF-3823)", () => {
+describe("a task with parts", () => {
   const parent = task({
     id: "plan",
-    key: "FI3-1",
+    key: "PI3-1",
     title: "Translate the app",
     status: "active",
     activity: "idle",
@@ -1154,7 +1154,7 @@ describe("a task with parts (INF-3823)", () => {
   });
   const working = task({
     id: "ship",
-    key: "FI3-4",
+    key: "PI3-4",
     parentId: "plan",
     status: "active",
     activity: "running",
@@ -1162,7 +1162,7 @@ describe("a task with parts (INF-3823)", () => {
   });
   const decision = task({
     id: "ask",
-    key: "FI3-5",
+    key: "PI3-5",
     parentId: "plan",
     status: "active",
     activity: "idle",
@@ -1171,7 +1171,7 @@ describe("a task with parts (INF-3823)", () => {
   });
   const queued = task({
     id: "iphone",
-    key: "FI3-6",
+    key: "PI3-6",
     parentId: "plan",
     status: "open",
     activity: "idle",
@@ -1179,7 +1179,7 @@ describe("a task with parts (INF-3823)", () => {
   });
   const review = task({
     id: "review",
-    key: "FI3-7",
+    key: "PI3-7",
     parentId: "iphone",
     status: "open",
     activity: "idle",
@@ -1187,7 +1187,7 @@ describe("a task with parts (INF-3823)", () => {
   });
   const solo = task({
     id: "solo",
-    key: "FI3-9",
+    key: "PI3-9",
     status: "active",
     activity: "running",
     createdAt: 9,
@@ -1215,7 +1215,7 @@ describe("a task with parts (INF-3823)", () => {
     ]);
   });
 
-  // INF-4147's plan, direction B (the captain's answer "Every segment,
+  // A plan, direction B (the person's answer "Every segment,
   // finished ones too"): a rest on a segment opens the part it names.
   it("names each segment's part: finished ones in the order they closed, then the open ones", () => {
     const named = { ...parent, children: { total: 5, closed: 2, closedIds: ["first", "second"] } };
@@ -1292,7 +1292,7 @@ describe("the Tasks panel's tags", () => {
     tasks: 0,
   });
   const carried = (...tags: [string, string][]) =>
-    tags.map(([id, name]) => ({ id, name, by: "captain" as const }));
+    tags.map(([id, name]) => ({ id, name, by: "person" as const }));
   const bug: [string, string] = ["tag-b", "bug"];
   const docs: [string, string] = ["tag-d", "docs"];
   const ios: [string, string] = ["tag-i", "ios"];
@@ -1302,11 +1302,11 @@ describe("the Tasks panel's tags", () => {
   const current = board({
     projects: [tagged, scratch],
     tasks: [
-      task({ id: "w", key: "FI3-1", title: "Fix the crash", tags: carried(bug, ios) }),
+      task({ id: "w", key: "PI3-1", title: "Fix the crash", tags: carried(bug, ios) }),
       task({
         ...open,
         id: "q",
-        key: "FI3-2",
+        key: "PI3-2",
         title: "Fix the login",
         priority: 0,
         tags: carried(bug),
@@ -1314,18 +1314,18 @@ describe("the Tasks panel's tags", () => {
       task({
         ...open,
         id: "b",
-        key: "FI3-3",
+        key: "PI3-3",
         startPolicy: "on-request",
         priority: 1,
         tags: carried(ios),
       }),
-      task({ ...open, id: "n", key: "FI3-4", title: "Tidy the settings" }),
-      task({ id: "a", key: "FI3-5", waitingCardId: "card-a", tags: carried(bug) }),
-      task({ id: "p", key: "FI3-6", pinnedAt: 10, tags: carried(bug) }),
+      task({ ...open, id: "n", key: "PI3-4", title: "Tidy the settings" }),
+      task({ id: "a", key: "PI3-5", waitingCardId: "card-a", tags: carried(bug) }),
+      task({ id: "p", key: "PI3-6", pinnedAt: 10, tags: carried(bug) }),
       task({ id: "s", key: "SCR-1", projectId: "scratch", title: "A note" }),
       task({
         id: "d",
-        key: "FI3-7",
+        key: "PI3-7",
         status: "done",
         activity: null,
         closedAt: 5,
@@ -1374,26 +1374,26 @@ describe("the Tasks panel's tags", () => {
   it("a pressed tag narrows every group, Earlier matches included", () => {
     const keys = (tag: string) =>
       [...rowsOf(current, { ...noFilter, tag }).values()].flat().map((row) => row.task.key);
-    expect(new Set(keys("tag-i"))).toEqual(new Set(["FI3-1", "FI3-3"]));
-    expect(new Set(keys(NO_TAG))).toEqual(new Set(["FI3-4", "SCR-1"]));
+    expect(new Set(keys("tag-i"))).toEqual(new Set(["PI3-1", "PI3-3"]));
+    expect(new Set(keys(NO_TAG))).toEqual(new Set(["PI3-4", "SCR-1"]));
     const older = [
       task({
         id: "o1",
-        key: "FI3-90",
+        key: "PI3-90",
         title: "Old fix",
         status: "done",
         activity: null,
         tags: carried(bug),
       }),
-      task({ id: "o2", key: "FI3-91", title: "Old fix too", status: "done", activity: null }),
+      task({ id: "o2", key: "PI3-91", title: "Old fix too", status: "done", activity: null }),
     ];
     const filter = { query: "old fix", projectId: null, tag: "tag-b" };
     expect(
       earlierRowsOf(older, rowsOf(current, filter), filter).map((row) => row.task.key),
-    ).toEqual(["FI3-90"]);
+    ).toEqual(["PI3-90"]);
   });
 
-  // INF-11097's plan, the captain's words: "even in other grouping, we should
+  // A plan, the person's words: "even in other grouping, we should
   // use priority to rank within each group".
   it("groups by tag alphabetically then No tag, priority first, then waiting on you before working before queued before backlog, a two-tag task under both", () => {
     const groups = tagGroupsOf(rowsOf(current, noFilter), tagged);
@@ -1402,22 +1402,22 @@ describe("the Tasks panel's tags", () => {
       ["tag:tag-i", "ios"],
       ["tag:none", "No tag"],
     ]);
-    // Pinned (FI3-6) and Done (FI3-7) keep their own rows. FI3-2 is urgent
-    // and FI3-3 high, so each leads its group above normal work waiting on
+    // Pinned and Done keep their own rows. An earlier task is urgent
+    // and an earlier task high, so each leads its group above normal work waiting on
     // you or working.
     expect(groups.map((group) => group.rows.map((row) => [row.task.key, row.group]))).toEqual([
       [
-        ["FI3-2", "queued"],
-        ["FI3-5", "waiting"],
-        ["FI3-1", "working"],
+        ["PI3-2", "queued"],
+        ["PI3-5", "waiting"],
+        ["PI3-1", "working"],
       ],
       [
-        ["FI3-3", "backlog"],
-        ["FI3-1", "working"],
+        ["PI3-3", "backlog"],
+        ["PI3-1", "working"],
       ],
       [
         ["SCR-1", "working"],
-        ["FI3-4", "queued"],
+        ["PI3-4", "queued"],
       ],
     ]);
   });
@@ -1431,8 +1431,8 @@ describe("the Tasks panel's tags", () => {
     ]);
   });
 
-  // INF-6803's plan: tasks waiting on you list in their tag groups instead,
-  // and a folded tag group keeps them listed (the captain's choice 1b).
+  // A plan: tasks waiting on you list in their tag groups instead,
+  // and a folded tag group keeps them listed (the person's choice 1b).
   it("orders By tag as Pinned, the tag groups, Done, then Earlier matches, with no Waiting on you group", () => {
     const rows = rowsOf(current, noFilter);
     const byStatus = [...rows].map(([group, list]) => ({
@@ -1466,7 +1466,7 @@ describe("the Tasks panel's tags", () => {
     expect(groupingOf("level")).toBe("status");
     expect(openTagGroupsOf(["tag:tag-b", "working", 3])).toEqual(["tag:tag-b"]);
     expect(openTagGroupsOf(null)).toEqual([]);
-    // INF-11097's plan, answer B: urgent and high open until the first press.
+    // A plan, answer B: urgent and high open until the first press.
     expect(openPriorityGroupsOf(undefined)).toEqual(["priority:urgent", "priority:high"]);
     expect(openPriorityGroupsOf([])).toEqual([]);
     expect(openPriorityGroupsOf(["priority:low", "priority:p0", "tag:tag-b"])).toEqual([
@@ -1476,31 +1476,31 @@ describe("the Tasks panel's tags", () => {
 });
 
 /**
- * INF-11097's approved plan, the captain's ask "support grouping by
+ * An approved plan, the person's ask "support grouping by
  * priority" and answer B to question 1: every unfinished task lists once
  * under urgent, high, normal or low, waiting on you first, then working,
  * queued and backlog; a level no task holds has no group.
  */
-describe("Tasks by priority (INF-11097)", () => {
+describe("Tasks by priority", () => {
   const open = { status: "open" as const, activity: null };
   const levelWords = (level: string) => level;
   const current = board({
     projects: [project(), scratch],
     tasks: [
-      task({ id: "u-wait", key: "FI3-1", waitingCardId: "card-1", priority: 0, createdAt: 1 }),
-      task({ id: "n-wait", key: "FI3-2", waitingCardId: "card-2", createdAt: 2 }),
-      task({ id: "u-work", key: "FI3-3", priority: 0, createdAt: 3 }),
-      task({ id: "h-work", key: "FI3-4", priority: 1, createdAt: 4 }),
-      task({ id: "n-work", key: "FI3-5", createdAt: 5 }),
-      task({ ...open, id: "h-queue", key: "FI3-6", priority: 1, createdAt: 6 }),
-      task({ ...open, id: "l-queue", key: "FI3-7", priority: 3, createdAt: 7 }),
-      task({ ...open, id: "u-back", key: "FI3-8", startPolicy: "on-request", priority: 0 }),
-      task({ ...open, id: "l-back", key: "FI3-9", startPolicy: "on-request", priority: 3 }),
+      task({ id: "u-wait", key: "PI3-1", waitingCardId: "card-1", priority: 0, createdAt: 1 }),
+      task({ id: "n-wait", key: "PI3-2", waitingCardId: "card-2", createdAt: 2 }),
+      task({ id: "u-work", key: "PI3-3", priority: 0, createdAt: 3 }),
+      task({ id: "h-work", key: "PI3-4", priority: 1, createdAt: 4 }),
+      task({ id: "n-work", key: "PI3-5", createdAt: 5 }),
+      task({ ...open, id: "h-queue", key: "PI3-6", priority: 1, createdAt: 6 }),
+      task({ ...open, id: "l-queue", key: "PI3-7", priority: 3, createdAt: 7 }),
+      task({ ...open, id: "u-back", key: "PI3-8", startPolicy: "on-request", priority: 0 }),
+      task({ ...open, id: "l-back", key: "PI3-9", startPolicy: "on-request", priority: 3 }),
       // A part lists flat in its own level, apart from its parent, reading as
       // Working does, where it lists under its working parent by status.
-      task({ ...open, id: "part", key: "FI3-10", parentId: "n-work", priority: 3, createdAt: 10 }),
-      task({ id: "pin", key: "FI3-11", priority: 0, pinnedAt: 5 }),
-      task({ id: "done", key: "FI3-12", status: "done", activity: null, closedAt: 9 }),
+      task({ ...open, id: "part", key: "PI3-10", parentId: "n-work", priority: 3, createdAt: 10 }),
+      task({ id: "pin", key: "PI3-11", priority: 0, pinnedAt: 5 }),
+      task({ id: "done", key: "PI3-12", status: "done", activity: null, closedAt: 9 }),
     ],
   });
 
@@ -1514,22 +1514,22 @@ describe("Tasks by priority (INF-11097)", () => {
     ]);
     expect(groups.map((group) => group.rows.map((row) => [row.task.key, row.group]))).toEqual([
       [
-        ["FI3-1", "waiting"],
-        ["FI3-3", "working"],
-        ["FI3-8", "backlog"],
+        ["PI3-1", "waiting"],
+        ["PI3-3", "working"],
+        ["PI3-8", "backlog"],
       ],
       [
-        ["FI3-4", "working"],
-        ["FI3-6", "queued"],
+        ["PI3-4", "working"],
+        ["PI3-6", "queued"],
       ],
       [
-        ["FI3-2", "waiting"],
-        ["FI3-5", "working"],
+        ["PI3-2", "waiting"],
+        ["PI3-5", "working"],
       ],
       [
-        ["FI3-10", "working"],
-        ["FI3-7", "queued"],
-        ["FI3-9", "backlog"],
+        ["PI3-10", "working"],
+        ["PI3-7", "queued"],
+        ["PI3-9", "backlog"],
       ],
     ]);
     expect(groups.flatMap((group) => group.rows.map((row) => row.depth))).not.toContain(1);
@@ -1609,12 +1609,12 @@ describe("Tasks by priority (INF-11097)", () => {
           .map(({ id, name }) => ({
             id,
             name,
-            by: "captain" as const,
+            by: "person" as const,
           }));
         tasks.push(
           task({
             id: `t${index}`,
-            key: `FI3-${index}`,
+            key: `PI3-${index}`,
             title: pickFrom(next, ["Fix the crash", "Tidy the settings", "Ship it"]),
             priority: pickFrom(next, [0, 1, 2, 3, 2, 4, -1]),
             createdAt: Math.floor(next() * 50),
@@ -1655,11 +1655,11 @@ describe("Tasks by priority (INF-11097)", () => {
   });
 });
 
-// INF-7344's approved plan: a started task only someone outside can move
+// An approved plan: a started task only someone outside can move
 // lists last in Working under "waiting on others" and leaves its count, and
-// the captain's words "waits on a clock should count. my own put off should
+// the person's words "waits on a clock should count. my own put off should
 // not" put their own put-off under "put off by you" and keep a clock wait.
-describe("tasks resting at the end of Working (INF-7344)", () => {
+describe("tasks resting at the end of Working", () => {
   type Posture = {
     state: "active" | "idle";
     reason: string;
@@ -1674,52 +1674,52 @@ describe("tasks resting at the end of Working (INF-7344)", () => {
     more: Partial<PanelTaskRow> = {},
   ) => task({ id, key, createdAt: Number(key.slice(4)), ...more, ...({ workPosture } as object) });
   const tasks = [
-    resting("maint", "FI3-31", { state: "idle", reason: "checks", maintainers: true }),
-    resting("word", "FI3-32", { state: "idle", reason: "captain", putOff: "word" }),
-    resting("caterer", "FI3-33", { state: "idle", reason: "inactive", outside: "the caterer" }),
-    resting("clock", "FI3-34", { state: "idle", reason: "timed-wait", putOff: "date" }),
-    resting("moving", "FI3-35", { state: "active", reason: "checks", maintainers: true }),
+    resting("maint", "PI3-31", { state: "idle", reason: "checks", maintainers: true }),
+    resting("word", "PI3-32", { state: "idle", reason: "person", putOff: "word" }),
+    resting("caterer", "PI3-33", { state: "idle", reason: "inactive", outside: "the caterer" }),
+    resting("clock", "PI3-34", { state: "idle", reason: "timed-wait", putOff: "date" }),
+    resting("moving", "PI3-35", { state: "active", reason: "checks", maintainers: true }),
   ];
   it("lists moving work first, then waiting on others, then put off by you, each with who holds it", () => {
     const rows = rowsOf(board({ tasks }), noFilter).get("working") ?? [];
     expect(rows.map((row) => [row.task.key, row.rest ?? null, wordOf(row.task)])).toEqual([
-      ["FI3-34", null, ""],
-      ["FI3-35", null, "checks"],
-      ["FI3-31", "others", "maintainers"],
-      ["FI3-33", "others", "the caterer"],
-      ["FI3-32", "you", "put off"],
+      ["PI3-34", null, ""],
+      ["PI3-35", null, "checks"],
+      ["PI3-31", "others", "maintainers"],
+      ["PI3-33", "others", "the caterer"],
+      ["PI3-32", "you", "put off"],
     ]);
   });
   it("keeps a tree with a moving part among moving work, and a resting tree's parts under its rest", () => {
-    const parent = resting("parent", "FI3-40", {
+    const parent = resting("parent", "PI3-40", {
       state: "idle",
       reason: "checks",
       maintainers: true,
     });
     const moving = resting(
       "part",
-      "FI3-41",
+      "PI3-41",
       { state: "active", reason: "turn" },
       { parentId: "parent" },
     );
     const still = resting(
       "still",
-      "FI3-42",
+      "PI3-42",
       { state: "idle", reason: "inactive", outside: "the printer" },
       { parentId: "parent" },
     );
     const mixed = rowsOf(board({ tasks: [parent, moving] }), noFilter).get("working") ?? [];
     expect(mixed.map((row) => [row.task.key, row.rest ?? null])).toEqual([
-      ["FI3-40", null],
-      ["FI3-41", null],
+      ["PI3-40", null],
+      ["PI3-41", null],
     ]);
     const whole = rowsOf(board({ tasks: [parent, still] }), noFilter).get("working") ?? [];
     expect(whole.map((row) => [row.task.key, row.depth, row.rest ?? null])).toEqual([
-      ["FI3-40", 0, "others"],
-      ["FI3-42", 1, "others"],
+      ["PI3-40", 0, "others"],
+      ["PI3-42", 1, "others"],
     ]);
   });
-  // INF-9261 keeps the clock wait counted, as idle beside a running check (the captain's "cyan the rest").
+  // An earlier task keeps the clock wait counted, as idle beside a running check (the person's "cyan the rest").
   it("leaves resting tasks out of the collapsed list's counts, a clock wait counted as idle", () => {
     expect(summaryOf(board({ tasks }))).toEqual([
       { text: "0 waiting" },

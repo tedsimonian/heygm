@@ -1,7 +1,7 @@
 import { decode } from "@toon-format/toon";
 import { afterEach, describe, expect, it } from "vitest";
 import { UNKNOWN_OUTCOME_WORDS } from "../../shared/taskBrowser";
-import type { BrowserAnswer } from "../browser/crewmateCommands";
+import type { BrowserAnswer } from "../browser/helperCommands";
 import { withAppToolWords } from "./appToolWords";
 import {
   BROWSER_COMMANDS,
@@ -171,9 +171,9 @@ describe("heygm-browser-axi's commands", () => {
     expect(answer.calls).toEqual([]);
   });
 
-  // The approved design (rev-10), with the captain's choice on INF-1454 that a
-  // crewmate attaches a file a page asked for from its own working copy, and
-  // INF-4585's that it takes back its own request for the captain's help.
+  // The approved design (rev-10), with the person's choice on an earlier task that a
+  // helper attaches a file a page asked for from its own working copy, and
+  // an earlier task's that it takes back its own request for the person's help.
   it("offers exactly the approved commands, and nothing that runs script, answers a dialog, emulates, profiles or updates", async () => {
     expect(Object.keys(BROWSER_COMMANDS).sort()).toEqual(
       [
@@ -235,7 +235,7 @@ describe("heygm-browser-axi's commands", () => {
     );
   });
 
-  it("carries the sign-in rule where a page opens, and the signed-in rule on every answer from a browser that may show the captain's account", async () => {
+  it("carries the sign-in rule where a page opens, and the signed-in rule on every answer from a browser that may show the person's account", async () => {
     const opened = await run(["open", "https://shop.example/"]);
     expect(opened.stdout).toContain(BROWSER_RULES.signIn);
     const clicked = await run(["click", "@g3:e2"]);
@@ -264,7 +264,7 @@ describe("heygm-browser-axi's commands", () => {
     expect(cmdPress.stdout).toContain(cmdRules.payment);
     expect(cmdPress.stdout).not.toContain("emit_card");
     // What a purchase review names rides beside it (docs/task-browser.md, "A
-    // final submission"), read only by a crewmate whose work reaches a purchase.
+    // final submission"), read only by a helper whose work reaches a purchase.
     for (const command of ["click", "press"]) {
       const help = (await run([command, "--help"])).stdout;
       expect(help, command).toContain(
@@ -278,7 +278,7 @@ describe("heygm-browser-axi's commands", () => {
       // way from a missing booking, and no hint that anyone may try again.
       expect(help, command).toContain(UNKNOWN_OUTCOME_WORDS);
     }
-    // INF-2375: the click that downloads a site's one-time letter carries
+    // The click that downloads a site's one-time letter carries
     // the rule to keep it before the page expires.
     expect((await run(["click", "--help"])).stdout).toContain(BROWSER_RULES.document);
   });

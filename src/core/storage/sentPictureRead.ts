@@ -10,22 +10,22 @@ import { prepared } from "./statements";
 
 /**
  * Pictures you sent (docs/composer.md, "Pictures you sent"): the kept-copy
- * references a captain's record holds, found by that record, for
+ * references a person's record holds, found by that record, for
  * `readSentPicture` (`src/core/sentPictures.ts`).
  */
 
 const refs = z.array(z.unknown());
 
 // i18n-exempt: SQL, never shown to a person
-const ASK = "SELECT images_json FROM captain_asks WHERE id = ?";
+const ASK = "SELECT images_json FROM person_asks WHERE id = ?";
 // i18n-exempt: SQL, never shown to a person
-const LINE = "SELECT attachments_json FROM card_messages WHERE id = ? AND who = 'captain'";
+const LINE = "SELECT attachments_json FROM card_messages WHERE id = ? AND who = 'person'";
 // i18n-exempt: SQL, never shown to a person
 const CHOICE = `SELECT payload_json FROM card_observations
-  WHERE seq = ? AND kind = 'action' AND actor = 'captain'`;
+  WHERE seq = ? AND kind = 'action' AND actor = 'person'`;
 // i18n-exempt: SQL, never shown to a person
 const STEER =
-  "SELECT data_json FROM task_events WHERE id = ? AND kind = 'steered' AND actor = 'captain'";
+  "SELECT data_json FROM task_events WHERE id = ? AND kind = 'steered' AND actor = 'person'";
 
 /** Each kept-copy reference in a JSON list, skipping entries of any other shape. */
 function refsIn(value: unknown): AttachmentRef[] {
@@ -47,7 +47,7 @@ function parsed(json: string | null): unknown {
 }
 
 /**
- * A message's kept copies (`captain_asks.images_json`), which also holds its
+ * A message's kept copies (`person_asks.images_json`), which also holds its
  * pasted text files and, from older builds, a bare picture type.
  */
 export function askPictures(json: string | null): AttachmentRef[] {

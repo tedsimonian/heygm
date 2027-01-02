@@ -164,19 +164,19 @@ throws. Values are read-only and typed in `heygm-env.d.ts` (`PanelReadValue`). A
 module has no reads.
 
 `settings.current` reads the user's app settings a panel may show, by name: declare it in `reads`, then call `reads.subscribe("settings.current", { names: ["ambient-music", "theme"] }, listener)`.
-Each name delivers its value (`PanelSettingValues`): `ambient-music` is `{ on, paused, style, volume }`, `theme` is `{ theme }`, and `font`, `window-wash`, `window-size`, `crew-model-names`, `crew-labels`, `notifications`, `cost-limit`, `summary-point`, `personal-resources` and `panels-switch` read the same way.
+Each name delivers its value (`PanelSettingValues`): `ambient-music` is `{ on, paused, style, volume }`, `theme` is `{ theme }`, and `font`, `window-wash`, `window-size`, `studio-model-names`, `studio-labels`, `notifications`, `cost-limit`, `summary-point`, `personal-resources` and `panels-switch` read the same way.
 Any other setting is unreadable: settings that name projects, computers, accounts or sign-ins never reach a panel.
 Naming one does not throw: the host refuses the read, the panel's console logs the refusal, and the listener is never called.
 Only an undeclared read throws at the call.
 
 `computers.resources` is the shared live CPU, RAM and disk space read: declare it in `reads`, then call `reads.subscribe("computers.resources", listener)`.
 Its `computers` array names the home with `computerId: null` and each paired work computer by id and label.
-A fresh `reading` carries `ageMs`, `memoryUsedBytes` when the reading has a figure, and an `observation` with CPU idle fraction, logical CPU count, installed memory and Mac pressure.
+A fresh `reading` carries `ageMs`, `memoryUsedBytes` when the reading has a figure, and an `observation` with CPU idle fraction, logical CPU count, installed memory and memory pressure.
 A fresh `reading.disks` can list the startup disk (`Startup disk` in English, localized by the app) and disks holding open tasks’ working copies, each with `name`, `freeBytes` and `totalBytes`.
 A missing list or disk means unknown (an older computer or an unavailable reading), never zero.
 Show `memoryUsedBytes` divided by installed memory as RAM used, and installed memory minus the figure as free.
 A missing figure is unknown: show RAM as unavailable, never as zero and never by adding the raw counts.
-`memoryPressure` is an optional Mac fact (`normal`, `warning` or `critical`); absent is not zero and not a capacity number.
+`memoryPressure` (`normal`, `warning` or `critical`) comes from a Mac or a Linux computer, never from Windows; absent is unknown, not zero, and the level is not a capacity number.
 These are computer readings, not task limits or guaranteed capacity.
 All screens and panels share one sampling source; do not add a server poller or write live refreshes to the store.
 Unsubscribe when the view goes away.
@@ -197,8 +197,8 @@ row's `tasks.detail` `dropEffects` as its review. Opening, showing, aiming and m
 only from the user's own click or key in the panel or its card; otherwise they do nothing
 and answer `false` (a move answers why). Merge and discard are never moves.
 With `"actions": ["theme", "window-size"]` in `manifest.json` it gets
-`settings.change(action, value)`, which changes one of those settings the way the first
-mate's `app_change` does, with the same value (`PanelChangeSetting` lists the settings a panel
+`settings.change(action, value)`, which changes one of those settings the way the 
+GM's `app_change` does, with the same value (`PanelChangeSetting` lists the settings a panel
 may name). It counts only while the user's own click or key is in the panel, as a move
 does, and answers `{ ok: true }` or `{ ok: false, text }` in the app's words; the feed names
 the panel. In another computer's window a setting that lives with the GM changes
@@ -270,7 +270,7 @@ A panel keeps running while its dock is collapsed, until it is let go after a mi
 sight in a window at rest: `rail.collapsed` says so, and
 `rail.summarize([{ text: "2 waiting", strong: true }, { text: "1 working" }])` (at most three
 parts of at most 32 characters, `null` to clear) is drawn in its collapsed header. One part may
-be a line instead, the newest thing it holds: `{ line: "merged", lead: "FI3-12", tone: "ok" }`
+be a line instead, the newest thing it holds: `{ line: "merged", lead: "PI3-12", tone: "ok" }`
 (at most 500 characters, a lead of at most 32, a tone of info, ok, warn, danger or you) takes the
 title's place while it shows, rises in when its words change, and opens the panel on a click.
 A part may be an age, `{ since: line.at }` (milliseconds since 1970): the app draws it as now,
@@ -491,13 +491,13 @@ did not draw it and the reason is in your files, fix them and place again; an
 id another panel holds is a folder to rename. If the reason is outside your
 files - his layout, his panels switched off - never move, hide or remove his
 other panels. Report in plain words that the panel is built but not on his
-rail, and why, with `waiting_on_captain`, so the task waits for him instead of
+rail, and why, with `waiting_on_person`, so the task waits for him instead of
 closing as done.
 
 When the user's words ask for the panel about one project or several, it
 shows only in those, and the GM sets that with its panel action once
 you have placed it: put the panel's id, the projects as the user's words name
-them and those words in your report's `needs_firstmate`. Your note then says the
+them and those words in your report's `needs_gm`. Your note then says the
 panel shows while the project filter at the top of the window is on those
 projects or on All projects, and that Projects on its row in Settings →
 Panels changes it. Take the projects only from the user's words, never from
@@ -509,7 +509,7 @@ your note says nothing about projects.
 - An emoji, anywhere, including the manifest's title.
 - An external URL in panel code: the renderer half loads nothing from the
   network. Fetch in `server.ts`, write the store, render the store.
-- A direct reach for `window.heygm` (or its older name, `window.firstmate`): the panel is handed `store`,
+- A direct reach for `window.heygm`: the panel is handed `store`,
   `invoke`, `reads`, `id` and `theme`.
 - An import that is not on the compiler's list in this skill.
 

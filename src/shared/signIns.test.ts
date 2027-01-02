@@ -84,10 +84,10 @@ describe("where a sign-in or connection lives, in the reader's language", () => 
     expect(gone).toMatchObject({ where: "on the other computer", who: "The other computer" });
   });
 
-  // Intent: INF-8443's approved plan, part 1 - every place that names a
+  // Intent: An approved plan, part 1 - every place that names a
   // computer shows the name the person chose, and both names select it; for
   // another user on this Mac the other word is that user, since this Mac's
-  // own name selects the first mate's computer.
+  // own name selects the GM's computer.
   it("names a renamed computer by its chosen name, another user on this computer included, and keeps its earlier word", () => {
     const studio = {
       id: "d-studio",

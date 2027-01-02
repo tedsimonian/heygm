@@ -10,11 +10,13 @@ import {
   utimesSync,
   writeFileSync,
 } from "node:fs";
+import { hostname } from "node:os";
 import { dirname, join } from "node:path";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type * as Git from "./git";
 import { git } from "./git";
+import { cleanUp } from "./gitCleanup";
 import { makeMissingRefs, nameSavedWorkAgain } from "./savedWorkRefs";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -44,7 +46,7 @@ vi.mock("./git", async (importOriginal) => {
 
 vi.setConfig({ testTimeout: 30_000 });
 
-// INF-13489, for INF-13480's finding: a move of the first mate carried saved
+// For an earlier task's finding: a move of the GM carried saved
 // work's commits into each project and left the refs naming them behind, so no
 // task could start from that work. The rule: after a launch, a ref the record
 // names is at its recorded commit if it was missing and git holds that commit
@@ -356,6 +358,8 @@ async function dueForCleanup(): Promise<{ project: string; save: string }> {
   for (const [name, value] of [
     ["user.name", "Test"],
     ["user.email", "test@localhost"],
+    // A person can turn the cleanup off for every project (`git config --global`).
+    ["maintenance.auto", "true"],
     ["gc.autoPackLimit", "1"],
     // Git 2.54's default one drops old history on a schedule of its own.
     ["maintenance.strategy", "gc"],
@@ -378,7 +382,7 @@ async function dueForCleanup(): Promise<{ project: string; save: string }> {
   return { project, save };
 }
 
-// INF-13489: main came to run git's cleanup after each fetch, and a launch
+// Main came to run git's cleanup after each fetch, and a launch
 // fetches. A ref made midway through a cleanup named a commit git then
 // deleted, and every later cleanup of the project failed.
 describe("saved work named again beside git's cleanup", () => {
@@ -446,4 +450,22 @@ describe("saved work named again beside git's cleanup", () => {
       expect(await makeMissingRefs(repo, named)).toEqual({ made: 1, left: 0 });
     },
   );
+
+  // The app's own packing deletes nothing, and one the app quit during leaves its lock.
+  it("names a save while the app packs the project, and not once git's own cleanup has the lock", async () => {
+    const { project, save } = await dueForCleanup();
+    const nameIt = () => makeMissingRefs(project, new Map([[refOf("a"), save]]));
+    let said: unknown;
+    await cleanUp(join(project, ".git"), {
+      run: async (args, options) => {
+        if (args.includes("pack-objects") && !said) said = await nameIt();
+        return git(project, args, options);
+      },
+      queued: (prune) => prune(),
+    });
+    expect(said).toEqual({ made: 1, left: 0 });
+    await git(project, ["update-ref", "-d", refOf("a")]);
+    writeFileSync(join(project, ".git/gc.pid"), `${process.pid} ${hostname()}`);
+    await expect(nameIt()).rejects.toThrow("git is cleaning up there");
+  });
 });

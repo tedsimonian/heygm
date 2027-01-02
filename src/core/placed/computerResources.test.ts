@@ -6,7 +6,7 @@ import { ComputerResources } from "./computerResources";
 import type { WorkDevices } from "./workDevices";
 
 /**
- * The captain's ruling on the automatic file change service restart: while the
+ * The person's ruling on the automatic file change service restart: while the
  * Computer cleanup runbook is off, HeyGM does not check fseventsd at all,
  * on this Mac or any computer that runs work. The reading is the 75 GB one the
  * restart card was built from.

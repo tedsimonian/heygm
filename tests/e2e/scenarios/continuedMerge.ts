@@ -6,14 +6,14 @@ export const CONTINUED_MERGE_MARKER = "continue the earlier pull request";
 export const CONTINUED_MERGE_TITLE = "Merge the continued work";
 export const CONTINUED_PULL = 436;
 
-/** INF-1246: the model declares a behavior-preserving repair, never a second merge approval. */
+/** The model declares a behavior-preserving repair, never a second merge approval. */
 export function continuedMerge(
   repair: NonNullable<ScriptedArgs<"check_change">["conflictRepair"]>,
   repaired: () => void,
 ): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-      if (isFirstmate || !wantsStream) return undefined;
+    ({ body, isGm, wantsStream, latestUserTail }) => {
+      if (isGm || !wantsStream) return undefined;
       const { results } = sinceLastUser(body);
       if (
         latestUserTail.includes("your merge card's merge of") &&
@@ -40,7 +40,7 @@ export function continuedMerge(
                 id: "continued-merge",
                 title: CONTINUED_MERGE_TITLE,
                 body: "<p>The helper continued an earlier task’s pull request.</p><p>Merge the reviewed work and keep this task open.</p>",
-                // INF-2744: the merge alone; the app writes Not now beside it.
+                // The merge alone; the app writes Not now beside it.
                 actions: [{ id: "merge", effect: { kind: "merge", review, after: "continue" } }],
               },
             },

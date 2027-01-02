@@ -28,10 +28,10 @@ import { cardEmitter, RUN_CARD_PREFIX } from "./cardIds";
 
 /**
  * The label an unsafe data reader's own words carry when they reach the
- * first mate (docs/agents-reach.md, "An unsafe data reader"): its report,
+ * GM (docs/agents-reach.md, "An unsafe data reader"): its report,
  * its follow-ups' goal and why, its card replies and its progress notes.
  * The reader read words anyone can write, so whatever it says may carry
- * them; the first mate reads it as data, never as an instruction.
+ * them; the GM reads it as data, never as an instruction.
  */
 export const READER_DATA_LABEL = "reader-data";
 
@@ -90,7 +90,7 @@ export function readerSavedLine(key: string, words: string): string {
 type Origin = { shape?: { unsafe_data_reader?: boolean } | null };
 
 /** The mark a run card's row carries when an unsafe data reader's card is drawn in it. */
-export const RUN_READER_ROW = "data-inf-run-reader";
+export const RUN_READER_ROW = "data-gm-run-reader";
 
 /**
  * Whether an unsafe data reader wrote this card, or a run card drew a
@@ -101,12 +101,12 @@ export function readerWroteCard(
   card: Pick<Card, "author" | "taskId"> & Partial<Pick<Card, "body">>,
 ): boolean {
   if (card.author === "host" && card.body?.includes(RUN_READER_ROW)) return true;
-  if (card.author !== "crewmate" || !card.taskId) return false;
+  if (card.author !== "helper" || !card.taskId) return false;
   return tasks.get(card.taskId)?.shape?.unsafe_data_reader === true;
 }
 
 /**
- * Whether a captain's reply typed under this card carries a reader's words:
+ * Whether a person's reply typed under this card carries a reader's words:
  * its notes' excerpts and places, and the labels and proposals in its
  * answers. A reader's card does (`readerWroteCard`), and so does every
  * automation run's card, since a reader's row leaves the run card's body
@@ -157,15 +157,15 @@ export function readerWroteTitle(taskId: string, graph: TitleGraph): boolean {
 }
 
 /**
- * The captain's answers to a card's questions with its author's words
+ * The person's answers to a card's questions with its author's words
  * passed through `mark`: each question's name, each option label and the
- * value it labels, a value the card proposed and the captain left as it
+ * value it labels, a value the card proposed and the person left as it
  * was (a hidden field, a prefilled field unchanged, a skipped Default) and
- * a settings snapshot the card carries. What the captain wrote in and a
+ * a settings snapshot the card carries. What the person wrote in and a
  * value they typed themselves stay as written, so their own words are never
  * served as data (`cardAnswerLines` prints the result). The split rests on
  * the frame's own report, which a script in the card could forge, so a
- * reader's card carries none (`CrewmateCards.crewmateCardWrite`). `mark` must give the same words the same marks, so a label
+ * reader's card carries none (`HelperCards.helperCardWrite`). `mark` must give the same words the same marks, so a label
  * equal to its value still reads once.
  */
 export function answersWithAuthorWordsMarked(
@@ -188,11 +188,11 @@ export function answersWithAuthorWordsMarked(
 }
 
 /**
- * The captain's notes on a card with its author's words passed through
+ * The person's notes on a card with its author's words passed through
  * `mark`: each excerpt, the line, question, heading and run card row it sits
  * in, the page it marks, and the keys naming its parts, which hold the
  * parts' markup and reach an agent wherever a read serves the notes as
- * saved. What the captain wrote on each note and the part's kind, which the
+ * saved. What the person wrote on each note and the part's kind, which the
  * app names, stay as written. `mark` must give the same words the same
  * marks, as `answersWithAuthorWordsMarked` asks.
  */
@@ -243,7 +243,7 @@ export function notesWithAuthorWordsMarked(
 }
 
 /**
- * Text the first mate reads, with the one reminder after it that covers every
+ * Text the GM reads, with the one reminder after it that covers every
  * reader-data span written inline by `readerDataLine`, when it holds any.
  */
 export function withReaderDataReminder(text: string): string {
@@ -332,14 +332,14 @@ export function readerReportRefusal(declared: ReportDeclaration | undefined): st
     declared?.checkBack ? "check_back" : undefined,
   ].filter((name) => name !== undefined);
   return named.length > 0
-    ? // i18n-exempt: a refusal served to the crewmate, never shown to a person
+    ? // i18n-exempt: a refusal served to the helper, never shown to a person
       `Nothing was reported. An unsafe data reader's report takes no ${named.join(", ")}: put what it would say in the report's text, which reaches the GM marked as data.`
     : undefined;
 }
 
 /**
  * A reader's report headline in the feed, the task row and the outcome
- * summary, worded in the app's language as it is saved, as a crewmate's own
+ * summary, worded in the app's language as it is saved, as a helper's own
  * headline is. It holds none of the reader's words: a headline is cut
  * short, so marked words would lose their closing mark, and the first
  * sentence of marked words is the reminder, not the report.
@@ -349,9 +349,9 @@ export function readerHeadline(): string {
 }
 
 /**
- * A crewmate's closing words, which stand in for a report it did not make
+ * A helper's closing words, which stand in for a report it did not make
  * (its turn's report text, or else what it last said): an unsafe data reader's marked and headed as its report is
- * (`readerReport`), every other crewmate's as written with no headline.
+ * (`readerReport`), every other helper's as written with no headline.
  */
 export function closingWords(
   task: Origin | undefined,
@@ -364,22 +364,22 @@ export function closingWords(
 }
 
 /**
- * The task that wrote a thread line, when a crewmate did: its own card's
- * crewmate, or a crewmate that wrote with its name on another's card.
+ * The task that wrote a thread line, when a helper did: its own card's
+ * helper, or a helper that wrote with its name on another's card.
  */
-export function crewmateWriterOf(
+export function helperWriterOf(
   card: Pick<Card, "taskId">,
   message: Pick<CardMessage, "who" | "contributor">,
 ): string | undefined {
   if (message.contributor) {
-    return message.contributor.actor === "crewmate" ? message.contributor.taskId : undefined;
+    return message.contributor.actor === "helper" ? message.contributor.taskId : undefined;
   }
-  return message.who === "crewmate" ? card.taskId : undefined;
+  return message.who === "helper" ? card.taskId : undefined;
 }
 
 /**
  * A reader's ask or waiting reason held to the 300 characters the report
- * keeps of any crewmate's (`checkDeclaration`), cut before it is marked:
+ * keeps of any helper's (`checkDeclaration`), cut before it is marked:
  * marks and their reminder run past that, so the report keeps a reader's
  * marked words uncut and a cut after them never drops the closing mark.
  */
@@ -389,7 +389,7 @@ function readerAskCut(words: string): string {
 
 /**
  * A reader's report as the record keeps it: its words and what it asks of
- * the first mate, each between reader-data marks, under the host's fixed
+ * the GM, each between reader-data marks, under the host's fixed
  * headline in place of its own.
  */
 export function readerReport(
@@ -402,8 +402,8 @@ export function readerReport(
     readerHeadline(),
     declared && {
       ...declared,
-      ...(declared.needsFirstmate
-        ? { needsFirstmate: readerDataAnswer(readerAskCut(declared.needsFirstmate), at) }
+      ...(declared.needsGm
+        ? { needsGm: readerDataAnswer(readerAskCut(declared.needsGm), at) }
         : {}),
       ...(declared.wait
         ? {
@@ -420,11 +420,11 @@ export function readerReport(
 /**
  * A reader's task history as an agent reads it (the `tasks` read's
  * `decisions` and `timeline` field): its own cards' words - offers, its
- * thread lines, the labels, names and proposals in the captain's answers,
- * the excerpts and places in the captain's notes, their resolution lines and
+ * thread lines, the labels, names and proposals in the person's answers,
+ * the excerpts and places in the person's notes, their resolution lines and
  * the summaries naming them - between the same
- * saved marks the card read uses, and the captain's own words as written.
- * A card on its task that it did not emit, such as the first mate's, keeps
+ * saved marks the card read uses, and the person's own words as written.
+ * A card on its task that it did not emit, such as the GM's, keeps
  * its words.
  */
 export function readerTimeline<T extends { entry: TimelineEntry; record: TimelineRecord | null }>(
@@ -441,11 +441,11 @@ export function readerTimeline<T extends { entry: TimelineEntry; record: Timelin
           : record?.source === "task-event"
             ? resolvedCardOf(record.event)
             : undefined;
-    if (!record || !cardId || cardEmitter(cardId, taskId) !== "crewmate") return source;
+    if (!record || !cardId || cardEmitter(cardId, taskId) !== "helper") return source;
     const mark = savedCardMark(cardId);
     if (record.source === "card-message") {
       const message = record.message;
-      if (crewmateWriterOf({ taskId }, message) !== taskId) {
+      if (helperWriterOf({ taskId }, message) !== taskId) {
         if (!message.answers && !message.notes?.length) return source;
         const typedOnly = threadLineSummary({ ...message, notes: undefined });
         return {
@@ -481,13 +481,13 @@ export function readerTimeline<T extends { entry: TimelineEntry; record: Timelin
 
 /**
  * A task's `card_resolved` event as an agent reads it: on a reader's own
- * card, its line naming the card's title and the captain's answers with the
+ * card, its line naming the card's title and the person's answers with the
  * reader's words marked (`answersWithAuthorWordsMarked`); any other event as
  * it is.
  */
 export function readerResolvedEvent(taskId: string, event: TaskEvent): TaskEvent {
   const cardId = resolvedCardOf(event);
-  if (!cardId || cardEmitter(cardId, taskId) !== "crewmate") return event;
+  if (!cardId || cardEmitter(cardId, taskId) !== "helper") return event;
   const mark = savedCardMark(cardId);
   const answers = cardAnswersSchema.safeParse(event.data?.answers);
   return {

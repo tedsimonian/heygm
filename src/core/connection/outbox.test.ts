@@ -73,7 +73,7 @@ function framesRead(socket: Recorded, parts: boolean, pieces = socket.pieces.len
 
 const push = (seq: number, channel: string, bytes: number) => ({
   text: JSON.stringify({ t: "push", seq, channel, payload: "p".repeat(bytes) }),
-  about: { seq, channel, spelling: "inf" } as FrameAbout,
+  about: { seq, channel, spelling: "gm" } as FrameAbout,
 });
 const result = (id: number, bytes: number) => ({
   text: JSON.stringify({ t: "result", id, ok: true, value: "r".repeat(bytes) }),
@@ -179,7 +179,7 @@ describe("the outbox that paces what the home writes to a device", () => {
     expect(out.unanswered).toBe(4);
   });
 
-  // INF-5155 review: two seconds of a link faster than about 16 MiB/s passed
+  // An earlier task review: two seconds of a link faster than about 16 MiB/s passed
   // the home's 32 MiB limit by itself, so a fast computer was cut as behind.
   it("lets no more than its most go ahead, however fast the answers measure the link", () => {
     const { socket, out, advance } = outbox({ pieceBytes: 4, aheadTrips: 2, aheadBytes: 48 });
@@ -225,7 +225,7 @@ describe("the outbox that paces what the home writes to a device", () => {
     expect(out.unanswered).toBe(0);
   });
 
-  // INF-7084: a removed phone hears `unpaired` after the frame being written, never behind a queue meant for it.
+  // A removed phone hears `unpaired` after the frame being written, never behind a queue meant for it.
   it("sends its last frame after the frame being written, in place of those not yet begun, and nothing after", async () => {
     const { socket, out } = outbox({ pieceBytes: 4, aheadTrips: 2 });
     out.parts = true;
@@ -340,14 +340,14 @@ describe("the outbox that paces what the home writes to a device", () => {
   });
 });
 
-// #356 (INF-10325's part E): on a 190 ms link with 2% loss a 44 B card answer
+// #356: on a 190 ms link with 2% loss a 44 B card answer
 // waited 5,794 ms behind the long reads queued before it.
 describe("the order the outbox writes frames in", () => {
   it("sends a 44 B answer ahead of a 121 KiB read that has not begun, after the frame being written", () => {
     for (const parts of [true, false]) {
       const { socket, out } = outbox({ pieceBytes: 4 * 1024, aheadTrips: 2 });
       out.parts = parts;
-      const board = push(1, "inf:tasks", 10 * 1024);
+      const board = push(1, "gm:tasks", 10 * 1024);
       const read = result(1, 121 * 1024);
       const click = JSON.stringify({ t: "result", id: 123, ok: true, value: [] });
       out.send(board.text, undefined, board.about);
@@ -375,9 +375,9 @@ describe("the order the outbox writes frames in", () => {
     out.parts = true;
     const welcome = JSON.stringify({ t: "welcome", seq: 0, padding: "w".repeat(200) });
     const read = result(1, 400);
-    const first = push(1, "inf:event", 300);
+    const first = push(1, "gm:event", 300);
     const order = JSON.stringify({ t: "invoke", id: 9, padding: "o".repeat(200) });
-    const second = push(2, "inf:event", 10);
+    const second = push(2, "gm:event", 10);
     out.send(welcome);
     out.send(read.text, undefined, read.about);
     out.send(first.text, undefined, first.about);
@@ -396,13 +396,13 @@ describe("the order the outbox writes frames in", () => {
     out.send(begun.text, undefined, begun.about);
     out.send(read.text, undefined, read.about);
     const lives = [1, 2, 3, 4, 5].map((n) =>
-      JSON.stringify({ t: "live", channel: "inf:event", payload: `${n}`.repeat(40) }),
+      JSON.stringify({ t: "live", channel: "gm:event", payload: `${n}`.repeat(40) }),
     );
     for (const live of lives) out.send(live, undefined, "live");
     socket.answerAll();
     expect(Buffer.byteLength(read.text)).toBe(342);
-    expect(Buffer.byteLength(lives[0] as string)).toBe(87);
-    // 342 B lets three 87 B frames by, and not a fourth.
+    expect(Buffer.byteLength(lives[0] as string)).toBe(86);
+    // 342 B lets three 86 B frames by, and not a fourth.
     const passing = 3;
     expect(framesRead(socket, true)).toEqual([
       begun.text,
@@ -416,20 +416,20 @@ describe("the order the outbox writes frames in", () => {
     const { socket, out } = outbox({ pieceBytes: 256, aheadTrips: 2 });
     out.parts = true;
     const pushes = [
-      push(1, "inf:cards", 2_000),
-      push(2, "inf:cards", 500),
-      push(3, "inf:tasks:delta", 300),
-      push(4, "inf:event", 300),
-      push(5, "inf:cards", 600),
-      push(6, "inf:tasks", 700),
+      push(1, "gm:cards", 2_000),
+      push(2, "gm:cards", 500),
+      push(3, "gm:tasks:delta", 300),
+      push(4, "gm:event", 300),
+      push(5, "gm:cards", 600),
+      push(6, "gm:tasks", 700),
     ];
     for (const { text, about } of pushes) out.send(text, undefined, about);
     socket.answerAll();
     expect(framesRead(socket, true)).toEqual([
       // Begun before the newer lists came, so it ends whole.
       pushes[0]?.text,
-      replacedFrame(2, "inf:replaced"),
-      replacedFrame(3, "inf:replaced"),
+      replacedFrame(2, "gm:replaced"),
+      replacedFrame(3, "gm:replaced"),
       pushes[3]?.text,
       pushes[4]?.text,
       pushes[5]?.text,
@@ -441,37 +441,37 @@ describe("the order the outbox writes frames in", () => {
     const { socket, out } = outbox({ pieceBytes: 64, aheadTrips: 2 });
     const busy = result(1, 400);
     out.send(busy.text, undefined, busy.about);
-    // A device from before the HeyGM rename reads the old spelling (docs/connection.md, "Two spellings").
-    const older = { seq: 1, channel: "inf:cards", spelling: "fm" } as const;
+    // A device that reads the other spelling (docs/connection.md, "Two spellings").
+    const older = { seq: 1, channel: "gm:cards", spelling: "inf" } as const;
     const newer = { ...older, seq: 2 };
-    const cards = channelIn("inf:cards", "fm");
+    const cards = channelIn("gm:cards", "inf");
     const pushed = (seq: number) => JSON.stringify({ t: "push", seq, channel: cards, payload: [] });
     out.send(pushed(1), undefined, older);
     out.send(pushed(2), undefined, newer);
     socket.answerAll();
     expect(framesRead(socket, false).slice(1)).toEqual([
-      replacedFrame(1, channelIn("inf:replaced", "fm")),
+      replacedFrame(1, channelIn("gm:replaced", "inf")),
       pushed(2),
     ]);
   });
 });
 
-// INF-17629: every window sent the same list shares one encoding of it.
+// Every window sent the same list shares one encoding of it.
 describe("one push's bytes shared by several devices", () => {
   it("reaches each device whole at its own pace, in pieces, in parts and as its own reading", () => {
     const text = JSON.stringify({
       t: "push",
       seq: 1,
-      channel: "inf:cards",
+      channel: "gm:cards",
       payload: "Zürich – 東京 ".repeat(40),
     });
     const older = JSON.stringify({
       t: "push",
       seq: 1,
-      channel: "inf:cards",
+      channel: "gm:cards",
       payload: "Zürich ".repeat(40),
     });
-    const about = { seq: 1, channel: "inf:cards", spelling: "inf" } as FrameAbout;
+    const about = { seq: 1, channel: "gm:cards", spelling: "gm" } as FrameAbout;
     const quick = outbox({ pieceBytes: 64, aheadTrips: 2 });
     const slow = outbox({ pieceBytes: 48, aheadTrips: 0 });
     const parted = outbox({ pieceBytes: 32, aheadTrips: 2 });
@@ -518,8 +518,8 @@ describe("waiting for the device to answer for what was sent", () => {
   it("hears the answer when a whole list it waits behind is replaced", () => {
     const { socket, out } = outbox({ pieceBytes: 64, aheadTrips: 0 });
     const busy = result(1, 400);
-    const older = push(1, "inf:cards", 1_000);
-    const newer = push(2, "inf:cards", 10);
+    const older = push(1, "gm:cards", 1_000);
+    const newer = push(2, "gm:cards", 10);
     out.send(busy.text, undefined, busy.about);
     out.send(older.text, undefined, older.about);
     const heard: boolean[] = [];
@@ -667,11 +667,11 @@ describe("how much the outbox lets go ahead of an answer", () => {
 });
 
 describe("what a phone hears once its link slowed", () => {
-  // INF-14320: a phone hears a message only once all of it has arrived, and cuts a connection that was quiet for 20 s
+  // A phone hears a message only once all of it has arrived, and cuts a connection that was quiet for 20 s
   // while it awaits no answer (`ReadOnlySession.patience`, Android's `PhoneSession.PATIENCE_MS`). The parts of a
   // frame were cut to a quarter of the window as it was sent, so after a fast spell a part took minutes on a slow link.
   it("hears a part of a long push within its 20 s patience on a 1 KB/s link after a fast spell", () => {
-    // INF-14306's lab: a link on the same computer, where three card lists of a 1,001,035-byte card grew the window.
+    // An earlier task's lab: a link on the same computer, where three card lists of a 1,001,035-byte card grew the window.
     const link = linked({ pieceBytes: 4 * 1024, rate: 256_000, trip: 1 });
     link.out.parts = true;
     link.out.longestPart = PHONE_PART_BYTES;
@@ -681,7 +681,7 @@ describe("what a phone hears once its link slowed", () => {
       for (let ms = 0; ms < 100; ms++) link.tick();
     };
     for (const seq of [1, 2, 3]) {
-      const list = push(seq, "inf:cards", 1_001_035);
+      const list = push(seq, "gm:cards", 1_001_035);
       link.out.send(list.text, undefined, list.about);
       settle();
     }
@@ -689,7 +689,7 @@ describe("what a phone hears once its link slowed", () => {
     link.rate = 1;
     const sentAt = link.now();
     const from = link.arrived.length;
-    const list = push(4, "inf:cards", 442_174);
+    const list = push(4, "gm:cards", 442_174);
     link.out.send(list.text, undefined, list.about);
     while (link.out.waiting > 0) link.tick();
 
@@ -702,7 +702,7 @@ describe("what a phone hears once its link slowed", () => {
   });
 });
 
-// INF-17557: a device tells a call's frame from a part by the line feed it starts with, so no part may start with one.
+// A device tells a call's frame from a part by the line feed it starts with, so no part may start with one.
 describe("a call's frame between parts", () => {
   it("comes back whole with the long frame around it, though that frame's text holds line feeds where it would be cut", () => {
     const { socket, out } = outbox({ pieceBytes: 8, aheadTrips: 2 });
@@ -718,7 +718,7 @@ describe("a call's frame between parts", () => {
 });
 
 /**
- * INF-10325's part E, checked over every sequence of up to `STEPS` of these
+ * Checked over every sequence of up to `STEPS` of these
  * on the real outbox: pushes reach each device in their numbered order, a
  * replaced whole list only as the empty push under its number, and no
  * frame's pieces are split by another frame. And, as the review of #356's
@@ -726,7 +726,7 @@ describe("a call's frame between parts", () => {
  * once every frame sent before it was read whole and answered for, however
  * later frames pass it, a whole list replaces it or the closing frame
  * (`last`) takes its place, and it does hear it before the connection closes.
- * And as INF-17557 asks, so a call's voice never waits for a long board: to a
+ * And as an earlier task asks, so a call's voice never waits for a long board: to a
  * device that reads a call's frame between parts, nothing is written between
  * sending one and its message but the call's own earlier frames, frames sent
  * before it with nothing said of them, which it never passes, and what was
@@ -739,10 +739,10 @@ describe("the outbox's order over every sequence of sends and answers", () => {
     | { kind: "frame"; about?: FrameAbout; bytes: number; order?: true }
     | { kind: "answer" | "answer-oldest" | "wait" | "last" };
   const STEP_KINDS: Step[] = [
-    { kind: "push", channel: "inf:cards", bytes: 150 },
-    { kind: "push", channel: "inf:tasks", bytes: 10 },
-    { kind: "push", channel: "inf:tasks:delta", bytes: 150 },
-    { kind: "push", channel: "inf:event", bytes: 10 },
+    { kind: "push", channel: "gm:cards", bytes: 150 },
+    { kind: "push", channel: "gm:tasks", bytes: 10 },
+    { kind: "push", channel: "gm:tasks:delta", bytes: 150 },
+    { kind: "push", channel: "gm:event", bytes: 10 },
     { kind: "frame", about: "result", bytes: 10 },
     { kind: "frame", about: "result", bytes: 150 },
     { kind: "frame", about: "live", bytes: 10 },
@@ -757,7 +757,7 @@ describe("the outbox's order over every sequence of sends and answers", () => {
   const CALL_STEP_KINDS: Step[] = [
     { kind: "frame", about: "call", bytes: 10 },
     { kind: "frame", about: "call", bytes: 150 },
-    { kind: "push", channel: "inf:cards", bytes: 150 },
+    { kind: "push", channel: "gm:cards", bytes: 150 },
     { kind: "frame", about: "result", bytes: 10 },
     { kind: "frame", about: "result", bytes: 150 },
     { kind: "frame", bytes: 150, order: true },
@@ -766,8 +766,8 @@ describe("the outbox's order over every sequence of sends and answers", () => {
     { kind: "last" },
   ];
   const WHOLE: Record<string, string[]> = {
-    "inf:cards": ["inf:cards"],
-    "inf:tasks": ["inf:tasks", "inf:tasks:delta"],
+    "gm:cards": ["gm:cards"],
+    "gm:tasks": ["gm:tasks", "gm:tasks:delta"],
   };
 
   // A phone's longest part here: more than a piece at first, less than one once answers grow the window past 160 B.
@@ -843,7 +843,7 @@ describe("the outbox's order over every sequence of sends and answers", () => {
           payload: tag.padEnd(step.bytes, "."),
         });
         sent.push({ text, seq, channel: step.channel });
-        out.send(text, undefined, { seq, channel: step.channel, spelling: "inf" });
+        out.send(text, undefined, { seq, channel: step.channel, spelling: "gm" });
         continue;
       }
       if (step.kind !== "frame") continue;
@@ -859,7 +859,7 @@ describe("the outbox's order over every sequence of sends and answers", () => {
             .flatMap((one) =>
               one.seq === undefined
                 ? [one.text]
-                : [one.text, replacedFrame(one.seq, "inf:replaced")],
+                : [one.text, replacedFrame(one.seq, "gm:replaced")],
             ),
         });
       if (step.order) {
@@ -899,7 +899,7 @@ describe("the outbox's order over every sequence of sends and answers", () => {
       const replaced = sent.find(
         (one) =>
           one.seq !== undefined &&
-          frame === replacedFrame(one.seq, "inf:replaced") &&
+          frame === replacedFrame(one.seq, "gm:replaced") &&
           sent.some(
             (later) =>
               later.seq !== undefined &&
@@ -928,7 +928,7 @@ describe("the outbox's order over every sequence of sends and answers", () => {
     // What a device read of each frame sent: itself, the empty push in its place, or nothing once the connection closes.
     const readAs = (frame: { text: string; seq?: number }) => {
       if (read.includes(frame.text)) return frame.text;
-      const stub = frame.seq === undefined ? undefined : replacedFrame(frame.seq, "inf:replaced");
+      const stub = frame.seq === undefined ? undefined : replacedFrame(frame.seq, "gm:replaced");
       return stub !== undefined && read.includes(stub) ? stub : undefined;
     };
     for (const wait of waits) {
@@ -947,7 +947,7 @@ describe("the outbox's order over every sequence of sends and answers", () => {
     return longest;
   }
 
-  // INF-14320: a phone hears a message only once all of it has arrived, so none it is sent is longer than its part.
+  // A phone hears a message only once all of it has arrived, so none it is sent is longer than its part.
   it(`holds for every sequence of up to ${STEPS} steps, to a device that reads parts, one that does not and a phone`, () => {
     let cases = 0;
     let longerThanAPhonePart = 0;

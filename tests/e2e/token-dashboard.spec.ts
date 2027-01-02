@@ -3,17 +3,17 @@ import { expect, type Page, test } from "@playwright/test";
 import { type ProcessRow, processTable } from "../helpers/processTable";
 import { scratchDir } from "../helpers/scratchDirs";
 import { panelBody } from "./frames";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { measured, PERF_TAG } from "./perf";
 import { seedPersonalWorkspace } from "./personalFixtures";
 
 /**
- * The captain's token dashboard, end to end (plugin data surface, Phase B):
+ * The person's token dashboard, end to end (plugin data surface, Phase B):
  * the `usage` skill's fixture (tests/fixtures/personal-skills/token-watch)
  * in the personal workspace, compiled and mounted by the real host, reading
  * `v_usage_v1` through the `sql` read - the query process, the published
- * view, the grant from its manifest - while real Firstmate turns through the
+ * view, the grant from its manifest - while real GM turns through the
  * mock provider write the usage it counts.
  *
  * The lag is the claim: the core writes a usage row when a model request
@@ -74,18 +74,18 @@ function panel(page: Page) {
   return page.locator('[data-side-panel="token-watch"]');
 }
 
-/** What the panel's own code draws, inside its frame (INF-2205 piece C). */
+/** What the panel's own code draws, inside its frame. */
 function panelPage(page: Page) {
   return panelBody(page, "token-watch");
 }
 
-/** The Firstmate's newest usage row, read the way the panel reads it. */
-async function newestFirstmateUsage(page: Page): Promise<{ at: number; total: number }> {
+/** The GM's newest usage row, read the way the panel reads it. */
+async function newestGmUsage(page: Page): Promise<{ at: number; total: number }> {
   return page.evaluate(async () => {
     const answer = await window.heygm.plugins.read(
       "sql",
       {
-        sql: "SELECT MAX(at) AS at, SUM(input) + SUM(output) AS total FROM v_usage_v1 WHERE key = 'FIRSTMATE'",
+        sql: "SELECT MAX(at) AS at, SUM(input) + SUM(output) AS total FROM v_usage_v1 WHERE key = 'GM'",
       },
       { sql: ["v_usage_v1"] },
     );
@@ -101,7 +101,7 @@ function formatTokens(value: number): string {
   return `${k >= 100 ? Math.round(k) : k.toFixed(1).replace(/\.0$/, "")}k`;
 }
 
-test(`the token dashboard counts every Firstmate turn, its row painting after the core's write ${PERF_TAG}`, async () => {
+test(`the token dashboard counts every GM turn, its row painting after the core's write ${PERF_TAG}`, async () => {
   const { page } = launched;
   await expect(panel(page)).toBeVisible({ timeout: 30_000 });
   const tokens = panelPage(page);
@@ -119,9 +119,9 @@ test(`the token dashboard counts every Firstmate turn, its row painting after th
 
   const lags: number[] = [];
   for (let turn = 0; turn < TURNS; turn++) {
-    const before = await newestFirstmateUsage(page);
-    await askFirstmate(page, `how are we doing, check ${turn}`);
-    const after = await newestFirstmateUsage(page);
+    const before = await newestGmUsage(page);
+    await askGm(page, `how are we doing, check ${turn}`);
+    const after = await newestGmUsage(page);
     expect(after.at).toBeGreaterThan(before.at);
     expect(after.total).toBeGreaterThan(before.total);
     const shown = `${formatTokens(after.total)} tokens`;
@@ -140,7 +140,7 @@ test(`the token dashboard counts every Firstmate turn, its row painting after th
     expect(paint as number).toBeGreaterThanOrEqual(after.at);
     lags.push((paint as number) - after.at);
   }
-  await expect(tokens.getByText("Firstmate", { exact: true })).toBeVisible();
+  await expect(tokens.getByText("GM", { exact: true })).toBeVisible();
   measured("tokens:lag", lags, LAG_BUDGET_MS);
 });
 
@@ -164,8 +164,8 @@ test("a read reaches only the views it was granted, and never a table", async ()
 
 test("a runaway statement is stopped at the cap, the next query is answered, and the app quits cleanly", async () => {
   const { page, app, userDataDir } = launched;
-  // A Firstmate turn of its own, so the view has a row for the next query.
-  await askFirstmate(page, "how are we doing");
+  // A GM turn of its own, so the view has a row for the next query.
+  await askGm(page, "how are we doing");
   // The query process is a utility process of this app's own, so it names
   // the app's userData on its command line.
   expect(queryProcessesOf(userDataDir).length).toBeGreaterThan(0);
@@ -179,7 +179,7 @@ test("a runaway statement is stopped at the cap, the next query is answered, and
   const next = await page.evaluate(() =>
     window.heygm.plugins.read(
       "sql",
-      { sql: "SELECT COUNT(*) AS n FROM v_usage_v1 WHERE key = 'FIRSTMATE'" },
+      { sql: "SELECT COUNT(*) AS n FROM v_usage_v1 WHERE key = 'GM'" },
       { sql: ["v_usage_v1"] },
     ),
   );
@@ -191,7 +191,7 @@ test("a runaway statement is stopped at the cap, the next query is answered, and
   expect(
     await page.evaluate((sql) => window.heygm.plugins.read("sql", { sql }, { sql: [] }), RUNAWAY),
   ).toMatchObject({ refused: "sql_timeout" });
-  await expect(panelPage(page).getByText("Firstmate", { exact: true })).toBeVisible();
+  await expect(panelPage(page).getByText("GM", { exact: true })).toBeVisible();
 
   // A clean quit: the app exits on its own, not by the harness's kill
   // (which would leave a signal, not an exit code).

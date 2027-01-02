@@ -29,14 +29,14 @@ import {
 import { askedFromAView, askingView, askingViewLists } from "../askedFromAView";
 import { browserPolicyRefusal, browserPolicyResult } from "../browser/browserPolicy";
 import { siteNamed } from "../browser/browserRecord";
-import type { BrowserAnswer } from "../browser/crewmateCommands";
+import type { BrowserAnswer } from "../browser/helperCommands";
 import type { PrivateSites } from "../browser/privateSites";
 import { offeredSignIn } from "../browser/savedSignInGrants";
 import type {
   BrowserFrameSink,
   BrowserReturned,
   BrowserSlotFree,
-  CrewmateBrowser,
+  HelperBrowser,
   PageUnanswered,
   ProjectPage,
   TaskBrowsers,
@@ -45,15 +45,15 @@ import { signInSite } from "../browser/webSignIns";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { ComputerBehindError, contractChange, listsChange } from "../connection/contractChanges";
 import type { PageKeys } from "../secrets/bringSource";
-import { NotOpenThere, type PlacedBrowserSink } from "./crewMachines";
 import type { BrowserRevocation, PlacedLedger } from "./placedLedger";
+import { NotOpenThere, type PlacedBrowserSink } from "./studioMachines";
 import type { WorkDevices } from "./workDevices";
 
 /**
- * The captain's side of the browsers of tasks that run on another computer
+ * The person's side of the browsers of tasks that run on another computer
  * (docs/task-browser.md, "On another computer"). Each such browser runs on
  * its task's computer, owned there by that computer's own `TaskBrowsers`
- * (`src/core/helper/browsers.ts`); this Mac keeps what the captain reads of
+ * (`src/core/workMode/browsers.ts`); this Mac keeps what the person reads of
  * it and asks that computer for everything he does to it.
  *
  * - Its fact is the one that computer last said, kept until it says
@@ -68,11 +68,11 @@ import type { WorkDevices } from "./workDevices";
  *   computer, answered there by the same rules a browser here keeps; out
  *   of reach, each is refused in words and nothing is done.
  * - A signed-in site stays that computer's (docs/task-browser.md,
- *   "Signed-in sites"): the captain signs in in its kept profile, his rule
+ *   "Signed-in sites"): the person signs in in its kept profile, his rule
  *   for the site and its entry are kept there, and Settings asks it for its
  *   list, a rule or a Remove. Nothing of a sign-in crosses to this Mac.
  * - What that computer has this Mac do once - a timeline line, the
- *   crewmate's wake on a return - arrives as a work request the
+ *   helper's wake on a return - arrives as a work request the
  *   conversations' ledger answers once (`PlacedSessions`).
  */
 
@@ -83,17 +83,17 @@ const KEPT_SIGN_INS = contractChange("kept-sign-ins");
 /** A computer that uses only the kept sign-in the card's button named (`saved-sign-in-offered.md`). */
 const SIGN_IN_OFFERED = contractChange("saved-sign-in-offered");
 
-/** A computer that puts a page's asks to the captain (`browser-asks.md`). */
+/** A computer that puts a page's asks to the person (`browser-asks.md`). */
 const BROWSER_ASKS = contractChange("browser-asks");
-/** A page's named places, for the captain's Point at (`card-note-places.md`). */
+/** A page's named places, for the person's Point at (`card-note-places.md`). */
 const CARD_NOTE_PLACES = contractChange("card-note-places");
-/** A page's saved start there, which lives through its crewmate's turn (`page-start.md`). */
+/** A page's saved start there, which lives through its helper's turn (`page-start.md`). */
 const PAGE_START = contractChange("page-start");
-/** An address the captain typed in the view's address field (`browser-typed-address.md`). */
+/** An address the person typed in the view's address field (`browser-typed-address.md`). */
 const TYPED_ADDRESS = contractChange("browser-typed-address");
-/** The captain's Open over http there (`browser-open-over-http.md`). */
+/** The person's Open over http there (`browser-open-over-http.md`). */
 const OVER_HTTP = contractChange("browser-open-over-http");
-/** A page's dialog the captain answers there (`browser-page-dialogs.md`). */
+/** A page's dialog the person answers there (`browser-page-dialogs.md`). */
 const PAGE_DIALOGS = contractChange("browser-page-dialogs");
 
 export type PlacedBrowsersOptions = {
@@ -116,11 +116,11 @@ export type PlacedBrowsersOptions = {
   deviceOf: (taskId: string) => string | null | undefined;
   onTaskPlacementChange?: (check: (taskId?: string) => void) => () => void;
   activeTasks?: () => readonly string[];
-  /** A computer's name, as the captain reads it. */
+  /** A computer's name, as the person reads it. */
   nameOf: (deviceId: string) => string;
   /** Every computer that runs work for this Mac, by id, for Settings' list of signed-in sites. */
   computers?: () => readonly string[];
-  /** The captain's private sites list, lent whole to a browser there as it opens a page. */
+  /** The person's private sites list, lent whole to a browser there as it opens a page. */
   privateSites?: Pick<PrivateSites, "list">;
   /** Whether this Mac's administrator turned off the built-in engine, which a browser there also follows. */
   installedOnly?: () => boolean;
@@ -128,13 +128,13 @@ export type PlacedBrowsersOptions = {
   browserRules?: () => BrowserRuleValues;
   /** One line on the task's own timeline. */
   note: (taskId: string, text: string) => void;
-  /** A task's browser changed for the captain: its record and view read it again. */
+  /** A task's browser changed for the person: its record and view read it again. */
   onChange: (taskId: string) => void;
-  /** The captain returned a task's browser there: its crewmate's one wake. */
+  /** The person returned a task's browser there: its helper's one wake. */
   onReturned: (taskId: string, returned: BrowserReturned) => void;
-  /** Nothing answers at a task's page there: its crewmate's one wake for that outage. */
+  /** Nothing answers at a task's page there: its helper's one wake for that outage. */
   onUnanswered?: (taskId: string, unanswered: PageUnanswered) => void;
-  /** Room came free there while a task waited for it: its crewmate's one wake for that. */
+  /** Room came free there while a task waited for it: its helper's one wake for that. */
   onSlotFree?: (taskId: string, free: BrowserSlotFree) => void;
   /** An audit event a task's browser or session there heard, for this Mac's own managed setup (docs/audit-stream.md). */
   onAudit?: (crossed: AuditCrossed) => void;
@@ -156,7 +156,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   private readonly facts = new Map<string, Heard>();
   private readonly watchers = new Map<string, Set<BrowserFrameSink>>();
   private readonly policyOrders = new Map<string, Promise<void>>();
-  /** Tasks whose crewmate's turn that computer was last told runs. */
+  /** Tasks whose helper's turn that computer was last told runs. */
   private readonly turning = new Set<string>();
   private readonly connected = new Map<string, object>();
   private readonly acknowledged = new Map<string, boolean>();
@@ -510,13 +510,13 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     const revoked = { device: deviceId, token: randomUUID(), pageUnknown: true as const };
     this.keepRevocation(task, revoked);
     this.keepBrowserless(task);
-    browserOrders["inf:task-browser:close"].response.parse(
-      await this.options.devices.ask(deviceId, "inf:task-browser:close", [{ task }]),
+    browserOrders["gm:task-browser:close"].response.parse(
+      await this.options.devices.ask(deviceId, "gm:task-browser:close", [{ task }]),
     );
     this.reconciledLegacyPage(task, revoked);
-    // A page the captain opened can outlive a normal task close.
-    browserOrders["inf:task-browser:stop"].response.parse(
-      await this.options.devices.ask(deviceId, "inf:task-browser:stop", [{ task }]),
+    // A page the person opened can outlive a normal task close.
+    browserOrders["gm:task-browser:stop"].response.parse(
+      await this.options.devices.ask(deviceId, "gm:task-browser:stop", [{ task }]),
     );
     if (fact?.state === "open" && this.facts.get(task)?.fact === fact)
       this.heard(deviceId, task, null);
@@ -550,8 +550,8 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   }
 
   private async readBrowserFacts(device: string) {
-    return browserOrders["inf:task-browser:facts"].response.parse(
-      await this.options.devices.ask(device, "inf:task-browser:facts", []),
+    return browserOrders["gm:task-browser:facts"].response.parse(
+      await this.options.devices.ask(device, "gm:task-browser:facts", []),
     ).facts;
   }
 
@@ -584,8 +584,8 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   private async sendPolicy(deviceId: string, disabled: boolean, lateTask?: string): Promise<void> {
     const modern = this.supportsPolicy(deviceId);
     if (modern) {
-      browserOrders["inf:task-browser:policy"].response.parse(
-        await this.options.devices.ask(deviceId, "inf:task-browser:policy", [{ disabled }]),
+      browserOrders["gm:task-browser:policy"].response.parse(
+        await this.options.devices.ask(deviceId, "gm:task-browser:policy", [{ disabled }]),
       );
     }
     if (lateTask) this.pendingLegacyTasks.set(lateTask, deviceId);
@@ -616,7 +616,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   }
 
   /** A retired copy's lending: that computer keeps its own sign-ins, so this Mac lends none. */
-  automaticSignIn(): InvokeResponse<"inf:work:browser-sign-in">["signIn"] {
+  automaticSignIn(): InvokeResponse<"gm:work:browser-sign-in">["signIn"] {
     return undefined;
   }
 
@@ -644,7 +644,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     return !this.options.taskDisabled?.(taskId) && this.facts.get(taskId)?.unstarted === true;
   }
 
-  heardFrame(task: string, frame: InvokeRequest<"inf:work:browser-frame">[0]["frame"]): void {
+  heardFrame(task: string, frame: InvokeRequest<"gm:work:browser-frame">[0]["frame"]): void {
     if (this.options.taskDisabled?.(task)) return;
     for (const sink of this.watchers.get(task) ?? []) sink(frame);
   }
@@ -652,7 +652,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   heardEvent(
     deviceId: string,
     task: string,
-    event: InvokeRequest<"inf:work:browser-event">[0]["event"],
+    event: InvokeRequest<"gm:work:browser-event">[0]["event"],
   ): void {
     switch (event.kind) {
       case "note":
@@ -711,7 +711,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     return this.fact(taskId)?.state === "open";
   }
 
-  withCaptain(taskId: string): boolean {
+  withPerson(taskId: string): boolean {
     const fact = this.fact(taskId);
     return fact?.state === "open" && fact.control !== undefined;
   }
@@ -724,7 +724,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     }
     const first = sinks.size === 0;
     sinks.add(sink);
-    if (first) this.tell(taskId, "inf:task-browser:watch", { watching: true });
+    if (first) this.tell(taskId, "gm:task-browser:watch", { watching: true });
     let watching = true;
     return () => {
       if (!watching) return;
@@ -734,11 +734,11 @@ export class PlacedBrowsers implements PlacedBrowserSink {
       // A maximized view that goes gives the page back its own size.
       if (this.sizes.get(taskId)?.sink === sink) {
         this.sizes.delete(taskId);
-        this.tell(taskId, "inf:task-browser:size", { size: null });
+        this.tell(taskId, "gm:task-browser:size", { size: null });
       }
       if (current && current.size > 0) return;
       this.watchers.delete(taskId);
-      this.tell(taskId, "inf:task-browser:watch", { watching: false });
+      this.tell(taskId, "gm:task-browser:watch", { watching: false });
     };
   }
 
@@ -751,18 +751,18 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     } else {
       return;
     }
-    this.tell(taskId, "inf:task-browser:size", { size });
+    this.tell(taskId, "gm:task-browser:size", { size });
   }
 
-  stopByCaptain(taskId: string): Promise<TaskBrowserCommandResult> {
-    return this.command(taskId, "inf:task-browser:stop", {});
+  stopByPerson(taskId: string): Promise<TaskBrowserCommandResult> {
+    return this.command(taskId, "gm:task-browser:stop", {});
   }
 
   reopen(taskId: string): Promise<TaskBrowserCommandResult> {
-    return this.command(taskId, "inf:task-browser:reopen", {});
+    return this.command(taskId, "gm:task-browser:reopen", {});
   }
 
-  /** A turn of the task's crewmate began or ended; a computer without saved starts is not told. */
+  /** A turn of the task's helper began or ended; a computer without saved starts is not told. */
   turn(taskId: string, running: boolean): void {
     const deviceId = this.options.deviceOf(taskId);
     if (!deviceId || !listsChange(this.options.devices.version(deviceId)?.changes, PAGE_START))
@@ -771,25 +771,25 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     if (running && this.turning.has(taskId)) return;
     if (running) this.turning.add(taskId);
     else this.turning.delete(taskId);
-    this.tell(taskId, "inf:task-browser:turn", { running });
+    this.tell(taskId, "gm:task-browser:turn", { running });
   }
 
   takeControl(taskId: string, handle?: TaskBrowserHandle): Promise<TaskBrowserCommandResult> {
     // The worker can open a kept profile for a request newer than the fact shown here.
     return this.command(
       taskId,
-      "inf:task-browser:take",
+      "gm:task-browser:take",
       {
         ...(handle ? { handle } : {}),
-        here: this.captainThere(taskId),
+        here: this.personThere(taskId),
         ...this.dialogsThere(taskId),
       },
       true,
     );
   }
 
-  /** The captain's input there; its answer carries what the page copied there back (`browser-copy-carried`). */
-  async captainInput(taskId: string, input: TaskBrowserInput): Promise<TaskBrowserInputResult> {
+  /** The person's input there; its answer carries what the page copied there back (`browser-copy-carried`). */
+  async personInput(taskId: string, input: TaskBrowserInput): Promise<TaskBrowserInputResult> {
     const deviceId = this.options.deviceOf(taskId);
     if (
       input.kind === "open" &&
@@ -815,10 +815,10 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     }
     const answer = (await this.order(
       taskId,
-      "inf:task-browser:input",
+      "gm:task-browser:input",
       {
         input,
-        here: this.captainThere(taskId),
+        here: this.personThere(taskId),
         ...this.dialogsThere(taskId),
       },
       input.kind === "open" || input.kind === "http" || input.kind === "go",
@@ -840,10 +840,10 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     ) {
       return { ok: false };
     }
-    return this.order(taskId, "inf:task-browser:places", {});
+    return this.order(taskId, "gm:task-browser:places", {});
   }
 
-  /** The captain's answer to what a page there asks; a computer not yet updated never asks. */
+  /** The person's answer to what a page there asks; a computer not yet updated never asks. */
   answerAsk(
     taskId: string,
     handle: TaskBrowserHandle,
@@ -854,16 +854,16 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     if (!deviceId || !listsChange(this.options.devices.version(deviceId)?.changes, BROWSER_ASKS)) {
       return Promise.resolve({ ok: false, text: "The page no longer asks for that." });
     }
-    return this.command(taskId, "inf:task-browser:ask", {
+    return this.command(taskId, "gm:task-browser:ask", {
       handle,
       id,
       answer,
-      here: this.captainThere(taskId),
+      here: this.personThere(taskId),
     });
   }
 
   /**
-   * For a computer with the change, whether the window the captain uses now
+   * For a computer with the change, whether the window the person uses now
    * shows a page's dialog (docs/task-browser.md, "A page's dialog"); one
    * without it is sent nothing, and answers every dialog Cancel.
    */
@@ -871,15 +871,15 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     const deviceId = this.options.deviceOf(taskId);
     if (!deviceId || !listsChange(this.options.devices.version(deviceId)?.changes, PAGE_DIALOGS))
       return {};
-    return { dialogs: captainShowsDialogs() };
+    return { dialogs: personShowsDialogs() };
   }
 
   /**
-   * Whether the window the captain uses now is on the computer the task
+   * Whether the window the person uses now is on the computer the task
    * runs on: a paired view's request names its own computer
    * (docs/task-browser.md, "A site's asks").
    */
-  private captainThere(taskId: string): boolean {
+  private personThere(taskId: string): boolean {
     const view = askingView();
     return view !== undefined && view === this.options.deviceOf(taskId);
   }
@@ -906,7 +906,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     }
     const answer = await this.order(
       taskId,
-      "inf:task-browser:return",
+      "gm:task-browser:return",
       { handle, ...rule, ...hide },
       true,
     );
@@ -918,7 +918,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     taskId: string,
     request: TaskBrowserRequest & { site: string },
   ): Promise<{ ok: true; handle: TaskBrowserHandle } | { ok: false; text: string }> {
-    return this.order(taskId, "inf:task-browser:request", { request });
+    return this.order(taskId, "gm:task-browser:request", { request });
   }
 
   savedSignInFor(taskId: string, site: string): OfferedSignIn | undefined {
@@ -926,7 +926,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   }
 
   /**
-   * The crewmate said the signed-in site its browser there was given did
+   * The helper said the signed-in site its browser there was given did
    * not sign the page in: once the browser was given a kept sign-in, that
    * computer marks its own entry, and its own note puts the line on the
    * task's timeline, so the home writes none.
@@ -938,11 +938,11 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     // pages they passed through, so that computer finds the entry the page's
     // site names (`SavedSignInGrants.markFailed`) and writes its own line.
     if (fact?.state !== "open" || !fact.saved?.length || !this.keeps(taskId)) return false;
-    this.tell(taskId, "inf:task-browser:sign-in-failed", { site: key });
+    this.tell(taskId, "gm:task-browser:sign-in-failed", { site: key });
     return true;
   }
 
-  /** The captain's click on a request card's signed-in site: the browser there uses that computer's own. */
+  /** The person's click on a request card's signed-in site: the browser there uses that computer's own. */
   grantSavedSignIn(
     taskId: string,
     handle: TaskBrowserHandle,
@@ -956,14 +956,14 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     }
     const deviceId = this.options.deviceOf(taskId) as string;
     if (listsChange(this.options.devices.version(deviceId)?.changes, SIGN_IN_OFFERED))
-      return this.command(taskId, "inf:task-browser:use-sign-in", { handle, offered });
+      return this.command(taskId, "gm:task-browser:use-sign-in", { handle, offered });
     // A computer without the change looks the sign-in up itself, so it is asked only while
     // its newest fact still offers the one the button named.
     const fact = this.fact(taskId);
     if (fact?.state !== "open" || fact.offer?.site !== offered) {
       return Promise.resolve({ ok: false, text: m.cardBrowserSignInChanged() });
     }
-    return this.command(taskId, "inf:task-browser:use-sign-in", { handle });
+    return this.command(taskId, "gm:task-browser:use-sign-in", { handle });
   }
 
   /** Each computer's signed-in sites, for Settings: one out of reach or not yet updated says so. */
@@ -977,8 +977,8 @@ export class PlacedBrowsers implements PlacedBrowserSink {
         .map(async (deviceId): Promise<ComputerSignIns> => {
           const name = this.options.nameOf(deviceId);
           try {
-            const answer = browserOrders["inf:task-browser:sign-ins"].response.parse(
-              await this.options.devices.ask(deviceId, "inf:task-browser:sign-ins", []),
+            const answer = browserOrders["gm:task-browser:sign-ins"].response.parse(
+              await this.options.devices.ask(deviceId, "gm:task-browser:sign-ins", []),
             );
             return {
               deviceId,
@@ -995,7 +995,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     );
   }
 
-  /** The captain's rule for a site on that computer. */
+  /** The person's rule for a site on that computer. */
   ruleThere(
     deviceId: string,
     site: string,
@@ -1008,17 +1008,17 @@ export class PlacedBrowsers implements PlacedBrowserSink {
         ok: false,
         text: m.settingsDevicesMoveCouldNot({ device: this.options.nameOf(deviceId) }),
       });
-    return this.atComputer(deviceId, "inf:task-browser:sign-in-rule", [{ site, id, automatic }]);
+    return this.atComputer(deviceId, "gm:task-browser:sign-in-rule", [{ site, id, automatic }]);
   }
 
-  /** The captain's Remove for a site on that computer: its kept profile signs the site out. */
+  /** The person's Remove for a site on that computer: its kept profile signs the site out. */
   removeThere(deviceId: string, site: string): Promise<TaskBrowserCommandResult> {
-    return this.atComputer(deviceId, "inf:task-browser:sign-in-remove", [{ site }]);
+    return this.atComputer(deviceId, "gm:task-browser:sign-in-remove", [{ site }]);
   }
 
-  /** The captain's Remove all on that computer: its kept profile signs out of every site. */
+  /** The person's Remove all on that computer: its kept profile signs out of every site. */
   removeAllThere(deviceId: string): Promise<TaskBrowserCommandResult> {
-    return this.atComputer(deviceId, "inf:task-browser:sign-in-remove-all", []);
+    return this.atComputer(deviceId, "gm:task-browser:sign-in-remove-all", []);
   }
 
   /** Whether the computer a task runs on keeps its own signed-in sites. */
@@ -1033,9 +1033,9 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   /** One Settings order to a computer, answered or refused in words. */
   private async atComputer<
     C extends
-      | "inf:task-browser:sign-in-rule"
-      | "inf:task-browser:sign-in-remove"
-      | "inf:task-browser:sign-in-remove-all",
+      | "gm:task-browser:sign-in-rule"
+      | "gm:task-browser:sign-in-remove"
+      | "gm:task-browser:sign-in-remove-all",
   >(
     deviceId: string,
     channel: C,
@@ -1058,8 +1058,8 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   }
 
   /**
-   * The captain changed the private sites list: each computer with an open
-   * browser takes it at once (`inf:task-browser:private-sites`), and one
+   * The person changed the private sites list: each computer with an open
+   * browser takes it at once (`gm:task-browser:private-sites`), and one
    * out of reach takes it when it is heard from again (`reached`); one that
    * opens later reads it then.
    */
@@ -1089,7 +1089,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
 
   private lendSites(deviceId: string, sites: readonly string[]): void {
     void this.options.devices
-      .ask(deviceId, "inf:task-browser:private-sites", [{ sites: [...sites] }])
+      .ask(deviceId, "gm:task-browser:private-sites", [{ sites: [...sites] }])
       .catch((caught: unknown) =>
         this.log(
           `could not give ${deviceId}'s browsers the private sites list: ${messageOf(caught)}`,
@@ -1099,7 +1099,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
 
   /**
    * The task closed: its browser there goes, at once or once that computer
-   * closes its conversation, and the captain reads it stopped now.
+   * closes its conversation, and the person reads it stopped now.
    */
   closeTask(taskId: string): void {
     this.keepBrowserless(taskId);
@@ -1130,14 +1130,14 @@ export class PlacedBrowsers implements PlacedBrowserSink {
         this.options.onChange(taskId);
       }
     }
-    this.tell(taskId, "inf:task-browser:close", {});
+    this.tell(taskId, "gm:task-browser:close", {});
   }
 
   /**
-   * What its crewmate's commands reach - nothing here: its crewmate drives
+   * What its helper's commands reach - nothing here: its helper drives
    * it through its own shell on that computer.
    */
-  forTask(taskId: string): CrewmateBrowser {
+  forTask(taskId: string): HelperBrowser {
     const refuse = async (): Promise<BrowserAnswer> => ({
       text: `This task's browser runs on ${this.where(taskId)}, where its helper drives it.`,
       refused: "refused",
@@ -1209,13 +1209,13 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     // A turn's begin or end said while it was out of reach, or before this Mac restarted, again.
     if (listsChange(this.options.devices.version(deviceId)?.changes, PAGE_START))
       for (const task of said.keys())
-        this.tell(task, "inf:task-browser:turn", { running: this.turning.has(task) });
+        this.tell(task, "gm:task-browser:turn", { running: this.turning.has(task) });
     this.lendCurrentSites(deviceId);
     for (const task of this.watchers.keys()) {
       if (this.options.deviceOf(task) !== deviceId) continue;
-      this.tell(task, "inf:task-browser:watch", { watching: true });
+      this.tell(task, "gm:task-browser:watch", { watching: true });
       const size = this.sizes.get(task);
-      if (size) this.tell(task, "inf:task-browser:size", { size: size.size });
+      if (size) this.tell(task, "gm:task-browser:size", { size: size.size });
     }
   }
 
@@ -1223,10 +1223,10 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     taskId: string,
     channel: C,
     fields: Omit<BrowserOrderRequest<C>[0], "task">,
-    opensPage = channel === "inf:task-browser:reopen" || channel === "inf:task-browser:use-sign-in",
+    opensPage = channel === "gm:task-browser:reopen" || channel === "gm:task-browser:use-sign-in",
   ): Promise<BrowserOrderResponse<C> | { ok: false; text: string }> {
     const deviceId = this.options.deviceOf(taskId);
-    const disabled = () => channel !== "inf:task-browser:stop" && this.disabledFor(taskId);
+    const disabled = () => channel !== "gm:task-browser:stop" && this.disabledFor(taskId);
     if (disabled()) return browserPolicyResult();
     if (!deviceId) return { ok: false, text: "This task's browser is not running." };
     try {
@@ -1301,39 +1301,39 @@ export class PlacedBrowsers implements PlacedBrowserSink {
 }
 
 /**
- * Every task browser the captain reads and drives from this Mac
+ * Every task browser the person reads and drives from this Mac
  * (docs/task-browser.md): this Mac's own, and, for a task that runs on
  * another computer, its browser there (`PlacedBrowsers`). Each call goes to
  * the one that holds the task's browser; the rules stay with each
  * computer's own `TaskBrowsers`.
  */
 /**
- * Whether the captain's window is this Mac's own: a paired view's request
+ * Whether the person's window is this Mac's own: a paired view's request
  * comes from another computer (docs/task-browser.md, "A site's asks").
  */
-function captainHere(): boolean {
+function personHere(): boolean {
   return askingView() === undefined;
 }
 
 /**
- * Whether the window the captain uses now shows a page's dialog
+ * Whether the window the person uses now shows a page's dialog
  * (docs/task-browser.md, "A page's dialog"): this computer's own window
  * does, and a paired view once it lists the change, since one without it
  * would leave a page its dialog holds with nothing to answer it.
  */
-function captainShowsDialogs(): boolean {
+function personShowsDialogs(): boolean {
   return !askedFromAView() || askingViewLists(PAGE_DIALOGS);
 }
 
 export class HomeBrowsers {
-  filePicker?: import("../browser/captainFiles").FilePicker;
+  filePicker?: import("../browser/personFiles").FilePicker;
 
-  private captainAt(taskId: string): void {
+  private personAt(taskId: string): void {
     const deviceId = askingView();
-    this.local.captainAt(
+    this.local.personAt(
       taskId,
-      captainHere(),
-      captainShowsDialogs(),
+      personHere(),
+      personShowsDialogs(),
       deviceId && this.filePicker ? { deviceId, ask: this.filePicker } : undefined,
     );
   }
@@ -1341,7 +1341,7 @@ export class HomeBrowsers {
     private readonly local: TaskBrowsers,
     /** The browsers of tasks on other computers, which hear what those computers say. */
     readonly there: PlacedBrowsers,
-    /** The captain's private sites list, which every computer's task browsers read. */
+    /** The person's private sites list, which every computer's task browsers read. */
     readonly privateSites: PrivateSites,
   ) {}
 
@@ -1374,10 +1374,8 @@ export class HomeBrowsers {
     this.local.forgetWait(taskId);
   }
 
-  withCaptain(taskId: string): boolean {
-    return this.there.holds(taskId)
-      ? this.there.withCaptain(taskId)
-      : this.local.withCaptain(taskId);
+  withPerson(taskId: string): boolean {
+    return this.there.holds(taskId) ? this.there.withPerson(taskId) : this.local.withPerson(taskId);
   }
 
   watch(taskId: string, sink: BrowserFrameSink): () => void {
@@ -1391,10 +1389,10 @@ export class HomeBrowsers {
     else this.local.sizeView(taskId, sink, size);
   }
 
-  async stopByCaptain(taskId: string): Promise<TaskBrowserCommandResult> {
+  async stopByPerson(taskId: string): Promise<TaskBrowserCommandResult> {
     return this.there.holds(taskId)
-      ? this.there.stopByCaptain(taskId)
-      : this.local.stopByCaptain(taskId);
+      ? this.there.stopByPerson(taskId)
+      : this.local.stopByPerson(taskId);
   }
 
   reopen(taskId: string): Promise<TaskBrowserCommandResult> {
@@ -1409,14 +1407,14 @@ export class HomeBrowsers {
     return this.there.holds(taskId) ? this.there.unstarted(taskId) : this.local.unstarted(taskId);
   }
 
-  /** A turn of the task's crewmate began or ended, told to the computer that holds its browser. */
+  /** A turn of the task's helper began or ended, told to the computer that holds its browser. */
   turn(taskId: string, running: boolean): void {
     if (this.there.holds(taskId)) this.there.turn(taskId, running);
     else this.local.turn(taskId, running);
   }
 
   /**
-   * The captain's click on a page from the task's project
+   * The person's click on a page from the task's project
    * (docs/task-browser.md, "A page from the project"): the project folder is
    * this Mac's, so only a browser here opens it.
    */
@@ -1430,14 +1428,14 @@ export class HomeBrowsers {
         text: `This task runs on another computer, so its project's page does not open on ${HERE.this}.`,
       };
     }
-    this.captainAt(taskId);
+    this.personAt(taskId);
     const opened = await this.local.openPage(taskId, page);
-    // A browser the click started is new: it learns where the captain sits now.
-    this.captainAt(taskId);
+    // A browser the click started is new: it learns where the person sits now.
+    this.personAt(taskId);
     return opened;
   }
 
-  forTask(taskId: string): CrewmateBrowser {
+  forTask(taskId: string): HelperBrowser {
     return this.there.holds(taskId) ? this.there.forTask(taskId) : this.local.forTask(taskId);
   }
 
@@ -1452,7 +1450,7 @@ export class HomeBrowsers {
 
   takeControl(taskId: string, handle?: TaskBrowserHandle): Promise<TaskBrowserCommandResult> {
     if (this.there.holds(taskId)) return this.there.takeControl(taskId, handle);
-    this.captainAt(taskId);
+    this.personAt(taskId);
     return this.local.takeControl(taskId, handle);
   }
 
@@ -1466,10 +1464,10 @@ export class HomeBrowsers {
       : this.local.returnControl(taskId, handle, options);
   }
 
-  captainInput(taskId: string, input: TaskBrowserInput): Promise<TaskBrowserInputResult> {
-    if (this.there.holds(taskId)) return this.there.captainInput(taskId, input);
-    this.captainAt(taskId);
-    return this.local.captainInput(taskId, input);
+  personInput(taskId: string, input: TaskBrowserInput): Promise<TaskBrowserInputResult> {
+    if (this.there.holds(taskId)) return this.there.personInput(taskId, input);
+    this.personAt(taskId);
+    return this.local.personInput(taskId, input);
   }
 
   /** What the task's page names on screen now (docs/task-browser.md, "Pointing at a page"). */
@@ -1477,7 +1475,7 @@ export class HomeBrowsers {
     return this.there.holds(taskId) ? this.there.places(taskId) : this.local.places(taskId);
   }
 
-  /** The captain's answer to what the task's page asks (docs/task-browser.md, "A site's asks"). */
+  /** The person's answer to what the task's page asks (docs/task-browser.md, "A site's asks"). */
   answerAsk(
     taskId: string,
     handle: TaskBrowserHandle,
@@ -1485,7 +1483,7 @@ export class HomeBrowsers {
     answer: TaskBrowserAskAnswer,
   ): Promise<TaskBrowserCommandResult> {
     if (this.there.holds(taskId)) return this.there.answerAsk(taskId, handle, id, answer);
-    this.captainAt(taskId);
+    this.personAt(taskId);
     return this.local.answerAsk(taskId, handle, id, answer);
   }
 
@@ -1525,7 +1523,7 @@ export class HomeBrowsers {
       : this.local.grantSavedSignIn(taskId, handle, offered);
   }
 
-  /** The captain's rule for a site: this Mac's, or, with `deviceId`, that computer's. */
+  /** The person's rule for a site: this Mac's, or, with `deviceId`, that computer's. */
   async allowAutomaticSignIn(
     site: string,
     id: string,

@@ -21,8 +21,8 @@ import {
 } from "./computerChoice";
 
 /**
- * INF-1729's computer question: the answers it offers for the computers that
- * can run a task, and what an answer starts or waits on. The captain's two
+ * An earlier task's computer question: the answers it offers for the computers that
+ * can run a task, and what an answer starts or waits on. The person's two
  * computers, as the Nov 14 audit read them: this MacBook and a Mac mini
  * that runs work.
  */
@@ -129,12 +129,12 @@ describe("the computer question", () => {
 });
 
 /**
- * INF-10678's signals, as INF-14679, INF-14796 and INF-16603's plan leave
+ * An earlier task's signals, as a plan leave
  * them (cc19): per computer, whether it can run the task and what the
  * directions say about running it there now, by whether someone uses it and
  * never by the time; then which direction decided and whether the answer
  * depends on presence. The app combines those with each computer's room. A third
- * computer here is kept for urgent work, as INF-10679 plans.
+ * computer here is kept for urgent work, as an earlier task plans.
  */
 describe("the computer signals", () => {
   const reserved: ComputerChoiceComputer = {
@@ -239,15 +239,15 @@ describe("the computer signals", () => {
     expect(pick([macBook, macMini], { canmacbook: "no", canmini: "no" })).toBeUndefined();
   });
 
-  // INF-14679 (3), and the captain's answer on INF-16603's plan that directions keep
+  // An earlier task (3), and the person's answer on a plan that directions keep
   // "not while I am using it": a task can wait for a computer to be free of its person,
-  // the captain's Start now starts it as before, and its own words win.
-  it("holds a task the directions keep off every computer for now, unless the captain started it or its own words need a computer", () => {
+  // the person's Start now starts it as before, and its own words win.
+  it("holds a task the directions keep off every computer for now, unless the person started it or its own words need a computer", () => {
     const pick = (
       computers: ComputerChoiceComputer[],
       values: Record<string, string>,
-      captainStart = false,
-    ) => readSignalPick(computers, answers(values), { captainStart });
+      personStart = false,
+    ) => readSignalPick(computers, answers(values), { personStart });
     const mini = { ...macMini, status: "room" as const };
     // The Mac mini only while nobody uses it, the MacBook never: it holds for the Mac mini though it has room.
     expect(pick([macBook, mini], { dirmacbook: "avoid", dirmini: "notnow" })).toMatchObject({
@@ -259,7 +259,7 @@ describe("the computer signals", () => {
       computerId: null,
       mode: "start",
     });
-    // The captain's Start now is never held: with none allowed, the usual rules choose.
+    // The person's Start now is never held: with none allowed, the usual rules choose.
     expect(pick([macBook, mini], { dirmacbook: "avoid", dirmini: "notnow" }, true)).toBeUndefined();
     // The task's own words need the Mac mini: it starts there whatever the directions say.
     expect(
@@ -351,14 +351,14 @@ describe("the computer signals", () => {
   });
 
   /**
-   * Formal verification, bounded (INF-14679's plan): every room state, every
-   * answer to both signals for three computers, and a captain's Start or not
+   * Formal verification, bounded (a plan): every room state, every
+   * answer to both signals for three computers, and a person's Start or not
    * (27 x 25^3 x 2 = 843,750 cases). Rule: no task starts on a computer the
    * current answer keeps it off - answered no, avoid or not now, unless the
    * task's own words need it - while another computer is not kept off; none
    * starts on a computer answered not now unless its words need that computer
-   * or the captain started it, even when every computer is kept off; none
-   * starts out of reach; and a captain's Start is never held.
+   * or the person started it, even when every computer is kept off; none
+   * starts out of reach; and a person's Start is never held.
    */
   it("never starts a task where the current answer keeps it off while another computer is left, nor out of reach", () => {
     const statuses = ["room", "busy", "away"] as const;
@@ -382,17 +382,17 @@ describe("the computer signals", () => {
           values[`dir${id}`] = dir;
           return can !== "only" && (can === "no" || dir === "avoid" || dir === "notnow");
         });
-        for (const captainStart of [false, true]) {
-          const pick = readSignalPick(computers, answers(values), { captainStart });
+        for (const personStart of [false, true]) {
+          const pick = readSignalPick(computers, answers(values), { personStart });
           cases += 1;
-          const seen = JSON.stringify({ s, values, captainStart });
-          if (captainStart) expect(pick?.mode, seen).not.toBe("hold");
+          const seen = JSON.stringify({ s, values, personStart });
+          if (personStart) expect(pick?.mode, seen).not.toBe("hold");
           if (pick?.mode !== "start") continue;
           const at = computers.findIndex((computer) => computer.computerId === pick.computerId);
           expect(computers[at]?.status, seen).not.toBe("away");
           if (kept.some((each) => !each)) expect(kept[at], seen).toBe(false);
           const id = ids[at] as string;
-          if (!captainStart && values[`can${id}`] !== "only")
+          if (!personStart && values[`can${id}`] !== "only")
             expect(values[`dir${id}`], seen).not.toBe("notnow");
         }
       }
@@ -435,7 +435,7 @@ describe("the computer signals", () => {
     );
   });
 
-  // INF-16603's plan, the captain's words: "I don't think that setting should even affect
+  // A plan, the person's words: "I don't think that setting should even affect
   // the decision models in any way".
   it("sends either answerer the same question whatever the time", async () => {
     vi.useFakeTimers();
@@ -500,7 +500,7 @@ describe("the computer signals", () => {
     };
     await askComputerChoice(models(false), "t1", input, new AbortController().signal);
     await askComputerChoice(models(true), "t2", input, new AbortController().signal);
-    // INF-14679 (3): one computer too, for the signals alone, which can keep a task off it now.
+    // An earlier task (3): one computer too, for the signals alone, which can keep a task off it now.
     await askComputerChoice(
       models(false),
       "t3",
@@ -521,7 +521,7 @@ describe("the computer signals", () => {
     ]);
   });
 
-  // The captain's answer on INF-10859's review: keep the model's answers and
+  // The person's answer on a review: keep the model's answers and
   // re-check room on every pass.
   it("reads the signals' answers again against fresh room, by computer, without asking again", async () => {
     let asks = 0;
@@ -586,7 +586,7 @@ describe("the computer signals", () => {
 });
 
 /**
- * INF-14679 (4): a computer's Settings -> Devices row quotes what the newest
+ * An earlier task (4): a computer's Settings -> Devices row quotes what the newest
  * answer naming a direction said of it, while that still holds.
  */
 describe("what the directions said of each computer", () => {

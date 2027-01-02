@@ -1,17 +1,17 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
 import { workLoadLine } from "../../src/core/placed/loadLine";
 import { processesFromPs } from "../../src/core/placed/processResources";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { joinHome } from "../../src/core/workMode/join";
 import type { ResourceObservation } from "../../src/shared/resources";
 import { scratchDir } from "../helpers/scratchDirs";
 import { BUILDER } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -28,12 +28,12 @@ import {
 /**
  * The plan for outside request #457, part heavy-runs-kept: when a declared
  * heavy run ends, the computer whose line held it sends its typed facts to the
- * first mate's computer, which keeps them on the task once, as timeline
+ * GM's computer, which keeps them on the task once, as timeline
  * evidence and never a row of Activity, with no command kept; the Timeline
  * tab reads its run as Checks and its wait as Waiting in line
  * (docs/heavy-runs.md, "A run that ended").
  * Fixture: the real channel, wrapper and a disposable Node program on the
- * first mate's own computer, whose memory reading fails until the test gives
+ * GM's own computer, whose memory reading fails until the test gives
  * the real one back; a real joined computer that runs work, whose real load
  * line ended a run before its app started. Signal: the saved task record, the
  * computer's saved outbox and the Timeline tab's lanes.
@@ -77,7 +77,7 @@ async function openTimeline(page: Page, key: string) {
   await expect(recordCard(page).locator("[data-task-timeline]")).toBeVisible();
 }
 
-test("a run on the first mate's computer is kept on its task once, read as Checks and Waiting in line, and stays after a restart", async () => {
+test("a run on the GM's computer is kept on its task once, read as Checks and Waiting in line, and stays after a restart", async () => {
   test.setTimeout(180_000);
   const userDataDir = scratchDir("heygm-e2e-heavy-run-kept-");
   let app = await launchApp({ userDataDir, scenarios: [loadRun], withMockProvider: true });
@@ -207,7 +207,7 @@ test("a run that ended on a joined computer before its app started is kept on it
   });
   db.close();
   const app = await launchApp({ userDataDir, withMockProvider: true });
-  let helper: HelperRun | undefined;
+  let helper: WorkModeRun | undefined;
   try {
     const invite = await app.page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
     const dataDir = scratchDir("heygm-e2e-heavy-run-kept-computer-");
@@ -239,7 +239,7 @@ test("a run that ended on a joined computer before its app started is kept on it
     line.dispose();
     expect(JSON.parse(readFileSync(outbox, "utf8"))).toHaveLength(1);
 
-    const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
+    const started = startWorkMode({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
     if (!started.ok) throw new Error(started.reason);
     helper = started.run;
     await expect

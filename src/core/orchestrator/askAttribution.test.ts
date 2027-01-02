@@ -9,7 +9,7 @@ import { callSource, withAskAttribution } from "./askAttribution";
 import { AskCapture, type TurnOrigin } from "./askCapture";
 import { takenBackOf } from "./takeBack";
 
-// INF-2010: unrelated work in the same turn must not acquire the captain's
+// Unrelated work in the same turn must not acquire the person's
 // prototype request. Exercise the shared action boundary, not text matching.
 function setup() {
   const db = openInMemoryDatabase();
@@ -39,7 +39,7 @@ describe("per-action request attribution", () => {
     const resume = deferred();
     const tool = withAskAttribution(
       boundTool({
-        name: "spawn_crewmate",
+        name: "spawn_helper",
         label: "Spawn",
         description: "Start work",
         parameters: Type.Object({ task: Type.String() }),
@@ -48,7 +48,7 @@ describe("per-action request attribution", () => {
             entered.resolve();
             await resume.promise;
           }
-          capture.attach(task, "spawn_crewmate");
+          capture.attach(task, "spawn_helper");
           return { text: "started" };
         },
       }),
@@ -79,7 +79,7 @@ describe("per-action request attribution", () => {
     const resume = deferred();
     const tool = withAskAttribution(
       boundTool({
-        name: "steer_crewmate",
+        name: "steer_helper",
         label: "Steer",
         description: "Guide work",
         parameters: Type.Object({ fail: Type.Optional(Type.Boolean()) }),
@@ -90,7 +90,7 @@ describe("per-action request attribution", () => {
           }
           entered.resolve();
           await resume.promise;
-          capture.attach("prototype", "steer_crewmate");
+          capture.attach("prototype", "steer_helper");
           return { text: "guided" };
         },
       }),
@@ -141,8 +141,8 @@ describe("per-action request attribution", () => {
     }
   });
 
-  // INF-6115: a card or reply made with a named ask_id is recorded for that
-  // message alone, never for every message the turn read; INF-6769: one
+  // A card or reply made with a named ask_id is recorded for that
+  // message alone, never for every message the turn read; an earlier task: one
   // answer naming several messages is recorded for each of them.
   it("names the messages an action's ask_id named, and none when it named none", async () => {
     const { db, capture, request } = setup();
@@ -174,11 +174,11 @@ describe("per-action request attribution", () => {
   });
 });
 
-// INF-8162's rule, from the goal "keeps that run as its saved origin even
-// when a message of the captain's is still open in the same turn, or the
-// start is refused until the first mate names which one the work answers":
+// An earlier task's rule, from the goal "keeps that run as its saved origin even
+// when a message of the person's is still open in the same turn, or the
+// start is refused until the GM names which one the work answers":
 // work filed in a turn that read an automation's run keeps a run it names,
-// takes a captain's message only when it names it, and the host never picks
+// takes a person's message only when it names it, and the host never picks
 // between them. A card choice keeps the core's ask_id line: named beside a
 // message, the message is the work's source. Checked in every combination of
 // what a filing names and what its turn read from up to two runs, one card
@@ -223,7 +223,7 @@ describe("a filing's one source", () => {
     const capture = new AskCapture(tasks, undefined, () => read);
     let cases = 0;
     try {
-      for (const name of ["spawn_crewmate", "create_task"])
+      for (const name of ["spawn_helper", "create_task"])
         for (const sources of [
           [],
           [ran(intake)],
@@ -328,8 +328,8 @@ describe("a filing's one source", () => {
   });
 });
 
-// INF-8248's rule, from the goal "a first mate tool call that sets ask_id to
-// "" is saved in no captain message's delivery record": an action is saved
+// An earlier task's rule, from the goal "a GM tool call that sets ask_id to
+// "" is saved in no person message's delivery record": an action is saved
 // for the messages its ask_id names; for none when it gives ask_id "", or an
 // origin and no ask_id; and for every message the turn read only when it
 // names neither. Checked in every combination of three tools,
@@ -442,7 +442,7 @@ describe("the messages an action's delivery is saved for", () => {
   });
 });
 
-// INF-9278: when a running turn holds an accepted mid-turn captain steer that
+// When a running turn holds an accepted mid-turn person steer that
 // has not yet been marked read beside any read report, card choice or
 // automation run, starting or filing work without naming ask_id or origin is
 // refused (naming the message and each source), while naming the message with
@@ -450,7 +450,7 @@ describe("the messages an action's delivery is saved for", () => {
 describe("an unread mid-turn steer beside another source", () => {
   const reportOrigin: TurnOrigin = {
     origin: { kind: "report", taskId: "t-8785" },
-    refs: ["t-8785", "INF-8785"],
+    refs: ["t-8785", "HGM-8785"],
   };
   const clickOrigin: TurnOrigin = {
     origin: {
@@ -476,14 +476,14 @@ describe("an unread mid-turn steer beside another source", () => {
     let ran = false;
     const tool = withAskAttribution(
       boundTool({
-        name: "spawn_crewmate",
+        name: "spawn_helper",
         label: "Spawn",
         description: "Start work",
         parameters: Type.Object({ id: Type.String() }),
         run: async ({ id }) => {
           ran = true;
           seedTask(tasks, { id, title: "Plan issue #287", status: "idle" });
-          capture.attach(id, "spawn_crewmate", true);
+          capture.attach(id, "spawn_helper", true);
           return { text: "started" };
         },
       }),
@@ -493,7 +493,7 @@ describe("an unread mid-turn steer beside another source", () => {
       () => [steered.id],
     );
     try {
-      expect(() => tool.run({ id: "refused" })).toThrow(new RegExp(`${steered.id}.*INF-8785`));
+      expect(() => tool.run({ id: "refused" })).toThrow(new RegExp(`${steered.id}.*HGM-8785`));
       expect(ran).toBe(false);
       await tool.run({ id: "by-ask", ask_id: steered.id });
       expect(tasks.capture.asksFor("by-ask").map((ask) => ask.id)).toEqual([steered.id]);
@@ -501,7 +501,7 @@ describe("an unread mid-turn steer beside another source", () => {
       await tool.run({ id: "unrelated", ask_id: "" });
       expect(tasks.capture.asksFor("unrelated")).toEqual([]);
       expect(tasks.capture.savedOrigin("unrelated")).toEqual({ kind: "report", taskId: "t-8785" });
-      await tool.run({ id: "by-origin", origin: "INF-8785" });
+      await tool.run({ id: "by-origin", origin: "HGM-8785" });
       expect(tasks.capture.asksFor("by-origin")).toEqual([]);
       expect(tasks.capture.savedOrigin("by-origin")).toEqual({ kind: "report", taskId: "t-8785" });
       // Clearing read sources lifts the refusal when no other source competes.
@@ -525,7 +525,7 @@ describe("an unread mid-turn steer beside another source", () => {
     const capture = new AskCapture(tasks, undefined, () => read);
     let cases = 0;
     try {
-      for (const name of ["spawn_crewmate", "create_task"])
+      for (const name of ["spawn_helper", "create_task"])
         for (const sources of [
           [],
           [reportOrigin],
@@ -539,7 +539,7 @@ describe("an unread mid-turn steer beside another source", () => {
               for (const origin of [
                 undefined,
                 "",
-                "INF-8785",
+                "HGM-8785",
                 "card-run-91e2cfe0",
                 "91e2cfe0#42",
               ]) {
@@ -635,9 +635,9 @@ describe("an unread mid-turn steer beside another source", () => {
     }
   });
 
-  // INF-9094 part 4: an unknown origin refusal names the automation runs, card choices
-  // and crewmate reports the turn read (and bounds long lists).
-  it("lists read automation runs, card choices and crewmate reports when origin is unknown", async () => {
+  // An unknown origin refusal names the automation runs, card choices
+  // and helper reports the turn read (and bounds long lists).
+  it("lists read automation runs, card choices and helper reports when origin is unknown", async () => {
     const db = openInMemoryDatabase();
     try {
       const tasks = new TaskService({ db, strict: true });
@@ -677,7 +677,7 @@ describe("an unread mid-turn steer beside another source", () => {
         },
         {
           origin: { kind: "report", taskId: "t-9" },
-          refs: ["t-9", "INF-9"],
+          refs: ["t-9", "HGM-9"],
         },
       ];
       let message = "";
@@ -689,12 +689,12 @@ describe("an unread mid-turn steer beside another source", () => {
       expect(message).toContain('origin "wrong-id"');
       expect(message).toContain('r-audit#7 ("Weekly audit")');
       expect(message).toContain("card-plan-1");
-      expect(message).toContain("INF-9");
+      expect(message).toContain("HGM-9");
 
       // A long list prints total count, first 10 names and how to read the rest.
       read = Array.from({ length: 12 }, (_, i) => ({
         origin: { kind: "report" as const, taskId: `t-${i + 1}` },
-        refs: [`t-${i + 1}`, `INF-${i + 1}`],
+        refs: [`t-${i + 1}`, `HGM-${i + 1}`],
       }));
       let longMessage = "";
       try {
@@ -703,8 +703,8 @@ describe("an unread mid-turn steer beside another source", () => {
         longMessage = (err as Error).message;
       }
       expect(longMessage).toContain("12 total, first 10:");
-      expect(longMessage).toContain("INF-10");
-      expect(longMessage).not.toContain("INF-11");
+      expect(longMessage).toContain("HGM-10");
+      expect(longMessage).not.toContain("HGM-11");
       expect(longMessage).toContain("2 more");
     } finally {
       db.close();

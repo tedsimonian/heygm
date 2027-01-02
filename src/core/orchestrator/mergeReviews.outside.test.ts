@@ -17,17 +17,17 @@ import { Batches } from "../batches/batches";
 import { LEFT_OUT_WORDS } from "../batches/combine";
 import { type LinePlace, placeOf } from "../batches/line";
 import { ForgeError } from "../forge";
-import { pipelineAttestationSection } from "../forge/pipelineAttestation";
-import { captainMergeCommits } from "../projectFiles/captainMerges";
+import { carefulRecordSection } from "../forge/carefulRecord";
+import { personMergeCommits } from "../projectFiles/personMerges";
 import type { MergeGuard } from "./changeMerge";
 
 // Integration budget (docs/test-cohorts/merge-reviews-harness.md): a real git init per
 // case; the first case also loads the merge path cold, 1.7 s on the Linux check.
 vi.setConfig({ testTimeout: 10_000 });
 
-// Intent: the captain's question "is there a way to make outside prs join my batches, but we
+// Intent: the person's question "is there a way to make outside prs join my batches, but we
 // don't end up losing attribution and crediting the contributor", answered by the approved
-// plan with the captain's choice "Your approval": in a batched GitHub project that allows a
+// plan with the person's choice "Your approval": in a batched GitHub project that allows a
 // merge commit, the click puts a reviewed outside pull request in line for the next batch
 // instead of merging it alone, and sends one approving review at the approved version.
 describe("an outside pull request a batched project's click puts in line", () => {
@@ -68,7 +68,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
 
   it("puts the clicked version in line, approving it once, and merges nothing alone", async () => {
     const { at, enqueue, approveChange, guard } = await batched();
-    const answer = await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
+    const answer = await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
     expect(answer).toContain(
       "The user's click puts this pull request in line for the project's next batch",
     );
@@ -80,7 +80,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
     expect(enqueue).toHaveBeenCalledTimes(1);
     expect(enqueue.mock.calls[0]?.[1]).toMatchObject({
       taskId: at.task.id,
-      branch: "fm/task-ab12cd34",
+      branch: "heygm/task-ab12cd34",
       head: HEAD,
       number: 23,
       fork: CONTRIBUTOR,
@@ -92,7 +92,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
     expect(at.forge.calls.some((call) => call.startsWith("putIn"))).toBe(false);
   });
 
-  it("puts it in line from its saved-story card's merge, under the crew's story title", async () => {
+  it("puts it in line from its saved-story card's merge, under the studio's story title", async () => {
     const enqueue = vi.fn(
       async (_repoId: string, _change: Parameters<Batches["enqueue"]>[1]) => {},
     );
@@ -177,7 +177,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
     expect(enqueue).toHaveBeenCalledTimes(1);
   });
 
-  // The last looks before a public approving review: a hold or new captain words that arrive
+  // The last looks before a public approving review: a hold or new person words that arrive
   // while the project's rules are read, or the settle's own refusal, stop it as they stop a
   // change of the person's own before it goes in line.
   it("sends no approving review and puts nothing in line when a last look refuses it on the saved-story merge", async () => {
@@ -237,11 +237,11 @@ describe("an outside pull request a batched project's click puts in line", () =>
   // reading follows the batch as a change of the person's own does, a batch of one included.
   it("reads its batch's failed checks on the review task once it is in line", async () => {
     const { at, place, guard } = await batched();
-    await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
+    await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
     const review = at.reviews().find((item) => !item.skips) as MergeReview;
     await at.service.reviews.mergeReview(at.task.id, review.id, guard);
     place.status = { kind: "failed", words: BATCH_STATUS_WORDS.failed(["unit-tests"]) };
-    const read = await at.service.checks.run(at.task.id, "crewmate");
+    const read = await at.service.checks.run(at.task.id, "helper");
     expect(read.text).toContain(BATCH_CHECK);
     expect(at.service.checks.reading(at.task.id)?.overall).toBe("red");
     expect(at.tasks.get(at.task.id)?.delivery?.queueStatus).toMatchObject({ kind: "failed" });
@@ -250,7 +250,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
   it("never sends the approving review again once its outcome was unknown", async () => {
     const { at, approveChange, guard } = await batched();
     approveChange.mockRejectedValueOnce(new ForgeError("transient", "the connection reset"));
-    await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
+    await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
     const review = at.reviews().find((item) => !item.skips) as MergeReview;
     await at.service.reviews.mergeReview(at.task.id, review.id, guard);
     await at.service.reviews.mergeReview(at.task.id, review.id, guard);
@@ -263,7 +263,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
 
   it("answers the batch's merge from its place, with the receipt on the review", async () => {
     const { at, place, guard } = await batched();
-    await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
+    await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
     const review = at.reviews().find((item) => !item.skips) as MergeReview;
     place.now = {
       state: "merged",
@@ -281,7 +281,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
   // request open with only the newer commits, and the review task hears it needs a new review.
   it("says the pull request stays open at a newer version its author pushed after the batch took it", async () => {
     const { at, place, guard } = await batched();
-    await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
+    await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
     const review = at.reviews().find((item) => !item.skips) as MergeReview;
     place.now = {
       state: "merged",
@@ -300,12 +300,12 @@ describe("an outside pull request a batched project's click puts in line", () =>
     );
   });
 
-  // Intent: INF-7706's approved plan, piece B: an approval that ends while its change waits takes
-  // that change out of line, outside pull requests included, so its crewmate and the first mate
+  // Intent: An approved plan, piece B: an approval that ends while its change waits takes
+  // that change out of line, outside pull requests included, so its helper and the GM
   // hear it. The contributor's branch is not the review task's, so the version is what finds it.
   it("takes a left-out outside pull request out of its batch's record when its approval ends", async () => {
     const { at, guard, batches } = await batched();
-    await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
+    await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
     const review = at.reviews().find((item) => !item.skips) as MergeReview;
     await at.service.reviews.mergeReview(at.task.id, review.id, guard);
     const repoId = at.task.repoId as string;
@@ -327,7 +327,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
 
   it("leaves the task's change in place when the ended approval named another pull request, source or project at the same version", async () => {
     const { at, guard, batches } = await batched();
-    await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
+    await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
     const review = at.reviews().find((item) => !item.skips) as MergeReview;
     await at.service.reviews.mergeReview(at.task.id, review.id, guard);
     const repoId = at.task.repoId as string;
@@ -404,7 +404,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
   it("merges alone on its kept approval once its batch left it out because the project stopped allowing merge commits", async () => {
     const ways = { squash: true, rebase: true, merge: true };
     const { at, place, enqueue, approveChange, guard } = await batched(ways);
-    await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
+    await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
     const review = at.reviews().find((item) => !item.skips) as MergeReview;
     ways.merge = false;
     place.now = { state: "left-out", reason: LEFT_OUT_WORDS.outsideNoMergeCommit, alone: true };
@@ -425,7 +425,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
       headRepoId: 912,
       base: "release-2",
     });
-    const answer = await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
+    const answer = await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
     expect(answer).toContain("The user's click merges this pull request alone, not in a batch.");
     const review = at.reviews().find((item) => !item.skips) as MergeReview;
     expect(review.batch).toBeUndefined();
@@ -440,7 +440,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
       rebase: true,
       merge: false,
     });
-    const answer = await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
+    const answer = await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
     expect(answer).toContain("The user's click merges this pull request alone, not in a batch.");
     const review = at.reviews().find((item) => !item.skips) as MergeReview;
     expect(review.batch).toBeUndefined();
@@ -455,7 +455,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
   });
 });
 
-// Intent: INF-15659, a GitLab merge request merged by fast-forward with
+// Intent: A GitLab merge request merged by fast-forward with
 // squash off, read back after GitLab answered the merge as still merging,
 // counts every commit it landed: the host's reading names the head the
 // merge left main at and the merged diff version's start (`mergedFrom`),
@@ -487,40 +487,37 @@ describe("an outside merge request read back merged after its merge answer", () 
       head: HEAD,
       sha: HEAD,
       from: start,
-      by: "captain",
+      by: "person",
       approved: true,
     });
     const fork = at.tasks
       .changesFor(at.task.id)
       .find((change) => change.handle?.number === review.number);
     expect(fork?.receipt).toMatchObject({ outcome: "merged", sha: HEAD, from: start });
-    expect(fork ? captainMergeCommits([fork], fork.repoId) : []).toEqual([
+    expect(fork ? personMergeCommits([fork], fork.repoId) : []).toEqual([
       { sha: HEAD, from: start },
     ]);
   });
 });
 
 describe("someone else's pull request read by check_change", () => {
-  // Intent: INF-16705's approved plan, part 1: check_change pull on
+  // Intent: An approved plan, part 1: check_change pull on
   // github.com keeps who opened the pull request and the author's own
   // Careful record, and its answer says the record sets nothing.
   it("keeps a contributor's pull request's author and Careful record, and says the record sets nothing", async () => {
     const at = await onGitHub();
-    const author = { id: "9919", handle: "octo-crew" };
-    const story = `## Why\n\nThe footer drops its last button.\n\n${pipelineAttestationSection(
-      HEAD,
-      {
-        label: "Passed live",
-        reason: "Six scenarios passed live.",
-        revision: 3,
-        verdict: "go",
-        live: 6,
-        total: 7,
-        rows: [],
-      },
-    )}`;
+    const author = { id: "9919", handle: "octo-studio" };
+    const story = `## Why\n\nThe footer drops its last button.\n\n${carefulRecordSection(HEAD, {
+      label: "Passed live",
+      reason: "Six scenarios passed live.",
+      revision: 3,
+      verdict: "go",
+      live: 6,
+      total: 7,
+      rows: [],
+    })}`;
     at.host.pull = openPull({ headRepo: "contributor/y", author, description: story });
-    const answer = await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
+    const answer = await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
     expect(answer).toContain(
       "its author's HeyGM Careful record for this version, live validation go, 6 of 7 live.",
     );
@@ -536,7 +533,7 @@ describe("someone else's pull request read by check_change", () => {
     expect(task && at.tasks.policiesOf(task)?.rigor.value).not.toBe("reviewed");
 
     at.host.pull = openPull({ headRepo: "contributor/y", author, description: "## Why" });
-    expect(await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 })).toContain(
+    expect(await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 })).toContain(
       "Its description carries no HeyGM Careful record.",
     );
   });

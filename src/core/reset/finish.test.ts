@@ -17,16 +17,16 @@ import {
 
 /**
  * Finishing a reset at the next start (docs/reset.md, "At the next start"):
- * the captain's ask that Reset HeyGM takes the app back to how it was
+ * the person's ask that Reset HeyGM takes the app back to how it was
  * just installed "no matter what", so a start cut off at any step carries on
  * at the next and a fresh folder is never wiped by an old mark.
  */
 
 function place() {
-  const parent = scratchDir("inf-reset-finish-");
+  const parent = scratchDir("gm-reset-finish-");
   const dataDir = join(parent, "HeyGM");
-  mkdirSync(join(dataDir, "crewmates"), { recursive: true });
-  writeFileSync(join(dataDir, "crewmates", "work.txt"), "saved\n");
+  mkdirSync(join(dataDir, "helpers"), { recursive: true });
+  writeFileSync(join(dataDir, "helpers", "work.txt"), "saved\n");
   return { parent, dataDir };
 }
 
@@ -44,12 +44,12 @@ describe("finishing a reset at the next start", () => {
   it("does nothing without a mark", async () => {
     const { dataDir } = place();
     expect(await finishReset(dataDir, seams())).toEqual({ kind: "none" });
-    expect(existsSync(join(dataDir, "crewmates", "work.txt"))).toBe(true);
+    expect(existsSync(join(dataDir, "helpers", "work.txt"))).toBe(true);
   });
 
   it("deletes the folder, its older copies and the mark, and clears each outside kind", async () => {
     const { parent, dataDir } = place();
-    const older = join(parent, "Firstmate 3000");
+    const older = join(parent, "HeyGM older");
     mkdirSync(older);
     writeResetMark(dataDir, askedResetMark(["password-store", "app-files"]));
     const cleared: ResetOutsideKind[] = [];
@@ -94,7 +94,7 @@ describe("finishing a reset at the next start", () => {
       kind: "done",
       left: [],
     });
-    expect(existsSync(join(dataDir, "crewmates", "work.txt"))).toBe(true);
+    expect(existsSync(join(dataDir, "helpers", "work.txt"))).toBe(true);
     expect(existsSync(resetMarkPath(dataDir))).toBe(false);
   });
 
@@ -195,7 +195,7 @@ describe("finishing a reset at the next start", () => {
     expect(finish).toEqual({ kind: "held" });
     expect(tries).toBe(4);
     expect(readResetMark(dataDir)?.stage).toBe("asked");
-    expect(existsSync(join(dataDir, "crewmates", "work.txt"))).toBe(true);
+    expect(existsSync(join(dataDir, "helpers", "work.txt"))).toBe(true);
     expect(existsSync(resetLockPath(dataDir))).toBe(false);
   });
 
@@ -224,7 +224,7 @@ describe("finishing a reset at the next start", () => {
     expect(acquireMoveLock(lock, process.ppid)).toBe(true);
     try {
       expect(await finishReset(dataDir, seams())).toEqual({ kind: "busy" });
-      expect(existsSync(join(dataDir, "crewmates", "work.txt"))).toBe(true);
+      expect(existsSync(join(dataDir, "helpers", "work.txt"))).toBe(true);
     } finally {
       releaseMoveLock(lock, process.ppid);
     }

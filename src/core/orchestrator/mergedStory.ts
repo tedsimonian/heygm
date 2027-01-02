@@ -6,8 +6,8 @@ import type { TaskService } from "../tasks/taskService";
 import { numberLabel } from "./changeContext";
 
 /**
- * The merge card of a story pull request merged outside the app (FI3-213,
- * INF-3799): the published story it merged with and the pull request read
+ * The merge card of a story pull request merged outside the app (an earlier task,
+ * an earlier task): the published story it merged with and the pull request read
  * merged, or why it has none in words, since a merged pull request takes no
  * new story. That card declares the merge closes the task, and its click
  * closes it as merged with nothing sent.

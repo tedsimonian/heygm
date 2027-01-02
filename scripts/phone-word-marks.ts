@@ -89,7 +89,7 @@ const KOTLIN: Syntax = {
 /**
  * Swift's words for what an owner answered: a `PhoneMessages` call for a catalog message, a string literal for words
  * typed into the owner, or a literal interpolating both. `samples` maps a sample value the generator passed the owner,
- * such as `INF-7` or a count of 7, to the Swift value it stands for; each sample must appear exactly once.
+ * such as `HGM-7` or a count of 7, to the Swift value it stands for; each sample must appear exactly once.
  */
 export function swiftWords(words: string, samples: Readonly<Record<string, string>> = {}): string {
   return nativeWords(SWIFT, words, samples);

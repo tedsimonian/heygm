@@ -8,7 +8,7 @@ import { type BrowserNode, keysHidden, typedHidden } from "./outline";
 /**
  * What a page's outline names on screen (docs/task-browser.md, "Pointing at
  * a page"): each thing by its role and name, with the box its window shows
- * it in, in the outline's own order. The captain's Point at reads it once to
+ * it in, in the outline's own order. The person's Point at reads it once to
  * say what is under a mark, and to step through the page by keys.
  *
  * Names only. A value typed into the page is never read, and nothing inside
@@ -56,7 +56,7 @@ const squash = (text: string) => text.replace(/\s+/g, " ").trim();
 export type PlacesOptions = {
   /** What was typed into a field reads as hidden in the name of a control that holds the field, as in the outline. */
   typedOnly?: boolean;
-  /** A key, in a format a service issues or shaped like one, reads as hidden, as in the outline: the page may show one the captain made. */
+  /** A key, in a format a service issues or shaped like one, reads as hidden, as in the outline: the page may show one the person made. */
   hideKeys?: boolean;
 };
 

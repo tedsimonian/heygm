@@ -31,7 +31,7 @@ import { SecretsSettings } from "../secrets/settings";
 
 const { openChannel } = channelFixture(bundleAxiProcess);
 
-// Intent: INF-1085 piece 1 and INF-1093's accepted exact-operation boundary.
+// Intent: Earlier tasks' accepted exact-operation boundary.
 // Disposable adapters prove orchestration, NOT native custody or authentication.
 describe("the Secrets command's disposable operation proof", () => {
   it("discovers, waits, executes once, withholds raw recipient output, reads status and cancels", async () => {
@@ -112,7 +112,7 @@ describe("the Secrets command's disposable operation proof", () => {
     // The command process has exited, so another command can run while approval waits.
     outputs.push((await run(["status", receipt.request])).stdout);
     expect(received?.env).toEqual({ SERVICE_TOKEN: "s1" });
-    // Relative arguments resolve from the folder the crewmate's shell ran the command in.
+    // Relative arguments resolve from the folder the helper's shell ran the command in.
     expect(received?.cwd).toBe(process.cwd());
     await owner.approve(receipt.request, "fixture-fresh-auth");
     const completed = await run(["status", receipt.request]);
@@ -146,8 +146,8 @@ describe("the Secrets command's disposable operation proof", () => {
     expect((await shell(unavailable, [], {}, SECRETS_COMMAND)).stdout).toContain("NO_TOOL");
   });
 
-  // Intent: INF-1690's plan, piece 3, the captain's answer "With the crew. Every
-  // request is already checked before its card": the crew checks the exact run
+  // Intent: A plan, piece 3, the person's answer "With the studio. Every
+  // request is already checked before its card": the studio checks the exact run
   // from its own shell's folder, hears which check failed in the host's words,
   // and an inject that failed its checks says so instead of a bare refusal.
   it("pre-checks the exact run from the shell's folder and names the failed check", async () => {
@@ -188,7 +188,7 @@ describe("the Secrets command's disposable operation proof", () => {
       2,
     );
     // #791: an inject that failed its checks names the failed one itself, by
-    // the same run's check, instead of sending the crew to run check.
+    // the same run's check, instead of sending the studio to run check.
     const inject = (id: string, program: string) =>
       run([
         "inject",
@@ -312,7 +312,7 @@ describe("the Secrets command's disposable operation proof", () => {
     expect(owner.receipts()).toEqual([]);
   });
 
-  // Intent: INF-4239, direction A: a crewmate asks by name, place and reason,
+  // Intent: A helper asks by name, place and reason,
   // never a value, and hears at once that the card waits; several secrets ask
   // on one card; cancel withdraws the ask by the id it asked with.
   it("asks to keep secrets by name and place, and cancels the ask by its id", async () => {
@@ -392,7 +392,7 @@ describe("the Secrets command's disposable operation proof", () => {
     expect(waiting.has("stripe")).toBe(false);
   });
 
-  // Intent: INF-4718's plan, piece 1, approved by the captain: a crewmate
+  // Intent: A plan, piece 1, approved by the person: a helper
   // brings secrets from another tool through its own shell and never sees a
   // value - not in the bring's answer, its status or its cancel.
   it("brings secrets from another tool by name, and the shell never receives a value", async () => {
@@ -487,8 +487,8 @@ describe("the Secrets command's disposable operation proof", () => {
     expect(said).not.toContain(Buffer.from(marker).toString("base64"));
   });
 
-  // Intent: INF-13729's finding 3, which the captain chose to build: "The
-  // crew's check and its answer to inject say the script runs from a private
+  // Intent: Which the person chose to build: "The
+  // studio's check and its answer to inject say the script runs from a private
   // copy, and files saved beside it are removed. Those answers say how to keep
   // them: name an absolute output folder as an argument. The receipt says how
   // many files the run left in its private folder, and that they were
@@ -606,10 +606,10 @@ describe("the Secrets command's disposable operation proof", () => {
     ]);
   });
 
-  // Intent: outside report #505, as INF-11744 reproduced it (symptom 3): after
-  // Not now, the same --id answered denied with no words, so a crewmate the
-  // captain asked to run it again could not bring the approval card back. The
-  // denied receipt now says it was refused and that, once the captain asks, a
+  // Intent: outside report #505, as an earlier task reproduced it (symptom 3): after
+  // Not now, the same --id answered denied with no words, so a helper the
+  // person asked to run it again could not bring the approval card back. The
+  // denied receipt now says it was refused and that, once the person asks, a
   // new --id raises a new card; it still raises none itself and runs nothing.
   // The Secrets owner and controller are the real ones and the script is a
   // real /bin/sh run; custody and the confirmation are stand-ins.
@@ -717,7 +717,7 @@ describe("the Secrets command's disposable operation proof", () => {
   });
 
   it("gives a task on another computer the catalog alone: list and show answer, every use is unavailable", async () => {
-    // INF-1109's revision spec: "Treat all crewmates consistently ... send metadata only. Do not
+    // An earlier task's revision spec: "Treat all helpers consistently ... send metadata only. Do not
     // move values, grant remote execution or construct production custody as a shortcut."
     const channel = await openChannel();
     const staging = {

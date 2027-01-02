@@ -12,10 +12,10 @@ import {
 import { cardReply, expectCardSeen, expectEndedCard, showCard } from "./stack";
 
 /**
- * A crewmate's card reads live app data through the panels' own interface
- * (INF-5531 piece 1; docs/ui-plugins.md "A card's reads"). The captain's
+ * A helper's card reads live app data through the panels' own interface
+ * (docs/ui-plugins.md "A card's reads"). The person's
  * words: "we should not invent a new interface, but through the same
- * interface first mate, settings and custom panels already all use", and
+ * interface GM, settings and custom panels already all use", and
  * their answer on closed cards: "Only while the card is open. Past cards
  * keep what the author wrote, but a closed card stops updating."
  *
@@ -23,7 +23,7 @@ import { cardReply, expectCardSeen, expectEndedCard, showCard } from "./stack";
  * through the `sql` read and redraws when a task is added; a read or a
  * view it did not declare is refused; once its author ends it, it stops
  * updating and keeps what it drew. Data: the app's own record, its tasks made by
- * commissioning crewmates through the stand-in. Completion signals: the
+ * commissioning helpers through the stand-in. Completion signals: the
  * lines the card's script fills, and the task board's own count. Platform
  * prerequisites: none beyond the hermetic launch. Shared resources: none.
  */
@@ -62,13 +62,13 @@ test.afterAll(async () => {
   await launched.close();
 });
 
-test("a crewmate's card reads the record live while it is open, and stops once it is ended", async () => {
+test("a helper's card reads the record live while it is open, and stops once it is ended", async () => {
   const { page } = launched;
 
   await test.step("the card draws the record's task count and refuses a read it did not declare", async () => {
     await commission(page, LIVE_READS_PROMPT_MARKER);
     await expect(() => showCard(page, LIVE_READS_CARD_TITLE)).toPass({ timeout: 45_000 });
-    // At least its own crewmate's task is on the record.
+    // At least its own helper's task is on the record.
     await expect.poll(async () => (await liveLines(page)).count).toBeGreaterThan(0);
     await expect
       .poll(async () => liveLines(page))
@@ -90,7 +90,7 @@ test("a crewmate's card reads the record live while it is open, and stops once i
     expect((await liveLines(page)).updates).toBeGreaterThan(before.updates);
   });
 
-  await test.step("ended by its crewmate, it stops updating and keeps what it drew", async () => {
+  await test.step("ended by its helper, it stops updating and keeps what it drew", async () => {
     await showCard(page, LIVE_READS_CARD_TITLE);
     await expectCardSeen(page, LIVE_READS_CARD_TITLE);
     await cardReply(page).field.fill(LIVE_READS_END_MARKER);

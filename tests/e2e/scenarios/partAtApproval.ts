@@ -6,17 +6,17 @@ import { mergeShellCall, mergeShellTurn } from "./mergeShell";
 
 /**
  * Hermetic replay for a chain of plan parts that each start when the part
- * before it is approved to merge (INF-4517 piece 3, and INF-5269's plan,
+ * before it is approved to merge (and a plan,
  * part 2: every dependency on batched pull requests, with no mark), not a
- * claim that a live model obeys: one prompt has the first mate start the
+ * claim that a live model obeys: one prompt has the GM start the
  * first part, file the second as a when-ready part blocked by it, the
  * third blocked by both, and a release blocked by the first that needs it
- * merged. No dependency carries a start mark. Each part's crewmate commits
+ * merged. No dependency carries a start mark. Each part's helper commits
  * one file, pushes its branch, prepares its story, confirms it with
  * open_change, reads its pushed branch's checks and puts up its merge card.
  * A later part's shell first requires every earlier part's file, so it
  * builds only in a working copy on the approved version under it, and gives
- * that version as its story's base. The release's crewmate is not scripted.
+ * that version as its story's base. The release's helper is not scripted.
  * Nothing here merges: the journey presses each card, and the app combines
  * the approved changes.
  */
@@ -29,7 +29,7 @@ export type Part = (typeof PARTS)[number];
 export const partAtApprovalPrompt = (project: string) =>
   `${SPAWN_PROMPT_MARKER} ${project} ${PART_AT_APPROVAL_MARKER}`;
 
-/** A part's task title, as the first mate files it. */
+/** A part's task title, as the GM files it. */
 export const partTask = (project: string, part: Part) =>
   `${project} ${PART_AT_APPROVAL_MARKER} ${part}`;
 
@@ -41,16 +41,16 @@ export const partTitle = (part: Part) => `feat(${part}): add the ${part} part`;
 
 export const partAtApproval: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) =>
-    wantsStream ? partMove(body, isFirstmate) : undefined;
+  ({ body, isGm, wantsStream }) =>
+    wantsStream ? partMove(body, isGm) : undefined;
 
-function partMove(body: string, firstmate: boolean): ScenarioAnswer | undefined {
-  const { user, results, pending } = firstmate
+function partMove(body: string, gm: boolean): ScenarioAnswer | undefined {
+  const { user, results, pending } = gm
     ? { ...sinceLastUser(body), pending: false }
     : mergeShellTurn(body, PART_AT_APPROVAL_MARKER);
   if (!user.includes(PART_AT_APPROVAL_MARKER)) return undefined;
   if (pending) return { text: "" };
-  if (firstmate) return firstmateMove(body, user, results);
+  if (gm) return gmMove(body, user, results);
   // A later part's brief names the part under it too: the latest part it names is its own.
   const part: Part =
     [...PARTS].reverse().find((name) => user.includes(`${PART_AT_APPROVAL_MARKER} ${name}`)) ??
@@ -96,7 +96,7 @@ function partMove(body: string, firstmate: boolean): ScenarioAnswer | undefined 
   return next ? { calls: [next] } : { text: "Ready." };
 }
 
-function firstmateMove(body: string, user: string, results: string[]): ScenarioAnswer | undefined {
+function gmMove(body: string, user: string, results: string[]): ScenarioAnswer | undefined {
   if (!user.includes(SPAWN_PROMPT_MARKER)) return undefined;
   const asked = user.slice(user.indexOf(SPAWN_PROMPT_MARKER) + SPAWN_PROMPT_MARKER.length);
   const project = asked.trim().split(` ${PART_AT_APPROVAL_MARKER}`)[0] ?? "";
@@ -111,7 +111,7 @@ function firstmateMove(body: string, user: string, results: string[]): ScenarioA
     return {
       calls: [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             ...intent("first"),
             shape: {

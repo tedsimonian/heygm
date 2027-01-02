@@ -51,7 +51,7 @@ function changedOf(
 /**
  * The catalog line for how calls sound (docs/live-voice.md, "How it
  * sounds"): the request Settings → Intelligence → Live voice sends, on the
- * captain's ask, so a lasting "talk slower on calls" said on a call, or on a
+ * person's ask, so a lasting "talk slower on calls" said on a call, or on a
  * phone, which has no Live voice settings, changes the setting. It is no
  * consent ground: the provider a call reaches and what leaves the computer
  * stay as they were.
@@ -61,10 +61,10 @@ export const liveVoiceStyleLines = {
     fields: ["pace", "wait", "speaker"],
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:live-voice:style",
-    current: "inf:settings:live-voice",
+    change: "gm:settings:live-voice:style",
+    current: "gm:settings:live-voice",
     value: liveVoiceStyleSetSchema,
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: 'Set how calls with the user sound when asked, such as "talk slower on calls from now on": pace "slower", "standard" or "faster"; wait "standard" or "longer" (more time before the voice answers, for someone who pauses mid-thought); or speaker { source, model, speaker } for one live voice model, with an id from that model\'s speakers or null for its standard one. Every model shares pace and wait. The current value lists the picked model\'s speakers and says which settings it takes; a call open now changes at its next pause.',
     toRequest: (v) => [v],
     readValue: (c) => {

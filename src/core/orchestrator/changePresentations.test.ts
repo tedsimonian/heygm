@@ -31,11 +31,10 @@ import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import {
   AttachmentUploadError,
+  CAREFUL_RECORD_PREFIX,
   type Forge,
   type ForgeChange,
   ForgeWriteError,
-  NO_MISTAKES_ATTESTATION_PREFIX,
-  NO_MISTAKES_SIGNATURE,
   presentationLines,
   presentationMarkdown,
   readPresentationRegion,
@@ -46,7 +45,7 @@ import { recordValidation } from "../tasks/liveValidation";
 import { GITHUB_STORY_BODY_LIMIT } from "./changePresentations";
 
 const sha256 = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
-/** The story texts the app saved as written, by which it finds its story (INF-7476). */
+/** The story texts the app saved as written, by which it finds its story. */
 const written = (at: Awaited<ReturnType<typeof arrange>>) => {
   const ledger = at.tasks.delivery.changePresentation(TASK);
   return [ledger?.publication?.region, ledger?.published?.region];
@@ -58,15 +57,15 @@ const editInside = (body: string) =>
 const editFirstLine = (body: string) => body.replace("## Why", "## Why, as a person put it");
 
 describe("saved change publication", () => {
-  // INF-467 submitted answers: short typed parts, with instruction-only version hygiene.
-  it("keeps selected item counts typed and prose judgments with the author (INF-467, captain reach ruling)", async () => {
+  // An earlier task submitted answers: short typed parts, with instruction-only version hygiene.
+  it("keeps selected item counts typed and prose judgments with the author (HGM-467, person reach ruling)", async () => {
     const at = await arrange();
     const root = { taskId: TASK, worktree: at.worktree, dir: at.media };
     await expect(stageChangePresentation({ ...at.draft, checked: [] }, root)).rejects.toThrow();
     await expect(
       stageChangePresentation({ ...at.draft, checked: Array(7).fill(at.draft.checked[0]) }, root),
     ).rejects.toThrow();
-    // The captain's 2026-10-19 reach ruling leaves brevity to the author,
+    // The person's 2026-10-19 reach ruling leaves brevity to the author,
     // not a character threshold the host invented for a sentence.
     const why = [
       "The pull request and its completion card should present the same inspected evidence, without asking the reader to work through repeated command transcripts. The shorter reading should keep the comparison visible while leaving the full verification available for a reader who opens the details.",
@@ -84,7 +83,7 @@ describe("saved change publication", () => {
     expect(at.upload).not.toHaveBeenCalled();
   });
 
-  it("INF-125: preserves an approved prerequisite draft through the saved-story publisher", async () => {
+  it("preserves an approved prerequisite draft through the saved-story publisher", async () => {
     const at = await arrange();
     const revision = await at.prepare();
     const beforePublish = vi.fn((head: string) => {
@@ -109,7 +108,7 @@ describe("saved change publication", () => {
     expect(at.tasks.delivery.changePresentation(TASK)?.published?.revision).toBe(revision);
   });
 
-  it("INF-125: an expired prerequisite permission stops the story before any upload or opening", async () => {
+  it("an expired prerequisite permission stops the story before any upload or opening", async () => {
     const at = await arrange();
     const revision = await at.prepare();
     await expect(
@@ -135,7 +134,7 @@ describe("saved change publication", () => {
     expect(at.tasks.delivery.changePresentation(TASK)?.publication).toBeUndefined();
   });
 
-  // INF-285 F3: the complete rendered description must fit before any upload.
+  // An earlier task F3: the complete rendered description must fit before any upload.
   it("refuses a valid story whose escaped Markdown exceeds GitHub's body limit before uploading", async () => {
     const at = await arrange();
     const staged = await stageChangePresentation(
@@ -200,7 +199,7 @@ describe("saved change publication", () => {
     },
   );
 
-  // INF-285 F3: count project text and actual Markdown expansion at the exact host boundary.
+  // An earlier task F3: count project text and actual Markdown expansion at the exact host boundary.
   it.each([0, 1])(
     "checks the complete rendered opening at the body limit plus %s characters",
     async (extra) => {
@@ -243,7 +242,7 @@ describe("saved change publication", () => {
     },
   );
 
-  it("rechecks the description when a person adds text during upload (INF-285 F3)", async () => {
+  it("rechecks the description when a person adds text during upload (HGM-285 F3)", async () => {
     const at = await arrange();
     await at.prepare();
     const previous = await at.publish();
@@ -358,7 +357,7 @@ describe("saved change publication", () => {
     const change = await at.publish();
     const card = await at.service.completion(TASK, 1, HEAD);
     expect(change.body?.match(/<td width="50%">/g)).toHaveLength(2);
-    // INF-706: the adjacent new view is one table headed New, its two pictures in one row.
+    // The adjacent new view is one table headed New, its two pictures in one row.
     expect(card.body.match(/<th [^>]*colspan="2">.*?New<\/span><\/th>/g)).toHaveLength(1);
     expect(card.body.match(/<td /g)).toHaveLength(2);
     expect(change.body).toContain("### New: Completion story");
@@ -417,7 +416,7 @@ describe("saved change publication", () => {
     expect(at.tasks.delivery.changePresentation(TASK)?.published?.state).toBe("confirmed");
   });
 
-  it("reconciles an earlier write after a later push without treating its story as current (INF-92)", async () => {
+  it("reconciles an earlier write after a later push without treating its story as current", async () => {
     const at = await arrange();
     await at.prepare();
     const send = at.open.getMockImplementation();
@@ -518,9 +517,9 @@ describe("saved change publication", () => {
     await expect(at.service.completion(TASK, 2, HEAD)).rejects.toThrow(/must be published/);
   });
 
-  // INF-3672: a merge card whose story keeps an earlier revision's Before
+  // A merge card whose story keeps an earlier revision's Before
   // picture failed on a missing file once the app's stored copy was gone.
-  it("copies a kept Before picture again when its stored copy is gone, or says what to do (INF-3672)", async () => {
+  it("copies a kept Before picture again when its stored copy is gone, or says what to do", async () => {
     const at = await arrange();
     await at.prepare();
     await at.publish();
@@ -585,7 +584,7 @@ describe("saved change publication", () => {
     const asset = at.staged.assets[0];
     if (!asset) throw new Error("No fixture asset");
     writeFileSync(join(at.media, asset.file), "changed bytes");
-    // INF-125: a refused preflight must not consume prerequisite authority.
+    // A refused preflight must not consume prerequisite authority.
     const beforePublish = vi.fn();
     await expect(
       at.service.publish(
@@ -605,7 +604,7 @@ describe("saved change publication", () => {
   });
 
   it.each(["remote picture", "GIF recording"] as const)(
-    "removes only new staging copies after rejecting a %s (INF-228 F3)",
+    "removes only new staging copies after rejecting a %s (HGM-228 F3)",
     async (kind) => {
       const at = await arrange();
       const selected = at.draft.views[0]?.after[0];
@@ -643,10 +642,10 @@ describe("saved change publication", () => {
     },
   );
 
-  // The approved Advanced architecture plan: "A crewmate's merge card in a
+  // The approved Advanced architecture plan: "A helper's merge card in a
   // mapped project draws the live change view, and its pull request shows a
   // picture of it." The data block is this project's own map files with a
-  // comparison read from its history, as the skill has a crewmate fill it.
+  // comparison read from its history, as the skill has a helper fill it.
   it("draws a map view's change view live on the merge card and shows its picture in the pull request", async () => {
     const at = await arrange();
     const block = {
@@ -699,7 +698,7 @@ describe("saved change publication", () => {
     );
     expect(card.body).toContain('<svg role="application"');
     expect(card.body.indexOf(caption)).toBeLessThan(card.body.indexOf("data-map"));
-    expect(card.body).toContain("data-inf-no-picture");
+    expect(card.body).toContain("data-gm-no-picture");
 
     // A single map file is the likely wrong file: the part needs the whole block.
     writeFileSync(join(at.worktree, "one-map.json"), JSON.stringify(MAP_DATA.maps["src/core"]));
@@ -729,18 +728,18 @@ describe("saved change publication", () => {
     await at.service.prepare(TASK, noPicture, at.forge);
     await at.publish();
     expect(at.upload).not.toHaveBeenCalled();
-    expect((await at.service.completion(TASK, 1, HEAD)).body).toContain("data-inf-no-picture");
+    expect((await at.service.completion(TASK, 1, HEAD)).body).toContain("data-gm-no-picture");
   });
 });
 
-// INF-1793: Careful counts as no-mistakes; the app writes the one live attestation.
-// INF-7476, the captain's answer A: "Only where the project's checks read it, with no new setting".
-describe("no-mistakes' attestation on a Careful story", () => {
+// The app writes the one live record.
+// The person's answer A: "Only where the project's checks read it, with no new setting".
+describe("the Careful record on a story", () => {
   const attested = (body: string | undefined) => {
     const text = body ?? "";
-    const start = text.indexOf(NO_MISTAKES_ATTESTATION_PREFIX);
+    const start = text.indexOf(CAREFUL_RECORD_PREFIX);
     if (start < 0) return undefined;
-    const from = start + NO_MISTAKES_ATTESTATION_PREFIX.length;
+    const from = start + CAREFUL_RECORD_PREFIX.length;
     return JSON.parse(text.slice(from, text.indexOf(" -->", from))) as { head_sha: string };
   };
   const publish = (
@@ -766,8 +765,8 @@ describe("no-mistakes' attestation on a Careful story", () => {
 
   it("makes a quoted attestation in the project's words inert, so the check reads the app's own", async () => {
     const at = await arrange();
-    // A contributor template that quotes another PR's attestation, as no-mistakes' own docs do.
-    const quoted = `Closes #24\n\n${NO_MISTAKES_ATTESTATION_PREFIX}{"head_sha":"0000000000000000000000000000000000000000","steps":[]} -->`;
+    // A contributor template that quotes another pull request's record.
+    const quoted = `Closes #24\n\n${CAREFUL_RECORD_PREFIX}{"head_sha":"0000000000000000000000000000000000000000","steps":[]} -->`;
     const staged = await stageChangePresentation(
       { ...at.draft, projectText: quoted },
       { taskId: TASK, worktree: at.worktree, dir: at.media },
@@ -775,8 +774,7 @@ describe("no-mistakes' attestation on a Careful story", () => {
     await at.service.prepare(TASK, staged, at.forge);
     await publish(at, 1, [HEAD]);
     const body = at.change?.body ?? "";
-    expect(body).toContain(NO_MISTAKES_SIGNATURE);
-    expect(body.split(NO_MISTAKES_ATTESTATION_PREFIX)).toHaveLength(2);
+    expect(body.split(CAREFUL_RECORD_PREFIX)).toHaveLength(2);
     expect(attested(body)?.head_sha).toBe(HEAD);
     expect(body).toContain("Closes #24");
     expect(readPresentationRegion(body, TASK, written(at))).toBe(
@@ -784,12 +782,12 @@ describe("no-mistakes' attestation on a Careful story", () => {
     );
   });
 
-  it("writes no record where the project's checks do not read it, and one once a crewmate asks", async () => {
+  it("writes no record where the project's checks do not read it, and one once a helper asks", async () => {
     const at = await arrange();
     await at.prepare();
     await publish(at, 1, [HEAD], false);
     expect(at.change?.body).not.toContain("<!--");
-    expect(at.change?.body).not.toContain(NO_MISTAKES_SIGNATURE);
+    expect(at.change?.body).not.toContain(CAREFUL_RECORD_PREFIX);
     // A failed check kept outside the project's files asks for it; the ask holds for later rewrites.
     await at.service.prepare(TASK, at.staged, at.forge);
     await publish(at, 2, [HEAD], false, true);
@@ -799,14 +797,14 @@ describe("no-mistakes' attestation on a Careful story", () => {
     expect(attested(at.change?.body)?.head_sha).toBe(HEAD);
   });
 
-  it("writes no record on a crewmate's ask while the records do not cover the version", async () => {
+  it("writes no record on a helper's ask while the records do not cover the version", async () => {
     const at = await arrange();
     await at.prepare();
     await publish(at, 1, [], false, true);
-    expect(at.change?.body).not.toContain(NO_MISTAKES_SIGNATURE);
+    expect(at.change?.body).not.toContain(CAREFUL_RECORD_PREFIX);
   });
 
-  it("leaves both lines off until Careful's records cover a later push, then names that version", async () => {
+  it("leaves the record off until Careful's records cover a later push, then names that version", async () => {
     const at = await arrange();
     await at.prepare();
     await publish(at, 1, [HEAD]);
@@ -827,7 +825,7 @@ describe("no-mistakes' attestation on a Careful story", () => {
     };
     await at.service.prepare(TASK, repaired, at.forge);
     await publish(at, 2, [HEAD]);
-    expect(at.change?.body).not.toContain(NO_MISTAKES_SIGNATURE);
+    expect(at.change?.body).not.toContain(CAREFUL_RECORD_PREFIX);
     expect(attested(at.change?.body)).toBeUndefined();
     await at.service.prepare(TASK, repaired, at.forge);
     await publish(at, 3, [HEAD, pushed]);
@@ -835,7 +833,7 @@ describe("no-mistakes' attestation on a Careful story", () => {
   });
 });
 
-// INF-169 F1–F6/F13 and the captain's recovery choices own these regressions.
+// An earlier task F1–F6/F13 and the person's recovery choices own these regressions.
 describe("deliberate publication recovery", () => {
   it("restores a still-published old region after an uncertain replacement, then retries intentionally", async () => {
     const at = await arrange();
@@ -978,9 +976,9 @@ describe("deliberate publication recovery", () => {
     await at.service.assertPublished(TASK, at.change as ForgeChange, at.forge);
   });
 
-  // INF-2509, INF-1868's answer 5, the captain: "The host republishes the declared story at the
+  // An answer 5, the person: "The host republishes the declared story at the
   // new head itself and refuses nothing; the merge still carries the story you saw."
-  it("republishes the published story at a pushed version with its words unchanged (INF-2509)", async () => {
+  it("republishes the published story at a pushed version with its words unchanged", async () => {
     const at = await arrange();
     await at.prepare();
     const change = await at.publish();
@@ -1049,7 +1047,7 @@ describe("deliberate publication recovery", () => {
     expect(at.update).toHaveBeenCalledTimes(1);
   });
 
-  it("keeps an older Before picture's own version beside the original base once it says why (INF-2660)", async () => {
+  it("keeps an older Before picture's own version beside the original base once it says why", async () => {
     const at = await arrange();
     const root = { taskId: TASK, worktree: at.worktree, dir: at.media };
     // The base is the story's comparison; the Before picture was taken on an earlier version.
@@ -1124,7 +1122,7 @@ describe("deliberate publication recovery", () => {
   });
 });
 
-// INF-169 F2 also covers a lost opening followed by a human edit and a later push.
+// An earlier task F2 also covers a lost opening followed by a human edit and a later push.
 it("reconciles an edited uncertain opening before preparing the newer version", async () => {
   const at = await arrange();
   await at.prepare();
@@ -1167,7 +1165,7 @@ it("reconciles an edited uncertain opening before preparing the newer version", 
   expect(at.tasks.delivery.changePresentation(TASK)?.reconciled).toBeUndefined();
 });
 
-it("discards fresh staging copies when preparation fails, not the source files (INF-169 F13)", async () => {
+it("discards fresh staging copies when preparation fails, not the source files (HGM-169 F13)", async () => {
   const at = await arrange();
   at.setHead("c40687d8d4f738056e62db6ab98b90f7f7d17497");
   await expect(at.prepare()).rejects.toThrow("code changed");
@@ -1175,7 +1173,7 @@ it("discards fresh staging copies when preparation fails, not the source files (
   expect(existsSync(join(at.worktree, "dark.webp"))).toBe(true);
 });
 
-it("keeps the earlier opening identity through a deliberate retry and a newer prepared version (INF-169 F2)", async () => {
+it("keeps the earlier opening identity through a deliberate retry and a newer prepared version (HGM-169 F2)", async () => {
   const at = await arrange();
   await at.prepare();
   at.open.mockRejectedValueOnce(new Error("Lost opening response"));
@@ -1219,7 +1217,7 @@ it("keeps the earlier opening identity through a deliberate retry and a newer pr
   expect(at.update).toHaveBeenCalledTimes(1);
 });
 
-it("reconciles a late opening after GitHub refuses the deliberate retry as a duplicate (INF-169 F2)", async () => {
+it("reconciles a late opening after GitHub refuses the deliberate retry as a duplicate (HGM-169 F2)", async () => {
   const at = await arrange();
   await at.prepare();
   const send = at.open.getMockImplementation();
@@ -1236,7 +1234,7 @@ it("reconciles a late opening after GitHub refuses the deliberate retry as a dup
   expect(at.upload).toHaveBeenCalledTimes(2);
 });
 
-// INF-169 R1: a shown card owns media independently of the publication ledger.
+// A shown card owns media independently of the publication ledger.
 it("keeps a closed card's pictures and recording after later publications prune their story copies", async () => {
   const at = await arrange();
   writeFileSync(join(at.worktree, "sample.mp4"), DEMO_RECORDING.bytes);
@@ -1300,7 +1298,7 @@ it("keeps a closed card's pictures and recording after later publications prune 
   at.cards.upsert({
     id: "shown-story",
     taskId: TASK,
-    author: "crewmate",
+    author: "helper",
     meta: "Story",
     priority: 30,
     title: completion.title,
@@ -1323,10 +1321,10 @@ it("keeps a closed card's pictures and recording after later publications prune 
   expect(files.map((file) => readFileSync(join(at.media, file)))).toEqual(bytes);
   expect(readFileSync(join(at.worktree, "sample.mp4"))).toEqual(DEMO_RECORDING.bytes);
 });
-// INF-169 R3: a story the app cannot find follows the deliberate human-edit path.
-// INF-7476: with no hidden lines, the app finds its story by the text it wrote.
+// A story the app cannot find follows the deliberate human-edit path.
+// With no hidden lines, the app finds its story by the text it wrote.
 describe("edited story boundaries", () => {
-  // INF-7479 review, the captain's choice: "Find the story line by line, so any edit keeps it
+  // An earlier task review, the person's choice: "Find the story line by line, so any edit keeps it
   // found": an edit at the story's edges is reviewed as the story alone and replaced in place.
   it.each([
     [
@@ -1406,7 +1404,7 @@ describe("edited story boundaries", () => {
     expect(at.upload).toHaveBeenCalledTimes(2);
   });
 });
-it("cleans a busy preparation's fresh staging copies without deleting the active preparation's files (INF-169 R4)", async () => {
+it("cleans a busy preparation's fresh staging copies without deleting the active preparation's files", async () => {
   const at = await arrange();
   let signal = () => {};
   let release = () => {};
@@ -1442,7 +1440,7 @@ it("cleans a busy preparation's fresh staging copies without deleting the active
   }
   expect(at.staged.assets.every((asset) => existsSync(join(at.media, asset.file)))).toBe(true);
 });
-it("recovers an uncertain replacement with an edited story through the same deliberate path (INF-169 R3)", async () => {
+it("recovers an uncertain replacement with an edited story through the same deliberate path", async () => {
   const at = await arrange();
   await at.prepare();
   const first = await at.publish();
@@ -1468,7 +1466,7 @@ it("recovers an uncertain replacement with an edited story through the same deli
     squashMessage: at.draft.whatChanged.join("\n\n"),
   });
 });
-// INF-1965: the saved story belongs to every destination, not only native-upload hosts.
+// The saved story belongs to every destination, not only native-upload hosts.
 // Existing inspected photographs and the publisher's host readings own the fixture.
 describe("stories without native attachment publication", () => {
   it.each([
@@ -1572,7 +1570,7 @@ describe("stories without native attachment publication", () => {
     at.setHead(HEAD);
     const asset = at.tasks.delivery.changePresentation(TASK)?.revisions[0]?.assets[0];
     if (!asset) throw new Error("Missing retained fixture");
-    // The card above keeps its own copy, which would stand in for a lost one (INF-3672).
+    // The card above keeps its own copy, which would stand in for a lost one.
     for (const name of readdirSync(at.media))
       if (sha256(readFileSync(join(at.media, name))) === asset.uploadSha256)
         rmSync(join(at.media, name));
@@ -1610,7 +1608,7 @@ it("fills no-surface stories from the record and refuses a stale proof snapshot"
   await at.publish(revision);
   const completion = await at.service.completion(TASK, revision, HEAD);
   expect(completion.body).toContain("No running surface");
-  // INF-3717: unaccepted proof names what is missing; accepted later asks again.
+  // Unaccepted proof names what is missing; accepted later asks again.
   proof.runs[0]!.revision += 1;
   seedDelivery(at.tasks, TASK, { liveValidation: proof });
   await expect(at.service.completion(TASK, revision, HEAD)).rejects.toThrow(
@@ -1624,9 +1622,9 @@ it("fills no-surface stories from the record and refuses a stale proof snapshot"
   await expect(at.publish(revision)).rejects.toThrow("Prepare the story again at this version");
 });
 
-// INF-3887 (captain: "prevent cards from being too large in the first
+// An earlier task (person: "prevent cards from being too large in the first
 // place"): a story whose merge card the window could not open goes back to its
-// crewmate with the card's size, the limit and its largest parts, both when it
+// helper with the card's size, the limit and its largest parts, both when it
 // is prepared and when its card is shown. The proof is a validation record at
 // its limits - a hundred scenarios, each naming the run's thirty-two kept logs -
 // so the card's lines naming the logs, and nothing the story wrote, outgrow it.
@@ -1742,7 +1740,7 @@ describe("a story too large for its merge card to open", () => {
     );
     const revision = await at.service.prepare(TASK, staged, at.forge);
     await at.publish(revision);
-    expect((await at.service.completion(TASK, revision, HEAD)).body).toContain("data-inf-log=");
+    expect((await at.service.completion(TASK, revision, HEAD)).body).toContain("data-gm-log=");
     seedDelivery(at.tasks, TASK, { liveValidation: crowdedProof() });
     await expect(at.service.completion(TASK, revision, HEAD)).rejects.toThrow(refused);
   });

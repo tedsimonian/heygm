@@ -18,21 +18,21 @@ export function PhoneTailscaleRow({
   const words = phoneTailnetWords(tailnet, home, phone);
   if (!words) return null;
   return (
-    <div className="fm-devices-tailscale-peer" data-phone-tailscale="">
+    <div className="gm-devices-tailscale-peer" data-phone-tailscale="">
       <div
-        className="fm-devices-row"
+        className="gm-devices-row"
         data-device-way="tailscale"
         data-on={words.warn ? "no" : "yes"}
       >
-        <span className="fm-devices-dot" data-tone={words.warn ? "warn" : "ok"} />
-        <span className="fm-devices-text">
-          <span className="fm-devices-name">
+        <span className="gm-devices-dot" data-tone={words.warn ? "warn" : "ok"} />
+        <span className="gm-devices-text">
+          <span className="gm-devices-name">
             {m.settingsDevicesTailscaleOnPlace({ place: phone })}
           </span>
           {words.lines.map((line) => (
             <span
               key={line}
-              className="fm-devices-summary"
+              className="gm-devices-summary"
               data-tailscale-standing={words.warn ? "gap" : "on"}
               data-tone={words.warn ? "warn" : undefined}
             >

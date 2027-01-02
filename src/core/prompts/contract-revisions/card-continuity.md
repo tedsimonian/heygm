@@ -1,6 +1,6 @@
 # Declared card continuity
 
-FI3-1466's approved lesson plan selects leave-on-choice, not a held waiting drawing.
+An earlier task's approved lesson plan selects leave-on-choice, not a held waiting drawing.
 `emit_card` offers the generic `holds_place` declaration to either author: replies keep the card shown, and a newly arriving marked card comes forward even while another is shown.
 Every choice still closes its card immediately, and paging away is respected on revisions and thread answers.
 The host stores the declaration, not a lesson-specific type or inferred reading of the body.

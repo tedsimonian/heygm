@@ -51,8 +51,8 @@ describe("compilePersonalModule", () => {
       "clock/panel.tsx": [
         'import React, { useState } from "react";',
         'import * as All from "react";',
-        'import { Badge as Chip, Button } from "@firstmate/ui";',
-        'import type { PanelProps } from "@firstmate/contracts";',
+        'import { Badge as Chip, Button } from "@heygm/ui";',
+        'import type { PanelProps } from "@heygm/contracts";',
         'import { label } from "./lib/format";',
         'import { deep } from "./lib";',
         "export default function Panel(props: PanelProps) {",
@@ -81,16 +81,16 @@ describe("compilePersonalModule", () => {
     // destructuring; `All` and `Button` are unused, so the transpile elided
     // them before the rewrite ever saw them.
     expect(panel).toMatch(
-      /import (__fm_host\d) from "app-frame:\/\/lib\/react\.mjs";\nconst React = \1;\nconst \{ useState \} = \1;/,
+      /import (__gm_host\d) from "app-frame:\/\/lib\/react\.mjs";\nconst React = \1;\nconst \{ useState \} = \1;/,
     );
     expect(panel).toMatch(
-      /import (__fm_host\d) from "app-frame:\/\/lib\/ui\.mjs";\nconst \{ Badge: Chip \} = \1;/,
+      /import (__gm_host\d) from "app-frame:\/\/lib\/ui\.mjs";\nconst \{ Badge: Chip \} = \1;/,
     );
     // The automatic JSX runtime's own import is a host import too.
     expect(panel).toMatch(
-      /import (__fm_host\d) from "app-frame:\/\/lib\/jsx-runtime\.mjs";\nconst \{ jsxs: _jsxs \} = \1;/,
+      /import (__gm_host\d) from "app-frame:\/\/lib\/jsx-runtime\.mjs";\nconst \{ jsxs: _jsxs \} = \1;/,
     );
-    expect(panel).not.toContain("@firstmate/contracts");
+    expect(panel).not.toContain("@heygm/contracts");
     expect(panel).not.toContain('"react"');
     expect(panel).toContain('import { label } from "./lib/format.mjs";');
     expect(panel).toContain('import { deep } from "./lib/index.mjs";');
@@ -120,7 +120,7 @@ describe("compilePersonalModule", () => {
     });
     const panel = readFileSync(compiled.entryPath, "utf8");
     expect(panel).toMatch(
-      /import (__fm_host\d) from "app-frame:\/\/lib\/ui\.mjs";\nconst \{ Badge \} = \1;/,
+      /import (__gm_host\d) from "app-frame:\/\/lib\/ui\.mjs";\nconst \{ Badge \} = \1;/,
     );
     expect(panel).not.toContain("@heygm/");
     // Still type-only under its other name.
@@ -141,7 +141,7 @@ describe("compilePersonalModule", () => {
     const { root, cache } = workspace({
       "meter/panel.tsx": [
         'import { useState } from "react";',
-        'import { Badge } from "@firstmate/ui";',
+        'import { Badge } from "@heygm/ui";',
         "export default function Panel() {",
         "  const [n] = useState(1);",
         "  return <Badge>{n}</Badge>;",
@@ -249,9 +249,9 @@ describe("compilePersonalModule", () => {
       ],
       [
         "contracts as a value",
-        'import { PanelProps } from "@firstmate/contracts"; console.log(PanelProps);',
+        'import { PanelProps } from "@heygm/contracts"; console.log(PanelProps);',
         "panel",
-        'bad/panel.tsx imports "@firstmate/contracts" as a value; it is type-only',
+        'bad/panel.tsx imports "@heygm/contracts" as a value; it is type-only',
       ],
       [
         "dynamic import",
@@ -315,7 +315,7 @@ describe("compilePersonalModule", () => {
 describe("a panel's card views (docs/ui-plugins.md, \"A panel's cards\")", () => {
   const PANEL = "export default function Panel() { return null; }";
   const VIEW = [
-    'import { Badge } from "@firstmate/ui";',
+    'import { Badge } from "@heygm/ui";',
     'import { shared } from "../lib/shared";',
     "export default function Notes() { return <Badge>{shared}</Badge>; }",
   ].join("\n");
@@ -465,7 +465,7 @@ describe("a panel's own stylesheet (docs/ui-plugins.md, \"A panel's cards\", pie
   });
 });
 
-// Intent (INF-17513): compiling a panel again after an earlier compile stopped
+// Intent: compiling a panel again after an earlier compile stopped
 // partway writes every file the panel needs, so the panel loads. A full disk or
 // an ended app leaves the file being written missing, empty or part written.
 describe("a compile after one that was cut short", () => {

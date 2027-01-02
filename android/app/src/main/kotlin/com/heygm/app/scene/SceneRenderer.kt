@@ -25,7 +25,7 @@ import android.view.Surface
 import android.view.SurfaceHolder
 
 /**
- * The crew scene's renderer, as the iPhone's `PhoneSceneRenderer`: it draws on a thread of its own, paced by that
+ * The studio scene's renderer, as the iPhone's `PhoneSceneRenderer`: it draws on a thread of its own, paced by that
  * thread's own Choreographer, so work on the main thread - a board read, a card's web view, Compose's layout - never
  * holds the motion. The main thread only hands it what to draw when that changes. Each frame the painters record into
  * a `PenBatch`, which `ScenePenGles` draws into the SurfaceView's EGL surface.
@@ -61,7 +61,7 @@ class SceneRenderer(
     private val appContext = context.applicationContext
     private val power = appContext.getSystemService(PowerManager::class.java)
     private val displays = appContext.getSystemService(DisplayManager::class.java)
-    private val thread = HandlerThread("crew-scene-render", Process.THREAD_PRIORITY_DISPLAY).apply { start() }
+    private val thread = HandlerThread("studio-scene-render", Process.THREAD_PRIORITY_DISPLAY).apply { start() }
     private val handler = Handler(thread.looper)
 
     // The render thread's own, from here down to the lock-guarded fields.
@@ -406,8 +406,8 @@ class SceneRenderer(
     }
 
     companion object {
-        const val TAG = "CrewScene"
-        const val TRACE_FRAME = "CrewScene#frame"
+        const val TAG = "StudioScene"
+        const val TRACE_FRAME = "StudioScene#frame"
         /** How far ahead the thermal forecast looks, the next few frames' worth of a second. */
         private const val HEADROOM_FORECAST_SECONDS = 1
         /** A vsync this close to a frame's slot counts as reaching it, so 60 Hz on a 120 Hz display takes every other. */

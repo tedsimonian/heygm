@@ -14,7 +14,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { useCallback, useEffect, useId, useState } from "react";
 import { followPolicyChanges } from "../app/followPolicy";
 import { Badge, type BadgeTone, Button, Input, Switch } from "../design";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { GM_SELECT_STYLE } from "./GeneralTab";
 import {
   hookCallsWords,
   hookNotRunWords,
@@ -29,7 +29,7 @@ import { SETTINGS_QUIET_TEXT, SettingRow } from "./settingRows";
 
 /**
  * Settings → General's Hooks (docs/hooks.md): the person's own Claude Code
- * hooks, run before and after each crewmate call on every model. Off by
+ * hooks, run before and after each helper call on every model. Off by
  * default; turned on, it lists every hook found with exactly what would run
  * - when, which calls, the command, each file it names with its
  * fingerprint, its time limit and where it was found - and none runs until
@@ -483,7 +483,7 @@ function WriteHook({ saving, change }: { saving: boolean; change: (asked: HooksC
         <select
           value={event}
           onChange={(each) => setEvent(each.target.value as HookEvent)}
-          style={{ ...FIRSTMATE_SELECT_STYLE, display: "block", marginTop: "var(--space-1)" }}
+          style={{ ...GM_SELECT_STYLE, display: "block", marginTop: "var(--space-1)" }}
         >
           <option value="PreToolUse">{m.settingsHooksBefore()}</option>
           <option value="PostToolUse">{m.settingsHooksAfter()}</option>

@@ -22,7 +22,7 @@ internal class PhoneSessionPanels(
      */
     val serves: StateFlow<Boolean> = _serves.asStateFlow()
 
-    /** The computer also serves the app's own panels it shows (`app-panels-on-the-phone`); an older one answers only the captain's. */
+    /** The computer also serves the app's own panels it shows (`app-panels-on-the-phone`); an older one answers only the person's. */
     var servesAppPanels = false
         private set
 
@@ -41,7 +41,7 @@ internal class PhoneSessionPanels(
         private set
 
     /**
-     * The computer keeps the captain's first tap in a panel's page (`panel-pressed-once`) and serves it on the panel's
+     * The computer keeps the person's first tap in a panel's page (`panel-pressed-once`) and serves it on the panel's
      * entry, so a panel's page sends it (docs/live-prototype-security.md, "Sound"); an older computer keeps none.
      */
     var keepsPresses = false
@@ -72,7 +72,7 @@ internal class PhoneSessionPanels(
 
     /**
      * A welcome reloaded what the phone held, and the pages hear it once the phone is back in reach: a page's store
-     * catch-up lists its slice over `inf:plugins:db`, which is sent once and refused until then.
+     * catch-up lists its slice over `gm:plugins:db`, which is sent once and refused until then.
      */
     private var resyncOnReach = false
 

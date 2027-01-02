@@ -1,14 +1,14 @@
 import { WORK_AREA_IDS, WORK_AREAS } from "@shared/workAreas";
-import type { CanvasBox } from "../crew/crewCanvas";
 import {
-  type CrewGroup,
-  type CrewLink,
-  type CrewMember,
   HOME_COMPUTER,
   type RosterFrame,
-} from "../crew/roster";
-import type { SceneReach } from "../crew/sceneFrame";
-import type { CrewmateFrame, StageFrame } from "../crew/stageFrame";
+  type StudioGroup,
+  type StudioLink,
+  type StudioMember,
+} from "../studio/roster";
+import type { SceneReach } from "../studio/sceneFrame";
+import type { HelperFrame, StageFrame } from "../studio/stageFrame";
+import type { CanvasBox } from "../studio/studioCanvas";
 import { clamp01, type Seen, see } from "./camera";
 import { BODY_TALL, type CartridgeFace } from "./figures";
 import {
@@ -34,10 +34,10 @@ import { type Peer, PORTS, portOf, type Side } from "./peers";
 import { CONSOLE, IN_CONSOLE, type JobPlace } from "./places";
 import { type SpotFrame, spotsOf } from "./spots";
 
-// The crew as cartridges on a table. The crew's own model (../crew/roster.ts)
+// The studio as cartridges on a table. The studio's own model (../studio/roster.ts)
 // says who is out, what each is doing and what reached it; this says where
 // each one's cartridge stands and how it gets there. Nothing on the table
-// circles or loops: a cartridge travels only when its crewmate starts, rests,
+// circles or loops: a cartridge travels only when its helper starts, rests,
 // works again or leaves, and holds still in between. Finished work comes out
 // of its slot and is put away in the case. A place shows only so many
 // cartridges; a number counts the rest, and its list names them all.
@@ -120,7 +120,7 @@ export type BeadFrame = {
 };
 
 /** What a place holds, for its name to say and its list to show: the ones that need the person first. */
-export type PlaceSaid = { key: string; mates: { id: string; asks: boolean }[] };
+export type PlaceSaid = { key: string; helpers: { id: string; asks: boolean }[] };
 
 export type TableFrame = {
   /** Where every part of the table lies in this frame (./layout.ts). */
@@ -141,9 +141,9 @@ export type TableFrame = {
 };
 
 /** An arrow between two cartridges: from one that waits or reviews to the one it waits on or reviews. */
-export type ArrowFrame = { kind: CrewLink["kind"]; from: CartridgeFrame; to: CartridgeFrame };
+export type ArrowFrame = { kind: StudioLink["kind"]; from: CartridgeFrame; to: CartridgeFrame };
 
-/** What the table knows of each task, past what the crew's model holds. */
+/** What the table knows of each task, past what the studio's model holds. */
 export type TableFacts = {
   placeOf: (taskId: string) => JobPlace;
   stepsOf: (taskId: string) => number;
@@ -181,7 +181,7 @@ type Cartridge = {
   leaving: { at: number; home: boolean } | null;
   /** 0..1: how far it is pushed into the case. */
   sunk: number;
-  last: CrewMember;
+  last: StudioMember;
   place: JobPlace;
   runs: Pick<CartridgeFace, "model" | "think">;
 };
@@ -333,12 +333,12 @@ export class CartridgeTable {
   }
 
   /**
-   * Lays the crew on the table, and says where each one's cartridge is, so
+   * Lays the studio on the table, and says where each one's cartridge is, so
    * pointing, names and summaries find it there. `still` lands everything at once.
    */
   arrange(
-    crew: RosterFrame,
-    clusters: readonly CrewGroup[],
+    studio: RosterFrame,
+    clusters: readonly StudioGroup[],
     now: number,
     still: boolean,
   ): StageFrame {
@@ -346,7 +346,7 @@ export class CartridgeTable {
     this.last = now;
     const peers = clusters.filter((cluster) => cluster.id !== HOME_COMPUTER);
     const boards = this.boards(peers, now, still);
-    this.follow(crew.crew, peers, now, still);
+    this.follow(studio.studio, peers, now, still);
     if (still) this.sendHome();
     const { counts, piles } = this.takeSeats();
     const { plan, fade } = this.grow(counts, boards.map(peerOf), now, still);
@@ -355,7 +355,7 @@ export class CartridgeTable {
     this.frame = { ...this.frame, plan, fade, lift, boards, piles };
     this.stand(plan, now, still);
     const cartridges: CartridgeFrame[] = [];
-    const seated: CrewmateFrame[] = [];
+    const seated: HelperFrame[] = [];
     const beads: BeadFrame[] = [];
     this.inside = new Map();
     const boardOf = new Map(boards.map((board) => [`board:${board.id}`, board]));
@@ -403,7 +403,7 @@ export class CartridgeTable {
     this.warmth += Math.max(-ease, Math.min(ease, (busy ? 1 : 0) - this.warmth));
     this.started = true;
     const byId = new Map([...this.inside, ...cartridges.map((cart) => [cart.id, cart] as const)]);
-    const arrows = crew.links.flatMap(({ kind, fromId, toId }): ArrowFrame[] => {
+    const arrows = studio.links.flatMap(({ kind, fromId, toId }): ArrowFrame[] => {
       const from = byId.get(fromId);
       const to = byId.get(toId);
       // Between two inside one console or one pile there is nothing to point across.
@@ -418,16 +418,16 @@ export class CartridgeTable {
       warmth: this.warmth,
     };
     return {
-      ...crew,
-      crew: seated,
-      links: crew.links.filter((link) => byId.has(link.fromId) && byId.has(link.toId)),
+      ...studio,
+      studio: seated,
+      links: studio.links.filter((link) => byId.has(link.fromId) && byId.has(link.toId)),
       scene: this.size(),
     };
   }
 
-  /** Takes each crewmate's light, dimmed while another project is in focus. */
-  light(crew: readonly CrewmateFrame[]): void {
-    const alpha = new Map(crew.map((cm) => [cm.id, cm.alpha]));
+  /** Takes each helper's light, dimmed while another project is in focus. */
+  light(studio: readonly HelperFrame[]): void {
+    const alpha = new Map(studio.map((cm) => [cm.id, cm.alpha]));
     for (const cart of this.frame.cartridges) cart.alpha = alpha.get(cart.id) ?? cart.alpha;
   }
 
@@ -438,16 +438,16 @@ export class CartridgeTable {
 
   /** What each place on the table holds, in the order they came. */
   said(): PlaceSaid[] {
-    const places = new Map<string, PlaceSaid["mates"]>();
+    const places = new Map<string, PlaceSaid["helpers"]>();
     for (const board of this.frame.boards) places.set(`@${board.id}`, []);
     for (const [id, { spot, leaving, last }] of this.held) {
       if (leaving || spot === "console" || spot === "case") continue;
       const key = partOf(spot);
       places.set(key, [...(places.get(key) ?? []), { id, asks: last.asks }]);
     }
-    return [...places].map(([key, mates]) => ({
+    return [...places].map(([key, helpers]) => ({
       key,
-      mates: mates.sort((a, b) => Number(b.asks) - Number(a.asks)),
+      helpers: helpers.sort((a, b) => Number(b.asks) - Number(a.asks)),
     }));
   }
 
@@ -502,7 +502,7 @@ export class CartridgeTable {
     return this.alone ? 0 : CONSOLE_SEEN.y - this.frame.lift;
   }
 
-  /** A crewmate inside a closed console or a pile: where to point for it. */
+  /** A helper inside a closed console or a pile: where to point for it. */
   insideAt(id: string): { x: number; y: number; size: number } | null {
     const cart = this.inside.get(id);
     return cart ? { x: cart.x, y: cart.y, size: cart.unit * 2 } : null;
@@ -515,13 +515,13 @@ export class CartridgeTable {
   }
 
   private follow(
-    crew: readonly CrewMember[],
-    peers: readonly CrewGroup[],
+    studio: readonly StudioMember[],
+    peers: readonly StudioGroup[],
     now: number,
     still: boolean,
   ): void {
     const present = new Set<string>();
-    for (const cm of crew) {
+    for (const cm of studio) {
       present.add(cm.id);
       let held = this.held.get(cm.id);
       const lamps = this.facts.stepsOf(cm.id);
@@ -687,7 +687,7 @@ export class CartridgeTable {
     return { counts, piles };
   }
 
-  /** Where every part lies now: at rest, or on its way to the table this crew needs. */
+  /** Where every part lies now: at rest, or on its way to the table this studio needs. */
   private grow(
     counts: ReadonlyMap<string, number>,
     peers: readonly Peer[],
@@ -827,7 +827,7 @@ export class CartridgeTable {
     return { ...seen, y: seen.y - this.frame.lift };
   }
 
-  private boards(peers: readonly CrewGroup[], now: number, still: boolean): BoardFrame[] {
+  private boards(peers: readonly StudioGroup[], now: number, still: boolean): BoardFrame[] {
     const here = new Set(peers.map((peer) => peer.id));
     const fresh = peers.filter((peer) => !this.boardsSeen.has(peer.id));
     const staying = [...this.boardsSeen.keys()].some((id) => here.has(id));

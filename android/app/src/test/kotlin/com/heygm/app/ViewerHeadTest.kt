@@ -21,7 +21,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * INF-14150: with the phone's text at 200% on a phone 320 dp wide, a viewer's title was cut and drawn under its Done.
+ * With the phone's text at 200% on a phone 320 dp wide, a viewer's title was cut and drawn under its Done.
  * There each title the app gives a viewer or sheet stands clear of Done and reads whole, in every language the catalog has.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)

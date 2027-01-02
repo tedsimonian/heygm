@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { type AppPaths, crewmateCardPicturesDir } from "@core/paths";
+import { type AppPaths, helperCardPicturesDir } from "@core/paths";
 import { type CardFile, cardFileId, cardFileStoredName } from "@shared/cardFiles";
 
 /** A one-page PDF whose page reads `line`, its cross-reference offsets counted from its own bytes. */
@@ -48,9 +48,9 @@ function tideTable(): Buffer {
 }
 
 /**
- * INF-7850 part 2: the files a crewmate kept for the captain on the harbour answer note, in its order, each written
+ * The files a helper kept for the person on the harbour answer note, in its order, each written
  * where the computer keeps a card file's copy (`keepCardFiles`, src/core/pi/cardFiles.ts) so the phone's Open reads
- * it through the computer's own `inf:cards:file` read. Five files, so the phone folds them; the tide table takes
+ * it through the computer's own `gm:cards:file` read. Five files, so the phone folds them; the tide table takes
  * more than one piece.
  */
 export function keepHarbourCardFiles(paths: AppPaths, taskId: string): CardFile[] {
@@ -72,7 +72,7 @@ export function keepHarbourCardFiles(paths: AppPaths, taskId: string): CardFile[
       ),
     ],
   ];
-  const directory = crewmateCardPicturesDir(paths, taskId);
+  const directory = helperCardPicturesDir(paths, taskId);
   mkdirSync(directory, { recursive: true });
   return contents.map(([name, bytes]) => {
     const sha256 = createHash("sha256").update(bytes).digest("hex");

@@ -19,7 +19,7 @@ const WEEK_SECONDS = 7 * 24 * 3600;
 
 /**
  * The data frame the live meter answered with on 2026-09-05 (a Grok session
- * on the captain's mini; usage numbers only, nothing a credential could be
+ * on the person's mini; usage numbers only, nothing a credential could be
  * recovered from): 25% of the weekly credits used, one Grok Build product at
  * the same 25%, the current weekly period, an empty prepaid balance.
  */

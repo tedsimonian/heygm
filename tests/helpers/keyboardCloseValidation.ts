@@ -5,7 +5,7 @@ import type {
   ValidationScenario,
 } from "../../src/shared/liveValidation";
 
-// The keyboard check INF-125's accepted plan drew, recorded at `head`:
+// The keyboard check an accepted plan drew, recorded at `head`:
 // planned, run, reviewed, asked as a gap and accepted on its card.
 
 export const head = "a".repeat(40);

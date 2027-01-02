@@ -9,9 +9,9 @@ import {
   renderTasksFieldPage,
 } from "./taskTools";
 
-// Intent: INF-17284, the approved plan's words - a by-key overview "gives a closed task's
+// Intent: The approved plan's words - a by-key overview "gives a closed task's
 // resolution.offer.body as its words, not its markup. The choice, answers and full words stay in
-// the overview" (INF-439, INF-8711: details named one read away went unread).
+// the overview" (details named one read away went unread).
 
 const BODY =
   '<p>Count each harvest by tree.</p><svg viewBox="0 0 750 90"><text x="20" y="40">412 trees</text></svg>' +

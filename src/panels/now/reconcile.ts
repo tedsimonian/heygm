@@ -2,7 +2,7 @@ import type { PanelTaskBoard } from "@heygm/contracts";
 import type { NowRow, PanelGroup } from "./rows";
 
 /**
- * The board as the panel keeps it (INF-2105, on INF-2078's accepted plan:
+ * The board as the panel keeps it (on an accepted plan:
  * "every row stays in the page; only the redraw and the measuring are
  * narrowed to what changed"). A full `tasks.board` snapshot can cross the
  * bridge as a new copy, giving unchanged rows new objects even when the
@@ -43,8 +43,8 @@ function sameLeftOut(
 
 /**
  * Keep a derived group's rows when its task objects, order and nesting did
- * not change (INF-2221). Its memoized body then keeps every row in the page
- * without rebuilding thousands of unchanged React elements on a crew write.
+ * not change. Its memoized body then keeps every row in the page
+ * without rebuilding thousands of unchanged React elements on a studio write.
  */
 export function reconcileRows(
   current: ReadonlyMap<PanelGroup, NowRow[]>,

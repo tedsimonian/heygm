@@ -14,11 +14,11 @@ import { inShown, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-14048 (the plan "see what is attached before sending", its long-paste part, which the
- * captain picked as "Pictures and long pastes, on the Mac"): a long paste's chip, and a text
+ * An earlier task (the plan "see what is attached before sending", its long-paste part, which the
+ * person picked as "Pictures and long pastes, on the Mac"): a long paste's chip, and a text
  * file's, opens its exact text read-only over the window, with its name or first words, its lines
  * and its size; Remove from message takes it out, and Esc gives the focus back to the chip. Other
- * files do not open. The main message box, a card's reply row and the Crewmate tab box draw it.
+ * files do not open. The main message box, a card's reply row and the Helper tab box draw it.
  */
 
 /** A 40-line test run's log as a terminal gives it: a tabbed stack, trailing spaces, marks and markup. */
@@ -49,13 +49,13 @@ const removeInReader = () =>
 
 test("a 40-line log's chip opens its whole text in every message box, Esc returns the focus to the chip, and Remove from message takes out that text alone", async () => {
   const home = subscribed(await seededHome());
-  // The Crewmate tab re-reads its transcript each second, naming the revision it holds; this home
+  // The Helper tab re-reads its transcript each second, naming the revision it holds; this home
   // answers that re-read with the whole transcript, as one without held answers does (reads.ts).
-  const transcript = home["inf:tasks:crewmate"] as (taskId: string) => unknown;
-  home["inf:tasks:crewmate"] = ((taskId: string) =>
-    transcript(taskId)) as (typeof home)["inf:tasks:crewmate"];
+  const transcript = home["gm:tasks:helper"] as (taskId: string) => unknown;
+  home["gm:tasks:helper"] = ((taskId: string) =>
+    transcript(taskId)) as (typeof home)["gm:tasks:helper"];
   const bridge = fakeBridge(home);
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   const chosen: ChosenFile[] = [
     { kind: "text", name: "release-checklist.md", data: new TextEncoder().encode(CHECKLIST) },
     {
@@ -64,7 +64,7 @@ test("a 40-line log's chip opens its whole text in every message box, Esc return
       data: new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x37, 0x0a, 0xe2, 0, 1]),
     },
   ];
-  bridge.answer("inf:files:choose", () => chosen);
+  bridge.answer("gm:files:choose", () => chosen);
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => messageBox()?.disabled).toBe(false);
@@ -129,15 +129,15 @@ test("a 40-line log's chip opens its whole text in every message box, Esc return
   expect(document.activeElement).toBe(messageBox());
 
   // Section: having been read, the paste still sends exactly as the clipboard gave it.
-  bridge.answer("inf:converse", { ok: true });
+  bridge.answer("gm:converse", { ok: true });
   await userEvent.click(messageBoxLocator());
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => bridge.requests("inf:converse").length).toBe(1);
-  expect(JSON.stringify(bridge.requests("inf:converse")[0])).toContain(
+  await expect.poll(() => bridge.requests("gm:converse").length).toBe(1);
+  expect(JSON.stringify(bridge.requests("gm:converse")[0])).toContain(
     JSON.stringify(LOG).slice(1, -1),
   );
 
-  // Section: a card's reply and the Crewmate tab's box open a long paste the same way; while the
+  // Section: a card's reply and the Helper tab's box open a long paste the same way; while the
   // reply leaves, Remove from message is off.
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   await expect.element(page.getByRole("region", { name: CARD_TITLE, exact: true })).toBeVisible();
@@ -170,13 +170,13 @@ test("a 40-line log's chip opens its whole text in every message box, Esc return
   await expect.poll(reader).toBeNull();
   expect(openers(inReply)).toHaveLength(0);
   expect(document.activeElement).toBe(replyField);
-  expect(bridge.requests("inf:cards:reply")).toEqual([]);
+  expect(bridge.requests("gm:cards:reply")).toEqual([]);
 
-  const inCrew = "[data-task-crewmate]";
-  useShellStore.getState().openCrewmateView(TASK_ID);
-  await expect.poll(() => document.querySelector(`${inCrew} textarea`)).not.toBeNull();
+  const inStudio = "[data-task-helper]";
+  useShellStore.getState().openHelperView(TASK_ID);
+  await expect.poll(() => document.querySelector(`${inStudio} textarea`)).not.toBeNull();
   await stageAtRest();
-  await opensAndReturns(inCrew, document.querySelector(`${inCrew} textarea`) as HTMLElement);
-  expect(bridge.requests("inf:task:steer")).toEqual([]);
+  await opensAndReturns(inStudio, document.querySelector(`${inStudio} textarea`) as HTMLElement);
+  expect(bridge.requests("gm:task:steer")).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

@@ -13,7 +13,7 @@ How HeyGM sounds is the app's `docs/voice.md` and `docs/voice/app.md`, and the w
 
 ## The parts of the app
 
-- **The studio** is Home: the GM's console in the middle of a circuit board, and one row of buttons under it, Resume, Play, Talk to your GM and New Game (`docs/renderer.md`, "The studio"; `docs/crew-stage.md`).
+- **The studio** is Home: the GM's console in the middle of a circuit board, and one row of buttons under it, Resume, Play, Talk to your GM and New Game (`docs/renderer.md`, "The studio"; `docs/studio-stage.md`).
   It shows one thing at a time: a question or a problem as a card, else the board with one line of counts.
   Before there is a game, Home asks what game to make.
 - **The GM**, short for game master, is the one agent the person talks to: a red handheld whose pixel screen is its face (`components/gm/Gm.prompt.md`).
@@ -68,9 +68,9 @@ This is the look of the body itself, and it must agree with both.
 - **A fold:** `details` is a `--line-1` / `--radius-m` panel whose `summary` is `--fg-1` / weight 500 with a `--fg-3` caret.
 - **Pictures:** a picture never reaches past the body's width and shrinks whole to 360px tall, letterboxed on `--bg-1`, never cropped; `components/cards/ResponseCard.prompt.md`, "Figures and pictures", has groups and pairs.
   A click opens it large (`components/cards/PictureViewer.prompt.md`).
-- **Something new** is a figure marked `data-inf-new`, which draws a **New** tag: `--font-mono` / `--text-xs` / `--fg-1` on `--accent-dim` with an `--accent` hairline and `--radius-s`, `--space-1` in from the figure's top-left corner.
-- **Dark and light:** an element marked `data-inf-theme="dark"` or `data-inf-theme="light"` shows only in that theme, so a pair of pictures of one view swaps with it.
-- **Text to take out**, such as an email to paste, sits whole in one block marked `data-inf-copy`: a `--line-1` / `--radius-m` box on `--bg-1` with Copy in its top-right corner as a `--text-xs` button on `--bg-2`, which reads Copied in `--ok` for 1.5s.
+- **Something new** is a figure marked `data-gm-new`, which draws a **New** tag: `--font-mono` / `--text-xs` / `--fg-1` on `--accent-dim` with an `--accent` hairline and `--radius-s`, `--space-1` in from the figure's top-left corner.
+- **Dark and light:** an element marked `data-gm-theme="dark"` or `data-gm-theme="light"` shows only in that theme, so a pair of pictures of one view swaps with it.
+- **Text to take out**, such as an email to paste, sits whole in one block marked `data-gm-copy`: a `--line-1` / `--radius-m` box on `--bg-1` with Copy in its top-right corner as a `--text-xs` button on `--bg-2`, which reads Copied in `--ok` for 1.5s.
 - **Drawings** are inline SVG written by hand, colored by tokens through `style` so they follow dark and light, with `--accent` on the one most important thing in each (`components/viz/Viz.prompt.md`).
   No shape is prescribed.
 - **Motion** only where one still drawing cannot show it; every other figure stays still, and a moving one rests on its still markup under reduced motion.
@@ -145,7 +145,7 @@ This is the look of the body itself, and it must agree with both.
   The shared `tokens/effects.css` rule zeroes every duration token under reduced motion in the shell and every frame, so each move above is a cut, and a summary opens after the beat and closes at once.
   Only opacity-only fades of 160 ms or less may opt in with `--dur-fade` (160 ms), which stays nonzero; drift, size and blur transitions stop.
   Frame bodies share the stylesheet; an author’s own scripts are untouched.
-  The board moves by its own rules and holds still under reduced motion (`docs/crew-stage.md`); UI chrome never bounces and never spins.
+  The board moves by its own rules and holds still under reduced motion (`docs/studio-stage.md`); UI chrome never bounces and never spins.
 - **Expand arrows:** a row that opens in place ends with its expand arrow, the last control at the line's end after its buttons and ⋯ menu, as side panel headers, Tasks groups, the Models heading and Settings' integration rows do; a fold's leading triangle, such as a card section's or a `details` summary's caret, stays at the start of its line.
 - **Hover:** background lifts one step (`--bg-3`) or opacity 0.8→1; text stays put.
   **Press:** no shrink; background darkens slightly.
@@ -242,7 +242,7 @@ The artwork source is `packaging/build/dmg-background.svg`, with the look's ligh
 - `_adherence.oxlintrc.json`: the checks that keep raw colors, raw sizes and made-up props out of the app's code.
 - `copy/`: the Vocabulary and one glossary for each language.
 - `assets/`: the fonts and the app icon.
-- `components/gm/`: Gm, Helper, ActivityFeed.
+- `components/gm/`: GM, Helper, ActivityFeed.
 - `components/game/`: GameScreens (New Game, the Roadmap, a step, a question, the cost), EditorsAndStory, GameParts (the parts an editor is built from).
 - `components/cards/`: ResponseCard, CardStack, CardThread, Conversation, TaskRecord, TaskHelper (a helper's own session), TaskBrowser, PictureViewer, FileViewer, SharePanel, PanelCard.
 - `components/voice/`: VoiceInput, the message box and a call.

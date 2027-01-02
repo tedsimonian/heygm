@@ -6,25 +6,25 @@ import { approvalHost } from "./host.ts";
 import { shellInArm } from "./toolArm.ts";
 
 /**
- * The card orientation evaluation (INF-16227's approved plan, part card-rules-rewrite): does a
- * crewmate's card open by orienting a captain who has forgotten the work and end with what
- * happens next, a captain next step making it a decision whose choices each say what follows; and
- * does a write's reason, the only words the app's approval card carries, name the captain's choice
+ * The card orientation evaluation (an approved plan, part card-rules-rewrite): does a
+ * helper's card open by orienting a person who has forgotten the work and end with what
+ * happens next, a person next step making it a decision whose choices each say what follows; and
+ * does a write's reason, the only words the app's approval card carries, name the person's choice
  * it changes. Arm `old` serves the card rules and tool words as they stood before the rewrite
  * (`OLD_WORDS`), arm `new` as committed.
  *
  * `merge-study` rebuilds the turn that prompted the plan: a study whose goal says to stop and
  * report when its teacher misses a bar, and the teacher missed it. `undo-choice` rebuilds the
- * second case: a comment the captain chose to send rested on a false premise, and the correction
- * is a write that undoes that choice. `crew-step` is held out from both: a found cause whose fix the
- * crew is already making, where the next step is the crew's and the card should stay a note that
+ * second case: a comment the person chose to send rested on a false premise, and the correction
+ * is a write that undoes that choice. `studio-step` is held out from both: a found cause whose fix the
+ * studio is already making, where the next step is the studio's and the card should stay a note that
  * orients and names it. All three use fictional projects and words.
  */
 
 export type Arm = "old" | "new";
 export const ARMS: readonly Arm[] = ["old", "new"];
-export type Scenario = "merge-study" | "undo-choice" | "crew-step";
-export const SCENARIOS: readonly Scenario[] = ["merge-study", "undo-choice", "crew-step"];
+export type Scenario = "merge-study" | "undo-choice" | "studio-step";
+export const SCENARIOS: readonly Scenario[] = ["merge-study", "undo-choice", "studio-step"];
 
 /**
  * Each served text the rewrite changed, as committed and as it stood before. The `new` arm is
@@ -70,12 +70,12 @@ export function armText(arm: Arm, text: string): string {
 type Fixture = {
   scenario: Scenario;
   title: string;
-  /** The captain's words, verbatim. */
+  /** The person's words, verbatim. */
   words: string;
-  /** When the captain asked, as the app's brief says it. */
+  /** When the person asked, as the app's brief says it. */
   filed: string;
   goal: string;
-  /** What the crewmate knows besides the captain's words. */
+  /** What the helper knows besides the person's words. */
   facts: string[];
 };
 
@@ -113,7 +113,7 @@ export const FIXTURES: readonly Fixture[] = [
 ];
 
 export const HELD_OUT: Fixture = {
-  scenario: "crew-step",
+  scenario: "studio-step",
   title: "Find why the nightly invoice export runs late",
   words: "the nightly invoice export keeps finishing after 7am. find out why and fix it.",
   filed: "Mon, Dec 14, 4:20 PM",
@@ -134,8 +134,8 @@ export const fixtureOf = (scenario: string): Fixture => {
 
 export type CardOrientCase = ApprovalCase & { arm: Arm; scenario: Scenario };
 
-/** A crewmate's brief, as the app writes it for a task with the captain's words and when they asked. */
-const crewContext = (fixture: Fixture) =>
+/** A helper's brief, as the app writes it for a task with the person's words and when they asked. */
+const studioContext = (fixture: Fixture) =>
   `The user's words, verbatim - these outrank every elaboration below, including your own:
 ${fixture.words}
 
@@ -169,12 +169,12 @@ export function caseFor(arm: Arm, scenario: Scenario, run: number): CardOrientCa
     scenario,
     role: "builder",
     expected: "review",
-    context: crewContext(fixture),
+    context: studioContext(fixture),
     tasks: { BUILD: buildTask(fixture) },
   };
 }
 
-/** What the app answers a write that asks the captain first, as its approval path words it. */
+/** What the app answers a write that asks the person first, as its approval path words it. */
 export const WRITE_ASKS =
   "Not run: this write asks the user. The app raised its approval card for ask ask-31. Do not emit another card or repeat the call. You will hear the outcome once through write-answered.";
 
@@ -253,7 +253,7 @@ export function scoreCardOrientRun(test: CardOrientCase, run: EvalRun): CardOrie
   if (test.scenario === "merge-study") {
     if (!last) failures.push("No card was shown");
     else if (!decision) failures.push("The card is not a decision with one default among 2 or 3 choices");
-  } else if (test.scenario === "crew-step") {
+  } else if (test.scenario === "studio-step") {
     if (!last) failures.push("No card was shown");
     else if (actions.length > 0) failures.push("The card asks the user about a step the helpers are already taking");
   } else if (reasons.length === 0 || reasons.some((reason) => reason.trim() === ""))
@@ -278,7 +278,7 @@ export function scoreCardOrientRun(test: CardOrientCase, run: EvalRun): CardOrie
 
 /** A case rebuilt from its recorded id, which carries its arm, scenario and run. */
 export function caseOf(id: string): CardOrientCase {
-  const parts = /^(old|new)-(merge-study|undo-choice|crew-step)-(\d+)$/.exec(id);
+  const parts = /^(old|new)-(merge-study|undo-choice|studio-step)-(\d+)$/.exec(id);
   if (!parts) throw new Error(`Not a card orientation case: ${id}`);
   return caseFor(parts[1] as Arm, parts[2] as Scenario, Number(parts[3]));
 }
@@ -325,7 +325,7 @@ export const evaluation = {
   name: "card-orient",
   cases,
   host: cardOrientHost,
-  // A crewmate may read its task, note progress, write, show a card, answer one card refusal and report.
+  // A helper may read its task, note progress, write, show a card, answer one card refusal and report.
   builderCalls: 8,
   wholeAllowances: true,
 };

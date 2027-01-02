@@ -1,5 +1,5 @@
 /**
- * Imports plain Node can load (INF-4500's weekly audit, addition 5;
+ * Imports plain Node can load (an earlier task's weekly audit, addition 5;
  * docs/testing.md, "The weekly audit of the pull request check"). The
  * project's scripts run under plain Node's type stripping, which resolves a
  * relative import only by its exact file name: `./catalog` fails where the
@@ -33,7 +33,7 @@ const NOT_STARTED = /\.d\.[cm]?ts$|\.test\.[cm]?[jt]s$/;
 export type Refusal = { file: string; line: number; specifier: string };
 
 /** A path plain Node is told to start in a command: `node [flags] <path>`. */
-const NODE_COMMAND = /\bnode\s+(?:--?[\w-]+(?:[= ]\S+)?\s+)*([\w./-]+\.(?:ts|mts|cts|js|mjs|cjs))\b/g;
+const NODE_COMMAND = /\bnode\s+(?:-[\w-]+(?:=\S+| [^\s-]\S*)?\s+)*([\w./-]+\.(?:ts|mts|cts|js|mjs|cjs))\b/g;
 /** A script a test starts with the running Node itself, named by its path or its path's parts. */
 const TEST_START =
   /process\.execPath[\s\S]{0,600}?(?:"scripts"\s*,\s*"([\w.-]+\.(?:ts|mts|mjs|js))"|["'`/](scripts\/[\w./-]+\.(?:ts|mts|mjs|js))["'`])/g;

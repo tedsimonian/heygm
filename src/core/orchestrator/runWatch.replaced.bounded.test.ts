@@ -1,6 +1,6 @@
 /**
  * Bounded check of the run watch over cancelled runs (docs/forge.md, "The run
- * watch"; the captain's pick "no wake for a run a newer one replaced"). Every
+ * watch"; the person's pick "no wake for a run a newer one replaced"). Every
  * chain of up to three runs goes through the real `RunWatcher` over the real
  * task record, with a new watcher for each minute, as after a restart. In
  * each chain a run passes, fails, never ends or is cancelled, with no failed
@@ -9,7 +9,7 @@
  * unwatched, watched since the start, or watched and ended a minute sooner.
  *
  * The rule: a reading that finds a run cancelled for a newer one wakes nobody,
- * whatever jobs it shows failed, and that newer run is watched; everything else wakes the crewmate exactly once - a watched
+ * whatever jobs it shows failed, and that newer run is watched; everything else wakes the helper exactly once - a watched
  * run's first failure while it goes, its pass or fail, a watch that timed out, and a
  * cancelled run with no newer run or whose newer run cannot be read.
  */
@@ -69,7 +69,7 @@ function expectedWakes(chain: Life[]): string[] {
   });
 }
 
-/** One chain as one task: its runs as the host answers them, and the wakes its crewmate got. */
+/** One chain as one task: its runs as the host answers them, and the wakes its helper got. */
 class Waiting {
   readonly wakes: TypedWake[] = [];
   private readonly reads = new Map<number, number>();

@@ -1,8 +1,8 @@
 import type { Core } from "@core/index";
-import { resolveFirstmateCardId } from "@core/pi/cardTool";
+import { resolveGmCardId } from "@core/pi/cardTool";
 import { seedTask } from "@core/tasks/seedTask";
 
-// The captain's message the asked card is about (INF-1610): long and in paragraphs,
+// The person's message the asked card is about: long and in paragraphs,
 // as a real message can be, so the phone shows its start and opens the rest on request.
 const PHONE_ASKED_MESSAGE = [
   "did something change about how we order the cards in the stack? this morning a card I had replied under jumped behind two newer notes, and then the merge card for the footer fix showed up first.",
@@ -10,24 +10,24 @@ const PHONE_ASKED_MESSAGE = [
   "if it is a regression, please fix it, but keep minimize as it is.",
 ].join("\n\n");
 
-/** INF-1610: a card about a long message of the captain's, which the phone draws as its "You asked" line. */
+/** A card about a long message of the person's, which the phone draws as its "You asked" line. */
 export function raiseAskedCard(core: Core) {
   const ask = core.services.tasks.capture.openAsk({
     id: "phone-ask",
     text: PHONE_ASKED_MESSAGE,
   });
   const title = "The stack keeps a card you replied under in its place";
-  // The first mate's answer is its own question record, which the
-  // message attached to (INF-2714); the card reads its line there.
+  // The GM's answer is its own question record, which the
+  // message attached to; the card reads its line there.
   const asked = core.services.tasks.capture.fileQuestion({
     id: "phone-asked",
     title,
     outcome: "The stack keeps a card you replied under in its place.",
-    cardId: resolveFirstmateCardId("phone-asked-card"),
+    cardId: resolveGmCardId("phone-asked-card"),
   });
   core.services.tasks.capture.attachAsk(ask.id, asked.id, "tool:emit_card", true);
   core.services.tasks.capture.closeAsk(ask.id, "closed");
-  core.services.supervisor.addFirstmateCard({
+  core.services.supervisor.addGmCard({
     id: "phone-asked-card",
     title,
     body: "<p>Nothing else about the order changed.</p>",
@@ -45,15 +45,15 @@ export async function raiseAskedOriginCards(core: Core) {
   const tasks = core.services.tasks;
 
   const openSourceTitle = "Release notes draft is ready";
-  const openSourceId = core.services.supervisor.addFirstmateCard({
+  const openSourceId = core.services.supervisor.addGmCard({
     id: "phone-origin-reply-source",
     title: openSourceTitle,
     body: "<p>Review the release notes draft and reply with any edits.</p>",
     actions: [],
   });
-  cards.closeOut({ kind: "firstmate" }, "turn-end");
+  cards.closeOut({ kind: "gm" }, "turn-end");
   const replyWords = "update this with the new keyboard section";
-  const replyLine = cards.addMessage(openSourceId, "captain", replyWords);
+  const replyLine = cards.addMessage(openSourceId, "person", replyWords);
   const replyTitle = "Updated the release notes draft";
   const replyTask = seedTask(tasks, {
     id: "phone-origin-reply-task",
@@ -65,13 +65,13 @@ export async function raiseAskedOriginCards(core: Core) {
     text: replyWords,
     typedUnder: { cardId: openSourceId, line: replyLine.id },
   });
-  tasks.capture.attachAsk("phone-origin-reply-ask", replyTask.id, "tool:spawn_crewmate", true);
+  tasks.capture.attachAsk("phone-origin-reply-ask", replyTask.id, "tool:spawn_helper", true);
   tasks.capture.closeAsk("phone-origin-reply-ask", "closed");
   tasks.capture.recordStartedFromCard(replyTask.id, {
     cardId: openSourceId,
     reply: replyLine.id,
   });
-  cards.emitCrewmateCard(
+  cards.emitHelperCard(
     replyTask.id,
     {
       id: "phone-origin-reply-card",
@@ -81,18 +81,18 @@ export async function raiseAskedOriginCards(core: Core) {
     },
     replyTask.title,
   );
-  cards.closeOut({ kind: "crewmate", taskId: replyTask.id }, "idle");
+  cards.closeOut({ kind: "helper", taskId: replyTask.id }, "idle");
 
   const closedSourceTitle = "Plan for clearer cards";
-  const closedSourceId = core.services.supervisor.addFirstmateCard({
+  const closedSourceId = core.services.supervisor.addGmCard({
     id: "phone-origin-chose-source",
     title: closedSourceTitle,
     body: "<p>Pick the improvements you want filed.</p>",
     actions: [{ id: "file", label: "File the picked improvements", default: true }],
   });
-  cards.closeOut({ kind: "firstmate" }, "turn-end");
-  await core.dispatch("inf:cards:act", [closedSourceId, "file", "chrome"]);
-  if (!(await core.dispatch("inf:cards:past", [closedSourceId]))) {
+  cards.closeOut({ kind: "gm" }, "turn-end");
+  await core.dispatch("gm:cards:act", [closedSourceId, "file", "chrome"]);
+  if (!(await core.dispatch("gm:cards:past", [closedSourceId]))) {
     throw new Error(`Chose source card ${closedSourceId} did not end as a past card`);
   }
   const choseTitle = "Filed the picked card improvements";
@@ -108,7 +108,7 @@ export async function raiseAskedOriginCards(core: Core) {
     choice: "File the picked improvements",
     written: "start them later, not now",
   });
-  cards.emitCrewmateCard(
+  cards.emitHelperCard(
     choseTask.id,
     {
       id: "phone-origin-chose-card",
@@ -118,7 +118,7 @@ export async function raiseAskedOriginCards(core: Core) {
     },
     choseTask.title,
   );
-  cards.closeOut({ kind: "crewmate", taskId: choseTask.id }, "idle");
+  cards.closeOut({ kind: "helper", taskId: choseTask.id }, "idle");
   cards.flushBroadcast();
   return { replyTitle, openSourceTitle, choseTitle, closedSourceTitle };
 }

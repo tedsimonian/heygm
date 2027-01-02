@@ -7,7 +7,7 @@
 // one build. Electron's downloaded Electron.app is linker-signed ad-hoc and
 // the dev packaging overlay used to ad-hoc sign the local app too, so every
 // `pnpm install`, Electron bump, or rebuild produced a new cdhash (and, for
-// the dev run, a new pnpm store path) and the captain was asked for the
+// the dev run, a new pnpm store path) and the person was asked for the
 // Claude credential again.
 //
 // A self-signed LOCAL certificate fixes the identity rather than the prompt:
@@ -117,13 +117,11 @@ const O_SHLOCK = 0x10;
 const O_EXLOCK = 0x20;
 
 /**
- * A setting by its name, `HEYGM_<NAME>` or the older `FM3000_<NAME>`,
- * the newer winning when both are set (`src/shared/envSettings.ts`, which a
- * plain script cannot import), so a scratch folder named either way keeps
- * the real material out of reach.
+ * A setting by its name, `HEYGM_<NAME>` (`src/shared/envSettings.ts`, which
+ * a plain script cannot import).
  */
 function setting(name) {
-  return process.env[`HEYGM_${name}`] ?? process.env[`FM3000_${name}`];
+  return process.env[`HEYGM_${name}`];
 }
 
 /**
@@ -178,8 +176,6 @@ function run(file, args, input) {
 
 /**
  * Material directory. Overridable so tests never touch the real one.
- * The folder from before the HeyGM rename, ~/.firstmate-3000/local-codesign,
- * is never read, moved or deleted: it stays as it was, for a rollback.
  */
 export function localCodesignDir() {
   return (

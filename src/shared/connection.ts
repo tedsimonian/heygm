@@ -55,8 +55,8 @@ export const PAIR_PATH = "/pair";
 export const PAIR_BODY_MAX_BYTES = 4 * 1024;
 
 /**
- * Where a command run on another Mac gets Firstmate from its home, with the
- * link the command carries (docs/devices.md, "Getting Firstmate from this
+ * Where a command run on another Mac gets GM from its home, with the
+ * link the command carries (docs/devices.md, "Getting GM from this
  * Mac"): `POST` with `{ "code" }`, answered with this app as a gzipped tar
  * of its one bundle. The code must be open and made for a computer that runs
  * work; reading it never spends it, so only `/pair` joins. A computer that
@@ -64,10 +64,10 @@ export const PAIR_BODY_MAX_BYTES = 4 * 1024;
  * key it shows in TLS proves it (docs/devices.md, "Updating over the
  * connection"). That path and body never change across majors, so a
  * computer on any version from `WORK_UPDATE_SINCE` on gets the home's
- * Firstmate. A refusal is `/pair`'s, with the same statuses, or 404 `none`
+ * GM. A refusal is `/pair`'s, with the same statuses, or 404 `none`
  * from a home that cannot send itself.
  */
-export const FETCH_APP_PATH = "/firstmate";
+export const FETCH_APP_PATH = "/gm";
 
 /**
  * Where a computer that runs work, already on the home's list, gets the
@@ -90,9 +90,9 @@ export const fetchAppRequestSchema = z.strictObject({
   /** The code of the link a command carries; absent from a computer already on the list. */
   code: z.string().regex(KEY_TEXT_PATTERN).optional(),
   /**
-   * The system and chip the asking computer runs (docs/devices.md, "Firstmate
+   * The system and chip the asking computer runs (docs/devices.md, "GM
    * for another system"), from protocol `FETCH_APP_SYSTEM_SINCE` on: the home
-   * answers the Firstmate published for them at its own version, or its own
+   * answers the GM published for them at its own version, or its own
    * when it is that system's. A computer that names neither gets the home's
    * own, as before; one that names a system the home cannot send is `none`.
    */
@@ -109,7 +109,7 @@ export const fetchAppRequestSchema = z.strictObject({
   /**
    * Asks only whether the code is still open, and sends nothing (from
    * protocol 8.15): the home answers 204, or the same refusal. A command
-   * asks it before it downloads Firstmate from its published release
+   * asks it before it downloads GM from its published release
    * (docs/devices.md, "Joining by a command"), and only this home's own
    * command does, so no older home is ever asked it.
    */
@@ -158,7 +158,7 @@ export type DeviceUser = z.infer<typeof deviceUserSchema>;
 /**
  * What a device sends to `/pair`: the link's code, the kind it is, its own
  * label, and - for a computer that runs work, which must say it - the user
- * it runs as (`deviceUserSchema`, docs/helper.md), and what it found there.
+ * it runs as (`deviceUserSchema`, docs/work-mode.md), and what it found there.
  * The home keeps the name. `again`: a
  * device already on the list finds its home where the link says it is now,
  * showing the key it was paired with (docs/devices.md, "Finding the home
@@ -184,7 +184,7 @@ export const pairRequestSchema = z.strictObject({
    */
   system: deviceSystemSchema.optional(),
   /**
-   * A computer that already hosts its own first mate, or runs work for
+   * A computer that already hosts its own GM, or runs work for
    * another, joins as one that only controls, whatever the link was made for
    * (docs/devices.md, "A computer that only controls"). An older home refuses
    * the field as malformed before spending the link, and the computer then
@@ -209,7 +209,7 @@ export type PairGrant = z.infer<typeof pairGrantSchema>;
  * Why `/pair` refused, with the status each answers as. Only a link used
  * well is spent: every refusal leaves it as it was. `same-user`: a computer
  * that runs work dialed from this Mac as the macOS user the home itself runs
- * as, which would give its work the captain's own files (docs/helper.md).
+ * as, which would give its work the person's own files (docs/work-mode.md).
  * `removed`: a device finding its home again showed a key the list no
  * longer holds, because the home removed it while it was out of reach.
  */
@@ -267,9 +267,9 @@ export const CONNECTION_PORT = 47_623;
 
 /**
  * The local door (docs/connection.md, "The local door"): how a client on the
- * first mate's own computer, as its own account, reaches the connection with
+ * GM's own computer, as its own account, reaches the connection with
  * no pairing - the window there, and any second local client. The connection
- * listens on a loopback port of its own while the first mate runs, and
+ * listens on a loopback port of its own while the GM runs, and
  * writes that address, the pin of the door's own TLS key and a key into
  * this folder of its data (0700, each file 0600). Reading the key is the permission: only
  * this account can. The key travels in this header on the upgrade.
@@ -310,7 +310,7 @@ const versionSchema = z.string().regex(/^\d+\.\d+\.\d+$/);
  * it reads nothing from it. A device that knows no such channel ignores it,
  * as it does any push it does not read.
  */
-export const REPLACED_PUSH_CHANNEL = "inf:replaced";
+export const REPLACED_PUSH_CHANNEL = "gm:replaced";
 
 /**
  * The contract change by which a phone says how long its catch-up took
@@ -334,7 +334,7 @@ export const DEVICE_ABILITIES = "device-abilities";
  * The live push that tells a computer's work its own switches again when
  * either changes (`device-abilities`), as its welcome's `abilities` did.
  */
-export const OWN_ABILITIES_LIVE = "inf:devices:own-abilities";
+export const OWN_ABILITIES_LIVE = "gm:devices:own-abilities";
 /** A computer's own switches, as its work hears them: may it control, and may it be given work. */
 export const ownAbilitiesSchema = z.strictObject({ control: z.boolean(), work: z.boolean() });
 export type OwnAbilities = z.infer<typeof ownAbilitiesSchema>;
@@ -347,11 +347,10 @@ export const connectionCursorSchema = z.strictObject({
 export type ConnectionCursor = z.infer<typeof connectionCursorSchema>;
 
 /**
- * The spellings of channel names a side reads (`@shared/codeNames`; the
- * HeyGM rename, docs/connection.md "Two spellings"): `fm` for
- * `inf:cards`, `inf` for `inf:cards`. Each side writes a name in its own
- * spelling when the other reads it, and in `fm` otherwise; a side that says
- * nothing reads only `fm`. Open strings, so a later spelling still parses.
+ * The spellings of channel names a side reads (`@shared/codeNames`;
+ * docs/connection.md "Two spellings"): `gm` for `gm:cards`. Each side writes a name in its own
+ * spelling when the other reads it, and in `gm` otherwise; a side that says
+ * nothing reads only `gm`. Open strings, so a later spelling still parses.
  */
 const spellingsSchema = z.array(z.string().min(1).max(32)).max(16).optional();
 
@@ -416,9 +415,9 @@ const invokeFrameSchema = z.object({
  * A request's arguments as an `invoke` frame carries them. JSON writes an
  * empty (undefined) array item as null, and a contract's optional last
  * argument refuses null, so the empty ones at the end are left off, as the
- * window's own call leaves them off (INF-3153). An empty argument before a
+ * window's own call leaves them off. An empty argument before a
  * given one still goes as null, which JSON has no other way to write, so
- * that request's contract reads null there as absent (INF-3159).
+ * that request's contract reads null there as absent.
  */
 export function invokeArgs(args: unknown): unknown {
   if (!Array.isArray(args)) return args;
@@ -466,7 +465,7 @@ export const clientFrameSchema = z.union([
       /** The contract version the device speaks (`PROTOCOL_VERSION`); the version rule reads its major. */
       protocolVersion: versionSchema,
       /**
-       * The version of Firstmate the device runs, the app's own, which the
+       * The version of GM the device runs, the app's own, which the
        * home says in Settings -> Devices when it is not its own
        * (docs/devices.md, "Another version"). Absent from a device too old
        * to say it.
@@ -474,7 +473,7 @@ export const clientFrameSchema = z.union([
       appVersion: z.string().min(1).max(64).optional(),
       /**
        * A computer that runs work went back to the copy it kept, because the
-       * one an update brought did not reach the home (docs/helper.md, "A copy
+       * one an update brought did not reach the home (docs/work-mode.md, "A copy
        * that does not start"), which is the home's own version, the one it
        * sent. Said until the home has heard it.
        */
@@ -505,7 +504,7 @@ export const clientFrameSchema = z.union([
       cursor: connectionCursorSchema.optional(),
       /**
        * A computer's join dials once only to hear the home's name
-       * (docs/helper.md, "Joining"): the home welcomes it, and counts
+       * (docs/work-mode.md, "Joining"): the home welcomes it, and counts
        * nothing of it as that computer in reach, so Devices can tell a
        * computer whose work never reached the home since it joined.
        */
@@ -513,7 +512,7 @@ export const clientFrameSchema = z.union([
       automaticStartup: automaticStartupSchema.optional(),
       /**
        * What this connection of the device does (docs/connection.md,
-       * "Hello"): `view`, Firstmate open there controlling this one, or
+       * "Hello"): `view`, GM open there controlling this one, or
        * `work`, its work. A Mac that does both says it on each; absent, a
        * device does what its kind does, and a Mac its work.
        */
@@ -587,9 +586,9 @@ export const homeFrameSchema = z.union([
     /** Authenticated routing alternatives; absent on an older home. */
     addresses: z.array(dialAddressSchema).optional(),
     /**
-     * Which home of its record this is: 1 until the first mate moves to
+     * Which home of its record this is: 1 until the GM moves to
      * another computer, then one more at each move (`home-move`,
-     * docs/devices.md "Moving the first mate"). A device that heard a higher
+     * docs/devices.md "Moving the GM"). A device that heard a higher
      * number refuses this home. Absent on a home from before, read as 1.
      */
     homeNumber: z.number().int().positive().optional(),
@@ -610,7 +609,7 @@ export const homeFrameSchema = z.union([
     /**
      * For a computer that runs work alone: whether its version may take new
      * work from this home, which needs the same major (`takesWork`,
-     * docs/helper.md). Absent for a view.
+     * docs/work-mode.md). Absent for a view.
      */
     takesWork: z.boolean().optional(),
     /**
@@ -622,7 +621,7 @@ export const homeFrameSchema = z.union([
     /**
      * For a computer that runs work: whether it runs on the home's own Mac,
      * as the home found where it joined from (`onThisMac` on its list), which
-     * decides the priority its work runs at (docs/helper.md, "In the
+     * decides the priority its work runs at (docs/work-mode.md, "In the
      * background"). Absent for a view, and while the home's list does not
      * say (protocol 9.1).
      */
@@ -650,7 +649,7 @@ export const homeFrameSchema = z.union([
     channel: z.string(),
     payload: z.unknown(),
     /**
-     * On an `inf:event` push whose event changes what Activity holds
+     * On an `gm:event` push whose event changes what Activity holds
      * (`changesFeed`, `src/shared/feed.ts`), from a home with
      * `feed-push-stamp`; absent on every other push.
      */
@@ -685,7 +684,7 @@ export const homeFrameSchema = z.union([
   z.object({ t: z.literal("unpaired") }),
   /**
    * To a window whose hello listed `device-abilities`, once its computer's
-   * Can control your first mate went off (docs/devices.md, "What a computer
+   * Can control your GM went off (docs/devices.md, "What a computer
    * can do"): the last frame it is sent, before the `controlOff` close. It
    * stays on the list and stops dialing as a window until told control is on.
    */
@@ -705,7 +704,7 @@ export const CONNECTION_CLOSE = {
   protocol: 4400,
   unpaired: 4401,
   /**
-   * A window of a computer that may no longer control this first mate, to a
+   * A window of a computer that may no longer control this GM, to a
    * window whose hello listed `device-abilities`; an older one gets
    * `protocol`. Neither is `unpaired`, which makes a computer forget its key.
    */

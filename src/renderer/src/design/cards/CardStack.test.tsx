@@ -3,8 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { CardStack } from "./CardStack";
 
-// INF-8231 gap 6, the captain's pick "Change the code: the Mac stops after one pass too", as the
-// phone's "N new" goes away once it has shown each new card (docs/ios.md, INF-7399).
+// The person's pick "Change the code: the Mac stops after one pass too", as the
+// phone's "N new" goes away once it has shown each new card (docs/ios.md).
 describe('the pager\'s "N new" badge', () => {
   const pager = (props: Parameters<typeof CardStack>[0]) =>
     renderToStaticMarkup(<CardStack count={4} index={3} onNew={() => {}} {...props} />);

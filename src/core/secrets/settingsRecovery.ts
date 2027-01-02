@@ -206,7 +206,7 @@ export class SecretsRecovery {
   /**
    * Start over where storage needs recovery (docs/secrets.md, "Starting over").
    * For a local choice the owner asks the system to confirm, so no card,
-   * crewmate or phone can start over by itself.
+   * helper or phone can start over by itself.
    */
   async startOver(owner: Owner): Promise<void> {
     if (this.choosingRecovery) {

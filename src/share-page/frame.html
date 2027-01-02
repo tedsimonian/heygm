@@ -10,13 +10,13 @@
       (() => {
         addEventListener("message", function once(event) {
           var data = event.data;
-          if (event.source !== parent || !data || data.infShell !== 1 || typeof data.document !== "string") return;
+          if (event.source !== parent || !data || data.gmShell !== 1 || typeof data.document !== "string") return;
           removeEventListener("message", once);
           document.open();
           document.write(data.document);
           document.close();
         });
-        parent.postMessage({ infShell: 1 }, "*");
+        parent.postMessage({ gmShell: 1 }, "*");
       })();
     </script>
   </head>

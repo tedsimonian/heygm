@@ -27,7 +27,7 @@ import { readUpdateMarker, resolveUpdateChannel, UPDATE_CHANNEL_MARKER } from ".
 import type { UpdateChecker } from "./updateChecker";
 import { createUpdateSaving, type UpdateSaving } from "./updateWork";
 
-/** Native effects live in main; channel, version and consent policy live here (INF-640). */
+/** Native effects live in main; channel, version and consent policy live here. */
 export type MacUpdateOffer = { version: string; releaseUrl: string };
 /** A bounded explanation authored by the host, never a remote error's raw text. */
 export class MacUpdateProblem extends Error {}
@@ -55,7 +55,7 @@ export type MacUpdateDriver = {
     signal: AbortSignal,
   ) => Promise<void>;
   /**
-   * After consent, download and the crew's saved work; owns native
+   * After consent, download and the studio's saved work; owns native
    * signature verification and graceful shutdown, and throws
    * `MacUpdateNotStaged` when the native updater could not stage the
    * archive. It installs `version` alone: the one staged already, or the
@@ -89,7 +89,7 @@ export function createMacUpdateChecker(options: {
   releasesUrl: string;
   openExternal: (url: string) => void | Promise<void>;
   now?: () => number;
-  /** Saves the crew's work before the copy is replaced (`createUpdateSaving`). */
+  /** Saves the studio's work before the copy is replaced (`createUpdateSaving`). */
   saving?: UpdateSaving;
   /** The daily and monthly mark an installed copy's feed read carries; absent, none. */
   activeMarks?: ActiveMarks;
@@ -173,8 +173,7 @@ export function createMacUpdateChecker(options: {
   function persist(): void {
     if (saved) return;
     const marker = readUpdateMarker(options.dataRoot);
-    if (!marker || marker.version || marker.cameThroughOldCask)
-      saveMacUpdateChannel(options.dataRoot, channel);
+    if (!marker || marker.version) saveMacUpdateChannel(options.dataRoot, channel);
     saved = true;
   }
 
@@ -361,7 +360,7 @@ export function createMacUpdateChecker(options: {
       if (consent !== generation || controller.signal.aborted)
         return { ok: false, problem: m.updateChannelLetGo() };
       phase = "installing";
-      // The crew's work stops where nothing is lost before the copy is
+      // The studio's work stops where nothing is lost before the copy is
       // replaced; Update later lets the update go first.
       if (!(await saving.save())) {
         if (consent === generation) phase = alreadyStaged ? "ready" : "idle";

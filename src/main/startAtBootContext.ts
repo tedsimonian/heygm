@@ -1,15 +1,15 @@
 import { existsSync } from "node:fs";
 import { homedir, userInfo } from "node:os";
 import { join } from "node:path";
-import { systemSystemctl } from "@core/helper/background";
-import { appLauncher } from "@core/helper/launcher";
-import { userUnitsDir } from "@core/helper/serviceLifecycle";
-import { powerShellTaskLookup, type Schtasks, windowsAccount } from "@core/helper/windowsTask";
 import { hostEnv } from "@core/hostEnv";
 import { hostPlatform } from "@core/platform";
 import { findOnPath } from "@core/userBin";
+import { systemSystemctl } from "@core/workMode/background";
+import { appLauncher } from "@core/workMode/launcher";
+import { userUnitsDir } from "@core/workMode/serviceLifecycle";
+import { powerShellTaskLookup, type Schtasks, windowsAccount } from "@core/workMode/windowsTask";
 import { runLabelOf } from "@shared/codeNames";
-import { SETTING_PREFIXES, settingFrom } from "@shared/envSettings";
+import { SETTING_PREFIX, settingFrom } from "@shared/envSettings";
 import { ALLOW_UPDATES, ALLOW_UPDATES_LINE, ROOT_UPDATER } from "@shared/passwordFreeUpdates";
 import { app } from "electron";
 import type { StartEntry } from "./besideRun";
@@ -31,12 +31,7 @@ import { ownRunFlavor } from "./workContext";
  * never sets up a real service, and the service it writes carries the
  * settings that chose its data folder; an installed app reads neither.
  */
-const CARRIED = [
-  ...["USER_DATA_DIR", "FOLDER_SPELLING"].flatMap((name) =>
-    SETTING_PREFIXES.map((prefix) => `${prefix}${name}`),
-  ),
-  "PI_OFFLINE",
-];
+const CARRIED = [`${SETTING_PREFIX}USER_DATA_DIR`, "PI_OFFLINE"];
 
 /** What a development run's start entry carries of its environment: the settings that chose its data folder. */
 export function carriedRunEnv(env: NodeJS.ProcessEnv): Record<string, string> {

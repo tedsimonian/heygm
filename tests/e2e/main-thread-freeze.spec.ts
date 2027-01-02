@@ -9,10 +9,9 @@ import { shortTaskTitle } from "../../src/shared/taskTitle";
 import { MERGE_WORDS } from "../../src/shared/vocabulary";
 import { readFreezes, readPasses } from "../helpers/freezeRecord";
 import { scratchDir } from "../helpers/scratchDirs";
-import { type SeedPhases, seedCaptainSizedRecord } from "./captainSizedRecord";
-import { waitForFirstmateIdle } from "./crew";
 import { launchApp, SHORT_TICK } from "./launch";
 import { REACT_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { type SeedPhases, seedPersonSizedRecord } from "./personSizedRecord";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { reportLine, startedLine, taskKey, taskKeys } from "./rails";
@@ -30,30 +29,31 @@ import {
   freezeMerge,
 } from "./scenarios/freezeMerge";
 import { showCard, shownCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { boardEntry, openBoardButton } from "./taskBoard";
 import { typeInto } from "./windowKeys";
 
 /**
- * The freeze journey (INF-2061's approved plan, direction B; built as
- * INF-2068; docs/freeze-recorder.md, "Before a change merges"). It runs the
- * actual app on a record the captain's size with the freeze recorder on,
- * drives the work that repeats - first mate turns, which read the open
- * messages before and after each, a crewmate's start through its first
+ * The freeze journey (an approved plan, direction B; built as
+ * an earlier task; docs/freeze-recorder.md, "Before a change merges"). It runs the
+ * actual app on a record the person's size with the freeze recorder on,
+ * drives the work that repeats - GM turns, which read the open
+ * messages before and after each, a helper's start through its first
  * report, several starts issued together while typing, a merged close
- * whose change declared a required action (INF-4224), the minute passes
+ * whose change declared a required action, the minute passes
  * with the answer-delivery sweep, the task board and typing - and fails,
  * naming the call path, on any stretch of the main
  * thread's own processor time at or over the line.
  *
  * The line counts processor time, never wall time: a busy test computer
  * stretches a freeze's wall time but not the work the main thread did in it
- * (docs/testing.md, the captain's B1 timing rule). A wait on another program uses almost no
+ * (docs/testing.md, the person's B1 timing rule). A wait on another program uses almost no
  * processor time, so the wait check in `pnpm check` covers it instead
  * (scripts/main-thread-waits.ts).
  *
  * Promised result: no recorded stall reaches the line, and no place the app
- * repeats at rest reaches its own limit. Data: the captain's
- * readings (captainSizedRecord.ts), plus the reported nine-start burst and
+ * repeats at rest reaches its own limit. Data: the person's
+ * readings (personSizedRecord.ts), plus the reported nine-start burst and
  * one local-only project whose change merges with a required action.
  * Completion signals: every start and first report, retained window input,
  * and the minute passes the pass record holds.
@@ -62,8 +62,8 @@ import { typeInto } from "./windowKeys";
  */
 
 /**
- * The line, INF-2061's plan: the past freezes a person felt as one (INF-1348,
- * INF-1956, INF-2059) each held the main thread 800 ms or more at a time.
+ * The line, a plan: the past freezes a person felt as one (an earlier task,
+ * an earlier task) each held the main thread 800 ms or more at a time.
  */
 const FREEZE_LINE_CPU_MS = 250;
 /** The local-only project whose change merges with a required action. */
@@ -117,7 +117,7 @@ const passStep = (line: FreezeLine) => {
   return running + unsettled;
 };
 
-test("the main thread never spends 250 ms of its own processor time at once on a record the captain's size", async () => {
+test("the main thread never spends 250 ms of its own processor time at once on a record the person's size", async () => {
   // Seeding 909,810 events and 21,205 tasks through the one writer takes
   // about three minutes on a Mac and longer on a shared runner; the places
   // at rest, passes, turns, starts and the merge take about two more.
@@ -137,7 +137,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
   }, 0);
   let phases: SeedPhases;
   try {
-    ({ phases } = await seedCaptainSizedRecord(userDataDir));
+    ({ phases } = await seedPersonSizedRecord(userDataDir));
   } finally {
     clearInterval(ticker);
   }
@@ -157,7 +157,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
       `[freeze journey] at rest, ${reading.place}: ${reading.cpuMs} ms of processor time at the middle of ${reading.runs} runs, ${reading.longestCpuMs} ms at the longest; ${reading.did}`,
     );
   // The project whose change merges with a required action: local-only, so
-  // the captain's merge click puts it on its own main with no forge.
+  // the person's merge click puts it on its own main with no forge.
   const gaugeDir = join(userDataDir, GAUGE_PROJECT);
   const gitIn = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" });
   gitIn("init", "--initial-branch=main", gaugeDir);
@@ -246,18 +246,18 @@ test("the main thread never spends 250 ms of its own processor time at once on a
       console.log(
         `[freeze journey] the message about ${piece} reached the provider ${Date.now() - saidAt} ms after it was sent`,
       );
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
     }
     console.log(
-      `[freeze journey] the first mate's first request went out ${
+      `[freeze journey] the GM's first request went out ${
         firstRequestAt === undefined ? "never" : `${firstRequestAt - launchedAt} ms`
       } after the app started`,
     );
-    // Starting a crewmate and opening it (INF-2297, the captain's "Starting a
+    // Starting a helper and opening it (the person's "Starting a
     // task froze the app for half a second"): every start-path stall the
-    // captain's record held - preparing the first turn, the brief's inbox
-    // row, reading the app's source as the crewmate opens and choosing its
-    // model - ran between the first mate's spawn and the crewmate's first
+    // person's record held - preparing the first turn, the brief's inbox
+    // row, reading the app's source as the helper opens and choosing its
+    // model - ran between the GM's spawn and the helper's first
     // report, which comes after its first turn opened.
     const started = "Measure how the open messages are going";
     step("while a helper started and opened");
@@ -265,8 +265,8 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     const startedKey = await taskKey(page, started);
     await expect(startedLine(page, startedKey).first()).toBeVisible({ timeout: 30_000 });
     await expect(reportLine(page, startedKey).first()).toBeVisible({ timeout: 30_000 });
-    await waitForFirstmateIdle(page);
-    // The captain's several-start case: all requests come from one first-mate
+    await waitForGmIdle(page);
+    // The person's several-start case: all requests come from one gm
     // turn, not nine sequential asks. The same recorder covers their complete
     // start paths while the window also accepts a draft, without a timing sleep.
     if (!app.mockProvider) throw new Error("The freeze burst needs its scripted provider");
@@ -276,7 +276,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     );
     await say(page, FREEZE_BURST_WORDS);
     const draft = "How are the session audits coming along";
-    // One board read per try finds all nine tasks (INF-3453): nine reads at
+    // One board read per try finds all nine tasks: nine reads at
     // once, each a copy of the whole record's board, were the burst's own
     // largest stalls on hosted Linux, the journey measuring itself.
     const [burstKeys] = await Promise.all([
@@ -297,7 +297,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
       })(),
     ]);
     await expect.poll(() => burst.outcome().state).toBe("closed");
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     // The intermittent failure was two rejected Git starts, not a measured
     // freeze: one add read another's unfinished commondir. Keep all nine
     // start/report assertions, and verify their actual isolated checkouts too.
@@ -315,21 +315,21 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     }
     console.log(
       JSON.stringify({
-        scenario: "concurrent crewmate starts",
+        scenario: "concurrent helper starts",
         startedAndReported: burstKeys,
         isolatedCheckouts: worktrees,
         windowDraft: draft,
       }),
     );
-    // A merged close whose change declared a required action (INF-4224):
-    // on the captain's record its step that files the action's task read
+    // A merged close whose change declared a required action:
+    // on the person's record its step that files the action's task read
     // every task and held the main thread 491 ms.
     const gauge = `${GAUGE_PROJECT} ${FREEZE_MERGE_MARKER}`;
     await say(page, `${SPAWN_PROMPT_MARKER} ${gauge}`);
     const gaugeKey = await taskKey(page, gauge);
     // The burst's own cards stack ahead of the merge card, so the walk
     // pages to it once it has joined the stack.
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await expect(() => showCard(page, FREEZE_MERGE_TITLE)).toPass({ timeout: 60_000 });
     const mergeCard = shownCard(page, FREEZE_MERGE_TITLE);
     step("while a change with a required action merged");
@@ -350,7 +350,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
         { timeout: 30_000 },
       )
       .toBe("done");
-    // The close filed the captain's action as a task of its own.
+    // The close filed the person's action as a task of its own.
     const filed = shortTaskTitle(FREEZE_MERGE_ACTION.title);
     await expect
       .poll(() =>
@@ -376,7 +376,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
       .toBeGreaterThanOrEqual(MINUTE_PASSES);
 
     let incidents = readFreezes(recordPath);
-    // INF-2205: wait for the recording to finish, not for a guessed CPU
+    // Wait for the recording to finish, not for a guessed CPU
     // reading. An interrupted incident cannot count as zero work.
     await expect
       .poll(() => {
@@ -419,7 +419,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     // The minute's passes name themselves, which a stall the recorder could
     // not name needs (docs/architecture.md, "[ticker] <name>").
     for (const pass of slowPasses) console.log(`[freeze journey] ${pass}`);
-    // The captain's pick on INF-4076, "Start timing each minute-pass step":
+    // The person's pick on an earlier task, "Start timing each minute-pass step":
     // each pass's steps are timed, the work they set off included, and the
     // record holds a line for every pass but the one still collecting.
     await expect

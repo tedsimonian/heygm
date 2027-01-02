@@ -3,7 +3,7 @@ import { openDatabase } from "../../../src/core/storage/db";
 import type { HomeRead } from "../browserFreshHome";
 
 const ID = "card-cursor-blank-gap";
-export const asked: HomeRead[] = [["inf:cards:thread", [ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [ID]]];
 
 export const CURSOR_BLANK_GAP_TITLE = "Repair merges on its own";
 
@@ -28,8 +28,8 @@ export default async function seed(userDataDir: string): Promise<void> {
   try {
     new CardStore(db).upsert({
       id: ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       title: CURSOR_BLANK_GAP_TITLE,
       body: BODY,
       actions: [{ id: "done", label: "Got it", variant: "primary", default: true }],

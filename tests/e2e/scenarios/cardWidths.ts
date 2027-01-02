@@ -2,8 +2,8 @@ import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import type { Scenario } from "../mockProvider";
 
 /**
- * Marker prompt (card width, the captain's Q5 to Q7 A of 2026-09-28): the
- * mock crewmate emits three notes the host sizes three ways - prose alone
+ * Marker prompt (card width, the person's Q5 to Q7 A of 2026-09-28): the
+ * mock helper emits three notes the host sizes three ways - prose alone
  * (regular), a five-column table beside a long paragraph and a 510-unit
  * figure (wide, from the body's own facts), and a plain body carrying the
  * author's full hint (`tests/e2e/card-width.spec.ts`).
@@ -85,8 +85,8 @@ function widthCardToolCalls(): ScriptedCall[] {
 
 export const cardWidths: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (isFirstmate || !wantsStream || hasToolResults) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (isGm || !wantsStream || hasToolResults) return undefined;
     if (latestUserTail.includes(CARD_VIEWPORT_PROMPT_MARKER))
       return { calls: viewportCardToolCalls() };
     if (latestUserTail.includes(CARD_WIDTH_PROMPT_MARKER)) return { calls: widthCardToolCalls() };

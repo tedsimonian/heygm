@@ -12,7 +12,7 @@ import { isPanelHidden, type Layout, PANEL_PROJECTS_MAX } from "./preferences";
 
 /**
  * Settings → Panels' move, hide, show, More pick and reset of one panel: one
- * line over the one saved arrangement (docs/primitives/app-actions.md, INF-2344).
+ * line over the one saved arrangement (docs/primitives/app-actions.md).
  */
 export const panelLines = {
   panel: {
@@ -42,8 +42,8 @@ export const panelLines = {
           ],
     area: "panels",
     tier: "asked",
-    change: "inf:settings:layout:set",
-    current: "inf:settings:layout:get",
+    change: "gm:settings:layout:set",
+    current: "gm:settings:layout:get",
     value: z
       .strictObject({
         surface: z.string().trim().min(1).max(64).optional(),
@@ -62,7 +62,7 @@ export const panelLines = {
         reset: z.literal(true).optional(),
       })
       .refine((v) => (v.reset === true) !== (v.surface !== undefined), {
-        // i18n-exempt: served to the first mate, a model, never shown
+        // i18n-exempt: served to the GM, a model, never shown
         message: "panel takes a surface, or reset alone",
       })
       .refine(
@@ -75,11 +75,11 @@ export const panelLines = {
           v.visible !== undefined ||
           v.pick !== undefined ||
           v.projects !== undefined,
-        // i18n-exempt: served to the first mate, a model, never shown
+        // i18n-exempt: served to the GM, a model, never shown
         { message: "panel needs rail, position, above, below, visible, pick or projects" },
       )
       .refine((v) => v.reset === undefined || Object.keys(v).every((key) => key === "reset"), {
-        // i18n-exempt: served to the first mate, a model, never shown
+        // i18n-exempt: served to the GM, a model, never shown
         message: "reset takes nothing else",
       })
       .refine(
@@ -89,24 +89,24 @@ export const panelLines = {
             v.position === undefined &&
             v.above === undefined &&
             v.below === undefined),
-        // i18n-exempt: served to the first mate, a model, never shown
+        // i18n-exempt: served to the GM, a model, never shown
         { message: "pick moves the panel itself; leave out rail, position, above and below" },
       )
       .refine((v) => v.above === undefined || v.below === undefined, {
-        // i18n-exempt: served to the first mate, a model, never shown
+        // i18n-exempt: served to the GM, a model, never shown
         message: "panel takes above or below, not both",
       })
       .refine(
         (v) =>
           (v.above === undefined && v.below === undefined) ||
           (v.rail === undefined && v.position === undefined),
-        // i18n-exempt: served to the first mate, a model, never shown
+        // i18n-exempt: served to the GM, a model, never shown
         { message: "above or below already names the rail and position; leave those out" },
       ),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Move, hide or show one panel by its surface id when asked. rail and position move it to that slot's middle; above or below put it just above or below another panel; pick is a full rail's More pick, which moves it to its slot's edge and keeps its header on screen. projects is the projects it shows in, each by id, key or name, or \"all\" for every project (the default): while the window is focused on another project it leaves its rail. A new panel's build asks you for the projects the user's words named once it is placed: set exactly those, never ones read from what the panel shows. reset alone puts every panel back where it asks to be, as Settings → Look and sound' Reset to defaults; shown, hidden, collapsed and projects stay. Removal stays in personalize.",
     // actionRequest resolves the surface, the panel it goes next to and
-    // every surface before adapting (INF-2344: one saved arrangement).
+    // every surface before adapting (one saved arrangement).
     toRequest: (v, c) => {
       type Surface = {
         id: string;

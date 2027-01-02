@@ -4,13 +4,13 @@ import { SIGNED_BUILD_STEP } from "../scripts/installer-reuse";
 import { SIGNING_TEAMS } from "../scripts/release-signing-team.ts";
 import { loadYamlFile, read, workflowString, workflowValue } from "./helpers/releaseWorkflows";
 
-// INF-2267: portable workflow contracts keep the integration cohort and its isolation;
+// Portable workflow contracts keep the integration cohort and its isolation;
 // native executable and bundle checks remain in the Mac-listed release-contract file.
 
 // Preserve the original release-contract budget; discovery keeps its explicit budget.
 vi.setConfig({ testTimeout: 10_000 });
 
-// Captain's "Prepare reuse": selecting old copies must skip the signing job,
+// Person's "Prepare reuse": selecting old copies must skip the signing job,
 // not skip either installed-check job or silently select a fresh build.
 it("selects only the complete installed checks for reuse, without a signing job", () => {
   type Job = {
@@ -87,7 +87,7 @@ it("selects only the complete installed checks for reuse, without a signing job"
   ).toBe(false);
 });
 
-// DOP-42 supplies the virtual-only label for INF-643's approved signed rerun.
+// DOP-42 supplies the virtual-only label for an earlier task's approved signed rerun.
 // A real-Mac setting cannot redirect these.
 it("keeps installer verification on the selected disposable runners", () => {
   const { jobs } = loadYamlFile(".github/upstream-workflows/mac-installer.yml") as {
@@ -106,8 +106,8 @@ it("keeps installer verification on the selected disposable runners", () => {
   );
 });
 
-// INF-1900 direction D: the release's update check runs in a disposable
-// Apple silicon Mac. The captain: Intel is a best-effort side effect, with no
+// The release's update check runs in a disposable
+// Apple silicon Mac. The person: Intel is a best-effort side effect, with no
 // hosted Mac runs.
 it("runs the update check on Apple silicon only", () => {
   const { jobs } = loadYamlFile(".github/upstream-workflows/mac-update.yml") as {
@@ -128,7 +128,7 @@ it("runs the update check on Apple silicon only", () => {
   ]);
 });
 
-// INF-5571: the captain chose "Apple silicon only" for the signed installer
+// The person chose "Apple silicon only" for the signed installer
 // check, so every caller - a release and a request alike - runs one installed
 // check, on Apple silicon, and no Intel Mac.
 it("runs the installed check on Apple silicon only, for every caller", () => {
@@ -149,14 +149,14 @@ it("runs the installed check on Apple silicon only, for every caller", () => {
 });
 
 describe("the Linux packages", () => {
-  // INF-2163's retention change, which the captain started: a failed phone
+  // An earlier task's retention change, which the person started: a failed phone
   // check keeps its result bundles 1 day, a recording run 3.
   it("keeps a failed phone check's bundles 1 day", () => {
     type Step = { if?: string; uses?: string; with?: Record<string, unknown> };
     const phone = loadYamlFile(".github/upstream-workflows/phone.yml") as {
       jobs: Record<string, { steps?: Step[] }>;
     };
-    // A device's job may name its uploads by its matrix device (INF-2970's fix 1), and the shared
+    // A device's job may name its uploads by its matrix device, and the shared
     // app build by its run attempt, so each name is read as the iPhone's first attempt reads it;
     // the bundles are the upload the gathering job's phone-results* pattern collects.
     const bundles = Object.values(phone.jobs)
@@ -175,7 +175,7 @@ describe("the Linux packages", () => {
     expect([days(false), days(true)]).toEqual([1, 3]);
   });
 
-  // INF-2834's chosen fix: every push to a pull request re-ran every package
+  // An earlier task's chosen fix: every push to a pull request re-ran every package
   // check, so no pull request starts it; a task requests it once, at its
   // final version, as it requests its edited journeys.
   it("runs only on request or inside a release, never on a pull request", () => {
@@ -202,9 +202,9 @@ describe("the Linux packages", () => {
     const upload = workflow.jobs.build?.steps.find((step) =>
       step.uses?.startsWith("actions/upload-artifact"),
     );
-    // INF-1838: keep the same-run package handoff, not weeks of large binaries.
-    // INF-2163's retention change: a pull request's packages 1 day, a release's 3.
-    // Since INF-2834 a pull request's packages come from its task's request.
+    // Keep the same-run package handoff, not weeks of large binaries.
+    // An earlier task's retention change: a pull request's packages 1 day, a release's 3.
+    // Since an earlier task a pull request's packages come from its task's request.
     expect(upload?.with?.name).toBe("linux-packages");
     const kept = (inputs: Record<string, string>) =>
       workflowValue(String(upload?.with?.["retention-days"]), { inputs });

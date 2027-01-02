@@ -4,12 +4,12 @@ import { card, DECIDE } from "../app/storeTestKit";
 import { dockedCardOf, dockedRequestShown } from "./browserRequest";
 
 /**
- * The docked request leads with its steps: the captain chose to leave its
+ * The docked request leads with its steps: the person chose to leave its
  * "You asked" line off, since the column's room after a reply held only the
- * title and that line (INF-4587).
+ * title and that line.
  */
 describe("dockedRequestShown", () => {
-  it("draws the crewmate's words without the You asked line or its choices", () => {
+  it("draws the helper's words without the You asked line or its choices", () => {
     const request = card({
       id: "sign-in",
       status: "ready",
@@ -28,7 +28,7 @@ const door = (overrides: Partial<Card> = {}): Card =>
     id: "try",
     status: "ready",
     actions: DECIDE,
-    author: "crewmate",
+    author: "helper",
     taskId: "t1",
     attachment: { kind: "browser", label: "Try it", taskId: "t1", session: "run-1", generation: 2 },
     ...overrides,
@@ -37,7 +37,7 @@ const request = card({
   id: "ask",
   status: "ready",
   actions: DECIDE,
-  author: "crewmate",
+  author: "helper",
   taskId: "t1",
   attachment: {
     kind: "browser",
@@ -48,17 +48,17 @@ const request = card({
     handoff: true,
   },
 });
-const raised = card({ id: "changed", status: "ready", author: "crewmate", taskId: "t1" });
-/** Its crewmate ended it: it no longer docks. */
+const raised = card({ id: "changed", status: "ready", author: "helper", taskId: "t1" });
+/** Its helper ended it: it no longer docks. */
 const ENDED: NonNullable<Card["ended"]> = {
-  by: "crewmate",
+  by: "helper",
   at: 3,
   line: "Its helper ended this card.",
 };
 const fromDoor = { cardId: "try", session: "run-1", generation: 2 };
 
 /**
- * INF-4578's direction A, piece 3: a card that opens the browser through its
+ * Piece 3: a card that opens the browser through its
  * own button docks beside the page, and so does a card the task raises
  * while the Browser tab is shown.
  */

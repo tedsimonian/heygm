@@ -8,7 +8,13 @@ Names, computer names, user names, a user name at a computer's local name (`sam@
 
 `src/shared/privateDetails.ts` is the one list of private details the app finds, read by every part that needs one:
 
-- `PrivateDetailFinder` finds what a shared card's page hides (`docs/card-links.md`, "The Share panel"): paths, emails, network addresses, local network names and the first mate's computers' names, and keys by `KEY_FORMATS` (`src/shared/keyFormats.ts`).
+- `PrivateDetailFinder` finds what a shared card's page hides (`docs/card-links.md`,
+  "The Share panel"):
+  paths,
+  emails,
+  network addresses,
+  local network names and the GM's computers' names,
+  and keys by `KEY_FORMATS` (`src/shared/keyFormats.ts`).
   A computer's name is found however its apostrophe is written: macOS names a computer `Sam’s MacBook Pro`, a keyboard types `Sam's MacBook Pro`, and a card's script may write `Sam\'s MacBook Pro`.
   Words an author hides in the Share panel are found the same way (`writtenEitherWay`): with `O'Brien` typed, `O’Brien` is hidden too.
   Task search and the `/feedback` guard read apostrophes and quotes by the same rule (`plainQuotes`, `src/shared/searchText.ts`).
@@ -28,7 +34,7 @@ Each ends in a letter, so the word after it would read as the rest of a longer w
 `AFTER_CODE` (`src/shared/writtenCodes.ts`) says where such a code ends, and every reader of a key, a numbered address or a computer's name takes a word there as a start.
 A color code's escape character may stand there as it is, be written out as code writes it (`\u001b[90m`) or be lost (`[90m`).
 
-Every counted kind is found by its form, so the screen needs no list of identifiers from the first mate's computer.
+Every counted kind is found by its form, so the screen needs no list of identifiers from the GM's computer.
 
 ### Where a path starts
 
@@ -77,16 +83,19 @@ The Share panel's preview shows what is hidden, and its author can hide more wor
 
 ## Bars
 
-While details are hidden, each one sits under a bar: the `inf-private` CSS Custom Highlight (`src/renderer/src/app/private.css`), drawn in `--fg-3` over transparent words.
+While details are hidden, each one sits under a bar: the `gm-private` CSS Custom Highlight (`src/renderer/src/app/private.css`), drawn in `--fg-3` over transparent words.
 The bar changes only the drawing, never the markup, so copying, selecting and screen readers keep the real words.
-A figure's text (SVG) draws its fill whatever a highlight's color says, so the figure's text element holding a hidden detail (its `<text>`, or the `<tspan>` the detail sits in) also carries `data-inf-private-figure`, which draws none of that element's words until the detail shows.
+A figure's text (SVG) draws its fill whatever a highlight's color says,
+so the figure's text element holding a hidden detail (its `<text>`,
+or the `<tspan>` the detail sits in) also carries `data-gm-private-figure`,
+which draws none of that element's words until the detail shows.
 The bars sit above Find's own highlights.
 
 `privateOnScreen.ts` reads the window: the shell, Settings, the rails and the card overlay.
 Each card's page and each panel reads its own document the same way, through the frame bridge (`FRAME_PRIVATE_SCRIPT`, `src/shared/plugins/framePrivateScript.ts`), from the same patterns.
 Both read a change to the page in a `MutationObserver` callback, which runs before the next frame is drawn, so no frame shows a detail that just arrived.
 
-A desktop window's frame is born hiding: its document carries `data-inf-private` from its first words, before the host says anything.
+A desktop window's frame is born hiding: its document carries `data-gm-private` from its first words, before the host says anything.
 The host's `theme` message then carries the window's choice and the words its labels say (`FramePrivacy`).
 A frame born without the attribute, such as a shared card's public page or a phone's card, hides nothing.
 

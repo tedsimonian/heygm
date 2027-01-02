@@ -3,38 +3,38 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   METER_RISK,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { stageChangePresentation } from "../pi/changePresentation";
 import { type ChangeDelivery, createChangeDelivery } from "./changeDelivery";
 import { ChangePresentations } from "./changePresentations";
 import { LOCAL_BRANCH_WORDS } from "./changePublication";
 import { REBUILD_WORDS } from "./changeRebuild";
-import type { CrewmateSpec } from "./crewSession";
+import type { HelperSpec } from "./studioSession";
 
-// Intent: outside report #1119, reproduced by INF-12577 and fixed by INF-12904's goal: "Let
+// Intent: outside report #1119, reproduced by an earlier task and fixed by an earlier task's goal: "Let
 // check_change rebuild move a local-only task's branch, and make prepare_change and the local
 // merge card name a mismatch between the checked-out branch and the task's branch." The
-// reporter's crewmate moved a local-only task's work onto a newer release on a new branch:
+// reporter's helper moved a local-only task's work onto a newer release on a new branch:
 // prepare_change saved a story the merge card never read, the merge card's refusal named no
 // branch, and the rebuild declaration answered that the task has no CI to check.
 //
-// The change delivery is wired as homeCrew.ts and homeChangeDelivery.ts wire it, over real git
+// The change delivery is wired as homeStudio.ts and homeChangeDelivery.ts wire it, over real git
 // in a project set to merge locally; no forge is ever read for such a task.
 
 // Real git, not about the utility-QoS clamp (tests/helpers/unclampedQos.ts).
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 // The first case chains a start, real git, a move and a local merge: 1.6 s at its fastest
 // (docs/test-cohorts.md).
@@ -46,13 +46,13 @@ const evidence = "Rebuilt the meter fix on the newer main instead of rebasing th
 
 /** A task of a project that merges locally, started on its own branch in a real working copy. */
 async function localTask(automatic = false) {
-  const crewmate = fakeCrewmate();
+  const helper = fakeHelper();
   let delivery: ChangeDelivery | undefined;
   const service = () => {
     if (!delivery) throw new Error("The change delivery is wired after the harness.");
     return delivery;
   };
-  const at = setup(crewmate, {
+  const at = setup(helper, {
     realWorkspace: true,
     prepareChange: (id, input) => service().publication.preparePresentation(id, input),
     openChange: (id, input) => service().publication.open(id, input),
@@ -60,7 +60,7 @@ async function localTask(automatic = false) {
     completionPresentation: (id, revision, selected) =>
       service().publication.completionPresentation(id, revision, selected),
     validateLocalStory: (id) => service().publication.validateLocalStory(id),
-    checkChange: (id, input) => service().checkTool.checkForCrew(id, input),
+    checkChange: (id, input) => service().checkTool.checkForStudio(id, input),
     checkCi: (id) => service().checks.readForOffer(id),
   });
   // Work that merges locally reaches no forge: every ask for one is kept here.
@@ -94,7 +94,7 @@ async function localTask(automatic = false) {
   const record = at.tasks.get(taskId);
   const worktree = record?.worktreeDir;
   const own = record?.branch;
-  const spec = at.specs[0] as CrewmateSpec | undefined;
+  const spec = at.specs[0] as HelperSpec | undefined;
   if (!worktree || !own || !spec) throw new Error("The task started with no working copy.");
   const git = (cwd: string, ...args: string[]) =>
     execFileSync("git", ["-C", cwd, "-c", "user.name=T", "-c", "user.email=t@l", ...args], {
@@ -150,7 +150,7 @@ async function localTask(automatic = false) {
   );
   return {
     at,
-    crewmate,
+    helper,
     taskId,
     dir,
     worktree,
@@ -187,7 +187,7 @@ async function parked(lab: LocalTask): Promise<void> {
   expect(workspace.pooledTrees()).toHaveLength(1);
 }
 
-/** main gains a newer release, and the crewmate brings its work onto it on a new branch. */
+/** main gains a newer release, and the helper brings its work onto it on a new branch. */
 function rebuildOnNewerMain(lab: LocalTask): { newMain: string; newHead: string } {
   const { git, dir, worktree, commit, oldHead } = lab;
   const newMain = commit(dir, "release.txt", "0.8.18\n", "chore(release): newer release");
@@ -200,7 +200,7 @@ describe("a task that merges locally, rebuilt on a new branch (#1119)", () => {
   it("names both branches until the rebuild is declared, then shows its merge card and lands the new branch", async () => {
     const lab = await localTask();
     const { at, taskId, own, dir, worktree, git } = lab;
-    // A story on the task's own branch first, as the reporter's crewmate may have had.
+    // A story on the task's own branch first, as the reporter's helper may have had.
     expect(await lab.prepare(lab.start, lab.oldHead)).toContain("Prepared presentation 1");
     const { newMain, newHead } = rebuildOnNewerMain(lab);
 
@@ -237,8 +237,8 @@ describe("a task that merges locally, rebuilt on a new branch (#1119)", () => {
     const card = at.cards().find((entry) => entry.title === TITLE) as Card;
     expect(card.actions.filter((action) => action.effect?.kind === "merge")).toHaveLength(1);
 
-    // The captain's click lands the rebuilt branch in the project's main branch.
-    lab.crewmate.finishPrompt();
+    // The person's click lands the rebuilt branch in the project's main branch.
+    lab.helper.finishPrompt();
     await tick();
     at.supervisor.cardActions.act(card.id, "merge");
     await vi.waitFor(() =>
@@ -280,7 +280,7 @@ describe("local merge conflict repair", () => {
   for (const automatic of [false, true]) {
     it(`hands the ${automatic ? "automatic merge" : "press"} to the author once and lands only a fresh offer`, async () => {
       const lab = await localTask(automatic);
-      const { at, taskId, dir, worktree, git, crewmate, oldHead } = lab;
+      const { at, taskId, dir, worktree, git, helper, oldHead } = lab;
       const offers = () =>
         at
           .cards()
@@ -289,7 +289,7 @@ describe("local merge conflict repair", () => {
               card.taskId === taskId && card.actions.some((a) => a.effect?.kind === "merge"),
           );
       const repairs = () =>
-        [...crewmate.promptCalls, ...crewmate.steer.mock.calls.map(([text]) => text)].filter(
+        [...helper.promptCalls, ...helper.steer.mock.calls.map(([text]) => text)].filter(
           (text) => text.includes(oldHead) && text.includes("conflictRepair"),
         );
       expect(await lab.prepare(lab.start, oldHead)).toContain("Prepared presentation 1");
@@ -302,7 +302,7 @@ describe("local merge conflict repair", () => {
         "fix(meter): update the starting value",
       );
       if (automatic) git(dir, "switch", "-c", "chapter");
-      crewmate.finishPrompt();
+      helper.finishPrompt();
       await tick();
       if (!automatic) {
         expect(offers()).toHaveLength(1);
@@ -350,7 +350,7 @@ describe("local merge conflict repair", () => {
       expect(await lab.showMergeCard("merge-meter")).toContain(
         "Showed the merge card from story revision 2",
       );
-      crewmate.finishPrompt();
+      helper.finishPrompt();
       await tick();
       if (!automatic) {
         expect(git(dir, "rev-parse", "main")).toBe(base);

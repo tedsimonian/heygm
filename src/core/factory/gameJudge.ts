@@ -118,7 +118,7 @@ export class GameJudge {
     private readonly asker: () => JudgeAsker | undefined,
   ) {
     this.runs = new VersionRuns({
-      // i18n-exempt: served to the crewmate in its wake
+      // i18n-exempt: served to the helper in its wake
       name: "The judge's read of your game",
       ended: (judged) => ({ failed: false, words: judgementWords(judged) }),
       steer: host.steer,
@@ -168,7 +168,7 @@ export class GameJudge {
       return {};
     }
     if (!judged)
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       return { missing: "The judge is still reading this version.", by: "checks" };
     return this.answer(taskId, judged);
   }
@@ -192,9 +192,9 @@ export class GameJudge {
       }),
     });
     return {
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       missing: `${words} Those lines are the user's own. Change the game so it keeps to them, commit, and call ${appTool("show_merge_card")} again. You hear this once and it holds nothing: where the judge is wrong, or the user asked for exactly this, call it again at this version, and the card shows the user what the judge said.`,
-      by: "crewmate",
+      by: "helper",
     };
   }
 
@@ -395,14 +395,14 @@ export function judgeModel(
 
 /** The judgement as the helper reads it. */
 export function judgementWords(judged: GameJudgement): string {
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   if (!judged.answered) return "The judge gave no answer about this version, which holds nothing.";
   const said = (verdict: JudgedLine["verdict"], word: string) =>
     judged.lines
       .filter((line) => line.verdict === verdict)
       .map(({ line, shows }) => `${word}: "${line}"${shows ? ` (${shows})` : ""}.`);
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   const lines = [...said("breaks", "Breaks"), ...said("cannot-tell", "Cannot tell")];
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   return `The judge, another AI, read this version against ${VISION_PAGE}. ${lines.length > 0 ? lines.join(" ") : "It found nothing against it."}`;
 }

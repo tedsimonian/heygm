@@ -60,10 +60,10 @@ export const MCP_RESOURCE_EVENT = "resource_changed";
 /** The action that reads a resource, beside the server's own tools. */
 export const MCP_READ_RESOURCE = "read_resource";
 /** What the read of a resource does, the same whatever the server offers. */
-// i18n-exempt: words served to the crew, which stay English
+// i18n-exempt: words served to the studio, which stay English
 export const READ_RESOURCE_DESCRIPTION = "Read one of the server's resources by its address.";
-/** What the crew reads beside a paid action. */
-// i18n-exempt: words served to the crew, which stay English
+/** What the studio reads beside a paid action. */
+// i18n-exempt: words served to the studio, which stay English
 const PAID_WORDS =
   "It can cost the user money or credits, so a call asks them unless its listed price fits their limit for paid jobs: say the likely cost in the reason, or that you do not know it. After an error or no answer, look the first job up before calling again, since a repeat can charge twice.";
 /** Resources the read action's offer names; the event's items name every one. */
@@ -224,9 +224,9 @@ export function actionsOf(
       label: "Read a resource",
       effect: "reads",
       // The addresses stay out of the description, which every yes binds, so a
-      // resource the server adds or drops keeps Always allow (INF-8365 part 2).
+      // resource the server adds or drops keeps Always allow.
       description: READ_RESOURCE_DESCRIPTION,
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       offers: `Its resources now: ${named.length > 0 ? list : "none"}.`,
       // An earlier build offered no read while the server listed none.
       ...(named.length > 0

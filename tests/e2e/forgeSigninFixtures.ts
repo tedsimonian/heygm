@@ -2,13 +2,12 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page } from "@playwright/test";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { openDatabase } from "../../src/core/storage/db";
 import { INTEGRATIONS_WORDS } from "../../src/shared/integrations";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
-import { launchClaudeCrew } from "./claudeCrew";
-import { waitForFirstmateIdle } from "./crew";
+import { launchClaudeStudio } from "./claudeStudio";
 import { type GitHubStub, seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
 import type { Scenario } from "./mockProvider";
@@ -16,6 +15,7 @@ import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
 import { openSettingsPlace } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 
 export const git = (...args: string[]) =>
   execFileSync("git", args, { stdio: "pipe" }).toString().trim();
@@ -47,7 +47,7 @@ export type ArrangedSignin = {
 
 /**
  * A fresh app over two projects on GitHub - meterlab, whose pushes land on a
- * bare repository here, and ledger, which the captain keeps on this Mac -
+ * bare repository here, and ledger, which the person keeps on this Mac -
  * and a fresh GitHub stand-in. With `signedIn`, the app starts with its
  * sign-in already made and the test waits until GitHub has answered it.
  * With `host`, the projects and the stand-in live on that GitHub
@@ -55,7 +55,7 @@ export type ArrangedSignin = {
  */
 export type ArrangeOptions = {
   signedIn: boolean;
-  /** The crew on Claude's own client, for a commission whose title asks for it. */
+  /** The studio on Claude's own client, for a commission whose title asks for it. */
   claude?: boolean;
   host?: string;
   /** A stand-in GitHub CLI the app finds on this computer, by its path. */
@@ -96,7 +96,7 @@ export async function arrangeSignin(
     rigor: "quick",
     addedAt: 1,
   });
-  // On GitHub, but the captain keeps it on this Mac.
+  // On GitHub, but the person keeps it on this Mac.
   seedProject(db, {
     id: "repo-ledger",
     path: ledger,
@@ -141,13 +141,13 @@ export async function arrangeSignin(
   let launched: LaunchedApp | undefined;
   try {
     const started = claude
-      ? await launchClaudeCrew({ scenarios, userDataDir, env })
+      ? await launchClaudeStudio({ scenarios, userDataDir, env })
       : await launchApp({ withMockProvider: true, scenarios, userDataDir, env });
     launched = started;
     // The system browser, replaced by a recorder: nothing here opens a page.
     await started.app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
@@ -193,7 +193,7 @@ export async function openProjects(page: Page) {
   await openSettingsPlace(page, "games");
 }
 
-/** Settings -> Integrations, where the github.com sign-in lives (INF-775, the captain's q2). */
+/** Settings -> Integrations, where the github.com sign-in lives (the person's q2). */
 export async function openIntegrations(page: Page) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
   await openSettingsPlace(page, "links");
@@ -206,16 +206,16 @@ export async function send(page: Page, text: string) {
   await input.press("Enter");
 }
 
-/** The captain asks the first mate, which answers with exactly these calls. */
-export async function askFirstmate(
+/** The person asks the GM, which answers with exactly these calls. */
+export async function askGm(
   launched: LaunchedApp,
   words: string,
   calls: ScriptedCall[],
 ): Promise<string[]> {
   if (!launched.mockProvider) throw new Error("Asking the GM needs the mock provider");
-  await waitForFirstmateIdle(launched.page);
-  const answer = launched.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(launched.page);
+  const answer = launched.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   await send(launched.page, words);

@@ -5,7 +5,7 @@ import { z } from "zod";
 /** Beside the home's own line files (`holds.json`), in its `load` folder. */
 export const SCHEDULER_FILE = "scheduler.json";
 
-/** The first mate's own computer, which has no device id on its own list. */
+/** The GM's own computer, which has no device id on its own list. */
 export const SCHEDULER_HOME = "home";
 
 const schedulerFileSchema = z.strictObject({
@@ -22,10 +22,10 @@ type SchedulerFile = z.infer<typeof schedulerFileSchema>;
 
 /**
  * The System resource scheduler switch of each computer that runs work
- * (docs/heavy-runs.md, "When the scheduler is off"), kept on the first mate's
- * computer and set only by the captain's click. Off when never set.
+ * (docs/heavy-runs.md, "When the scheduler is off"), kept on the GM's
+ * computer and set only by the person's click. Off when never set.
  *
- * The update rule (the captain's off-unless-busy answer): the first open
+ * The update rule (the person's off-unless-busy answer): the first open
  * without the file is this version's first, so the home's own switch stays on,
  * recorded, when its line holds a run then, and every computer that already
  * ran work keeps its line until the first line answer this home hears from it
@@ -78,7 +78,7 @@ export class SchedulerSwitches {
     return switches;
   }
 
-  /** Whether the computer's line is on: `null` is the first mate's own computer. */
+  /** Whether the computer's line is on: `null` is the GM's own computer. */
   isOn(computerId: string | null): boolean {
     const id = computerId ?? SCHEDULER_HOME;
     if (this.unreadable || this.file.undecided.includes(id)) return true;
@@ -109,7 +109,7 @@ export class SchedulerSwitches {
   }
 
   /**
-   * The captain's click, settled once the file holds it; false when the file
+   * The person's click, settled once the file holds it; false when the file
    * could not be read, so nothing turns. A failed write puts the switch back
    * as it was, unless a later change came first, and rejects.
    */

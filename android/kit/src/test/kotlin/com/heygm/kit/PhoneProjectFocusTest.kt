@@ -9,7 +9,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-2820 piece 2, the captain's approved plan: the phone's Filter offers the projects, counts and tail a Mac window's
+ * The person's approved plan: the phone's Filter offers the projects, counts and tail a Mac window's
  * focus does. These replay the desktop's own reading of one board (`projectPillsOf`, `pillShown`, `heldFocus`,
  * `waitingElsewhere`, `linesInFocus`, and piece 3's `holdsBack`), which scripts/generate-phone-scene.ts records. The
  * iPhone's `PhoneProjectFocusTests`, on the same recording.
@@ -37,7 +37,7 @@ class PhoneProjectFocusTest {
     }
 
     /**
-     * INF-9261, the captain's "Split by color: ember counts crew working now, cyan the rest": each task reads working
+     * The person's "Split by color: ember counts studio working now, cyan the rest": each task reads working
      * now, idle or neither as the Mac's `workingLightOf` reads it.
      */
     @Test fun eachTaskCountsByItsRowMarkAsTheMacsDoes() {
@@ -76,7 +76,7 @@ class PhoneProjectFocusTest {
         }
     }
 
-    /** INF-2820 piece 3, the captain's "Held back until you pick their project or All projects, as on your Mac". */
+    /** The person's "Held back until you pick their project or All projects, as on your Mac". */
     @Test fun theFocusHoldsBackTheMacsCards() {
         for (reading in mac["holds"].list) {
             val focus = reading["focus"].text
@@ -88,7 +88,7 @@ class PhoneProjectFocusTest {
     }
 
     /**
-     * The captain's ask that a project focus scope the pending decisions (docs/project-focus.md): the Conversation's
+     * The person's ask that a project focus scope the pending decisions (docs/project-focus.md): the Conversation's
      * Waiting on you leaves out the cards the focus holds off Home.
      */
     @Test fun waitingOnYouLeavesOutTheCardsTheFocusHoldsBack() {
@@ -104,22 +104,22 @@ class PhoneProjectFocusTest {
     }
 
     /**
-     * INF-2820 piece 3: Home keeps the stack's order less the held cards; a card pointed at comes forward under the focus
+     * Home keeps the stack's order less the held cards; a card pointed at comes forward under the focus
      * it was pointed under, and a pick of another focus holds it again.
      */
     @Test fun homeLetsAPointedCardThroughUntilTheFocusChanges() {
         fun shown(focus: String?, through: PhoneProjectFocus.LetThrough): List<String> =
             PhoneProjectFocus.shown(cards, focus, board, through).map { it.id }
         var through = PhoneProjectFocus.LetThrough()
-        assertEquals(listOf("card-1", "card-fm", "card-99"), shown("p-inf", through))
+        assertEquals(listOf("card-1", "card-gm", "card-99"), shown("p-gm", through))
         assertEquals("All projects shows every card", cards.map { it.id }, shown(null, through))
-        through = through.point("card-5", "p-inf")
-        assertEquals("The pointed card comes back in its place", listOf("card-1", "card-5", "card-fm", "card-99"), shown("p-inf", through))
-        assertEquals("Under another focus it lets nothing through", listOf("card-5", "card-fm", "card-6", "card-99"), shown("p-har", through))
+        through = through.point("card-5", "p-gm")
+        assertEquals("The pointed card comes back in its place", listOf("card-1", "card-5", "card-gm", "card-99"), shown("p-gm", through))
+        assertEquals("Under another focus it lets nothing through", listOf("card-5", "card-gm", "card-6", "card-99"), shown("p-har", through))
         through = through.point("card-1", "p-har")
-        through = through.point("card-6", "p-inf")
-        assertEquals("Back on p-inf, card-5 pointed at before p-har is held again",
-            listOf("card-1", "card-fm", "card-6", "card-99"), shown("p-inf", through))
+        through = through.point("card-6", "p-gm")
+        assertEquals("Back on p-gm, card-5 pointed at before p-har is held again",
+            listOf("card-1", "card-gm", "card-6", "card-99"), shown("p-gm", through))
         through = through.point("card-7", null)
         assertFalse("At All projects nothing needs letting through", through.lets("card-7", null))
     }
@@ -133,11 +133,11 @@ class PhoneProjectFocusTest {
     @Test fun eachComputerKeepsItsOwnFocus() {
         val saved = Saved()
         PhoneProjectFocus.save("p-har", "pin-a", saved)
-        PhoneProjectFocus.save("p-inf", "pin-b", saved)
+        PhoneProjectFocus.save("p-gm", "pin-b", saved)
         assertEquals("p-har", PhoneProjectFocus.saved("pin-a", saved))
-        assertEquals("p-inf", PhoneProjectFocus.saved("pin-b", saved))
+        assertEquals("p-gm", PhoneProjectFocus.saved("pin-b", saved))
         PhoneProjectFocus.save(null, "pin-a", saved)
         assertNull(PhoneProjectFocus.saved("pin-a", saved))
-        assertEquals("p-inf", PhoneProjectFocus.saved("pin-b", saved))
+        assertEquals("p-gm", PhoneProjectFocus.saved("pin-b", saved))
     }
 }

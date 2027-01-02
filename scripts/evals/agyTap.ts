@@ -2,7 +2,7 @@
  * Runs Antigravity's program as shipped, its input, output and error passed through unchanged, and
  * keeps one line per tool call the program announces: the name it called and the tool it named, so
  * an evaluation can tell a tool the model called by its own name from one it reached through the
- * program's indirect `call_mcp_tool` (docs/account-evaluation.md, "Antigravity crewmate
+ * program's indirect `call_mcp_tool` (docs/account-evaluation.md, "Antigravity helper
  * evaluation"). It keeps no arguments, answers or words of the conversation.
  *
  * Usage: node agyTap.ts <log file> <program> [arguments...]

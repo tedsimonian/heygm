@@ -47,7 +47,7 @@ export function authorRepository() {
       description: "Gathers what each task did yesterday into one morning note.",
       author: "Ana",
       version: "1.0.0",
-      firstmate: "guide.md",
+      gm: "guide.md",
     }),
   );
   writeFileSync(

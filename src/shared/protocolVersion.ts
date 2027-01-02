@@ -15,7 +15,7 @@
  * and moves no number, and a feature that needs the other side to have it
  * waits for its name (docs/contract.md, "The version rule";
  * `src/core/connection/contractChanges.ts`, whose test holds this line to
- * the folder). Reported by `inf:app:healthcheck` and the connection's
+ * the folder). Reported by `gm:app:healthcheck` and the connection's
  * welcome, and published with every core shape in docs/contract.json, so a
  * client can refuse or degrade on a mismatch instead of failing one call at
  * a time.
@@ -32,7 +32,7 @@ export const PROTOCOL_VERSION = "16.0.0";
 export const PROTOCOL_MAJORS_BEHIND = 0;
 
 /**
- * The view floor (docs/contract.md, "The version rule"; INF-1649): the oldest
+ * The view floor (docs/contract.md, "The version rule"): the oldest
  * major a view - a phone, or a computer with HeyGM open that controls
  * this home - may still change things from. A view updates on its own
  * schedule, a phone through TestFlight or App Review, so a home keeps

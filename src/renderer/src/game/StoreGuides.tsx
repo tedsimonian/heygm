@@ -78,15 +78,15 @@ export function StoreGuides({ game }: { game: GameView }) {
   const guided = picked.filter(hasGuide);
   if (picked.length === 0 && own.stores === undefined) return null;
   return (
-    <section className="fm-store-guides" data-game-guides="">
-      <h2 className="fm-game-subtitle">{m.gameGuideTitle()}</h2>
+    <section className="gm-store-guides" data-game-guides="">
+      <h2 className="gm-game-subtitle">{m.gameGuideTitle()}</h2>
       {guided.map((store) => (
         <Guide key={store} store={store} game={game} />
       ))}
-      {picked.includes("console") && <p className="fm-game-small">{m.gameGuideConsole()}</p>}
-      {own.stores !== undefined && <p className="fm-game-small">{m.gameGuideOwn()}</p>}
+      {picked.includes("console") && <p className="gm-game-small">{m.gameGuideConsole()}</p>}
+      {own.stores !== undefined && <p className="gm-game-small">{m.gameGuideOwn()}</p>}
       {guided.some((store) => store !== "website") && (
-        <p className="fm-game-small">
+        <p className="gm-game-small">
           {m.gameGuideChecked({ date: formatDate(new Date(`${STORE_GUIDES_AS_OF}T12:00:00`)) })}
         </p>
       )}
@@ -100,14 +100,14 @@ function Guide({ store, game }: { store: GuidedStore; game: GameView }) {
   const done = steps.filter(({ id }) => did.includes(id)).length;
   const name = storeWord(store);
   return (
-    <details className="fm-store-guide" data-game-guide={store}>
+    <details className="gm-store-guide" data-game-guide={store}>
       <summary>
         <b>{name}</b>
         <Mark tone={done === steps.length ? "done" : "off"}>
           {m.gameGuideDone({ done: formatNumber(done), total: formatNumber(steps.length) })}
         </Mark>
       </summary>
-      <div className="fm-store-cut">
+      <div className="gm-store-cut">
         <p>
           <b>{m.gameGuideCut()}</b> {CUTS[store]()}
         </p>
@@ -164,7 +164,7 @@ function Step({
 }
 
 /** Many such buttons stand on one page, so the spoken name adds what each opens after the words it shows. */
-const OpenPage = ({
+export const OpenPage = ({
   page,
   what,
   words = m.gameGuideOpen(),

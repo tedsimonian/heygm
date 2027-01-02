@@ -5,7 +5,7 @@ import type { RunbookView } from "./runbooks.ts";
 /** The Runbooks tab's words, shared with its keyboard journeys. */
 export const RUNBOOK_VIEW_NOTE =
   "View a read-only temporary copy. Ask your GM to customize it for you.";
-/** What to ask the first mate for, as Make your own's examples say it. */
+/** What to ask the GM for, as Make your own's examples say it. */
 export function runbookExamples(): string[] {
   return [
     m.settingsRunbooksExampleSkill(),
