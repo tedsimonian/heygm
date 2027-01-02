@@ -38,7 +38,7 @@ under the task that asked and the account and model it ran on (`WebSearchService
 one that ran on a computer that runs work is booked at the home with `gm:work:web-search-usage`,
 on that computer's account.
 A `generate_image` picture books its picture session's usage itself,
-with the image tool's own tokens the Responses API reports apart (`tool_usage.image_gen`) added to its input and output and priced at `gpt-image-2`'s listed rates,
+with the image tool's own tokens the Responses API reports apart (`tool_usage.image_gen`) added to its input and output and priced at `gpt-image-2.6-sunburst`'s listed rates,
 or a Grok picture with the cost xAI reports for its request,
 under the task that asked and the account and model it ran on (`generateImage`,
 `docs/image-generation.md`);

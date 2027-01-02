@@ -473,8 +473,7 @@ export function withoutOriginReadLine(brief: string, originKey: string): string 
 }
 
 /**
- * How a builder fixes a reviewer's findings (the ported no-mistakes fixer
- * preamble, contract v3.5). The findings wake names it for the steer
+ * How a builder fixes a reviewer's findings (contract v3.5). The findings wake names it for the steer
  * (`wakes.ts`): a review happens at any care, so no brief carries it.
  */
 export const REVIEW_FIX_RULES =

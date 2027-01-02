@@ -211,6 +211,18 @@ test("every control of the editors does what it says", async () => {
     await page.locator('[data-editors-card="a-cards"]').click();
 
     // Cards
+    // One is always open, and the arrows walk them in the game's order.
+    const stage = (id: string) => page.locator(`[data-stage="${id}"]`);
+    await expect(stage("a").locator("img")).toBeVisible();
+    await expect(btn(m.editorPrevious())).toHaveAttribute("aria-disabled", "true");
+    await btn(m.editorNext()).click();
+    await btn(m.editorNext()).click();
+    await expect(stage("c")).toHaveText(/Gamma/);
+    await expect(btn(m.editorNext())).toHaveAttribute("aria-disabled", "true");
+    await focusOn(btn(m.editorPrevious()));
+    await page.keyboard.press("Enter");
+    await expect(btn(/Beta/, false)).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("[data-stage-picture]")).toHaveCount(1);
     await page.getByRole("searchbox").fill("gam");
     await expect(btn(/Alpha/, false)).toHaveCount(0);
     await expect(btn(/Gamma/, false)).toBeVisible();
@@ -226,14 +238,21 @@ test("every control of the editors does what it says", async () => {
     await group.selectOption({ label: m.editorAllOf({ name: "Element" }) });
     await expect(page.locator("tbody tr")).toHaveCount(3);
     await shot("cards-table");
-    await page.getByRole("radio", { name: m.editorViewCards() }).check({ force: true });
+    await page.getByRole("radio", { name: m.editorViewPicture() }).check({ force: true });
     await btn(/Beta/, false).click();
     await page.getByRole("combobox", { name: "Element" }).last().selectOption("wind");
     const damage = page.getByRole("spinbutton", { name: "Damage" });
     await btn(m.editorMore({ name: "Damage" })).click();
     await expect(damage).toHaveValue("3");
+    // What is not saved yet shows: what it was, and a mark on the thing itself.
+    await expect(page.locator("[data-was]")).toHaveText([
+      m.editorWas({ value: "ice" }),
+      m.editorWas({ value: "2" }),
+    ]);
+    await expect(btn(/Beta/, false).locator("[data-thing-changed]")).toBeVisible();
     await btn(m.editorLess({ name: "Damage" })).click();
     await expect(damage).toHaveValue("2");
+    await expect(page.locator("[data-was]")).toHaveCount(1);
     await page.getByRole("textbox", { name: "Note" }).fill("a longer note");
     await page.getByRole("textbox", { name: "Tags" }).fill("ice, slow");
     await page.keyboard.press("Tab");
@@ -248,6 +267,7 @@ test("every control of the editors does what it says", async () => {
       tags: ["ice", "slow"],
       on: true,
     });
+    await expect(page.locator("[data-was], [data-thing-changed]")).toHaveCount(0);
     await btn(m.editorRemove()).click();
     await btn(m.editorAdd()).click();
     await page.getByRole("textbox", { name: "Name" }).fill("Newbie");
@@ -488,14 +508,25 @@ test("every control of the editors does what it says", async () => {
     await page.mouse.down();
     await page.mouse.move(bar.x + bar.width / 2, bar.y - 60, { steps: 5 });
     await page.mouse.up();
-    await page.getByRole("textbox", { name: `Gem, ${m.editorName()}` }).fill("Ruby");
-    await page.getByRole("slider", { name: `Ruby, ${m.editorChance()}` }).fill("15");
-    await expect(page.getByRole("spinbutton", { name: `Ruby, ${m.editorWeight()}` })).toHaveValue(
-      "15",
-    );
+    const odds = page.locator("[data-odds]");
+    await expect(odds).toContainText("75%");
+    await btn(/Gem/, false).click();
+    await expect(odds).toContainText("25%");
+    await expect(odds.locator("[data-lit]")).toHaveCount(25);
+    await page.getByRole("textbox", { name: m.editorName() }).fill("Ruby");
+    await page.getByRole("slider", { name: m.editorChance() }).fill("15");
+    await expect(page.getByRole("spinbutton", { name: m.editorWeight() })).toHaveValue("15");
+    await expect(odds).toContainText("33.3%");
+    await expect(page.locator("[data-was]")).toHaveText(m.editorWas({ value: "10" }));
+    await page.getByRole("spinbutton", { name: m.editorWeight() }).fill("30");
+    await expect(odds).toContainText("50%");
     await btn(m.editorAdd()).click();
+    await btn(/Coin/, false).first().click();
     await btn("Remove Coin").click();
+    // The one beside it opens.
+    await expect(btn(/Ruby/, false).first()).toHaveAttribute("aria-pressed", "true");
     await btn(/Test 1,000/, false).click();
+    await expect(page.locator("[data-thing]").first()).toHaveText(/\d+ dropped/);
     await shot("balance-2");
     await save();
     expect(read("b").xp).toHaveLength(4);

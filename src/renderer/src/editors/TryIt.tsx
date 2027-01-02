@@ -6,7 +6,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import { Button, GameField } from "../design";
-import { written } from "../design/game/parts";
+import { useRolled, written } from "../design/game/parts";
 import { Disclosure } from "../design/panel/Disclosure";
 import { type TryResult, useTryRun } from "./tryRun";
 
@@ -45,6 +45,8 @@ export type TryItProps = Omit<PartProps<"Try">, "run"> & {
   data: EditorData;
   /** The record that is open in this editor, when it is one of the list to pick from. */
   opened?: string | undefined;
+  /** It stands under the fields of the one it tries, so it asks for none. */
+  inside?: boolean | undefined;
   /** Hears why the test fails with the game's own numbers too, so it is the test that is wrong. */
   onBroken: (why: string) => void;
 };
@@ -54,7 +56,7 @@ export type TryItProps = Omit<PartProps<"Try">, "run"> & {
  * change does over many tries. It changes nothing in the game.
  */
 export function TryIt(props: TryItProps) {
-  const { script, saved, data, button, label, unit, pick, name, opened, onBroken } = props;
+  const { script, saved, data, button, label, unit, pick, name, opened, inside, onBroken } = props;
   const { ready, stuck, run, view } = useTryRun(script?.code, button);
   const [choice, setChoice] = useState<Json | undefined>(undefined);
   const options = useMemo(
@@ -127,11 +129,7 @@ export function TryIt(props: TryItProps) {
     amount !== undefined && (
       <div data-try-bar={now ? "now" : "before"}>
         <span>{words}</span>
-        <b>
-          {Number.isFinite(amount)
-            ? `${written(amount, Math.abs(amount) < 100 ? 1 : 0)}${unit ? ` ${unit}` : ""}`
-            : m.editorTryNever()}
-        </b>
+        <Amount of={amount} unit={unit} />
         <i>
           <i
             style={{
@@ -142,10 +140,10 @@ export function TryIt(props: TryItProps) {
       </div>
     );
   return (
-    <section data-try="" aria-label={m.editorTry()}>
+    <section data-try={inside ? "inside" : ""} aria-label={m.editorTry()}>
       {view}
       <h3>{m.editorTry()}</h3>
-      {pick && (
+      {pick && !inside && (
         <GameField
           field={{ label: m.editorTryWhich(), kind: "choice", options }}
           value={picked}
@@ -180,5 +178,17 @@ export function TryIt(props: TryItProps) {
         </div>
       )}
     </section>
+  );
+}
+
+function Amount({ of, unit }: { of: number; unit: string | undefined }) {
+  const drawn = useRef<HTMLElement>(null);
+  const now = useRolled(of, drawn);
+  return (
+    <b ref={drawn}>
+      {Number.isFinite(now)
+        ? `${written(now, Math.abs(of) < 100 ? 1 : 0)}${unit ? ` ${unit}` : ""}`
+        : m.editorTryNever()}
+    </b>
   );
 }

@@ -9,6 +9,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { STORES } from "../../src/shared/game/answers";
 import { PATH_STEPS, type PathChange } from "../../src/shared/game/path";
 import { GUIDED_STORES, STORE_GUIDES } from "../../src/shared/game/storeGuides";
+import { STORE_UPDATES } from "../../src/shared/game/storeUpdates";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { SMALLEST_WINDOW } from "../../src/shared/smallestWindow";
 import { brokenOn } from "./axe";
@@ -292,6 +293,79 @@ test("a first game goes from one box to a release, with a second round", async (
   } finally {
     if (!closed) await launched.close();
     await relaunched?.close();
+  }
+});
+
+test("a game that is out shows how an update reaches each of its stores, and the way back", async () => {
+  const { app, page, close } = await launchApp({ withMockProvider: true });
+  const opened = await keepOpened(app);
+  try {
+    await givenGame(page, "Moth Post", {
+      step: { id: "release", to: "passed" },
+      set: { stores: [] },
+    });
+    await at(page, "live");
+    const part = page.locator("[data-game-updates]");
+    await expect(part).toHaveCount(0);
+    // Nobody picked a store yet: the person goes back to Release, picks them all and returns.
+    await page.locator('[data-game-step="release"]').click();
+    await page.locator("[data-game-open-step]").click();
+    for (const store of STORES) {
+      await answer(page, store).click();
+      await expect(answer(page, store)).toBeChecked();
+    }
+    await page.locator('[data-game-step="live"]').click();
+    await page.locator("[data-game-open-step]").click();
+    await at(page, "live");
+    await expect(part.locator("[data-game-update]")).toHaveCount(GUIDED_STORES.length);
+    await expect(part.getByText(m.gameUpdateConsole())).toBeVisible();
+    await choiceInSight(app, page);
+    await part.scrollIntoViewIfNeeded();
+    await picture(page, "36-updates-closed");
+    for (const store of GUIDED_STORES) {
+      const guide = page.locator(`[data-game-update="${store}"]`);
+      await guide.locator("summary").click();
+      const steps = STORE_UPDATES[store];
+      const rows = guide.locator("[data-game-update-step]");
+      await expect(rows).toHaveCount(steps.length);
+      // Each step says what this store asks, and the way back speaks of the saves.
+      for (const row of await rows.all())
+        await expect(row.locator("small").first()).not.toBeEmpty();
+      // Google Play leaves everybody on the version they have, so no older one opens newer saves.
+      await expect(guide.getByText(m.gameUpdateBackSaves())).toHaveCount(
+        store === "googlePlay" ? 0 : 1,
+      );
+      await guide.scrollIntoViewIfNeeded();
+      await picture(page, `37-update-${store}`);
+      const links = steps.flatMap((step) => step.page ?? []);
+      const buttons = guide.locator("[data-game-store-page]");
+      await expect(buttons).toHaveCount(links.length);
+      const before = (await opened()).length;
+      for (const button of await buttons.all()) await button.click();
+      await expect.poll(async () => (await opened()).slice(before)).toEqual(links);
+      await guide.locator("summary").click();
+      await expect(guide.locator("ol")).toBeHidden();
+    }
+    // By keys alone, in the smallest window, in both themes.
+    await resizeWindow(app, page, SMALLEST_WINDOW);
+    const play = page.locator('[data-game-update="googlePlay"]');
+    await pressKey(play.locator("summary"), "Enter");
+    await expect(play.locator("ol")).toBeVisible();
+    await pressKey(play.locator("[data-game-store-page]").last(), "Enter");
+    await expect
+      .poll(async () => (await opened()).at(-1))
+      .toBe(STORE_UPDATES.googlePlay.at(-1)?.page);
+    for (const theme of ["light", "dark"]) {
+      await page.evaluate((theme) => {
+        document.body.dataset.theme = theme;
+        for (const one of document.getAnimations()) if (one instanceof CSSTransition) one.finish();
+      }, theme);
+      await play.scrollIntoViewIfNeeded();
+      await picture(page, `38-update-small-${theme}`);
+      expect(await brokenOn(page, `${theme} store updates`)).toEqual([]);
+    }
+  } finally {
+    await close();
   }
 });
 

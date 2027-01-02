@@ -743,7 +743,7 @@ export interface Forge {
   /**
    * Whether the project's checks read the review record the app writes at
    * the end of a story, from its default branch's check files (docs/forge.md,
-   * "No-mistakes' attestation"). A read the host refuses answers false. Absent on a
+   * "The Careful record"). A read the host refuses answers false. Absent on a
    * host where the app writes no record.
    */
   checksReadRecord?(): Promise<boolean>;

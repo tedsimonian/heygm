@@ -23,8 +23,8 @@ import {
   isTransientForgeFailure,
   whichIs,
 } from "../forge";
+import { readCarefulRecord } from "../forge/carefulRecord";
 import { wayToSend } from "../forge/mergeWays";
-import { readPipelineAttestation } from "../forge/pipelineAttestation";
 import { type MergeSend, sendMerge } from "../forge/sendMerge";
 import { mergeResult } from "../storage/mergeReceipt";
 import type { ChangeChecks } from "./changeChecks";
@@ -136,9 +136,7 @@ export class MergeReviews {
     if ("said" in read) return read.said;
     const { pull, branch } = read;
     const authorRecord =
-      recorded && pull.description !== undefined
-        ? readPipelineAttestation(pull.description)
-        : undefined;
+      recorded && pull.description !== undefined ? readCarefulRecord(pull.description) : undefined;
     let absentChecks: AbsentChecksDeclaration | undefined;
     if (absent) {
       const evidence = absent.evidence.trim();

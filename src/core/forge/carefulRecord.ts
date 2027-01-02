@@ -3,31 +3,21 @@ import type { LiveValidationSummary } from "@shared/liveValidationSummary";
 import type { AuthorCarefulRecord } from "@shared/mergeReview";
 
 /**
- * no-mistakes' signature line and v1 pipeline attestation on a Careful task's
- * github.com pull request (the person's plan: "it's my intended design
- * to have heygm's careful rigor be counted as no-mistakes in those PR
- * enforcements"). The markers are no-mistakes' own, byte for byte, from its
- * `internal/pipeline/steps/prsummary.go`; its `require-no-mistakes` check reads
- * only `head_sha` and each step's `step` and `status`, so `producer` is ignored there.
+ * The Careful record on a reviewed task's github.com pull request
+ * (docs/forge.md, "The Careful record"): one hidden line a project's own
+ * check can read, holding the version and each step completed there.
  */
-export const NO_MISTAKES_SIGNATURE =
-  "Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)";
-export const NO_MISTAKES_ATTESTATION_PREFIX = "<!-- no-mistakes-pipeline-attestation:v1 ";
-const ATTESTATION_CLOSING = " -->";
-/** no-mistakes' own escape: readable, but no longer the prefix its check scans for first. */
-const ESCAPED_PREFIX = "<!-- no-mistakes-pipeline-attestation\\:v1 ";
+export const CAREFUL_RECORD_PREFIX = "<!-- heygm-careful-record:v1 ";
+const RECORD_CLOSING = " -->";
+/** Readable, but no longer the marker a check looks for first. */
+const ESCAPED_PREFIX = "<!-- heygm-careful-record\\:v1 ";
 
 /**
  * The three steps the check requires, each completed from the review and live-proof records at `head`, whatever the care's name.
- * Every line is an HTML comment, so a pull request shows none of it (the person: "just the hidden
- * attestation ... is sufficient"). The checks find the signature's text anywhere in the description, so a
- * comment still passes them; it stays outside the attestation comment, whose body they parse as JSON.
+ * It is an HTML comment whose body is JSON, so a pull request shows none of it and a check can parse it.
  */
-export function pipelineAttestationSection(
-  head: string,
-  validation?: LiveValidationSummary,
-): string {
-  const attestation = {
+export function carefulRecordSection(head: string, validation?: LiveValidationSummary): string {
+  const record = {
     head_sha: head,
     steps: ["review", "test", "document"].map((step) => ({ step, status: "completed" })),
     producer: "heygm",
@@ -41,15 +31,12 @@ export function pipelineAttestationSection(
         }
       : {}),
   };
-  return [
-    `<!-- ${NO_MISTAKES_SIGNATURE} -->`,
-    `${NO_MISTAKES_ATTESTATION_PREFIX}${JSON.stringify(attestation)}${ATTESTATION_CLOSING}`,
-  ].join("\n\n");
+  return `${CAREFUL_RECORD_PREFIX}${JSON.stringify(record)}${RECORD_CLOSING}`;
 }
 
-/** Make another writer's attestation inert, so the check reads only the app's own. */
-export function neutralizePipelineAttestation(text: string): string {
-  return text.replaceAll(NO_MISTAKES_ATTESTATION_PREFIX, ESCAPED_PREFIX);
+/** Make another writer's record inert, so the check reads only the app's own. */
+export function neutralizeCarefulRecord(text: string): string {
+  return text.replaceAll(CAREFUL_RECORD_PREFIX, ESCAPED_PREFIX);
 }
 
 const REQUIRED_STEPS = ["review", "test", "document"] as const;
@@ -60,19 +47,18 @@ const isCount = (value: unknown): value is number =>
 /**
  * The HeyGM Careful record in someone else's pull request description,
  * read this way:
- * the signature, then the first record, which must parse, name `producer`
+ * the first record, which must parse, name `producer`
  * heygm, a 40-character head and its live validation's verdict and
  * counts, and mark review, test and document completed, a later entry for a
  * step replacing an earlier one. Only those typed fields are kept, and the
  * verdict only when it is one HeyGM writes, since it is the author's text.
  * Undefined for any other description, another tool's record included.
  */
-export function readPipelineAttestation(description: string): AuthorCarefulRecord | undefined {
-  if (!description.includes(NO_MISTAKES_SIGNATURE)) return undefined;
-  const start = description.indexOf(NO_MISTAKES_ATTESTATION_PREFIX);
+export function readCarefulRecord(description: string): AuthorCarefulRecord | undefined {
+  const start = description.indexOf(CAREFUL_RECORD_PREFIX);
   if (start < 0) return undefined;
-  const from = start + NO_MISTAKES_ATTESTATION_PREFIX.length;
-  const end = description.indexOf(ATTESTATION_CLOSING, from);
+  const from = start + CAREFUL_RECORD_PREFIX.length;
+  const end = description.indexOf(RECORD_CLOSING, from);
   if (end < 0) return undefined;
   let record: unknown;
   try {

@@ -295,6 +295,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/placed/diskBrakeWindow.ts": {
     DISK_BRAKE_FLOOR_BYTES: physical("the approved free disk space floor for pausing a sustained writer"),
   },
+  "src/core/placed/linuxPressure.ts": {
+    LINUX_SHORT_MAX_BYTES: physical(
+      "a Linux computer with less available memory reads short: new heavy runs wait and the GM hears; runs start again once memory is freed",
+    ),
+  },
   "src/core/placed/lineDisk.ts": {
     LINE_DISK_MAX_AGE_MS: record(
       "an older disk reading holds no heavy run, as a computer whose disk cannot be read; the next fresh reading under the floor holds new runs again",
@@ -1170,6 +1175,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/main/frames/fileViews.ts": {
     MAX_VIEWS: physical(
       "the oldest open view is forgotten; the window shows one viewer at a time, and View opens a file again",
+    ),
+  },
+  "src/main/frames/gameRuns.ts": {
+    MAX_RUNS: physical(
+      "the oldest run is forgotten; an editor shows one game at a time, and opening it again starts it again",
     ),
   },
   "src/shared/viewableFiles.ts": {

@@ -45,6 +45,7 @@ import { callShare, followCallPage } from "../callsShared";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";
+import type { GameRuns } from "../frames/gameRuns";
 import {
   focusedFrameName,
   offerWindowKey,
@@ -111,6 +112,8 @@ export type IpcOptions = {
   frameMounts: FrameMountRegistry;
   /** The file viewer's open views (`../frames/fileViews`). */
   fileViews: FileViews;
+  /** The games running in their editors (`../frames/gameRuns`). */
+  gameRuns: GameRuns;
   /** Where this computer transcribes, asked once per run, and the voice helper that does it there. */
   voice: {
     place: () => Promise<RecognizerPlace>;
@@ -134,6 +137,7 @@ export function registerIpc(options: IpcOptions): void {
     host,
     frameMounts,
     fileViews,
+    gameRuns,
     voice,
     reset,
     workLocalYes,
@@ -525,6 +529,11 @@ export function registerIpc(options: IpcOptions): void {
   );
   handleInvoke("gm:cards:view-close", rendererSource, (_event, viewId) => {
     fileViews.close(viewId);
+    return { ok: true as const };
+  });
+  handleInvoke("gm:game:editor-run", rendererSource, (_event, ask) => gameRuns.open(ask));
+  handleInvoke("gm:game:editor-run-close", rendererSource, (_event, id) => {
+    gameRuns.close(id);
     return { ok: true as const };
   });
   // A file a panel's server kept, on the person's press in that panel's page

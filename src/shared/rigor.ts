@@ -238,8 +238,8 @@ export function renderFinding(finding: ReviewFinding): string {
 }
 
 /**
- * Whether a set of findings holds the merge (the no-mistakes blocking
- * rule, person-approved 2026-09-19): an error or warning severity blocks,
+ * Whether a set of findings holds the merge
+ * (person-approved 2026-09-19): an error or warning severity blocks,
  * and so does an ask-user action at any severity - the person has a
  * question to answer. Info findings with no ask never block.
  */
@@ -260,7 +260,7 @@ export function findingsBlock(
  * report's words. The record cannot contradict itself: the writer refuses
  * clear code beside a finding that blocks, and code findings none of
  * which block (`recordValidation`), so info findings ride a clear review
- * and never block (the no-mistakes rule).
+ * and never block.
  */
 export const REVIEW_VERDICT_OF_CODE = {
   clear: "pass",

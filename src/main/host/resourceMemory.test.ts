@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   linuxFiguresFromMeminfo,
+  linuxStallFromPressure,
   type MacMemoryFacts,
   type MacMemoryReads,
   macMemoryFactsFrom,
@@ -9,6 +10,7 @@ import {
   memoryPressureStandIn,
   runningDistributionName,
   type WslExec,
+  withLinuxMemoryFacts,
   withMacMemoryFacts,
   wslMachineBelowInstalled,
   wslMachineFrom,
@@ -60,13 +62,44 @@ describe("macOS memory facts from the real 4:10:05 PM reading", () => {
 // Intent: A journey on a loaded Mac reads the level its launch
 // stands in, never that Mac's own, which woke its GM mid-test.
 describe("a stood-in memory pressure level", () => {
-  it("replaces macOS's level in a development run, and never in a packaged build", () => {
+  it("replaces the computer's level in a development run, and never in a packaged build", () => {
     const env = { HEYGM_MEMORY_PRESSURE: "normal" };
     expect(memoryPressureStandIn(env, false)).toBe("normal");
     expect(memoryPressureStandIn({ HEYGM_MEMORY_PRESSURE: " warning\n" }, false)).toBe("warning");
     expect(memoryPressureStandIn(env, true)).toBeUndefined();
     expect(memoryPressureStandIn({}, false)).toBeUndefined();
     expect(memoryPressureStandIn({ HEYGM_MEMORY_PRESSURE: "2" }, false)).toBeUndefined();
+  });
+});
+
+/**
+ * A server with no swap:
+ * 276 of 3,897 MiB available and nothing stalled, which read as no level at all.
+ */
+describe("a Linux reading's memory level", () => {
+  const MIB = 1024 ** 2;
+  const server = { totalBytes: 3897 * MIB, freeBytes: 73 * MIB, availableBytes: 276 * MIB };
+  const meminfo = "SwapTotal:             0 kB\nSwapFree:              0 kB\n";
+  const stalls = (full: string) =>
+    `some avg10=31.20 avg60=4.10 avg300=0.90 total=5120000\nfull avg10=${full} avg60=2.00 avg300=0.40 total=2048000\n`;
+
+  it("is short with nothing stalled, critical once every task stalls, and normal with room", () => {
+    expect(withLinuxMemoryFacts(server, { meminfo, pressure: stalls("0.00") })).toEqual({
+      ...server,
+      swapUsedBytes: 0,
+      memoryPressure: "warning",
+    });
+    const level = (base: typeof server, full: string) =>
+      withLinuxMemoryFacts(base, { meminfo, pressure: stalls(full) }).memoryPressure;
+    expect(level(server, "24.50")).toBe("critical");
+    expect(level({ ...server, availableBytes: 3451 * MIB }, "24.50")).toBe("normal");
+  });
+
+  it("keeps its level when the kernel gives neither file, and takes a stood-in one", () => {
+    const none = { meminfo: null, pressure: null };
+    expect(withLinuxMemoryFacts(server, none)).toEqual({ ...server, memoryPressure: "warning" });
+    expect(withLinuxMemoryFacts(server, none, "normal").memoryPressure).toBe("normal");
+    expect(linuxStallFromPressure("some avg10=1.00 avg60=0.00\n")).toBeUndefined();
   });
 });
 

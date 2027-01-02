@@ -992,7 +992,8 @@ export class StudioStarts {
       await task.unsubscribe?.();
       task.session?.dispose();
       this.core.tasks.delete(taskId);
-      this.core.cards.deleteRowsForTask(taskId);
+      // The task stays, so its cards stay: no helper had a turn to make one,
+      // and any it has are from before this start or from the GM.
       if (task.workspace && !keep)
         await this.core.options.workspace.removeTaskWorktree(task.workspace).catch(() => {});
       if (held) {

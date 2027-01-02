@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "codex-pictures-name-no-model",
+      "reason": "App change: a picture made on a Codex plan no longer names gpt-image-2, which OpenAI ends in its API on 10 February 2027, and the service picks its own model; making a picture looks and works the same."
+    }
+  ]
+}

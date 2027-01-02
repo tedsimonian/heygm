@@ -25,7 +25,7 @@ export type PublicationOpening = {
   beforePublish?: (head: string) => void;
   /** Re-read the approved address at the plain branch publication boundaries. */
   branchOrigin?: () => string | null;
-  /** Whether Careful's records complete no-mistakes' review, test and document at this version. */
+  /** Whether Careful's records complete the record's review, test and document at this version. */
   attests?: (head: string) => boolean;
   /** A helper asked for the review record where a check outside the project's files reads it. */
   record?: boolean;

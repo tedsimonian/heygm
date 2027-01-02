@@ -241,6 +241,16 @@ describe("data kept as a script, for a game opened from the disk", () => {
       expect(dataIn("a.js", more)).toBeUndefined();
     expect(dataIn("a.json", text)).toBeUndefined();
   });
+
+  it("reads past the comments above the data, and answers at once however many there are", () => {
+    expect(dataIn("a.js", `/* log */\n/** speeds **/ // slow\n${text}`)).toEqual({
+      slow: 1,
+      fast: 3,
+    });
+    const before = performance.now();
+    expect(dataIn("a.js", `${"/**/".repeat(31)}go();`)).toBeUndefined();
+    expect(performance.now() - before).toBeLessThan(1_000);
+  });
 });
 
 describe("writing an edit into the game's file", () => {

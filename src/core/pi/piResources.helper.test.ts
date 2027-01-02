@@ -596,7 +596,7 @@ describe("buildHelperSystemPrompt (contract v2.0: policy only, one note per back
     expect(prompt).toContain("For a personal workspace task, build in place");
     expect(prompt).not.toContain("delivery is live");
     // The pre-PR procedure is one fixed list; validation is agent-driven,
-    // evidence first (the no-mistakes evidence-agent instructions, ported)
+    // evidence first (the evidence instructions)
     // - no configured command is mandated anywhere in the tier.
     expect(prompt).toContain(
       "bring it up to date with the default branch and resolve any overlap yourself",

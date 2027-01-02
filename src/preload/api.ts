@@ -309,6 +309,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): GmApi {
       saveEditor: (change) =>
         readableRequest("gm:game:editor-save", () => invoke("gm:game:editor-save", change)),
       editorPicture: (repoId, path) => invoke("gm:game:editor-picture", repoId, path),
+      runInEditor: (ask) => invoke("gm:game:editor-run", ask),
+      closeRun: (id) => invoke("gm:game:editor-run-close", id),
     },
     repos: {
       setup: (spec, accounts) =>

@@ -13,6 +13,7 @@ import { useCommandKeys } from "../app/keyHints";
 import { Button } from "../design";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { Disclosure } from "../design/panel/Disclosure";
+import { runLight } from "../design/savedLight";
 import { PanelBoundary } from "../personal/panelBoundary";
 import { ConnectsScreen } from "./ConnectsScreen";
 import { useDrafts } from "./drafts";
@@ -369,6 +370,8 @@ function OpenEditor({
   back: { title: string; go: () => void } | null;
 }) {
   const { repoId, id } = listing;
+  const screen = useRef<HTMLElement>(null);
+  const lamp = useRef<HTMLElement>(null);
   const [opened, setOpened] = useState<LinkTo | null>(null);
   const held = useEditor(repoId, id);
   const { view, data, trouble, clash, unsaved, saving, edit, undo, redo } = held;
@@ -393,7 +396,12 @@ function OpenEditor({
   const done = useCallback(
     async (saved: Promise<boolean>) => {
       const count = unsaved;
-      if (await saved) say(m.editorSaved({ count }));
+      if (!(await saved)) return;
+      say(m.editorSaved({ count }));
+      runLight(
+        screen.current?.querySelector('[aria-pressed="true"]:is([data-thing], [data-point])'),
+        lamp.current,
+      );
     },
     [unsaved, say],
   );
@@ -484,7 +492,7 @@ function OpenEditor({
       </main>
     );
   return (
-    <main data-editors-main="">
+    <main ref={screen} data-editors-main="">
       <header data-editors-head="">
         <div>
           {back && (
@@ -494,6 +502,7 @@ function OpenEditor({
           )}
           <h2>{editor.title}</h2>
           <p role="status">
+            <i ref={lamp} data-light={unsaved ? "wait" : "good"} />
             {saving
               ? m.editorSaving()
               : unsaved
@@ -578,6 +587,7 @@ function OpenEditor({
             data={data}
             saved={held.saved}
             tries={view.tries}
+            game={view.runs ? listing : undefined}
             onBroken={(why) => setBroken({ tries, why })}
             onEdit={edit}
             readPicture={readPicture}

@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "after-release-race",
+      "reason": "Only the record of a test on the race page changes: two guides were tried against plain AI and did not go in."
+    }
+  ]
+}

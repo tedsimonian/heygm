@@ -5404,19 +5404,19 @@ A retaken file is kept in the home's own copy of the task's cards folder.
 Nothing about the files reaches where the project lives: the description, the squash message and the uploads name none of them, and the bytes move only when the person clicks Save.
 A home without the `merge-card-files` change refuses a story with files, and a view without it draws the rows without the origin words (`src/shared/contract-changes/merge-card-files.md`).
 
-### No-mistakes' attestation
+### The Careful record
 
-A passed independent review with live proof it accepted counts as no-mistakes (the person:
-"it's my intended design to have heygm's careful rigor be counted as no-mistakes in those PR enforcements"),
-whatever the care's name.
-A github.com story whose records cover its version ends its own region with no-mistakes' signature line and v1 pipeline attestation (`src/core/forge/pipelineAttestation.ts`), the markers byte for byte as no-mistakes writes them, so its `require-no-mistakes` check passes the pull request.
-Both are HTML comments,
-so the pull request's page shows none of it:
-the checks find the signature's text anywhere in the description,
-and it sits in a comment of its own,
-since they parse the attestation comment's body as JSON.
+A passed independent review with live proof it accepted makes the Careful record, whatever the care's name.
+A project can require it: its own check reads the record from the pull request's description.
+A github.com story whose records cover its version ends its own region with one line that holds it (`src/core/forge/carefulRecord.ts`), marked `heygm-careful-record:v1`.
+The line is an HTML comment whose body is JSON,
+so a check can parse it and the pull request's page shows none of it.
 This is the review record, and the host writes it only where the project's checks read it, so a project with no such check carries no hidden record lines.
-The checks read it when a check file on the destination's default branch names `require-no-mistakes`, `git push no-mistakes` or `no-mistakes-pipeline-attestation`: every workflow under `.github/upstream-workflows` at the branch's newest version, and each workflow a rule on that branch requires, in its own project (`checksReadRecord`, `src/core/forge/providers/github/recordChecks.ts`).
+The checks read it when a check file on the destination's default branch names `heygm-careful-record`:
+every workflow under `.github/workflows` at the branch's newest version,
+and each workflow a rule on that branch requires,
+in its own project (`checksReadRecord`,
+`src/core/forge/providers/github/recordChecks.ts`).
 The answer is kept per project and default-branch version, so a newer version of the branch reads again; a read the sign-in is refused names nothing, and a rule added without a new version is seen at the branch's next version.
 A check whose file names none of them can still ask for the record in its failure:
 the helper then passes `record: true` to `open_change`,
@@ -5424,7 +5424,7 @@ kept as the story's `pipelineRecord`,
 and every later publication of that story writes it.
 Either way it is written only while the records cover the version, as below.
 For a story prepared with accepted live validation, the stamp also carries `live_validation {verdict, live, total}`: live counts only passed live observations without unproven claims, and total includes supplementary scenarios.
-The attestation names the story's version, which is the pull request's commit, and marks review, test and document completed, with a `producer` field the check ignores.
+The record names the story's version, which is the pull request's commit, and marks review, test and document completed, with `producer` set to `heygm`.
 The host writes it only when the records cover that version,
 read when the region is written (`attestsAt`,
 `src/core/orchestrator/changeContext.ts`):
@@ -5434,13 +5434,13 @@ and live validation a review there accepted gives test,
 including an earlier run that review confirmed its version's difference does not reach;
 Careful's guidance is what asks for both,
 and the host holds nothing on them.
-A person's override completes neither step, and a story with no such records, a project whose checks do not read the record, GitLab and older descriptions carry neither line.
+A person's override completes neither step, and a story with no such records, a project whose checks do not read the record, GitLab and older descriptions carry no such line.
 A push moves the pull request past the attested version, so the check fails until the story is published again at the new version once a review of the update passed; the refresh before a kept merge of an accepted repair reads the records the same way.
 A repair of a Careful change the person approved for merge needs this record at its own version only when the story's `pipelineRecord` says a check asked for it (`check_change` conflictRepair,
 `requireRepairAttestation`);
 a project whose check files only name the record publishes the repaired story without it,
 and its own check judges that version.
-Every live attestation prefix outside the region, in project text or a person's words, is made inert the way no-mistakes does, so the check reads only the app's.
+Every live record marker outside the region, in project text or a person's words, is made inert, so the check reads only the app's.
 
 `stageChangePresentation` reuses the card media reader and retains exact validated files in the task's card-media folder, outside its working copy and temporary folder.
 A recording keeps its inspected local poster and must be a playable silent H.264 MP4 below 10,000,000 bytes; it is never silently replaced by a still or GIF.

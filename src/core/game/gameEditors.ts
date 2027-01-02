@@ -1,5 +1,5 @@
 import { promises as fs } from "node:fs";
-import { extname, join } from "node:path";
+import { dirname, extname, join, relative, sep } from "node:path";
 import { changeLines } from "@shared/editors/changes";
 import { type Json, sameValue, withEdits } from "@shared/editors/data";
 import {
@@ -21,15 +21,23 @@ import {
   readEditor,
   sourceOf,
 } from "@shared/editors/editor";
+import {
+  GAME_PIECE_BYTES,
+  type GamePiece,
+  type GameRunAsk,
+  type GameRunFiles,
+} from "@shared/editors/gamePage";
 import { dataIn, withDataIn } from "@shared/editors/jsonText";
 import * as m from "@shared/i18n/messages.generated";
 import type { RepoView } from "@shared/repos";
 import { missingNameArgs } from "../workspace/commitName";
 import { APP_GIT_IDENTITY, git } from "../workspace/git";
+import { projectFile } from "../workspace/projectPage";
 import { tryCode } from "./editorTries";
 import type { EditorChangedFacts } from "./editorWakes";
 import { readPlainFile, replaceFile } from "./gameFiles";
 import type { GameNotebook } from "./gameNotebook";
+import { pageIn } from "./gamePlay";
 
 const PICTURE_MAX_BYTES = 2 * 1024 * 1024;
 const PICTURE_TYPES: Record<string, string> = {
@@ -150,6 +158,64 @@ export class GameEditors {
     return `data:${type};base64,${(await fs.readFile(at)).toString("base64")}`;
   }
 
+  /** The files of the game's page that the numbers on the screen change, or null where it cannot run. */
+  async runFiles({ repoId, id, data }: GameRunAsk): Promise<GameRunFiles | null> {
+    const repo = this.project(repoId);
+    const { editor } = await this.load(repo, id);
+    const places = editor && (await this.besidePage(repo, editor));
+    if (!places) return null;
+    const files: GameRunFiles = {};
+    for (const [name, path] of Object.entries(places.data)) {
+      const now = data[name];
+      const text = await readPlainFile(join(places.folder, path), EDITOR_DATA_MAX_BYTES);
+      if (now === undefined || !text || sameValue(dataIn(path, text), now)) continue;
+      files[path] = withDataIn(path, text, now);
+    }
+    return files;
+  }
+
+  /** A piece of a file beside the game's page; nothing hidden and nothing through a link. */
+  async pageFile(repoId: string, path: string, offset: number): Promise<GamePiece | null> {
+    const page = await pageIn(this.project(repoId).path);
+    if (!page || path.split("/").some((part) => part.startsWith("."))) return null;
+    const found = projectFile(dirname(page.path), path);
+    if ("refusal" in found) return null;
+    const file = await fs.open(found.file, "r");
+    try {
+      const { size } = await file.stat();
+      const piece = Buffer.alloc(Math.max(0, Math.min(GAME_PIECE_BYTES, size - offset)));
+      const { bytesRead } = await file.read(piece, 0, piece.length, offset);
+      return { data: piece.subarray(0, bytesRead).toString("base64"), bytes: size };
+    } finally {
+      await file.close();
+    }
+  }
+
+  /**
+   * Where the editor's files stand beside the game's page, or null when the
+   * game is no page that opens by itself, or its page does not read them: a
+   * build that took the numbers in would run without the person's changes.
+   */
+  private async besidePage(
+    repo: RepoView,
+    editor: Editor,
+  ): Promise<{ folder: string; data: Record<string, string> } | null> {
+    const page = await pageIn(repo.path);
+    if (!page) return null;
+    const folder = dirname(page.path);
+    const data: Record<string, string> = {};
+    for (const [name, path] of Object.entries(editor.data)) {
+      const own = relative(folder, join(repo.path, path)).split(sep).join("/");
+      // A build copies what stands in `public` beside its page.
+      const at = [own, path.replace(/^public\//, "")].find(
+        (one) => !one.startsWith("..") && !("refusal" in projectFile(folder, one)),
+      );
+      if (!at) return null;
+      data[name] = at;
+    }
+    return { folder, data };
+  }
+
   private project(repoId: string): RepoView {
     const repo = this.deps.repos.get(repoId);
     if (repo?.kind !== "project") throw new Error(m.gameProjectGone());
@@ -247,10 +313,10 @@ export class GameEditors {
   ): Promise<EditorView> {
     const tries: EditorView["tries"] = {};
     const wrong: string[] = [];
-    const runs = (editor?.components ?? []).flatMap((part) =>
+    const scripts = (editor?.components ?? []).flatMap((part) =>
       part.component === "Try" ? [part.run] : [],
     );
-    for (const run of new Set(runs)) {
+    for (const run of new Set(scripts)) {
       const made = await tryCode(run, editor?.data ?? {}, async (path) => {
         const at = await this.inside(repo, path, path.startsWith(`${EDITORS_FOLDER}/`));
         return at && readPlainFile(at, EDITOR_DATA_MAX_BYTES).catch(() => null);
@@ -258,7 +324,8 @@ export class GameEditors {
       if ("code" in made) tries[run] = made;
       else wrong.push(made.problem);
     }
-    return { repoId: repo.id, id, file, data, problems: [...problems, ...wrong], tries };
+    const runs = !!editor && (await this.besidePage(repo, editor)) !== null;
+    return { repoId: repo.id, id, file, data, problems: [...problems, ...wrong], tries, runs };
   }
 
   /**

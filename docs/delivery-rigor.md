@@ -130,7 +130,9 @@ a Quick task is exempt from the merge card's picture check,
 the delivery judgment is served only to pull request delivery (direct-pr or queue-pr),
 and a Careful builder's report wakes the GM while its committed work has no review open and no pass covering it (`docs/report-sort.md`,
 row 0e).
-The review and live proof Careful's guidance orders are recorded when they happen, and the host reads those records only to attest a pull request (`docs/forge.md`, "No-mistakes' attestation") and to show them beside the checks.
+The review and live proof Careful's guidance orders are recorded when they happen,
+and the host reads those records only to attest a pull request (`docs/forge.md`,
+"The Careful record") and to show them beside the checks.
 
 ### What Default asks
 
@@ -661,7 +663,7 @@ iPad and Android cards carry the same chip.
 
 On github.com,
 `check_change` pull also reads the description,
-and `readPipelineAttestation` beside `pipelineAttestationSection` keeps only HeyGM's own Careful record:
+and `readCarefulRecord` beside `carefulRecordSection` keeps only HeyGM's own Careful record:
 the signature line,
 then the first record,
 naming producer `heygm`,
@@ -853,8 +855,7 @@ PR-8 stands (board decision): a project that runs no checks (a PR that reports z
 ## The review
 
 A review is an independent read of a change at a version, commissioned on request at any care.
-Careful's guidance (`resources/runbooks/care/careful.json` and its careful-change skill) orders it BEFORE the pull request (the no-mistakes ordering,
-person-approved 2026-09-19),
+Careful's guidance (`resources/runbooks/care/careful.json` and its careful-change skill) orders it BEFORE the pull request (person-approved 2026-09-19),
 so fix rounds are local commits rather than push + CI cycles;
 the host holds neither the push nor the merge on it:
 a review task is its builder's child and carries no `blocks` edge onto it.
@@ -919,7 +920,7 @@ The host never infers a stop from a wait on the person and keeps no round count 
    so a task's branch left behind is never the version reviewed or proved.
 3. **The host briefs the reviewer** (`renderReviewBrief`,
    byte-stable like the escalation brief,
-   its instruction text aligned to the no-mistakes review prompt):
+   its instruction text aligned to the earlier review prompt):
    the fixed review instruction around the person's verbatim words,
    the builder's branch at the assigned commit (worktrees share refs,
    so the diff of that commit against the branch work goes into - the project's working branch when set,
@@ -991,7 +992,11 @@ The host never infers a stop from a wait on the person and keeps no round count 
    or a symptom patch where removing code would fix the root cause - is a warning that blocks,
    and a small tidy-up stays info.
    Once the change has grown since its first reviewed round, it also weighs the whole change's size and what it builds against the approved plan ("When a change outgrows its plan" below).
-   It also judges whether the documents are current: a document the change makes stale and leaves unchanged is a finding, and its pass stands as the change's documentation check, which no-mistakes' attestation counts (`docs/forge.md`, "No-mistakes' attestation").
+   It also judges whether the documents are current:
+   a document the change makes stale and leaves unchanged is a finding,
+   and its pass stands as the change's documentation check,
+   which the Careful record counts (`docs/forge.md`,
+   "The Careful record").
    It is read-only by instruction - change nothing, commit nothing, push nothing, run no tests: the builder's Verified section and the builder's evidence folder (named in the brief) are the test record; evidence is never committed.
    Missing evidence in that record is a finding,
    except a check the project requires before a push,
@@ -1367,7 +1372,12 @@ each reply the person typed under a helper's card on that task;
 and each live-validation request with its answer and,
 for an approved gap,
 whether that approval covers the latest run.
-The section is metadata, after no-mistakes' round history and settled questions: a later entry supersedes an earlier one, a declined finding is not re-reported unless the code introduces a new, materially different problem, and a settled question is not asked again in any wording.
+The section is metadata,
+each round's history and the settled questions:
+a later entry supersedes an earlier one,
+a declined finding is not re-reported unless the code introduces a new,
+materially different problem,
+and a settled question is not asked again in any wording.
 The host never decides which answer settles which finding; the reviewer and the GM judge that.
 A conversation that starts or is summarized reads the whole history again with its assignment,
 and one that already read it is handed only the entries decided since (`docs/review-handoffs.md`),
@@ -2582,7 +2592,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   At Default its section has it rebase,
   read its diff against the user's words,
   update stale docs,
-  validate the change itself evidence-first (the ported no-mistakes evidence instructions:
+  validate the change itself evidence-first (the evidence instructions:
   demonstrate the intent end-to-end as an end user would experience it;
   evidence for each concrete thing an end user would do,
   as many product-level artifacts as it takes,
@@ -2632,8 +2642,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   at any care and reported or not,
   and Review first on a merge card has the app start one itself.
   A `host:*` kind_source makes the row DELIVERY MACHINERY (`TaskService.isDeliveryChild`): it never counts in the children-open close gate (so `proceed_with_open` never speaks for it and an open review refuses no settle), its parent is fixed (`setParent` refuses), and EVERY builder close - discard, drop, supersede, merge, failed turn - retires its live review with it (`TaskClosing.retireDeliveryChildren`: closed dropped/superseded, silent, runtime aborted, worktree gone), so a reviewer never outlives its builder.
-  Careful's guidance orders the review BEFORE the pull request (the no-mistakes ordering,
-  person-approved 2026-09-19):
+  Careful's guidance orders the review BEFORE the pull request (person-approved 2026-09-19):
   the reviewer reads the commit the builder's working copy has checked out (worktrees share refs;
   `checkedOutHead`),
   fix rounds land as local commits,
@@ -2652,7 +2661,11 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   `risk` with its why),
   mapped by `REVIEW_VERDICT_OF_CODE`;
   nothing is parsed off the report's words.
-  A report with no typed record records nothing - a reviewer's acknowledgment is not a verdict (the phantom rounds of 2026-09-19), and no pass is recorded regardless; the record refuses a review that contradicts its findings, so info findings ride a clear review and never block (the no-mistakes rule; blocking = error/warning severity or an ask-user action, `findingsBlock`).
+  A report with no typed record records nothing - a reviewer's acknowledgment is not a verdict (the phantom rounds of 2026-09-19),
+  and no pass is recorded regardless;
+  the record refuses a review that contradicts its findings,
+  so info findings ride a clear review and never block (blocking = error/warning severity or an ask-user action,
+  `findingsBlock`).
   Findings/blocked leave the reviewer idle and steerable,
   a pass records verdict,
   head and risk on the BUILDER's delivery facts as a feed-worthy `review` event,
@@ -2678,7 +2691,10 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   the checks) still speak before the shape rules.
   Reviewer placement (Q5): `Router.decide` takes `avoidProvider` on a review task - the builder's provider off its newest `routing_decisions` row (`Router.servedProvider`) - prefers another signed-in provider at the same tier, falls back with the reason recorded, never descends a tier, and records rule `R9`; the replay scorer keys on `kind_source`, so the new rule id needs no tolerance there.
   Observe's helper header renders rigor, review verdict/risk and the reviewed builder; the C5 join carries `review_of`/`review_verdict`/`review_risk`, null on a pre-phase-2 database.
-  Contract v3.5 is the no-mistakes alignment above; `PROTOCOL_VERSION` 1.15.0 since contract v3.8 (the `read-only` constraint in the intent vocabulary and `deliverable` on the task detail, over v3.7's `RepoView.kind`, narrowed delivery enum and `TaskDelivery.mode: in-place`).
+  Contract v3.5 is the review alignment above;
+  `PROTOCOL_VERSION` 1.15.0 since contract v3.8 (the `read-only` constraint in the intent vocabulary and `deliverable` on the task detail,
+  over v3.7's `RepoView.kind`,
+  narrowed delivery enum and `TaskDelivery.mode: in-place`).
   `tests/e2e/rigor-reviewed.spec.ts` (repeated re-reviews with no round allowance) and `tests/e2e/rigor-standard.spec.ts` (the card boundary: since v3.6 a drawn body publishing under the host's own buttons) are the binding tests.
 - The rigor numbers (delivery rigor phase 4, the last; `docs/delivery-rigor.md` "Numbers"): `scoreRigor` in `scripts/interaction-metrics.ts` is their ONE home, beside `scoreRouting`, so the replay gate and `manifest.rigor` in the corpus export cannot disagree - fourteen rows over `ObservedDispatch` (which gains the rigor, the posture, the PR, `ciRounds`, the cap holds and whether the change's REPORT carried the five headings - the card's body since contract v3.6 no longer carries them, so `reportEvidenceHeadings` is what the share reads) and `ObservedReview`, one row per verdict read off the builder's `review` timeline events (a review task carries no rigor at all: it read a change rather than shipping one).
   Since Task B the row also carries the `deliverable`, and an ANSWER task is out of every rigor denominator - it ships nothing, so it can carry no evidence contract, spend no CI round and hit no cap - reported instead by its own observational share `deliverable_share_answer`.
@@ -2696,7 +2712,7 @@ and its existing independent review as the judge of coverage and proof (person's
 implemented by an earlier task).
 The code is reviewed first and the proof runs once,
 after the code passes,
-as no-mistakes runs its Test step after its review (person's an earlier task):
+the test step after the review (person's an earlier task):
 code rounds judge the code and the scenario list and record no proof,
 each fix runs one focused check of what it changed,
 and one proof read judges the run before the push.
@@ -2900,7 +2916,10 @@ Before a person merge approval, an update from the default branch with other fil
 The existing code-review carry still covers an unchanged change; an unavoidable update reviews only its code difference, not the whole change again.
 New evidence at the same commit also needs review, without a dummy commit.
 The host counts no findings rounds and keeps no allowance or reset for them: each typed review of a version-and-evidence pair is one more entry in the review history.
-The current accepted pair is what Careful's guidance asks for before the push, the pull request and the merge card; the host reads it only to attest the pull request (`docs/forge.md`, "No-mistakes' attestation").
+The current accepted pair is what Careful's guidance asks for before the push,
+the pull request and the merge card;
+the host reads it only to attest the pull request (`docs/forge.md`,
+"The Careful record").
 Raising care on open work serves the Careful section in the policy notice; lowering care removes nothing from the record.
 A reviewer's live-proof judgment stands beside its code verdict in the typed record, and the GM relays what it says.
 Required checks, autonomy and separate merge consent are unchanged.
