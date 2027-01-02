@@ -1445,6 +1445,17 @@ It is the person's own: its fact says so (`own`), its task's close leaves it run
 The view offers Close page in place of Return control, with no question, and it stops the browser rather than waking a helper that never opened it (`BrowserControl.returnControl`).
 The computer's browser limit counts it like any other.
 
+A helper opens a page of its own files the same way:
+`heygm-browser-axi open index.html` names an HTML file in the folder its shell is in (`HelperCommands.openFile`),
+which the channel tells the browser and the helper never does.
+The browser serves that folder at an address of its own and closes it with itself, so the helper starts no server, two helpers never meet on one port, and no program is left to stop.
+A path the folder holds no file for is refused, unless it starts like a website's name (`example.com/index.html`), which is an address.
+The browser stays the helper's, under every rule above.
+An address on a port that another task's browser has open is refused (`portOfAnother`),
+because one port holds one program and the page would be that task's files;
+the refusal names the two ways that pass,
+the page's own file and a server on a free port.
+
 The project line in the sequences document has a finished casual web project's helper play-test and photograph it in its own browser through a local server it runs,
 then put up a note with that picture and Open (`docs/sequences.md`);
 the host never learns that it is a game or a page.

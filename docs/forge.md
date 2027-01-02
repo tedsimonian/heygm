@@ -5237,6 +5237,7 @@ so the helper fixes it,
 takes the picture again and answers for the new take;
 the host judges no picture and reads only the declared cause.
 The answer stays with the `prepare_change` call on the task's record: the saved story keeps no `faults`, so the merge card and the pull request show the fixed pictures with no list, and the work order to the home is unchanged.
+Preparation refuses a before or after picture the task's own browser did not take ("A picture the browser took" below).
 When a live validation record exists, the author supplies `validationRows`: one public scenario and evidence account per scenario id, exactly once.
 Preparation fills the recorded order, results and live counts from `liveValidationSummary`, never from those public words, and refuses missing, repeated or unknown scenario ids.
 A record accepted as No running surface takes one row per recorded scenario id or none, so a story prepared while it awaited review shows after that review; it still refuses partial, repeated or unknown ids (`presentationValidation`).
@@ -5282,6 +5283,22 @@ Another edit makes that reading stale.
 A branch or local story with no saved squash text needs a new preparation.
 Neither rendered evidence nor release footers are inferred from the description.
 A merge the override passes squashes under the description's own words around this task's story region instead, any footer included, since the story may describe an older version.
+
+### A picture the browser took
+
+A before or after picture is a photograph of the running result, never a drawing of it.
+Each `screenshot` of a task's browser leaves the sha256 of its picture in `taken-pictures.txt` beside the task's evidence folder (`src/core/browser/takenPictures.ts`),
+so a copy under another name is known,
+also after a restart.
+`stageChangePresentation` (`src/core/pi/changePresentation.ts`) refuses a story with a picture that is not in that list,
+names it,
+and says what passes:
+the browser's own `open` and `screenshot`,
+or `takenWith`,
+one line on how another program photographed the running result,
+as an engine's own capture or a cropped picture needs.
+The host judges no picture and no answer: a list entry is a fact, and `takenWith` is the helper's word, which stays with the `prepare_change` call on the task's record.
+A recording and its poster are not asked about.
 
 ### A map view
 

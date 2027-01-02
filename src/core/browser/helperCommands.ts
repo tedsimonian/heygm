@@ -2,9 +2,11 @@ import { mkdir } from "node:fs/promises";
 import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { said } from "@shared/i18n/said";
+import { projectPagePathRefusal } from "@shared/projectPage";
 import { FRESH_LOOK_WORDS } from "@shared/taskBrowser";
 import { FORM_RESEND, type HostLoadOutcome } from "../host";
 import { KEY_HIDDEN } from "../keyFormats";
+import { projectPageFile } from "../workspace/projectPage";
 import { auditSender } from "./browserAudit";
 import { browserPolicyRefusal } from "./browserPolicy";
 import {
@@ -46,6 +48,8 @@ import {
   unreadTypedOn,
 } from "./outline";
 import { clip, guardRefusalLead } from "./pageNotices";
+import type { ProjectServer } from "./projectServer";
+import { noteTakenPicture } from "./takenPictures";
 import { foundWords, nextBlock, type WindowAsk, windowOf } from "./window";
 
 /**
@@ -167,7 +171,10 @@ export function invalid(text: string): BrowserAnswer {
 }
 
 export type BrowserNavigateInput = {
+  /** An address, or an HTML file in `folder` by its path, which the browser serves itself. */
   url?: string;
+  /** The folder the command's shell was in, as the channel knows it. */
+  folder?: string;
   go?: "back" | "forward" | "reload";
   /** Switch to the browser's page with this place, from 1. */
   page?: number;
@@ -477,6 +484,26 @@ function loadLead(browser: Browser, outcome: HostLoadOutcome, done: string, href
 }
 
 /**
+ * The page file an `open` names, when it names one: a path ending in .html
+ * or .htm, which is an address instead where no such file is and it starts
+ * like a website's name (`example.com/index.html`).
+ */
+function fileAsked(
+  asked: string,
+  folder: string | undefined,
+): { folder: string; path: string } | { refusal: string } | undefined {
+  if (folder === undefined) return undefined;
+  const [, named = "", rest = ""] =
+    /^([^?#]*)(.*)$/s.exec(asked.replaceAll("\\", "/").replace(/^\.\//, "")) ?? [];
+  if (projectPagePathRefusal(named)) return undefined;
+  // i18n-exempt: a command answer served to the helper, not shown to a person
+  const found = projectPageFile(folder, named, "this folder");
+  if ("file" in found)
+    return { folder, path: `${named.split("/").map(encodeURIComponent).join("/")}${rest}` };
+  return /^[^/]+\.[^/]+\//.test(named) ? undefined : found;
+}
+
+/**
  * Each task's helper commands but its actions on a page: they run one at
  * a time per task, through `TaskBrowsers.forTask`, once the person does
  * not hold the browser.
@@ -537,20 +564,68 @@ export class HelperCommands {
     // The list as it stands now: one the person just allowed opens at once.
     await this.core.readSites(taskId);
     if (cancelled()) return browserPolicyRefusal();
-    const check = checkOpenable(
-      input.url as string,
-      (host) => this.core.listed(host),
-      this.core.rules(),
-    );
+    const file = fileAsked(input.url as string, input.folder);
+    if (file && "refusal" in file) return refused(file.refusal);
+    if (file) return this.openFile(taskId, file, cancelled);
+    return this.openAddress(taskId, input.url as string, cancelled);
+  }
+
+  /**
+   * A file of the helper's own folder (docs/task-browser.md, "A page from
+   * the project"): the browser serves the folder at an address of its own,
+   * so the helper starts no server, meets no port another program has, and
+   * has none to stop.
+   */
+  private async openFile(
+    taskId: string,
+    { folder, path }: { folder: string; path: string },
+    cancelled: () => boolean,
+  ): Promise<BrowserAnswer> {
+    const held = this.core.browsers.get(taskId)?.server;
+    const server = held?.folder === folder ? held : await this.core.serveFolder(folder);
+    // i18n-exempt: a command answer served to the helper, not shown to a person
+    if (!server) return refused(`${HERE.This} could not serve this folder's files.`);
+    const opened = await this.openAddress(taskId, `${server.origin}/${path}`, cancelled, server);
+    if (this.core.browsers.get(taskId)?.server !== server) server.close();
+    return opened;
+  }
+
+  /**
+   * One port of this computer holds one program, so an address another
+   * task's browser has open shows that task's files: two helpers that both
+   * started a server on 8765 photographed one game, and one of them showed
+   * the other's as its own result.
+   */
+  private portOfAnother(taskId: string, origin: string | undefined): BrowserAnswer | undefined {
+    if (!origin) return undefined;
+    const { port } = new URL(origin);
+    for (const [other, { origins }] of this.core.browsers)
+      if (other !== taskId && [...origins].some((held) => new URL(held).port === port))
+        return refused(
+          // i18n-exempt: a command answer served to the helper, not shown to a person
+          `Another task's browser has port ${port || "80"} of ${HERE.this} open, so this address may show that task's files, not yours. Leave its server running. Open your own page by its file, such as index.html, which needs no server, or start your server on a free port and open that.`,
+        );
+    return undefined;
+  }
+
+  private async openAddress(
+    taskId: string,
+    address: string,
+    cancelled: () => boolean,
+    server?: ProjectServer,
+  ): Promise<BrowserAnswer> {
+    const check = checkOpenable(address, (host) => this.core.listed(host), this.core.rules());
     if (!check.ok) {
       auditSender(this.core.options)?.(taskId, {
         name: "browser.page",
-        url: String(input.url),
+        url: address,
         outcome: "refused",
         refusal: check.kind,
       });
       return refused(check.reason);
     }
+    const shared = this.portOfAnother(taskId, check.origin);
+    if (shared) return shared;
     let browser = this.core.browsers.get(taskId);
     // The site the person already reads, when this page is on another one.
     const site = browser ? siteOf(addressOf(browser, browser.current)) : undefined;
@@ -589,9 +664,16 @@ export class HelperCommands {
         : "";
     }
     if (cancelled()) return browserPolicyRefusal();
+    // Another task may have opened it while this browser started.
+    const taken = this.portOfAnother(taskId, check.origin);
+    if (taken) return taken;
     browser.did = openedWords(check.url, site);
     // A page on this Mac is reachable once opened; a public website always is.
     if (check.origin) browser.origins.add(check.origin);
+    if (server && browser.server !== server) {
+      browser.server?.close();
+      browser.server = server;
+    }
     const opened = browser;
     const href = check.url.href;
     return this.guarded(taskId, opened, "load the page", async () => {
@@ -782,6 +864,7 @@ export class HelperCommands {
       const dir = this.core.options.evidenceDir(taskId);
       await mkdir(dir, { recursive: true });
       const path = await writePicture(dir, captureFileName(input.name), shot.png);
+      await noteTakenPicture(dir, shot.png);
       const what = entry
         ? `the visible part of ${labelOf(entry)}`
         : fullPage

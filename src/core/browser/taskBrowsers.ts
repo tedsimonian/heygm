@@ -302,6 +302,7 @@ export class TaskBrowsers {
       stopped: this.stopped,
       waiting: this.waiting,
       max: this.max,
+      serveFolder: (folder) => this.serveFolder(folder),
       full: () => this.full(),
       timer: this.timer,
       lastBook: (taskId) => this.books.get(taskId) ?? 0,
