@@ -545,6 +545,12 @@ test.describe("the surface", () => {
         egress: {},
       }),
     );
+    // The button has focus again and shows its label; Escape closes the topmost thing first.
+    const label = page.locator("[data-icon-label]");
+    await expect(label).toHaveText(m.settingsDecisionsNeedKey({ vendor: "TypeSafe" }));
+    await expect(label).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(label).toBeHidden();
     await closeSettings(page);
   });
 });
