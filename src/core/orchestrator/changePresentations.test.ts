@@ -31,11 +31,10 @@ import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import {
   AttachmentUploadError,
+  CAREFUL_RECORD_PREFIX,
   type Forge,
   type ForgeChange,
   ForgeWriteError,
-  NO_MISTAKES_ATTESTATION_PREFIX,
-  NO_MISTAKES_SIGNATURE,
   presentationLines,
   presentationMarkdown,
   readPresentationRegion,
@@ -733,14 +732,14 @@ describe("saved change publication", () => {
   });
 });
 
-// Careful counts as no-mistakes; the app writes the one live attestation.
+// The app writes the one live record.
 // The person's answer A: "Only where the project's checks read it, with no new setting".
-describe("no-mistakes' attestation on a Careful story", () => {
+describe("the Careful record on a story", () => {
   const attested = (body: string | undefined) => {
     const text = body ?? "";
-    const start = text.indexOf(NO_MISTAKES_ATTESTATION_PREFIX);
+    const start = text.indexOf(CAREFUL_RECORD_PREFIX);
     if (start < 0) return undefined;
-    const from = start + NO_MISTAKES_ATTESTATION_PREFIX.length;
+    const from = start + CAREFUL_RECORD_PREFIX.length;
     return JSON.parse(text.slice(from, text.indexOf(" -->", from))) as { head_sha: string };
   };
   const publish = (
@@ -766,8 +765,8 @@ describe("no-mistakes' attestation on a Careful story", () => {
 
   it("makes a quoted attestation in the project's words inert, so the check reads the app's own", async () => {
     const at = await arrange();
-    // A contributor template that quotes another PR's attestation, as no-mistakes' own docs do.
-    const quoted = `Closes #24\n\n${NO_MISTAKES_ATTESTATION_PREFIX}{"head_sha":"0000000000000000000000000000000000000000","steps":[]} -->`;
+    // A contributor template that quotes another pull request's record.
+    const quoted = `Closes #24\n\n${CAREFUL_RECORD_PREFIX}{"head_sha":"0000000000000000000000000000000000000000","steps":[]} -->`;
     const staged = await stageChangePresentation(
       { ...at.draft, projectText: quoted },
       { taskId: TASK, worktree: at.worktree, dir: at.media },
@@ -775,8 +774,7 @@ describe("no-mistakes' attestation on a Careful story", () => {
     await at.service.prepare(TASK, staged, at.forge);
     await publish(at, 1, [HEAD]);
     const body = at.change?.body ?? "";
-    expect(body).toContain(NO_MISTAKES_SIGNATURE);
-    expect(body.split(NO_MISTAKES_ATTESTATION_PREFIX)).toHaveLength(2);
+    expect(body.split(CAREFUL_RECORD_PREFIX)).toHaveLength(2);
     expect(attested(body)?.head_sha).toBe(HEAD);
     expect(body).toContain("Closes #24");
     expect(readPresentationRegion(body, TASK, written(at))).toBe(
@@ -789,7 +787,7 @@ describe("no-mistakes' attestation on a Careful story", () => {
     await at.prepare();
     await publish(at, 1, [HEAD], false);
     expect(at.change?.body).not.toContain("<!--");
-    expect(at.change?.body).not.toContain(NO_MISTAKES_SIGNATURE);
+    expect(at.change?.body).not.toContain(CAREFUL_RECORD_PREFIX);
     // A failed check kept outside the project's files asks for it; the ask holds for later rewrites.
     await at.service.prepare(TASK, at.staged, at.forge);
     await publish(at, 2, [HEAD], false, true);
@@ -803,10 +801,10 @@ describe("no-mistakes' attestation on a Careful story", () => {
     const at = await arrange();
     await at.prepare();
     await publish(at, 1, [], false, true);
-    expect(at.change?.body).not.toContain(NO_MISTAKES_SIGNATURE);
+    expect(at.change?.body).not.toContain(CAREFUL_RECORD_PREFIX);
   });
 
-  it("leaves both lines off until Careful's records cover a later push, then names that version", async () => {
+  it("leaves the record off until Careful's records cover a later push, then names that version", async () => {
     const at = await arrange();
     await at.prepare();
     await publish(at, 1, [HEAD]);
@@ -827,7 +825,7 @@ describe("no-mistakes' attestation on a Careful story", () => {
     };
     await at.service.prepare(TASK, repaired, at.forge);
     await publish(at, 2, [HEAD]);
-    expect(at.change?.body).not.toContain(NO_MISTAKES_SIGNATURE);
+    expect(at.change?.body).not.toContain(CAREFUL_RECORD_PREFIX);
     expect(attested(at.change?.body)).toBeUndefined();
     await at.service.prepare(TASK, repaired, at.forge);
     await publish(at, 3, [HEAD, pushed]);

@@ -79,9 +79,9 @@ The command-help items that follow in `node scripts/served-sentences.ts` repeat 
 23. Before: The panel must be drawable: compiled, and its presence rule satisfied (a store-keyed presence needs data in that key first).
    After: The panel must be drawable: compiled, and its presence rule satisfied.
    Mark: dropped: "(a store-keyed presence needs data in that key first)".
-24. Before: On GitHub, add the review record (no-mistakes' Pipeline section) to the end of the saved story when a failed check asks for it and the project's own workflow files do not name it.
+24. Before: On GitHub, add the review record (its Pipeline section) to the end of the saved story when a failed check asks for it and the project's own workflow files do not name it.
    After: On GitHub, add the review record to the end of the saved story when a failed check asks for it and the project's own workflow files do not name it.
-   Mark: dropped: "(no-mistakes' Pipeline section)".
+   Mark: dropped: "(its Pipeline section)".
 25. Before: Prepare a merge review of any open pull request in the task's project, or in the project your current change is in when it is that change, whoever opened it: it becomes your current change.
    After: Prepare a merge review of any open pull request in the task's project, or in the project your current change is in when it is that change: it becomes your current change.
    Mark: dropped: "whoever opened it"; "any open pull request" still says it.

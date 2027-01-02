@@ -381,7 +381,7 @@
   "src/core/forge/homeForges.test.ts": 0.2,
   "src/core/forge/mergeWays.test.ts": 0.1,
   "src/core/forge/nextPage.bounded.test.ts": 0.1,
-  "src/core/forge/pipelineAttestation.test.ts": 0.1,
+  "src/core/forge/carefulRecord.test.ts": 0.1,
   "src/core/forge/presentation.test.ts": 0.1,
   "src/core/forge/presentationValidation.test.ts": 0.6,
   "src/core/forge/projectAccountChoice.test.ts": 0.1,

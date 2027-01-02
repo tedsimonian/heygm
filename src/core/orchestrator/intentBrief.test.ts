@@ -371,7 +371,7 @@ describe("renderReviewBrief (delivery rigor phase 2, review-before-PR)", () => {
       "Do not run tests: the builder's Verified section is the test record, together with the builder's evidence folder",
     );
     expect(brief).not.toContain("The builder's evidence folder:");
-    // The no-mistakes lines the person asked to port (2026-09-19).
+    // The fixer's lines the person asked for (2026-09-19).
     expect(brief).toContain("Only comment on things that genuinely matter.");
     expect(brief).toContain('no generic advice like "add more tests"');
     expect(brief).toContain(

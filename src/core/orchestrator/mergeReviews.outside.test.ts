@@ -17,7 +17,7 @@ import { Batches } from "../batches/batches";
 import { LEFT_OUT_WORDS } from "../batches/combine";
 import { type LinePlace, placeOf } from "../batches/line";
 import { ForgeError } from "../forge";
-import { pipelineAttestationSection } from "../forge/pipelineAttestation";
+import { carefulRecordSection } from "../forge/carefulRecord";
 import { personMergeCommits } from "../projectFiles/personMerges";
 import type { MergeGuard } from "./changeMerge";
 
@@ -507,18 +507,15 @@ describe("someone else's pull request read by check_change", () => {
   it("keeps a contributor's pull request's author and Careful record, and says the record sets nothing", async () => {
     const at = await onGitHub();
     const author = { id: "9919", handle: "octo-studio" };
-    const story = `## Why\n\nThe footer drops its last button.\n\n${pipelineAttestationSection(
-      HEAD,
-      {
-        label: "Passed live",
-        reason: "Six scenarios passed live.",
-        revision: 3,
-        verdict: "go",
-        live: 6,
-        total: 7,
-        rows: [],
-      },
-    )}`;
+    const story = `## Why\n\nThe footer drops its last button.\n\n${carefulRecordSection(HEAD, {
+      label: "Passed live",
+      reason: "Six scenarios passed live.",
+      revision: 3,
+      verdict: "go",
+      live: 6,
+      total: 7,
+      rows: [],
+    })}`;
     at.host.pull = openPull({ headRepo: "contributor/y", author, description: story });
     const answer = await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
     expect(answer).toContain(

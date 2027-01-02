@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "careful-record",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "Your own checks can ask for HeyGM's Careful record",
+      "body": "On GitHub, a check in your project can name heygm-careful-record. HeyGM then ends a reviewed pull request's description with a hidden line: the version, and that review, testing and documents were completed there. Without such a check, nothing is added. HeyGM no longer writes the lines of another tool, no-mistakes.",
+      "noDocsSite": "No page on the site covers a project's own checks.",
+      "noPicture": "The line is hidden on the pull request's page.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
