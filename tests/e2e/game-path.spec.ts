@@ -100,6 +100,9 @@ async function keepOpened(app: ElectronApplication): Promise<() => Promise<strin
   return () => app.evaluate(() => (globalThis as unknown as { opened: string[] }).opened);
 }
 
+/** The names the person types over the first ones. */
+const POST_OFFICE = "Moth Post Office";
+const DEEP_BELL = "Bell of the Deep";
 const WEAK_TABLET = "The tablet my brother has";
 const PROMISE = "The moth is always kind.";
 const MOTH_IDEA = "Moth Post. A moth carries letters, but every light pulls it off course.";
@@ -184,10 +187,10 @@ test("a first game goes from one box to a release, with a second round", async (
       // e2e-fixture: input -- the first room a helper built and the person accepted.
       writeFileSync(join(folder, "game", "index.html"), "<title>Moth Post</title>");
       await page.locator("[data-game-name-change]").click();
-      await page.locator('[data-game-text="name"]').fill("Moth Post Office");
+      await page.locator('[data-game-text="name"]').fill(POST_OFFICE);
       await picture(page, "06-rename");
       await page.locator("[data-game-rename]").click();
-      await expect(page.locator("[data-game-which] b")).toHaveText("Moth Post Office");
+      await expect(page.locator("[data-game-which] b")).toHaveText(POST_OFFICE);
       // Its helper is still at work here, so what opens is the game as it was.
       await expect(page.locator('[data-game-row="play"]')).toContainText(m.gamePlayBefore());
       await page.locator("[data-game-play]").click();
@@ -295,7 +298,7 @@ test("a first game goes from one box to a release, with a second round", async (
       await expect(row.getByRole("button", { name: /Moth Post Office/ }).first()).toBeVisible();
       await expect(row.locator("[data-game-play]")).toBeVisible();
       await picture(again, "18-home-go-on");
-      const resume = row.getByRole("button", { name: m.gameResume({ name: "Moth Post Office" }) });
+      const resume = row.getByRole("button", { name: m.gameResume({ name: POST_OFFICE }) });
       await expect(resume.locator("[data-game-step-badge]")).toHaveText("New Game+");
       await resume.click();
       await expect(again.locator('[data-game-ask="listen"]')).toBeVisible();
@@ -1755,11 +1758,11 @@ test("a game's name changes on the studio page at any time, and its project foll
     await expect(pen).toBeFocused();
     expect(await named()).toEqual({ game: "Fog Bell", project: "fog-bell" });
     await pressKey(pen, "Enter");
-    await box.fill("Bell of the Deep");
+    await box.fill(DEEP_BELL);
     await box.press("Enter");
-    await expect(row).toContainText("Bell of the Deep");
+    await expect(row).toContainText(DEEP_BELL);
     await expect(pen).toBeFocused();
-    await expect.poll(named).toEqual({ game: "Bell of the Deep", project: "bell-of-the-deep" });
+    await expect.poll(named).toEqual({ game: DEEP_BELL, project: "bell-of-the-deep" });
     await picture(page, "70-studio-renamed");
     // A project the person named themselves keeps that name.
     await page.evaluate(async () => {

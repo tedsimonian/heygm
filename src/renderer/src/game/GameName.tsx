@@ -85,7 +85,6 @@ function NameForm({
     else setProblem(failed);
   };
   return (
-    // biome-ignore lint/a11y/noNoninteractiveElementInteractions: Escape leaves from any of its controls
     <form
       className="gm-game-rename"
       onSubmit={(event) => {
