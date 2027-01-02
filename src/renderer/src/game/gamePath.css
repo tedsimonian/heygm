@@ -813,7 +813,7 @@
 .gm-road-desk > form > button {
   align-self: flex-start;
 }
-.gm-road-desk > .gm-game-namer {
+.gm-start-sheet > .gm-game-namer {
   display: grid;
   justify-items: start;
   gap: var(--space-2);
@@ -821,6 +821,30 @@
 .gm-game-namer .gm-game-box {
   width: 100%;
   max-width: 420px;
+}
+
+/* The name, changed in the row it stands in */
+.gm-game-rename {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+/* Twice its own twelve dots, so that each dot is whole. */
+.gm-go-on [data-game-name-change] .gm-pixel-icon {
+  width: 24px;
+  height: 24px;
+}
+.gm-game-rename .gm-game-box {
+  flex: 1 1 200px;
+  max-width: 420px;
+}
+.gm-game-rename > .gm-game-error {
+  flex-basis: 100%;
+  margin: 0;
+}
+.gm-go-on > .gm-game-rename {
+  justify-content: center;
 }
 
 /* Files, each with its picture */
@@ -937,7 +961,8 @@
 }
 .gm-game .gm-start-quote {
   margin: 0;
-  max-height: 30vh;
+  /* The name, the cost and the yes stay in sight under the longest idea. */
+  max-height: 15vh;
   overflow-y: auto;
   padding-inline-start: var(--space-4);
   border-inline-start: 4px solid var(--control-line);
@@ -992,16 +1017,24 @@
   width: var(--row);
   margin-inline: calc((100% - var(--row)) / 2);
 }
+/* Beside the message box the row grows by the pen and its space, where there
+   is room, so that the pen takes nothing from what the button says. */
+.gm-go-on:not([data-wide]):has([data-game-name-change]) {
+  --row: max(100%, min(100% + 48px, 100vw - var(--stage-rails, 0px) - 32px));
+  width: var(--row);
+  margin-inline: calc((100% - var(--row)) / 2);
+}
 .gm-go-on-apart {
   flex: 1 0 var(--space-3);
 }
 .gm-go-on-game {
   display: flex;
-  /* The name gives way long before what the button says. */
-  flex: 0 999 auto;
+  /* The name gives way long before what the button says: a part of a dot lost there already cuts its words. */
+  flex: 0 99999 auto;
   align-items: center;
   gap: var(--space-2);
-  min-width: 64px;
+  /* 64px of the name, and its pen. */
+  min-width: calc(64px + var(--space-2) + 40px);
   margin-inline-end: var(--space-1);
 }
 /* A narrower row has room for the name alone. */

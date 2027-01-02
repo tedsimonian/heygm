@@ -48,6 +48,8 @@ test("a picture asked from Art stands at Art, though the GM forgot to say so", a
     // The row under the board stays one line, which the board keeps clear of, whatever the name.
     const row = page.locator("[data-game-go-on]").getByRole("button");
     await expect(row).toHaveText([
+      // The pen that changes the name has a picture and no word.
+      "",
       m.gameGoNext({ step: m.gameStepIdea() }),
       m.shellSideTalk(),
       m.gameNew(),
@@ -56,9 +58,11 @@ test("a picture asked from Art stands at Art, though the GM forgot to say so", a
     await expect(page.locator("[data-game-go-on]").getByText(/^Frog Hops/)).toBeInViewport({
       ratio: 1,
     });
-    await expect(row.first()).toBeInViewport({ ratio: 1 });
-    const [first, talk, last] = await Promise.all([0, 1, 2].map((at) => row.nth(at).boundingBox()));
-    if (!first || !talk || !last) throw new Error("The row under the board is not whole");
+    await expect(row.nth(1)).toBeInViewport({ ratio: 1 });
+    const [pen, first, talk, last] = await Promise.all(
+      [0, 1, 2, 3].map((at) => row.nth(at).boundingBox()),
+    );
+    if (!pen || !first || !talk || !last) throw new Error("The row under the board is not whole");
     expect(first.y).toBe(last.y);
     // A new game stands apart from this game's own buttons.
     expect(last.x - (talk.x + talk.width)).toBeGreaterThan(talk.x - (first.x + first.width));

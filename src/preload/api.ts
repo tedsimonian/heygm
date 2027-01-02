@@ -293,6 +293,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): GmApi {
         readableRequest("gm:game:fresh-choices", () =>
           invoke("gm:game:fresh-choices", repoId, ask),
         ),
+      name: (idea) => invoke("gm:game:name", idea),
       look: (path) => readableRequest("gm:game:look", () => invoke("gm:game:look", path)),
       lookArt: (path) =>
         readableRequest("gm:game:look-art", () => invoke("gm:game:look-art", path)),

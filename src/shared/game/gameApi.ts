@@ -24,6 +24,8 @@ export type GameApi = {
   list: () => Promise<GameListing[]>;
   open: (repoId: string) => Promise<GameView>;
   start: (repoId: string, spec: GameStart) => Promise<GameView>;
+  /** A short name for a game from its idea; null when no model gave one. */
+  name: (idea: string) => Promise<string | null>;
   change: (repoId: string, change: PathChange) => Promise<GameView>;
   /** What the person asked to remember for their next games. */
   memory: () => Promise<GameMemory>;

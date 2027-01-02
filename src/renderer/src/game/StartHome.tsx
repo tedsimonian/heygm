@@ -1,8 +1,9 @@
 import { engineNameOf, isEngineId } from "@shared/engines";
 import { GAME_PITCH_MAX } from "@shared/game/answers";
-import type { FoundGame, PathStepId } from "@shared/game/path";
+import { type FoundGame, GAME_NAME_MAX, type PathStepId } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 import { type ReactNode, type RefObject, useEffect, useId, useRef, useState } from "react";
+import { mainInputHeld } from "../app/composer";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { useFileDrop } from "../design/core/FileControls";
@@ -17,6 +18,7 @@ import {
   openExisting,
   openGame,
   startFromIdea,
+  suggestName,
   useGamePath,
   writeNewGame,
 } from "./gamePathStore";
@@ -42,12 +44,13 @@ type Sheet =
  * box, whose place this box takes.
  */
 export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }) {
-  const { idea, files } = useGamePath((s) => s.newGame);
+  const { idea, files, name, suggested } = useGamePath((s) => s.newGame);
   const games = useGamePath((s) => s.games);
   const busy = useGamePath((s) => s.busy);
   const error = useGamePath((s) => s.error);
   const view = useShellStore((s) => isView(s.thisMac));
   const talking = useTalking();
+  const held = useShellStore(mainInputHeld);
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const [say, setSay] = useState<string | null>(null);
   const id = useId();
@@ -101,7 +104,21 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
     setSay(null);
     go();
   };
+  const nameFits = fits(name, GAME_NAME_MAX) && !talking;
+  const nameBox = `${id}-name`;
+  const ask = () => {
+    setSheet({ kind: "sure" });
+    void suggestName();
+  };
+  /** Starts under the name in the box, or asks for one; with no AI it leads to the page that connects one. */
+  const startNow = () => {
+    if (!nameFits) return;
+    if (name.trim() || held) return void startFromIdea();
+    setSay(m.gameNameNeeded());
+    document.getElementById(nameBox)?.focus();
+  };
   const close = () => {
+    if (sheet?.kind === "sure") setSay(null);
     setSheet(null);
     requestAnimationFrame(() => box()?.focus());
   };
@@ -159,7 +176,7 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
                   writeNewGame({ idea: { text } });
                 }}
                 onAttach={attach}
-                onSend={() => withWords(() => setSheet({ kind: "sure" }))}
+                onSend={() => withWords(ask)}
               />
               {files.length > 0 && <p className="gm-game-small">{m.gameAttachWhy()}</p>}
               <p className="gm-game-small" role="status" data-game-say="">
@@ -173,7 +190,7 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
                 pending={busy}
                 disabled={!fits(idea.text, GAME_PITCH_MAX) || talking}
                 data-game-way="idea"
-                onClick={() => withWords(() => setSheet({ kind: "sure" }))}
+                onClick={() => withWords(ask)}
               >
                 {m.gameWayIdea()}
               </Button>
@@ -218,14 +235,37 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
                   <blockquote className="gm-start-quote">{idea.text}</blockquote>
                 )}
                 {chips}
+                <div className="gm-game-namer">
+                  <div className="gm-game-row">
+                    <label htmlFor={nameBox}>{m.gameNameLabel()}</label>
+                    <span id={`${nameBox}-say`} className="gm-game-small" role="status">
+                      {say ?? (name && name === suggested?.name ? m.gameNameSuggested() : null)}
+                    </span>
+                  </div>
+                  <TextBox
+                    id={nameBox}
+                    describedBy={`${nameBox}-say`}
+                    marker="name"
+                    single
+                    max={GAME_NAME_MAX}
+                    hint={suggested?.name === null ? m.gameNameThinking() : m.gameNameHint()}
+                    value={name}
+                    onChange={(next) => {
+                      setSay(null);
+                      writeNewGame({ name: next });
+                    }}
+                    onEnter={startNow}
+                  />
+                </div>
                 <CostNote work="first" />
                 {problem}
                 <div className="gm-game-foot">
                   <Button
                     size="lg"
                     pending={busy}
+                    disabled={!nameFits && !busy}
                     data-game-sure="yes"
-                    onClick={() => void startFromIdea()}
+                    onClick={startNow}
                   >
                     {m.gameSureYes()}
                   </Button>
@@ -310,9 +350,9 @@ function SheetFrame({ onClose, children }: { onClose: () => void; children: Reac
   useEffect(() => {
     if (busy || root.current?.contains(document.activeElement)) return;
     const first = (what: string) => root.current?.querySelector<HTMLElement>(what);
-    // The words to correct or the choice already made comes before any button.
+    // The words to correct or the choice already made comes before any button; a name can be left out.
     (
-      first(".gm-game-text, input:checked") ??
+      first('.gm-game-box:not([data-game-box="name"]) .gm-game-text, input:checked') ??
       first(".gm-game-foot button:enabled, .gm-game-option")
     )?.focus();
   }, [busy]);

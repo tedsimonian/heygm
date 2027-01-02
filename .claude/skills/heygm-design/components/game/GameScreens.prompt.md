@@ -14,7 +14,7 @@ The last sheet, "Shall I make this into a game?", shows the idea as a quote, its
 **My games.**
 "Keep going with a game" stands under the start: two columns of tiles, each a name over its step in `--text-sm`; a game that cannot be read says why and is off.
 "My games" beside an open game's name leads here, and shows only with more than one game.
-On Home, one row over the message box holds the game's name with its step as a small `--bg-3` badge, one button that says what is true now, a green Play when there is something to play, and New Game apart at the end.
+On Home, one row over the message box holds the game's name with its step as a small `--bg-3` badge, a pen that turns the row into a box to change the name, one button that says what is true now, a green Play when there is something to play, and New Game apart at the end.
 The button is primary when it is the person's turn or a step is next ("Your turn: show your demo", "Next step: Polish"), and secondary with a blue lamp while helpers work ("See what's being built"); a long name is cut, never the button.
 
 **A text box.**

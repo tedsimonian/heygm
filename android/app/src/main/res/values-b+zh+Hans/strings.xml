@@ -3417,8 +3417,12 @@
     <string name="gameMyPick">我的推荐</string>
     <string name="gameNameChange">修改名称</string>
     <string name="gameNameDefault">我的游戏</string>
+    <string name="gameNameHint">输入名称</string>
     <string name="gameNameLabel">游戏名称</string>
+    <string name="gameNameNeeded">请先给游戏起个名字。</string>
     <string name="gameNameSave">保存名称</string>
+    <string name="gameNameSuggested">这是我的建议，可以改。</string>
+    <string name="gameNameThinking">正在想名字…</string>
     <string name="gameNew">新游戏</string>
     <string name="gameNewTitle">我们来做什么游戏？</string>
     <string name="gameNextPart">做下一部分</string>

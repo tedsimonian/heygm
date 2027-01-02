@@ -13,7 +13,7 @@ import {
   gameRunFilesSchema,
   gameRunSchema,
 } from "../editors/gamePage";
-import { GAME_WAYS } from "../game/answers";
+import { GAME_PITCH_MAX, GAME_WAYS } from "../game/answers";
 import { gameBillsSchema } from "../game/bills";
 import { gameDiarySchema } from "../game/diary";
 import { gameDecisionSchema, gameNotebookSchema } from "../game/notebook";
@@ -23,6 +23,7 @@ import {
   artFolderSchema,
   foundGameSchema,
   gameListingSchema,
+  gameNameSchema,
   gameStartSchema,
   gameViewSchema,
   PATH_STEPS,
@@ -194,6 +195,14 @@ export const gameChannels = {
     reach: "views",
     request: z.tuple([repoId, freshAskSchema]),
     response: z.array(freshChoiceSchema),
+  },
+  // Costs a few words of the person's subscription, once for each idea they are about to start.
+  "gm:game:name": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().trim().min(1).max(GAME_PITCH_MAX)]),
+    response: gameNameSchema.nullable(),
   },
   "gm:game:look": {
     effect: "read",

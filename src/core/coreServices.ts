@@ -62,6 +62,7 @@ import type { FreshChoices } from "./game/freshChoices";
 import type { GameDiaries } from "./game/gameDiary";
 import type { GameEditors } from "./game/gameEditors";
 import type { GameMemories } from "./game/gameMemories";
+import type { GameNames } from "./game/gameNames";
 import type { GameNotebook } from "./game/gameNotebook";
 import type { GamePaths } from "./game/gamePaths";
 import type { GamePlay } from "./game/gamePlay";
@@ -313,6 +314,7 @@ export type CoreServices = {
   gameDiaries: GameDiaries;
   /** New answers to a question of the path, when none it lists fits (docs/game-path.md, "Your own answer"). */
   freshChoices: FreshChoices;
+  gameNames: GameNames;
   playerMail: PlayerMail;
   gameMemories: GameMemories;
   /** Each game's notebook of decisions (docs/game-notebook.md). */

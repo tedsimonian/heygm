@@ -4,14 +4,8 @@ import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useRef } from "react";
 import { Button } from "../design";
 import { Decisions } from "./Decisions";
-import {
-  closeOver,
-  leavePath,
-  openGameStep,
-  type PathPlace,
-  startAnother,
-  useGamePath,
-} from "./gamePathStore";
+import { GameName } from "./GameName";
+import { closeOver, leavePath, type PathPlace, startAnother, useGamePath } from "./gamePathStore";
 import { PART_WORDS } from "./gameWords";
 import { Question } from "./Question";
 import { RoadMap } from "./RoadMap";
@@ -90,29 +84,23 @@ export function GamePath() {
   );
 }
 
-/** The game that is open by its name, with the ways to rename it and to go to another. */
+/** The game that is open by its name, which changes right there, and the way to another. */
 function WhichGame({ game }: { game: GameView }) {
   const games = useGamePath((s) => s.games) ?? [];
-  const onIdea = useGamePath((s) => s.place.step === "idea" && s.place.question === null);
   return (
-    <div className="gm-game-row" data-game-which="">
-      <b>{game.journey.name}</b>
-      {!onIdea && (
-        <Button
-          variant="secondary"
-          size="sm"
-          data-game-name-change=""
-          onClick={() => openGameStep("idea")}
-        >
-          {m.gameNameChange()}
-        </Button>
+    <GameName words game={{ repoId: game.repoId, name: game.journey.name }}>
+      {(pen) => (
+        <div className="gm-game-row" data-game-which="">
+          <b>{game.journey.name}</b>
+          {pen}
+          {games.length > 1 && (
+            <Button variant="secondary" size="sm" data-game-mine="" onClick={startAnother}>
+              {m.gameMine()}
+            </Button>
+          )}
+        </div>
       )}
-      {games.length > 1 && (
-        <Button variant="secondary" size="sm" data-game-mine="" onClick={startAnother}>
-          {m.gameMine()}
-        </Button>
-      )}
-    </div>
+    </GameName>
   );
 }
 

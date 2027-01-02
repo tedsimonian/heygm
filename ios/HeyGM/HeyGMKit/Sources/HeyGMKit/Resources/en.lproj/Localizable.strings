@@ -3084,8 +3084,12 @@
 "gameMyPick" = "My pick";
 "gameNameChange" = "Change the name";
 "gameNameDefault" = "My game";
+"gameNameHint" = "Type a name";
 "gameNameLabel" = "Name of your game";
+"gameNameNeeded" = "Give your game a name first.";
 "gameNameSave" = "Save the name";
+"gameNameSuggested" = "My idea. Change it if you like.";
+"gameNameThinking" = "Thinking of a name…";
 "gameNew" = "New Game";
 "gameNewTitle" = "What game shall we make?";
 "gameNextPart" = "Build the next part";

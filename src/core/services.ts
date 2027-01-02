@@ -1721,7 +1721,7 @@ async function buildServices(
     gamePaths,
     gamePlay,
     gameDiaries,
-    freshChoices: games.freshChoices,
+    ...games.smallAsks,
     playerMail,
     gameMemories: games.gameMemories,
     gameNotebook,

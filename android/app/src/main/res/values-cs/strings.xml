@@ -3747,8 +3747,12 @@
     <string name="gameMyPick">Můj tip</string>
     <string name="gameNameChange">Změnit název</string>
     <string name="gameNameDefault">Moje hra</string>
+    <string name="gameNameHint">Napište název</string>
     <string name="gameNameLabel">Název vaší hry</string>
+    <string name="gameNameNeeded">Nejdřív dejte hře název.</string>
     <string name="gameNameSave">Uložit název</string>
+    <string name="gameNameSuggested">Můj nápad. Klidně ho změňte.</string>
+    <string name="gameNameThinking">Vymýšlím název…</string>
     <string name="gameNew">Nová hra</string>
     <string name="gameNewTitle">Jakou hru uděláme?</string>
     <string name="gameNextPart">Postavit další část</string>

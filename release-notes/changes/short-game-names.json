@@ -1,0 +1,30 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "short-game-names",
+      "kind": "fix",
+      "area": "projects",
+      "title": "You choose your game's name before it starts",
+      "body": "Before a game starts, HeyGM suggests a short name that fits your idea. Keep it or type your own. Nothing starts until the game has a name you accept. Before, the first words of your idea became the name.",
+      "noPicture": "One new box on the question you already answer before a game starts.",
+      "noDocsSite": "No page of the docs site tells how a new game gets its name.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "rename-game-anywhere",
+      "kind": "feature",
+      "area": "projects",
+      "title": "Change your game's name at any time",
+      "body": "Press the pen beside your game's name on the studio page, or Change the name on the Roadmap. Type the new name and save. Your task numbers and the game's folder stay the same.",
+      "noPicture": "One small pen button beside the name.",
+      "noDocsSite": "No page of the docs site tells how a game is renamed.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

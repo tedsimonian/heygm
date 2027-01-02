@@ -65,8 +65,14 @@ export type GamePathState = {
 };
 
 /** What the person has written on the first screen for a game not started yet. */
-type NewGame = { idea: Idea; files: AddedFile[] };
-export const NO_NEW_GAME: NewGame = { idea: { text: "" }, files: [] };
+type NewGame = {
+  idea: Idea;
+  files: AddedFile[];
+  name: string;
+  /** The app's own name for the idea `of`: null while it is being made, and no longer shown once the person changed it. */
+  suggested?: { of: string; name: string | null };
+};
+export const NO_NEW_GAME: NewGame = { idea: { text: "" }, files: [], name: "" };
 
 /** The box a game's idea is typed in, before the game is there (../app/typedWords.ts). */
 const IDEA_BOX = "new-game";
@@ -238,22 +244,43 @@ export async function readGameAgain(): Promise<void> {
   if (next && read().game?.repoId === next.repoId && !read().busy) set({ game: next });
 }
 
-const IDEA_NAME_MAX = 30;
+/** A longer start of an idea is a sentence about the game, and no name for it. */
+const SHORT_START = { characters: 20, words: 3 };
 
-/** A first name for a game from the first words of its idea; the person can change it. */
-export function nameFromIdea(idea: string): string {
-  const offered = IDEAS.find(({ words }) => words() === idea.trim());
-  if (offered) return offered.name();
-  const phrase = idea.trim().split(/[.,!?;:\n。、，！？]/)[0] ?? "";
-  const words = phrase.split(/\s+/);
-  const whole = words.join(" ");
-  if (whole.length <= IDEA_NAME_MAX) return whole || m.gameNameDefault();
-  while (words.length > 1 && words.join(" ").length >= IDEA_NAME_MAX) words.pop();
-  // The three dots say that this is the start of the idea and not yet a name.
-  return `${[...words.join(" ")]
-    .slice(0, IDEA_NAME_MAX - 1)
-    .join("")
-    .trim()}…`;
+/**
+ * A name without a model: one of our ideas has its own, and an idea that opens
+ * with a few words and a stop most likely opens with its name.
+ */
+export function nameWithoutModel(idea: string): string {
+  const start =
+    idea
+      .trim()
+      .split(/[.,!?;:\n。、，！？]/)[0]
+      ?.trim() ?? "";
+  const short =
+    start.length <= SHORT_START.characters && start.split(/\s+/).length <= SHORT_START.words;
+  return (short && start) || m.gameNameDefault();
+}
+
+/**
+ * Puts a name for the idea in the sheet's box before anything starts. Each idea
+ * is asked about once, and a name the person typed is never written over.
+ */
+export async function suggestName(): Promise<void> {
+  const { idea, name, suggested } = read().newGame;
+  const of = idea.text.trim();
+  // With no AI the yes leads to the page that connects one, and the idea is asked about after that.
+  if (suggested?.of === of || mainInputHeld(useShellStore.getState())) return;
+  if (name.trim() && name !== suggested?.name) return;
+  const offered = IDEAS.find(({ words }) => words() === of)?.name();
+  writeNewGame({ name: "", suggested: { of, name: null } });
+  const made =
+    offered ??
+    (of ? await window.heygm.game.name(of).catch(() => null) : null) ??
+    nameWithoutModel(of);
+  const now = read().newGame;
+  if (now.suggested?.of !== of || now.suggested.name !== null) return;
+  writeNewGame({ suggested: { of, name: made }, ...(now.name.trim() ? {} : { name: made }) });
 }
 
 // A project made for a game whose path could not start is used by the next try.
@@ -270,14 +297,15 @@ function connectsFirst(): boolean {
   return true;
 }
 
-/** Starts a game from the words and files of the start screen, and its first helper with it. */
+/** Starts a game from the words, files and name of the start screen, and its first helper with it. */
 export async function startFromIdea(): Promise<void> {
   if (connectsFirst()) return;
-  const { idea, files } = read().newGame;
+  const { idea, files, name: accepted } = read().newGame;
+  const name = accepted.trim();
+  if (!name) return;
   const pitch = idea.text.trim();
   // An idea kept from before the window closed is its words alone.
   const genre = idea.genre ?? IDEAS.find((one) => one.words() === pitch)?.genre;
-  const name = nameFromIdea(pitch).slice(0, GAME_NAME_MAX);
   const spec: GameStart = {
     name,
     way: pitch ? "idea" : "picture",
@@ -407,6 +435,38 @@ export async function changeGame(change: PathChange): Promise<boolean> {
   if (!saved) return false;
   if (read().game?.repoId === saved.repoId) set({ game: saved });
   return true;
+}
+
+/**
+ * Changes a game's name at any time, open or not, and answers why it did not,
+ * or null. Its project takes the new name too, while it still has the one the
+ * game gave it; the folder and the task numbers stay.
+ */
+export async function renameGame(repoId: string, name: string): Promise<string | null> {
+  const was = read().games?.find((game) => game.repoId === repoId)?.name;
+  const saved = await run(m.gameSaveFailed(), () => window.heygm.game.change(repoId, { name }));
+  if (!saved) {
+    const why = read().error ?? m.gameSaveFailed();
+    set({ error: null });
+    return why;
+  }
+  if (read().game?.repoId === repoId) set({ game: saved });
+  await readGames();
+  const projects = await window.heygm.repos.list().catch(() => []);
+  const project = projects.find(({ id }) => id === repoId);
+  const given = was && gameFolderName(was, []);
+  if (
+    project &&
+    given &&
+    (project.name === given || /^-\d+$/.test(project.name.replace(given, "")))
+  ) {
+    const taken = projects.filter(({ id }) => id !== repoId).map((other) => other.name);
+    // The game has its new name; a project that kept the old one is renamed in Settings.
+    await window.heygm.repos
+      .configure(repoId, { name: gameFolderName(name, taken) })
+      .catch(() => {});
+  }
+  return null;
 }
 
 export const freshKey = (game: GameView, question: QuestionId) => `${game.repoId}/${question}`;

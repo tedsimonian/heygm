@@ -137,6 +137,15 @@ export const GAME_LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the 41st picture is refused in words; the person removes one, or keeps the rest in the game's own folder",
     ),
     GAME_NAME_MAX: physical("a longer name is refused; the person shortens it"),
+    // A suggestion stands in one line of the sheet's box; a name the person types is not held to it.
+    GAME_GIVEN_NAME_MAX: physical(
+      "a longer suggestion is left out for a name made without a model; the person types any name up to 80 characters",
+    ),
+  },
+  "src/core/game/gameNames.ts": {
+    IDEA_READ_MAX: physical(
+      "the model that suggests a name reads the first 2,000 characters of a longer idea; the game keeps the whole idea, and the person changes the name",
+    ),
   },
   "src/core/game/gameEditors.ts": {
     PICTURE_MAX_BYTES: physical(

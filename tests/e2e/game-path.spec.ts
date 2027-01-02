@@ -21,6 +21,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { PASTE_PICTURE_PNG_BASE64, pastePictures } from "./prompt";
 import { FRESH, freshAsked, freshChoices, LATER } from "./scenarios/freshChoices";
+import { gameName, MADE_NAME, nameAsked } from "./scenarios/gameName";
 import {
   SMALL_CHANGE_CLOSING,
   SMALL_CHANGE_WORDS,
@@ -99,6 +100,9 @@ async function keepOpened(app: ElectronApplication): Promise<() => Promise<strin
   return () => app.evaluate(() => (globalThis as unknown as { opened: string[] }).opened);
 }
 
+/** The names the person types over the first ones. */
+const POST_OFFICE = "Moth Post Office";
+const DEEP_BELL = "Bell of the Deep";
 const WEAK_TABLET = "The tablet my brother has";
 const PROMISE = "The moth is always kind.";
 const MOTH_IDEA = "Moth Post. A moth carries letters, but every light pulls it off course.";
@@ -137,6 +141,8 @@ test("a first game goes from one box to a release, with a second round", async (
       await pitch.fill(MOTH_IDEA);
       await pitch.press("Enter");
       await expect(page.locator('[data-game-sure="yes"]')).toBeFocused();
+      // The model gave no name, so the idea's own first words are the suggestion.
+      await expect(page.locator('[data-game-text="name"]')).toHaveValue("Moth Post");
       await picture(page, "04-sure");
       await page.locator('[data-game-sure="yes"]').click();
       await expect(
@@ -159,8 +165,15 @@ test("a first game goes from one box to a release, with a second round", async (
       await expect(page.locator("[data-game-which]")).toContainText("Moth Post");
       await expect(page.locator("[data-game-mine]")).toHaveCount(0);
       await page.locator("[data-game-name-change]").click();
-      await expect(page.locator('[data-game-text="name"]')).toHaveValue("Moth Post");
+      const box = page.locator('[data-game-text="name"]');
+      await expect(box).toBeFocused();
+      await expect(box).toHaveValue("Moth Post");
       await expect(page.locator("[data-game-name-change]")).toHaveCount(0);
+      // Escape leaves the name as it was, and the Roadmap stays open.
+      await box.fill("Not this");
+      await box.press("Escape");
+      await expect(page.locator("[data-game-name-change]")).toBeFocused();
+      await expect(page.locator("[data-game-which] b")).toHaveText("Moth Post");
       await page.locator('[data-game-step="live"]').click();
       await expect(page.getByText(m.gameLiveWhy())).toBeVisible();
       await expect(page.locator('[data-game-stands="not-started"]')).toBeVisible();
@@ -172,11 +185,11 @@ test("a first game goes from one box to a release, with a second round", async (
     await test.step("play it, then say it is fun", async () => {
       // e2e-fixture: input -- the first room a helper built and the person accepted.
       writeFileSync(join(folder, "game", "index.html"), "<title>Moth Post</title>");
-      await page.locator('[data-game-step="idea"]').click();
-      await page.locator('[data-game-text="name"]').fill("Moth Post Office");
+      await page.locator("[data-game-name-change]").click();
+      await page.locator('[data-game-text="name"]').fill(POST_OFFICE);
+      await picture(page, "06-rename");
       await page.locator("[data-game-rename]").click();
-      await expect(page.locator("[data-game-rename]")).toBeDisabled();
-      await page.locator('[data-game-step="prototype"]').click();
+      await expect(page.locator("[data-game-which] b")).toHaveText(POST_OFFICE);
       // Its helper is still at work here, so what opens is the game as it was.
       await expect(page.locator('[data-game-row="play"]')).toContainText(m.gamePlayBefore());
       await page.locator("[data-game-play]").click();
@@ -285,6 +298,8 @@ test("a first game goes from one box to a release, with a second round", async (
       await expect(row.locator("[data-game-play]")).toBeVisible();
       await picture(again, "18-home-go-on");
       const resume = row.getByRole("button", { name: m.gameGoNext({ step: "New Game+" }) });
+      // The pen beside the name takes nothing from what the button says.
+      await expect(resume.locator("[title]")).toHaveCount(0);
       await resume.click();
       await expect(again.locator('[data-game-ask="listen"]')).toBeVisible();
       await again.keyboard.press("Escape");
@@ -771,7 +786,11 @@ const SPOKEN = "and a lighthouse keeper waves";
 
 test("a long idea, spoken words and files all arrive whole", async () => {
   test.setTimeout(170_000);
-  const launched = await launchApp({ withMockProvider: true, voiceTranscript: SPOKEN });
+  const launched = await launchApp({
+    withMockProvider: true,
+    voiceTranscript: SPOKEN,
+    scenarios: [gameName],
+  });
   try {
     const { page } = launched;
     await provideSpeech(page);
@@ -841,18 +860,22 @@ test("a long idea, spoken words and files all arrive whole", async () => {
       }
       await pitch.fill(`${LONG} ${SPOKEN}`);
     });
-    const folder = join(launched.userDataDir, "fleet", "you-steer-a-small-ferry");
+    const folder = join(launched.userDataDir, "fleet", "night-ferry");
     await test.step("start it, and find the files with the game", async () => {
       await page.locator('[data-game-way="idea"]').click();
       await page.locator('[data-game-sure="yes"]').click();
-      await expect(
-        page.getByText(m.gameFirstVersionTask({ name: "You steer a small ferry…" })).first(),
-      ).toBeVisible({ timeout: 30_000 });
+      await expect(page.getByText(m.gameFirstVersionTask({ name: MADE_NAME })).first()).toBeVisible(
+        { timeout: 30_000 },
+      );
+      await expect(page.locator("[data-game-which] b")).toHaveText(MADE_NAME);
+      expect(nameAsked).toHaveLength(1);
+      await picture(page, "42-made-name");
       await page.locator('[data-game-step="idea"]').click();
       await expect(page.locator('[data-game-file="river.png"] img')).toBeVisible();
       await expect(page.locator('[data-game-file="My-notes.txt"]')).toBeVisible();
       await expect(page.locator('[data-game-file="shot.png"] img')).toBeVisible();
       await picture(page, "42-idea-page");
+      await page.locator("[data-game-name-change]").click();
       const name = page.locator('[data-game-text="name"]');
       await name.fill(FERRY);
       await expect(name).toHaveValue(FERRY);
@@ -1586,11 +1609,12 @@ test("the next game knows what the person picked before, and asks before it reme
 
 test("the start says what it costs, and nothing runs before the yes", async () => {
   test.setTimeout(120_000);
-  const launched = await launchApp({ withMockProvider: true });
+  const launched = await launchApp({ withMockProvider: true, scenarios: [gameName] });
   try {
     const { app, page, mockProvider } = launched;
     if (!mockProvider) throw new Error("the mock provider did not start");
     const before = mockProvider.requests();
+    const suggested = () => expect(page.locator('[data-game-text="name"]')).toHaveValue(MADE_NAME);
     const games = () => page.evaluate(async () => (await window.heygm.game.list()).length);
     const cost = page.locator('[data-game-cost="first"]');
     const yes = page.locator('[data-game-sure="yes"]');
@@ -1643,14 +1667,18 @@ test("the start says what it costs, and nothing runs before the yes", async () =
     await page.evaluate(() => window.heygm.settings.setCostLimit({ none: true }));
     await start.click();
     await expect(cost).toContainText(m.gameCostNoLimit());
+    await suggested();
     await picture(page, "64-cost-no-limit");
 
-    // All of that asked no AI and made no game.
+    // All of that made no game, and asked an AI for a name alone: once each time the idea changed.
     expect(await games()).toBe(0);
-    expect(mockProvider.requests()).toBe(before);
+    expect(nameAsked).toHaveLength(3);
+    expect(mockProvider.requests()).toBe(before + nameAsked.length);
     await yes.click();
     await at(page, "prototype");
-    await expect.poll(() => mockProvider.requests(), { timeout: 30_000 }).toBeGreaterThan(before);
+    await expect
+      .poll(() => mockProvider.requests(), { timeout: 30_000 })
+      .toBeGreaterThan(before + 3);
     expect(await games()).toBe(1);
   } finally {
     await launched.close();
@@ -1672,6 +1700,99 @@ test("one of our ideas brings its own name, and its first version shows on the p
       page.getByText(m.gameFirstVersionTask({ name: m.gameIdeaName1() })).first(),
     ).toBeVisible({ timeout: 30_000 });
     await picture(page, "60-named-idea");
+  } finally {
+    await launched.close();
+  }
+});
+
+test("nothing starts before the person accepts a name, and their own wins", async () => {
+  const launched = await launchApp({ withMockProvider: true, scenarios: [gameName] });
+  try {
+    const { page } = launched;
+    const projects = () => page.evaluate(async () => (await window.heygm.repos.list()).length);
+    const before = await projects();
+    const pitch = await openStart(page);
+    await pitch.fill("I want a game where you steer a small ferry at night");
+    await pitch.press("Enter");
+    const yes = page.locator('[data-game-sure="yes"]');
+    const name = page.locator('[data-game-text="name"]');
+    await expect(yes).toBeFocused();
+    await expect(name).toHaveValue(MADE_NAME);
+    await expect(page.getByText(m.gameNameSuggested())).toBeVisible();
+    await picture(page, "65-name-suggested");
+    // With no name the yes asks for one and starts nothing.
+    await name.fill("");
+    await expect(page.getByText(m.gameNameSuggested())).toBeHidden();
+    await yes.click();
+    await expect(name).toBeFocused();
+    await expect(page.getByText(m.gameNameNeeded())).toBeVisible();
+    await picture(page, "66-name-needed");
+    await name.fill("x".repeat(81));
+    await expect(yes).toBeDisabled();
+    await expect(page.getByText(m.gameTooLong())).toBeVisible();
+    // Going back to change the idea keeps the name that was typed, and asks for no other.
+    await name.fill("Last Ferry");
+    await name.press("Escape");
+    await expect(pitch).toBeFocused();
+    await pitch.fill("I want a game where you steer a small ferry in a storm");
+    await pitch.press("Enter");
+    await expect(name).toHaveValue("Last Ferry");
+    expect(await projects()).toBe(before);
+    await name.press("Enter");
+    await at(page, "prototype");
+    await expect(
+      page.getByText(m.gameFirstVersionTask({ name: "Last Ferry" })).first(),
+    ).toBeVisible({ timeout: 30_000 });
+    expect(nameAsked).toHaveLength(1);
+    expect(await projects()).toBe(before + 1);
+    await picture(page, "67-typed-name");
+  } finally {
+    await launched.close();
+  }
+});
+
+test("a game's name changes on the studio page at any time, and its project follows", async () => {
+  const launched = await launchApp({ withMockProvider: true });
+  try {
+    const { page } = launched;
+    const named = () =>
+      page.evaluate(async () => ({
+        game: (await window.heygm.game.list())[0]?.name,
+        project: (await window.heygm.repos.list()).find(({ kind }) => kind === "project")?.name,
+      }));
+    await givenGame(page, "Fog Bell");
+    await page.keyboard.press("Escape");
+    const row = page.locator("[data-game-go-on]");
+    const pen = row.locator("[data-game-name-change]");
+    const box = row.locator('[data-game-text="name"]');
+    await expect(pen).toBeVisible();
+    await picture(page, "68-studio-name");
+    await pen.click();
+    await expect(box).toBeFocused();
+    await picture(page, "69-studio-rename");
+    await box.fill("");
+    await expect(row.locator("[data-game-rename]")).toBeDisabled();
+    await box.fill("Wrong");
+    await row.locator("[data-game-rename-back]").click();
+    await expect(pen).toBeFocused();
+    expect(await named()).toEqual({ game: "Fog Bell", project: "fog-bell" });
+    await pressKey(pen, "Enter");
+    await box.fill(DEEP_BELL);
+    await box.press("Enter");
+    await expect(row).toContainText(DEEP_BELL);
+    await expect(pen).toBeFocused();
+    await expect.poll(named).toEqual({ game: DEEP_BELL, project: "bell-of-the-deep" });
+    await picture(page, "70-studio-renamed");
+    // A project the person named themselves keeps that name.
+    await page.evaluate(async () => {
+      const repo = (await window.heygm.repos.list()).find(({ kind }) => kind === "project");
+      if (repo) await window.heygm.repos.configure(repo.id, { name: "my-own" });
+    });
+    await pen.click();
+    await box.fill("Deep Bell");
+    await box.press("Enter");
+    await expect(row).toContainText("Deep Bell");
+    await expect.poll(named).toEqual({ game: "Deep Bell", project: "my-own" });
   } finally {
     await launched.close();
   }

@@ -17,12 +17,12 @@ It stands on Home until there is a game (`docs/first-launch.md`, "The first game
 
 - **Start from an idea** makes the game from the words and files in the box:
   the app makes a project,
-  names the game from the first words, with three dots when the idea goes on,
-  or by its own short name for one of our ideas,
+  gives it a short name,
   and starts the first helper (`startFromIdea`).
-  The name changes on the Idea page.
+  The name can change at any time ("The name").
   With an empty box it says what to do and starts nothing.
 - The button and Enter both ask first, on one sheet that shows the idea and what the start will cost.
+  It also has a box with a suggested name for the game.
   Yes makes the game.
   **No, just talk** sends the words to the GM, with a line that says no game is wanted yet.
 - While no AI can answer, everything here that would start work opens the page to connect one (`docs/first-launch.md`), which says that the idea is kept.
@@ -33,11 +33,29 @@ It stands on Home until there is a game (`docs/first-launch.md`, "The first game
 - **Help me find an idea** shows three small ideas with a picture, and more on a press.
   A picked idea goes below the person's own words and never replaces them; the next one picked takes its place.
 
+The person accepts or changes the name before anything starts: no project, folder, task or task number exists until the yes, and an empty box asks for a name instead.
+One of our ideas brings its own name.
+For any other idea the app asks the person's cheapest model for a short one as the sheet opens,
+in one small turn without tools,
+once for each idea (`suggestName`;
+`gm:game:name`,
+`src/core/game/gameNames.ts`).
+That turn ends after 10 seconds at most.
+With no name from it, a few words before the idea's first stop are the suggestion, or else "My game" (`nameWithoutModel`).
+A name the person typed is never written over.
+
 `gm:game:start` saves the idea together with the game, so a failed save never leaves a game without it.
 The files are copied in after that, one at a time.
 Leaving the screen keeps the idea and its files until the game starts or the app closes.
 
 On Home, one row above the message box names the open game and its step, with **Play** when there is something to play (`GoOn.tsx`).
+
+## The name
+
+The name changes at any time: with the pen beside it on Home, and with **Change the name** above the Roadmap on every step (`GameName.tsx`).
+The row turns into a box with **Save the name** and **Back**; Enter saves, and Escape leaves the name as it was.
+The game's project takes the new name too, unless the person gave the project a name of its own in Settings (`renameGame`).
+The folder on the computer and the task numbers stay as they are.
 
 ## The cost comes first
 

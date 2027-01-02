@@ -3747,8 +3747,12 @@
     <string name="gameMyPick">Мой совет</string>
     <string name="gameNameChange">Изменить название</string>
     <string name="gameNameDefault">Моя игра</string>
+    <string name="gameNameHint">Введите название</string>
     <string name="gameNameLabel">Название вашей игры</string>
+    <string name="gameNameNeeded">Сначала дайте игре название.</string>
     <string name="gameNameSave">Сохранить название</string>
+    <string name="gameNameSuggested">Моя идея. Её можно изменить.</string>
+    <string name="gameNameThinking">Придумываю название…</string>
     <string name="gameNew">Новая игра</string>
     <string name="gameNewTitle">Какую игру будем делать?</string>
     <string name="gameNextPart">Сделать следующую часть</string>
