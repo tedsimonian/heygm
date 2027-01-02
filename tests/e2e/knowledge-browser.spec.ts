@@ -38,7 +38,7 @@ import {
 import { PINS_CLAIM, seedKnowledge, WEBSITE } from "./knowledgeSeed";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
-import { restOnTaskKey, rowSummary, taskKeyLinks } from "./rails";
+import { restOnTaskKey, rowSummary, taskFact, taskKeyLinks } from "./rails";
 import { readKnowledgeData } from "./savedData";
 import { dragCardTo, SHOWN_ENTRY } from "./stack";
 import {
@@ -316,7 +316,10 @@ test("Open Knowledge by name, then the keys walk the graph, orbit and zoom it, o
       const key = taskKeyLinks(use);
       await expect(key).toHaveText([k.taskKey]);
       await restOnTaskKey(page, key);
-      await expect(rowSummary(page).locator("[data-studio-summary-key]")).toHaveText(k.taskKey);
+      const user = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
+        (task) => task.key === k.taskKey,
+      );
+      await expect(taskFact(rowSummary(page), "task")).toHaveText(user?.title ?? "no such task");
       await page.mouse.move(4, 400);
       await expect(rowSummary(page)).toHaveCount(0);
       await focusOn(section(page, "used"));

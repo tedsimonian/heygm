@@ -104,6 +104,7 @@
     // and the summary's beat from the hover measures.
     "src/renderer/src/character/stageClock.ts",
     "src/renderer/src/character/studio/hoverMeasures.ts",
+    "src/renderer/src/character/studio/restWords.ts",
     // The Helper tab's state is pure; placed-session checks read running calls through its owner.
     "src/renderer/src/cards/helperState.ts",
     // Words the e2e specs read from their owner (docs/e2e-contracts.md,

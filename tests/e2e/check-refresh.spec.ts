@@ -224,26 +224,13 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
       await restOnRow(app.page, key);
       await expect(rowSummary(app.page)).toBeVisible();
       await readyRegion(rowSummaryBody(app.page));
-      // Both surfaces show the same actual check facts, without a second verdict.
-      await expect(taskFact(rowSummary(app.page), "checks")).toHaveAttribute(
-        "data-dot",
-        unreadable ? "warn" : empty ? "running" : "failed",
-      );
+      // The checks are the card's alone: the pop-up names neither them nor a refusal's reason.
+      await expect(taskFact(rowSummary(app.page), "task")).toBeVisible();
+      await expect(taskFact(rowSummary(app.page), "checks")).toHaveCount(0);
       await expect(rowSummary(app.page).locator('[data-task-fact="studio-verdict"]')).toHaveCount(
         0,
       );
-      // The person's direction B: the preview says the checks as
-      // one state; the counts and a refusal's reason are the task card's, read below.
-      await expect(taskCheckWords(rowSummary(app.page))).toHaveText(checkSnapshotState(reading));
-      if (unreadable) {
-        await expect(taskCheckWords(rowSummary(app.page))).not.toContainText(refusal);
-        const bounds = await taskCheckWords(rowSummary(app.page)).boundingBox();
-        const summaryBounds = await rowSummaryBody(app.page).boundingBox();
-        expect(bounds).not.toBeNull();
-        expect(summaryBounds).not.toBeNull();
-        if (!bounds || !summaryBounds) throw new Error("Missing visible check-refusal summary");
-        expect(bounds.x + bounds.width).toBeLessThanOrEqual(summaryBounds.x + summaryBounds.width);
-      }
+      if (unreadable) await expect(rowSummary(app.page)).not.toContainText(refusal);
       await app.page.screenshot({ path: test.info().outputPath("row-summary-after-red.png") });
       writeFileSync(
         test.info().outputPath("app-state.json"),

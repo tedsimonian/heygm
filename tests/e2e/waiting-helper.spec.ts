@@ -4,6 +4,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { restState } from "../../src/renderer/src/character/studio/restWords";
 import {
   dependencyWaitWords,
   taskStatusLabel,
@@ -120,11 +121,10 @@ test("a started helper idle on one blocker rests in the case, and its tile, row 
     await focusOn(waiterRow);
     await expect(rowSummary(page)).toBeVisible();
     const summary = rowSummary(page).locator("[data-studio-summary]");
-    // The person's direction B: the preview keeps the short
-    // status and names the blocker by its key alone.
-    await expect(summary.locator('[data-task-fact="status"]')).toHaveText(taskStatusLabel(reading));
-    await expect(summary.locator(`[data-studio-blocked-wait="${blocker.key}"]`)).toHaveText(
-      blocker.key,
+    // The pop-up says how the job goes and names the one it waits for by its title.
+    await expect(summary.locator('[data-task-fact="status"]')).toHaveText(restState(reading.mark));
+    await expect(summary.locator(`[data-studio-blocked="${blocker.key}"]`)).toContainText(
+      blocker.title,
     );
     // The exact recorded date is the task card's.
     const dependency = waiter.waits?.find((wait) => wait.kind === "dependency");

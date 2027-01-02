@@ -153,11 +153,35 @@ it("words the Pull requests row's label and each line in the window's language",
   ]);
 });
 
-describe("one task's facts on the studio summary and the task record", () => {
-  it("are the same values, the record adding the details the summary leaves out, its fact strip after its rows", () => {
-    const summary = renderToStaticMarkup(
-      <StudioSummary taskId={task.id} facts={{ task, modelName }} />,
-    );
+describe("one task's facts on the pop-up and the task record", () => {
+  const counted = {
+    ...task,
+    delivery: {
+      ...task.delivery,
+      headSha: "abc",
+      checks: {
+        headSha: "abc",
+        at: now - 60_000,
+        items: [
+          { name: "lint", state: "skipped" },
+          { name: "unit", state: "success" },
+          { name: "phone", state: "pending" },
+          { name: "journeys", state: "pending" },
+        ],
+      },
+    },
+    waits: [
+      {
+        id: "checks:abc",
+        kind: "checks",
+        label: "Checks",
+        since: now - 600_000,
+        next: { kind: "next-read", at: now + 60_000 },
+      },
+    ],
+  } as unknown as TaskDetail;
+
+  it("the record draws every fact, its fact strip after its rows", () => {
     const facts = taskFactsOf(task, modelName);
     const record = renderToStaticMarkup(
       <>
@@ -174,35 +198,12 @@ describe("one task's facts on the studio summary and the task record", () => {
         </div>
       </>,
     );
-    const shown = factsOf(summary);
-    // The task's own browser is the record's alone: no read here carries one.
-    // Why this model is the full record's alone too (the person's
-    // ruling: "don't show this in the hover preview of a task"), and so are
-    // the reasoning and its footnote (the person's direction B:
-    // "more details should be shown in the task card, not in the preview").
-    const recordOnly = ["browser", "why", "reasoning", "reason"];
-    expect(shown.map(([id]) => id)).toEqual(TASK_FACTS.filter((id) => !recordOnly.includes(id)));
-    const onRecord = factsOf(record);
-    const { why, reasoning, reason, ...recordShared } = Object.fromEntries(onRecord);
-    // The record names its priority in its own top cell (RecordCard), beside
-    // its status, not among these rows; the summary's Priority cell is the
-    // approved priority mark plan's (form A).
-    const { priority, ...summaryShared } = Object.fromEntries(shown);
-    expect(priority).toBe("High");
-    expect(recordShared).toEqual(summaryShared);
-    expect(reasoning).toBe("Extra high");
-    expect(reason).toBe("Reasoning one step lower for Quick rigor.");
-    // The steps in a row, kind then difficulty then the model.
-    expect(why).toBe(
-      "Why this model1 KindBuildFrom the plan in SCR-12 DifficultyHardThis kind of work asks for Hard3 ModelNano Banana ProComparison not recorded",
-    );
-    expect(onRecord.map(([id]) => id)).toEqual(
+    const shown = factsOf(record);
+    // The task's own browser needs a read that carries one, and the priority
+    // has its own top cell (RecordCard).
+    expect(shown.map(([id]) => id)).toEqual(
       TASK_FACTS.filter((id) => id !== "browser" && id !== "priority"),
     );
-    const stripAt = record.indexOf("data-record-strip");
-    const rowsAt = record.indexOf("data-record-rows");
-    expect(rowsAt).toBeGreaterThan(-1);
-    expect(stripAt).toBeGreaterThan(rowsAt);
     expect(Object.fromEntries(shown)).toMatchObject({
       status: "Idle · Waiting for checks",
       task: "Speed up the first paint",
@@ -211,101 +212,61 @@ describe("one task's facts on the studio summary and the task record", () => {
       model: "Nano Banana Pro",
       change: "#57",
       checks: "running for 15m",
-      priority: "High",
       review: "passed · risk low",
+      reasoning: "Extra high",
+      reason: "Reasoning one step lower for Quick rigor.",
+      // The steps in a row, kind then difficulty then the model.
+      why: "Why this model1 KindBuildFrom the plan in SCR-12 DifficultyHardThis kind of work asks for Hard3 ModelNano Banana ProComparison not recorded",
     });
+    const stripAt = record.indexOf("data-record-strip");
+    const rowsAt = record.indexOf("data-record-rows");
+    expect(rowsAt).toBeGreaterThan(-1);
+    expect(stripAt).toBeGreaterThan(rowsAt);
     // Every strip cell has its micro label over its value, as the merge card's do.
-    // The Info tab's row keeps the preview's shape: the model carries
-    // its badge and the change carries its checks, so neither has a cell of its own.
-    const labels = (html: string) =>
-      [...html.matchAll(/data-task-fact-label="">([^<]+)</g)].map((match) => match[1]);
-    expect(labels(record)).toEqual(expect.arrayContaining(["Model", "Reasoning", "Pull request"]));
-    expect(labels(record)).not.toContain("Intelligence");
-    expect(labels(record)).not.toContain("Checks");
+    // The model carries its badge and the change carries its checks, so neither has a cell of its own.
+    const labels = [...record.matchAll(/data-task-fact-label="">([^<]+)</g)].map(
+      (match) => match[1],
+    );
+    expect(labels).toEqual(expect.arrayContaining(["Model", "Reasoning", "Pull request"]));
+    expect(labels).not.toContain("Intelligence");
+    expect(labels).not.toContain("Checks");
     expect(record).toContain('data-fact-dot="running"');
-    expect(summary.match(/data-plan-item="/g)).toHaveLength(3);
-    expect(summary).toContain('data-task-plan-dots="3"');
     expect(record).toContain('data-task-plan-list="3"');
     expect(record.match(/data-plan-label=""/g)).toHaveLength(3);
-    // The record's pull request is a link in Now's words and on the strip;
-    // the read-only summary's is plain text.
+    // The record's pull request is a link in Now's words and on the strip.
     expect(record.match(/href="https:\/\/github.com\/demo\/repo\/pull\/57"/g)).toHaveLength(2);
     expect(record).toContain('href="https://github.com/demo/repo/pull/57">pull request #57</a>');
-    expect(summary).not.toContain("href=");
   });
 
-  // The person's words: "the preview should remain concise and
-  // only the most critical information. more details should be shown in the
-  // task card, not in the preview."
-  it("keeps the summary's footer to one row: the model with its badge, the change with its checks as one state", () => {
-    const counted = {
-      ...task,
-      delivery: {
-        ...task.delivery,
-        headSha: "abc",
-        checks: {
-          headSha: "abc",
-          at: now - 60_000,
-          items: [
-            { name: "lint", state: "skipped" },
-            { name: "unit", state: "success" },
-            { name: "phone", state: "pending" },
-            { name: "journeys", state: "pending" },
-          ],
-        },
-      },
-      waits: [
-        {
-          id: "checks:abc",
-          kind: "checks",
-          label: "Checks",
-          since: now - 600_000,
-          next: { kind: "next-read", at: now + 60_000 },
-        },
-      ],
-    } as unknown as TaskDetail;
+  // Ted, 2 January 2027: the pop-up "feels a bit too programmy", then "A. Picture first".
+  it("keeps the AI, the number, the checks and the cost off the pop-up: they stand inside the job", () => {
     const summary = renderToStaticMarkup(
       <StudioSummary taskId={task.id} facts={{ task: counted, modelName }} />,
     );
-    const facts = taskFactsOf(counted, modelName);
-    const record = renderToStaticMarkup(<TaskFactStrip facts={facts} why />);
-    const labels = (html: string) =>
-      [...html.matchAll(/data-task-fact-label="">([^<]+)</g)].map((match) => match[1]);
-    const doc = parseDocument(summary) as unknown as Node;
-    const rows: string[][] = [];
-    walk(doc, (node) => {
-      if (!node.attribs?.class?.split(" ").includes("cells")) return;
-      const row: string[] = [];
-      walk(node, (child) => {
-        if (child.attribs?.["data-task-fact-label"] !== undefined) row.push(textOf(child));
-      });
-      rows.push(row);
-    });
-    expect(rows).toEqual([
-      ["Model", "Difficulty", "Pull request"],
-      ["Priority", "Review"],
-    ]);
-    expect(labels(summary)).not.toContain("Intelligence");
-    expect(Object.fromEntries(factsOf(summary))).toMatchObject({
-      model: "Nano Banana Pro",
-      change: "#57",
-      checks: "running for 15m",
-    });
-    // Difficulty is the level the task's routing asked for, not the slot that served it.
-    expect(summary).toContain('data-slot="high"');
-    // The counts and each watch's next read are the task card's.
-    expect(summary).not.toContain("skipped");
-    expect(summary).not.toContain("next read");
-    expect(Object.fromEntries(factsOf(record)).checks).toContain(
-      "1 skipped · 1 passed · 2 running",
+    expect(factsOf(summary).map(([id]) => id)).toEqual(["status", "task", "now"]);
+    expect(summary).not.toContain("data-task-fact-label");
+    for (const programmer of [
+      "Nano Banana",
+      "SCR-3",
+      "#57",
+      "skipped",
+      "running for",
+      "next read",
+      "href=",
+    ])
+      expect(summary).not.toContain(programmer);
+    const record = renderToStaticMarkup(
+      <TaskFactStrip facts={taskFactsOf(counted, modelName)} why />,
     );
-    expect(Object.fromEntries(factsOf(record)).checks).toContain("next read");
+    const { checks } = Object.fromEntries(factsOf(record));
+    expect(checks).toContain("1 skipped · 1 passed · 2 running");
+    expect(checks).toContain("next read");
   });
 
-  it("dates Progress from the list, not the newer Now line, on both surfaces", () => {
-    for (const planView of ["dots", "list"] as const) {
+  it("dates Progress from the list, not the newer Now line", () => {
+    {
       const html = renderToStaticMarkup(
-        <TaskFactRows facts={taskFactsOf(task, modelName)} planView={planView} />,
+        <TaskFactRows facts={taskFactsOf(task, modelName)} planView="list" />,
       );
       let planAge: Node | undefined;
       walk(parseDocument(html) as unknown as Node, (node) => {
@@ -341,8 +302,9 @@ describe("one task's facts on the studio summary and the task record", () => {
           modelName,
         );
       setCurrentLanguage("de");
-      const summary = <TaskFactRows facts={finished(0)} planView="dots" strip="summary" />;
-      expect(agesOf(renderToStaticMarkup(summary))).toEqual(["2 Min.", "5 Min."]);
+      const rows = <TaskFactRows facts={finished(0)} planView="list" omitStrip />;
+      // Now, the plan, then the step it finished.
+      expect(agesOf(renderToStaticMarkup(rows))).toEqual(["2 Min.", "5 Min.", "6 Min."]);
       expect(agesOf(renderToStaticMarkup(<TaskFactStrip facts={finished(6 * 60_000)} />))).toEqual([
         "vor 6 Min.",
       ]);
@@ -352,7 +314,7 @@ describe("one task's facts on the studio summary and the task record", () => {
     });
   });
 
-  it("cuts a long plan on the summary's line and lists it whole on the record (HGM-484 move 5)", () => {
+  it("lists a long plan whole on the record (HGM-484 move 5)", () => {
     // A release helper's plan as E16 found them: more items than the line holds.
     const items = Array.from({ length: 15 }, (_, i) => ({
       label: `Release step ${i}, written out in full by the helper`,
@@ -361,17 +323,6 @@ describe("one task's facts on the studio summary and the task record", () => {
       since: now - 300_000,
     }));
     const long = { ...task, plan: { at: now - 300_000, items } } as unknown as TaskDetail;
-    const dots = renderToStaticMarkup(
-      <TaskFactRows facts={taskFactsOf(long, modelName)} planView="dots" />,
-    );
-    expect(dots).toContain('data-task-plan-dots="12"');
-    expect(dots).toContain(">4 more</span>");
-    expect(dots).toContain(
-      `title="${items
-        .slice(11)
-        .map((item) => item.label)
-        .join(", ")}"`,
-    );
     const list = renderToStaticMarkup(
       <TaskFactRows facts={taskFactsOf(long, modelName)} planView="list" />,
     );
@@ -379,7 +330,7 @@ describe("one task's facts on the studio summary and the task record", () => {
     for (const item of items) expect(list).toContain(item.label);
   });
 
-  it("ends the record's rows with the task's own browser and Open, which the summary leaves out", () => {
+  it("ends the record's rows with the task's own browser and Open, which the pop-up leaves out", () => {
     const browsing = {
       ...task,
       activity: "running",
@@ -414,19 +365,16 @@ describe("the studio summary of a reviewer", () => {
       <StudioSummary taskId={reviewer.id} facts={{ task: reviewer, modelName }} />,
     );
 
-  it("names its builder by key once the board answers", () => {
+  it("names its builder by title once the board answers", () => {
     boardRows = [task, reviewer];
     const html = render();
     expect(html).toContain("data-studio-reviewing");
-    expect(html).toContain("Reviewing");
-    expect(html).toContain("SCR-3");
+    expect(html).toContain("Checks: Speed up the first paint");
   });
 
-  it("still names the relation before the board answers or when the builder is gone", () => {
+  it("leaves the line out before the board answers or when the builder is gone", () => {
     boardRows = [];
-    const html = render();
-    expect(html).toContain("Reviewing");
-    expect(html).toContain("another task");
+    expect(render()).not.toContain("data-studio-reviewing");
   });
 
   it("shows no Reviewing row for a task that reviews nothing", () => {

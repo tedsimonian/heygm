@@ -1,10 +1,9 @@
 import * as m from "@shared/i18n/messages.generated";
-import { wordSaid } from "@shared/i18n/said";
-import { emptyStepOf, newestWord, type QuestStep, questOf } from "@shared/jobQuest";
+import { emptyStepOf, lineWords, newestWord, type QuestStep, questOf } from "@shared/jobQuest";
 import type { FramePicture } from "@shared/plugins/bridge";
 import { viewDriverWords } from "@shared/taskBrowser";
 import { browserLineOf } from "@shared/taskFacts";
-import { taskFilesOf } from "@shared/taskFiles";
+import { newestPicture, taskFilesOf } from "@shared/taskFiles";
 import type { TaskActivityLine, TaskDetail } from "@shared/tasks";
 import { type ComponentProps, useMemo, useState } from "react";
 import { useShellStore } from "../app/store";
@@ -15,13 +14,6 @@ import { AdvancedButton } from "./AdvancedButton";
 import type { HtmlCardBody } from "./PrototypeBody";
 import { KeyedText } from "./TaskKey";
 import "./jobQuest.css";
-
-/** A line of a job's record in the window's language, where the app wrote it. */
-export const lineWords = (line: TaskActivityLine): string =>
-  (line.said && wordSaid(line.said)) ?? line.text.replace(STARS, "$2");
-
-/** The marks a helper writes around bold words and code, which this page does not draw. */
-const STARS = /(\*\*|`)(?=\S)(.+?)(?<=\S)\1/g;
 
 /** A line of a step: that the work joined the game, without how git put it there. */
 const storyWords = (line: TaskActivityLine): string =>
@@ -54,8 +46,7 @@ export function JobQuest({
   const now = useMinute();
   const steps = useMemo(() => questOf(detail), [detail]);
   const pictures = useMemo(() => taskFilesOf(detail.cards).pictures, [detail.cards]);
-  // The newest card's own picture of the work, not how it looked before.
-  const newest = pictures.find(({ picture }) => !picture.before) ?? pictures[0];
+  const newest = newestPicture(pictures);
   const word = useMemo(() => newestWord(detail), [detail]);
   const current = steps.findIndex((step) => step.state === "current");
   const [asked, setAsked] = useState<number | null>();

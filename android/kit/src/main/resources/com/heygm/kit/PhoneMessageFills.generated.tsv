@@ -11673,6 +11673,15 @@ studioPreviousComputers
 studioPreviousProjects		
 studioProgramsAndParts		
 studioProjectGroups		
+studioRestAfter	jobs	
+studioRestAsks		
+studioRestChecks	job	
+studioRestMidway		
+studioRestPartOf	job	
+studioRestStarting		
+studioRestStep	at,total	
+studioRestTurn		
+studioRestWaitsFor	jobs	
 studioResting		
 studioShowAll	count	count
 studioStateIdle		

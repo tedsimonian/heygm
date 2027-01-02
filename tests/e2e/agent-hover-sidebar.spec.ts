@@ -2,7 +2,13 @@ import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { RAIL_CONTENTS_SELECTOR } from "../../src/renderer/src/plugins/railRoom";
 import { SMALLEST_WINDOW } from "../../src/shared/smallestWindow";
-import { agentHoverFixture, HOVER_COUNTS, HOVER_NOTE, HOVER_PLAN } from "./agentHoverFixture";
+import {
+  agentHoverFixture,
+  HOVER_COUNTS,
+  HOVER_NOTE,
+  HOVER_PLAN,
+  HOVER_WAIT,
+} from "./agentHoverFixture";
 import { type LaunchedApp, launchApp } from "./launch";
 import { clearOfLosses, expectClearOf, intersects, resizeWindow, within } from "./layout";
 import { movePanelTo } from "./panelLayout";
@@ -153,9 +159,7 @@ async function expectAboveSidebar(summary: Locator, obstacles: Locator[]) {
   for (const obstacle of obstacles) {
     const box = await obstacle.boundingBox();
     if (!box) throw new Error("A visible rail control has no geometry");
-    // Values alone omit the label column, which sits over the rail in RTL.
-    // Inspect each complete semantic row, including both label and value.
-    for (const fact of await summary.locator("[data-task-fact-label]").locator("..").all()) {
+    for (const fact of await summary.locator("[data-task-fact]").all()) {
       const row = await fact.boundingBox();
       if (!row || !intersects(row, box)) continue;
       const before = await regionShot(fact);
@@ -198,9 +202,8 @@ async function expectRetainedPlan(
   // Keyboard focus preserves the same inspected task while the viewport
   // moves its glyph away from the stationary pointer.
   await focusOn(target);
-  const plan = summary.locator("[data-task-plan-dots]");
-  await expect(plan).toBeVisible();
-  await expect(plan).toHaveAttribute("data-task-plan-dots", String(HOVER_PLAN.length));
+  const plan = summary.locator('[data-task-fact="plan"] [data-plan-item]');
+  await expect(plan).toHaveCount(HOVER_PLAN.length);
   const mounted = await summary.elementHandle();
   if (!mounted) throw new Error("The loaded summary disappeared");
   try {
@@ -213,8 +216,7 @@ async function expectRetainedPlan(
         await mounted.evaluate((element) => element.isConnected),
         "Moving between summary holders must retain the loaded card",
       ).toBe(true);
-      await expect(plan).toBeVisible();
-      await expect(plan).toHaveAttribute("data-task-plan-dots", String(HOVER_PLAN.length));
+      await expect(plan).toHaveCount(HOVER_PLAN.length);
     }
   } finally {
     await mounted.dispose();
@@ -259,7 +261,8 @@ async function hoverNearRail(
     const summary = page.locator(summarySelector);
     await expect(summary).toBeVisible();
     await expect(summary).toHaveAttribute("data-studio-summary", anchor.id);
-    await expect(summary).toContainText(HOVER_NOTE);
+    // The record has answered: its newest word, or the jobs a tall one waits for.
+    await expect(summary).toContainText(new RegExp(`${HOVER_NOTE}|${HOVER_WAIT}`));
     await expect(page.locator("[data-studio-target]")).toBeVisible();
     await nextFrame(page);
     const { outside, covered } = await summaryPlace(page);

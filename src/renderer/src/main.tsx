@@ -12,6 +12,7 @@ import { startPrivateOnScreen } from "./app/privateOnScreen";
 import { useShellStore } from "./app/store";
 import { followUnsentWords } from "./app/unsentWords";
 import { CallChipPage, isCallChipPage } from "./call/CallChipPage";
+import { showCutWords } from "./design/core/cutWords";
 import { keepOpenDropdownKeys } from "./design/core/openDropdown";
 import { registerDesignFixtures } from "./design/fixtures";
 import { OverlayRoot } from "./overlay/OverlayRoot";
@@ -42,6 +43,9 @@ startPrivateOnScreen(
       if (state.privateDetailsShown !== previous.privateDetailsShown) listener();
     }),
 );
+
+// Words any part of the window cuts short show whole on rest (design/core/cutWords.ts).
+showCutWords(document);
 
 // The app's own UI is the first plugin (docs/ui-plugins.md); it registers
 // before the first render so every registry is populated when read.

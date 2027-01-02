@@ -115,7 +115,7 @@ A folded level shows the same bar and still lists its rows waiting on the person
 By priority is never dim: every task has a priority.
 
 **Elsewhere.**
-A task's summary adds a Tags line under Project while it carries any, its names in mono, comma-separated.
+The task record names a task's tags under its project.
 Command search offers Filter tasks by tag and Group tasks, with no default key; while no tag row shows, Filter tasks by tag stays listed and says why it cannot run.
 
 ## Start on a backlog row
@@ -189,16 +189,16 @@ A decision that settles with a merge reads `Waiting on you · Ready to add to th
 
 A started helper idle on other work names it as its reason: `Idle · Waiting on MOTH-12`, or `Idle · Waiting on 2 tasks` for several, so no one key stands for the others.
 When it waits on one task, the reason also says where that wait stops: `Idle · Waiting on MOTH-12 · MOTH-9 waits until Nov 21, 12:00 PM`, `Idle · Waiting on MOTH-12 · MOTH-9 waits for an app update`, or `Idle · Waiting on MOTH-12 · which waits on MOTH-9`.
-The Tasks row, which shows no reason, adds the dim word `waiting`; its margin arrow points at what it waits on, and its summary names each one.
-The summary's Blocked by row lists every standing blocker by its key alone; the task card names when each was recorded, where known, in the person's own time zone.
+The Tasks row, which shows no reason, adds the dim word `waiting`; its margin arrow points at what it waits on, and its summary names each one by its title.
+The task card names when each was recorded, where known, in the person's own time zone.
 That time is when the wait was recorded, never when work stopped; an unknown time is left out, never guessed.
 The board shows none of these words beside a cartridge.
 
 ## Shared task facts
 
-The helper's summary and the task record read one set of task facts (`taskFactsOf` in `src/shared/taskFacts.ts`, drawn by `src/renderer/src/design/core/TaskFacts.tsx`): the task, Now, Progress, then the fact strip.
-The summary draws them in that order, with a Project row under Task that also says where another computer runs it (`Moth · on Mac mini`), and leaves the browser out.
-The record adds the details: REASONING, DELIVERY, RUNS ON, USE and RUN cells, the footnote on why that model was chosen, the check counts and each watch's next read (`../cards/TaskRecord.prompt.md`, "The Info tab").
+The task record and the cards read one set of task facts (`taskFactsOf` in `src/shared/taskFacts.ts`, drawn by `src/renderer/src/design/core/TaskFacts.tsx`): the task, Now, Progress, then the fact strip.
+A job's pop-up draws none of them: it has its own few plain words (`components/gm/Helper`, Reading a helper).
+The record draws them with the details: REASONING, DELIVERY, RUNS ON, USE and RUN cells, the footnote on why that model was chosen, the check counts and each watch's next read (`../cards/TaskRecord.prompt.md`, "The Info tab").
 A smaller surface shows fewer of them, never different ones; the Tasks row stays a mark, key and title.
 
 - **Labels** stand in one side column, uppercase micro labels, at least 66px wide and as wide as the longest word of its labels in the language on screen.
@@ -207,27 +207,19 @@ A smaller surface shows fewer of them, never different ones; the Tasks row stays
   It has that doing's short age (`now`, `2m`, `3h`, `1d`, mono `--text-xs` `--fg-3`) at the line's right edge and the absolute time on hover.
   It is absent when the record has no row.
 - **Progress** is the plan the helper reported last: a short list of what the task takes, each item done, current, next or skipped.
-  On the summary it is one line, the count in mono (`2 of 4`, then `· 1 skipped`) and the current item's full name (`All done` once none is left), cut with an ellipsis, and under it, 8px lower, one dot per item on a line across the panel.
-  A dot is filled `--fg-2` when done, an `--accent` ring on `--accent-dim` when current, a hollow `--idle` ring when next, and a `--fg-3` dash when skipped; the line is `--line-2`, and `--fg-3` behind a finished dot, running from each dot's edge to the next.
-  Each item's short label is centered under its dot (`--text-xs`, the current one `--fg-1` medium, finished ones `--fg-2`, the rest `--fg-3`), cut with an ellipsis, the full name on hover.
-  Past eight items the older finished ones fold into one filled dot labelled `6 done`, and a line that still holds more than eight staggers its labels above and below it.
-  Past twelve dots the later items fold into one last dot labelled `4 more`; the current item always keeps its own.
-  On the record the whole list follows, always open: one row per item with the list marks (a check, a lit ring, a hollow ring, a dash) on a `--line-1` hairline, older finished ones behind `Show earlier · N`.
-  It is absent when the helper never sent a plan; a closed task's summary draws none.
+  The whole list stands open: one row per item with the list marks (a check, a lit ring, a hollow ring, a dash) on a `--line-1` hairline, older finished ones behind `Show earlier · N`.
+  It is absent when the helper never sent a plan.
 - **The fact strip** is one cell per fact, each an uppercase micro label over a one-line value 5px under it, the cells `--space-4` apart, under a `--line-1` hairline with 10px above and below it.
-  A task's facts take the same dot and words on its record, its summary and its merge card (`../cards/ResponseCard.prompt.md`).
+  A task's facts take the same dot and words on its record and its merge card (`../cards/ResponseCard.prompt.md`).
   MODEL is the model's display name, the same one everywhere the app names it.
   DIFFICULTY is the level its routing asked for, as its `SlotBadge` (Settings → AI and spending → Models for jobs), never a bare word.
   PULL REQUEST is the change by its host's label (`#612`; BRANCH and the branch's name on a plain Git host), then the 10px state dot and the checks as one state with how long they have run or took (`running for 15m`, `passed in 14m`, `failed after 9m`; `under 1m` at first, `1h 05m` past the hour); checks that have not started or are not read yet show no time.
   With no change the cell is CHECKS.
   A check the app cannot read keeps the warning dot and says `cannot read all checks`; its reason is the record's.
   PRIORITY shows only when it is not normal (`Urgent`, `High`, `Low`), and REVIEW is an independent review's dot and verdict (`passed`, `findings`, `blocked`) with its risk.
-- **On the summary the strip is one row that never wraps**, then a second for PRIORITY and REVIEW.
-  A pull request's number, the checks' dot and the checks' time are never cut.
-  The model's name gives way first, down to its label's width.
-  Beside a pull request DIFFICULTY gives way next, its label and then its badge's word, down to the level's bars; beside a branch the branch's name does and the badge stays whole.
-  The checks' state word gives way last; each ends in an ellipsis, and no label runs into the next.
-  On the iPhone and Android the level badge never shortens, so the order is theirs: the model's name down to its label's width, then the change's label over its value, then the name down to its ellipsis alone, and only then the checks' words with their time.
+- **On the iPhone and Android the strip is one row that never wraps.**
+  A pull request's number, the checks' dot and the checks' time are never cut, and the level badge never shortens.
+  The model's name gives way first, down to its label's width, then the change's label over its value, then the name down to its ellipsis alone, and only then the checks' words with their time.
 - **On the record the cells wrap whole**, with `--space-2` between rows.
 - **Browser** is the task's own browser, on the record only (`../cards/TaskBrowser.prompt.md`).
 
@@ -237,7 +229,7 @@ Facts carry stable identities (`data-task-fact`), never their labels' words.
 
 ## Row hover
 
-Resting the pointer, or the keyboard's focus, on any Tasks row opens the helper's summary (`components/gm/Helper`, Reading a helper) for that row's task: the same panel, the same shared facts in the same order and words, after the same beat (130ms).
+Resting the pointer, or the keyboard's focus, on any Tasks row opens the helper's summary (`components/gm/Helper`, Reading a helper) for that row's task: the same picture, words and blocks, after the same beat (130ms).
 The row gains nothing: it stays a mark, key and title.
 
 - **Placement.**
@@ -247,7 +239,7 @@ The row gains nothing: it stays a mark, key and title.
   No corner brackets: the row's own hover surface (`--bg-3`) marks it.
 - **Layer.**
   Above the panels and the card stack, never under them, so it reads the same with a record open.
-  Only the task keys under its head take the pointer.
+  It never takes the pointer.
 - **Moving and closing.**
   Resting on another row while it shows moves it there at once, with no second beat.
   It fades out over `--dur-summary-out` when the pointer or the keyboard's focus leaves the row, on Esc, on a press on the row, when the list moves under it, when the window resizes or loses focus, or when the task leaves the list.

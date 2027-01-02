@@ -12379,6 +12379,15 @@
     <string name="studioPreviousProjects">Các dự án trước</string>
     <string name="studioProgramsAndParts">Các chương trình và các phần của chúng</string>
     <string name="studioProjectGroups">Các nhóm dự án</string>
+    <string name="studioRestAfter">Bắt đầu sau: %1$s</string>
+    <string name="studioRestAsks">Có câu hỏi dành cho bạn</string>
+    <string name="studioRestChecks">Đang kiểm tra: %1$s</string>
+    <string name="studioRestMidway">Dừng giữa chừng</string>
+    <string name="studioRestPartOf">Một phần của: %1$s</string>
+    <string name="studioRestStarting">Đang bắt đầu</string>
+    <string name="studioRestStep">Bước %1$s / %2$s</string>
+    <string name="studioRestTurn">Đang chờ đến lượt</string>
+    <string name="studioRestWaitsFor">Đang chờ: %1$s</string>
     <string name="studioResting">Đang nghỉ</string>
     <plurals name="studioShowAll">
         <item quantity="other">Hiện tất cả %1$s</item>

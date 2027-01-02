@@ -578,59 +578,21 @@ A click on the helper being read calls the shell's `openRecord(taskId)` - the re
 One DOM panel (`studio/StudioSummary.tsx`,
 `studio/summary.css`),
 130 ms after the pointer lands,
-in the person's instrument look:
-corner brackets round the helper,
-a hairline to the panel,
-squarer corners,
-and an uppercase micro label in a side column beside each line (the person's pick from the earlier task mocks,
-2026-10-01).
-The model,
-the task's Difficulty badge,
-then its pull request with its checks as one state and its time,
-sit in one row under a hairline,
-each value under its own label (an earlier task,
-the person's direction B:
-"the preview should remain concise and only the most critical information. more details should be shown in the task card");
-the reasoning,
-its footnote,
-the check counts and every wait's times are the record's alone.
-Its lines are the shared task facts (an earlier task,
-the design skill's NowPanel "Shared task facts"):
-one projection,
-`taskFactsOf` (`src/shared/taskFacts.ts`),
-drawn by one component (`design/core/TaskFacts.tsx`),
-which the task record shows too,
-so one task reads the same values on both;
-the record adds the details the summary leaves out.
-The record places the fact strip just above its action bar, after its rows.
-Once the record's read answers, the whole projection is that read's, the same one the record shows.
+with corner brackets round the helper and a hairline to the panel.
+It leads with the job's newest picture and answers one thing, what is happening with this job, in plain words (the design skill's `components/gm/Helper`, "Reading a helper").
+The AI's name, the job's number, its branch, its checks, its tags and its cost are the job's own page's.
 
-| Line | Content | Source |
+| Part | Content | Source |
 | --- | --- | --- |
-| first | task key, the shared status mark and word with its short reason, never a wait's recorded time, a lone wait naming where its line stops and that task's hold; wrapping when long | `tasks.board`, then `tasks.detail`: `taskStatusOf` |
-| BLOCKED BY | each standing blocker's key; its recorded and end times are the record's | `tasks.board` `waits` (`dependency`), else `blockedBy` |
-| TASK | the task's title, wrapping in full | `tasks.board`, then `tasks.detail` |
-| PROJECT | the project's display name, wrapping, under Task; absent when the board has no name for it | the Tasks row's own lookup, `projectNameOf`: `tasks.board` `projects` by `projectId`, else empty |
-| TAGS | the tags the task carries, by name, wrapping, under Project; absent when it carries none (`docs/task-tags.md`) | `tasks.board` `tags` |
-| GM | the GM's verdict on a studio filing left for Start, wrapping in full, under Tags; absent on any other task (`docs/task-record.md`, "A task waiting to start") | `tasks.board` `studioFiling.verdict` |
-| NOW | the helper's own newest doing - its own row, its newest action or its last sentence - and that doing's short age (`docs/task-record.md`, "The Now line") | `tasks.detail` `activityLog` and `said`, read only while that helper is pointed at, live while open |
-| MODEL (strip) | the full model display name, ending in an ellipsis before the row would wrap; absent before assignment | the one model-name lookup (`modelNames`, `src/shared/modelDisplayName.ts`) the labels, the record and the core's `ModelSlots.nameOf` use |
-| DIFFICULTY (strip) | how hard the task is, the level its routing asked for, as the `SlotBadge` Settings → Models draws it (On demand, Hard, Normal, Simple); the served level when the record cannot say; absent before routing | the routing decision's `asked` (`modelReason`), else `tasks.board` `tier`, the level the helper's solid shows |
-| PULL REQUEST, REVIEW (strip) | the pull request (or branch) by its label as plain text, then its checks as the merge card's dot and one state with how long they have run or took (`running for 11m`, `passed in 14m`), and on a second row a review's verdict; absent until the task has a change or a checks reading, except that a task with no change shows the newest run it started by hand and the app watched in a CHECKS cell (`docs/forge.md`, "The checks cell's time") | `tasks.board` `delivery`, the state through `currentCheckState` (`not read for this version` for a reading of an earlier version) |
-| PRIORITY (strip) | the record's word for a priority other than normal (Urgent, High, Low), first on the strip's second row before a review; absent at normal | `tasks.board` `priority`, through `taskPriorityWords` (`src/shared/taskFacts.ts`) |
-| Reasoning, footnote, check counts, watch schedules (record only) | the reasoning its session opened at, why it is lower than its level asks, every check state's count, a refusal's reason and each watch's next read; the summary never shows them | `tasks.detail` `reasoning` (`docs/routing.md` "Reasoning effort"), `delivery`, `waits` |
-| Why this model (record only) | a disclosure under the strip drawing the steps that chose the model, kind then difficulty then model, with the allowance bars of the models weighed at that level and why each other model did not take the work; the summary never shows it | `tasks.detail` `modelReason` and `modelChoice` (`docs/routing.md` "Why this model on the task record") |
+| Picture | the newest picture the job's cards hold; absent when none does | `tasks.detail` `cards`, through `newestPicture` (`src/shared/taskFiles.ts`), which the job's page reads too |
+| State | the shared status mark and one plain word (`restState`, `studio/restWords.ts`), then the helper's kind of work and the other computer it runs on | `tasks.board`, then `tasks.detail`: `taskStatusOf`, `helperTitle`, `place` |
+| Title | the job's title, wrapping in full | `tasks.board`, then `tasks.detail` |
+| Checks, Part of | the job a review checks, and the job with parts it belongs to, by title | `tasks.board` `reviewOf`, `parentId` |
+| One line | the jobs it waits for by title; else the question it asks; else the GM's verdict on a studio filing, or why it stands still; else the newest word its helper or its computer wrote, never a line about checks (`restLine`) | `tasks.board` `waits`, `studioFiling`; `tasks.detail` `cards`, `activityLog`, live while open |
+| Steps | one block for each step the helper named and did not skip, by its state; a job with parts shows its parts' counts and a bar of them | `tasks.detail` `plan`; `tasks.board` parts |
 
-The status, the task title, the project, the tags and the GM's verdict wrap in full.
-The other facts stay one line, the panel is as wide as its longest line up to 360 px, and a longer note ends in an ellipsis while the note's age stays whole at the panel's right edge.
-360 px leaves every state the app can show whole beside its key (`studio-hover.spec.ts` checks that the shown state reads whole).
-The strip's row never wraps:
-a value the record cannot say leaves no gap,
-a pull request's number and the checks' time are never cut,
-and the rest gives way in the design skill's order (`components/gm/Helper`),
-each part ending in an ellipsis inside its cell.
-The status may wrap, to two lines at most, as may the task title and the project.
-A cut-short line is not expanded in place; the record has the full text.
+The state and the title paint at once; the picture, the line and the steps follow when the record answers.
+The line is cut after three rows; the record has the full text.
 The panel sits beside the helper on the side away from the character, level with it; where that has no room, under or over it; and only then on the character's side.
 It keeps inside the window between the top bar and the input, never under a rail's panel, and clear of the helper's own name.
 If none of its preferred positions fits, it searches the remaining space along the panels' edges, keeping the same size and a hairline back to the helper.
@@ -748,7 +710,7 @@ or under the key's line (then over it) where neither side has room.
 A key in a panel - Activity, Knowledge - points as a Tasks row does (`point.peekTask`), so its summary sits beside the panel.
 The same window rules let it go, and also any other key press in the window, the card's frame leaving the window, the frame taking a new document, and a window key leaving the window.
 `tests/e2e/card-task-keys.spec.ts` drives it:
-the key's summary reads the same facts as its Tasks row's,
+the key's summary reads the same words as its Tasks row's,
 clear of the key and input in roomy and narrow windows,
 a slide into the key from either side of the card with the synthetic mouse opens it,
 and a key in a record,
@@ -766,14 +728,15 @@ the rate rules);
 the hit test's acquire/stick/release radii and preferences,
 and the summary's placement beside a helper and beside a Tasks row;
 `studio/useStudioBoard.test.ts` the summary's facts,
-`src/shared/taskFacts.test.ts` the shared projection and `design/core/TaskFacts.test.tsx` that the summary and the record show the same values,
+`src/shared/taskFacts.test.ts` the shared projection and `design/core/TaskFacts.test.tsx` how the record draws it,
 with the record's model readout after its rows.
 `tests/e2e/studio-hover.spec.ts` drives the real home view:
 pointing opens the summary,
 Esc closes it,
 a click opens the record,
 nothing opens under a card,
-and the summary and record show the same task facts.
+and the record shows what the summary leaves out: the AI, the change and its checks.
+A journey of its own checks the picture at the helper, its Tasks row and its board tile, in both themes.
 Stage-clock rates and easing belong to `stageClock.test.ts`; summary placement journeys use `expectClearOf` from `tests/e2e/layout.ts` rather than asserting a side, gap or hairline alignment.
 Its second journey rests on a backlog,
 an idle and a done Tasks row:

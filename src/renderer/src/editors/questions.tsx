@@ -95,8 +95,17 @@ const LETTERS = 60;
 function said(value: Json | undefined): string {
   if (value === undefined) return m.editorClashNothing();
   if (typeof value === "boolean") return value ? m.editorYes() : m.editorNo();
-  const text = textOf(value);
-  return text.length > LETTERS ? `${text.slice(0, LETTERS)}…` : text;
+  return textOf(value);
+}
+
+/** A value's first letters; resting on it shows the rest (design/core/cutWords.ts). */
+function Said({ value }: { value: Json | undefined }) {
+  const text = said(value);
+  return text.length > LETTERS ? (
+    <b data-whole-words={text}>{`${text.slice(0, LETTERS)}…`}</b>
+  ) : (
+    <b>{text}</b>
+  );
 }
 
 /** Whether a value can be shown side by side; a whole list or record is only named. */
@@ -127,11 +136,11 @@ export function WhoseChange({
           <span>{[one.name, one.label].filter(Boolean).join(", ")}</span>
           <div>
             <span>{m.editorClashMine()}</span>
-            <b>{said(one.mine)}</b>
+            <Said value={one.mine} />
           </div>
           <div>
             <span>{m.editorClashTheirs()}</span>
-            <b>{said(one.theirs)}</b>
+            <Said value={one.theirs} />
           </div>
         </div>
       ))}

@@ -9,8 +9,9 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { ROW_WORDS } from "../../src/panels/now/words";
+import { restState } from "../../src/renderer/src/character/studio/restWords";
 import { BATCH_CHECK, BATCH_STATUS_WORDS, BATCH_WAITING_WORDS } from "../../src/shared/batches";
-import { taskStatusLabel, taskStatusOf } from "../../src/shared/taskPresentation";
+import { taskStatusOf } from "../../src/shared/taskPresentation";
 import { workPostureLabel } from "../../src/shared/workPosture";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
@@ -154,7 +155,7 @@ test("batch waiting, running and paused stay distinct from own checks in the sta
       expect(await nowRowGroup(page, task.key)).toBe("working");
       await focusOn(row);
       await expect(rowSummary(page).locator("[data-task-fact=status]")).toHaveText(
-        taskStatusLabel(taskStatusOf(task)),
+        restState(taskStatusOf(task).mark),
       );
       expect(taskStatusOf(task).reason).toBe(workPostureLabel(task.workPosture));
     }

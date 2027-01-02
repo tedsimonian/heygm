@@ -1,5 +1,6 @@
 import { type Card, cardModelWords, cardTakesReplies } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
+import { lineWords } from "@shared/jobQuest";
 import type { FrameTheme } from "@shared/plugins/frameDocument";
 import { RISK_DIMENSIONS, RISK_LABELS, type RiskAssessment, riskStep } from "@shared/risk";
 import { taskFilesOf } from "@shared/taskFiles";
@@ -15,7 +16,6 @@ import { Age, useMinute } from "../design/core/TaskFacts";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { BranchDrawing } from "./BranchDrawing";
 import { cutsCard } from "./bodyFold";
-import { lineWords } from "./JobQuest";
 import { CardFactsFrame, HtmlCardBody } from "./PrototypeBody";
 import { RecordAsked } from "./RecordAsked";
 import { RecordDetails } from "./RecordDetails";

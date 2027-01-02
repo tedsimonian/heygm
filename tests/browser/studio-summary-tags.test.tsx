@@ -7,14 +7,15 @@ import { openSize, openWindow } from "./window";
 
 /**
  * A person's report: on a task carrying several tags, the summary's Tags
- * line ran past the summary's right edge. The tags now wrap inside it, as
- * the task title and the project already did.
+ * line ran past the summary's right edge. The pop-up names no tags now (Ted,
+ * 2 January 2027: "too programmy"); the job's own page does, and the title
+ * and the helper's name stay inside the pop-up.
  *
  * Data: one idle helper on this computer whose task carries the six tags
  * from the report, seeded through the core's own task and tag writers, with
  * a subscription connected.
  * Completion signal: the summary naming the helper the pointer rests on,
- * with its Tags line filled in from the task record.
+ * with its title drawn.
  * Platform prerequisites: none; the page is the app's default window.
  * Shared resources: none beyond the page this file draws its one window in.
  */
@@ -29,19 +30,19 @@ function wordsBox(el: Element): DOMRect {
   return range.getBoundingClientRect();
 }
 
-test("six tags wrap inside the helper's summary instead of running past its edge", async () => {
+test("a job with six tags names none on its pop-up, whose words stay inside its edge", async () => {
   const bridge = fakeBridge(subscribed(await seededHome({ tags: TAGS })));
   await openSize();
   await openWindow(bridge);
   const { id } = await pointAtHelper();
   await expect.poll(() => studioSummary()?.getAttribute("data-studio-summary")).toBe(id);
-  const tags = () => studioSummary()?.querySelector<HTMLElement>('[data-task-fact="tags"]');
-  await expect.poll(() => tags()?.textContent).toBe(TAGS.join(", "));
   const summary = studioSummary() as HTMLElement;
-  const line = tags() as HTMLElement;
-  expect(within(wordsBox(line), summary.getBoundingClientRect())).toEqual([]);
-  expect(line.scrollWidth, "nothing in the Tags line is cut").toBeLessThanOrEqual(
-    line.clientWidth + 1,
-  );
+  const title = summary.querySelector<HTMLElement>('[data-task-fact="task"]');
+  const how = summary.querySelector<HTMLElement>('[data-task-fact="status"]')?.parentElement;
+  for (const line of [title, how]) {
+    expect(line?.textContent).toBeTruthy();
+    expect(within(wordsBox(line as HTMLElement), summary.getBoundingClientRect())).toEqual([]);
+  }
+  for (const tag of TAGS) expect(summary.textContent).not.toContain(tag);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

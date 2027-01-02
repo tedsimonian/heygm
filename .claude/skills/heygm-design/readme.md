@@ -114,6 +114,9 @@ This is the look of the body itself, and it must agree with both.
 - **Backgrounds:** the window is opaque on every desktop, the body painting `--bg-0` once; the app paints no other window-sized surface, gradient, texture or pattern.
   Pictures belong to the game and to the GM's world: the studio's board, the Roadmap's board, a drawn answer, a picture of the game.
   Panels stay chromeless on it and the voice input's shell is its hairline alone; cards paint solid `--bg-2` without blur; only modal overlays keep their own blur.
+- **Cards in a row:** cards side by side share one height, titles and words start at the top, and the buttons stand on one line at the bottom, so the space between grows and the buttons never move with the length of the words.
+  Mark the row `data-card-row` and the last part of each card, its buttons, `data-card-foot` (`src/renderer/src/design/cardRow.css`); a choice pressed as a whole has the row's height too.
+  `tests/e2e/every-screen.spec.ts` names a row that breaks it.
 - **Borders & cards:** 1px hairlines `--line-1`.
   Cards, stack peeks and card/thread pairs are solid `--bg-2`, with no backdrop blur, `--line-1` borders and the unchanged highlight/drop shadow.
   Legacy `--acrylic-*` names remain as material aliases.
@@ -151,8 +154,9 @@ This is the look of the body itself, and it must agree with both.
   **Press:** no shrink; background darkens slightly.
   **Focus:** `--focus-ring` (hairline + soft glow), never a browser-default outline: the window and every frame draw it on whatever the keyboard reaches, over a selected row's tint rather than in place of it, and a part of the window F6 lands on (a panel's list, the shown card whole, Settings' tabs) draws it too; whatever an edge would cut draws `--focus-ring-inset`, the same hairline and glow turned inward: a card's body, which the card clips, the Activity list and a Tasks row or group header, which span the frame, and the Models heading, which its disclosure clips.
   Never write `inset var(--focus-ring)`: `inset` turns only the first shadow, the hairline, inward, and the edge still cuts the glow.
-  **Facts shown on rest:** a fact the app shows on rest - a mark's meaning, a reset time, the exact time behind a short age, why a chip cannot be pressed, words cut short - is drawn in the icon button's label, never the native title, for the pointer's rest and the keyboard's focus alike.
+  **Facts shown on rest:** a fact the app shows on rest - a mark's meaning, a reset time, the exact time behind a short age, why a chip cannot be pressed, words cut short - is drawn in the icon button's label (`--bg-2`, a 2px `--line-2` border, `--radius-m`), never the native title, for the pointer's rest and the keyboard's focus alike.
   The element that holds it is a Tab stop of its own (words cut short only while cut), and its accessible name or description carries the same words, because the label is hidden from assistive technology (`docs/keyboard.md`, "Facts shown on rest").
+  Words cut by `text-overflow: ellipsis` or a line clamp get that label by themselves; never cut a line with no ellipsis, and words cut in code name the whole in `data-whole-words`.
   A control that cannot be pressed for a reason is marked off rather than disabled - dimmed, still a Tab stop, its reason on rest and as its description - and a fact that sits inside a control rides that control's focus and description.
 - **Personal details on screen:** an email address, a network address written as numbers or a key never draws in the open while Show personal details in Settings is off, so a screen share, recording or stream shows none (`docs/private-details.md`).
   Draw them as ordinary text and the window's pass covers them with a bar; a new surface that draws outside the DOM's text, such as a canvas, a native list's option or a system notification, hides them itself, with a stand-in (Email 1, Email 2) where two must be told apart (`PrivateText`, `withStandIns`).

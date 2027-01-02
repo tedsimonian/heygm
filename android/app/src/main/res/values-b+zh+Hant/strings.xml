@@ -12379,6 +12379,15 @@
     <string name="studioPreviousProjects">上一組專案</string>
     <string name="studioProgramsAndParts">程序及其部分</string>
     <string name="studioProjectGroups">專案分組</string>
+    <string name="studioRestAfter">在這之後開始：%1$s</string>
+    <string name="studioRestAsks">有問題要問你</string>
+    <string name="studioRestChecks">正在檢查：%1$s</string>
+    <string name="studioRestMidway">中途停止</string>
+    <string name="studioRestPartOf">隸屬於：%1$s</string>
+    <string name="studioRestStarting">正在開始</string>
+    <string name="studioRestStep">第 %1$s 步，共 %2$s 步</string>
+    <string name="studioRestTurn">等待輪到它</string>
+    <string name="studioRestWaitsFor">正在等待：%1$s</string>
     <string name="studioResting">休息中</string>
     <plurals name="studioShowAll">
         <item quantity="other">顯示全部 %1$s 個</item>

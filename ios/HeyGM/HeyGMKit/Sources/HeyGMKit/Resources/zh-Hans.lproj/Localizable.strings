@@ -11323,6 +11323,15 @@
 "studioPreviousProjects" = "上一组项目";
 "studioProgramsAndParts" = "程序及其组成部分";
 "studioProjectGroups" = "项目分组";
+"studioRestAfter" = "在这之后开始：%1$@";
+"studioRestAsks" = "有问题要问你";
+"studioRestChecks" = "正在检查：%1$@";
+"studioRestMidway" = "中途停止";
+"studioRestPartOf" = "隶属于：%1$@";
+"studioRestStarting" = "正在开始";
+"studioRestStep" = "第 %1$@ 步，共 %2$@ 步";
+"studioRestTurn" = "等待轮到它";
+"studioRestWaitsFor" = "正在等待：%1$@";
 "studioResting" = "休息中";
 "studioStateIdle" = "空闲";
 "studioStateWorking" = "工作中";

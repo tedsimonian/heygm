@@ -11323,6 +11323,15 @@
 "studioPreviousProjects" = "前のプロジェクト";
 "studioProgramsAndParts" = "プログラムとそのパート";
 "studioProjectGroups" = "プロジェクトのグループ";
+"studioRestAfter" = "次の後に開始：%1$@";
+"studioRestAsks" = "あなたに質問があります";
+"studioRestChecks" = "確認中：%1$@";
+"studioRestMidway" = "途中で停止";
+"studioRestPartOf" = "所属：%1$@";
+"studioRestStarting" = "開始しています";
+"studioRestStep" = "ステップ %1$@ / %2$@";
+"studioRestTurn" = "順番待ち";
+"studioRestWaitsFor" = "待っている作業：%1$@";
 "studioResting" = "休憩中";
 "studioStateIdle" = "待機中";
 "studioStateWorking" = "作業中";

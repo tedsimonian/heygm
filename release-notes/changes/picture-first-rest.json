@@ -1,0 +1,18 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "picture-first-rest",
+      "kind": "improvement",
+      "area": "helpers",
+      "title": "Rest on a job and see its picture",
+      "body": "Rest the mouse on a helper or a job and the pop-up starts with the job's newest picture. Under it you read how it goes, who works on it and what it is doing now, in plain words, with one block for each step. The name of the AI, the checks and the cost are inside the job.",
+      "noPicture": "It shows only while the mouse rests on a job, and the picture in it is the job's own.",
+      "noDocsSite": "It explains itself the moment the mouse rests on a job, and no page describes the old one.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

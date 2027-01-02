@@ -62,25 +62,28 @@ Every change eases (about a third of a second down, 0.7s back up), never a cut.
 A pointer resting near the helpers for 3s, on none, lets the board go and its next move slows it again; one resting on a helper holds the pause for as long as it stays.
 Only pointer movement picks a helper (within half its size plus 8px, never less than 18px; it lets go at 1.6x that).
 
-The summary is one small instrument panel beside the helper, on the side away from the GM (under or over it where that side has no room, then the GM's side), a beat (130ms) after the pointer lands: `--bg-2`, a `--line-2` hairline border, `--radius-s` corners, padded 12px by 14px, no glow; corner brackets (`--fg-3`) stand 4px round the helper and a `--line-2` hairline joins them to the panel across 14px of air.
+The summary is one pop-up beside the helper, on the side away from the GM (under or over it where that side has no room, then the GM's side), a beat (130ms) after the pointer lands: a solid `--bg-2` box with a 2px `--line-2` border, `--radius-m` corners and `--shadow-1`, no glow; corner brackets (`--fg-3`) stand 4px round the helper and a `--line-2` hairline joins them to the panel across 14px of air.
 It keeps between the top bar and what stands under the board, clear of the panels and of the helper's own label.
 Where no such place is clear, the same summary, brackets and hairline lie over the panels in the window-wide layer until one is.
 It slides `--move-summary` (8px) out from the helper and fades in over `--dur-quick` while its hairline draws; resting on another helper while it shows, or just after it went, moves it there at once; it fades out over `--dur-summary-out` (100ms) when the pointer leaves the helper, on Esc, under a card, or when the helper itself is gone (Motion in the readme; a cut under reduced motion).
 
-Its lines are the shared task facts (`components/now/NowPanel`, Shared task facts), the same values the task record shows with the details added:
+It answers one thing, what is happening with this job, in this order (`src/renderer/src/character/studio/StudioSummary.tsx`), 290px wide:
 
-- **The head**, on one baseline: the task key (mono `--text-xs`, `--fg-3`), a filled 12px pin when the task is pinned, the shared task status mark, and its word with its short reason (`components/now/NowPanel`, Shared task status), wrapping to two lines at most and never giving a wait's recorded time.
-- **Under it**, when they apply: Reviewing, Part of and Blocked by, each naming its tasks by key.
-- **The facts**, 10px lower and 6px apart, each an uppercase micro label (`--text-xs`, `--tracking-label`, `--fg-3`) whole in a side column with its line beside it on the same baseline: TASK (`--fg-1`, medium), PROJECT, TAGS, GM (what the GM said of work a helper filed), NOW with its age in mono at the panel's right edge, and PROGRESS with one dot per item of the plan.
-- **The fact strip**, under a `--line-1` hairline with 10px above and below it, one row that never wraps: MODEL, DIFFICULTY as the `SlotBadge`, and PULL REQUEST (BRANCH on a plain Git host) with the checks as one state and its time, or CHECKS before there is a change.
-  A second row, `--space-2` under it, holds PRIORITY when it is not normal, then a REVIEW's verdict.
-  What gives way when the row is too narrow is NowPanel's to say.
+- **The picture:** the newest picture the job's cards hold, whole on `--bg-1`, edge to edge and 150px tall, over a `--line-1` line.
+  A job with no picture starts at its words; nothing stands in for a picture.
+- **How it goes and who works on it:** the shared task status mark, one plain state (`--fg-1`, weight 600: Working, Resting, Needs you, Waiting its turn, Getting ready, Stopped midway, Done), then the helper by its kind of work and the other computer it runs on (`--fg-3`).
+  A pinned job ends the row with a filled 12px pin.
+- **The title** in the title font at `--text-md`, whole.
+- **One line:** the question it asks the person, the jobs it waits for by their titles, why it stands still, or the helper's newest word, cut after three rows.
+  A review names the job it checks, and a part names the job it belongs to, on a line of its own.
+- **The steps** the helper named, as one row of 10px blocks: `--accent` done, `--hot` being worked on, `--bg-3` still to come.
+  A skipped step has no block, and a closed job has no row.
+  A job with parts shows the same blocks sized by how many parts are done, running and waiting, under their counts.
 
-Leave out a value the record cannot say; the reasoning, the check counts and each watch's next read are the task record's alone.
-The task title, the project, the tags, the GM's words and the counts of a job's parts wrap in full.
-The other facts stay one line: the panel is as wide as its longest line up to 366px, and a longer note ends in an ellipsis while its age stays whole.
+Never on it: the AI's name, a level, a task number, a branch or pull request, checks, a tag, a cost.
+Those stand on the job's own page, one press away, and in Advanced information.
 Its type is never scaled with the board.
-It is read-only and has no buttons, so its change is plain text; only the task keys under its head take a press.
+It is read-only and never takes the pointer.
 A click on the helper opens the same task record its Tasks row opens, or the question itself when it needs the person.
 It works at every number of helpers and in every place, whether or not labels show.
 

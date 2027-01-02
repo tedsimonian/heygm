@@ -1,3 +1,4 @@
+import { wordSaid } from "./i18n/said";
 import type { TaskPlanItem } from "./taskPlan";
 import { taskStatusOf } from "./taskPresentation";
 import type { TaskActivityLine, TaskDetail, TaskEventKind } from "./tasks";
@@ -68,6 +69,13 @@ export function newestWord(task: Pick<TaskDetail, "activityLog">): TaskActivityL
     );
   return words.sort((a, b) => b.at - a.at)[0] ?? null;
 }
+
+/** A line of a job's record in the window's language, where the app wrote it. */
+export const lineWords = (line: TaskActivityLine): string =>
+  (line.said && wordSaid(line.said)) ?? line.text.replace(STARS, "$2");
+
+/** The marks a helper writes around bold words and code, which this page does not draw. */
+const STARS = /(\*\*|`)(?=\S)(.+?)(?<=\S)\1/g;
 
 /** The three steps of a job whose helper named none, from the task's own state. */
 function plainSteps(task: QuestFacts): QuestStep[] {

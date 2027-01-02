@@ -1,0 +1,18 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "full-words-on-rest",
+      "kind": "improvement",
+      "area": "other",
+      "title": "See the full text of cut-off words",
+      "body": "When a name or a line is too long for its place, rest the mouse on it and a small pop-up shows all of it. It works everywhere, also inside cards, and with the keyboard when you reach a button or a row.",
+      "noPicture": "It is one small line of text that shows only while the mouse rests on cut-off words.",
+      "noDocsSite": "It explains itself the moment the mouse rests on a cut-off line, and no page describes one.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

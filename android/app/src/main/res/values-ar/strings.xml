@@ -14134,6 +14134,15 @@
     <string name="studioPreviousProjects">المشاريع السابقة</string>
     <string name="studioProgramsAndParts">البرامج وأجزاؤها</string>
     <string name="studioProjectGroups">مجموعات المشاريع</string>
+    <string name="studioRestAfter">يبدأ بعد: %1$s</string>
+    <string name="studioRestAsks">لديه سؤال لك</string>
+    <string name="studioRestChecks">يفحص: %1$s</string>
+    <string name="studioRestMidway">توقف في المنتصف</string>
+    <string name="studioRestPartOf">جزء من: %1$s</string>
+    <string name="studioRestStarting">يبدأ الآن</string>
+    <string name="studioRestStep">الخطوة %1$s من %2$s</string>
+    <string name="studioRestTurn">بانتظار الدور</string>
+    <string name="studioRestWaitsFor">ينتظر: %1$s</string>
     <string name="studioResting">في استراحة</string>
     <plurals name="studioShowAll">
         <item quantity="zero">إظهار الكل (%1$s)</item>

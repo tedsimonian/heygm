@@ -11323,6 +11323,15 @@
 "studioPreviousProjects" = "Các dự án trước";
 "studioProgramsAndParts" = "Các chương trình và các phần của chúng";
 "studioProjectGroups" = "Các nhóm dự án";
+"studioRestAfter" = "Bắt đầu sau: %1$@";
+"studioRestAsks" = "Có câu hỏi dành cho bạn";
+"studioRestChecks" = "Đang kiểm tra: %1$@";
+"studioRestMidway" = "Dừng giữa chừng";
+"studioRestPartOf" = "Một phần của: %1$@";
+"studioRestStarting" = "Đang bắt đầu";
+"studioRestStep" = "Bước %1$@ / %2$@";
+"studioRestTurn" = "Đang chờ đến lượt";
+"studioRestWaitsFor" = "Đang chờ: %1$@";
 "studioResting" = "Đang nghỉ";
 "studioStateIdle" = "Đang nghỉ";
 "studioStateWorking" = "Đang làm";

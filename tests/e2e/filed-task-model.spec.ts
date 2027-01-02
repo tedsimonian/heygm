@@ -130,11 +130,13 @@ test("a filed task starts on the model the person names, keeping its key and par
     expect(after.filter((task) => task.status === "dropped")).toEqual([]);
   });
 
-  await test.step("pointing at its helper names the model it runs on", async () => {
+  await test.step("its record names the model it runs on, which its pop-up leaves out", async () => {
     const { modelLabel } = await detail(page, id);
     await pointAtHelper(page, id);
     await expect(studioSummary(page)).toHaveAttribute("data-studio-summary", id);
-    await expect(taskFact(studioSummary(page), "model")).toHaveText(modelLabel ?? "");
+    await expect(taskFact(studioSummary(page), "task")).toBeVisible();
+    expect(modelLabel).toBeTruthy();
+    await expect(studioSummary(page)).not.toContainText(modelLabel ?? "");
     await page.screenshot({
       animations: "disabled",
       path: test.info().outputPath("filed-task-model/summary.png"),

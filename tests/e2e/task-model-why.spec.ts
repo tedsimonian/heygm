@@ -298,7 +298,9 @@ test("the task record explains why its helper got its model, and the hover summa
     await openGroup(launched.page, "landed");
     await restOnRow(launched.page, detail.key);
     await expect(rowSummaryBody(launched.page)).toHaveAttribute("data-studio-summary", taskId);
-    await expect(taskFact(rowSummaryBody(launched.page), "model")).toBeVisible();
+    await expect(taskFact(rowSummaryBody(launched.page), "task")).toHaveText(detail.title);
+    // Which AI worked on it, and why, is the job's page's alone.
+    await expect(taskFact(rowSummaryBody(launched.page), "model")).toHaveCount(0);
     await expect(taskFact(rowSummaryBody(launched.page), "why")).toHaveCount(0);
     if (evidence)
       await regionShot(rowSummaryBody(launched.page), join(evidence, "after-summary.png"));

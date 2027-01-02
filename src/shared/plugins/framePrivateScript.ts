@@ -184,7 +184,7 @@ ${FRAME_PRIVATE_FINDER}
       var label = document.createElement("div");
       label.setAttribute("data-gm-private-label", "");
       label.setAttribute("aria-hidden", "true");
-      label.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;padding:2px 8px;border-radius:var(--radius-s);border:1px solid var(--line-2);background:var(--bg-3);color:var(--fg-1);font-family:var(--font-ui);font-size:var(--text-sm);line-height:1.4;max-width:360px;white-space:normal";
+      label.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;padding:4px 10px;border-radius:var(--radius-m);border:2px solid var(--line-2);background:var(--bg-2);color:var(--fg-1);font-family:var(--font-ui);font-size:var(--text-sm);line-height:1.4;box-sizing:border-box;width:max-content;max-width:min(560px,calc(100vw - 16px));overflow-wrap:anywhere;white-space:pre-line";
       (document.body || document.documentElement).appendChild(label);
       privacy.label = label;
     }
@@ -193,6 +193,8 @@ ${FRAME_PRIVATE_FINDER}
     var height = privacy.label.offsetHeight, width = privacy.label.offsetWidth;
     var top = box.top - height - 6;
     if (top < 8) top = box.bottom + 6;
+    // A page can be no taller than its words, with room neither over nor under them: the label then lies on them, whole.
+    top = Math.max(0, Math.min(top, innerHeight - height));
     var left = Math.max(8, Math.min(box.left + box.width / 2 - width / 2, innerWidth - width - 8));
     privacy.label.style.top = top + "px";
     privacy.label.style.left = left + "px";

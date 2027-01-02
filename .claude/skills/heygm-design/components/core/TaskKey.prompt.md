@@ -44,7 +44,7 @@ A card body's keys are linked by its frame's bridge (`../cards/ResponseCard`, "T
   While the same task rests anywhere else (its helper, its Tasks row or tile, another key), the number part of every key of that task takes the look its own rest gives it.
   No summary opens for it and nothing moves; it clears the instant that rest ends.
 - **Rest.**
-  Resting on a key opens the helper's summary for its task (`../gm/Helper`, "Reading a helper") after the same beat (130ms): the same panel and the same shared facts, in the same order and words, as its Tasks row (`../now/NowPanel`, "Row hover").
+  Resting on a key opens the helper's summary for its task (`../gm/Helper`, "Reading a helper") after the same beat (130ms): the same picture, words and blocks as its Tasks row (`../now/NowPanel`, "Row hover").
   The summary stands beside the surface the key is on, level with the key: outside the card, beside the panel in the side place, or outside the Settings page.
   It is in the window-wide layer above the panels and the cards, and never takes the pointer.
 - **The keyboard.**

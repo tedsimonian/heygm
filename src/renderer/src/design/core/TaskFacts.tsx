@@ -5,7 +5,7 @@ import { useMinute } from "./useMinute";
 export { useMinute } from "./useMinute";
 
 import { budgetSpentWords } from "@shared/budgetWords";
-import { checksRestWords, checksSpanTime, checksSpanWords } from "@shared/checksSpan";
+import { checksRestWords, checksSpanWords } from "@shared/checksSpan";
 import { FACT_DOT, type FactDotState } from "@shared/factDot";
 import { bandWords, MODEL_WHY_WORDS } from "@shared/modelChoice";
 import { resetWhen } from "@shared/modelWhy";
@@ -13,7 +13,6 @@ import { reasoningWord } from "@shared/reasoning";
 import { feedRelativeAge, relativeAge } from "@shared/relativeAge";
 import type { TaskChecks, TaskFacts, TaskModelWhy, TaskWhyModel } from "@shared/taskFacts";
 import {
-  clipPlanLine,
   foldPlan,
   PLAN_FOLD_PAST,
   type PlanItemState,
@@ -258,92 +257,6 @@ function PlanCount({ plan }: { plan: TaskPlan }) {
   );
 }
 
-type PlanNode = Pick<TaskPlanItem, "label" | "short" | "state"> & {
-  group?: number;
-  fold?: "done" | "later";
-};
-
-/** The short label under a progress dot. A fuller name, or a cut short label, stays on hover. */
-function PlanShort({ node }: { node: PlanNode }) {
-  const same = node.label === node.short;
-  const fit = useOverflowTitle(same ? node.short : undefined);
-  return (
-    <span
-      className="short"
-      dir="auto"
-      ref={same ? fit.ref : undefined}
-      title={same ? fit.title : node.label}
-    >
-      {node.short}
-    </span>
-  );
-}
-
-/**
- * The plan on the line (the studio summary): one dot per item with its short
- * label under it, the line filled in behind the finished dots. Past
- * `PLAN_FOLD_PAST` items the finished ones fold into one counted dot; a line
- * that still holds more than eight staggers its labels above and below, and
- * past the dots it holds the items after the current one fold into one last
- * counted dot (`clipPlanLine`), their names on hover and whole on the record.
- */
-function PlanDots({ plan }: { plan: TaskPlan }) {
-  const fold = foldPlan(plan.items);
-  const unclipped: PlanNode[] = fold
-    ? [
-        {
-          state: "done",
-          short: m.uiTaskFactsFoldedDone({ count: fold.folded.length }),
-          label: fold.folded.map((item) => item.label).join(", "),
-          group: fold.folded.length,
-          fold: "done",
-        },
-        ...fold.rest,
-      ]
-    : plan.items;
-  const clip = clipPlanLine(unclipped);
-  const nodes: PlanNode[] = clip
-    ? [
-        ...clip.shown,
-        {
-          state: clip.later.every((node) => node.state === "done") ? "done" : "next",
-          short: m.uiTaskFactsFoldedMore({ count: clip.later.length }),
-          label: clip.later.map((node) => node.label).join(", "),
-          group: clip.later.length,
-          fold: "later",
-        },
-      ]
-    : unclipped;
-  const { done, total } = planCounts(plan.items);
-  return (
-    <div
-      className="plan-dots"
-      data-task-plan-dots={nodes.length}
-      data-stagger={nodes.length > PLAN_FOLD_PAST ? "" : undefined}
-      role="img"
-      aria-label={m.uiTaskFactsPlanDotsName({
-        done: formatNumber(done),
-        total: formatNumber(total),
-      })}
-    >
-      {nodes.map((node, index) => (
-        <div
-          key={node.fold ? `folded-${node.fold}` : node.label}
-          className="dot"
-          data-plan-item={node.state}
-          data-plan-prev={index > 0 ? nodes[index - 1]?.state : undefined}
-          data-plan-group={node.group}
-        >
-          <span className="mark">
-            <PlanMark state={node.state} dot />
-          </span>
-          <PlanShort node={node} />
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function PlanCurrent({ words }: { words: string }) {
   const fit = useOverflowTitle(words);
   return (
@@ -426,14 +339,14 @@ export function TaskFactStrip({
   facts: TaskFacts;
   /**
    * Show Why this model under the cells: the full task record
-   * only, never a summary someone points at.
+   * only.
    */
   why?: boolean;
   /** Where a click on the change goes; without it the change is plain text. */
   onOpenChange?: (url: string) => void;
   /**
    * The surface takes the keyboard (the record): an age is a Tab stop that
-   * shows its exact time. The summary, which takes neither, leaves it out.
+   * shows its exact time.
    */
   focusable?: boolean;
   /** The record's own cells after the shared ones: Delivery, Runs on and Use. */
@@ -571,93 +484,6 @@ export function RecordCell({
       <div className="value" {...data}>
         {children}
       </div>
-    </div>
-  );
-}
-
-/**
- * The hover preview's footer (the person's direction B): one row
- * that never wraps - the model, then its Difficulty badge, then the change
- * with its checks as one state and its time (`#813 running for 11m`). A
- * pull request's number and the checks' time are never cut; what
- * gives way, and in which order, is taskFacts.css's `.cells.summary`. A
- * priority other than normal and a review's verdict take a second row, the
- * record's Priority word first. Reasoning, the footnote, the check counts, a
- * refusal's reason and each watched run's next read are the task card's.
- */
-function SummaryStrip({ facts }: { facts: TaskFacts }) {
-  const now = useMinute();
-  const { change, checks, review } = facts.delivery ?? {};
-  if (!facts.model && !change && !checks && !review && !facts.priority) return null;
-  const changeWords = change ? (change.label ?? change.noun) : "";
-  return (
-    <div className="strip">
-      {(facts.model || change || checks) && (
-        <div className="cells summary" data-task-fact-strip="summary">
-          {facts.model && (
-            <div className="cell model">
-              <div className="label" data-task-fact-label="">
-                {m.uiTaskFactsModel()}
-              </div>
-              <div className="value">
-                <span data-task-fact="model" title={facts.model}>
-                  {facts.model}
-                </span>
-              </div>
-            </div>
-          )}
-          {facts.tier && (
-            <Cell
-              label={m.uiTaskFactsDifficulty()}
-              fact="intelligence"
-              className="cell level"
-              data-slot={facts.tier}
-            >
-              <SlotBadge slot={facts.tier} />
-            </Cell>
-          )}
-          {(change || checks) && (
-            <div className={change?.noun === "Branch" ? "cell change branch" : "cell change"}>
-              <div className="label" data-task-fact-label="">
-                {change ? change.noun : m.uiTaskFactsChecks()}
-              </div>
-              <div className="value">
-                {change && (
-                  <span data-task-fact="change" title={changeWords}>
-                    {changeWords}
-                  </span>
-                )}
-                {checks && (
-                  <span className="state" data-task-fact="checks" data-dot={checks.dot}>
-                    <FactDot state={checks.dot} />
-                    <span className="reading" data-task-fact-checks="">
-                      <span className="word">{checks.state}</span>
-                      {checks.span && (
-                        <span className="time"> {checksSpanTime(checks.span, now)}</span>
-                      )}
-                    </span>
-                  </span>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-      {(review || facts.priority) && (
-        <div className="cells">
-          {facts.priority && (
-            <Cell label={m.uiTaskFactsPriority()} fact="priority">
-              {facts.priority}
-            </Cell>
-          )}
-          {review && (
-            <Cell label={m.uiTaskFactsReview()} fact="review" data-dot={review.dot}>
-              <FactDot state={review.dot} />
-              {review.words}
-            </Cell>
-          )}
-        </div>
-      )}
     </div>
   );
 }
@@ -946,22 +772,19 @@ export function NowWords({
  * "Shared task facts"): the task, Now, Progress, the task's own browser,
  * then the fact strip - the model, its intelligence and reasoning, the
  * change, its checks and a review, and the footnote - in that order. The
- * studio summary and the task record both draw them from one projection
- * (`taskFactsOf`), so one task reads the same values on both. The record
+ * task record and the cards draw them from one projection (`taskFactsOf`),
+ * so one task reads the same values on each. The record
  * leads with its relations and its goal (`lead`), names its project, and
  * draws its row of facts itself after the Use cell joins it (`omitStrip`).
- * The task row is the summary's; the record has its title in its chrome. Each value carries
- * its identity in `data-task-fact`.
+ * Its title is in its chrome. Each value carries its identity in `data-task-fact`.
  */
 export function TaskFactRows({
   facts,
   lead,
-  withTask = false,
   project,
   afterProject,
   planView,
   omitStrip = false,
-  strip = "full",
   pullRequests = false,
   onOpenChange,
   onOpenBrowser,
@@ -971,40 +794,29 @@ export function TaskFactRows({
   facts: TaskFacts;
   /**
    * Rows drawn first, in the same label column: on the record the task's
-   * relations as keys, then its goal with the person's words folded under
-   * it; on a program's summary its parts.
+   * relations as keys, then its goal with the person's words folded under it.
    */
   lead?: ReactNode;
-  withTask?: boolean;
   /**
-   * The Tasks row's project name, with where another computer runs the task
-   * ("website · on Mac mini"), on the summary under Task; on the record the
-   * project's name, under the goal.
+   * The project's name, under the goal.
    */
   project?: string;
   /** Rows the record draws after the project: its Tags row (docs/task-tags.md). */
   afterProject?: ReactNode;
   /**
-   * How the plan is drawn: `dots` on the summary, `list` on the
-   * record; absent, the plan is not drawn.
+   * The plan as its list; absent, the plan is not drawn.
    */
-  planView?: "dots" | "list";
+  planView?: "list";
   /** The record draws its row of facts itself, with its own cells after the shared ones. */
   omitStrip?: boolean;
   /**
-   * How much of the strip to draw: every cell (`full`), or the hover
-   * preview's one footer row (`summary`).
-   */
-  strip?: "full" | "summary";
-  /**
    * The record lists every pull request of a task with more than one;
-   * the summary, like the task row, names only the current one.
+   * the task row names only the current one.
    */
   pullRequests?: boolean;
   /**
    * Where a click on the task's pull request goes - in Now's words and on
-   * the strip; without it, as on the summary, which never takes the
-   * pointer, the pull request is plain text.
+   * the strip; without it the pull request is plain text.
    */
   onOpenChange?: (url: string) => void;
   /**
@@ -1014,12 +826,12 @@ export function TaskFactRows({
   onOpenBrowser?: () => void;
   /**
    * How the record draws Now's words, its task keys linked;
-   * without it - the summary, which never takes the pointer - they are text.
+   * without it they are text.
    */
   nowWords?: (text: string) => ReactNode;
   /**
    * The surface takes the keyboard (the record): each age is a Tab stop
-   * that shows its exact time. The summary, which takes neither, leaves it out.
+   * that shows its exact time.
    */
   focusable?: boolean;
 }) {
@@ -1033,16 +845,6 @@ export function TaskFactRows({
       data-held-label={planView && m.uiTaskFactsProgress()}
     >
       {lead}
-      {withTask && (
-        <div className="row">
-          <div className="label" data-task-fact-label="">
-            {m.uiTaskFactsTask()}
-          </div>
-          <div className="title" data-task-fact="task" dir="auto">
-            {facts.title}
-          </div>
-        </div>
-      )}
       {project ? (
         <div className="row">
           <div className="label" data-task-fact-label="">
@@ -1093,8 +895,7 @@ export function TaskFactRows({
           </div>
         </div>
       )}
-      {plan && planView === "dots" && <PlanDots plan={plan} />}
-      {plan && planView === "list" && <PlanList plan={plan} now={now} focusable={focusable} />}
+      {plan && <PlanList plan={plan} now={now} focusable={focusable} />}
       {facts.browser && onOpenBrowser && (
         <div className="row browser">
           <div className="label" data-task-fact-label="">
@@ -1147,8 +948,7 @@ export function TaskFactRows({
           </ul>
         </div>
       )}
-      {!omitStrip && strip === "summary" && <SummaryStrip facts={facts} />}
-      {!omitStrip && strip === "full" && (
+      {!omitStrip && (
         <TaskFactStrip facts={facts} onOpenChange={onOpenChange} focusable={focusable} />
       )}
     </div>
