@@ -32,6 +32,7 @@ import {
 } from "../../../tests/helpers/placedWorld";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { noteTakenPicture } from "../browser/takenPictures";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { rewriteDatabases } from "../folderMove/rewrite";
 import { recordUnpushed, unpushedCommits } from "../orchestrator/checkedOutHead";
@@ -281,6 +282,8 @@ describe("a task that runs on a computer that runs work", () => {
     mkdirSync(evidence, { recursive: true });
     const picture = join(evidence, "reply.webp");
     writeFileSync(picture, source);
+    // As the task's own browser on that computer leaves it.
+    await noteTakenPicture(evidence, source);
     const risk = Object.fromEntries(
       RISK_DIMENSIONS.map((dimension) => [
         dimension,
