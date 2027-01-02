@@ -1,0 +1,45 @@
+---
+title: 支援更多語言
+description: 第一天就做好準備，最後再翻譯。
+---
+import Pick from '../../../../components/Pick.astro';
+
+這裡有一個照著英文畫的按鈕，還有一個能長大的按鈕。
+
+<Pick
+	title="哪種語言？"
+	answers={[
+		{ pick: '英文', name: '兩個都放得下', text: '<span class="sample-word tight">Settings</span> <span class="sample-word">Settings</span>' },
+		{ pick: '德文', name: '沒地方了', text: '<span class="sample-word tight" lang="de">Einstellungen</span> <span class="sample-word" lang="de">Einstellungen</span>' },
+		{ pick: '法文', name: '稍微長了點', text: '<span class="sample-word tight" lang="fr">Paramètres</span> <span class="sample-word" lang="fr">Paramètres</span>' },
+		{ pick: '日文', name: '很短，只要你的字型裡有這些字', text: '<span class="sample-word tight" lang="ja">設定</span> <span class="sample-word" lang="ja">設定</span>' },
+		{ pick: '阿拉伯文', name: '從右往左讀', text: '<span class="sample-word tight" lang="ar" dir="rtl">الإعدادات</span> <span class="sample-word" lang="ar" dir="rtl">الإعدادات</span>' },
+		{ pick: '一種編造的語言', name: '在翻譯之前就發現問題', text: '<span class="sample-word tight">[Šéţţîñĝš ~~~]</span> <span class="sample-word">[Šéţţîñĝš ~~~]</span>' },
+	]}
+/>
+
+英文裡很短的一個詞，換成別的語言可能需要[兩到三倍的空間](https://www.w3.org/International/articles/article-text-size)。就算你只打算發一種語言，HeyGM 也會從一開始就為此做好準備。
+
+## 從第一天起就準備好
+
+- **每個字都放在語言檔案裡**，絕不埋在程式碼裡，也不畫進圖片裡。
+- **文字框留有長大的空間**。
+- **複數、日期和名字**都遵循每種語言自己的規則。
+- **字型和引擎都會檢查**，看支不支援你選的語言。日文、阿拉伯文和泰文都有一些你會想早點知道的要求。
+
+## 用編造的語言來測試
+
+一行都還沒翻譯之前，HeyGM 就能用一種不存在的語言執行你的遊戲，就像上面最後那個按鈕。凡是還顯示成普通英文的詞，就是漏掉的。凡是括號被切掉的，就說明框太小了。
+
+## 文字定稿後再翻譯
+
+遊戲的某個部分定稿後，HeyGM 會寫一份詞彙表，讓名字在各處保持一致，再帶著說明來翻譯：誰在說話，這行出現在哪裡。發行前，請一位母語者玩一玩。沒能活下來的那個笑話，他們會發現的。
+
+## 每次都檢查每種語言
+
+文字一有變化，HeyGM 就會查遍所有語言，找出缺失的行、壞掉的預留位置、缺少的複數形式，還有看起來太長的行。然後它會用每種語言打開遊戲，給那些經常出問題的畫面拍下截圖。
+
+## 接下來
+
+- 先[核准你的故事](../../features/story/)
+- [準備商店頁面](../../features/launch/)，用同樣的幾種語言

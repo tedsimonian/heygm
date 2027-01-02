@@ -1,0 +1,65 @@
+---
+title: 連結你的遊戲工具
+description: 帶上你的引擎、美術工具和帳號。HeyGM 會和它們一起工作。
+---
+import Pick from '../../../../components/Pick.astro';
+import Shot from '../../../../components/Shot.astro';
+
+你的工作室不是從零開始。HeyGM 能連結遊戲開發者已經在用的工具，合適的夥伴可以打開你的 Godot 場景，在 Blender 裡清理模型，或者透過你的 ElevenLabs 帳號錄一句台詞。
+
+<Pick
+	title="你用哪個工具？"
+	answers={[
+		{ pick: 'Unity', name: 'Unity', text: '夥伴透過 Unity 內建的工具在你的專案裡工作。需要 Unity 6 或更新版本。' },
+		{ pick: 'Unreal Engine', name: 'Unreal Engine', text: '他們處理你在編輯器裡打開的專案。需要 Unreal Engine 5.8 或更新版本。' },
+		{ pick: 'Godot', name: 'Godot', text: '他們製作和修改場景、節點和腳本。需要 Godot 4.7 或更新版本。' },
+		{ pick: 'Blender', name: 'Blender', text: '他們製作和編輯 3D 場景和模型。需要 Blender 5.1 或更新版本。' },
+		{ pick: 'PixelLab', name: 'PixelLab', text: '像素畫和精靈圖。貼上你帳號裡的金鑰。' },
+		{ pick: 'Tripo', name: 'Tripo', text: '把文字或圖片變成 3D 模型。在瀏覽器裡登入。' },
+		{ pick: 'Meshy', name: 'Meshy', text: '3D 模型和材質。在瀏覽器裡登入。' },
+		{ pick: 'ElevenLabs', name: 'ElevenLabs', text: '配音、音效和音樂。貼上你帳號裡的金鑰。' },
+		{ pick: '別的工具', name: '任何支援 MCP 的東西', text: '貼上它的位址或指令。你也可以加入為其他 AI 工具做的<a href="../../setup/plugins/">技能和外掛</a>。' },
+	]}
+/>
+
+## 連結一個
+
+1. 打開**設定 > 遊戲和工具**。
+2. Blender 以及你的美術和聲音帳號在**美術和聲音工具**裡，引擎在**其他連線**裡。
+3. 按你想要的工具。對於你自己電腦上的工具，HeyGM 會填好細節，並告訴你要準備什麼。
+
+## 聽聽你的玩家
+
+你的玩家已經在某個地方聊你的遊戲了。把那個地方連結一次，HeyGM 就能[收集他們說的話](../after-launch/#hear-what-players-said)，替你整理好。
+
+<Pick
+	title="你的玩家在哪裡聊？"
+	answers={[
+		{ pick: 'Discord', name: 'Discord', text: '選一個頻道，或者像 #bugs 這樣的論壇。' },
+		{ pick: 'Slack', name: 'Slack', text: '你的測試群組或工作室的頻道。' },
+		{ pick: 'Gmail', name: 'Gmail', text: '玩家發給你的郵件。哪些郵件算數，由你來選。' },
+		{ pick: 'Steam 評論', name: 'Steam 評論', text: '貼上你商店頁面的網址就行，不用登入。' },
+		{ pick: 'Sentry', name: 'Sentry', text: '電腦、手機和網頁遊戲的當機和錯誤。' },
+		{ pick: 'BugSplat', name: 'BugSplat', text: '用 Unity 和 Unreal 等引擎做的遊戲的當機。' },
+		{ pick: 'Firebase Crashlytics', name: 'Firebase Crashlytics', text: '已經在用 Firebase 的手機遊戲的當機。' },
+		{ pick: '別的地方', name: '其他工具', text: '任何帶 MCP 伺服器的工具，例如你自己的 bug 追蹤工具。' },
+	]}
+/>
+
+<Shot screen="connections" alt="HeyGM 設定裡的連線頁面。名為「玩家訊息和當機報告」的一行有 Discord、Slack、Gmail、Sentry、BugSplat、Firebase Crashlytics 和「其他工具」的按鈕。" caption="設定 > 遊戲和工具 > 其他連線" />
+
+然後在路線圖的 **New Game+** 那一步，為每款遊戲選好這些地方。
+
+## 你的程式碼住在哪裡
+
+HeyGM 支援 GitHub、GitHub Enterprise、GitLab 和 Bitbucket，所以你遊戲的歷史、審查和發行都可以留在原處。你還可以連結 Google、Notion、Linear 等等，那邊有動靜時讓工作室做出反應。
+
+## 花錢由你掌控
+
+這些是你自己的帳號，所以 HeyGM 很小心。小任務在上限之內可以直接進行，上限從 $1 開始。超出上限的，或者 HeyGM 沒辦法知道價格的，都會等你點頭。有些操作一開始是關著的，例如複製聲音，直到你另作決定。
+
+## 接下來
+
+- [安裝你的引擎](../engine-setup/)，如果還沒有的話
+- [保管好每份素材和授權](../art-and-sound/)，都在一個素材庫裡
+- [設好你的上限](../../setup/costs/)
