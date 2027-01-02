@@ -1,0 +1,27 @@
+{
+  "upTo": "48c34a990",
+  "pictures": {
+    "studio": ["src/renderer/src/character/studio/", "src/renderer/src/app/HomeScreen.tsx", "src/renderer/src/app/TopBar.tsx"],
+    "start": ["src/renderer/src/game/StartHome.tsx", "src/renderer/src/game/IdeaBox.tsx", "src/renderer/src/game/gamePath.css"],
+    "cost": ["src/renderer/src/game/StartHome.tsx", "src/renderer/src/game/CostNote.tsx"],
+    "question": ["src/renderer/src/cards/QuestionPages.tsx", "src/renderer/src/cards/questionPages.css"],
+    "picked": ["src/renderer/src/game/Question.tsx", "src/renderer/src/game/OwnAnswer.tsx"],
+    "roadmap": ["src/renderer/src/game/RoadMap.tsx", "src/renderer/src/game/GamePath.tsx", "src/renderer/src/game/StepPage.tsx"],
+    "runs": ["src/renderer/src/game/PlayWork.tsx", "src/renderer/src/game/StepPage.tsx"],
+    "keep": ["src/renderer/src/game/GoOn.tsx", "src/renderer/src/game/RoadMap.tsx"],
+    "decisions": ["src/renderer/src/game/Decisions.tsx"],
+    "story": ["src/renderer/src/story/"],
+    "editor": ["src/renderer/src/editors/"],
+    "judge": ["src/renderer/src/cards/CardParts.tsx", "src/renderer/src/cards/recordFooter.ts", "src/renderer/src/cards/recordHead.css"],
+    "judge-card": ["src/renderer/src/cards/CardParts.tsx", "src/renderer/src/cards/recordFooter.ts", "src/renderer/src/cards/recordHead.css"],
+    "judge-failed": ["src/renderer/src/cards/CardParts.tsx", "src/renderer/src/cards/recordFooter.ts"],
+    "judge-switch": ["src/renderer/src/settings/GameJudgeRow.tsx"],
+    "players": ["src/renderer/src/game/PlayerMail.tsx", "src/renderer/src/game/PlayerNotes.tsx"],
+    "players-today": ["src/renderer/src/game/PlayerMail.tsx", "src/renderer/src/game/PlayerNotes.tsx"],
+    "said": ["src/renderer/src/game/PlayerMail.tsx", "src/renderer/src/game/PlayerNotes.tsx"],
+    "said-card": ["src/renderer/src/cards/CardParts.tsx", "src/renderer/src/game/PlayerMail.tsx"],
+    "places": ["src/renderer/src/game/PlayerMailSetup.tsx"],
+    "connections": ["src/renderer/src/settings/IntegrationsTab.tsx", "src/renderer/src/settings/IntegrationGroups.tsx", "src/renderer/src/settings/integrations.css"],
+    "round": ["src/renderer/src/settings/UsageGameRounds.tsx"]
+  }
+}

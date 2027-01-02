@@ -6,7 +6,7 @@ import Look from '../../../components/Look.astro';
 import Pick from '../../../components/Pick.astro';
 import Try from '../../../components/Try.astro';
 
-Ask an AI to build a game over a few weeks, and sooner or later it forgets something. The double jump you removed comes back. The third boss has never heard of the first two.
+Ask an AI to build a game over a few weeks, and sooner or later it forgets something. The double jump you removed comes back. The new enemies don't match the old ones. The third boss has never heard of the first two.
 
 HeyGM keeps a record of your game that outlasts any conversation. Change one line of it, and watch where it goes:
 
@@ -23,7 +23,7 @@ HeyGM keeps a record of your game that outlasts any conversation. Change one lin
 	alt="A list of decisions about the example game. Each one says who decided it and why, and has a Change button."
 	stops={[
 		{ screen: 'decisions', area: '1 44 62 30', name: 'What', text: 'Every decision in plain words. "A fall costs three seconds, never a life."' },
-		{ screen: 'decisions', area: '1 44 40 10', name: 'Who and why', text: 'You see whether you or a guy decided it, and the reason. Six months from now, that reason saves you an afternoon.' },
+		{ screen: 'decisions', area: '2 51 40 10', name: 'Who and why', text: 'You see whether you or a guy decided it, and the reason. Six months from now, that reason saves you an afternoon.' },
 		{ screen: 'decisions', area: '60 44 39 30', name: 'Change it', text: 'Press <b>Change</b> and say it your way. Everyone on that part of the game hears what it was, what it is now and why. A guy who finished an hour ago hears it too.' },
 	]}
 />
@@ -37,7 +37,7 @@ What you decide stays decided. The guys write down what they learn while buildin
 	answers={[
 		{ pick: 'The vision', name: 'The vision', text: 'What your game is and how it should feel, in your own words. <a href="../playtesting/#the-judge">The judge</a> reads every new version next to it.' },
 		{ pick: 'Decisions', name: 'Decisions', text: '"The sword does 14 damage, because fights felt slow."' },
-		{ pick: 'The story', name: 'The story', text: 'Every approved scene, character, place and secret. <a href="../story/">See the storyboard</a>' },
+		{ pick: 'The story', name: 'The story', text: 'Every approved scene, character, place, item and secret. <a href="../story/">See the storyboard</a>' },
 		{ pick: 'Your systems', name: 'Your systems', text: 'Loot, skills, levels and the rest, straight from your game\'s files. <a href="../editors/">See the editors</a>' },
 		{ pick: 'Art and sound', name: 'Art and sound', text: 'Your style rules, and where each file came from. <a href="../art-and-sound/">See the library</a>' },
 	]}

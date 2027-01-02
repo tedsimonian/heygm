@@ -6,7 +6,7 @@ import Look from '../../../../components/Look.astro';
 import Pick from '../../../../components/Pick.astro';
 import Try from '../../../../components/Try.astro';
 
-Nechte AI stavět hru pár týdnů a dřív nebo později na něco zapomene. Dvojskok, který jste vyhodili, je zpátky. Třetí boss nikdy neslyšel o prvních dvou.
+Nechte AI stavět hru pár týdnů a dřív nebo později na něco zapomene. Dvojskok, který jste vyhodili, je zpátky. Noví nepřátelé se nehodí k těm starým. Třetí boss nikdy neslyšel o prvních dvou.
 
 HeyGM vede o vaší hře záznam, který přečká každý rozhovor. Změňte v něm jeden řádek a sledujte, kam to putuje:
 
@@ -23,7 +23,7 @@ HeyGM vede o vaší hře záznam, který přečká každý rozhovor. Změňte v 
 	alt="Seznam rozhodnutí o ukázkové hře. U každého je napsáno, kdo ho udělal a proč, a tlačítko Změnit."
 	stops={[
 		{ screen: 'decisions', area: '1 44 62 30', name: 'Co', text: 'Každé rozhodnutí obyčejnými slovy. „Pád stojí tři vteřiny, nikdy život.“' },
-		{ screen: 'decisions', area: '1 44 40 10', name: 'Kdo a proč', text: 'Vidíte, jestli jste rozhodli vy, nebo borec, a z jakého důvodu. Za půl roku vám ten důvod ušetří odpoledne.' },
+		{ screen: 'decisions', area: '2 51 40 10', name: 'Kdo a proč', text: 'Vidíte, jestli jste rozhodli vy, nebo borec, a z jakého důvodu. Za půl roku vám ten důvod ušetří odpoledne.' },
 		{ screen: 'decisions', area: '60 44 39 30', name: 'Změňte to', text: 'Stiskněte <b>Změnit</b> a řekněte to po svém. Všichni, kdo na té části hry pracují, se dozvědí, co platilo, co platí teď a proč. Dozví se to i borec, který skončil před hodinou.' },
 	]}
 />
@@ -37,7 +37,7 @@ Co rozhodnete, zůstává rozhodnuté. Borci si zapisují, co se při stavbě na
 	answers={[
 		{ pick: 'Vize', name: 'Vize', text: 'Čím je vaše hra a jaký z ní má být pocit, vašimi vlastními slovy. <a href="../playtesting/#the-judge">Porota</a> vedle ní čte každou novou verzi.' },
 		{ pick: 'Rozhodnutí', name: 'Rozhodnutí', text: '„Meč dává 14 poškození, protože souboje působily pomalu.“' },
-		{ pick: 'Příběh', name: 'Příběh', text: 'Každá schválená scéna, postava, místo i tajemství. <a href="../story/">Podívejte se na storyboard</a>' },
+		{ pick: 'Příběh', name: 'Příběh', text: 'Každá schválená scéna, postava, místo, předmět i tajemství. <a href="../story/">Podívejte se na storyboard</a>' },
 		{ pick: 'Vaše systémy', name: 'Vaše systémy', text: 'Kořist, schopnosti, úrovně a ostatní, přímo ze souborů hry. <a href="../editors/">Podívejte se na editory</a>' },
 		{ pick: 'Grafika a zvuk', name: 'Grafika a zvuk', text: 'Vaše pravidla stylu a původ každého souboru. <a href="../art-and-sound/">Podívejte se do knihovny</a>' },
 	]}

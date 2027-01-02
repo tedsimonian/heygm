@@ -115,6 +115,21 @@ Nechte si poradit, nebo odpovězte vlastními slovy.
   </picture>
 </p>
 
+### Pamatuje si vaši hru
+
+Chtějte po obyčejné AI nového bosse a může se s ním změnit i výtvarný styl.
+O pár funkcí později je to hra někoho jiného.
+HeyGM vede záznam o vaší vizi, výtvarném stylu, příběhu, postavách, předmětech a systémech a borci pracují podle něj.
+Když si to rozmyslíte, ten, kdo na té části dělá, to ví hned.
+Každé rozhodnutí si pamatuje svůj důvod, takže nikdo nevytáhne nápad, který jste minulý týden zahodili.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/decisions-light.webp">
+    <img src="../../website/src/look/app/decisions-dark.webp" alt="Seznam rozhodnutí o ukázkové hře, u každého je, kdo ho udělal a proč" width="820">
+  </picture>
+</p>
+
 ### Najde chyby dřív než vy
 
 HeyGM popadne ovladač a zahraje si každou novou verzi a rozbité buildy jdou rovnou zpátky k borci, který je udělal.
@@ -126,18 +141,6 @@ Jestli je to zábava, rozhodujete vy.
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/runs-light.webp">
     <img src="../../website/src/look/app/runs-dark.webp" alt="HeyGM ukazuje obrázek z ukázkové hry a říká, že hra běží, vedle je tlačítko, kterým si ji hned zahrajete" width="820">
-  </picture>
-</p>
-
-### Celé studio je pořád v obraze
-
-Přejmenujte záporáka nebo snižte šanci na drop na polovinu a borci, kteří na tom dělají, to hned vědí.
-Každé rozhodnutí si nese svůj důvod, takže nikdo nepřinese zpátky nápad, který jste minulý týden zavrhli.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/roadmap-light.webp">
-    <img src="../../website/src/look/app/roadmap-dark.webp" alt="Plán cesty ukázkové hry: osm kroků jako cartridge na desce plošných spojů a pomocníci pracují na další části" width="820">
   </picture>
 </p>
 

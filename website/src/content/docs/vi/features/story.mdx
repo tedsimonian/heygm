@@ -15,17 +15,23 @@ Câu chuyện trong game hay trôi lệch. Một cái tên đổi cách viết, 
 	pick={{ key: 'pick', options: ['Nhận chiếc đèn', 'Tin khu rừng'] }}
 />
 
-## Cả câu chuyện trong một cái nhìn
+## Cả câu chuyện trên một đường
 
 <Look
-	alt="Màn hình Câu chuyện: bốn thẻ cảnh trong hai chương tên là Lost và The way back. Hai thẻ ghi Đã duyệt và hai thẻ ghi Đang chờ bạn."
+	alt="Màn hình Câu chuyện: một đường xanh từ chương đầu đến hồi kết, bên dưới là bốn cảnh. Hai cảnh đã ở trong trò chơi, một cảnh đang được xây dựng và một cảnh đã sẵn sàng."
 	stops={[
-		{ screen: 'story', area: '9 23 42 54', name: 'Các cảnh', text: 'Trò chơi của bạn theo từng cảnh, từng chương. Di chuyển một thẻ, hoặc mở ra để viết kịch bản và các nhánh.' },
-		{ screen: 'story', area: '9 24 42 24', name: 'Đã duyệt', text: 'Studio chỉ làm theo những trang bạn đã duyệt, nên một ý tưởng bạn còn đang nghĩ dở không bao giờ lẻn vào trò chơi.' },
-		{ screen: 'story', area: '9 52 42 25', name: 'Đang chờ', text: 'Bản nháp thì bạn cứ thoải mái nghịch. Nếu bạn đổi một trang đã duyệt, HeyGM cho thấy việc nào đã xong dựa trên trang cũ.' },
-		{ screen: 'story', area: '8 7 40 8', name: 'Viết và Thế giới', text: 'Viết là chỗ cho câu chữ. Thế giới giữ nhân vật, địa điểm, vật phẩm và bí mật của bạn, mỗi thứ một trang.' },
+		{ screen: 'story', area: '3 31 95 69', name: 'Đường kẻ', text: 'Các chương của bạn, từ đầu đến cuối. Đường kẻ xanh đến chỗ nào các chương còn dẫn sang nhau.' },
+		{ screen: 'story', area: '4 50 30 26', name: 'Một cảnh', text: 'Ai có mặt trong đó, và cảnh đã đi đến đâu: một ý tưởng, sẵn sàng cho trò chơi, đang xây dựng hoặc đã ở trong trò chơi của bạn.' },
+		{ screen: 'story', area: '81 9 17 8', name: 'Trong trò chơi của bạn', text: 'Một lần nhấn là duyệt một cảnh và gửi tới studio. Khi làm xong, bạn thấy người chơi gặp nó ở đâu, và trò chơi có còn câu chữ cũ không.' },
+		{ screen: 'story', area: '12 9 28 8', name: 'Các cách xem', text: '<b>Kế hoạch</b> cho cả câu chuyện, <b>Viết</b> cho từng cảnh một, hoặc <b>Đọc</b> để đọc tất cả như một cuốn sách.' },
 	]}
 />
+
+Studio chỉ làm theo những câu chữ bạn đã duyệt, nên một ý tưởng bạn còn đang nghĩ dở không bao giờ lẻn vào trò chơi.
+
+## Bắt đầu từ đâu cũng được
+
+Có câu chuyện bắt đầu từ một con người. Có câu chuyện bắt đầu từ một ngọn hải đăng, hoặc từ chính cảnh cuối cùng. Hãy bắt đầu với những gì bạn có, và HeyGM hỏi từng câu ngắn một, câu nào cũng có ví dụ để nhấn. Đã viết hết ra rồi? Dán văn bản của bạn vào, và HeyGM tìm ra các tên trong đó.
 
 ## Một thế giới biết tự nhớ
 
@@ -42,14 +48,16 @@ Xin gợi ý ở bất cứ trang nào, rồi dùng, sửa hoặc bỏ qua. Chư
 <Pick
 	title="Câu chuyện của bạn cần gì?"
 	answers={[
-		{ pick: 'Cảnh', name: 'Cảnh', text: 'Chương, đoạn cắt cảnh, lựa chọn và nhánh rẽ.' },
-		{ pick: 'Thứ để tìm', name: 'Thứ để tìm', text: 'Ghi chép, manh mối và bí mật để người chơi tự ghép lại.' },
+		{ pick: 'Các chương', name: 'Các chương', text: 'Cảnh, đoạn cắt cảnh, lựa chọn và nhánh rẽ, từ dòng đầu tiên đến hồi kết.' },
+		{ pick: 'Nhiệm vụ', name: 'Nhiệm vụ', text: 'Những câu chuyện ngắn người chơi gặp theo thứ tự nào cũng được.' },
+		{ pick: 'Truyền thuyết để tìm', name: 'Truyền thuyết để tìm', text: 'Sách, thư và bí mật để người chơi tự ghép lại.' },
 		{ pick: 'Lời thoại', name: 'Lời thoại', text: 'Đối thoại thay đổi theo những gì người chơi đã làm.' },
+		{ pick: 'Chữ trên vật phẩm', name: 'Chữ trên vật phẩm', text: 'Vài chữ trên một thanh kiếm, một lá bài hay một đồng xu.' },
 		{ pick: 'Người tưởng tượng', name: 'Người tưởng tượng', text: 'Đám đông, khách hàng và dân làng, tạo ra từ những luật bạn đặt.' },
 	]}
 />
 
-Game kể chuyện có thể dùng hết. Game đi cảnh có khi chỉ cần bốn cảnh và một nhân vật.
+Chỉ bật những gì trò chơi của bạn cần. Nhấn **Đổi các phần** bất cứ khi nào điều đó thay đổi, và phần bạn tắt đi vẫn giữ câu chữ của nó. Một game đi cảnh có thể chỉ cần hai chương và một nhân vật chính. Một game giải đố có khi chẳng cần câu chuyện nào.
 
 ## Bước tiếp theo
 

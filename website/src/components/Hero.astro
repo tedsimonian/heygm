@@ -25,6 +25,8 @@ const promises = ['ai', 'tools', 'computers', 'cost', 'home', 'release'];
 const places = t('studio.places').split(' · ');
 const systems = t('edit.systems').split(' · ');
 const tools = t('tools.list').split(' · ');
+/** What HeyGM remembers about a game. */
+const kept = t('notes.kept').split(' · ');
 const listening = t('players.places').split(' · ');
 const launch = ['store', 'words', 'after'];
 const people = ['new', 'learn', 'pro'];
@@ -71,6 +73,30 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 			{ screen: 'start', label: t('ask1.show1'), alt: t('ask1.alt1') },
 			{ screen: 'picked', label: t('ask1.show2'), alt: t('ask1.alt2') },
 		]} />
+	</section>
+
+	<section class="show flip" data-part="notes">
+		<div class="words">
+			<p class="kicker">{t('notes.kicker')}</p>
+			<h2>{t('notes.title')}</h2>
+			<p>{t('notes.text')}</p>
+			<ul class="chips">{kept.map((thing) => <li>{thing}</li>)}</ul>
+			<a class="more" href={to('features/one-record/')}>{t('notes.more')}</a>
+		</div>
+		<Screens name="notes" side="left" turn={0.18} show={[
+			{ screen: 'decisions', label: t('notes.show2'), alt: t('notes.alt2') },
+			{ screen: 'roadmap', label: t('notes.show1'), alt: t('notes.alt1') },
+		]} />
+	</section>
+
+	<section class="show" data-part="judge">
+		<div class="words">
+			<p class="kicker">{t('judge.kicker')}</p>
+			<h2>{t('judge.title')}</h2>
+			<p>{t('judge.text')}</p>
+			<a class="more" href={to('features/playtesting/')}>{t('judge.more')}</a>
+		</div>
+		<Screens name="judge" side="right" turn={-0.18} show={[{ screen: 'judge', label: '', alt: t('judge.alt') }]} />
 	</section>
 
 	<section class="show wide" data-part="studio">
@@ -124,28 +150,6 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 				<p class="note">{t('talk.playHint')}</p>
 			</div>
 		</fieldset>
-	</section>
-
-	<section class="show flip" data-part="judge">
-		<div class="words">
-			<p class="kicker">{t('judge.kicker')}</p>
-			<h2>{t('judge.title')}</h2>
-			<p>{t('judge.text')}</p>
-			<a class="more" href={to('features/playtesting/')}>{t('judge.more')}</a>
-		</div>
-		<Screens name="judge" side="left" turn={0.18} show={[{ screen: 'judge', label: '', alt: t('judge.alt') }]} />
-	</section>
-
-	<section class="show" data-part="notes">
-		<div class="words">
-			<p class="kicker">{t('notes.kicker')}</p>
-			<h2>{t('notes.title')}</h2>
-			<p>{t('notes.text')}</p>
-		</div>
-		<Screens name="notes" side="right" turn={-0.18} show={[
-			{ screen: 'roadmap', label: t('notes.show1'), alt: t('notes.alt1') },
-			{ screen: 'decisions', label: t('notes.show2'), alt: t('notes.alt2') },
-		]} />
 	</section>
 
 	<section class="show flip" data-part="story">

@@ -20,6 +20,29 @@ The public docs site. It is built with [Starlight](https://starlight.astro.build
 - **Moving scene:** `src/stage/` draws the console and cartridges behind the home page. The page decides where they stand: `data-console` marks a place for the console and `data-cell` a place for a cartridge. People who ask for less motion, or have no 3D, see the pictures instead.
 - **Look:** `src/look/` holds the colors and letters (`look.css`) and the pictures (`art/`). After changing `art/map.jpg`, run `node scripts/cut-pictures.mjs`. The layout is in `src/styles/site.css`. The logo and the browser tab icon are one file, `public/favicon.svg`.
 
+## Stay in step with the app
+
+The pages have to match the app as it is on main. A script finds what changed since the last check, and it uses no AI:
+
+    node website/scripts/in-step.mjs
+
+It lists new features and improvements from `release-notes/changes/`, pictures whose screen changed, button names the app no longer uses, and words that are not in every language yet. Repairs are left out. It ends with 1 when there is work.
+
+- **The last check:** `upTo` in `in-step.json`. When the pages match main again, run the script with `--done` and commit the file with your change.
+- **Which picture shows which screen:** `pictures` in the same file. A new picture needs a line there, with the files that draw the screen.
+
+## Pictures of the app
+
+The pictures in `src/look/app/` come from the real app with the example game Moon Hop, once dark and once light. A script opens the app in a folder of its own, with no AI account, and takes them. From the top of the repository:
+
+    pnpm build
+    pnpm exec playwright test -c website/pictures/playwright.config.ts
+
+- **The script:** `pictures/app.pictures.ts`. It takes `start`, `cost`, `story`, `editor` and `decisions`, and writes them over the old ones. Add the others there when their screens change.
+- **The example game:** `pictures/moonHop.ts`. Keep its names and numbers, because the words of the pages use them.
+- **On a Linux machine without a screen,** put `xvfb-run -a` in front.
+- **After taking one,** look at every `area` that points into it. An `area` is the part of the picture a page shows.
+
 ## Visitor numbers
 
 The live site counts visits with [PostHog](https://posthog.com), to answer three questions: how many people come, where they stop, and what they press.

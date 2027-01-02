@@ -116,6 +116,21 @@ Niech coś zaproponuje albo odpowiedz własnymi słowami.
   </picture>
 </p>
 
+### Pamięta twoją grę
+
+Poproś zwykłą AI o nowego bossa, a razem z nim może się zmienić styl graficzny.
+Kilka funkcji później to już gra kogoś innego.
+HeyGM prowadzi zapis twojej wizji, stylu graficznego, historii, postaci, przedmiotów i systemów, a specy pracują według niego.
+Zmień zdanie, a ten, kto robi tę część, wie od razu.
+Każda decyzja pamięta swój powód, więc nikt nie przywróci pomysłu porzuconego w zeszłym tygodniu.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/decisions-light.webp">
+    <img src="../../website/src/look/app/decisions-dark.webp" alt="Lista decyzji o przykładowej grze, każda z tym, kto ją podjął i dlaczego" width="820">
+  </picture>
+</p>
+
 ### Znajduje bugi przed tobą
 
 HeyGM chwyta pada i gra w każdą nową wersję, a zepsute buildy wracają prosto do speca, który je zrobił.
@@ -127,18 +142,6 @@ O tym, czy daje frajdę, decydujesz ty.
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/runs-light.webp">
     <img src="../../website/src/look/app/runs-dark.webp" alt="HeyGM pokazuje obrazek z przykładowej gry i mówi, że gra działa, obok jest przycisk, żeby zagrać teraz" width="820">
-  </picture>
-</p>
-
-### Całe studio zawsze na bieżąco
-
-Zmień imię złoczyńcy albo zetnij szansę na drop o połowę, a specy, którzy nad tym pracują, wiedzą od razu.
-Każda decyzja zachowuje swój powód, więc nikt nie przyniesie z powrotem pomysłu, który w zeszłym tygodniu trafił do kosza.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/roadmap-light.webp">
-    <img src="../../website/src/look/app/roadmap-dark.webp" alt="Mapa drogowa przykładowej gry: osiem kroków jako kartridże na płytce drukowanej i pomocnicy przy następnej części" width="820">
   </picture>
 </p>
 

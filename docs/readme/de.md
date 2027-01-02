@@ -119,6 +119,21 @@ Lass dir eine vorschlagen oder antworte mit eigenen Worten.
   </picture>
 </p>
 
+### Es vergisst dein Spiel nicht
+
+Bitte eine normale KI um einen neuen Boss, und der Grafikstil kann sich gleich mit ändern.
+Ein paar Features später ist es das Spiel von jemand anderem.
+HeyGM führt ein Protokoll über deine Vision, deinen Grafikstil, deine Geschichte, Figuren, Gegenstände und Systeme, und die Typen arbeiten danach.
+Überleg es dir anders, und wer an dem Teil sitzt, weiß es sofort.
+Jede Entscheidung behält ihren Grund, damit niemand die Idee zurückbringt, die du letzte Woche gestrichen hast.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/decisions-light.webp">
+    <img src="../../website/src/look/app/decisions-dark.webp" alt="Eine Liste mit Entscheidungen zum Beispielspiel, jeweils mit dem, der sie getroffen hat, und dem Grund" width="820">
+  </picture>
+</p>
+
 ### Es findet die Bugs, bevor du sie findest
 
 HeyGM schnappt sich die Steuerung und spielt jede neue Version, und kaputte Builds gehen direkt zurück an den Typ, der sie gemacht hat.
@@ -130,18 +145,6 @@ Ob es Spaß macht, entscheidest du.
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/runs-light.webp">
     <img src="../../website/src/look/app/runs-dark.webp" alt="HeyGM zeigt ein Bild des Beispielspiels und sagt, dass es läuft, mit einem Knopf, um es jetzt zu spielen" width="820">
-  </picture>
-</p>
-
-### Dein ganzes Studio bleibt auf demselben Stand
-
-Gib dem Schurken einen neuen Namen oder halbiere eine Dropchance, und die Typen, die daran arbeiten, wissen es sofort.
-Jede Entscheidung behält ihren Grund, damit niemand die Idee zurückbringt, die du letzte Woche gestrichen hast.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/roadmap-light.webp">
-    <img src="../../website/src/look/app/roadmap-dark.webp" alt="Die Roadmap des Beispielspiels: acht Schritte als Module auf einer Platine, und Helfer arbeiten am nächsten Teil" width="820">
   </picture>
 </p>
 

@@ -115,6 +115,21 @@ Cứ để nó gợi ý, hoặc trả lời theo cách của bạn.
   </picture>
 </p>
 
+### Nó nhớ trò chơi của bạn
+
+Xin AI thông thường một con trùm mới, và phong cách mỹ thuật có thể đổi theo.
+Thêm vài tính năng nữa, nó thành trò chơi của người khác.
+HeyGM giữ một bản ghi về tầm nhìn, phong cách mỹ thuật, câu chuyện, nhân vật, vật phẩm và hệ thống của bạn, và các anh làm theo đó.
+Bạn đổi ý, và anh nào đang làm phần đó biết ngay.
+Mỗi quyết định đều giữ lý do, nên không ai mang trở lại ý tưởng bạn đã bỏ tuần trước.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/decisions-light.webp">
+    <img src="../../website/src/look/app/decisions-dark.webp" alt="Danh sách các quyết định về trò chơi mẫu, mỗi quyết định ghi rõ ai đưa ra và vì sao" width="820">
+  </picture>
+</p>
+
 ### Nó tìm ra bug trước bạn
 
 HeyGM cầm tay cầm chơi mọi phiên bản mới, và các bản build hỏng quay thẳng về chỗ anh đã làm ra chúng.
@@ -126,18 +141,6 @@ Có vui hay không là do bạn quyết.
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/runs-light.webp">
     <img src="../../website/src/look/app/runs-dark.webp" alt="HeyGM cho xem hình của game mẫu và báo rằng game chạy được, kèm nút để chơi ngay" width="820">
-  </picture>
-</p>
-
-### Cả studio luôn ăn khớp với nhau
-
-Đổi tên nhân vật phản diện hay giảm một nửa tỷ lệ rơi đồ, các anh đang làm phần đó biết ngay.
-Mỗi quyết định đều giữ lại lý do, nên không ai mang về ý tưởng bạn đã bỏ tuần trước.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/roadmap-light.webp">
-    <img src="../../website/src/look/app/roadmap-dark.webp" alt="Lộ trình của game mẫu: tám bước là các băng game trên bảng mạch, với các trợ thủ đang làm phần tiếp theo" width="820">
   </picture>
 </p>
 

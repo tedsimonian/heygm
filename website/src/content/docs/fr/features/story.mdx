@@ -15,17 +15,23 @@ Dans les jeux, les histoires dérivent. Un nom change d’orthographe, un person
 	pick={{ key: 'pick', options: ['Prendre la lampe', 'Faire confiance à la forêt'] }}
 />
 
-## Toute l’histoire d’un coup d’œil
+## Toute l’histoire sur une ligne
 
 <Look
-	alt="L’écran Histoire : quatre cartes de scène dans deux chapitres nommés Lost et The way back. Deux sont marquées comme approuvées et deux vous attendent."
+	alt="L’écran Histoire : une ligne verte du premier chapitre jusqu’à la fin, avec quatre scènes en dessous. Deux sont dans le jeu, une est en construction et une est prête à y entrer."
 	stops={[
-		{ screen: 'story', area: '9 23 42 54', name: 'Scènes', text: 'Votre jeu scène par scène, chapitre par chapitre. Déplacez une carte, ou ouvrez-la pour écrire le script et les embranchements.' },
-		{ screen: 'story', area: '9 24 42 24', name: 'Approuvée', text: 'Le studio ne construit qu’à partir des pages que vous avez approuvées. Une idée à laquelle vous réfléchissez encore ne se glisse donc jamais dans le jeu.' },
-		{ screen: 'story', area: '9 52 42 25', name: 'En attente', text: 'Les brouillons sont à vous, amusez-vous. Si vous changez une page approuvée, HeyGM vous montre quel travail terminé reposait sur l’ancienne.' },
-		{ screen: 'story', area: '8 7 40 8', name: 'Écrire et Monde', text: 'Écrire, c’est pour les mots. Monde contient vos personnages, vos lieux, vos objets et vos secrets, avec une page pour chacun.' },
+		{ screen: 'story', area: '3 31 95 69', name: 'La ligne', text: 'Vos chapitres, du début à la fin. La ligne est verte aussi loin que chaque chapitre mène au suivant.' },
+		{ screen: 'story', area: '4 50 30 26', name: 'Une scène', text: 'Qui s’y trouve, et où elle en est : une idée, prête pour votre jeu, en construction ou dans votre jeu.' },
+		{ screen: 'story', area: '81 9 17 8', name: 'Dans votre jeu', text: 'Une seule pression approuve une scène et l’envoie au studio. Une fois construite, vous voyez où les joueurs la rencontrent, et si le jeu contient encore d’anciens mots.' },
+		{ screen: 'story', area: '12 9 28 8', name: 'Vos vues', text: '<b>Plan</b> pour toute l’histoire, <b>Écrire</b> pour avancer une scène à la fois, ou <b>Lire</b> pour tout lire comme un livre.' },
 	]}
 />
+
+Le studio ne construit qu’à partir de mots que vous avez approuvés. Une idée à laquelle vous réfléchissez encore ne se glisse donc jamais dans le jeu.
+
+## Commencez où vous voulez
+
+Certaines histoires commencent par une personne. D’autres par un phare, ou par la toute dernière scène. Commencez avec ce que vous avez, et HeyGM pose une courte question à la fois, avec des exemples à choisir. Vous avez déjà tout écrit ? Collez votre texte, et HeyGM y retrouve les noms.
 
 ## Un monde qui a de la mémoire
 
@@ -42,14 +48,16 @@ Demandez une suggestion sur n’importe quelle page, puis utilisez-la, changez-l
 <Pick
 	title="De quoi votre histoire a-t-elle besoin ?"
 	answers={[
-		{ pick: 'Scènes', name: 'Scènes', text: 'Chapitres, cinématiques, choix et embranchements.' },
-		{ pick: 'Choses à trouver', name: 'Choses à trouver', text: 'Des notes, des indices et des secrets que les joueurs assemblent.' },
+		{ pick: 'Chapitres', name: 'Chapitres', text: 'Scènes, cinématiques, choix et embranchements, de la première ligne à la fin.' },
+		{ pick: 'Quêtes', name: 'Quêtes', text: 'De courtes histoires que les joueurs rencontrent dans n’importe quel ordre.' },
+		{ pick: 'Univers à découvrir', name: 'Univers à découvrir', text: 'Des livres, des lettres et des secrets que les joueurs assemblent.' },
 		{ pick: 'Répliques', name: 'Répliques', text: 'Des dialogues qui changent selon ce que le joueur a fait.' },
+		{ pick: 'Textes d’objets', name: 'Textes d’objets', text: 'Quelques mots sur une épée, une carte ou une pièce.' },
 		{ pick: 'Personnes inventées', name: 'Personnes inventées', text: 'Foules, clients et villageois, créés à partir de règles que vous fixez.' },
 	]}
 />
 
-Un jeu narratif peut tout utiliser. Un jeu de plateforme se contentera peut-être de quatre scènes et d’un héros.
+N’activez que ce dont votre jeu a besoin. Appuyez sur **Changer les parties** quand cela change, et une partie que vous désactivez garde ses mots. Un jeu de plateforme se contentera peut-être de deux chapitres et d’un héros. Un jeu de réflexion n’a parfois besoin d’aucune histoire.
 
 ## Et ensuite
 

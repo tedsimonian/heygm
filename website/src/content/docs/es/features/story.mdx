@@ -15,17 +15,23 @@ En los juegos, las historias se desvían. Un nombre cambia de ortografía, un pe
 	pick={{ key: 'pick', options: ['Tomar la lámpara', 'Confiar en el bosque'] }}
 />
 
-## Toda la historia de un vistazo
+## Toda la historia en una línea
 
 <Look
-	alt="La pantalla Historia: cuatro tarjetas de escena en dos capítulos llamados Lost y The way back. Dos están marcadas como aprobadas y dos te esperan."
+	alt="La pantalla de la historia: una línea verde desde el primer capítulo hasta el final, con cuatro escenas debajo. Dos están en el juego, una se está construyendo y otra está lista para entrar."
 	stops={[
-		{ screen: 'story', area: '9 23 42 54', name: 'Escenas', text: 'Tu juego escena a escena, capítulo a capítulo. Mueve una tarjeta, o ábrela para escribir el guion y las ramas.' },
-		{ screen: 'story', area: '9 24 42 24', name: 'Aprobada', text: 'El estudio solo construye a partir de las páginas que apruebas, así que una idea a la que todavía le das vueltas nunca se cuela en el juego.' },
-		{ screen: 'story', area: '9 52 42 25', name: 'En espera', text: 'Los borradores son tuyos para jugar con ellos. Si cambias una página aprobada, HeyGM te muestra qué trabajo terminado se basaba en la anterior.' },
-		{ screen: 'story', area: '8 7 40 8', name: 'Escribir y Mundo', text: 'Escribir es para las palabras. Mundo guarda tus personajes, lugares, objetos y secretos, con una página para cada uno.' },
+		{ screen: 'story', area: '3 31 95 69', name: 'La línea', text: 'Tus capítulos, del principio al final. La línea es verde hasta donde cada capítulo lleva al siguiente.' },
+		{ screen: 'story', area: '4 50 30 26', name: 'Una escena', text: 'Quién sale en ella y por dónde va: una idea, lista para tu juego, en construcción o en tu juego.' },
+		{ screen: 'story', area: '81 9 17 8', name: 'En tu juego', text: 'Con una pulsación apruebas una escena y la envías al estudio. Cuando está construida, ves dónde la encuentran los jugadores, y si el juego todavía tiene palabras antiguas.' },
+		{ screen: 'story', area: '12 9 28 8', name: 'Tus vistas', text: '<b>Plan</b> para toda la historia, <b>Escribir</b> para ir escena a escena, o <b>Leer</b> para leerlo todo como un libro.' },
 	]}
 />
+
+El estudio solo construye a partir de palabras que has aprobado, así que una idea a la que todavía le das vueltas nunca se cuela en el juego.
+
+## Empieza por donde quieras
+
+Algunas historias empiezan con una persona. Otras, con un faro o con la última escena. Empieza con lo que tengas, y HeyGM te hace una pregunta corta cada vez, con ejemplos que puedes pulsar. ¿Ya lo tienes todo escrito? Pega tu texto, y HeyGM encuentra los nombres que hay en él.
 
 ## Un mundo que se recuerda a sí mismo
 
@@ -42,14 +48,16 @@ Pide una sugerencia en cualquier página, y luego úsala, cámbiala o ignórala.
 <Pick
 	title="¿Qué necesita tu historia?"
 	answers={[
-		{ pick: 'Escenas', name: 'Escenas', text: 'Capítulos, cinemáticas, decisiones y ramas.' },
-		{ pick: 'Cosas por descubrir', name: 'Cosas por descubrir', text: 'Notas, pistas y secretos que los jugadores van uniendo.' },
+		{ pick: 'Capítulos', name: 'Capítulos', text: 'Escenas, cinemáticas, decisiones y ramas, desde la primera línea hasta el final.' },
+		{ pick: 'Misiones', name: 'Misiones', text: 'Historias cortas que los jugadores encuentran en cualquier orden.' },
+		{ pick: 'Trasfondo por encontrar', name: 'Trasfondo por encontrar', text: 'Libros, cartas y secretos que los jugadores van uniendo.' },
 		{ pick: 'Diálogos', name: 'Diálogos', text: 'Frases que cambian según lo que haya hecho el jugador.' },
+		{ pick: 'Textos de objetos', name: 'Textos de objetos', text: 'Unas palabras en una espada, una carta o una moneda.' },
 		{ pick: 'Gente inventada', name: 'Gente inventada', text: 'Multitudes, clientes y aldeanos, creados a partir de reglas que tú pones.' },
 	]}
 />
 
-Un juego de historia puede usarlo todo. A uno de plataformas quizá le basten cuatro escenas y un héroe.
+Activa solo lo que tu juego necesita. Pulsa **Cambiar partes** cuando eso cambie, y la parte que desactives conserva sus palabras. A uno de plataformas quizá le basten dos capítulos y un héroe. Un juego de puzles puede que no necesite historia.
 
 ## Siguientes pasos
 

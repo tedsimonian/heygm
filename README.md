@@ -92,6 +92,17 @@ Describe your idea in one line. HeyGM asks a few short questions and draws the a
   </picture>
 </p>
 
+### It remembers your game
+
+Ask plain AI for a new boss, and the art style can change with it. A few features later, it's somebody else's game. HeyGM keeps a record of your vision, art style, story, characters, items and systems, and the guys work from it. Change your mind, and whoever is on that part knows right away. Every decision keeps its reason, so nobody brings back the idea you dropped last week.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="website/src/look/app/decisions-light.webp">
+    <img src="website/src/look/app/decisions-dark.webp" alt="A list of decisions about the example game, each with who made it and why" width="820">
+  </picture>
+</p>
+
 ### It finds the bugs before you do
 
 HeyGM grabs the controls and plays every new version, and broken builds go straight back to the guy who made them. Then the judge, an AI outside the studio, compares it with your vision and points to any line that doesn't fit anymore. If something couldn't be tested properly, you'll be told. Whether it's fun is your call.
@@ -100,17 +111,6 @@ HeyGM grabs the controls and plays every new version, and broken builds go strai
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="website/src/look/app/runs-light.webp">
     <img src="website/src/look/app/runs-dark.webp" alt="HeyGM shows a picture of the example game and says that it runs, with a button to play it now" width="820">
-  </picture>
-</p>
-
-### Your whole studio stays in sync
-
-Rename the villain or cut a drop rate in half, and the guys working on it know right away. Every decision keeps its reason, so nobody brings back the idea you dropped last week.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="website/src/look/app/roadmap-light.webp">
-    <img src="website/src/look/app/roadmap-dark.webp" alt="The Roadmap of the example game: eight steps as cartridges on a circuit board, with helpers at work on the next part" width="820">
   </picture>
 </p>
 

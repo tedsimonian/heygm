@@ -6,7 +6,7 @@ import Look from '../../../../components/Look.astro';
 import Pick from '../../../../components/Pick.astro';
 import Try from '../../../../components/Try.astro';
 
-Demandez à une IA de construire un jeu pendant quelques semaines, et tôt ou tard elle oublie quelque chose. Le double saut que vous aviez retiré revient. Le troisième boss n’a jamais entendu parler des deux premiers.
+Demandez à une IA de construire un jeu pendant quelques semaines, et tôt ou tard elle oublie quelque chose. Le double saut que vous aviez retiré revient. Les nouveaux ennemis ne vont pas avec les anciens. Le troisième boss n’a jamais entendu parler des deux premiers.
 
 HeyGM tient un registre de votre jeu qui survit à toutes les conversations. Changez-en une ligne, et regardez où elle va :
 
@@ -23,7 +23,7 @@ HeyGM tient un registre de votre jeu qui survit à toutes les conversations. Cha
 	alt="Une liste de décisions sur le jeu d’exemple. Chacune dit qui l’a prise et pourquoi, et possède un bouton Modifier."
 	stops={[
 		{ screen: 'decisions', area: '1 44 62 30', name: 'Quoi', text: 'Chaque décision en mots simples. « Une chute coûte trois secondes, jamais une vie. »' },
-		{ screen: 'decisions', area: '1 44 40 10', name: 'Qui et pourquoi', text: 'Vous voyez si c’est vous ou un gars qui a décidé, et la raison. Dans six mois, cette raison vous fera gagner un après-midi.' },
+		{ screen: 'decisions', area: '2 51 40 10', name: 'Qui et pourquoi', text: 'Vous voyez si c’est vous ou un gars qui a décidé, et la raison. Dans six mois, cette raison vous fera gagner un après-midi.' },
 		{ screen: 'decisions', area: '60 44 39 30', name: 'La changer', text: 'Appuyez sur <b>Modifier</b> et dites-le à votre façon. Tous ceux qui travaillent sur cette partie du jeu apprennent ce que c’était, ce que c’est maintenant et pourquoi. Le gars qui a fini il y a une heure aussi.' },
 	]}
 />
@@ -37,7 +37,7 @@ Ce que vous décidez reste décidé. Les gars notent ce qu’ils apprennent en c
 	answers={[
 		{ pick: 'La vision', name: 'La vision', text: 'Ce qu’est votre jeu et ce qu’il doit faire ressentir, avec vos propres mots. <a href="../playtesting/#the-judge">Le juge</a> lit chaque nouvelle version à côté.' },
 		{ pick: 'Décisions', name: 'Décisions', text: '« L’épée fait 14 dégâts, parce que les combats semblaient lents. »' },
-		{ pick: 'L’histoire', name: 'L’histoire', text: 'Chaque scène, personnage, lieu et secret approuvé. <a href="../story/">Voir le storyboard</a>' },
+		{ pick: 'L’histoire', name: 'L’histoire', text: 'Chaque scène, personnage, lieu, objet et secret approuvé. <a href="../story/">Voir le storyboard</a>' },
 		{ pick: 'Vos systèmes', name: 'Vos systèmes', text: 'Butin, compétences, niveaux et le reste, directement depuis les fichiers de votre jeu. <a href="../editors/">Voir les éditeurs</a>' },
 		{ pick: 'Graphismes et son', name: 'Graphismes et son', text: 'Vos règles de style, et l’origine de chaque fichier. <a href="../art-and-sound/">Voir la bibliothèque</a>' },
 	]}
