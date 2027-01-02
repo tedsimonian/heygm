@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { inHundred, makeStrangers, tellStranger } from "./cast";
 import { storyProblems } from "./checks";
 import { linesNow } from "./lines";
-import { findMentions, nameIndex, unknownNames } from "./mentions";
+import { findMentions, nameIndex, namesThatBegin, unknownNames } from "./mentions";
 import { approvedStory, storyPack } from "./pack";
 import {
   EMPTY_CAST,
@@ -14,7 +14,6 @@ import {
   type StoryPageKind,
   smallSuggestion,
   storyContentSchema,
-  storyTools,
 } from "./types";
 
 const content = (kind: StoryPageKind, title: string, more: Partial<StoryContent> = {}) => ({
@@ -53,8 +52,22 @@ describe("names a person typed in a hurry", () => {
   it("offers the capital for a person's name, and leaves light alone", () => {
     expect(found("Then mirra finds a light.")).toEqual([["mirra", "mirra", false]]);
   });
+  it("finds the names inside a scene's own sentence of a name", () => {
+    const scene = { id: "deal", content: content("scene", "Mirra asks Ash Knight") };
+    const text = "Mirra asks Ash Knight for oil.";
+    const names = findMentions(text, nameIndex([...pages, scene]), "deal");
+    expect(names.map(({ pageIds }) => pageIds[0])).toEqual(["mirra", "knight"]);
+  });
   it("stays quiet about a word the person said is no name", () => {
     expect(findMentions("then mirra ran", nameIndex(pages, ["mirra"]))).toEqual([]);
+  });
+});
+
+describe("names that only begin sentences", () => {
+  it("are found when they stand there twice and are never written small", () => {
+    const text = "Mara lights a lamp. Lamps go out. Mara runs. She falls. She gets up. Lamps burn.";
+    expect(namesThatBegin(text)).toEqual(["Mara", "Lamps"]);
+    expect(namesThatBegin(`${text} The lamps burn.`)).toEqual(["Mara"]);
   });
 });
 
@@ -100,16 +113,6 @@ describe("a page saved before the tools", () => {
       lines: [],
       cast: null,
     });
-  });
-});
-
-describe("the tools a game shows", () => {
-  it("are the ones it uses until the person picks", () => {
-    const book = { outline: NO_OUTLINE, pages: [page("s", content("secret", "The king did it"))] };
-    expect(storyTools(book)).toEqual(["finds"]);
-    expect(storyTools({ ...book, outline: { ...NO_OUTLINE, tools: ["people", "lines"] } })).toEqual(
-      ["lines", "people"],
-    );
   });
 });
 

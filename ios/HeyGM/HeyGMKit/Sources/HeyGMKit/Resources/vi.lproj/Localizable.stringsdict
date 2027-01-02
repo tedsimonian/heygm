@@ -4763,6 +4763,62 @@
       <string>Không thấy mâu thuẫn. Đã đọc %1$ld trang được duyệt.</string>
     </dict>
   </dict>
+  <key>storyKeptSafe</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld trang bạn viết trước đây vẫn được giữ an toàn.</string>
+    </dict>
+  </dict>
+  <key>storyPartHolds</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Đang có %1$ld</string>
+    </dict>
+  </dict>
+  <key>storyPartKeeps</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld được giữ an toàn</string>
+    </dict>
+  </dict>
+  <key>storyPasteSplit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Tạo thêm %1$ld điều xảy ra, mỗi đoạn một điều</string>
+    </dict>
+  </dict>
   <key>storySaidWhy</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

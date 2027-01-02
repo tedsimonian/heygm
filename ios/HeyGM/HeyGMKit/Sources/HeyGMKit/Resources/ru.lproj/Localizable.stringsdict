@@ -6803,6 +6803,86 @@
       <string>Противоречий нет. Прочитано %1$ld одобренной страницы.</string>
     </dict>
   </dict>
+  <key>storyKeptSafe</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld прежняя страница надёжно сохранена.</string>
+      <key>few</key>
+      <string>%1$ld прежние страницы надёжно сохранены.</string>
+      <key>many</key>
+      <string>%1$ld прежних страниц надёжно сохранено.</string>
+      <key>other</key>
+      <string>%1$ld прежней страницы надёжно сохранено.</string>
+    </dict>
+  </dict>
+  <key>storyPartHolds</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Внутри: %1$ld</string>
+      <key>few</key>
+      <string>Внутри: %1$ld</string>
+      <key>many</key>
+      <string>Внутри: %1$ld</string>
+      <key>other</key>
+      <string>Внутри: %1$ld</string>
+    </dict>
+  </dict>
+  <key>storyPartKeeps</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Сохранено: %1$ld</string>
+      <key>few</key>
+      <string>Сохранено: %1$ld</string>
+      <key>many</key>
+      <string>Сохранено: %1$ld</string>
+      <key>other</key>
+      <string>Сохранено: %1$ld</string>
+    </dict>
+  </dict>
+  <key>storyPasteSplit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Создать из него ещё и %1$ld событие</string>
+      <key>few</key>
+      <string>Создать ещё и %1$ld события, по одному из абзаца</string>
+      <key>many</key>
+      <string>Создать ещё и %1$ld событий, по одному из абзаца</string>
+      <key>other</key>
+      <string>Создать ещё и %1$ld события, по одному из абзаца</string>
+    </dict>
+  </dict>
   <key>storySaidWhy</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

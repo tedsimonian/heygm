@@ -4763,6 +4763,62 @@
       <string>没有发现矛盾。已读 %1$ld 个批准的页面。</string>
     </dict>
   </dict>
+  <key>storyKeptSafe</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>你以前写的 %1$ld 页都好好保存着。</string>
+    </dict>
+  </dict>
+  <key>storyPartHolds</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>现有 %1$ld 项</string>
+    </dict>
+  </dict>
+  <key>storyPartKeeps</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>保存着 %1$ld 项</string>
+    </dict>
+  </dict>
+  <key>storyPasteSplit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>同时按段落生成 %1$ld 件发生的事</string>
+    </dict>
+  </dict>
   <key>storySaidWhy</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

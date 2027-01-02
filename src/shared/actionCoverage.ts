@@ -633,6 +633,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The person's own approval of a story page, which every helper then follows; an agent only suggests through the story tool",
   ],
+  "gm:story:pages:build": [
+    "consent",
+    "The person's own approval of story pages with their wish to have them in the game; an agent builds them from a task and says where with the story tool",
+  ],
   "gm:story:suggestion:answer": [
     "consent",
     "The person's own answer to what AI suggested for their story; no agent accepts a suggestion",

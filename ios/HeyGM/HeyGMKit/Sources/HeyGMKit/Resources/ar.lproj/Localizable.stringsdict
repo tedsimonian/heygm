@@ -8163,6 +8163,102 @@
       <string>لا تناقض. قُرئت %1$ld صفحة معتمدة.</string>
     </dict>
   </dict>
+  <key>storyKeptSafe</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا صفحات سابقة.</string>
+      <key>one</key>
+      <string>صفحة واحدة كتبتها سابقًا محفوظة بأمان.</string>
+      <key>two</key>
+      <string>صفحتان كتبتهما سابقًا محفوظتان بأمان.</string>
+      <key>few</key>
+      <string>%1$ld صفحات كتبتها سابقًا محفوظة بأمان.</string>
+      <key>many</key>
+      <string>%1$ld صفحة كتبتها سابقًا محفوظة بأمان.</string>
+      <key>other</key>
+      <string>%1$ld صفحة كتبتها سابقًا محفوظة بأمان.</string>
+    </dict>
+  </dict>
+  <key>storyPartHolds</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>فارغ الآن</string>
+      <key>one</key>
+      <string>فيه الآن: %1$ld</string>
+      <key>two</key>
+      <string>فيه الآن: %1$ld</string>
+      <key>few</key>
+      <string>فيه الآن: %1$ld</string>
+      <key>many</key>
+      <string>فيه الآن: %1$ld</string>
+      <key>other</key>
+      <string>فيه الآن: %1$ld</string>
+    </dict>
+  </dict>
+  <key>storyPartKeeps</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا شيء محفوظ</string>
+      <key>one</key>
+      <string>محفوظ بأمان: %1$ld</string>
+      <key>two</key>
+      <string>محفوظ بأمان: %1$ld</string>
+      <key>few</key>
+      <string>محفوظ بأمان: %1$ld</string>
+      <key>many</key>
+      <string>محفوظ بأمان: %1$ld</string>
+      <key>other</key>
+      <string>محفوظ بأمان: %1$ld</string>
+    </dict>
+  </dict>
+  <key>storyPasteSplit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>بلا أحداث</string>
+      <key>one</key>
+      <string>إنشاء حدث واحد منه أيضًا</string>
+      <key>two</key>
+      <string>إنشاء حدثين أيضًا، واحد من كل فقرة</string>
+      <key>few</key>
+      <string>إنشاء %1$ld أحداث أيضًا، واحد من كل فقرة</string>
+      <key>many</key>
+      <string>إنشاء %1$ld حدثًا أيضًا، واحد من كل فقرة</string>
+      <key>other</key>
+      <string>إنشاء %1$ld حدث أيضًا، واحد من كل فقرة</string>
+    </dict>
+  </dict>
   <key>storySaidWhy</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

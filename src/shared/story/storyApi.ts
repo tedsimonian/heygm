@@ -1,5 +1,6 @@
 import type {
   StoryBook,
+  StoryBuild,
   StoryChecked,
   StoryModelRef,
   StoryOnPurpose,
@@ -26,6 +27,8 @@ export type StoryApi = {
   }) => Promise<StorySaved>;
   savePage: (save: StoryPageSave) => Promise<StorySaved>;
   approve: (page: { pageId: string; revision: number }) => Promise<StorySaved>;
+  /** Approves pages and notes that the person wants them in the game; asking the GM is the window's. */
+  build: (build: StoryBuild) => Promise<{ saved: boolean }>;
   remove: (page: { pageId: string; removed: boolean }) => Promise<{ ok: true }>;
   answerSuggestion: (answer: {
     suggestionId: string;

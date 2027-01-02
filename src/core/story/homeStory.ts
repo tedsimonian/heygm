@@ -40,7 +40,7 @@ export function startHomeStory(
         .list()
         .filter((repo) => repo.kind !== "personal")
         .map(({ id, name }) => ({ id, name })),
-    taskTitle: (taskId) => tasks.get(taskId)?.title,
+    task: (taskId) => tasks.get(taskId),
     changed: () => options.emit("gm:story:changed", {}),
     now: options.now,
   });

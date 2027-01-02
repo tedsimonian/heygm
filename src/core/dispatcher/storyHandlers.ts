@@ -22,6 +22,7 @@ export function storyHandlers(services: Pick<CoreServices, "story" | "settings">
       story().saveOutline(projectId, outline, revision),
     "gm:story:page:save": (save) => story().savePage(save),
     "gm:story:page:approve": ({ pageId, revision }) => story().approve(pageId, revision),
+    "gm:story:pages:build": (build) => story().build(build),
     "gm:story:page:remove": ({ pageId, removed }) => {
       story().setRemoved(pageId, removed);
       return { ok: true };

@@ -372210,6 +372210,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add`;
   }
+  function storyAddBeforeEnd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة فصل قبل النهاية`;
+      case "cs":
+        return `Přidat kapitolu před konec`;
+      case "de":
+        return `Kapitel vor dem Ende hinzufügen`;
+      case "es":
+        return `Añadir un capítulo antes del final`;
+      case "fr":
+        return `Ajouter un chapitre avant la fin`;
+      case "ja":
+        return `結末の前に章を追加`;
+      case "ko":
+        return `결말 앞에 장 추가`;
+      case "pl":
+        return `Dodaj rozdział przed końcem`;
+      case "pt-BR":
+        return `Adicionar um capítulo antes do fim`;
+      case "ru":
+        return `Добавить главу перед концом`;
+      case "vi":
+        return `Thêm chương trước kết thúc`;
+      case "zh-Hans":
+        return `在结局前添加一章`;
+      case "zh-Hant":
+        return `在結局前新增一章`;
+      case "en-XA":
+        return `[Åðð á çĥáþţéŕ ƀéƒöŕé ţĥé éñð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add a chapter before the end‬`;
+    }
+    return `Add a chapter before the end`;
+  }
   function storyAddChapter() {
     switch (currentLanguage()) {
       case "ar":
@@ -372280,6 +372315,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add a choice`;
   }
+  function storyAddEnding() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة نهاية أخرى`;
+      case "cs":
+        return `Přidat další konec`;
+      case "de":
+        return `Weiteres Ende hinzufügen`;
+      case "es":
+        return `Añadir otro final`;
+      case "fr":
+        return `Ajouter une autre fin`;
+      case "ja":
+        return `別の結末を追加`;
+      case "ko":
+        return `다른 결말 추가`;
+      case "pl":
+        return `Dodaj inne zakończenie`;
+      case "pt-BR":
+        return `Adicionar outro final`;
+      case "ru":
+        return `Добавить другую концовку`;
+      case "vi":
+        return `Thêm một kết thúc khác`;
+      case "zh-Hans":
+        return `添加另一个结局`;
+      case "zh-Hant":
+        return `新增另一個結局`;
+      case "en-XA":
+        return `[Åðð áñöţĥéŕ éñðîñĝ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Add another ending‬`;
+    }
+    return `Add another ending`;
+  }
+  function storyAddHappens() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة ما يحدث`;
+      case "cs":
+        return `Přidat, co se stane`;
+      case "de":
+        return `Hinzufügen, was passiert`;
+      case "es":
+        return `Añadir lo que pasa`;
+      case "fr":
+        return `Ajouter ce qui se passe`;
+      case "ja":
+        return `出来事を追加`;
+      case "ko":
+        return `일어나는 일 추가`;
+      case "pl":
+        return `Dodaj, co się dzieje`;
+      case "pt-BR":
+        return `Adicionar o que acontece`;
+      case "ru":
+        return `Добавить событие`;
+      case "vi":
+        return `Thêm điều xảy ra`;
+      case "zh-Hans":
+        return `添加发生的事`;
+      case "zh-Hant":
+        return `新增發生的事`;
+      case "en-XA":
+        return `[Åðð ŵĥáţ ĥáþþéñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Add what happens‬`;
+    }
+    return `Add what happens`;
+  }
   function storyAddIt() {
     switch (currentLanguage()) {
       case "ar":
@@ -372314,6 +372419,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Add it‬`;
     }
     return `Add it`;
+  }
+  function storyAddItem() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة غرض`;
+      case "cs":
+        return `Přidat předmět`;
+      case "de":
+        return `Gegenstand hinzufügen`;
+      case "es":
+        return `Añadir un objeto`;
+      case "fr":
+        return `Ajouter un objet`;
+      case "ja":
+        return `アイテムを追加`;
+      case "ko":
+        return `물건 추가`;
+      case "pl":
+        return `Dodaj przedmiot`;
+      case "pt-BR":
+        return `Adicionar um item`;
+      case "ru":
+        return `Добавить предмет`;
+      case "vi":
+        return `Thêm vật phẩm`;
+      case "zh-Hans":
+        return `添加物品`;
+      case "zh-Hant":
+        return `新增物品`;
+      case "en-XA":
+        return `[Åðð áñ îţéɱ ~~~~]`;
+      case "ar-XB":
+        return `‮Add an item‬`;
+    }
+    return `Add an item`;
+  }
+  function storyAddLore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة خلفية للعالم`;
+      case "cs":
+        return `Přidat pozadí světa`;
+      case "de":
+        return `Hintergrund hinzufügen`;
+      case "es":
+        return `Añadir trasfondo`;
+      case "fr":
+        return `Ajouter un texte d’univers`;
+      case "ja":
+        return `世界設定を追加`;
+      case "ko":
+        return `세계 설정 추가`;
+      case "pl":
+        return `Dodaj dzieje świata`;
+      case "pt-BR":
+        return `Adicionar mitologia`;
+      case "ru":
+        return `Добавить предысторию`;
+      case "vi":
+        return `Thêm truyền thuyết`;
+      case "zh-Hans":
+        return `添加背景设定`;
+      case "zh-Hant":
+        return `新增背景設定`;
+      case "en-XA":
+        return `[Åðð ļöŕé ~~~]`;
+      case "ar-XB":
+        return `‮Add lore‬`;
+    }
+    return `Add lore`;
   }
   function storyAddPage() {
     switch (currentLanguage()) {
@@ -372350,6 +372525,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add a page…`;
   }
+  function storyAddPerson() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة شخص`;
+      case "cs":
+        return `Přidat osobu`;
+      case "de":
+        return `Person hinzufügen`;
+      case "es":
+        return `Añadir una persona`;
+      case "fr":
+        return `Ajouter une personne`;
+      case "ja":
+        return `人物を追加`;
+      case "ko":
+        return `인물 추가`;
+      case "pl":
+        return `Dodaj osobę`;
+      case "pt-BR":
+        return `Adicionar uma pessoa`;
+      case "ru":
+        return `Добавить человека`;
+      case "vi":
+        return `Thêm một người`;
+      case "zh-Hans":
+        return `添加人物`;
+      case "zh-Hant":
+        return `新增人物`;
+      case "en-XA":
+        return `[Åðð á þéŕšöñ ~~~~]`;
+      case "ar-XB":
+        return `‮Add a person‬`;
+    }
+    return `Add a person`;
+  }
+  function storyAddPlace() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة مكان`;
+      case "cs":
+        return `Přidat místo`;
+      case "de":
+        return `Ort hinzufügen`;
+      case "es":
+        return `Añadir un lugar`;
+      case "fr":
+        return `Ajouter un lieu`;
+      case "ja":
+        return `場所を追加`;
+      case "ko":
+        return `장소 추가`;
+      case "pl":
+        return `Dodaj miejsce`;
+      case "pt-BR":
+        return `Adicionar um lugar`;
+      case "ru":
+        return `Добавить место`;
+      case "vi":
+        return `Thêm địa điểm`;
+      case "zh-Hans":
+        return `添加地点`;
+      case "zh-Hant":
+        return `新增地點`;
+      case "en-XA":
+        return `[Åðð á þļáçé ~~~~]`;
+      case "ar-XB":
+        return `‮Add a place‬`;
+    }
+    return `Add a place`;
+  }
+  function storyAddQuest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة مهمة`;
+      case "cs":
+        return `Přidat úkol`;
+      case "de":
+        return `Quest hinzufügen`;
+      case "es":
+        return `Añadir una misión`;
+      case "fr":
+        return `Ajouter une quête`;
+      case "ja":
+        return `クエストを追加`;
+      case "ko":
+        return `퀘스트 추가`;
+      case "pl":
+        return `Dodaj zadanie`;
+      case "pt-BR":
+        return `Adicionar uma missão`;
+      case "ru":
+        return `Добавить квест`;
+      case "vi":
+        return `Thêm nhiệm vụ`;
+      case "zh-Hans":
+        return `添加任务`;
+      case "zh-Hant":
+        return `新增任務`;
+      case "en-XA":
+        return `[Åðð á ǫûéšţ ~~~~]`;
+      case "ar-XB":
+        return `‮Add a quest‬`;
+    }
+    return `Add a quest`;
+  }
   function storyAddScene() {
     switch (currentLanguage()) {
       case "ar":
@@ -372385,41 +372665,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add a scene here…`;
   }
-  function storyAddSceneLast() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `أضف مشهدًا`;
-      case "cs":
-        return `Přidat scénu`;
-      case "de":
-        return `Szene hinzufügen`;
-      case "es":
-        return `Añadir una escena`;
-      case "fr":
-        return `Ajouter une scène`;
-      case "ja":
-        return `シーンを追加`;
-      case "ko":
-        return `장면 추가`;
-      case "pl":
-        return `Dodaj scenę`;
-      case "pt-BR":
-        return `Adicionar uma cena`;
-      case "ru":
-        return `Добавить сцену`;
-      case "vi":
-        return `Thêm một cảnh`;
-      case "zh-Hans":
-        return `添加场景`;
-      case "zh-Hant":
-        return `新增場景`;
-      case "en-XA":
-        return `[Åðð á šçéñé ~~~~]`;
-      case "ar-XB":
-        return `‮Add a scene‬`;
-    }
-    return `Add a scene`;
-  }
   function storyAddVariable() {
     switch (currentLanguage()) {
       case "ar":
@@ -372454,6 +372699,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Add something to remember‬`;
     }
     return `Add something to remember`;
+  }
+  function storyAfter() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعد هذا`;
+      case "cs":
+        return `Potom`;
+      case "de":
+        return `Danach`;
+      case "es":
+        return `Después`;
+      case "fr":
+        return `Après`;
+      case "ja":
+        return `このあと`;
+      case "ko":
+        return `이다음`;
+      case "pl":
+        return `Potem`;
+      case "pt-BR":
+        return `Depois disto`;
+      case "ru":
+        return `После этого`;
+      case "vi":
+        return `Sau đó`;
+      case "zh-Hans":
+        return `在这之后`;
+      case "zh-Hant":
+        return `在這之後`;
+      case "en-XA":
+        return `[Åƒţéŕ ţĥîš ~~~~]`;
+      case "ar-XB":
+        return `‮After this‬`;
+    }
+    return `After this`;
   }
   function storyAliases() {
     switch (currentLanguage()) {
@@ -372559,6 +372839,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Everything here is approved.‬`;
     }
     return `Everything here is approved.`;
+  }
+  function storyAnyTimeQuest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستطيع اللاعبون العثور عليها في أي وقت`;
+      case "cs":
+        return `Hráči ho mohou najít kdykoli`;
+      case "de":
+        return `Spieler können sie jederzeit finden`;
+      case "es":
+        return `Los jugadores pueden encontrarla en cualquier momento`;
+      case "fr":
+        return `Les joueurs peuvent la trouver à tout moment`;
+      case "ja":
+        return `プレイヤーはいつでも見つけられます`;
+      case "ko":
+        return `플레이어가 언제든 찾을 수 있어요`;
+      case "pl":
+        return `Gracze mogą je znaleźć w dowolnej chwili`;
+      case "pt-BR":
+        return `Os jogadores podem encontrá-la a qualquer momento`;
+      case "ru":
+        return `Игроки могут найти его в любой момент`;
+      case "vi":
+        return `Người chơi có thể tìm thấy bất cứ lúc nào`;
+      case "zh-Hans":
+        return `玩家随时都能发现它`;
+      case "zh-Hant":
+        return `玩家隨時都能發現它`;
+      case "en-XA":
+        return `[Þļáýéŕš çáñ ƒîñð îţ áţ áñý ţîɱé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Players can find it at any time‬`;
+    }
+    return `Players can find it at any time`;
   }
   function storyAppearsIn() {
     switch (currentLanguage()) {
@@ -372771,6 +373086,1129 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Approved. Your GM and its helpers follow this page.`;
   }
+  function storyAskBlock() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما الذي يعترض الطريق؟`;
+      case "cs":
+        return `Co stojí v cestě?`;
+      case "de":
+        return `Was steht im Weg?`;
+      case "es":
+        return `¿Qué se interpone?`;
+      case "fr":
+        return `Qu’est-ce qui bloque la route ?`;
+      case "ja":
+        return `何が立ちはだかりますか？`;
+      case "ko":
+        return `무엇이 길을 막나요?`;
+      case "pl":
+        return `Co stoi na drodze?`;
+      case "pt-BR":
+        return `O que está no caminho?`;
+      case "ru":
+        return `Что стоит на пути?`;
+      case "vi":
+        return `Điều gì cản đường?`;
+      case "zh-Hans":
+        return `是什么在阻拦？`;
+      case "zh-Hant":
+        return `是什麼在阻攔？`;
+      case "en-XA":
+        return `[Ŵĥáţ šţáñðš îñ ţĥé ŵáý? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What stands in the way?‬`;
+    }
+    return `What stands in the way?`;
+  }
+  function storyAskBlockExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحر يطفئ المصابيح كل ليلة|لا أحد يدفع ثم يعود|بدأ شخص ما يطرح الأسئلة`;
+      case "cs":
+        return `Moře každou noc zhasne lampy|Kdo zaplatí, už se nevrátí|Někdo se začal vyptávat`;
+      case "de":
+        return `Das Meer löscht jede Nacht die Lampen|Wer zahlt, kommt nie zurück|Jemand stellt plötzlich Fragen`;
+      case "es":
+        return `El mar apaga las lámparas cada noche|Nadie que paga vuelve jamás|Alguien ha empezado a hacer preguntas`;
+      case "fr":
+        return `La mer éteint les lampes chaque nuit|Personne ne revient après avoir payé|Quelqu’un s’est mis à poser des questions`;
+      case "ja":
+        return `海が毎晩ランプを消す|払った人は誰も戻らない|誰かが質問をし始めた`;
+      case "ko":
+        return `바다가 매일 밤 등불을 꺼요|값을 치른 사람은 아무도 돌아오지 않아요|누군가 캐묻기 시작했어요`;
+      case "pl":
+        return `Morze co noc gasi lampy|Kto zapłaci, nigdy nie wraca|Ktoś zaczął zadawać pytania`;
+      case "pt-BR":
+        return `O mar apaga as lâmpadas toda noite|Ninguém que paga volta|Alguém começou a fazer perguntas`;
+      case "ru":
+        return `Море каждую ночь гасит фонари|Кто заплатил, тот не возвращается|Кто-то начал задавать вопросы`;
+      case "vi":
+        return `Biển dập tắt đèn mỗi đêm|Không ai trả giá mà quay lại|Có người bắt đầu dò hỏi`;
+      case "zh-Hans":
+        return `大海每晚都会熄灭灯火|付过代价的人从没回来|有人开始打听消息`;
+      case "zh-Hant":
+        return `大海每晚都會熄滅燈火|付過代價的人從沒回來|有人開始打聽消息`;
+      case "en-XA":
+        return `[Ţĥé šéá þûţš ţĥé ļáɱþš öûţ éáçĥ ñîĝĥţ|Ñöƀöðý ŵĥö þáýš éṽéŕ çöɱéš ƀáçķ|Šöɱéƀöðý ĥáš šţáŕţéð ášķîñĝ ǫûéšţîöñš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The sea puts the lamps out each night|Nobody who pays ever comes back|Somebody has started asking questions‬`;
+    }
+    return `The sea puts the lamps out each night|Nobody who pays ever comes back|Somebody has started asking questions`;
+  }
+  function storyAskBlockHint(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `شخص أو مكان أو قاعدة أو شيء في داخل ${name}.`;
+      case "cs":
+        return `Osoba, místo, pravidlo nebo něco uvnitř: ${name}.`;
+      case "de":
+        return `Eine Person, ein Ort, eine Regel oder etwas im Inneren: ${name}.`;
+      case "es":
+        return `Una persona, un lugar, una regla o algo dentro de ${name}.`;
+      case "fr":
+        return `Une personne, un lieu, une règle, ou quelque chose au fond de ${name}.`;
+      case "ja":
+        return `人、場所、ルール、または${name}の心の中にあるもの。`;
+      case "ko":
+        return `사람, 장소, 규칙 또는 ${name}의 마음속에 있는 것.`;
+      case "pl":
+        return `Osoba, miejsce, zasada albo coś w środku: ${name}.`;
+      case "pt-BR":
+        return `Uma pessoa, um lugar, uma regra ou algo dentro de ${name}.`;
+      case "ru":
+        return `Человек, место, правило или что-то внутри: ${name}.`;
+      case "vi":
+        return `Một người, một nơi, một luật, hoặc điều gì đó bên trong ${name}.`;
+      case "zh-Hans":
+        return `一个人、一个地点、一条规则，或是${name}内心的某样东西。`;
+      case "zh-Hant":
+        return `一個人、一個地點、一條規則，或是${name}內心的某樣東西。`;
+      case "en-XA":
+        return `[Å þéŕšöñ, á þļáçé, á ŕûļé, öŕ šöɱéţĥîñĝ îñšîðé ${name}. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A person, a place, a rule, or something inside ‬${name}‮.‬`;
+    }
+    return `A person, a place, a rule, or something inside ${name}.`;
+  }
+  function storyAskEvent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا يحدث؟`;
+      case "cs":
+        return `Co se stane?`;
+      case "de":
+        return `Was passiert?`;
+      case "es":
+        return `¿Qué pasa?`;
+      case "fr":
+        return `Que se passe-t-il ?`;
+      case "ja":
+        return `何が起きますか？`;
+      case "ko":
+        return `무슨 일이 일어나나요?`;
+      case "pl":
+        return `Co się dzieje?`;
+      case "pt-BR":
+        return `O que acontece?`;
+      case "ru":
+        return `Что происходит?`;
+      case "vi":
+        return `Điều gì xảy ra?`;
+      case "zh-Hans":
+        return `发生了什么？`;
+      case "zh-Hant":
+        return `發生了什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ĥáþþéñš? ~~~~~]`;
+      case "ar-XB":
+        return `‮What happens?‬`;
+    }
+    return `What happens?`;
+  }
+  function storyAskEventExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنطفئ كل المصابيح|يصل قارب لم يطلبه أحد|يقول توبياس الحقيقة`;
+      case "cs":
+        return `Zhasnou všechny lampy|Připluje loď, kterou nikdo nevolal|Tobias řekne pravdu`;
+      case "de":
+        return `Alle Lampen gehen aus|Ein Boot kommt, das niemand gerufen hat|Tobias sagt die Wahrheit`;
+      case "es":
+        return `Se apagan todas las lámparas|Llega un barco que nadie llamó|Tobias dice la verdad`;
+      case "fr":
+        return `Toutes les lampes s’éteignent|Un bateau arrive, et personne ne l’a appelé|Tobias dit la vérité`;
+      case "ja":
+        return `すべてのランプが消える|誰も呼んでいない船が来る|トビアスが真実を話す`;
+      case "ko":
+        return `모든 등불이 꺼져요|아무도 부르지 않은 배가 와요|토비아스가 진실을 말해요`;
+      case "pl":
+        return `Gasną wszystkie lampy|Przypływa łódź, której nikt nie wołał|Tobias mówi prawdę`;
+      case "pt-BR":
+        return `Todas as lâmpadas se apagam|Chega um barco que ninguém chamou|Tobias conta a verdade`;
+      case "ru":
+        return `Все фонари гаснут|Приходит лодка, которую никто не звал|Тобиас говорит правду`;
+      case "vi":
+        return `Mọi ngọn đèn đều tắt|Một con thuyền đến mà không ai gọi|Tobias nói ra sự thật`;
+      case "zh-Hans":
+        return `所有的灯都灭了|来了一艘没人叫的船|托拜厄斯说出了真相`;
+      case "zh-Hant":
+        return `所有的燈都熄了|來了一艘沒人叫的船|托拜亞斯說出了真相`;
+      case "en-XA":
+        return `[Åļļ ţĥé ļáɱþš ĝö öûţ|Å ƀöáţ çöɱéš ţĥáţ ñöƀöðý çáļļéð|Ţöƀîáš ţéļļš ţĥé ţŕûţĥ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮All the lamps go out|A boat comes that nobody called|Tobias tells the truth‬`;
+    }
+    return `All the lamps go out|A boat comes that nobody called|Tobias tells the truth`;
+  }
+  function storyAskEventHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدث واحد يغيّر شيئًا.`;
+      case "cs":
+        return `Jedna věc, která něco změní.`;
+      case "de":
+        return `Eine Sache, die etwas verändert.`;
+      case "es":
+        return `Una cosa que cambia algo.`;
+      case "fr":
+        return `Une chose qui change quelque chose.`;
+      case "ja":
+        return `何かを変える出来事をひとつ。`;
+      case "ko":
+        return `무언가를 바꾸는 일 하나.`;
+      case "pl":
+        return `Jedna rzecz, która coś zmienia.`;
+      case "pt-BR":
+        return `Uma coisa que muda algo.`;
+      case "ru":
+        return `Одно событие, которое что-то меняет.`;
+      case "vi":
+        return `Một việc làm thay đổi điều gì đó.`;
+      case "zh-Hans":
+        return `一件会带来改变的事。`;
+      case "zh-Hant":
+        return `一件會帶來改變的事。`;
+      case "en-XA":
+        return `[Öñé ţĥîñĝ ţĥáţ çĥáñĝéš šöɱéţĥîñĝ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One thing that changes something.‬`;
+    }
+    return `One thing that changes something.`;
+  }
+  function storyAskFound() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أين يجدونه؟`;
+      case "cs":
+        return `Kde to najdou?`;
+      case "de":
+        return `Wo finden sie es?`;
+      case "es":
+        return `¿Dónde lo encuentran?`;
+      case "fr":
+        return `Où le trouvent-ils ?`;
+      case "ja":
+        return `どこで見つけますか？`;
+      case "ko":
+        return `어디에서 찾나요?`;
+      case "pl":
+        return `Gdzie to znajdują?`;
+      case "pt-BR":
+        return `Onde eles encontram isso?`;
+      case "ru":
+        return `Где это находят?`;
+      case "vi":
+        return `Họ tìm thấy nó ở đâu?`;
+      case "zh-Hans":
+        return `他们在哪里发现它？`;
+      case "zh-Hant":
+        return `他們在哪裡發現它？`;
+      case "en-XA":
+        return `[Ŵĥéŕé ðö ţĥéý ƒîñð îţ? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where do they find it?‬`;
+    }
+    return `Where do they find it?`;
+  }
+  function storyAskIs(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `من هو ${name}؟`;
+      case "cs":
+        return `Kdo je ${name}?`;
+      case "de":
+        return `Wer ist ${name}?`;
+      case "es":
+        return `¿Quién es ${name}?`;
+      case "fr":
+        return `Qui est ${name} ?`;
+      case "ja":
+        return `${name}はどんな人ですか？`;
+      case "ko":
+        return `${name}, 누구인가요?`;
+      case "pl":
+        return `Kto to jest: ${name}?`;
+      case "pt-BR":
+        return `Quem é ${name}?`;
+      case "ru":
+        return `Кто это: ${name}?`;
+      case "vi":
+        return `${name} là ai?`;
+      case "zh-Hans":
+        return `${name}是谁？`;
+      case "zh-Hant":
+        return `${name}是誰？`;
+      case "en-XA":
+        return `[Ŵĥö îš ${name}? ~~~]`;
+      case "ar-XB":
+        return `‮Who is ‬${name}‮?‬`;
+    }
+    return `Who is ${name}?`;
+  }
+  function storyAskIsExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحرس مصابيح بلدة غارقة|ينقل أي شخص إلى أي مكان مقابل ثمن|آخر من يتذكر الأيام القديمة`;
+      case "cs":
+        return `Stará se o lampy potopeného města|Za peníze převeze kohokoli kamkoli|Poslední, kdo si pamatuje staré časy`;
+      case "de":
+        return `Hütet die Lampen einer versunkenen Stadt|Rudert jeden überallhin, für einen Preis|Erinnert sich als Letzter an früher`;
+      case "es":
+        return `Cuida las lámparas de un pueblo hundido|Lleva en barca a cualquiera, por un precio|La última persona que recuerda los viejos tiempos`;
+      case "fr":
+        return `Garde les lampes d’une ville engloutie|Emmène n’importe qui en barque, contre paiement|La dernière personne à se souvenir d’avant`;
+      case "ja":
+        return `沈んだ町のランプ番|お金しだいで誰でもどこへでも運ぶ舟こぎ|昔を覚えている最後のひとり`;
+      case "ko":
+        return `물에 잠긴 마을의 등불지기|값만 치르면 누구든 어디로든 태워 주는 뱃사공|옛날을 기억하는 마지막 사람`;
+      case "pl":
+        return `Dba o lampy zatopionego miasta|Za opłatą przewiezie każdego wszędzie|Ostatnia osoba, która pamięta dawne dni`;
+      case "pt-BR":
+        return `Cuida das lâmpadas de uma cidade afundada|Leva qualquer um de barco, por um preço|A última pessoa que lembra dos velhos tempos`;
+      case "ru":
+        return `Хранит фонари затонувшего города|Отвезёт кого угодно куда угодно, за плату|Последний, кто помнит старые времена`;
+      case "vi":
+        return `Giữ đèn cho một thị trấn chìm dưới nước|Chở bất kỳ ai đến bất cứ đâu, nếu trả tiền|Người cuối cùng còn nhớ ngày xưa`;
+      case "zh-Hans":
+        return `守护一座沉没小镇的灯火|只要付钱，把任何人载到任何地方|最后一个还记得往日的人`;
+      case "zh-Hant":
+        return `守護一座沉沒小鎮的燈火|只要付錢，把任何人載到任何地方|最後一個還記得往日的人`;
+      case "en-XA":
+        return `[Ķééþš ţĥé ļáɱþš öƒ á ðŕöŵñéð ţöŵñ|Ŕöŵš áñýöñé áñýŵĥéŕé, ƒöŕ á þŕîçé|Ţĥé ļášţ öñé ŵĥö ŕéɱéɱƀéŕš ţĥé öļð ðáýš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keeps the lamps of a drowned town|Rows anyone anywhere, for a price|The last one who remembers the old days‬`;
+    }
+    return `Keeps the lamps of a drowned town|Rows anyone anywhere, for a price|The last one who remembers the old days`;
+  }
+  function storyAskIsHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جملة واحدة، كما لو كنت تخبر صديقًا.`;
+      case "cs":
+        return `Jedna věta, jako byste to říkali kamarádovi.`;
+      case "de":
+        return `Ein Satz, so wie du es einem Freund erzählst.`;
+      case "es":
+        return `Una frase, como se lo contarías a un amigo.`;
+      case "fr":
+        return `Une phrase, comme vous le diriez à un ami.`;
+      case "ja":
+        return `友だちに話すように、一文で。`;
+      case "ko":
+        return `친구에게 말하듯 한 문장으로.`;
+      case "pl":
+        return `Jedno zdanie, tak jak do przyjaciela.`;
+      case "pt-BR":
+        return `Uma frase, como você contaria a um amigo.`;
+      case "ru":
+        return `Одно предложение, как будто рассказываете другу.`;
+      case "vi":
+        return `Một câu, như khi kể cho một người bạn.`;
+      case "zh-Hans":
+        return `用一句话，像讲给朋友听那样。`;
+      case "zh-Hant":
+        return `用一句話，像講給朋友聽那樣。`;
+      case "en-XA":
+        return `[Öñé šéñţéñçé, ţĥé ŵáý ýöû ŵöûļð ţéļļ á ƒŕîéñð. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One sentence, the way you would tell a friend.‬`;
+    }
+    return `One sentence, the way you would tell a friend.`;
+  }
+  function storyAskItem() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أي غرض هو؟`;
+      case "cs":
+        return `Který je to předmět?`;
+      case "de":
+        return `Welcher Gegenstand ist es?`;
+      case "es":
+        return `¿Qué objeto es?`;
+      case "fr":
+        return `Quel objet est-ce ?`;
+      case "ja":
+        return `どのアイテムですか？`;
+      case "ko":
+        return `어떤 물건인가요?`;
+      case "pl":
+        return `Jaki to przedmiot?`;
+      case "pt-BR":
+        return `Qual é o item?`;
+      case "ru":
+        return `Что это за предмет?`;
+      case "vi":
+        return `Đó là vật phẩm nào?`;
+      case "zh-Hans":
+        return `是哪件物品？`;
+      case "zh-Hant":
+        return `是哪件物品？`;
+      case "en-XA":
+        return `[Ŵĥîçĥ îţéɱ îš îţ? ~~~~~~]`;
+      case "ar-XB":
+        return `‮Which item is it?‬`;
+    }
+    return `Which item is it?`;
+  }
+  function storyAskItemExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عملة المراكبي|فانوس متصدع|معطف الحارس`;
+      case "cs":
+        return `Převozníkova mince|Prasklá lucerna|Strážcův kabát`;
+      case "de":
+        return `Fährmünze|Gesprungene Laterne|Mantel des Wärters`;
+      case "es":
+        return `Moneda del barquero|Farol agrietado|Abrigo del guardián`;
+      case "fr":
+        return `Pièce du passeur|Lanterne fêlée|Manteau du gardien`;
+      case "ja":
+        return `渡し守のコイン|ひび割れたランタン|番人のコート`;
+      case "ko":
+        return `뱃사공의 동전|금 간 랜턴|등불지기의 외투`;
+      case "pl":
+        return `Moneta przewoźnika|Pęknięta latarnia|Płaszcz strażnika`;
+      case "pt-BR":
+        return `Moeda do barqueiro|Lanterna rachada|Casaco do guardião`;
+      case "ru":
+        return `Монета паромщика|Треснувший фонарь|Плащ смотрителя`;
+      case "vi":
+        return `Đồng xu của người lái đò|Chiếc đèn lồng nứt|Áo khoác của người giữ đèn`;
+      case "zh-Hans":
+        return `摆渡人的硬币|开裂的提灯|守灯人的大衣`;
+      case "zh-Hant":
+        return `擺渡人的硬幣|裂開的提燈|守燈人的大衣`;
+      case "en-XA":
+        return `[Ƒéŕŕý Çöîñ|Çŕáçķéð Ļáñţéŕñ|Ķééþéŕ’š Çöáţ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ferry Coin|Cracked Lantern|Keeper’s Coat‬`;
+    }
+    return `Ferry Coin|Cracked Lantern|Keeper’s Coat`;
+  }
+  function storyAskItemHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أي شيء يستطيع اللاعبون حمله أو ارتداءه أو جمعه.`;
+      case "cs":
+        return `Cokoli, co hráči mohou držet, nosit nebo sbírat.`;
+      case "de":
+        return `Alles, was Spieler halten, tragen oder sammeln können.`;
+      case "es":
+        return `Cualquier cosa que los jugadores puedan sostener, vestir o coleccionar.`;
+      case "fr":
+        return `Tout ce que les joueurs peuvent tenir, porter ou collectionner.`;
+      case "ja":
+        return `プレイヤーが持つもの、着るもの、集めるものなら何でも。`;
+      case "ko":
+        return `플레이어가 들거나 입거나 모을 수 있는 것이면 무엇이든.`;
+      case "pl":
+        return `Wszystko, co gracze mogą trzymać, nosić lub zbierać.`;
+      case "pt-BR":
+        return `Qualquer coisa que os jogadores possam segurar, vestir ou colecionar.`;
+      case "ru":
+        return `Всё, что игроки могут держать, носить или собирать.`;
+      case "vi":
+        return `Bất cứ thứ gì người chơi có thể cầm, mặc hoặc sưu tầm.`;
+      case "zh-Hans":
+        return `玩家能拿、能穿或能收集的任何东西。`;
+      case "zh-Hant":
+        return `玩家能拿、能穿或能收集的任何東西。`;
+      case "en-XA":
+        return `[Åñýţĥîñĝ þļáýéŕš çáñ ĥöļð, ŵéáŕ öŕ çöļļéçţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Anything players can hold, wear or collect.‬`;
+    }
+    return `Anything players can hold, wear or collect.`;
+  }
+  function storyAskItemWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا يقرأ اللاعبون عليه؟`;
+      case "cs":
+        return `Co si na něm hráči přečtou?`;
+      case "de":
+        return `Was lesen Spieler darauf?`;
+      case "es":
+        return `¿Qué leen los jugadores en él?`;
+      case "fr":
+        return `Que lisent les joueurs dessus ?`;
+      case "ja":
+        return `そこに何と書いてありますか？`;
+      case "ko":
+        return `플레이어는 거기서 무엇을 읽나요?`;
+      case "pl":
+        return `Co gracze na nim czytają?`;
+      case "pt-BR":
+        return `O que os jogadores leem nele?`;
+      case "ru":
+        return `Что игроки на нём читают?`;
+      case "vi":
+        return `Người chơi đọc được gì trên đó?`;
+      case "zh-Hans":
+        return `玩家在上面读到什么？`;
+      case "zh-Hant":
+        return `玩家在上面讀到什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ðö þļáýéŕš ŕéáð öñ îţ? ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What do players read on it?‬`;
+    }
+    return `What do players read on it?`;
+  }
+  function storyAskItemWordsExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أحد يتذكر ثمن ماذا كانت.|ما زال مشتعلًا، لكن لصاحبه فقط.|الجيب الأيسر مليء بالملح.`;
+      case "cs":
+        return `Nikdo si nepamatuje, co se za ni koupilo.|Stále hoří, ale jen pro svého majitele.|Levá kapsa je plná soli.`;
+      case "de":
+        return `Niemand weiß mehr, wofür sie bezahlt hat.|Sie brennt noch, aber nur für ihren Besitzer.|Die linke Tasche ist voller Salz.`;
+      case "es":
+        return `Nadie recuerda qué pagó.|Aún arde, pero solo para quien lo lleva.|El bolsillo izquierdo está lleno de sal.`;
+      case "fr":
+        return `Personne ne sait plus ce qu’elle a payé.|Elle brûle encore, mais pour une seule personne.|La poche gauche est pleine de sel.`;
+      case "ja":
+        return `何を買ったコインか、誰も覚えていない。|まだ燃えている。ただし持ち主のためだけに。|左のポケットは塩でいっぱいだ。`;
+      case "ko":
+        return `무엇을 산 동전인지 아무도 기억하지 못한다.|아직 타오르지만, 주인만을 위해서다.|왼쪽 주머니에는 소금이 가득하다.`;
+      case "pl":
+        return `Nikt nie pamięta, za co nią zapłacono.|Wciąż płonie, ale tylko dla właściciela.|Lewa kieszeń jest pełna soli.`;
+      case "pt-BR":
+        return `Ninguém lembra o que ela pagou.|Ainda queima, mas só para quem é dono.|O bolso esquerdo está cheio de sal.`;
+      case "ru":
+        return `Никто не помнит, за что ею заплатили.|Он ещё горит, но только для хозяина.|Левый карман полон соли.`;
+      case "vi":
+        return `Không ai nhớ nó đã trả cho thứ gì.|Nó vẫn cháy, nhưng chỉ vì chủ của nó.|Túi bên trái đầy muối.`;
+      case "zh-Hans":
+        return `没人记得它买过什么。|它还亮着，但只为它的主人。|左边的口袋装满了盐。`;
+      case "zh-Hant":
+        return `沒人記得它買過什麼。|它還亮著，但只為它的主人。|左邊的口袋裝滿了鹽。`;
+      case "en-XA":
+        return `[Ñöƀöðý ŕéɱéɱƀéŕš ŵĥáţ îţ þáîð ƒöŕ.|Îţ šţîļļ ƀûŕñš, ƀûţ öñļý ƒöŕ îţš öŵñéŕ.|Ţĥé ļéƒţ þöçķéţ îš ƒûļļ öƒ šáļţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nobody remembers what it paid for.|It still burns, but only for its owner.|The left pocket is full of salt.‬`;
+    }
+    return `Nobody remembers what it paid for.|It still burns, but only for its owner.|The left pocket is full of salt.`;
+  }
+  function storyAskItemWordsHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سطر أو سطران. لمّح إلى شيء ولا تشرح كل شيء.`;
+      case "cs":
+        return `Jeden nebo dva řádky. Něco naznačte a nevysvětlujte všechno.`;
+      case "de":
+        return `Ein oder zwei Zeilen. Deute etwas an und erkläre nicht alles.`;
+      case "es":
+        return `Una o dos líneas. Insinúa algo y no lo expliques todo.`;
+      case "fr":
+        return `Une ou deux lignes. Suggérez, sans tout expliquer.`;
+      case "ja":
+        return `1、2行で。すべては説明せず、ほのめかします。`;
+      case "ko":
+        return `한두 줄이면 돼요. 살짝 암시하고 다 설명하지는 마세요.`;
+      case "pl":
+        return `Jedna lub dwie linijki. Podpowiedz coś i nie wyjaśniaj wszystkiego.`;
+      case "pt-BR":
+        return `Uma ou duas linhas. Dê uma pista e não explique tudo.`;
+      case "ru":
+        return `Одна-две строки. Намекните и не объясняйте всего.`;
+      case "vi":
+        return `Một hoặc hai dòng. Gợi ý điều gì đó, đừng giải thích hết.`;
+      case "zh-Hans":
+        return `一两行就好。暗示一点，不要全部说明。`;
+      case "zh-Hant":
+        return `一兩行就好。暗示一點，不要全部說明。`;
+      case "en-XA":
+        return `[Öñé öŕ ţŵö ļîñéš. Ĥîñţ áţ šöɱéţĥîñĝ, áñð ðö ñöţ éẋþļáîñ îţ áļļ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One or two lines. Hint at something, and do not explain it all.‬`;
+    }
+    return `One or two lines. Hint at something, and do not explain it all.`;
+  }
+  function storyAskLeads() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلى ماذا يؤدي هذا؟`;
+      case "cs":
+        return `K čemu to vede?`;
+      case "de":
+        return `Wohin führt das?`;
+      case "es":
+        return `¿A qué lleva esto?`;
+      case "fr":
+        return `À quoi cela mène-t-il ?`;
+      case "ja":
+        return `これは何につながりますか？`;
+      case "ko":
+        return `이 일은 무엇으로 이어지나요?`;
+      case "pl":
+        return `Do czego to prowadzi?`;
+      case "pt-BR":
+        return `A que isto leva?`;
+      case "ru":
+        return `К чему это ведёт?`;
+      case "vi":
+        return `Điều này dẫn đến đâu?`;
+      case "zh-Hans":
+        return `这会引出什么？`;
+      case "zh-Hant":
+        return `這會引出什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ðöéš ţĥîš ļéáð ţö? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What does this lead to?‬`;
+    }
+    return `What does this lead to?`;
+  }
+  function storyAskLeadsExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مارا تحمل آخر ضوء|دفعت مارا ذكرى ثمنًا|الجميع يعرف من باع البلدة`;
+      case "cs":
+        return `Mara drží poslední světlo|Mara zaplatila vzpomínkou|Všichni vědí, kdo prodal město`;
+      case "de":
+        return `Mara hält das letzte Licht|Mara hat mit einer Erinnerung bezahlt|Alle wissen, wer die Stadt verkauft hat`;
+      case "es":
+        return `Mara sostiene la última luz|Mara ha pagado con un recuerdo|Todos saben quién vendió el pueblo`;
+      case "fr":
+        return `Mara tient la dernière lumière|Mara a payé avec un souvenir|Tout le monde sait qui a vendu la ville`;
+      case "ja":
+        return `マラが最後の明かりを手にする|マラは記憶で支払った|町を売ったのが誰か、みんなが知る`;
+      case "ko":
+        return `마라가 마지막 불빛을 쥐고 있어요|마라는 기억으로 값을 치렀어요|누가 마을을 팔았는지 모두가 알아요`;
+      case "pl":
+        return `Mara trzyma ostatnie światło|Mara zapłaciła wspomnieniem|Wszyscy wiedzą, kto sprzedał miasto`;
+      case "pt-BR":
+        return `Mara segura a última luz|Mara pagou com uma lembrança|Todos sabem quem vendeu a cidade`;
+      case "ru":
+        return `Мара держит последний свет|Мара заплатила воспоминанием|Все знают, кто продал город`;
+      case "vi":
+        return `Mara giữ ánh sáng cuối cùng|Mara đã trả bằng một ký ức|Ai cũng biết kẻ nào đã bán thị trấn`;
+      case "zh-Hans":
+        return `玛拉握着最后的光|玛拉用一段记忆付了代价|人人都知道是谁出卖了小镇`;
+      case "zh-Hant":
+        return `瑪拉握著最後的光|瑪拉用一段記憶付了代價|人人都知道是誰出賣了小鎮`;
+      case "en-XA":
+        return `[Ṁáŕá ĥöļðš ţĥé ļášţ ļîĝĥţ|Ṁáŕá ĥáš þáîð ŵîţĥ á ɱéɱöŕý|Éṽéŕýƀöðý ķñöŵš ŵĥö šöļð ţĥé ţöŵñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Mara holds the last light|Mara has paid with a memory|Everybody knows who sold the town‬`;
+    }
+    return `Mara holds the last light|Mara has paid with a memory|Everybody knows who sold the town`;
+  }
+  function storyAskLeadsHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا هو الجسر إلى ما يأتي بعده.`;
+      case "cs":
+        return `Tohle je most k tomu, co přijde dál.`;
+      case "de":
+        return `Das ist die Brücke zu dem, was als Nächstes kommt.`;
+      case "es":
+        return `Este es el puente hacia lo que sigue.`;
+      case "fr":
+        return `C’est le pont vers la suite.`;
+      case "ja":
+        return `次に起きることへの橋です。`;
+      case "ko":
+        return `다음에 올 일로 가는 다리예요.`;
+      case "pl":
+        return `To most do tego, co będzie dalej.`;
+      case "pt-BR":
+        return `Esta é a ponte para o que vem depois.`;
+      case "ru":
+        return `Это мост к тому, что будет дальше.`;
+      case "vi":
+        return `Đây là cây cầu đến điều tiếp theo.`;
+      case "zh-Hans":
+        return `这是通往下一件事的桥。`;
+      case "zh-Hant":
+        return `這是通往下一件事的橋。`;
+      case "en-XA":
+        return `[Ţĥîš îš ţĥé ƀŕîðĝé ţö ŵĥáţ çöɱéš ñéẋţ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This is the bridge to what comes next.‬`;
+    }
+    return `This is the bridge to what comes next.`;
+  }
+  function storyAskLike(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيف يبدو ${name}؟`;
+      case "cs":
+        return `Jaké to tam je: ${name}?`;
+      case "de":
+        return `Wie ist es dort: ${name}?`;
+      case "es":
+        return `¿Cómo es ${name}?`;
+      case "fr":
+        return `Comment est ${name} ?`;
+      case "ja":
+        return `${name}はどんなところですか？`;
+      case "ko":
+        return `${name}, 어떤 곳인가요?`;
+      case "pl":
+        return `Jak tam jest: ${name}?`;
+      case "pt-BR":
+        return `Como é ${name}?`;
+      case "ru":
+        return `Как там: ${name}?`;
+      case "vi":
+        return `${name} trông như thế nào?`;
+      case "zh-Hans":
+        return `${name}是什么样的？`;
+      case "zh-Hant":
+        return `${name}是什麼樣的？`;
+      case "en-XA":
+        return `[Ŵĥáţ îš ${name} ļîķé? ~~~~~]`;
+      case "ar-XB":
+        return `‮What is ‬${name}‮ like?‬`;
+    }
+    return `What is ${name} like?`;
+  }
+  function storyAskLikeExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خشب مبلل ومصابيح كان يجب أن تضيء|غرفة عالية تفوح منها رائحة الزيت|بوابة لم يفتحها أحد منذ سنوات`;
+      case "cs":
+        return `Mokré dřevo a lampy, které by měly hořet|Vysoká místnost, která voní olejem|Brána, kterou léta nikdo neotevřel`;
+      case "de":
+        return `Nasses Holz und Lampen, die brennen sollten|Ein hoher Raum, der nach Öl riecht|Ein Tor, das seit Jahren niemand geöffnet hat`;
+      case "es":
+        return `Madera mojada y lámparas que deberían arder|Una sala alta que huele a aceite|Una puerta que nadie abre desde hace años`;
+      case "fr":
+        return `Du bois mouillé et des lampes qui devraient brûler|Une haute salle qui sent l’huile|Une porte que personne n’a ouverte depuis des années`;
+      case "ja":
+        return `濡れた木と、ともっているはずのランプ|油のにおいがする天井の高い部屋|何年も誰も開けていない門`;
+      case "ko":
+        return `젖은 나무와 켜져 있어야 할 등불|기름 냄새가 나는 천장 높은 방|몇 년째 아무도 열지 않은 문`;
+      case "pl":
+        return `Mokre drewno i lampy, które powinny się palić|Wysoka sala pachnąca olejem|Brama, której nikt od lat nie otwierał`;
+      case "pt-BR":
+        return `Madeira molhada e lâmpadas que deveriam estar acesas|Uma sala alta que cheira a óleo|Um portão que ninguém abre há anos`;
+      case "ru":
+        return `Мокрое дерево и фонари, которые должны гореть|Высокий зал, где пахнет маслом|Ворота, которые годами никто не открывал`;
+      case "vi":
+        return `Gỗ ướt, và những ngọn đèn đáng lẽ phải sáng|Một căn phòng cao có mùi dầu|Một cánh cổng nhiều năm không ai mở`;
+      case "zh-Hans":
+        return `潮湿的木头，和本该亮着的灯|一间高高的房间，闻起来有油味|一扇多年没人打开的门`;
+      case "zh-Hant":
+        return `潮濕的木頭，和本該亮著的燈|一間高高的房間，聞起來有油味|一扇多年沒人打開的門`;
+      case "en-XA":
+        return `[Ŵéţ ŵööð, áñð ļáɱþš ţĥáţ šĥöûļð ƀé ƀûŕñîñĝ|Å ţáļļ ŕööɱ ţĥáţ šɱéļļš öƒ öîļ|Å ĝáţé ţĥáţ ñöƀöðý öþéñéð îñ ýéáŕš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Wet wood, and lamps that should be burning|A tall room that smells of oil|A gate that nobody opened in years‬`;
+    }
+    return `Wet wood, and lamps that should be burning|A tall room that smells of oil|A gate that nobody opened in years`;
+  }
+  function storyAskLikeHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا يمكن أن ترى أو تسمع أو تشم هناك؟`;
+      case "cs":
+        return `Co byste tam viděli, slyšeli nebo cítili?`;
+      case "de":
+        return `Was würdest du sehen, hören oder riechen?`;
+      case "es":
+        return `¿Qué verías, oirías u olerías?`;
+      case "fr":
+        return `Que verrait-on, qu’entendrait-on, que sentirait-on ?`;
+      case "ja":
+        return `何が見え、聞こえ、におってきますか？`;
+      case "ko":
+        return `무엇이 보이고 들리고 어떤 냄새가 나나요?`;
+      case "pl":
+        return `Co można tam zobaczyć, usłyszeć lub poczuć?`;
+      case "pt-BR":
+        return `O que você veria, ouviria ou sentiria no ar?`;
+      case "ru":
+        return `Что там можно увидеть, услышать или почуять?`;
+      case "vi":
+        return `Bạn sẽ thấy, nghe hoặc ngửi thấy gì?`;
+      case "zh-Hans":
+        return `你会看到、听到或闻到什么？`;
+      case "zh-Hant":
+        return `你會看到、聽到或聞到什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ŵöûļð ýöû šéé, ĥéáŕ öŕ šɱéļļ? ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What would you see, hear or smell?‬`;
+    }
+    return `What would you see, hear or smell?`;
+  }
+  function storyAskLineExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أخذ البحر شارعي.|احرس ضوءك يا بني.|أنا أجدّف، ولا أسأل.`;
+      case "cs":
+        return `Moře mi vzalo ulici.|Hlídej si světlo, dítě.|Já vesluju. Neptám se.`;
+      case "de":
+        return `Das Meer nahm meine Straße.|Gib auf dein Licht acht, Kind.|Ich rudere. Ich frage nicht.`;
+      case "es":
+        return `El mar se llevó mi calle.|Cuida tu luz, criatura.|Yo remo. No pregunto.`;
+      case "fr":
+        return `La mer a pris ma rue.|Veille sur ta lumière, petit.|Je rame. Je ne demande rien.`;
+      case "ja":
+        return `海がうちの通りを持っていった。|明かりを大事にな、坊や。|おれはこぐ。聞きはしない。`;
+      case "ko":
+        return `바다가 우리 거리를 가져갔어.|불빛을 잘 지키렴, 얘야.|난 노를 저어. 묻지는 않아.`;
+      case "pl":
+        return `Morze zabrało moją ulicę.|Pilnuj swojego światła, dziecko.|Ja wiosłuję. Nie pytam.`;
+      case "pt-BR":
+        return `O mar levou minha rua.|Cuide da sua luz, criança.|Eu remo. Não pergunto.`;
+      case "ru":
+        return `Море забрало мою улицу.|Береги свой свет, дитя.|Я гребу. Я не спрашиваю.`;
+      case "vi":
+        return `Biển đã lấy mất con phố của tôi.|Giữ lấy ánh đèn của cháu nhé.|Tôi chèo thuyền. Tôi không hỏi.`;
+      case "zh-Hans":
+        return `大海带走了我的街。|看好你的灯，孩子。|我只划船，不多问。`;
+      case "zh-Hant":
+        return `大海帶走了我的街。|看好你的燈，孩子。|我只划船，不多問。`;
+      case "en-XA":
+        return `[Ţĥé šéá ţööķ ɱý šţŕééţ.|Ṁîñð ýöûŕ ļîĝĥţ, çĥîļð.|Î ŕöŵ. Î ðö ñöţ ášķ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The sea took my street.|Mind your light, child.|I row. I do not ask.‬`;
+    }
+    return `The sea took my street.|Mind your light, child.|I row. I do not ask.`;
+  }
+  function storyAskLineHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جملة واحدة يسمعها اللاعبون حين يقتربون.`;
+      case "cs":
+        return `Jedna replika, kterou hráči uslyší, když přijdou blíž.`;
+      case "de":
+        return `Eine Zeile, die Spieler hören, wenn sie näher kommen.`;
+      case "es":
+        return `Una frase que los jugadores oyen al acercarse.`;
+      case "fr":
+        return `Une réplique que les joueurs entendent en s’approchant.`;
+      case "ja":
+        return `プレイヤーが近づくと聞こえるセリフをひとつ。`;
+      case "ko":
+        return `플레이어가 가까이 오면 듣는 대사 한 줄.`;
+      case "pl":
+        return `Jedna kwestia, którą gracze słyszą, gdy podejdą blisko.`;
+      case "pt-BR":
+        return `Uma fala que os jogadores ouvem quando chegam perto.`;
+      case "ru":
+        return `Одна реплика, которую игроки слышат, подойдя ближе.`;
+      case "vi":
+        return `Một câu người chơi nghe thấy khi đến gần.`;
+      case "zh-Hans":
+        return `玩家走近时听到的一句台词。`;
+      case "zh-Hant":
+        return `玩家走近時聽到的一句台詞。`;
+      case "en-XA":
+        return `[Öñé ļîñé ţĥáţ þļáýéŕš ĥéáŕ ŵĥéñ ţĥéý çöɱé çļöšé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One line that players hear when they come close.‬`;
+    }
+    return `One line that players hear when they come close.`;
+  }
+  function storyAskLore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا يجد اللاعبون؟`;
+      case "cs":
+        return `Co hráči najdou?`;
+      case "de":
+        return `Was finden Spieler?`;
+      case "es":
+        return `¿Qué encuentran los jugadores?`;
+      case "fr":
+        return `Que trouvent les joueurs ?`;
+      case "ja":
+        return `プレイヤーは何を見つけますか？`;
+      case "ko":
+        return `플레이어는 무엇을 찾나요?`;
+      case "pl":
+        return `Co znajdują gracze?`;
+      case "pt-BR":
+        return `O que os jogadores encontram?`;
+      case "ru":
+        return `Что находят игроки?`;
+      case "vi":
+        return `Người chơi tìm thấy gì?`;
+      case "zh-Hans":
+        return `玩家会发现什么？`;
+      case "zh-Hant":
+        return `玩家會發現什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ðö þļáýéŕš ƒîñð? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What do players find?‬`;
+    }
+    return `What do players find?`;
+  }
+  function storyAskLoreExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسالة مبللة|كتاب الحارس|أسماء على البوابة`;
+      case "cs":
+        return `Mokrý dopis|Strážcova kniha|Jména na bráně`;
+      case "de":
+        return `Ein nasser Brief|Das Buch des Wärters|Namen am Tor`;
+      case "es":
+        return `Una carta mojada|El libro del guardián|Nombres en la puerta`;
+      case "fr":
+        return `Une lettre mouillée|Le livre du gardien|Des noms sur la porte`;
+      case "ja":
+        return `濡れた手紙|番人の本|門に刻まれた名前`;
+      case "ko":
+        return `젖은 편지|등불지기의 책|문에 새겨진 이름들`;
+      case "pl":
+        return `Mokry list|Księga strażnika|Imiona na bramie`;
+      case "pt-BR":
+        return `Uma carta molhada|O livro do guardião|Nomes no portão`;
+      case "ru":
+        return `Мокрое письмо|Книга смотрителя|Имена на воротах`;
+      case "vi":
+        return `Một lá thư ướt|Cuốn sách của người giữ đèn|Những cái tên trên cổng`;
+      case "zh-Hans":
+        return `一封湿透的信|守灯人的书|门上的名字`;
+      case "zh-Hant":
+        return `一封濕透的信|守燈人的書|門上的名字`;
+      case "en-XA":
+        return `[Å ŵéţ ļéţţéŕ|Ţĥé ķééþéŕ’š ƀööķ|Ñáɱéš öñ ţĥé ĝáţé ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A wet letter|The keeper’s book|Names on the gate‬`;
+    }
+    return `A wet letter|The keeper’s book|Names on the gate`;
+  }
+  function storyAskLoreHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتاب أو رسالة أو لافتة أو قبر. أي شيء يستطيع أن يحكي شيئًا.`;
+      case "cs":
+        return `Kniha, dopis, cedule, hrob. Cokoli, co může něco vyprávět.`;
+      case "de":
+        return `Ein Buch, ein Brief, ein Schild, ein Grab. Alles, was etwas erzählen kann.`;
+      case "es":
+        return `Un libro, una carta, un cartel, una tumba. Cualquier cosa que pueda contar algo.`;
+      case "fr":
+        return `Un livre, une lettre, un panneau, une tombe. Tout ce qui peut raconter quelque chose.`;
+      case "ja":
+        return `本、手紙、看板、墓。何かを語れるものなら何でも。`;
+      case "ko":
+        return `책, 편지, 표지판, 무덤. 무언가를 말해 줄 수 있는 것이면 무엇이든.`;
+      case "pl":
+        return `Książka, list, tablica, grób. Wszystko, co może coś opowiedzieć.`;
+      case "pt-BR":
+        return `Um livro, uma carta, uma placa, um túmulo. Qualquer coisa que possa contar algo.`;
+      case "ru":
+        return `Книга, письмо, вывеска, могила. Всё, что может о чём-то рассказать.`;
+      case "vi":
+        return `Một cuốn sách, lá thư, tấm biển, ngôi mộ. Bất cứ thứ gì có thể kể một điều.`;
+      case "zh-Hans":
+        return `一本书、一封信、一块牌子、一座墓。任何能讲述什么的东西。`;
+      case "zh-Hant":
+        return `一本書、一封信、一塊牌子、一座墓。任何能講述什麼的東西。`;
+      case "en-XA":
+        return `[Å ƀööķ, á ļéţţéŕ, á šîĝñ, á ĝŕáṽé. Åñýţĥîñĝ ţĥáţ çáñ ţéļļ šöɱéţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A book, a letter, a sign, a grave. Anything that can tell something.‬`;
+    }
+    return `A book, a letter, a sign, a grave. Anything that can tell something.`;
+  }
+  function storyAskOwner() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قصة من يحكيها؟`;
+      case "cs":
+        return `Čí příběh to vypráví?`;
+      case "de":
+        return `Wessen Geschichte erzählt es?`;
+      case "es":
+        return `¿De quién es la historia que cuenta?`;
+      case "fr":
+        return `De qui cela raconte-t-il l’histoire ?`;
+      case "ja":
+        return `誰の物語を語りますか？`;
+      case "ko":
+        return `누구의 이야기를 들려주나요?`;
+      case "pl":
+        return `Czyją historię to opowiada?`;
+      case "pt-BR":
+        return `De quem é a história que isso conta?`;
+      case "ru":
+        return `Чью историю это рассказывает?`;
+      case "vi":
+        return `Nó kể chuyện của ai?`;
+      case "zh-Hans":
+        return `它讲的是谁的故事？`;
+      case "zh-Hant":
+        return `它講的是誰的故事？`;
+      case "en-XA":
+        return `[Ŵĥöšé šţöŕý ðöéš îţ ţéļļ? ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Whose story does it tell?‬`;
+    }
+    return `Whose story does it tell?`;
+  }
+  function storyAskOwnerHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تخطَّ هذا إن لم يكن لأحد.`;
+      case "cs":
+        return `Přeskočte, pokud nepatří nikomu.`;
+      case "de":
+        return `Überspring das, wenn es niemandem gehört.`;
+      case "es":
+        return `Omítelo si no es de nadie.`;
+      case "fr":
+        return `Passez si cela n’appartient à personne.`;
+      case "ja":
+        return `誰のものでもなければ、飛ばしてください。`;
+      case "ko":
+        return `누구의 것도 아니면 건너뛰세요.`;
+      case "pl":
+        return `Pomiń, jeśli nie należy do nikogo.`;
+      case "pt-BR":
+        return `Pule se não pertence a ninguém.`;
+      case "ru":
+        return `Пропустите, если это ничьё.`;
+      case "vi":
+        return `Bỏ qua nếu nó không thuộc về ai.`;
+      case "zh-Hans":
+        return `如果不属于任何人，就跳过。`;
+      case "zh-Hant":
+        return `如果不屬於任何人，就略過。`;
+      case "en-XA":
+        return `[Šķîþ ţĥîš îƒ îţ ƀéļöñĝš ţö ñöƀöðý. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Skip this if it belongs to nobody.‬`;
+    }
+    return `Skip this if it belongs to nobody.`;
+  }
+  function storyAskPlace() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أين يحدث ذلك؟`;
+      case "cs":
+        return `Kde se to děje?`;
+      case "de":
+        return `Wo passiert es?`;
+      case "es":
+        return `¿Dónde pasa?`;
+      case "fr":
+        return `Où cela se passe-t-il ?`;
+      case "ja":
+        return `どこで起きますか？`;
+      case "ko":
+        return `어디에서 일어나나요?`;
+      case "pl":
+        return `Gdzie to się dzieje?`;
+      case "pt-BR":
+        return `Onde acontece?`;
+      case "ru":
+        return `Где это происходит?`;
+      case "vi":
+        return `Chuyện xảy ra ở đâu?`;
+      case "zh-Hans":
+        return `发生在哪里？`;
+      case "zh-Hant":
+        return `發生在哪裡？`;
+      case "en-XA":
+        return `[Ŵĥéŕé ðöéš îţ ĥáþþéñ? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where does it happen?‬`;
+    }
+    return `Where does it happen?`;
+  }
+  function storyAskPlaceExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الرصيف|المنارة|البوابة الشرقية`;
+      case "cs":
+        return `Molo|Maják|Východní brána`;
+      case "de":
+        return `Der Pier|Der Leuchtturm|Das Osttor`;
+      case "es":
+        return `El Muelle|El Faro|La Puerta del Este`;
+      case "fr":
+        return `La Jetée|Le Phare|La Porte de l’Est`;
+      case "ja":
+        return `桟橋|灯台|東の門`;
+      case "ko":
+        return `부두|등대|동쪽 문`;
+      case "pl":
+        return `Molo|Latarnia Morska|Wschodnia Brama`;
+      case "pt-BR":
+        return `O Píer|O Farol|O Portão Leste`;
+      case "ru":
+        return `Пирс|Маяк|Восточные ворота`;
+      case "vi":
+        return `Bến Tàu|Ngọn Hải Đăng|Cổng Đông`;
+      case "zh-Hans":
+        return `码头|灯塔|东门`;
+      case "zh-Hant":
+        return `碼頭|燈塔|東門`;
+      case "en-XA":
+        return `[Ţĥé Þîéŕ|Ţĥé Ļîĝĥţĥöûšé|Ţĥé Éášţ Ĝáţé ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The Pier|The Lighthouse|The East Gate‬`;
+    }
+    return `The Pier|The Lighthouse|The East Gate`;
+  }
+  function storyAskPlaceHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عالم كامل أو غرفة صغيرة. أعطه اسمًا.`;
+      case "cs":
+        return `Celý svět nebo jedna malá místnost. Dejte tomu jméno.`;
+      case "de":
+        return `Eine ganze Welt oder ein kleiner Raum. Gib dem Ort einen Namen.`;
+      case "es":
+        return `Un mundo entero o una habitación pequeña. Ponle un nombre.`;
+      case "fr":
+        return `Un monde entier ou une petite pièce. Donnez-lui un nom.`;
+      case "ja":
+        return `広い世界でも小さな部屋でも。名前を付けてください。`;
+      case "ko":
+        return `온 세계든 작은 방 하나든 좋아요. 이름을 지어 주세요.`;
+      case "pl":
+        return `Cały świat albo jeden mały pokój. Nadaj mu nazwę.`;
+      case "pt-BR":
+        return `Um mundo inteiro ou uma salinha. Dê um nome.`;
+      case "ru":
+        return `Целый мир или одна маленькая комната. Дайте название.`;
+      case "vi":
+        return `Cả một thế giới hay một căn phòng nhỏ. Hãy đặt tên cho nó.`;
+      case "zh-Hans":
+        return `整个世界或一间小屋都可以。给它起个名字。`;
+      case "zh-Hant":
+        return `整個世界或一間小屋都可以。給它取個名字。`;
+      case "en-XA":
+        return `[Å ŵĥöļé ŵöŕļð öŕ öñé šɱáļļ ŕööɱ. Ĝîṽé îţ á ñáɱé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A whole world or one small room. Give it a name.‬`;
+    }
+    return `A whole world or one small room. Give it a name.`;
+  }
   function storyAskPlaceholder() {
     switch (currentLanguage()) {
       case "ar":
@@ -372806,40 +374244,811 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What should it write? For example: “Write Mara’s first words to the player. She is scared but hides it.”`;
   }
-  function storyBack() {
+  function storyAskRule() {
     switch (currentLanguage()) {
       case "ar":
-        return `العودة إلى المشاهد`;
+        return `ما المختلف هنا؟`;
       case "cs":
-        return `Zpět ke scénám`;
+        return `Co je tu jiné?`;
       case "de":
-        return `Zurück zu den Szenen`;
+        return `Was ist hier anders?`;
       case "es":
-        return `Volver a las escenas`;
+        return `¿Qué es diferente aquí?`;
       case "fr":
-        return `Retour aux scènes`;
+        return `Qu’est-ce qui est différent ici ?`;
       case "ja":
-        return `場面に戻る`;
+        return `ここは何が違いますか？`;
       case "ko":
-        return `장면으로 돌아가기`;
+        return `여기는 무엇이 다른가요?`;
       case "pl":
-        return `Wróć do scen`;
+        return `Co jest tu inne?`;
       case "pt-BR":
-        return `Voltar às cenas`;
+        return `O que é diferente aqui?`;
       case "ru":
-        return `Назад к сценам`;
+        return `Что здесь по-другому?`;
       case "vi":
-        return `Về các cảnh`;
+        return `Ở đây có gì khác?`;
       case "zh-Hans":
-        return `返回场景`;
+        return `这里有什么不同？`;
       case "zh-Hant":
-        return `返回場景`;
+        return `這裡有什麼不同？`;
       case "en-XA":
-        return `[Ɓáçķ ţö ţĥé šçéñéš ~~~~~~]`;
+        return `[Ŵĥáţ îš ðîƒƒéŕéñţ ĥéŕé? ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Back to the scenes‬`;
+        return `‮What is different here?‬`;
     }
-    return `Back to the scenes`;
+    return `What is different here?`;
+  }
+  function storyAskRuleExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل ليلة يأخذ البحر شارعًا|الضوء يبعد الماء|الدفع بالذكريات لا بالعملات`;
+      case "cs":
+        return `Každou noc si moře vezme jednu ulici|Světlo drží vodu daleko|Platí se vzpomínkami, ne mincemi`;
+      case "de":
+        return `Jede Nacht nimmt das Meer eine Straße|Licht hält das Wasser fern|Man zahlt mit Erinnerungen, nicht mit Münzen`;
+      case "es":
+        return `Cada noche el mar se lleva una calle|La luz mantiene lejos el agua|Se paga con recuerdos, no con monedas`;
+      case "fr":
+        return `Chaque nuit, la mer prend une rue|La lumière éloigne l’eau|On paie avec des souvenirs, pas avec des pièces`;
+      case "ja":
+        return `毎晩、海が通りをひとつ持っていく|明かりが水を遠ざける|支払いはコインではなく記憶`;
+      case "ko":
+        return `매일 밤 바다가 거리 하나를 가져가요|빛이 물을 막아 줘요|동전이 아니라 기억으로 값을 치러요`;
+      case "pl":
+        return `Każdej nocy morze zabiera jedną ulicę|Światło trzyma wodę z daleka|Płaci się wspomnieniami, nie monetami`;
+      case "pt-BR":
+        return `Toda noite o mar leva uma rua|A luz mantém a água longe|Você paga com lembranças, não com moedas`;
+      case "ru":
+        return `Каждую ночь море забирает одну улицу|Свет не подпускает воду|Платят воспоминаниями, а не монетами`;
+      case "vi":
+        return `Mỗi đêm biển lấy đi một con phố|Ánh sáng giữ nước ở xa|Bạn trả bằng ký ức, không phải tiền xu`;
+      case "zh-Hans":
+        return `每天夜里，大海带走一条街|光能挡住海水|付出的是记忆，不是硬币`;
+      case "zh-Hant":
+        return `每天夜裡，大海帶走一條街|光能擋住海水|付出的是記憶，不是硬幣`;
+      case "en-XA":
+        return `[Éṽéŕý ñîĝĥţ ţĥé šéá ţáķéš öñé šţŕééţ|Ļîĝĥţ ķééþš ţĥé ŵáţéŕ áŵáý|Ýöû þáý ŵîţĥ ɱéɱöŕîéš, ñöţ ŵîţĥ çöîñš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every night the sea takes one street|Light keeps the water away|You pay with memories, not with coins‬`;
+    }
+    return `Every night the sea takes one street|Light keeps the water away|You pay with memories, not with coins`;
+  }
+  function storyAskRuleHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قاعدة واحدة لا توجد في عالمنا. تخطَّ هذا إن لم تكن هناك قاعدة.`;
+      case "cs":
+        return `Jedno pravidlo, které v našem světě neplatí. Přeskočte, pokud žádné není.`;
+      case "de":
+        return `Eine Regel, die in unserer Welt nicht gilt. Überspring das, wenn es keine gibt.`;
+      case "es":
+        return `Una regla que no existe en nuestro mundo. Omítelo si no hay ninguna.`;
+      case "fr":
+        return `Une règle qui n’existe pas dans notre monde. Passez s’il n’y en a pas.`;
+      case "ja":
+        return `私たちの世界にはないルールをひとつ。なければ飛ばしてください。`;
+      case "ko":
+        return `우리 세계에는 없는 규칙 하나. 없으면 건너뛰세요.`;
+      case "pl":
+        return `Jedna zasada, która nie działa w naszym świecie. Pomiń, jeśli jej nie ma.`;
+      case "pt-BR":
+        return `Uma regra que não existe no nosso mundo. Pule se não houver nenhuma.`;
+      case "ru":
+        return `Одно правило, которого нет в нашем мире. Пропустите, если его нет.`;
+      case "vi":
+        return `Một luật không có trong thế giới của chúng ta. Bỏ qua nếu không có.`;
+      case "zh-Hans":
+        return `一条在我们的世界里不成立的规则。没有就跳过。`;
+      case "zh-Hant":
+        return `一條在我們的世界裡不成立的規則。沒有就略過。`;
+      case "en-XA":
+        return `[Öñé ŕûļé ţĥáţ îš ñöţ ţŕûé îñ öûŕ ŵöŕļð. Šķîþ îţ îƒ ţĥéŕé îš ñöñé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One rule that is not true in our world. Skip it if there is none.‬`;
+    }
+    return `One rule that is not true in our world. Skip it if there is none.`;
+  }
+  function storyAskSaidWhen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متى يقولون ذلك؟`;
+      case "cs":
+        return `Kdy to říkají?`;
+      case "de":
+        return `Wann sagen sie es?`;
+      case "es":
+        return `¿Cuándo lo dicen?`;
+      case "fr":
+        return `Quand le dit-on ?`;
+      case "ja":
+        return `いつ言いますか？`;
+      case "ko":
+        return `언제 말하나요?`;
+      case "pl":
+        return `Kiedy to mówią?`;
+      case "pt-BR":
+        return `Quando dizem isso?`;
+      case "ru":
+        return `Когда это говорят?`;
+      case "vi":
+        return `Khi nào họ nói câu đó?`;
+      case "zh-Hans":
+        return `他们什么时候说？`;
+      case "zh-Hant":
+        return `他們什麼時候說？`;
+      case "en-XA":
+        return `[Ŵĥéñ ðö ţĥéý šáý îţ? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮When do they say it?‬`;
+    }
+    return `When do they say it?`;
+  }
+  function storyAskSaidWhenExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الليل|بعد انطفاء المصابيح|عندما يحمل اللاعبون فانوسًا`;
+      case "cs":
+        return `V noci|Až zhasnou lampy|Když hráči nesou lucernu`;
+      case "de":
+        return `Nachts|Nachdem die Lampen ausgehen|Wenn Spieler eine Laterne tragen`;
+      case "es":
+        return `De noche|Después de que se apaguen las lámparas|Cuando los jugadores llevan un farol`;
+      case "fr":
+        return `La nuit|Après l’extinction des lampes|Quand les joueurs portent une lanterne`;
+      case "ja":
+        return `夜|ランプが消えたあと|プレイヤーがランタンを持っているとき`;
+      case "ko":
+        return `밤에|등불이 꺼진 뒤에|플레이어가 랜턴을 들고 있을 때`;
+      case "pl":
+        return `Nocą|Gdy zgasną lampy|Gdy gracze niosą latarnię`;
+      case "pt-BR":
+        return `À noite|Depois que as lâmpadas se apagam|Quando os jogadores carregam uma lanterna`;
+      case "ru":
+        return `Ночью|После того как погаснут фонари|Когда игроки несут фонарь`;
+      case "vi":
+        return `Ban đêm|Sau khi đèn tắt|Khi người chơi mang đèn lồng`;
+      case "zh-Hans":
+        return `夜里|灯灭之后|玩家提着灯时`;
+      case "zh-Hant":
+        return `夜裡|燈熄之後|玩家提著燈時`;
+      case "en-XA":
+        return `[Åţ ñîĝĥţ|Åƒţéŕ ţĥé ļáɱþš ĝö öûţ|Ŵĥéñ þļáýéŕš çáŕŕý á ļáñţéŕñ ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮At night|After the lamps go out|When players carry a lantern‬`;
+    }
+    return `At night|After the lamps go out|When players carry a lantern`;
+  }
+  function storyAskSaidWhenHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تخطَّ هذا إن كان يمكن قوله في أي وقت.`;
+      case "cs":
+        return `Přeskočte, pokud to mohou říct kdykoli.`;
+      case "de":
+        return `Überspring das, wenn sie es jederzeit sagen können.`;
+      case "es":
+        return `Omítelo si pueden decirlo en cualquier momento.`;
+      case "fr":
+        return `Passez si cela peut se dire à tout moment.`;
+      case "ja":
+        return `いつ言ってもよければ、飛ばしてください。`;
+      case "ko":
+        return `언제든 말할 수 있으면 건너뛰세요.`;
+      case "pl":
+        return `Pomiń, jeśli mogą to powiedzieć w dowolnej chwili.`;
+      case "pt-BR":
+        return `Pule se podem dizer a qualquer momento.`;
+      case "ru":
+        return `Пропустите, если это можно сказать в любой момент.`;
+      case "vi":
+        return `Bỏ qua nếu họ có thể nói bất cứ lúc nào.`;
+      case "zh-Hans":
+        return `如果随时都能说，就跳过。`;
+      case "zh-Hant":
+        return `如果隨時都能說，就略過。`;
+      case "en-XA":
+        return `[Šķîþ ţĥîš îƒ ţĥéý çáñ šáý îţ áţ áñý ţîɱé. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Skip this if they can say it at any time.‬`;
+    }
+    return `Skip this if they can say it at any time.`;
+  }
+  function storyAskSays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا كُتب فيه؟`;
+      case "cs":
+        return `Co je tam napsáno?`;
+      case "de":
+        return `Was steht darin?`;
+      case "es":
+        return `¿Qué dice?`;
+      case "fr":
+        return `Que dit ce texte ?`;
+      case "ja":
+        return `何と書いてありますか？`;
+      case "ko":
+        return `뭐라고 쓰여 있나요?`;
+      case "pl":
+        return `Co tam napisano?`;
+      case "pt-BR":
+        return `O que está escrito?`;
+      case "ru":
+        return `Что там написано?`;
+      case "vi":
+        return `Trên đó viết gì?`;
+      case "zh-Hans":
+        return `上面写了什么？`;
+      case "zh-Hant":
+        return `上面寫了什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ðöéš îţ šáý? ~~~~~~]`;
+      case "ar-XB":
+        return `‮What does it say?‬`;
+    }
+    return `What does it say?`;
+  }
+  function storyAskSaysExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختفى الحبر إلا كلمة واحدة: مارا.|اليوم 40. طرق البحر الباب مجددًا.|كل الأسماء مشطوبة إلا واحدًا.`;
+      case "cs":
+        return `Inkoust zmizel, zbylo jediné slovo: Mara.|Den 40. Moře zase zaklepalo.|Všechna jména jsou škrtnutá až na jedno.`;
+      case "de":
+        return `Die Tinte ist weg, bis auf ein Wort: Mara.|Tag 40. Das Meer hat wieder geklopft.|Jeder Name ist durchgestrichen, bis auf einen.`;
+      case "es":
+        return `La tinta se borró, salvo una palabra: Mara.|Día 40. El mar volvió a llamar.|Todos los nombres están tachados menos uno.`;
+      case "fr":
+        return `L’encre a disparu, sauf un mot : Mara.|Jour 40. La mer a encore frappé.|Tous les noms sont rayés, sauf un.`;
+      case "ja":
+        return `インクは消え、残った言葉はひとつ。マラ。|40日目。海がまた戸をたたいた。|ひとつを残して、すべての名前に線が引かれている。`;
+      case "ko":
+        return `잉크는 지워지고 한 단어만 남았다. 마라.|40일째. 바다가 또 문을 두드렸다.|하나만 빼고 모든 이름에 줄이 그어져 있다.`;
+      case "pl":
+        return `Atrament zniknął, zostało jedno słowo: Mara.|Dzień 40. Morze znów zapukało.|Wszystkie imiona są skreślone oprócz jednego.`;
+      case "pt-BR":
+        return `A tinta sumiu, menos uma palavra: Mara.|Dia 40. O mar bateu de novo.|Todos os nomes estão riscados, menos um.`;
+      case "ru":
+        return `Чернила исчезли, осталось одно слово: Мара.|День 40. Море снова стучало.|Все имена зачёркнуты, кроме одного.`;
+      case "vi":
+        return `Mực đã phai, chỉ còn một chữ: Mara.|Ngày 40. Biển lại gõ cửa.|Mọi cái tên đều bị gạch, trừ một.`;
+      case "zh-Hans":
+        return `墨迹全没了，只剩一个词：玛拉。|第 40 天。大海又来敲门。|每个名字都被划掉了，只剩一个。`;
+      case "zh-Hant":
+        return `墨跡全沒了，只剩一個詞：瑪拉。|第 40 天。大海又來敲門。|每個名字都被劃掉了，只剩一個。`;
+      case "en-XA":
+        return `[Ţĥé îñķ îš ĝöñé, ƀûţ ƒöŕ öñé ŵöŕð: Ṁáŕá.|Ðáý 40. Ţĥé šéá ķñöçķéð áĝáîñ.|Éṽéŕý ñáɱé îš çŕöššéð öûţ ƀûţ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The ink is gone, but for one word: Mara.|Day 40. The sea knocked again.|Every name is crossed out but one.‬`;
+    }
+    return `The ink is gone, but for one word: Mara.|Day 40. The sea knocked again.|Every name is crossed out but one.`;
+  }
+  function storyAskSaysHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القصير جيد. ويمكن أن يترك سؤالًا مفتوحًا.`;
+      case "cs":
+        return `Krátké je dobré. Může nechat otázku otevřenou.`;
+      case "de":
+        return `Kurz ist gut. Es darf eine Frage offenlassen.`;
+      case "es":
+        return `Corto está bien. Puede dejar una pregunta abierta.`;
+      case "fr":
+        return `Court, c’est bien. Une question peut rester ouverte.`;
+      case "ja":
+        return `短いほうがいいです。謎を残してもかまいません。`;
+      case "ko":
+        return `짧으면 좋아요. 궁금증을 남겨도 괜찮아요.`;
+      case "pl":
+        return `Krótko jest dobrze. Pytanie może zostać otwarte.`;
+      case "pt-BR":
+        return `Curto é bom. Pode deixar uma pergunta no ar.`;
+      case "ru":
+        return `Лучше коротко. Вопрос может остаться открытым.`;
+      case "vi":
+        return `Ngắn là tốt. Có thể để ngỏ một câu hỏi.`;
+      case "zh-Hans":
+        return `短一点好。可以留下一个疑问。`;
+      case "zh-Hant":
+        return `短一點好。可以留下一個疑問。`;
+      case "en-XA":
+        return `[Šĥöŕţ îš ĝööð. Îţ çáñ ļéáṽé á ǫûéšţîöñ öþéñ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Short is good. It can leave a question open.‬`;
+    }
+    return `Short is good. It can leave a question open.`;
+  }
+  function storyAskSpeakerHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط على شخص واحد، أو أضف شخصًا جديدًا.`;
+      case "cs":
+        return `Klikněte na jednu osobu nebo přidejte někoho nového.`;
+      case "de":
+        return `Klick auf eine Person oder füge jemand Neues hinzu.`;
+      case "es":
+        return `Elige una persona o añade a alguien nuevo.`;
+      case "fr":
+        return `Cliquez sur une personne, ou ajoutez quelqu’un.`;
+      case "ja":
+        return `人物をひとり選ぶか、新しく追加します。`;
+      case "ko":
+        return `한 사람을 누르거나 새로운 사람을 추가하세요.`;
+      case "pl":
+        return `Kliknij jedną osobę albo dodaj kogoś nowego.`;
+      case "pt-BR":
+        return `Clique em uma pessoa ou adicione alguém novo.`;
+      case "ru":
+        return `Нажмите на человека или добавьте нового.`;
+      case "vi":
+        return `Chọn một người, hoặc thêm người mới.`;
+      case "zh-Hans":
+        return `点选一个人，或添加新的人。`;
+      case "zh-Hant":
+        return `點選一個人，或新增新的人。`;
+      case "en-XA":
+        return `[Þŕéšš öñé þéŕšöñ, öŕ áðð šöɱéƀöðý ñéŵ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press one person, or add somebody new.‬`;
+    }
+    return `Press one person, or add somebody new.`;
+  }
+  function storyAskThere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من هناك؟`;
+      case "cs":
+        return `Kdo tam je?`;
+      case "de":
+        return `Wer ist da?`;
+      case "es":
+        return `¿Quién está ahí?`;
+      case "fr":
+        return `Qui est là ?`;
+      case "ja":
+        return `そこに誰がいますか？`;
+      case "ko":
+        return `거기 누가 있나요?`;
+      case "pl":
+        return `Kto tam jest?`;
+      case "pt-BR":
+        return `Quem está lá?`;
+      case "ru":
+        return `Кто там?`;
+      case "vi":
+        return `Ai ở đó?`;
+      case "zh-Hans":
+        return `谁在那里？`;
+      case "zh-Hant":
+        return `誰在那裡？`;
+      case "en-XA":
+        return `[Ŵĥö îš ţĥéŕé? ~~~~~]`;
+      case "ar-XB":
+        return `‮Who is there?‬`;
+    }
+    return `Who is there?`;
+  }
+  function storyAskThereHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط على كل من يشارك، أو أضف شخصًا جديدًا.`;
+      case "cs":
+        return `Klikněte na všechny, kdo u toho jsou, nebo přidejte někoho nového.`;
+      case "de":
+        return `Klick auf alle, die dabei sind, oder füge jemand Neues hinzu.`;
+      case "es":
+        return `Elige a todos los que participan o añade a alguien nuevo.`;
+      case "fr":
+        return `Cliquez sur toutes les personnes présentes, ou ajoutez quelqu’un.`;
+      case "ja":
+        return `関わる人物をすべて選ぶか、新しく追加します。`;
+      case "ko":
+        return `함께하는 사람을 모두 누르거나 새로운 사람을 추가하세요.`;
+      case "pl":
+        return `Kliknij wszystkich, którzy biorą udział, albo dodaj kogoś nowego.`;
+      case "pt-BR":
+        return `Clique em todos que participam ou adicione alguém novo.`;
+      case "ru":
+        return `Нажмите на всех, кто участвует, или добавьте нового.`;
+      case "vi":
+        return `Chọn mọi người có mặt, hoặc thêm người mới.`;
+      case "zh-Hans":
+        return `点选所有参与的人，或添加新的人。`;
+      case "zh-Hant":
+        return `點選所有參與的人，或新增新的人。`;
+      case "en-XA":
+        return `[Þŕéšš éṽéŕýöñé ŵĥö îš þáŕţ öƒ îţ, öŕ áðð šöɱéƀöðý ñéŵ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press everyone who is part of it, or add somebody new.‬`;
+    }
+    return `Press everyone who is part of it, or add somebody new.`;
+  }
+  function storyAskWant(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما أكثر ما يريده ${name}؟`;
+      case "cs":
+        return `Co ${name} chce nejvíc?`;
+      case "de":
+        return `Was will ${name} am meisten?`;
+      case "es":
+        return `¿Qué es lo que más quiere ${name}?`;
+      case "fr":
+        return `Que veut ${name} par-dessus tout ?`;
+      case "ja":
+        return `${name}がいちばん望むことは何ですか？`;
+      case "ko":
+        return `${name}, 가장 원하는 것은 무엇인가요?`;
+      case "pl":
+        return `Czego ${name} chce najbardziej?`;
+      case "pt-BR":
+        return `O que ${name} mais quer?`;
+      case "ru":
+        return `Чего ${name} хочет больше всего?`;
+      case "vi":
+        return `${name} muốn điều gì nhất?`;
+      case "zh-Hans":
+        return `${name}最想要什么？`;
+      case "zh-Hant":
+        return `${name}最想要什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ðöéš ${name} ŵáñţ ɱöšţ? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What does ‬${name}‮ want most?‬`;
+    }
+    return `What does ${name} want most?`;
+  }
+  function storyAskWantExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضاءة كل مصباح من جديد|تذكّر من كان|حفظ سر قديم`;
+      case "cs":
+        return `Znovu rozsvítit každou lampu|Vzpomenout si, kým byl|Udržet staré tajemství`;
+      case "de":
+        return `Jede Lampe wieder anzünden|Sich erinnern, wer er war|Ein altes Geheimnis bewahren`;
+      case "es":
+        return `Encender otra vez todas las lámparas|Recordar quién era|Guardar un viejo secreto`;
+      case "fr":
+        return `Rallumer toutes les lampes|Se rappeler qui il était|Garder un vieux secret`;
+      case "ja":
+        return `すべてのランプをもう一度ともす|自分が誰だったかを思い出す|古い秘密を守る`;
+      case "ko":
+        return `모든 등불을 다시 켜기|자신이 누구였는지 기억하기|오래된 비밀 지키기`;
+      case "pl":
+        return `Znów zapalić każdą lampę|Przypomnieć sobie, kim był|Zachować stary sekret`;
+      case "pt-BR":
+        return `Acender todas as lâmpadas de novo|Lembrar quem era|Guardar um velho segredo`;
+      case "ru":
+        return `Снова зажечь все фонари|Вспомнить, кем он был|Сохранить старый секрет`;
+      case "vi":
+        return `Thắp lại mọi ngọn đèn|Nhớ lại mình từng là ai|Giữ một bí mật cũ`;
+      case "zh-Hans":
+        return `重新点亮每一盏灯|想起自己曾经是谁|守住一个古老的秘密`;
+      case "zh-Hant":
+        return `重新點亮每一盞燈|想起自己曾經是誰|守住一個古老的祕密`;
+      case "en-XA":
+        return `[Ţö ļîĝĥţ éṽéŕý ļáɱþ áĝáîñ|Ţö ŕéɱéɱƀéŕ ŵĥö ĥé ŵáš|Ţö ķééþ áñ öļð šéçŕéţ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To light every lamp again|To remember who he was|To keep an old secret‬`;
+    }
+    return `To light every lamp again|To remember who he was|To keep an old secret`;
+  }
+  function storyAskWantHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يريده الناس هو ما يحرك الأحداث.`;
+      case "cs":
+        return `To, co lidé chtějí, uvádí věci do pohybu.`;
+      case "de":
+        return `Was Menschen wollen, bringt Dinge ins Rollen.`;
+      case "es":
+        return `Lo que la gente quiere hace que pasen cosas.`;
+      case "fr":
+        return `Ce que les gens veulent fait bouger les choses.`;
+      case "ja":
+        return `人の望みが物事を動かします。`;
+      case "ko":
+        return `사람들이 원하는 것이 일을 일으켜요.`;
+      case "pl":
+        return `To, czego ludzie chcą, wprawia wszystko w ruch.`;
+      case "pt-BR":
+        return `O que as pessoas querem faz as coisas acontecerem.`;
+      case "ru":
+        return `Желания людей приводят всё в движение.`;
+      case "vi":
+        return `Điều con người muốn khiến mọi chuyện xảy ra.`;
+      case "zh-Hans":
+        return `人们想要的东西，会推动事情发生。`;
+      case "zh-Hant":
+        return `人們想要的東西，會推動事情發生。`;
+      case "en-XA":
+        return `[Ŵĥáţ þéöþļé ŵáñţ ɱáķéš ţĥîñĝš ĥáþþéñ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What people want makes things happen.‬`;
+    }
+    return `What people want makes things happen.`;
+  }
+  function storyAskWhen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متى يحدث؟`;
+      case "cs":
+        return `Kdy to je?`;
+      case "de":
+        return `Wann ist es?`;
+      case "es":
+        return `¿Cuándo es?`;
+      case "fr":
+        return `Quand est-ce ?`;
+      case "ja":
+        return `いつのことですか？`;
+      case "ko":
+        return `언제인가요?`;
+      case "pl":
+        return `Kiedy to jest?`;
+      case "pt-BR":
+        return `Quando é?`;
+      case "ru":
+        return `Когда это?`;
+      case "vi":
+        return `Khi nào?`;
+      case "zh-Hans":
+        return `在什么时候？`;
+      case "zh-Hant":
+        return `在什麼時候？`;
+      case "en-XA":
+        return `[Ŵĥéñ îš îţ? ~~~~]`;
+      case "ar-XB":
+        return `‮When is it?‬`;
+    }
+    return `When is it?`;
+  }
+  function storyAskWhenHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط على موضع في خط قصتك. يمكنك نقله لاحقًا.`;
+      case "cs":
+        return `Klikněte na místo v linii příběhu. Později ho můžete přesunout.`;
+      case "de":
+        return `Klick auf eine Stelle deiner Geschichte. Du kannst es später verschieben.`;
+      case "es":
+        return `Elige un punto en tu historia. Puedes moverlo después.`;
+      case "fr":
+        return `Cliquez sur un endroit de votre histoire. Vous pourrez le déplacer plus tard.`;
+      case "ja":
+        return `物語の線の上の場所を選びます。あとで動かせます。`;
+      case "ko":
+        return `이야기 줄에서 자리를 누르세요. 나중에 옮길 수 있어요.`;
+      case "pl":
+        return `Kliknij miejsce na linii historii. Można je później przesunąć.`;
+      case "pt-BR":
+        return `Clique em um ponto da sua história. Você pode mover depois.`;
+      case "ru":
+        return `Нажмите на место на линии истории. Потом его можно передвинуть.`;
+      case "vi":
+        return `Chọn một chỗ trên dòng câu chuyện. Bạn có thể dời nó sau.`;
+      case "zh-Hans":
+        return `在故事线上点选一个位置。以后可以移动。`;
+      case "zh-Hant":
+        return `在故事線上點選一個位置。之後可以移動。`;
+      case "en-XA":
+        return `[Þŕéšš á þļáçé öñ ýöûŕ šţöŕý ļîñé. Ýöû çáñ ɱöṽé îţ ļáţéŕ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press a place on your story line. You can move it later.‬`;
+    }
+    return `Press a place on your story line. You can move it later.`;
+  }
+  function storyAskWhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أين هم؟`;
+      case "cs":
+        return `Kde jsou?`;
+      case "de":
+        return `Wo sind sie?`;
+      case "es":
+        return `¿Dónde están?`;
+      case "fr":
+        return `Où sont-ils ?`;
+      case "ja":
+        return `どこにいますか？`;
+      case "ko":
+        return `어디에 있나요?`;
+      case "pl":
+        return `Gdzie oni są?`;
+      case "pt-BR":
+        return `Onde eles estão?`;
+      case "ru":
+        return `Где они?`;
+      case "vi":
+        return `Họ ở đâu?`;
+      case "zh-Hans":
+        return `他们在哪里？`;
+      case "zh-Hant":
+        return `他們在哪裡？`;
+      case "en-XA":
+        return `[Ŵĥéŕé áŕé ţĥéý? ~~~~~]`;
+      case "ar-XB":
+        return `‮Where are they?‬`;
+    }
+    return `Where are they?`;
+  }
+  function storyAskWhereHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط على مكان واحد، أو أضف مكانًا جديدًا.`;
+      case "cs":
+        return `Klikněte na jedno místo nebo přidejte nové.`;
+      case "de":
+        return `Klick auf einen Ort oder füge einen neuen hinzu.`;
+      case "es":
+        return `Elige un lugar o añade uno nuevo.`;
+      case "fr":
+        return `Cliquez sur un lieu, ou ajoutez-en un.`;
+      case "ja":
+        return `場所をひとつ選ぶか、新しく追加します。`;
+      case "ko":
+        return `장소 하나를 누르거나 새로 추가하세요.`;
+      case "pl":
+        return `Kliknij jedno miejsce albo dodaj nowe.`;
+      case "pt-BR":
+        return `Clique em um lugar ou adicione um novo.`;
+      case "ru":
+        return `Нажмите на место или добавьте новое.`;
+      case "vi":
+        return `Chọn một địa điểm, hoặc thêm nơi mới.`;
+      case "zh-Hans":
+        return `点选一个地点，或添加新的地点。`;
+      case "zh-Hant":
+        return `點選一個地點，或新增地點。`;
+      case "en-XA":
+        return `[Þŕéšš öñé þļáçé, öŕ áðð á ñéŵ öñé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press one place, or add a new one.‬`;
+    }
+    return `Press one place, or add a new one.`;
+  }
+  function storyAskWho() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من هو؟`;
+      case "cs":
+        return `Kdo to je?`;
+      case "de":
+        return `Wer ist es?`;
+      case "es":
+        return `¿Quién es?`;
+      case "fr":
+        return `Qui est-ce ?`;
+      case "ja":
+        return `それは誰ですか？`;
+      case "ko":
+        return `누구인가요?`;
+      case "pl":
+        return `Kto to jest?`;
+      case "pt-BR":
+        return `Quem é?`;
+      case "ru":
+        return `Кто это?`;
+      case "vi":
+        return `Đó là ai?`;
+      case "zh-Hans":
+        return `是谁？`;
+      case "zh-Hant":
+        return `是誰？`;
+      case "en-XA":
+        return `[Ŵĥö îš îţ? ~~~~]`;
+      case "ar-XB":
+        return `‮Who is it?‬`;
+    }
+    return `Who is it?`;
+  }
+  function storyAskWhoExamples() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مارا|المراكبي|توبياس العجوز`;
+      case "cs":
+        return `Mara|Převozník|Starý Tobias`;
+      case "de":
+        return `Mara|Der Fährmann|Der alte Tobias`;
+      case "es":
+        return `Mara|El Barquero|El viejo Tobias`;
+      case "fr":
+        return `Mara|Le Passeur|Le vieux Tobias`;
+      case "ja":
+        return `マラ|渡し守|老トビアス`;
+      case "ko":
+        return `마라|뱃사공|늙은 토비아스`;
+      case "pl":
+        return `Mara|Przewoźnik|Stary Tobias`;
+      case "pt-BR":
+        return `Mara|O Barqueiro|O velho Tobias`;
+      case "ru":
+        return `Мара|Паромщик|Старый Тобиас`;
+      case "vi":
+        return `Mara|Người Lái Đò|Ông già Tobias`;
+      case "zh-Hans":
+        return `玛拉|摆渡人|老托拜厄斯`;
+      case "zh-Hant":
+        return `瑪拉|擺渡人|老托拜亞斯`;
+      case "en-XA":
+        return `[Ṁáŕá|Ţĥé Ƒéŕŕýɱáñ|Öļð Ţöƀîáš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Mara|The Ferryman|Old Tobias‬`;
+    }
+    return `Mara|The Ferryman|Old Tobias`;
+  }
+  function storyAskWhoHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاسم يكفي. يمكنك تغييره لاحقًا.`;
+      case "cs":
+        return `Stačí jméno. Později ho můžete změnit.`;
+      case "de":
+        return `Ein Name genügt. Du kannst ihn später ändern.`;
+      case "es":
+        return `Basta con un nombre. Puedes cambiarlo después.`;
+      case "fr":
+        return `Un nom suffit. Vous pourrez le changer plus tard.`;
+      case "ja":
+        return `名前だけで十分です。あとで変えられます。`;
+      case "ko":
+        return `이름이면 충분해요. 나중에 바꿀 수 있어요.`;
+      case "pl":
+        return `Wystarczy imię. Można je później zmienić.`;
+      case "pt-BR":
+        return `Um nome basta. Você pode mudar depois.`;
+      case "ru":
+        return `Достаточно имени. Потом его можно изменить.`;
+      case "vi":
+        return `Một cái tên là đủ. Bạn có thể đổi sau.`;
+      case "zh-Hans":
+        return `有名字就够了。以后可以改。`;
+      case "zh-Hant":
+        return `有名字就夠了。之後可以改。`;
+      case "en-XA":
+        return `[Å ñáɱé îš éñöûĝĥ. Ýöû çáñ çĥáñĝé îţ ļáţéŕ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A name is enough. You can change it later.‬`;
+    }
+    return `A name is enough. You can change it later.`;
+  }
+  function storyAskedGm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وصل هذا إلى GM وسيعطيه لمساعد.`;
+      case "cs":
+        return `Váš GM o tom ví a předá to pomocníkovi.`;
+      case "de":
+        return `Dein GM weiß davon und gibt es einem Helfer.`;
+      case "es":
+        return `Tu GM lo sabe y se lo da a un ayudante.`;
+      case "fr":
+        return `Votre GM est au courant et le confie à un assistant.`;
+      case "ja":
+        return `GMが受け取り、ヘルパーに渡します。`;
+      case "ko":
+        return `GM이 알고 있고 도우미에게 맡겨요.`;
+      case "pl":
+        return `Twój GM o tym wie i przekaże to pomocnikowi.`;
+      case "pt-BR":
+        return `Seu GM já sabe e passa para um ajudante.`;
+      case "ru":
+        return `Ваш GM знает об этом и передаст помощнику.`;
+      case "vi":
+        return `GM của bạn đã biết và sẽ giao cho một trợ thủ.`;
+      case "zh-Hans":
+        return `你的 GM 已经知道，会交给一位帮手。`;
+      case "zh-Hant":
+        return `你的 GM 已經知道，會交給一位幫手。`;
+      case "en-XA":
+        return `[Ýöûŕ ĜṀ ķñöŵš áƀöûţ îţ áñð ĝîṽéš îţ ţö á ĥéļþéŕ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your GM knows about it and gives it to a helper.‬`;
+    }
+    return `Your GM knows about it and gives it to a helper.`;
   }
   function storyBackPlain() {
     switch (currentLanguage()) {
@@ -372875,41 +375084,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Back‬`;
     }
     return `Back`;
-  }
-  function storyBackWorld() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `العودة إلى العالم`;
-      case "cs":
-        return `Zpět do světa`;
-      case "de":
-        return `Zurück zur Welt`;
-      case "es":
-        return `Volver al mundo`;
-      case "fr":
-        return `Retour au monde`;
-      case "ja":
-        return `世界に戻る`;
-      case "ko":
-        return `세계로 돌아가기`;
-      case "pl":
-        return `Wróć do świata`;
-      case "pt-BR":
-        return `Voltar ao mundo`;
-      case "ru":
-        return `Назад к миру`;
-      case "vi":
-        return `Về thế giới`;
-      case "zh-Hans":
-        return `返回世界`;
-      case "zh-Hant":
-        return `返回世界`;
-      case "en-XA":
-        return `[Ɓáçķ ţö ţĥé ŵöŕļð ~~~~~~]`;
-      case "ar-XB":
-        return `‮Back to the world‬`;
-    }
-    return `Back to the world`;
   }
   function storyBeats() {
     switch (currentLanguage()) {
@@ -372980,6 +375154,601 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮One moment on each line.‬`;
     }
     return `One moment on each line.`;
+  }
+  function storyBefore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبل هذا`;
+      case "cs":
+        return `Předtím`;
+      case "de":
+        return `Davor`;
+      case "es":
+        return `Antes`;
+      case "fr":
+        return `Avant`;
+      case "ja":
+        return `この前`;
+      case "ko":
+        return `이전`;
+      case "pl":
+        return `Przedtem`;
+      case "pt-BR":
+        return `Antes disto`;
+      case "ru":
+        return `До этого`;
+      case "vi":
+        return `Trước đó`;
+      case "zh-Hans":
+        return `在这之前`;
+      case "zh-Hant":
+        return `在這之前`;
+      case "en-XA":
+        return `[Ɓéƒöŕé ţĥîš ~~~~]`;
+      case "ar-XB":
+        return `‮Before this‬`;
+    }
+    return `Before this`;
+  }
+  function storyBegin() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من أين تريد أن تبدأ؟`;
+      case "cs":
+        return `Kde chcete začít?`;
+      case "de":
+        return `Wo möchtest du anfangen?`;
+      case "es":
+        return `¿Por dónde quieres empezar?`;
+      case "fr":
+        return `Par où voulez-vous commencer ?`;
+      case "ja":
+        return `どこから始めますか？`;
+      case "ko":
+        return `어디에서 시작할까요?`;
+      case "pl":
+        return `Od czego chcesz zacząć?`;
+      case "pt-BR":
+        return `Por onde você quer começar?`;
+      case "ru":
+        return `С чего хотите начать?`;
+      case "vi":
+        return `Bạn muốn bắt đầu từ đâu?`;
+      case "zh-Hans":
+        return `你想从哪里开始？`;
+      case "zh-Hant":
+        return `你想從哪裡開始？`;
+      case "en-XA":
+        return `[Ŵĥéŕé ðö ýöû ŵáñţ ţö ƀéĝîñ? ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where do you want to begin?‬`;
+    }
+    return `Where do you want to begin?`;
+  }
+  function storyBeginAnywhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا ترتيب هنا. ابدأ بما في رأسك الآن.`;
+      case "cs":
+        return `Nic tu nemá pořadí. Začněte tím, co máte právě v hlavě.`;
+      case "de":
+        return `Hier hat nichts eine Reihenfolge. Fang mit dem an, was du gerade im Kopf hast.`;
+      case "es":
+        return `Aquí nada tiene orden. Empieza con lo que tienes ahora en la cabeza.`;
+      case "fr":
+        return `Ici, rien n’a d’ordre. Commencez par ce que vous avez en tête.`;
+      case "ja":
+        return `ここに順番はありません。今、頭にあるものから始めましょう。`;
+      case "ko":
+        return `여기에는 순서가 없어요. 지금 머릿속에 있는 것부터 시작하세요.`;
+      case "pl":
+        return `Nic tu nie ma kolejności. Zacznij od tego, co masz teraz w głowie.`;
+      case "pt-BR":
+        return `Nada aqui tem ordem. Comece com o que está na sua cabeça agora.`;
+      case "ru":
+        return `Порядка здесь нет. Начните с того, что у вас сейчас в голове.`;
+      case "vi":
+        return `Ở đây không có thứ tự. Hãy bắt đầu với điều đang có trong đầu bạn.`;
+      case "zh-Hans":
+        return `这里没有先后顺序。从你现在脑子里有的开始。`;
+      case "zh-Hant":
+        return `這裡沒有先後順序。從你現在腦子裡有的開始。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ĥáš áñ öŕðéŕ ĥéŕé. Šţáŕţ ŵîţĥ ŵĥáţ îš îñ ýöûŕ ĥéáð ñöŵ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing has an order here. Start with what is in your head now.‬`;
+    }
+    return `Nothing has an order here. Start with what is in your head now.`;
+  }
+  function storyBeginEnd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعرف كيف تنتهي.`;
+      case "cs":
+        return `Vím, jak to skončí.`;
+      case "de":
+        return `Ich weiß, wie es endet.`;
+      case "es":
+        return `Sé cómo termina.`;
+      case "fr":
+        return `Je sais comment ça finit.`;
+      case "ja":
+        return `終わり方が決まっている。`;
+      case "ko":
+        return `어떻게 끝나는지 알아요.`;
+      case "pl":
+        return `Wiem, jak się kończy.`;
+      case "pt-BR":
+        return `Eu sei como termina.`;
+      case "ru":
+        return `Я знаю, чем всё кончится.`;
+      case "vi":
+        return `Tôi biết nó kết thúc thế nào.`;
+      case "zh-Hans":
+        return `我知道它怎样结束。`;
+      case "zh-Hant":
+        return `我知道它怎樣結束。`;
+      case "en-XA":
+        return `[Î ķñöŵ ĥöŵ îţ éñðš. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮I know how it ends.‬`;
+    }
+    return `I know how it ends.`;
+  }
+  function storyBeginFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعرف كيف تبدأ.`;
+      case "cs":
+        return `Vím, jak to začne.`;
+      case "de":
+        return `Ich weiß, wie es anfängt.`;
+      case "es":
+        return `Sé cómo empieza.`;
+      case "fr":
+        return `Je sais comment ça commence.`;
+      case "ja":
+        return `始まり方が決まっている。`;
+      case "ko":
+        return `어떻게 시작하는지 알아요.`;
+      case "pl":
+        return `Wiem, jak się zaczyna.`;
+      case "pt-BR":
+        return `Eu sei como começa.`;
+      case "ru":
+        return `Я знаю, как всё начинается.`;
+      case "vi":
+        return `Tôi biết nó bắt đầu thế nào.`;
+      case "zh-Hans":
+        return `我知道它怎样开始。`;
+      case "zh-Hant":
+        return `我知道它怎樣開始。`;
+      case "en-XA":
+        return `[Î ķñöŵ ĥöŵ îţ ƀéĝîñš. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮I know how it begins.‬`;
+    }
+    return `I know how it begins.`;
+  }
+  function storyBeginLine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمتد قصتك من الفصل 1 إلى النهاية. ابدأ من أي موضع على الخط، واملأ الباقي لاحقًا.`;
+      case "cs":
+        return `Váš příběh vede od kapitoly 1 až na konec. Začněte kdekoli na linii a zbytek doplňte později.`;
+      case "de":
+        return `Deine Geschichte läuft von Kapitel 1 bis zum Ende. Fang an einer beliebigen Stelle an und fülle den Rest später.`;
+      case "es":
+        return `Tu historia va del capítulo 1 al final. Empieza en cualquier punto y completa el resto después.`;
+      case "fr":
+        return `Votre histoire va du chapitre 1 à la fin. Commencez n’importe où sur la ligne et remplissez le reste plus tard.`;
+      case "ja":
+        return `物語は第1章から結末まで続きます。線の上のどこからでも始めて、残りはあとで埋められます。`;
+      case "ko":
+        return `이야기는 1장부터 결말까지 이어져요. 어디서든 시작하고 나머지는 나중에 채우세요.`;
+      case "pl":
+        return `Twoja historia biegnie od rozdziału 1 do końca. Zacznij w dowolnym miejscu, a resztę uzupełnij później.`;
+      case "pt-BR":
+        return `Sua história vai do capítulo 1 até o fim. Comece em qualquer ponto e preencha o resto depois.`;
+      case "ru":
+        return `Ваша история идёт от главы 1 до конца. Начните с любого места, а остальное заполните потом.`;
+      case "vi":
+        return `Câu chuyện đi từ Chương 1 đến kết thúc. Bắt đầu ở bất kỳ chỗ nào trên dòng, rồi điền phần còn lại sau.`;
+      case "zh-Hans":
+        return `你的故事从第 1 章一直到结局。从线上任何位置开始，其余的以后再填。`;
+      case "zh-Hant":
+        return `你的故事從第 1 章一直到結局。從線上任何位置開始，其餘的之後再填。`;
+      case "en-XA":
+        return `[Ýöûŕ šţöŕý ŕûñš ƒŕöɱ Çĥáþţéŕ 1 ţö ţĥé éñð. Šţáŕţ áţ áñý þļáçé öñ ţĥé ļîñé, áñð ƒîļļ ţĥé ŕéšţ ļáţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your story runs from Chapter 1 to the end. Start at any place on the line, and fill the rest later.‬`;
+    }
+    return `Your story runs from Chapter 1 to the end. Start at any place on the line, and fill the rest later.`;
+  }
+  function storyBeginLore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شيء للعثور عليه`;
+      case "cs":
+        return `Něco k nalezení`;
+      case "de":
+        return `Etwas zum Finden`;
+      case "es":
+        return `Algo por encontrar`;
+      case "fr":
+        return `Une chose à trouver`;
+      case "ja":
+        return `見つけるもの`;
+      case "ko":
+        return `찾을 것`;
+      case "pl":
+        return `Coś do znalezienia`;
+      case "pt-BR":
+        return `Algo para encontrar`;
+      case "ru":
+        return `Находка`;
+      case "vi":
+        return `Thứ để tìm`;
+      case "zh-Hans":
+        return `可以发现的东西`;
+      case "zh-Hant":
+        return `可以發現的東西`;
+      case "en-XA":
+        return `[Šöɱéţĥîñĝ ţö ƒîñð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Something to find‬`;
+    }
+    return `Something to find`;
+  }
+  function storyBeginLoreAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لدي كتاب أو رسالة أو سر قديم.`;
+      case "cs":
+        return `Mám knihu, dopis nebo staré tajemství.`;
+      case "de":
+        return `Ich habe ein Buch, einen Brief oder ein altes Geheimnis.`;
+      case "es":
+        return `Tengo un libro, una carta o un viejo secreto.`;
+      case "fr":
+        return `J’ai un livre, une lettre ou un vieux secret.`;
+      case "ja":
+        return `本、手紙、古い秘密がある。`;
+      case "ko":
+        return `책이나 편지, 오래된 비밀이 있어요.`;
+      case "pl":
+        return `Mam książkę, list albo stary sekret.`;
+      case "pt-BR":
+        return `Tenho um livro, uma carta ou um velho segredo.`;
+      case "ru":
+        return `У меня есть книга, письмо или старый секрет.`;
+      case "vi":
+        return `Tôi có một cuốn sách, lá thư hoặc bí mật cũ.`;
+      case "zh-Hans":
+        return `我有一本书、一封信或一个古老的秘密。`;
+      case "zh-Hant":
+        return `我有一本書、一封信或一個古老的祕密。`;
+      case "en-XA":
+        return `[Î ĥáṽé á ƀööķ, á ļéţţéŕ öŕ áñ öļð šéçŕéţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I have a book, a letter or an old secret.‬`;
+    }
+    return `I have a book, a letter or an old secret.`;
+  }
+  function storyBeginMiddle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعرف لحظة ما، أو لدي «ماذا لو».`;
+      case "cs":
+        return `Znám jeden okamžik nebo mám „co kdyby“.`;
+      case "de":
+        return `Ich kenne einen Moment oder habe ein „Was wäre, wenn“.`;
+      case "es":
+        return `Conozco un momento, o tengo un «¿y si…?».`;
+      case "fr":
+        return `Je connais un moment, ou j’ai un « et si ».`;
+      case "ja":
+        return `ある場面や「もしも」がある。`;
+      case "ko":
+        return `어떤 순간이나 “만약에”가 있어요.`;
+      case "pl":
+        return `Znam jakąś chwilę albo mam „co by było, gdyby”.`;
+      case "pt-BR":
+        return `Conheço um momento, ou tenho um “e se”.`;
+      case "ru":
+        return `Я знаю один момент, или у меня есть «а что, если».`;
+      case "vi":
+        return `Tôi biết một khoảnh khắc, hoặc có một câu “nếu như”.`;
+      case "zh-Hans":
+        return `我知道某个瞬间，或有一个“如果……”。`;
+      case "zh-Hant":
+        return `我知道某個瞬間，或有一個「如果……」。`;
+      case "en-XA":
+        return `[Î ķñöŵ á ɱöɱéñţ, öŕ Î ĥáṽé á “ŵĥáţ îƒ”. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I know a moment, or I have a “what if”.‬`;
+    }
+    return `I know a moment, or I have a “what if”.`;
+  }
+  function storyBeginNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس لدي شيء بعد`;
+      case "cs":
+        return `Zatím nemám nic`;
+      case "de":
+        return `Ich habe noch nichts`;
+      case "es":
+        return `Aún no tengo nada`;
+      case "fr":
+        return `Je n’ai encore rien`;
+      case "ja":
+        return `まだ何もない`;
+      case "ko":
+        return `아직 아무것도 없어요`;
+      case "pl":
+        return `Nie mam jeszcze nic`;
+      case "pt-BR":
+        return `Ainda não tenho nada`;
+      case "ru":
+        return `У меня пока ничего нет`;
+      case "vi":
+        return `Tôi chưa có gì`;
+      case "zh-Hans":
+        return `我还什么都没有`;
+      case "zh-Hant":
+        return `我還什麼都沒有`;
+      case "en-XA":
+        return `[Î ĥáṽé ñöţĥîñĝ ýéţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮I have nothing yet‬`;
+    }
+    return `I have nothing yet`;
+  }
+  function storyBeginOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا قصة بعد؟ ابدأ بما لديك`;
+      case "cs":
+        return `Ještě nemáte příběh? Začněte tím, co máte`;
+      case "de":
+        return `Noch keine Geschichte? Fang mit dem an, was du hast`;
+      case "es":
+        return `¿Aún sin historia? Empieza con lo que tienes`;
+      case "fr":
+        return `Pas encore d’histoire ? Commencez avec ce que vous avez`;
+      case "ja":
+        return `まだ物語がない？ あるものから始めましょう`;
+      case "ko":
+        return `아직 이야기가 없나요? 있는 것부터 시작하세요`;
+      case "pl":
+        return `Nie masz jeszcze historii? Zacznij od tego, co masz`;
+      case "pt-BR":
+        return `Ainda sem história? Comece com o que você tem`;
+      case "ru":
+        return `Истории ещё нет? Начните с того, что есть`;
+      case "vi":
+        return `Chưa có câu chuyện? Bắt đầu với thứ bạn có`;
+      case "zh-Hans":
+        return `还没有故事？从你有的开始`;
+      case "zh-Hant":
+        return `還沒有故事？從你有的開始`;
+      case "en-XA":
+        return `[Ñö šţöŕý ýéţ? Ɓéĝîñ ŵîţĥ ŵĥáţ ýöû ĥáṽé ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No story yet? Begin with what you have‬`;
+    }
+    return `No story yet? Begin with what you have`;
+  }
+  function storyBeginPerson() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شخص ما`;
+      case "cs":
+        return `Někdo`;
+      case "de":
+        return `Jemand`;
+      case "es":
+        return `Alguien`;
+      case "fr":
+        return `Quelqu’un`;
+      case "ja":
+        return `誰か`;
+      case "ko":
+        return `누군가`;
+      case "pl":
+        return `Ktoś`;
+      case "pt-BR":
+        return `Alguém`;
+      case "ru":
+        return `Кто-то`;
+      case "vi":
+        return `Một người nào đó`;
+      case "zh-Hans":
+        return `某个人`;
+      case "zh-Hant":
+        return `某個人`;
+      case "en-XA":
+        return `[Šöɱéƀöðý ~~~]`;
+      case "ar-XB":
+        return `‮Somebody‬`;
+    }
+    return `Somebody`;
+  }
+  function storyBeginPersonAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أستطيع أن أتخيل شخصًا.`;
+      case "cs":
+        return `Dokážu si představit nějakou osobu.`;
+      case "de":
+        return `Ich kann mir eine Person vorstellen.`;
+      case "es":
+        return `Puedo imaginar a una persona.`;
+      case "fr":
+        return `J’imagine bien une personne.`;
+      case "ja":
+        return `人物が思い浮かんでいる。`;
+      case "ko":
+        return `떠오르는 인물이 있어요.`;
+      case "pl":
+        return `Widzę w myślach jakąś osobę.`;
+      case "pt-BR":
+        return `Consigo imaginar uma pessoa.`;
+      case "ru":
+        return `Я представляю себе человека.`;
+      case "vi":
+        return `Tôi hình dung được một người.`;
+      case "zh-Hans":
+        return `我能想象出一个人。`;
+      case "zh-Hant":
+        return `我能想像出一個人。`;
+      case "en-XA":
+        return `[Î çáñ þîçţûŕé á þéŕšöñ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I can picture a person.‬`;
+    }
+    return `I can picture a person.`;
+  }
+  function storyBeginPlace() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عالم`;
+      case "cs":
+        return `Svět`;
+      case "de":
+        return `Eine Welt`;
+      case "es":
+        return `Un mundo`;
+      case "fr":
+        return `Un monde`;
+      case "ja":
+        return `世界`;
+      case "ko":
+        return `세계`;
+      case "pl":
+        return `Świat`;
+      case "pt-BR":
+        return `Um mundo`;
+      case "ru":
+        return `Мир`;
+      case "vi":
+        return `Một thế giới`;
+      case "zh-Hans":
+        return `一个世界`;
+      case "zh-Hant":
+        return `一個世界`;
+      case "en-XA":
+        return `[Å ŵöŕļð ~~~]`;
+      case "ar-XB":
+        return `‮A world‬`;
+    }
+    return `A world`;
+  }
+  function storyBeginPlaceAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لدي مكان أو زمن أو قاعدة غريبة.`;
+      case "cs":
+        return `Mám místo, dobu nebo zvláštní pravidlo.`;
+      case "de":
+        return `Ich habe einen Ort, eine Zeit oder eine seltsame Regel.`;
+      case "es":
+        return `Tengo un lugar, una época o una regla extraña.`;
+      case "fr":
+        return `J’ai un lieu, une époque ou une règle étrange.`;
+      case "ja":
+        return `場所、時代、不思議なルールがある。`;
+      case "ko":
+        return `장소나 시대, 이상한 규칙이 있어요.`;
+      case "pl":
+        return `Mam miejsce, czas albo dziwną zasadę.`;
+      case "pt-BR":
+        return `Tenho um lugar, uma época ou uma regra estranha.`;
+      case "ru":
+        return `У меня есть место, время или странное правило.`;
+      case "vi":
+        return `Tôi có một nơi, một thời đại hoặc một luật kỳ lạ.`;
+      case "zh-Hans":
+        return `我有一个地点、一个时代或一条奇怪的规则。`;
+      case "zh-Hant":
+        return `我有一個地點、一個時代或一條奇怪的規則。`;
+      case "en-XA":
+        return `[Î ĥáṽé á þļáçé, á ţîɱé öŕ á šţŕáñĝé ŕûļé. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I have a place, a time or a strange rule.‬`;
+    }
+    return `I have a place, a time or a strange rule.`;
+  }
+  function storyBeginText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتبتها من قبل`;
+      case "cs":
+        return `Už to mám napsané`;
+      case "de":
+        return `Ich habe sie schon geschrieben`;
+      case "es":
+        return `Ya la escribí`;
+      case "fr":
+        return `Je l’ai déjà écrite`;
+      case "ja":
+        return `もう書いてある`;
+      case "ko":
+        return `이미 써 둔 글이 있어요`;
+      case "pl":
+        return `Mam już gotowy tekst`;
+      case "pt-BR":
+        return `Já escrevi`;
+      case "ru":
+        return `У меня уже есть текст`;
+      case "vi":
+        return `Tôi đã viết sẵn rồi`;
+      case "zh-Hans":
+        return `我已经写好了`;
+      case "zh-Hant":
+        return `我已經寫好了`;
+      case "en-XA":
+        return `[Î ŵŕöţé îţ áļŕéáðý ~~~~~~]`;
+      case "ar-XB":
+        return `‮I wrote it already‬`;
+    }
+    return `I wrote it already`;
+  }
+  function storyBeginsHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبدأ قصتك هنا.`;
+      case "cs":
+        return `Tady váš příběh začíná.`;
+      case "de":
+        return `Deine Geschichte beginnt hier.`;
+      case "es":
+        return `Tu historia empieza aquí.`;
+      case "fr":
+        return `Votre histoire commence ici.`;
+      case "ja":
+        return `物語はここから始まります。`;
+      case "ko":
+        return `이야기가 여기서 시작돼요.`;
+      case "pl":
+        return `Tu zaczyna się twoja historia.`;
+      case "pt-BR":
+        return `Sua história começa aqui.`;
+      case "ru":
+        return `Ваша история начинается здесь.`;
+      case "vi":
+        return `Câu chuyện của bạn bắt đầu ở đây.`;
+      case "zh-Hans":
+        return `你的故事从这里开始。`;
+      case "zh-Hant":
+        return `你的故事從這裡開始。`;
+      case "en-XA":
+        return `[Ýöûŕ šţöŕý ƀéĝîñš ĥéŕé. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your story begins here.‬`;
+    }
+    return `Your story begins here.`;
   }
   function storyBelieved() {
     switch (currentLanguage()) {
@@ -373086,41 +375855,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `HeyGM found a good spot for these in your words.`;
   }
-  function storyBoard() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `المشاهد`;
-      case "cs":
-        return `Scény`;
-      case "de":
-        return `Szenen`;
-      case "es":
-        return `Escenas`;
-      case "fr":
-        return `Scènes`;
-      case "ja":
-        return `場面`;
-      case "ko":
-        return `장면`;
-      case "pl":
-        return `Sceny`;
-      case "pt-BR":
-        return `Cenas`;
-      case "ru":
-        return `Сцены`;
-      case "vi":
-        return `Cảnh`;
-      case "zh-Hans":
-        return `场景`;
-      case "zh-Hant":
-        return `場景`;
-      case "en-XA":
-        return `[Šçéñéš ~~]`;
-      case "ar-XB":
-        return `‮Scenes‬`;
-    }
-    return `Scenes`;
-  }
   function storyBody() {
     switch (currentLanguage()) {
       case "ar":
@@ -373155,6 +375889,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮About this page‬`;
     }
     return `About this page`;
+  }
+  function storyBuildsNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبنيه مساعد الآن.`;
+      case "cs":
+        return `Pomocník to právě vytváří.`;
+      case "de":
+        return `Ein Helfer baut es gerade.`;
+      case "es":
+        return `Un ayudante lo está creando ahora.`;
+      case "fr":
+        return `Un assistant le construit en ce moment.`;
+      case "ja":
+        return `ヘルパーが今作っています。`;
+      case "ko":
+        return `도우미가 지금 만들고 있어요.`;
+      case "pl":
+        return `Pomocnik właśnie to tworzy.`;
+      case "pt-BR":
+        return `Um ajudante está criando isso agora.`;
+      case "ru":
+        return `Помощник сейчас это делает.`;
+      case "vi":
+        return `Một trợ thủ đang làm việc này.`;
+      case "zh-Hans":
+        return `一位帮手正在制作。`;
+      case "zh-Hant":
+        return `一位幫手正在製作。`;
+      case "en-XA":
+        return `[Å ĥéļþéŕ ƀûîļðš îţ ñöŵ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A helper builds it now.‬`;
+    }
+    return `A helper builds it now.`;
   }
   function storyCanFind() {
     switch (currentLanguage()) {
@@ -374212,40 +376981,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `New people`;
   }
-  function storyChangeTools() {
+  function storyChangeParts() {
     switch (currentLanguage()) {
       case "ar":
-        return `تغيير الأدوات`;
+        return `تغيير الأجزاء`;
       case "cs":
-        return `Změnit nástroje`;
+        return `Změnit části`;
       case "de":
-        return `Werkzeuge ändern`;
+        return `Teile ändern`;
       case "es":
-        return `Cambiar herramientas`;
+        return `Cambiar partes`;
       case "fr":
-        return `Changer les outils`;
+        return `Changer les parties`;
       case "ja":
-        return `道具を変える`;
+        return `パーツを変更`;
       case "ko":
-        return `도구 바꾸기`;
+        return `구성 바꾸기`;
       case "pl":
-        return `Zmień narzędzia`;
+        return `Zmień części`;
       case "pt-BR":
-        return `Mudar ferramentas`;
+        return `Mudar partes`;
       case "ru":
-        return `Сменить инструменты`;
+        return `Изменить части`;
       case "vi":
-        return `Đổi công cụ`;
+        return `Đổi các phần`;
       case "zh-Hans":
-        return `更换工具`;
+        return `更改部分`;
       case "zh-Hant":
-        return `更換工具`;
+        return `變更部分`;
       case "en-XA":
-        return `[Çĥáñĝé ţööļš ~~~~]`;
+        return `[Çĥáñĝé þáŕţš ~~~~]`;
       case "ar-XB":
-        return `‮Change tools‬`;
+        return `‮Change parts‬`;
     }
-    return `Change tools`;
+    return `Change parts`;
   }
   function storyChanged() {
     switch (currentLanguage()) {
@@ -374281,41 +377050,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You changed this page. Helpers still follow the version you approved before.‬`;
     }
     return `You changed this page. Helpers still follow the version you approved before.`;
-  }
-  function storyChapterEmpty() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا مشاهد في هذا الفصل بعد.`;
-      case "cs":
-        return `V této kapitole zatím nejsou scény.`;
-      case "de":
-        return `In diesem Kapitel gibt es noch keine Szenen.`;
-      case "es":
-        return `Este capítulo aún no tiene escenas.`;
-      case "fr":
-        return `Pas encore de scène dans ce chapitre.`;
-      case "ja":
-        return `この章にはまだシーンがありません。`;
-      case "ko":
-        return `이 장에는 아직 장면이 없어요.`;
-      case "pl":
-        return `W tym rozdziale nie ma jeszcze scen.`;
-      case "pt-BR":
-        return `Este capítulo ainda não tem cenas.`;
-      case "ru":
-        return `В этой главе пока нет сцен.`;
-      case "vi":
-        return `Chương này chưa có cảnh nào.`;
-      case "zh-Hans":
-        return `这一章还没有场景。`;
-      case "zh-Hant":
-        return `這一章還沒有場景。`;
-      case "en-XA":
-        return `[Ñö šçéñéš îñ ţĥîš çĥáþţéŕ ýéţ. ~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮No scenes in this chapter yet.‬`;
-    }
-    return `No scenes in this chapter yet.`;
   }
   function storyChapterNumber(input2) {
     const number2 = input2.number;
@@ -375187,6 +377921,321 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Because of these words: “${words2}”`;
   }
+  function storyDealAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توزيع من جديد`;
+      case "cs":
+        return `Rozdat znovu`;
+      case "de":
+        return `Neu mischen`;
+      case "es":
+        return `Repartir de nuevo`;
+      case "fr":
+        return `Redistribuer`;
+      case "ja":
+        return `配り直す`;
+      case "ko":
+        return `다시 뽑기`;
+      case "pl":
+        return `Rozdaj ponownie`;
+      case "pt-BR":
+        return `Sortear de novo`;
+      case "ru":
+        return `Раздать снова`;
+      case "vi":
+        return `Chia lại`;
+      case "zh-Hans":
+        return `重新发牌`;
+      case "zh-Hant":
+        return `重新發牌`;
+      case "en-XA":
+        return `[Ðéáļ áĝáîñ ~~~~]`;
+      case "ar-XB":
+        return `‮Deal again‬`;
+    }
+    return `Deal again`;
+  }
+  function storyDealBody() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `احتفظ بما يعجبك ووزّع من جديد. أي قصة تختبئ هنا؟`;
+      case "cs":
+        return `Nechte si, co se vám líbí, a rozdejte znovu. Jaký příběh se tu skrývá?`;
+      case "de":
+        return `Behalte, was dir gefällt, und misch neu. Welche Geschichte steckt darin?`;
+      case "es":
+        return `Conserva lo que te guste y reparte de nuevo. ¿Qué historia se esconde aquí?`;
+      case "fr":
+        return `Gardez ce qui vous plaît et redistribuez. Quelle histoire se cache ici ?`;
+      case "ja":
+        return `気に入ったものを残して配り直します。どんな物語が隠れていますか？`;
+      case "ko":
+        return `마음에 드는 것은 남기고 다시 뽑으세요. 어떤 이야기가 숨어 있나요?`;
+      case "pl":
+        return `Zachowaj te, które ci się podobają, i rozdaj ponownie. Jaka historia się tu kryje?`;
+      case "pt-BR":
+        return `Mantenha o que gostar e sorteie de novo. Que história se esconde aqui?`;
+      case "ru":
+        return `Оставьте то, что нравится, и раздайте снова. Какая история здесь прячется?`;
+      case "vi":
+        return `Giữ những ý bạn thích rồi chia lại. Câu chuyện nào đang ẩn ở đây?`;
+      case "zh-Hans":
+        return `留下喜欢的，再重新发牌。这里藏着什么故事？`;
+      case "zh-Hant":
+        return `留下喜歡的，再重新發牌。這裡藏著什麼故事？`;
+      case "en-XA":
+        return `[Ķééþ ţĥé öñéš ýöû ļîķé áñð ðéáļ áĝáîñ. Ŵĥáţ šţöŕý îš ĥîðîñĝ ĥéŕé? ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep the ones you like and deal again. What story is hiding here?‬`;
+    }
+    return `Keep the ones you like and deal again. What story is hiding here?`;
+  }
+  function storyDealHappens() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شيء يحدث`;
+      case "cs":
+        return `Něco, co se stane`;
+      case "de":
+        return `Etwas, das passiert`;
+      case "es":
+        return `Algo que pasa`;
+      case "fr":
+        return `Un événement`;
+      case "ja":
+        return `出来事`;
+      case "ko":
+        return `일어나는 일`;
+      case "pl":
+        return `Coś, co się dzieje`;
+      case "pt-BR":
+        return `Algo que acontece`;
+      case "ru":
+        return `Что-то происходит`;
+      case "vi":
+        return `Điều gì đó xảy ra`;
+      case "zh-Hans":
+        return `发生的事`;
+      case "zh-Hant":
+        return `發生的事`;
+      case "en-XA":
+        return `[Šöɱéţĥîñĝ ţĥáţ ĥáþþéñš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Something that happens‬`;
+    }
+    return `Something that happens`;
+  }
+  function storyDealKept() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محتفظ به`;
+      case "cs":
+        return `Ponecháno`;
+      case "de":
+        return `Behalten`;
+      case "es":
+        return `Conservado`;
+      case "fr":
+        return `Gardé`;
+      case "ja":
+        return `残した`;
+      case "ko":
+        return `남김`;
+      case "pl":
+        return `Zachowane`;
+      case "pt-BR":
+        return `Mantido`;
+      case "ru":
+        return `Оставлено`;
+      case "vi":
+        return `Đã giữ`;
+      case "zh-Hans":
+        return `已留下`;
+      case "zh-Hant":
+        return `已留下`;
+      case "en-XA":
+        return `[Ķéþţ ~~]`;
+      case "ar-XB":
+        return `‮Kept‬`;
+    }
+    return `Kept`;
+  }
+  function storyDealTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ثلاث أفكار لم تلتقِ قط`;
+      case "cs":
+        return `Tři nápady, které se nikdy nepotkaly`;
+      case "de":
+        return `Drei Ideen, die sich nie begegnet sind`;
+      case "es":
+        return `Tres ideas que no se conocían`;
+      case "fr":
+        return `Trois idées qui ne se connaissent pas`;
+      case "ja":
+        return `出会ったことのない3つのアイデア`;
+      case "ko":
+        return `만난 적 없는 세 가지 아이디어`;
+      case "pl":
+        return `Trzy pomysły, które się nie znały`;
+      case "pt-BR":
+        return `Três ideias que nunca se encontraram`;
+      case "ru":
+        return `Три идеи, которые не встречались`;
+      case "vi":
+        return `Ba ý tưởng chưa từng gặp nhau`;
+      case "zh-Hans":
+        return `三个从未相遇的想法`;
+      case "zh-Hant":
+        return `三個從未相遇的想法`;
+      case "en-XA":
+        return `[Ţĥŕéé îðéáš ţĥáţ ñéṽéŕ ɱéţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Three ideas that never met‬`;
+    }
+    return `Three ideas that never met`;
+  }
+  function storyDealTrouble() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أخذ أحدهم كل الأصوات|تُظهر الخريطة غرفة غير موجودة|الفائز لا يُرى مرة أخرى|كل صباح يبدأ كل شيء من جديد|تصل رسالة من الغد`;
+      case "cs":
+        return `Někdo vzal všechny zvuky|Mapa ukazuje místnost, která tam není|Vítěze už nikdo nikdy neuvidí|Každé ráno to začíná znovu|Přijde dopis ze zítřka`;
+      case "de":
+        return `Jemand hat alle Geräusche gestohlen|Die Karte zeigt einen Raum, den es nicht gibt|Wer gewinnt, wird nie wieder gesehen|Jeden Morgen beginnt es von vorn|Ein Brief kommt von morgen`;
+      case "es":
+        return `Alguien se llevó todos los sonidos|El mapa muestra una sala que no está|A quien gana no se le vuelve a ver|Todo empieza de nuevo cada mañana|Llega una carta de mañana`;
+      case "fr":
+        return `Quelqu’un a pris tous les sons|La carte montre une pièce qui n’existe pas|On ne revoit jamais le gagnant|Tout recommence chaque matin|Une lettre arrive de demain`;
+      case "ja":
+        return `誰かがすべての音を奪った|地図に、存在しない部屋がある|勝者は二度と姿を見せない|毎朝、同じことがまた始まる|明日から手紙が届く`;
+      case "ko":
+        return `누군가 모든 소리를 가져갔다|지도에 없는 방이 그려져 있다|이긴 사람은 다시는 보이지 않는다|매일 아침 다시 시작된다|내일에서 편지가 온다`;
+      case "pl":
+        return `Ktoś zabrał wszystkie dźwięki|Mapa pokazuje pokój, którego nie ma|Zwycięzcy nikt już nigdy nie widzi|Każdego ranka wszystko zaczyna się od nowa|Przychodzi list z jutra`;
+      case "pt-BR":
+        return `Alguém levou todos os sons|O mapa mostra uma sala que não está lá|Quem vence nunca mais é visto|Tudo recomeça a cada manhã|Chega uma carta de amanhã`;
+      case "ru":
+        return `Кто-то забрал все звуки|На карте есть комната, которой нет|Победителя больше никто не видит|Каждое утро всё начинается заново|Приходит письмо из завтра`;
+      case "vi":
+        return `Ai đó đã lấy hết âm thanh|Bản đồ có một căn phòng không tồn tại|Người thắng không bao giờ được thấy lại|Mỗi sáng mọi thứ lại bắt đầu từ đầu|Một lá thư đến từ ngày mai`;
+      case "zh-Hans":
+        return `有人带走了所有声音|地图上有一间不存在的房间|赢家再也没人见过|每天早晨一切重新开始|一封来自明天的信`;
+      case "zh-Hant":
+        return `有人帶走了所有聲音|地圖上有一間不存在的房間|贏家再也沒人見過|每天早晨一切重新開始|一封來自明天的信`;
+      case "en-XA":
+        return `[Šöɱéƀöðý ţööķ áļļ ţĥé šöûñð|Ţĥé ɱáþ šĥöŵš á ŕööɱ ţĥáţ îš ñöţ ţĥéŕé|Ţĥé ŵîññéŕ îš ñéṽéŕ šééñ áĝáîñ|Îţ šţáŕţš áĝáîñ éṽéŕý ɱöŕñîñĝ|Å ļéţţéŕ áŕŕîṽéš ƒŕöɱ ţöɱöŕŕöŵ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Somebody took all the sound|The map shows a room that is not there|The winner is never seen again|It starts again every morning|A letter arrives from tomorrow‬`;
+    }
+    return `Somebody took all the sound|The map shows a room that is not there|The winner is never seen again|It starts again every morning|A letter arrives from tomorrow`;
+  }
+  function storyDealUse() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البدء بهذه`;
+      case "cs":
+        return `Začít s těmito`;
+      case "de":
+        return `Damit anfangen`;
+      case "es":
+        return `Empezar con estas`;
+      case "fr":
+        return `Commencer avec ça`;
+      case "ja":
+        return `これで始める`;
+      case "ko":
+        return `이것으로 시작`;
+      case "pl":
+        return `Zacznij od tych`;
+      case "pt-BR":
+        return `Começar com estas`;
+      case "ru":
+        return `Начать с этих`;
+      case "vi":
+        return `Bắt đầu với những ý này`;
+      case "zh-Hans":
+        return `从这些开始`;
+      case "zh-Hant":
+        return `從這些開始`;
+      case "en-XA":
+        return `[Šţáŕţ ŵîţĥ ţĥéšé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Start with these‬`;
+    }
+    return `Start with these`;
+  }
+  function storyDealWhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مدينة تتحرك كل يوم|محطة على حافة الفضاء|قرية تحت الثلج|مدينة ملاهٍ بعد الإغلاق|جزيرة فيها متجر واحد`;
+      case "cs":
+        return `Město, které se každý den přesune|Stanice na okraji vesmíru|Vesnice pod sněhem|Zábavní park po zavírací době|Ostrov s jediným obchodem`;
+      case "de":
+        return `Eine Stadt, die jeden Tag wandert|Eine Station am Rand des Weltalls|Ein Dorf unter dem Schnee|Ein Freizeitpark nach Ladenschluss|Eine Insel mit einem einzigen Laden`;
+      case "es":
+        return `Una ciudad que se mueve cada día|Una estación al borde del espacio|Un pueblo bajo la nieve|Un parque de atracciones ya cerrado|Una isla con una sola tienda`;
+      case "fr":
+        return `Une ville qui se déplace chaque jour|Une station au bord de l’espace|Un village sous la neige|Un parc d’attractions après la fermeture|Une île avec une seule boutique`;
+      case "ja":
+        return `毎日動く街|宇宙の果ての駅|雪の下の村|閉園後の遊園地|店がひとつだけの島`;
+      case "ko":
+        return `매일 움직이는 도시|우주 끝의 정거장|눈 아래 마을|문 닫은 놀이공원|가게가 하나뿐인 섬`;
+      case "pl":
+        return `Miasto, które codziennie się przenosi|Stacja na skraju kosmosu|Wioska pod śniegiem|Park rozrywki po zamknięciu|Wyspa z jednym sklepem`;
+      case "pt-BR":
+        return `Uma cidade que se move todo dia|Uma estação na beira do espaço|Uma vila debaixo da neve|Um parque de diversões depois de fechar|Uma ilha com uma única loja`;
+      case "ru":
+        return `Город, который каждый день переезжает|Станция на краю космоса|Деревня под снегом|Парк развлечений после закрытия|Остров с одним магазином`;
+      case "vi":
+        return `Một thành phố di chuyển mỗi ngày|Một trạm ở rìa không gian|Một ngôi làng dưới tuyết|Một công viên giải trí sau giờ đóng cửa|Một hòn đảo chỉ có một cửa hàng`;
+      case "zh-Hans":
+        return `一座每天移动的城市|太空边缘的一座站点|雪下的村庄|关门后的游乐园|只有一家店的小岛`;
+      case "zh-Hant":
+        return `一座每天移動的城市|太空邊緣的一座站點|雪下的村莊|關門後的遊樂園|只有一家店的小島`;
+      case "en-XA":
+        return `[Å çîţý ţĥáţ ɱöṽéš éṽéŕý ðáý|Å šţáţîöñ áţ ţĥé éðĝé öƒ šþáçé|Å ṽîļļáĝé ûñðéŕ ţĥé šñöŵ|Å ţĥéɱé þáŕķ áƒţéŕ çļöšîñĝ|Åñ îšļáñð ŵîţĥ öñé šĥöþ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A city that moves every day|A station at the edge of space|A village under the snow|A theme park after closing|An island with one shop‬`;
+    }
+    return `A city that moves every day|A station at the edge of space|A village under the snow|A theme park after closing|An island with one shop`;
+  }
+  function storyDealWho() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حارس ليلي لا يستطيع النوم|طاهية فقدت حاسة التذوق|ساعٍ يتأخر دائمًا|روبوت بستاني|أخوان متنافسان`;
+      case "cs":
+        return `Noční hlídač, který nemůže spát|Kuchařka, která ztratila chuť|Kurýr, který vždy přijde pozdě|Robotický zahradník|Dva znepřátelení bratři`;
+      case "de":
+        return `Ein Nachtwächter, der nicht schlafen kann|Eine Köchin, die nichts mehr schmeckt|Ein Bote, der immer zu spät kommt|Ein Roboter, der gärtnert|Zwei verfeindete Brüder`;
+      case "es":
+        return `Un vigilante nocturno que no puede dormir|Una chef que perdió el gusto|Un mensajero que siempre llega tarde|Un robot jardinero|Dos hermanos rivales`;
+      case "fr":
+        return `Un gardien de nuit qui ne dort plus|Une cheffe qui a perdu le goût|Un coursier toujours en retard|Un robot jardinier|Deux frères rivaux`;
+      case "ja":
+        return `眠れない夜警|味がわからなくなった料理人|いつも遅れる配達人|庭師のロボット|張り合うふたりの兄弟`;
+      case "ko":
+        return `잠들지 못하는 야간 경비원|맛을 잃어버린 요리사|늘 늦는 배달원|정원사 로봇|서로 겨루는 두 형제`;
+      case "pl":
+        return `Nocny strażnik, który nie może spać|Szefowa kuchni, która straciła smak|Kurier, który zawsze się spóźnia|Robot ogrodnik|Dwaj skłóceni bracia`;
+      case "pt-BR":
+        return `Um vigia noturno que não consegue dormir|Uma chef que perdeu o paladar|Um entregador que sempre se atrasa|Um robô jardineiro|Dois irmãos rivais`;
+      case "ru":
+        return `Ночной сторож, который не может уснуть|Повар, который потерял вкус|Курьер, который всегда опаздывает|Робот-садовник|Два брата-соперника`;
+      case "vi":
+        return `Một bảo vệ đêm không ngủ được|Một đầu bếp đã mất vị giác|Một người đưa thư luôn đến muộn|Một robot làm vườn|Hai anh em đối đầu`;
+      case "zh-Hans":
+        return `睡不着的夜班警卫|失去味觉的厨师|总是迟到的信使|机器人园丁|一对敌对的兄弟`;
+      case "zh-Hant":
+        return `睡不著的夜班警衛|失去味覺的廚師|總是遲到的信差|機器人園丁|一對敵對的兄弟`;
+      case "en-XA":
+        return `[Å ñîĝĥţ ĝûáŕð ŵĥö çáññöţ šļééþ|Å çĥéƒ ŵĥö ļöšţ ţĥéîŕ ţášţé|Å çöûŕîéŕ ŵĥö îš áļŵáýš ļáţé|Å ŕöƀöţ ĝáŕðéñéŕ|Ţŵö ŕîṽáļ ƀŕöţĥéŕš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A night guard who cannot sleep|A chef who lost their taste|A courier who is always late|A robot gardener|Two rival brothers‬`;
+    }
+    return `A night guard who cannot sleep|A chef who lost their taste|A courier who is always late|A robot gardener|Two rival brothers`;
+  }
   function storyDone() {
     switch (currentLanguage()) {
       case "ar":
@@ -375257,6 +378306,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Draft. Your GM and its helpers cannot see this page until you approve it.`;
   }
+  function storyDraftPut(input2) {
+    const game = input2.game;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضع «${title}» من قصتي في ${game}. وافقتُ على الكلمات. عندما يصبح فيها، أخبرني أين يلتقي به اللاعبون.`;
+      case "cs":
+        return `Dej „${title}“ z mého příběhu do hry ${game}. Slova jsou schválená. Až to tam bude, řekni, kde na to hráči narazí.`;
+      case "de":
+        return `Setze „${title}“ aus meiner Geschichte in ${game} ein. Ich habe die Worte freigegeben. Wenn es drin ist, sag mir, wo Spieler ihm begegnen.`;
+      case "es":
+        return `Pon «${title}» de mi historia en ${game}. Aprobé las palabras. Cuando esté dentro, dime dónde lo encuentran los jugadores.`;
+      case "fr":
+        return `Mets « ${title} » de mon histoire dans ${game}. J’ai approuvé les mots. Quand c’est fait, dis-moi où les joueurs le rencontrent.`;
+      case "ja":
+        return `私の物語の「${title}」を${game}に入れてください。文章は承認済みです。入ったら、プレイヤーがどこで出会うかを教えてください。`;
+      case "ko":
+        return `내 이야기의 “${title}”을(를) ${game}에 넣어 줘. 글은 승인했어. 들어가면 플레이어가 어디서 만나는지 알려 줘.`;
+      case "pl":
+        return `Umieść „${title}” z mojej historii w ${game}. Słowa są zatwierdzone. Gdy to już będzie w grze, powiedz, gdzie gracze to spotkają.`;
+      case "pt-BR":
+        return `Coloque “${title}” da minha história em ${game}. Aprovei as palavras. Quando estiver no jogo, diga onde os jogadores encontram isso.`;
+      case "ru":
+        return `Добавь «${title}» из моей истории в ${game}. Слова одобрены. Когда это будет в игре, скажи, где игроки это встретят.`;
+      case "vi":
+        return `Hãy đưa “${title}” từ câu chuyện của tôi vào ${game}. Tôi đã duyệt phần chữ. Khi xong, hãy cho biết người chơi gặp nó ở đâu.`;
+      case "zh-Hans":
+        return `把我故事里的“${title}”放进${game}。文字我已经批准。放好后，告诉我玩家在哪里遇到它。`;
+      case "zh-Hant":
+        return `把我故事裡的「${title}」放進${game}。文字我已經核准。放好後，告訴我玩家在哪裡遇到它。`;
+      case "en-XA":
+        return `[Þûţ “${title}” ƒŕöɱ ɱý šţöŕý îñţö ${game}. Î áþþŕöṽéð ţĥé ŵöŕðš. Ŵĥéñ îţ îš îñ, šáý ŵĥéŕé þļáýéŕš ɱééţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put “‬${title}‮” from my story into ‬${game}‮. I approved the words. When it is in, say where players meet it.‬`;
+    }
+    return `Put “${title}” from my story into ${game}. I approved the words. When it is in, say where players meet it.`;
+  }
   function storyEarlier() {
     switch (currentLanguage()) {
       case "ar":
@@ -375326,41 +378412,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Edit‬`;
     }
     return `Edit`;
-  }
-  function storyEditChapters() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تعديل الفصول`;
-      case "cs":
-        return `Upravit kapitoly`;
-      case "de":
-        return `Kapitel bearbeiten`;
-      case "es":
-        return `Editar capítulos`;
-      case "fr":
-        return `Modifier les chapitres`;
-      case "ja":
-        return `章を編集`;
-      case "ko":
-        return `장 편집`;
-      case "pl":
-        return `Edytuj rozdziały`;
-      case "pt-BR":
-        return `Editar capítulos`;
-      case "ru":
-        return `Изменить главы`;
-      case "vi":
-        return `Sửa các chương`;
-      case "zh-Hans":
-        return `编辑章节`;
-      case "zh-Hant":
-        return `編輯章節`;
-      case "en-XA":
-        return `[Éðîţ çĥáþţéŕš ~~~~~]`;
-      case "ar-XB":
-        return `‮Edit chapters‬`;
-    }
-    return `Edit chapters`;
   }
   function storyEditDone() {
     switch (currentLanguage()) {
@@ -375608,6 +378659,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The story ends here.`;
   }
+  function storyEnough() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا يكفي الآن`;
+      case "cs":
+        return `Zatím to stačí`;
+      case "de":
+        return `Das reicht fürs Erste`;
+      case "es":
+        return `Es suficiente por ahora`;
+      case "fr":
+        return `Ça suffit pour l’instant`;
+      case "ja":
+        return `今はここまで`;
+      case "ko":
+        return `지금은 이만하면 돼요`;
+      case "pl":
+        return `Na razie wystarczy`;
+      case "pt-BR":
+        return `Por enquanto é o bastante`;
+      case "ru":
+        return `Пока достаточно`;
+      case "vi":
+        return `Tạm thế là đủ`;
+      case "zh-Hans":
+        return `先写到这里`;
+      case "zh-Hant":
+        return `先寫到這裡`;
+      case "en-XA":
+        return `[Ţĥáţ îš éñöûĝĥ ƒöŕ ñöŵ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That is enough for now‬`;
+    }
+    return `That is enough for now`;
+  }
   function storyFailedModelGone() {
     switch (currentLanguage()) {
       case "ar":
@@ -375782,6 +378868,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The model answered in a way HeyGM could not use. Try again.‬`;
     }
     return `The model answered in a way HeyGM could not use. Try again.`;
+  }
+  function storyFillStop(input2) {
+    const stop = input2.stop;
+    switch (currentLanguage()) {
+      case "ar":
+        return `املأ هذا الموضع: ${stop}`;
+      case "cs":
+        return `Vyplňte toto místo: ${stop}`;
+      case "de":
+        return `Diese Stelle füllen: ${stop}`;
+      case "es":
+        return `Completa este punto: ${stop}`;
+      case "fr":
+        return `Remplir cette place : ${stop}`;
+      case "ja":
+        return `この場所を埋める：${stop}`;
+      case "ko":
+        return `이 자리 채우기: ${stop}`;
+      case "pl":
+        return `Uzupełnij to miejsce: ${stop}`;
+      case "pt-BR":
+        return `Preencha este ponto: ${stop}`;
+      case "ru":
+        return `Заполните это место: ${stop}`;
+      case "vi":
+        return `Điền vào chỗ này: ${stop}`;
+      case "zh-Hans":
+        return `填上这个位置：${stop}`;
+      case "zh-Hant":
+        return `填上這個位置：${stop}`;
+      case "en-XA":
+        return `[Ƒîļļ ţĥîš šþöţ: ${stop} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Fill this spot: ‬${stop}`;
+    }
+    return `Fill this spot: ${stop}`;
   }
   function storyFindAdd() {
     switch (currentLanguage()) {
@@ -376312,41 +379434,75 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What the player finds`;
   }
-  function storyFromChoice(input2) {
-    const choice = input2.choice;
+  function storyFollow() {
     switch (currentLanguage()) {
       case "ar":
-        return `بعد «${choice}»`;
+        return `متابعة شخص واحد:`;
       case "cs":
-        return `Po volbě „${choice}“`;
+        return `Sledovat jednu osobu:`;
       case "de":
-        return `Nach „${choice}“`;
+        return `Einer Person folgen:`;
       case "es":
-        return `Tras «${choice}»`;
+        return `Seguir a una persona:`;
       case "fr":
-        return `Après « ${choice} »`;
+        return `Suivre une personne :`;
       case "ja":
-        return `「${choice}」のあと`;
+        return `ひとりを追う：`;
       case "ko":
-        return `“${choice}” 다음`;
+        return `한 사람 따라가기:`;
       case "pl":
-        return `Po wyborze „${choice}”`;
+        return `Śledź jedną osobę:`;
       case "pt-BR":
-        return `Depois de “${choice}”`;
+        return `Seguir uma pessoa:`;
       case "ru":
-        return `После «${choice}»`;
+        return `Проследить за человеком:`;
       case "vi":
-        return `Sau “${choice}”`;
+        return `Theo dõi một người:`;
       case "zh-Hans":
-        return `选择“${choice}”之后`;
+        return `跟随一个人：`;
       case "zh-Hant":
-        return `選擇「${choice}」之後`;
+        return `跟隨一個人：`;
       case "en-XA":
-        return `[Åƒţéŕ “${choice}” ~~~]`;
+        return `[Ƒöļļöŵ öñé þéŕšöñ: ~~~~~~]`;
       case "ar-XB":
-        return `‮After “‬${choice}‮”‬`;
+        return `‮Follow one person:‬`;
     }
-    return `After “${choice}”`;
+    return `Follow one person:`;
+  }
+  function storyForExample() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مثلًا:`;
+      case "cs":
+        return `Například:`;
+      case "de":
+        return `Zum Beispiel:`;
+      case "es":
+        return `Por ejemplo:`;
+      case "fr":
+        return `Par exemple :`;
+      case "ja":
+        return `例：`;
+      case "ko":
+        return `예:`;
+      case "pl":
+        return `Na przykład:`;
+      case "pt-BR":
+        return `Por exemplo:`;
+      case "ru":
+        return `Например:`;
+      case "vi":
+        return `Ví dụ:`;
+      case "zh-Hans":
+        return `例如：`;
+      case "zh-Hant":
+        return `例如：`;
+      case "en-XA":
+        return `[Ƒöŕ éẋáɱþļé: ~~~~]`;
+      case "ar-XB":
+        return `‮For example:‬`;
+    }
+    return `For example:`;
   }
   function storyFromHelper() {
     switch (currentLanguage()) {
@@ -376419,6 +379575,113 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Written by ${model}`;
   }
+  function storyGameCount(input2) {
+    const all = input2.all;
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في لعبتك: ${count} من ${all}`;
+      case "cs":
+        return `Ve vaší hře: ${count} z ${all}`;
+      case "de":
+        return `Im Spiel: ${count} von ${all}`;
+      case "es":
+        return `En tu juego: ${count} de ${all}`;
+      case "fr":
+        return `Dans votre jeu : ${count} sur ${all}`;
+      case "ja":
+        return `ゲーム内：${count}/${all}`;
+      case "ko":
+        return `게임에 들어감: ${all} 중 ${count}`;
+      case "pl":
+        return `W twojej grze: ${count} z ${all}`;
+      case "pt-BR":
+        return `No seu jogo: ${count} de ${all}`;
+      case "ru":
+        return `В вашей игре: ${count} из ${all}`;
+      case "vi":
+        return `Trong trò chơi: ${count}/${all}`;
+      case "zh-Hans":
+        return `在你的游戏里：${count}/${all}`;
+      case "zh-Hant":
+        return `在你的遊戲裡：${count}/${all}`;
+      case "en-XA":
+        return `[Îñ ýöûŕ ĝáɱé: ${count} öƒ ${all} ~~~~~~]`;
+      case "ar-XB":
+        return `‮In your game: ‬${count}‮ of ‬${all}`;
+    }
+    return `In your game: ${count} of ${all}`;
+  }
+  function storyGameNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء يلتقي به اللاعبون بعد`;
+      case "cs":
+        return `Zatím není na co narazit`;
+      case "de":
+        return `Noch nichts zu entdecken`;
+      case "es":
+        return `Aún no hay nada que encontrar`;
+      case "fr":
+        return `Rien à rencontrer pour l’instant`;
+      case "ja":
+        return `まだ出会うものはありません`;
+      case "ko":
+        return `아직 만날 것이 없어요`;
+      case "pl":
+        return `Nie ma jeszcze czego spotkać`;
+      case "pt-BR":
+        return `Ainda não há nada para encontrar`;
+      case "ru":
+        return `Пока нечего встретить`;
+      case "vi":
+        return `Chưa có gì để gặp`;
+      case "zh-Hans":
+        return `还没有可以遇到的东西`;
+      case "zh-Hant":
+        return `還沒有可以遇到的東西`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ţö ɱééţ ýéţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing to meet yet‬`;
+    }
+    return `Nothing to meet yet`;
+  }
+  function storyGameNothingAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضف شيئًا في الخطة، وسترى هنا كيف يلتقي به اللاعبون.`;
+      case "cs":
+        return `Přidejte něco v Plánu a tady uvidíte, jak na to hráči narazí.`;
+      case "de":
+        return `Füge im Plan etwas hinzu, dann siehst du hier, wie Spieler ihm begegnen.`;
+      case "es":
+        return `Añade algo en Plan y verás aquí cómo lo encuentran los jugadores.`;
+      case "fr":
+        return `Ajoutez quelque chose dans Plan, et vous verrez ici comment les joueurs le rencontrent.`;
+      case "ja":
+        return `プランに何か追加すると、プレイヤーがどう出会うかがここに表示されます。`;
+      case "ko":
+        return `계획에 무언가를 추가하면 플레이어가 어떻게 만나는지 여기에 보여요.`;
+      case "pl":
+        return `Dodaj coś w Planie, a zobaczysz tu, jak gracze to spotykają.`;
+      case "pt-BR":
+        return `Adicione algo em Plano e você vê aqui como os jogadores encontram isso.`;
+      case "ru":
+        return `Добавьте что-нибудь в «План», и здесь будет видно, как игроки это встретят.`;
+      case "vi":
+        return `Thêm gì đó trong Kế hoạch, và bạn sẽ thấy ở đây cách người chơi gặp nó.`;
+      case "zh-Hans":
+        return `在“规划”中添加内容，就能在这里看到玩家怎样遇到它。`;
+      case "zh-Hant":
+        return `在「規劃」中新增內容，就能在這裡看到玩家怎樣遇到它。`;
+      case "en-XA":
+        return `[Åðð šöɱéţĥîñĝ öñ Þļáñ, áñð ýöû šéé ĥéŕé ĥöŵ þļáýéŕš ɱééţ îţ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add something on Plan, and you see here how players meet it.‬`;
+    }
+    return `Add something on Plan, and you see here how players meet it.`;
+  }
   function storyHere() {
     switch (currentLanguage()) {
       case "ar":
@@ -376453,6 +379716,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The story is open‬`;
     }
     return `The story is open`;
+  }
+  function storyInGame() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في لعبتك`;
+      case "cs":
+        return `Ve vaší hře`;
+      case "de":
+        return `In deinem Spiel`;
+      case "es":
+        return `En tu juego`;
+      case "fr":
+        return `Dans votre jeu`;
+      case "ja":
+        return `ゲーム内`;
+      case "ko":
+        return `내 게임 속`;
+      case "pl":
+        return `W twojej grze`;
+      case "pt-BR":
+        return `No seu jogo`;
+      case "ru":
+        return `В вашей игре`;
+      case "vi":
+        return `Trong trò chơi của bạn`;
+      case "zh-Hans":
+        return `在你的游戏里`;
+      case "zh-Hant":
+        return `在你的遊戲裡`;
+      case "en-XA":
+        return `[Îñ ýöûŕ ĝáɱé ~~~~]`;
+      case "ar-XB":
+        return `‮In your game‬`;
+    }
+    return `In your game`;
   }
   function storyInNoScene() {
     switch (currentLanguage()) {
@@ -376909,6 +380207,138 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Something that must stay true‬`;
     }
     return `Something that must stay true`;
+  }
+  function storyKeptSafe(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لا صفحات سابقة.`;
+          case "one":
+            return `صفحة واحدة كتبتها سابقًا محفوظة بأمان.`;
+          case "two":
+            return `صفحتان كتبتهما سابقًا محفوظتان بأمان.`;
+          case "few":
+            return `${count} صفحات كتبتها سابقًا محفوظة بأمان.`;
+          case "many":
+            return `${count} صفحة كتبتها سابقًا محفوظة بأمان.`;
+          default:
+            return `${count} صفحة كتبتها سابقًا محفوظة بأمان.`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} dřívější stránka je bezpečně uložená.`;
+          case "few":
+            return `${count} dřívější stránky jsou bezpečně uložené.`;
+          case "many":
+            return `${count} dřívější stránky je bezpečně uloženo.`;
+          default:
+            return `${count} dřívějších stránek je bezpečně uloženo.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Seite von früher ist sicher aufbewahrt.`;
+          default:
+            return `${count} Seiten von früher sind sicher aufbewahrt.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} página que ya escribiste está a salvo.`;
+          case "many":
+            return `${count} de páginas que ya escribiste están a salvo.`;
+          default:
+            return `${count} páginas que ya escribiste están a salvo.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} page déjà écrite est bien conservée.`;
+          case "many":
+            return `${count} de pages déjà écrites sont bien conservées.`;
+          default:
+            return `${count} pages déjà écrites sont bien conservées.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `前に書いた${count}ページは、そのまま残っています。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `전에 쓴 페이지 ${count}개는 그대로 보관되어 있어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} wcześniejsza strona jest bezpiecznie zachowana.`;
+          case "few":
+            return `${count} wcześniejsze strony są bezpiecznie zachowane.`;
+          case "many":
+            return `${count} wcześniejszych stron jest bezpiecznie zachowanych.`;
+          default:
+            return `${count} wcześniejszej strony jest bezpiecznie zachowane.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} página que você já escreveu está guardada.`;
+          case "many":
+            return `${count} de páginas que você já escreveu estão guardadas.`;
+          default:
+            return `${count} páginas que você já escreveu estão guardadas.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} прежняя страница надёжно сохранена.`;
+          case "few":
+            return `${count} прежние страницы надёжно сохранены.`;
+          case "many":
+            return `${count} прежних страниц надёжно сохранено.`;
+          default:
+            return `${count} прежней страницы надёжно сохранено.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} trang bạn viết trước đây vẫn được giữ an toàn.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `你以前写的 ${count} 页都好好保存着。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `你以前寫的 ${count} 頁都好好保存著。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} þáĝé ýöû ŵŕöţé ƀéƒöŕé îš ķéþţ šáƒé. ~~~~~~~~~~~~]`;
+          default:
+            return `[${count} þáĝéš ýöû ŵŕöţé ƀéƒöŕé áŕé ķéþţ šáƒé. ~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ page you wrote before is kept safe.‬`;
+          default:
+            return `${count}‮ pages you wrote before are kept safe.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} page you wrote before is kept safe.`;
+      default:
+        return `${count} pages you wrote before are kept safe.`;
+    }
   }
   function storyKeyHasPage() {
     switch (currentLanguage()) {
@@ -377435,6 +380865,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Later`;
   }
+  function storyLeadsTo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا يؤدي إلى`;
+      case "cs":
+        return `To vede k`;
+      case "de":
+        return `Das führt zu`;
+      case "es":
+        return `Esto lleva a`;
+      case "fr":
+        return `Cela mène à`;
+      case "ja":
+        return `つながる先`;
+      case "ko":
+        return `이어지는 일`;
+      case "pl":
+        return `To prowadzi do`;
+      case "pt-BR":
+        return `Isto leva a`;
+      case "ru":
+        return `Это ведёт к`;
+      case "vi":
+        return `Điều này dẫn đến`;
+      case "zh-Hans":
+        return `这会引出`;
+      case "zh-Hant":
+        return `這會引出`;
+      case "en-XA":
+        return `[Ţĥîš ļéáðš ţö ~~~~~]`;
+      case "ar-XB":
+        return `‮This leads to‬`;
+    }
+    return `This leads to`;
+  }
   function storyLineAdd() {
     switch (currentLanguage()) {
       case "ar":
@@ -377610,6 +381075,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮New line‬`;
     }
     return `New line`;
+  }
+  function storyLineTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قصتك من البداية إلى النهاية`;
+      case "cs":
+        return `Váš příběh od začátku do konce`;
+      case "de":
+        return `Deine Geschichte, vom Anfang bis zum Ende`;
+      case "es":
+        return `Tu historia, de principio a fin`;
+      case "fr":
+        return `Votre histoire, du début à la fin`;
+      case "ja":
+        return `始まりから終わりまでの物語`;
+      case "ko":
+        return `처음부터 끝까지, 내 이야기`;
+      case "pl":
+        return `Twoja historia od początku do końca`;
+      case "pt-BR":
+        return `Sua história, do começo ao fim`;
+      case "ru":
+        return `Ваша история от начала до конца`;
+      case "vi":
+        return `Câu chuyện của bạn, từ đầu đến cuối`;
+      case "zh-Hans":
+        return `你的故事，从开始到结局`;
+      case "zh-Hant":
+        return `你的故事，從開始到結局`;
+      case "en-XA":
+        return `[Ýöûŕ šţöŕý, ƒŕöɱ ƀéĝîññîñĝ ţö éñð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your story, from beginning to end‬`;
+    }
+    return `Your story, from beginning to end`;
   }
   function storyLineWhen() {
     switch (currentLanguage()) {
@@ -377892,6 +381392,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your story`;
   }
+  function storyMeetsAt(input2) {
+    const place2 = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يلتقي به اللاعبون هنا: ${place2}`;
+      case "cs":
+        return `Hráči na to narazí tady: ${place2}`;
+      case "de":
+        return `Spieler begegnen ihm hier: ${place2}`;
+      case "es":
+        return `Los jugadores lo encuentran aquí: ${place2}`;
+      case "fr":
+        return `Les joueurs le rencontrent ici : ${place2}`;
+      case "ja":
+        return `プレイヤーが出会う場所：${place2}`;
+      case "ko":
+        return `플레이어가 만나는 곳: ${place2}`;
+      case "pl":
+        return `Gracze spotykają to tutaj: ${place2}`;
+      case "pt-BR":
+        return `Os jogadores encontram isso aqui: ${place2}`;
+      case "ru":
+        return `Игроки встречают это здесь: ${place2}`;
+      case "vi":
+        return `Người chơi gặp nó ở đây: ${place2}`;
+      case "zh-Hans":
+        return `玩家在这里遇到它：${place2}`;
+      case "zh-Hant":
+        return `玩家在這裡遇到它：${place2}`;
+      case "en-XA":
+        return `[Þļáýéŕš ɱééţ îţ ĥéŕé: ${place2} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Players meet it here: ‬${place2}`;
+    }
+    return `Players meet it here: ${place2}`;
+  }
   function storyMore() {
     switch (currentLanguage()) {
       case "ar":
@@ -377926,6 +381462,251 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮More‬`;
     }
     return `More`;
+  }
+  function storyMoreFinds() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدلة صغيرة في أنحاء لعبتك، والأسرار التي تحكي عنها.`;
+      case "cs":
+        return `Malé stopy po celé hře a tajemství, o kterých vypovídají.`;
+      case "de":
+        return `Kleine Hinweise überall im Spiel und die Geheimnisse dahinter.`;
+      case "es":
+        return `Pequeñas pistas por todo el juego y los secretos que cuentan.`;
+      case "fr":
+        return `De petits indices partout dans le jeu, et les secrets qu’ils racontent.`;
+      case "ja":
+        return `ゲームのあちこちにある小さな手がかりと、それが語る秘密。`;
+      case "ko":
+        return `게임 곳곳의 작은 단서와 그 단서가 말하는 비밀.`;
+      case "pl":
+        return `Małe wskazówki w całej grze i sekrety, o których mówią.`;
+      case "pt-BR":
+        return `Pequenas pistas por todo o jogo e os segredos que elas contam.`;
+      case "ru":
+        return `Маленькие подсказки по всей игре и секреты, о которых они говорят.`;
+      case "vi":
+        return `Những manh mối nhỏ khắp trò chơi và các bí mật mà chúng hé lộ.`;
+      case "zh-Hans":
+        return `散布在游戏各处的小线索，以及它们指向的秘密。`;
+      case "zh-Hant":
+        return `散布在遊戲各處的小線索，以及它們指向的祕密。`;
+      case "en-XA":
+        return `[Šɱáļļ çļûéš áļļ öṽéŕ ýöûŕ ĝáɱé, áñð ţĥé šéçŕéţš ţĥéý ţéļļ áƀöûţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Small clues all over your game, and the secrets they tell about.‬`;
+    }
+    return `Small clues all over your game, and the secrets they tell about.`;
+  }
+  function storyMoreMain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صفحة طويلة واحدة تكتب فيها كما تتكلم. يعلّم HeyGM الأسماء.`;
+      case "cs":
+        return `Jedna dlouhá stránka, kde píšete, jako když mluvíte. HeyGM označí jména.`;
+      case "de":
+        return `Eine lange Seite, auf der du schreibst, wie du sprichst. HeyGM markiert die Namen.`;
+      case "es":
+        return `Una página larga donde escribes como hablas. HeyGM marca los nombres.`;
+      case "fr":
+        return `Une longue page où vous écrivez comme vous parlez. HeyGM repère les noms.`;
+      case "ja":
+        return `話すように書ける長い1ページ。HeyGMが名前に印を付けます。`;
+      case "ko":
+        return `말하듯 쓰는 긴 페이지 하나. HeyGM이 이름을 표시해요.`;
+      case "pl":
+        return `Jedna długa strona, na której piszesz tak, jak mówisz. HeyGM zaznacza imiona.`;
+      case "pt-BR":
+        return `Uma página longa onde você escreve como fala. O HeyGM marca os nomes.`;
+      case "ru":
+        return `Одна длинная страница, где вы пишете так, как говорите. HeyGM отмечает имена.`;
+      case "vi":
+        return `Một trang dài để bạn viết như đang nói. HeyGM đánh dấu các tên.`;
+      case "zh-Hans":
+        return `一张长长的页面，像说话一样写。HeyGM 会标出名字。`;
+      case "zh-Hant":
+        return `一張長長的頁面，像說話一樣寫。HeyGM 會標出名字。`;
+      case "en-XA":
+        return `[Öñé ļöñĝ þáĝé ŵĥéŕé ýöû ŵŕîţé ļîķé ýöû ţáļķ. ĤéýĜṀ ɱáŕķš ţĥé ñáɱéš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One long page where you write like you talk. HeyGM marks the names.‬`;
+    }
+    return `One long page where you write like you talk. HeyGM marks the names.`;
+  }
+  function storyMorePages() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القواعد والمجموعات والكلمات والملاحظات الخاصة في قائمة واحدة.`;
+      case "cs":
+        return `Pravidla, skupiny, slova a soukromé poznámky v jednom seznamu.`;
+      case "de":
+        return `Regeln, Gruppen, Wörter und private Notizen in einer Liste.`;
+      case "es":
+        return `Reglas, grupos, palabras y notas privadas, en una lista.`;
+      case "fr":
+        return `Règles, groupes, mots et notes privées, dans une seule liste.`;
+      case "ja":
+        return `ルール、グループ、用語、個人メモをひとつの一覧に。`;
+      case "ko":
+        return `규칙, 집단, 용어, 개인 메모를 한 목록에.`;
+      case "pl":
+        return `Zasady, grupy, słowa i prywatne notatki na jednej liście.`;
+      case "pt-BR":
+        return `Regras, grupos, palavras e notas privadas, em uma lista.`;
+      case "ru":
+        return `Правила, группы, слова и личные заметки в одном списке.`;
+      case "vi":
+        return `Luật, nhóm, từ ngữ và ghi chú riêng, trong một danh sách.`;
+      case "zh-Hans":
+        return `规则、群体、词语和私人笔记，都在一个列表里。`;
+      case "zh-Hant":
+        return `規則、群體、詞語和私人筆記，都在一個清單裡。`;
+      case "en-XA":
+        return `[Ŕûļéš, ĝŕöûþš, ŵöŕðš áñð þŕîṽáţé ñöţéš, îñ öñé ļîšţ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Rules, groups, words and private notes, in one list.‬`;
+    }
+    return `Rules, groups, words and private notes, in one list.`;
+  }
+  function storyMorePagesTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل الصفحات`;
+      case "cs":
+        return `Všechny stránky`;
+      case "de":
+        return `Alle Seiten`;
+      case "es":
+        return `Todas las páginas`;
+      case "fr":
+        return `Toutes les pages`;
+      case "ja":
+        return `すべてのページ`;
+      case "ko":
+        return `모든 페이지`;
+      case "pl":
+        return `Wszystkie strony`;
+      case "pt-BR":
+        return `Todas as páginas`;
+      case "ru":
+        return `Все страницы`;
+      case "vi":
+        return `Mọi trang`;
+      case "zh-Hans":
+        return `所有页面`;
+      case "zh-Hant":
+        return `所有頁面`;
+      case "en-XA":
+        return `[Éṽéŕý þáĝé ~~~~]`;
+      case "ar-XB":
+        return `‮Every page‬`;
+    }
+    return `Every page`;
+  }
+  function storyMorePeople() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تملأ اللعبة العالم بغرباء من أجزاء تكتبها أنت.`;
+      case "cs":
+        return `Hra zaplní svět cizinci z částí, které napíšete.`;
+      case "de":
+        return `Das Spiel füllt die Welt mit Fremden, aus Teilen, die du schreibst.`;
+      case "es":
+        return `El juego llena el mundo de desconocidos, con partes que tú escribes.`;
+      case "fr":
+        return `Le jeu remplit le monde d’inconnus, à partir d’éléments que vous écrivez.`;
+      case "ja":
+        return `あなたが書いたパーツから、ゲームが世界を見知らぬ人で満たします。`;
+      case "ko":
+        return `내가 쓴 조각으로 게임이 세계를 낯선 사람들로 채워요.`;
+      case "pl":
+        return `Gra zapełnia świat nieznajomymi z części, które piszesz.`;
+      case "pt-BR":
+        return `O jogo enche o mundo de desconhecidos, com partes que você escreve.`;
+      case "ru":
+        return `Игра заполняет мир незнакомцами из частей, которые вы пишете.`;
+      case "vi":
+        return `Trò chơi lấp đầy thế giới bằng người lạ, từ các phần bạn viết.`;
+      case "zh-Hans":
+        return `游戏用你写的部分，让世界充满陌生人。`;
+      case "zh-Hant":
+        return `遊戲用你寫的部分，讓世界充滿陌生人。`;
+      case "en-XA":
+        return `[Ţĥé ĝáɱé ƒîļļš ţĥé ŵöŕļð ŵîţĥ šţŕáñĝéŕš, ƒŕöɱ þáŕţš ýöû ŵŕîţé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The game fills the world with strangers, from parts you write.‬`;
+    }
+    return `The game fills the world with strangers, from parts you write.`;
+  }
+  function storyMoreRemembers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ترتيب فصولك، وما يتغير عندما يختار اللاعبون.`;
+      case "cs":
+        return `Pořadí kapitol a co se změní, když se hráči rozhodnou.`;
+      case "de":
+        return `Die Reihenfolge deiner Kapitel und was sich ändert, wenn Spieler sich entscheiden.`;
+      case "es":
+        return `El orden de tus capítulos y lo que cambia cuando los jugadores eligen.`;
+      case "fr":
+        return `L’ordre de vos chapitres, et ce qui change quand les joueurs choisissent.`;
+      case "ja":
+        return `章の順番と、プレイヤーの選択で変わること。`;
+      case "ko":
+        return `장의 순서와 플레이어의 선택에 따라 바뀌는 것.`;
+      case "pl":
+        return `Kolejność rozdziałów i to, co się zmienia, gdy gracze wybierają.`;
+      case "pt-BR":
+        return `A ordem dos capítulos e o que muda quando os jogadores escolhem.`;
+      case "ru":
+        return `Порядок глав и то, что меняется от выбора игроков.`;
+      case "vi":
+        return `Thứ tự các chương, và điều thay đổi khi người chơi lựa chọn.`;
+      case "zh-Hans":
+        return `章节的顺序，以及玩家选择后会改变什么。`;
+      case "zh-Hant":
+        return `章節的順序，以及玩家選擇後會改變什麼。`;
+      case "en-XA":
+        return `[Ţĥé öŕðéŕ öƒ ýöûŕ çĥáþţéŕš, áñð ŵĥáţ çĥáñĝéš ŵĥéñ þļáýéŕš çĥööšé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The order of your chapters, and what changes when players choose.‬`;
+    }
+    return `The order of your chapters, and what changes when players choose.`;
+  }
+  function storyMoreTools() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدوات أخرى`;
+      case "cs":
+        return `Další nástroje`;
+      case "de":
+        return `Weitere Werkzeuge`;
+      case "es":
+        return `Más herramientas`;
+      case "fr":
+        return `Plus d’outils`;
+      case "ja":
+        return `その他のツール`;
+      case "ko":
+        return `도구 더 보기`;
+      case "pl":
+        return `Więcej narzędzi`;
+      case "pt-BR":
+        return `Mais ferramentas`;
+      case "ru":
+        return `Другие инструменты`;
+      case "vi":
+        return `Công cụ khác`;
+      case "zh-Hans":
+        return `更多工具`;
+      case "zh-Hant":
+        return `更多工具`;
+      case "en-XA":
+        return `[Ṁöŕé ţööļš ~~~~]`;
+      case "ar-XB":
+        return `‮More tools‬`;
+    }
+    return `More tools`;
   }
   function storyMoveDown(input2) {
     const name = input2.name;
@@ -377962,78 +381743,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Move ‬${name}‮ down‬`;
     }
     return `Move ${name} down`;
-  }
-  function storyMoveEarlier(input2) {
-    const name = input2.name;
-    switch (currentLanguage()) {
-      case "ar":
-        return `أبكر: ${name}`;
-      case "cs":
-        return `Dřív: ${name}`;
-      case "de":
-        return `Früher: ${name}`;
-      case "es":
-        return `Antes: ${name}`;
-      case "fr":
-        return `Plus tôt : ${name}`;
-      case "ja":
-        return `前へ: ${name}`;
-      case "ko":
-        return `앞으로: ${name}`;
-      case "pl":
-        return `Wcześniej: ${name}`;
-      case "pt-BR":
-        return `Antes: ${name}`;
-      case "ru":
-        return `Раньше: ${name}`;
-      case "vi":
-        return `Sớm hơn: ${name}`;
-      case "zh-Hans":
-        return `提前：${name}`;
-      case "zh-Hant":
-        return `提前：${name}`;
-      case "en-XA":
-        return `[Éáŕļîéŕ: ${name} ~~~]`;
-      case "ar-XB":
-        return `‮Earlier: ‬${name}`;
-    }
-    return `Earlier: ${name}`;
-  }
-  function storyMoveLater(input2) {
-    const name = input2.name;
-    switch (currentLanguage()) {
-      case "ar":
-        return `لاحقًا: ${name}`;
-      case "cs":
-        return `Později: ${name}`;
-      case "de":
-        return `Später: ${name}`;
-      case "es":
-        return `Después: ${name}`;
-      case "fr":
-        return `Plus tard : ${name}`;
-      case "ja":
-        return `後へ: ${name}`;
-      case "ko":
-        return `뒤로: ${name}`;
-      case "pl":
-        return `Później: ${name}`;
-      case "pt-BR":
-        return `Depois: ${name}`;
-      case "ru":
-        return `Позже: ${name}`;
-      case "vi":
-        return `Muộn hơn: ${name}`;
-      case "zh-Hans":
-        return `推后：${name}`;
-      case "zh-Hant":
-        return `延後：${name}`;
-      case "en-XA":
-        return `[Ļáţéŕ: ${name} ~~~]`;
-      case "ar-XB":
-        return `‮Later: ‬${name}`;
-    }
-    return `Later: ${name}`;
   }
   function storyMoveUp(input2) {
     const name = input2.name;
@@ -378176,6 +381885,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show the other version`;
   }
+  function storyNameIt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضف اسمًا`;
+      case "cs":
+        return `Pojmenujte to`;
+      case "de":
+        return `Gib ihm einen Namen`;
+      case "es":
+        return `Ponle un nombre`;
+      case "fr":
+        return `Donnez un nom`;
+      case "ja":
+        return `名前を付ける`;
+      case "ko":
+        return `이름을 지어 주세요`;
+      case "pl":
+        return `Nadaj nazwę`;
+      case "pt-BR":
+        return `Dê um nome`;
+      case "ru":
+        return `Дайте название`;
+      case "vi":
+        return `Đặt tên`;
+      case "zh-Hans":
+        return `起个名字`;
+      case "zh-Hant":
+        return `取個名字`;
+      case "en-XA":
+        return `[Ĝîṽé îţ á ñáɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮Give it a name‬`;
+    }
+    return `Give it a name`;
+  }
   function storyNameNew(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -378247,6 +381991,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Make a page for it? It is a:`;
   }
+  function storyNameOf(input2) {
+    const stop = input2.stop;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم: ${stop}`;
+      case "cs":
+        return `Název: ${stop}`;
+      case "de":
+        return `Name von: ${stop}`;
+      case "es":
+        return `Nombre de: ${stop}`;
+      case "fr":
+        return `Nom de : ${stop}`;
+      case "ja":
+        return `${stop}の名前`;
+      case "ko":
+        return `${stop} 이름`;
+      case "pl":
+        return `Nazwa: ${stop}`;
+      case "pt-BR":
+        return `Nome de: ${stop}`;
+      case "ru":
+        return `Название: ${stop}`;
+      case "vi":
+        return `Tên của: ${stop}`;
+      case "zh-Hans":
+        return `${stop}的名字`;
+      case "zh-Hant":
+        return `${stop}的名字`;
+      case "en-XA":
+        return `[Ñáɱé öƒ: ${stop} ~~~]`;
+      case "ar-XB":
+        return `‮Name of: ‬${stop}`;
+    }
+    return `Name of: ${stop}`;
+  }
   function storyNamedIn() {
     switch (currentLanguage()) {
       case "ar":
@@ -378281,6 +382061,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Also named in‬`;
     }
     return `Also named in`;
+  }
+  function storyNeedsWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى كلمات أولًا. اكتب ما يراه اللاعبون أو ما يقوله شخص ما.`;
+      case "cs":
+        return `Nejdřív to potřebuje slova. Napište, co hráči vidí nebo co někdo říká.`;
+      case "de":
+        return `Es braucht zuerst Worte. Schreib, was Spieler sehen oder was jemand sagt.`;
+      case "es":
+        return `Primero necesita palabras. Escribe lo que ven los jugadores o lo que dice alguien.`;
+      case "fr":
+        return `Il faut d’abord des mots. Écrivez ce que voient les joueurs, ou ce que dit quelqu’un.`;
+      case "ja":
+        return `先に文章が必要です。プレイヤーが見るもの、または誰かの言葉を書いてください。`;
+      case "ko":
+        return `먼저 글이 필요해요. 플레이어가 보는 것이나 누군가 하는 말을 쓰세요.`;
+      case "pl":
+        return `Najpierw potrzebne są słowa. Napisz, co widzą gracze albo co ktoś mówi.`;
+      case "pt-BR":
+        return `Primeiro precisa de palavras. Escreva o que os jogadores veem ou o que alguém diz.`;
+      case "ru":
+        return `Сначала нужны слова. Напишите, что видят игроки или что кто-то говорит.`;
+      case "vi":
+        return `Nó cần có chữ trước. Hãy viết điều người chơi thấy, hoặc lời ai đó nói.`;
+      case "zh-Hans":
+        return `它需要先有文字。写下玩家看到的，或某人说的话。`;
+      case "zh-Hant":
+        return `它需要先有文字。寫下玩家看到的，或某人說的話。`;
+      case "en-XA":
+        return `[Îţ ñééðš ŵöŕðš ƒîŕšţ. Ŵŕîţé ŵĥáţ þļáýéŕš šéé, öŕ ŵĥáţ šöɱéƀöðý šáýš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It needs words first. Write what players see, or what somebody says.‬`;
+    }
+    return `It needs words first. Write what players see, or what somebody says.`;
   }
   function storyNewTitle(input2) {
     const title = input2.title;
@@ -378317,6 +382132,540 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮New: ‬${title}`;
     }
     return `New: ${title}`;
+  }
+  function storyNext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التالي`;
+      case "cs":
+        return `Další`;
+      case "de":
+        return `Weiter`;
+      case "es":
+        return `Siguiente`;
+      case "fr":
+        return `Suivant`;
+      case "ja":
+        return `次へ`;
+      case "ko":
+        return `다음`;
+      case "pl":
+        return `Dalej`;
+      case "pt-BR":
+        return `Próximo`;
+      case "ru":
+        return `Далее`;
+      case "vi":
+        return `Tiếp`;
+      case "zh-Hans":
+        return `下一步`;
+      case "zh-Hant":
+        return `下一步`;
+      case "en-XA":
+        return `[Ñéẋţ ~~]`;
+      case "ar-XB":
+        return `‮Next‬`;
+    }
+    return `Next`;
+  }
+  function storyNextBlank(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا يقرأ اللاعبون على «${name}»؟`;
+      case "cs":
+        return `Co si hráči přečtou na „${name}“?`;
+      case "de":
+        return `Was lesen Spieler auf „${name}“?`;
+      case "es":
+        return `¿Qué leen los jugadores en «${name}»?`;
+      case "fr":
+        return `Que lisent les joueurs sur « ${name} » ?`;
+      case "ja":
+        return `「${name}」には何と書いてありますか？`;
+      case "ko":
+        return `플레이어는 “${name}”에서 무엇을 읽나요?`;
+      case "pl":
+        return `Co gracze czytają na „${name}”?`;
+      case "pt-BR":
+        return `O que os jogadores leem em “${name}”?`;
+      case "ru":
+        return `Что игроки читают на «${name}»?`;
+      case "vi":
+        return `Người chơi đọc được gì trên “${name}”?`;
+      case "zh-Hans":
+        return `玩家在“${name}”上读到什么？`;
+      case "zh-Hant":
+        return `玩家在「${name}」上讀到什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ðö þļáýéŕš ŕéáð öñ “${name}”? ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What do players read on “‬${name}‮”?‬`;
+    }
+    return `What do players read on “${name}”?`;
+  }
+  function storyNextBlankAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتابة الكلمات`;
+      case "cs":
+        return `Napsat slova`;
+      case "de":
+        return `Die Worte schreiben`;
+      case "es":
+        return `Escribir las palabras`;
+      case "fr":
+        return `Écrire les mots`;
+      case "ja":
+        return `文章を書く`;
+      case "ko":
+        return `글 쓰기`;
+      case "pl":
+        return `Napisz słowa`;
+      case "pt-BR":
+        return `Escrever as palavras`;
+      case "ru":
+        return `Написать слова`;
+      case "vi":
+        return `Viết phần chữ`;
+      case "zh-Hans":
+        return `写下文字`;
+      case "zh-Hant":
+        return `寫下文字`;
+      case "en-XA":
+        return `[Ŵŕîţé ţĥé ŵöŕðš ~~~~~]`;
+      case "ar-XB":
+        return `‮Write the words‬`;
+    }
+    return `Write the words`;
+  }
+  function storyNextBridge(input2) {
+    const stop = input2.stop;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يؤدي إلى: ${stop}`;
+      case "cs":
+        return `Vede dál k: ${stop}`;
+      case "de":
+        return `Es führt weiter zu: ${stop}`;
+      case "es":
+        return `Lleva a: ${stop}`;
+      case "fr":
+        return `Cela mène à : ${stop}`;
+      case "ja":
+        return `次につながる：${stop}`;
+      case "ko":
+        return `다음으로 이어져요: ${stop}`;
+      case "pl":
+        return `Prowadzi dalej do: ${stop}`;
+      case "pt-BR":
+        return `Leva a: ${stop}`;
+      case "ru":
+        return `Ведёт дальше: ${stop}`;
+      case "vi":
+        return `Nó dẫn tiếp đến: ${stop}`;
+      case "zh-Hans":
+        return `它通向：${stop}`;
+      case "zh-Hant":
+        return `它通向：${stop}`;
+      case "en-XA":
+        return `[Îţ ļéáðš öñ ţö: ${stop} ~~~~~~]`;
+      case "ar-XB":
+        return `‮It leads on to: ‬${stop}`;
+    }
+    return `It leads on to: ${stop}`;
+  }
+  function storyNextDry(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${name}» بلا كلمات بعد. ماذا يقولون؟`;
+      case "cs":
+        return `„${name}“ zatím nemá slova. Co říkají?`;
+      case "de":
+        return `„${name}“ hat noch keine Worte. Was sagen sie?`;
+      case "es":
+        return `«${name}» aún no tiene palabras. ¿Qué dicen?`;
+      case "fr":
+        return `« ${name} » n’a pas encore de mots. Que dit-on ?`;
+      case "ja":
+        return `「${name}」にはまだ文章がありません。何を話しますか？`;
+      case "ko":
+        return `“${name}”에 아직 글이 없어요. 뭐라고 말하나요?`;
+      case "pl":
+        return `„${name}” nie ma jeszcze słów. Co mówią?`;
+      case "pt-BR":
+        return `“${name}” ainda não tem palavras. O que dizem?`;
+      case "ru":
+        return `У «${name}» пока нет слов. Что там говорят?`;
+      case "vi":
+        return `“${name}” chưa có chữ nào. Họ nói gì?`;
+      case "zh-Hans":
+        return `“${name}”还没有文字。他们说什么？`;
+      case "zh-Hant":
+        return `「${name}」還沒有文字。他們說什麼？`;
+      case "en-XA":
+        return `[“${name}” ĥáš ñö ŵöŕðš ýéţ. Ŵĥáţ ðö ţĥéý šáý? ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${name}‮” has no words yet. What do they say?‬`;
+    }
+    return `“${name}” has no words yet. What do they say?`;
+  }
+  function storyNextDryAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتابة الجملة الأولى`;
+      case "cs":
+        return `Napsat první repliku`;
+      case "de":
+        return `Die erste Zeile schreiben`;
+      case "es":
+        return `Escribir la primera frase`;
+      case "fr":
+        return `Écrire la première réplique`;
+      case "ja":
+        return `最初のセリフを書く`;
+      case "ko":
+        return `첫 대사 쓰기`;
+      case "pl":
+        return `Napisz pierwszą kwestię`;
+      case "pt-BR":
+        return `Escrever a primeira fala`;
+      case "ru":
+        return `Написать первую реплику`;
+      case "vi":
+        return `Viết câu thoại đầu tiên`;
+      case "zh-Hans":
+        return `写第一句台词`;
+      case "zh-Hant":
+        return `寫第一句台詞`;
+      case "en-XA":
+        return `[Ŵŕîţé ţĥé ƒîŕšţ ļîñé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Write the first line‬`;
+    }
+    return `Write the first line`;
+  }
+  function storyNextFind(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا يمكن أن يجد اللاعبون هنا: ${name}؟`;
+      case "cs":
+        return `Co tu hráči mohou najít: ${name}?`;
+      case "de":
+        return `Was können Spieler hier finden: ${name}?`;
+      case "es":
+        return `¿Qué pueden encontrar los jugadores aquí: ${name}?`;
+      case "fr":
+        return `Que peut-on trouver ici : ${name} ?`;
+      case "ja":
+        return `${name}で何が見つかりますか？`;
+      case "ko":
+        return `플레이어가 여기서 무엇을 찾을 수 있나요: ${name}?`;
+      case "pl":
+        return `Co gracze mogą tu znaleźć: ${name}?`;
+      case "pt-BR":
+        return `O que os jogadores podem encontrar aqui: ${name}?`;
+      case "ru":
+        return `Что игроки могут найти здесь: ${name}?`;
+      case "vi":
+        return `Người chơi có thể tìm thấy gì ở đây: ${name}?`;
+      case "zh-Hans":
+        return `玩家在这里能发现什么：${name}？`;
+      case "zh-Hant":
+        return `玩家在這裡能發現什麼：${name}？`;
+      case "en-XA":
+        return `[Ŵĥáţ çáñ þļáýéŕš ƒîñð ĥéŕé: ${name}? ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What can players find here: ‬${name}‮?‬`;
+    }
+    return `What can players find here: ${name}?`;
+  }
+  function storyNextFinish() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إكمال هذا الشخص`;
+      case "cs":
+        return `Dokončit tuto osobu`;
+      case "de":
+        return `Diese Person fertig machen`;
+      case "es":
+        return `Terminar esta persona`;
+      case "fr":
+        return `Terminer cette personne`;
+      case "ja":
+        return `この人物を仕上げる`;
+      case "ko":
+        return `이 인물 마저 쓰기`;
+      case "pl":
+        return `Dokończ tę osobę`;
+      case "pt-BR":
+        return `Terminar esta pessoa`;
+      case "ru":
+        return `Дописать этого человека`;
+      case "vi":
+        return `Hoàn thành người này`;
+      case "zh-Hans":
+        return `写完这个人物`;
+      case "zh-Hant":
+        return `寫完這個人物`;
+      case "en-XA":
+        return `[Ƒîñîšĥ ţĥîš þéŕšöñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Finish this person‬`;
+    }
+    return `Finish this person`;
+  }
+  function storyNextLeads(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلى ماذا يؤدي «${name}»؟`;
+      case "cs":
+        return `K čemu vede „${name}“?`;
+      case "de":
+        return `Wohin führt „${name}“?`;
+      case "es":
+        return `¿A qué lleva «${name}»?`;
+      case "fr":
+        return `À quoi mène « ${name} » ?`;
+      case "ja":
+        return `「${name}」は何につながりますか？`;
+      case "ko":
+        return `“${name}”은(는) 무엇으로 이어지나요?`;
+      case "pl":
+        return `Do czego prowadzi „${name}”?`;
+      case "pt-BR":
+        return `A que “${name}” leva?`;
+      case "ru":
+        return `К чему ведёт «${name}»?`;
+      case "vi":
+        return `“${name}” dẫn đến đâu?`;
+      case "zh-Hans":
+        return `“${name}”会引出什么？`;
+      case "zh-Hant":
+        return `「${name}」會引出什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ðöéš “${name}” ļéáð ţö? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What does “‬${name}‮” lead to?‬`;
+    }
+    return `What does “${name}” lead to?`;
+  }
+  function storyNextReady(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${name}» جاهز. هل تقرؤه مرة أخرى؟`;
+      case "cs":
+        return `„${name}“ je připraveno. Přečíst ještě jednou?`;
+      case "de":
+        return `„${name}“ ist bereit. Noch einmal lesen?`;
+      case "es":
+        return `«${name}» está listo. ¿Leerlo una vez más?`;
+      case "fr":
+        return `« ${name} » est prêt. Le relire une fois ?`;
+      case "ja":
+        return `「${name}」は準備完了です。もう一度読みますか？`;
+      case "ko":
+        return `“${name}” 준비됐어요. 한 번 더 읽어 볼까요?`;
+      case "pl":
+        return `„${name}” jest gotowe. Przeczytać jeszcze raz?`;
+      case "pt-BR":
+        return `“${name}” está pronto. Ler mais uma vez?`;
+      case "ru":
+        return `«${name}» готово. Прочитать ещё раз?`;
+      case "vi":
+        return `“${name}” đã sẵn sàng. Đọc lại một lần nữa?`;
+      case "zh-Hans":
+        return `“${name}”准备好了。再读一遍？`;
+      case "zh-Hant":
+        return `「${name}」準備好了。再讀一遍？`;
+      case "en-XA":
+        return `[“${name}” îš ŕéáðý. Ŕéáð îţ öñçé ɱöŕé? ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${name}‮” is ready. Read it once more?‬`;
+    }
+    return `“${name}” is ready. Read it once more?`;
+  }
+  function storyNextReadyAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعدها يمكن أن يدخل لعبتك`;
+      case "cs":
+        return `Pak to může do vaší hry`;
+      case "de":
+        return `Dann kann es in dein Spiel`;
+      case "es":
+        return `Después puede entrar en tu juego`;
+      case "fr":
+        return `Ensuite, il peut aller dans votre jeu`;
+      case "ja":
+        return `そのあとゲームに入れられます`;
+      case "ko":
+        return `그다음 게임에 넣을 수 있어요`;
+      case "pl":
+        return `Potem może trafić do gry`;
+      case "pt-BR":
+        return `Depois pode entrar no seu jogo`;
+      case "ru":
+        return `Потом это можно добавить в игру`;
+      case "vi":
+        return `Sau đó nó có thể vào trò chơi`;
+      case "zh-Hans":
+        return `然后就能放进你的游戏`;
+      case "zh-Hant":
+        return `然後就能放進你的遊戲`;
+      case "en-XA":
+        return `[Ţĥéñ îţ çáñ ĝö îñţö ýöûŕ ĝáɱé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Then it can go into your game‬`;
+    }
+    return `Then it can go into your game`;
+  }
+  function storyNextSays(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا يقول ${name} حين يقترب اللاعبون؟`;
+      case "cs":
+        return `Co říká ${name}, když hráči přijdou blíž?`;
+      case "de":
+        return `Was sagt ${name}, wenn Spieler näher kommen?`;
+      case "es":
+        return `¿Qué dice ${name} cuando los jugadores se acercan?`;
+      case "fr":
+        return `Que dit ${name} quand les joueurs s’approchent ?`;
+      case "ja":
+        return `プレイヤーが近づくと、${name}は何と言いますか？`;
+      case "ko":
+        return `플레이어가 가까이 오면 ${name}은(는) 뭐라고 하나요?`;
+      case "pl":
+        return `Co mówi ${name}, gdy gracze podejdą blisko?`;
+      case "pt-BR":
+        return `O que ${name} diz quando os jogadores chegam perto?`;
+      case "ru":
+        return `Что говорит ${name}, когда игроки подходят ближе?`;
+      case "vi":
+        return `${name} nói gì khi người chơi đến gần?`;
+      case "zh-Hans":
+        return `玩家走近时，${name}会说什么？`;
+      case "zh-Hant":
+        return `玩家走近時，${name}會說什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ðöéš ${name} šáý ŵĥéñ þļáýéŕš çöɱé çļöšé? ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What does ‬${name}‮ say when players come close?‬`;
+    }
+    return `What does ${name} say when players come close?`;
+  }
+  function storyNextTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يمكن أن يأتي بعد ذلك`;
+      case "cs":
+        return `Co by mohlo přijít dál`;
+      case "de":
+        return `Was als Nächstes kommen könnte`;
+      case "es":
+        return `Lo que podría venir después`;
+      case "fr":
+        return `Ce qui pourrait suivre`;
+      case "ja":
+        return `次にできること`;
+      case "ko":
+        return `다음에 올 수 있는 것`;
+      case "pl":
+        return `Co może być dalej`;
+      case "pt-BR":
+        return `O que pode vir depois`;
+      case "ru":
+        return `Что может быть дальше`;
+      case "vi":
+        return `Điều có thể đến tiếp theo`;
+      case "zh-Hans":
+        return `接下来可以做什么`;
+      case "zh-Hant":
+        return `接下來可以做什麼`;
+      case "en-XA":
+        return `[Ŵĥáţ çöûļð çöɱé ñéẋţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What could come next‬`;
+    }
+    return `What could come next`;
+  }
+  function storyNextWhere(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا يحدث هنا: ${name}؟`;
+      case "cs":
+        return `Co se tu stane: ${name}?`;
+      case "de":
+        return `Was passiert hier: ${name}?`;
+      case "es":
+        return `¿Qué pasa aquí: ${name}?`;
+      case "fr":
+        return `Que se passe-t-il ici : ${name} ?`;
+      case "ja":
+        return `${name}で何が起きますか？`;
+      case "ko":
+        return `여기서 무슨 일이 일어나나요: ${name}?`;
+      case "pl":
+        return `Co się tu dzieje: ${name}?`;
+      case "pt-BR":
+        return `O que acontece aqui: ${name}?`;
+      case "ru":
+        return `Что происходит здесь: ${name}?`;
+      case "vi":
+        return `Chuyện gì xảy ra ở đây: ${name}?`;
+      case "zh-Hans":
+        return `这里发生了什么：${name}？`;
+      case "zh-Hant":
+        return `這裡發生了什麼：${name}？`;
+      case "en-XA":
+        return `[Ŵĥáţ ĥáþþéñš ĥéŕé: ${name}? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What happens here: ‬${name}‮?‬`;
+    }
+    return `What happens here: ${name}?`;
+  }
+  function storyNextWho(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا يحدث لـ ${name}؟`;
+      case "cs":
+        return `Co tuto osobu potká: ${name}?`;
+      case "de":
+        return `Was passiert mit ${name}?`;
+      case "es":
+        return `¿Qué le pasa a ${name}?`;
+      case "fr":
+        return `Qu’arrive-t-il à ${name} ?`;
+      case "ja":
+        return `${name}に何が起きますか？`;
+      case "ko":
+        return `${name}에게 무슨 일이 일어나나요?`;
+      case "pl":
+        return `Co spotyka tę osobę: ${name}?`;
+      case "pt-BR":
+        return `O que acontece com ${name}?`;
+      case "ru":
+        return `Что случится с этим человеком: ${name}?`;
+      case "vi":
+        return `Chuyện gì xảy ra với ${name}?`;
+      case "zh-Hans":
+        return `${name}会遇到什么事？`;
+      case "zh-Hant":
+        return `${name}會遇到什麼事？`;
+      case "en-XA":
+        return `[Ŵĥáţ ĥáþþéñš ţö ${name}? ~~~~~~]`;
+      case "ar-XB":
+        return `‮What happens to ‬${name}‮?‬`;
+    }
+    return `What happens to ${name}?`;
   }
   function storyNo() {
     switch (currentLanguage()) {
@@ -378423,40 +382772,180 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add a project first. Each game keeps its own story.`;
   }
-  function storyNoScenes() {
+  function storyNoneBody() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا مشاهد بعد. أضف الأول.`;
+        return `يمكن أن تكون لعبة ألغاز أو سباق رائعة بلا قصة. تبقى هذه الصفحة فارغة، ولا شيء ينتظرك هنا.`;
       case "cs":
-        return `Zatím žádné scény. Přidejte první.`;
+        return `Logická nebo závodní hra může být skvělá i bez příběhu. Tato stránka zůstane prázdná a nic tu na vás nečeká.`;
       case "de":
-        return `Noch keine Szenen. Füge die erste hinzu.`;
+        return `Ein Rätsel- oder Rennspiel kann auch ohne Geschichte großartig sein. Diese Seite bleibt leer, und hier wartet nichts auf dich.`;
       case "es":
-        return `Aún no hay escenas. Añade la primera.`;
+        return `Un juego de puzles o de carreras puede ser genial sin historia. Esta página queda vacía y aquí nada te espera.`;
       case "fr":
-        return `Pas encore de scène. Ajoutez la première.`;
+        return `Un jeu de réflexion ou de course peut être génial sans histoire. Cette page reste vide, et rien ne vous attend ici.`;
       case "ja":
-        return `シーンはまだありません。最初のシーンを追加しましょう。`;
+        return `パズルやレースのゲームは、物語がなくても素晴らしくなります。このページは空のままで、待っている作業はありません。`;
       case "ko":
-        return `아직 장면이 없어요. 첫 장면을 추가하세요.`;
+        return `퍼즐이나 레이싱 게임은 이야기가 없어도 훌륭할 수 있어요. 이 페이지는 비어 있고 기다리는 일도 없어요.`;
       case "pl":
-        return `Nie ma jeszcze scen. Dodaj pierwszą.`;
+        return `Gra logiczna albo wyścigi mogą być świetne bez historii. Ta strona pozostaje pusta i nic tu na ciebie nie czeka.`;
       case "pt-BR":
-        return `Ainda não há cenas. Adicione a primeira.`;
+        return `Um jogo de quebra-cabeça ou de corrida pode ser ótimo sem história. Esta página fica vazia, e nada espera por você aqui.`;
       case "ru":
-        return `Сцен пока нет. Добавьте первую.`;
+        return `Головоломка или гонка может быть отличной и без истории. Эта страница останется пустой, и ничто здесь вас не ждёт.`;
       case "vi":
-        return `Chưa có cảnh nào. Hãy thêm cảnh đầu tiên.`;
+        return `Một trò giải đố hay đua xe vẫn có thể tuyệt vời mà không cần câu chuyện. Trang này để trống, và không có gì chờ bạn ở đây.`;
       case "zh-Hans":
-        return `还没有场景。添加第一个吧。`;
+        return `解谜或竞速游戏没有故事也可以很棒。这个页面会一直空着，这里没有事情等着你。`;
       case "zh-Hant":
-        return `還沒有場景。新增第一個吧。`;
+        return `解謎或競速遊戲沒有故事也可以很棒。這個頁面會一直空著，這裡沒有事情等著你。`;
       case "en-XA":
-        return `[Ñö šçéñéš ýéţ. Åðð ţĥé ƒîŕšţ öñé. ~~~~~~~~~~~]`;
+        return `[Å þûžžļé öŕ á ŕáçîñĝ ĝáɱé çáñ ƀé ĝŕéáţ ŵîţĥöûţ öñé. Ţĥîš þáĝé šţáýš éɱþţý, áñð ñöţĥîñĝ ŵáîţš ƒöŕ ýöû ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No scenes yet. Add the first one.‬`;
+        return `‮A puzzle or a racing game can be great without one. This page stays empty, and nothing waits for you here.‬`;
     }
-    return `No scenes yet. Add the first one.`;
+    return `A puzzle or a racing game can be great without one. This page stays empty, and nothing waits for you here.`;
+  }
+  function storyNoneChoose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار أجزاء القصة`;
+      case "cs":
+        return `Vybrat části příběhu`;
+      case "de":
+        return `Teile der Geschichte wählen`;
+      case "es":
+        return `Elegir partes`;
+      case "fr":
+        return `Choisir des parties`;
+      case "ja":
+        return `物語のパーツを選ぶ`;
+      case "ko":
+        return `이야기 구성 고르기`;
+      case "pl":
+        return `Wybierz części historii`;
+      case "pt-BR":
+        return `Escolher partes`;
+      case "ru":
+        return `Выбрать части истории`;
+      case "vi":
+        return `Chọn các phần câu chuyện`;
+      case "zh-Hans":
+        return `选择故事部分`;
+      case "zh-Hant":
+        return `選擇故事部分`;
+      case "en-XA":
+        return `[Çĥööšé šţöŕý þáŕţš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Choose story parts‬`;
+    }
+    return `Choose story parts`;
+  }
+  function storyNoneNeeded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتي لا تحتاج إلى قصة`;
+      case "cs":
+        return `Moje hra příběh nepotřebuje`;
+      case "de":
+        return `Mein Spiel braucht keine Geschichte`;
+      case "es":
+        return `Mi juego no necesita historia`;
+      case "fr":
+        return `Mon jeu n’a pas besoin d’histoire`;
+      case "ja":
+        return `このゲームに物語はいらない`;
+      case "ko":
+        return `내 게임에는 이야기가 필요 없어요`;
+      case "pl":
+        return `Moja gra nie potrzebuje historii`;
+      case "pt-BR":
+        return `Meu jogo não precisa de história`;
+      case "ru":
+        return `Моей игре не нужна история`;
+      case "vi":
+        return `Trò chơi của tôi không cần câu chuyện`;
+      case "zh-Hans":
+        return `我的游戏不需要故事`;
+      case "zh-Hant":
+        return `我的遊戲不需要故事`;
+      case "en-XA":
+        return `[Ṁý ĝáɱé ñééðš ñö šţöŕý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮My game needs no story‬`;
+    }
+    return `My game needs no story`;
+  }
+  function storyNoneTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا قصة، ولا بأس بذلك`;
+      case "cs":
+        return `Bez příběhu, a to je v pořádku`;
+      case "de":
+        return `Keine Geschichte, und das ist in Ordnung`;
+      case "es":
+        return `Sin historia, y está bien`;
+      case "fr":
+        return `Pas d’histoire, et c’est très bien`;
+      case "ja":
+        return `物語なしでも大丈夫`;
+      case "ko":
+        return `이야기가 없어도 괜찮아요`;
+      case "pl":
+        return `Bez historii, i to jest w porządku`;
+      case "pt-BR":
+        return `Sem história, e tudo bem`;
+      case "ru":
+        return `Без истории, и это нормально`;
+      case "vi":
+        return `Không có câu chuyện, và thế cũng tốt`;
+      case "zh-Hans":
+        return `没有故事，也很好`;
+      case "zh-Hant":
+        return `沒有故事，也很好`;
+      case "en-XA":
+        return `[Ñö šţöŕý, áñð ţĥáţ îš ƒîñé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No story, and that is fine‬`;
+    }
+    return `No story, and that is fine`;
+  }
+  function storyNotConnected() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير متصل بعد`;
+      case "cs":
+        return `Zatím nepropojeno`;
+      case "de":
+        return `Noch nicht verbunden`;
+      case "es":
+        return `Aún sin conectar`;
+      case "fr":
+        return `Pas encore relié`;
+      case "ja":
+        return `まだつながっていません`;
+      case "ko":
+        return `아직 이어지지 않음`;
+      case "pl":
+        return `Jeszcze niepołączone`;
+      case "pt-BR":
+        return `Ainda não conectado`;
+      case "ru":
+        return `Пока не связано`;
+      case "vi":
+        return `Chưa kết nối`;
+      case "zh-Hans":
+        return `还没有连接`;
+      case "zh-Hant":
+        return `還沒有連接`;
+      case "en-XA":
+        return `[Ñöţ çöññéçţéð ýéţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Not connected yet‬`;
+    }
+    return `Not connected yet`;
   }
   function storyNotName() {
     switch (currentLanguage()) {
@@ -378563,6 +383052,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Only you can see this page. No AI reads it.`;
   }
+  function storyNothingYet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء بعد`;
+      case "cs":
+        return `Zatím nic`;
+      case "de":
+        return `Noch nichts`;
+      case "es":
+        return `Nada todavía`;
+      case "fr":
+        return `Rien pour l’instant`;
+      case "ja":
+        return `まだ何もありません`;
+      case "ko":
+        return `아직 없음`;
+      case "pl":
+        return `Jeszcze nic`;
+      case "pt-BR":
+        return `Nada ainda`;
+      case "ru":
+        return `Пока ничего`;
+      case "vi":
+        return `Chưa có gì`;
+      case "zh-Hans":
+        return `还什么都没有`;
+      case "zh-Hant":
+        return `還什麼都沒有`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ýéţ ~~~~]`;
+      case "ar-XB":
+        return `‮Nothing yet‬`;
+    }
+    return `Nothing yet`;
+  }
   function storyOften(input2) {
     const count = input2.count;
     switch (currentLanguage()) {
@@ -378635,6 +383159,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `How often: ${name}`;
   }
+  function storyOlderWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما زالت في لعبتك كلمات أقدم.`;
+      case "cs":
+        return `Vaše hra má stále starší slova.`;
+      case "de":
+        return `Dein Spiel hat noch ältere Worte.`;
+      case "es":
+        return `Tu juego aún tiene palabras anteriores.`;
+      case "fr":
+        return `Votre jeu a encore d’anciens mots.`;
+      case "ja":
+        return `ゲームにはまだ古い文章が入っています。`;
+      case "ko":
+        return `게임에는 아직 이전 글이 들어 있어요.`;
+      case "pl":
+        return `Twoja gra wciąż ma starsze słowa.`;
+      case "pt-BR":
+        return `Seu jogo ainda tem palavras mais antigas.`;
+      case "ru":
+        return `В вашей игре пока старые слова.`;
+      case "vi":
+        return `Trò chơi của bạn vẫn có phần chữ cũ.`;
+      case "zh-Hans":
+        return `你的游戏里还是旧的文字。`;
+      case "zh-Hant":
+        return `你的遊戲裡還是舊的文字。`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé šţîļļ ĥáš öļðéŕ ŵöŕðš. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your game still has older words.‬`;
+    }
+    return `Your game still has older words.`;
+  }
   function storyOnlyApproved() {
     switch (currentLanguage()) {
       case "ar":
@@ -378705,110 +383264,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open the page`;
   }
-  function storyOrder() {
+  function storyOrEnds() {
     switch (currentLanguage()) {
       case "ar":
-        return `تغيير الترتيب`;
+        return `أو تنتهي هكذا`;
       case "cs":
-        return `Změnit pořadí`;
+        return `Nebo to skončí takto`;
       case "de":
-        return `Reihenfolge ändern`;
+        return `Oder es endet so`;
       case "es":
-        return `Cambiar el orden`;
+        return `O termina así`;
       case "fr":
-        return `Changer l’ordre`;
+        return `Ou cela finit ainsi`;
       case "ja":
-        return `順番を変える`;
+        return `または、こう終わる`;
       case "ko":
-        return `순서 바꾸기`;
+        return `또는 이렇게 끝나요`;
       case "pl":
-        return `Zmień kolejność`;
+        return `Albo kończy się tak`;
       case "pt-BR":
-        return `Mudar a ordem`;
+        return `Ou termina assim`;
       case "ru":
-        return `Изменить порядок`;
+        return `Или всё кончается так`;
       case "vi":
-        return `Đổi thứ tự`;
+        return `Hoặc nó kết thúc như thế này`;
       case "zh-Hans":
-        return `调整顺序`;
+        return `或者这样结束`;
       case "zh-Hant":
-        return `調整順序`;
+        return `或者這樣結束`;
       case "en-XA":
-        return `[Çĥáñĝé öŕðéŕ ~~~~]`;
+        return `[Öŕ îţ éñðš ļîķé ţĥîš ~~~~~~~]`;
       case "ar-XB":
-        return `‮Change order‬`;
+        return `‮Or it ends like this‬`;
     }
-    return `Change order`;
-  }
-  function storyOrderDone() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `انتهى الترتيب`;
-      case "cs":
-        return `Hotovo`;
-      case "de":
-        return `Fertig`;
-      case "es":
-        return `Orden listo`;
-      case "fr":
-        return `Ordre terminé`;
-      case "ja":
-        return `並べ替えを終える`;
-      case "ko":
-        return `순서 완료`;
-      case "pl":
-        return `Gotowe`;
-      case "pt-BR":
-        return `Ordem pronta`;
-      case "ru":
-        return `Готово`;
-      case "vi":
-        return `Xong thứ tự`;
-      case "zh-Hans":
-        return `完成调整`;
-      case "zh-Hant":
-        return `完成調整`;
-      case "en-XA":
-        return `[Ðöñé ɱöṽîñĝ ~~~~]`;
-      case "ar-XB":
-        return `‮Done moving‬`;
-    }
-    return `Done moving`;
-  }
-  function storyOutline() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الفصول والترتيب`;
-      case "cs":
-        return `Kapitoly a pořadí`;
-      case "de":
-        return `Kapitel und Reihenfolge`;
-      case "es":
-        return `Capítulos y orden`;
-      case "fr":
-        return `Chapitres et ordre`;
-      case "ja":
-        return `章と順番`;
-      case "ko":
-        return `장과 순서`;
-      case "pl":
-        return `Rozdziały i kolejność`;
-      case "pt-BR":
-        return `Capítulos e ordem`;
-      case "ru":
-        return `Главы и порядок`;
-      case "vi":
-        return `Chương và thứ tự`;
-      case "zh-Hans":
-        return `章节和顺序`;
-      case "zh-Hant":
-        return `章節與順序`;
-      case "en-XA":
-        return `[Çĥáþţéŕš áñð öŕðéŕ ~~~~~~]`;
-      case "ar-XB":
-        return `‮Chapters and order‬`;
-    }
-    return `Chapters and order`;
+    return `Or it ends like this`;
   }
   function storyPageTitle() {
     switch (currentLanguage()) {
@@ -378845,6 +383334,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Name`;
   }
+  function storyPaperEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صفحة فارغة. ابدأ بما يراه اللاعبون، أو بأول ما يقوله شخص ما.`;
+      case "cs":
+        return `Prázdná stránka. Začněte tím, co hráči vidí, nebo první věcí, kterou někdo řekne.`;
+      case "de":
+        return `Eine leere Seite. Fang mit dem an, was Spieler sehen, oder mit dem Ersten, was jemand sagt.`;
+      case "es":
+        return `Una página vacía. Empieza con lo que ven los jugadores o con lo primero que dice alguien.`;
+      case "fr":
+        return `Une page vide. Commencez par ce que voient les joueurs, ou par la première chose que dit quelqu’un.`;
+      case "ja":
+        return `空のページです。プレイヤーが見るもの、または誰かの最初の言葉から始めましょう。`;
+      case "ko":
+        return `빈 페이지예요. 플레이어가 보는 것이나 누군가의 첫마디로 시작하세요.`;
+      case "pl":
+        return `Pusta strona. Zacznij od tego, co widzą gracze, albo od pierwszej rzeczy, którą ktoś mówi.`;
+      case "pt-BR":
+        return `Uma página vazia. Comece com o que os jogadores veem ou com a primeira coisa que alguém diz.`;
+      case "ru":
+        return `Пустая страница. Начните с того, что видят игроки, или с первых слов, которые кто-то говорит.`;
+      case "vi":
+        return `Một trang trống. Hãy bắt đầu với điều người chơi thấy, hoặc câu đầu tiên ai đó nói.`;
+      case "zh-Hans":
+        return `一张空白页。从玩家看到的，或某人说的第一句话开始。`;
+      case "zh-Hant":
+        return `一張空白頁。從玩家看到的，或某人說的第一句話開始。`;
+      case "en-XA":
+        return `[Åñ éɱþţý þáĝé. Ɓéĝîñ ŵîţĥ ŵĥáţ þļáýéŕš šéé, öŕ ŵîţĥ ţĥé ƒîŕšţ ţĥîñĝ šöɱéƀöðý šáýš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮An empty page. Begin with what players see, or with the first thing somebody says.‬`;
+    }
+    return `An empty page. Begin with what players see, or with the first thing somebody says.`;
+  }
   function storyPartAdd() {
     switch (currentLanguage()) {
       case "ar":
@@ -378879,6 +383403,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Add a part‬`;
     }
     return `Add a part`;
+  }
+  function storyPartChaptersAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قصة واحدة لها بداية ونهاية. مثل Bastion وFinal Fantasy.`;
+      case "cs":
+        return `Jeden příběh se začátkem a koncem. Jako Bastion a Final Fantasy.`;
+      case "de":
+        return `Eine Geschichte mit Anfang und Ende. Wie Bastion und Final Fantasy.`;
+      case "es":
+        return `Una historia con principio y final. Como Bastion y Final Fantasy.`;
+      case "fr":
+        return `Une histoire avec un début et une fin. Comme Bastion et Final Fantasy.`;
+      case "ja":
+        return `始まりと終わりのあるひとつの物語。Bastion や Final Fantasy のように。`;
+      case "ko":
+        return `처음과 끝이 있는 하나의 이야기. Bastion과 Final Fantasy처럼.`;
+      case "pl":
+        return `Jedna historia z początkiem i końcem. Jak Bastion i Final Fantasy.`;
+      case "pt-BR":
+        return `Uma história com começo e fim. Como Bastion e Final Fantasy.`;
+      case "ru":
+        return `Одна история с началом и концом. Как Bastion и Final Fantasy.`;
+      case "vi":
+        return `Một câu chuyện có mở đầu và kết thúc. Như Bastion và Final Fantasy.`;
+      case "zh-Hans":
+        return `一个有开始有结局的故事。像 Bastion 和 Final Fantasy。`;
+      case "zh-Hant":
+        return `一個有開始有結局的故事。像 Bastion 和 Final Fantasy。`;
+      case "en-XA":
+        return `[Öñé šţöŕý ŵîţĥ á ƀéĝîññîñĝ áñð áñ éñð. Ļîķé Ɓášţîöñ áñð Ƒîñáļ Ƒáñţášý. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One story with a beginning and an end. Like Bastion and Final Fantasy.‬`;
+    }
+    return `One story with a beginning and an end. Like Bastion and Final Fantasy.`;
   }
   function storyPartChoice(input2) {
     const part = input2.part;
@@ -378915,6 +383474,445 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A choice for ‬${part}`;
     }
     return `A choice for ${part}`;
+  }
+  function storyPartHolds(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `فارغ الآن`;
+          case "one":
+            return `فيه الآن: ${count}`;
+          case "two":
+            return `فيه الآن: ${count}`;
+          case "few":
+            return `فيه الآن: ${count}`;
+          case "many":
+            return `فيه الآن: ${count}`;
+          default:
+            return `فيه الآن: ${count}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} uvnitř`;
+          case "few":
+            return `${count} uvnitř`;
+          case "many":
+            return `${count} uvnitř`;
+          default:
+            return `${count} uvnitř`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} darin`;
+          default:
+            return `${count} darin`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} dentro`;
+          case "many":
+            return `${count} dentro`;
+          default:
+            return `${count} dentro`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} dedans`;
+          case "many":
+            return `${count} dedans`;
+          default:
+            return `${count} dedans`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `今${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `지금 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} w środku`;
+          case "few":
+            return `${count} w środku`;
+          case "many":
+            return `${count} w środku`;
+          default:
+            return `${count} w środku`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} dentro`;
+          case "many":
+            return `${count} dentro`;
+          default:
+            return `${count} dentro`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Внутри: ${count}`;
+          case "few":
+            return `Внутри: ${count}`;
+          case "many":
+            return `Внутри: ${count}`;
+          default:
+            return `Внутри: ${count}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đang có ${count}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `现有 ${count} 项`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `現有 ${count} 項`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} îñ îţ ñöŵ ~~~~]`;
+          default:
+            return `[${count} îñ îţ ñöŵ ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ in it now‬`;
+          default:
+            return `${count}‮ in it now‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} in it now`;
+      default:
+        return `${count} in it now`;
+    }
+  }
+  function storyPartItems() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلمات الأغراض`;
+      case "cs":
+        return `Slova na předmětech`;
+      case "de":
+        return `Worte auf Gegenständen`;
+      case "es":
+        return `Textos de objetos`;
+      case "fr":
+        return `Textes d’objets`;
+      case "ja":
+        return `アイテムの文章`;
+      case "ko":
+        return `물건 글`;
+      case "pl":
+        return `Opisy przedmiotów`;
+      case "pt-BR":
+        return `Textos de itens`;
+      case "ru":
+        return `Слова на предметах`;
+      case "vi":
+        return `Chữ trên vật phẩm`;
+      case "zh-Hans":
+        return `物品文字`;
+      case "zh-Hant":
+        return `物品文字`;
+      case "en-XA":
+        return `[Îţéɱ ŵöŕðš ~~~~]`;
+      case "ar-XB":
+        return `‮Item words‬`;
+    }
+    return `Item words`;
+  }
+  function storyPartItemsAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بضع كلمات على سيف أو بطاقة أو عملة. مثل Dark Souls.`;
+      case "cs":
+        return `Pár slov na meči, kartě nebo minci. Jako Dark Souls.`;
+      case "de":
+        return `Ein paar Worte auf einem Schwert, einer Karte oder einer Münze. Wie Dark Souls.`;
+      case "es":
+        return `Unas palabras en una espada, una carta o una moneda. Como Dark Souls.`;
+      case "fr":
+        return `Quelques mots sur une épée, une carte ou une pièce. Comme Dark Souls.`;
+      case "ja":
+        return `剣、カード、コインに添える短い言葉。Dark Souls のように。`;
+      case "ko":
+        return `검, 카드, 동전에 적힌 짧은 글. Dark Souls처럼.`;
+      case "pl":
+        return `Kilka słów na mieczu, karcie lub monecie. Jak Dark Souls.`;
+      case "pt-BR":
+        return `Algumas palavras em uma espada, uma carta ou uma moeda. Como Dark Souls.`;
+      case "ru":
+        return `Несколько слов на мече, карте или монете. Как Dark Souls.`;
+      case "vi":
+        return `Vài chữ trên thanh kiếm, lá bài hay đồng xu. Như Dark Souls.`;
+      case "zh-Hans":
+        return `剑、卡牌或硬币上的几句话。像 Dark Souls。`;
+      case "zh-Hant":
+        return `劍、卡牌或硬幣上的幾句話。像 Dark Souls。`;
+      case "en-XA":
+        return `[Å ƒéŵ ŵöŕðš öñ á šŵöŕð, á çáŕð öŕ á çöîñ. Ļîķé Ðáŕķ Šöûļš. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A few words on a sword, a card or a coin. Like Dark Souls.‬`;
+    }
+    return `A few words on a sword, a card or a coin. Like Dark Souls.`;
+  }
+  function storyPartKeeps(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لا شيء محفوظ`;
+          case "one":
+            return `محفوظ بأمان: ${count}`;
+          case "two":
+            return `محفوظ بأمان: ${count}`;
+          case "few":
+            return `محفوظ بأمان: ${count}`;
+          case "many":
+            return `محفوظ بأمان: ${count}`;
+          default:
+            return `محفوظ بأمان: ${count}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} bezpečně uloženo`;
+          case "few":
+            return `${count} bezpečně uloženy`;
+          case "many":
+            return `${count} bezpečně uloženo`;
+          default:
+            return `${count} bezpečně uloženo`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} sicher aufbewahrt`;
+          default:
+            return `${count} sicher aufbewahrt`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} a salvo`;
+          case "many":
+            return `${count} a salvo`;
+          default:
+            return `${count} a salvo`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} en sécurité`;
+          case "many":
+            return `${count} en sécurité`;
+          default:
+            return `${count} en sécurité`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}件を保管中`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}개 보관 중`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} bezpiecznie zachowane`;
+          case "few":
+            return `${count} bezpiecznie zachowane`;
+          case "many":
+            return `${count} bezpiecznie zachowanych`;
+          default:
+            return `${count} bezpiecznie zachowane`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} guardado`;
+          case "many":
+            return `${count} guardados`;
+          default:
+            return `${count} guardados`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Сохранено: ${count}`;
+          case "few":
+            return `Сохранено: ${count}`;
+          case "many":
+            return `Сохранено: ${count}`;
+          default:
+            return `Сохранено: ${count}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} được giữ an toàn`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `保存着 ${count} 项`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `保存著 ${count} 項`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ķéþţ šáƒé ~~~~]`;
+          default:
+            return `[${count} ķéþţ šáƒé ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ kept safe‬`;
+          default:
+            return `${count}‮ kept safe‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} kept safe`;
+      default:
+        return `${count} kept safe`;
+    }
+  }
+  function storyPartLinesAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يقوله الناس حين يقترب اللاعبون.`;
+      case "cs":
+        return `Co lidé říkají, když hráči přijdou blíž.`;
+      case "de":
+        return `Was Leute sagen, wenn Spieler näher kommen.`;
+      case "es":
+        return `Lo que dice la gente cuando los jugadores se acercan.`;
+      case "fr":
+        return `Ce que les gens disent quand les joueurs s’approchent.`;
+      case "ja":
+        return `プレイヤーが近づいたときに人々が言うこと。`;
+      case "ko":
+        return `플레이어가 가까이 오면 사람들이 하는 말.`;
+      case "pl":
+        return `Co mówią ludzie, gdy gracze podejdą blisko.`;
+      case "pt-BR":
+        return `O que as pessoas dizem quando os jogadores chegam perto.`;
+      case "ru":
+        return `Что люди говорят, когда игроки подходят ближе.`;
+      case "vi":
+        return `Điều mọi người nói khi người chơi đến gần.`;
+      case "zh-Hans":
+        return `玩家走近时人们说的话。`;
+      case "zh-Hant":
+        return `玩家走近時人們說的話。`;
+      case "en-XA":
+        return `[Ŵĥáţ þéöþļé šáý ŵĥéñ þļáýéŕš çöɱé çļöšé. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What people say when players come close.‬`;
+    }
+    return `What people say when players come close.`;
+  }
+  function storyPartLore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خلفية للعثور عليها`;
+      case "cs":
+        return `Pozadí světa k nalezení`;
+      case "de":
+        return `Hintergrund zum Finden`;
+      case "es":
+        return `Trasfondo por encontrar`;
+      case "fr":
+        return `Univers à découvrir`;
+      case "ja":
+        return `見つける世界設定`;
+      case "ko":
+        return `찾아내는 세계 설정`;
+      case "pl":
+        return `Dzieje świata do znalezienia`;
+      case "pt-BR":
+        return `Mitologia para encontrar`;
+      case "ru":
+        return `Предыстория в находках`;
+      case "vi":
+        return `Truyền thuyết để tìm`;
+      case "zh-Hans":
+        return `可发现的背景设定`;
+      case "zh-Hant":
+        return `可發現的背景設定`;
+      case "en-XA":
+        return `[Ļöŕé ţö ƒîñð ~~~~]`;
+      case "ar-XB":
+        return `‮Lore to find‬`;
+    }
+    return `Lore to find`;
+  }
+  function storyPartLoreAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتب ورسائل ولافتات في أنحاء العالم. مثل The Elder Scrolls.`;
+      case "cs":
+        return `Knihy, dopisy a cedule ve světě. Jako The Elder Scrolls.`;
+      case "de":
+        return `Bücher, Briefe und Schilder draußen in der Welt. Wie The Elder Scrolls.`;
+      case "es":
+        return `Libros, cartas y carteles por el mundo. Como The Elder Scrolls.`;
+      case "fr":
+        return `Des livres, des lettres et des panneaux dans le monde. Comme The Elder Scrolls.`;
+      case "ja":
+        return `世界に散らばる本、手紙、看板。The Elder Scrolls のように。`;
+      case "ko":
+        return `세계 곳곳의 책, 편지, 표지판. The Elder Scrolls처럼.`;
+      case "pl":
+        return `Książki, listy i tablice w świecie gry. Jak The Elder Scrolls.`;
+      case "pt-BR":
+        return `Livros, cartas e placas pelo mundo. Como The Elder Scrolls.`;
+      case "ru":
+        return `Книги, письма и вывески в мире. Как The Elder Scrolls.`;
+      case "vi":
+        return `Sách, thư và biển báo trong thế giới. Như The Elder Scrolls.`;
+      case "zh-Hans":
+        return `散布在世界里的书、信和牌子。像 The Elder Scrolls。`;
+      case "zh-Hant":
+        return `散布在世界裡的書、信和牌子。像 The Elder Scrolls。`;
+      case "en-XA":
+        return `[Ɓööķš, ļéţţéŕš áñð šîĝñš öûţ îñ ţĥé ŵöŕļð. Ļîķé Ţĥé Éļðéŕ Šçŕöļļš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Books, letters and signs out in the world. Like The Elder Scrolls.‬`;
+    }
+    return `Books, letters and signs out in the world. Like The Elder Scrolls.`;
   }
   function storyPartName() {
     switch (currentLanguage()) {
@@ -379022,6 +384020,251 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add your own`;
   }
+  function storyPartPeople() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأشخاص`;
+      case "cs":
+        return `Lidé`;
+      case "de":
+        return `Personen`;
+      case "es":
+        return `Personas`;
+      case "fr":
+        return `Personnes`;
+      case "ja":
+        return `人物`;
+      case "ko":
+        return `인물`;
+      case "pl":
+        return `Ludzie`;
+      case "pt-BR":
+        return `Pessoas`;
+      case "ru":
+        return `Люди`;
+      case "vi":
+        return `Con người`;
+      case "zh-Hans":
+        return `人物`;
+      case "zh-Hant":
+        return `人物`;
+      case "en-XA":
+        return `[Þéöþļé ~~]`;
+      case "ar-XB":
+        return `‮People‬`;
+    }
+    return `People`;
+  }
+  function storyPartPeopleAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من هم وماذا يريدون.`;
+      case "cs":
+        return `Kdo jsou a co chtějí.`;
+      case "de":
+        return `Wer sie sind und was sie wollen.`;
+      case "es":
+        return `Quiénes son y qué quieren.`;
+      case "fr":
+        return `Qui elles sont, et ce qu’elles veulent.`;
+      case "ja":
+        return `どんな人で、何を望むか。`;
+      case "ko":
+        return `누구이고 무엇을 원하는지.`;
+      case "pl":
+        return `Kim są i czego chcą.`;
+      case "pt-BR":
+        return `Quem são e o que querem.`;
+      case "ru":
+        return `Кто они и чего хотят.`;
+      case "vi":
+        return `Họ là ai, và họ muốn gì.`;
+      case "zh-Hans":
+        return `他们是谁，想要什么。`;
+      case "zh-Hant":
+        return `他們是誰，想要什麼。`;
+      case "en-XA":
+        return `[Ŵĥö ţĥéý áŕé, áñð ŵĥáţ ţĥéý ŵáñţ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Who they are, and what they want.‬`;
+    }
+    return `Who they are, and what they want.`;
+  }
+  function storyPartPlaces() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأماكن`;
+      case "cs":
+        return `Místa`;
+      case "de":
+        return `Orte`;
+      case "es":
+        return `Lugares`;
+      case "fr":
+        return `Lieux`;
+      case "ja":
+        return `場所`;
+      case "ko":
+        return `장소`;
+      case "pl":
+        return `Miejsca`;
+      case "pt-BR":
+        return `Lugares`;
+      case "ru":
+        return `Места`;
+      case "vi":
+        return `Địa điểm`;
+      case "zh-Hans":
+        return `地点`;
+      case "zh-Hant":
+        return `地點`;
+      case "en-XA":
+        return `[Þļáçéš ~~]`;
+      case "ar-XB":
+        return `‮Places‬`;
+    }
+    return `Places`;
+  }
+  function storyPartPlacesAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أين هو وما المختلف هناك.`;
+      case "cs":
+        return `Kde to je a co je tam jiné.`;
+      case "de":
+        return `Wo es ist und was dort anders ist.`;
+      case "es":
+        return `Dónde está y qué es diferente allí.`;
+      case "fr":
+        return `Où c’est, et ce qui y est différent.`;
+      case "ja":
+        return `どこにあり、何が違うか。`;
+      case "ko":
+        return `어디이고 무엇이 다른지.`;
+      case "pl":
+        return `Gdzie to jest i co jest tam inne.`;
+      case "pt-BR":
+        return `Onde fica e o que é diferente lá.`;
+      case "ru":
+        return `Где это и что там по-другому.`;
+      case "vi":
+        return `Ở đâu, và ở đó có gì khác.`;
+      case "zh-Hans":
+        return `在哪里，有什么不同。`;
+      case "zh-Hant":
+        return `在哪裡，有什麼不同。`;
+      case "en-XA":
+        return `[Ŵĥéŕé îţ îš, áñð ŵĥáţ îš ðîƒƒéŕéñţ ţĥéŕé. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where it is, and what is different there.‬`;
+    }
+    return `Where it is, and what is different there.`;
+  }
+  function storyPartQuest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مهمة`;
+      case "cs":
+        return `Úkol`;
+      case "de":
+        return `Eine Quest`;
+      case "es":
+        return `Una misión`;
+      case "fr":
+        return `Une quête`;
+      case "ja":
+        return `クエスト`;
+      case "ko":
+        return `퀘스트`;
+      case "pl":
+        return `Zadanie`;
+      case "pt-BR":
+        return `Uma missão`;
+      case "ru":
+        return `Квест`;
+      case "vi":
+        return `Một nhiệm vụ`;
+      case "zh-Hans":
+        return `任务`;
+      case "zh-Hant":
+        return `任務`;
+      case "en-XA":
+        return `[Å ǫûéšţ ~~~]`;
+      case "ar-XB":
+        return `‮A quest‬`;
+    }
+    return `A quest`;
+  }
+  function storyPartQuests() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهام`;
+      case "cs":
+        return `Úkoly`;
+      case "de":
+        return `Quests`;
+      case "es":
+        return `Misiones`;
+      case "fr":
+        return `Quêtes`;
+      case "ja":
+        return `クエスト`;
+      case "ko":
+        return `퀘스트`;
+      case "pl":
+        return `Zadania`;
+      case "pt-BR":
+        return `Missões`;
+      case "ru":
+        return `Квесты`;
+      case "vi":
+        return `Nhiệm vụ`;
+      case "zh-Hans":
+        return `任务`;
+      case "zh-Hant":
+        return `任務`;
+      case "en-XA":
+        return `[Ǫûéšţš ~~]`;
+      case "ar-XB":
+        return `‮Quests‬`;
+    }
+    return `Quests`;
+  }
+  function storyPartQuestsAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قصص قصيرة بأي ترتيب. مثل The Elder Scrolls.`;
+      case "cs":
+        return `Krátké příběhy v libovolném pořadí. Jako The Elder Scrolls.`;
+      case "de":
+        return `Kurze Geschichten in beliebiger Reihenfolge. Wie The Elder Scrolls.`;
+      case "es":
+        return `Historias cortas, en cualquier orden. Como The Elder Scrolls.`;
+      case "fr":
+        return `De courtes histoires, dans n’importe quel ordre. Comme The Elder Scrolls.`;
+      case "ja":
+        return `順番を問わない短い物語。The Elder Scrolls のように。`;
+      case "ko":
+        return `순서 없는 짧은 이야기. The Elder Scrolls처럼.`;
+      case "pl":
+        return `Krótkie historie w dowolnej kolejności. Jak The Elder Scrolls.`;
+      case "pt-BR":
+        return `Histórias curtas, em qualquer ordem. Como The Elder Scrolls.`;
+      case "ru":
+        return `Короткие истории в любом порядке. Как The Elder Scrolls.`;
+      case "vi":
+        return `Chuyện ngắn, theo thứ tự bất kỳ. Như The Elder Scrolls.`;
+      case "zh-Hans":
+        return `短小的故事，顺序随意。像 The Elder Scrolls。`;
+      case "zh-Hant":
+        return `短小的故事，順序隨意。像 The Elder Scrolls。`;
+      case "en-XA":
+        return `[Šĥöŕţ šţöŕîéš, îñ áñý öŕðéŕ. Ļîķé Ţĥé Éļðéŕ Šçŕöļļš. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Short stories, in any order. Like The Elder Scrolls.‬`;
+    }
+    return `Short stories, in any order. Like The Elder Scrolls.`;
+  }
   function storyParts() {
     switch (currentLanguage()) {
       case "ar":
@@ -379057,6 +384300,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Their parts`;
   }
+  function storyPartsBody() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شغّل ما يناسب. الجزء الذي توقفه يحتفظ بكلماته، وتعود حين تشغّله من جديد.`;
+      case "cs":
+        return `Zapněte, co se hodí. Vypnutá část si slova ponechá a vrátí se, když ji znovu zapnete.`;
+      case "de":
+        return `Schalte ein, was passt. Ein Teil, den du ausschaltest, behält seine Worte, und sie kommen zurück, wenn du ihn wieder einschaltest.`;
+      case "es":
+        return `Activa lo que encaje. Una parte que desactivas conserva sus palabras, y vuelven cuando la activas de nuevo.`;
+      case "fr":
+        return `Activez ce qui convient. Une partie désactivée garde ses mots, et ils reviennent quand vous la réactivez.`;
+      case "ja":
+        return `合うものをオンにします。オフにしたパーツの文章は残り、またオンにすると戻ります。`;
+      case "ko":
+        return `맞는 것을 켜세요. 끈 구성의 글은 보관되고, 다시 켜면 돌아와요.`;
+      case "pl":
+        return `Włącz to, co pasuje. Wyłączona część zachowuje swoje słowa, a one wracają, gdy włączysz ją znowu.`;
+      case "pt-BR":
+        return `Ligue o que combina. Uma parte desligada guarda suas palavras, e elas voltam quando você liga de novo.`;
+      case "ru":
+        return `Включите то, что подходит. Выключенная часть хранит свои слова, и они вернутся, когда вы включите её снова.`;
+      case "vi":
+        return `Bật phần phù hợp. Phần bạn tắt vẫn giữ phần chữ của nó, và chữ trở lại khi bạn bật lại.`;
+      case "zh-Hans":
+        return `打开适合的部分。关掉的部分会保留文字，再次打开时就会回来。`;
+      case "zh-Hant":
+        return `打開適合的部分。關掉的部分會保留文字，再次打開時就會回來。`;
+      case "en-XA":
+        return `[Šŵîţçĥ öñ ŵĥáţ ƒîţš. Å þáŕţ ýöû šŵîţçĥ öƒƒ ķééþš îţš ŵöŕðš, áñð ţĥéý çöɱé ƀáçķ ŵĥéñ ýöû šŵîţçĥ îţ öñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Switch on what fits. A part you switch off keeps its words, and they come back when you switch it on again.‬`;
+    }
+    return `Switch on what fits. A part you switch off keeps its words, and they come back when you switch it on again.`;
+  }
+  function storyPartsDone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام هذه الأجزاء`;
+      case "cs":
+        return `Použít tyto části`;
+      case "de":
+        return `Diese Teile verwenden`;
+      case "es":
+        return `Usar estas partes`;
+      case "fr":
+        return `Utiliser ces parties`;
+      case "ja":
+        return `このパーツを使う`;
+      case "ko":
+        return `이 구성 사용`;
+      case "pl":
+        return `Użyj tych części`;
+      case "pt-BR":
+        return `Usar estas partes`;
+      case "ru":
+        return `Использовать эти части`;
+      case "vi":
+        return `Dùng các phần này`;
+      case "zh-Hans":
+        return `使用这些部分`;
+      case "zh-Hant":
+        return `使用這些部分`;
+      case "en-XA":
+        return `[Ûšé ţĥéšé þáŕţš ~~~~~]`;
+      case "ar-XB":
+        return `‮Use these parts‬`;
+    }
+    return `Use these parts`;
+  }
   function storyPartsHint() {
     switch (currentLanguage()) {
       case "ar":
@@ -379091,6 +384404,383 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Each person gets one choice from every part. Move a slider to make a choice more or less common.‬`;
     }
     return `Each person gets one choice from every part. Move a slider to make a choice more or less common.`;
+  }
+  function storyPartsTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أي أجزاء تحتاج إليها لعبتك؟`;
+      case "cs":
+        return `Které části vaše hra potřebuje?`;
+      case "de":
+        return `Welche Teile braucht dein Spiel?`;
+      case "es":
+        return `¿Qué partes necesita tu juego?`;
+      case "fr":
+        return `De quelles parties votre jeu a-t-il besoin ?`;
+      case "ja":
+        return `ゲームに必要なパーツは？`;
+      case "ko":
+        return `게임에 어떤 구성이 필요한가요?`;
+      case "pl":
+        return `Jakich części potrzebuje twoja gra?`;
+      case "pt-BR":
+        return `De quais partes seu jogo precisa?`;
+      case "ru":
+        return `Какие части нужны вашей игре?`;
+      case "vi":
+        return `Trò chơi của bạn cần phần nào?`;
+      case "zh-Hans":
+        return `你的游戏需要哪些部分？`;
+      case "zh-Hant":
+        return `你的遊戲需要哪些部分？`;
+      case "en-XA":
+        return `[Ŵĥîçĥ þáŕţš ðöéš ýöûŕ ĝáɱé ñééð? ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which parts does your game need?‬`;
+    }
+    return `Which parts does your game need?`;
+  }
+  function storyPasteBody() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبحث HeyGM عن الأسماء فيه. تبقى كلماتك كما كتبتها.`;
+      case "cs":
+        return `HeyGM v něm hledá jména. Vaše slova zůstanou, jak jste je napsali.`;
+      case "de":
+        return `HeyGM sucht darin nach Namen. Deine Worte bleiben, wie du sie geschrieben hast.`;
+      case "es":
+        return `HeyGM busca nombres en él. Tus palabras quedan como las escribiste.`;
+      case "fr":
+        return `HeyGM y cherche des noms. Vos mots restent tels que vous les avez écrits.`;
+      case "ja":
+        return `HeyGMが中から名前を探します。文章は書いたとおりに残ります。`;
+      case "ko":
+        return `HeyGM이 글에서 이름을 찾아요. 글은 쓴 그대로 남아요.`;
+      case "pl":
+        return `HeyGM szuka w nim imion i nazw. Twoje słowa zostają bez zmian.`;
+      case "pt-BR":
+        return `O HeyGM procura nomes nele. Suas palavras ficam como você escreveu.`;
+      case "ru":
+        return `HeyGM ищет в нём имена. Ваши слова останутся такими, как вы их написали.`;
+      case "vi":
+        return `HeyGM tìm các tên trong đó. Chữ của bạn giữ nguyên như bạn viết.`;
+      case "zh-Hans":
+        return `HeyGM 会在里面寻找名字。你的文字保持原样。`;
+      case "zh-Hant":
+        return `HeyGM 會在裡面尋找名字。你的文字保持原樣。`;
+      case "en-XA":
+        return `[ĤéýĜṀ ļööķš ƒöŕ ñáɱéš îñ îţ. Ýöûŕ ŵöŕðš šţáý áš ýöû ŵŕöţé ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM looks for names in it. Your words stay as you wrote them.‬`;
+    }
+    return `HeyGM looks for names in it. Your words stay as you wrote them.`;
+  }
+  function storyPasteFind() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العثور على الأسماء`;
+      case "cs":
+        return `Najít jména`;
+      case "de":
+        return `Namen finden`;
+      case "es":
+        return `Buscar los nombres`;
+      case "fr":
+        return `Trouver les noms`;
+      case "ja":
+        return `名前を探す`;
+      case "ko":
+        return `이름 찾기`;
+      case "pl":
+        return `Znajdź nazwy`;
+      case "pt-BR":
+        return `Encontrar os nomes`;
+      case "ru":
+        return `Найти имена`;
+      case "vi":
+        return `Tìm các tên`;
+      case "zh-Hans":
+        return `寻找名字`;
+      case "zh-Hant":
+        return `尋找名字`;
+      case "en-XA":
+        return `[Ƒîñð ţĥé ñáɱéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Find the names‬`;
+    }
+    return `Find the names`;
+  }
+  function storyPasteFound() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من هؤلاء وما هذه؟`;
+      case "cs":
+        return `Kdo a co je tohle?`;
+      case "de":
+        return `Wer und was ist das?`;
+      case "es":
+        return `¿Quiénes y qué son?`;
+      case "fr":
+        return `Qui et que sont-ils ?`;
+      case "ja":
+        return `これは誰で、何ですか？`;
+      case "ko":
+        return `누구이고 무엇인가요?`;
+      case "pl":
+        return `Kto to jest i co to jest?`;
+      case "pt-BR":
+        return `Quem e o que são estes?`;
+      case "ru":
+        return `Кто это и что это?`;
+      case "vi":
+        return `Đây là ai và là gì?`;
+      case "zh-Hans":
+        return `这些是谁，是什么？`;
+      case "zh-Hant":
+        return `這些是誰，是什麼？`;
+      case "en-XA":
+        return `[Ŵĥö áñð ŵĥáţ áŕé ţĥéšé? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Who and what are these?‬`;
+    }
+    return `Who and what are these?`;
+  }
+  function storyPasteNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُعثر على أسماء. يمكنك إضافة الأشخاص والأماكن لاحقًا.`;
+      case "cs":
+        return `Žádná jména se nenašla. Lidi a místa můžete přidat později.`;
+      case "de":
+        return `Keine Namen gefunden. Du kannst Personen und Orte später hinzufügen.`;
+      case "es":
+        return `No se encontraron nombres. Puedes añadir personas y lugares después.`;
+      case "fr":
+        return `Aucun nom trouvé. Vous pourrez ajouter des personnes et des lieux plus tard.`;
+      case "ja":
+        return `名前は見つかりませんでした。人物と場所はあとで追加できます。`;
+      case "ko":
+        return `찾은 이름이 없어요. 인물과 장소는 나중에 추가할 수 있어요.`;
+      case "pl":
+        return `Nie znaleziono nazw. Ludzi i miejsca można dodać później.`;
+      case "pt-BR":
+        return `Nenhum nome encontrado. Você pode adicionar pessoas e lugares depois.`;
+      case "ru":
+        return `Имён не нашлось. Людей и места можно добавить потом.`;
+      case "vi":
+        return `Không tìm thấy tên nào. Bạn có thể thêm người và địa điểm sau.`;
+      case "zh-Hans":
+        return `没有找到名字。以后可以添加人物和地点。`;
+      case "zh-Hant":
+        return `沒有找到名字。之後可以新增人物和地點。`;
+      case "en-XA":
+        return `[Ñö ñáɱéš ƒöûñð. Ýöû çáñ áðð þéöþļé áñð þļáçéš ļáţéŕ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No names found. You can add people and places later.‬`;
+    }
+    return `No names found. You can add people and places later.`;
+  }
+  function storyPasteSplit(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `بلا أحداث`;
+          case "one":
+            return `إنشاء حدث واحد منه أيضًا`;
+          case "two":
+            return `إنشاء حدثين أيضًا، واحد من كل فقرة`;
+          case "few":
+            return `إنشاء ${count} أحداث أيضًا، واحد من كل فقرة`;
+          case "many":
+            return `إنشاء ${count} حدثًا أيضًا، واحد من كل فقرة`;
+          default:
+            return `إنشاء ${count} حدث أيضًا، واحد من كل فقرة`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Vytvořit z něj také ${count} událost`;
+          case "few":
+            return `Vytvořit také ${count} události, jednu z každého odstavce`;
+          case "many":
+            return `Vytvořit také ${count} události, jednu z každého odstavce`;
+          default:
+            return `Vytvořit také ${count} událostí, jednu z každého odstavce`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Daraus auch ${count} Ereignis machen`;
+          default:
+            return `Auch ${count} Ereignisse machen, eins aus jedem Absatz`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Crear también ${count} suceso con él`;
+          case "many":
+            return `Crear también ${count} de sucesos, uno por párrafo`;
+          default:
+            return `Crear también ${count} sucesos, uno por párrafo`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `En faire aussi ${count} événement`;
+          case "many":
+            return `En faire aussi ${count} d’événements, un par paragraphe`;
+          default:
+            return `En faire aussi ${count} événements, un par paragraphe`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `段落ごとに出来事も作る（${count}件）`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `문단마다 일어나는 일도 만들기 (${count}개)`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Zrób z tego także ${count} wydarzenie`;
+          case "few":
+            return `Zrób z tego także ${count} wydarzenia, po jednym z akapitu`;
+          case "many":
+            return `Zrób z tego także ${count} wydarzeń, po jednym z akapitu`;
+          default:
+            return `Zrób z tego także ${count} wydarzenia, po jednym z akapitu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Criar também ${count} acontecimento com ele`;
+          case "many":
+            return `Criar também ${count} de acontecimentos, um por parágrafo`;
+          default:
+            return `Criar também ${count} acontecimentos, um por parágrafo`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Создать из него ещё и ${count} событие`;
+          case "few":
+            return `Создать ещё и ${count} события, по одному из абзаца`;
+          case "many":
+            return `Создать ещё и ${count} событий, по одному из абзаца`;
+          default:
+            return `Создать ещё и ${count} события, по одному из абзаца`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Tạo thêm ${count} điều xảy ra, mỗi đoạn một điều`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `同时按段落生成 ${count} 件发生的事`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `同時按段落產生 ${count} 件發生的事`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Åļšö ɱáķé ${count} ţĥîñĝ ţĥáţ ĥáþþéñš ƒŕöɱ îţ ~~~~~~~~~~~~~]`;
+          default:
+            return `[Åļšö ɱáķé ${count} ţĥîñĝš ţĥáţ ĥáþþéñ, öñé ƒŕöɱ éáçĥ þáŕáĝŕáþĥ ~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Also make ‬${count}‮ thing that happens from it‬`;
+          default:
+            return `‮Also make ‬${count}‮ things that happen, one from each paragraph‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Also make ${count} thing that happens from it`;
+      default:
+        return `Also make ${count} things that happen, one from each paragraph`;
+    }
+  }
+  function storyPasteTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضع نصك هنا`;
+      case "cs":
+        return `Vložte sem svůj text`;
+      case "de":
+        return `Füge deinen Text hier ein`;
+      case "es":
+        return `Pon tu texto aquí`;
+      case "fr":
+        return `Mettez votre texte ici`;
+      case "ja":
+        return `ここに文章を入れる`;
+      case "ko":
+        return `여기에 글을 넣으세요`;
+      case "pl":
+        return `Wstaw tu swój tekst`;
+      case "pt-BR":
+        return `Coloque seu texto aqui`;
+      case "ru":
+        return `Вставьте сюда свой текст`;
+      case "vi":
+        return `Đặt văn bản của bạn vào đây`;
+      case "zh-Hans":
+        return `把你的文字放在这里`;
+      case "zh-Hant":
+        return `把你的文字放在這裡`;
+      case "en-XA":
+        return `[Þûţ ýöûŕ ţéẋţ ĥéŕé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Put your text here‬`;
+    }
+    return `Put your text here`;
+  }
+  function storyPasteUse() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام هذا النص`;
+      case "cs":
+        return `Použít tento text`;
+      case "de":
+        return `Diesen Text verwenden`;
+      case "es":
+        return `Usar este texto`;
+      case "fr":
+        return `Utiliser ce texte`;
+      case "ja":
+        return `この文章を使う`;
+      case "ko":
+        return `이 글 사용`;
+      case "pl":
+        return `Użyj tego tekstu`;
+      case "pt-BR":
+        return `Usar este texto`;
+      case "ru":
+        return `Использовать этот текст`;
+      case "vi":
+        return `Dùng văn bản này`;
+      case "zh-Hans":
+        return `使用这段文字`;
+      case "zh-Hant":
+        return `使用這段文字`;
+      case "en-XA":
+        return `[Ûšé ţĥîš ţéẋţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Use this text‬`;
+    }
+    return `Use this text`;
   }
   function storyPeopleBlank() {
     switch (currentLanguage()) {
@@ -379689,6 +385379,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `New: ${kind}`;
   }
+  function storyPlaceNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مكان جديد`;
+      case "cs":
+        return `Nové místo`;
+      case "de":
+        return `Ein neuer Ort`;
+      case "es":
+        return `Un lugar nuevo`;
+      case "fr":
+        return `Un nouveau lieu`;
+      case "ja":
+        return `新しい場所`;
+      case "ko":
+        return `새 장소`;
+      case "pl":
+        return `Nowe miejsce`;
+      case "pt-BR":
+        return `Um lugar novo`;
+      case "ru":
+        return `Новое место`;
+      case "vi":
+        return `Một nơi mới`;
+      case "zh-Hans":
+        return `新的地点`;
+      case "zh-Hant":
+        return `新的地點`;
+      case "en-XA":
+        return `[Å ñéŵ þļáçé ~~~~]`;
+      case "ar-XB":
+        return `‮A new place‬`;
+    }
+    return `A new place`;
+  }
+  function storyPlan() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطة`;
+      case "cs":
+        return `Plán`;
+      case "de":
+        return `Plan`;
+      case "es":
+        return `Plan`;
+      case "fr":
+        return `Plan`;
+      case "ja":
+        return `プラン`;
+      case "ko":
+        return `계획`;
+      case "pl":
+        return `Plan`;
+      case "pt-BR":
+        return `Plano`;
+      case "ru":
+        return `План`;
+      case "vi":
+        return `Kế hoạch`;
+      case "zh-Hans":
+        return `规划`;
+      case "zh-Hant":
+        return `規劃`;
+      case "en-XA":
+        return `[Þļáñ ~~]`;
+      case "ar-XB":
+        return `‮Plan‬`;
+    }
+    return `Plan`;
+  }
   function storyPlayerChooses() {
     switch (currentLanguage()) {
       case "ar":
@@ -379723,6 +385483,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The player chooses‬`;
     }
     return `The player chooses`;
+  }
+  function storyPlayersSee() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يرى اللاعبون`;
+      case "cs":
+        return `Hráči vidí`;
+      case "de":
+        return `Spieler sehen`;
+      case "es":
+        return `Los jugadores ven`;
+      case "fr":
+        return `Les joueurs voient`;
+      case "ja":
+        return `プレイヤーが見るもの`;
+      case "ko":
+        return `플레이어가 보는 것`;
+      case "pl":
+        return `Gracze widzą`;
+      case "pt-BR":
+        return `Os jogadores veem`;
+      case "ru":
+        return `Игроки видят`;
+      case "vi":
+        return `Người chơi thấy`;
+      case "zh-Hans":
+        return `玩家看到`;
+      case "zh-Hant":
+        return `玩家看到`;
+      case "en-XA":
+        return `[Þļáýéŕš šéé ~~~~]`;
+      case "ar-XB":
+        return `‮Players see‬`;
+    }
+    return `Players see`;
   }
   function storyProblemChoiceOpen(input2) {
     const choice = input2.choice;
@@ -380153,6 +385948,151 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Things to fix`;
   }
+  function storyProgressNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خط قصتك فارغ. البداية والنهاية تنتظرانك.`;
+      case "cs":
+        return `Linie vašeho příběhu je prázdná. Začátek a konec na vás čekají.`;
+      case "de":
+        return `Deine Geschichte ist noch leer. Anfang und Ende warten auf dich.`;
+      case "es":
+        return `Tu historia está vacía. El principio y el final te esperan.`;
+      case "fr":
+        return `Votre histoire est vide. Le début et la fin vous attendent.`;
+      case "ja":
+        return `物語の線はまだ空です。始まりと終わりが待っています。`;
+      case "ko":
+        return `이야기 줄이 비어 있어요. 처음과 끝이 기다리고 있어요.`;
+      case "pl":
+        return `Linia twojej historii jest pusta. Początek i koniec czekają na ciebie.`;
+      case "pt-BR":
+        return `Sua história está vazia. O começo e o fim esperam por você.`;
+      case "ru":
+        return `Линия вашей истории пуста. Начало и конец ждут вас.`;
+      case "vi":
+        return `Dòng câu chuyện của bạn còn trống. Mở đầu và kết thúc đang chờ bạn.`;
+      case "zh-Hans":
+        return `你的故事线还是空的。开始和结局在等着你。`;
+      case "zh-Hant":
+        return `你的故事線還是空的。開始和結局在等著你。`;
+      case "en-XA":
+        return `[Ýöûŕ šţöŕý ļîñé îš éɱþţý. Ţĥé ƀéĝîññîñĝ áñð ţĥé éñð ŵáîţ ƒöŕ ýöû. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your story line is empty. The beginning and the end wait for you.‬`;
+    }
+    return `Your story line is empty. The beginning and the end wait for you.`;
+  }
+  function storyProgressOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في كل فصل شيء. بعضها لا يؤدي إلى التالي بعد.`;
+      case "cs":
+        return `Každá kapitola něco má. Některé zatím nevedou k další.`;
+      case "de":
+        return `Jedes Kapitel hat etwas. Manche führen noch nicht zum nächsten.`;
+      case "es":
+        return `Todos los capítulos tienen algo. Algunos aún no llevan al siguiente.`;
+      case "fr":
+        return `Chaque chapitre contient quelque chose. Certains ne mènent pas encore au suivant.`;
+      case "ja":
+        return `すべての章に何かあります。まだ次につながっていない章があります。`;
+      case "ko":
+        return `모든 장에 내용이 있어요. 아직 다음으로 이어지지 않는 장이 있어요.`;
+      case "pl":
+        return `Każdy rozdział coś ma. Niektóre nie prowadzą jeszcze do następnego.`;
+      case "pt-BR":
+        return `Todo capítulo tem algo. Alguns ainda não levam ao próximo.`;
+      case "ru":
+        return `В каждой главе что-то есть. Некоторые пока не ведут к следующей.`;
+      case "vi":
+        return `Chương nào cũng có nội dung. Một số chương chưa dẫn đến chương sau.`;
+      case "zh-Hans":
+        return `每一章都有内容。有些章节还没有通向下一章。`;
+      case "zh-Hant":
+        return `每一章都有內容。有些章節還沒有通向下一章。`;
+      case "en-XA":
+        return `[Éṽéŕý çĥáþţéŕ ĥáš šöɱéţĥîñĝ. Šöɱé ðö ñöţ ļéáð ţö ţĥé ñéẋţ öñé ýéţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every chapter has something. Some do not lead to the next one yet.‬`;
+    }
+    return `Every chapter has something. Some do not lead to the next one yet.`;
+  }
+  function storyProgressSome(input2) {
+    const all = input2.all;
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في ${count} من ${all} من أجزاء الخط شيء.`;
+      case "cs":
+        return `Vyplněné části linie: ${count} z ${all}.`;
+      case "de":
+        return `In ${count} von ${all} Abschnitten steht etwas.`;
+      case "es":
+        return `${count} de ${all} puntos tienen algo.`;
+      case "fr":
+        return `${count} étapes sur ${all} contiennent quelque chose.`;
+      case "ja":
+        return `${all}か所のうち${count}か所に何かあります。`;
+      case "ko":
+        return `${all}곳 중 ${count}곳에 내용이 있어요.`;
+      case "pl":
+        return `Wypełnione części linii: ${count} z ${all}.`;
+      case "pt-BR":
+        return `${count} de ${all} pontos têm algo.`;
+      case "ru":
+        return `Заполнено частей линии: ${count} из ${all}.`;
+      case "vi":
+        return `${count}/${all} phần của dòng câu chuyện đã có nội dung.`;
+      case "zh-Hans":
+        return `${all} 个位置中有 ${count} 个已有内容。`;
+      case "zh-Hant":
+        return `${all} 個位置中有 ${count} 個已有內容。`;
+      case "en-XA":
+        return `[${count} öƒ ${all} þáŕţš öƒ ţĥé ļîñé ĥáṽé šöɱéţĥîñĝ îñ ţĥéɱ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${count}‮ of ‬${all}‮ parts of the line have something in them.‬`;
+    }
+    return `${count} of ${all} parts of the line have something in them.`;
+  }
+  function storyProgressWhole(input2) {
+    const all = input2.all;
+    const game = input2.game;
+    const written = input2.written;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل فصل يؤدي إلى التالي. المكتوب: ${written} من ${all}. في لعبتك: ${game} من ${all}.`;
+      case "cs":
+        return `Každá kapitola vede k další. Napsáno: ${written} z ${all}. Ve vaší hře: ${game} z ${all}.`;
+      case "de":
+        return `Jedes Kapitel führt zum nächsten. Geschrieben: ${written} von ${all}. In deinem Spiel: ${game} von ${all}.`;
+      case "es":
+        return `Cada capítulo lleva al siguiente. Escritos: ${written} de ${all}. En tu juego: ${game} de ${all}.`;
+      case "fr":
+        return `Chaque chapitre mène au suivant. Écrits : ${written} sur ${all}. Dans votre jeu : ${game} sur ${all}.`;
+      case "ja":
+        return `すべての章が次につながっています。執筆済み：${written}/${all}。ゲーム内：${game}/${all}。`;
+      case "ko":
+        return `모든 장이 다음으로 이어져요. 작성: ${all} 중 ${written}. 게임에 들어감: ${all} 중 ${game}.`;
+      case "pl":
+        return `Każdy rozdział prowadzi do następnego. Napisane: ${written} z ${all}. W twojej grze: ${game} z ${all}.`;
+      case "pt-BR":
+        return `Cada capítulo leva ao próximo. Escritos: ${written} de ${all}. No seu jogo: ${game} de ${all}.`;
+      case "ru":
+        return `Каждая глава ведёт к следующей. Написано: ${written} из ${all}. В вашей игре: ${game} из ${all}.`;
+      case "vi":
+        return `Mỗi chương đều dẫn đến chương sau. Đã viết: ${written}/${all}. Trong trò chơi: ${game}/${all}.`;
+      case "zh-Hans":
+        return `每一章都通向下一章。已写：${written}/${all}。在你的游戏里：${game}/${all}。`;
+      case "zh-Hant":
+        return `每一章都通向下一章。已寫：${written}/${all}。在你的遊戲裡：${game}/${all}。`;
+      case "en-XA":
+        return `[Éṽéŕý çĥáþţéŕ ļéáðš ţö ţĥé ñéẋţ. Ŵŕîţţéñ: ${written} öƒ ${all}. Îñ ýöûŕ ĝáɱé: ${game} öƒ ${all}. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every chapter leads to the next. Written: ‬${written}‮ of ‬${all}‮. In your game: ‬${game}‮ of ‬${all}‮.‬`;
+    }
+    return `Every chapter leads to the next. Written: ${written} of ${all}. In your game: ${game} of ${all}.`;
+  }
   function storyProject() {
     switch (currentLanguage()) {
       case "ar":
@@ -380187,6 +386127,325 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Game‬`;
     }
     return `Game`;
+  }
+  function storyPutAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا يعتمد الكلمات أيضًا. يعطيها GM لمساعد.`;
+      case "cs":
+        return `Tím také schválíte slova. Váš GM to předá pomocníkovi.`;
+      case "de":
+        return `Das gibt auch die Worte frei. Dein GM gibt es einem Helfer.`;
+      case "es":
+        return `Esto también aprueba las palabras. Tu GM se lo da a un ayudante.`;
+      case "fr":
+        return `Cela approuve aussi les mots. Votre GM le confie à un assistant.`;
+      case "ja":
+        return `文章も承認されます。GMがヘルパーに渡します。`;
+      case "ko":
+        return `글도 함께 승인돼요. GM이 도우미에게 맡겨요.`;
+      case "pl":
+        return `To także zatwierdza słowa. Twój GM przekaże to pomocnikowi.`;
+      case "pt-BR":
+        return `Isto também aprova as palavras. Seu GM passa para um ajudante.`;
+      case "ru":
+        return `Это также одобряет слова. Ваш GM передаст это помощнику.`;
+      case "vi":
+        return `Việc này cũng duyệt phần chữ. GM của bạn giao nó cho một trợ thủ.`;
+      case "zh-Hans":
+        return `这也会批准文字。你的 GM 会交给一位帮手。`;
+      case "zh-Hant":
+        return `這也會核准文字。你的 GM 會交給一位幫手。`;
+      case "en-XA":
+        return `[Ţĥîš áļšö áþþŕöṽéš ţĥé ŵöŕðš. Ýöûŕ ĜṀ ĝîṽéš îţ ţö á ĥéļþéŕ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This also approves the words. Your GM gives it to a helper.‬`;
+    }
+    return `This also approves the words. Your GM gives it to a helper.`;
+  }
+  function storyPutAlso(input2) {
+    const names = input2.names;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا يعتمد الكلمات أيضًا، وهذه الصفحات: ${names}.`;
+      case "cs":
+        return `Tím také schválíte slova a tyto stránky: ${names}.`;
+      case "de":
+        return `Das gibt auch die Worte frei, und diese Seiten: ${names}.`;
+      case "es":
+        return `Esto también aprueba las palabras y estas páginas: ${names}.`;
+      case "fr":
+        return `Cela approuve aussi les mots, et ces pages : ${names}.`;
+      case "ja":
+        return `文章と、次のページも承認されます：${names}。`;
+      case "ko":
+        return `글과 이 페이지들도 함께 승인돼요: ${names}.`;
+      case "pl":
+        return `To także zatwierdza słowa i te strony: ${names}.`;
+      case "pt-BR":
+        return `Isto também aprova as palavras e estas páginas: ${names}.`;
+      case "ru":
+        return `Это также одобряет слова и эти страницы: ${names}.`;
+      case "vi":
+        return `Việc này cũng duyệt phần chữ và các trang này: ${names}.`;
+      case "zh-Hans":
+        return `这也会批准文字和这些页面：${names}。`;
+      case "zh-Hant":
+        return `這也會核准文字和這些頁面：${names}。`;
+      case "en-XA":
+        return `[Ţĥîš áļšö áþþŕöṽéš ţĥé ŵöŕðš, áñð ţĥéšé þáĝéš: ${names}. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This also approves the words, and these pages: ‬${names}‮.‬`;
+    }
+    return `This also approves the words, and these pages: ${names}.`;
+  }
+  function storyPutInGame() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وضعه في لعبتي`;
+      case "cs":
+        return `Dát do mé hry`;
+      case "de":
+        return `In mein Spiel einsetzen`;
+      case "es":
+        return `Poner en mi juego`;
+      case "fr":
+        return `Mettre dans mon jeu`;
+      case "ja":
+        return `ゲームに入れる`;
+      case "ko":
+        return `내 게임에 넣기`;
+      case "pl":
+        return `Umieść w mojej grze`;
+      case "pt-BR":
+        return `Colocar no meu jogo`;
+      case "ru":
+        return `Добавить в мою игру`;
+      case "vi":
+        return `Đưa vào trò chơi`;
+      case "zh-Hans":
+        return `放进我的游戏`;
+      case "zh-Hant":
+        return `放進我的遊戲`;
+      case "en-XA":
+        return `[Þûţ îţ îñ ɱý ĝáɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Put it in my game‬`;
+    }
+    return `Put it in my game`;
+  }
+  function storyPutNewer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وضع الكلمات الجديدة`;
+      case "cs":
+        return `Dát tam nová slova`;
+      case "de":
+        return `Neue Worte einsetzen`;
+      case "es":
+        return `Poner las palabras nuevas`;
+      case "fr":
+        return `Mettre les nouveaux mots`;
+      case "ja":
+        return `新しい文章を入れる`;
+      case "ko":
+        return `새 글 넣기`;
+      case "pl":
+        return `Umieść nowe słowa`;
+      case "pt-BR":
+        return `Colocar as palavras novas`;
+      case "ru":
+        return `Добавить новые слова`;
+      case "vi":
+        return `Đưa chữ mới vào`;
+      case "zh-Hans":
+        return `放入新的文字`;
+      case "zh-Hant":
+        return `放入新的文字`;
+      case "en-XA":
+        return `[Þûţ ţĥé ñéŵ ŵöŕðš îñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put the new words in‬`;
+    }
+    return `Put the new words in`;
+  }
+  function storyQuestionOf(input2) {
+    const count = input2.count;
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السؤال ${number2} من ${count}`;
+      case "cs":
+        return `Otázka ${number2} z ${count}`;
+      case "de":
+        return `Frage ${number2} von ${count}`;
+      case "es":
+        return `Pregunta ${number2} de ${count}`;
+      case "fr":
+        return `Question ${number2} sur ${count}`;
+      case "ja":
+        return `質問 ${number2}/${count}`;
+      case "ko":
+        return `질문 ${number2}/${count}`;
+      case "pl":
+        return `Pytanie ${number2} z ${count}`;
+      case "pt-BR":
+        return `Pergunta ${number2} de ${count}`;
+      case "ru":
+        return `Вопрос ${number2} из ${count}`;
+      case "vi":
+        return `Câu hỏi ${number2}/${count}`;
+      case "zh-Hans":
+        return `问题 ${number2}/${count}`;
+      case "zh-Hant":
+        return `問題 ${number2}/${count}`;
+      case "en-XA":
+        return `[Ǫûéšţîöñ ${number2} öƒ ${count} ~~~~~]`;
+      case "ar-XB":
+        return `‮Question ‬${number2}‮ of ‬${count}`;
+    }
+    return `Question ${number2} of ${count}`;
+  }
+  function storyQuoted(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${words2}»`;
+      case "cs":
+        return `„${words2}“`;
+      case "de":
+        return `„${words2}“`;
+      case "es":
+        return `«${words2}»`;
+      case "fr":
+        return `« ${words2} »`;
+      case "ja":
+        return `「${words2}」`;
+      case "ko":
+        return `“${words2}”`;
+      case "pl":
+        return `„${words2}”`;
+      case "pt-BR":
+        return `“${words2}”`;
+      case "ru":
+        return `«${words2}»`;
+      case "vi":
+        return `“${words2}”`;
+      case "zh-Hans":
+        return `“${words2}”`;
+      case "zh-Hant":
+        return `「${words2}」`;
+      case "en-XA":
+        return `[“${words2}” ~]`;
+      case "ar-XB":
+        return `‮“‬${words2}‮”‬`;
+    }
+    return `“${words2}”`;
+  }
+  function storyRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القراءة`;
+      case "cs":
+        return `Číst`;
+      case "de":
+        return `Lesen`;
+      case "es":
+        return `Leer`;
+      case "fr":
+        return `Lire`;
+      case "ja":
+        return `読む`;
+      case "ko":
+        return `읽기`;
+      case "pl":
+        return `Czytaj`;
+      case "pt-BR":
+        return `Ler`;
+      case "ru":
+        return `Читать`;
+      case "vi":
+        return `Đọc`;
+      case "zh-Hans":
+        return `阅读`;
+      case "zh-Hant":
+        return `閱讀`;
+      case "en-XA":
+        return `[Ŕéáð ~~]`;
+      case "ar-XB":
+        return `‮Read‬`;
+    }
+    return `Read`;
+  }
+  function storyReadNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء للقراءة بعد`;
+      case "cs":
+        return `Zatím není co číst`;
+      case "de":
+        return `Noch nichts zu lesen`;
+      case "es":
+        return `Aún no hay nada que leer`;
+      case "fr":
+        return `Rien à lire pour l’instant`;
+      case "ja":
+        return `まだ読むものはありません`;
+      case "ko":
+        return `아직 읽을 것이 없어요`;
+      case "pl":
+        return `Nie ma jeszcze czego czytać`;
+      case "pt-BR":
+        return `Ainda não há nada para ler`;
+      case "ru":
+        return `Пока нечего читать`;
+      case "vi":
+        return `Chưa có gì để đọc`;
+      case "zh-Hans":
+        return `还没有可读的内容`;
+      case "zh-Hant":
+        return `還沒有可讀的內容`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ţö ŕéáð ýéţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing to read yet‬`;
+    }
+    return `Nothing to read yet`;
+  }
+  function storyReadNothingAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضف شيئًا في الخطة، ويمكنك قراءته هنا.`;
+      case "cs":
+        return `Přidejte něco v Plánu a tady si to přečtete.`;
+      case "de":
+        return `Füge im Plan etwas hinzu, dann kannst du es hier lesen.`;
+      case "es":
+        return `Añade algo en Plan y podrás leerlo aquí.`;
+      case "fr":
+        return `Ajoutez quelque chose dans Plan, et vous pourrez le lire ici.`;
+      case "ja":
+        return `プランに何か追加すると、ここで読めます。`;
+      case "ko":
+        return `계획에 무언가를 추가하면 여기서 읽을 수 있어요.`;
+      case "pl":
+        return `Dodaj coś w Planie, a przeczytasz to tutaj.`;
+      case "pt-BR":
+        return `Adicione algo em Plano e você pode ler aqui.`;
+      case "ru":
+        return `Добавьте что-нибудь в «План», и это можно будет прочитать здесь.`;
+      case "vi":
+        return `Thêm gì đó trong Kế hoạch, và bạn có thể đọc ở đây.`;
+      case "zh-Hans":
+        return `在“规划”中添加内容，就能在这里阅读。`;
+      case "zh-Hant":
+        return `在「規劃」中新增內容，就能在這裡閱讀。`;
+      case "en-XA":
+        return `[Åðð šöɱéţĥîñĝ öñ Þļáñ, áñð ýöû çáñ ŕéáð îţ ĥéŕé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add something on Plan, and you can read it here.‬`;
+    }
+    return `Add something on Plan, and you can read it here.`;
   }
   function storyRemembersAfter() {
     switch (currentLanguage()) {
@@ -380292,6 +386551,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Take out‬`;
     }
     return `Take out`;
+  }
+  function storyRemoveChapter() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة هذا الفصل`;
+      case "cs":
+        return `Odebrat tuto kapitolu`;
+      case "de":
+        return `Dieses Kapitel entfernen`;
+      case "es":
+        return `Quitar este capítulo`;
+      case "fr":
+        return `Supprimer ce chapitre`;
+      case "ja":
+        return `この章を外す`;
+      case "ko":
+        return `이 장 빼기`;
+      case "pl":
+        return `Usuń ten rozdział`;
+      case "pt-BR":
+        return `Remover este capítulo`;
+      case "ru":
+        return `Убрать эту главу`;
+      case "vi":
+        return `Bỏ chương này`;
+      case "zh-Hans":
+        return `移除这一章`;
+      case "zh-Hant":
+        return `移除這一章`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ţĥîš çĥáþţéŕ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove this chapter‬`;
+    }
+    return `Remove this chapter`;
   }
   function storyRemoveNamed(input2) {
     const name = input2.name;
@@ -381202,6 +387496,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What do they say?`;
   }
+  function storySays(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} يقول`;
+      case "cs":
+        return `${name} říká`;
+      case "de":
+        return `${name} sagt`;
+      case "es":
+        return `${name} dice`;
+      case "fr":
+        return `${name} dit`;
+      case "ja":
+        return `${name}が話す`;
+      case "ko":
+        return `${name}의 말`;
+      case "pl":
+        return `${name} mówi`;
+      case "pt-BR":
+        return `${name} diz`;
+      case "ru":
+        return `${name} говорит`;
+      case "vi":
+        return `${name} nói`;
+      case "zh-Hans":
+        return `${name}说`;
+      case "zh-Hant":
+        return `${name}說`;
+      case "en-XA":
+        return `[${name} šáýš ~~]`;
+      case "ar-XB":
+        return `${name}‮ says‬`;
+    }
+    return `${name} says`;
+  }
   function storyScenesLoose() {
     switch (currentLanguage()) {
       case "ar":
@@ -381236,6 +387566,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Scenes in no chapter‬`;
     }
     return `Scenes in no chapter`;
+  }
+  function storyScenesLooseHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح مشهدًا لتضعه في فصل.`;
+      case "cs":
+        return `Otevřete scénu a zařaďte ji do kapitoly.`;
+      case "de":
+        return `Öffne eine, um sie in ein Kapitel zu setzen.`;
+      case "es":
+        return `Abre una para ponerla en un capítulo.`;
+      case "fr":
+        return `Ouvrez-en une pour la mettre dans un chapitre.`;
+      case "ja":
+        return `開いて章に入れてください。`;
+      case "ko":
+        return `열어서 장에 넣으세요.`;
+      case "pl":
+        return `Otwórz scenę, aby umieścić ją w rozdziale.`;
+      case "pt-BR":
+        return `Abra uma para colocá-la em um capítulo.`;
+      case "ru":
+        return `Откройте сцену, чтобы поместить её в главу.`;
+      case "vi":
+        return `Mở một cảnh để đặt nó vào chương.`;
+      case "zh-Hans":
+        return `打开一个场景，把它放进章节。`;
+      case "zh-Hant":
+        return `打開一個場景，把它放進章節。`;
+      case "en-XA":
+        return `[Öþéñ öñé ţö þûţ îţ îñ á çĥáþţéŕ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open one to put it in a chapter.‬`;
+    }
+    return `Open one to put it in a chapter.`;
   }
   function storyScript() {
     switch (currentLanguage()) {
@@ -381306,6 +387671,391 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Write who speaks, then what they say. For example: MARA: You came back.‬`;
     }
     return `Write who speaks, then what they say. For example: MARA: You came back.`;
+  }
+  function storySeeWhat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا يرى اللاعبون؟`;
+      case "cs":
+        return `Co hráči vidí?`;
+      case "de":
+        return `Was sehen Spieler?`;
+      case "es":
+        return `¿Qué ven los jugadores?`;
+      case "fr":
+        return `Que voient les joueurs ?`;
+      case "ja":
+        return `プレイヤーには何が見えますか？`;
+      case "ko":
+        return `플레이어는 무엇을 보나요?`;
+      case "pl":
+        return `Co widzą gracze?`;
+      case "pt-BR":
+        return `O que os jogadores veem?`;
+      case "ru":
+        return `Что видят игроки?`;
+      case "vi":
+        return `Người chơi thấy gì?`;
+      case "zh-Hans":
+        return `玩家看到什么？`;
+      case "zh-Hant":
+        return `玩家看到什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ðö þļáýéŕš šéé? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What do players see?‬`;
+    }
+    return `What do players see?`;
+  }
+  function storySheet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصفحة التي تنشئها`;
+      case "cs":
+        return `Stránka, kterou vytváříte`;
+      case "de":
+        return `Die Seite, die du gerade machst`;
+      case "es":
+        return `La página que estás creando`;
+      case "fr":
+        return `La page que vous créez`;
+      case "ja":
+        return `作成中のページ`;
+      case "ko":
+        return `만들고 있는 페이지`;
+      case "pl":
+        return `Strona, którą tworzysz`;
+      case "pt-BR":
+        return `A página que você está criando`;
+      case "ru":
+        return `Страница, которую вы создаёте`;
+      case "vi":
+        return `Trang bạn đang tạo`;
+      case "zh-Hans":
+        return `你正在制作的页面`;
+      case "zh-Hant":
+        return `你正在製作的頁面`;
+      case "en-XA":
+        return `[Ţĥé þáĝé ýöû áŕé ɱáķîñĝ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The page you are making‬`;
+    }
+    return `The page you are making`;
+  }
+  function storySheetBlock() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يعترض الطريق`;
+      case "cs":
+        return `V cestě stojí`;
+      case "de":
+        return `Im Weg`;
+      case "es":
+        return `Lo que se interpone`;
+      case "fr":
+        return `Ce qui bloque`;
+      case "ja":
+        return `立ちはだかるもの`;
+      case "ko":
+        return `막는 것`;
+      case "pl":
+        return `Na drodze stoi`;
+      case "pt-BR":
+        return `No caminho`;
+      case "ru":
+        return `На пути`;
+      case "vi":
+        return `Điều cản đường`;
+      case "zh-Hans":
+        return `阻拦`;
+      case "zh-Hant":
+        return `阻攔`;
+      case "en-XA":
+        return `[Îñ ţĥé ŵáý ~~~~]`;
+      case "ar-XB":
+        return `‮In the way‬`;
+    }
+    return `In the way`;
+  }
+  function storySheetLike() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيف يبدو`;
+      case "cs":
+        return `Jaké to tam je`;
+      case "de":
+        return `Wie es dort ist`;
+      case "es":
+        return `Cómo es`;
+      case "fr":
+        return `Comment c’est`;
+      case "ja":
+        return `どんなところか`;
+      case "ko":
+        return `어떤 곳인지`;
+      case "pl":
+        return `Jak tam jest`;
+      case "pt-BR":
+        return `Como é`;
+      case "ru":
+        return `Как там`;
+      case "vi":
+        return `Nơi đó ra sao`;
+      case "zh-Hans":
+        return `是什么样的`;
+      case "zh-Hant":
+        return `是什麼樣的`;
+      case "en-XA":
+        return `[Ŵĥáţ îţ îš ļîķé ~~~~~]`;
+      case "ar-XB":
+        return `‮What it is like‬`;
+    }
+    return `What it is like`;
+  }
+  function storySheetOwner() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يخص`;
+      case "cs":
+        return `Patří k`;
+      case "de":
+        return `Gehört zu`;
+      case "es":
+        return `Pertenece a`;
+      case "fr":
+        return `Appartient à`;
+      case "ja":
+        return `持ち主`;
+      case "ko":
+        return `주인`;
+      case "pl":
+        return `Należy do`;
+      case "pt-BR":
+        return `Pertence a`;
+      case "ru":
+        return `Относится к`;
+      case "vi":
+        return `Thuộc về`;
+      case "zh-Hans":
+        return `属于`;
+      case "zh-Hant":
+        return `屬於`;
+      case "en-XA":
+        return `[Ɓéļöñĝš ţö ~~~~]`;
+      case "ar-XB":
+        return `‮Belongs to‬`;
+    }
+    return `Belongs to`;
+  }
+  function storySheetRule() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القاعدة هنا`;
+      case "cs":
+        return `Zdejší pravidlo`;
+      case "de":
+        return `Die Regel hier`;
+      case "es":
+        return `La regla aquí`;
+      case "fr":
+        return `La règle ici`;
+      case "ja":
+        return `ここのルール`;
+      case "ko":
+        return `이곳의 규칙`;
+      case "pl":
+        return `Tutejsza zasada`;
+      case "pt-BR":
+        return `A regra aqui`;
+      case "ru":
+        return `Здешнее правило`;
+      case "vi":
+        return `Luật ở đây`;
+      case "zh-Hans":
+        return `这里的规则`;
+      case "zh-Hant":
+        return `這裡的規則`;
+      case "en-XA":
+        return `[Ţĥé ŕûļé ĥéŕé ~~~~~]`;
+      case "ar-XB":
+        return `‮The rule here‬`;
+    }
+    return `The rule here`;
+  }
+  function storySheetSays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المكتوب`;
+      case "cs":
+        return `Píše se tam`;
+      case "de":
+        return `Darin steht`;
+      case "es":
+        return `Dice`;
+      case "fr":
+        return `Ce que ça dit`;
+      case "ja":
+        return `書いてあること`;
+      case "ko":
+        return `쓰인 글`;
+      case "pl":
+        return `Treść`;
+      case "pt-BR":
+        return `Está escrito`;
+      case "ru":
+        return `Там написано`;
+      case "vi":
+        return `Trên đó viết`;
+      case "zh-Hans":
+        return `上面写着`;
+      case "zh-Hant":
+        return `上面寫著`;
+      case "en-XA":
+        return `[Îţ šáýš ~~~]`;
+      case "ar-XB":
+        return `‮It says‬`;
+    }
+    return `It says`;
+  }
+  function storySheetThere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من هناك`;
+      case "cs":
+        return `Kdo tam je`;
+      case "de":
+        return `Wer da ist`;
+      case "es":
+        return `Quién está ahí`;
+      case "fr":
+        return `Qui est là`;
+      case "ja":
+        return `そこにいる人`;
+      case "ko":
+        return `거기 있는 사람`;
+      case "pl":
+        return `Kto tam jest`;
+      case "pt-BR":
+        return `Quem está lá`;
+      case "ru":
+        return `Кто там`;
+      case "vi":
+        return `Ai ở đó`;
+      case "zh-Hans":
+        return `谁在那里`;
+      case "zh-Hant":
+        return `誰在那裡`;
+      case "en-XA":
+        return `[Ŵĥö îš ţĥéŕé ~~~~]`;
+      case "ar-XB":
+        return `‮Who is there‬`;
+    }
+    return `Who is there`;
+  }
+  function storySheetWants() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أكثر ما يريده`;
+      case "cs":
+        return `Chce nejvíc`;
+      case "de":
+        return `Will am meisten`;
+      case "es":
+        return `Lo que más quiere`;
+      case "fr":
+        return `Veut par-dessus tout`;
+      case "ja":
+        return `いちばんの望み`;
+      case "ko":
+        return `가장 원하는 것`;
+      case "pl":
+        return `Chce najbardziej`;
+      case "pt-BR":
+        return `O que mais quer`;
+      case "ru":
+        return `Больше всего хочет`;
+      case "vi":
+        return `Muốn nhất`;
+      case "zh-Hans":
+        return `最想要`;
+      case "zh-Hant":
+        return `最想要`;
+      case "en-XA":
+        return `[Ŵáñţš ɱöšţ ~~~~]`;
+      case "ar-XB":
+        return `‮Wants most‬`;
+    }
+    return `Wants most`;
+  }
+  function storySheetWhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أين`;
+      case "cs":
+        return `Kde`;
+      case "de":
+        return `Wo`;
+      case "es":
+        return `Dónde`;
+      case "fr":
+        return `Où`;
+      case "ja":
+        return `場所`;
+      case "ko":
+        return `어디`;
+      case "pl":
+        return `Gdzie`;
+      case "pt-BR":
+        return `Onde`;
+      case "ru":
+        return `Где`;
+      case "vi":
+        return `Ở đâu`;
+      case "zh-Hans":
+        return `哪里`;
+      case "zh-Hant":
+        return `哪裡`;
+      case "en-XA":
+        return `[Ŵĥéŕé ~~]`;
+      case "ar-XB":
+        return `‮Where‬`;
+    }
+    return `Where`;
+  }
+  function storySheetWho() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من هو`;
+      case "cs":
+        return `Kdo to je`;
+      case "de":
+        return `Wer es ist`;
+      case "es":
+        return `Quién es`;
+      case "fr":
+        return `Qui c’est`;
+      case "ja":
+        return `どんな人か`;
+      case "ko":
+        return `누구인지`;
+      case "pl":
+        return `Kto to jest`;
+      case "pt-BR":
+        return `Quem é`;
+      case "ru":
+        return `Кто это`;
+      case "vi":
+        return `Đó là ai`;
+      case "zh-Hans":
+        return `是谁`;
+      case "zh-Hant":
+        return `是誰`;
+      case "en-XA":
+        return `[Ŵĥö îţ îš ~~~]`;
+      case "ar-XB":
+        return `‮Who it is‬`;
+    }
+    return `Who it is`;
   }
   function storyShowAll() {
     switch (currentLanguage()) {
@@ -381412,6 +388162,181 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No line of theirs fits. Add one with “any time”, so they always have something to say.`;
   }
+  function storySkip() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تخطي هذا`;
+      case "cs":
+        return `Přeskočit`;
+      case "de":
+        return `Überspringen`;
+      case "es":
+        return `Omitir`;
+      case "fr":
+        return `Passer`;
+      case "ja":
+        return `飛ばす`;
+      case "ko":
+        return `건너뛰기`;
+      case "pl":
+        return `Pomiń`;
+      case "pt-BR":
+        return `Pular`;
+      case "ru":
+        return `Пропустить`;
+      case "vi":
+        return `Bỏ qua`;
+      case "zh-Hans":
+        return `跳过`;
+      case "zh-Hant":
+        return `略過`;
+      case "en-XA":
+        return `[Šķîþ ţĥîš ~~~]`;
+      case "ar-XB":
+        return `‮Skip this‬`;
+    }
+    return `Skip this`;
+  }
+  function storySlotBegin() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيف تبدأ؟ ما الذي يسوء؟`;
+      case "cs":
+        return `Jak to začne? Co se pokazí?`;
+      case "de":
+        return `Wie fängt es an? Was geht schief?`;
+      case "es":
+        return `¿Cómo empieza? ¿Qué sale mal?`;
+      case "fr":
+        return `Comment cela commence-t-il ? Qu’est-ce qui tourne mal ?`;
+      case "ja":
+        return `どう始まりますか？ 何がうまくいかなくなりますか？`;
+      case "ko":
+        return `어떻게 시작하나요? 무엇이 잘못되나요?`;
+      case "pl":
+        return `Jak to się zaczyna? Co idzie źle?`;
+      case "pt-BR":
+        return `Como começa? O que dá errado?`;
+      case "ru":
+        return `Как всё начинается? Что идёт не так?`;
+      case "vi":
+        return `Nó bắt đầu thế nào? Điều gì trục trặc?`;
+      case "zh-Hans":
+        return `它怎样开始？出了什么问题？`;
+      case "zh-Hant":
+        return `它怎樣開始？出了什麼問題？`;
+      case "en-XA":
+        return `[Ĥöŵ ðöéš îţ ƀéĝîñ? Ŵĥáţ ĝöéš ŵŕöñĝ? ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How does it begin? What goes wrong?‬`;
+    }
+    return `How does it begin? What goes wrong?`;
+  }
+  function storySlotEnd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيف تنتهي؟ هل يحصلون على ما يريدون؟`;
+      case "cs":
+        return `Jak to skončí? Dostanou, co chtějí?`;
+      case "de":
+        return `Wie endet es? Bekommen sie, was sie wollen?`;
+      case "es":
+        return `¿Cómo termina? ¿Consiguen lo que quieren?`;
+      case "fr":
+        return `Comment cela finit-il ? Obtiennent-ils ce qu’ils veulent ?`;
+      case "ja":
+        return `どう終わりますか？ 望みはかないますか？`;
+      case "ko":
+        return `어떻게 끝나나요? 원하는 것을 얻나요?`;
+      case "pl":
+        return `Jak to się kończy? Czy dostają to, czego chcą?`;
+      case "pt-BR":
+        return `Como termina? Eles conseguem o que querem?`;
+      case "ru":
+        return `Чем всё кончается? Они получают то, чего хотят?`;
+      case "vi":
+        return `Nó kết thúc thế nào? Họ có được điều mình muốn không?`;
+      case "zh-Hans":
+        return `它怎样结束？他们得到想要的了吗？`;
+      case "zh-Hant":
+        return `它怎樣結束？他們得到想要的了嗎？`;
+      case "en-XA":
+        return `[Ĥöŵ ðöéš îţ éñð? Ðö ţĥéý ĝéţ ŵĥáţ ţĥéý ŵáñţ? ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How does it end? Do they get what they want?‬`;
+    }
+    return `How does it end? Do they get what they want?`;
+  }
+  function storySlotMiddle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا يحاولون، وما الذي يصعّب الأمر؟`;
+      case "cs":
+        return `O co se pokusí a co to ztíží?`;
+      case "de":
+        return `Was versuchen sie, und was macht es schwerer?`;
+      case "es":
+        return `¿Qué intentan y qué lo hace más difícil?`;
+      case "fr":
+        return `Que tentent-ils, et qu’est-ce qui complique tout ?`;
+      case "ja":
+        return `何を試し、何がそれを難しくしますか？`;
+      case "ko":
+        return `무엇을 시도하고, 무엇이 더 어렵게 하나요?`;
+      case "pl":
+        return `Czego próbują i co im to utrudnia?`;
+      case "pt-BR":
+        return `O que eles tentam e o que dificulta?`;
+      case "ru":
+        return `Что они пробуют и что им мешает?`;
+      case "vi":
+        return `Họ thử làm gì, và điều gì khiến nó khó hơn?`;
+      case "zh-Hans":
+        return `他们尝试什么？什么让它更难？`;
+      case "zh-Hant":
+        return `他們嘗試什麼？什麼讓它更難？`;
+      case "en-XA":
+        return `[Ŵĥáţ ðö ţĥéý ţŕý, áñð ŵĥáţ ɱáķéš îţ ĥáŕðéŕ? ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What do they try, and what makes it harder?‬`;
+    }
+    return `What do they try, and what makes it harder?`;
+  }
+  function storySomebodyNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شخص جديد`;
+      case "cs":
+        return `Někdo nový`;
+      case "de":
+        return `Jemand Neues`;
+      case "es":
+        return `Alguien nuevo`;
+      case "fr":
+        return `Quelqu’un de nouveau`;
+      case "ja":
+        return `新しい人物`;
+      case "ko":
+        return `새로운 사람`;
+      case "pl":
+        return `Ktoś nowy`;
+      case "pt-BR":
+        return `Alguém novo`;
+      case "ru":
+        return `Кто-то новый`;
+      case "vi":
+        return `Một người mới`;
+      case "zh-Hans":
+        return `新的人`;
+      case "zh-Hant":
+        return `新的人`;
+      case "en-XA":
+        return `[Šöɱéƀöðý ñéŵ ~~~~]`;
+      case "ar-XB":
+        return `‮Somebody new‬`;
+    }
+    return `Somebody new`;
+  }
   function storySpeakerAdd() {
     switch (currentLanguage()) {
       case "ar":
@@ -381447,355 +388372,285 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add someone who talks`;
   }
-  function storyStart() {
+  function storySpotEmpty() {
     switch (currentLanguage()) {
       case "ar":
-        return `البدء بمخطط بسيط`;
+        return `لا شيء من قصتك هنا بعد`;
       case "cs":
-        return `Začít jednoduchou osnovou`;
+        return `Z vašeho příběhu tu zatím nic není`;
       case "de":
-        return `Mit einem einfachen Gerüst beginnen`;
+        return `Hier ist noch nichts aus deiner Geschichte`;
       case "es":
-        return `Empezar con un esquema sencillo`;
+        return `Aquí aún no hay nada de tu historia`;
       case "fr":
-        return `Commencer par un plan simple`;
+        return `Rien de votre histoire n’est encore ici`;
       case "ja":
-        return `簡単なあらすじから始める`;
+        return `ここにはまだ物語がありません`;
       case "ko":
-        return `간단한 개요로 시작`;
+        return `아직 이곳에는 이야기가 없어요`;
       case "pl":
-        return `Zacznij od prostego planu`;
+        return `Nie ma tu jeszcze nic z twojej historii`;
       case "pt-BR":
-        return `Começar com um esboço simples`;
+        return `Ainda não há nada da sua história aqui`;
       case "ru":
-        return `Начать с простого плана`;
+        return `Здесь пока нет ничего из вашей истории`;
       case "vi":
-        return `Bắt đầu với dàn ý đơn giản`;
+        return `Chưa có gì từ câu chuyện của bạn ở đây`;
       case "zh-Hans":
-        return `从简单的大纲开始`;
+        return `这里还没有你的故事`;
       case "zh-Hant":
-        return `從簡單的大綱開始`;
+        return `這裡還沒有你的故事`;
       case "en-XA":
-        return `[Šţáŕţ ŵîţĥ á šîɱþļé öûţļîñé ~~~~~~~~~]`;
+        return `[Ñöţĥîñĝ öƒ ýöûŕ šţöŕý îš ĥéŕé ýéţ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Start with a simple outline‬`;
+        return `‮Nothing of your story is here yet‬`;
     }
-    return `Start with a simple outline`;
+    return `Nothing of your story is here yet`;
   }
-  function storyStartChapterBegin() {
+  function storySpotItems() {
     switch (currentLanguage()) {
       case "ar":
-        return `البداية`;
+        return `ينظر اللاعبون إلى غرض`;
       case "cs":
-        return `Začátek`;
+        return `Hráči si prohlížejí předmět`;
       case "de":
-        return `Der Anfang`;
+        return `Spieler sehen einen Gegenstand an`;
       case "es":
-        return `El principio`;
+        return `Los jugadores miran un objeto`;
       case "fr":
-        return `Le début`;
+        return `Les joueurs regardent un objet`;
       case "ja":
-        return `始まり`;
+        return `プレイヤーがアイテムを見る`;
       case "ko":
-        return `시작`;
+        return `플레이어가 물건을 볼 때`;
       case "pl":
-        return `Początek`;
+        return `Gracze oglądają przedmiot`;
       case "pt-BR":
-        return `O começo`;
+        return `Os jogadores olham um item`;
       case "ru":
-        return `Начало`;
+        return `Игроки смотрят на предмет`;
       case "vi":
-        return `Mở đầu`;
+        return `Người chơi xem một vật phẩm`;
       case "zh-Hans":
-        return `开端`;
+        return `玩家查看物品时`;
       case "zh-Hant":
-        return `開頭`;
+        return `玩家查看物品時`;
       case "en-XA":
-        return `[Ţĥé ƀéĝîññîñĝ ~~~~~]`;
+        return `[Þļáýéŕš ļööķ áţ áñ îţéɱ ~~~~~~~~]`;
       case "ar-XB":
-        return `‮The beginning‬`;
+        return `‮Players look at an item‬`;
     }
-    return `The beginning`;
+    return `Players look at an item`;
   }
-  function storyStartChapterEnd() {
+  function storySpotLines() {
     switch (currentLanguage()) {
       case "ar":
-        return `النهاية`;
+        return `يقترب اللاعبون من شخص ما`;
       case "cs":
-        return `Konec`;
+        return `Hráči k někomu přijdou blíž`;
       case "de":
-        return `Das Ende`;
+        return `Spieler kommen jemandem näher`;
       case "es":
-        return `El final`;
+        return `Los jugadores se acercan a alguien`;
       case "fr":
-        return `La fin`;
+        return `Les joueurs s’approchent de quelqu’un`;
       case "ja":
-        return `結末`;
+        return `プレイヤーが誰かに近づく`;
       case "ko":
-        return `결말`;
+        return `플레이어가 누군가에게 다가갈 때`;
       case "pl":
-        return `Zakończenie`;
+        return `Gracze podchodzą do kogoś`;
       case "pt-BR":
-        return `O final`;
+        return `Os jogadores chegam perto de alguém`;
       case "ru":
-        return `Финал`;
+        return `Игроки подходят к кому-то`;
       case "vi":
-        return `Kết thúc`;
+        return `Người chơi đến gần ai đó`;
       case "zh-Hans":
-        return `结局`;
+        return `玩家走近某人时`;
       case "zh-Hant":
-        return `結局`;
+        return `玩家走近某人時`;
       case "en-XA":
-        return `[Ţĥé éñðîñĝ ~~~~]`;
+        return `[Þļáýéŕš çöɱé çļöšé ţö šöɱéƀöðý ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The ending‬`;
+        return `‮Players come close to somebody‬`;
     }
-    return `The ending`;
+    return `Players come close to somebody`;
   }
-  function storyStartChapterMiddle() {
+  function storySpotNowhere() {
     switch (currentLanguage()) {
       case "ar":
-        return `الوسط`;
+        return `بلا مكان بعد`;
       case "cs":
-        return `Prostředek`;
+        return `Zatím bez místa`;
       case "de":
-        return `Die Mitte`;
+        return `Noch kein Ort`;
       case "es":
-        return `El medio`;
+        return `Aún sin lugar`;
       case "fr":
-        return `Le milieu`;
+        return `Pas encore de lieu`;
       case "ja":
-        return `中盤`;
+        return `場所は未定`;
       case "ko":
-        return `중간`;
+        return `아직 장소 없음`;
       case "pl":
-        return `Środek`;
+        return `Jeszcze bez miejsca`;
       case "pt-BR":
-        return `O meio`;
+        return `Ainda sem lugar`;
       case "ru":
-        return `Середина`;
+        return `Пока без места`;
       case "vi":
-        return `Phần giữa`;
+        return `Chưa có địa điểm`;
       case "zh-Hans":
-        return `中段`;
+        return `还没有地点`;
       case "zh-Hant":
-        return `中段`;
+        return `還沒有地點`;
       case "en-XA":
-        return `[Ţĥé ɱîððļé ~~~~]`;
+        return `[Ñö þļáçé ýéţ ~~~~]`;
       case "ar-XB":
-        return `‮The middle‬`;
+        return `‮No place yet‬`;
     }
-    return `The middle`;
+    return `No place yet`;
   }
-  function storyStartHero() {
+  function storyStageAsked() {
     switch (currentLanguage()) {
       case "ar":
-        return `الشخصية الرئيسية`;
+        return `وصل إلى GM`;
       case "cs":
-        return `Hlavní postava`;
+        return `Má to váš GM`;
       case "de":
-        return `Die Hauptfigur`;
+        return `Dein GM hat es`;
       case "es":
-        return `El personaje principal`;
+        return `Lo tiene tu GM`;
       case "fr":
-        return `Le personnage principal`;
+        return `Votre GM l’a reçu`;
       case "ja":
-        return `主人公`;
+        return `GMが受け取りました`;
       case "ko":
-        return `주인공`;
+        return `GM이 받았어요`;
       case "pl":
-        return `Główna postać`;
+        return `Ma to twój GM`;
       case "pt-BR":
-        return `O personagem principal`;
+        return `Está com seu GM`;
       case "ru":
-        return `Главный герой`;
+        return `Это у вашего GM`;
       case "vi":
-        return `Nhân vật chính`;
+        return `GM của bạn đã nhận`;
       case "zh-Hans":
-        return `主角`;
+        return `已交给你的 GM`;
       case "zh-Hant":
-        return `主角`;
+        return `已交給你的 GM`;
       case "en-XA":
-        return `[Ţĥé ĥéŕö ~~~]`;
+        return `[Ýöûŕ ĜṀ ĥáš îţ ~~~~~]`;
       case "ar-XB":
-        return `‮The hero‬`;
+        return `‮Your GM has it‬`;
     }
-    return `The hero`;
+    return `Your GM has it`;
   }
-  function storyStartPlace() {
+  function storyStageBuilding() {
     switch (currentLanguage()) {
       case "ar":
-        return `حيث تبدأ القصة`;
+        return `قيد البناء`;
       case "cs":
-        return `Kde to začíná`;
+        return `Právě vzniká`;
       case "de":
-        return `Wo es beginnt`;
+        return `Wird gebaut`;
       case "es":
-        return `Donde empieza`;
+        return `En creación`;
       case "fr":
-        return `Là où tout commence`;
+        return `En construction`;
       case "ja":
-        return `始まりの場所`;
+        return `作成中`;
       case "ko":
-        return `시작되는 곳`;
+        return `만드는 중`;
       case "pl":
-        return `Gdzie to się zaczyna`;
+        return `W trakcie tworzenia`;
       case "pt-BR":
-        return `Onde começa`;
+        return `Em criação`;
       case "ru":
-        return `Где всё начинается`;
+        return `Создаётся`;
       case "vi":
-        return `Nơi bắt đầu`;
+        return `Đang làm`;
       case "zh-Hans":
-        return `开始的地方`;
+        return `正在制作`;
       case "zh-Hant":
-        return `開始的地方`;
+        return `正在製作`;
       case "en-XA":
-        return `[Ŵĥéŕé îţ ƀéĝîñš ~~~~~]`;
+        return `[Ɓéîñĝ ƀûîļţ ~~~~]`;
       case "ar-XB":
-        return `‮Where it begins‬`;
+        return `‮Being built‬`;
     }
-    return `Where it begins`;
+    return `Being built`;
   }
-  function storyStartRules() {
+  function storyStageIdea() {
     switch (currentLanguage()) {
       case "ar":
-        return `قواعد هذا العالم`;
+        return `ما زال فكرة`;
       case "cs":
-        return `Pravidla tohoto světa`;
+        return `Zatím nápad`;
       case "de":
-        return `Regeln dieser Welt`;
+        return `Noch eine Idee`;
       case "es":
-        return `Reglas de este mundo`;
+        return `Todavía una idea`;
       case "fr":
-        return `Règles de ce monde`;
+        return `Encore une idée`;
       case "ja":
-        return `この世界のルール`;
+        return `まだアイデア`;
       case "ko":
-        return `이 세계의 규칙`;
+        return `아직 아이디어`;
       case "pl":
-        return `Zasady tego świata`;
+        return `Jeszcze pomysł`;
       case "pt-BR":
-        return `Regras deste mundo`;
+        return `Ainda uma ideia`;
       case "ru":
-        return `Правила этого мира`;
+        return `Пока идея`;
       case "vi":
-        return `Luật lệ của thế giới này`;
+        return `Vẫn là ý tưởng`;
       case "zh-Hans":
-        return `这个世界的规则`;
+        return `还是个想法`;
       case "zh-Hant":
-        return `這個世界的規則`;
+        return `還是個想法`;
       case "en-XA":
-        return `[Ŕûļéš öƒ ţĥîš ŵöŕļð ~~~~~~~]`;
+        return `[Šţîļļ áñ îðéá ~~~~~]`;
       case "ar-XB":
-        return `‮Rules of this world‬`;
+        return `‮Still an idea‬`;
     }
-    return `Rules of this world`;
+    return `Still an idea`;
   }
-  function storyStartSceneBegin() {
+  function storyStageReady() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما يبدأ به كل شيء`;
+        return `جاهز للعبتك`;
       case "cs":
-        return `Čím to všechno začne`;
+        return `Připraveno pro vaši hru`;
       case "de":
-        return `Womit alles beginnt`;
+        return `Bereit für dein Spiel`;
       case "es":
-        return `Lo que lo inicia todo`;
+        return `Listo para tu juego`;
       case "fr":
-        return `Ce qui déclenche tout`;
+        return `Prêt pour votre jeu`;
       case "ja":
-        return `すべての始まり`;
+        return `ゲームに入れられます`;
       case "ko":
-        return `모든 일의 시작`;
+        return `게임에 넣을 준비 완료`;
       case "pl":
-        return `Od czego wszystko się zaczyna`;
+        return `Gotowe do gry`;
       case "pt-BR":
-        return `O que começa tudo`;
+        return `Pronto para seu jogo`;
       case "ru":
-        return `С чего всё начинается`;
+        return `Готово для вашей игры`;
       case "vi":
-        return `Điều khởi đầu tất cả`;
+        return `Sẵn sàng cho trò chơi`;
       case "zh-Hans":
-        return `一切的起因`;
+        return `可以放进游戏`;
       case "zh-Hant":
-        return `一切的起因`;
+        return `可以放進遊戲`;
       case "en-XA":
-        return `[Ŵĥáţ šţáŕţš îţ áļļ ~~~~~~]`;
+        return `[Ŕéáðý ƒöŕ ýöûŕ ĝáɱé ~~~~~~~]`;
       case "ar-XB":
-        return `‮What starts it all‬`;
+        return `‮Ready for your game‬`;
     }
-    return `What starts it all`;
-  }
-  function storyStartSceneEnd() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `كيف تنتهي القصة`;
-      case "cs":
-        return `Jak to skončí`;
-      case "de":
-        return `Wie es endet`;
-      case "es":
-        return `Cómo termina`;
-      case "fr":
-        return `Comment cela finit`;
-      case "ja":
-        return `どう終わるか`;
-      case "ko":
-        return `어떻게 끝나는지`;
-      case "pl":
-        return `Jak to się kończy`;
-      case "pt-BR":
-        return `Como termina`;
-      case "ru":
-        return `Чем всё кончается`;
-      case "vi":
-        return `Chuyện kết thúc thế nào`;
-      case "zh-Hans":
-        return `如何结束`;
-      case "zh-Hant":
-        return `如何結束`;
-      case "en-XA":
-        return `[Ĥöŵ îţ éñðš ~~~~]`;
-      case "ar-XB":
-        return `‮How it ends‬`;
-    }
-    return `How it ends`;
-  }
-  function storyStartSceneMiddle() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تزداد الصعوبة`;
-      case "cs":
-        return `Je to těžší`;
-      case "de":
-        return `Es wird schwerer`;
-      case "es":
-        return `Se complica`;
-      case "fr":
-        return `Cela se complique`;
-      case "ja":
-        return `さらに難しくなる`;
-      case "ko":
-        return `더 어려워짐`;
-      case "pl":
-        return `Robi się trudniej`;
-      case "pt-BR":
-        return `Fica mais difícil`;
-      case "ru":
-        return `Становится труднее`;
-      case "vi":
-        return `Mọi thứ khó hơn`;
-      case "zh-Hans":
-        return `变得更难`;
-      case "zh-Hant":
-        return `變得更難`;
-      case "en-XA":
-        return `[Îţ ĝéţš ĥáŕðéŕ ~~~~~]`;
-      case "ar-XB":
-        return `‮It gets harder‬`;
-    }
-    return `It gets harder`;
+    return `Ready for your game`;
   }
   function storyStateApproved() {
     switch (currentLanguage()) {
@@ -381936,6 +388791,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Draft‬`;
     }
     return `Draft`;
+  }
+  function storyStopFirst(input2) {
+    const stop = input2.stop;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${stop}، البداية`;
+      case "cs":
+        return `${stop}, začátek`;
+      case "de":
+        return `${stop}, der Anfang`;
+      case "es":
+        return `${stop}, el principio`;
+      case "fr":
+        return `${stop}, le début`;
+      case "ja":
+        return `${stop}、始まり`;
+      case "ko":
+        return `${stop}, 처음`;
+      case "pl":
+        return `${stop}, początek`;
+      case "pt-BR":
+        return `${stop}, o começo`;
+      case "ru":
+        return `${stop}, начало`;
+      case "vi":
+        return `${stop}, mở đầu`;
+      case "zh-Hans":
+        return `${stop}，开始`;
+      case "zh-Hant":
+        return `${stop}，開始`;
+      case "en-XA":
+        return `[${stop}, ţĥé ƀéĝîññîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `${stop}‮, the beginning‬`;
+    }
+    return `${stop}, the beginning`;
   }
   function storySuggestedNow() {
     switch (currentLanguage()) {
@@ -382853,6 +389744,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your pick`;
   }
+  function storyTellMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط لإضافة المزيد`;
+      case "cs":
+        return `Klikněte a povězte víc`;
+      case "de":
+        return `Klicken, um mehr zu erzählen`;
+      case "es":
+        return `Pulsa para contar más`;
+      case "fr":
+        return `Cliquez pour en dire plus`;
+      case "ja":
+        return `押してくわしく書く`;
+      case "ko":
+        return `눌러서 더 쓰기`;
+      case "pl":
+        return `Kliknij, aby dodać więcej`;
+      case "pt-BR":
+        return `Clique para contar mais`;
+      case "ru":
+        return `Нажмите, чтобы рассказать больше`;
+      case "vi":
+        return `Nhấn để kể thêm`;
+      case "zh-Hans":
+        return `点按补充更多`;
+      case "zh-Hant":
+        return `點按補充更多`;
+      case "en-XA":
+        return `[Þŕéšš ţö ţéļļ ɱöŕé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Press to tell more‬`;
+    }
+    return `Press to tell more`;
+  }
+  function storyTheEnd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النهاية`;
+      case "cs":
+        return `Konec`;
+      case "de":
+        return `Das Ende`;
+      case "es":
+        return `El final`;
+      case "fr":
+        return `La fin`;
+      case "ja":
+        return `結末`;
+      case "ko":
+        return `결말`;
+      case "pl":
+        return `Koniec`;
+      case "pt-BR":
+        return `O fim`;
+      case "ru":
+        return `Конец`;
+      case "vi":
+        return `Kết thúc`;
+      case "zh-Hans":
+        return `结局`;
+      case "zh-Hant":
+        return `結局`;
+      case "en-XA":
+        return `[Ţĥé éñð ~~~]`;
+      case "ar-XB":
+        return `‮The end‬`;
+    }
+    return `The end`;
+  }
+  function storyTheMiddle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الوسط`;
+      case "cs":
+        return `Prostředek`;
+      case "de":
+        return `Die Mitte`;
+      case "es":
+        return `La mitad`;
+      case "fr":
+        return `Le milieu`;
+      case "ja":
+        return `中盤`;
+      case "ko":
+        return `중간`;
+      case "pl":
+        return `Środek`;
+      case "pt-BR":
+        return `O meio`;
+      case "ru":
+        return `Середина`;
+      case "vi":
+        return `Phần giữa`;
+      case "zh-Hans":
+        return `中间`;
+      case "zh-Hant":
+        return `中間`;
+      case "en-XA":
+        return `[Ţĥé ɱîððļé ~~~~]`;
+      case "ar-XB":
+        return `‮The middle‬`;
+    }
+    return `The middle`;
+  }
   function storyThen() {
     switch (currentLanguage()) {
       case "ar":
@@ -382887,6 +389883,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Then‬`;
     }
     return `Then`;
+  }
+  function storyThisIsEnd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه هي النهاية`;
+      case "cs":
+        return `Tohle je konec`;
+      case "de":
+        return `Das ist das Ende`;
+      case "es":
+        return `Este es el final`;
+      case "fr":
+        return `C’est la fin`;
+      case "ja":
+        return `これを結末にする`;
+      case "ko":
+        return `이것이 결말이에요`;
+      case "pl":
+        return `To jest koniec`;
+      case "pt-BR":
+        return `Este é o fim`;
+      case "ru":
+        return `Это конец`;
+      case "vi":
+        return `Đây là kết thúc`;
+      case "zh-Hans":
+        return `这就是结局`;
+      case "zh-Hant":
+        return `這就是結局`;
+      case "en-XA":
+        return `[Ţĥîš îš ţĥé éñð ~~~~~]`;
+      case "ar-XB":
+        return `‮This is the end‬`;
+    }
+    return `This is the end`;
+  }
+  function storyThisPerson() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا الشخص`;
+      case "cs":
+        return `tato osoba`;
+      case "de":
+        return `diese Person`;
+      case "es":
+        return `esta persona`;
+      case "fr":
+        return `cette personne`;
+      case "ja":
+        return `この人`;
+      case "ko":
+        return `이 사람`;
+      case "pl":
+        return `ta osoba`;
+      case "pt-BR":
+        return `esta pessoa`;
+      case "ru":
+        return `этот человек`;
+      case "vi":
+        return `người này`;
+      case "zh-Hans":
+        return `这个人`;
+      case "zh-Hant":
+        return `這個人`;
+      case "en-XA":
+        return `[ţĥîš þéŕšöñ ~~~~]`;
+      case "ar-XB":
+        return `‮this person‬`;
+    }
+    return `this person`;
   }
   function storyTitle() {
     switch (currentLanguage()) {
@@ -382992,41 +390058,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Lines‬`;
     }
     return `Lines`;
-  }
-  function storyToolPeople() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `أشخاص تبتكرهم اللعبة`;
-      case "cs":
-        return `Vymyšlení lidé`;
-      case "de":
-        return `Erfundene Leute`;
-      case "es":
-        return `Gente inventada`;
-      case "fr":
-        return `Personnes inventées`;
-      case "ja":
-        return `作られる人々`;
-      case "ko":
-        return `만들어지는 사람들`;
-      case "pl":
-        return `Wymyśleni ludzie`;
-      case "pt-BR":
-        return `Pessoas inventadas`;
-      case "ru":
-        return `Случайные люди`;
-      case "vi":
-        return `Người do trò chơi tạo`;
-      case "zh-Hans":
-        return `随机人物`;
-      case "zh-Hant":
-        return `隨機人物`;
-      case "en-XA":
-        return `[Ṁáðé-ûþ þéöþļé ~~~~~]`;
-      case "ar-XB":
-        return `‮Made-up people‬`;
-    }
-    return `Made-up people`;
   }
   function storyToolWrite() {
     switch (currentLanguage()) {
@@ -384239,285 +391270,321 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waits for you`;
   }
-  function storyWayFinds() {
+  function storyWants(input2) {
+    const what = input2.what;
     switch (currentLanguage()) {
       case "ar":
-        return `في أشياء تجدها`;
+        return `يريد: ${what}`;
       case "cs":
-        return `Ve věcech, které najdete`;
+        return `Chce: ${what}`;
       case "de":
-        return `In Dingen, die man findet`;
+        return `Will: ${what}`;
       case "es":
-        return `En cosas que encuentras`;
+        return `Quiere: ${what}`;
       case "fr":
-        return `Dans des choses à trouver`;
+        return `Veut : ${what}`;
       case "ja":
-        return `見つけるもので`;
+        return `望み：${what}`;
       case "ko":
-        return `찾는 물건으로`;
+        return `원하는 것: ${what}`;
       case "pl":
-        return `W rzeczach do znalezienia`;
+        return `Chce: ${what}`;
       case "pt-BR":
-        return `Em coisas que você encontra`;
+        return `Quer: ${what}`;
       case "ru":
-        return `В находках`;
+        return `Хочет: ${what}`;
       case "vi":
-        return `Trong những thứ bạn tìm thấy`;
+        return `Muốn: ${what}`;
       case "zh-Hans":
-        return `通过发现的东西`;
+        return `想要：${what}`;
       case "zh-Hant":
-        return `透過發現的東西`;
+        return `想要：${what}`;
       case "en-XA":
-        return `[Îñ ţĥîñĝš ýöû ƒîñð ~~~~~~]`;
+        return `[Ŵáñţš: ${what} ~~~]`;
       case "ar-XB":
-        return `‮In things you find‬`;
+        return `‮Wants: ‬${what}`;
     }
-    return `In things you find`;
+    return `Wants: ${what}`;
   }
-  function storyWayFindsAbout() {
+  function storyWayChapters() {
     switch (currentLanguage()) {
       case "ar":
-        return `أغراض وأماكن وغرف مخفية`;
+        return `في فصول`;
       case "cs":
-        return `Předměty, místa, skryté místnosti`;
+        return `V kapitolách`;
       case "de":
-        return `Gegenstände, Orte, versteckte Räume`;
+        return `In Kapiteln`;
       case "es":
-        return `Objetos, lugares, salas ocultas`;
+        return `En capítulos`;
       case "fr":
-        return `Objets, lieux, pièces cachées`;
+        return `En chapitres`;
       case "ja":
-        return `アイテム、場所、隠し部屋`;
+        return `章で語る`;
       case "ko":
-        return `아이템, 장소, 숨은 방`;
+        return `장으로 나누어`;
       case "pl":
-        return `Przedmioty, miejsca, ukryte pokoje`;
+        return `W rozdziałach`;
       case "pt-BR":
-        return `Itens, lugares, salas escondidas`;
+        return `Em capítulos`;
       case "ru":
-        return `Предметы, места, тайные комнаты`;
+        return `По главам`;
       case "vi":
-        return `Món đồ, địa điểm, phòng bí mật`;
+        return `Theo chương`;
       case "zh-Hans":
-        return `物品、地点、隐藏房间`;
+        return `分章节`;
       case "zh-Hant":
-        return `物品、地點、隱藏房間`;
+        return `分章節`;
       case "en-XA":
-        return `[Îţéɱš, þļáçéš, ĥîððéñ ŕööɱš ~~~~~~~~~]`;
+        return `[Îñ çĥáþţéŕš ~~~~]`;
       case "ar-XB":
-        return `‮Items, places, hidden rooms‬`;
+        return `‮In chapters‬`;
     }
-    return `Items, places, hidden rooms`;
+    return `In chapters`;
   }
-  function storyWayLines() {
+  function storyWayChaptersAbout() {
     switch (currentLanguage()) {
       case "ar":
-        return `في ما يقوله الناس`;
+        return `لها بداية ونهاية. مثل Bastion.`;
       case "cs":
-        return `V tom, co lidé říkají`;
+        return `Má začátek a konec. Jako Bastion.`;
       case "de":
-        return `In dem, was Leute sagen`;
+        return `Mit Anfang und Ende. Wie Bastion.`;
       case "es":
-        return `En lo que dice la gente`;
+        return `Tiene principio y final. Como Bastion.`;
       case "fr":
-        return `Dans ce que disent les gens`;
+        return `Avec un début et une fin. Comme Bastion.`;
       case "ja":
-        return `人の言葉で`;
+        return `始まりと終わりがある。Bastion のように。`;
       case "ko":
-        return `사람들의 말로`;
+        return `처음과 끝이 있어요. Bastion처럼.`;
       case "pl":
-        return `W tym, co mówią ludzie`;
+        return `Ma początek i koniec. Jak Bastion.`;
       case "pt-BR":
-        return `No que as pessoas dizem`;
+        return `Tem começo e fim. Como Bastion.`;
       case "ru":
-        return `В словах людей`;
+        return `Есть начало и конец. Как Bastion.`;
       case "vi":
-        return `Trong lời mọi người nói`;
+        return `Có mở đầu và kết thúc. Như Bastion.`;
       case "zh-Hans":
-        return `通过人们说的话`;
+        return `有开始，也有结局。像 Bastion。`;
       case "zh-Hant":
-        return `透過人們說的話`;
+        return `有開始，也有結局。像 Bastion。`;
       case "en-XA":
-        return `[Îñ ŵĥáţ þéöþļé šáý ~~~~~~]`;
+        return `[Îţ ĥáš á ƀéĝîññîñĝ áñð áñ éñð. Ļîķé Ɓášţîöñ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮In what people say‬`;
+        return `‮It has a beginning and an end. Like Bastion.‬`;
     }
-    return `In what people say`;
+    return `It has a beginning and an end. Like Bastion.`;
   }
-  function storyWayLinesAbout() {
+  function storyWayItems() {
     switch (currentLanguage()) {
       case "ar":
-        return `رواة وباعة وحشود`;
+        return `كلمات على الأشياء`;
       case "cs":
-        return `Vypravěči, obchodníci, davy`;
+        return `Slova na věcech`;
       case "de":
-        return `Erzähler, Verkäufer, Menschenmengen`;
+        return `Worte auf Dingen`;
       case "es":
-        return `Narradores, tenderos, multitudes`;
+        return `Palabras en las cosas`;
       case "fr":
-        return `Narrateurs, marchands, foules`;
+        return `Des mots sur les objets`;
       case "ja":
-        return `語り手、店主、群衆`;
+        return `物に書かれた言葉`;
       case "ko":
-        return `해설자, 상인, 군중`;
+        return `물건에 적힌 글`;
       case "pl":
-        return `Narratorzy, sklepikarze, tłumy`;
+        return `Słowa na rzeczach`;
       case "pt-BR":
-        return `Narradores, lojistas, multidões`;
+        return `Palavras nas coisas`;
       case "ru":
-        return `Рассказчики, торговцы, толпа`;
+        return `Слова на вещах`;
       case "vi":
-        return `Người kể chuyện, chủ tiệm, đám đông`;
+        return `Chữ trên đồ vật`;
       case "zh-Hans":
-        return `旁白、店主、人群`;
+        return `写在东西上的文字`;
       case "zh-Hant":
-        return `旁白、店主、人群`;
+        return `寫在東西上的文字`;
       case "en-XA":
-        return `[Ñáŕŕáţöŕš, šĥöþķééþéŕš, çŕöŵðš ~~~~~~~~~~]`;
+        return `[Ŵöŕðš öñ ţĥîñĝš ~~~~~]`;
       case "ar-XB":
-        return `‮Narrators, shopkeepers, crowds‬`;
+        return `‮Words on things‬`;
     }
-    return `Narrators, shopkeepers, crowds`;
+    return `Words on things`;
   }
-  function storyWayPeople() {
+  function storyWayItemsAbout() {
     switch (currentLanguage()) {
       case "ar":
-        return `في أشخاص تبتكرهم اللعبة`;
+        return `أغراض وخلفيات قصيرة. لا حاجة إلى حبكة.`;
       case "cs":
-        return `V lidech, které vymýšlí hra`;
+        return `Předměty a krátké příběhy z minulosti. Bez zápletky.`;
       case "de":
-        return `In Leuten, die das Spiel erfindet`;
+        return `Gegenstände und kurze Vorgeschichten. Ohne Handlung.`;
       case "es":
-        return `En gente que inventa el juego`;
+        return `Objetos y breves trasfondos. Sin trama.`;
       case "fr":
-        return `Dans des personnes inventées par le jeu`;
+        return `Des objets et de courts passés. Sans intrigue.`;
       case "ja":
-        return `ゲームが作る人々で`;
+        return `アイテムと短い背景。筋書きはいりません。`;
       case "ko":
-        return `게임이 만드는 사람들로`;
+        return `물건과 짧은 뒷이야기. 줄거리는 필요 없어요.`;
       case "pl":
-        return `W ludziach, których wymyśla gra`;
+        return `Przedmioty i krótkie historie z przeszłości. Bez fabuły.`;
       case "pt-BR":
-        return `Em pessoas que o jogo inventa`;
+        return `Itens e pequenos passados. Sem enredo.`;
       case "ru":
-        return `В людях, которых придумывает игра`;
+        return `Предметы и короткие предыстории. Сюжет не нужен.`;
       case "vi":
-        return `Trong những người do trò chơi tạo`;
+        return `Vật phẩm và chuyện quá khứ ngắn. Không cần cốt truyện.`;
       case "zh-Hans":
-        return `通过游戏生成的人物`;
+        return `物品和简短的背景故事。不需要剧情。`;
       case "zh-Hant":
-        return `透過遊戲產生的人物`;
+        return `物品和簡短的背景故事。不需要劇情。`;
       case "en-XA":
-        return `[Îñ þéöþļé ţĥé ĝáɱé ɱáķéš ûþ ~~~~~~~~~]`;
+        return `[Îţéɱš áñð šĥöŕţ ƀáçķšţöŕîéš. Ñö þļöţ ñééðéð. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮In people the game makes up‬`;
+        return `‮Items and short backstories. No plot needed.‬`;
     }
-    return `In people the game makes up`;
+    return `Items and short backstories. No plot needed.`;
   }
-  function storyWayPeopleAbout() {
+  function storyWayMix() {
     switch (currentLanguage()) {
       case "ar":
-        return `غريب جديد في كل مرة`;
+        return `مزيج`;
       case "cs":
-        return `Pokaždé nový neznámý člověk`;
+        return `Směs`;
       case "de":
-        return `Jedes Mal ein neuer Fremder`;
+        return `Eine Mischung`;
       case "es":
-        return `Un desconocido nuevo cada vez`;
+        return `Una mezcla`;
       case "fr":
-        return `Un nouvel inconnu à chaque fois`;
+        return `Un mélange`;
       case "ja":
-        return `毎回、新しい見知らぬ人`;
+        return `組み合わせ`;
       case "ko":
-        return `매번 새로운 낯선 사람`;
+        return `섞어서`;
       case "pl":
-        return `Za każdym razem nowy nieznajomy`;
+        return `Mieszanka`;
       case "pt-BR":
-        return `Um desconhecido novo a cada vez`;
+        return `Uma mistura`;
       case "ru":
-        return `Каждый раз новый незнакомец`;
+        return `Смесь`;
       case "vi":
-        return `Mỗi lần một người lạ mới`;
+        return `Kết hợp`;
       case "zh-Hans":
-        return `每次都是新的陌生人`;
+        return `混合`;
       case "zh-Hant":
-        return `每次都是新的陌生人`;
+        return `混合`;
       case "en-XA":
-        return `[Å ñéŵ šţŕáñĝéŕ éṽéŕý ţîɱé ~~~~~~~~~]`;
+        return `[Å ɱîẋ ~~]`;
       case "ar-XB":
-        return `‮A new stranger every time‬`;
+        return `‮A mix‬`;
     }
-    return `A new stranger every time`;
+    return `A mix`;
   }
-  function storyWayScenes() {
+  function storyWayMixAbout() {
     switch (currentLanguage()) {
       case "ar":
-        return `في مشاهد`;
+        return `أريد اختيار الأجزاء بنفسي.`;
       case "cs":
-        return `Ve scénách`;
+        return `Chci si části vybrat podle sebe.`;
       case "de":
-        return `In Szenen`;
+        return `Ich möchte die Teile selbst wählen.`;
       case "es":
-        return `En escenas`;
+        return `Quiero elegir las partes yo.`;
       case "fr":
-        return `En scènes`;
+        return `Je veux choisir les parties moi-même.`;
       case "ja":
-        return `場面で`;
+        return `パーツを自分で選びたい。`;
       case "ko":
-        return `장면으로`;
+        return `구성을 직접 고르고 싶어요.`;
       case "pl":
-        return `W scenach`;
+        return `Chcę wybrać części samodzielnie.`;
       case "pt-BR":
-        return `Em cenas`;
+        return `Quero escolher as partes por conta própria.`;
       case "ru":
-        return `В сценах`;
+        return `Я хочу выбрать части по-своему.`;
       case "vi":
-        return `Trong các cảnh`;
+        return `Tôi muốn tự chọn các phần.`;
       case "zh-Hans":
-        return `通过场景`;
+        return `我想自己选择各个部分。`;
       case "zh-Hant":
-        return `透過場景`;
+        return `我想自己選擇各個部分。`;
       case "en-XA":
-        return `[Îñ šçéñéš ~~~]`;
+        return `[Î ŵáñţ ţö çĥööšé ţĥé þáŕţš ɱýšéļƒ. ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮In scenes‬`;
+        return `‮I want to choose the parts myself.‬`;
     }
-    return `In scenes`;
+    return `I want to choose the parts myself.`;
   }
-  function storyWayScenesAbout() {
+  function storyWayOpen() {
     switch (currentLanguage()) {
       case "ar":
-        return `لحظة بعد أخرى`;
+        return `عالم للاستكشاف`;
       case "cs":
-        return `Jeden okamžik za druhým`;
+        return `Svět k prozkoumání`;
       case "de":
-        return `Ein Moment nach dem anderen`;
+        return `Eine Welt zum Erkunden`;
       case "es":
-        return `Un momento tras otro`;
+        return `Un mundo por explorar`;
       case "fr":
-        return `Un moment après l’autre`;
+        return `Un monde à explorer`;
       case "ja":
-        return `ひとつずつ順番に`;
+        return `探索する世界`;
       case "ko":
-        return `한 순간씩 차례로`;
+        return `탐험하는 세계`;
       case "pl":
-        return `Jedna chwila po drugiej`;
+        return `Świat do odkrycia`;
       case "pt-BR":
-        return `Um momento depois do outro`;
+        return `Um mundo para explorar`;
       case "ru":
-        return `Один момент за другим`;
+        return `Мир для исследования`;
       case "vi":
-        return `Từng khoảnh khắc nối tiếp nhau`;
+        return `Một thế giới để khám phá`;
       case "zh-Hans":
-        return `一个时刻接着一个时刻`;
+        return `可以探索的世界`;
       case "zh-Hant":
-        return `一個時刻接著一個時刻`;
+        return `可以探索的世界`;
       case "en-XA":
-        return `[Öñé ɱöɱéñţ áƒţéŕ áñöţĥéŕ ~~~~~~~~]`;
+        return `[Å ŵöŕļð ţö éẋþļöŕé ~~~~~~]`;
       case "ar-XB":
-        return `‮One moment after another‬`;
+        return `‮A world to explore‬`;
     }
-    return `One moment after another`;
+    return `A world to explore`;
+  }
+  function storyWayOpenAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خلفية العالم والمهام والأشخاص بأي ترتيب. مثل The Elder Scrolls.`;
+      case "cs":
+        return `Pozadí světa, úkoly a lidé v libovolném pořadí. Jako The Elder Scrolls.`;
+      case "de":
+        return `Hintergrund, Quests und Personen in beliebiger Reihenfolge. Wie The Elder Scrolls.`;
+      case "es":
+        return `Trasfondo, misiones y personas, en cualquier orden. Como The Elder Scrolls.`;
+      case "fr":
+        return `Univers, quêtes et personnes, dans n’importe quel ordre. Comme The Elder Scrolls.`;
+      case "ja":
+        return `世界設定、クエスト、人物を好きな順番で。The Elder Scrolls のように。`;
+      case "ko":
+        return `세계 설정, 퀘스트, 인물을 순서 없이. The Elder Scrolls처럼.`;
+      case "pl":
+        return `Dzieje świata, zadania i ludzie w dowolnej kolejności. Jak The Elder Scrolls.`;
+      case "pt-BR":
+        return `Mitologia, missões e pessoas, em qualquer ordem. Como The Elder Scrolls.`;
+      case "ru":
+        return `Предыстория, квесты и люди в любом порядке. Как The Elder Scrolls.`;
+      case "vi":
+        return `Truyền thuyết, nhiệm vụ và con người, theo thứ tự bất kỳ. Như The Elder Scrolls.`;
+      case "zh-Hans":
+        return `背景设定、任务和人物，顺序随意。像 The Elder Scrolls。`;
+      case "zh-Hant":
+        return `背景設定、任務和人物，順序隨意。像 The Elder Scrolls。`;
+      case "en-XA":
+        return `[Ļöŕé, ǫûéšţš áñð þéöþļé, îñ áñý öŕðéŕ. Ļîķé Ţĥé Éļðéŕ Šçŕöļļš. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Lore, quests and people, in any order. Like The Elder Scrolls.‬`;
+    }
+    return `Lore, quests and people, in any order. Like The Elder Scrolls.`;
   }
   function storyWays() {
     switch (currentLanguage()) {
@@ -384557,37 +391624,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function storyWaysHint() {
     switch (currentLanguage()) {
       case "ar":
-        return `حدد كل ما يناسب. ترى هذه الأدوات فقط. وتحتفظ الأدوات المخفية بكلماتك.`;
+        return `اختر الأقرب. ستظهر الأجزاء المناسبة فقط، ويمكنك تغييرها في أي وقت.`;
       case "cs":
-        return `Zaškrtněte vše, co se hodí. Uvidíte jen tyto nástroje. Skryté si vaše slova ponechají.`;
+        return `Vyberte, co je nejblíž. Dostanete jen části, které se hodí, a můžete je kdykoli změnit.`;
       case "de":
-        return `Hak alles an, was passt. Du siehst nur diese Werkzeuge. Ausgeblendete Werkzeuge behalten deine Worte.`;
+        return `Wähle, was am nächsten kommt. Du bekommst nur die Teile, die passen, und kannst sie jederzeit ändern.`;
       case "es":
-        return `Marca todo lo que encaje. Solo ves esas herramientas. Las ocultas conservan tus palabras.`;
+        return `Elige lo más parecido. Solo tendrás las partes que encajan, y puedes cambiarlas cuando quieras.`;
       case "fr":
-        return `Cochez tout ce qui convient. Vous ne voyez que ces outils. Les outils cachés gardent vos mots.`;
+        return `Choisissez le plus proche. Vous n’aurez que les parties qui conviennent, et vous pourrez les changer à tout moment.`;
       case "ja":
-        return `当てはまるものをすべて選びます。選んだ道具だけが表示されます。隠した道具の文章は残ります。`;
+        return `いちばん近いものを選んでください。合うパーツだけが表示され、いつでも変えられます。`;
       case "ko":
-        return `맞는 것을 모두 고르세요. 고른 도구만 보여요. 숨긴 도구의 글은 그대로 남아요.`;
+        return `가장 가까운 것을 고르세요. 맞는 구성만 나오고 언제든 바꿀 수 있어요.`;
       case "pl":
-        return `Zaznacz wszystko, co pasuje. Widzisz tylko te narzędzia. Ukryte zachowują twoje słowa.`;
+        return `Wybierz to, co najbliższe. Dostaniesz tylko pasujące części, a zmienisz je w każdej chwili.`;
       case "pt-BR":
-        return `Marque tudo o que combina. Você vê só essas ferramentas. As escondidas guardam suas palavras.`;
+        return `Escolha o mais próximo. Você recebe só as partes que combinam e pode mudá-las a qualquer momento.`;
       case "ru":
-        return `Отметьте всё, что подходит. Вы увидите только эти инструменты. Скрытые сохраняют ваши слова.`;
+        return `Выберите самое близкое. Вы получите только подходящие части, и их можно изменить в любой момент.`;
       case "vi":
-        return `Chọn mọi cách phù hợp. Bạn chỉ thấy những công cụ đó. Công cụ bị ẩn vẫn giữ lời bạn viết.`;
+        return `Chọn kiểu gần nhất. Bạn chỉ nhận các phần phù hợp, và có thể đổi bất cứ lúc nào.`;
       case "zh-Hans":
-        return `勾选所有合适的方式。你只会看到这些工具。隐藏的工具会保留你的文字。`;
+        return `选最接近的。你只会看到适合的部分，而且随时可以更改。`;
       case "zh-Hant":
-        return `勾選所有合適的方式。你只會看到這些工具。隱藏的工具會保留你的文字。`;
+        return `選最接近的。你只會看到適合的部分，而且隨時可以變更。`;
       case "en-XA":
-        return `[Ţîçķ áļļ ţĥáţ ƒîţ. Ýöû šéé öñļý ţĥöšé ţööļš. Ĥîððéñ ţööļš ķééþ ýöûŕ ŵöŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þîçķ ŵĥáţ îš çļöšéšţ. Ýöû ĝéţ öñļý ţĥé þáŕţš ţĥáţ ƒîţ, áñð ýöû çáñ çĥáñĝé ţĥéɱ áţ áñý ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Tick all that fit. You see only those tools. Hidden tools keep your words.‬`;
+        return `‮Pick what is closest. You get only the parts that fit, and you can change them at any time.‬`;
     }
-    return `Tick all that fit. You see only those tools. Hidden tools keep your words.`;
+    return `Pick what is closest. You get only the parts that fit, and you can change them at any time.`;
   }
   function storyWhatChange() {
     switch (currentLanguage()) {
@@ -384623,6 +391690,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮What should change?‬`;
     }
     return `What should change?`;
+  }
+  function storyWhatHappens() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يحدث، بالترتيب`;
+      case "cs":
+        return `Co se stane, popořadě`;
+      case "de":
+        return `Was passiert, der Reihe nach`;
+      case "es":
+        return `Lo que pasa, en orden`;
+      case "fr":
+        return `Ce qui se passe, dans l’ordre`;
+      case "ja":
+        return `起きることを順番に`;
+      case "ko":
+        return `일어나는 일, 순서대로`;
+      case "pl":
+        return `Co się dzieje, po kolei`;
+      case "pt-BR":
+        return `O que acontece, em ordem`;
+      case "ru":
+        return `Что происходит, по порядку`;
+      case "vi":
+        return `Những gì xảy ra, theo thứ tự`;
+      case "zh-Hans":
+        return `按顺序发生的事`;
+      case "zh-Hant":
+        return `按順序發生的事`;
+      case "en-XA":
+        return `[Ŵĥáţ ĥáþþéñš, îñ öŕðéŕ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What happens, in order‬`;
+    }
+    return `What happens, in order`;
   }
   function storyWhen() {
     switch (currentLanguage()) {
@@ -384869,41 +391971,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Who talks?`;
   }
-  function storyWorld() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `العالم`;
-      case "cs":
-        return `Svět`;
-      case "de":
-        return `Welt`;
-      case "es":
-        return `Mundo`;
-      case "fr":
-        return `Monde`;
-      case "ja":
-        return `世界`;
-      case "ko":
-        return `세계`;
-      case "pl":
-        return `Świat`;
-      case "pt-BR":
-        return `Mundo`;
-      case "ru":
-        return `Мир`;
-      case "vi":
-        return `Thế giới`;
-      case "zh-Hans":
-        return `世界`;
-      case "zh-Hant":
-        return `世界`;
-      case "en-XA":
-        return `[Ŵöŕļð ~~]`;
-      case "ar-XB":
-        return `‮World‬`;
-    }
-    return `World`;
-  }
   function storyWorldEmpty() {
     switch (currentLanguage()) {
       case "ar":
@@ -384974,40 +392041,110 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Write a suggestion`;
   }
-  function storyWriteBody() {
+  function storyWriteBeginning() {
     switch (currentLanguage()) {
       case "ar":
-        return `صفحة واحدة لقصتك كلها. اكتب كما تتكلم. يضع HeyGM علامة على الأسماء ويساعدك على ترتيب الباقي.`;
+        return `كتابة البداية`;
       case "cs":
-        return `Jedna stránka pro celý příběh. Pište, jak mluvíte. HeyGM označí jména a pomůže roztřídit zbytek.`;
+        return `Napsat začátek`;
       case "de":
-        return `Eine Seite für deine ganze Geschichte. Schreib, wie du redest. HeyGM markiert die Namen und hilft dir, den Rest zu sortieren.`;
+        return `Den Anfang schreiben`;
       case "es":
-        return `Una página para toda tu historia. Escribe como hablas. HeyGM marca los nombres y te ayuda a ordenar el resto.`;
+        return `Escribir el principio`;
       case "fr":
-        return `Une page pour toute votre histoire. Écrivez comme vous parlez. HeyGM marque les noms et vous aide à trier le reste.`;
+        return `Écrire le début`;
       case "ja":
-        return `物語全体を1ページに書けます。話すように書いてください。HeyGM が名前に印をつけ、残りの整理を手伝います。`;
+        return `始まりを書く`;
       case "ko":
-        return `이야기 전체를 한 페이지에 쓰세요. 말하듯이 쓰면 돼요. HeyGM이 이름을 표시하고 나머지 정리를 도와요.`;
+        return `처음 쓰기`;
       case "pl":
-        return `Jedna strona na całą historię. Pisz tak, jak mówisz. HeyGM oznacza imiona i pomaga uporządkować resztę.`;
+        return `Napisz początek`;
       case "pt-BR":
-        return `Uma página para toda a sua história. Escreva como você fala. O HeyGM marca os nomes e ajuda a organizar o resto.`;
+        return `Escrever o começo`;
       case "ru":
-        return `Одна страница для всей истории. Пишите так, как говорите. HeyGM отметит имена и поможет разобрать остальное.`;
+        return `Написать начало`;
       case "vi":
-        return `Một trang cho cả câu chuyện. Cứ viết như bạn nói. HeyGM đánh dấu các tên và giúp bạn sắp xếp phần còn lại.`;
+        return `Viết phần mở đầu`;
       case "zh-Hans":
-        return `用一页写下整个故事。怎么说就怎么写。HeyGM 会标出名字，并帮你整理其余内容。`;
+        return `写开头`;
       case "zh-Hant":
-        return `用一頁寫下整個故事。怎麼說就怎麼寫。HeyGM 會標出名字，並幫你整理其餘內容。`;
+        return `寫開頭`;
       case "en-XA":
-        return `[Öñé þáĝé ƒöŕ ýöûŕ ŵĥöļé šţöŕý. Ŵŕîţé ļîķé ýöû ţáļķ. ĤéýĜṀ ɱáŕķš ţĥé ñáɱéš áñð ĥéļþš ýöû šöŕţ ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵŕîţé ţĥé ƀéĝîññîñĝ ~~~~~~~]`;
       case "ar-XB":
-        return `‮One page for your whole story. Write like you talk. HeyGM marks the names and helps you sort the rest.‬`;
+        return `‮Write the beginning‬`;
     }
-    return `One page for your whole story. Write like you talk. HeyGM marks the names and helps you sort the rest.`;
+    return `Write the beginning`;
+  }
+  function storyWriteChapter() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتابة هذا الفصل`;
+      case "cs":
+        return `Napsat tuto kapitolu`;
+      case "de":
+        return `Dieses Kapitel schreiben`;
+      case "es":
+        return `Escribir este capítulo`;
+      case "fr":
+        return `Écrire ce chapitre`;
+      case "ja":
+        return `この章を書く`;
+      case "ko":
+        return `이 장 쓰기`;
+      case "pl":
+        return `Napisz ten rozdział`;
+      case "pt-BR":
+        return `Escrever este capítulo`;
+      case "ru":
+        return `Написать эту главу`;
+      case "vi":
+        return `Viết chương này`;
+      case "zh-Hans":
+        return `写这一章`;
+      case "zh-Hant":
+        return `寫這一章`;
+      case "en-XA":
+        return `[Ŵŕîţé ţĥîš çĥáþţéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Write this chapter‬`;
+    }
+    return `Write this chapter`;
+  }
+  function storyWriteEnd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتابة النهاية`;
+      case "cs":
+        return `Napsat konec`;
+      case "de":
+        return `Das Ende schreiben`;
+      case "es":
+        return `Escribir el final`;
+      case "fr":
+        return `Écrire la fin`;
+      case "ja":
+        return `結末を書く`;
+      case "ko":
+        return `결말 쓰기`;
+      case "pl":
+        return `Napisz zakończenie`;
+      case "pt-BR":
+        return `Escrever o fim`;
+      case "ru":
+        return `Написать конец`;
+      case "vi":
+        return `Viết phần kết`;
+      case "zh-Hans":
+        return `写结局`;
+      case "zh-Hant":
+        return `寫結局`;
+      case "en-XA":
+        return `[Ŵŕîţé ţĥé éñð ~~~~~]`;
+      case "ar-XB":
+        return `‮Write the end‬`;
+    }
+    return `Write the end`;
   }
   function storyWriteHelp() {
     switch (currentLanguage()) {
@@ -385044,40 +392181,110 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Help me write`;
   }
-  function storyWriteStart() {
+  function storyWriteIt() {
     switch (currentLanguage()) {
       case "ar":
-        return `بدء الكتابة`;
+        return `كتابته`;
       case "cs":
-        return `Začít psát`;
+        return `Napsat`;
       case "de":
-        return `Anfangen zu schreiben`;
+        return `Schreiben`;
       case "es":
-        return `Empezar a escribir`;
+        return `Escribirlo`;
       case "fr":
-        return `Commencer à écrire`;
+        return `Écrire`;
       case "ja":
-        return `書き始める`;
+        return `書く`;
       case "ko":
-        return `쓰기 시작`;
+        return `쓰기`;
       case "pl":
-        return `Zacznij pisać`;
+        return `Napisz to`;
       case "pt-BR":
-        return `Começar a escrever`;
+        return `Escrever`;
       case "ru":
-        return `Начать писать`;
+        return `Написать`;
       case "vi":
-        return `Bắt đầu viết`;
+        return `Viết`;
       case "zh-Hans":
-        return `开始写作`;
+        return `写下来`;
       case "zh-Hant":
-        return `開始寫作`;
+        return `寫下來`;
       case "en-XA":
-        return `[Šţáŕţ ŵŕîţîñĝ ~~~~~]`;
+        return `[Ŵŕîţé îţ ~~~]`;
       case "ar-XB":
-        return `‮Start writing‬`;
+        return `‮Write it‬`;
     }
-    return `Start writing`;
+    return `Write it`;
+  }
+  function storyWriteNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء يحدث بعد`;
+      case "cs":
+        return `Zatím se nic neděje`;
+      case "de":
+        return `Noch passiert nichts`;
+      case "es":
+        return `Aún no pasa nada`;
+      case "fr":
+        return `Rien ne se passe encore`;
+      case "ja":
+        return `まだ何も起きていません`;
+      case "ko":
+        return `아직 아무 일도 일어나지 않아요`;
+      case "pl":
+        return `Nic się jeszcze nie dzieje`;
+      case "pt-BR":
+        return `Nada acontece ainda`;
+      case "ru":
+        return `Пока ничего не происходит`;
+      case "vi":
+        return `Chưa có gì xảy ra`;
+      case "zh-Hans":
+        return `还没有发生任何事`;
+      case "zh-Hant":
+        return `還沒有發生任何事`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ĥáþþéñš ýéţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing happens yet‬`;
+    }
+    return `Nothing happens yet`;
+  }
+  function storyWriteNothingAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضف أول ما يحدث. ثم اكتب هنا ما يقوله الناس.`;
+      case "cs":
+        return `Přidejte první věc, která se stane. Pak sem napíšete, co lidé říkají.`;
+      case "de":
+        return `Füge das Erste hinzu, was passiert. Dann schreibst du hier, was Leute sagen.`;
+      case "es":
+        return `Añade lo primero que pasa. Después escribes aquí lo que dice la gente.`;
+      case "fr":
+        return `Ajoutez la première chose qui arrive. Ensuite, vous écrirez ici ce que disent les gens.`;
+      case "ja":
+        return `最初の出来事を追加すると、ここで人々のセリフを書けます。`;
+      case "ko":
+        return `처음 일어나는 일을 추가하세요. 그러면 사람들이 하는 말을 여기에 써요.`;
+      case "pl":
+        return `Dodaj pierwszą rzecz, która się dzieje. Potem napiszesz tu, co mówią ludzie.`;
+      case "pt-BR":
+        return `Adicione a primeira coisa que acontece. Depois você escreve aqui o que as pessoas dizem.`;
+      case "ru":
+        return `Добавьте первое событие. Потом здесь вы напишете, что говорят люди.`;
+      case "vi":
+        return `Thêm điều đầu tiên xảy ra. Sau đó bạn viết ở đây lời mọi người nói.`;
+      case "zh-Hans":
+        return `添加发生的第一件事。然后在这里写人们说的话。`;
+      case "zh-Hant":
+        return `新增發生的第一件事。然後在這裡寫人們說的話。`;
+      case "en-XA":
+        return `[Åðð ţĥé ƒîŕšţ ţĥîñĝ ţĥáţ ĥáþþéñš. Ţĥéñ ýöû ŵŕîţé ĥéŕé ŵĥáţ þéöþļé šáý. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add the first thing that happens. Then you write here what people say.‬`;
+    }
+    return `Add the first thing that happens. Then you write here what people say.`;
   }
   function storyWriteTitle() {
     switch (currentLanguage()) {
@@ -426826,33 +434033,112 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     starAskLabel,
     starAskWords,
     storyAdd,
+    storyAddBeforeEnd,
     storyAddChapter,
     storyAddChoice,
+    storyAddEnding,
+    storyAddHappens,
     storyAddIt,
+    storyAddItem,
+    storyAddLore,
     storyAddPage,
+    storyAddPerson,
+    storyAddPlace,
+    storyAddQuest,
     storyAddScene,
-    storyAddSceneLast,
     storyAddVariable,
+    storyAfter,
     storyAliases,
     storyAliasesHint,
     storyAllApproved,
+    storyAnyTimeQuest,
     storyAppearsIn,
     storyApprove,
     storyApproveNamed,
     storyApprovePage,
     storyApproveScene,
     storyApproved,
+    storyAskBlock,
+    storyAskBlockExamples,
+    storyAskBlockHint,
+    storyAskEvent,
+    storyAskEventExamples,
+    storyAskEventHint,
+    storyAskFound,
+    storyAskIs,
+    storyAskIsExamples,
+    storyAskIsHint,
+    storyAskItem,
+    storyAskItemExamples,
+    storyAskItemHint,
+    storyAskItemWords,
+    storyAskItemWordsExamples,
+    storyAskItemWordsHint,
+    storyAskLeads,
+    storyAskLeadsExamples,
+    storyAskLeadsHint,
+    storyAskLike,
+    storyAskLikeExamples,
+    storyAskLikeHint,
+    storyAskLineExamples,
+    storyAskLineHint,
+    storyAskLore,
+    storyAskLoreExamples,
+    storyAskLoreHint,
+    storyAskOwner,
+    storyAskOwnerHint,
+    storyAskPlace,
+    storyAskPlaceExamples,
+    storyAskPlaceHint,
     storyAskPlaceholder,
-    storyBack,
+    storyAskRule,
+    storyAskRuleExamples,
+    storyAskRuleHint,
+    storyAskSaidWhen,
+    storyAskSaidWhenExamples,
+    storyAskSaidWhenHint,
+    storyAskSays,
+    storyAskSaysExamples,
+    storyAskSaysHint,
+    storyAskSpeakerHint,
+    storyAskThere,
+    storyAskThereHint,
+    storyAskWant,
+    storyAskWantExamples,
+    storyAskWantHint,
+    storyAskWhen,
+    storyAskWhenHint,
+    storyAskWhere,
+    storyAskWhereHint,
+    storyAskWho,
+    storyAskWhoExamples,
+    storyAskWhoHint,
+    storyAskedGm,
     storyBackPlain,
-    storyBackWorld,
     storyBeats,
     storyBeatsHint,
+    storyBefore,
+    storyBegin,
+    storyBeginAnywhere,
+    storyBeginEnd,
+    storyBeginFirst,
+    storyBeginLine,
+    storyBeginLore,
+    storyBeginLoreAbout,
+    storyBeginMiddle,
+    storyBeginNothing,
+    storyBeginOther,
+    storyBeginPerson,
+    storyBeginPersonAbout,
+    storyBeginPlace,
+    storyBeginPlaceAbout,
+    storyBeginText,
+    storyBeginsHere,
     storyBelieved,
     storyBelongs,
     storyBelongsHint,
-    storyBoard,
     storyBody,
+    storyBuildsNow,
     storyCanFind,
     storyCanFindHint,
     storyCancel,
@@ -426883,9 +434169,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyCastTellHint,
     storyCastTown,
     storyCastUntitled,
-    storyChangeTools,
+    storyChangeParts,
     storyChanged,
-    storyChapterEmpty,
     storyChapterNumber,
     storyChapterTitle,
     storyChapters,
@@ -426908,11 +434193,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyConnectedHint,
     storyConnectedNone,
     storyConnectedWhy,
+    storyDealAgain,
+    storyDealBody,
+    storyDealHappens,
+    storyDealKept,
+    storyDealTitle,
+    storyDealTrouble,
+    storyDealUse,
+    storyDealWhere,
+    storyDealWho,
     storyDone,
     storyDraft,
+    storyDraftPut,
     storyEarlier,
     storyEdit,
-    storyEditChapters,
     storyEditDone,
     storyEditNamed,
     storyEditWords,
@@ -426920,11 +434214,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyEffectsHint,
     storyEmptyTitle,
     storyEndsHere,
+    storyEnough,
     storyFailedModelGone,
     storyFailedNoModel,
     storyFailedProvider,
     storyFailedTimeout,
     storyFailedUnreadable,
+    storyFillStop,
     storyFindAdd,
     storyFindAlone,
     storyFindExample,
@@ -426940,10 +434236,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyFindsOf,
     storyFindsOn,
     storyFindsTitle,
-    storyFromChoice,
+    storyFollow,
+    storyForExample,
     storyFromHelper,
     storyFromWriter,
+    storyGameCount,
+    storyGameNothing,
+    storyGameNothingAbout,
     storyHere,
+    storyInGame,
     storyInNoScene,
     storyKeep,
     storyKeepCost,
@@ -426957,6 +434258,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyKeepWhyExample,
     storyKeepWhyThen,
     storyKeepWords,
+    storyKeptSafe,
     storyKeyHasPage,
     storyKeyNoPage,
     storyKeyTypo,
@@ -426972,11 +434274,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyKindSecret,
     storyKindTerm,
     storyLater,
+    storyLeadsTo,
     storyLineAdd,
     storyLineAddFor,
     storyLineAnyTime,
     storyLineExample,
     storyLineNew,
+    storyLineTitle,
     storyLineWhen,
     storyLineWords,
     storyLinesEmpty,
@@ -426985,40 +434289,94 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyLinesTitle,
     storyMadeWith,
     storyMainTitle,
+    storyMeetsAt,
     storyMore,
+    storyMoreFinds,
+    storyMoreMain,
+    storyMorePages,
+    storyMorePagesTitle,
+    storyMorePeople,
+    storyMoreRemembers,
+    storyMoreTools,
     storyMoveDown,
-    storyMoveEarlier,
-    storyMoveLater,
     storyMoveUp,
     storyMoved,
     storyMovedKeep,
     storyMovedTake,
+    storyNameIt,
     storyNameNew,
     storyNameNewAsk,
+    storyNameOf,
     storyNamedIn,
+    storyNeedsWords,
     storyNewTitle,
+    storyNext,
+    storyNextBlank,
+    storyNextBlankAbout,
+    storyNextBridge,
+    storyNextDry,
+    storyNextDryAbout,
+    storyNextFind,
+    storyNextFinish,
+    storyNextLeads,
+    storyNextReady,
+    storyNextReadyAbout,
+    storyNextSays,
+    storyNextTitle,
+    storyNextWhere,
+    storyNextWho,
     storyNo,
     storyNoPageShort,
     storyNoProject,
-    storyNoScenes,
+    storyNoneBody,
+    storyNoneChoose,
+    storyNoneNeeded,
+    storyNoneTitle,
+    storyNotConnected,
     storyNotName,
     storyNotThis,
     storyNote,
+    storyNothingYet,
     storyOften,
     storyOftenOf,
+    storyOlderWords,
     storyOnlyApproved,
     storyOpenPage,
-    storyOrder,
-    storyOrderDone,
-    storyOutline,
+    storyOrEnds,
     storyPageTitle,
+    storyPaperEmpty,
     storyPartAdd,
+    storyPartChaptersAbout,
     storyPartChoice,
+    storyPartHolds,
+    storyPartItems,
+    storyPartItemsAbout,
+    storyPartKeeps,
+    storyPartLinesAbout,
+    storyPartLore,
+    storyPartLoreAbout,
     storyPartName,
     storyPartOwn,
     storyPartOwnShort,
+    storyPartPeople,
+    storyPartPeopleAbout,
+    storyPartPlaces,
+    storyPartPlacesAbout,
+    storyPartQuest,
+    storyPartQuests,
+    storyPartQuestsAbout,
     storyParts,
+    storyPartsBody,
+    storyPartsDone,
     storyPartsHint,
+    storyPartsTitle,
+    storyPasteBody,
+    storyPasteFind,
+    storyPasteFound,
+    storyPasteNothing,
+    storyPasteSplit,
+    storyPasteTitle,
+    storyPasteUse,
     storyPeopleBlank,
     storyPeopleBody,
     storyPeopleFree,
@@ -427036,7 +434394,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyPickName,
     storyPickNew,
     storyPickNewKind,
+    storyPlaceNew,
+    storyPlan,
     storyPlayerChooses,
+    storyPlayersSee,
     storyProblemChoiceOpen,
     storyProblemLinkGone,
     storyProblemMismatch,
@@ -427049,10 +434410,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyProblemUnreachable,
     storyProblemUnreadable,
     storyProblems,
+    storyProgressNone,
+    storyProgressOpen,
+    storyProgressSome,
+    storyProgressWhole,
     storyProject,
+    storyPutAbout,
+    storyPutAlso,
+    storyPutInGame,
+    storyPutNewer,
+    storyQuestionOf,
+    storyQuoted,
+    storyRead,
+    storyReadNothing,
+    storyReadNothingAbout,
     storyRemembersAfter,
     storyRemembersEdit,
     storyRemove,
+    storyRemoveChapter,
     storyRemoveNamed,
     storyRemoved,
     storyRevealedIn,
@@ -427076,27 +434451,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storySaidWhy,
     storySaveFailed,
     storySay,
+    storySays,
     storyScenesLoose,
+    storyScenesLooseHint,
     storyScript,
     storyScriptHint,
+    storySeeWhat,
+    storySheet,
+    storySheetBlock,
+    storySheetLike,
+    storySheetOwner,
+    storySheetRule,
+    storySheetSays,
+    storySheetThere,
+    storySheetWants,
+    storySheetWhere,
+    storySheetWho,
     storyShowAll,
     storySilence,
     storySilenceWhy,
+    storySkip,
+    storySlotBegin,
+    storySlotEnd,
+    storySlotMiddle,
+    storySomebodyNew,
     storySpeakerAdd,
-    storyStart,
-    storyStartChapterBegin,
-    storyStartChapterEnd,
-    storyStartChapterMiddle,
-    storyStartHero,
-    storyStartPlace,
-    storyStartRules,
-    storyStartSceneBegin,
-    storyStartSceneEnd,
-    storyStartSceneMiddle,
+    storySpotEmpty,
+    storySpotItems,
+    storySpotLines,
+    storySpotNowhere,
+    storyStageAsked,
+    storyStageBuilding,
+    storyStageIdea,
+    storyStageReady,
     storyStateApproved,
     storyStateApprovedAsked,
     storyStateChanged,
     storyStateDraft,
+    storyStopFirst,
     storySuggestedNow,
     storySuggestion,
     storySuggestionDecline,
@@ -427123,11 +434515,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyTasteTitle,
     storyTasteWho,
     storyTasteYours,
+    storyTellMore,
+    storyTheEnd,
+    storyTheMiddle,
     storyThen,
+    storyThisIsEnd,
+    storyThisPerson,
     storyTitle,
     storyToolFinds,
     storyToolLines,
-    storyToolPeople,
     storyToolWrite,
     storyTruthAdd,
     storyTruthExample,
@@ -427157,17 +434553,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyVariablesHint,
     storyWaiting,
     storyWaitsForYou,
-    storyWayFinds,
-    storyWayFindsAbout,
-    storyWayLines,
-    storyWayLinesAbout,
-    storyWayPeople,
-    storyWayPeopleAbout,
-    storyWayScenes,
-    storyWayScenesAbout,
+    storyWants,
+    storyWayChapters,
+    storyWayChaptersAbout,
+    storyWayItems,
+    storyWayItemsAbout,
+    storyWayMix,
+    storyWayMixAbout,
+    storyWayOpen,
+    storyWayOpenAbout,
     storyWays,
     storyWaysHint,
     storyWhatChange,
+    storyWhatHappens,
     storyWhen,
     storyWhenAdd,
     storyWhenHint,
@@ -427175,12 +434573,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyWhenNewExample,
     storyWhenNewWords,
     storyWhoTalks,
-    storyWorld,
     storyWorldEmpty,
     storyWrite,
-    storyWriteBody,
+    storyWriteBeginning,
+    storyWriteChapter,
+    storyWriteEnd,
     storyWriteHelp,
-    storyWriteStart,
+    storyWriteIt,
+    storyWriteNothing,
+    storyWriteNothingAbout,
     storyWriteTitle,
     storyWriterAuto,
     storyWriterAutoNow,
@@ -437608,33 +445009,112 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "starAskLabel": [],
     "starAskWords": [],
     "storyAdd": [],
+    "storyAddBeforeEnd": [],
     "storyAddChapter": [],
     "storyAddChoice": [],
+    "storyAddEnding": [],
+    "storyAddHappens": [],
     "storyAddIt": [],
+    "storyAddItem": [],
+    "storyAddLore": [],
     "storyAddPage": [],
+    "storyAddPerson": [],
+    "storyAddPlace": [],
+    "storyAddQuest": [],
     "storyAddScene": [],
-    "storyAddSceneLast": [],
     "storyAddVariable": [],
+    "storyAfter": [],
     "storyAliases": [],
     "storyAliasesHint": [],
     "storyAllApproved": [],
+    "storyAnyTimeQuest": [],
     "storyAppearsIn": [],
     "storyApprove": [],
     "storyApproveNamed": ["name"],
     "storyApprovePage": [],
     "storyApproveScene": [],
     "storyApproved": [],
+    "storyAskBlock": [],
+    "storyAskBlockExamples": [],
+    "storyAskBlockHint": ["name"],
+    "storyAskEvent": [],
+    "storyAskEventExamples": [],
+    "storyAskEventHint": [],
+    "storyAskFound": [],
+    "storyAskIs": ["name"],
+    "storyAskIsExamples": [],
+    "storyAskIsHint": [],
+    "storyAskItem": [],
+    "storyAskItemExamples": [],
+    "storyAskItemHint": [],
+    "storyAskItemWords": [],
+    "storyAskItemWordsExamples": [],
+    "storyAskItemWordsHint": [],
+    "storyAskLeads": [],
+    "storyAskLeadsExamples": [],
+    "storyAskLeadsHint": [],
+    "storyAskLike": ["name"],
+    "storyAskLikeExamples": [],
+    "storyAskLikeHint": [],
+    "storyAskLineExamples": [],
+    "storyAskLineHint": [],
+    "storyAskLore": [],
+    "storyAskLoreExamples": [],
+    "storyAskLoreHint": [],
+    "storyAskOwner": [],
+    "storyAskOwnerHint": [],
+    "storyAskPlace": [],
+    "storyAskPlaceExamples": [],
+    "storyAskPlaceHint": [],
     "storyAskPlaceholder": [],
-    "storyBack": [],
+    "storyAskRule": [],
+    "storyAskRuleExamples": [],
+    "storyAskRuleHint": [],
+    "storyAskSaidWhen": [],
+    "storyAskSaidWhenExamples": [],
+    "storyAskSaidWhenHint": [],
+    "storyAskSays": [],
+    "storyAskSaysExamples": [],
+    "storyAskSaysHint": [],
+    "storyAskSpeakerHint": [],
+    "storyAskThere": [],
+    "storyAskThereHint": [],
+    "storyAskWant": ["name"],
+    "storyAskWantExamples": [],
+    "storyAskWantHint": [],
+    "storyAskWhen": [],
+    "storyAskWhenHint": [],
+    "storyAskWhere": [],
+    "storyAskWhereHint": [],
+    "storyAskWho": [],
+    "storyAskWhoExamples": [],
+    "storyAskWhoHint": [],
+    "storyAskedGm": [],
     "storyBackPlain": [],
-    "storyBackWorld": [],
     "storyBeats": [],
     "storyBeatsHint": [],
+    "storyBefore": [],
+    "storyBegin": [],
+    "storyBeginAnywhere": [],
+    "storyBeginEnd": [],
+    "storyBeginFirst": [],
+    "storyBeginLine": [],
+    "storyBeginLore": [],
+    "storyBeginLoreAbout": [],
+    "storyBeginMiddle": [],
+    "storyBeginNothing": [],
+    "storyBeginOther": [],
+    "storyBeginPerson": [],
+    "storyBeginPersonAbout": [],
+    "storyBeginPlace": [],
+    "storyBeginPlaceAbout": [],
+    "storyBeginText": [],
+    "storyBeginsHere": [],
     "storyBelieved": [],
     "storyBelongs": [],
     "storyBelongsHint": [],
-    "storyBoard": [],
     "storyBody": [],
+    "storyBuildsNow": [],
     "storyCanFind": [],
     "storyCanFindHint": [],
     "storyCancel": [],
@@ -437665,9 +445145,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyCastTellHint": ["example"],
     "storyCastTown": [],
     "storyCastUntitled": [],
-    "storyChangeTools": [],
+    "storyChangeParts": [],
     "storyChanged": [],
-    "storyChapterEmpty": [],
     "storyChapterNumber": ["number"],
     "storyChapterTitle": [],
     "storyChapters": [],
@@ -437690,11 +445169,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyConnectedHint": [],
     "storyConnectedNone": [],
     "storyConnectedWhy": ["words"],
+    "storyDealAgain": [],
+    "storyDealBody": [],
+    "storyDealHappens": [],
+    "storyDealKept": [],
+    "storyDealTitle": [],
+    "storyDealTrouble": [],
+    "storyDealUse": [],
+    "storyDealWhere": [],
+    "storyDealWho": [],
     "storyDone": [],
     "storyDraft": [],
+    "storyDraftPut": ["game", "title"],
     "storyEarlier": [],
     "storyEdit": [],
-    "storyEditChapters": [],
     "storyEditDone": [],
     "storyEditNamed": ["name"],
     "storyEditWords": [],
@@ -437702,11 +445190,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyEffectsHint": [],
     "storyEmptyTitle": [],
     "storyEndsHere": [],
+    "storyEnough": [],
     "storyFailedModelGone": [],
     "storyFailedNoModel": [],
     "storyFailedProvider": [],
     "storyFailedTimeout": [],
     "storyFailedUnreadable": [],
+    "storyFillStop": ["stop"],
     "storyFindAdd": [],
     "storyFindAlone": [],
     "storyFindExample": [],
@@ -437722,10 +445212,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyFindsOf": ["secret"],
     "storyFindsOn": [],
     "storyFindsTitle": [],
-    "storyFromChoice": ["choice"],
+    "storyFollow": [],
+    "storyForExample": [],
     "storyFromHelper": [],
     "storyFromWriter": ["model"],
+    "storyGameCount": ["all", "count"],
+    "storyGameNothing": [],
+    "storyGameNothingAbout": [],
     "storyHere": [],
+    "storyInGame": [],
     "storyInNoScene": [],
     "storyKeep": [],
     "storyKeepCost": ["model"],
@@ -437739,6 +445234,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyKeepWhyExample": [],
     "storyKeepWhyThen": [],
     "storyKeepWords": [],
+    "storyKeptSafe": ["count"],
     "storyKeyHasPage": [],
     "storyKeyNoPage": [],
     "storyKeyTypo": [],
@@ -437754,11 +445250,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyKindSecret": [],
     "storyKindTerm": [],
     "storyLater": [],
+    "storyLeadsTo": [],
     "storyLineAdd": [],
     "storyLineAddFor": ["name"],
     "storyLineAnyTime": [],
     "storyLineExample": [],
     "storyLineNew": [],
+    "storyLineTitle": [],
     "storyLineWhen": [],
     "storyLineWords": ["name"],
     "storyLinesEmpty": [],
@@ -437767,40 +445265,94 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyLinesTitle": [],
     "storyMadeWith": [],
     "storyMainTitle": [],
+    "storyMeetsAt": ["place"],
     "storyMore": [],
+    "storyMoreFinds": [],
+    "storyMoreMain": [],
+    "storyMorePages": [],
+    "storyMorePagesTitle": [],
+    "storyMorePeople": [],
+    "storyMoreRemembers": [],
+    "storyMoreTools": [],
     "storyMoveDown": ["name"],
-    "storyMoveEarlier": ["name"],
-    "storyMoveLater": ["name"],
     "storyMoveUp": ["name"],
     "storyMoved": [],
     "storyMovedKeep": [],
     "storyMovedTake": [],
+    "storyNameIt": [],
     "storyNameNew": ["name"],
     "storyNameNewAsk": [],
+    "storyNameOf": ["stop"],
     "storyNamedIn": [],
+    "storyNeedsWords": [],
     "storyNewTitle": ["title"],
+    "storyNext": [],
+    "storyNextBlank": ["name"],
+    "storyNextBlankAbout": [],
+    "storyNextBridge": ["stop"],
+    "storyNextDry": ["name"],
+    "storyNextDryAbout": [],
+    "storyNextFind": ["name"],
+    "storyNextFinish": [],
+    "storyNextLeads": ["name"],
+    "storyNextReady": ["name"],
+    "storyNextReadyAbout": [],
+    "storyNextSays": ["name"],
+    "storyNextTitle": [],
+    "storyNextWhere": ["name"],
+    "storyNextWho": ["name"],
     "storyNo": [],
     "storyNoPageShort": [],
     "storyNoProject": [],
-    "storyNoScenes": [],
+    "storyNoneBody": [],
+    "storyNoneChoose": [],
+    "storyNoneNeeded": [],
+    "storyNoneTitle": [],
+    "storyNotConnected": [],
     "storyNotName": [],
     "storyNotThis": [],
     "storyNote": [],
+    "storyNothingYet": [],
     "storyOften": ["count"],
     "storyOftenOf": ["name"],
+    "storyOlderWords": [],
     "storyOnlyApproved": [],
     "storyOpenPage": [],
-    "storyOrder": [],
-    "storyOrderDone": [],
-    "storyOutline": [],
+    "storyOrEnds": [],
     "storyPageTitle": [],
+    "storyPaperEmpty": [],
     "storyPartAdd": [],
+    "storyPartChaptersAbout": [],
     "storyPartChoice": ["part"],
+    "storyPartHolds": ["count"],
+    "storyPartItems": [],
+    "storyPartItemsAbout": [],
+    "storyPartKeeps": ["count"],
+    "storyPartLinesAbout": [],
+    "storyPartLore": [],
+    "storyPartLoreAbout": [],
     "storyPartName": [],
     "storyPartOwn": ["part"],
     "storyPartOwnShort": [],
+    "storyPartPeople": [],
+    "storyPartPeopleAbout": [],
+    "storyPartPlaces": [],
+    "storyPartPlacesAbout": [],
+    "storyPartQuest": [],
+    "storyPartQuests": [],
+    "storyPartQuestsAbout": [],
     "storyParts": [],
+    "storyPartsBody": [],
+    "storyPartsDone": [],
     "storyPartsHint": [],
+    "storyPartsTitle": [],
+    "storyPasteBody": [],
+    "storyPasteFind": [],
+    "storyPasteFound": [],
+    "storyPasteNothing": [],
+    "storyPasteSplit": ["count"],
+    "storyPasteTitle": [],
+    "storyPasteUse": [],
     "storyPeopleBlank": [],
     "storyPeopleBody": [],
     "storyPeopleFree": [],
@@ -437818,7 +445370,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyPickName": [],
     "storyPickNew": [],
     "storyPickNewKind": ["kind"],
+    "storyPlaceNew": [],
+    "storyPlan": [],
     "storyPlayerChooses": [],
+    "storyPlayersSee": [],
     "storyProblemChoiceOpen": ["choice"],
     "storyProblemLinkGone": [],
     "storyProblemMismatch": ["expression"],
@@ -437831,10 +445386,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyProblemUnreachable": [],
     "storyProblemUnreadable": ["expression"],
     "storyProblems": [],
+    "storyProgressNone": [],
+    "storyProgressOpen": [],
+    "storyProgressSome": ["all", "count"],
+    "storyProgressWhole": ["all", "game", "written"],
     "storyProject": [],
+    "storyPutAbout": [],
+    "storyPutAlso": ["names"],
+    "storyPutInGame": [],
+    "storyPutNewer": [],
+    "storyQuestionOf": ["count", "number"],
+    "storyQuoted": ["words"],
+    "storyRead": [],
+    "storyReadNothing": [],
+    "storyReadNothingAbout": [],
     "storyRemembersAfter": [],
     "storyRemembersEdit": [],
     "storyRemove": [],
+    "storyRemoveChapter": [],
     "storyRemoveNamed": ["name"],
     "storyRemoved": ["name"],
     "storyRevealedIn": [],
@@ -437858,27 +445427,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storySaidWhy": ["count"],
     "storySaveFailed": [],
     "storySay": [],
+    "storySays": ["name"],
     "storyScenesLoose": [],
+    "storyScenesLooseHint": [],
     "storyScript": [],
     "storyScriptHint": [],
+    "storySeeWhat": [],
+    "storySheet": [],
+    "storySheetBlock": [],
+    "storySheetLike": [],
+    "storySheetOwner": [],
+    "storySheetRule": [],
+    "storySheetSays": [],
+    "storySheetThere": [],
+    "storySheetWants": [],
+    "storySheetWhere": [],
+    "storySheetWho": [],
     "storyShowAll": [],
     "storySilence": [],
     "storySilenceWhy": [],
+    "storySkip": [],
+    "storySlotBegin": [],
+    "storySlotEnd": [],
+    "storySlotMiddle": [],
+    "storySomebodyNew": [],
     "storySpeakerAdd": [],
-    "storyStart": [],
-    "storyStartChapterBegin": [],
-    "storyStartChapterEnd": [],
-    "storyStartChapterMiddle": [],
-    "storyStartHero": [],
-    "storyStartPlace": [],
-    "storyStartRules": [],
-    "storyStartSceneBegin": [],
-    "storyStartSceneEnd": [],
-    "storyStartSceneMiddle": [],
+    "storySpotEmpty": [],
+    "storySpotItems": [],
+    "storySpotLines": [],
+    "storySpotNowhere": [],
+    "storyStageAsked": [],
+    "storyStageBuilding": [],
+    "storyStageIdea": [],
+    "storyStageReady": [],
     "storyStateApproved": [],
     "storyStateApprovedAsked": [],
     "storyStateChanged": [],
     "storyStateDraft": [],
+    "storyStopFirst": ["stop"],
     "storySuggestedNow": [],
     "storySuggestion": [],
     "storySuggestionDecline": [],
@@ -437905,11 +445491,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyTasteTitle": [],
     "storyTasteWho": [],
     "storyTasteYours": [],
+    "storyTellMore": [],
+    "storyTheEnd": [],
+    "storyTheMiddle": [],
     "storyThen": [],
+    "storyThisIsEnd": [],
+    "storyThisPerson": [],
     "storyTitle": [],
     "storyToolFinds": [],
     "storyToolLines": [],
-    "storyToolPeople": [],
     "storyToolWrite": [],
     "storyTruthAdd": [],
     "storyTruthExample": [],
@@ -437939,17 +445529,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyVariablesHint": [],
     "storyWaiting": ["count"],
     "storyWaitsForYou": [],
-    "storyWayFinds": [],
-    "storyWayFindsAbout": [],
-    "storyWayLines": [],
-    "storyWayLinesAbout": [],
-    "storyWayPeople": [],
-    "storyWayPeopleAbout": [],
-    "storyWayScenes": [],
-    "storyWayScenesAbout": [],
+    "storyWants": ["what"],
+    "storyWayChapters": [],
+    "storyWayChaptersAbout": [],
+    "storyWayItems": [],
+    "storyWayItemsAbout": [],
+    "storyWayMix": [],
+    "storyWayMixAbout": [],
+    "storyWayOpen": [],
+    "storyWayOpenAbout": [],
     "storyWays": [],
     "storyWaysHint": [],
     "storyWhatChange": [],
+    "storyWhatHappens": [],
     "storyWhen": [],
     "storyWhenAdd": [],
     "storyWhenHint": [],
@@ -437957,12 +445549,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyWhenNewExample": [],
     "storyWhenNewWords": [],
     "storyWhoTalks": [],
-    "storyWorld": [],
     "storyWorldEmpty": [],
     "storyWrite": [],
-    "storyWriteBody": [],
+    "storyWriteBeginning": [],
+    "storyWriteChapter": [],
+    "storyWriteEnd": [],
     "storyWriteHelp": [],
-    "storyWriteStart": [],
+    "storyWriteIt": [],
+    "storyWriteNothing": [],
+    "storyWriteNothingAbout": [],
     "storyWriteTitle": [],
     "storyWriterAuto": [],
     "storyWriterAutoNow": ["model"],

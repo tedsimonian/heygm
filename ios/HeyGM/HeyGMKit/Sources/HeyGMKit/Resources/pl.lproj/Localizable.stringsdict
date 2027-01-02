@@ -6803,6 +6803,86 @@
       <string>Brak sprzeczności. Przeczytano %1$ld zatwierdzonej strony.</string>
     </dict>
   </dict>
+  <key>storyKeptSafe</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld wcześniejsza strona jest bezpiecznie zachowana.</string>
+      <key>few</key>
+      <string>%1$ld wcześniejsze strony są bezpiecznie zachowane.</string>
+      <key>many</key>
+      <string>%1$ld wcześniejszych stron jest bezpiecznie zachowanych.</string>
+      <key>other</key>
+      <string>%1$ld wcześniejszej strony jest bezpiecznie zachowane.</string>
+    </dict>
+  </dict>
+  <key>storyPartHolds</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld w środku</string>
+      <key>few</key>
+      <string>%1$ld w środku</string>
+      <key>many</key>
+      <string>%1$ld w środku</string>
+      <key>other</key>
+      <string>%1$ld w środku</string>
+    </dict>
+  </dict>
+  <key>storyPartKeeps</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld bezpiecznie zachowane</string>
+      <key>few</key>
+      <string>%1$ld bezpiecznie zachowane</string>
+      <key>many</key>
+      <string>%1$ld bezpiecznie zachowanych</string>
+      <key>other</key>
+      <string>%1$ld bezpiecznie zachowane</string>
+    </dict>
+  </dict>
+  <key>storyPasteSplit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Zrób z tego także %1$ld wydarzenie</string>
+      <key>few</key>
+      <string>Zrób z tego także %1$ld wydarzenia, po jednym z akapitu</string>
+      <key>many</key>
+      <string>Zrób z tego także %1$ld wydarzeń, po jednym z akapitu</string>
+      <key>other</key>
+      <string>Zrób z tego także %1$ld wydarzenia, po jednym z akapitu</string>
+    </dict>
+  </dict>
   <key>storySaidWhy</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

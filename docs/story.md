@@ -6,6 +6,7 @@ The person writes and approves it, AI may suggest, and everyone who builds the g
 ## Pages
 
 A page has a kind: rules, character, place, group, item, term, lore, secret, scene, cast or note (`STORY_PAGE_KINDS`, `src/shared/story/types.ts`).
+A character also holds what they want most and what stands in the way, and a place holds what is different there from our world.
 Every page holds a name, other names, text, what must stay true and connections to other pages, each with the person's own words for how they are connected.
 What must stay true is a short list of statements, each true or only believed by people in the story, so a helper never states a rumor as the truth.
 A character, place, group, item, term or lore page holds things a player can find, and each one hints at a secret, is wrong about it, or stands on its own.
@@ -16,46 +17,82 @@ A scene holds what happens, its steps, its script, when it plays, what playing i
 A choice names the scene it leads to, when it is offered, what it changes, and how the game shows it noticed.
 A note is the person's alone: no model and no helper ever reads it.
 
-The outline holds the chapters, their scenes in order, and what the game remembers: numbers, yes-or-no values and one-of-a-list values that conditions read and effects change.
+A scene also says what it leads to: what is so once it has happened, which is the bridge to the next scene or chapter.
+
+The outline holds the parts the game uses, the chapters with their scenes in order, and what the game remembers: numbers, yes-or-no values and one-of-a-list values that conditions read and effects change.
+
+A chapter may be marked as the end, and every new chapter comes before it.
+
+## Parts
+
+"How does your game tell its story?" (`src/renderer/src/story/Start.tsx`) offers chapters, a world to explore, words on things, a mix, no story at all, or a text the person already has.
+Each answer switches on the parts that fit, and the person can switch each one on or off then and later, under Change parts.
+The parts are chapters, quests, lore to find, lines, item words, people and places (`STORY_PARTS`, `src/shared/story/types.ts`).
+No part is ever needed, and a part switched off keeps its words and shows them again when it is switched on.
+"My game needs no story" saves an empty list, so the screen does not ask again.
+Until somebody picks, `storyParts` (`src/shared/story/parts.ts`) shows the parts the story already uses, so a story from before there were parts opens whole.
+The GM can pick them with the `story` tool's `tells`, and only while the person has not.
+
+"Paste my text" reads a text with no model: it splits the text at its chapter headings (`src/shared/story/script.ts`), offers the names it finds, and makes nothing until the person says so.
+
+## Starting
+
+After the parts, the person begins anywhere: with the beginning, the middle or the end, or with a person, a place or a piece of lore.
+One question stands on the screen at a time, each with examples to press and a way to skip it (`src/renderer/src/story/Ask.tsx`), and the sheet beside it fills as they answer.
+Enough for now keeps what is there, and an answer that names somebody new makes a page for them.
 
 ## The screen
 
-The Story screen (`src/renderer/src/story/StoryScreen.tsx`) has one tab for each tool this game uses, with Write first and World last.
-It opens on the first of its tools; a story with none opens on Write while it is empty or holds the one-page story, and on World otherwise.
+The Story screen (`src/renderer/src/story/StoryScreen.tsx`) has four views: Plan, Write, Read and In your game.
+Write and Read show only for a game where something happens in order, which is one with chapters or quests.
 
-Scenes is the storyboard:
-a strip of scenes for each chapter,
-each with its opening words,
-the choice that leads to it,
-and a lamp that says Approved or Waits for you.
-World holds every other page in one short list for each kind, and a row opens in place before its page does.
-One line above Scenes and World counts what waits for the person's approval.
+### Plan
+
+With chapters on, one line runs from Chapter 1 to The end (`src/renderer/src/story/StoryLine.tsx`).
+Each chapter shows what happens in it, in order, and the words between two chapters say what the first leads to.
+The line is green as far as the story holds together from the beginning, which is as far as each chapter has something in it that leads on (`heldTogether`, `src/shared/story/parts.ts`).
+What happens outside the chapters stands under Quests, since players meet it in any order.
+Every other part has a shelf of cards below.
+
+"What comes next?" asks up to three questions made from the person's own words, the most useful first (`src/renderer/src/story/nexts.ts`).
+
+A card opens its short form beside the plan, with the few things its kind needs and a way to the whole page.
+More tools holds Things to find, Made-up people, the one-page story, Every page, and chapters and values.
+
+### Write
+
+One scene is open at a time, with the scenes in order on one side and who and where it is about on the other (`src/renderer/src/story/WriteDesk.tsx`).
+Earlier and Later move a scene, and at a chapter's edge it crosses into the chapter beside it (`movedScene`, `src/renderer/src/story/sceneMoves.ts`).
+
+### Read
+
+The story as a book, from the first chapter to the end, with its names as links (`src/renderer/src/story/ReadBook.tsx`).
+An empty stop says so and offers to fill it.
+
+### In your game
+
+Each piece of the story stands at one of five stages: an idea, ready, asked for, being built, or in the game (`storyStage`, `src/shared/story/parts.ts`).
+"Put it in your game" approves the piece with who and where it is about, says so beside the button, and asks the GM at once (`gm:story:pages:build`, `putInGame` in `src/renderer/src/story/desk.ts`).
+A helper says where its work put a page with the `story` tool's `placed`: the place in a few plain words, which lines, and a picture from the game's own files.
+It counts as being built until that task's work lands, and a dropped task's places are not shown.
+When the page is approved again later, the piece says that the game still has the older words.
+
+### A page
 
 A page opens to be read, with story names as links and, for a scene, the player's choices or the scene that follows as buttons.
 Under the words are Approve, Edit the words, Help me write and More; More holds the clash check, what the game remembers, where the page is named, what was made with it, and taking it out.
 A page with no words yet opens ready to be written.
-
-Change order puts Earlier and Later on each scene, and at a chapter's edge a scene crosses into the chapter beside it (`movedScene`, `src/renderer/src/story/sceneMoves.ts`).
-Edit chapters opens the outline: chapter names, their scenes, and what the game remembers.
-A new scene goes last in the last chapter.
-World lists each kind from A to Z, the first six and a button for the rest, and each page names the scenes it appears in as buttons.
+Every page lists all of them, a few of each kind and a button for the rest, and a page of any kind is made there.
 Find, in the top bar, opens any page by its name.
 
-Escape goes back one place: from a page to the storyboard or World it was opened from, then to Home.
+Escape goes back one place, and from the first one to Home.
 What was just added, approved, taken out or put back takes the keyboard's place.
 
-## Tools
+## More tools
 
-"How does your game tell its story?"
-(`src/renderer/src/story/Ways.tsx`) lists four ways, and each one ticked adds its tab: Scenes, Things to find, Lines and Made-up people.
-Change tools opens the same list later.
-A tool put away keeps its words, and ticking it again shows them.
-Until somebody picks, `storyTools` (`src/shared/story/types.ts`) shows the tools that hold something.
-The GM can pick them with the `story` tool's `tells`, and only while the person has not.
+### The one-page story
 
-### Write
-
-Write is one page for the whole story (`main` in the outline).
+It is one page for the whole story (`main` in the outline).
 Beside its words stand what must stay true, what belongs in the game, and what the page is connected to.
 
 "Find them in my words" sends the page to the writing model once, and the screen names the model beside the button.
@@ -115,17 +152,18 @@ A page has a draft and, once approved, numbered versions.
 The window saves the draft as it is typed: when typing rests, at least every 2.5 seconds while it goes on, and once more when the window closes or HeyGM quits (`src/main/lastWords.ts`).
 Only Approve on the Story screen makes a version, and it names the draft's revision, so words the person has not seen are never approved.
 A page that holds only a name has nothing to follow, so Approve waits until it says something.
+"Put it in your game" also approves: the window names each page it approves beside the button, and `StoryService.build` approves all of them at the revisions shown, or none.
 Editing an approved page leaves its last version in force until the person approves again.
-No tool, GM action or model answer can approve; `StoryService.approve` has the window's channel as its one caller.
+No tool, GM action or model answer can approve; `StoryService.approve` and `StoryService.build` have the window's channels as their only callers.
 The outline has no approval of its own: chapters and values hold no story text, and a helper sees only the scenes in it that are approved.
 Taking a page out keeps its row and its versions, and Undo puts it back whole.
 
 ## What a helper reads
 
-The `story` tool (`src/core/story/storyTool.ts`) reads, searches, checks and suggests over the approved pages.
+The `story` tool (`src/core/story/storyTool.ts`) reads, searches, checks and suggests over the approved pages, and keeps where a helper put them in the game.
 A helper on the GM's computer reads its own project's story; the GM names the project.
 A helper on another computer does not hold the tool.
-A helper's brief gets one line when its project has approved pages, telling it to read what it touches first and to check its words when it is done.
+A helper's brief gets one line when its project has approved pages, telling it to read what it touches first and to check its words when it is done and to say where it put them.
 The GM reads in a project's row that its story has approved pages and how to read them, since the game's files do not hold it.
 
 One answer (`storyPack`, `src/shared/story/pack.ts`) holds the rules, the pages asked for in full, the facts of the pages they touch, and the names of the rest.
@@ -182,7 +220,7 @@ The Story screen lists them under the page's words as things to fix, and none of
 
 ## Where it is kept
 
-The story is in the record's own database: `story_books`, `story_pages`, `story_versions`, `story_suggestions`, `story_uses` and `story_on_purpose` (`src/core/storage/migration-steps/story.ts`).
+The story is in the record's own database: `story_books`, `story_pages`, `story_versions`, `story_suggestions`, `story_uses` and `story_on_purpose` (`src/core/storage/migration-steps/story.ts`), and `story_placed` and `story_asked` (`story-placed.ts` beside it).
 `StoryStore` is their one writer.
 Nothing prunes them, and clearing old tasks leaves the story as it is.
 

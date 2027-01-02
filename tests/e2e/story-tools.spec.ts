@@ -53,11 +53,13 @@ function hands(page: Page) {
       await focusOn(field);
       await typeInto(field, words);
     },
-    tab: async (name: string) => {
-      const tab = screen.getByRole("radio", { name, exact: true });
-      await focusOn(tab);
-      await page.keyboard.press("Space");
-      await expect(tab).toBeChecked();
+    /** Opens one of the tools under More tools, from the plan. */
+    tool: async (name: "finds" | "people" | "main" | "pages") => {
+      const more = screen.locator("[data-story-more-tools]");
+      await expect(more).toBeVisible();
+      if ((await more.getAttribute("open")) === null)
+        await pressKey(more.locator("summary"), "Enter");
+      await pressKey(more.locator(`[data-story-tool="${name}"]`), "Enter");
     },
   };
 }
@@ -85,15 +87,14 @@ test("writing on one page finds names, what must stay true and what belongs in t
     withMockProvider: true,
     scenarios: [storySorting(() => gate)],
   });
-  const { screen, press, type, tab } = hands(page);
+  const { screen, press, type, tool } = hands(page);
   const main = () => {
     const { pages, outline } = bookOf(userDataDir);
     return pages.find(({ id }) => id === outline.main)?.draft;
   };
   try {
     await runFromSearch(app, page, "story.open");
-    await tab(m.storyToolWrite());
-    await press(m.storyWriteStart());
+    await tool("main");
     const body = screen.getByLabel(m.storyMainTitle(), { exact: true });
     await expect(body).toBeFocused();
     await typeInto(body, SORTED.words);
@@ -151,13 +152,13 @@ test("writing on one page finds names, what must stay true and what belongs in t
 });
 
 /**
- * A game shows only the tools it needs, and each works on its own
- * (docs/story.md, "Tools").
+ * A game shows only the parts it needs, and each tool works on its own
+ * (docs/story.md, "Parts" and "More tools").
  *
- * - Promised result: a ticked way shows its tab and an unticked one hides it
- *   and keeps its words; a secret counts its pieces and never a wrong one;
- *   the line with the most that fits is said, and silence is said plainly; the
- *   made-up people follow the rules, and one kept gets a page.
+ * - Promised result: a part switched on shows its shelf and one switched off
+ *   hides it and keeps its words; a secret counts its pieces and never a wrong
+ *   one; the line with the most that fits is said, and silence is said
+ *   plainly; the made-up people follow the rules, and one kept gets a page.
  * - Data: a game with no story.
  * - Completion signal: the saved pages and outline.
  * - Platform prerequisites: none beyond the hermetic launcher.
@@ -167,26 +168,29 @@ test("a game shows the story tools it needs, and each does what it says", async 
   test.setTimeout(180_000);
   const userDataDir = emptyGame();
   const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
-  const { screen, press, type, tab } = hands(page);
-  const way = (tool: string) => screen.locator(`[data-story-way="${tool}"] input`);
+  const { screen, press, type, tool } = hands(page);
+  const part = (name: string) => screen.locator(`[data-story-part="${name}"]`);
+  const shelf = (name: string) => screen.locator(`[data-story-shelf="${name}"]`);
   const pick = async (label: string, choice: string) => {
     await screen.getByLabel(label, { exact: true }).last().selectOption({ label: choice });
   };
   const secret = "The mayor sold the bridge.";
   try {
     await runFromSearch(app, page, "story.open");
-    await test.step("only the ticked tools show", async () => {
-      await press(m.storyWays());
-      for (const tool of ["finds", "lines", "people"]) await pressKey(way(tool), " ");
-      await expect(screen.getByRole("radio")).toHaveCount(5);
-      await press(m.storyDone());
-      await expect(
-        screen.getByRole("radio", { name: m.storyToolFinds(), exact: true }),
-      ).toBeChecked();
-      await expect(screen.getByRole("radio", { name: m.storyBoard(), exact: true })).toHaveCount(0);
+    await test.step("only the parts switched on show", async () => {
+      await pressKey(screen.locator('[data-story-tells="mix"]'), "Enter");
+      await pressKey(part("lines"), " ");
+      await pressKey(part("places"), " ");
+      await expect(screen.getByRole("switch", { checked: true })).toHaveCount(2);
+      await press(m.storyPartsDone());
+      await expect(shelf("lines")).toBeVisible();
+      await expect(shelf("people")).toBeVisible();
+      await expect(screen.locator("[data-story-shelf]")).toHaveCount(2);
+      await expect(screen.locator("[data-story-rail]")).toHaveCount(0);
     });
 
     await test.step("a secret counts the pieces that tell it, and not the wrong ones", async () => {
+      await tool("finds");
       await type(m.storyTruthNew(), secret);
       await page.keyboard.press("Enter");
       const truth = screen.locator("[data-story-truth]");
@@ -227,14 +231,18 @@ test("a game shows the story tools it needs, and each does what it says", async 
     });
 
     await test.step("the line that fits best is said", async () => {
-      await tab(m.storyToolLines());
-      await press(m.storySpeakerAdd());
-      await pick(m.storyWhoTalks(), m.storyPickNewKind({ kind: m.storyKindCharacter() }));
-      await type(m.storyPageTitle(), "Hot Dog Hal");
-      await press(m.storyAddIt());
+      // The first line answers a question, and its card opens who says what.
+      await press(m.storyBackPlain());
+      await press(m.storyLineAdd());
+      await typeInto(screen.locator("[data-story-answer-field]"), SAID.everyday);
+      await page.keyboard.press("Enter");
+      await typeInto(screen.locator("[data-story-answer-field]"), "Hot Dog Hal");
+      await page.keyboard.press("Enter");
+      await press(m.storyNext());
+      await press(m.storySkip());
+      await pressKey(shelf("lines").locator("[data-story-piece-card]"), "Enter");
       const said = screen.getByLabel(m.storyLineWords({ name: "Hot Dog Hal" }), { exact: true });
-      await expect(said).toBeFocused();
-      await typeInto(said, SAID.everyday);
+      await expect(said).toHaveValue(SAID.everyday);
       await press(m.storyLineAddFor({ name: "Hot Dog Hal" }));
       await expect(said.nth(1)).toBeFocused();
       await typeInto(said.nth(1), SAID.rain);
@@ -261,10 +269,18 @@ test("a game shows the story tools it needs, and each does what it says", async 
       await press(m.storyRemembersEdit());
       await expect(screen.locator("[data-story-outline]")).toBeVisible();
       await press(m.storyBackPlain());
+      await press(m.storySpeakerAdd());
+      await pick(m.storyWhoTalks(), m.storyPickNewKind({ kind: m.storyKindCharacter() }));
+      await type(m.storyPageTitle(), "Old Bo");
+      await press(m.storyAddIt());
+      await expect(
+        screen.getByLabel(m.storyLineWords({ name: "Old Bo" }), { exact: true }),
+      ).toBeFocused();
+      await press(m.storyBackPlain());
     });
 
     await test.step("made-up people follow the rules, and one kept gets a page", async () => {
-      await tab(m.storyToolPeople());
+      await tool("people");
       await press(m.storyPeopleTown());
       const strangers = screen.locator("[data-story-stranger]");
       await expect(strangers).toHaveCount(3);
@@ -315,14 +331,15 @@ test("a game shows the story tools it needs, and each does what it says", async 
       for (const words of await strangers.allInnerTexts()) expect(words).toContain("smuggler");
     });
 
-    await test.step("a tool put away keeps its words", async () => {
-      await press(m.storyChangeTools());
-      await pressKey(way("lines"), " ");
-      await pressKey(screen.locator("[data-story-ways-done]"), "Escape");
-      await expect(
-        screen.getByRole("radio", { name: m.storyToolLines(), exact: true }),
-      ).toHaveCount(0);
-      await expect.poll(() => bookOf(userDataDir).outline.tools).toEqual(["finds", "people"]);
+    await test.step("a part put away keeps its words", async () => {
+      await press(m.storyBackPlain());
+      await press(m.storyChangeParts());
+      await expect(part("lines")).toContainText(/\d/);
+      await pressKey(part("lines"), " ");
+      await page.keyboard.press("Escape");
+      await expect(shelf("lines")).toHaveCount(0);
+      await expect(screen.locator("[data-story-change-parts]")).toBeFocused();
+      await expect.poll(() => bookOf(userDataDir).outline.parts).toEqual(["people"]);
       expect(
         bookOf(userDataDir).pages.find(({ draft }) => draft.title === "Hot Dog Hal")?.draft.lines,
       ).toHaveLength(1);
@@ -334,10 +351,10 @@ test("a game shows the story tools it needs, and each does what it says", async 
 
 /**
  * A story saved before the tools opens whole, and made-up people can start
- * from nothing (docs/story.md, "Tools").
+ * from nothing (docs/story.md, "Parts").
  *
- * - Promised result: the old story opens on its scenes with what it had
- *   shown as tools, its things to find and its approval; a misspelled name is
+ * - Promised result: the old story opens on its line with what it holds
+ *   shown as parts, its things to find and its approval; a misspelled name is
  *   fixed from the list under the words; people come from the person's own
  *   part, "Only one person" holds, and an empty group says what to do.
  * - Data: a pier with one old clue, a ferryman and a scene, as the first
@@ -379,22 +396,30 @@ test("an older story opens whole, and people can be made from nothing", async ()
   );
   db.close();
   const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
-  const { screen, press, type, tab } = hands(page);
+  const { screen, press, type, tool } = hands(page);
   const make = screen.getByRole("button", { name: m.storyPeopleMake() });
   const draftOf = (id: string) => bookOf(userDataDir).pages.find((held) => held.id === id)?.draft;
   try {
     await runFromSearch(app, page, "story.open");
-    await test.step("it opens on its scenes, all still approved", async () => {
-      await expect(screen.getByRole("radio", { name: m.storyBoard(), exact: true })).toBeChecked();
+    await test.step("it opens on its line, all still approved", async () => {
+      await expect(screen.getByRole("radio", { name: m.storyPlan(), exact: true })).toBeChecked();
+      const first = screen.locator('[data-story-chapter="one"]');
+      await expect(first.locator("[data-story-chapter-name]")).toHaveValue("One");
+      await expect(first.locator(`[data-story-item="${scene}"]`)).toContainText("Night");
+      await expect(screen.locator('[data-story-shelf="people"]')).toContainText("Ferryman");
+      await expect(screen.locator('[data-story-shelf="places"]')).toContainText("The pier");
+      await tool("pages");
       await expect(screen.locator("[data-story-waiting]")).toHaveText(m.storyAllApproved());
-      await tab(m.storyToolFinds());
+      await press(m.storyBackPlain());
+      await tool("finds");
       await expect(screen.locator("[data-story-found-on]")).toContainText(boot);
       await expect(screen.locator("[data-story-found-on]")).toContainText(m.storyStateApproved());
       expect(draftOf(pier)?.clues).toEqual([{ text: boot, tells: "", wrong: false }]);
     });
     await test.step("a misspelled name is fixed from the list under the words", async () => {
-      await tab(m.storyBoard());
-      await pressKey(screen.getByRole("button", { name: /Night/ }).first(), "Enter");
+      await press(m.storyBackPlain());
+      await pressKey(screen.locator(`[data-story-item="${scene}"]`), "Enter");
+      await pressKey(screen.locator("[data-story-open-page]"), "Enter");
       await pressKey(screen.locator("[data-story-edit]"), "Enter");
       await expect(screen.locator("[data-story-body]")).toBeFocused();
       await press(`Ferrymna · ${m.storyTypoShort()}`);
@@ -406,10 +431,7 @@ test("an older story opens whole, and people can be made from nothing", async ()
       await pressKey(page.getByRole("button", { name: m.storyBackPlain() }).first(), "Enter");
     });
     await test.step("people come from the person's own part and rule", async () => {
-      await press(m.storyChangeTools());
-      await pressKey(screen.locator('[data-story-way="people"] input'), " ");
-      await press(m.storyDone());
-      await tab(m.storyToolPeople());
+      await tool("people");
       await press(m.storyPeopleBlank());
       await expect(make).toBeDisabled();
       await press(m.storyPartAdd());
@@ -472,12 +494,12 @@ test("a blind test hides who wrote each text until one is picked", async () => {
     modelsJson: tasterModels,
     scenarios: [storyTasting],
   });
-  const { screen, press, type, tab } = hands(page);
+  const { screen, press, type, tool } = hands(page);
   const taste = screen.locator("[data-story-taste]");
   try {
     await runFromSearch(app, page, "story.open");
-    await tab(m.storyToolWrite());
-    await press(m.storyWriteStart());
+    await pressKey(screen.locator('[data-story-tells="chapters"]'), "Enter");
+    await tool("main");
     // Starting puts the cursor in the page, a moment after the press.
     await expect(screen.getByLabel(m.storyMainTitle(), { exact: true })).toBeFocused();
     await press(m.storyWriteHelp());
@@ -552,10 +574,9 @@ for (const ending of ["the window closes", "the app quits"] as const)
     db.close();
     const kept = () => bookOf(userDataDir).pages.find(({ id }) => id === vell)?.draft.body;
     const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
-    const { screen, tab } = hands(page);
+    const { screen } = hands(page);
     try {
       await runFromSearch(app, page, "story.open");
-      await tab(m.storyWorld());
       await pressKey(screen.locator(`[data-story-item="${vell}"]`), "Enter");
       await pressKey(screen.locator("[data-story-open-page]"), "Enter");
       const body = screen.locator("[data-story-body]");

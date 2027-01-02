@@ -340,8 +340,10 @@ export function PageButton({ id, title }: { id: string; title: string }) {
 }
 
 /** Words to read, each story name in them a button that opens its card. */
-export function NamedText({ text }: { text: string }) {
-  const { cards, pageId, show, point, leave } = useNames();
+export function NamedText({ text, self }: { text: string; self?: string }) {
+  const { cards, pageId: open, show, point, leave } = useNames();
+  /** The page these words are on, whose own name is no link there. */
+  const pageId = self ?? open;
   const parts: ReactNode[] = [];
   let at = 0;
   for (const { from, to, quote, sure, pageIds } of wordsIn(text, cards, pageId)) {
@@ -498,11 +500,14 @@ export function NamedTextArea({
   value,
   onWords,
   line = false,
+  onEnter,
   ...rest
 }: Omit<TextAreaProps, "value" | "onChange" | "ref"> & {
   value: string;
   /** One statement: Enter adds no line, and it grows as the words wrap. */
   line?: boolean;
+  /** What Enter does in one statement, when it goes on to the next. */
+  onEnter?: () => void;
   onWords: (words: string) => void;
 }) {
   const { cards, pageId, point, leave, close, open } = useNames();
@@ -588,8 +593,9 @@ export function NamedTextArea({
                 rows: 1,
                 "data-story-line": "",
                 onKeyDown: (event) => {
-                  if (event.key === "Enter" && !event.nativeEvent.isComposing)
-                    event.preventDefault();
+                  if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+                  event.preventDefault();
+                  onEnter?.();
                 },
               }
             : {})}

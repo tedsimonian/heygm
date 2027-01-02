@@ -44,69 +44,6 @@
   color: var(--fg-2);
 }
 
-/* The storyboard: a strip of scenes for each chapter. */
-[data-story-board] {
-  display: grid;
-  gap: var(--space-6);
-}
-[data-story-chapter] h3 {
-  font-size: var(--text-md);
-  color: var(--fg-1);
-}
-[data-story-strip] {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: var(--space-4);
-}
-[data-story-shot] {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--line-1);
-  border-radius: var(--radius-l);
-  background: var(--bg-1);
-  color: var(--fg-1);
-  font: inherit;
-  text-align: start;
-}
-button[data-story-shot] {
-  cursor: pointer;
-  transition:
-    transform var(--dur-fast),
-    border-color var(--dur-fast);
-}
-button[data-story-shot]:hover {
-  border-color: var(--line-2);
-  transform: translateY(-2px);
-}
-button[data-story-shot]:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
-[data-story-shot-words] {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  overflow: hidden;
-  min-height: calc(4 * 1.5 * var(--text-sm));
-  margin-bottom: auto;
-  color: var(--fg-2);
-  font-size: var(--text-sm);
-  overflow-wrap: anywhere;
-}
-[data-story-shot] b {
-  font-weight: 550;
-  overflow-wrap: anywhere;
-}
-[data-story-shot] small {
-  color: var(--fg-2);
-  font-size: var(--text-sm);
-}
-[data-story-shot] > [data-story-row] {
-  margin-top: var(--space-2);
-}
 [data-story-state] {
   display: inline-flex;
   align-items: center;
