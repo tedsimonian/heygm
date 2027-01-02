@@ -379501,39 +379501,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function storyDraftPut(input2) {
     const game = input2.game;
     const title = input2.title;
+    const words2 = input2.words;
     switch (currentLanguage()) {
       case "ar":
-        return `ضع «${title}» من قصتي في ${game}. وافقتُ على الكلمات. عندما يصبح فيها، أخبرني أين يلتقي به اللاعبون.`;
+        return `ضع صفحة «${title}» من قصتي في ${game}. هذا اسم الصفحة فقط. هذه هي الكلمات التي وافقتُ عليها: ${words2} يلتقي اللاعبون بهذه الكلمات، لا بالاسم. اجعل المساعد يقرأ الصفحة كاملة في قصتي أولًا. عندما تصبح فيها، أخبرني أين يلتقي بها اللاعبون.`;
       case "cs":
-        return `Dej „${title}“ z mého příběhu do hry ${game}. Slova jsou schválená. Až to tam bude, řekni, kde na to hráči narazí.`;
+        return `Dej stránku „${title}“ z mého příběhu do hry ${game}. To je jen název stránky. Tohle jsou schválená slova: ${words2} Hráči potkají tato slova, ne název. Ať si pomocník nejdřív přečte celou stránku v mém příběhu. Až to tam bude, řekni, kde na to hráči narazí.`;
       case "de":
-        return `Setze „${title}“ aus meiner Geschichte in ${game} ein. Ich habe die Worte freigegeben. Wenn es drin ist, sag mir, wo Spieler ihm begegnen.`;
+        return `Setze die Seite „${title}“ aus meiner Geschichte in ${game} ein. Das ist nur der Name der Seite. Das sind die Worte, die ich freigegeben habe: ${words2} Spieler begegnen diesen Worten, nicht dem Namen. Lass den Helfer zuerst die ganze Seite in meiner Geschichte lesen. Wenn es drin ist, sag mir, wo Spieler ihr begegnen.`;
       case "es":
-        return `Pon «${title}» de mi historia en ${game}. Aprobé las palabras. Cuando esté dentro, dime dónde lo encuentran los jugadores.`;
+        return `Pon la página «${title}» de mi historia en ${game}. Ese es solo el nombre de la página. Estas son las palabras que aprobé: ${words2} Los jugadores encuentran estas palabras, no el nombre. Haz que el ayudante lea primero la página entera en mi historia. Cuando esté dentro, dime dónde la encuentran los jugadores.`;
       case "fr":
-        return `Mets « ${title} » de mon histoire dans ${game}. J’ai approuvé les mots. Quand c’est fait, dis-moi où les joueurs le rencontrent.`;
+        return `Mets la page « ${title} » de mon histoire dans ${game}. C’est seulement le nom de la page. Voici les mots que j’ai approuvés : ${words2} Les joueurs rencontrent ces mots, pas le nom. Demande à l’assistant de lire d’abord toute la page dans mon histoire. Quand c’est fait, dis-moi où les joueurs la rencontrent.`;
       case "ja":
-        return `私の物語の「${title}」を${game}に入れてください。文章は承認済みです。入ったら、プレイヤーがどこで出会うかを教えてください。`;
+        return `私の物語のページ「${title}」を${game}に入れてください。これはページの名前です。承認した文章はこちらです：${words2}プレイヤーが出会うのは名前ではなく、この文章です。まずヘルパーに、物語のページ全体を読ませてください。入ったら、プレイヤーがどこで出会うかを教えてください。`;
       case "ko":
-        return `내 이야기의 “${title}”을(를) ${game}에 넣어 줘. 글은 승인했어. 들어가면 플레이어가 어디서 만나는지 알려 줘.`;
+        return `내 이야기의 “${title}” 페이지를 ${game}에 넣어 줘. 그건 페이지 이름일 뿐이야. 내가 승인한 글은 이거야: ${words2} 플레이어는 이름이 아니라 이 글을 만나. 도우미가 먼저 내 이야기에서 페이지 전체를 읽게 해 줘. 들어가면 플레이어가 어디서 만나는지 알려 줘.`;
       case "pl":
-        return `Umieść „${title}” z mojej historii w ${game}. Słowa są zatwierdzone. Gdy to już będzie w grze, powiedz, gdzie gracze to spotkają.`;
+        return `Umieść stronę „${title}” z mojej historii w ${game}. To tylko nazwa strony. Oto zatwierdzone słowa: ${words2} Gracze mają spotkać te słowa, nie nazwę. Niech pomocnik najpierw przeczyta całą stronę w mojej historii. Gdy to już będzie w grze, powiedz, gdzie gracze to spotkają.`;
       case "pt-BR":
-        return `Coloque “${title}” da minha história em ${game}. Aprovei as palavras. Quando estiver no jogo, diga onde os jogadores encontram isso.`;
+        return `Coloque a página “${title}” da minha história em ${game}. Esse é só o nome da página. Estas são as palavras que aprovei: ${words2} Os jogadores encontram essas palavras, não o nome. Peça ao ajudante para ler antes a página inteira na minha história. Quando estiver no jogo, diga onde os jogadores a encontram.`;
       case "ru":
-        return `Добавь «${title}» из моей истории в ${game}. Слова одобрены. Когда это будет в игре, скажи, где игроки это встретят.`;
+        return `Добавь страницу «${title}» из моей истории в ${game}. Это только название страницы. Вот одобренные слова: ${words2} Игроки должны встретить эти слова, а не название. Пусть помощник сначала прочитает всю страницу в моей истории. Когда это будет в игре, скажи, где игроки это встретят.`;
       case "vi":
-        return `Hãy đưa “${title}” từ câu chuyện của tôi vào ${game}. Tôi đã duyệt phần chữ. Khi xong, hãy cho biết người chơi gặp nó ở đâu.`;
+        return `Hãy đưa trang “${title}” từ câu chuyện của tôi vào ${game}. Đó chỉ là tên trang. Đây là phần chữ tôi đã duyệt: ${words2} Người chơi gặp phần chữ này, không phải tên trang. Hãy để trợ thủ đọc cả trang trong câu chuyện của tôi trước. Khi xong, hãy cho biết người chơi gặp nó ở đâu.`;
       case "zh-Hans":
-        return `把我故事里的“${title}”放进${game}。文字我已经批准。放好后，告诉我玩家在哪里遇到它。`;
+        return `把我故事里的页面“${title}”放进${game}。这只是页面的名字。这是我批准的文字：${words2}玩家遇到的是这些文字，不是名字。请让帮手先读完我故事里的整个页面。放好后，告诉我玩家在哪里遇到它。`;
       case "zh-Hant":
-        return `把我故事裡的「${title}」放進${game}。文字我已經核准。放好後，告訴我玩家在哪裡遇到它。`;
+        return `把我故事裡的頁面「${title}」放進${game}。這只是頁面的名字。這是我核准的文字：${words2}玩家遇到的是這些文字，不是名字。請讓幫手先讀完我故事裡的整個頁面。放好後，告訴我玩家在哪裡遇到它。`;
       case "en-XA":
-        return `[Þûţ “${title}” ƒŕöɱ ɱý šţöŕý îñţö ${game}. Î áþþŕöṽéð ţĥé ŵöŕðš. Ŵĥéñ îţ îš îñ, šáý ŵĥéŕé þļáýéŕš ɱééţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þûţ ţĥé þáĝé “${title}” ƒŕöɱ ɱý šţöŕý îñţö ${game}. Ţĥáţ îš öñļý ţĥé ñáɱé öƒ ţĥé þáĝé. Ţĥéšé áŕé ţĥé ŵöŕðš Î áþþŕöṽéð: ${words2} Þļáýéŕš ɱééţ ţĥéšé ŵöŕðš, ñöţ ţĥé ñáɱé. Ĥáṽé ţĥé ĥéļþéŕ ŕéáð ţĥé ŵĥöļé þáĝé îñ ɱý šţöŕý ƒîŕšţ. Ŵĥéñ îţ îš îñ, šáý ŵĥéŕé þļáýéŕš ɱééţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Put “‬${title}‮” from my story into ‬${game}‮. I approved the words. When it is in, say where players meet it.‬`;
+        return `‮Put the page “‬${title}‮” from my story into ‬${game}‮. That is only the name of the page. These are the words I approved: ‬${words2}‮ Players meet these words, not the name. Have the helper read the whole page in my story first. When it is in, say where players meet it.‬`;
     }
-    return `Put “${title}” from my story into ${game}. I approved the words. When it is in, say where players meet it.`;
+    return `Put the page “${title}” from my story into ${game}. That is only the name of the page. These are the words I approved: ${words2} Players meet these words, not the name. Have the helper read the whole page in my story first. When it is in, say where players meet it.`;
   }
   function storyEarlier() {
     switch (currentLanguage()) {
@@ -446440,7 +446441,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyDealWho": [],
     "storyDone": [],
     "storyDraft": [],
-    "storyDraftPut": ["game", "title"],
+    "storyDraftPut": ["game", "title", "words"],
     "storyEarlier": [],
     "storyEdit": [],
     "storyEditDone": [],
