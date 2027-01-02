@@ -2,7 +2,7 @@ name: Windows setup
 
 # The first start on a fresh Windows PC (docs/windows.md, "The first setup"):
 # the packaged app installs the real Git for Windows and Claude Code with its
-# own buttons. Like checks.yml it runs a stranger's code, so it gets no
+# own buttons, and every icon is HeyGM's. Like checks.yml it runs a stranger's code, so it gets no
 # secret, a read-only token and GitHub's own throwaway machine.
 on:
   pull_request:
@@ -17,6 +17,9 @@ on:
       - src/renderer/src/accounts/ClientSetup.tsx
       - src/renderer/src/app/FirstRunGate.tsx
       - electron-builder*.yml
+      - packaging/build/icon.ico
+      - scripts/windows-icons.ps1
+      - src/main/sourceIcon.ts
   workflow_dispatch:
 
 permissions:
@@ -53,7 +56,7 @@ jobs:
       - name: Pack the app
         run: |
           node scripts/build-tailscale.ts --target=win32-x64
-          pnpm exec electron-builder --win dir --x64 --config electron-builder.win.yml --publish never
+          pnpm exec electron-builder --win nsis --x64 --config electron-builder.win.yml --publish never
       # GitHub's machine comes with Git. Its own remover takes it away with
       # its registry entry, which would send the new install to the old place.
       - name: Take Git off this PC
@@ -69,6 +72,12 @@ jobs:
           HEYGM_INSTALLED_APP: ${{ github.workspace }}\dist\win-unpacked\HeyGM.exe
           HEYGM_INSTALLED_EVIDENCE: ${{ runner.temp }}\first-setup
         run: node node_modules/@playwright/test/cli.js test -c playwright.windows.config.ts first-setup-windows
+      - name: Look at the icons
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem dist\HeyGM-*-setup.exe | Select-Object -First 1).FullName
+          scripts\windows-icons.ps1 -Setup $setup -Pictures '${{ runner.temp }}\first-setup'
       # Someone who cannot reach the artifact reads the pictures from this log.
       - name: The pictures, as text
         if: ${{ !cancelled() }}

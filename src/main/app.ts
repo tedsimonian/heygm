@@ -60,7 +60,16 @@ import { macVersionArgument, majorVersion, platformArgument } from "@shared/plat
 import { FRAME_FOCUS_BLINK_FEATURE } from "@shared/plugins/containment";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import { remoteAllowed } from "@shared/remoteAccess";
-import { app, BrowserWindow, dialog, Menu, nativeTheme, powerMonitor, session } from "electron";
+import {
+  app,
+  BrowserWindow,
+  shell as desktopShell,
+  dialog,
+  Menu,
+  nativeTheme,
+  powerMonitor,
+  session,
+} from "electron";
 import { hostDesktop, hostPlatform, hostSystemVersion } from "../core/platform";
 import { relaunchInstalledCopy } from "./appImageRestart";
 import { nameAppMenu } from "./appMenu";
@@ -142,6 +151,7 @@ import { installCsp } from "./security/baseline";
 import { configurePermissions } from "./security/permissions";
 import { defaultRendererSourceOptions } from "./security/rendererSource";
 import { Shell } from "./shell";
+import { wearOwnIcon } from "./sourceIcon";
 import { ownStartEntry } from "./startAtBootContext";
 import { showTrayIcon } from "./trayIcon";
 import {
@@ -328,6 +338,12 @@ export async function startApp(
   }
   const isolatedUserDataDir = userDataChoice.kind === "isolated" ? userDataChoice.dir : undefined;
   choosePresenceReading(Boolean(isolatedUserDataDir));
+  wearOwnIcon(app, {
+    platform: hostPlatform(),
+    isolated: Boolean(isolatedUserDataDir),
+    appUserModelId: windowsAppUserModelId(isRelease),
+    writeShortcut: desktopShell.writeShortcutLink,
+  });
   // pnpm dev on the person's own data folder: a run from source with nothing isolating it.
   const sourceOnOwnData = !app.isPackaged && userDataChoice.kind === "flavor";
   // An isolated run is started from outside, which starts it again; only a person's app starts

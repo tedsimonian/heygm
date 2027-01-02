@@ -21,6 +21,8 @@ The installer and the program carry the committed `packaging/build/icon.ico`,
 the logo drawn at each size (`scripts/render-app-icon.mjs`);
 electron-builder ships it unchanged,
 so the build runs no icon tool of its own.
+A run from source is Electron's own program, so it puts HeyGM's icon on each window, and on the Dock on a Mac (`src/main/sourceIcon.ts`).
+Windows draws the taskbar button from the Start menu entry with the app's identity, and Electron writes one for a run from source, named Electron; that run writes it first, with HeyGM's icon.
 The task commands (`resources/axi-bin/`) are POSIX shell scripts that talk to the app over loopback with curl,
 so they run in Git Bash unchanged;
 each studio task command also ships an identical `.cmd` launcher beside it (found by name through `PATHEXT` from PowerShell and Command Prompt) that runs the script in the app's Git Bash through `heygm-studio-shell`,
@@ -274,6 +276,10 @@ with its Git removed and no Claude Code,
 on a pull request that touches the setup screens or what they run.
 Nothing in it is pretended: the packaged app's own buttons download and run Git for Windows' and Claude Code's real installers (`tests/windows/first-setup-windows.spec.ts`).
 It reads the bar as it fills, starts the app a second time, then starts it with no way to the network, and keeps a picture of each step in the `windows-first-setup` artifact.
+Then `scripts/windows-icons.ps1` installs HeyGM and compares the icon of the installer,
+the installed program,
+the Start menu entry and the window of a run from source with `packaging/build/icon.ico`,
+and keeps pictures of the taskbar.
 It signs in to nothing, so a real answer from an AI is tried by hand on a PC with a subscription.
 
 ## The checks
