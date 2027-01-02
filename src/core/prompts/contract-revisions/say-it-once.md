@@ -25,6 +25,11 @@ After its first findings a reviewer files a comment or wording in the code that 
 One such comment cost a whole extra round.
 Home: the review brief, about 35 tokens.
 
+**Money spent is no risk.**
+A helper rated a picture that cost $0.04 high on Sensitivity because making it spent money, and its review cost over $0.78.
+The question of that dimension now leaves out what making it cost, about 6 tokens.
+Home: `RISK_WORDS`, which the card schema and the small job's prompt read.
+
 **What changed and where.**
 A builder's brief in a game names the newest three changes with their files and functions, and the other jobs at work with theirs, read from git, in about 60 to 250 tokens.
 The `game-notebook-changed` wake says the files and functions of a job that came into the game, and reaches a running helper that changed the same file.

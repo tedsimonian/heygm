@@ -33,6 +33,8 @@ describe("a merge card's risk", () => {
     for (const dimension of RISK_DIMENSIONS) {
       for (const level of RISK_LEVELS) expect(RISK_WORDS[dimension].levels[level]).toBeTruthy();
     }
+    // A $0.04 picture was rated high for its price, and its review cost $0.78 and more.
+    expect(RISK_WORDS.sensitivity.ask).toContain("not what making it cost");
     expect(RISK_WORDS.undo.levels.high).toContain("deleted");
     // What a person asked for is no high risk by itself, or every new feature would be reviewed.
     expect(RISK_WORDS.behavior.levels.medium).toContain("as asked");
