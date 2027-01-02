@@ -14,7 +14,9 @@ export type Line = [line: number, numbers?: Record<string, number | Dollars>];
 /** Puts the numbers into a line. */
 export function write(lines: string[], [line, numbers = {}]: Line, lang: string) {
 	const region = lang.startsWith('ar') ? 'ar-u-nu-latn' : lang === 'en' ? 'en-US' : lang;
-	const money = { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 } as const;
+	// The sign alone reads badly in Arabic, and in Brazil a lone $ looks like their own money.
+	const currencyDisplay = lang.startsWith('ar') ? 'name' : lang.startsWith('pt') ? 'symbol' : 'narrowSymbol';
+	const money = { style: 'currency', currency: 'USD', currencyDisplay, maximumFractionDigits: 0 } as const;
 	return lines[line]!.replace(/\{(\w+)\}/g, (_, name) => {
 		const one = numbers[name]!;
 		return typeof one === 'number' ? one.toLocaleString(region) : one.dollars.toLocaleString(region, money);
