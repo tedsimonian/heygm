@@ -44,8 +44,13 @@ At most 1,080 wide: "Story", the game when there are several, grouped pills for 
 Write and Read show only for a game with chapters or quests, and no bar shows before the first choice.
 Escape and the ghost back button go back one place, and focus returns to what was opened.
 
+**Colors** (`Kind.tsx`).
+Each kind of thing has one color and one 14px pixel mark on every view, through `data-story-kind`: what happens `--hot` with a bolt, people and lines `--person` with a person, places `--ok` and `--hot` mixed with a house, lore `--slot-premium` with a page, items `--warn` and `--slot-premium` mixed with a gem.
+The color goes on the mark, on edges at 60% and on fills at 14%, never on a big area at full strength; words stay `--fg-1`.
+Secondary buttons that make or pick a piece wear its kind; the one yellow button, mint for chosen and the lamps keep their meaning, and an action that belongs to no kind stays plain.
+
 **The first choice** (`Start.tsx`).
-Large cards on `--bg-1` with a neutral line drawing, a title in `--font-title` and one sentence; then a switch for each part, with an example game beside it.
+Large cards on `--bg-1` with a line drawing in the way's color, a title in `--font-title` and one sentence; then a switch for each part, with an example game beside it.
 Nothing is ever switched on for good: a part put away says how many pages it keeps.
 
 **One question at a time** (`Ask.tsx`).

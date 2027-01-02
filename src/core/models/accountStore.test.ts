@@ -428,7 +428,7 @@ async function boardedClaudeStore() {
  * new models".
  */
 describe("what Check for new models on a Claude account found", () => {
-  it("answers the Claude Code version asked as and names a model the account gained as not in use", async () => {
+  it("answers the Claude Code version asked as and names a model the account gained at the levels it took over", async () => {
     const store = await boardedClaudeStore();
     store.client.rows = [OPUS_5_6, ...CLIENT_ROWS];
 
@@ -437,7 +437,7 @@ describe("what Check for new models on a Claude account found", () => {
       list: {
         client: "claude-code",
         clientVersion: CLAUDE_HAIKU_CATALOG_VERSION,
-        newModels: [{ id: "claude-opus-5-6", name: "Claude Opus 5.6", slots: [] }],
+        newModels: [{ id: "claude-opus-5-6", name: "Claude Opus 5.6", slots: ["high"] }],
       },
     });
   });

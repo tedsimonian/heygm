@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "first-version-cost-without-check",
+      "kind": "improvement",
+      "area": "projects",
+      "title": "The price note for a 3D first version is up to date",
+      "body": "A first version no longer gets a second AI check. The note before you start now says that the 3D game in it, at about $16, still had that check.",
+      "noDocsSite": "The docs site names no amounts for a first version.",
+      "noPicture": "Only the words of the cost note change.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

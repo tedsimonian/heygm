@@ -2,9 +2,17 @@ import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { isCustomApiProvider } from "@shared/customApi";
 import type { ModelCheckList } from "@shared/modelCheck";
 import { modelDisplayName } from "@shared/modelDisplayName";
-import { isTrackedProvider, listedIds } from "@shared/modelListing";
 import {
-  allStarterKeys,
+  compareVersions,
+  isTrackedProvider,
+  listedIds,
+  modelLine,
+  newestOfLine,
+  newestStarters,
+  type StarterLine,
+  starterLines,
+} from "@shared/modelListing";
+import {
   type ModelSlotsState,
   type ModelSlotsView,
   offeringKey,
@@ -35,7 +43,7 @@ import type { PiModelRef, SlottedRef } from "./routingEngine";
  * User-assigned intelligence slots: which of a subscription's models
  * GM may route work to on its own, and as what.
  *
- * Four behaviors carry the whole design:
+ * Five behaviors carry the whole design:
  *
  * - LISTING. Only part of what a provider serves gets a row: the newest
  *   generation of each tracked family, the starter rows, and whatever the
@@ -44,6 +52,10 @@ import type { PiModelRef, SlottedRef } from "./routingEngine";
  *   pool, reachable by name only: never listed, announced or auto-picked.
  * - SEEDING. An offering this install has never seen is placed from the
  *   starter map (or left off). Seeding never overwrites a seen key.
+ * - THE NEWEST TAKES OVER. A starting level the person left alone moves to
+ *   the newest generation of its family as soon as an account's own list
+ *   names one, with no release (`followNewest`). A model the person placed
+ *   or turned off themselves stays as they set it.
  * - NEWS. A listed arrival is announced once - in the map → placed; not in
  *   the map → off until the user places it - and a listed or kept model a
  *   successful read no longer serves is announced once as gone. Both come
@@ -72,6 +84,8 @@ export type NewModelNotice = {
   id: string;
   /** Set when the starter map placed it; omitted when it arrived off. */
   slots?: readonly Slot[];
+  /** The older generation of its family whose levels it took over. */
+  replaces?: string;
 };
 
 /** A listed or kept model a successful read no longer serves. */
@@ -154,6 +168,11 @@ export type RoutingRung = "placed" | "starter" | "listed" | "signed-in";
 
 export class ModelSlots {
   private readonly now: () => number;
+  /**
+   * Providers first seeded this run from a list nobody has read yet: the
+   * first read may move their starters, which is setup and not news.
+   */
+  private readonly settingUp = new Set<string>();
 
   constructor(private readonly options: ModelSlotsOptions) {
     this.now = options.now ?? Date.now;
@@ -171,16 +190,20 @@ export class ModelSlots {
    */
   reconcile(): NewModelNotice[] {
     const state = this.read();
+    const before = JSON.stringify(state);
+    state.chosen ??= chosenIn(state);
     const now = this.now();
     const seen = new Set(state.seen);
     const notices: NewModelNotice[] = [];
-    let changed = this.dropOldMarks(state, now);
+    this.dropOldMarks(state, now);
     // History, and the news, belong to the model's own provider: every Pi
     // runtime also serves the person's models.json providers, which are not
     // the account's.
     const hadHistory = new Set(state.seen.map((key) => parseOfferingKey(key).provider));
 
-    for (const account of this.options.accounts()) {
+    const accounts = this.options.accounts();
+    const arrivals: PiModelRef[] = [];
+    for (const account of accounts) {
       const announce = this.options.canAnnounce?.(account.accountId) ?? true;
       const listed = announce ? this.listedKeysOf([account]) : new Set<string>();
       for (const model of account.models) {
@@ -188,21 +211,97 @@ export class ModelSlots {
         if (seen.has(key)) continue;
         seen.add(key);
         state.seen.push(key);
-        changed = true;
         const seed = starterSlots(model.provider, model.id);
         if (seed.length > 0) state.assignments[key] = [...seed];
         if (hadHistory.has(model.provider) && listed.has(key)) {
-          notices.push({
-            providerId: model.provider,
-            id: model.id,
-            ...(seed.length > 0 ? { slots: seed } : {}),
-          });
-          state.arrived = { ...state.arrived, [key]: now };
+          arrivals.push({ provider: model.provider, id: model.id });
         }
       }
     }
-    if (changed) this.write(state);
+    const moves = this.followNewest(state, accounts);
+    const told = new Set<string>();
+    for (const { provider, id } of [...arrivals, ...moves.map((move) => move.to)]) {
+      const key = offeringKey({ provider, id });
+      const move = moves.find((each) => offeringKey(each.to) === key);
+      if (told.has(key) || !hadHistory.has(provider)) continue;
+      if (move && this.settingUp.has(provider)) continue;
+      told.add(key);
+      const slots = state.assignments[key] ?? [];
+      notices.push({
+        providerId: provider,
+        id,
+        ...(slots.length > 0 ? { slots: [...slots] } : {}),
+        ...(move ? { replaces: move.from } : {}),
+      });
+      state.arrived = { ...state.arrived, [key]: now };
+    }
+    for (const account of accounts) {
+      if (this.options.canAnnounce?.(account.accountId) ?? true)
+        this.settingUp.delete(account.providerId);
+      else if (!hadHistory.has(account.providerId)) this.settingUp.add(account.providerId);
+    }
+    if (JSON.stringify(state) !== before) this.write(state);
     return notices;
+  }
+
+  /**
+   * Puts each starting level the person left alone on the newest generation
+   * of its family (docs/model-lists.md, "The newest generation takes over"),
+   * and says which model took over from which.
+   *
+   * Only an account's own list is evidence that it runs a model, so an
+   * account still on the shipped catalog keeps the generation it is on. The
+   * older generation leaves its levels only once every account of the
+   * provider has been read: until then, one of them may run nothing newer.
+   * Two accounts that serve different newest generations each keep theirs,
+   * and routing takes the newer one wherever it can run.
+   */
+  private followNewest(
+    state: ModelSlotsState,
+    accounts: readonly AccountModels[],
+  ): { from: string; to: PiModelRef }[] {
+    const moves: { from: string; to: PiModelRef }[] = [];
+    for (const provider of new Set(accounts.map((account) => account.providerId))) {
+      const lists = accounts
+        .filter((account) => account.providerId === provider)
+        .map((account) => ({
+          read: this.options.canAnnounce?.(account.accountId) ?? true,
+          ids: account.models.filter((row) => row.provider === provider).map((row) => row.id),
+        }));
+      for (const starter of starterLines(provider)) {
+        const holder = defaultHolder(state, provider, starter);
+        // Nothing of the family is placed yet: an account may serve only a
+        // newer generation than the starter row names.
+        if (!holder && settledByPerson(state, provider, starter, starter.floor)) continue;
+        const from = holder && offeringKey({ provider, id: holder });
+        const slots = (from && state.assignments[from]) || starter.slots;
+        const targets = new Set<string>();
+        for (const { read, ids } of lists) {
+          const newest = read ? newestOfLine(starter, ids) : undefined;
+          if (newest) targets.add(newest);
+          else if (holder && ids.includes(holder)) targets.add(holder);
+          // Its newest is not this account's: the starter itself is what it can run.
+          else if (ids.includes(starter.id)) targets.add(starter.id);
+        }
+        if (targets.size === 0) continue;
+        for (const id of targets) {
+          const to = offeringKey({ provider, id });
+          if (state.chosen?.includes(to) || state.assignments[to]?.length) continue;
+          state.assignments[to] = [...slots];
+          if (!holder || !from) continue;
+          carryChoices(state, from, to);
+          if (compareVersions(modelLine(id).version, modelLine(holder).version) > 0)
+            moves.push({ from: holder, to: { provider, id } });
+        }
+        if (!lists.every((list) => list.read)) continue;
+        for (const key of Object.keys(state.assignments)) {
+          const ref = parseOfferingKey(key);
+          if (ref.provider !== provider || modelLine(ref.id).line !== starter.line) continue;
+          if (!targets.has(ref.id) && !state.chosen?.includes(key)) delete state.assignments[key];
+        }
+      }
+    }
+    return moves;
   }
 
   /**
@@ -238,12 +337,18 @@ export class ModelSlots {
         note: `${assigned.length} of ${available.length} available models have a slot`,
       };
     }
-    const approved = new Set(allStarterKeys());
-    const defaults = available.flatMap((model) => {
-      const key = offeringKey(model);
-      if (!approved.has(key)) return [];
-      return starterSlots(model.provider, model.id).map((slot) => ({ ...model, slot }));
-    });
+    const starters = new Map(
+      [...new Set(available.map((model) => model.provider))].map((provider) => [
+        provider,
+        newestStarters(
+          provider,
+          available.filter((model) => model.provider === provider).map((model) => model.id),
+        ),
+      ]),
+    );
+    const defaults = available.flatMap((model) =>
+      (starters.get(model.provider)?.get(model.id) ?? []).map((slot) => ({ ...model, slot })),
+    );
     if (defaults.length > 0) {
       const state = this.read();
       const hadAssignments = Object.keys(state.assignments).length > 0;
@@ -424,6 +529,7 @@ export class ModelSlots {
     const offered = this.offeredKeys();
     if (!offered.has(key)) return;
     const state = this.read();
+    state.chosen ??= chosenIn(state);
     if (!state.seen.includes(key)) state.seen.push(key);
     const current = state.assignments[key] ?? [];
     const next = on
@@ -433,6 +539,9 @@ export class ModelSlots {
       : current.filter((existing) => existing !== slot);
     if (next.length > 0) state.assignments[key] = next;
     else delete state.assignments[key];
+    // Theirs from now on, so a newer generation never takes it over, until a
+    // reset hands the levels back.
+    if (!state.chosen.includes(key)) state.chosen.push(key);
     // The person has placed it themselves: it is no longer news.
     dropMark(state, key);
     this.write(state);
@@ -538,15 +647,19 @@ export class ModelSlots {
       if (key.startsWith(prefix)) delete state.reasoning?.[key];
     for (const key of Object.keys(state.persistent ?? {}))
       if (key.startsWith(prefix)) delete state.persistent?.[key];
+    if (state.chosen) state.chosen = state.chosen.filter((key) => !key.startsWith(prefix));
     this.write(state);
   }
 
   /**
-   * Rewrites currently available offerings to the starter map (or off).
-   * `seen` and pins are untouched. Scoped to one provider, or all.
+   * Rewrites currently available offerings to the starter map (or off), each
+   * starting level on its family's newest generation. `seen` and pins are
+   * untouched. Scoped to one provider, or all.
    */
   reset(providerId?: string): void {
     const state = this.read();
+    const scoped = (key: string) => !providerId || parseOfferingKey(key).provider === providerId;
+    state.chosen = (state.chosen ?? chosenIn(state)).filter((key) => !scoped(key));
     for (const key of this.offeredKeys()) {
       const { provider, id } = parseOfferingKey(key);
       if (providerId && provider !== providerId) continue;
@@ -554,6 +667,10 @@ export class ModelSlots {
       if (seed.length > 0) state.assignments[key] = [...seed];
       else delete state.assignments[key];
     }
+    this.followNewest(
+      state,
+      this.options.accounts().filter((row) => !providerId || row.providerId === providerId),
+    );
     this.write(state);
   }
 
@@ -712,12 +829,19 @@ export class ModelSlots {
 
   /**
    * The ids of one provider a read may never be trusted to take away: its
-   * starter rows and whatever the user kept. The Pi account-list filters'
+   * starter rows and whatever the user kept. A starter row whose levels a
+   * newer generation took over is not among them. The Pi account-list filters'
    * safety rail (docs/model-lists.md) refuses an answer that omits one.
    */
   protectedIds(providerId: string): string[] {
+    const state = this.read();
     const ids = new Set(Object.keys(starterMap()[providerId] ?? {}));
-    for (const key of this.keptKeys(this.read())) {
+    for (const starter of starterLines(providerId)) {
+      const holder = defaultHolder(state, providerId, starter);
+      if (holder && compareVersions(modelLine(holder).version, starter.floor) > 0)
+        ids.delete(starter.id);
+    }
+    for (const key of this.keptKeys(state)) {
       const ref = parseOfferingKey(key);
       if (ref.provider === providerId) ids.add(ref.id);
     }
@@ -775,15 +899,10 @@ export class ModelSlots {
       ?.label;
   }
 
-  /** Lets go of every "new" mark past `NEW_MARK_MS`; whether one went. */
-  private dropOldMarks(state: ModelSlotsState, now: number): boolean {
-    let dropped = false;
-    for (const key of Object.keys(state.arrived ?? {})) {
-      if (isMarked(state, key, now)) continue;
-      dropMark(state, key);
-      dropped = true;
-    }
-    return dropped;
+  /** Lets go of every "new" mark past `NEW_MARK_MS`. */
+  private dropOldMarks(state: ModelSlotsState, now: number): void {
+    for (const key of Object.keys(state.arrived ?? {}))
+      if (!isMarked(state, key, now)) dropMark(state, key);
   }
 
   private read(): ModelSlotsState {
@@ -793,6 +912,92 @@ export class ModelSlots {
   private write(state: ModelSlotsState): void {
     this.options.settings.setModelSlots(state);
   }
+}
+
+/** One starter family's placed models in the record, newest first. */
+function placedOfLine(state: ModelSlotsState, provider: string, starter: StarterLine): string[] {
+  return Object.entries(state.assignments)
+    .filter(([, slots]) => slots.length > 0)
+    .map(([key]) => parseOfferingKey(key))
+    .filter((ref) => ref.provider === provider && modelLine(ref.id).line === starter.line)
+    .map((ref) => ref.id)
+    .sort((a, b) => compareVersions(modelLine(b).version, modelLine(a).version));
+}
+
+/**
+ * The model holding a starter family's levels as HeyGM left them, or none
+ * when the person settled that family themselves: they moved it or turned
+ * it off, or placed a generation of it at least as new.
+ */
+function defaultHolder(
+  state: ModelSlotsState,
+  provider: string,
+  starter: StarterLine,
+): string | undefined {
+  const chosen = new Set(state.chosen ?? chosenIn(state));
+  const holder = placedOfLine(state, provider, starter).find(
+    (id) => !chosen.has(offeringKey({ provider, id })),
+  );
+  if (!holder) return undefined;
+  return settledByPerson(state, provider, starter, modelLine(holder).version) ? undefined : holder;
+}
+
+/** Whether the person set a model of a starter family themselves, at `from`'s generation or newer. */
+function settledByPerson(
+  state: ModelSlotsState,
+  provider: string,
+  starter: StarterLine,
+  from: readonly number[],
+): boolean {
+  return (state.chosen ?? chosenIn(state)).some((key) => {
+    const ref = parseOfferingKey(key);
+    const { line, version } = modelLine(ref.id);
+    return (
+      ref.provider === provider && line === starter.line && compareVersions(version, from) >= 0
+    );
+  });
+}
+
+/**
+ * Which placements a record saved before `chosen` existed reads as the
+ * person's own: every one but a starter family's newest placed model, at its
+ * starter row or newer, sitting at exactly that row's levels.
+ */
+function chosenIn(state: ModelSlotsState): string[] {
+  const placed = Object.entries(state.assignments).filter(([, slots]) => slots.length > 0);
+  const left = new Set<string>();
+  const turnedOff: string[] = [];
+  const providers = new Set(state.seen.map((key) => parseOfferingKey(key).provider));
+  for (const provider of providers) {
+    for (const starter of starterLines(provider)) {
+      const newest = placedOfLine(state, provider, starter)[0];
+      const key = offeringKey({ provider, id: newest ?? starter.id });
+      if (!newest) {
+        if (state.seen.includes(key)) turnedOff.push(key);
+        continue;
+      }
+      const slots = state.assignments[key] ?? [];
+      if (
+        compareVersions(modelLine(newest).version, starter.floor) >= 0 &&
+        slots.length === starter.slots.length &&
+        slots.every((slot) => starter.slots.includes(slot))
+      )
+        left.add(key);
+    }
+  }
+  return [...placed.map(([key]) => key).filter((key) => !left.has(key)), ...turnedOff];
+}
+
+/** Gives a model that takes over the reasoning and speed the person set on the one before it. */
+function carryChoices(state: ModelSlotsState, from: string, to: string): void {
+  const reasoning = state.reasoning?.[from];
+  if (reasoning && state.reasoning && !state.reasoning[to]) {
+    state.reasoning[to] = { ...reasoning };
+    const persistent = state.persistent?.[from];
+    if (persistent && state.persistent) state.persistent[to] = [...persistent];
+  }
+  const speed = state.speed?.[from];
+  if (speed && state.speed && !state.speed[to]) state.speed[to] = speed;
 }
 
 /** Whether an offering still carries the board's "new" mark at `now`. */

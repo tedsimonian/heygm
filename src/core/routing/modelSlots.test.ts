@@ -85,14 +85,14 @@ describe("the starter map", () => {
 });
 
 describe("ModelSlots.reconcile - first activation only", () => {
-  // Person's approved Fable 5.2 catalog update keeps each Claude starter in its level.
+  // Ted, 2027-01-02: "the default model selected is always the most up-to-date model".
   it("seeds Claude's current starters in their levels", () => {
     const { slots } = build([claude]);
     slots.reconcile();
     for (const [id, slot] of [
       ["claude-haiku-5-5", "low"],
-      ["claude-sonnet-5-5", "medium"],
-      ["claude-opus-5-5", "high"],
+      ["claude-sonnet-5-6", "medium"],
+      ["claude-opus-5-6", "high"],
       ["claude-fable-5-2", "premium"],
     ] as const) {
       expect(slots.slotsOf({ provider: "anthropic-claude", id })).toEqual([slot]);
@@ -231,7 +231,7 @@ describe("ModelSlots.reconcile - first activation only", () => {
     expect(slots.slotsOf({ provider: "xai", id: "grok-build-0.1" })).toEqual([]);
   });
 
-  it("announces a live-catalog newcomer once and leaves an unmapped one off", () => {
+  it("announces a live-catalog newcomer once and starts it where its family starts", () => {
     const { slots, setAccounts } = build([codex]);
     slots.reconcile();
     setAccounts([
@@ -240,8 +240,11 @@ describe("ModelSlots.reconcile - first activation only", () => {
         models: [...codex.models, { provider: "openai-codex", id: "gpt-7-sol" }],
       },
     ]);
-    expect(slots.reconcile()).toEqual([{ providerId: "openai-codex", id: "gpt-7-sol" }]);
-    expect(slots.slotsOf({ provider: "openai-codex", id: "gpt-7-sol" })).toEqual([]);
+    expect(slots.reconcile()).toEqual([
+      { providerId: "openai-codex", id: "gpt-7-sol", slots: ["high"], replaces: "gpt-6.1-sol" },
+    ]);
+    expect(slots.slotsOf({ provider: "openai-codex", id: "gpt-7-sol" })).toEqual(["high"]);
+    expect(slots.slotsOf({ provider: "openai-codex", id: "gpt-6.1-sol" })).toEqual([]);
     expect(slots.reconcile()).toEqual([]);
   });
 
@@ -281,16 +284,28 @@ describe("ModelSlots.reconcile - first activation only", () => {
     };
     rows = [withNew];
     expect(slots.reconcile()).toEqual([]);
-    // Seen now: the read that later brings the same model does not re-announce.
+    // Only the account's own list says it runs Opus 6, so the starter stays until it does.
+    expect(slots.slotsOf({ provider: "anthropic-claude", id: "claude-opus-5-5" })).toEqual([
+      "high",
+    ]);
+    // Setting up is not news: the first read moves the starters and says nothing.
     readSucceeded = true;
     expect(slots.reconcile()).toEqual([]);
+    expect(slots.slotsOf({ provider: "anthropic-claude", id: "claude-opus-6" })).toEqual(["high"]);
     rows = [
       {
         ...withNew,
         models: [...withNew.models, { provider: "anthropic-claude", id: "claude-sonnet-6" }],
       },
     ];
-    expect(slots.reconcile()).toEqual([{ providerId: "anthropic-claude", id: "claude-sonnet-6" }]);
+    expect(slots.reconcile()).toEqual([
+      {
+        providerId: "anthropic-claude",
+        id: "claude-sonnet-6",
+        slots: ["medium"],
+        replaces: "claude-sonnet-5-6",
+      },
+    ]);
   });
 
   it("places a mapped newcomer and names the slot in the notice", () => {
@@ -346,6 +361,149 @@ describe("ModelSlots.reconcile - first activation only", () => {
         .models.filter((row) => row.isNew)
         .map((row) => row.id),
     ).toEqual(["llama-10"]);
+  });
+});
+
+// Ted, 2027-01-02: "always makes sure that the default model selected is always
+// the most up-to-date model ... without a patch or an update from us".
+describe("ModelSlots - the newest generation takes over", () => {
+  const PROVIDER = "anthropic-claude";
+  const serving = (accountId: string, ...ids: string[]): AccountModels => ({
+    accountId,
+    accountLabel: accountId,
+    providerId: PROVIDER,
+    models: ids.map((id) => ({ provider: PROVIDER, id })),
+  });
+  /** Accounts whose lists are read unless their id says otherwise. */
+  function world(...accounts: AccountModels[]) {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    let rows = accounts;
+    const unread = new Set<string>();
+    const slots = new ModelSlots({
+      settings,
+      accounts: () => rows,
+      quotaModels: () => undefined,
+      canAnnounce: (id) => !unread.has(id),
+    });
+    return {
+      slots,
+      settings,
+      unread,
+      serve: (...next: AccountModels[]) => {
+        rows = next;
+        return slots.reconcile();
+      },
+      at: (id: string) => slots.slotsOf({ provider: PROVIDER, id }),
+    };
+  }
+  const saved = (assignments: Record<string, ("premium" | "high" | "medium" | "low")[]>) => ({
+    version: 1 as const,
+    assignments: Object.fromEntries(
+      Object.entries(assignments).map(([id, levels]) => [`${PROVIDER}/${id}`, levels]),
+    ),
+    seen: ["claude-opus-5-5", "claude-opus-5-6"].map((id) => `${PROVIDER}/${id}`),
+  });
+
+  it("moves an install that already saw Opus 5.6 and kept the old default, and says so once", () => {
+    const { slots, settings, at } = world(serving("a", "claude-opus-5-5", "claude-opus-5-6"));
+    settings.setModelSlots(saved({ "claude-opus-5-5": ["high"] }));
+    expect(slots.reconcile()).toEqual([
+      {
+        providerId: PROVIDER,
+        id: "claude-opus-5-6",
+        slots: ["high"],
+        replaces: "claude-opus-5-5",
+      },
+    ]);
+    expect(at("claude-opus-5-6")).toEqual(["high"]);
+    expect(at("claude-opus-5-5")).toEqual([]);
+    expect(slots.reconcile()).toEqual([]);
+  });
+
+  it("leaves levels the person set before this was recorded", () => {
+    const kept: Parameters<typeof saved>[0][] = [
+      { "claude-opus-5-5": ["high", "medium"] },
+      { "claude-opus-5-6": ["low"] },
+      {},
+    ];
+    for (const own of kept) {
+      const { slots, settings } = world(serving("a", "claude-opus-5-5", "claude-opus-5-6"));
+      settings.setModelSlots(saved(own));
+      expect(slots.reconcile()).toEqual([]);
+      expect(settings.getModelSlots().assignments).toEqual(saved(own).assignments);
+    }
+  });
+
+  it("keeps a person's move back to the older model when a newer one comes, until a reset", () => {
+    const { slots, serve, at } = world(serving("a", "claude-opus-5-5", "claude-opus-5-6"));
+    slots.reconcile();
+    slots.setSlotMembership(`${PROVIDER}/claude-opus-5-6`, "high", false);
+    slots.setSlotMembership(`${PROVIDER}/claude-opus-5-5`, "high", true);
+    const next = serving("a", "claude-opus-5-5", "claude-opus-5-6", "claude-opus-6");
+    expect(serve(next)).toEqual([{ providerId: PROVIDER, id: "claude-opus-6" }]);
+    expect(at("claude-opus-5-5")).toEqual(["high"]);
+    expect(at("claude-opus-6")).toEqual([]);
+
+    slots.reset(PROVIDER);
+    expect(at("claude-opus-6")).toEqual(["high"]);
+    expect(at("claude-opus-5-5")).toEqual([]);
+  });
+
+  it("goes on moving when the person only placed an older model beside the default", () => {
+    const ids = ["claude-opus-4-8", "claude-opus-5-5", "claude-opus-5-6"];
+    const { slots, serve, at } = world(serving("a", ...ids));
+    slots.reconcile();
+    slots.setSlotMembership(`${PROVIDER}/claude-opus-4-8`, "low", true);
+    serve(serving("a", ...ids, "claude-opus-6"));
+    expect(at("claude-opus-6")).toEqual(["high"]);
+    expect(at("claude-opus-4-8")).toEqual(["low"]);
+  });
+
+  it("gives each account the newest it runs, and goes back when the newest leaves", () => {
+    const old = serving("old", "claude-opus-5-5");
+    const { slots, serve, at } = world(old, serving("new", "claude-opus-5-5", "claude-opus-5-6"));
+    slots.reconcile();
+    expect(at("claude-opus-5-6")).toEqual(["high"]);
+    expect(at("claude-opus-5-5")).toEqual(["high"]);
+
+    serve(old);
+    expect(at("claude-opus-5-6")).toEqual([]);
+    expect(at("claude-opus-5-5")).toEqual(["high"]);
+  });
+
+  it("keeps the newest through a failed read", () => {
+    const { slots, serve, unread, at } = world(serving("a", "claude-opus-5-5", "claude-opus-6"));
+    slots.reconcile();
+    // The shipped list serves again, and it does not know Opus 6.
+    unread.add("a");
+    expect(serve(serving("a", "claude-opus-5-5"))).toEqual([]);
+    expect(at("claude-opus-6")).toEqual(["high"]);
+    expect(at("claude-opus-5-5")).toEqual(["high"]);
+    unread.clear();
+    expect(serve(serving("a", "claude-opus-5-5", "claude-opus-6"))).toEqual([]);
+    expect(at("claude-opus-5-5")).toEqual([]);
+  });
+
+  it("starts an account that serves only a newer generation than the starter row", () => {
+    const { slots, at } = world(serving("a", "claude-opus-6"));
+    slots.reconcile();
+    expect(at("claude-opus-6")).toEqual(["high"]);
+  });
+
+  it("hands over the reasoning the person set, and stops protecting the old starter", () => {
+    const { slots, settings, serve } = world(serving("a", "claude-opus-5-5"));
+    slots.reconcile();
+    settings.setModelSlots({
+      ...settings.getModelSlots(),
+      reasoning: { [`${PROVIDER}/claude-opus-5-5`]: { high: "xhigh" } },
+    });
+    expect(slots.protectedIds(PROVIDER)).toContain("claude-opus-5-5");
+    serve(serving("a", "claude-opus-5-5", "claude-opus-5-6"));
+    expect(slots.reasoningChoice({ provider: PROVIDER, id: "claude-opus-5-6" }, "high")).toBe(
+      "xhigh",
+    );
+    expect(slots.protectedIds(PROVIDER)).toContain("claude-opus-5-6");
+    expect(slots.protectedIds(PROVIDER)).not.toContain("claude-opus-5-5");
   });
 });
 

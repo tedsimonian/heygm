@@ -90,6 +90,13 @@ What can be pressed is a button with an edge and a word; what only tells somethi
 - A step the person is not in says how it stands and offers to work on it now.
 - The idea and the step's other questions are listed with their answers, each with a way to change it.
 
+### Your choices stand open
+
+Every answer of a step stands open on that step's page with its own **Change** (`Answers`, `StepPage.tsx`), and nothing folds away.
+Under them stands each question the person has not answered, as a button with the question's own words; the line above says that the GM chooses until the person does.
+**Answer all of them** asks them one after another.
+The engine is left out on the Prototype step, where it has a row of its own.
+
 ## Rounds
 
 Each round builds one part of the game and ends with the person playing it, and a round is paid work, so no round starts by itself unless the person chose "Keep building".
@@ -295,7 +302,7 @@ and the name of an engine the app does not list (`src/shared/game/answers.ts`).
 - The game's languages keep the order they were picked in, and the first is the language the game is written in.
   The screen offers the common ones, and the file may name any language tag.
 - A picture the person did not make is kept as a reference for the mood only, and the look page says never to ship or copy it.
-- What must stay true, the weakest device and the busiest moment stand under **Answer more questions**, and a helper's page names them only once they are answered.
+- What must stay true, the weakest device and the busiest moment stand on the Idea step with every other question that has no answer, and a helper's page names them only once they are answered.
 - Art the person has already is one answer to who makes the art.
   **Show the GM my art folder** sends the folder to the GM in a message; its address never goes into the game's files, which may be shared.
   Plain code reads the folder (`gm:game:look-art`, `src/core/game/artFolder.ts`): the message carries up to 80 file names, a license first, and up to 8 pictures spread over the folder.

@@ -3230,8 +3230,9 @@
     <string name="gameAfterWholeSub">Seguir e polir</string>
     <string name="gameAndroidNote">Para testar um jogo de Android, você precisa de um emulador de Android, um celular simulado no seu computador. Posso mostrar como configurar mais tarde.</string>
     <string name="gameAnother">Começar outro jogo</string>
-    <string name="gameAnswersMore">Responder mais perguntas (%1$s)</string>
-    <string name="gameAnswersTitle">O que você me contou</string>
+    <string name="gameAnswersAll">Responder a todas</string>
+    <string name="gameAnswersOpen">Ainda sem resposta, então seu GM escolhe. Pressione uma pergunta para responder você mesmo.</string>
+    <string name="gameAnswersTitle">Suas escolhas</string>
     <string name="gameArtistFree">Pacotes de arte gratuitos</string>
     <string name="gameArtistHave">Eu já tenho</string>
     <string name="gameArtistHaveEmpty">Esta pasta não tem arquivos. Escolha outra.</string>
@@ -3284,7 +3285,7 @@
     <string name="gameConsoleNote">Um fabricante de consoles, como Nintendo, Sony ou Microsoft, precisa aceitar você primeiro. Faça antes a versão de computador, para jogar e testar enquanto espera.</string>
     <string name="gameContinue">Continuar</string>
     <string name="gameCostChange">Mudar este valor</string>
-    <string name="gameCostFirst">Nos nossos testes, um jogo 2D pequeno usou cerca de %3$s a %2$s. Um jogo 3D caprichado usou cerca de %1$s, com a revisão extra que o HeyGM iniciou. O seu pode usar mais.</string>
+    <string name="gameCostFirst">Nos nossos testes, um jogo 2D pequeno usou cerca de %3$s a %2$s. Um jogo 3D caprichado usou cerca de %1$s, com uma revisão extra que as primeiras versões não recebem mais. O seu pode usar mais.</string>
     <string name="gameCostLimit">Eu paro e pergunto a você em cerca de %1$s.</string>
     <string name="gameCostNoLimit">O limite de custo está desligado, então eu não paro para perguntar.</string>
     <string name="gameCostOnlyFirst">A primeira versão deste jogo usou cerca de %1$s. Nenhuma outra parte foi medida ainda.</string>
@@ -3448,7 +3449,12 @@
     <string name="gameGenreStrategy3d">Estratégia ou construção em 3D</string>
     <string name="gameGenreTitle">Que tipo de jogo é?</string>
     <string name="gameGenreWhy">O mais parecido já serve.</string>
+    <string name="gameGoNext">Próximo passo: %1$s</string>
     <string name="gameGoOn">Seguir para: %1$s</string>
+    <string name="gameGoOpen">Abrir o roteiro</string>
+    <string name="gameGoSee">Veja o que está sendo criado</string>
+    <string name="gameGoShow">Sua vez: mostre sua demo</string>
+    <string name="gameGoTry">Sua vez: jogue o protótipo</string>
     <string name="gameGuideChecked">Lido nas páginas das lojas em %1$s. As lojas mudam suas regras, então confira de novo antes de pagar.</string>
     <string name="gameGuideConsole">Cada fabricante de console só mostra seus passos depois de aceitar você. Pergunte ao GM como se inscrever.</string>
     <string name="gameGuideCut">O que a loja fica</string>
@@ -3807,7 +3813,6 @@
     <string name="gameRemoveAskName">Remover %1$s?</string>
     <string name="gameRemoveHold">Segure para remover</string>
     <string name="gameRemoveHoldName">Segure para remover %1$s</string>
-    <string name="gameResume">Retomar %1$s</string>
     <string name="gameRetryHint">A carta sai voando, mas agora o jardim tem uma luz a menos.</string>
     <string name="gameRetryTitle">O que acontece quando alguém falha?</string>
     <string name="gameRetryWhy">E por que vai querer tentar de novo? Pule se não dá para perder no seu jogo.</string>
@@ -10253,7 +10258,7 @@
     <string name="settingsLook">Escuro ou claro</string>
     <string name="settingsLookAbout">Há mais temas em Aparência e som.</string>
     <string name="settingsMenuPaused">Pausada</string>
-    <string name="settingsModelsAutomaticChoice">O HeyGM escolhe um modelo para cada tarefa. Indique um modelo ou fixe os modelos que quer tentar primeiro.</string>
+    <string name="settingsModelsAutomaticChoice">O HeyGM escolhe um modelo para cada tarefa e passa sozinho para a versão mais nova. Um modelo que você mesmo posiciona fica onde está. Indique um modelo ou fixe os modelos que quer tentar primeiro.</string>
     <string name="settingsModelsDormantPins">Estes modelos fixados estavam inativos antes da atualização. O HeyGM só os tenta se você os restaurar. Para voltar a deixar o HeyGM escolher o computador do projeto, selecione Automático em Projetos → Roda em.</string>
     <string name="settingsModelsHeading">Modelos</string>
     <string name="settingsModelsNone">Conecte primeiro uma conta de IA. Depois você pode escolher modelos aqui.</string>
@@ -10268,6 +10273,7 @@
     <string name="settingsModelsSummaryAlwaysUse">%1$s fixados ✱</string>
     <string name="settingsModelsSummaryNew">novos: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">sem uso: %1$s</string>
+    <string name="settingsModelsTookOver">%2$s adicionou %1$s. O HeyGM agora o usa no lugar de %3$s.</string>
     <string name="settingsMoreOptions">Mais opções</string>
     <string name="settingsOffPanelFromProject">De %1$s</string>
     <string name="settingsOpenNamed">Abrir %1$s</string>

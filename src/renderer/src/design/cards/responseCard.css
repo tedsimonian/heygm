@@ -28,7 +28,8 @@
 /* Lower still, the text keeps a few lines and the card scrolls to its answers,
    so nobody presses one without having seen what it is about. */
 @media (max-height: 480px) {
-  [data-response-card] > [data-card-middle] {
+  [data-response-card] > [data-card-middle],
+  [data-response-card] > [data-card-told] {
     flex-shrink: 0 !important;
     min-height: 150px !important;
   }

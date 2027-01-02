@@ -7,6 +7,7 @@ import {
   modelAddedNote,
   modelGoneLead,
   modelGoneNote,
+  modelTookOver,
   reconcileModelNews,
 } from "./modelNews";
 import { ModelSlots } from "./modelSlots";
@@ -19,6 +20,13 @@ describe("model news", () => {
     expect(modelAddedNote("Claude", "claude-sonnet-5-6", [])).toBe(
       "Claude added claude-sonnet-5-6 - it stays off until you place it in a slot.",
     );
+    expect(modelTookOver("Claude", "Claude Opus 5.6", "Claude Opus 5.5")).toEqual({
+      text: "Claude added Claude Opus 5.6. HeyGM now uses it in place of Claude Opus 5.5.",
+      said: {
+        m: "settingsModelsTookOver",
+        a: { provider: "Claude", model: "Claude Opus 5.6", replaced: "Claude Opus 5.5" },
+      },
+    });
     expect(modelAddedLead("Claude")).toBe("Claude added ");
   });
 

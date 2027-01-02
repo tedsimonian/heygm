@@ -2692,8 +2692,9 @@
 "gameAfterWholeSub" = "Seguir e polir";
 "gameAndroidNote" = "Para testar um jogo de Android, você precisa de um emulador de Android, um celular simulado no seu computador. Posso mostrar como configurar mais tarde.";
 "gameAnother" = "Começar outro jogo";
-"gameAnswersMore" = "Responder mais perguntas (%1$@)";
-"gameAnswersTitle" = "O que você me contou";
+"gameAnswersAll" = "Responder a todas";
+"gameAnswersOpen" = "Ainda sem resposta, então seu GM escolhe. Pressione uma pergunta para responder você mesmo.";
+"gameAnswersTitle" = "Suas escolhas";
 "gameArtistFree" = "Pacotes de arte gratuitos";
 "gameArtistHave" = "Eu já tenho";
 "gameArtistHaveEmpty" = "Esta pasta não tem arquivos. Escolha outra.";
@@ -2746,7 +2747,7 @@
 "gameConsoleNote" = "Um fabricante de consoles, como Nintendo, Sony ou Microsoft, precisa aceitar você primeiro. Faça antes a versão de computador, para jogar e testar enquanto espera.";
 "gameContinue" = "Continuar";
 "gameCostChange" = "Mudar este valor";
-"gameCostFirst" = "Nos nossos testes, um jogo 2D pequeno usou cerca de %3$@ a %2$@. Um jogo 3D caprichado usou cerca de %1$@, com a revisão extra que o HeyGM iniciou. O seu pode usar mais.";
+"gameCostFirst" = "Nos nossos testes, um jogo 2D pequeno usou cerca de %3$@ a %2$@. Um jogo 3D caprichado usou cerca de %1$@, com uma revisão extra que as primeiras versões não recebem mais. O seu pode usar mais.";
 "gameCostLimit" = "Eu paro e pergunto a você em cerca de %1$@.";
 "gameCostNoLimit" = "O limite de custo está desligado, então eu não paro para perguntar.";
 "gameCostOnlyFirst" = "A primeira versão deste jogo usou cerca de %1$@. Nenhuma outra parte foi medida ainda.";
@@ -2900,7 +2901,12 @@
 "gameGenreStrategy3d" = "Estratégia ou construção em 3D";
 "gameGenreTitle" = "Que tipo de jogo é?";
 "gameGenreWhy" = "O mais parecido já serve.";
+"gameGoNext" = "Próximo passo: %1$@";
 "gameGoOn" = "Seguir para: %1$@";
+"gameGoOpen" = "Abrir o roteiro";
+"gameGoSee" = "Veja o que está sendo criado";
+"gameGoShow" = "Sua vez: mostre sua demo";
+"gameGoTry" = "Sua vez: jogue o protótipo";
 "gameGuideChecked" = "Lido nas páginas das lojas em %1$@. As lojas mudam suas regras, então confira de novo antes de pagar.";
 "gameGuideConsole" = "Cada fabricante de console só mostra seus passos depois de aceitar você. Pergunte ao GM como se inscrever.";
 "gameGuideCut" = "O que a loja fica";
@@ -3254,7 +3260,6 @@
 "gameRemoveAskName" = "Remover %1$@?";
 "gameRemoveHold" = "Segure para remover";
 "gameRemoveHoldName" = "Segure para remover %1$@";
-"gameResume" = "Retomar %1$@";
 "gameRetryHint" = "A carta sai voando, mas agora o jardim tem uma luz a menos.";
 "gameRetryTitle" = "O que acontece quando alguém falha?";
 "gameRetryWhy" = "E por que vai querer tentar de novo? Pule se não dá para perder no seu jogo.";
@@ -8785,7 +8790,7 @@
 "settingsLook" = "Escuro ou claro";
 "settingsLookAbout" = "Há mais temas em Aparência e som.";
 "settingsMenuPaused" = "Pausada";
-"settingsModelsAutomaticChoice" = "O HeyGM escolhe um modelo para cada tarefa. Indique um modelo ou fixe os modelos que quer tentar primeiro.";
+"settingsModelsAutomaticChoice" = "O HeyGM escolhe um modelo para cada tarefa e passa sozinho para a versão mais nova. Um modelo que você mesmo posiciona fica onde está. Indique um modelo ou fixe os modelos que quer tentar primeiro.";
 "settingsModelsDormantPins" = "Estes modelos fixados estavam inativos antes da atualização. O HeyGM só os tenta se você os restaurar. Para voltar a deixar o HeyGM escolher o computador do projeto, selecione Automático em Projetos → Roda em.";
 "settingsModelsHeading" = "Modelos";
 "settingsModelsNone" = "Conecte primeiro uma conta de IA. Depois você pode escolher modelos aqui.";
@@ -8800,6 +8805,7 @@
 "settingsModelsSummaryAlwaysUse" = "%1$@ fixados ✱";
 "settingsModelsSummaryNew" = "novos: %1$@";
 "settingsModelsSummaryNotInUse" = "sem uso: %1$@";
+"settingsModelsTookOver" = "%2$@ adicionou %1$@. O HeyGM agora o usa no lugar de %3$@.";
 "settingsMoreOptions" = "Mais opções";
 "settingsOffPanelFromProject" = "De %1$@";
 "settingsOpenNamed" = "Abrir %1$@";

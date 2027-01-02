@@ -3337,8 +3337,9 @@
     <string name="gameAfterWholeSub">Перейти к доводке</string>
     <string name="gameAndroidNote">Чтобы проверить игру для Android, нужен эмулятор Android, то есть имитация телефона на компьютере. Позже я покажу, как его настроить.</string>
     <string name="gameAnother">Начать ещё одну игру</string>
-    <string name="gameAnswersMore">Ответить ещё на вопросы (%1$s)</string>
-    <string name="gameAnswersTitle">Что вы мне рассказали</string>
+    <string name="gameAnswersAll">Ответить на все</string>
+    <string name="gameAnswersOpen">Ответа пока нет, поэтому выбирает ваш GM. Нажмите на вопрос, чтобы ответить самим.</string>
+    <string name="gameAnswersTitle">Ваш выбор</string>
     <string name="gameArtistFree">Бесплатные наборы графики</string>
     <string name="gameArtistHave">У меня уже есть</string>
     <string name="gameArtistHaveEmpty">В этой папке нет файлов. Выберите другую.</string>
@@ -3391,7 +3392,7 @@
     <string name="gameConsoleNote">Производитель консоли, например Nintendo, Sony или Microsoft, должен сначала вас принять. Сделайте сначала версию для компьютера, чтобы играть и проверять, пока ждёте.</string>
     <string name="gameContinue">Продолжить</string>
     <string name="gameCostChange">Изменить сумму</string>
-    <string name="gameCostFirst">В наших проверках маленькая 2D-игра потратила примерно от %3$s до %2$s. Богатая 3D-игра потратила примерно %1$s вместе с дополнительной проверкой, которую запустил HeyGM. Ваша может потратить больше.</string>
+    <string name="gameCostFirst">В наших проверках маленькая 2D-игра потратила примерно от %3$s до %2$s. Богатая 3D-игра потратила примерно %1$s вместе с дополнительной проверкой, которую первые версии больше не проходят. Ваша может потратить больше.</string>
     <string name="gameCostLimit">Примерно на %1$s я остановлюсь и спрошу вас.</string>
     <string name="gameCostNoLimit">Предел расходов выключен, поэтому я не остановлюсь, чтобы спросить.</string>
     <string name="gameCostOnlyFirst">Первая версия этой игры потратила примерно %1$s. Другие части ещё не измерены.</string>
@@ -3557,7 +3558,12 @@
     <string name="gameGenreStrategy3d">3D-стратегия или строительство</string>
     <string name="gameGenreTitle">Что это за игра?</string>
     <string name="gameGenreWhy">Достаточно самого похожего варианта.</string>
+    <string name="gameGoNext">Следующий шаг: %1$s</string>
     <string name="gameGoOn">Дальше: %1$s</string>
+    <string name="gameGoOpen">Открыть дорожную карту</string>
+    <string name="gameGoSee">Посмотреть, что создаётся</string>
+    <string name="gameGoShow">Ваш ход: покажите демо</string>
+    <string name="gameGoTry">Ваш ход: сыграйте в прототип</string>
     <string name="gameGuideChecked">Прочитано на страницах магазинов %1$s. Магазины меняют правила, поэтому проверьте ещё раз перед оплатой.</string>
     <string name="gameGuideConsole">Каждый производитель консолей показывает свои шаги только после того, как примет вас. Спросите GM, как подать заявку.</string>
     <string name="gameGuideCut">Что оставляет себе магазин</string>
@@ -3917,7 +3923,6 @@
     <string name="gameRemoveAskName">Убрать %1$s?</string>
     <string name="gameRemoveHold">Удерживайте, чтобы удалить</string>
     <string name="gameRemoveHoldName">Удерживайте, чтобы убрать %1$s</string>
-    <string name="gameResume">Продолжить %1$s</string>
     <string name="gameRetryHint">Письмо уносит ветром, но в саду теперь на один огонёк меньше.</string>
     <string name="gameRetryTitle">Что происходит, когда игрок проигрывает?</string>
     <string name="gameRetryWhy">И почему ему захочется попробовать ещё раз? Пропустите, если в вашей игре нельзя проиграть.</string>
@@ -10546,7 +10551,7 @@
     <string name="settingsLook">Тёмный или светлый</string>
     <string name="settingsLookAbout">Другие темы — в разделе «Вид и звук».</string>
     <string name="settingsMenuPaused">На паузе</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM выбирает модель для каждой задачи. Укажите модель для задачи или закрепите модели, которые нужно пробовать первыми.</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM выбирает модель для каждой задачи и сам переходит на новейшую версию. Модель, которую вы разместили сами, остаётся на месте. Укажите модель для задачи или закрепите модели, которые нужно пробовать первыми.</string>
     <string name="settingsModelsDormantPins">Эти закрепления были выключены до обновления. HeyGM не будет их пробовать, пока вы их не восстановите. Чтобы HeyGM снова сам выбирал, где работает проект, выберите «Автоматически» в разделе «Проекты → Работает на».</string>
     <string name="settingsModelsHeading">Модели</string>
     <string name="settingsModelsNone">Сначала подключите аккаунт ИИ. Потом здесь можно будет выбрать модели.</string>
@@ -10561,6 +10566,7 @@
     <string name="settingsModelsSummaryAlwaysUse">закреплено: %1$s ✱</string>
     <string name="settingsModelsSummaryNew">новых: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">не используется: %1$s</string>
+    <string name="settingsModelsTookOver">%2$s: добавлена модель %1$s. Теперь HeyGM использует её вместо %3$s.</string>
     <string name="settingsMoreOptions">Ещё параметры</string>
     <string name="settingsOffPanelFromProject">Из %1$s</string>
     <string name="settingsOpenNamed">Открыть: %1$s</string>

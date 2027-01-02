@@ -129,6 +129,13 @@ export const modelSlotsStateSchema = z.object({
    * until the person changes the model's levels or it has had a week.
    */
   arrived: z.record(z.string(), z.number()).optional(),
+  /**
+   * Offerings whose levels the person set themselves, which the newest
+   * generation never replaces (docs/model-lists.md, "The newest generation
+   * takes over"). Absent: not yet worked out from a record saved before this
+   * field (`ModelSlots.chosenIn`).
+   */
+  chosen: z.array(z.string()).optional(),
 });
 export type ModelSlotsState = z.infer<typeof modelSlotsStateSchema>;
 
@@ -156,6 +163,11 @@ export type ServedBaselines = z.infer<typeof servedBaselinesSchema>;
  * them, so each Fable row below is the id its provider's own
  * catalog answers with, and the Claude one moves when the model probe
  * (docs/claude-model-probe.md) says the installed client's answer moved.
+ *
+ * A row names a family and the oldest generation of it that starts there:
+ * once an account's own list names a newer one, that one takes the row's
+ * levels with no release (person, 2027-01-02: "without a patch or an update
+ * from us"; docs/model-lists.md, "The newest generation takes over").
  */
 export const STARTER_SLOTS: StarterMap = {
   // GPT-6.1 Sol takes high (2026-09-29), and GPT-6.1 Terra, which Pi
@@ -163,8 +175,6 @@ export const STARTER_SLOTS: StarterMap = {
   // should replace 6.1 sol in the default medium bucket"). GPT-6 Astra stays
   // premium and GPT-6 Luna stays low. Existing saved picks remain the
   // person's choices; migration 39 only moved earlier GPT-5.6 picks.
-  // GPT-6.2 Sol and Astra start in no level: Sol 6.1 and Astra 6 are in
-  // HELD_BACK below until the person moves them.
   "openai-codex": {
     "gpt-6-astra": ["premium"],
     "gpt-6.1-sol": ["high"],
@@ -177,8 +187,7 @@ export const STARTER_SLOTS: StarterMap = {
     // The id Claude's own client serves Fable under, which is what the model
     // probe checks CLAUDE_MODELS against (docs/claude-model-probe.md):
     // Fable 5.2 is served by Claude Code 2.1.321; existing placements
-    // stay as the person chose them when the new starter arrives. Opus 5.5
-    // and Sonnet 5.5 are in HELD_BACK below.
+    // stay as the person chose them when the new starter arrives.
     "claude-fable-5-2": ["premium"],
     "claude-opus-5-5": ["high"],
     "claude-sonnet-5-5": ["medium"],
@@ -278,36 +287,6 @@ export const TRACKED_FAMILIES: Readonly<
   },
 };
 
-/**
- * Starter rows deliberately left a generation behind, each with the reason.
- * The live catalog checks fail when a starter's family has a newer served
- * generation (docs/model-lists.md); an entry here is how a person answers
- * that failure without moving the default. Keyed provider, then starter id.
- */
-// i18n-exempt: text that is not shown - only the catalog checks and their tests read these reasons
-export const HELD_BACK: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-  "anthropic-claude": {
-    "claude-opus-5-5":
-      "Claude Code 2.1.356 serves claude-opus-5-6, but moving the high starter to it is a user call, not part of a catalog update, and the served starter list still names claude-opus-5-5",
-    "claude-sonnet-5-5":
-      "Claude Code 2.1.356 serves claude-sonnet-5-6, but moving the medium starter to it is a user call, not part of a catalog update, and the served starter list still names claude-sonnet-5-5",
-  },
-  "openai-codex": {
-    "gpt-6.1-sol":
-      "Pi 1.10.0 bundles gpt-6.2-sol, but moving the high starter to it is a user call, not part of a Pi update",
-    "gpt-6-astra":
-      "Pi 1.10.0 bundles gpt-6.3-astra, but moving the premium starter to it is a user call, not part of a Pi update",
-  },
-  "github-copilot": {
-    "claude-fable-5.1":
-      "Pi 1.10.0 bundles claude-fable-5.2 for Copilot, but moving the premium starter to it is a user call, not part of a Pi update",
-    "claude-opus-5.5":
-      "pi.dev's overlay serves claude-opus-5.6 for Copilot, but moving the high starter to it is a user call, not part of a catalog update",
-    "claude-sonnet-5.5":
-      "pi.dev's overlay serves claude-sonnet-5.6 for Copilot, but moving the medium starter to it is a user call, not part of a catalog update",
-  },
-};
-
 /** A starter map's shape: provider, then model id, then its starting slots. */
 export type StarterMap = Readonly<Record<string, Readonly<Record<string, readonly Slot[]>>>>;
 
@@ -365,14 +344,6 @@ export function starterMap(): StarterMap {
 
 export function starterSlots(providerId: string, id: string): readonly Slot[] {
   return starterMap()[providerId]?.[id] ?? [];
-}
-
-export function starterKeys(providerId: string): string[] {
-  return Object.keys(starterMap()[providerId] ?? {}).map((id) => `${providerId}/${id}`);
-}
-
-export function allStarterKeys(): string[] {
-  return Object.keys(starterMap()).flatMap((providerId) => starterKeys(providerId));
 }
 
 /**

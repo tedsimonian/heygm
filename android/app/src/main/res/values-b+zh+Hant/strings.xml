@@ -3016,8 +3016,9 @@
     <string name="gameAfterWholeSub">繼續打磨</string>
     <string name="gameAndroidNote">要測試 Android 遊戲，你需要一個 Android 模擬器，也就是電腦上的虛擬手機。我稍後可以教你怎麼設定。</string>
     <string name="gameAnother">再開始一個遊戲</string>
-    <string name="gameAnswersMore">回答更多問題（%1$s）</string>
-    <string name="gameAnswersTitle">你告訴我的內容</string>
+    <string name="gameAnswersAll">全部回答</string>
+    <string name="gameAnswersOpen">還沒有回答，所以由你的 GM 選擇。按一個問題，就能自己回答。</string>
+    <string name="gameAnswersTitle">你的選擇</string>
     <string name="gameArtistFree">免費美術素材包</string>
     <string name="gameArtistHave">我已經有一些</string>
     <string name="gameArtistHaveEmpty">這個資料夾裡沒有檔案。請選另一個。</string>
@@ -3070,7 +3071,7 @@
     <string name="gameConsoleNote">任天堂、索尼、微軟等主機廠商要先核准你。先做電腦版，等待期間就可以邊玩邊測試。</string>
     <string name="gameContinue">繼續</string>
     <string name="gameCostChange">更改這個金額</string>
-    <string name="gameCostFirst">在我們的測試中，一個小的 2D 遊戲大約用了 %3$s 到 %2$s。一個精緻的 3D 遊戲大約用了 %1$s，包括 HeyGM 啟動的額外檢查。你的遊戲可能會用得更多。</string>
+    <string name="gameCostFirst">在我們的測試中，一個小的 2D 遊戲大約用了 %3$s 到 %2$s。一個精緻的 3D 遊戲大約用了 %1$s，其中包括一次額外檢查，現在第一個版本不再做這項檢查。你的遊戲可能會用得更多。</string>
     <string name="gameCostLimit">花到大約 %1$s 時，我會停下來問你。</string>
     <string name="gameCostNoLimit">花費上限已關閉，所以我不會停下來問你。</string>
     <string name="gameCostOnlyFirst">這個遊戲的初版大約用了 %1$s。其他部分還沒有測量過。</string>
@@ -3230,7 +3231,12 @@
     <string name="gameGenreStrategy3d">3D 策略或建造</string>
     <string name="gameGenreTitle">這是哪一類遊戲？</string>
     <string name="gameGenreWhy">選最接近的就行。</string>
+    <string name="gameGoNext">下一步：%1$s</string>
     <string name="gameGoOn">前往：%1$s</string>
+    <string name="gameGoOpen">開啟路線圖</string>
+    <string name="gameGoSee">看看正在製作什麼</string>
+    <string name="gameGoShow">輪到你了：展示試玩版</string>
+    <string name="gameGoTry">輪到你了：玩原型</string>
     <string name="gameGuideChecked">%1$s 在商店自己的頁面上讀到。商店會改規則，付款前請再看一次。</string>
     <string name="gameGuideConsole">每家主機廠商只在接受你之後才給你看步驟。問問 GM 怎麼申請。</string>
     <string name="gameGuideCut">商店留下多少</string>
@@ -3587,7 +3593,6 @@
     <string name="gameRemoveAskName">要移除 %1$s 嗎？</string>
     <string name="gameRemoveHold">按住以移除</string>
     <string name="gameRemoveHoldName">按住以移除 %1$s</string>
-    <string name="gameResume">繼續 %1$s</string>
     <string name="gameRetryHint">信被吹走了，但花園裡的燈也少了一盞。</string>
     <string name="gameRetryTitle">玩家失敗時會發生什麼？</string>
     <string name="gameRetryWhy">他們為什麼會想再試一次？如果你的遊戲不會失敗，可以跳過。</string>
@@ -9667,7 +9672,7 @@
     <string name="settingsLook">深色或淺色</string>
     <string name="settingsLookAbout">更多佈景主題在「外觀和聲音」裡。</string>
     <string name="settingsMenuPaused">已暫停</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM 會為每項任務選擇模型。你也可以為任務指定模型，或釘選想優先嘗試的模型。</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM 會為每項任務選擇模型，並自動換用最新版本。你自己安排的模型會留在原處。你也可以為任務指定模型，或釘選想優先嘗試的模型。</string>
     <string name="settingsModelsDormantPins">這些釘選的模型在更新前未啟用。除非你還原，HeyGM 不會嘗試它們。若要讓 HeyGM 再次選擇專案在哪台電腦執行，請在「專案 → 執行於」中選擇「自動」。</string>
     <string name="settingsModelsHeading">模型</string>
     <string name="settingsModelsNone">先連接一個 AI 帳號，然後就能在這裡選擇模型。</string>
@@ -9682,6 +9687,7 @@
     <string name="settingsModelsSummaryAlwaysUse">已釘選 %1$s 個 ✱</string>
     <string name="settingsModelsSummaryNew">%1$s 個新模型</string>
     <string name="settingsModelsSummaryNotInUse">%1$s 個未使用</string>
+    <string name="settingsModelsTookOver">%2$s 新增了 %1$s。HeyGM 現在用它代替 %3$s。</string>
     <string name="settingsMoreOptions">更多選項</string>
     <string name="settingsOffPanelFromProject">來自 %1$s</string>
     <string name="settingsOpenNamed">開啟%1$s</string>

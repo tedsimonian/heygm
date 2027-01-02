@@ -113,7 +113,8 @@ It is `--text-xs` `--fg-3`, wraps rather than cuts, and is never a control or a 
 
 ### A risky change
 
-A card that adds a risky change to the game opens with a warning over its title (`src/renderer/src/cards/RiskBand.tsx`).
+A card that adds a risky change to the game opens with a warning under its title, at the top of its body (`src/renderer/src/cards/RiskBand.tsx`).
+The warning scrolls with the words, so it never takes their room: in a low window the whole body still moves under one wheel, and the title stays in sight.
 It is a box with a 2 px border and `--radius-m`: a yellow sign row with a warning mark, "Risky change" and a three-step meter, then "If it goes wrong" and at most two reasons at weight 600.
 A high risk reads "High risk change", turns the sign red and adds a striped line under it, so it never leans on its color alone.
 When the card offers a second look it says "It is a good idea to let a second helper look first."
@@ -290,7 +291,7 @@ It is the reply pill (`CardThread.prompt.md`) reading "anything to add?", with t
 It shares one row with the buttons while it is empty and 220 px is left for it; it takes a row of its own above them while the person writes or when one row cannot hold them all.
 Enter or Chat sends its words as a reply, and any other button carries them with the person's choice.
 While a file, a picture or a pointed note waits, one `--text-xs` `--fg-3` line names what goes with the press, "1 picture and 2 notes go with your choice".
-In a card too short for both, the field shrinks and scrolls before the body gives way.
+In a card too short for both, a long reply shrinks to one line and scrolls before the body gives way.
 The app's own cards, the welcome, a record and a panel's card draw no field, and a card with a secret's masked fields has none until its thread opens.
 While a helper works on its card before anyone wrote under it, a working row stands here (`CardThread.prompt.md`, "Working before a thread").
 
@@ -411,6 +412,7 @@ A card is at most the stage's room for it, and only its reading space gives way 
 The rows below the body take their compact forms first: files fold to one row, and the count and the way out move beside the field.
 Then the body shrinks and scrolls.
 Then the title scrolls up out of the body's way, so the head and the rows under the body are never cut.
+Two lines of the body always keep their room; when many answers or fields leave less, the whole card scrolls.
 In a window 480 px high or less, the text keeps at least 150 px and the whole card scrolls under its head.
 A scrolled body fades its top 12 px, and so does the reading area once the title has scrolled up; a focused body drops the fade so its ring draws whole.
 

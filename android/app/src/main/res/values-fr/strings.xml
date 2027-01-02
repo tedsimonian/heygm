@@ -3230,8 +3230,9 @@
     <string name="gameAfterWholeSub">Passer aux finitions</string>
     <string name="gameAndroidNote">Pour tester un jeu Android, il vous faut un émulateur Android, un téléphone simulé sur votre ordinateur. Je pourrai vous montrer comment l’installer plus tard.</string>
     <string name="gameAnother">Commencer un autre jeu</string>
-    <string name="gameAnswersMore">Répondre à d’autres questions (%1$s)</string>
-    <string name="gameAnswersTitle">Ce que vous m’avez dit</string>
+    <string name="gameAnswersAll">Répondre à toutes</string>
+    <string name="gameAnswersOpen">Pas encore de réponse : votre GM choisit. Appuyez sur une question pour répondre vous-même.</string>
+    <string name="gameAnswersTitle">Vos choix</string>
     <string name="gameArtistFree">Packs graphiques gratuits</string>
     <string name="gameArtistHave">J’en ai déjà</string>
     <string name="gameArtistHaveEmpty">Ce dossier ne contient aucun fichier. Choisissez-en un autre.</string>
@@ -3284,7 +3285,7 @@
     <string name="gameConsoleNote">Un fabricant de consoles, comme Nintendo, Sony ou Microsoft, doit d’abord vous accepter. Faites d’abord la version ordinateur, pour jouer et tester en attendant.</string>
     <string name="gameContinue">Continuer</string>
     <string name="gameCostChange">Changer ce montant</string>
-    <string name="gameCostFirst">Dans nos tests, un petit jeu 2D a coûté environ %3$s à %2$s. Un jeu 3D riche a coûté environ %1$s, avec la vérification en plus lancée par HeyGM. Le vôtre peut coûter plus.</string>
+    <string name="gameCostFirst">Dans nos tests, un petit jeu 2D a coûté environ %3$s à %2$s. Un jeu 3D riche a coûté environ %1$s, avec une vérification en plus que les premières versions ne reçoivent plus. Le vôtre peut coûter plus.</string>
     <string name="gameCostLimit">Je m’arrête et je te demande à environ %1$s.</string>
     <string name="gameCostNoLimit">La limite de coût est désactivée : je ne m’arrête pas pour demander.</string>
     <string name="gameCostOnlyFirst">La première version de ce jeu a coûté environ %1$s. Aucune autre partie n’est encore mesurée.</string>
@@ -3448,7 +3449,12 @@
     <string name="gameGenreStrategy3d">Stratégie ou construction 3D</string>
     <string name="gameGenreTitle">Quel genre de jeu est-ce ?</string>
     <string name="gameGenreWhy">Le plus proche suffit.</string>
+    <string name="gameGoNext">Étape suivante : %1$s</string>
     <string name="gameGoOn">Passer à : %1$s</string>
+    <string name="gameGoOpen">Ouvrir la feuille de route</string>
+    <string name="gameGoSee">Voir ce qui se construit</string>
+    <string name="gameGoShow">À vous : montrez votre démo</string>
+    <string name="gameGoTry">À vous : jouez au prototype</string>
     <string name="gameGuideChecked">Lu sur les pages des boutiques le %1$s. Les boutiques changent leurs règles : vérifiez encore avant de payer.</string>
     <string name="gameGuideConsole">Chaque fabricant de consoles ne montre ses étapes qu’après vous avoir accepté. Demandez au GM comment faire la demande.</string>
     <string name="gameGuideCut">Ce que la boutique garde</string>
@@ -3807,7 +3813,6 @@
     <string name="gameRemoveAskName">Retirer %1$s ?</string>
     <string name="gameRemoveHold">Gardez appuyé pour supprimer</string>
     <string name="gameRemoveHoldName">Gardez appuyé pour retirer %1$s</string>
-    <string name="gameResume">Reprendre %1$s</string>
     <string name="gameRetryHint">La lettre s’envole, mais le jardin a maintenant une lumière de moins.</string>
     <string name="gameRetryTitle">Que se passe-t-il quand on échoue ?</string>
     <string name="gameRetryWhy">Et pourquoi voudrait-on réessayer ? Passez cette question si on ne peut pas échouer dans votre jeu.</string>
@@ -10253,7 +10258,7 @@
     <string name="settingsLook">Sombre ou clair</string>
     <string name="settingsLookAbout">D’autres thèmes sont dans Apparence et son.</string>
     <string name="settingsMenuPaused">En pause</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM choisit un modèle pour chaque tâche. Indiquez-en un pour la tâche ou épinglez des modèles à essayer en priorité.</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM choisit un modèle pour chaque tâche et passe de lui-même à la version la plus récente. Un modèle que vous placez vous-même reste où vous l’avez mis. Indiquez-en un pour la tâche ou épinglez des modèles à essayer en priorité.</string>
     <string name="settingsModelsDormantPins">Ces modèles épinglés étaient inactifs avant la mise à jour. HeyGM ne les essaie que si vous les rétablissez. Pour lui laisser de nouveau le choix de l’ordinateur, choisissez Automatique dans Projets → S’exécute sur.</string>
     <string name="settingsModelsHeading">Modèles</string>
     <string name="settingsModelsNone">Connectez d’abord un compte IA. Vous pourrez ensuite choisir les modèles ici.</string>
@@ -10268,6 +10273,7 @@
     <string name="settingsModelsSummaryAlwaysUse">%1$s épinglés ✱</string>
     <string name="settingsModelsSummaryNew">nouveaux : %1$s</string>
     <string name="settingsModelsSummaryNotInUse">inutilisés : %1$s</string>
+    <string name="settingsModelsTookOver">%2$s a ajouté %1$s. HeyGM l’utilise maintenant à la place de %3$s.</string>
     <string name="settingsMoreOptions">Plus d’options</string>
     <string name="settingsOffPanelFromProject">De %1$s</string>
     <string name="settingsOpenNamed">Ouvrir %1$s</string>

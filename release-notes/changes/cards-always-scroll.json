@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "cards-always-scroll",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Every card can be scrolled to its last word",
+      "body": "The red warning on a risky change now moves with the words, so the wheel works on it and the card keeps its room for reading. A card with many long answers or several fields always shows at least two lines of its words, and scrolls as a whole when the window is low.",
+      "noPicture": "The same card, with more of its words in reach.",
+      "noDocsSite": "It restores what the docs already describe; no page says otherwise.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

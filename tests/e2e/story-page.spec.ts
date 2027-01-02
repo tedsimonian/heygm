@@ -6,6 +6,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { seedProject } from "../../src/core/workspace/seedProject";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
+import { unevenCardRows } from "./cardRows";
 import { bubbleWords, yourBubble } from "./lastTurn";
 import { launchApp } from "./launch";
 import { readSavedData } from "./savedData";
@@ -59,6 +60,19 @@ test("a story starts with a person, holds together and goes into the game", asyn
       await pressKey(screen.locator("[data-story-choose-parts]"), "Enter");
       await pressKey(screen.locator('[data-story-tells="chapters"]'), "Enter");
       await expect.poll(() => book().outline.parts).toEqual(["chapters", "people", "places"]);
+    });
+    await test.step("ideas dealt side by side keep their buttons on one line", async () => {
+      await pressKey(screen.locator("[data-story-deal]"), "Enter");
+      await expect(screen.locator("[data-story-idea]")).toHaveCount(3);
+      expect(await unevenCardRows(page)).toEqual([]);
+      // Each says what it is by its words and its own color.
+      const kinds = screen.locator("[data-story-idea]");
+      expect(await kinds.evaluateAll((all) => all.map((el) => el.dataset.storyKind))).toEqual([
+        "people",
+        "places",
+        "happens",
+      ]);
+      await press(m.storyBackPlain());
     });
     await test.step("the story begins with a person", async () => {
       await pressKey(screen.locator('[data-story-begin="person"]'), "Enter");

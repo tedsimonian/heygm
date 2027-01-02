@@ -2798,7 +2798,8 @@ gameAfterWhole
 gameAfterWholeSub		
 gameAndroidNote		
 gameAnother		
-gameAnswersMore	count	
+gameAnswersAll		
+gameAnswersOpen		
 gameAnswersTitle		
 gameArtistFree		
 gameArtistHave		
@@ -3008,7 +3009,12 @@ gameGenreStory
 gameGenreStrategy3d		
 gameGenreTitle		
 gameGenreWhy		
+gameGoNext	step	
 gameGoOn	step	
+gameGoOpen		
+gameGoSee		
+gameGoShow		
+gameGoTry		
 gameGuideChecked	date	
 gameGuideConsole		
 gameGuideCut		
@@ -3363,7 +3369,6 @@ gameRemoveAsk
 gameRemoveAskName	name	
 gameRemoveHold		
 gameRemoveHoldName	name	
-gameResume	name	
 gameRetryHint		
 gameRetryTitle		
 gameRetryWhy		
@@ -9092,6 +9097,7 @@ settingsModelsStartingLevelsSummary
 settingsModelsSummaryAlwaysUse	count	
 settingsModelsSummaryNew	count	
 settingsModelsSummaryNotInUse	count	
+settingsModelsTookOver	model,provider,replaced	
 settingsMoreOptions		
 settingsOffPanelFromProject	project	
 settingsOpenNamed	name	

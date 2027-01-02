@@ -2692,8 +2692,9 @@
 "gameAfterWholeSub" = "Seguir y pulirlo";
 "gameAndroidNote" = "Para probar un juego de Android necesitas un emulador de Android, un teléfono simulado en tu ordenador. Más adelante puedo enseñarte a configurarlo.";
 "gameAnother" = "Empezar otro juego";
-"gameAnswersMore" = "Responder más preguntas (%1$@)";
-"gameAnswersTitle" = "Lo que me contaste";
+"gameAnswersAll" = "Responder a todas";
+"gameAnswersOpen" = "Aún sin respuesta, así que elige tu GM. Pulsa una pregunta para responderla tú.";
+"gameAnswersTitle" = "Tus elecciones";
 "gameArtistFree" = "Paquetes de arte gratuitos";
 "gameArtistHave" = "Ya tengo algo";
 "gameArtistHaveEmpty" = "Esta carpeta no tiene archivos. Elige otra.";
@@ -2746,7 +2747,7 @@
 "gameConsoleNote" = "Un fabricante de consolas, como Nintendo, Sony o Microsoft, tiene que aceptarte primero. Haz antes la versión de ordenador, así puedes jugar y probar mientras esperas.";
 "gameContinue" = "Continuar";
 "gameCostChange" = "Cambiar esta cantidad";
-"gameCostFirst" = "En nuestras pruebas, un juego 2D pequeño usó entre %3$@ y %2$@, más o menos. Un juego 3D elaborado usó unos %1$@, con la revisión extra que HeyGM inició. El tuyo puede usar más.";
+"gameCostFirst" = "En nuestras pruebas, un juego 2D pequeño usó entre %3$@ y %2$@, más o menos. Un juego 3D elaborado usó unos %1$@, con una revisión extra que las primeras versiones ya no reciben. El tuyo puede usar más.";
 "gameCostLimit" = "Me detengo y te pregunto al llegar a unos %1$@.";
 "gameCostNoLimit" = "El límite de costo está desactivado, así que no me detengo a preguntar.";
 "gameCostOnlyFirst" = "La primera versión de este juego usó unos %1$@. Aún no se ha medido ninguna otra parte.";
@@ -2900,7 +2901,12 @@
 "gameGenreStrategy3d" = "Estrategia o construcción en 3D";
 "gameGenreTitle" = "¿Qué tipo de juego es?";
 "gameGenreWhy" = "Basta con el más parecido.";
+"gameGoNext" = "Siguiente paso: %1$@";
 "gameGoOn" = "Seguir con: %1$@";
+"gameGoOpen" = "Abrir la hoja de ruta";
+"gameGoSee" = "Mira lo que se está creando";
+"gameGoShow" = "Te toca: enseña tu demo";
+"gameGoTry" = "Te toca: juega el prototipo";
 "gameGuideChecked" = "Leído en las páginas de las tiendas el %1$@. Las tiendas cambian sus reglas, así que vuelve a mirar antes de pagar.";
 "gameGuideConsole" = "Cada fabricante de consolas muestra sus pasos solo cuando te acepta. Pregunta al GM cómo solicitarlo.";
 "gameGuideCut" = "Lo que se queda la tienda";
@@ -3254,7 +3260,6 @@
 "gameRemoveAskName" = "¿Quitar %1$@?";
 "gameRemoveHold" = "Mantén pulsado para quitar";
 "gameRemoveHoldName" = "Mantén pulsado para quitar %1$@";
-"gameResume" = "Reanudar %1$@";
 "gameRetryHint" = "La carta se va volando, pero ahora el jardín tiene una luz menos.";
 "gameRetryTitle" = "¿Qué pasa cuando se falla?";
 "gameRetryWhy" = "¿Y por qué apetece volver a intentarlo? Sáltalo si en tu juego no se puede perder.";
@@ -8785,7 +8790,7 @@
 "settingsLook" = "Oscuro o claro";
 "settingsLookAbout" = "Hay más temas en Aspecto y sonido.";
 "settingsMenuPaused" = "En pausa";
-"settingsModelsAutomaticChoice" = "HeyGM elige un modelo para cada tarea. Indica uno para la tarea o fija los modelos que quieras probar primero.";
+"settingsModelsAutomaticChoice" = "HeyGM elige un modelo para cada tarea y pasa por sí solo a la versión más nueva. Un modelo que coloques tú se queda donde lo pusiste. Indica uno para la tarea o fija los modelos que quieras probar primero.";
 "settingsModelsDormantPins" = "Estos modelos fijados estaban inactivos antes de actualizar. HeyGM no los probará hasta que los restaures. Para que HeyGM vuelva a elegir dónde se ejecuta un proyecto, selecciona Automático en Proyectos → Se ejecuta en.";
 "settingsModelsHeading" = "Modelos";
 "settingsModelsNone" = "Primero conecta una cuenta de IA. Luego podrás elegir modelos aquí.";
@@ -8800,6 +8805,7 @@
 "settingsModelsSummaryAlwaysUse" = "%1$@ fijados ✱";
 "settingsModelsSummaryNew" = "nuevos: %1$@";
 "settingsModelsSummaryNotInUse" = "sin usar: %1$@";
+"settingsModelsTookOver" = "%2$@ añadió %1$@. HeyGM lo usa ahora en lugar de %3$@.";
 "settingsMoreOptions" = "Más opciones";
 "settingsOffPanelFromProject" = "De %1$@";
 "settingsOpenNamed" = "Abrir %1$@";

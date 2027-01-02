@@ -30,7 +30,7 @@ so a draft,
 a recording,
 a call and files live on while the chat is closed.
 Talk to your GM,
-in the row under the board after Resume and Play,
+in the row under the board after the button that goes on and Play,
 opens it,
 as does everything that asks for the message box:
 its key,
@@ -41,7 +41,14 @@ a dropped file.
 Four buttons over an empty box each start a message for the person to finish.
 
 The row under the board (`game/GoOn.tsx`) keeps this game's own buttons together at its start:
-Resume with the game's name and its step as a badge, Play once there is something to play, and Talk to your GM.
+the game's name with its step as a badge, one button that says what is true now, Play once there is something to play, and Talk to your GM.
+That button opens the Roadmap, and `onwardOf` picks its words in this order:
+work that waits for the person ("Your turn"),
+work going on ("See what's being built"; a resting helper builds nothing),
+a prototype or a demo that is ready to play,
+and then the step that is next ("Next step: Polish"), where the badge would say the same and is left out.
+A long name is cut before the button's words are, and beside the message box the badge is left out.
+It is yellow unless helpers are at work, since that needs nobody; then it is a plain button with the blue light.
 New Game stands apart at its end.
 With the message box under it the row is as wide as the box.
 
@@ -813,7 +820,13 @@ The body yields first, as before; when the middle cannot hold the title and the 
 The middle is a reversed column, so it starts scrolled to its end with the body in sight, and `order` keeps the title on top and the reading order as written.
 That matters beyond looks: Chromium does not render a sandboxed frame that is out of sight, so a body clipped out of view never reported its drawing, and the stage held the previous card for the full hold limit before showing this one undrawn.
 The middle's own scrollbar is hidden so it takes no width from the frame; the body's bar shows there is more.
-A card too short even for its head and the rows under it scrolls as a whole rather than cutting them off: at 150% in the smallest window, while a notice takes room or under several rows of chrome.
+The body keeps two lines of its words (`BODY_FLOOR`, in a middle of at least `MIDDLE_FLOOR`), and the card's field keeps one line.
+A notice under the input takes that room while it stands, so the card's buttons stay in sight.
+A card too short for those,
+its head and the rows under it scrolls as a whole rather than cutting them off,
+so many long answers or several fields never leave the words out of reach:
+at 150% in the smallest window,
+while a notice takes room or under several rows of chrome.
 `cardPresentation` counts the head, the title, the revised line and the rows as chrome and observes them, never the middle itself.
 `window-size.spec.ts` ("a card in a short window keeps its reading room and every control") checks that a card first shown at 150% in the smallest window draws with its controls whole, that a 1280 × 720 window gives the card the room it has at 1280 × 864, that at 1280 × 650 and at 150% in a 1200 × 800 window the card gives way only as much as the page with its title and controls whole, and that a notice under the input stays on screen.
 

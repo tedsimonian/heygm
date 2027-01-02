@@ -2692,8 +2692,9 @@
 "gameAfterWholeSub" = "繼續打磨";
 "gameAndroidNote" = "要測試 Android 遊戲，你需要一個 Android 模擬器，也就是電腦上的虛擬手機。我稍後可以教你怎麼設定。";
 "gameAnother" = "再開始一個遊戲";
-"gameAnswersMore" = "回答更多問題（%1$@）";
-"gameAnswersTitle" = "你告訴我的內容";
+"gameAnswersAll" = "全部回答";
+"gameAnswersOpen" = "還沒有回答，所以由你的 GM 選擇。按一個問題，就能自己回答。";
+"gameAnswersTitle" = "你的選擇";
 "gameArtistFree" = "免費美術素材包";
 "gameArtistHave" = "我已經有一些";
 "gameArtistHaveEmpty" = "這個資料夾裡沒有檔案。請選另一個。";
@@ -2746,7 +2747,7 @@
 "gameConsoleNote" = "任天堂、索尼、微軟等主機廠商要先核准你。先做電腦版，等待期間就可以邊玩邊測試。";
 "gameContinue" = "繼續";
 "gameCostChange" = "更改這個金額";
-"gameCostFirst" = "在我們的測試中，一個小的 2D 遊戲大約用了 %3$@ 到 %2$@。一個精緻的 3D 遊戲大約用了 %1$@，包括 HeyGM 啟動的額外檢查。你的遊戲可能會用得更多。";
+"gameCostFirst" = "在我們的測試中，一個小的 2D 遊戲大約用了 %3$@ 到 %2$@。一個精緻的 3D 遊戲大約用了 %1$@，其中包括一次額外檢查，現在第一個版本不再做這項檢查。你的遊戲可能會用得更多。";
 "gameCostLimit" = "花到大約 %1$@ 時，我會停下來問你。";
 "gameCostNoLimit" = "花費上限已關閉，所以我不會停下來問你。";
 "gameCostOnlyFirst" = "這個遊戲的初版大約用了 %1$@。其他部分還沒有測量過。";
@@ -2900,7 +2901,12 @@
 "gameGenreStrategy3d" = "3D 策略或建造";
 "gameGenreTitle" = "這是哪一類遊戲？";
 "gameGenreWhy" = "選最接近的就行。";
+"gameGoNext" = "下一步：%1$@";
 "gameGoOn" = "前往：%1$@";
+"gameGoOpen" = "開啟路線圖";
+"gameGoSee" = "看看正在製作什麼";
+"gameGoShow" = "輪到你了：展示試玩版";
+"gameGoTry" = "輪到你了：玩原型";
 "gameGuideChecked" = "%1$@ 在商店自己的頁面上讀到。商店會改規則，付款前請再看一次。";
 "gameGuideConsole" = "每家主機廠商只在接受你之後才給你看步驟。問問 GM 怎麼申請。";
 "gameGuideCut" = "商店留下多少";
@@ -3254,7 +3260,6 @@
 "gameRemoveAskName" = "要移除 %1$@ 嗎？";
 "gameRemoveHold" = "按住以移除";
 "gameRemoveHoldName" = "按住以移除 %1$@";
-"gameResume" = "繼續 %1$@";
 "gameRetryHint" = "信被吹走了，但花園裡的燈也少了一盞。";
 "gameRetryTitle" = "玩家失敗時會發生什麼？";
 "gameRetryWhy" = "他們為什麼會想再試一次？如果你的遊戲不會失敗，可以跳過。";
@@ -8785,7 +8790,7 @@
 "settingsLook" = "深色或淺色";
 "settingsLookAbout" = "更多佈景主題在「外觀和聲音」裡。";
 "settingsMenuPaused" = "已暫停";
-"settingsModelsAutomaticChoice" = "HeyGM 會為每項任務選擇模型。你也可以為任務指定模型，或釘選想優先嘗試的模型。";
+"settingsModelsAutomaticChoice" = "HeyGM 會為每項任務選擇模型，並自動換用最新版本。你自己安排的模型會留在原處。你也可以為任務指定模型，或釘選想優先嘗試的模型。";
 "settingsModelsDormantPins" = "這些釘選的模型在更新前未啟用。除非你還原，HeyGM 不會嘗試它們。若要讓 HeyGM 再次選擇專案在哪台電腦執行，請在「專案 → 執行於」中選擇「自動」。";
 "settingsModelsHeading" = "模型";
 "settingsModelsNone" = "先連接一個 AI 帳號，然後就能在這裡選擇模型。";
@@ -8800,6 +8805,7 @@
 "settingsModelsSummaryAlwaysUse" = "已釘選 %1$@ 個 ✱";
 "settingsModelsSummaryNew" = "%1$@ 個新模型";
 "settingsModelsSummaryNotInUse" = "%1$@ 個未使用";
+"settingsModelsTookOver" = "%2$@ 新增了 %1$@。HeyGM 現在用它代替 %3$@。";
 "settingsMoreOptions" = "更多選項";
 "settingsOffPanelFromProject" = "來自 %1$@";
 "settingsOpenNamed" = "開啟%1$@";

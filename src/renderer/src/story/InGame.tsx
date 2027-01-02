@@ -5,6 +5,7 @@ import type { StoryPage } from "@shared/story/types";
 import type { ReactNode } from "react";
 import { Button } from "../design";
 import { useDesk } from "./desk";
+import { KindMark, type StoryKind } from "./Kind";
 import { Lamp, Pic } from "./Pieces";
 import { happens, linesOf, pagesOf, scenesOf } from "./pagesOf";
 import { partAdd, stageWord } from "./partWords";
@@ -50,7 +51,7 @@ export function InGame() {
     );
   };
   return (
-    <div data-story-spots="">
+    <div data-story-spots="" data-card-row="">
       {places.map((place) => {
         const here = at.get(place.id) ?? [];
         const first = here.find(isIn);
@@ -58,6 +59,7 @@ export function InGame() {
           <Spot
             key={place.id}
             title={place.draft.title}
+            kind="places"
             lit={first !== undefined}
             frame={
               <>
@@ -72,6 +74,8 @@ export function InGame() {
               <Button
                 size="sm"
                 variant="secondary"
+                data-story-kind="happens"
+                data-card-foot=""
                 onClick={() =>
                   ask({
                     type: "event",
@@ -86,6 +90,8 @@ export function InGame() {
               <Button
                 size="sm"
                 variant="secondary"
+                data-story-kind="lore"
+                data-card-foot=""
                 onClick={() => ask({ type: "lore", where: place.id })}
               >
                 {partAdd("lore")}
@@ -96,7 +102,7 @@ export function InGame() {
       })}
       {nowhere.length > 0 ? <Spot title={m.storySpotNowhere()}>{nowhere.map(row)}</Spot> : null}
       {items.length > 0 ? (
-        <Spot title={m.storySpotItems()}>
+        <Spot title={m.storySpotItems()} kind="items">
           {items.map((item) => (
             <div key={item.id} data-story-stack="tight">
               <p data-story-tip="">
@@ -109,7 +115,7 @@ export function InGame() {
         </Spot>
       ) : null}
       {lines.length > 0 ? (
-        <Spot title={m.storySpotLines()}>
+        <Spot title={m.storySpotLines()} kind="people">
           {lines.map(({ speaker, text }, i) => {
             const stage = storyStage(book, speaker, text);
             return (
@@ -139,19 +145,24 @@ function Spot({
   title,
   frame,
   lit = false,
+  kind,
   children,
 }: {
   title: string;
   frame?: ReactNode;
   /** Something of the story is there, so its picture is bright. */
   lit?: boolean;
+  kind?: StoryKind;
   children: ReactNode;
 }) {
   return (
-    <section data-story-spot={lit ? "lit" : ""} aria-label={title}>
+    <section data-story-spot={lit ? "lit" : ""} data-story-kind={kind} aria-label={title}>
       {frame ? <div data-story-frame="">{frame}</div> : null}
       <div>
-        <h3>{title}</h3>
+        <h3>
+          {kind ? <KindMark kind={kind} /> : null}
+          {title}
+        </h3>
         {children}
       </div>
     </section>
