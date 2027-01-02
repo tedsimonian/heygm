@@ -618,7 +618,8 @@ export class GitEndpoint {
     headers: OutgoingHttpHeaders,
   ): { request: ReturnType<typeof httpRequest>; reply: Promise<IncomingMessage> } {
     const upstream = this.upstreamOf(host);
-    const url = new URL(target, upstream.origin);
+    // Edit 2: whatever the target, its origin is the host.
+    const url = new URL(`${new URL(upstream.origin).origin}${target}`);
     const make = url.protocol === "http:" ? httpRequest : httpsRequest;
     const outgoing = make(url, {
       method,

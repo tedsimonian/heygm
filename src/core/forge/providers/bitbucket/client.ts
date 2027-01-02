@@ -53,7 +53,7 @@ export function isBitbucketLogStorage(url: URL): boolean {
     host === "bitbucket.org" ||
     host.endsWith(".bitbucket.org") ||
     host.endsWith(".bitbucket-pipelines.com") ||
-    /(?:^|\.)s3(?:[.-][a-z0-9-]+)*\.amazonaws\.com$/.test(host)
+    /(?:^|\.)s3(?:[.-][a-z0-9-]+(?:\.[a-z0-9-]+)*)?\.amazonaws\.com$/.test(host)
   );
 }
 
