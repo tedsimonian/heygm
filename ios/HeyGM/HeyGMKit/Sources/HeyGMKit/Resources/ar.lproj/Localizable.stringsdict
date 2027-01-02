@@ -2547,6 +2547,54 @@
       <string>أُضيف %1$ld مسار ملف كنص</string>
     </dict>
   </dict>
+  <key>gameCostOwnFirst</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>استهلكت آخر %1$ld نسخة أولى لك نحو %3$@ إلى %2$@.</string>
+      <key>one</key>
+      <string>استهلكت آخر نسخة أولى لك نحو %2$@.</string>
+      <key>two</key>
+      <string>استهلكت آخر نسختين أوليين لك نحو %3$@ إلى %2$@.</string>
+      <key>few</key>
+      <string>استهلكت آخر %1$ld نسخ أولى لك نحو %3$@ إلى %2$@.</string>
+      <key>many</key>
+      <string>استهلكت آخر %1$ld نسخة أولى لك نحو %3$@ إلى %2$@.</string>
+      <key>other</key>
+      <string>استهلكت آخر %1$ld نسخة أولى لك نحو %3$@ إلى %2$@.</string>
+    </dict>
+  </dict>
+  <key>gameCostParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>استهلك آخر %1$ld جزء مكتمل من هذه اللعبة نحو %3$@ إلى %2$@ لكل جزء.</string>
+      <key>one</key>
+      <string>استهلك آخر جزء مكتمل من هذه اللعبة نحو %2$@.</string>
+      <key>two</key>
+      <string>استهلك آخر جزأين مكتملين من هذه اللعبة نحو %3$@ إلى %2$@ لكل جزء.</string>
+      <key>few</key>
+      <string>استهلكت آخر %1$ld أجزاء مكتملة من هذه اللعبة نحو %3$@ إلى %2$@ لكل جزء.</string>
+      <key>many</key>
+      <string>استهلك آخر %1$ld جزءًا مكتملًا من هذه اللعبة نحو %3$@ إلى %2$@ لكل جزء.</string>
+      <key>other</key>
+      <string>استهلك آخر %1$ld جزء مكتمل من هذه اللعبة نحو %3$@ إلى %2$@ لكل جزء.</string>
+    </dict>
+  </dict>
   <key>gameMailPlayers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

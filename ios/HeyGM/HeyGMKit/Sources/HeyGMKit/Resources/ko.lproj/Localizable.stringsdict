@@ -1487,6 +1487,34 @@
       <string>파일 경로 %1$ld개를 텍스트로 추가했어요</string>
     </dict>
   </dict>
+  <key>gameCostOwnFirst</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>최근 첫 버전 %1$ld개에는 약 %3$@~%2$@가 들었어요.</string>
+    </dict>
+  </dict>
+  <key>gameCostParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>이 게임에서 최근 완성한 부분 %1$ld개에는 각각 약 %3$@~%2$@가 들었어요.</string>
+    </dict>
+  </dict>
   <key>gameMailPlayers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

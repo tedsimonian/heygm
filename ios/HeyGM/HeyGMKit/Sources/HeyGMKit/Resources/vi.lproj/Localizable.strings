@@ -2740,9 +2740,10 @@
 "gameConsoleNote" = "Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.";
 "gameContinue" = "Tiếp tục";
 "gameCostChange" = "Đổi số tiền này";
-"gameCostFirst" = "Trong các lần thử của chúng tôi, một phiên bản đầu tiên nhỏ dùng khoảng %2$@ đến %1$@. Trò chơi lớn hơn dùng nhiều hơn.";
+"gameCostFirst" = "Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng %3$@ đến %2$@. Một trò chơi 3D công phu dùng khoảng %1$@, gồm cả lần kiểm tra thêm mà HeyGM tự bắt đầu. Trò chơi của bạn có thể dùng nhiều hơn.";
 "gameCostLimit" = "Đến khoảng %1$@, tôi dừng lại và hỏi bạn.";
 "gameCostNoLimit" = "Giới hạn chi phí đang tắt, nên tôi không dừng lại để hỏi.";
+"gameCostOnlyFirst" = "Phiên bản đầu tiên của trò chơi này dùng khoảng %1$@. Chưa có phần nào khác được đo.";
 "gameCostUses" = "Việc này dùng tài khoản AI bạn đã kết nối.";
 "gameCutEpic" = "Không lấy gì từ 1 triệu đô la đầu tiên mỗi năm, sau đó lấy 12%%.";
 "gameCutGooglePlay" = "Ở nhiều nước là 10%% của 1 triệu đô la đầu tiên mỗi năm, sau đó cao hơn, thêm 5%% khi người chơi trả qua Google. Hãy xem quy định ở nước của người chơi.";

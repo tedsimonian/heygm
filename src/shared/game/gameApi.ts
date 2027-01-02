@@ -1,6 +1,7 @@
 import type { EditorListing, EditorSave, EditorSaved, EditorView } from "../editors/editor";
 import type { GameRun, GameRunAsk } from "../editors/gamePage";
 import type { GameWay } from "./answers";
+import type { GameBills } from "./bills";
 import type { GameDiary } from "./diary";
 import type { GameDecision, GameNotebookView } from "./notebook";
 import type { FreshAsk, FreshChoice } from "./ownAnswers";
@@ -36,6 +37,8 @@ export type GameApi = {
   smallChange: (repoId: string, words: string) => Promise<{ taskId: string }>;
   /** Hands one of the players' notes to a plain model to fix. */
   fixNote: (repoId: string, noteId: string) => Promise<GameView>;
+  /** What each game's finished work really cost (docs/game-path.md, "The cost comes first"). */
+  bills: () => Promise<GameBills[]>;
   /** How every round of every game went, for Usage (docs/game-path.md, "How a round went"). */
   rounds: () => Promise<GameRounds[]>;
   /** Answers the card about a round; `addCheck` hands its one thing to fix to a helper. */

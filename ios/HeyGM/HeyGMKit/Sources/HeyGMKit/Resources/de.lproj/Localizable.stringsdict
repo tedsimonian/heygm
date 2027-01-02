@@ -1699,6 +1699,38 @@
       <string>%1$ld Dateipfade als Text hinzugefügt</string>
     </dict>
   </dict>
+  <key>gameCostOwnFirst</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Deine letzte erste Version hat etwa %2$@ verbraucht.</string>
+      <key>other</key>
+      <string>Deine letzten %1$ld ersten Versionen haben etwa %3$@ bis %2$@ verbraucht.</string>
+    </dict>
+  </dict>
+  <key>gameCostParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Der letzte fertige Teil dieses Spiels hat etwa %2$@ verbraucht.</string>
+      <key>other</key>
+      <string>Die letzten %1$ld fertigen Teile dieses Spiels haben je etwa %3$@ bis %2$@ verbraucht.</string>
+    </dict>
+  </dict>
   <key>gameMailPlayers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -271,6 +271,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): GmApi {
         ),
       fixNote: (repoId, noteId) =>
         readableRequest("gm:game:fix-note", () => invoke("gm:game:fix-note", repoId, noteId)),
+      bills: () => invoke("gm:game:bills"),
       rounds: () => invoke("gm:game:rounds"),
       answerRound: (repoId, round, addCheck) =>
         readableRequest("gm:game:round-answer", () =>

@@ -3273,9 +3273,20 @@
     <string name="gameConsoleNote">Um fabricante de consoles, como Nintendo, Sony ou Microsoft, precisa aceitar você primeiro. Faça antes a versão de computador, para jogar e testar enquanto espera.</string>
     <string name="gameContinue">Continuar</string>
     <string name="gameCostChange">Mudar este valor</string>
-    <string name="gameCostFirst">Nos nossos testes, uma primeira versão pequena usou cerca de %2$s a %1$s. Um jogo maior usa mais.</string>
+    <string name="gameCostFirst">Nos nossos testes, um jogo 2D pequeno usou cerca de %3$s a %2$s. Um jogo 3D caprichado usou cerca de %1$s, com a revisão extra que o HeyGM iniciou. O seu pode usar mais.</string>
     <string name="gameCostLimit">Eu paro e pergunto a você em cerca de %1$s.</string>
     <string name="gameCostNoLimit">O limite de custo está desligado, então eu não paro para perguntar.</string>
+    <string name="gameCostOnlyFirst">A primeira versão deste jogo usou cerca de %1$s. Nenhuma outra parte foi medida ainda.</string>
+    <plurals name="gameCostOwnFirst">
+        <item quantity="one">Sua última primeira versão usou cerca de %2$s.</item>
+        <item quantity="many">Suas últimas %1$s primeiras versões usaram cerca de %3$s a %2$s.</item>
+        <item quantity="other">Suas últimas %1$s primeiras versões usaram cerca de %3$s a %2$s.</item>
+    </plurals>
+    <plurals name="gameCostParts">
+        <item quantity="one">A última parte pronta deste jogo usou cerca de %2$s.</item>
+        <item quantity="many">As últimas %1$s partes prontas deste jogo usaram cerca de %3$s a %2$s cada uma.</item>
+        <item quantity="other">As últimas %1$s partes prontas deste jogo usaram cerca de %3$s a %2$s cada uma.</item>
+    </plurals>
     <string name="gameCostUses">Isto usa a conta de IA que você conectou.</string>
     <string name="gameCutEpic">Nada do primeiro US$ 1 milhão de cada ano; depois, 12%%.</string>
     <string name="gameCutGooglePlay">Em muitos países, 10%% do primeiro US$ 1 milhão de cada ano, mais que isso depois, e mais 5%% quando o pagamento passa pelo Google. Veja como é nos países dos seus jogadores.</string>

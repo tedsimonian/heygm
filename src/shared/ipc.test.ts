@@ -719,6 +719,7 @@ describe("ipc contract", () => {
       "gm:forges:sign-in-cli",
       "gm:forges:sign-in-key",
       "gm:forges:sign-out",
+      "gm:game:bills",
       "gm:game:change",
       "gm:game:decide",
       "gm:game:diaries",

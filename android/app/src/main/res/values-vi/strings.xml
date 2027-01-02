@@ -3061,9 +3061,16 @@
     <string name="gameConsoleNote">Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.</string>
     <string name="gameContinue">Tiếp tục</string>
     <string name="gameCostChange">Đổi số tiền này</string>
-    <string name="gameCostFirst">Trong các lần thử của chúng tôi, một phiên bản đầu tiên nhỏ dùng khoảng %2$s đến %1$s. Trò chơi lớn hơn dùng nhiều hơn.</string>
+    <string name="gameCostFirst">Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng %3$s đến %2$s. Một trò chơi 3D công phu dùng khoảng %1$s, gồm cả lần kiểm tra thêm mà HeyGM tự bắt đầu. Trò chơi của bạn có thể dùng nhiều hơn.</string>
     <string name="gameCostLimit">Đến khoảng %1$s, tôi dừng lại và hỏi bạn.</string>
     <string name="gameCostNoLimit">Giới hạn chi phí đang tắt, nên tôi không dừng lại để hỏi.</string>
+    <string name="gameCostOnlyFirst">Phiên bản đầu tiên của trò chơi này dùng khoảng %1$s. Chưa có phần nào khác được đo.</string>
+    <plurals name="gameCostOwnFirst">
+        <item quantity="other">%1$s phiên bản đầu tiên gần nhất của bạn dùng khoảng %3$s đến %2$s.</item>
+    </plurals>
+    <plurals name="gameCostParts">
+        <item quantity="other">%1$s phần đã xong gần nhất của trò chơi này dùng khoảng %3$s đến %2$s mỗi phần.</item>
+    </plurals>
     <string name="gameCostUses">Việc này dùng tài khoản AI bạn đã kết nối.</string>
     <string name="gameCutEpic">Không lấy gì từ 1 triệu đô la đầu tiên mỗi năm, sau đó lấy 12%%.</string>
     <string name="gameCutGooglePlay">Ở nhiều nước là 10%% của 1 triệu đô la đầu tiên mỗi năm, sau đó cao hơn, thêm 5%% khi người chơi trả qua Google. Hãy xem quy định ở nước của người chơi.</string>

@@ -184663,6 +184663,45 @@
         ]
       }
     },
+    "gm:game:bills": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "repoId": {
+              "type": "string"
+            },
+            "first": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "parts": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "required": [
+            "repoId",
+            "first",
+            "parts"
+          ]
+        }
+      }
+    },
     "gm:game:rounds": {
       "effect": "read",
       "reach": "views",

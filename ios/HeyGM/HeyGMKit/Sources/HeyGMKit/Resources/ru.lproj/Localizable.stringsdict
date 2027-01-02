@@ -2123,6 +2123,46 @@
       <string>Добавлено %1$ld пути к файлам в виде текста</string>
     </dict>
   </dict>
+  <key>gameCostOwnFirst</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ваша последняя первая версия потратила примерно %2$@.</string>
+      <key>few</key>
+      <string>Ваши последние %1$ld первые версии потратили примерно от %3$@ до %2$@.</string>
+      <key>many</key>
+      <string>Ваши последние %1$ld первых версий потратили примерно от %3$@ до %2$@.</string>
+      <key>other</key>
+      <string>Ваши последние %1$ld первой версии потратили примерно от %3$@ до %2$@.</string>
+    </dict>
+  </dict>
+  <key>gameCostParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Последняя готовая часть этой игры потратила примерно %2$@.</string>
+      <key>few</key>
+      <string>Последние %1$ld готовые части этой игры потратили примерно от %3$@ до %2$@ каждая.</string>
+      <key>many</key>
+      <string>Последние %1$ld готовых частей этой игры потратили примерно от %3$@ до %2$@ каждая.</string>
+      <key>other</key>
+      <string>Последние %1$ld готовой части этой игры потратили примерно от %3$@ до %2$@ каждая.</string>
+    </dict>
+  </dict>
   <key>gameMailPlayers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

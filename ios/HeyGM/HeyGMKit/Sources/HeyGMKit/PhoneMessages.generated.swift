@@ -2851,9 +2851,12 @@ public enum PhoneMessages {
     public static func `gameConsoleNote`() -> String { PhoneWords.format("gameConsoleNote", []) }
     public static func `gameContinue`() -> String { PhoneWords.format("gameContinue", []) }
     public static func `gameCostChange`() -> String { PhoneWords.format("gameCostChange", []) }
-    public static func `gameCostFirst`(`high`: String, `low`: String) -> String { PhoneWords.format("gameCostFirst", [`high`, `low`]) }
+    public static func `gameCostFirst`(`deep`: String, `high`: String, `low`: String) -> String { PhoneWords.format("gameCostFirst", [`deep`, `high`, `low`]) }
     public static func `gameCostLimit`(`limit`: String) -> String { PhoneWords.format("gameCostLimit", [`limit`]) }
     public static func `gameCostNoLimit`() -> String { PhoneWords.format("gameCostNoLimit", []) }
+    public static func `gameCostOnlyFirst`(`usd`: String) -> String { PhoneWords.format("gameCostOnlyFirst", [`usd`]) }
+    public static func `gameCostOwnFirst`(`count`: Int, `high`: String, `low`: String) -> String { PhoneWords.format("gameCostOwnFirst", [`count`, `high`, `low`]) }
+    public static func `gameCostParts`(`count`: Int, `high`: String, `low`: String) -> String { PhoneWords.format("gameCostParts", [`count`, `high`, `low`]) }
     public static func `gameCostUses`() -> String { PhoneWords.format("gameCostUses", []) }
     public static func `gameCutEpic`() -> String { PhoneWords.format("gameCutEpic", []) }
     public static func `gameCutGooglePlay`() -> String { PhoneWords.format("gameCutGooglePlay", []) }
@@ -15277,9 +15280,12 @@ extension PhoneWords {
         "gameConsoleNote": [],
         "gameContinue": [],
         "gameCostChange": [],
-        "gameCostFirst": ["high", "low"],
+        "gameCostFirst": ["deep", "high", "low"],
         "gameCostLimit": ["limit"],
         "gameCostNoLimit": [],
+        "gameCostOnlyFirst": ["usd"],
+        "gameCostOwnFirst": ["count", "high", "low"],
+        "gameCostParts": ["count", "high", "low"],
         "gameCostUses": [],
         "gameCutEpic": [],
         "gameCutGooglePlay": [],
@@ -24961,6 +24967,8 @@ extension PhoneWords {
         "feedTagCheckFinished": "count",
         "feedTagCheckFinishedMissed": "count",
         "filePathsAnnounce": "count",
+        "gameCostOwnFirst": "count",
+        "gameCostParts": "count",
         "gameMailPlayers": "count",
         "gameRoundFixJudge": "count",
         "helperCut": "count",
