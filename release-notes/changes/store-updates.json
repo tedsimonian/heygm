@@ -10,7 +10,7 @@
       "picture": {
         "dark": "store-updates-dark.webp",
         "light": "store-updates-light.webp",
-        "alt": "The list of stores on the New Game+ page, with Steam open: try it yourself first, send it to your players, post the patch notes, and if the update breaks something"
+        "alt": "Steam on the New Game+ page, with four steps for an update: try it yourself first, send it to your players, post the patch notes, and if the update breaks something"
       },
       "docsSite": ["features/after-launch"],
       "provenance": {
