@@ -390,7 +390,7 @@ A job on another computer gets none.
 
 A person who played the core, the demo or the whole game and wants changes gets a box for one small thing in their own words, and so does the page after release (`SmallChange.tsx`).
 It starts a plain model at once with those words,
-and the name of the game's `vision.md` when it has one (`gm:game:small-change`,
+and what the person settled about the game (`gm:game:small-change`,
 `src/core/game/smallChange.ts`),
 with no GM turn,
 and shows its row on the page (`docs/orchestrator-contract.md`,
@@ -472,6 +472,17 @@ The check answers found, missing or in the browser, and an engine the app does n
 Missing means only that it is not in the usual places, so the person can choose its folder or say that they have it.
 Some engines are code libraries, and for them the check looks for the developer tool they need, such as Node.js for Phaser.
 The page links to the download page, and the GM can teach the setup.
+
+## What every helper is told
+
+Each job that changes a game gets, in its brief, what the person settled about it (`renderSettledGame`, `src/core/game/settledGame.ts`):
+their lines under "What must always stay true in your game?" word for word, and the style and colors they picked.
+Lines too long to quote are named by their page, `concept.md`.
+A small change also hears of `game/vision.md`; other helpers hear of it from the Game craft runbook.
+The app reads them from the project's own folder when it writes the brief, so a helper on any computer has the newest and searches for nothing, whichever runbooks are on.
+The first version is left out, because its own page points at all the answers.
+The judge reads the same lines (`docs/game-judge.md`).
+An answer changed while a helper works reaches the next job, not that one.
 
 ## The files
 

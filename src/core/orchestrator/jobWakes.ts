@@ -24,6 +24,7 @@ import type { OverAskFacts } from "../placed/overAskNotice";
 import type { QuietRunFacts } from "../placed/quietRun";
 import type { StudioMemoryFacts } from "../placed/studioMemoryNotices";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
+import { renderStoryChanged, type StoryChangedFacts } from "../story/storyWakes";
 import type { KindWords, TypedWake, WakeFacts, WakeLane, WakeTask } from "./wakes";
 
 export type JobFacts =
@@ -46,6 +47,7 @@ export type JobFacts =
   | CaptureStopFacts
   /** The person changed the game on one of its editors while its helper works. */
   | EditorChangedFacts
+  | StoryChangedFacts
   | {
       /** A background job ran past its bound and no longer counts as the task moving. */
       kind: "job-bound";
@@ -433,6 +435,7 @@ export const JOB_WORDS: KindWords<JobFacts> = {
   "game-notebook-changed": (facts) => renderGameNotebookChanged(facts),
   "capture-stopped": (facts) => renderCaptureStop(facts),
   "editor-changed": (facts) => renderEditorChanged(facts),
+  "story-changed": (facts) => renderStoryChanged(facts),
 };
 
 /** A check-back's steer under a person gate: what still waits on them, and that this time asks them nothing. */

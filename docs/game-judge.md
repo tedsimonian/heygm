@@ -21,6 +21,7 @@ A plain small job waits to the end.
 One turn with no tools and no files, through the same bounded question as the other small asks (`QuestionTurns`):
 
 - the page's lines, numbered, as the base branch holds them, so a change cannot move its own goal; without a branch on this computer, as the commit the story starts from holds them;
+- what the person said must always stay true (`settledGame`, `docs/game-path.md`, "What every helper is told"), numbered before the page's lines;
 - what the person asked for this time, whose newer words win over a line;
 - the helper's story, the list of changed files, the changed lines cut to about 40,000 characters, and the rows of the game check.
 

@@ -21,8 +21,10 @@ import {
   withAppToolWords,
 } from "../axi/appToolWords";
 import { CONTRIBUTION_DELIVERY_WORDS } from "../forge";
+import { isFirstVersion } from "../game/firstVersion";
 import { GAME_NOTEBOOK_TOOL_NAME, renderBriefGameNotebook } from "../game/gameNotebookTool";
 import { gameNeighbours, newestGameChanges, renderGameChanges } from "../game/newestChanges";
+import { renderSettledGame, settledGame } from "../game/settledGame";
 import { renderBriefKnowledge, renderReferenceImport, savedKnowledge } from "../knowledge/context";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
 import type { MessageFile } from "../overflow";
@@ -158,6 +160,10 @@ export function briefCarriesPictures(
     }
   });
 }
+
+/** Whether a task changes a project, rather than answering or reading another's change. */
+const changes = (record: TaskRecord) =>
+  deliverableOf(record) === "change" && record.shape?.kind !== "review";
 
 /** What a brief reads of the supervisor beyond its options. */
 export type StudioBriefHost = {
@@ -510,7 +516,7 @@ export class StudioBrief {
     // A brief another task's turn filed for this one is read in this one's words.
     let base =
       plain && record?.intent
-        ? plainJobBrief(record.intent, this.projectFiles.get(record.repoId ?? "") ?? [])
+        ? plainJobBrief(record.intent)
         : await this.carryPreviousWork(taskId, record, renderKeptAppToolMentions(brief));
     // Whatever the brief was rendered from: a helper's follow-up has no
     // intent, and its tools follow the deliverable all the same.
@@ -723,15 +729,27 @@ export class StudioBrief {
       if (line) sections.push([line]);
       sections.push([renderReferenceImport()]);
     }
+    // The first version is made from these answers, which its own page points at.
+    if (
+      record &&
+      repoId &&
+      this.options.gameNotebook?.isGame(repoId) &&
+      changes(record) &&
+      !isFirstVersion(record)
+    ) {
+      const dir = this.options.repos.get(repoId)?.path;
+      const settled = dir && renderSettledGame(await settledGame(dir), { plain });
+      if (settled) sections.push([settled]);
+    }
     const storyPages = this.host.approvedStoryPages?.(taskId) ?? 0;
     // Only that there is a story, never its words: the helper reads the pages its work touches.
     if (storyPages > 0 && holds(STORY_TOOL_NAME)) sections.push([renderBriefStory(storyPages)]);
     const areas = await this.host.gameNotebookAreas?.(taskId);
     if (areas && holds(GAME_NOTEBOOK_TOOL_NAME)) sections.push([renderBriefGameNotebook(areas)]);
     // A plain job is told no more than the person said, and a review is handed its own difference.
-    if (areas && repoId && !plain && deliverable === "change" && record?.shape?.kind !== "review") {
-      const changes = await this.gameChanges(taskId, repoId);
-      if (changes) sections.push([changes]);
+    if (areas && repoId && !plain && record && changes(record)) {
+      const newest = await this.gameChanges(taskId, repoId);
+      if (newest) sections.push([newest]);
     }
     return joinParts([[base], ...sections], "\n\n");
   }

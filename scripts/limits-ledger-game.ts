@@ -26,6 +26,14 @@ export const GAME_LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   // The game's saved answers and pictures (docs/game-path.md); the answers cross
   // to the window whole on every read.
+  "src/core/game/settledGame.ts": {
+    MAX_BYTES: physical(
+      "a vision page or Roadmap file over 1 MiB adds no lines to a helper's brief; the person shortens it, and a helper can still open it",
+    ),
+    PROMISES_QUOTED_MAX: physical(
+      "longer lines are not copied into every brief; the brief sends the helper to game/concept.md, which holds them whole",
+    ),
+  },
   "src/core/game/gameNotebook.ts": {
     PAGE_MAX_BYTES: physical(
       "a page over 256 KiB is not read or written over, and the answer says so; a full page the app writes is far smaller, so the person takes out what was added by hand",

@@ -54,6 +54,7 @@ beforeEach(() => {
     nameOf: ({ id }) => id,
     recordUsage: () => {},
   });
+  told = [];
   story = new StoryService({
     store: new StoryStore(db),
     writer,
@@ -63,6 +64,8 @@ beforeEach(() => {
     ],
     task: (id) => (id === "t1" ? { title: "Build the bridge", status } : undefined),
     madeSince: () => made,
+    atWork: (id) => id === "t1" && status === "active",
+    tell: (taskId, facts) => told.push({ taskId, pages: facts.pages }),
     changed: () => {
       changes += 1;
     },
@@ -70,6 +73,8 @@ beforeEach(() => {
   });
 });
 afterEach(() => db.close());
+
+let told: { taskId: string; pages: string[] }[] = [];
 
 function add(draft: StoryContent, approve = true): string {
   const saved = story.savePage({ projectId: PROJECT, draft });
@@ -96,6 +101,28 @@ const says = (text: string, model = HIGH): QuestionTurn => ({
 });
 
 describe("approving", () => {
+  it("tells a helper at work that what it read is old, once and only then", () => {
+    status = "active";
+    const id = add(mara());
+    read({ action: "read", pages: ["Mara"] }, "t1");
+    const again = (body: string) => {
+      const { revision } = pageOf(id);
+      story.savePage({ projectId: PROJECT, page: { id, revision }, draft: { ...mara(), body } });
+      return story.approve(id, revision + 1);
+    };
+    // The same words approved again are no news, and neither is a draft.
+    story.approve(id, pageOf(id).revision);
+    expect(told).toEqual([]);
+    again("She lost both.");
+    expect(told).toEqual([{ taskId: "t1", pages: ["Mara Vell"] }]);
+    // Having read the newest words, it hears nothing until they change, nor once it is closed.
+    read({ action: "read", pages: ["Mara"] }, "t1");
+    story.approve(id, pageOf(id).revision);
+    status = "done";
+    again("She lost none.");
+    expect(told).toHaveLength(1);
+  });
+
   it("keeps the last approved version for helpers while the draft moves on", () => {
     const id = add(mara());
     const page = pageOf(id);

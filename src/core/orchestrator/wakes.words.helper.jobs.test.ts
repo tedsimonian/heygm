@@ -369,6 +369,14 @@ const CASES: WordsCases<HelperJobWakeKind> = {
         "Your program `powershell.exe -NoProfile -File hog.ps1` asked for more memory on Windows PC than the system allows your task's programs: together they use 9.57 GB, at the 9.60 GB memory ceiling that every task's programs share there. The system refused the request instead of letting it starve the app, so a program may now fail or end with an out-of-memory error. Your other programs and the app keep running. If a program is running away, end it; if the work needs this much memory, run less at once or wait for other programs to end, and say what you did in your next report. The app stopped nothing.",
     },
   ],
+  "story-changed": [
+    {
+      name: "the person approves new words for a page the helper read",
+      wake: { facts: { kind: "story-changed", pages: ["Mara Vell", "The pier"] } },
+      words:
+        'The person approved new words for story pages you read: "Mara Vell", "The pier". What you read is old: read them again with the story tool and bring your work in line. If nothing you do is affected, carry on.',
+    },
+  ],
   "editor-changed": [
     {
       name: "a change kept in the project's history",
