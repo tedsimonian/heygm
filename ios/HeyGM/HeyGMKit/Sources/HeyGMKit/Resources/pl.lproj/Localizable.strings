@@ -10892,7 +10892,7 @@
 "storyDealWho" = "Nocny strażnik, który nie może spać|Szefowa kuchni, która straciła smak|Kurier, który zawsze się spóźnia|Robot ogrodnik|Dwaj skłóceni bracia";
 "storyDone" = "Gotowe";
 "storyDraft" = "Szkic. Twój GM i jego pomocnicy nie widzą tej strony, dopóki jej nie zatwierdzisz.";
-"storyDraftPut" = "Umieść „%2$@” z mojej historii w %1$@. Słowa są zatwierdzone. Gdy to już będzie w grze, powiedz, gdzie gracze to spotkają.";
+"storyDraftPut" = "Umieść stronę „%2$@” z mojej historii w %1$@. To tylko nazwa strony. Oto zatwierdzone słowa: %3$@ Gracze mają spotkać te słowa, nie nazwę. Niech pomocnik najpierw przeczyta całą stronę w mojej historii. Gdy to już będzie w grze, powiedz, gdzie gracze to spotkają.";
 "storyEarlier" = "Wcześniej";
 "storyEdit" = "Edytuj";
 "storyEditDone" = "Gotowe";

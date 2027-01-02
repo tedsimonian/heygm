@@ -176,7 +176,7 @@
   "storyDealWho": "Un gardien de nuit qui ne dort plus|Une cheffe qui a perdu le goût|Un coursier toujours en retard|Un robot jardinier|Deux frères rivaux",
   "storyDone": "Terminé",
   "storyDraft": "Brouillon. Votre GM et ses assistants ne voient pas cette page tant que vous ne l’approuvez pas.",
-  "storyDraftPut": "Mets « {title} » de mon histoire dans {game}. J’ai approuvé les mots. Quand c’est fait, dis-moi où les joueurs le rencontrent.",
+  "storyDraftPut": "Mets la page « {title} » de mon histoire dans {game}. C’est seulement le nom de la page. Voici les mots que j’ai approuvés : {words} Les joueurs rencontrent ces mots, pas le nom. Demande à l’assistant de lire d’abord toute la page dans mon histoire. Quand c’est fait, dis-moi où les joueurs la rencontrent.",
   "storyEarlier": "Plus tôt",
   "storyEdit": "Modifier",
   "storyEditDone": "Modification terminée",

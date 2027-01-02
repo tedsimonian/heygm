@@ -11915,7 +11915,7 @@
     <string name="storyDealWho">眠れない夜警|味がわからなくなった料理人|いつも遅れる配達人|庭師のロボット|張り合うふたりの兄弟</string>
     <string name="storyDone">完了</string>
     <string name="storyDraft">下書きです。承認するまで、GM とヘルパーはこのページを見られません。</string>
-    <string name="storyDraftPut">私の物語の「%2$s」を%1$sに入れてください。文章は承認済みです。入ったら、プレイヤーがどこで出会うかを教えてください。</string>
+    <string name="storyDraftPut">私の物語のページ「%2$s」を%1$sに入れてください。これはページの名前です。承認した文章はこちらです：%3$sプレイヤーが出会うのは名前ではなく、この文章です。まずヘルパーに、物語のページ全体を読ませてください。入ったら、プレイヤーがどこで出会うかを教えてください。</string>
     <string name="storyEarlier">前へ</string>
     <string name="storyEdit">編集</string>
     <string name="storyEditDone">編集を終える</string>

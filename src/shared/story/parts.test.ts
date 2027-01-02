@@ -13,6 +13,7 @@ import {
   tiedTo,
   withChapter,
   withItemWords,
+  wordsToMeet,
 } from "./parts";
 import {
   EMPTY_SCENE,
@@ -174,5 +175,18 @@ describe("what is in the game", () => {
     expect(storyMovedOn(placed(1), letter)).toBe(true);
     expect(storyMovedOn(placed(2), { ...letter, draft: { ...draft, body: "Tobias." } })).toBe(true);
     expect(storyMovedOn({ placed: [] }, letter)).toBe(false);
+  });
+});
+
+describe("the words players meet", () => {
+  it("are what is said, and a speaker with nothing to say yet gives none", () => {
+    expect(wordsToMeet(scene("a", {}, "GRANDPA: ").draft)).toBe("");
+    expect(wordsToMeet(scene("a", {}, "Grandpa: \nThe sun sets.").draft)).toBe("The sun sets.");
+    expect(wordsToMeet(scene("a", { synopsis: "One race is left." }, "GRANDPA:").draft)).toBe(
+      "One race is left.",
+    );
+    expect(wordsToMeet(scene("a", { synopsis: "x" }, "GRANDPA: One more run.").draft)).toBe(
+      "GRANDPA: One more run.",
+    );
   });
 });

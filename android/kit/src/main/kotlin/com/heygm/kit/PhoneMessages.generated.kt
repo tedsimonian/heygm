@@ -11237,7 +11237,7 @@ object PhoneMessages {
     fun `storyDealWho`(): String = PhoneWords.format("storyDealWho", listOf())
     fun `storyDone`(): String = PhoneWords.format("storyDone", listOf())
     fun `storyDraft`(): String = PhoneWords.format("storyDraft", listOf())
-    fun `storyDraftPut`(`game`: String, `title`: String): String = PhoneWords.format("storyDraftPut", listOf(`game`, `title`))
+    fun `storyDraftPut`(`game`: String, `title`: String, `words`: String): String = PhoneWords.format("storyDraftPut", listOf(`game`, `title`, `words`))
     fun `storyEarlier`(): String = PhoneWords.format("storyEarlier", listOf())
     fun `storyEdit`(): String = PhoneWords.format("storyEdit", listOf())
     fun `storyEditDone`(): String = PhoneWords.format("storyEditDone", listOf())

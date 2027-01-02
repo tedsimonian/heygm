@@ -12595,7 +12595,7 @@
     <string name="storyDealWho">Un vigilante nocturno que no puede dormir|Una chef que perdió el gusto|Un mensajero que siempre llega tarde|Un robot jardinero|Dos hermanos rivales</string>
     <string name="storyDone">Listo</string>
     <string name="storyDraft">Borrador. Tu GM y sus ayudantes no ven esta página hasta que la apruebes.</string>
-    <string name="storyDraftPut">Pon «%2$s» de mi historia en %1$s. Aprobé las palabras. Cuando esté dentro, dime dónde lo encuentran los jugadores.</string>
+    <string name="storyDraftPut">Pon la página «%2$s» de mi historia en %1$s. Ese es solo el nombre de la página. Estas son las palabras que aprobé: %3$s Los jugadores encuentran estas palabras, no el nombre. Haz que el ayudante lea primero la página entera en mi historia. Cuando esté dentro, dime dónde la encuentran los jugadores.</string>
     <string name="storyEarlier">Antes</string>
     <string name="storyEdit">Editar</string>
     <string name="storyEditDone">Edición lista</string>

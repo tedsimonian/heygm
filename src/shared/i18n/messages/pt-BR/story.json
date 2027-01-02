@@ -176,7 +176,7 @@
   "storyDealWho": "Um vigia noturno que não consegue dormir|Uma chef que perdeu o paladar|Um entregador que sempre se atrasa|Um robô jardineiro|Dois irmãos rivais",
   "storyDone": "Pronto",
   "storyDraft": "Rascunho. Seu GM e os ajudantes só veem esta página depois que você aprovar.",
-  "storyDraftPut": "Coloque “{title}” da minha história em {game}. Aprovei as palavras. Quando estiver no jogo, diga onde os jogadores encontram isso.",
+  "storyDraftPut": "Coloque a página “{title}” da minha história em {game}. Esse é só o nome da página. Estas são as palavras que aprovei: {words} Os jogadores encontram essas palavras, não o nome. Peça ao ajudante para ler antes a página inteira na minha história. Quando estiver no jogo, diga onde os jogadores a encontram.",
   "storyEarlier": "Antes",
   "storyEdit": "Editar",
   "storyEditDone": "Edição pronta",

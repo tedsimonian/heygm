@@ -1,3 +1,4 @@
+import { scriptLines, scriptText } from "./script";
 import {
   STORY_PARTS,
   type StoryBook,
@@ -165,12 +166,25 @@ export const withItemWords = (draft: StoryContent, text: string): StoryContent =
       : [{ text, tells: "", wrong: false }],
 });
 
-/** Whether a page says something players can meet: a script, or words to read. */
-export function hasWords({ kind, body, scene, clues }: StoryContent): boolean {
-  const said = (text: string) => text.trim() !== "";
-  if (scene) return said(body) || said(scene.synopsis) || scene.beats.some(said);
-  return kind === "item" ? clues.some(({ text }) => said(text)) : said(body);
+/**
+ * What a page gives players to meet: a script, or else what happens, and the
+ * words on an item. A line with a speaker and nothing said yet counts for nothing.
+ */
+export function wordsToMeet({ kind, body, scene, clues }: StoryContent): string {
+  const said = (texts: readonly string[]) =>
+    texts
+      .map((text) => text.trim())
+      .filter((text) => text !== "")
+      .join("\n");
+  if (kind === "item") return said(clues.map(({ text }) => text));
+  if (!scene) return body.trim();
+  const script = scriptLines(body, () => false).filter(
+    (one) => one.text.trim() !== "" && !/^[^\s:][^:]*:$/.test(one.text.trim()),
+  );
+  return scriptText(script).trim() || said([scene.synopsis, ...scene.beats]);
 }
+
+export const hasWords = (draft: StoryContent): boolean => wordsToMeet(draft) !== "";
 
 /** How far a piece of the story is on its way into the game. */
 export type StoryStage = "idea" | "ready" | "asked" | "building" | "in";

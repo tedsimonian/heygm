@@ -10596,7 +10596,7 @@
   {"said":{"m":"storyDealWho"},"words":"A night guard who cannot sleep|A chef who lost their taste|A courier who is always late|A robot gardener|Two rival brothers"},
   {"said":{"m":"storyDone"},"words":"Done"},
   {"said":{"m":"storyDraft"},"words":"Draft. Your GM and its helpers cannot see this page until you approve it."},
-  {"said":{"m":"storyDraftPut","a":{"game":"‹game›","title":"‹title›"}},"words":"Put “‹title›” from my story into ‹game›. I approved the words. When it is in, say where players meet it."},
+  {"said":{"m":"storyDraftPut","a":{"game":"‹game›","title":"‹title›","words":"‹words›"}},"words":"Put the page “‹title›” from my story into ‹game›. That is only the name of the page. These are the words I approved: ‹words› Players meet these words, not the name. Have the helper read the whole page in my story first. When it is in, say where players meet it."},
   {"said":{"m":"storyEarlier"},"words":"Earlier"},
   {"said":{"m":"storyEdit"},"words":"Edit"},
   {"said":{"m":"storyEditDone"},"words":"Done editing"},

@@ -13615,7 +13615,7 @@
     <string name="storyDealWho">حارس ليلي لا يستطيع النوم|طاهية فقدت حاسة التذوق|ساعٍ يتأخر دائمًا|روبوت بستاني|أخوان متنافسان</string>
     <string name="storyDone">تم</string>
     <string name="storyDraft">مسودة. لا يرى GM ومساعدوه هذه الصفحة حتى تعتمدها.</string>
-    <string name="storyDraftPut">ضع «%2$s» من قصتي في %1$s. وافقتُ على الكلمات. عندما يصبح فيها، أخبرني أين يلتقي به اللاعبون.</string>
+    <string name="storyDraftPut">ضع صفحة «%2$s» من قصتي في %1$s. هذا اسم الصفحة فقط. هذه هي الكلمات التي وافقتُ عليها: %3$s يلتقي اللاعبون بهذه الكلمات، لا بالاسم. اجعل المساعد يقرأ الصفحة كاملة في قصتي أولًا. عندما تصبح فيها، أخبرني أين يلتقي بها اللاعبون.</string>
     <string name="storyEarlier">أبكر</string>
     <string name="storyEdit">تعديل</string>
     <string name="storyEditDone">انتهى التعديل</string>

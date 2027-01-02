@@ -12595,7 +12595,7 @@
     <string name="storyDealWho">Un gardien de nuit qui ne dort plus|Une cheffe qui a perdu le goût|Un coursier toujours en retard|Un robot jardinier|Deux frères rivaux</string>
     <string name="storyDone">Terminé</string>
     <string name="storyDraft">Brouillon. Votre GM et ses assistants ne voient pas cette page tant que vous ne l’approuvez pas.</string>
-    <string name="storyDraftPut">Mets « %2$s » de mon histoire dans %1$s. J’ai approuvé les mots. Quand c’est fait, dis-moi où les joueurs le rencontrent.</string>
+    <string name="storyDraftPut">Mets la page « %2$s » de mon histoire dans %1$s. C’est seulement le nom de la page. Voici les mots que j’ai approuvés : %3$s Les joueurs rencontrent ces mots, pas le nom. Demande à l’assistant de lire d’abord toute la page dans mon histoire. Quand c’est fait, dis-moi où les joueurs la rencontrent.</string>
     <string name="storyEarlier">Plus tôt</string>
     <string name="storyEdit">Modifier</string>
     <string name="storyEditDone">Modification terminée</string>

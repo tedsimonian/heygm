@@ -11231,7 +11231,7 @@ storyDealWhere
 storyDealWho		
 storyDone		
 storyDraft		
-storyDraftPut	game,title	
+storyDraftPut	game,title,words	
 storyEarlier		
 storyEdit		
 storyEditDone		

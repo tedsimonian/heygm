@@ -12935,7 +12935,7 @@
     <string name="storyDealWho">Noční hlídač, který nemůže spát|Kuchařka, která ztratila chuť|Kurýr, který vždy přijde pozdě|Robotický zahradník|Dva znepřátelení bratři</string>
     <string name="storyDone">Hotovo</string>
     <string name="storyDraft">Koncept. Váš GM a jeho pomocníci tuto stránku neuvidí, dokud ji neschválíte.</string>
-    <string name="storyDraftPut">Dej „%2$s“ z mého příběhu do hry %1$s. Slova jsou schválená. Až to tam bude, řekni, kde na to hráči narazí.</string>
+    <string name="storyDraftPut">Dej stránku „%2$s“ z mého příběhu do hry %1$s. To je jen název stránky. Tohle jsou schválená slova: %3$s Hráči potkají tato slova, ne název. Ať si pomocník nejdřív přečte celou stránku v mém příběhu. Až to tam bude, řekni, kde na to hráči narazí.</string>
     <string name="storyEarlier">Dřív</string>
     <string name="storyEdit">Upravit</string>
     <string name="storyEditDone">Hotovo</string>

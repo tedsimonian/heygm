@@ -85,6 +85,8 @@ test("a story starts with a person, holds together and goes into the game", asyn
       await pressKey(screen.locator(`[data-story-item="${scene?.id}"]`), "Enter");
       await press(m.storyWriteIt());
       await press(m.storySays({ name: SAID.who }));
+      // Somebody who says nothing yet gives the game no words.
+      await expect(screen.locator("[data-story-put]")).toHaveCount(0);
       await typeInto(asks(m.storyLineWords({ name: SAID.who.toUpperCase() })), "Who put them out?");
       const put = screen.locator("[data-story-put]");
       await expect(screen.getByText(m.storyPutAlso({ names: SAID.who }))).toBeVisible();
@@ -93,6 +95,7 @@ test("a story starts with a person, holds together and goes into the game", asyn
         .poll(() => book().pages.map(({ approved }) => approved?.version))
         .toEqual([1, 1]);
       await expect(bubbleWords(yourBubble(page))).toContainText(SAID.first);
+      await expect(bubbleWords(yourBubble(page))).toContainText("Who put them out?");
       await runFromSearch(app, page, "story.open");
       await pressKey(screen.getByRole("radio", { name: m.storyPlan(), exact: true }), "ArrowLeft");
       await expect(screen.locator('[data-story-met="asked"]')).toContainText(SAID.first);

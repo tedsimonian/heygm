@@ -12255,7 +12255,7 @@
     <string name="storyDealWho">Ein Nachtwächter, der nicht schlafen kann|Eine Köchin, die nichts mehr schmeckt|Ein Bote, der immer zu spät kommt|Ein Roboter, der gärtnert|Zwei verfeindete Brüder</string>
     <string name="storyDone">Fertig</string>
     <string name="storyDraft">Entwurf. Dein GM und seine Helfer sehen diese Seite erst, wenn du sie freigibst.</string>
-    <string name="storyDraftPut">Setze „%2$s“ aus meiner Geschichte in %1$s ein. Ich habe die Worte freigegeben. Wenn es drin ist, sag mir, wo Spieler ihm begegnen.</string>
+    <string name="storyDraftPut">Setze die Seite „%2$s“ aus meiner Geschichte in %1$s ein. Das ist nur der Name der Seite. Das sind die Worte, die ich freigegeben habe: %3$s Spieler begegnen diesen Worten, nicht dem Namen. Lass den Helfer zuerst die ganze Seite in meiner Geschichte lesen. Wenn es drin ist, sag mir, wo Spieler ihr begegnen.</string>
     <string name="storyEarlier">Früher</string>
     <string name="storyEdit">Bearbeiten</string>
     <string name="storyEditDone">Fertig</string>

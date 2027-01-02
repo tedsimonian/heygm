@@ -10892,7 +10892,7 @@
 "storyDealWho" = "Một bảo vệ đêm không ngủ được|Một đầu bếp đã mất vị giác|Một người đưa thư luôn đến muộn|Một robot làm vườn|Hai anh em đối đầu";
 "storyDone" = "Xong";
 "storyDraft" = "Bản nháp. GM của bạn và các trợ thủ chưa thấy trang này cho đến khi bạn duyệt.";
-"storyDraftPut" = "Hãy đưa “%2$@” từ câu chuyện của tôi vào %1$@. Tôi đã duyệt phần chữ. Khi xong, hãy cho biết người chơi gặp nó ở đâu.";
+"storyDraftPut" = "Hãy đưa trang “%2$@” từ câu chuyện của tôi vào %1$@. Đó chỉ là tên trang. Đây là phần chữ tôi đã duyệt: %3$@ Người chơi gặp phần chữ này, không phải tên trang. Hãy để trợ thủ đọc cả trang trong câu chuyện của tôi trước. Khi xong, hãy cho biết người chơi gặp nó ở đâu.";
 "storyEarlier" = "Sớm hơn";
 "storyEdit" = "Sửa";
 "storyEditDone" = "Sửa xong";

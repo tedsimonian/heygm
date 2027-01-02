@@ -12935,7 +12935,7 @@
     <string name="storyDealWho">Nocny strażnik, który nie może spać|Szefowa kuchni, która straciła smak|Kurier, który zawsze się spóźnia|Robot ogrodnik|Dwaj skłóceni bracia</string>
     <string name="storyDone">Gotowe</string>
     <string name="storyDraft">Szkic. Twój GM i jego pomocnicy nie widzą tej strony, dopóki jej nie zatwierdzisz.</string>
-    <string name="storyDraftPut">Umieść „%2$s” z mojej historii w %1$s. Słowa są zatwierdzone. Gdy to już będzie w grze, powiedz, gdzie gracze to spotkają.</string>
+    <string name="storyDraftPut">Umieść stronę „%2$s” z mojej historii w %1$s. To tylko nazwa strony. Oto zatwierdzone słowa: %3$s Gracze mają spotkać te słowa, nie nazwę. Niech pomocnik najpierw przeczyta całą stronę w mojej historii. Gdy to już będzie w grze, powiedz, gdzie gracze to spotkają.</string>
     <string name="storyEarlier">Wcześniej</string>
     <string name="storyEdit">Edytuj</string>
     <string name="storyEditDone">Gotowe</string>

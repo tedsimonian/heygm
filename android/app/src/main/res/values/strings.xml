@@ -12255,7 +12255,7 @@
     <string name="storyDealWho">A night guard who cannot sleep|A chef who lost their taste|A courier who is always late|A robot gardener|Two rival brothers</string>
     <string name="storyDone">Done</string>
     <string name="storyDraft">Draft. Your GM and its helpers cannot see this page until you approve it.</string>
-    <string name="storyDraftPut">Put “%2$s” from my story into %1$s. I approved the words. When it is in, say where players meet it.</string>
+    <string name="storyDraftPut">Put the page “%2$s” from my story into %1$s. That is only the name of the page. These are the words I approved: %3$s Players meet these words, not the name. Have the helper read the whole page in my story first. When it is in, say where players meet it.</string>
     <string name="storyEarlier">Earlier</string>
     <string name="storyEdit">Edit</string>
     <string name="storyEditDone">Done editing</string>

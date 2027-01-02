@@ -34,7 +34,7 @@ export function PutInGame({
     setBusy(true);
     setFailed(false);
     try {
-      setFailed(!(await putInGame(desk, saves, page)));
+      setFailed(!(await putInGame(desk, saves, page, line)));
     } catch {
       setFailed(true);
     } finally {

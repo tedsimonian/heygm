@@ -1,6 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { StoryCards } from "@shared/story/card";
-import { type StoryStop, type storyTies, withChapter } from "@shared/story/parts";
+import { type StoryStop, type storyTies, withChapter, wordsToMeet } from "@shared/story/parts";
 import {
   pageText,
   type StoryBook,
@@ -10,7 +10,7 @@ import {
   storyPageState,
 } from "@shared/story/types";
 import { createContext, useContext } from "react";
-import { askGm } from "../game/gamePathStore";
+import { askGm, ownLines } from "../game/gamePathStore";
 import type { AskStart } from "./Ask";
 import { changeOutline, type Saves, saveAll } from "./saves";
 
@@ -21,7 +21,7 @@ export type StoryView = "plan" | "write" | "read" | "game";
 /** What every view of the story reads and can do (docs/story.md, "The screen"). */
 export type Desk = {
   book: StoryBook;
-  /** The game's name, as the person's list of projects has it. */
+  /** The game by its own title, with its project's name beside it where that is another one. */
   game: string;
   cards: StoryCards;
   parts: readonly StoryPartId[];
@@ -86,11 +86,16 @@ export const alsoApproved = (desk: Pick<Desk, "ties">, page: StoryPage): StoryPa
   );
 };
 
-/** Approves a page with who and where it is about, and asks the GM to put it in the game. */
+/** How much of a page goes into the message itself; the rest stays on the page, which the helper reads. */
+const WORDS_SENT = 1_500;
+
+/** Approves a page with who and where it is about, and asks the GM to put its words in the game. */
 export async function putInGame(
   { book, game, ties }: Pick<Desk, "book" | "game" | "ties">,
   saves: Saves,
   page: StoryPage,
+  /** One line of a person's, in place of their page. */
+  line?: string,
 ): Promise<boolean> {
   if (!(await saveAll(saves))) return false;
   const { story } = window.heygm;
@@ -102,6 +107,16 @@ export async function putInGame(
     pages: pages.map(({ id, revision }) => ({ id, revision })),
     ask: [page.id],
   });
-  if (saved) askGm(m.storyDraftPut({ title: page.draft.title, game }));
+  if (saved) {
+    const { draft } = now.get(page.id) ?? page;
+    const words = line ?? wordsToMeet(draft);
+    askGm(
+      m.storyDraftPut({
+        title: draft.title,
+        game,
+        words: ownLines(words.length > WORDS_SENT ? `${words.slice(0, WORDS_SENT)}…` : words),
+      }),
+    );
+  }
   return saved;
 }

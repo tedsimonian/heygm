@@ -10892,7 +10892,7 @@
 "storyDealWho" = "Ein Nachtwächter, der nicht schlafen kann|Eine Köchin, die nichts mehr schmeckt|Ein Bote, der immer zu spät kommt|Ein Roboter, der gärtnert|Zwei verfeindete Brüder";
 "storyDone" = "Fertig";
 "storyDraft" = "Entwurf. Dein GM und seine Helfer sehen diese Seite erst, wenn du sie freigibst.";
-"storyDraftPut" = "Setze „%2$@“ aus meiner Geschichte in %1$@ ein. Ich habe die Worte freigegeben. Wenn es drin ist, sag mir, wo Spieler ihm begegnen.";
+"storyDraftPut" = "Setze die Seite „%2$@“ aus meiner Geschichte in %1$@ ein. Das ist nur der Name der Seite. Das sind die Worte, die ich freigegeben habe: %3$@ Spieler begegnen diesen Worten, nicht dem Namen. Lass den Helfer zuerst die ganze Seite in meiner Geschichte lesen. Wenn es drin ist, sag mir, wo Spieler ihr begegnen.";
 "storyEarlier" = "Früher";
 "storyEdit" = "Bearbeiten";
 "storyEditDone" = "Fertig";

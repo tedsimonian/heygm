@@ -177,7 +177,7 @@
   "storyDealWho": "Noční hlídač, který nemůže spát|Kuchařka, která ztratila chuť|Kurýr, který vždy přijde pozdě|Robotický zahradník|Dva znepřátelení bratři",
   "storyDone": "Hotovo",
   "storyDraft": "Koncept. Váš GM a jeho pomocníci tuto stránku neuvidí, dokud ji neschválíte.",
-  "storyDraftPut": "Dej „{title}“ z mého příběhu do hry {game}. Slova jsou schválená. Až to tam bude, řekni, kde na to hráči narazí.",
+  "storyDraftPut": "Dej stránku „{title}“ z mého příběhu do hry {game}. To je jen název stránky. Tohle jsou schválená slova: {words} Hráči potkají tato slova, ne název. Ať si pomocník nejdřív přečte celou stránku v mém příběhu. Až to tam bude, řekni, kde na to hráči narazí.",
   "storyEarlier": "Dřív",
   "storyEdit": "Upravit",
   "storyEditDone": "Hotovo",

@@ -77,7 +77,7 @@ An empty stop says so and offers to fill it.
 ### In your game
 
 Each piece of the story stands at one of five stages: an idea, ready, asked for, being built, or in the game (`storyStage`, `src/shared/story/parts.ts`).
-"Put it in your game" approves the piece with who and where it is about, says so beside the button, and asks the GM at once (`gm:story:pages:build`, `putInGame` in `src/renderer/src/story/desk.ts`).
+"Put it in your game" approves the piece with who and where it is about, says so beside the button, and asks the GM at once, with the words themselves in the message (`gm:story:pages:build`, `putInGame` in `src/renderer/src/story/desk.ts`).
 A helper says where its work put a page with the `story` tool's `placed`: the place in a few plain words, which lines, and a picture from the game's own files.
 It counts as being built until that task's work lands, and a dropped task's places are not shown.
 When the page is approved again later, the piece says that the game still has the older words.

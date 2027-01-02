@@ -84,6 +84,8 @@ const OWN_WAY_OUT: readonly StoryPlace["at"][] = ["ask", "paste", "deal", "parts
  */
 export function StoryScreen() {
   const [shelf, setShelf] = useState<StoryShelf | null>(null);
+  /** What each game calls itself, by its project. */
+  const [titles, setTitles] = useState<ReadonlyMap<string, string>>(new Map());
   const [writer, setWriter] = useState<StoryWriterView | null>(null);
   const [projectId, setProjectId] = useState<string | null>(lastStory);
   const [book, setBook] = useState<StoryBook | null>(null);
@@ -146,6 +148,14 @@ export function StoryScreen() {
     return window.heygm.story.onChange(() => void read().catch(() => {}));
   }, [read]);
 
+  useEffect(() => {
+    window.heygm.game.list().then(
+      (games) => setTitles(new Map(games.map(({ repoId, name }) => [repoId, name]))),
+      // Without the titles, a game goes by its project's name.
+      () => {},
+    );
+  }, []);
+
   const shown = book?.projectId === chosen ? book : null;
   const problems = useMemo(
     () =>
@@ -159,7 +169,9 @@ export function StoryScreen() {
         : [],
     [shown],
   );
-  const game = shelf?.books.find((held) => held.projectId === chosen)?.projectName ?? "";
+  const project = shelf?.books.find((held) => held.projectId === chosen)?.projectName ?? "";
+  const title = titles.get(chosen ?? "") || project;
+  const game = title === project ? title : `${title} (${project})`;
 
   const go = async (next: readonly StoryPlace[], then?: () => void) => {
     if (!(await saveAll(saves))) return;
@@ -538,7 +550,7 @@ export function StoryScreen() {
                 >
                   {shelf.books.map((one) => (
                     <option key={one.projectId} value={one.projectId}>
-                      {one.projectName}
+                      {titles.get(one.projectId) || one.projectName}
                     </option>
                   ))}
                 </select>

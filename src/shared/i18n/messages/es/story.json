@@ -176,7 +176,7 @@
   "storyDealWho": "Un vigilante nocturno que no puede dormir|Una chef que perdió el gusto|Un mensajero que siempre llega tarde|Un robot jardinero|Dos hermanos rivales",
   "storyDone": "Listo",
   "storyDraft": "Borrador. Tu GM y sus ayudantes no ven esta página hasta que la apruebes.",
-  "storyDraftPut": "Pon «{title}» de mi historia en {game}. Aprobé las palabras. Cuando esté dentro, dime dónde lo encuentran los jugadores.",
+  "storyDraftPut": "Pon la página «{title}» de mi historia en {game}. Ese es solo el nombre de la página. Estas son las palabras que aprobé: {words} Los jugadores encuentran estas palabras, no el nombre. Haz que el ayudante lea primero la página entera en mi historia. Cuando esté dentro, dime dónde la encuentran los jugadores.",
   "storyEarlier": "Antes",
   "storyEdit": "Editar",
   "storyEditDone": "Edición lista",

@@ -10892,7 +10892,7 @@
 "storyDealWho" = "A night guard who cannot sleep|A chef who lost their taste|A courier who is always late|A robot gardener|Two rival brothers";
 "storyDone" = "Done";
 "storyDraft" = "Draft. Your GM and its helpers cannot see this page until you approve it.";
-"storyDraftPut" = "Put “%2$@” from my story into %1$@. I approved the words. When it is in, say where players meet it.";
+"storyDraftPut" = "Put the page “%2$@” from my story into %1$@. That is only the name of the page. These are the words I approved: %3$@ Players meet these words, not the name. Have the helper read the whole page in my story first. When it is in, say where players meet it.";
 "storyEarlier" = "Earlier";
 "storyEdit" = "Edit";
 "storyEditDone" = "Done editing";

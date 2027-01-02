@@ -11915,7 +11915,7 @@
     <string name="storyDealWho">睡不著的夜班警衛|失去味覺的廚師|總是遲到的信差|機器人園丁|一對敵對的兄弟</string>
     <string name="storyDone">完成</string>
     <string name="storyDraft">草稿。在你核准之前，你的 GM 和幫手看不到這一頁。</string>
-    <string name="storyDraftPut">把我故事裡的「%2$s」放進%1$s。文字我已經核准。放好後，告訴我玩家在哪裡遇到它。</string>
+    <string name="storyDraftPut">把我故事裡的頁面「%2$s」放進%1$s。這只是頁面的名字。這是我核准的文字：%3$s玩家遇到的是這些文字，不是名字。請讓幫手先讀完我故事裡的整個頁面。放好後，告訴我玩家在哪裡遇到它。</string>
     <string name="storyEarlier">提前</string>
     <string name="storyEdit">編輯</string>
     <string name="storyEditDone">完成編輯</string>

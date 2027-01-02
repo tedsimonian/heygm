@@ -11915,7 +11915,7 @@
     <string name="storyDealWho">잠들지 못하는 야간 경비원|맛을 잃어버린 요리사|늘 늦는 배달원|정원사 로봇|서로 겨루는 두 형제</string>
     <string name="storyDone">완료</string>
     <string name="storyDraft">초안이에요. 승인하기 전에는 GM과 도우미들이 이 페이지를 볼 수 없어요.</string>
-    <string name="storyDraftPut">내 이야기의 “%2$s”을(를) %1$s에 넣어 줘. 글은 승인했어. 들어가면 플레이어가 어디서 만나는지 알려 줘.</string>
+    <string name="storyDraftPut">내 이야기의 “%2$s” 페이지를 %1$s에 넣어 줘. 그건 페이지 이름일 뿐이야. 내가 승인한 글은 이거야: %3$s 플레이어는 이름이 아니라 이 글을 만나. 도우미가 먼저 내 이야기에서 페이지 전체를 읽게 해 줘. 들어가면 플레이어가 어디서 만나는지 알려 줘.</string>
     <string name="storyEarlier">앞으로</string>
     <string name="storyEdit">편집</string>
     <string name="storyEditDone">편집 완료</string>

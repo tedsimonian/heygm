@@ -11237,7 +11237,7 @@ public enum PhoneMessages {
     public static func `storyDealWho`() -> String { PhoneWords.format("storyDealWho", []) }
     public static func `storyDone`() -> String { PhoneWords.format("storyDone", []) }
     public static func `storyDraft`() -> String { PhoneWords.format("storyDraft", []) }
-    public static func `storyDraftPut`(`game`: String, `title`: String) -> String { PhoneWords.format("storyDraftPut", [`game`, `title`]) }
+    public static func `storyDraftPut`(`game`: String, `title`: String, `words`: String) -> String { PhoneWords.format("storyDraftPut", [`game`, `title`, `words`]) }
     public static func `storyEarlier`() -> String { PhoneWords.format("storyEarlier", []) }
     public static func `storyEdit`() -> String { PhoneWords.format("storyEdit", []) }
     public static func `storyEditDone`() -> String { PhoneWords.format("storyEditDone", []) }
@@ -23663,7 +23663,7 @@ extension PhoneWords {
         "storyDealWho": [],
         "storyDone": [],
         "storyDraft": [],
-        "storyDraftPut": ["game", "title"],
+        "storyDraftPut": ["game", "title", "words"],
         "storyEarlier": [],
         "storyEdit": [],
         "storyEditDone": [],
