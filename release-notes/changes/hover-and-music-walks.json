@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "hover-and-music-walks",
+      "reason": "Only our own test changes: the walks of the music and of the summaries beside side panels follow the new settings pages and the new board, and a check of what a computer keeps no longer trips over a file that is being replaced."
+    }
+  ]
+}

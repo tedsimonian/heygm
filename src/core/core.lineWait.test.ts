@@ -132,7 +132,7 @@ it("serves one heavy-run wait and bounds the same hold from its admission once i
       title: "Run the desktop checks",
       status: "idle",
       startPolicy: "on-request",
-      branch: "inf/desktop-checks",
+      branch: "heygm/desktop-checks",
       sessionFile: join(dir, "desktop-checks.jsonl"),
     });
     // The line waits only with the System resource scheduler on, off by default (docs/heavy-runs.md).
@@ -162,7 +162,7 @@ it("serves one heavy-run wait and bounds the same hold from its admission once i
     const served = "with a heavy run waiting over 30 minutes in the line can move";
     await waitFor(() => segments(served).length === 1, 20_000);
     expect(segments(served)[0]).toContain(
-      "Call heygm-task-axi move only on the captain's ask, with the destination's moveTo as computer and from_card line-move-home; for each task their choice keeps here, call heygm-task-axi move with stay_from line-move-home.",
+      "Call heygm-task-axi move only on the user's ask, with the destination's moveTo as computer and from_card line-move-home; for each task their choice keeps here, call heygm-task-axi move with stay_from line-move-home.",
     );
     const facts = JSON.parse(segments(served)[0]?.split("\nFacts: ")[1] ?? "null");
     // INF-16813 part quiet-line-wakes: the wake names what can move, never the run it rode on,

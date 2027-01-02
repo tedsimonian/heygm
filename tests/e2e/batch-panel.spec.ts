@@ -131,7 +131,7 @@ async function launchHeld({
       title: CHANGES[id],
       repoId: REPO,
       repoDir,
-      branch: `inf/${id}`,
+      branch: `heygm/${id}`,
       status: "idle",
       startPolicy: "on-request",
     }).key;
@@ -151,7 +151,7 @@ async function launchHeld({
             host: "github.com",
             owner: "o",
             name: "meterlab",
-            branch: `inf/${id}`,
+            branch: `heygm/${id}`,
             delivery: "direct-pr",
             method: "squash",
           },
@@ -170,7 +170,7 @@ async function launchHeld({
       title: "Repair the held batch",
       repoId: REPO,
       repoDir,
-      branch: "inf/repair",
+      branch: "heygm/repair",
       status: "idle",
       startPolicy: "on-request",
       outcome: REPAIR_REPORT,
@@ -191,7 +191,7 @@ async function launchHeld({
             host: "github.com",
             owner: "o",
             name: "meterlab",
-            branch: "inf/repair",
+            branch: "heygm/repair",
             delivery: "direct-pr",
             method: "squash",
           },
@@ -218,7 +218,7 @@ async function launchHeld({
     });
   const change = (id: Change) => ({
     taskId: `t-${id}`,
-    branch: `inf/${id}`,
+    branch: `heygm/${id}`,
     head: HEADS[id],
     title: CHANGES[id],
     body: "",
@@ -240,7 +240,7 @@ async function launchHeld({
           ? [
               {
                 taskId: "t-repair",
-                branch: "inf/repair",
+                branch: "heygm/repair",
                 head: FIX_HEAD,
                 title: "Repair the held batch",
                 body: "",
@@ -294,7 +294,7 @@ async function launchHeld({
                           { ...change("export"), commit: HEAD },
                           {
                             taskId: "t-repair",
-                            branch: "inf/repair",
+                            branch: "heygm/repair",
                             head: FIX_HEAD,
                             title: "Repair the held batch",
                             body: "",
@@ -413,7 +413,7 @@ test("the Batches panel shows a held batch, its line and its last day, and point
       ).toBeFocused();
     });
 
-    await test.step("Enter on Open in Settings opens the held batch in Settings → Projects", async () => {
+    await test.step("Enter on Open in Settings opens the held batch in Settings → Games and tools", async () => {
       const answer = body.locator('[data-batches-stop="answer:repo-meterlab"]');
       // The panel's frame stays, folded away behind Settings (outside request #2080).
       await pressKey(answer, "Enter");

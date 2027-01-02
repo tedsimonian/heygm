@@ -519,7 +519,7 @@ describe("a call's turns", () => {
       ...speech(14_610, 14_990, 15_100, 15_790),
       { at: 16_280, kind: "taken", item: "i2" },
       { at: 16_690, kind: "reply-start", reply: "r6" },
-      { at: 16_700, kind: "said", text: "Sounds good, captain." },
+      { at: 16_700, kind: "said", text: "Sounds good, user." },
       { at: 16_850, kind: "heard", item: "i2", text: "Great, that's all." },
     ]);
     expect(turns.map((turn) => [turn.words.map((word) => word.text), turn.voice])).toEqual([
@@ -531,7 +531,7 @@ describe("a call's turns", () => {
           ended: "done",
         },
       ],
-      [["Great, that's all."], { reply: "r6", text: "Sounds good, captain." }],
+      [["Great, that's all."], { reply: "r6", text: "Sounds good, user." }],
     ]);
   });
 

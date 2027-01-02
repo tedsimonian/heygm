@@ -66,7 +66,7 @@ const cadenceCase = (n: number): ProgressCase => ({
       status: "done",
       autonomy: false,
       blocked_by: [],
-      outcome: "Use the captain's words in the supplied brief. No extra change is approved.",
+      outcome: "Use the user's words in the supplied brief. No extra change is approved.",
     },
     BUILD: {
       task_id: "BUILD",

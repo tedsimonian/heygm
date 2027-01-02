@@ -18,7 +18,7 @@ import { TakeOverCopyLines, TakeOverRowView, useTakeOver } from "./TakeOverSecti
 
 /**
  * Settings -> Devices' first section (design skill
- * `components/devices/DevicesTab`, "Your first mates"; docs/view.md,
+ * `components/devices/DevicesTab`, "Your GMs"; docs/view.md,
  * "Several first mates"): each first mate this computer keeps, with Switch on
  * every one the window does not show, saying why when a switch was refused,
  * and Leave on every one that is another computer's, shown or not, Take

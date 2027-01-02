@@ -30,7 +30,7 @@ function wearing(look: Appearance, id: string, base: Appearance["theme"]): Appea
   return { ...look, theme: base, colorTheme: id };
 }
 
-/** Settings → Appearance's Theme row as the first mate's line (primitives/app-actions.md). */
+/** Settings → Appearance's Theme row as the first mate's line (docs/primitives/app-actions.md). */
 export const themeLines = {
   theme: {
     fields: ["theme", "colorTheme"],
@@ -40,7 +40,7 @@ export const themeLines = {
     current: "inf:settings:appearance:get",
     value: themeChoiceSchema,
     // i18n-exempt: served to the first mate, a model, never shown
-    line: `The window's color theme when asked, preserving size, window wash and crew model names: dark, light, a built-in theme by its id (${BUILT_IN_THEME_IDS.map((id) => `${id} for ${BUILT_IN_THEMES[id].name}`).join(", ")}), or one of the person's own by its id (own-theme). A theme changes colors only. Each computer's window keeps its own; the phone keeps its own Theme setting.`,
+    line: `The window's color theme when asked, preserving size, window wash and helper model names: dark, light, a built-in theme by its id (${BUILT_IN_THEME_IDS.map((id) => `${id} for ${BUILT_IN_THEMES[id].name}`).join(", ")}), or one of the person's own by its id (own-theme). A theme changes colors only. Each computer's window keeps its own; the phone keeps its own Theme setting.`,
     // A color theme saves its base as the theme, so whatever knows only Dark and Light follows it.
     toRequest: (v, c) => {
       const { colorTheme: _was, ...look } = c as Appearance;

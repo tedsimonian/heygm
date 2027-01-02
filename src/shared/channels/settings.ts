@@ -141,7 +141,7 @@ export const settingsChannels = {
   },
   // The captain's presentation choices, held by the core so a fresh window
   // profile cannot forget them (src/shared/preferences.ts).
-  // The first mate's show-settings (primitives/app-actions.md): the
+  // The first mate's show-settings (docs/primitives/app-actions.md): the
   // captain's window opens Settings on the section and item, as a panel's
   // point.openSettings does, and nothing is stored.
   "inf:settings:show": {
@@ -224,7 +224,7 @@ export const settingsChannels = {
     request: z.tuple([z.strictObject({ grouping: crewGroupingSchema })]),
     response: z.strictObject({ grouping: crewGroupingSchema }),
   },
-  // The settings a panel reads (`settings.current`, primitives/live-reads.md):
+  // The settings a panel reads (`settings.current`, docs/primitives/live-reads.md):
   // each named line's panel value, by name, and never a line without one.
   "inf:settings:current": {
     effect: "read",

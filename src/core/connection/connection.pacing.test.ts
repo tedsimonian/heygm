@@ -25,7 +25,7 @@ function heavyCard(bytes: number) {
     title: "The season's harbour log",
     author: "firstmate",
     priority: 15,
-    meta: "First mate",
+    meta: "GM",
     body: line.repeat(Math.ceil(bytes / line.length)),
     actions: [],
     status: "ready",

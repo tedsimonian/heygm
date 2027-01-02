@@ -554,7 +554,7 @@ describe.runIf(QUIET_LOOK_LIVE)("the quiet look on a real Claude crewmate, on th
           id: runId,
           name: "Checks",
           headSha: head,
-          branch: "inf/release-change",
+          branch: "heygm/release-change",
           attempt: 1,
           status: done ? "completed" : "in_progress",
           conclusion: done ? "success" : null,
@@ -765,7 +765,7 @@ describe.runIf(QUIET_LOOK_LIVE)("the quiet look on a real Claude crewmate, on th
             [
               wait === "checks"
                 ? "Your change is pushed and its checks run; the app watches them and wakes you when they finish. End your turn now and wait for that wake."
-                : "The first mate holds this task until the current batch lands; the app wakes you then. End your turn now and wait for that wake.",
+                : "The GM holds this task until the current batch lands; the app wakes you then. End your turn now and wait for that wake.",
               notes(4000),
             ].join("\n\n"),
           ),
@@ -832,7 +832,7 @@ describe.runIf(QUIET_LOOK_LIVE)("the quiet look on a real Claude crewmate, on th
         expect(look?.text).toContain(
           wait === "checks"
             ? "You still wait for the checks on your change, which the app watches, and the app wakes you when they finish."
-            : 'You still wait for the first mate\'s hold: "after the batch lands", and the app wakes you in about 36 minutes, when the hold ends.',
+            : 'You still wait for the GM\'s hold: "after the batch lands", and the app wakes you in about 36 minutes, when the hold ends.',
         );
         expect(h.turns.filter((turn) => turn.kind === "other")).toEqual([]);
         expect(lookLine).toBeGreaterThanOrEqual(0);

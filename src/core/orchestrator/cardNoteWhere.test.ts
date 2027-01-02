@@ -129,7 +129,7 @@ describe("a note names its place in words (INF-11399 part note-place-words)", ()
     });
     const [, line] = pointedAtLines(placed ? [placed] : []);
     expect(line).toContain(
-      `body line 1, in "Start a plan now", under question "What happens with #406?", in the row for INF-11340 "Plans for this round's intake issues" (card card-7c713e93-intake-round-picks), the captain wrote: "i think this should be mostly repo rules"`,
+      `body line 1, in "Start a plan now", under question "What happens with #406?", in the row for INF-11340 "Plans for this round's intake issues" (card card-7c713e93-intake-round-picks), the user wrote: "i think this should be mostly repo rules"`,
     );
     expect(line).toMatch(/\(characters \d+–\d+\)/);
   });
@@ -205,7 +205,7 @@ describe("a note names its place in words (INF-11399 part note-place-words)", ()
     const [wasGone] = withNoteWhere(gone, [note]);
     expect(wasGone?.where).toEqual({ found: false, why: "gone" });
     expect(pointedAtLines(wasGone ? [wasGone] : [])[1]).toContain(
-      "place not found: its part is not in the card as the captain answered it",
+      "place not found: its part is not in the card as the user answered it",
     );
     // Same part start, so the note still names it, but the legend grew: the characters now hold other words.
     const [wasMoved] = withNoteWhere(moved, [

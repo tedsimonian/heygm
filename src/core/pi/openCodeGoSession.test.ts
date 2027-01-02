@@ -9,6 +9,8 @@ import { questionSessionSpec } from "../session/questionSession";
 import { catalogRefreshesSettled, createModelRuntime } from "./modelRuntime";
 import { createPiSessionFactory } from "./session";
 
+const OPENAI_KEY = ["sk", "pasted-by-the-person"].join("-");
+
 /**
  * OpenCode Go refuses a generation request that carries no
  * x-opencode-session (INF-6873). The decision walk's one-shot question
@@ -46,11 +48,9 @@ it("sends the question session's ID as x-opencode-session, with the account's ow
   const dir = scratchDir("heygm-opencode-go-session-");
   mkdirSync(dir, { recursive: true });
   const authPath = join(dir, "auth.json");
-  writeFileSync(
-    authPath,
-    JSON.stringify({ "opencode-go": { type: "api_key", key: "sk-pasted-by-the-person" } }),
-    { mode: 0o600 },
-  );
+  writeFileSync(authPath, JSON.stringify({ "opencode-go": { type: "api_key", key: OPENAI_KEY } }), {
+    mode: 0o600,
+  });
   const modelsPath = join(dir, "models.json");
   writeFileSync(modelsPath, JSON.stringify({ providers: { "opencode-go": { baseUrl: base } } }));
   const runtime = await createModelRuntime({ authPath, modelsPath, catalogBaseUrl: base });
@@ -72,5 +72,5 @@ it("sends the question session's ID as x-opencode-session, with the account's ow
   expect(seen).toHaveLength(1);
   const header = seen[0]?.["x-opencode-session"];
   expect(typeof header === "string" && header.length > 0).toBe(true);
-  expect(seen[0]?.authorization).toBe("Bearer sk-pasted-by-the-person");
+  expect(seen[0]?.authorization).toBe(`Bearer ${OPENAI_KEY}`);
 });

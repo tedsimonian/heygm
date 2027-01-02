@@ -60,11 +60,11 @@ describe("the Briefing of an upgrade", () => {
   const { title, body } = note("0.1.25", "0.1.27");
 
   it("is titled with the version it covers and opens on the range, the current version lit", () => {
-    expect(title).toBe("What’s new in stable 0.1.27");
+    expect(title).toBe("What’s new in 0.1.27");
     expect(body.startsWith('<p class="inf-mono inf-muted"')).toBe(true);
     const range = all(body, "p")[0];
-    expect(range).toBe("Stable 0.1.25 → Stable 0.1.27");
-    expect(body).toContain('<span style="color:var(--accent)">Stable 0.1.27</span>');
+    expect(range).toBe("0.1.25 → 0.1.27");
+    expect(body).toContain('<span style="color:var(--accent)">0.1.27</span>');
   });
 
   it("says in one line how many releases it covers", () => {
@@ -156,13 +156,13 @@ describe("highlights", () => {
 describe("other moments", () => {
   it("an alpha upgrade lists only what came after the previous alpha", () => {
     const { title, body } = note("0.1.28-alpha.2", "0.1.28-alpha.10");
-    expect(title).toBe("What’s new in alpha 0.1.28-alpha.10");
-    expect(all(body, "p")[1]).toBe("Only changes added after your previous alpha.");
+    expect(title).toBe("What’s new in 0.1.28-alpha.10");
+    expect(all(body, "p")[1]).toBe("Only what is new since the beta you had before.");
   });
 
   it("a promotion with nothing new says so in a compact note", () => {
     const { title, body } = note("0.1.27-alpha.20", "0.1.27");
-    expect(title).toBe("Your alpha is now stable");
+    expect(title).toBe("HeyGM is out of beta");
     expect(all(body, "h3")).toEqual(["No new changes"]);
     expect(body).not.toContain("<details");
     expect(all(body, "p").at(-1)).toBe("Verified promotion · no repeated changes");
@@ -183,7 +183,7 @@ describe("other moments", () => {
     const { title, body } = note("0.1.25", "0.1.27", { catalog: null });
     expect(title).toBe("Your app is updated");
     expect(all(body, "p")[1]).toBe(
-      "The notes this version carries could not be read, so I cannot show what changed since stable 0.1.25.",
+      "The notes this version carries could not be read, so I cannot show what changed since 0.1.25.",
     );
     expect(body).toContain("border-color:var(--warn)");
     expect(body).not.toContain("<details");
@@ -191,13 +191,13 @@ describe("other moments", () => {
 
   it("names a previous version it has no notes for, an incomplete one, and a move off its line", () => {
     expect(all(note("0.1.26-alpha.99", "0.1.27").body, "p")[1]).toBe(
-      "I have no notes for alpha 0.1.26-alpha.99, the version you last opened. These notes cover this release only.",
+      "I have no notes for 0.1.26-alpha.99, the version you last opened. These notes cover this release only.",
     );
     expect(all(note("0.1.0", "0.1.25").body, "p")[1]).toBe(
-      "The notes for stable 0.1.0 are incomplete, so some of these may be changes you already had.",
+      "The notes for 0.1.0 are incomplete, so some of these may be changes you already had.",
     );
     expect(all(note("0.1.27-alpha.16", "0.1.27").body, "p")[1]).toBe(
-      "Alpha 0.1.27-alpha.16 had changes this version does not include. Only the changes in this version are listed.",
+      "0.1.27-alpha.16 had changes this version does not include. Only the changes in this version are listed.",
     );
   });
 
@@ -206,9 +206,7 @@ describe("other moments", () => {
       unresolved: [{ from: "0.1.25", to: "0.1.26", reason: "unavailable" }],
     });
     const summaries = all(body, "summary");
-    const at = summaries.indexOf(
-      "Earlier, now verified: stable 0.1.25 to stable 0.1.26 · 1 change",
-    );
+    const at = summaries.indexOf("Earlier, now verified: 0.1.25 to 0.1.26 · 1 change");
     expect(at).toBeGreaterThan(0);
     expect(summaries.slice(at + 1)).toEqual(["Cards · 1 change"]);
   });

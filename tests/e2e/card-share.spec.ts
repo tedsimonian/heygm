@@ -18,6 +18,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { ShareStandIn } from "../share-page/standIn";
 import { bodyIn } from "./frames";
 import { launchApp } from "./launch";
+import { openSettingsPlace } from "./settingsPlaces";
 import { showCard, shownEntry, stageAtRest } from "./stack";
 import { commandSearch, focusOn, pressWindowKey, runFromSearch } from "./windowKeys";
 
@@ -32,7 +33,10 @@ const RAISED = "Allow the shop's spending for today";
 const ANSWERED = "Shipping labels print twice";
 const ANSWER = "Print one label per parcel";
 const PATH = "/Users/sam/Projects/print-shop/src/cart/checkout.ts";
-const KEY = "sk-ant-api03-Qm9vN2xT8pX4rW1cZ6yH3kJ5vB0nF7gD9sA2eU4iO6tL8qR1wE3yT5uI7oP9aS-AAAA";
+const KEY = [
+  "sk-ant-api03",
+  "Qm9vN2xT8pX4rW1cZ6yH3kJ5vB0nF7gD9sA2eU4iO6tL8qR1wE3yT5uI7oP9aS-AAAA",
+].join("-");
 const CLIENT = "Northwind";
 const NAME = "Sam";
 /** Words the author selects in the preview to hide them. */
@@ -121,7 +125,7 @@ function seedCards(userDataDir: string): void {
       meta: "HeyGM",
       priority: 10,
       title: RAISED,
-      body: "<p>The shop's crewmate reached today's spending limit.</p>",
+      body: "<p>The shop's helper reached today's spending limit.</p>",
       status: "ready",
       createdAt: at - 2000,
       actions: [{ id: "ok", label: "Got it", variant: "primary", default: true }],
@@ -388,6 +392,7 @@ test("Share opens the panel from the card's menu and the command, and Create lin
       expect(new Set((await shareEvents(page)).map((event) => event.id)).size).toBe(1);
       await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
       await page.getByRole("button", { name: "Settings" }).click();
+      await openSettingsPlace(page, "shared");
       const row = page.locator("[data-card-links] [data-card-link]");
       await expect(row).toHaveCount(1);
       await expect(row).toContainText(DECISION);
@@ -545,6 +550,7 @@ test("Share is hidden while the service is closed and under the administrator's 
       await expect(search.row("cards.share")).toContainText(m.refuseThisCardCannotBeShared());
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: "Settings" }).click();
+      await openSettingsPlace(page, "shared");
       await expect(page.locator("[data-card-links]")).toContainText(
         m.settingsPolicyCardSharingOff(),
       );

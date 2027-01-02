@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { hostEnv } from "../../src/core/hostEnv";
 import { armWatch } from "../../src/core/orchestrator/checkWatch";
 import { CardStore } from "../../src/core/storage/cardStore";
@@ -26,6 +26,7 @@ import {
   nowRow,
   nowRowGroup,
   openGroup,
+  openRecordDetails,
   pressRow,
   recordCard,
   rowSummary,
@@ -45,7 +46,7 @@ import {
 import { focusOn, pressKey } from "./windowKeys";
 
 const BLOCKER =
-  "The crewmate cannot open a pull request because its session lacks the required tool.";
+  "The helper cannot open a pull request because its session lacks the required tool.";
 const CHECKS = "The pull request checks are still running.";
 
 /**
@@ -115,7 +116,7 @@ function fixture(): string {
     author: "firstmate" as const,
     title: "The work is paused",
     meta: "firstmate",
-    body: "<p>The crewmate stopped.</p>",
+    body: "<p>The helper stopped.</p>",
     actions: [],
     priority: 0,
     status: "ready" as const,
@@ -187,15 +188,15 @@ test("a cardless wait opens its record with the reported reason, while a real ch
       "data-task-wait",
       /.*/,
     );
-    // The crewmate under Waiting on you asks from its slot, the one on its checks waits in
-    // its own, and the idle one whose wait is only reported rests in the case.
+    // The crewmate under Waiting on you asks from its slot, the one on its checks shows them
+    // running in its own, and the idle one whose wait is only reported rests in the case.
     await expect(nowRow(page, key("choice")).locator("[data-task-mark]")).toHaveAttribute(
       "data-task-mark",
       "waiting",
     );
     await expect
       .poll(() => crewLooks(page))
-      .toEqual({ blocked: "resting", choice: "asking", checks: "waiting" });
+      .toEqual({ blocked: "resting", choice: "asking", checks: "checking" });
     const dir = process.env.FM_WAIT_PICTURES;
     if (dir) {
       mkdirSync(dir, { recursive: true });
@@ -238,7 +239,9 @@ test("a cardless wait opens its record with the reported reason, while a real ch
       taskWaitText(watch, watch.since, true, zone),
       "the watch line on the app's earliest possible clock reading",
     ).toBe(watchLine);
-    await expect(recordCard(page).locator("[data-task-watch]")).toHaveText(watchLine);
+    await expect((await openRecordDetails(page)).locator("[data-task-watch]")).toHaveText(
+      watchLine,
+    );
     await expect(recordCard(page).locator("[data-record-status-reason]")).toHaveCount(0);
     if (dir) await regionShot(recordCard(page), join(dir, "checks-record.png"));
     expect(board.tasks.find((task) => task.id === "checks")?.workPosture).toEqual({

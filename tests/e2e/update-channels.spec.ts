@@ -381,8 +381,8 @@ test("a deb copy on an old alpha chooses Stable in Settings and is offered the s
     UPDATE_NOTICES.available("0.8.14-alpha.106"),
   );
   const choice = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
-  await expect(choice.getByRole("radio", { name: "Alpha", exact: true })).toBeChecked();
-  await pressKey(choice.getByRole("radio", { name: "Alpha", exact: true }), "ArrowLeft");
+  await expect(choice.getByRole("radio", { name: "Beta", exact: true })).toBeChecked();
+  await pressKey(choice.getByRole("radio", { name: "Beta", exact: true }), "ArrowLeft");
   await expect(choice.getByRole("radio", { name: "Stable", exact: true })).toBeChecked();
   await expect(version.locator("[data-update-line]")).toContainText(
     UPDATE_NOTICES.available("0.8.13"),
@@ -462,7 +462,7 @@ test("a window controlling another computer chooses that computer's channel", as
     const row = page.locator('[data-setting="update-channel"]');
     await expect(row).toContainText(m.settingsUpdateChannelFollowsHome({ name: "Home computer" }));
     const choice = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
-    await pressKey(choice.getByRole("radio", { name: "Alpha", exact: true }), "ArrowLeft");
+    await pressKey(choice.getByRole("radio", { name: "Beta", exact: true }), "ArrowLeft");
     await expect(choice.getByRole("radio", { name: "Stable", exact: true })).toBeChecked();
     await expect
       .poll(() => updateStatus(home.page))

@@ -1,0 +1,33 @@
+---
+title: Plugins and skills
+description: Teach your studio new tricks, and build the panels you wish it had.
+---
+import Pick from '../../../components/Pick.astro';
+
+HeyGM arrives knowing a lot about making games. You can still teach it more.
+
+<Pick
+	title="What do you want to add?"
+	answers={[
+		{ pick: 'A new skill', name: 'Add a skill or plugin', text: 'Ones made for other AI tools work here too. Paste a web address, a GitHub repository or a folder, and HeyGM shows you what it brings. Nothing joins the studio until you say yes.' },
+		{ pick: 'Another tool', name: 'Connect it with MCP', text: 'Open <b>Settings > Games and tools > Other connections</b>, paste its address or command, and choose what the guys may do on their own. <a href="../../features/game-tools/">Connect your game tools</a>' },
+		{ pick: 'My own way of working', name: 'Change a guide', text: 'Ask your GM for a copy of any guide, and edit it until it fits how you work.' },
+		{ pick: 'A panel', name: 'Describe it to your GM', text: "Every enemy's stats on one wall. A countdown to your demo. The ten levels that still need music. It sits beside your studio and looks like it was always there." },
+	]}
+/>
+
+## Guides that come built in
+
+The studio follows a set of guides, and each one covers a craft: balance, online play, saving, level building, luck, enemies, clean code, languages, consoles, art and sound. Each links to the sources it was written from. [See where our advice comes from](../../about/sources/)
+
+They come in two sets, **Game craft** and **Game art and sound**. Switch either one on or off in **Settings > GM and helpers > Guides**.
+
+## Build your own panel
+
+Say what you want to see, and the GM builds it. You can share a panel with other people as a plugin, and a single switch takes them all back out.
+
+## Next steps
+
+- [Make editors for your game](../../features/editors/)
+- [Run jobs on a schedule](../voice-and-shortcuts/#let-it-run-while-you-sleep)
+- [Contribute to HeyGM](../../about/help-out/)

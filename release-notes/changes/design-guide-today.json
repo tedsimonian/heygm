@@ -1,0 +1,23 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "other-gm-in-every-language",
+      "kind": "fix",
+      "area": "devices",
+      "title": "One message about another GM is right in ten more languages",
+      "body": "When HeyGM cannot clear everything another GM set up on a computer, the message now says GM in every language.",
+      "noPicture": "One line of text in a message.",
+      "noDocsSite": "No page quotes the message.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "design-guide-today",
+      "reason": "The design guide that AI helpers read: it describes HeyGM as it is, its sample screens are gone, and the working instructions use the same names. Nothing else in the app changes."
+    }
+  ]
+}

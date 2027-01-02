@@ -118,6 +118,17 @@ export type ResponseCardProps = {
    * gap; the body keeps clear of the rest of it with its own spacer.
    */
   aside?: { node: React.ReactNode; width: number; ref?: React.Ref<HTMLDivElement> };
+  /**
+   * What a risky change could cost, over the title so it is read first
+   * (`cards/RiskBand`). It scrolls with the title.
+   */
+  warning?: React.ReactNode;
+  /**
+   * Who tells the card when something is in the way: a helper or the GM at
+   * the start of the card, its title and body in a bubble beside it
+   * (`cards/HelperTeller`).
+   */
+  teller?: React.ReactNode;
   /** The stage-owned corner button, for keyboard focus. */
   closeRef?: React.Ref<HTMLButtonElement>;
   /**
@@ -290,6 +301,8 @@ export function ResponseCard({
   facts,
   factsLine,
   aside,
+  warning,
+  teller,
   closeRef,
   corner = true,
   pointAt,
@@ -316,6 +329,15 @@ export function ResponseCard({
   const asideRoom = aside ? `calc(20px + ${aside.width}px + var(--space-4))` : "20px";
   const middleRef = useRef<HTMLDivElement>(null);
   useScrolledUnder(middleRef);
+  const told = (middle: React.ReactElement) =>
+    teller && !bare && !chrome ? (
+      <div data-card-told="" style={{ display: "flex", flex: 1, minHeight: 0 }}>
+        {teller}
+        {middle}
+      </div>
+    ) : (
+      middle
+    );
   return (
     <section
       data-response-card=""
@@ -509,132 +531,139 @@ export function ResponseCard({
               )}
             </div>
           ))}
-      <div
-        // The title and the body give way together: the body first, then,
-        // in a card too short to show both, the title scrolls up out of the
-        // body's way, so the head and the buttons are never what is cut and
-        // the body stays in sight (a frame out of sight never draws). The
-        // reversed column starts this scroller at its end; `order` keeps the
-        // title on top and the reading order as written.
-        data-card-middle=""
-        ref={middleRef}
-        style={{
-          flex: 1,
-          // Beside the card's field the middle keeps a floor, so in a short
-          // card the field gives way before the body (see the comment row).
-          minHeight: comment && !bare ? COMMENT_BODY_FLOOR : 0,
-          display: "flex",
-          flexDirection: "column-reverse",
-          overflowY: "auto",
-          // The body's own bar shows there is more; this one takes no width
-          // from the body's frame (see the body's gutter below).
-          scrollbarWidth: "none",
-        }}
-      >
-        {!bare && !chrome && title && (
-          <div
-            data-card-title=""
-            style={{
-              order: 4,
-              position: aside ? "relative" : undefined,
-              padding: `var(--space-2) ${asideRoom} 0 20px`,
-              flexShrink: 0,
-              fontFamily: "var(--font-title)",
-              fontSize: "var(--text-lg)",
-              fontWeight: "var(--weight-title)",
-              letterSpacing: "var(--tracking-display)",
-              color: "var(--fg-1)",
-              lineHeight: "var(--leading-tight)",
-            }}
-          >
-            {/* The title's own words keep an element of their own beside the chrome. */}
-            {aside ? <span>{titleWords ?? title}</span> : (titleWords ?? title)}
-            {aside && (
-              <div
-                ref={aside.ref}
-                data-card-aside=""
-                style={{ position: "absolute", top: 10, right: 20, zIndex: 1 }}
-              >
-                {aside.node}
-              </div>
-            )}
-          </div>
-        )}
-        {!bare && !chrome && revised && (
-          <div
-            data-card-revised=""
-            style={{
-              order: 3,
-              padding: `var(--space-1) ${asideRoom} 0 20px`,
-              flexShrink: 0,
-              fontFamily: "var(--font-mono)",
-              fontSize: "var(--text-xs)",
-              color: "var(--fg-3)",
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-            }}
-          >
-            {revised}
-          </div>
-        )}
-        {!bare && !chrome && asked && (
-          <div
-            data-card-asked-row=""
-            style={{
-              order: 2,
-              padding: `var(--space-2) ${asideRoom} 0 20px`,
-              flexShrink: 0,
-            }}
-          >
-            {asked}
-          </div>
-        )}
-        {!bare && !chrome && unsafeData && (
-          <div
-            data-card-unsafe-data=""
-            style={{
-              order: 1,
-              padding: `var(--space-2) ${asideRoom} 0 20px`,
-              flexShrink: 0,
-              fontSize: "var(--text-xs)",
-              color: "var(--fg-3)",
-            }}
-          >
-            {m.cardReaderUnsafeData()}
-          </div>
-        )}
+      {told(
         <div
-          ref={bodyRef}
-          data-card-body=""
-          // Its top edge fades while it is scrolled (design/styles.css).
-          onScroll={(event) =>
-            event.currentTarget.toggleAttribute(
-              "data-card-scrolled",
-              event.currentTarget.scrollTop > 0,
-            )
-          }
+          // The title and the body give way together: the body first, then,
+          // in a card too short to show both, the title scrolls up out of the
+          // body's way, so the head and the buttons are never what is cut and
+          // the body stays in sight (a frame out of sight never draws). The
+          // reversed column starts this scroller at its end; `order` keeps the
+          // title on top and the reading order as written.
+          data-card-middle=""
+          ref={middleRef}
           style={{
             flex: 1,
-            minHeight: 0,
-            // The air above the body sits outside its scroller, so a scrolled
-            // line stops under the line above it instead of flush against it.
-            marginTop: 12,
-            // Keep the frame's width independent of overflow: a scrollbar that
-            // takes width shrinks fluid content, whose height report can remove
-            // that same scrollbar and start an endless resize feedback loop.
+            // Beside the card's field the middle keeps a floor, so in a short
+            // card the field gives way before the body (see the comment row).
+            minHeight: comment && !bare ? COMMENT_BODY_FLOOR : 0,
+            display: "flex",
+            flexDirection: "column-reverse",
             overflowY: "auto",
-            scrollbarGutter: "stable",
-            padding: "0 20px 12px",
-            fontSize: "var(--text-base)",
-            color: "var(--fg-2)",
-            lineHeight: "var(--leading-body)",
-            ...bodyStyle,
+            // The body's own bar shows there is more; this one takes no width
+            // from the body's frame (see the body's gutter below).
+            scrollbarWidth: "none",
           }}
         >
-          {children}
-        </div>
-      </div>
+          {!bare && !chrome && warning && (
+            <div style={{ order: 5, padding: "var(--space-3) 20px 0", flexShrink: 0 }}>
+              {warning}
+            </div>
+          )}
+          {!bare && !chrome && title && (
+            <div
+              data-card-title=""
+              style={{
+                order: 4,
+                position: aside ? "relative" : undefined,
+                padding: `var(--space-2) ${asideRoom} 0 20px`,
+                flexShrink: 0,
+                fontFamily: "var(--font-title)",
+                fontSize: "var(--text-lg)",
+                fontWeight: "var(--weight-title)",
+                letterSpacing: "var(--tracking-display)",
+                color: "var(--fg-1)",
+                lineHeight: "var(--leading-tight)",
+              }}
+            >
+              {/* The title's own words keep an element of their own beside the chrome. */}
+              {aside ? <span>{titleWords ?? title}</span> : (titleWords ?? title)}
+              {aside && (
+                <div
+                  ref={aside.ref}
+                  data-card-aside=""
+                  style={{ position: "absolute", top: 10, right: 20, zIndex: 1 }}
+                >
+                  {aside.node}
+                </div>
+              )}
+            </div>
+          )}
+          {!bare && !chrome && revised && (
+            <div
+              data-card-revised=""
+              style={{
+                order: 3,
+                padding: `var(--space-1) ${asideRoom} 0 20px`,
+                flexShrink: 0,
+                fontFamily: "var(--font-mono)",
+                fontSize: "var(--text-xs)",
+                color: "var(--fg-3)",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {revised}
+            </div>
+          )}
+          {!bare && !chrome && asked && (
+            <div
+              data-card-asked-row=""
+              style={{
+                order: 2,
+                padding: `var(--space-2) ${asideRoom} 0 20px`,
+                flexShrink: 0,
+              }}
+            >
+              {asked}
+            </div>
+          )}
+          {!bare && !chrome && unsafeData && (
+            <div
+              data-card-unsafe-data=""
+              style={{
+                order: 1,
+                padding: `var(--space-2) ${asideRoom} 0 20px`,
+                flexShrink: 0,
+                fontSize: "var(--text-xs)",
+                color: "var(--fg-3)",
+              }}
+            >
+              {m.cardReaderUnsafeData()}
+            </div>
+          )}
+          <div
+            ref={bodyRef}
+            data-card-body=""
+            // Its top edge fades while it is scrolled (design/styles.css).
+            onScroll={(event) =>
+              event.currentTarget.toggleAttribute(
+                "data-card-scrolled",
+                event.currentTarget.scrollTop > 0,
+              )
+            }
+            style={{
+              flex: 1,
+              minHeight: 0,
+              // The air above the body sits outside its scroller, so a scrolled
+              // line stops under the line above it instead of flush against it.
+              marginTop: 12,
+              // Keep the frame's width independent of overflow: a scrollbar that
+              // takes width shrinks fluid content, whose height report can remove
+              // that same scrollbar and start an endless resize feedback loop.
+              overflowY: "auto",
+              scrollbarGutter: "stable",
+              padding: "0 20px 12px",
+              fontSize: "var(--text-base)",
+              color: "var(--fg-2)",
+              lineHeight: "var(--leading-body)",
+              ...bodyStyle,
+            }}
+          >
+            {children}
+          </div>
+        </div>,
+      )}
       {!bare && attachment && (
         <div
           data-card-attachment-row=""

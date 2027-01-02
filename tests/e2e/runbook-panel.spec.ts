@@ -9,6 +9,7 @@ import { resizeWindow } from "./layout";
 import { shownPanelCard } from "./panelCards";
 import { regionShot, windowShot } from "./pictures";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { commandSearch, focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -57,9 +58,7 @@ test("a runbook of your own shows its panel only while it is on", async ({}, tes
     await resizeWindow(app, page, { width: 1600, height: 900 });
     const panel = page.locator(`[data-side-panel="${PANEL}"]`);
     await pressWindowKey(app, ",", ["meta"]);
-    const tab = page.locator('[role="tab"][id$="-tab-runbooks"]');
-    await focusOn(tab);
-    await pressKey(tab, "Enter");
+    await openSettingsPlace(page, "runbooks", { keys: true });
     const row = settingRow(page, `runbook-${RUNBOOK}`);
     const control = row.getByRole("switch");
     await expect(control).toHaveAttribute("aria-checked", "false");
@@ -87,8 +86,7 @@ test("a runbook of your own shows its panel only while it is on", async ({}, tes
     await expect(card).toBeVisible();
 
     await pressWindowKey(app, ",", ["meta"]);
-    await focusOn(tab);
-    await pressKey(tab, "Enter");
+    await openSettingsPlace(page, "runbooks", { keys: true });
     await focusOn(control);
     await pressKey(control, "Space");
     await expect(control).toHaveAttribute("aria-checked", "false");

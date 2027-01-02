@@ -85,7 +85,7 @@ export function refuseValidationBinding(
     )?.decision;
     if (decision && decision.card !== shown.id && shown.asks(decision.card, decision.action))
       throw new Error(
-        `Card refused: ${id} is already asked on card ${decision.card}, which is still up, and the captain answers it there.${shown.owns(decision.card) ? " That card is yours: revise it, or close it and ask the gap here." : ""}`,
+        `Card refused: ${id} is already asked on card ${decision.card}, which is still up, and the user answers it there.${shown.owns(decision.card) ? " That card is yours: revise it, or close it and ask the gap here." : ""}`,
       );
   }
   if (requests.length <= 1) return;
@@ -210,7 +210,7 @@ export function firstmateGapQuestion(
   const taskId = card.taskId;
   const task = tasks.get(taskId);
   if (!task || TaskService.isClosed(task))
-    throw new Error("Card refused: that task is closed, so no gap of its waits on the captain.");
+    throw new Error("Card refused: that task is closed, so no gap of its waits on the user.");
   const cardId = card.id ? resolveFirstmateCardId(card.id) : undefined;
   let head = task.delivery?.validationHead ?? "";
   let permissions: ValidationPermission[];
@@ -316,5 +316,5 @@ function gapRoute(
     ([head, ids]) => `${ids.join(", ")} (version ${head.slice(0, 7)})`,
   );
   // i18n-exempt: served only to the first mate's model
-  return ` To accept ${handle}'s proof gaps, show your card with task_id ${task.id} and validation_request naming its recorded gap requests of one version (one as request, the rest in gaps); the captain's click there records the ticked exceptions, as its builder's gap card does.${versions.length ? ` Gap requests a card can ask now: ${versions.join("; ")}.` : onOpenCards.length ? "" : " No gap request can be asked now: its builder records a run leaving the check untested and a gap request first."}${onOpenCards.length ? ` Already asked on a card still up, where the captain answers: ${onOpenCards.join(", ")}.` : ""}`;
+  return ` To accept ${handle}'s proof gaps, show your card with task_id ${task.id} and validation_request naming its recorded gap requests of one version (one as request, the rest in gaps); the user's click there records the ticked exceptions, as its builder's gap card does.${versions.length ? ` Gap requests a card can ask now: ${versions.join("; ")}.` : onOpenCards.length ? "" : " No gap request can be asked now: its builder records a run leaving the check untested and a gap request first."}${onOpenCards.length ? ` Already asked on a card still up, where the user answers: ${onOpenCards.join(", ")}.` : ""}`;
 }

@@ -22,6 +22,14 @@
   color: var(--fg-3);
 }
 
+/* A line under a row of chips, on its own line. */
+.fm-connect-chips-lead {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
 .fm-connect-chip {
   display: inline-flex;
   align-items: center;

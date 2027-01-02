@@ -148,6 +148,7 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
   await page.evaluate(() =>
     window.heygm.settings.setLayout({
       newsAsCards: true,
+      keepStudioOpen: true,
       collapsedPanels: {},
       hiddenPanels: { activity: true },
       placements: {},
@@ -157,6 +158,7 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
   await page.evaluate(() =>
     window.heygm.settings.setLayout({
       newsAsCards: true,
+      keepStudioOpen: true,
       collapsedPanels: {},
       hiddenPanels: { activity: true, now: true },
       placements: {},

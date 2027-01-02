@@ -1,42 +1,40 @@
 /* HeyGM — color system. Dark is the default theme; light opts in via [data-theme="light"]. */
 :root{
   /* base */
-  --bg-0:#1a171d; /* void — the opaque fallback; the window paints --material-tint */
-  --material-tint:rgba(26, 23, 29, 1); /* opaque tint mixed toward clear by the wash percentage (docs/translucent-window.md) */
+  --bg-0:#1a171d; /* the window, the opaque fallback; the window paints --material-tint */
+  --material-tint:rgba(26, 23, 29, 1); /* opaque tint mixed toward clear by the wash percentage */
   --bg-1:#232026; /* surface — panels, input shell */
   --bg-2:#2c2830; /* raised — cards */
   --bg-3:#3a3540; /* overlay hover */
-  --line-1:rgba(246, 240, 234, 0.16); /* hairline borders — 1.5x the opaque-era 0.13 so they read over the material */
+  --line-1:rgba(246, 240, 234, 0.16); /* hairline borders */
   --line-2:rgba(246, 240, 234, 0.28); /* focused / active borders */
   --fg-1:#f6f0ea; /* primary text */
   --fg-2:#c8bfc9; /* secondary text */
-  --fg-3:#a297a6; /* tertiary / placeholder — lifted one step for the translucent window */
-  /* accent — ice cyan, the Firstmate's light */
+  --fg-3:#a297a6; /* tertiary / placeholder */
+  /* accent — mint, calm and chosen */
   --accent:#7fd8b5;
   --accent-strong:#5cc49c;
   --accent-hover:#9be3c7; /* an accent-filled control under the pointer; its words read at least 4.5:1 on it */
   --accent-dim:rgba(127, 216, 181, 0.14);
   --accent-glow:rgba(127, 216, 181, 0.35);
-  /* semantic — two chromatic families only: ice cyan (calm) and ember (hot) */
+  /* semantic — two families: mint (calm) and blue (at work) */
   --on-accent: #1a171d;
   --button-main: #ffc83d;
   --button-main-hover: #ffd566;
   --on-button-main: #2a212c;
-  --ok:#7fd8b5;        /* calm cyan — done, pace ahead (same family as accent) */
+  --ok:#7fd8b5;        /* mint, done, pace ahead (same family as accent) */
   --ok-dim:rgba(127, 216, 181, 0.14);
-  --hot:#a3c2ff;       /* ember — the one hot color: energy, sun, fire */
+  --hot:#a3c2ff;       /* blue, work going on */
   --hot-dim:rgba(163, 194, 255, 0.14);
   --hot-glow:rgba(163, 194, 255, 0.35);
-  --warn:#ffc83d;      /* attention, pace behind — ember */
+  --warn:#ffc83d;      /* yellow, needs the person, pace behind */
   --warn-dim:rgba(255, 200, 61, 0.14);
-  --danger:#ffb0a3;    /* lava — errors, exhausted quota (hot family, redder) */
+  --danger:#ffb0a3;    /* red, what failed or is lost */
   --danger-dim:rgba(255, 176, 163, 0.14);
-  --captain:#e0b8f0;   /* violet — the captain's own activity */
+  --captain:#e0b8f0;   /* violet, the person's own activity */
   --captain-dim:rgba(224, 184, 240, 0.14);
-  --idle:#8d8494;      /* dormant crewmates, inactive */
-  /* intelligence buckets — celestial: supernova (lava) / sun (hot) / earth (calm cyan) / moon (gray).
-     supernova sits above the sun and is the one tier the app never reaches for on its own —
-     it takes the hot family's lava end so "the user asked for this" reads at a glance. */
+  --idle:#8d8494;      /* resting helpers, inactive */
+  /* model levels: On demand, Hard, Normal and Simple, in that order (copy/Vocabulary.prompt.md) */
   --slot-premium:#ff9dab;
   --slot-high:#ffc83d;
   --slot-medium:#a3c2ff;
@@ -45,12 +43,12 @@
   --bucket-high:var(--slot-high);
   --bucket-medium:var(--slot-medium);
   --bucket-low:var(--slot-low);
-  /* wireframe characters (canvas) */
+  /* thin line drawings */
   --wire-accent:#7fd8b5;
   --wire-hot:#a3c2ff;
-  --wire-dim:#5f5668; /* far side — same cyan family, darker */
+  --wire-dim:#5f5668; /* far side — the same family, darker */
   --wire-boost:1; /* @kind other */ /* alpha multiplier — raised in light theme where thin lines wash out */
-  --halo-boost:1.2; /* @kind other */ /* the Firstmate's halo, lifted so it reads over the material */
+  --halo-boost:1.2; /* @kind other */ /* lifts an accent glow so it reads over the surface */
   color-scheme:dark;
 }
 [data-theme="light"]{
@@ -95,7 +93,7 @@
   --bucket-low:var(--slot-low);
   --wire-accent:#0f6b4c;
   --wire-hot:#2557a8;
-  --wire-dim:#c4b9c2; /* far side — same cyan family, lighter/desaturated */
+  --wire-dim:#c4b9c2; /* far side — the same family, lighter */
   --wire-boost:1.4; /* @kind other */
   --halo-boost:1.2; /* @kind other */
   color-scheme:light;

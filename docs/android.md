@@ -294,7 +294,7 @@ A throw alone never presses a danger choice, one that must happen on the compute
 Before the card's body draws, a throw toward its choices or a note's one button resists with still loading in the pill, as their taps wait ("Home").
 The card that comes up is the one drawn underneath when the throw began, and a card arriving while the menu is open waits behind it.
 A thrown choice or a menu row waits 4 seconds with an Undo capsule in the count's place (the undo mark, the choice and a draining ring), which Undo or Ctrl+Z takes back; leaving the app, the next throw, a button's tap or turning the switch off sends it at once, and a changed or closed card or losing reach drops it unsent, the card coming back with a line saying why.
-The host's Discard beside Merge is an exception: picking its menu row opens the same inline question as tapping its button instead of holding a choice for Undo.
+A button that discards the task is an exception: picking its menu row opens the same inline question as tapping its button instead of holding a choice for Undo.
 Cancel takes focus; Enter never confirms, and only a separate Discard press sends the choice.
 The card follows the finger in a right-to-left language: it moves by its physical offset, a throw to the right is toward the main choice only where the main choice sits on the right, and the bookmark and menu are placed by the screen's left and right, unlike the iPhone, whose card moves the other way there (INF-10796).
 A drag that starts inside Android's edge Back gesture strip on either side stays the system's (`WindowInsets.systemGestures`), so a throw never takes Back.
@@ -557,8 +557,8 @@ While the computer saves work, the line counts the running tasks it waits for, a
 ### Card alerts
 
 A new card or reply on a kept computer reaches the phone as an alert while the app is closed, sealed end to end as the iPhone's card pushes are (`docs/phone-push.md`, "An Android phone"; `docs/ios.md`, "Card pushes").
-The app carries `firebase-messaging` alone, with no Analytics: its public Firebase config is in `res/values/firebase.xml`, as the google-services plugin would write it, so Firebase starts with no network call, and FCM starts only once the person turns alerts on (`firebase_messaging_auto_init_enabled` is off).
-The config's API key is restricted to the app's package with the committed debug keystore's certificate (`android/app/debug.keystore`) and each certificate Play App Signing lists ("The one-time Play setup", step 7), and to the Firebase Installations and FCM registration APIs; a build signed under any other certificate gets no FCM token.
+The app carries `firebase-messaging` alone, with no Analytics, and FCM starts only once the person turns alerts on (`firebase_messaging_auto_init_enabled` is off).
+HeyGM has no Firebase config of its own yet, so alerts stay off (`docs/android/firebase-config.md`).
 
 - **The ask.**
   The first welcome from a computer that takes alerts shows three sentences: that computer sends this phone a notification for each new card and reply, they are end-to-end encrypted so only this phone can read them, and HeyGM contributors and Google can tell one arrived but never what it says; Turn on then asks Android's own question on Android 13 and later, once.

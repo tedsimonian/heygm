@@ -65,7 +65,7 @@ it("lets a screen the base never drew list only its owner's findings in its lang
           [owner]: [...(base[owner] ?? []), { platform, on: [on], issues }],
         },
         runner,
-        drawnBefore(new Set(["card-list-room"])),
+        drawnBefore(new Set(["card-list-room"]), new Set(["basics"])),
       ),
     );
   // The same faults, more often than any one old screen shows them.
@@ -79,6 +79,9 @@ it("lets a screen the base never drew list only its owner's findings in its lang
   const newKind = (issue: string, owner = "app/stage") => [
     `${owner}: pl home/card-new: ${issue} is new to ${owner} in this language; fix it rather than growing the language ledger`,
   ];
+  // A Settings page the base never had is new too; one it had is not.
+  expect(growth("pl settings/accounts", stage)).toEqual([[], [], []]);
+  expect(growth("pl settings/basics", stage).every((problems) => problems.length > 0)).toBe(true);
   // A kind the owner holds only on another runner, in another language or under another owner is new.
   expect(growth("pl home/card-new", ["div horizontal overflow"])).toEqual([
     newKind("div horizontal overflow"),
@@ -103,7 +106,10 @@ it("keeps every screen the base drew to its own old findings", () => {
     "app/stage": [{ on: ["pl home/card-list-room", "pl home/card-place"], issues }],
     "settings/general": [{ on: ["pl settings/general"], issues }],
   };
-  const drawn = drawnBefore(new Set(["card-list-room", "card-place", "card-old"]));
+  const drawn = drawnBefore(
+    new Set(["card-list-room", "card-place", "card-old"]),
+    new Set(["general", "new"]),
+  );
   for (const [owner, screen] of [
     ["app/stage", "pl home/card-old"],
     ["settings/general", "pl settings/new"],

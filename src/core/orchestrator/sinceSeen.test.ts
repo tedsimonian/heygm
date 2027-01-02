@@ -261,7 +261,7 @@ describe("a merge card shown again after the captain saw one", () => {
     const h = await storyTask();
     h.at(SEEN_HEAD, 1366, 80);
     const first = await h.emit();
-    expect(first).not.toContain("The captain last saw");
+    expect(first).not.toContain("The user last saw");
     await h.seen();
     expect(h.tasks.get(h.taskId)?.delivery?.seenMerge).toMatchObject({
       cardId: h.card().id,
@@ -274,7 +274,7 @@ describe("a merge card shown again after the captain saw one", () => {
     h.at(NEXT_HEAD, 4562, 90);
     const again = await h.emit();
     expect(again).toContain(
-      `The captain last saw a merge card for this change on ${seenAtWords(SEEN_AT)}`,
+      `The user last saw a merge card for this change on ${seenAtWords(SEEN_AT)}`,
     );
     expect(again).toContain(
       `version ${SEEN_HEAD.slice(0, 12)} (story revision 1), ${changeLinesWords(1366, 80)}`,
@@ -306,7 +306,7 @@ describe("a merge card shown again after the captain saw one", () => {
     h.at(SEEN_HEAD, 1366, 80);
     const answer = await h.emit(SUMMARY);
     expect(answer).toContain("since_seen was left out");
-    expect(answer).not.toContain("The captain last saw");
+    expect(answer).not.toContain("The user last saw");
     expect(h.card().body).not.toContain("data-since-seen");
     expect(h.card().body).not.toContain("Review repairs grew");
   });
@@ -317,7 +317,7 @@ describe("a merge card shown again after the captain saw one", () => {
     await h.emit();
     await h.seen();
     const again = await h.emit(SUMMARY);
-    expect(again).not.toContain("The captain last saw");
+    expect(again).not.toContain("The user last saw");
     expect(again).toContain("since_seen was left out");
     expect(h.card().body).not.toContain("data-since-seen");
   });
@@ -354,7 +354,7 @@ describe("a merge card shown again after the captain saw one", () => {
     h.at(NEXT_HEAD, 1370, 80);
     const answer = await h.emit(INF_4801_SUMMARY);
     expect(answer).toContain(
-      `The captain approved a merge card for this change on ${seenAtWords(approvedAt)}`,
+      `The user approved a merge card for this change on ${seenAtWords(approvedAt)}`,
     );
     const body = h.card().body;
     expect(labelOf(body)).toBe(
@@ -378,7 +378,7 @@ describe("a merge card shown again after the captain saw one", () => {
     h.at(NEXT_HEAD, 4562, 90);
     const answer = await h.emit();
     expect(answer).toContain(
-      `The captain chose “Not now” on a merge card for this change on ${seenAtWords(SEEN_AT)}`,
+      `The user chose “Not now” on a merge card for this change on ${seenAtWords(SEEN_AT)}`,
     );
     expect(labelOf(h.card().body)).toBe(
       englishOf(said("cardSinceSeenChose", { button: "Not now", when: seenAtWords(SEEN_AT) })),

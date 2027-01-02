@@ -40,7 +40,7 @@ fakeCrewTimersEachTest();
 const CLEAR = {
   code: "clear",
   coverage: "complete",
-  coverageReason: "Both checks cover the captain's words.",
+  coverageReason: "Both checks cover the user's words.",
   verdict: "inconclusive",
   reason: "Proof runs after the code passes.",
 } as const;
@@ -250,13 +250,13 @@ describe("INF-16179: an approved validation write carries across changes that le
         scenario,
         result: "untested" as const,
         live: false,
-        actual: "Not run: the environment write waits for the captain.",
+        actual: "Not run: the environment write waits for the user.",
         evidence: [],
         standIns: [],
         unproven: ["GitHub's environment settings"],
         attempted: ["The unit checks cannot reach GitHub's settings."],
         missingCapability: "The approved environment write",
-        reason: "The write waits for the captain's answer.",
+        reason: "The write waits for the user's answer.",
       });
       const receipt = await report("Neither check can run before the write.", undefined, {
         validation: {

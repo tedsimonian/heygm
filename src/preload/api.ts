@@ -273,6 +273,22 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:game:small-change", () =>
           invoke("inf:game:small-change", repoId, words),
         ),
+      fixNote: (repoId, noteId) =>
+        readableRequest("inf:game:fix-note", () => invoke("inf:game:fix-note", repoId, noteId)),
+      rounds: () => invoke("inf:game:rounds"),
+      answerRound: (repoId, round, addCheck) =>
+        readableRequest("inf:game:round-answer", () =>
+          invoke("inf:game:round-answer", repoId, round, addCheck),
+        ),
+      mail: (repoId) => readableRequest("inf:game:mail", () => invoke("inf:game:mail", repoId)),
+      saveMail: (repoId, setup) =>
+        readableRequest("inf:game:mail-save", () => invoke("inf:game:mail-save", repoId, setup)),
+      gatherMail: (repoId, answer) =>
+        readableRequest("inf:game:mail-gather", () =>
+          invoke("inf:game:mail-gather", repoId, answer ?? null),
+        ),
+      onBuilding: (listener) => subscribe("inf:game:building-changed", listener),
+      onMail: (listener) => subscribe("inf:game:mail-changed", listener),
       play: (repoId, of) =>
         readableRequest("inf:game:play", () => invoke("inf:game:play", repoId, of)),
       playable: (repoId, taskId) => invoke("inf:game:playable", repoId, taskId),
@@ -281,7 +297,12 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           invoke("inf:game:fresh-choices", repoId, ask),
         ),
       look: (path) => readableRequest("inf:game:look", () => invoke("inf:game:look", path)),
+      lookArt: (path) =>
+        readableRequest("inf:game:look-art", () => invoke("inf:game:look-art", path)),
       picture: (repoId, file) => invoke("inf:game:picture", repoId, file),
+      diaries: () => invoke("inf:game:diaries"),
+      diaryPicture: (taskId, id) => invoke("inf:game:diary-picture", taskId, id),
+      onDiaries: (listener) => subscribe("inf:game:diaries-changed", listener),
       addPicture: (repoId, from, mine) =>
         readableRequest("inf:game:add-picture", () =>
           invoke("inf:game:add-picture", repoId, from, mine),
@@ -877,6 +898,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
     playtest: {
       get: () => invoke("inf:playtest:get"),
       look: (may) => invoke("inf:playtest:look", may),
+      judge: (on) => invoke("inf:playtest:judge", on),
       place: (engine, folder) => invoke("inf:playtest:place", engine, folder),
       answer: (ask, answer) => invoke("inf:playtest:answer", ask, answer),
       forget: (game) => invoke("inf:playtest:forget", game),

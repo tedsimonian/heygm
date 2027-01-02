@@ -24,7 +24,7 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         },
       },
       words:
-        "An independent assessment of your repair at 4be7c1d90a2f found that your repair changed the work the captain approved, so the captain's kept merge approval ended and they decide again. Drive the checks green on the change as it is now and put up a new merge card that says what changed from the version they approved; do not declare the repair again.\n\nThe assessment's report:\nThe repair also renamed a served word.",
+        "An independent assessment of your repair at 4be7c1d90a2f found that your repair changed the work the user approved, so the user's kept merge approval ended and they decide again. Drive the checks green on the change as it is now and put up a new merge card that says what changed from the version they approved; do not declare the repair again.\n\nThe assessment's report:\nThe repair also renamed a served word.",
     },
     {
       name: "changed work under the app's own approval, on a task that merges on its own (INF-9847)",
@@ -38,7 +38,7 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         },
       },
       words:
-        "An independent assessment of your repair at 4be7c1d90a2f found that your repair changed the work the app approved, so the app's kept merge approval ended. This task merges on its own, so the app approves your new merge card once its checks pass, unless that card asks the captain first. Drive the checks green on the change as it is now and put up a new merge card that says what changed from the approved version; do not declare the repair again.",
+        "An independent assessment of your repair at 4be7c1d90a2f found that your repair changed the work the app approved, so the app's kept merge approval ended. This task merges on its own, so the app approves your new merge card once its checks pass, unless that card asks the user first. Drive the checks green on the change as it is now and put up a new merge card that says what changed from the approved version; do not declare the repair again.",
     },
     {
       name: "changed work on a project the merge question decides (INF-15301)",
@@ -51,25 +51,25 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         },
       },
       words:
-        "An independent assessment of your repair at 4be7c1d90a2f found that your repair changed the work the captain approved, so the captain's kept merge approval ended. The captain's standing directions are read on your new merge card, so the app approves it once its checks pass only when the merge question names a direction of theirs that covers it; otherwise the card asks the captain. Drive the checks green on the change as it is now and put up a new merge card that says what changed from the version they approved; do not declare the repair again.",
+        "An independent assessment of your repair at 4be7c1d90a2f found that your repair changed the work the user approved, so the user's kept merge approval ended. The user's standing directions are read on your new merge card, so the app approves it once its checks pass only when the merge question names a direction of theirs that covers it; otherwise the card asks the user. Drive the checks green on the change as it is now and put up a new merge card that says what changed from the version they approved; do not declare the repair again.",
     },
     {
       name: "unknown",
       wake: { facts: { kind: "repair-assessed", head: "4be7c1d90a2f", verdict: "unknown" } },
       words:
-        "An independent assessment of your repair at 4be7c1d90a2f could not tell whether your repair kept the work the captain approved, so the captain's kept merge approval ended and they decide again. Drive the checks green on the change as it is now and put up a new merge card; do not declare the repair again.",
+        "An independent assessment of your repair at 4be7c1d90a2f could not tell whether your repair kept the work the user approved, so the user's kept merge approval ended and they decide again. Drive the checks green on the change as it is now and put up a new merge card; do not declare the repair again.",
     },
     {
       name: "unstated",
       wake: { facts: { kind: "repair-assessed", head: "4be7c1d90a2f", verdict: "unstated" } },
       words:
-        "An independent assessment of your repair at 4be7c1d90a2f gave no clear verdict on what your repair did, so the captain's kept merge approval ended and they decide again. Drive the checks green on the change as it is now and put up a new merge card; do not declare the repair again.",
+        "An independent assessment of your repair at 4be7c1d90a2f gave no clear verdict on what your repair did, so the user's kept merge approval ended and they decide again. Drive the checks green on the change as it is now and put up a new merge card; do not declare the repair again.",
     },
     {
       name: "failed",
       wake: { facts: { kind: "repair-assessed", head: "4be7c1d90a2f", verdict: "failed" } },
       words:
-        "An independent assessment of your repair at 4be7c1d90a2f did not finish, so the captain's kept merge approval ended and they decide again. Drive the checks green on the change as it is now and put up a new merge card; do not declare the repair again.",
+        "An independent assessment of your repair at 4be7c1d90a2f did not finish, so the user's kept merge approval ended and they decide again. Drive the checks green on the change as it is now and put up a new merge card; do not declare the repair again.",
     },
   ],
   "main-check-observed": [
@@ -224,7 +224,7 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         facts: {
           kind: "checks-settled",
           outcome: "timed-out",
-          change: "the pushed branch inf/meter",
+          change: "the pushed branch heygm/meter",
           head: "4be7c1d90a2f",
           checks: [{ name: "critical-path", state: "pending" }],
           waitedMs: 7_200_000,
@@ -233,7 +233,7 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         },
       },
       words:
-        "The checks on the pushed branch inf/meter at 4be7c1d are still running after 2h: critical-path (pending). The app still reads them every few minutes and wakes you when they finish. While they only run on it sends nothing. A new check or a changed result starts its two-hour watch again, which wakes you when a check fails, when they finish or when it ends. If they will never finish, say so with report needs_firstmate: a plain report wakes nobody while they run.",
+        "The checks on the pushed branch heygm/meter at 4be7c1d are still running after 2h: critical-path (pending). The app still reads them every few minutes and wakes you when they finish. While they only run on it sends nothing. A new check or a changed result starts its two-hour watch again, which wakes you when a check fails, when they finish or when it ends. If they will never finish, say so with report needs_firstmate: a plain report wakes nobody while they run.",
     },
     {
       // The two-hour wake on a change waiting in this person's batch says
@@ -324,12 +324,12 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
           kind: "checks-settled",
           outcome: "unreadable",
           change: "PR #1061",
-          problem: "The app is not signed in to GitHub; the captain signs in under Settings.",
+          problem: "The app is not signed in to GitHub; the user signs in under Settings.",
           signIn: true,
         },
       },
       words:
-        "The app could not read the checks on PR #1061, so it stopped watching them: The app is not signed in to GitHub; the captain signs in under Settings.",
+        "The app could not read the checks on PR #1061, so it stopped watching them: The app is not signed in to GitHub; the user signs in under Settings.",
     },
     {
       name: "unreadable with no problem named",
@@ -438,7 +438,7 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         },
       },
       words:
-        'The first failed job in Batch pull request (run 19461022517) was seen while the run is still going: 55301744 integration (2) — failed at "Run integration tests". This run checks PR #1766 (https://github.com/example/app/pull/1766), a batch of the captain\'s approved changes: INF-4491 "Run the batch check\'s test groups on the Windows PC", INF-4518 "Keep the feed\'s last line when a task closes". When its checks fail, the app holds the batch and the first mate starts one task to repair it, which owns this failure. Unless your own task is that repair, do not diagnose it yourself and put up no card about it: find the repair in the task record by the batch\'s pull request, then name its key and state in your report, or wait on it with report\'s waits_on if your work needs it, and carry on with your own work. The app wakes you again when the run ends; end your turn instead of sleeping or looping on reads.',
+        'The first failed job in Batch pull request (run 19461022517) was seen while the run is still going: 55301744 integration (2) — failed at "Run integration tests". This run checks PR #1766 (https://github.com/example/app/pull/1766), a batch of the user\'s approved changes: INF-4491 "Run the batch check\'s test groups on the Windows PC", INF-4518 "Keep the feed\'s last line when a task closes". When its checks fail, the app holds the batch and the GM starts one task to repair it, which owns this failure. Unless your own task is that repair, do not diagnose it yourself and put up no card about it: find the repair in the task record by the batch\'s pull request, then name its key and state in your report, or wait on it with report\'s waits_on if your work needs it, and carry on with your own work. The app wakes you again when the run ends; end your turn instead of sleeping or looping on reads.',
     },
     {
       name: "failed in a batch of one",
@@ -482,7 +482,7 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         },
       },
       words:
-        "Batch pull request (run 19461022517) was cancelled because the app replaced its version with a newer version of the same batch of the captain's approved changes, PR #1766 at a93f07b (https://github.com/example/app/pull/1766), whose checks run now. Nothing stopped your work: find the run for that version where the project lives, then read or watch it instead.",
+        "Batch pull request (run 19461022517) was cancelled because the app replaced its version with a newer version of the same batch of the user's approved changes, PR #1766 at a93f07b (https://github.com/example/app/pull/1766), whose checks run now. Nothing stopped your work: find the run for that version where the project lives, then read or watch it instead.",
     },
     {
       name: "timed out",
@@ -545,7 +545,7 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         },
       },
       words:
-        "The app could not read journeys (run 19022431877), so it stopped watching it: GitHub answered 404. Report a sign-in or access blocker; the captain signs in, never you.",
+        "The app could not read journeys (run 19022431877), so it stopped watching it: GitHub answered 404. Report a sign-in or access blocker; the user signs in, never you.",
     },
     {
       name: "unreadable with none",
@@ -558,12 +558,12 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         },
       },
       words:
-        "The app could not read journeys (run 19022431877), so it stopped watching it: the host did not answer. Report a sign-in or access blocker; the captain signs in, never you.",
+        "The app could not read journeys (run 19022431877), so it stopped watching it: the host did not answer. Report a sign-in or access blocker; the user signs in, never you.",
     },
   ],
   "job-exit": [
     {
-      name: "exited with a tail, to the first mate",
+      name: "exited with a tail, to the GM",
       wake: {
         facts: {
           kind: "job-exit",
@@ -660,4 +660,4 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
   ],
 };
 
-pinWakeWords("every wake a crewmate hears, byte for byte", CASES);
+pinWakeWords("every wake a helper hears, byte for byte", CASES);

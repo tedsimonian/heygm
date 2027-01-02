@@ -60,9 +60,7 @@ export const STORY_TOOL = crewmateTool({
   ].join(" "),
   parameters: Type.Object({
     action: stringEnum(ACTIONS),
-    project: Type.Optional(
-      Type.String({ description: "First mate only: the project's repo id or name" }),
-    ),
+    project: Type.Optional(Type.String({ description: "GM only: the project's repo id or name" })),
     pages: Type.Optional(Type.Array(Type.String(), { description: "read: titles or ids" })),
     scene: Type.Optional(
       Type.String({ description: "read, check: the scene the work is for, by title or id" }),

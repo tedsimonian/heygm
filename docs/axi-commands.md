@@ -302,7 +302,7 @@ On a computer that runs work, `bring` runs the tool there and sends its values t
 There is no value-returning getter, approval operation, raw output mode or global environment export.
 The channel's task label is organizational context, not authenticated secret authority.
 The channel adds the calling shell's working folder to an `inject` request as its working directory, a fact the owner binds, never authority.
-The operation boundary, backend requirements and current limitations are owned by [Secrets](../primitives/secrets.md) and [`secrets.md`](secrets.md).
+The operation boundary, backend requirements and current limitations are owned by [Secrets](primitives/secrets.md) and [`secrets.md`](secrets.md).
 
 ## The bridged crewmate app-tool commands
 
@@ -556,7 +556,7 @@ The home sends the field `appCommandTool` only to a computer that lists the `app
 `cli.test.ts` holds the runtime: content-first home, flags, help and version without a task, refused updates and literal content.
 `browserCommands.test.ts` holds the table: each command's operation and input, every malformed ask refused with exit 2 before reaching the browser, only the approved commands, the page's aggregates before its outline, the rules where they apply, compact rows and empty lists, a picture's path without its bytes, refusals with exit 1, a kept answer's three words and the home view.
 `channel.test.ts` and `channel.secrets.test.ts` share the channel, command bundle and launcher fixture in `tests/helpers/axiChannelFixture.ts`.
-`channel.secrets.test.ts` checks disposable Secrets requests, saving and bringing entries, and the restricted catalog on another computer (`primitives/secrets.md`, "Checks").
+`channel.secrets.test.ts` checks disposable Secrets requests, saving and bringing entries, and the restricted catalog on another computer (`docs/primitives/secrets.md`, "Checks").
 `secretsCommands.test.ts` holds `check` and `inject` to taking their program only after `--`, over every argument list up to its bound.
 `channel.test.ts` runs the real launcher with `sh` and the system's curl against the real channel and the bundled command process: only the browser the key names is reached, the key file is 0600 in a 0700 folder and never in the environment, a forged, missing or revoked key reaches nothing, a request naming another host or carrying an origin is refused even with the task's key, the keys' folder is emptied when a channel opens and closes, refusals and malformed asks keep their exit codes, help and `-v` need no task, and a command past its shell's limit, counted from when the shell started while it can still answer, answers `running`, the next command `BUSY`, and the next look the kept answer, the action sent once.
 A click that finishes after that start-counted deadline and before the receipt-counted one answers `running`, a finished kept answer is given even when the later command's deadline has passed, a request that arrives after the limit has run out counts from receipt, and a start after receipt does not extend the limit.

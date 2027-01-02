@@ -527,7 +527,7 @@
         "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/zh-Hans.lproj/Localizable.strings",
         "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/zh-Hant.lproj/Localizable.strings",
         "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneWords.generated.json",
-        "primitives/cards-and-consent.md",
+        "docs/primitives/cards-and-consent.md",
         "release-notes/changes/voice-held-presses.json",
         "release-notes/pictures/voice-held-presses-dark.webp",
         "release-notes/pictures/voice-held-presses-light.webp",

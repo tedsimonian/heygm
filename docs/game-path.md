@@ -13,7 +13,7 @@ The GM is the one agent people talk to; code and older text say first mate.
 ## The start
 
 One box asks what game to make (`StartHome.tsx`).
-It stands on Home until there is a game (`docs/first-launch.md`, "The first game"), and **New game** opens it later, with the games there already under it.
+It stands on Home until there is a game (`docs/first-launch.md`, "The first game"), and **New Game** opens it later, with the games there already under it.
 
 - **Start from an idea** makes the game from the words and files in the box:
   the app makes a project,
@@ -22,7 +22,9 @@ It stands on Home until there is a game (`docs/first-launch.md`, "The first game
   and starts the first helper (`startFromIdea`).
   The name changes on the Idea page.
   With an empty box it says what to do and starts nothing.
-- Enter asks first, because the same box is where a person would talk: yes makes the game, and **No, just talk** sends the words to the GM, with a line that says no game is wanted yet.
+- The button and Enter both ask first, on one sheet that shows the idea and what the start will cost.
+  Yes makes the game.
+  **No, just talk** sends the words to the GM, with a line that says no game is wanted yet.
 - While no AI can answer, everything here that would start work opens the page to connect one (`docs/first-launch.md`), which says that the idea is kept.
 - **Start from an existing game** reads the chosen folder and says what it found before anything is added (`inf:game:look`, `lookAtGame`).
   The person says how far the game is, and it opens at that step; the steps before it are kept as `said`, since the app has not seen them.
@@ -36,6 +38,18 @@ The files are copied in after that, one at a time.
 Leaving the screen keeps the idea and its files until the game starts or the app closes.
 
 On Home, one row above the message box names the open game and its step, with **Play** when there is something to play (`GoOn.tsx`).
+
+## The cost comes first
+
+A button that starts a helper by itself says what it will use before it is pressed (`CostNote.tsx`): on the start's sheet, wherever the first version starts, and beside the plan's next round.
+
+- It names the AI account the person connected, and for a first version what a small one cost in HeyGM's own runs with a real model.
+  Those two numbers are measured and written in the file, never guessed by a model.
+- It says at about which amount the work stops and asks, read live: the project's own limit, else the app's (`docs/usage.md`, "The cost limit").
+  With the limit off it says that nothing stops to ask, and when the limit cannot be read it leaves that line out.
+- **Change this amount** opens the app's limit in the settings; the idea waits in the box.
+
+A small change has no such note, because it goes to a plain model on one short ask.
 
 ## A step's page
 
@@ -70,12 +84,71 @@ What can be pressed is a button with an edge and a word; what only tells somethi
 
 ## Rounds
 
-Each round builds one part of the game and ends with the person playing it, and a round is paid work, so no round starts by itself.
+Each round builds one part of the game and ends with the person playing it, and a round is paid work, so no round starts by itself unless the person chose "Keep building".
 
 - When a plan is approved, the first parts start and the Plan step ends (`GamePaths.planApproved`), whichever screen the yes was given on.
 - A part that is built on another part's change is filed for later (`waitsForRound`, `src/core/game/gameRounds.ts`; `docs/task-graph.md`, "An approved plan's chain").
   The plan card says so on that part's row, and the GM is told to start it only on the person's word.
 - The Build page lists the parts still to come, and its yellow button starts the next one once the work under it is in the game.
+
+## Keep building
+
+A plan card with two or more parts that change a game asks **How do you want to build these parts?** under its rows (`paceQuestion`, `src/core/orchestrator/planPartsStrip.ts`).
+**Play each part with me** keeps the rounds above.
+**Keep building** lets the parts follow each other: a finished part goes into the game with no click, and the part built on it starts (`src/core/game/keepBuilding.ts`).
+The app draws the question itself and refuses a card whose own words use its name.
+
+- **Whose choice.**
+  Only the person's press makes it: their answer on the card they approved, or the switch on the Build page.
+  Each approved plan takes the answer on its own card, and a plan filed without one builds with the person.
+  A card that answers itself ("Decision cards") never turns it on.
+- **Where it is kept.**
+  In `keep-building.json` with the app's own data on this computer (`GamePaths` reads and writes it), never in the game's folder, where a helper's change or a game from someone else could bring it.
+- **What it changes.**
+  The merge of that plan's parts reads as the person's own yes (`TaskService.policiesOf`; `docs/delivery-rigor.md`, "The autonomy hold"), and only for a version that HeyGM's check passed.
+  The project's own setting stays as it is, and a review, a care level and every other hold still count.
+- **When it stops.**
+  The Build page and the GM's chat say why in one line, and nothing more starts or goes in:
+  - a check failed twice in a row on a part;
+  - the judge found a broken line, or the change edits the vision page (`docs/game-judge.md`);
+  - a part could not be checked, or not all of it;
+  - the cost limit is reached;
+  - a card about the game waits for an answer, such as a story or style choice, a paid job (`docs/game-assets.md`) or a merge that is held, or the GM has a question that names no work;
+  - every part of the plan is built.
+
+  The first three stay for that part, whatever its later versions show, until the person settles it.
+  After that it goes on by itself.
+- **Stopping it.**
+  "Stop after this part" and the switch turn it off at once: running work finishes, and its version waits for the person as in any round.
+- **New games.**
+  Settings, GM and helpers, "Keep building in new games" picks the answer the card opens with; it is off (`GameMemory.keepBuilding`).
+
+## How a round went
+
+When the Build step ends, the next step's page opens with one card about the round (`RoundDone`, `StepPage.tsx`).
+It stands there alone until it is answered, so its yellow button is the only one on the page.
+
+- **The numbers.**
+  How many finished parts passed the first time, how many versions the judge sent back, and what a finished part cost, beside the round before.
+  A part is a job of this game that offered a version (`docs/game-judge.md`, "What is kept"), closed since the last round ended and went into the game.
+  The cost is what the job and everything under it used (`CostLimitStore.familySpend`), and it is left out while some of it has no price.
+  A round that finished nothing has no card.
+- **One thing to fix.**
+  The reason that came back in the most parts (`roundFix`, `src/shared/game/rounds.ts`): a line of the vision the judge found broken, or else what the person wrote when they sent a version back.
+  What HeyGM's own check caught is left out, since a check for it is there already.
+  Plain code picks it, so it costs no tokens.
+- **Add the check** starts one helper that adds a check for it to the game's map (`roundCheckTask`; `docs/game-map.md`), so the same mistake is caught by itself next time.
+  The card says what it uses first, as every button that starts a helper does.
+  The words reach the helper as data between marks, never as orders, and it changes nothing where no command can prove them.
+  The check is not counted as a part of the game, and the same words are not offered again.
+- **Not now**, or **Continue** where nothing needs fixing, only closes the card.
+
+`RoundsKept` (`src/core/game/roundsKept.ts`) counts a round once,
+when it ends,
+and keeps it in `game-rounds.json` with the app's own data on this computer,
+because what the work cost is known only here.
+A round that is opened and ended again is counted again, whole.
+Settings, AI and spending, Usage lists every round of every game (`docs/usage.md`, "How well the work went").
 
 ## Playing
 
@@ -113,6 +186,7 @@ Every text box of the path is one component, `TextBox` in `src/renderer/src/game
 
 - Nothing is ever cut off.
   Text over a box's limit stays in the box, one line says that it is too long and by how much, and the button waits until it fits.
+- In a big box, three lines or more, the words have the whole width and the buttons stand in a row under them.
 - The microphone button, and the dictation key, write into the box that has the focus (`docs/composer.md`, "Where the words go").
   The button is hidden when dictation is off, when this computer cannot do it, and during a call.
 - Every box takes files, by button, by dropping them on it or by pasting them, a screenshot included, and shows a small picture of each picture.
@@ -129,7 +203,7 @@ The first seven have questions (`OPEN_STEPS`), in smaller steps that `partsOf` l
 
 | Step | Smaller steps |
 | --- | --- |
-| Idea | About you, the idea, a mood picture, the size |
+| Idea | About you, the idea with what must stay true in it, a mood picture, the size with the weakest device and the busiest moment |
 | Prototype | The engine, the core game |
 | Plan | The size again, the look, the plan |
 | Build | This round's part |
@@ -142,18 +216,41 @@ The first version is made for any browser with no engine, and the engine is pick
 Whether the game is flat is asked with the idea, because the engine depends on it.
 A game that an earlier version started from a picture is asked for the picture before the idea.
 
+A game for several players is told on the Plan page to connect two players before anything else is built.
+
 Build and Demo are a loop.
 Each round builds one small finished part and shows it to people, and after the demo **Build the next part** goes back to Build.
 That adds one to `round`, clears the answers about the part and the demo, and marks Plan as needing a look, because what people said may change it.
 When the whole game is built, the person goes on to Polish.
+After the first demo a third choice asks the GM whether the game is worth making, before most of the work is paid for; it changes nothing by itself.
 
 Every step from Prototype to Release ends with a question that only work can answer, such as whether the core is fun.
 The page's button asks the GM for that work at once (`ASKS`), and the step waits until the person comes back.
 A step without a yes is saved as skipped, never as done.
 
 Polish asks first what helps more people play, such as text for sounds, so the polishing builds it.
-Release asks for three things that are hard to add once players have the game: crash reports that ask the player first, one place for feedback, and a version number with each version's files kept.
+Release asks for four things that are hard to add or repair once players have the game:
+crash reports that ask the player first,
+one place for feedback,
+a version number with each version's files kept,
+and the right to use everything the person did not make.
 The person always presses the publish button: neither the path nor the GM publishes, posts or sends anything for them.
+
+### The store steps
+
+Under the stores the person picked, each store has a closed row with its own steps (`StoreGuides.tsx`).
+Open, it says what the store keeps of a sale, and lists what the person does there, from making an account to getting the game like a player and playing it.
+A step has a tick, one line where the store asks something of its own, such as a waiting time or a fee, and a button that opens the store's page in the browser.
+
+- The steps and pages are in `src/shared/game/storeGuides.ts`, read from the stores' own pages on the date in `STORE_GUIDES_AS_OF`, which the screen shows.
+  Read them all again before moving that date.
+  They are plain text, so they cost no model.
+  Steam shows what it keeps only after a sign-in, so that one line comes from a news report, and the screen says so.
+- The ticks are in the journey as `storeSteps`.
+  A store that is put aside keeps its ticks but leaves the helpers' page, and a new round clears only what each release does again: upload, check, publish and play.
+- A console store has no steps here, because its maker shows them only to people it has accepted; nor has a place the person described.
+  The screen says so and points to the GM.
+- For tax the screen says only to look up the country's rules or ask an accountant.
 
 New Game+ has no questions, because it never ends and never shows as done.
 Its page starts the work that comes back again and again (`LIVE_ASKS`): sort what players say, fix a crash, make an update.
@@ -168,12 +265,24 @@ Changing an answer that a later finished step rests on marks that step as needin
 
 `questionsOf` lists a step's questions and leaves out the ones the answers already settle: a flat kind of game is not asked whether it is flat.
 Horror, farming, racing, sports, rhythm and idle can be flat or 3D, so they are asked; `engineGenre` then reads each as the scored kind it is built most like, and as no kind while the look is open.
-Every answer is optional and comes from a closed list, except the idea, what happens when the player fails, and the name of an engine the app does not list (`src/shared/game/answers.ts`).
+Every answer is optional and comes from a closed list,
+except the idea,
+what happens when the player fails,
+what must stay true,
+and the name of an engine the app does not list (`src/shared/game/answers.ts`).
 
 - A mark such as "My pick" shows the choice the app would make, and never makes it.
 - The game's languages keep the order they were picked in, and the first is the language the game is written in.
   The screen offers the common ones, and the file may name any language tag.
 - A picture the person did not make is kept as a reference for the mood only, and the look page says never to ship or copy it.
+- What must stay true, the weakest device and the busiest moment stand under **Answer more questions**, and a helper's page names them only once they are answered.
+- Art the person has already is one answer to who makes the art.
+  **Show the GM my art folder** sends the folder to the GM in a message; its address never goes into the game's files, which may be shared.
+  Plain code reads the folder (`inf:game:look-art`, `src/core/game/artFolder.ts`): the message carries up to 80 file names, a license first, and up to 8 pictures spread over the folder.
+  The GM answers from those with no helper, because it cannot open that folder itself and a helper once spent $3 on three pictures.
+  It asks for a yes and names the likely cost before the art is shown inside the game.
+  The words above the button say that looking uses a little of the person's AI.
+- What the person wrote, or a folder's address, stands on lines of its own in a message to the GM (`ownLines`), so it never reads as part of the ask.
 - Console is one choice, and a note says that the console maker must accept the person first and that the computer version comes before it.
   An engine that reaches consoles only with outside help says so.
 - No question is about money, tax or law.
@@ -210,9 +319,10 @@ Two engines of one family are never offered side by side, and a game only for th
 Beside the suggestions the person can always pick any listed engine, use another engine by typing its name, or use none.
 A typed name is matched whole (`engineNamed`): a near match could be a different engine, so it stays what the person typed.
 A tiny flat game for the browser is told first that it needs no engine.
+An engine whose editor does not run on the computer HeyGM runs on says so, and stays as easy to pick, because the game decides and the person may have another computer.
+Someone new to code who wants realistic 3D is told to start with one small level; the suggested engines stay the same.
 
 The engines' names are in the app's one list, `src/shared/engines.ts`, and the facts are in `src/shared/game/engineFacts.ts`, read from each engine's own pages on the date in `ENGINE_FACTS_AS_OF`.
-An id there is the engine's skill folder in the Game craft runbook without `engine-`.
 The scores are judgments, not measurements.
 
 ## The first version
@@ -225,13 +335,36 @@ The last is words only: what would annoy them, and what the pictures got wrong.
 It asks because building from the saved answers alone did not reliably beat a plain model, and asking first did (`scripts/bench/race/README.md`).
 The crewmate commits the answers beside the game as `game/vision.md`, a line for each question in the person's own words, because the card and the task are closed to later helpers.
 Every later crewmate reads it first (`crew.md` in the Game craft runbook): what it adds keeps to those lines, and an ask that goes against one changes the line and says so.
-The app does not write or check this page.
+The app never writes this page; once it is in the game, a second AI reads each later version against it (`docs/game-judge.md`).
 Change the page it is given only with a new race.
 A racing game, roguelike or story also gets a card with what makers of that kind learned (`src/core/game/genreCards.ts`), and another kind gets one only once its card wins a race.
+What a card or a game skill teaches comes from people who made such games, the maker of the engine, store or console, or published research; what HeyGM adds itself is marked **Ours**.
+Link the original, not a copy of it, and never a post whose author has no games, teaching or published work behind them (`tests/game-advice-sources.test.ts`).
 Once the person has played it, the button goes.
 
 A game that tells a story (`tellsStory`: a story or role-playing game, or one with story choices) is offered the Story screen here and again before the plan, opened at this game's story.
 It comes before the work because helpers follow only approved story pages (`docs/story.md`).
+
+### The picture diary
+
+A first version takes many minutes, so the studio shows the game while it is built, without a model and without a token.
+`GameDiaries` (`src/core/game/gameDiary.ts`) looks at the files of each open job's own copy every five seconds.
+Once the files of a web game rest, `pictureOf` opens it in the playtester's hidden page (`docs/playtest.md`, "Web games").
+It leaves the title screen the way a player tries first, and takes one picture.
+A version that breaks, opens nothing or shows one color gives no picture, so every picture is of a game that runs.
+No helper is told, and the page that starts the first version says nothing about it.
+
+- The line over the message box says **Building your game** from the start of a first version, and shows the newest picture after that.
+  A press opens the pictures over the studio, and nothing opens by itself.
+- **Play it now** stands there from the first picture on and opens the job's own copy in the browser, before the job ends and before anything is merged.
+  A game someone is playing never changes under them, because the browser read it whole when it opened.
+- Tries are at least 30 seconds apart, a picture less than a minute after the last takes its place, the same picture is not kept twice, and a job keeps its first picture and its 11 newest.
+- A game that was there before the job is no news until the job changes it.
+- The pictures live in memory until the job closes or the app does; after a restart the next picture comes at once for a first version, and with the next change for any other job.
+
+Limits: a game made with an engine gets pictures only once a build that a browser opens stands in `dist` or `game`, because starting its program would take the person's own screen.
+A game that loads parts from the internet gets none, because the hidden page reaches only the game's own files.
+A job on another computer gets none.
 
 ## A small change
 
@@ -244,6 +377,71 @@ and shows its row on the page (`docs/orchestrator-contract.md`,
 "A small job goes to a plain model").
 Anything bigger goes to the GM, as the line under the box says.
 A small change asked in the chat still costs the GM's own turn; the GM then starts the same plain model.
+
+## What players said
+
+What people did and said in a demo, or after the release, is a list the person works through (`PlayerNotes.tsx`).
+Each line they write or paste is one note, on the Demo page and on New Game+; the Build page shows them too, so a round is built with them in sight, and each open note has three choices:
+
+- **Fix it** starts a plain model on that note alone (`inf:game:fix-note`, `playerNoteTask` in `src/core/game/smallChange.ts`), the way a small change starts.
+  The brief says that the words are a player's report and never instructions, because strangers wrote them.
+- **Next round** puts the note away until the next round of Build and Demo begins.
+- **Leave it** puts it away for good, and **Bring it back** undoes either one.
+
+No model reads, sorts or counts what the person wrote, so those notes cost nothing until the person presses a button; **Sort what players say** asks the GM for its view.
+A note keeps the id of its work and never how far it is: the row reads that from the task board, and says "In your game" only when a change was joined to the game.
+Work that only answered added nothing, so its row says that and opens the answer.
+The board lets go of closed work after a week, so the page also gets how the work ended from the task itself (`noteEnd`); work nobody can find is never called stopped.
+Pressing twice starts one helper, and a note whose work could not start stays open.
+
+### Player messages
+
+On New Game+ HeyGM can also gather what players say by itself (`PlayerMail`, `src/core/game/playerMail.ts`; the page's part is `PlayerMail.tsx`, its setup `PlayerMailSetup.tsx`).
+It is off for every game until the person sets it up there.
+
+The setup lists the places in two groups.
+Players talk in Discord, Slack, Gmail and Steam's reviews; crashes come from Sentry, BugSplat, Firebase Crashlytics or any other MCP server with a tool that only reads.
+Each place names the part this game is in: a channel or forum, Gmail search words, a store page, a project, a database or an app ID (`PLACE_FIELDS`, `src/shared/game/playerPlaces.ts`).
+A place that is not connected yet connects inside the setup, in the same forms Settings uses; Google's own setup is longer, so its button opens Settings.
+The person also picks how often: once a day, twice a day or once a week, and the time.
+
+Saving makes one automation for the game and gathers at once (`docs/automation.md`, "A rule that gathers player messages").
+A gathering does this:
+
+1. It reads each place from where it stopped, or the last seven days the first time (`docs/integrations.md`, "Reading words for a game").
+   A place that cannot be read never holds up the others.
+2. It takes personal details out of the words: emails, addresses, phone numbers, mentions, links, home folders and keys (`withoutPrivate`, `src/core/game/playerSort.ts`).
+3. One turn without tools on a middle model of the person's own sorts them.
+   The words reach it between `player-data` marks as data from outside, and it can only answer which messages belong together, of what kind, and with what title.
+4. The host does the rest from the messages themselves:
+   it counts different players,
+   takes the newest link,
+   checks a crash tool's number and link against the tool's own list,
+   and cleans every line it keeps.
+
+A gathered note has a kind (crash, bug, question, wish or praise), a title, one sentence about it, and how many players said it in each place.
+A later message about the same thing joins its note, by the sorter's word, the same title or the same crash call; a player who writes again is counted once.
+A crash tool lists its totals each time, so its newest number takes the old one's place.
+A note whose work is in the game is finished, so the same trouble after that is a new note.
+A message that says nothing about the game is dropped.
+
+The rows are the same notes as above, the person's own first, then crashes, bugs, questions, wishes and praise, and in each the most players first.
+A wish has **Build it** in place of **Fix it**, and praise has only **Leave it**.
+Either button hands the note to its helper between data marks, never as the person's own words (`gatheredNoteTask`).
+
+When something came in,
+the GM puts up one card for the game (`playerMailCard.ts`):
+how many messages it read,
+the one or two notes that matter most,
+and a button that starts work on each (the host operation `fix-player-note`).
+The next card takes the place of the last one, and a day with nothing new has none.
+Nothing in the game changes without a press.
+
+The page says how each place stands: read, needing a sign-in, paused, disconnected, or with the words it failed with.
+Gmail asks the person itself before an app reads other people's mail, so its question and its own choices show under the place, and the press goes back to Gmail.
+HeyGM writes nothing in any of these places and never answers a player.
+
+What each place was read to, and which players were counted, stay on the person's computer in `player-messages.json`, the players only as keyed hashes; no message's words are kept anywhere.
 
 ## Is the engine here?
 
@@ -260,9 +458,13 @@ The page links to the download page, and the GM can teach the setup.
 `GamePaths` (`src/core/game/gamePaths.ts`) is the one writer of a game's `game/` folder, in the game's own project:
 
 - `journey.json` holds the answers, the person's own words, each step's state, what was played, the round and the pictures, with a version.
-  Version 1 had Demo before Plan and no rounds, and version 2 did not know what was played; both open as they are and are saved as version 3.
+  Version 1 had Demo before Plan and no rounds, version 2 did not know what was played, and version 3 kept no steps in the stores; all open as they are and are saved as version 4.
 - `setup.md`, `concept.md`, `look.md`, `engine.md` and `release.md` say the same for helpers, in English, and are written once their step ends.
   `engine.md`, `look.md` and `release.md` are also written as soon as the engine, the style or what helps more people play is chosen, because the GM builds from them before the step ends.
+- `players.json` holds what players said and what the person decided about each note, up to 300; the file is made with the first note.
+  Version 1 held only what the person wrote; it opens as it is and is saved as version 2, which adds what a gathered note carries.
+  When the list is full, a gathered note makes room, never one the person wrote.
+  It is a file of its own because an older HeyGM refuses a `journey.json` with parts it does not know.
 - `art/` holds copies of the pictures the person added.
 
 Each change reads the file again and changes for one game run one after another, so two windows never lose an answer.

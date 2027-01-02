@@ -263,7 +263,7 @@ function captureArticle(
   input: Extract<SourceInput, { kind: "article" }>,
 ): { text: string; origin: ArticleOrigin } {
   if (actor.kind !== "crewmate") {
-    refuse("An article import is a crewmate's write, on the captain's request.");
+    refuse("An article import is a helper's write, on the user's request.");
   }
   const url = clean(input.url, "url", MAX.url, true);
   if (!/^https?:\/\//i.test(url)) refuse("An article source needs an http or https link.");

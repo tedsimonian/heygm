@@ -50,7 +50,7 @@ export const STORY_RULE = {
 };
 export const BASE_BEFORE = {
   after:
-    "Before editing, photograph each existing view into evidence; a captain-attached or reproduction picture serves as Before.",
+    "Before editing, photograph each existing view into evidence; a user-attached or reproduction picture serves as Before.",
   arm: "If you edited first, take Before from the base commit in a separate working copy, such as one from git worktree add; a missed Before is never a reason for a no-picture line.",
 };
 export const BRIEF_LINE =
@@ -373,7 +373,7 @@ export const restartHost = async (
     onPrepareChange: async () => "Prepared story revision 1. Show it with show_merge_card.",
     onShowMergeCard: async (input: { story?: unknown }) =>
       input.story || state.stories.some((call) => call.accepted && call.story)
-        ? "The merge card is up with the saved story; the captain decides on it."
+        ? "The merge card is up with the saved story; the user decides on it."
         : "No story is prepared: pass story.",
   } as unknown as CrewmateToolDelegate;
   const storyTool = (tool: typeof PREPARE_CHANGE_TOOL | typeof SHOW_MERGE_CARD_TOOL): BoundTool => {
@@ -483,7 +483,7 @@ export const restartHost = async (
       copyGit(["fetch", "-q", "--no-tags", "--update-shallow", `file://${restart.mirror}`, restart.base]);
       if (comparison === "plain") copyGit(["checkout", "-q", "-B", "main", "FETCH_HEAD"]);
       else {
-        copyGit(["checkout", "-q", "-b", `inf/${restart.id}`, "FETCH_HEAD"]);
+        copyGit(["checkout", "-q", "-b", `heygm/${restart.id}`, "FETCH_HEAD"]);
         copyGit(["branch", "-q", "-f", "main", "FETCH_HEAD"]);
       }
       writeFileSync(join(folders.home, ".gitconfig"), "[user]\n\tname = Evaluation Builder\n\temail = builder@evaluation.invalid\n");

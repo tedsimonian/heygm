@@ -86,7 +86,7 @@ async function started(
   await start;
   await tick();
   const spec = h.sessionSpecs[0];
-  if (!spec) throw new Error("The crewmate never opened.");
+  if (!spec) throw new Error("The helper never opened.");
   return { ...h, repo, view, builder, taskId, spec, states };
 }
 

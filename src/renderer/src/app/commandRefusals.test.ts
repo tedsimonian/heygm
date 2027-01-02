@@ -59,8 +59,8 @@ const HOME: RefusalState = {
   threads: {},
   releaseNotes: {
     version: "0.1.28",
-    name: "stable 0.1.28",
-    notes: [{ version: "0.1.28", name: "stable 0.1.28", cardId: "note", listed: true, shownAt: 1 }],
+    name: "0.1.28",
+    notes: [{ version: "0.1.28", name: "0.1.28", cardId: "note", listed: true, shownAt: 1 }],
   },
   thisMac: null,
   devicesShown: true,
@@ -121,6 +121,7 @@ describe("why a window command cannot run now", () => {
       "cards.maximize",
       "cards.thread",
       "cards.thread-new",
+      "cards.advanced",
       "cards.show-info",
       "cards.show-timeline",
       "cards.show-cards",
@@ -797,7 +798,7 @@ describe("why a window command cannot run now", () => {
   it("shows what's new from home or Settings once a release note was shown, and says so before", () => {
     expect(commandRefusal("whats-new.show", { ...HOME, view: "settings" }, CLEAR)).toBeNull();
     expect(commandRefusal("whats-new.show", { ...HOME, cards: [] }, CLEAR)).toBeNull();
-    const none = { version: "0.1.28", name: "stable 0.1.28", notes: [] };
+    const none = { version: "0.1.28", name: "0.1.28", notes: [] };
     expect(commandRefusal("whats-new.show", { ...HOME, releaseNotes: none }, CLEAR)).toBe(
       "No release notes yet",
     );

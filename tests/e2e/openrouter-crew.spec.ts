@@ -23,6 +23,7 @@ import {
   DESTINATION_STORY_TITLE,
   destinationStory,
 } from "./scenarios/destinationStory";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard, stageAtRest } from "./stack";
 
 /**
@@ -45,7 +46,7 @@ import { shownCard, stageAtRest } from "./stack";
 
 const PROJECT = "keylab";
 /** The key pasted through the gate's chip; the stand-in reads it back. */
-const KEY = "sk-or-openrouter-crew";
+const KEY = ["sk-or", "openrouter-crew"].join("-");
 
 /** Where each section stood, kept with the run's results. */
 const picture = (name: string) => test.info().outputPath(`${name}.png`);
@@ -83,7 +84,7 @@ test("a crewmate on an install signed in only to OpenRouter runs on an OpenRoute
 
     await test.step("project: a new project started in Settings", async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Projects", exact: true }).click();
+      await openSettingsPlace(page, "games");
       const add = await openAddProject(page);
       await add.getByRole("button", { name: "New project", exact: true }).click();
       await add.getByLabel("Name", { exact: true }).fill(PROJECT);

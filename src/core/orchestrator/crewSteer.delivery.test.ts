@@ -491,7 +491,7 @@ describe("one delivery from a crewmate's lane", () => {
     expect(first).not.toContain("Line 5.");
     expect(first).not.toContain("How is it going?");
     const message = h.inbox.allFor(h.taskId).at(-1);
-    if (!message) throw new Error("no first mate message on the lane");
+    if (!message) throw new Error("no GM message on the lane");
     expect(h.supervisor.facts.markedBehind(h.taskId, message.id)).toBe(true);
 
     // Lines 1 to 4 wait out their retry; line 5 alone is due, and the message stays behind it.
@@ -548,7 +548,7 @@ describe("one delivery from a crewmate's lane", () => {
     });
     await tick();
     const message = h.inbox.allFor(h.taskId).at(-1);
-    if (!message) throw new Error("no first mate message on the lane");
+    if (!message) throw new Error("no GM message on the lane");
     await setAside();
     expect(lines.map((id) => h.inbox.get(id)?.escalatedAt !== null)).toEqual(Array(5).fill(true));
     expect(h.inbox.get(message.id)?.attempts).toBe(0);
@@ -578,7 +578,7 @@ describe("one delivery from a crewmate's lane", () => {
     expect(String(h.crewmate.steer.mock.calls[0]?.[0])).not.toContain("How is it going?");
     const newer = h.inbox.allFor(h.taskId).at(-1);
     const newerMark = guidanceMarkOf(newer?.facts);
-    if (!newer || newerMark === undefined) throw new Error("no marked captain line on the lane");
+    if (!newer || newerMark === undefined) throw new Error("no marked user line on the lane");
     h.crewmate.finishPrompt();
     await tick();
     vi.setSystemTime(Date.now() + 3_600_000);
@@ -670,7 +670,7 @@ describe("one delivery from a crewmate's lane", () => {
     await tick();
     const message = h.inbox.allFor(h.taskId).at(-1);
     if (!message || guidanceMarkOf(message.facts) === undefined)
-      throw new Error("no marked first mate message on the lane");
+      throw new Error("no marked GM message on the lane");
     await setAside();
     expect(lines.map((id) => h.inbox.get(id)?.escalatedAt !== null)).toEqual(Array(5).fill(true));
     expect(h.inbox.get(message.id)?.escalatedAt).toBeNull();

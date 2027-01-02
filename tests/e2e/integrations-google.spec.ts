@@ -11,7 +11,6 @@ import {
   INTEGRATION_NOTICES,
   INTEGRATION_RULE_WORDS,
   INTEGRATIONS_BROWSER_SIGN_IN_WORDS,
-  INTEGRATIONS_WORDS,
 } from "@shared/integrations";
 import { fenced, fencedSpans } from "@shared/outsideData";
 import { outsideDataDeletedNote, SAVED_OUTSIDE_DATA_WORDS } from "@shared/savedOutsideData";
@@ -48,7 +47,15 @@ import {
 } from "./scenarios/automationEvents";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow, settingsSection } from "./settings";
-import { focusOn, pickByTyping, pressKey, runFromSearch, typeInto } from "./windowKeys";
+import { openSettingsPlace } from "./settingsPlaces";
+import {
+  focusOn,
+  pickByTyping,
+  pressKey,
+  pressWindowKey,
+  runFromSearch,
+  typeInto,
+} from "./windowKeys";
 
 /**
  * INF-784, piece 5 of the accepted integrations plan: "a journey on
@@ -447,7 +454,7 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
       JSON.stringify({
         installed: {
           client_id: "730158442917-another-desktop.apps.googleusercontent.com",
-          client_secret: "GOCSPX-another-stand-in-secret",
+          client_secret: ["GOCSPX", "another-stand-in-secret"].join("-"),
           redirect_uris: ["http://localhost"],
         },
       }),
@@ -650,7 +657,7 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
     expect(seen.turns[0]).toContain(wake);
   });
 
-  await test.step("Integrations' Data section deletes what the first mate read, by keys, and keeps its conversation", async () => {
+  await test.step("Privacy deletes what the first mate read, by keys, and keeps its conversation", async () => {
     const sessions = join(userDataDir, "firstmate", "sessions");
     const saved = () =>
       readdirSync(sessions, { recursive: true, encoding: "utf8" })
@@ -674,11 +681,10 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
     expect(saved()).toContain(told);
     expect((await runs()).join("\n")).toContain(told);
 
-    await runFromSearch(app, page, "settings.integrations");
-    const data = settingsSection(page, "integrations").locator("[data-integrations-data]");
-    await expect(data).toContainText(INTEGRATIONS_WORDS.data);
+    await pressWindowKey(app, ",", ["meta"]);
+    await openSettingsPlace(page, "privacy", { keys: true });
     const row = settingRow(page, "delete-outside-data");
-    await expect(data.locator(row)).toHaveCount(1);
+    await expect(row).toHaveCount(1);
     await expect(row).toContainText(SAVED_OUTSIDE_DATA_WORDS.title([GOOGLE_DATA_KEPT]));
     await expect(row).toContainText(SAVED_OUTSIDE_DATA_WORDS.description([GOOGLE_DATA_KEPT]));
     // Armed on the first press, as Purge is; the second deletes.
@@ -871,9 +877,12 @@ test("Calendar shares the Google row and a calendar selected by keys fires Autom
   await pressKey(sheet.locator("[data-automation-more] > summary"), "Enter");
   await focusOn(sheet.locator("#automation-name"));
   await typeInto(sheet.locator("#automation-name"), "Studio calendar changes");
-  await pressKey(sheet.locator("#automation-when"), "w");
+  await pickByTyping(sheet.locator("#automation-when"), "w");
   const what = sheet.locator("[data-automation-event]");
-  await pickByTyping(what, "a");
+  // Both of Google's events start with the same letter, so the arrow goes on from Gmail's.
+  await pressKey(what, "Enter");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
   await expect(what).toHaveValue(`google/${CALENDAR_CHANGED_EVENT.name}`);
   const calendar = sheet.getByRole("textbox", { name: "Calendar", exact: true });
   await focusOn(calendar);

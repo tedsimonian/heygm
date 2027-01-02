@@ -101,7 +101,7 @@ export {
 } from "./core/GroupedPills";
 export { IconButton, type IconButtonProps, type IconButtonTone } from "./core/IconButton";
 export { Input, type InputProps } from "./core/Input";
-export { KeyCap, type KeyCapProps } from "./core/KeyCap";
+export { KeyCap, type KeyCapProps, KeyWords } from "./core/KeyCap";
 // The row menu's own panel, for a panel that opens it from its own control
 // (Tasks' Group tasks), with the keys that walk it and its motion.
 export { MenuPanel, stepMenuFocus } from "./core/MenuPanel";
@@ -158,7 +158,7 @@ export {
 } from "./panel/TaskKey";
 export { QuotaMeter, type QuotaMeterProps, type QuotaPace } from "./quota/QuotaMeter";
 export { QuotaMicroMeter, type QuotaMicroMeterProps } from "./quota/QuotaMicroMeter";
-// The activity feed (the skill's mate/ActivityFeed) is a Tier-2 side panel
+// The activity feed (the skill's gm/ActivityFeed) is a Tier-2 side panel
 // now: src/renderer/src/plugins/builtin/.
 export {
   BucketBadge,

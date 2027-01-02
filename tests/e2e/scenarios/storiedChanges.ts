@@ -45,7 +45,7 @@ export function storiedChanges(
         const taskId = findCrewTaskId(body, STORIED_CHANGES_MARKER);
         if (!taskId) return undefined;
         return results.length
-          ? { text: "The crewmate has the repaired request’s reading." }
+          ? { text: "The helper has the repaired request’s reading." }
           : {
               calls: [
                 {
@@ -168,7 +168,7 @@ export function storiedChanges(
           };
         }
         default:
-          return { text: "The second pull request is ready for the captain." };
+          return { text: "The second pull request is ready for the user." };
       }
     };
 }

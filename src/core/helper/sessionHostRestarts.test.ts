@@ -224,7 +224,7 @@ describe("a conversation held on a computer that runs work", () => {
       binding: { backend: "pi", provider: PROVIDER },
       model: { provider: PROVIDER, id: MODEL },
       thinking: { level: "off" },
-      instructions: "You are a crewmate on another Mac.",
+      instructions: "You are a helper on another Mac.",
       tools: [],
     };
     const host = (ask: SessionHostOptions["ask"]) =>
@@ -304,7 +304,7 @@ describe("a conversation held on a computer that runs work", () => {
       binding: { backend: "pi", provider: PROVIDER },
       model: { provider: PROVIDER, id: MODEL },
       thinking: { level: "off" },
-      instructions: "You are a crewmate on another Mac.",
+      instructions: "You are a helper on another Mac.",
       tools: [],
     };
     // The home's record closes before it orders the conversation closed, and
@@ -387,7 +387,7 @@ describe("a conversation held on a computer that runs work", () => {
       binding: { backend: "pi", provider: PROVIDER },
       model: { provider: PROVIDER, id: MODEL },
       thinking: { level: "off" },
-      instructions: "You are a crewmate on another Mac.",
+      instructions: "You are a helper on another Mac.",
       tools: [],
     };
     let refusing = true;

@@ -38,12 +38,12 @@ const EVENTS: Event[] = [
   { name: "lane sweep", run: (h, id) => h.supervisor.watch.sweepTaskLane(id, Date.now()) },
   { name: "inbox sweep", run: (h) => h.supervisor.watch.sweepInbox(Date.now()) },
   {
-    name: "captain's steer",
+    name: "user's steer",
     words: "Captain: keep the dial.",
     run: (h, id) => h.supervisor.steer.steerFromCrewmateTab(id, "Captain: keep the dial."),
   },
   {
-    name: "first mate's steer",
+    name: "GM's steer",
     words: "First mate: check the gauge.",
     run: (h, id) => h.supervisor.steer.steerCrewmate(id, "First mate: check the gauge."),
   },
@@ -68,7 +68,7 @@ const CASES: Event[][] = [
 
 describe("a running task after Not now at its computer", () => {
   it.each(CASES.map((events) => [events.map((event) => event.name).join(", then "), events]))(
-    "gives its words to that computer only at the captain's Start: %s",
+    "gives its words to that computer only at the user's Start: %s",
     async (_name, events) => {
       const crewmate = fakeCrewmate();
       const h = setup(crewmate);

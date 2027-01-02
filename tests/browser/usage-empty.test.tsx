@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 // With nothing used yet, Usage opened on a lone "All the numbers" and never
@@ -11,6 +12,6 @@ test("Usage says there is nothing in the last seven days yet", async () => {
   await openSize();
   await openWindow(fakeBridge(freshHome()));
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Usage", exact: true }));
+  await openSettingsPlace("used");
   await expect.element(page.getByText(m.settingsUsageWeekNone())).toBeVisible();
 });

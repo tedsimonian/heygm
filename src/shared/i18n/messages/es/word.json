@@ -47,6 +47,8 @@
   "wordProviderText": "La empresa de la que viene una IA, como Anthropic, OpenAI o Google.",
   "wordPullRequestForms": "Solicitud de incorporación de cambios|solicitud de incorporación de cambios|solicitudes de incorporación de cambios",
   "wordPullRequestText": "Un cambio terminado que espera para entrar en tu juego. Puedes verlo antes.",
+  "wordRandomForms": "Crack de todo un poco|crack de todo un poco|cracks de todo un poco",
+  "wordRandomText": "El ayudante para tareas sueltas que no encajan en ningún otro tipo de trabajo.",
   "wordReasoningForms": "Razonamiento|razonamiento",
   "wordReasoningText": "Cuánto piensa la IA antes de responder. Pensar más ayuda en lo difícil y cuesta más.",
   "wordReleaseForms": "Crack del lanzamiento|crack del lanzamiento|cracks del lanzamiento",

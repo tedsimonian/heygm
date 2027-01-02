@@ -3,8 +3,8 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { RISK_DIMENSIONS, type RiskDeclaration } from "@shared/risk";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readRecord } from "../scripts/careful-review-check.mjs";
 import { ForgeError } from "../src/core/forge/forge";
+import { readPipelineAttestation } from "../src/core/forge/pipelineAttestation";
 import { readOpenChanges } from "../src/core/forge/providers/github/changes";
 import { GitHubForge } from "../src/core/forge/providers/github/githubForge";
 import { requestDeviceCode } from "../src/core/forge/providers/github/oauth";
@@ -106,7 +106,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
     if (!api) throw new Error("The fixture needs its API");
     const path = "/repos/octo/meterlab/issues/151/comments";
     const created = JSON.parse(
-      (await api.call("POST", path, JSON.stringify({ body: "The crew's story." }))).body,
+      (await api.call("POST", path, JSON.stringify({ body: "The helpers' story." }))).body,
     );
     await api.call(
       "PATCH",
@@ -319,7 +319,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
 
   it("serves a seeded change with its own title and body, for the one branch it belongs to", async () => {
     const { github, forge } = await forgeOver({ "fm/task-a": sha("a"), "fm/task-b": sha("b") });
-    github.servePull({ number: 55, title: "feat: the crewmate's work", body: "Why it matters." });
+    github.servePull({ number: 55, title: "feat: the helper's work", body: "Why it matters." });
 
     expect(await forge.changeFor("fm/task-a")).toEqual({
       number: 55,
@@ -327,7 +327,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
       branch: "fm/task-a",
       base: await forge.defaultBranch(),
       headSha: sha("a"),
-      title: "feat: the crewmate's work",
+      title: "feat: the helper's work",
       body: "Why it matters.",
     });
     // Another branch has no change: one change never answers for two.
@@ -528,12 +528,12 @@ describe("the GitHub stand-in, through the app's forge", () => {
 
     it("hands back an unconventional title as it was, and carries it into the merge", async () => {
       const { github, forge } = await forgeOver({ "fm/task-meter": sha("first") });
-      github.servePull({ number: 55, title: "Crewmate's work" });
+      github.servePull({ number: 55, title: "Helper's work" });
       const change = await forge.changeFor("fm/task-meter");
-      expect(change?.title).toBe("Crewmate's work");
+      expect(change?.title).toBe("Helper's work");
 
       await forge.putIn(change as NonNullable<typeof change>, sha("first"), "squash");
-      expect(github.merges()).toMatchObject([{ title: "Crewmate's work", sha: sha("first") }]);
+      expect(github.merges()).toMatchObject([{ title: "Helper's work", sha: sha("first") }]);
     });
 
     it("reads failing checks as red", async () => {
@@ -650,18 +650,16 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
     ]);
   });
 
-  // INF-7476: the record goes only where the project's checks read it; this project's own
-  // Careful review check reads the description GitHub received, as it does on a pull request.
+  // The record goes only where the project's checks read it, and it reads back from the
+  // description GitHub received.
   it.each([true, false])(
-    "writes a record the Careful review check accepts only where a workflow names it: %s",
+    "writes a record that reads back only where a workflow names it: %s",
     async (named) => {
       const at = await arrange();
       if (named)
         at.github.setCheckFiles({
-          ".github/workflows/careful-review-check.yml": readFileSync(
-            new URL("../.github/upstream-workflows/careful-review-check.yml", import.meta.url),
-            "utf8",
-          ),
+          ".github/workflows/careful-review-check.yml":
+            "# reads no-mistakes-pipeline-attestation\non: pull_request\n",
         });
       seedDelivery(at.tasks, TASK, {
         reviewVerdict: "pass",
@@ -671,9 +669,7 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
       const opened = await at.publish(at.draft, () => true);
       const received = at.github.requestText(opened.number ?? 0)?.description ?? "";
       expect(received).not.toContain("heygm-story");
-      expect(readRecord(received, HEAD)).toEqual(
-        named ? { ok: true, live: expect.anything() } : { ok: false, problem: "no record" },
-      );
+      expect(readPipelineAttestation(received)?.head).toBe(named ? HEAD : undefined);
     },
   );
 
@@ -796,17 +792,6 @@ describe("whether a project's checks read the review record, through the real Gi
     github.setCheckFileReadFailure(503);
     expect(await forge.checksReadRecord()).toBe(false);
     github.setCheckFileReadFailure(undefined);
-    expect(await forge.checksReadRecord()).toBe(true);
-  });
-
-  it("reads yes for this project's own Careful review check, so outside contributors keep their record", async () => {
-    const { github, forge } = await forgeOver({});
-    github.setCheckFiles({
-      ".github/workflows/careful-review-check.yml": readFileSync(
-        new URL("../.github/upstream-workflows/careful-review-check.yml", import.meta.url),
-        "utf8",
-      ),
-    });
     expect(await forge.checksReadRecord()).toBe(true);
   });
 });

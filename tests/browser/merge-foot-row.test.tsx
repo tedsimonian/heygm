@@ -19,7 +19,7 @@ import { openSize, openWindow } from "./window";
 const TITLE = "The meter test reads after the write";
 /** A pushed branch's name, its line counts and those of its generated files, as this project's own merge cards carry. */
 const LONG_REFERENCE =
-  '<span data-fact="lines"><span class="inf-foot-v">inf/keep-search-filters +1,530 -214 +6,023 -290 generated</span></span>';
+  '<span data-fact="lines"><span class="inf-foot-v">heygm/keep-search-filters +1,530 -214 +6,023 -290 generated</span></span>';
 
 const box = (selector: string) => inShown(selector).getBoundingClientRect();
 
@@ -56,11 +56,21 @@ const facts = () => inFrameTitled(`${TITLE} facts`, drawnFacts);
 
 test("a merge card's facts start the buttons' row while every fact fits, and take rows of their own otherwise", async () => {
   const home = subscribed(await seededHome({ title: TITLE, merge: "Merge" }));
+  // Facts stand on the card while one of them is for the person to read before a yes.
+  const cards = (home["inf:cards:list"] as Card[]).map((card) => ({
+    ...card,
+    body: card.body.replace(/data-level="[a-z]+"/, 'data-level="warn"'),
+  }));
+  home["inf:cards:list"] = cards;
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   await openSize();
   await openWindow(bridge);
   await bodyDrawn(TITLE);
+
+  // Beside Advanced information's button too, few facts need a wide card.
+  document.querySelector<HTMLElement>('[data-card-layer] [data-card-edge="right"]')?.focus();
+  await userEvent.keyboard("{End}");
 
   // Section: few facts share one row with the buttons, each drawn whole on one line.
   await expect.poll(place).toBe("beside");
@@ -75,7 +85,6 @@ test("a merge card's facts start the buttons' row while every fact fits, and tak
   await userEvent.unhover(merge);
 
   // Section: a longer reference, written into the strip while the card is up, moves the facts above; its end brings them back.
-  const cards = home["inf:cards:list"] as Card[];
   const rewritten = (change: (body: string) => string) =>
     cards.map((card) => (card.title === TITLE ? { ...card, body: change(card.body) } : card));
   const longer = (body: string) => {

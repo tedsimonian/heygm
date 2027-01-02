@@ -138,7 +138,7 @@ export type FlagshipOptions = {
 };
 
 /** The ledger reason for the captain's Try again, on a refused account or past a spent reading. */
-const CAPTAIN_TRIED_AGAIN = "the captain chose to try again";
+const CAPTAIN_TRIED_AGAIN = "the user chose to try again";
 
 export class Flagship {
   private readonly binder: SessionBinder;

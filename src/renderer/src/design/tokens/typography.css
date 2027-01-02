@@ -9,13 +9,16 @@
   --font-title-face: "Pixelify Sans";
   --font-text-face: var(--font-ui-face);
   --font-mono-face: "JetBrains Mono";
-  --font-ui: var(--font-ui-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
+  --font-ui:
+    var(--font-ui-face), "HeyGM Signs", var(--font-script-ui, system-ui), system-ui, sans-serif;
   --font-title:
-    var(--font-title-face), var(--font-ui-face), var(--font-script-ui, system-ui), system-ui,
-    sans-serif;
-  --font-text: var(--font-text-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
+    var(--font-title-face), var(--font-ui-face), "HeyGM Signs", var(--font-script-ui, system-ui),
+    system-ui, sans-serif;
+  --font-text:
+    var(--font-text-face), "HeyGM Signs", var(--font-script-ui, system-ui), system-ui, sans-serif;
   --font-mono:
-    var(--font-mono-face), var(--font-script-mono, ui-monospace), ui-monospace, monospace;
+    var(--font-mono-face), "HeyGM Signs", var(--font-script-mono, ui-monospace), ui-monospace,
+    monospace;
   --text-xs: 14px; /* micro labels, uppercase tracked */
   --text-sm: 14px; /* secondary, metadata */
   --text-base: 15px; /* body */

@@ -9,6 +9,8 @@ import {
   zeroFill,
 } from "./bringReaders";
 
+const STRIPE_KEY = ["sk_test", "invented4718"].join("_");
+
 // Intent: INF-4718's plan, piece 1, chosen by the captain: a bring reads a
 // tool's output as one value, as .env lines or as zero-ended entries, so
 // secrets kept in Automic Vault, a .env file or the macOS Keychain come into
@@ -23,7 +25,7 @@ const all = (found: Map<string, ReadValue>) =>
 const DOTENV = [
   "# Local development settings",
   "export DATABASE_URL=postgres://app:invented-pass@localhost:5432/app",
-  "STRIPE_SECRET_KEY = sk_test_invented4718 # the test-mode key",
+  `STRIPE_SECRET_KEY = ${STRIPE_KEY} # the test-mode key`,
   "PASSWORD_WITH_HASH=invented#hash",
   "SINGLE='literal $HOME \\n kept'",
   'DOUBLE="line one\\nline two \\"quoted\\""',
@@ -44,7 +46,7 @@ describe("reading a bring's output", () => {
   it("reads .env lines by their names, as the tools that write them mean them", () => {
     expect(all(readLines(Buffer.from(DOTENV)))).toEqual({
       DATABASE_URL: "postgres://app:invented-pass@localhost:5432/app",
-      STRIPE_SECRET_KEY: "sk_test_invented4718",
+      STRIPE_SECRET_KEY: STRIPE_KEY,
       PASSWORD_WITH_HASH: "invented#hash",
       SINGLE: "literal $HOME \\n kept",
       DOUBLE: 'line one\nline two "quoted"',

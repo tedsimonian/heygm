@@ -2,15 +2,15 @@ import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { GameCheck } from "@shared/factory/gameCheck";
 import { GAME_MAP_FILE, type GameMap } from "@shared/factory/gameMap";
 import type { PlaytestReport, PlaytestResult } from "@shared/playtest";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { chromePages, chromeProgram } from "../../../tests/helpers/playtestPages";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { firstVersionTask } from "../game/firstVersion";
 import type { TypedWake } from "../orchestrator/wakes";
 import { type PlaytestRequest, Playtests } from "../playtest/playtests";
-import type { TaskRecord } from "../storage/taskRecords";
+import type { TaskDelivery, TaskRecord } from "../storage/taskRecords";
 import { GameChecks, type GameChecksHost } from "./gameChecks";
 import { gameCheckRefusal } from "./gameCheckWords";
 
@@ -39,11 +39,19 @@ function game(checks: GameMap["checks"], rule = "exports.jump = () => 1;") {
     id: TASK,
     repoId: "game",
     worktreeDir: dir,
-    delivery: undefined as { gameCheck?: GameCheck } | undefined,
+    intent: null as TaskRecord["intent"],
+    delivery: undefined as
+      | Pick<TaskDelivery, "gameCheck" | "gameMapAsked" | "override">
+      | undefined,
   };
   const wakes: TypedWake[] = [];
-  const checksOf = (waitMs = 30_000, playtests?: GameChecksHost["playtests"]) =>
+  const checksOf = (
+    waitMs = 30_000,
+    playtests?: GameChecksHost["playtests"],
+    more: Pick<GameChecksHost, "isGame" | "teachesMaps"> = {},
+  ) =>
     new GameChecks({
+      ...more,
       tasks: {
         get: () => record as unknown as TaskRecord,
         delivery: {
@@ -232,7 +240,9 @@ function playsAs(...results: PlaytestResult[]) {
       pictures: ["start.png"],
     } as PlaytestReport;
   };
-  return { asked, run };
+  // A map's plans are played, never only watched.
+  const watch = () => Promise.reject(new Error("only watched"));
+  return { asked, run, watch };
 }
 
 describe("a play plan", () => {
@@ -364,5 +374,203 @@ describe("a play plan", () => {
       });
     },
     90_000,
+  );
+});
+
+/** A game's own folder with no map: whatever `files` holds, and HeyGM told that it is a game. */
+function plainGame(files: Record<string, string>) {
+  const at = game([rules]);
+  execFileSync("git", ["rm", "-qr", ".heygm"], { cwd: at.dir });
+  at.commit(files);
+  return at;
+}
+
+const PAGE = { "index.html": "<h1>Moth Post</h1>" };
+const IS_GAME = { isGame: async () => true };
+
+/** A playtester that watches every page and answers this. */
+function watches(checks: PlaytestReport["checks"], more: Partial<PlaytestReport> = {}) {
+  const seen: Parameters<Playtests["watch"]>[0][] = [];
+  return {
+    seen,
+    run: () => Promise.reject(new Error("asked the person")),
+    watch: async (request: (typeof seen)[number]) => {
+      seen.push(request);
+      return {
+        id: "run-1",
+        reason: "",
+        checks,
+        pictures: ["open.png"],
+        machine: { system: "", drawnBy: "", graphicsCard: false },
+        ...more,
+      } as PlaytestReport;
+    },
+  };
+}
+const saw = (...odd: [string, PlaytestResult, string?][]): PlaytestReport["checks"] => {
+  const usual = [
+    "first-picture",
+    "stays-open",
+    "steps-done",
+    "not-blank",
+    "clean-log",
+    "own-files",
+  ];
+  const all = new Map(
+    usual.map((id) => [id, { id, result: "passed" as PlaytestResult, detail: id }]),
+  );
+  for (const [id, result, detail = id] of odd) all.set(id, { id, result, detail });
+  return [...all.values()];
+};
+
+describe("a game with no map", () => {
+  it("is opened by HeyGM itself, with no question and no tokens, and goes on", async () => {
+    const at = plainGame(PAGE);
+    const plays = watches(saw());
+    const step = await at.checksOf(30_000, plays, IS_GAME).step(TASK, at.head(), { plain: true });
+    expect(step).toHaveProperty("did", expect.stringContaining("opens: passed."));
+    expect(plays.seen).toMatchObject([{ gameDir: at.dir, folder: ".", page: "index.html" }]);
+    expect(at.record.delivery?.gameCheck?.basic).toBe("ran");
+    expect(new Set(Object.values(at.results()))).toEqual(new Set(["passed"]));
+  });
+
+  it.each([
+    ["clean-log", "failed", "clean-log", "failed"],
+    ["no-freeze", "failed", "answers", "failed"],
+    ["not-blank", "failed", "shows", "failed"],
+    ["stays-open", "failed", "opens", "failed"],
+    ["own-files", "could-not-tell", "own-files", "could-not-tell"],
+  ] as const)("reads %s %s as %s %s", async (id, result, row, answer) => {
+    const at = plainGame(PAGE);
+    const step = await at
+      .checksOf(30_000, watches(saw([id, result, "what it saw"])), IS_GAME)
+      .step(TASK, at.head(), { plain: true });
+    expect(at.results()[row]).toBe(answer);
+    const { missing = "", did = "" } = step as { missing?: string; did?: string };
+    expect(missing || did).toContain("what it saw");
+    // Only a failure goes back, with the soft hold every failed check has.
+    expect(Boolean(missing)).toBe(answer === "failed");
+    expect(Boolean(at.refusal())).toBe(answer === "failed");
+    if (missing) expect(missing).toMatch(/\.heygm\/playtests\/run-1[\s\S]*Soft hold game-check/);
+  });
+
+  it("never blames the game for what the hidden page keeps from it", async () => {
+    const at = plainGame(PAGE);
+    const broken = saw(["clean-log", "failed", "Uncaught error: THREE is not defined"]);
+    const from = (outside: string[]) =>
+      at.checksOf(30_000, watches(broken, { outside }), IS_GAME).step(TASK, at.head(), {
+        plain: true,
+      });
+    await from(["https://cdn.example"]);
+    expect(at.results()["clean-log"]).toBe("could-not-tell");
+    at.commit({ "index.html": "<h1>Letters</h1>" });
+    // Letters from outside break nothing, so the error is the game's own.
+    await from(["https://fonts.googleapis.com"]);
+    expect(at.results()["clean-log"]).toBe("failed");
+  });
+
+  it.each([
+    ["an engine's files", { "project.godot": "" }],
+    ["a page a build made", { "package.json": "{}", ".gitignore": "dist" }],
+  ])("says not checked for %s, and holds nothing", async (_name, files) => {
+    const at = plainGame(files as Record<string, string>);
+    mkdirSync(join(at.dir, "dist"));
+    writeFileSync(join(at.dir, "dist/index.html"), "old");
+    if (!(".gitignore" in files)) rmSync(join(at.dir, "dist"), { recursive: true });
+    const plays = watches(saw());
+    const step = await at.checksOf(30_000, plays, IS_GAME).step(TASK, at.head(), { plain: true });
+    expect(step).toHaveProperty("did", expect.stringContaining("opens: not tested"));
+    expect(plays.seen).toEqual([]);
+    expect(at.record.delivery?.gameCheck?.basic).toBe("no-page");
+    expect(at.refusal()).toBeUndefined();
+  });
+
+  it("tells a helper once to add a map, and goes on at the next call", async () => {
+    const at = plainGame(PAGE);
+    const checks = at.checksOf(30_000, watches(saw()), IS_GAME);
+    expect(await checks.step(TASK, at.head())).toMatchObject({
+      by: "crewmate",
+      missing: expect.stringContaining("game-map skill"),
+    });
+    expect(await checks.step(TASK, at.head())).toEqual({});
+    at.commit({ "index.html": "<h1>Next</h1>" });
+    expect(await checks.step(TASK, at.head())).toHaveProperty("did");
+  });
+
+  it("asks nothing of the first version, of a helper without the skill, or past the person's words", async () => {
+    const asks = async (at: ReturnType<typeof plainGame>, teaches = true) =>
+      at
+        .checksOf(30_000, watches(saw()), { ...IS_GAME, teachesMaps: () => teaches })
+        .step(TASK, at.head());
+    const first = plainGame(PAGE);
+    first.record.intent = firstVersionTask({ name: "Moth", folder: "game" })
+      .intent as TaskRecord["intent"];
+    expect(await asks(first)).toHaveProperty("did");
+    expect(await asks(plainGame(PAGE), false)).toHaveProperty("did");
+    const told = plainGame(PAGE);
+    told.record.delivery = {
+      override: { words: "Ship it.", holds: ["game-check"], until: "task", at: 1 },
+    } as typeof told.record.delivery;
+    expect(await asks(told)).toEqual({});
+    expect(told.record.delivery?.gameMapAsked).toBeUndefined();
+  });
+
+  it("waits a plain job's check out, whose helper hears nothing of it", async () => {
+    const at = plainGame(PAGE);
+    const plays = watches(saw());
+    const slow = {
+      ...plays,
+      watch: async (request: Parameters<Playtests["watch"]>[0]) => {
+        await new Promise((resolve) => setTimeout(resolve, 200));
+        return plays.watch(request);
+      },
+    };
+    expect(
+      await at.checksOf(10, slow, IS_GAME).step(TASK, at.head(), { plain: true }),
+    ).toHaveProperty("did");
+    expect(at.wakes).toEqual([]);
+  });
+
+  it("leaves a project that is no game alone", async () => {
+    const at = plainGame(PAGE);
+    const checks = at.checksOf(30_000, watches(saw()), { isGame: async () => false });
+    expect(await checks.applies(TASK)).toBe(false);
+    expect(await checks.step(TASK, at.head())).toEqual({});
+  });
+
+  const chrome = chromeProgram();
+  it.skipIf(!chrome)(
+    "opens a real web game, and catches it broken, frozen, blank and closed off",
+    async () => {
+      const at = plainGame({});
+      const fixture = resolve(import.meta.dirname, "../../../tests/fixtures/playtest/web");
+      cpSync(fixture, join(at.dir, "game"), { recursive: true });
+      const page = (fault: string) => ({
+        "game/index.html": `<body style="margin: 0; background: #112233"><script>globalThis.FAULT = "${fault}";</script><canvas id="c" width="640" height="360"></canvas><script src="game.js"></script>`,
+      });
+      const asked = vi.fn();
+      const playtests = new Playtests({
+        file: join(scratchDir("heygm-game-basic-"), "playtest.json"),
+        pages: chromePages(chrome),
+        changed: (view) => {
+          if (view.asks.length > 0) asked();
+        },
+      });
+      const checks = at.checksOf(80_000, playtests, IS_GAME);
+      const seen = async (fault: string) => {
+        at.commit(page(fault));
+        await checks.step(TASK, at.head(), { plain: true });
+        return Object.entries(at.results()).filter(([, result]) => result !== "passed");
+      };
+      expect(await seen("")).toEqual([]);
+      expect(await seen("throw")).toEqual([["clean-log", "failed"]]);
+      expect(await seen("outside")).toEqual([["own-files", "could-not-tell"]]);
+      expect(Object.fromEntries(await seen("freeze"))).toMatchObject({ answers: "failed" });
+      expect(Object.fromEntries(await seen("blank"))).toMatchObject({ opens: "failed" });
+      // Nobody was asked, and the list of the person's own tests stays theirs.
+      expect(asked).not.toHaveBeenCalled();
+      expect(playtests.view().runs).toEqual([]);
+    },
+    120_000,
   );
 });

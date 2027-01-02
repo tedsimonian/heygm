@@ -188,7 +188,7 @@ export const SEQ_PROTOTYPE = {
   build: "Build: a tilted glass dial",
 } as const;
 export const SEQ_PROTOTYPE_PLAN_GOAL = "Show a tilted glass dial as a playable preview on one card";
-export const SEQ_PROTOTYPE_BUILD_GOAL = "Build the tilted glass dial the captain approved";
+export const SEQ_PROTOTYPE_BUILD_GOAL = "Build the tilted glass dial the user approved";
 export const SEQ_PROTOTYPE_CARD_TITLE = "A tilted glass dial to try";
 export const SEQ_PROTOTYPE_CHOICE = APPROVE_AND_BUILD;
 export const SEQ_PROTOTYPE_CARD_BODY =
@@ -690,7 +690,7 @@ function sequencesCrewmateMove(
   if (body.includes(SEQ_FIX_GOAL)) return { text: "The fix is under way." };
   // An offer row's reproduce step, whose brief says where it came from, in
   // the built-in Outside work items runbook's words.
-  if (body.includes("the captain chose to start this from a reader's proposal on an open issue")) {
+  if (body.includes("the user chose to start this from a reader's proposal on an open issue")) {
     if (hasToolResults) return { text: "done" };
     if (body.includes(SEQ_ROW_NO.goal))
       return {

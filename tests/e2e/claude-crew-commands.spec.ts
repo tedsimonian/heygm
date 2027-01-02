@@ -157,7 +157,7 @@ test("a Claude crewmate with no task channel reports through its command tool", 
 test("a Claude GM in a release build answers through its commands", async () => {
   mockProvider = await startMockProvider();
   launched = await launchClaudeSeat({ mockProvider, env: SHIPPED_SWITCH });
-  await askFirstmate(launched.page, `How is the crew doing? ${ANSWER_PROMPT_MARKER}`);
+  await askFirstmate(launched.page, `How is the helpers doing? ${ANSWER_PROMPT_MARKER}`);
   await expect(shownCard(launched.page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 30_000 });
   // The request after the card's line carries that line as the conversation's call.
   const seat = mockProvider;

@@ -137,7 +137,7 @@
   color: var(--fg-3);
 }
 
-/* Your first mates (components/devices/DevicesTab, "Your first mates"): the window shows one at a
+/* Your first mates (components/devices/DevicesTab, "Your GMs"): the window shows one at a
    time, so the shown row keeps the full look and the one glowing dot, and every other row is gray -
    its name in --fg-3 and its dot --idle. A first mate that does not answer from here keeps its
    --warn dot, the one fact about a row not shown that still needs color. */
@@ -596,7 +596,7 @@
 }
 
 /* The Ready list for moving your first mate (components/devices/DevicesTab,
-   "Moving your first mate"): one line per gap, a gap that blocks in warn. */
+   "Moving your GM"): one line per gap, a gap that blocks in warn. */
 .fm-devices-move-gaps {
   margin: 8px 0 0;
   padding-inline-start: 18px;

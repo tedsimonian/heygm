@@ -1,0 +1,22 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "keys-look-like-keys",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Keys look like keys, and you can change them all",
+      "body": "Every key HeyGM names is now drawn as a key, like in a game, so you can spot it at once. Settings, Keyboard and voice, Keyboard shortcuts lists every shortcut in groups. Press Change key to pick your own, and the drawn keys follow. Right Shift can be your talk key too. With Ctrl or ⌘ shortcuts, you can type at any time on Home, and the words go into the message box. If you never chose a key style, you now start with Ctrl or ⌘ shortcuts; the single-letter ones are still there as Vim.",
+      "picture": {
+        "dark": "keys-look-like-keys-dark.webp",
+        "light": "keys-look-like-keys-light.webp",
+        "alt": "The keyboard shortcuts list: the talk key, right Ctrl, and a Talk and write group whose shortcuts show Ctrl, Shift and L as drawn keys, each with a Change key button"
+      },
+      "noDocsSite": "The Keyboard page is written by a script, and no other page tells how keys are drawn.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

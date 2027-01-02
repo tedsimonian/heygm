@@ -53,7 +53,7 @@ function checkRepairMove(
             },
           ],
         };
-      return { text: "Diagnosis requested without a captain card." };
+      return { text: "Diagnosis requested without a user card." };
     }
     if (
       user.includes("[user]") &&
@@ -78,7 +78,7 @@ function checkRepairMove(
       const unstarted = user.match(/It waits on ([\w-]+) "[^"]*" \(not started\)/)?.[1];
       if (unstarted && results.length === 0)
         return { calls: [{ name: "update_task", args: { task: unstarted, start_now: true } }] };
-      return { text: "The separate owner and wait remain recorded; no captain decision needed." };
+      return { text: "The separate owner and wait remain recorded; no user decision needed." };
     }
     return undefined;
   }

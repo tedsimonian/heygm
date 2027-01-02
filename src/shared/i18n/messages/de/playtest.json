@@ -26,6 +26,8 @@
   "playtestHow": "So installieren Sie es",
   "playtestHowLabel": "{engine}: so installieren Sie es",
   "playtestInstalled": "Installiert",
+  "playtestJudge": "Jede Version an meiner Vision messen",
+  "playtestJudgeNote": "Eine zweite KI liest jede fertige Version eines Spiels mit Visionsseite. Sie sagt dem Helfer einmal, was gegen deine Zeilen geht, und die Karte sagt dir, was bleibt. Sie hält dich nie auf und braucht ein wenig von deinem KI-Tarif.",
   "playtestLatest": "Letzte Tests",
   "playtestLook": "Nach Spiel-Engines suchen",
   "playtestLookAgain": "Erneut suchen",

@@ -974,13 +974,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@, działanie %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.</string>
+      <string>%2$@, działanie %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Gry i narzędzia.</string>
       <key>few</key>
-      <string>%2$@, działania %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.</string>
+      <string>%2$@, działania %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Gry i narzędzia.</string>
       <key>many</key>
-      <string>%2$@, działania %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.</string>
+      <string>%2$@, działania %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Gry i narzędzia.</string>
       <key>other</key>
-      <string>%2$@, działania %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.</string>
+      <string>%2$@, działania %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Gry i narzędzia.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -1683,6 +1683,46 @@
       <string>%1$ld wiersza</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld rzecz do sprawdzenia</string>
+      <key>few</key>
+      <string>%1$ld rzeczy do sprawdzenia</string>
+      <key>many</key>
+      <string>%1$ld rzeczy do sprawdzenia</string>
+      <key>other</key>
+      <string>%1$ld rzeczy do sprawdzenia</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Zmiana %2$@ wpływa na %1$ld inną rzecz.</string>
+      <key>few</key>
+      <string>Zmiana %2$@ wpływa na %1$ld inne rzeczy.</string>
+      <key>many</key>
+      <string>Zmiana %2$@ wpływa na %1$ld innych rzeczy.</string>
+      <key>other</key>
+      <string>Zmiana %2$@ wpływa na %1$ld innej rzeczy.</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2201,6 +2241,46 @@
       <string>Dodano %1$ld ścieżek plików jako tekst</string>
       <key>other</key>
       <string>Dodano %1$ld ścieżki pliku jako tekst</string>
+    </dict>
+  </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld gracz</string>
+      <key>few</key>
+      <string>%1$ld graczy</string>
+      <key>many</key>
+      <string>%1$ld graczy</string>
+      <key>other</key>
+      <string>%1$ld gracza</string>
+    </dict>
+  </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Sędzia znalazł %1$ld część sprzeczną z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.</string>
+      <key>few</key>
+      <string>Sędzia znalazł %1$ld części sprzeczne z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.</string>
+      <key>many</key>
+      <string>Sędzia znalazł %1$ld części sprzecznych z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.</string>
+      <key>other</key>
+      <string>Sędzia znalazł %1$ld części sprzecznej z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -3563,6 +3643,26 @@
       <string>%1$ld w toku</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Jak chcesz zbudować tę część?</string>
+      <key>few</key>
+      <string>Jak chcesz zbudować te %1$ld części?</string>
+      <key>many</key>
+      <string>Jak chcesz zbudować te %1$ld części?</string>
+      <key>other</key>
+      <string>Jak chcesz zbudować te %1$ld części?</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3914,13 +4014,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Jego pliki zawierają %1$ld panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Panele.</string>
+      <string>Jego pliki zawierają %1$ld panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Wygląd i dźwięk.</string>
       <key>few</key>
-      <string>Jego pliki zawierają %1$ld panele, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</string>
+      <string>Jego pliki zawierają %1$ld panele, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Wygląd i dźwięk.</string>
       <key>many</key>
-      <string>Jego pliki zawierają %1$ld paneli, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</string>
+      <string>Jego pliki zawierają %1$ld paneli, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Wygląd i dźwięk.</string>
       <key>other</key>
-      <string>Jego pliki zawierają %1$ld panelu, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</string>
+      <string>Jego pliki zawierają %1$ld panelu, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Wygląd i dźwięk.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -3934,13 +4034,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Jego pliki zawierają %1$ld procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → Procedury.</string>
+      <string>Jego pliki zawierają %1$ld procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → GM i pomocnicy.</string>
       <key>few</key>
-      <string>Jego pliki zawierają %1$ld procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</string>
+      <string>Jego pliki zawierają %1$ld procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → GM i pomocnicy.</string>
       <key>many</key>
-      <string>Jego pliki zawierają %1$ld procedur, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</string>
+      <string>Jego pliki zawierają %1$ld procedur, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → GM i pomocnicy.</string>
       <key>other</key>
-      <string>Jego pliki zawierają %1$ld procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</string>
+      <string>Jego pliki zawierają %1$ld procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → GM i pomocnicy.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -4814,13 +4914,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld raz. Możesz to zatrzymać w sekcji Ustawienia → Sekrety.</string>
+      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld raz. Możesz to zatrzymać w sekcji Ustawienia → Prywatność i dane.</string>
       <key>few</key>
-      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld razy. Możesz to zatrzymać w sekcji Ustawienia → Sekrety.</string>
+      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld razy. Możesz to zatrzymać w sekcji Ustawienia → Prywatność i dane.</string>
       <key>many</key>
-      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld razy. Możesz to zatrzymać w sekcji Ustawienia → Sekrety.</string>
+      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld razy. Możesz to zatrzymać w sekcji Ustawienia → Prywatność i dane.</string>
       <key>other</key>
-      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld raza. Możesz to zatrzymać w sekcji Ustawienia → Sekrety.</string>
+      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld raza. Możesz to zatrzymać w sekcji Ustawienia → Prywatność i dane.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>
@@ -6521,6 +6621,26 @@
       <string>%1$ld min</string>
       <key>other</key>
       <string>%1$ld min</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld linia do obejrzenia</string>
+      <key>few</key>
+      <string>%1$ld linie do obejrzenia</string>
+      <key>many</key>
+      <string>%1$ld linii do obejrzenia</string>
+      <key>other</key>
+      <string>%1$ld linii do obejrzenia</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

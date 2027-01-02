@@ -3,7 +3,9 @@ import type { GameGenre } from "@shared/game/answers";
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import { describe, expect, it } from "vitest";
 import { lintCardShape } from "../pi/cardLint";
-import { FIRST_VERSION_PAGE, firstVersionTask } from "./firstVersion";
+import type { TaskRecord } from "../storage/taskRecords";
+import { FIRST_VERSION_PAGE, firstVersionTask, isFirstVersion } from "./firstVersion";
+import { smallChangeTask } from "./smallChange";
 
 const game = { name: "Signal Box", folder: "/games/signal-box/game" };
 
@@ -26,6 +28,12 @@ describe("firstVersionTask", () => {
     expect(textOf("story")).toContain("my words mattered");
     for (const held of ["horror", "farming", "action2d", "puzzle_strategy2d"] as const)
       expect(textOf(held)).toBe(textOf());
+  });
+
+  it("is told from the game's later jobs by its page", () => {
+    const task = (made: { intent: unknown }) => made as Pick<TaskRecord, "intent">;
+    expect(isFirstVersion(task(firstVersionTask(game)))).toBe(true);
+    expect(isFirstVersion(task(smallChangeTask("Make the jump higher")))).toBe(false);
   });
 
   it("asks before it builds", () => {

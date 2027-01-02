@@ -135,7 +135,7 @@ test("a card's unsent picks and words follow the captain between windows and acr
       await showCard(air.page, TITLE);
       await expect(harbour(air.page, "South Basin")).toBeChecked();
       await expect(tide(air.page)).toBeChecked();
-      // The words were never kept on the joined Mac: they come back from the first mate's computer.
+      // Kept on the joined Mac as they were typed, and at the first mate's computer.
       await expect(cardReply(air.page).field).toHaveValue(WORDS);
     });
 

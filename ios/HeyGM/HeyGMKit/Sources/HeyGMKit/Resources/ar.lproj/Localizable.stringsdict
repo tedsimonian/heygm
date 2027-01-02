@@ -1166,17 +1166,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>%2$@، الإجراءات %3$@، وفق قاعدته في الإعدادات → التكاملات.</string>
+      <string>%2$@، الإجراءات %3$@، وفق قاعدته في الإعدادات → الألعاب والأدوات.</string>
       <key>one</key>
-      <string>%2$@، الإجراء %3$@، وفق قاعدته في الإعدادات → التكاملات.</string>
+      <string>%2$@، الإجراء %3$@، وفق قاعدته في الإعدادات → الألعاب والأدوات.</string>
       <key>two</key>
-      <string>%2$@، الإجراءات %3$@، وفق قاعدته في الإعدادات → التكاملات.</string>
+      <string>%2$@، الإجراءات %3$@، وفق قاعدته في الإعدادات → الألعاب والأدوات.</string>
       <key>few</key>
-      <string>%2$@، الإجراءات %3$@، وفق قاعدته في الإعدادات → التكاملات.</string>
+      <string>%2$@، الإجراءات %3$@، وفق قاعدته في الإعدادات → الألعاب والأدوات.</string>
       <key>many</key>
-      <string>%2$@، الإجراءات %3$@، وفق قاعدته في الإعدادات → التكاملات.</string>
+      <string>%2$@، الإجراءات %3$@، وفق قاعدته في الإعدادات → الألعاب والأدوات.</string>
       <key>other</key>
-      <string>%2$@، الإجراءات %3$@، وفق قاعدته في الإعدادات → التكاملات.</string>
+      <string>%2$@، الإجراءات %3$@، وفق قاعدته في الإعدادات → الألعاب والأدوات.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -2019,6 +2019,54 @@
       <string>%1$ld سطر</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا شيء يحتاج إلى نظرة</string>
+      <key>one</key>
+      <string>شيء واحد يحتاج إلى نظرة</string>
+      <key>two</key>
+      <string>شيئان يحتاجان إلى نظرة</string>
+      <key>few</key>
+      <string>%1$ld أشياء تحتاج إلى نظرة</string>
+      <key>many</key>
+      <string>%1$ld شيئًا يحتاج إلى نظرة</string>
+      <key>other</key>
+      <string>%1$ld شيء يحتاج إلى نظرة</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>تغيير %2$@ لا يمسّ شيئًا آخر.</string>
+      <key>one</key>
+      <string>تغيير %2$@ يمسّ شيئًا آخر واحدًا.</string>
+      <key>two</key>
+      <string>تغيير %2$@ يمسّ شيئين آخرين.</string>
+      <key>few</key>
+      <string>تغيير %2$@ يمسّ %1$ld أشياء أخرى.</string>
+      <key>many</key>
+      <string>تغيير %2$@ يمسّ %1$ld شيئًا آخر.</string>
+      <key>other</key>
+      <string>تغيير %2$@ يمسّ %1$ld شيء آخر.</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2641,6 +2689,54 @@
       <string>أُضيف %1$ld مسارًا لملفات كنص</string>
       <key>other</key>
       <string>أُضيف %1$ld مسار ملف كنص</string>
+    </dict>
+  </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا لاعبين</string>
+      <key>one</key>
+      <string>لاعب واحد</string>
+      <key>two</key>
+      <string>لاعبان</string>
+      <key>few</key>
+      <string>%1$ld لاعبين</string>
+      <key>many</key>
+      <string>%1$ld لاعبًا</string>
+      <key>other</key>
+      <string>%1$ld لاعب</string>
+    </dict>
+  </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>وجد الحكم ما يخالف هذا السطر من رؤيتك في %1$ld جزء. يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.</string>
+      <key>one</key>
+      <string>وجد الحكم ما يخالف هذا السطر من رؤيتك في جزء واحد (%1$ld). يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.</string>
+      <key>two</key>
+      <string>وجد الحكم ما يخالف هذا السطر من رؤيتك في جزأين (%1$ld). يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.</string>
+      <key>few</key>
+      <string>وجد الحكم ما يخالف هذا السطر من رؤيتك في %1$ld أجزاء. يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.</string>
+      <key>many</key>
+      <string>وجد الحكم ما يخالف هذا السطر من رؤيتك في %1$ld جزءًا. يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.</string>
+      <key>other</key>
+      <string>وجد الحكم ما يخالف هذا السطر من رؤيتك في %1$ld جزء. يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -4275,6 +4371,30 @@
       <string>%1$ld قيد العمل</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>كيف تريد بناء هذه الأجزاء؟</string>
+      <key>one</key>
+      <string>كيف تريد بناء هذا الجزء؟</string>
+      <key>two</key>
+      <string>كيف تريد بناء هذين الجزأين؟</string>
+      <key>few</key>
+      <string>كيف تريد بناء هذه الأجزاء الـ%1$ld؟</string>
+      <key>many</key>
+      <string>كيف تريد بناء هذه الأجزاء الـ%1$ld؟</string>
+      <key>other</key>
+      <string>كيف تريد بناء هذه الأجزاء الـ%1$ld؟</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4694,17 +4814,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>تجلب ملفاته %1$ld لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</string>
+      <string>تجلب ملفاته %1$ld لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، المظهر والصوت.</string>
       <key>one</key>
-      <string>تجلب ملفاته %1$ld لوحة تصل متوقفة؛ شغّلها من الإعدادات، اللوحات.</string>
+      <string>تجلب ملفاته %1$ld لوحة تصل متوقفة؛ شغّلها من الإعدادات، المظهر والصوت.</string>
       <key>two</key>
-      <string>تجلب ملفاته %1$ld لوحتين تصلان متوقفتين؛ شغّل كلًّا منهما من الإعدادات، اللوحات.</string>
+      <string>تجلب ملفاته %1$ld لوحتين تصلان متوقفتين؛ شغّل كلًّا منهما من الإعدادات، المظهر والصوت.</string>
       <key>few</key>
-      <string>تجلب ملفاته %1$ld لوحات تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</string>
+      <string>تجلب ملفاته %1$ld لوحات تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، المظهر والصوت.</string>
       <key>many</key>
-      <string>تجلب ملفاته %1$ld لوحةً تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</string>
+      <string>تجلب ملفاته %1$ld لوحةً تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، المظهر والصوت.</string>
       <key>other</key>
-      <string>تجلب ملفاته %1$ld لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</string>
+      <string>تجلب ملفاته %1$ld لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، المظهر والصوت.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -4718,17 +4838,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>تجلب ملفاته %1$ld دليل تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.</string>
+      <string>تجلب ملفاته %1$ld دليل تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، GM والمساعدون.</string>
       <key>one</key>
-      <string>تجلب ملفاته %1$ld دليل تشغيل يصل متوقفًا؛ شغّله من الإعدادات، أدلة التشغيل.</string>
+      <string>تجلب ملفاته %1$ld دليل تشغيل يصل متوقفًا؛ شغّله من الإعدادات، GM والمساعدون.</string>
       <key>two</key>
-      <string>تجلب ملفاته %1$ld دليلَي تشغيل يصلان متوقفين؛ شغّل كلًّا منهما من الإعدادات، أدلة التشغيل.</string>
+      <string>تجلب ملفاته %1$ld دليلَي تشغيل يصلان متوقفين؛ شغّل كلًّا منهما من الإعدادات، GM والمساعدون.</string>
       <key>few</key>
-      <string>تجلب ملفاته %1$ld أدلة تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.</string>
+      <string>تجلب ملفاته %1$ld أدلة تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، GM والمساعدون.</string>
       <key>many</key>
-      <string>تجلب ملفاته %1$ld دليلَ تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.</string>
+      <string>تجلب ملفاته %1$ld دليلَ تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، GM والمساعدون.</string>
       <key>other</key>
-      <string>تجلب ملفاته %1$ld دليل تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.</string>
+      <string>تجلب ملفاته %1$ld دليل تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، GM والمساعدون.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -5774,17 +5894,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى %1$ld مرة. يمكنك إيقافها في الإعدادات ← الأسرار.</string>
+      <string>على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى %1$ld مرة. يمكنك إيقافها في الإعدادات ← الخصوصية والبيانات.</string>
       <key>one</key>
-      <string>على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى مرة واحدة. يمكنك إيقافها في الإعدادات ← الأسرار.</string>
+      <string>على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى مرة واحدة. يمكنك إيقافها في الإعدادات ← الخصوصية والبيانات.</string>
       <key>two</key>
-      <string>على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى مرتين. يمكنك إيقافها في الإعدادات ← الأسرار.</string>
+      <string>على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى مرتين. يمكنك إيقافها في الإعدادات ← الخصوصية والبيانات.</string>
       <key>few</key>
-      <string>على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى %1$ld مرات. يمكنك إيقافها في الإعدادات ← الأسرار.</string>
+      <string>على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى %1$ld مرات. يمكنك إيقافها في الإعدادات ← الخصوصية والبيانات.</string>
       <key>many</key>
-      <string>على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى %1$ld مرة. يمكنك إيقافها في الإعدادات ← الأسرار.</string>
+      <string>على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى %1$ld مرة. يمكنك إيقافها في الإعدادات ← الخصوصية والبيانات.</string>
       <key>other</key>
-      <string>على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى %1$ld مرة. يمكنك إيقافها في الإعدادات ← الأسرار.</string>
+      <string>على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى %1$ld مرة. يمكنك إيقافها في الإعدادات ← الخصوصية والبيانات.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>
@@ -7825,6 +7945,30 @@
       <string>%1$ld د</string>
       <key>other</key>
       <string>%1$ld د</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld سطر للنظر فيه</string>
+      <key>one</key>
+      <string>سطر واحد للنظر فيه (%1$ld)</string>
+      <key>two</key>
+      <string>سطران للنظر فيهما (%1$ld)</string>
+      <key>few</key>
+      <string>%1$ld أسطر للنظر فيها</string>
+      <key>many</key>
+      <string>%1$ld سطرًا للنظر فيه</string>
+      <key>other</key>
+      <string>%1$ld سطر للنظر فيه</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

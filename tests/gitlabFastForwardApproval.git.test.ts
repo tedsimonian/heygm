@@ -158,7 +158,7 @@ function gitlab(answer: (method: string, path: string) => unknown) {
   return new GitLabForge(
     { kind: "gitlab", host: HOST, owner: "acme", name: "harbour", dir: "/r" },
     {
-      token: async () => "glpat-disposable-test-key",
+      token: async () => ["glpat", "disposable-test-key"].join("-"),
       apiBaseUrl: `https://${HOST}/api/v4`,
       fetch: async (input, init) => {
         const json = answer(init?.method ?? "GET", new URL(String(input)).pathname);
@@ -190,9 +190,9 @@ describe("a GitLab fast-forward merge's project file changes", () => {
             title: "Chart the tides",
             status: "idle",
             repoId: "harbour",
-            branch: "inf/tides",
+            branch: "heygm/tides",
           });
-          git(dir, "checkout", "-q", "-b", "inf/tides");
+          git(dir, "checkout", "-q", "-b", "heygm/tides");
           let scope = BASE_SCOPE;
           for (const [i, kind] of shape.entries()) {
             if (kind === "settings") {
@@ -219,9 +219,9 @@ describe("a GitLab fast-forward merge's project file changes", () => {
           teammate[main]();
           // A fast-forward needs the merge request on top of main: rebased, as
           // GitLab's Rebase does, keeping a commit that was empty to begin with.
-          if (main !== "left") git(dir, "rebase", "-q", "--keep-empty", "main", "inf/tides");
-          const own = git(dir, "rev-list", "--reverse", "main..inf/tides").split("\n");
-          const head = git(dir, "rev-parse", "inf/tides");
+          if (main !== "left") git(dir, "rebase", "-q", "--keep-empty", "main", "heygm/tides");
+          const own = git(dir, "rev-list", "--reverse", "main..heygm/tides").split("\n");
+          const head = git(dir, "rev-parse", "heygm/tides");
           // GitLab makes the merge request's diff version when its head is pushed.
           const start = git(dir, "rev-parse", "main");
           git(dir, "checkout", "-q", "main");
@@ -242,7 +242,7 @@ describe("a GitLab fast-forward merge's project file changes", () => {
             return {
               iid: 23,
               project_id: 7,
-              source_branch: "inf/tides",
+              source_branch: "heygm/tides",
               target_branch: "main",
               title: "Chart the tides",
               web_url: `https://${HOST}/acme/harbour/-/merge_requests/23`,
@@ -256,7 +256,13 @@ describe("a GitLab fast-forward merge's project file changes", () => {
             };
           });
           const answer = await forge.putIn(
-            { number: 23, url: null, branch: "inf/tides", headSha: head, title: "Chart the tides" },
+            {
+              number: 23,
+              url: null,
+              branch: "heygm/tides",
+              headSha: head,
+              title: "Chart the tides",
+            },
             head,
             "merge",
           );

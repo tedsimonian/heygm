@@ -26,6 +26,8 @@
   "playtestHow": "Cómo instalarlo",
   "playtestHowLabel": "{engine}: cómo instalarlo",
   "playtestInstalled": "Instalado",
+  "playtestJudge": "Juzgar cada versión según mi visión",
+  "playtestJudgeNote": "Otra IA lee cada versión terminada de un juego con página de visión. Le dice una vez al ayudante qué va contra tus líneas, y la tarjeta te cuenta lo que queda. Nunca te frena y usa un poco de tu plan de IA.",
   "playtestLatest": "Últimas pruebas",
   "playtestLook": "Buscar motores de juego",
   "playtestLookAgain": "Buscar de nuevo",

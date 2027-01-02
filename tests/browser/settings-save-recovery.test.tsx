@@ -7,6 +7,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { type Answers, type FakeBridge, fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -81,9 +82,9 @@ const held = (id: string) => {
 };
 const checked = (id: string) => switchOf(id)?.getAttribute("aria-checked");
 
-async function openSettings(tab?: string) {
+async function openSettings(place?: string) {
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  if (tab) await userEvent.click(page.getByRole("tab", { name: tab, exact: true }));
+  if (place) await openSettingsPlace(place);
 }
 
 async function closeSettings() {
@@ -225,7 +226,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
 
   // Section: panels and sharing refusals keep the saved switch and say why.
   {
-    await openSettings();
+    await openSettings("keep-open");
     await expect.poll(() => checked("your-panels")).toBe("true");
     refuse.refuseNext("inf:settings:panels:set", REFUSAL, true);
     await userEvent.click(switchOf("your-panels") as HTMLElement);
@@ -240,6 +241,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
     expect(bridge.requests("inf:settings:panels:set")).toEqual([[false], [false]]);
 
     const before = (await bridge.api.settings.getSharing()).diagnostics.enabled;
+    await openSettingsPlace("privacy");
     await expect.poll(() => checked("diagnostics")).toBe(String(before));
     refuse.refuseNext("inf:settings:sharing:set");
     await userEvent.click(switchOf("diagnostics") as HTMLElement);
@@ -254,24 +256,23 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
     ]);
 
     await closeSettings();
-    await openSettings();
+    await openSettings("keep-open");
     await expect.poll(() => checked("your-panels")).toBe("false");
+    await openSettingsPlace("privacy");
     await expect.poll(() => checked("diagnostics")).toBe(String(!before));
     await closeSettings();
   }
 
   // Section: Firstmate model and account edit refusals keep what is saved and say why.
   {
-    await openSettings("Intelligence");
-    const picker = () =>
-      row("firstmate-model")?.querySelector<HTMLSelectElement>('select[aria-label="GM model"]') ??
-      null;
+    await openSettings("ai");
+    const picker = () => row("firstmate-model")?.querySelector<HTMLSelectElement>("select") ?? null;
     await expect.poll(() => picker()?.disabled).toBe(false);
     await expect.poll(() => picker()?.options.length ?? 0).toBeGreaterThan(1);
     const pick = [...(picker()?.options ?? [])].find(
       (option) => option.value && !option.value.startsWith("\u0000"),
     )?.value;
-    if (!pick) throw new Error("The account offers no first mate model");
+    if (!pick) throw new Error("The account offers no GM model");
     expect(picker()?.value).toBe("");
     refuse.refuseNext("inf:settings:firstmate-model:set", REFUSAL, true);
     await userEvent.selectOptions(picker() as HTMLSelectElement, pick);
@@ -285,6 +286,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
     const chosen = parseOfferingKey(pick);
     expect(bridge.requests("inf:settings:firstmate-model:set")).toEqual([[chosen], [chosen]]);
 
+    await openSettingsPlace("accounts");
     const accountRow = () =>
       document.querySelector<HTMLElement>(`[data-account-row="${ACCOUNT_ID}"]`);
     const feedback = () =>

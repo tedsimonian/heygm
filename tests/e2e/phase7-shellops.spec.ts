@@ -2,6 +2,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { purgedTasksText } from "../../src/renderer/src/settings/generalWords";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -9,6 +10,7 @@ import { promptInput } from "./prompt";
 import { reportLine, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import { seedRetiredTranscripts } from "./savedDataFixtures";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * Phase 7 (docs/architecture.md §17): the retention purge control (D-13).
@@ -56,8 +58,10 @@ test("the purge control removes every task and its data", async () => {
     (db) => (db.prepare("SELECT COUNT(*) AS count FROM tasks").get() as { count: number }).count,
   );
   await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("button", { name: "Purge", exact: true }).click();
-  await page.getByRole("button", { name: "Confirm purge" }).click();
+  await openSettingsPlace(page, "general", { item: "purge-task-data" });
+  const purge = page.locator('[data-setting="purge-task-data"]');
+  await purge.getByRole("button", { name: m.settingsGeneralPurgeButton(), exact: true }).click();
+  await purge.getByRole("button", { name: m.settingsGeneralPurgeConfirm() }).click();
   await expect(
     page.locator('[data-setting="purge-task-data"]').getByText(purgedTasksText(tasks), {
       exact: true,

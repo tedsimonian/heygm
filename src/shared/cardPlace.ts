@@ -100,13 +100,13 @@ function waitWords(wait: CardWait, key: (taskId: string) => string): string {
     case "merge":
       return "its task's merge has a result, as a story note of a task that merges on its own";
     case "answer":
-      return "its author answers the captain's reply";
+      return "its author answers the user's reply";
     case "close-out":
       switch (wait.writer.kind) {
         case "firstmate":
-          return "the first mate's turn ends";
+          return "the GM's turn ends";
         case "crewmate":
-          return `the crewmate on ${key(wait.writer.taskId)} reports or its turn ends`;
+          return `the helper on ${key(wait.writer.taskId)} reports or its turn ends`;
         case "author":
           return "its author's work ends";
       }
@@ -117,11 +117,11 @@ function ownWords(place: OwnCardPlace, key: (taskId: string) => string): string 
   // i18n-exempt: served to the first mate, the crew and the command, as their reads are; never drawn in a view
   switch (place.place) {
     case "on_stack":
-      return "on the captain's stack, where they can see it";
+      return "on the user's stack, where they can see it";
     case "aside":
-      return "put aside by the captain, so it is off their stack until they bring it back or its author answers on it";
+      return "put aside by the user, so it is off their stack until they bring it back or its author answers on it";
     case "waiting":
-      return `held off the captain's stack, so they cannot see it, until ${waitWords(place.wait, key)}`;
+      return `held off the user's stack, so they cannot see it, until ${waitWords(place.wait, key)}`;
   }
 }
 
@@ -135,7 +135,7 @@ export function cardPlaceWords(place: CardPlace, key: (taskId: string) => string
     case "inside":
       return `inside ${place.holder}: a row of that automation card, shown only inside it, and that card is ${ownWords(place.holderPlace, key)}`;
     case "ended":
-      return "ended: its author closed it after the captain saw it, so their stack shows it marked ended until they close it";
+      return "ended: its author closed it after the user saw it, so their stack shows it marked ended until they close it";
     default:
       return `${place.place}: ${ownWords(place, key)}`;
   }

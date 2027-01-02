@@ -326,7 +326,7 @@ export class TaskTagger {
     if (!this.options.models.allowsUse("tags"))
       throw new TagCheckRefusal(
         // i18n-exempt: a refusal served to the first mate; Settings offers no Start while the use is off
-        "Tag tasks automatically is off in Settings → Intelligence, so nothing can be checked.",
+        "Tag tasks automatically is off in Settings → AI and spending, so nothing can be checked.",
       );
     if (saved && saved.projectId !== project.id) {
       const other = this.options.tasks.projects.get(saved.projectId)?.name ?? saved.projectId;

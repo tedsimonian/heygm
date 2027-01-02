@@ -76,7 +76,7 @@ export function afterMergeShapeRefusal(step: AfterMergeStep, index: number): str
     step.doer === "firstmate" &&
     (step.task || step.project || step.repository || step.holds?.length || step.uses)
   )
-    return `${at} is the first mate's change in the app, filed as a task assigned to the first mate: give it a title, a goal and why, and blockedBy for any task it waits for, with no task, project, repository, holds or uses.`;
+    return `${at} is the GM's change in the app, filed as a task assigned to the GM: give it a title, a goal and why, and blockedBy for any task it waits for, with no task, project, repository, holds or uses.`;
   if (step.task)
     return step.title || step.goal || step.project || step.repository
       ? `${at} names an existing task, which keeps its own title, goal, project and repository.`

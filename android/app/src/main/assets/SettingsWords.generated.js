@@ -9288,37 +9288,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const runbook = input.runbook;
     switch (currentLanguage()) {
       case "ar":
-        return `يأتي مع دليل التشغيل ${runbook}. لتغييره أو إزالته، أوقف دليل التشغيل من الإعدادات، أدلة التشغيل.`;
+        return `يأتي مع دليل التشغيل ${runbook}. لتغييره أو إزالته، أوقف دليل التشغيل من الإعدادات، GM والمساعدون.`;
       case "cs":
-        return `Dodává ji postup ${runbook}. Chcete-li ji změnit nebo odebrat, vypněte tento postup v Nastavení, Postupy.`;
+        return `Dodává ji postup ${runbook}. Chcete-li ji změnit nebo odebrat, vypněte tento postup v Nastavení, GM a pomocníci.`;
       case "de":
-        return `Gehört zum Leitfaden ${runbook}. Um sie zu ändern oder zu entfernen, schalte den Leitfaden unter Einstellungen, Leitfäden aus.`;
+        return `Gehört zum Leitfaden ${runbook}. Um sie zu ändern oder zu entfernen, schalte den Leitfaden unter Einstellungen, GM und Helfer aus.`;
       case "es":
-        return `Viene con el manual ${runbook}. Para cambiarla o quitarla, desactiva el manual en Configuración, Manuales.`;
+        return `Viene con el manual ${runbook}. Para cambiarla o quitarla, desactiva el manual en Configuración, GM y ayudantes.`;
       case "fr":
-        return `Fournie par la procédure ${runbook}. Pour la modifier ou la retirer, désactivez la procédure dans Réglages, Procédures.`;
+        return `Fournie par la procédure ${runbook}. Pour la modifier ou la retirer, désactivez la procédure dans Réglages, GM et assistants.`;
       case "ja":
-        return `ランブック「${runbook}」に付属しています。変更や削除をするには、設定のランブックでこのランブックをオフにしてください。`;
+        return `ランブック「${runbook}」に付属しています。変更や削除をするには、設定のGM とヘルパーでこのランブックをオフにしてください。`;
       case "ko":
-        return `${runbook} 런북과 함께 제공됩니다. 바꾸거나 없애려면 설정의 런북에서 이 런북을 끄세요.`;
+        return `${runbook} 런북과 함께 제공됩니다. 바꾸거나 없애려면 설정의 GM과 도우미에서 이 런북을 끄세요.`;
       case "pl":
-        return `Jest częścią procedury ${runbook}. Aby ją zmienić lub usunąć, wyłącz tę procedurę w sekcji Ustawienia → Procedury.`;
+        return `Jest częścią procedury ${runbook}. Aby ją zmienić lub usunąć, wyłącz tę procedurę w sekcji Ustawienia → GM i pomocnicy.`;
       case "pt-BR":
-        return `Vem com o manual ${runbook}. Para alterá-la ou removê-la, desative o manual em Ajustes, Manuais.`;
+        return `Vem com o manual ${runbook}. Para alterá-la ou removê-la, desative o manual em Ajustes, GM e ajudantes.`;
       case "ru":
-        return `Появилась вместе с руководством ${runbook}. Чтобы изменить или удалить её, выключите это руководство в разделе Настройки → Руководства.`;
+        return `Появилась вместе с руководством ${runbook}. Чтобы изменить или удалить её, выключите это руководство в разделе Настройки → GM и помощники.`;
       case "vi":
-        return `Đi kèm với quy trình ${runbook}. Để thay đổi hoặc gỡ bỏ, hãy tắt quy trình này trong Cài đặt, Quy trình.`;
+        return `Đi kèm với quy trình ${runbook}. Để thay đổi hoặc gỡ bỏ, hãy tắt quy trình này trong Cài đặt, GM và trợ thủ.`;
       case "zh-Hans":
-        return `随 ${runbook} 操作手册提供。要更改或移除它，请在设置的操作手册中关闭该手册。`;
+        return `随 ${runbook} 操作手册提供。要更改或移除它，请在设置的GM 和助手中关闭该手册。`;
       case "zh-Hant":
-        return `隨 ${runbook} 作業手冊提供。若要變更或移除，請在設定的作業手冊中關閉該手冊。`;
+        return `隨 ${runbook} 作業手冊提供。若要變更或移除，請在設定的GM 和助手中關閉該手冊。`;
       case "en-XA":
-        return `[Çöɱéš ŵîţĥ ţĥé ${runbook} ŕûñƀööķ. Ţö çĥáñĝé öŕ ŕéɱöṽé îţ, ţûŕñ ţĥé ŕûñƀööķ öƒƒ îñ Šéţţîñĝš, Ŕûñƀööķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöɱéš ŵîţĥ ţĥé ${runbook} ŕûñƀööķ. Ţö çĥáñĝé öŕ ŕéɱöṽé îţ, ţûŕñ ţĥé ŕûñƀööķ öƒƒ îñ Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Comes with the ‬${runbook}‮ runbook. To change or remove it, turn the runbook off in Settings, Runbooks.‬`;
+        return `‮Comes with the ‬${runbook}‮ runbook. To change or remove it, turn the runbook off in Settings → GM and helpers.‬`;
     }
-    return `Comes with the ${runbook} runbook. To change or remove it, turn the runbook off in Settings, Runbooks.`;
+    return `Comes with the ${runbook} runbook. To change or remove it, turn the runbook off in Settings → GM and helpers.`;
   }
   function settingsAutomationCancelCleared() {
     switch (currentLanguage()) {
@@ -9384,11 +9384,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你的 GM 讀到之前已收回，因為這項自動化已變更。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîç ĵöƀ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your GM read it, because the automation was changed.‬`;
+        return `‮Taken back before your GM read it, because the automatic job was changed.‬`;
     }
-    return `Taken back before your GM read it, because the automation was changed.`;
+    return `Taken back before your GM read it, because the automatic job was changed.`;
   }
   function settingsAutomationCancelPaused() {
     switch (currentLanguage()) {
@@ -9419,11 +9419,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你的 GM 讀到之前已收回，因為這項自動化已暫停。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš þáûšéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîç ĵöƀ ŵáš þáûšéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your GM read it, because the automation was paused.‬`;
+        return `‮Taken back before your GM read it, because the automatic job was paused.‬`;
     }
-    return `Taken back before your GM read it, because the automation was paused.`;
+    return `Taken back before your GM read it, because the automatic job was paused.`;
   }
   function settingsAutomationCard(input) {
     const title = input.title;
@@ -10588,11 +10588,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這項自動化跟隨這台電腦的時鐘，所以你旅行時它也會跟著變。選擇一個時區就能讓它固定。`;
       case "en-XA":
-        return `[Ţĥîš áûţöɱáţîöñ ƒöļļöŵš ţĥîš çöɱþûţéŕ'š çļöçķ, šö îţ ɱöṽéš ŵĥéñ ýöû ţŕáṽéļ. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš áûţöɱáţîç ĵöƀ ƒöļļöŵš ţĥîš çöɱþûţéŕ'š çļöçķ, šö îţ ɱöṽéš ŵĥéñ ýöû ţŕáṽéļ. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This automation follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.‬`;
+        return `‮This automatic job follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.‬`;
     }
-    return `This automation follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.`;
+    return `This automatic job follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.`;
   }
   function settingsAutomationLocalTimeNoteThere(input) {
     const where = input.where;
@@ -10624,11 +10624,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這項自動化跟隨 ${where} 上的時鐘，所以那台電腦移動到別的時區時它也會跟著變。選擇一個時區就能讓它固定。`;
       case "en-XA":
-        return `[Ţĥîš áûţöɱáţîöñ ƒöļļöŵš ţĥé çļöçķ öñ ${where}, šö îţ ɱöṽéš ŵĥéñ ţĥáţ çöɱþûţéŕ ţŕáṽéļš. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš áûţöɱáţîç ĵöƀ ƒöļļöŵš ţĥé çļöçķ öñ ${where}, šö îţ ɱöṽéš ŵĥéñ ţĥáţ çöɱþûţéŕ ţŕáṽéļš. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This automation follows the clock on ‬${where}‮, so it moves when that computer travels. Pick a time zone to keep it fixed.‬`;
+        return `‮This automatic job follows the clock on ‬${where}‮, so it moves when that computer travels. Pick a time zone to keep it fixed.‬`;
     }
-    return `This automation follows the clock on ${where}, so it moves when that computer travels. Pick a time zone to keep it fixed.`;
+    return `This automatic job follows the clock on ${where}, so it moves when that computer travels. Pick a time zone to keep it fixed.`;
   }
   function settingsAutomationMissedEvent() {
     switch (currentLanguage()) {
@@ -12504,11 +12504,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `目前無法讀取你的自動化。`;
       case "en-XA":
-        return `[Ýöûŕ áûţöɱáţîöñš çáññöţ ƀé ŕéáð ŕîĝĥţ ñöŵ. ~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ áûţöɱáţîç ĵöƀš çáññöţ ƀé ŕéáð ŕîĝĥţ ñöŵ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your automations cannot be read right now.‬`;
+        return `‮Your automatic jobs cannot be read right now.‬`;
     }
-    return `Your automations cannot be read right now.`;
+    return `Your automatic jobs cannot be read right now.`;
   }
   function settingsAutomationUseOnWhen() {
     switch (currentLanguage()) {
@@ -12715,11 +12715,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你選擇的時區在這個時間執行，不論這台電腦在哪裡。自動化只在 HeyGM 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîöñ ŕûñš öñļý ŵĥîļé ĤéýĜṀ îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîç ĵöƀš ŕûñ öñļý ŵĥîļé ĤéýĜṀ îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick, wherever this computer is. Automation runs only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick, wherever this computer is. Automatic jobs run only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick, wherever this computer is. Automation runs only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick, wherever this computer is. Automatic jobs run only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsAutomationZoneNoteThere(input) {
     const where = input.where;
@@ -12751,11 +12751,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你選擇的時區在這個時間執行。自動化在 ${where} 上執行，只在那裡的 HeyGM 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîöñ ŕûñš öñ ${where}, öñļý ŵĥîļé ĤéýĜṀ îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîç ĵöƀš ŕûñ öñ ${where}, öñļý ŵĥîļé ĤéýĜṀ îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick. Automation runs on ‬${where}‮, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick. Automatic jobs run on ‬${where}‮, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick. Automation runs on ${where}, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick. Automatic jobs run on ${where}, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsDevicesSignInsAsOf(input) {
     const time2 = input.time;
@@ -13312,37 +13312,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const home = input.home;
     switch (currentLanguage()) {
       case "ar":
-        return `لإنشاء أتمتة أو تغييرها أو حذفها، افتح الإعدادات ← الأتمتة على ${home}.`;
+        return `لإنشاء أتمتة أو تغييرها أو حذفها، افتح الإعدادات ← GM والمساعدون على ${home}.`;
       case "cs":
-        return `Chcete-li automatizaci vytvořit, změnit nebo smazat, otevřete na počítači ${home} Nastavení → Automatizace.`;
+        return `Chcete-li automatizaci vytvořit, změnit nebo smazat, otevřete na počítači ${home} Nastavení → GM a pomocníci.`;
       case "de":
-        return `Um eine Automatisierung zu erstellen, zu ändern oder zu löschen, öffne Einstellungen → Automatisierung auf ${home}.`;
+        return `Um eine Automatisierung zu erstellen, zu ändern oder zu löschen, öffne Einstellungen → GM und Helfer auf ${home}.`;
       case "es":
-        return `Para crear, cambiar o eliminar una automatización, abre Configuración → Automatización en ${home}.`;
+        return `Para crear, cambiar o eliminar una automatización, abre Configuración → GM y ayudantes en ${home}.`;
       case "fr":
-        return `Pour créer, modifier ou supprimer une automatisation, ouvrez Réglages → Automatisation sur ${home}.`;
+        return `Pour créer, modifier ou supprimer une automatisation, ouvrez Réglages → GM et assistants sur ${home}.`;
       case "ja":
-        return `自動化を作成、変更、削除するには、${home} で「設定 → 自動化」を開いてください。`;
+        return `自動化を作成、変更、削除するには、${home} で「設定 → GM とヘルパー」を開いてください。`;
       case "ko":
-        return `자동화를 만들거나 바꾸거나 삭제하려면 ${home}에서 설정 → 자동화를 여세요.`;
+        return `자동화를 만들거나 바꾸거나 삭제하려면 ${home}에서 설정 → GM과 도우미를 여세요.`;
       case "pl":
-        return `Aby utworzyć, zmienić lub usunąć automatyzację, otwórz Ustawienia → Automatyzacja na komputerze ${home}.`;
+        return `Aby utworzyć, zmienić lub usunąć automatyzację, otwórz Ustawienia → GM i pomocnicy na komputerze ${home}.`;
       case "pt-BR":
-        return `Para criar, alterar ou apagar uma automação, abra Ajustes → Automação em ${home}.`;
+        return `Para criar, alterar ou apagar uma automação, abra Ajustes → GM e ajudantes em ${home}.`;
       case "ru":
-        return `Чтобы создать, изменить или удалить автоматизацию, откройте «Настройки → Автоматизация» на компьютере ${home}.`;
+        return `Чтобы создать, изменить или удалить автоматизацию, откройте «Настройки → GM и помощники» на компьютере ${home}.`;
       case "vi":
-        return `Để tạo, thay đổi hoặc xóa một tự động hóa, hãy mở Cài đặt → Tự động hóa trên ${home}.`;
+        return `Để tạo, thay đổi hoặc xóa một tự động hóa, hãy mở Cài đặt → GM và trợ thủ trên ${home}.`;
       case "zh-Hans":
-        return `要创建、更改或删除自动化，请在 ${home} 上打开“设置” → “自动化”。`;
+        return `要创建、更改或删除自动化，请在 ${home} 上打开“设置” → “GM 和助手”。`;
       case "zh-Hant":
-        return `若要建立、變更或刪除自動化，請在 ${home} 上開啟「設定 → 自動化」。`;
+        return `若要建立、變更或刪除自動化，請在 ${home} 上開啟「設定 → GM 和助手」。`;
       case "en-XA":
-        return `[Ţö ɱáķé, çĥáñĝé öŕ ðéļéţé áñ áûţöɱáţîöñ, öþéñ Šéţţîñĝš → Åûţöɱáţîöñ öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţö ɱáķé, çĥáñĝé öŕ ðéļéţé áñ áûţöɱáţîöñ, öþéñ Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮To make, change or delete an automation, open Settings → Automation on ‬${home}‮.‬`;
+        return `‮To make, change or delete an automation, open Settings → GM and helpers on ‬${home}‮.‬`;
     }
-    return `To make, change or delete an automation, open Settings → Automation on ${home}.`;
+    return `To make, change or delete an automation, open Settings → GM and helpers on ${home}.`;
   }
   function settingsPhoneByFirstMate() {
     switch (currentLanguage()) {
@@ -13524,37 +13524,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const home = input.home;
     switch (currentLanguage()) {
       case "ar":
-        return `لا توجد مشاريع بعد. أضف واحدًا في الإعدادات ← المشاريع على ${home}.`;
+        return `لا توجد مشاريع بعد. أضف واحدًا في الإعدادات ← الألعاب والأدوات على ${home}.`;
       case "cs":
-        return `Zatím žádné projekty. Přidejte nějaký na počítači ${home} v Nastavení → Projekty.`;
+        return `Zatím žádné projekty. Přidejte nějaký na počítači ${home} v Nastavení → Hry a nástroje.`;
       case "de":
-        return `Noch keine Projekte. Füg eins unter Einstellungen → Projekte auf ${home} hinzu.`;
+        return `Noch keine Projekte. Füg eins unter Einstellungen → Spiele und Werkzeuge auf ${home} hinzu.`;
       case "es":
-        return `Aún no hay proyectos. Agrega uno en Configuración → Proyectos en ${home}.`;
+        return `Aún no hay proyectos. Agrega uno en Configuración → Juegos y herramientas en ${home}.`;
       case "fr":
-        return `Pas encore de projet. Ajoutez-en un dans Réglages → Projets sur ${home}.`;
+        return `Pas encore de projet. Ajoutez-en un dans Réglages → Jeux et outils sur ${home}.`;
       case "ja":
-        return `プロジェクトはまだありません。${home} の「設定 → プロジェクト」で追加してください。`;
+        return `プロジェクトはまだありません。${home} の「設定 → ゲームとツール」で追加してください。`;
       case "ko":
-        return `아직 프로젝트가 없어요. ${home}의 설정 → 프로젝트에서 추가하세요.`;
+        return `아직 프로젝트가 없어요. ${home}의 설정 → 게임과 도구에서 추가하세요.`;
       case "pl":
-        return `Nie ma jeszcze projektów. Dodaj projekt w sekcji Ustawienia → Projekty na komputerze ${home}.`;
+        return `Nie ma jeszcze projektów. Dodaj projekt w sekcji Ustawienia → Gry i narzędzia na komputerze ${home}.`;
       case "pt-BR":
-        return `Ainda não há projetos. Adicione um em Ajustes → Projetos em ${home}.`;
+        return `Ainda não há projetos. Adicione um em Ajustes → Jogos e ferramentas em ${home}.`;
       case "ru":
-        return `Проектов пока нет. Добавьте проект в разделе «Настройки → Проекты» на компьютере ${home}.`;
+        return `Проектов пока нет. Добавьте проект в разделе «Настройки → Игры и инструменты» на компьютере ${home}.`;
       case "vi":
-        return `Chưa có dự án nào. Hãy thêm một dự án trong Cài đặt → Dự án trên ${home}.`;
+        return `Chưa có dự án nào. Hãy thêm một dự án trong Cài đặt → Trò chơi và công cụ trên ${home}.`;
       case "zh-Hans":
-        return `还没有项目。请在 ${home} 上的“设置” → “项目”中添加一个。`;
+        return `还没有项目。请在 ${home} 上的“设置” → “游戏和工具”中添加一个。`;
       case "zh-Hant":
-        return `還沒有專案。請在 ${home} 上的「設定 → 專案」加入一個。`;
+        return `還沒有專案。請在 ${home} 上的「設定 → 遊戲和工具」加入一個。`;
       case "en-XA":
-        return `[Ñö þŕöĵéçţš ýéţ. Åðð öñé îñ Šéţţîñĝš → Þŕöĵéçţš öñ ${home}. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö þŕöĵéçţš ýéţ. Åðð öñé îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No projects yet. Add one in Settings → Projects on ‬${home}‮.‬`;
+        return `‮No projects yet. Add one in Settings → Games and tools on ‬${home}‮.‬`;
     }
-    return `No projects yet. Add one in Settings → Projects on ${home}.`;
+    return `No projects yet. Add one in Settings → Games and tools on ${home}.`;
   }
   function settingsPhonePauseAllAsk(input) {
     const count = formatNumber(input.count);
@@ -13692,37 +13692,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const home = input.home;
     switch (currentLanguage()) {
       case "ar":
-        return `لإضافة مشروع أو إزالته، أو تغيير مجلده، افتح الإعدادات ← المشاريع على ${home}.`;
+        return `لإضافة مشروع أو إزالته، أو تغيير مجلده، افتح الإعدادات ← الألعاب والأدوات على ${home}.`;
       case "cs":
-        return `Chcete-li přidat nebo odebrat projekt či změnit jeho složku, otevřete na počítači ${home} Nastavení → Projekty.`;
+        return `Chcete-li přidat nebo odebrat projekt či změnit jeho složku, otevřete na počítači ${home} Nastavení → Hry a nástroje.`;
       case "de":
-        return `Um ein Projekt hinzuzufügen oder zu entfernen oder seinen Ordner zu ändern, öffne Einstellungen → Projekte auf ${home}.`;
+        return `Um ein Projekt hinzuzufügen oder zu entfernen oder seinen Ordner zu ändern, öffne Einstellungen → Spiele und Werkzeuge auf ${home}.`;
       case "es":
-        return `Para agregar o quitar un proyecto, o cambiar su carpeta, abre Configuración → Proyectos en ${home}.`;
+        return `Para agregar o quitar un proyecto, o cambiar su carpeta, abre Configuración → Juegos y herramientas en ${home}.`;
       case "fr":
-        return `Pour ajouter ou retirer un projet, ou changer son dossier, ouvrez Réglages → Projets sur ${home}.`;
+        return `Pour ajouter ou retirer un projet, ou changer son dossier, ouvrez Réglages → Jeux et outils sur ${home}.`;
       case "ja":
-        return `プロジェクトの追加や削除、フォルダの変更をするには、${home} で「設定 → プロジェクト」を開いてください。`;
+        return `プロジェクトの追加や削除、フォルダの変更をするには、${home} で「設定 → ゲームとツール」を開いてください。`;
       case "ko":
-        return `프로젝트를 추가하거나 제거하거나 폴더를 바꾸려면 ${home}에서 설정 → 프로젝트를 여세요.`;
+        return `프로젝트를 추가하거나 제거하거나 폴더를 바꾸려면 ${home}에서 설정 → 게임과 도구를 여세요.`;
       case "pl":
-        return `Aby dodać lub usunąć projekt albo zmienić jego folder, otwórz Ustawienia → Projekty na komputerze ${home}.`;
+        return `Aby dodać lub usunąć projekt albo zmienić jego folder, otwórz Ustawienia → Gry i narzędzia na komputerze ${home}.`;
       case "pt-BR":
-        return `Para adicionar ou remover um projeto, ou mudar a pasta dele, abra Ajustes → Projetos em ${home}.`;
+        return `Para adicionar ou remover um projeto, ou mudar a pasta dele, abra Ajustes → Jogos e ferramentas em ${home}.`;
       case "ru":
-        return `Чтобы добавить или удалить проект либо сменить его папку, откройте «Настройки → Проекты» на компьютере ${home}.`;
+        return `Чтобы добавить или удалить проект либо сменить его папку, откройте «Настройки → Игры и инструменты» на компьютере ${home}.`;
       case "vi":
-        return `Để thêm, gỡ dự án hoặc đổi thư mục của dự án, hãy mở Cài đặt → Dự án trên ${home}.`;
+        return `Để thêm, gỡ dự án hoặc đổi thư mục của dự án, hãy mở Cài đặt → Trò chơi và công cụ trên ${home}.`;
       case "zh-Hans":
-        return `要添加或移除项目，或更改它的文件夹，请在 ${home} 上打开“设置” → “项目”。`;
+        return `要添加或移除项目，或更改它的文件夹，请在 ${home} 上打开“设置” → “游戏和工具”。`;
       case "zh-Hant":
-        return `若要加入或移除專案，或變更它的資料夾，請在 ${home} 上開啟「設定 → 專案」。`;
+        return `若要加入或移除專案，或變更它的資料夾，請在 ${home} 上開啟「設定 → 遊戲和工具」。`;
       case "en-XA":
-        return `[Ţö áðð öŕ ŕéɱöṽé á þŕöĵéçţ, öŕ çĥáñĝé îţš ƒöļðéŕ, öþéñ Šéţţîñĝš → Þŕöĵéçţš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţö áðð öŕ ŕéɱöṽé á þŕöĵéçţ, öŕ çĥáñĝé îţš ƒöļðéŕ, öþéñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮To add or remove a project, or change its folder, open Settings → Projects on ‬${home}‮.‬`;
+        return `‮To add or remove a project, or change its folder, open Settings → Games and tools on ‬${home}‮.‬`;
     }
-    return `To add or remove a project, or change its folder, open Settings → Projects on ${home}.`;
+    return `To add or remove a project, or change its folder, open Settings → Games and tools on ${home}.`;
   }
   function settingsPhoneRunbooksLead() {
     switch (currentLanguage()) {
@@ -14136,37 +14136,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const reason = input.reason;
     switch (currentLanguage()) {
       case "ar":
-        return `${reason} اختر تكاملها مجددًا في الإعدادات ← الأتمتة على ${home}.`;
+        return `${reason} اختر تكاملها مجددًا في الإعدادات ← GM والمساعدون على ${home}.`;
       case "cs":
-        return `${reason} Integraci této automatizace znovu vyberte na počítači ${home} v Nastavení → Automatizace.`;
+        return `${reason} Integraci této automatizace znovu vyberte na počítači ${home} v Nastavení → GM a pomocníci.`;
       case "de":
-        return `${reason} Wähl ihre Integration unter Einstellungen → Automatisierung auf ${home} erneut aus.`;
+        return `${reason} Wähl ihre Integration unter Einstellungen → GM und Helfer auf ${home} erneut aus.`;
       case "es":
-        return `${reason} Vuelve a elegir su integración en Configuración → Automatización en ${home}.`;
+        return `${reason} Vuelve a elegir su integración en Configuración → GM y ayudantes en ${home}.`;
       case "fr":
-        return `${reason} Choisissez de nouveau son intégration dans Réglages → Automatisation sur ${home}.`;
+        return `${reason} Choisissez de nouveau son intégration dans Réglages → GM et assistants sur ${home}.`;
       case "ja":
-        return `${reason}連携は、${home} の「設定 → 自動化」で選び直してください。`;
+        return `${reason}連携は、${home} の「設定 → GM とヘルパー」で選び直してください。`;
       case "ko":
-        return `${reason} ${home}의 설정 → 자동화에서 연동을 다시 고르세요.`;
+        return `${reason} ${home}의 설정 → GM과 도우미에서 연동을 다시 고르세요.`;
       case "pl":
-        return `${reason} Wybierz ponownie jej integrację w sekcji Ustawienia → Automatyzacja na komputerze ${home}.`;
+        return `${reason} Wybierz ponownie jej integrację w sekcji Ustawienia → GM i pomocnicy na komputerze ${home}.`;
       case "pt-BR":
-        return `${reason} Escolha a integração dela de novo em Ajustes → Automação em ${home}.`;
+        return `${reason} Escolha a integração dela de novo em Ajustes → GM e ajudantes em ${home}.`;
       case "ru":
-        return `${reason} Снова выберите интеграцию этой автоматизации в разделе «Настройки → Автоматизация» на компьютере ${home}.`;
+        return `${reason} Снова выберите интеграцию этой автоматизации в разделе «Настройки → GM и помощники» на компьютере ${home}.`;
       case "vi":
-        return `${reason} Hãy chọn lại tích hợp của nó trong Cài đặt → Tự động hóa trên ${home}.`;
+        return `${reason} Hãy chọn lại tích hợp của nó trong Cài đặt → GM và trợ thủ trên ${home}.`;
       case "zh-Hans":
-        return `${reason} 请在 ${home} 上的“设置” → “自动化”中重新选择它的集成。`;
+        return `${reason} 请在 ${home} 上的“设置” → “GM 和助手”中重新选择它的集成。`;
       case "zh-Hant":
-        return `${reason}請在 ${home} 上的「設定 → 自動化」重新選擇它的整合。`;
+        return `${reason}請在 ${home} 上的「設定 → GM 和助手」重新選擇它的整合。`;
       case "en-XA":
-        return `[${reason} Þîçķ îţš îñţéĝŕáţîöñ áĝáîñ îñ Šéţţîñĝš → Åûţöɱáţîöñ öñ ${home}. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[${reason} Þîçķ îţš îñţéĝŕáţîöñ áĝáîñ îñ Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${reason}‮ Pick its integration again in Settings → Automation on ‬${home}‮.‬`;
+        return `${reason}‮ Pick its integration again in Settings → GM and helpers on ‬${home}‮.‬`;
     }
-    return `${reason} Pick its integration again in Settings → Automation on ${home}.`;
+    return `${reason} Pick its integration again in Settings → GM and helpers on ${home}.`;
   }
   function settingsPhoneTodayPartial() {
     switch (currentLanguage()) {
@@ -14207,73 +14207,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const home = input.home;
     switch (currentLanguage()) {
       case "ar":
-        return `المهام الأخيرة وتفاصيل كل نموذج موجودة في الإعدادات ← الاستخدام على ${home}.`;
+        return `المهام الأخيرة وتفاصيل كل نموذج موجودة في الإعدادات ← الذكاء الاصطناعي والإنفاق على ${home}.`;
       case "cs":
-        return `Nedávné úkoly a podrobnosti o jednotlivých modelech najdete na počítači ${home} v Nastavení → Využití.`;
+        return `Nedávné úkoly a podrobnosti o jednotlivých modelech najdete na počítači ${home} v Nastavení → AI a útrata.`;
       case "de":
-        return `Letzte Aufgaben und die Details zu jedem Modell stehen unter Einstellungen → Nutzung auf ${home}.`;
+        return `Letzte Aufgaben und die Details zu jedem Modell stehen unter Einstellungen → KI und Kosten auf ${home}.`;
       case "es":
-        return `Las tareas recientes y el detalle de cada modelo están en Configuración → Uso en ${home}.`;
+        return `Las tareas recientes y el detalle de cada modelo están en Configuración → IA y gastos en ${home}.`;
       case "fr":
-        return `Les tâches récentes et le détail de chaque modèle se trouvent dans Réglages → Utilisation sur ${home}.`;
+        return `Les tâches récentes et le détail de chaque modèle se trouvent dans Réglages → IA et dépenses sur ${home}.`;
       case "ja":
-        return `最近のタスクと各モデルの詳細は、${home} の「設定 → 使用量」にあります。`;
+        return `最近のタスクと各モデルの詳細は、${home} の「設定 → AI と費用」にあります。`;
       case "ko":
-        return `최근 작업과 모델별 세부 정보는 ${home}의 설정 → 사용량에 있어요.`;
+        return `최근 작업과 모델별 세부 정보는 ${home}의 설정 → AI와 비용에 있어요.`;
       case "pl":
-        return `Ostatnie zadania i szczegóły każdego modelu są w sekcji Ustawienia → Użycie na komputerze ${home}.`;
+        return `Ostatnie zadania i szczegóły każdego modelu są w sekcji Ustawienia → AI i wydatki na komputerze ${home}.`;
       case "pt-BR":
-        return `As tarefas recentes e os detalhes de cada modelo estão em Ajustes → Uso em ${home}.`;
+        return `As tarefas recentes e os detalhes de cada modelo estão em Ajustes → IA e gastos em ${home}.`;
       case "ru":
-        return `Недавние задачи и подробности по каждой модели — в разделе «Настройки → Использование» на компьютере ${home}.`;
+        return `Недавние задачи и подробности по каждой модели — в разделе «Настройки → ИИ и расходы» на компьютере ${home}.`;
       case "vi":
-        return `Các tác vụ gần đây và chi tiết từng mô hình nằm trong Cài đặt → Sử dụng trên ${home}.`;
+        return `Các tác vụ gần đây và chi tiết từng mô hình nằm trong Cài đặt → AI và chi tiêu trên ${home}.`;
       case "zh-Hans":
-        return `最近的任务和各模型的明细在 ${home} 上的“设置” → “用量”中。`;
+        return `最近的任务和各模型的明细在 ${home} 上的“设置” → “AI 和花费”中。`;
       case "zh-Hant":
-        return `最近的任務和各模型的詳細資料在 ${home} 上的「設定 → 用量」。`;
+        return `最近的任務和各模型的詳細資料在 ${home} 上的「設定 → AI 和花費」。`;
       case "en-XA":
-        return `[Ŕéçéñţ ţášķš áñð éáçĥ ɱöðéļ'š ðéţáîļ áŕé îñ Šéţţîñĝš → Ûšáĝé öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕéçéñţ ţášķš áñð éáçĥ ɱöðéļ'š ðéţáîļ áŕé îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Recent tasks and each model's detail are in Settings → Usage on ‬${home}‮.‬`;
+        return `‮Recent tasks and each model's detail are in Settings → AI and spending on ‬${home}‮.‬`;
     }
-    return `Recent tasks and each model's detail are in Settings → Usage on ${home}.`;
+    return `Recent tasks and each model's detail are in Settings → AI and spending on ${home}.`;
   }
   function settingsPhoneUseOnThere(input) {
     const home = input.home;
     switch (currentLanguage()) {
       case "ar":
-        return `«الاستخدام في» الخاص بتكاملها لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث. غيّر «الاستخدام في» في الإعدادات ← التكاملات على ${home}.`;
+        return `«الاستخدام في» الخاص بتكاملها لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث. غيّر «الاستخدام في» في الإعدادات ← الألعاب والأدوات على ${home}.`;
       case "cs":
-        return `Nastavení „Použít pro“ jeho integrace vylučuje projekt tohoto pravidla, takže nečte žádné události. Změňte „Použít pro“ na počítači ${home} v Nastavení → Integrace.`;
+        return `Nastavení „Použít pro“ jeho integrace vylučuje projekt tohoto pravidla, takže nečte žádné události. Změňte „Použít pro“ na počítači ${home} v Nastavení → Hry a nástroje.`;
       case "de":
-        return `„Verwenden für“ ihrer Integration schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse. Ändere „Verwenden für“ unter Einstellungen → Integrationen auf ${home}.`;
+        return `„Verwenden für“ ihrer Integration schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse. Ändere „Verwenden für“ unter Einstellungen → Spiele und Werkzeuge auf ${home}.`;
       case "es":
-        return `El «Usar en» de su integración deja fuera el proyecto de esta regla, así que no lee eventos. Cambia «Usar en» en Configuración → Integraciones en ${home}.`;
+        return `El «Usar en» de su integración deja fuera el proyecto de esta regla, así que no lee eventos. Cambia «Usar en» en Configuración → Juegos y herramientas en ${home}.`;
       case "fr":
-        return `Le réglage « Utiliser pour » de son intégration exclut le projet de cette règle : elle ne lit aucun événement. Modifiez « Utiliser pour » dans Réglages → Intégrations sur ${home}.`;
+        return `Le réglage « Utiliser pour » de son intégration exclut le projet de cette règle : elle ne lit aucun événement. Modifiez « Utiliser pour » dans Réglages → Jeux et outils sur ${home}.`;
       case "ja":
-        return `この連携の使用先にこのルールのプロジェクトが含まれていないため、イベントを読みません。${home} の「設定 → 連携」で使用先を変更してください。`;
+        return `この連携の使用先にこのルールのプロジェクトが含まれていないため、イベントを読みません。${home} の「設定 → ゲームとツール」で使用先を変更してください。`;
       case "ko":
-        return `이 연동의 사용 범위가 이 규칙의 프로젝트를 빼고 있어서 이벤트를 읽지 않아요. ${home}의 설정 → 연동에서 사용 범위를 바꾸세요.`;
+        return `이 연동의 사용 범위가 이 규칙의 프로젝트를 빼고 있어서 이벤트를 읽지 않아요. ${home}의 설정 → 게임과 도구에서 사용 범위를 바꾸세요.`;
       case "pl":
-        return `Ustawienie „Używaj w” jej integracji pomija projekt tej reguły, więc nie odczytuje ona zdarzeń. Zmień „Używaj w” w sekcji Ustawienia → Integracje na komputerze ${home}.`;
+        return `Ustawienie „Używaj w” jej integracji pomija projekt tej reguły, więc nie odczytuje ona zdarzeń. Zmień „Używaj w” w sekcji Ustawienia → Gry i narzędzia na komputerze ${home}.`;
       case "pt-BR":
-        return `O “Usar em” da integração dela deixa de fora o projeto desta regra, então ela não lê eventos. Mude o “Usar em” em Ajustes → Integrações em ${home}.`;
+        return `O “Usar em” da integração dela deixa de fora o projeto desta regra, então ela não lê eventos. Mude o “Usar em” em Ajustes → Jogos e ferramentas em ${home}.`;
       case "ru":
-        return `«Использовать в» её интеграции не включает проект этой автоматизации, поэтому она не читает события. Измените «Использовать в» в разделе «Настройки → Интеграции» на компьютере ${home}.`;
+        return `«Использовать в» её интеграции не включает проект этой автоматизации, поэтому она не читает события. Измените «Использовать в» в разделе «Настройки → Игры и инструменты» на компьютере ${home}.`;
       case "vi":
-        return `Mục Dùng cho của tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào. Hãy đổi Dùng cho trong Cài đặt → Tích hợp trên ${home}.`;
+        return `Mục Dùng cho của tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào. Hãy đổi Dùng cho trong Cài đặt → Trò chơi và công cụ trên ${home}.`;
       case "zh-Hans":
-        return `它的集成的“用于”没有包含这条规则的项目，所以它不会读取任何事件。请在 ${home} 上的“设置” → “集成”中更改“用于”。`;
+        return `它的集成的“用于”没有包含这条规则的项目，所以它不会读取任何事件。请在 ${home} 上的“设置” → “游戏和工具”中更改“用于”。`;
       case "zh-Hant":
-        return `它的整合的「用於」沒有包含這條規則的專案，所以它不會讀取任何事件。請在 ${home} 上的「設定 → 整合」更改「用於」。`;
+        return `它的整合的「用於」沒有包含這條規則的專案，所以它不會讀取任何事件。請在 ${home} 上的「設定 → 遊戲和工具」更改「用於」。`;
       case "en-XA":
-        return `[Îţš îñţéĝŕáţîöñ'š Ûšé öñ ķééþš ţĥîš ŕûļé'š þŕöĵéçţ öûţ, šö îţ ŕéáðš ñö éṽéñţš. Çĥáñĝé Ûšé öñ îñ Šéţţîñĝš → Îñţéĝŕáţîöñš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš îñţéĝŕáţîöñ'š Ûšé öñ ķééþš ţĥîš ŕûļé'š þŕöĵéçţ öûţ, šö îţ ŕéáðš ñö éṽéñţš. Çĥáñĝé Ûšé öñ îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Integrations on ‬${home}‮.‬`;
+        return `‮Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Games and tools on ‬${home}‮.‬`;
     }
-    return `Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Integrations on ${home}.`;
+    return `Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Games and tools on ${home}.`;
   }
   function settingsPolicyRefused(input) {
     const setting = input.setting;
@@ -16832,37 +16832,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookCleanUiDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما يبقي الشاشة نظيفة، للمساعدين والمراجعين الذين يغيّر عملهم ما يراه الناس. لا يُقدَّم شيء للمشاريع التي لا شاشات فيها.`;
+        return `ما يبقي الشاشة نظيفة، للمساعدين الذين يغيّر عملهم ما يراه الناس.`;
       case "cs":
-        return `Co udržuje obrazovku přehlednou, pro pomocníky a posuzovatele, jejichž práce mění to, co člověk vidí. Projekty bez obrazovek nedostanou nic.`;
+        return `Co udržuje obrazovku přehlednou, pro pomocníky, jejichž práce mění to, co člověk vidí.`;
       case "de":
-        return `Was eine Ansicht aufgeräumt hält, für Helfer und Reviewer, deren Arbeit ändert, was man sieht. Projekte ohne Oberfläche bekommen nichts davon.`;
+        return `Was eine Ansicht aufgeräumt hält, für Helfer, deren Arbeit ändert, was man sieht.`;
       case "es":
-        return `Lo que mantiene limpia una pantalla, para los ayudantes y revisores cuyo trabajo cambia lo que ve una persona. Los proyectos sin pantallas no reciben nada.`;
+        return `Lo que mantiene limpia una pantalla, para los ayudantes cuyo trabajo cambia lo que ve una persona.`;
       case "fr":
-        return `Ce qui garde un écran épuré, pour les assistants et les relecteurs dont le travail change ce que l’on voit. Les projets sans écran ne reçoivent rien.`;
+        return `Ce qui garde un écran épuré, pour les assistants dont le travail change ce que l’on voit.`;
       case "ja":
-        return `画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーとレビュー担当のためのものです。画面のないプロジェクトには何も渡しません。`;
+        return `画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーのためのものです。`;
       case "ko":
-        return `화면을 깔끔하게 유지하는 지침이에요. 사람이 보는 것을 바꾸는 도우미와 검토자를 위한 것이에요. 화면이 없는 프로젝트에는 아무것도 제공하지 않아요.`;
+        return `화면을 깔끔하게 유지하는 지침이에요. 사람이 보는 것을 바꾸는 도우미를 위한 것이에요.`;
       case "pl":
-        return `Co utrzymuje przejrzystość ekranu, dla pomocników i recenzentów, których praca zmienia to, co widzi człowiek. Projekty bez ekranów nie dostają nic.`;
+        return `Co utrzymuje przejrzystość ekranu, dla pomocników, których praca zmienia to, co widzi człowiek.`;
       case "pt-BR":
-        return `O que mantém uma tela limpa, para ajudantes e revisores cujo trabalho muda o que as pessoas veem. Projetos sem telas não recebem nada.`;
+        return `O que mantém uma tela limpa, para ajudantes cujo trabalho muda o que as pessoas veem.`;
       case "ru":
-        return `Что делает экран чистым, для помощников и ревьюеров, чья работа меняет то, что видит человек. Проекты без экранов ничего не получают.`;
+        return `Что делает экран чистым, для помощников, чья работа меняет то, что видит человек.`;
       case "vi":
-        return `Những điều giữ cho màn hình gọn gàng, dành cho trợ thủ và người rà soát có công việc thay đổi những gì người dùng nhìn thấy. Dự án không có màn hình thì không nhận gì.`;
+        return `Những điều giữ cho màn hình gọn gàng, dành cho trợ thủ có công việc thay đổi những gì người dùng nhìn thấy.`;
       case "zh-Hans":
-        return `让界面保持简洁的做法，供工作会改变用户所见内容的助手和审查者使用。没有界面的项目不会收到任何内容。`;
+        return `让界面保持简洁的做法，供工作会改变用户所见内容的助手使用。`;
       case "zh-Hant":
-        return `讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手和審查者使用。沒有畫面的專案不會收到任何內容。`;
+        return `讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手使用。`;
       case "en-XA":
-        return `[Ŵĥáţ ķééþš á šçŕééñ çļéáñ, ƒöŕ ĥéļþéŕš áñð ŕéṽîéŵéŕš ŵĥöšé ŵöŕķ çĥáñĝéš ŵĥáţ á þéŕšöñ šééš. Þŕöĵéçţš ŵîţĥöûţ šçŕééñš áŕé šéŕṽéð ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ ķééþš á šçŕééñ çļéáñ, ƒöŕ ĥéļþéŕš ŵĥöšé ŵöŕķ çĥáñĝéš ŵĥáţ á þéŕšöñ šééš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.‬`;
+        return `‮What keeps a screen clean, for helpers whose work changes what a person sees.‬`;
     }
-    return `What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.`;
+    return `What keeps a screen clean, for helpers whose work changes what a person sees.`;
   }
   function settingsRunbookCleanUiName() {
     switch (currentLanguage()) {
@@ -24071,6 +24071,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const fields = array(fieldSchema).min(1).max(40);
   const children = array(id$1).min(1).max(60);
   const about = (text) => ({ description: text });
+  const unreached = words$1.optional();
   ({
     Column: strictObject({ children }).meta(about("Its children, one under another.")),
     Row: strictObject({ children }).meta(about("Its children, side by side; they wrap.")),
@@ -24111,10 +24112,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       name: key,
       fields,
       picture: key.optional(),
-      group: key.optional()
+      group: key.optional(),
+      unreached
     }).meta(
       about(
-        "Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity."
+        "Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity. unreached is what a player notices when nothing leads to a record, see step 4."
       )
     ),
     Record: strictObject({ value: bound, fields }).meta(
@@ -24122,7 +24124,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         "The fields of one thing that is in no list of its kind: the player, the rules of a game."
       )
     ),
-    Table: strictObject({ items: bound, name: key, fields }).meta(about("Many of one kind as a sheet, to compare and edit numbers side by side.")),
+    Table: strictObject({ items: bound, name: key, fields, unreached }).meta(
+      about(
+        "Many of one kind as a sheet, to compare and edit numbers side by side. unreached as in Collection."
+      )
+    ),
     SkillTree: strictObject({
       nodes: bound,
       name: key,
@@ -24173,13 +24179,27 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       about(
         "A grid to paint: a level, a room, a bag. rows is a list of texts with one character for each tile, or a list of lists. A tile's picture is the path of the game's own tile picture."
       )
+    ),
+    Try: strictObject({
+      // i18n-exempt: the parts page and its refusals, served to a crewmate in English
+      run: string().regex(/^[\w-]{1,60}\.[jt]s$/, "a file beside the editor, such as drops.js"),
+      button: words$1,
+      label: words$1,
+      unit: string().max(20).optional(),
+      max: number().positive().optional(),
+      pick: bound.optional(),
+      name: key.default("name")
+    }).meta(
+      about(
+        "Tries the numbers as they stand, saved or not: a button that does one thing once, and bars that compare one number before and with the change. run is a file with the game's own rule, see Try it. label says what the bars measure, unit follows the number, max is a full bar. pick is a list the person picks one of to try."
+      )
     )
   });
   const EDITOR_VERSION = 1;
   const editorIdSchema = string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(60);
   const dataFile = string().max(300).regex(
-    /^(?!.*(^|\/)\.)[^\\:*?"<>|\0]+\.json$/i,
-    "a .json file inside the game, such as data/powers.json"
+    /^(?!.*(^|\/)\.)[^\\:*?"<>|\0]+(\.json|\.data\.js)$/i,
+    "a .json or .data.js file inside the game, such as data/powers.json"
   ).refine((path) => path.split("/").every((part) => part !== ""), "a path from the game's folder");
   strictObject({
     $schema: string().optional(),
@@ -24200,13 +24220,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** The game's lists it shows record by record (`sourceOf`), where a link to one of them can open. */
     shows: array(string())
   });
+  const tryScriptSchema = strictObject({ code: string(), copy: boolean() });
   const editorViewSchema = strictObject({
     repoId: string(),
     id: string(),
     /** The editor's file as it is, checked again by the window that draws it. */
     file: json(),
     data: record(string(), json()),
-    problems: array(string())
+    problems: array(string()),
+    /** What each Try part runs, by the name of its file, in a sandboxed frame alone. */
+    tries: record(string(), tryScriptSchema)
   });
   strictObject({
     repoId: string().min(1).max(64),
@@ -27694,6 +27717,12 @@ ${events}` : prompt;
      * the computer, with no screen too. Absent for every other copy.
      */
     passwordFree: object({ on: boolean(), line: string() }).optional(),
+    /**
+     * This copy cannot replace itself, so a person installs each new version
+     * over it by hand: a Mac copy with no Apple signature
+     * (`mac-by-hand-updates.md`). Absent for every other copy.
+     */
+    byHand: literal(true).optional(),
     /** The local app owns a persistent choice, independently of the installed version. */
     channelChoice: boolean().optional(),
     phase: _enum(["idle", "checking", "downloading", "installing", "ready", "error"]).optional(),

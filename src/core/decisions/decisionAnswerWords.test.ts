@@ -56,7 +56,7 @@ const awake: AwakeChoiceInput = {
   localTime: "Wed, Dec 16, 11:40 PM PST",
   directions: [
     "Never keep my MacBook awake on battery.",
-    "Keep the Mac mini awake at night so the crew can finish.",
+    "Keep the Mac mini awake at night so the helpers can finish.",
   ],
 };
 

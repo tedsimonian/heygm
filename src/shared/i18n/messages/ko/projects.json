@@ -5,7 +5,7 @@
     "plural": "count",
     "other": "{project}의 작업 {count}개는 이제 끌어오기 요청 없이 로컬에서 진행됩니다."
   },
-  "projectsFolderCopyStranded": "{copy}에 있는 작업 사본의 프로젝트 폴더가 더 이상 {folder}에 없어서 그대로 두었어요. 폴더를 옮겼다면 설정 → 프로젝트에서 새 위치를 입력하세요.",
+  "projectsFolderCopyStranded": "{copy}에 있는 작업 사본의 프로젝트 폴더가 더 이상 {folder}에 없어서 그대로 두었어요. 폴더를 옮겼다면 설정 → 게임과 도구에서 새 위치를 입력하세요.",
   "projectsFolderFollowed": {
     "plural": "count",
     "other": "{project}은(는) 이제 옮긴 폴더를 사용해요. 열린 작업 {count}개도 함께 옮겨졌어요."
@@ -99,11 +99,11 @@
   "projectsSetupLeftFolder": "폴더가 아직 프로젝트 폴더에 남아 있어서, 추가하면 다시 복제하지 않고 그 폴더를 연결해요.",
   "projectsSetupPanels": {
     "plural": "count",
-    "other": "파일에 패널 {count}개가 들어 있고, 꺼진 채로 들어와요. 설정, 패널에서 각각 켤 수 있어요."
+    "other": "파일에 패널 {count}개가 들어 있고, 꺼진 채로 들어와요. 설정, 모양과 소리에서 각각 켤 수 있어요."
   },
   "projectsSetupRunbooks": {
     "plural": "count",
-    "other": "파일에 런북 {count}개가 들어 있고, 꺼진 채로 들어와요. 설정, 런북에서 각각 켤 수 있어요."
+    "other": "파일에 런북 {count}개가 들어 있고, 꺼진 채로 들어와요. 설정, GM과 도우미에서 각각 켤 수 있어요."
   },
   "projectsSetupWorkLead": "\"시작\"을 누르면 {name}을(를) 프로젝트에 추가하고 도우미가 작업을 시작해요. \"시작\"을 누르기 전에는 아무것도 바뀌지 않아요.",
   "projectsSetupWorkLeadInto": "\"시작\"을 누르면 저장소 {name}을(를) {project}(키 {key})에 추가하고 도우미가 작업을 시작해요. \"시작\"을 누르기 전에는 아무것도 바뀌지 않아요.",

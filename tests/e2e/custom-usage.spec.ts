@@ -13,6 +13,7 @@ import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mo
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { starterFor } from "./starters";
 import { openUsageNumbers, usageSummary, usageTab } from "./usage";
 import { pressKey, runFromSearch } from "./windowKeys";
@@ -110,7 +111,7 @@ test("custom turns remain in Usage without counts and exact catalog ids receive 
       expect(noCounts.amount.cost).toBeNull();
     }
     // Leave room for Cost per task and keep the whole Usage overview in both captures.
-    await resizeWindow(app, page, { width: 1200, height: 1950 });
+    await resizeWindow(app, page, { width: 1200, height: 2100 });
     await openUsageNumbers(app, page);
     const usage = usageTab(page);
     for (const unit of ["tokens", "usd"] as const) {
@@ -192,7 +193,7 @@ test("a connection's block says its month and Add prices opens the model's Name 
     await answerThrough(page, requested.baseUrl, "Local model", "operator-model");
     await answerThrough(page, silent.baseUrl, "Lab server", starterFor("openai-codex", "medium"));
     await runFromSearch(app, page, "settings.open");
-    await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+    await openSettingsPlace(page, "accounts");
     const block = (label: string) =>
       settingsSection(page, "subscriptions")
         .locator("[data-custom-account]")

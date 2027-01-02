@@ -131,7 +131,7 @@ describe("a saved MCP server the loopback policy refuses", () => {
 
     await setup.turn(true);
     const why =
-      "held by the administrator's policy, which allows an MCP server on this computer only at localhost or 127.0.0.1 with a port from 1024 to 65535; the captain removes it in Settings → Integrations";
+      "held by the administrator's policy, which allows an MCP server on this computer only at localhost or 127.0.0.1 with a port from 1024 to 65535; the user removes it in Settings → Games and tools";
     expect(service.rosterLine()).toBe(`Notes (${why})`);
     expect(service.roster()).toContainEqual(
       expect.objectContaining({ name: "Notes", held: "loopback-policy", heldWhy: why }),

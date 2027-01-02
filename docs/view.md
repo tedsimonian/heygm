@@ -152,7 +152,7 @@ A computer whose own first mate has a sign-in, a connection, a project or a turn
 
 ## Several first mates
 
-A desktop keeps several first mates and shows one at a time, as the phone does (design skill `components/devices/RemoteControl`, "Several first mates", and `components/devices/DevicesTab`, "Your first mates").
+A desktop keeps several first mates and shows one at a time, as the phone does (design skill `components/devices/RemoteControl`, "Several GMs", and `components/devices/DevicesTab`, "Your GMs").
 
 **The list.**
 `FirstMates` keeps it in `first-mates.json`, written whole in one rename, so a save cut short leaves it as it was before or as it is after: whether this computer hosts its own first mate, which one the window shows, each kept one with when it was added and last shown, and the grant of the top entry it last left.
@@ -209,7 +209,13 @@ Every first mate not shown does the same through its link in the background: its
 While more than one is kept, each notification names its first mate as the subtitle, by the name its computer gives itself.
 
 **Words in the message box.**
-Words typed in the message box stay with the first mate they were typed for, for the run: the window's session storage keeps each one's unsent words by its id across the start over a switch makes, and puts them back when that first mate is shown again (`src/renderer/src/app/firstMateWords.ts`).
+Words typed in the message box stay with the first mate they were typed for:
+the window's own storage on this computer keeps each one's unsent message by its id,
+across the start over a switch makes and across a close,
+and puts it back when that first mate is shown again (`src/renderer/src/app/firstMateWords.ts`;
+`docs/composer.md`,
+"Kept across a close").
+Leaving a first mate lets its unsent message go.
 
 **Leave and removal.**
 Each acts on one first mate, and every other kept one's grant stays as it was.

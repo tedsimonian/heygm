@@ -6,15 +6,15 @@ import { nameLean, sideways } from "./peers";
 import type { BoardFrame, TableFrame } from "./table";
 
 // Where the words on the table go and what of it can be pressed: each area
-// with its slots and name, each computer with its name, the tray and the case. The
+// with its slots and name, each computer with its name, and the tray. The
 // stage lays buttons and names there (../crew/CrewPlaces.tsx), so letters stay
 // crisp and keep their size however small the table is drawn.
 
 /** A box in px from the scene's middle, and its name's middle. `wide`: the px its name may take. */
 export type SpotFrame = {
-  /** The part's name: an area, `tray` for the ones that rest, `case` for what is finished, `@` and a computer, `+` and a place. */
+  /** The part's name: an area, `tray` for the ones that rest, `@` and a computer, `+` and a place. */
   key: string;
-  kind: "area" | "computer" | "tray" | "case" | "home" | "pile";
+  kind: "area" | "computer" | "tray" | "home" | "pile";
   x: number;
   y: number;
   width: number;
@@ -25,17 +25,14 @@ export type SpotFrame = {
   alpha: number;
 };
 
-/** Half a slot box's width, half the tray's and half the case's, in world units. */
+/** Half a slot box's width, and half the tray's, in world units. */
 const BOX_HALF = 1.6;
 const TRAY_HALF = 1.55;
-const CASE_HALF = 1.45;
-/** How much higher the case is with its lid up. */
-const LID_UP = 1.35;
 /** Px of the window a long name may take past its own area, and at most how many
     times the area: two long ones seldom stand side by side. */
 const LONG_NAME = 150;
 const NAME_SHARE = 1.5;
-/** Px of the window the tray's name and the case's take however small they are drawn. */
+/** Px of the window the tray's name takes however small it is drawn. */
 const LEAST_NAME = 106;
 /** Px of the window from a computer to its name's middle, and round a name. */
 const NAME_OFF = 18;
@@ -51,7 +48,7 @@ function farCorner(plan: Plan, place: string): Stand {
 }
 
 export function spotsOf(
-  { plan, fade, boards, piles, lift, case: { lid } }: TableFrame,
+  { plan, fade, boards, piles, lift }: TableFrame,
   scale: number,
 ): SpotFrame[] {
   const px = 1 / scale;
@@ -91,27 +88,22 @@ export function spotsOf(
       alpha: 1,
     });
   }
-  // The tray for the ones that rest, and the case for what is finished.
-  for (const [part, half, back, before] of [
-    ["tray", TRAY_HALF, 0.7, 1.02],
-    ["case", CASE_HALF, 0.7, 1.35],
-  ] as const) {
-    const [x = 0, y = 0] = plan.get(part) ?? [];
-    if (!plan.has(part)) continue;
-    // What lies open stands higher.
-    const top = at(x, y + back, part === "case" ? 0.6 + LID_UP * lid : 0.6);
-    const name = at(x, y - before);
-    const wide = Math.max(half * name.unit, (LEAST_NAME / 2) * px);
+  // The tray for the ones that rest.
+  const [trayX = 0, trayY = 0] = plan.get("tray") ?? [];
+  if (plan.has("tray")) {
+    const top = at(trayX, trayY + 0.7, 0.6);
+    const name = at(trayX, trayY - 1.02);
+    const wide = Math.max(TRAY_HALF * name.unit, (LEAST_NAME / 2) * px);
     spots.push({
-      key: part,
-      kind: part,
+      key: "tray",
+      kind: "tray",
       x: name.x - wide,
       y: top.y,
       width: wide * 2,
       height: name.y + NAME_HALF * px - top.y,
       name,
       wide: wide * 2 * scale,
-      alpha: fade.get(part) ?? 1,
+      alpha: fade.get("tray") ?? 1,
     });
   }
   for (const [place, more] of piles) {

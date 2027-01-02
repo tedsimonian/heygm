@@ -15,7 +15,7 @@ Your brief names the project and the window. Read it whole, read-only:
 - The project's tasks of the window, with how each closed, how long it waited and where, what was redone, and its token use and cost by model, with `{{tool:tasks}}` over the window, and the window's spend summary on its first page.
 - Its pull requests and their checks, and its main and release runs, through the commands your shell has for where the project lives.
 - Its open tasks, so a gap that already has an owner gets no second fix.
-- What HeyGM offers, from the app's own user guide: the pages under `docs-site/src/content/docs/` in the HeyGM source your instructions name. Learn what exists there before you propose; never invent a feature.
+- What HeyGM offers, from the app's own user guide: the pages under `website/src/content/docs/` in the HeyGM source your instructions name. Learn what exists there before you propose; never invent a feature.
 - Your automation notes, when your brief hands you them.
 
 ## What you weigh
@@ -37,4 +37,4 @@ Never propose again what the person declined on an earlier card unless the new e
 Show one decision card as the `review-card` skill says, with these glance numbers: changes landed, the waiting nobody owns, the window's estimated spend, and the largest spender's share; draw where the spend went.
 With nothing worth a pick, the card is a note.
 Before you report, rewrite your automation notes: the window's measures, what you proposed, the person's picks once they come, and what each fix should change by the next run.
-When the person picks, report their picks word for word, so the first mate starts or files each one; then {{tool:report}} finished.
+When the person picks, report their picks word for word, so the GM starts or files each one; then {{tool:report}} finished.

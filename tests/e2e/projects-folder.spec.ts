@@ -33,6 +33,7 @@ import {
   projectSetup,
 } from "./scenarios/projectSetup";
 import { assertReadableSettingsFeedback, assertSettingsFits, settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * Where new projects go (Settings -> Projects, docs/fleet.md): the person
@@ -67,7 +68,7 @@ async function pickerOpenedAt(app: ElectronApplication): Promise<(string | undef
 
 async function openProjectsSettings(page: Page) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Projects", exact: true }).click();
+  await openSettingsPlace(page, "games");
   await openAddProject(page);
   return settingRow(page, "projects-folder");
 }

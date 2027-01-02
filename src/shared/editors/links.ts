@@ -16,7 +16,7 @@ export type LostLink = {
 };
 
 /** Every link one record holds, down through the rows of its lists. */
-function linksOf(field: Field, record: Json): { field: Field; to: Json }[] {
+export function linksOf(field: Field, record: Json): { field: Field; to: Json }[] {
   const held = valueAt(record, placeOf(field.key));
   if (held === undefined || held === null || held === "") return [];
   if (field.kind === "pick") return [{ field, to: held }];

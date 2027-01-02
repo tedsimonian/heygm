@@ -12,6 +12,7 @@ import { regionShot } from "./pictures";
 import { servedInstructions } from "./providerRequest";
 import { activityFrame, dockRegion, feedLine } from "./rails";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
 
 // Intent: INF-1177 piece 4. Real bundled guidance, the asked catalog action, isolated
@@ -52,7 +53,7 @@ test("copy a built-in, edit it in place, replace it and restore it", async ({}, 
     const original = readFileSync(guidePath, "utf8");
     writeFileSync(guidePath, original.replace("# Common workflows", "# My workflows"));
     await at.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await at.page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+    await openSettingsPlace(at.page, "guides");
     const control = settingRow(at.page, `runbook-${copy.id}`).getByRole("switch");
     await expect(control).toHaveAttribute("aria-checked", "false");
     await pressKey(control, "Space");

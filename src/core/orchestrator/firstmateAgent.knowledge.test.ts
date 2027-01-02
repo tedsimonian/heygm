@@ -46,7 +46,7 @@ describe("FirstmateAgent with knowledge", () => {
       op: "add",
       id: "squash-merges",
       text: "Always squash-merge when landing work.",
-      reason: "captain said so",
+      reason: "user said so",
     });
     const recorded = await f.knowledge?.record(
       { kind: "firstmate", origin: "captain-turn", canCreate: true },
@@ -183,7 +183,7 @@ describe("the captain's override", () => {
         facts: {
           kind: "idle-stall",
           task: { id: "ab12", title: "Fix the meter" },
-          crewmate: "crewmate 1",
+          crewmate: "helper 1",
           key: "FI3-1",
           idleMs: 20 * 60_000,
           thread: false,
@@ -202,7 +202,7 @@ describe("the captain's override", () => {
     await finish();
     const words = "The review covered it; merge it.";
     await f.agent.converse(words);
-    expect(JSON.stringify(await declare())).toContain("Recorded the captain's override");
+    expect(JSON.stringify(await declare())).toContain("Recorded the user's override");
     expect(f.tasks.get("ab12")?.delivery?.override).toMatchObject({
       words,
       holds: ["waits", "checks"],
@@ -253,13 +253,13 @@ describe("the captain's override on a task with parts", () => {
     notifyProse(
       f.db,
       f.agent,
-      `[fm-op] crewmate 1 reported on task ab12 "Fix the sign-in check": the captain said "${reply}" under card card-ab12`,
+      `[fm-op] helper 1 reported on task ab12 "Fix the sign-in check": the user said "${reply}" under card card-ab12`,
       "crewmate-report",
       "ab12",
     );
     await tick();
     const declared = JSON.stringify(await update("ab12", ["asks-first"], "card-ab12"));
-    expect(declared).toContain("Recorded the captain's override");
+    expect(declared).toContain("Recorded the user's override");
     for (const title of [
       "Check the journey on main",
       "Rerun the unit tests",
@@ -271,11 +271,11 @@ describe("the captain's override on a task with parts", () => {
     // The first mate passes the words to the parts they cover: from the
     // parent's card, and from the standing override of a task it is part of.
     expect(JSON.stringify(await update("cd34", ["asks-first"], "card-ab12"))).toContain(
-      "Recorded the captain's override",
+      "Recorded the user's override",
     );
     expect(f.tasks.get("cd34")?.delivery?.override).toMatchObject({ words: reply });
     expect(JSON.stringify(await update("ij90", ["asks-first"], "standing"))).toContain(
-      "Recorded the captain's override",
+      "Recorded the user's override",
     );
     expect(f.tasks.get("ij90")?.delivery?.override).toMatchObject({ words: reply });
     const withdrawn = JSON.stringify(await update("ab12", []));
@@ -341,14 +341,14 @@ describe("the captain's override, cited from his message on the task", () => {
     notifyProse(
       f.db,
       f.agent,
-      `[fm-op] crewmate 1 reported on task ab12 "Steady the meter retry": the captain said "${reply}" under card card-ab12`,
+      `[fm-op] helper 1 reported on task ab12 "Steady the meter retry": the user said "${reply}" under card card-ab12`,
       "crewmate-report",
       "ab12",
     );
     await tick();
     expect(JSON.stringify(await declare("card-cd34"))).toContain("is not on");
     expect(f.tasks.get("ab12")?.delivery?.override).toBeUndefined();
-    expect(JSON.stringify(await declare("card-ab12"))).toContain("Recorded the captain's override");
+    expect(JSON.stringify(await declare("card-ab12"))).toContain("Recorded the user's override");
     expect(f.tasks.get("ab12")?.delivery?.override).toMatchObject({
       words: reply,
       holds: ["checks"],
@@ -359,14 +359,12 @@ describe("the captain's override, cited from his message on the task", () => {
     notifyProse(
       f.db,
       f.agent,
-      `[fm-op] crewmate 1 reported on task ab12 "Steady the meter retry": the captain typed "${tabLine}" in the Crewmate tab`,
+      `[fm-op] helper 1 reported on task ab12 "Steady the meter retry": the user typed "${tabLine}" in the Helper tab`,
       "crewmate-report",
       "ab12",
     );
     await tick();
-    expect(JSON.stringify(await declare("crewmate-tab"))).toContain(
-      "Recorded the captain's override",
-    );
+    expect(JSON.stringify(await declare("crewmate-tab"))).toContain("Recorded the user's override");
     expect(f.tasks.get("ab12")?.delivery?.override?.words).toBe(tabLine);
     await finish();
     // A scheduled check sees it on the task line and cites none of the captain's words.
@@ -376,7 +374,7 @@ describe("the captain's override, cited from his message on the task", () => {
     );
     await tick();
     expect(JSON.stringify(await declare("card-ab12"))).toContain(
-      "A scheduled check cites no card, Crewmate tab line or standing words",
+      "A scheduled check cites no card, Helper tab line or standing words",
     );
     expect(f.tasks.get("ab12")?.delivery?.override?.words).toBe(tabLine);
     // The model holds the line from the input that last changed it.
@@ -423,7 +421,7 @@ describe("the captain's override, from a click, a thread or words typed mid-turn
       notifyProse(
         f.db,
         f.agent,
-        `[fm-op] crewmate 1 reported on task ab12 "Steady the meter retry": ${excerpt}`,
+        `[fm-op] helper 1 reported on task ab12 "Steady the meter retry": ${excerpt}`,
         "crewmate-report",
         "ab12",
       );
@@ -447,14 +445,14 @@ describe("the captain's override, from a click, a thread or words typed mid-turn
     await drained(f.session, 1);
     expect(
       await f.declare({ holds: ["checks"], until: "task", from: "card-fm-timeline" }),
-    ).toContain("The record holds no words of the captain's on card");
+    ).toContain("The record holds no words of the user's on card");
     expect(f.recorded()).toBeUndefined();
     await f.finish();
     // His click, as on Oct 26: its own turn cites the card it was on.
     f.supervisor.cardActions.act("card-fm-rerun", "rerun");
     await drained(f.session, 2);
     expect(await f.declare({ holds: ["checks"], until: "task", from: "card-fm-rerun" })).toContain(
-      "Recorded the captain's override",
+      "Recorded the user's override",
     );
     expect(f.recorded()).toMatchObject({
       words: choiceWords("Rerun the five checks", rerun),
@@ -479,10 +477,10 @@ describe("the captain's override, from a click, a thread or words typed mid-turn
     ]);
     f.supervisor.cardActions.act("card-ab12", "accept");
     await tick();
-    f.report(`the captain clicked "Accept the failed checks" on card card-ab12`);
+    f.report(`the user clicked "Accept the failed checks" on card card-ab12`);
     await drained(f.session, 1);
     expect(await f.declare({ holds: ["checks"], until: "task", from: "card-ab12" })).toContain(
-      "Recorded the captain's override",
+      "Recorded the user's override",
     );
     expect(f.recorded()?.words).toBe(choiceWords("Accept the failed checks", failing));
     await f.finish();
@@ -494,7 +492,7 @@ describe("the captain's override, from a click, a thread or words typed mid-turn
     f.report("the review is the one hold left.");
     await drained(f.session, 3);
     expect(await f.declare({ holds: ["checks"], until: "task", from: "card-fm-review" })).toContain(
-      "Recorded the captain's override",
+      "Recorded the user's override",
     );
     expect(f.recorded()).toMatchObject({ words: reply, holds: ["checks"] });
     await f.finish();
@@ -513,7 +511,7 @@ describe("the captain's override, from a click, a thread or words typed mid-turn
     // The override names the message it acts on, beside the report (INF-11307, "Per action").
     const ask = f.tasks.capture.listAsks().find((entry) => entry.text === words)?.id;
     expect(await f.declare({ holds: ["checks"], until: "task" }, ask)).toContain(
-      "Recorded the captain's override",
+      "Recorded the user's override",
     );
     expect(f.recorded()).toMatchObject({ words, holds: ["checks"], until: "task" });
     await f.finish();
@@ -534,7 +532,7 @@ describe("the captain's override, from a click, a thread or words typed mid-turn
     await f.agent.converse(words);
     await drained(f.session, 2);
     expect(await f.declare({ holds: ["checks"], until: "task" })).toContain(
-      "Recorded the captain's override",
+      "Recorded the user's override",
     );
     await f.finish();
     // A later report names a hold his sentence also reaches: the same words, no second ask.
@@ -542,7 +540,7 @@ describe("the captain's override, from a click, a thread or words typed mid-turn
     await drained(f.session, 3);
     expect(
       await f.declare({ holds: ["checks", "waits"], until: "task", from: "standing" }),
-    ).toContain("Recorded the captain's override");
+    ).toContain("Recorded the user's override");
     expect(f.recorded()).toMatchObject({ words, holds: ["checks", "waits"], until: "task" });
     await f.finish();
     f.agent.dispose();
@@ -569,7 +567,7 @@ describe("the captain's override, from a click, a thread or words typed mid-turn
     ]);
     f.supervisor.cardActions.act("card-ab12", "merge-pr");
     await tick();
-    f.report(`the captain clicked "${MERGE_WORDS.whenChecksPass}" on card card-ab12`);
+    f.report(`the user clicked "${MERGE_WORDS.whenChecksPass}" on card card-ab12`);
     await drained(f.session, 1);
     const clicked = choiceWords(MERGE_WORDS.whenChecksPass, ready);
     expect(await f.declare({ holds: ["checks"], until: "task", from: "card-ab12" })).toContain(

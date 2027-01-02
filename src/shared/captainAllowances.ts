@@ -78,7 +78,7 @@ export const NOTHING_ALREADY_ALLOWED = "Nothing is recorded as already allowed o
 
 /** How a crewmate's list opens, the same bytes in every brief that carried one. */
 export function alreadyAllowedOpening(reader: AllowedReader): string {
-  return `${ALREADY_ALLOWED_HEADING}, as the app recorded it from the captain's own words and clicks${reader === "reviewer" ? " on this change" : " on this task"}:`;
+  return `${ALREADY_ALLOWED_HEADING}, as the app recorded it from the user's own words and clicks${reader === "reviewer" ? " on this change" : " on this task"}:`;
 }
 
 /** One yes, with its card, which a check request names to take its approval from it (INF-4446). */
@@ -91,7 +91,7 @@ function allowanceLine(entry: ServedAllowance): string {
   const gate = entry.gate
     ? ` It lets the stopped call ${entry.gate} run once${entry.gateUsed ? ", and that call already ran on it" : ""}.`
     : "";
-  return `- The captain's yes${where} (${entry.card}): "${entry.words}". What it covers, as its card said it: "${entry.covers}".${gate}`;
+  return `- The user's yes${where} (${entry.card}): "${entry.words}". What it covers, as its card said it: "${entry.covers}".${gate}`;
 }
 
 /**
@@ -121,14 +121,14 @@ export function alreadyAllowedWords(
   if (lines.length === 0) return "";
   const close =
     reader === "reviewer"
-      ? "Access or a step an entry covers is not a finding; access or a step none covers still needs the captain's consent on a card."
-      : `Where an ask of yours falls inside an entry, it is that consent: do not ask again; for a write ${write} would keep, name the entry's card as its allowance, except a yes the action gate kept, which lets only its own call run, once. A browser handoff and anything no entry names still ask. Only the captain's words take an entry back.`;
+      ? "Access or a step an entry covers is not a finding; access or a step none covers still needs the user's consent on a card."
+      : `Where an ask of yours falls inside an entry, it is that consent: do not ask again; for a write ${write} would keep, name the entry's card as its allowance, except a yes the action gate kept, which lets only its own call run, once. A browser handoff and anything no entry names still ask. Only the user's words take an entry back.`;
   return [alreadyAllowedOpening(reader), ...lines, close].join("\n");
 }
 
 /** What a crewmate is served when the captain takes back a recorded yes. */
 export function allowanceTakenBackWords(entry: Pick<CaptainAllowance, "words" | "covers">): string {
-  return `The captain took back their yes "${entry.words}", which covered "${entry.covers}": ask again before anything it covered.`;
+  return `The user took back their yes "${entry.words}", which covered "${entry.covers}": ask again before anything it covered.`;
 }
 
 /** A recorded yes as its timeline row says it. */

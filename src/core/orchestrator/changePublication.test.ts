@@ -431,7 +431,7 @@ describe("ChangePublication", () => {
     };
     const opened = await service.publication.open("ab12cd34", {
       title: "chore(main): release 0.1.8",
-      body: "The release the captain asked to open.",
+      body: "The release the user asked to open.",
       branch: release,
     });
     expect(opened).toContain(
@@ -502,7 +502,7 @@ describe("ChangePublication", () => {
     expect(
       await service.publication.open("ab12cd34", {
         title: "chore(main): release 0.1.8",
-        body: "The release the captain asked to open.",
+        body: "The release the user asked to open.",
         branch: release,
       }),
     ).toContain("Opened pull request #57");
@@ -563,7 +563,7 @@ describe("ChangePublication", () => {
 
     const opened = await service.publication.open("ab12cd34", {
       title: "fix: keep the shell aliases",
-      body: "The aliases the captain asked for.",
+      body: "The aliases the user asked for.",
       repository: "octo/dotfiles",
       branch,
     });
@@ -1077,7 +1077,7 @@ describe("the change delivery and the sign-in where the project lives", () => {
     });
     expect(text).toBe(
       // One period after a message that already ends in one (#1989).
-      "GitLab did not allow opening the change: GitLab refused the evidence upload (403). No merge request was opened; there is no fallback. Report this as a blocker: the captain needs write access to the project there.",
+      "GitLab did not allow opening the change: GitLab refused the evidence upload (403). No merge request was opened; there is no fallback. Report this as a blocker: the user needs write access to the project there.",
     );
     expect(onNote).toHaveBeenCalledTimes(1);
     expect(String(onNote.mock.calls[0]?.[0])).toContain("ask its owner for write access");
@@ -1281,7 +1281,7 @@ describe("the change delivery and the sign-in where the project lives", () => {
       await service.checkTool.checkForCrew("ab12cd34"),
     ]) {
       expect(text).toBe(
-        "Not signed in to GitHub (github.com). Report this as a blocker: the captain signs in to GitHub in the app's Settings. Do not sign in yourself, and do not look for another way in.",
+        "Not signed in to GitHub (github.com). Report this as a blocker: the user signs in to GitHub in the app's Settings. Do not sign in yourself, and do not look for another way in.",
       );
     }
   });

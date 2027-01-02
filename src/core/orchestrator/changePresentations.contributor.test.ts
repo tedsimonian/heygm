@@ -122,7 +122,7 @@ describe("contributor review stories", () => {
       expect(c.at.open).not.toHaveBeenCalled();
       const verified = await c.at.service.assertPublished(TASK, published, c.forge);
       expect(verified.squashMessage).toContain(c.at.draft.whatChanged[0]);
-      expect(verified.squashMessage).not.toContain("HeyGM crewmate");
+      expect(verified.squashMessage).not.toContain("HeyGM helper");
       expect(verified.title).toBe(c.at.draft.title);
       // Re-publication is a read, never a duplicate comment.
       await c.publish();
@@ -156,7 +156,7 @@ describe("contributor review stories", () => {
       expect(c.comments[0]?.body).toContain(
         shown ? `${start}\n\n${shown}\n\n${title}` : `${start}\n\n${title}`,
       );
-      expect(c.comments[0]?.body).not.toContain("HeyGM crewmate");
+      expect(c.comments[0]?.body).not.toContain("HeyGM helper");
     },
   );
   it.each(["github", "gitlab"] as const)(

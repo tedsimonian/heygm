@@ -686,7 +686,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@、アクション %3$@。設定 → 連携のルールに従います。</string>
+      <string>%2$@、アクション %3$@。設定 → ゲームとツールのルールに従います。</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -1179,6 +1179,34 @@
       <string>%1$ld行</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>確認したいもの %1$ld 件</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%2$@ を変えると、ほかの %1$ld 件に影響します。</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1541,6 +1569,34 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld件のファイルパスをテキストとして追加しました</string>
+    </dict>
+  </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>プレイヤー %1$ld 人</string>
+    </dict>
+  </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 個のパートで、ビジョンのこの行に反する点が見つかりました。次からは自動で見つかるように、チェックを追加できます。</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -2495,6 +2551,20 @@
       <string>%1$ld件作業中</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>この %1$ld 個のパートをどう作りますか？</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2744,7 +2814,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>このファイルからパネルが%1$ld件加わり、オフの状態で届きます。設定のパネルでそれぞれオンにできます。</string>
+      <string>このファイルからパネルが%1$ld件加わり、オフの状態で届きます。設定の見た目と音でそれぞれオンにできます。</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -2758,7 +2828,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>このファイルからランブックが%1$ld件加わり、オフの状態で届きます。設定のランブックでそれぞれオンにできます。</string>
+      <string>このファイルからランブックが%1$ld件加わり、オフの状態で届きます。設定のGM とヘルパーでそれぞれオンにできます。</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -3374,7 +3444,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>このコンピューターで、この読み取りだけを最大 %1$ld 回まで繰り返します。設定 → シークレットで止められます。</string>
+      <string>このコンピューターで、この読み取りだけを最大 %1$ld 回まで繰り返します。設定 → プライバシーとデータで止められます。</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>
@@ -4565,6 +4635,20 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld分</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>確認が必要な行：%1$ld</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

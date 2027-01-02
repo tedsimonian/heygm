@@ -115,6 +115,13 @@ export async function selectFirstLine(words: Locator): Promise<string> {
   });
 }
 
+async function sendMainMessage(page: Page, text: string): Promise<void> {
+  const input = promptInput(page);
+  await input.click();
+  await input.fill(text);
+  await input.press("Enter");
+}
+
 /**
  * Sends `text` from the main message and waits until the Firstmate has
  * answered it whole: after the message's own `user_turn`, the core's
@@ -126,8 +133,17 @@ export async function selectFirstLine(words: Locator): Promise<string> {
  * message's saved delivery state, never a glimpse of the character working:
  * a quick turn, even a refused one with its answer-missing retry, can be
  * over before a loaded runner polls again.
+ *
+ * `send` sends the words another way: a new person's first ones go through
+ * the start of the first game (`justTalkFromStart`), which stands where the
+ * main message will be.
  */
-export async function askFirstmate(page: Page, text: string, timeout = 30_000): Promise<void> {
+export async function askFirstmate(
+  page: Page,
+  text: string,
+  timeout = 30_000,
+  send = sendMainMessage,
+): Promise<void> {
   await page.evaluate(() => {
     window.__fmAsk?.stop();
     const heard: string[] = [];
@@ -138,10 +154,7 @@ export async function askFirstmate(page: Page, text: string, timeout = 30_000): 
     });
     window.__fmAsk = { heard, stop };
   });
-  const input = promptInput(page);
-  await input.click();
-  await input.fill(text);
-  await input.press("Enter");
+  await send(page, text);
   await expect
     .poll(
       async () => {
@@ -150,7 +163,7 @@ export async function askFirstmate(page: Page, text: string, timeout = 30_000): 
         const reply = turn < 0 ? -1 : heard.indexOf("reply", turn);
         return reply >= 0 && heard.indexOf("idle", reply) >= 0 ? "answered" : heard.join(" > ");
       },
-      { timeout, message: `the Firstmate answers "${text}"` },
+      { timeout, message: `the GM answers "${text}"` },
     )
     .toBe("answered");
   const app = appOf(page);

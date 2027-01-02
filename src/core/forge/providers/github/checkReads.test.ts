@@ -263,7 +263,7 @@ describe("an earlier workflow run's checks", () => {
         },
       }),
     });
-    const branch = "inf/repo-rule-android-journey-harness-and-phase-1-bd1b";
+    const branch = "heygm/repo-rule-android-journey-harness-and-phase-1-bd1b";
     const read = async () => {
       const facts = await forge.checks({ url: null, branch, headSha: head });
       return checkSnapshotSummary({ headSha: head, ...facts, absenceDeclared: false });
@@ -509,13 +509,13 @@ describe("a workflow run GitHub left queued (INF-16066)", () => {
     ];
     const read = await forgeOf(
       head,
-      "inf/app-change-stop-internal-step-operations-posting-e1b9",
+      "heygm/app-change-stop-internal-step-operations-posting-e1b9",
       runs,
       () => [
         ...ciJobs(ci4108, "Branch push"),
         ...ciJobs(ci4107, "Manual request"),
         ...docsJobs,
-        [replay451, "Manual request · First mate replay checks", "success"],
+        [replay451, "Manual request · GM replay checks", "success"],
       ],
     );
 
@@ -553,7 +553,7 @@ describe("a workflow run GitHub left queued (INF-16066)", () => {
     const journeys1304 = 129565358853;
     const read = await forgeOf(
       head,
-      "inf/keep-antigravity-allowance-reads-from-starting-eaf4",
+      "heygm/keep-antigravity-allowance-reads-from-starting-eaf4",
       () => [
         [47923491924, "journeys", 1304, "workflow_dispatch", "success", journeys1304],
         [47900878532, "ci", 4074, "push", "startup_failure", 129504626173],
@@ -584,7 +584,7 @@ describe("a branch's own checks beside a closed pull request (INF-11140)", () =>
     // request of its own by mistake and closed it: the branch's push run passed,
     // and the closed request's run failed one check at the same version.
     const head = "7a6132ac59bf042c6f7a77204e9ca0c3d286e62e";
-    const branch = "inf/app-change-the-ready-list-takes-another-address-07f0";
+    const branch = "heygm/app-change-the-ready-list-takes-another-address-07f0";
     const repo = { id: 1464393445, full_name: "octo/meter" };
     const run = (id: number, name: string, event: string, conclusion: string, suite: number) => ({
       id,

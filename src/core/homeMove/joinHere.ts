@@ -6,6 +6,7 @@ import { DevicePairing } from "../devices/pairing";
 import { readInstalled } from "../helper/background";
 import { takeFolderWithin } from "../helper/lock";
 import { homeWorkId } from "../helper/movedHomeWork";
+import { removeTreeSync } from "../removeWhole";
 import { finishHandOver, handedOverDir, handOverWork, madeSinceOf } from "./handOver";
 import {
   HandOverJournal,
@@ -236,7 +237,7 @@ export async function joinWorkHere(options: JoinWorkOptions): Promise<JoinOutcom
     }
     release = await takeFolderWithin(workDir, options.stopWaitMs ?? SERVICE_STOP_WAIT_MS);
     // i18n-exempt: a line of the log, never shown
-    if (!release) throw new Error("the work service beside the first mate did not stop in time");
+    if (!release) throw new Error("the work service beside the GM did not stop in time");
     const journal = new HandOverJournal(
       joining.steps,
       stepLog,
@@ -347,7 +348,7 @@ async function takeBack(
 
 /** Removes the record's copies a join kept for its undo, and the folders above them it leaves empty. */
 function removeKept(homeData: string, id: string): void {
-  rmSync(join(handedOverDir(homeData, id), "record-before"), { recursive: true, force: true });
+  removeTreeSync(join(handedOverDir(homeData, id), "record-before"));
   for (const dir of [handedOverDir(homeData, id), join(homeData, MOVED_AWAY_DIR, id)])
     try {
       if (readdirSync(dir).length === 0) rmdirSync(dir);

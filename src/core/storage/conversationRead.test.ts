@@ -81,6 +81,20 @@ describe("the conversation's read", () => {
     vi.useRealTimers();
   });
 
+  it("names what the captain picked before the button that sent it", () => {
+    const { db, cards, crewCard, tick } = fixture();
+    const send = crewCard("rain", "How should rain work?");
+    tick();
+    cards.resolve(send, "build", "build", [
+      { name: "rain", values: ["hard"], labels: ["Hard rain"], changed: true },
+      { name: "day", values: ["mon"], labels: ["Monday"], changed: false, skipped: true },
+      { name: "anything_else", values: [], changed: true, written: "with thunder" },
+    ]);
+    expect(readConversation(db).rounds.map(summary)).toEqual([
+      "choice How should rain work?: Hard rain · with thunder · Approve and build",
+    ]);
+  });
+
   it("merges messages, the captain's own presses and lines under cards, newest first", () => {
     const { db, cards, message, crewCard, tick } = fixture();
     message("ask-1", "can a panel track my backlog?", "Yes. I started a plan for it.");

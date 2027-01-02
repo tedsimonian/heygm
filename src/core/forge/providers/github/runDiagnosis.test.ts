@@ -241,7 +241,7 @@ const FLAKE = {
 const RESERVE = {
   headSha: HEAD,
   check: "linux-checks",
-  evidence: "One rerun of the timed-out Linux checks job, as the captain asked",
+  evidence: "One rerun of the timed-out Linux checks job, as the user asked",
 };
 
 describe("a workflow run read without a pull request (INF-688)", () => {
@@ -258,7 +258,7 @@ describe("a workflow run read without a pull request (INF-688)", () => {
         "Diagnosis recorded with evidence.",
       );
       const reserved = await f.checkChange({ rerun: RESERVE });
-      expect(reserved).toContain("Crew check declaration recorded with evidence.");
+      expect(reserved).toContain("Helper check declaration recorded with evidence.");
       expect(f.ledger()?.rerun).toEqual({ ...RESERVE, runId: RUN_ID });
 
       // The job's own rerun dates the reservation through the job's run, and the app watches the run.
@@ -280,7 +280,7 @@ describe("a workflow run read without a pull request (INF-688)", () => {
 
       // A failed rerun is diagnosis, not another rerun.
       expect(await f.checkChange({ rerun: RESERVE })).toContain(
-        "Crew check declaration recorded with evidence.",
+        "Helper check declaration recorded with evidence.",
       );
     },
   );
@@ -292,7 +292,7 @@ describe("a workflow run read without a pull request (INF-688)", () => {
     await f.readWorkflow(RUN_ID);
     expect(await f.checkChange({ diagnosis: FLAKE })).toBe("Diagnosis recorded with evidence.");
     expect(await f.checkChange({ rerun: RESERVE })).toBe(
-      "Crew check declaration recorded with evidence. No merge was authorized.",
+      "Helper check declaration recorded with evidence. No merge was authorized.",
     );
     expect(f.ledger()?.rerun).toEqual({ ...RESERVE, runId: RUN_ID });
     expect(await f.githubWrite(`${PROJECT}/actions/jobs/${LINUX_CHECKS}/rerun`)).toContain(
@@ -322,7 +322,7 @@ describe("a workflow run read without a pull request (INF-688)", () => {
     f.githubShows({ run: run(2, false), jobs: attempt2(false) });
     expect(await f.readWorkflow(RUN_ID)).toContain("linux-checks — in_progress");
     expect(await f.checkChange({ rerun: RESERVE })).toContain(
-      "Crew check declaration recorded with evidence.",
+      "Helper check declaration recorded with evidence.",
     );
     expect(f.ledger()?.rerun).toMatchObject(RESERVE);
   });
@@ -391,7 +391,7 @@ describe("a workflow run read without a pull request (INF-688)", () => {
     await flaky.checkChange({ diagnosis: FLAKE });
     moveOn(flaky);
     expect(await flaky.checkChange({ rerun: RESERVE })).toContain(
-      "Crew check declaration recorded with evidence.",
+      "Helper check declaration recorded with evidence.",
     );
   });
 });

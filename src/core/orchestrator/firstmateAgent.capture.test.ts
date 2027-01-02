@@ -70,7 +70,7 @@ describe("FirstmateAgent capture", () => {
     expect(measurement).toBeDefined();
     await tools.get("create_task")?.execute("prototype", {
       title: 'Restyle the "You asked" line',
-      goal: "Prototype several treatments for the captain to choose.",
+      goal: "Prototype several treatments for the user to choose.",
       user_words: prototypeWords,
     });
     const prototype = tasks.list().find((task) => task.title === 'Restyle the "You asked" line');
@@ -195,7 +195,7 @@ describe("FirstmateAgent capture", () => {
         origin: "r-unknown",
       }),
     ).rejects.toThrow(
-      'origin "r-unknown" names no automation run, card choice or crewmate report this turn has read.',
+      'origin "r-unknown" names no automation run, card choice or helper report this turn has read.',
     );
     const audit = tasks.get("audit");
     await tools.get("create_task")?.execute("named", {
@@ -350,7 +350,7 @@ describe("FirstmateAgent capture", () => {
   // busy, served in one drain with rule 91e2cfe0's run 1277. The round it
   // started named neither, so the host took the message as its source and
   // the round lost its automation.
-  const parkedWords = "where are we on supporting antigravity as first mate seat?";
+  const parkedWords = "where are we on supporting antigravity as GM seat?";
   const besideRun = () =>
     setup({
       beforeBoot: ({ db, tasks }) => {
@@ -445,7 +445,7 @@ describe("FirstmateAgent capture", () => {
       seedTasks: [{ id: "plan", title: "Plan the keyboard trap fix", status: "idle" }],
     });
     const at = 1_794_189_223_422;
-    const words = "ask first mate to separately investigate and fix this stale picture problem";
+    const words = "ask GM to separately investigate and fix this stale picture problem";
     new InboxStore(db).enqueueWake(
       FIRSTMATE_RECIPIENT,
       {
@@ -453,10 +453,10 @@ describe("FirstmateAgent capture", () => {
           kind: "report",
           task: { id: "plan", title: "Plan the keyboard trap fix" },
           crewmate: "crewmate",
-          excerpt: "Passed on the captain's request about the stale picture.",
+          excerpt: "Passed on the user's request about the stale picture.",
           filed: [],
           cards: [],
-          needsFirstmate: `The captain asks: ${words}`,
+          needsFirstmate: `The user asks: ${words}`,
           captainWords: { text: words, at },
         },
       } as unknown as TypedWake,
@@ -867,7 +867,7 @@ describe("FirstmateAgent capture", () => {
       kind: "concept",
       lane: "personal",
       title: "Squash merges",
-      text: "The captain always squash-merges when landing work.",
+      text: "The user always squash-merges when landing work.",
     });
     const operation = tasks.list().find((record) => record.kind === "operation");
     expect(operation?.title).toBe("Knowledge publish: Squash merges");
@@ -957,7 +957,7 @@ describe("FirstmateAgent capture", () => {
     await interrupt?.execute("i1", {
       task_id: "t2",
       mode: "cancel",
-      closing_sentence: "The captain stopped the flaky-test work.",
+      closing_sentence: "The user stopped the flaky-test work.",
     });
     await settle
       ?.execute("s1", { task_id: "t1", mode: "finish", closing_sentence: "Pagination is done." })
@@ -996,7 +996,7 @@ describe("FirstmateAgent capture", () => {
     const interrupted = await tools.get("interrupt_crewmate")?.execute("i1", {
       task_id: flaky,
       mode: "cancel",
-      closing_sentence: "The captain stopped the flaky-test work.",
+      closing_sentence: "The user stopped the flaky-test work.",
     });
     expect(interrupted?.content[0]?.text).toBe(`Cancelled task ${flaky}.`);
     expect(tasks.get("t2")?.status).toBe("dropped");
@@ -1037,7 +1037,7 @@ describe("FirstmateAgent capture", () => {
       notifyProse(
         db,
         agent,
-        '[fm-op] crewmate 1 reported on task t1 "write a short status note": done.',
+        '[fm-op] helper 1 reported on task t1 "write a short status note": done.',
         "crewmate-report",
         "t1",
       ),
@@ -1078,7 +1078,7 @@ describe("FirstmateAgent capture", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task t1 "Add pagination": done.',
+      '[fm-op] helper 1 reported on task t1 "Add pagination": done.',
       "crewmate-report",
       "t1",
     );
@@ -1147,7 +1147,7 @@ describe("FirstmateAgent capture", () => {
 
   it("leaves a message a quit cut mid-turn to the next boot, which says the app closed (FI3-1711)", async () => {
     const before = setup({ silent: true });
-    await before.agent.converse("How is the crew doing?");
+    await before.agent.converse("How is the helpers doing?");
     // The quit lets go of the session, which settles the cut turn as if it ended.
     before.agent.dispose();
     before.session.resolveNextPrompt();
@@ -1158,7 +1158,7 @@ describe("FirstmateAgent capture", () => {
     expect(after.tasks.capture.listAsks()).toMatchObject([{ turnState: "failed" }]);
     expect(after.tasks.list().filter((record) => record.kind === "question")).toMatchObject([
       {
-        title: "How is the crew doing?",
+        title: "How is the helpers doing?",
         outcome: "hit a problem: the app closed before this turn ended",
       },
     ]);
@@ -1166,7 +1166,7 @@ describe("FirstmateAgent capture", () => {
 
   it("starts no turn from a drain a quit cut while it waited, and leaves its words on the lane (FI3-1747)", async () => {
     const f = setup();
-    await f.agent.converse("How is the crew doing?");
+    await f.agent.converse("How is the helpers doing?");
     f.session.emitTurnEnd("Steady.");
     f.session.resolveNextPrompt();
     await tick();
@@ -1352,14 +1352,14 @@ describe("FirstmateAgent capture", () => {
   // passing empty ask_id or origin saves the report.
   it("refuses unnamed filing beside an unread mid-turn steer in a report turn, while allowing explicit ask_id or origin", async () => {
     const { agent, db, session, specs, tasks } = setup({
-      seedTasks: [{ id: "reporter", title: "Make calm first mate the default", status: "idle" }],
+      seedTasks: [{ id: "reporter", title: "Make calm GM the default", status: "idle" }],
     });
     const reporterKey = tasks.get("reporter")?.key ?? "";
     const inbox = new InboxStore(db);
     const report = {
       facts: {
         kind: "report",
-        task: { id: "reporter", title: "Make calm first mate the default" },
+        task: { id: "reporter", title: "Make calm GM the default" },
         crewmate: "crewmate",
         excerpt: "Ready to merge.",
         filed: [],

@@ -59,7 +59,7 @@ function approval(issuer: MergeAuthorization["issuer"], number: number, sha: str
       owner: "octo",
       name: "harbour",
       prNumber: number,
-      branch: `inf/task-${number}`,
+      branch: `heygm/task-${number}`,
       delivery: "direct-pr",
       method: "squash",
     },
@@ -104,7 +104,7 @@ it("counts every merge the app made, by the captain's click, autonomy or a direc
       title: `Change ${one.number}`,
       status: "idle",
       repoId: "harbour",
-      branch: `inf/task-${one.number}`,
+      branch: `heygm/task-${one.number}`,
     });
     seedDelivery(tasks, one.id, {
       ...delivery(one.number),
@@ -148,7 +148,7 @@ it("counts a local land the captain's click sent and one the app sent, each with
       title: `Land ${land.id}`,
       status: "idle",
       repoId: "tideway",
-      branch: `inf/${land.id}`,
+      branch: `heygm/${land.id}`,
     });
     seedDelivery(tasks, land.id, { mode: "local-only", headSha: land.sha ?? HEAD });
     tasks.close(land.id, {
@@ -180,10 +180,10 @@ it("counts a local land the captain's click sent and one the app sent, each with
 // myself"). Through the real settle, consumed approval and change record,
 // from the receipt the merge answers.
 it.each([
-  { who: "the captain's click", issuer: "captain", actor: "captain" },
+  { who: "the user's click", issuer: "captain", actor: "captain" },
   { who: "the app under autonomy", issuer: "autonomy", actor: "app" },
 ] as const)(
-  "a plain Git push $who sent counts as the captain's, with its whole range",
+  "a plain Git push $who sent counts as the user's, with its whole range",
   async ({ issuer, actor }) => {
     const world = settleWorld();
     world.live.autonomy = issuer === "autonomy";
@@ -223,8 +223,8 @@ it.each([
 // host, which the app did not send, does not. Through the real settle and
 // change record.
 it.each([
-  { who: "the first mate's own merge under autonomy", already: false, from: undefined },
-  { who: "the first mate's own plain Git push", already: false, from: LOCAL_FROM },
+  { who: "the GM's own merge under autonomy", already: false, from: undefined },
+  { who: "the GM's own plain Git push", already: false, from: LOCAL_FROM },
   { who: "a merge found already made on the host", already: true, from: undefined },
 ] as const)("a pull request $who: counted only when the app sent it", async ({ already, from }) => {
   const world = settleWorld();

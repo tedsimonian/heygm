@@ -39,7 +39,7 @@ function lineOf(...titles: string[]): BatchRecord {
   return {
     line: titles.map((title, at) => ({
       taskId: `a1b2c3d${at}`,
-      branch: `inf/change-${at}`,
+      branch: `heygm/change-${at}`,
       head: String(at).repeat(40),
       title,
       body: "The sign-in no longer times out while a person types the code.",

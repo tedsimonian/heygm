@@ -83,8 +83,7 @@
   box-shadow: var(--focus-ring);
 }
 
-/* The menu floats over the picture, so it keeps the theme's opaque fill on
-   the see-through window too (settingsScreen.css). */
+/* The menu floats over the picture, so it keeps the theme's opaque fill. */
 .fm-wrapped-menu {
   position: absolute;
   z-index: 2;
@@ -96,7 +95,7 @@
   padding: var(--space-2);
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--settings-solid-bg-2, var(--bg-2));
+  background: var(--bg-2);
   border: 1px solid var(--line-2);
   border-radius: var(--radius-m);
   box-shadow: var(--shadow-2);

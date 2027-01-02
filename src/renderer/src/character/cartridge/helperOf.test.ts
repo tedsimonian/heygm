@@ -13,10 +13,11 @@ describe("what a helper is called", () => {
     expect(helperOf(task(undefined, "t1"))).toBe("test guy");
   });
 
-  it("is only a helper while the task names no area, though its place is Code", () => {
+  it("is the random guy while the task names no area, though its place is Code", () => {
     expect(jobPlaceOf(task())).toBe("code");
-    expect(helperOf(task())).toBeUndefined();
-    expect(helperTitle(task())).toBe("Helper");
+    expect(helperOf(task())).toBe("random guy");
+    expect(helperOf(undefined)).toBeUndefined();
+    expect(helperTitle(task())).toBe("Random guy");
     expect(helperTitle(undefined)).toBe("Helper");
   });
 

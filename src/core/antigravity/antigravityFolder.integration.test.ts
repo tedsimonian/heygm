@@ -94,7 +94,7 @@ describe("Antigravity per-account folder isolation", () => {
     const spec = codingSpec({
       binding: { backend: "antigravity", accountId: "acct_folder" },
       cwd,
-      instructions: "Test crewmate.",
+      instructions: "Test helper.",
       tools: [],
       recordDir,
       model: { provider: ANTIGRAVITY_PROVIDER_ID, id: "gemini-4-neon" },

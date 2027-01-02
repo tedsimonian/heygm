@@ -175,7 +175,7 @@
   "accountsCustomApiContextFor": "Tokeny kontextu pro model {name}",
   "accountsCustomApiCrewUse": "Jak pomocníci tyto modely používá, se nastavuje na Tabuli modelů, níže v sekci Inteligence.",
   "accountsCustomApiCrewUseRemote": "Jak pomocníci tyto modely používá, se nastavuje na Tabuli modelů, níže v sekci Inteligence. Model zde běží jen na {who}.",
-  "accountsCustomApiCrewUseSettings": "Jak pomocníci tyto modely používá, se nastavuje na Tabuli modelů v Nastavení, v sekci Inteligence.",
+  "accountsCustomApiCrewUseSettings": "Jak pomocníci tyto modely používá, se nastavuje na Tabuli modelů v Nastavení, v sekci AI a útrata.",
   "accountsCustomApiDestinationMixed": "Aplikace HeyGM nemůže odesílat na tuto adresu. Odpověď DNS: {answered}. Tyto odpovědi ukazují do více než jednoho druhu sítě.",
   "accountsCustomApiDestinationMixedNever": "Aplikace HeyGM nemůže odesílat na tuto adresu. Odpověď DNS: {answered}. Tyto odpovědi ukazují do více než jednoho druhu sítě. Aplikace HeyGM nedělá výjimku pro odpověď, která ukazuje na {here}, na adresu link-local nebo na adresu cloudových metadat.",
   "accountsCustomApiDestinationRefused": "Aplikace HeyGM nemůže odesílat na tuto adresu: ukazuje na rezervovanou adresu nebo do více než jednoho druhu sítě.",

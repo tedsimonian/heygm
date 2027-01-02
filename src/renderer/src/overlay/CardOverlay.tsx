@@ -6,7 +6,7 @@ import { focusLanding } from "../app/focusLanding";
 import { guardLostFocus } from "../app/focusRecovery";
 import { guardHeldPresses } from "../app/heldKeys";
 import { mainDraftOf } from "../app/lendDraft";
-import { followNotTypingKeys } from "../app/notTypingKeys";
+import { followNotTypingKeys, followTypedWords } from "../app/notTypingKeys";
 import { followShellCommands } from "../app/shellCommands";
 import { shownEntry, stackOf } from "../app/stack";
 import { CardLayer, HOLD_LIMIT_MS } from "../app/stage/CardLayer";
@@ -58,6 +58,7 @@ export function CardOverlay() {
   useEffect(() => guardHeldPresses(), []);
   useEffect(() => followShellCommands(), []);
   useEffect(() => followNotTypingKeys(), []);
+  useEffect(() => followTypedWords(), []);
   useEffect(() => startOverlayCall(), []);
   const [phase, setPhase] = useState<Phase>("starting");
   const [revealed, setRevealed] = useState(false);

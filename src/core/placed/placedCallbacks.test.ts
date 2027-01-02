@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import {
   existsSync,
-  lstatSync,
   mkdirSync,
   readdirSync,
   readFileSync,
@@ -16,6 +15,7 @@ import { PROTOCOL_VERSION } from "@shared/ipc";
 import { browserRuleValues, NO_POLICY } from "@shared/managedPolicy";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
+import { filesHolding } from "../../../tests/helpers/filesHolding";
 import { projectFontBytes } from "../../../tests/helpers/fontFixture";
 import { pngImage } from "../../../tests/helpers/images";
 import { mergeApproval } from "../../../tests/helpers/mergeApproval";
@@ -604,14 +604,11 @@ describe("a task that runs on a computer that runs work", () => {
     expect(statSync(delivered).mode & 0o777).toBe(0o600);
     // Nothing but the handed copies holds its content: no record, transcript,
     // feed line, journal or model request on either computer.
-    const holders = (dir: string): string[] =>
-      readdirSync(dir, { recursive: true, encoding: "utf8" }).flatMap((name) => {
-        const path = join(dir, name);
-        return lstatSync(path).isFile() && readFileSync(path).includes(secret) ? [path] : [];
-      });
-    expect(holders(home.paths.crewmatesDir)).toEqual([atHome]);
-    expect(holders(dirname(home.paths.crewmatesDir)).filter((path) => path !== atHome)).toEqual([]);
-    expect(holders(at.dataDir).sort()).toEqual(
+    expect(filesHolding(home.paths.crewmatesDir, secret)).toEqual([atHome]);
+    expect(
+      filesHolding(dirname(home.paths.crewmatesDir), secret).filter((path) => path !== atHome),
+    ).toEqual([]);
+    expect(filesHolding(at.dataDir, secret).sort()).toEqual(
       [join(at.folders("t-find").temp, "handover-out", kept), delivered].sort(),
     );
     expect(JSON.stringify(api.requests.slice(requests))).not.toContain(secret);
@@ -696,7 +693,7 @@ describe("a task that runs on a computer that runs work", () => {
       workers: [{ name: "Builder", sameComputer: true }],
     });
     expect(said(brief)).toContain(told);
-    expect(JSON.stringify(brief?.body.system)).not.toContain("The captain's computers");
+    expect(JSON.stringify(brief?.body.system)).not.toContain("The user's computers");
     expect(kinds(home, "t-first").filter((kind) => kind === "progress")).toHaveLength(1);
     expect(home.inbox.allFor("t-first")).toEqual([]);
     expect(home.inbox.inFlight("t-first")).toEqual([]);
@@ -1101,7 +1098,7 @@ describe("a task that runs on a computer that runs work", () => {
       title: "Describe the footer",
       status: "completed",
       repoId: repo.id,
-      branch: "inf/footer",
+      branch: "heygm/footer",
       worktreeDir: scratchDir("heygm-placed-footer-"),
     });
     seedDelivery(home.tasks, "t-footer", {

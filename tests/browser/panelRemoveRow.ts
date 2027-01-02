@@ -3,6 +3,7 @@ import { expect } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { notesWindow } from "./notesPanel";
 import { expectSlicesCover, sequencesFrom, settle } from "./panelRemoveSequences";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -73,7 +74,7 @@ export async function rowRemovals(
   // Escape on the list closes Settings, so each sequence starts from the list again.
   const openPanels = async () => {
     await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-    await userEvent.click(page.getByRole("tab", { name: m.panelSettingsPanels(), exact: true }));
+    await openSettingsPlace("keep-open");
     await expect.poll(row).not.toBeNull();
   };
   await openPanels();

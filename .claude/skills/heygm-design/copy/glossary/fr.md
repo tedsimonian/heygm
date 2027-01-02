@@ -3,7 +3,7 @@
 This file is read by anyone in France who uses HeyGM, most of whom have never opened a terminal.
 The register is calm, plain and courteous French, the way a careful colleague writes, never cute and never salesy.
 The person is addressed as "vous", with "votre/vos" for what belongs to them, and buttons and commands use the infinitive ("Ouvrir", "Afficher la carte suivante") while instructions in sentences use the imperative ("Choisissez", "Appuyez").
-Where grammar forces a gender, the masculine default is used ("capitaine", "le second", "l’auteur", "équipier"), and a feed line about a task agrees with "tâche" in the feminine ("Fusionnée", "Démarrée").
+Where grammar forces a gender, the masculine default is used ("l’auteur", "assistant"), and a feed line about a task agrees with "tâche" in the feminine ("Fusionnée", "Démarrée").
 Quotation marks are « » with a no-break space inside, a no-break space sits before ":" and a narrow no-break space before "?" and ";", the apostrophe is the typographic ’, and a dash between clauses is a spaced en dash " – ".
 A no-break space sits between a number and its unit or the percent sign ("1,6 Go", "40 %", "3 min"), with a decimal comma and French units (Ko, Go); the plural forms are "one", "many" and "other", and "many" repeats the "other" wording because the count always reaches the message as digits ("1 000 000 lignes").
 
@@ -37,9 +37,9 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Asks first | Demande d’abord | |
 | Asks you (the other choice of that setting) | « Vous demande » | |
 | assessment (a repair's) | évaluation |  |
-| audit log / audit event | journal d’audit / événement d’audit | What HeyGM sends an organization's collector about what the crew did; masculine "journal", kept apart from a check's "journal" by "d’audit". |
+| audit log / audit event | journal d’audit / événement d’audit | What HeyGM sends an organization's collector about what the helpers did; masculine "journal", kept apart from a check's "journal" by "d’audit". |
 | Automatic review | Revue automatique | a Helper actions mode |
-| automation | automatisation | The Settings section and each scheduled prompt in it; feminine ("créée par votre second"). |
+| automation | automatisation | The Settings section and each scheduled prompt in it; feminine ("créée par votre GM"). |
 | AWS profile (what an Amazon Bedrock sign-in uses) | profil AWS | |
 | backlog | réserve | A plain word for tasks waiting for your Start. |
 | batch (your approved changes, combined) | lot | Masculine; "groupée" stays the adjective of the pull request and its check. |
@@ -52,9 +52,9 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | built in place | construit sur place | |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | repère de cache | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Agenda, Drive, Docs, Sheets | Google's own French names; Gmail stays Gmail. |
-| call (a voice call with the first mate) | appel | Masculine; "raccrocher" to end it; the same word as an integration's call, told apart by context. |
+| call (a voice call with the GM) | appel | Masculine; "raccrocher" to end it; the same word as an integration's call, told apart by context. |
 | call (one request an integration action sends) | appel | Masculine; "{place} a arrêté l’appel". |
-| Can run your first mate, Runs your first mate (a computer's switches) | Peut faire tourner votre second ; Fait tourner votre second | Same verb as the runner's fixed reason. |
+| Can run your GM, Runs your GM (a computer's switches) | Peut faire tourner votre GM ; Fait tourner votre GM | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Annuler le déplacement | The record's button while the move waits. |
 | card | carte | Feminine. |
 | Chat (card button) | Discuter | A verb, as buttons are; pages name it as the button shows. |
@@ -110,24 +110,24 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | file (to the backlog) | classer | "Pourquoi elle a été classée"; only for the backlog. |
 | file picker (the computer's own) | sélecteur de fichiers | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | empreinte |  |
-| first-mate guide (a runbook's guidance for the first mate) | guide du second | Masculine; the card's consent rows say "consignes" for the guidance itself. |
 | fold (where an iPhone Duo folds) | le pli | |
 | folder picker | sélecteur de dossier | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | police | |
 | frame (a frame inside a web page) | cadre | Masculine; in the administrator guide's section on the helpers' browser. |
 | Full access | Accès complet | a Helper actions mode |
 | gate (the checks work passes before it merges) | point de contrôle | "Ici, rien ne passe par un point de contrôle"; kept apart from "les vérifications". |
-| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's guidance for the GM) | guide du GM | Masculine; the card's consent rows say "consignes" for the guidance itself. |
 | Group Policy (Windows) | stratégie de groupe | Windows’s own French name. |
 | guest (an anonymous viewer of a shared card) | invité | "Invité 3"; masculine default. |
 | guidance (words held for a helper) | instructions |  |
-| harness (the program the crew runs in, which enforces its rules) | environnement d’exécution | "HeyGM est son propre environnement d’exécution". |
+| harness (the program the helpers run in, which enforces its rules) | environnement d’exécution | "HeyGM est son propre environnement d’exécution". |
 | header (a request's) | en-tête | Masculine: "un en-tête". |
 | heartbeat (a computer's periodic report) | signal de vie | What each computer sends its organization's collector every few minutes. |
 | heavy run (a build, a test suite or another heavy command a helper declares) | exécution lourde | As in « la file des exécutions lourdes », the heavy-run line. |
 | held (a batch that stopped) | retenu | "Lot retenu", "Retenu depuis {since}"; the same verb as "la retient" on a merge a rule holds. |
-| held button (a card button held for the captain's click) | bouton qui attend votre clic | A live voice confirms it by voice or leaves it to the click. |
-| helper (one of the GM's helpers) | assistant | "crew" and "crewmate" are no longer shown. |
+| held button (a card button held for the person's click) | bouton qui attend votre clic | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | assistant | Each does one kind of work. |
 | Helper actions | Actions des assistants | Settings → General's setting |
 | helper sections (a runbook's guidance for helpers) | sections des assistants | Listed among a runbook's changed parts. |
 | Helper use (a secret's label for Always allowed or Asks you) | Utilisation par les assistants | |
@@ -259,7 +259,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | sign in / sign in again | se connecter / se reconnecter | |
 | sign-in | connexion | "votre connexion GitHub", "la connexion {place} de l’app". |
 | skill (a runbook's, for helpers) | compétence | Feminine, as the Runbooks examples already say. |
-| spending budget (a pay-per-use account's own amount per day, week or month) | budget de dépenses | "Budget" alone on the button, the row and the task's facts; the crew "répartit son travail" (paces) according to it. |
+| spending budget (a pay-per-use account's own amount per day, week or month) | budget de dépenses | "Budget" alone on the button, the row and the task's facts; the helpers pace their work according to it. |
 | squash (the host's merge method) | squash | Kept as GitHub's method name. |
 | Stable, Alpha (the update channels) | Stable, Alpha | Quoted in a sentence, as in: sur le canal « Stable ». |
 | standing reply (your words kept on a task, which pass its holds) | réponse permanente | Feminine. |
@@ -287,7 +287,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | the task's lane (where its guidance waits) | file de messages de la tâche |  |
 | Theme: Device / Dark / Light | Thème : Appareil / Sombre / Clair |  |
 | this computer | cet ordinateur | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
-| This phone, This iPad (the phone's Settings side) | Ce téléphone; Cet iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
+| This phone, This iPad (the phone's Settings side) | Ce téléphone; Cet iPad | The side of the phone's Settings for the device's own settings; the other side is GM. |
 | thread (a card's) | fil | |
 | time zone | fuseau horaire | As Settings → Automation names it. |
 | token (a custom API's sign-in token) | jeton | "Commande de jeton"; the same word as billable model tokens. |

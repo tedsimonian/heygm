@@ -40,7 +40,7 @@ const card = (id: string, createdAt: number, extra: Partial<Card>): Card => ({
   author: "crewmate",
   priority: 30,
   title: `Card ${id}`,
-  meta: "crewmate 1",
+  meta: "helper 1",
   body: "<p>Done.</p>",
   actions: [],
   status: "ready",
@@ -115,6 +115,36 @@ describe("taskCardRowsWithHolds: what each card holds for the Files tab", () => 
     ]);
     expect(verified.body).toContain(row?.sounds?.[0]?.src);
     expect(row).not.toHaveProperty("files");
+  });
+
+  it("says which picture of a pair shows how it looked before", async () => {
+    const base = scratchDir("fm-card-holds-pair-");
+    const worktree = join(base, "worktree");
+    await mkdir(join(worktree, "shots"), { recursive: true });
+    for (const [at, name] of ["old", "new", "old2", "new2", "lone"].entries())
+      await writeFile(
+        join(worktree, "shots", `${name}.png`),
+        encodePng(40, 30, () => [at * 40, 80, 40]),
+      );
+    const img = (name: string) => `<img src="shots/${name}.png" alt="${name}">`;
+    const verified = await verifyCardImages(
+      [
+        `<table data-inf-compare><tbody><tr><td><figure>${img("old")}</figure></td><td><figure>${img("new")}</figure></td></tr></tbody></table>`,
+        `<figure data-inf-compare>${img("old2")}${img("new2")}<figcaption>Now it glows</figcaption></figure>`,
+        `<table><tbody><tr><td>${img("lone")}</td></tr></tbody></table>`,
+      ].join(""),
+      { worktree, dir: join(base, "crewmates", "t1", "cards"), taskId: "t1", probe },
+    );
+    const store = new CardStore(openInMemoryDatabase());
+    store.upsert(card("c1", 1000, verified));
+    const [row] = taskCardRowsWithHolds(store, "t1");
+    expect(row?.pictures?.map(({ alt, before }) => [alt, before])).toEqual([
+      ["old", true],
+      ["new", undefined],
+      ["old2", true],
+      ["new2", undefined],
+      ["lone", undefined],
+    ]);
   });
 
   // INF-9315's plan: "each card's latest version". A revision that drops a

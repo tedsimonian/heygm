@@ -1,6 +1,6 @@
 import {
   compareSemver,
-  isAlphaVersion,
+  isEarlyVersion,
   isStableVersion,
   parseSemver,
 } from "../../shared/semver.ts";
@@ -70,11 +70,9 @@ const MAINTENANCE_BEFORE_THE_RULE: readonly string[] = ["pi-1-0"];
  * checked).
  */
 export const DOCS_SITE_KINDS: readonly EntryKind[] = ["feature", "improvement", "removal"];
-/** Where the docs site's English pages live; a page's name is its file name without the extension. */
-export const DOCS_SITE_DIR = "docs-site/src/content/docs";
-/** Pages a script writes from the app's own data (docs/docs-site.md, "Generated pages"), never named in docsSite. */
-export const GENERATED_DOCS_SITE_PAGES: readonly string[] = ["keyboard", "whats-new"];
-const PAGE = /^[a-z0-9][a-z0-9-]*$/;
+/** Where the docs site's English pages live; a page's name is its path there without the extension. */
+export const DOCS_SITE_DIR = "website/src/content/docs";
+const PAGE = /^[a-z0-9][a-z0-9-]*(\/[a-z0-9][a-z0-9-]*)*$/;
 
 /** Where an entry's hero pictures live in the repository, beside the notes. */
 export const PICTURES_DIR = "release-notes/pictures";
@@ -125,7 +123,16 @@ export type NoteExclusion = {
   covers?: string[];
 };
 
-export type NoteFile = { entries: NoteEntry[]; exclusions: NoteExclusion[] };
+/** How far a change moves the version (docs/releases.md, "How big is the change"). */
+export const BUMPS = ["patch", "minor", "major"] as const;
+export type Bump = (typeof BUMPS)[number];
+
+export type NoteFile = {
+  /** Absent only on a file from before change files said it. */
+  bump?: Bump;
+  entries: NoteEntry[];
+  exclusions: NoteExclusion[];
+};
 
 export type ReleaseManifest = {
   /** The exact logical version, as `host.app.version` reports it. */
@@ -317,11 +324,7 @@ function parseDocsSite(value: unknown, where: string, problems: string[]): strin
   value.forEach((name, index) => {
     if (typeof name !== "string" || !PAGE.test(name))
       problems.push(
-        `${at}[${index}]: expected a page's file name without its extension, such as "settings"`,
-      );
-    else if (GENERATED_DOCS_SITE_PAGES.includes(name))
-      problems.push(
-        `${at}[${index}]: "${name}" is written by a script from the app's own data, so no change names it`,
+        `${at}[${index}]: expected a page's path without its extension, such as "features/studio"`,
       );
     // i18n-exempt: a release-note check refusal, read by the change author in a terminal or a check log
     else if (value.indexOf(name) !== index) problems.push(`${at}: names "${name}" twice`);
@@ -374,7 +377,7 @@ function parseExclusion(value: unknown, where: string, problems: string[]): Note
   return { id, reason, ...(covers ? { covers } : {}) };
 }
 
-/** A note file: `{ entries?, exclusions? }`, closed to unknown fields. */
+/** A note file: `{ bump?, entries?, exclusions? }`, closed to unknown fields. */
 export function parseNoteFile(
   value: unknown,
   where: string,
@@ -382,7 +385,12 @@ export function parseNoteFile(
   const problems: string[] = [];
   const file: NoteFile = { entries: [], exclusions: [] };
   if (!isRecord(value)) return { file, problems: [`${where}: expected an object`] };
-  closed(value, ["entries", "exclusions"], where, problems);
+  closed(value, ["bump", "entries", "exclusions"], where, problems);
+  const bump = BUMPS.find((size) => size === value.bump);
+  if (bump) file.bump = bump;
+  else if (value.bump !== undefined)
+    // i18n-exempt: a release-note check refusal, read by the change author in a terminal or a check log
+    problems.push(`${where}.bump: expected ${BUMPS.map((size) => `"${size}"`).join(", ")}`);
   for (const key of ["entries", "exclusions"] as const) {
     const list = value[key] ?? [];
     if (!Array.isArray(list)) {
@@ -425,10 +433,10 @@ export function parseManifest(
     problems,
   );
   const version = typeof value.version === "string" ? value.version : "";
-  if (!parseSemver(version) || (!isStableVersion(version) && !isAlphaVersion(version)))
-    problems.push(`${where}.version: expected a stable X.Y.Z or alpha X.Y.Z-alpha.N version`);
+  if (!parseSemver(version) || (!isStableVersion(version) && !isEarlyVersion(version)))
+    problems.push(`${where}.version: expected a stable X.Y.Z or an early X.Y.Z-beta.N version`);
   else if (
-    (value.channel === "alpha") !== isAlphaVersion(version) ||
+    (value.channel === "alpha") !== isEarlyVersion(version) ||
     !["stable", "alpha"].includes(value.channel as string)
   )
     problems.push(`${where}.channel: does not match version ${version}`);
@@ -498,14 +506,14 @@ export function parseArchive(
     );
   if (typeof value.stable !== "string" || !isStableVersion(value.stable))
     problems.push(`${where}.stable: expected a stable X.Y.Z version`);
-  if (typeof value.alpha !== "string" || !isAlphaVersion(value.alpha))
+  if (typeof value.alpha !== "string" || !isEarlyVersion(value.alpha))
     problems.push(`${where}.alpha: expected an alpha X.Y.Z-alpha.N version`);
   const releases = value.releases;
   if (
     !isRecord(releases) ||
     Object.entries(releases).some(
       ([version, hash]) =>
-        (!isStableVersion(version) && !isAlphaVersion(version)) ||
+        (!isStableVersion(version) && !isEarlyVersion(version)) ||
         typeof hash !== "string" ||
         !SHA256.test(hash),
     )

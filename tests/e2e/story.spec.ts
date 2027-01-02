@@ -6,6 +6,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { emptyContent, type StoryContent } from "../../src/shared/story/types";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
+import { settled } from "./layout";
 import { readSavedData } from "./savedData";
 import { CLASH, storyWriting, WRITTEN_BODY, WRITTEN_NOTE } from "./scenarios/storyWriting";
 import { STORY, seedStory } from "./studioStory";
@@ -173,8 +174,12 @@ test("a story word shows what it is connected to and where it first appears", as
 
     // The fields underline the same words, a name spelled wrong among them.
     await pressKey(screen.locator("[data-story-edit]"), "Enter");
+    // A frame after the fields are drawn, the one written in takes the cursor
+    // and scrolls to the middle, which moves its words from where they stood.
+    await expect(screen.locator("[data-story-body]")).toBeFocused();
     const point = async (word: string) => {
-      const box = await screen.locator("mark", { hasText: word }).boundingBox();
+      const mark = screen.locator("mark", { hasText: word });
+      const box = await settled(page, () => mark.boundingBox());
       if (!box) throw new Error(`${word} is not underlined`);
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     };

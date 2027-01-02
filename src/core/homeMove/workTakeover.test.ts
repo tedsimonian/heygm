@@ -122,9 +122,9 @@ describe("a first mate arriving over a computer's work service", () => {
       expect(await git(at.copy, ["status", "--porcelain=v1", "--untracked-files=all"])).toBe(
         status,
       );
-      expect(await git(at.project, ["rev-parse", "inf/fix-title"])).toBe(before.head);
-      expect(await git(at.project, ["config", "branch.inf/fix-title.remote"])).toBe(
-        "heygm-inf/fix-title",
+      expect(await git(at.project, ["rev-parse", "heygm/fix-title"])).toBe(before.head);
+      expect(await git(at.project, ["config", "branch.heygm/fix-title.remote"])).toBe(
+        "heygm-heygm/fix-title",
       );
       expect(await git(at.project, ["for-each-ref", "refs/heygm-hand-over"])).toBe("");
       // The service's clone went aside with the rest of its folder.
@@ -469,7 +469,7 @@ function serviceFolder(workDir: string): void {
   });
   writeJson(join(workDir, "accounts", CODEX, "svc-codex", "auth.json"), {});
   writeJson(join(workDir, "forges", "gitlab.com", "sign-in.json"), { from: "service" });
-  writeJson(join(workDir, "home.json"), { grant: "kept until the first mate starts" });
+  writeJson(join(workDir, "home.json"), { grant: "kept until the GM starts" });
 }
 
 /** The work service as the arrive asks it, noting each ask and what its folder held then. */
@@ -775,7 +775,7 @@ describe("the hand-over inside the arrive", () => {
     "its step log, as the arrive notes them",
     "arriving.json, as an earlier version noted them",
   ])(
-    "takes back at the service's start a hand-over a restart cut short, or holds the service's work once the first mate began to start, with its steps in %s",
+    "takes back at the service's start a hand-over a restart cut short, or holds the service's work once the GM began to start, with its steps in %s",
     async (noted) => {
       const at = await world();
       const arrivingFile = join(at.workDir, HOME_ARRIVING_DIR, MOVE, "arriving.json");

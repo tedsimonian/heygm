@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-plan-step",
+      "reason": "Repo rule: one line on the public website and in the README is reworded; nothing in the app changes."
+    }
+  ]
+}

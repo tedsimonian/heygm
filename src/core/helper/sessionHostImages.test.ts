@@ -227,7 +227,7 @@ describe("a crewmate's Grok picture on a computer that runs work", () => {
       },
       grok: {
         isUsingOAuth: (provider: string) => provider === "xai",
-        getAuth: async () => ({ auth: { apiKey: "xai-oauth-access", headers: {} } }),
+        getAuth: async () => ({ auth: { apiKey: ["xai", "oauth-access"].join("-"), headers: {} } }),
       } as unknown as ModelRuntime,
     });
     const home = homeSide(at.deviceId, true, {

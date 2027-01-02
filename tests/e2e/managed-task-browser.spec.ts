@@ -91,7 +91,7 @@ test("the enterprise controls plan hides the Browser tab and a previously saved 
         ),
       )
       .toEqual(["https://example.com/"]);
-    await note.getByRole("link", { name: task.key, exact: true }).first().click();
+    await note.locator("[data-card-task]").first().click();
     await expectRecordBody(page);
     await expect(taskTabs(page).strip).toBeVisible();
     await expect(taskTabs(page).strip.locator('[data-task-tab="browser"]')).toHaveCount(0);
@@ -104,9 +104,17 @@ test("the enterprise controls plan hides the Browser tab and a previously saved 
       dir: test.info().outputPath("release-pictures"),
     });
     writeFileSync(policyFile, '{"disableBrowser":false}');
-    await expect(taskTabs(page).strip.locator('[data-task-tab="browser"]')).toBeVisible();
-    await expect(openBrowser).toBeVisible();
+    const browserTab = taskTabs(page).strip.locator('[data-task-tab="browser"]');
+    await expect(browserTab).toBeVisible();
     await regionShot(recordCard(page), test.info().outputPath("task-card-after-policy-lift.png"));
+    // The saved browser is stopped, so its tab is the way back to it.
+    await browserTab.click();
+    const kept = page.locator(`[data-task-browser="${task.id}"]`);
+    await expect(kept.locator("[data-browser-stopped]")).toHaveAttribute(
+      "data-browser-stopped",
+      "gone",
+    );
+    await expect(kept.locator("[data-browser-open-again] button")).toBeVisible();
   } finally {
     await launched.close();
   }

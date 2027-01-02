@@ -21,7 +21,7 @@ const [ONTO, OTHER, READ, NEWER] = ["1", "2", "3", "4"].map((digit) => digit.rep
 
 const waiting = (taskId: string, head: string): BatchChange => ({
   taskId,
-  branch: `inf/${taskId}`,
+  branch: `heygm/${taskId}`,
   head,
   title: `fix: ${taskId}`,
   body: "",

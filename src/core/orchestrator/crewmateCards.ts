@@ -249,7 +249,7 @@ export class CrewmateCards {
       machine !== LOCAL_MACHINE_ID &&
       !this.options.machines?.takesSharedCards?.(machine)
     ) {
-      const why = `card ${target.id} is not this task's, and ${this.options.machines?.placeOf(machine).who ?? "the computer this task runs on"} runs an older HeyGM that cannot write on someone else's card. Nothing was written; reply on it or report the gap to the first mate.`;
+      const why = `card ${target.id} is not this task's, and ${this.options.machines?.placeOf(machine).who ?? "the computer this task runs on"} runs an older HeyGM that cannot write on someone else's card. Nothing was written; reply on it or report the gap to the GM.`;
       throw new CardRefusedError(`Card refused: ${why}`, "other", why);
     }
     if (target.kind === "new" || target.kind === "own") {
@@ -381,7 +381,7 @@ export class CrewmateCards {
     if (id !== stableId) {
       const chose = this.host.cards.past(crewmateCardId(task.id, stableId))?.ending.label;
       did.push(
-        `You answered card ${stableId} already${chose ? ` (the captain chose "${chose}")` : ""}, so the merge card goes up as ${id}.`,
+        `You answered card ${stableId} already${chose ? ` (the user chose "${chose}")` : ""}, so the merge card goes up as ${id}.`,
       );
     }
     const merge = emittedAction({
@@ -594,7 +594,7 @@ export class CrewmateCards {
     input: DeclaredCardInput & { selectedRequest?: number },
     checkedHead?: string,
     presentationChecked?: { revision: number; head: string },
-    gameMapped?: boolean,
+    isGame?: boolean,
   ): string | Promise<string> {
     const stopped = allowsStop(input, () => this.options.tasks.timeline(task.id));
     const asked = mergeOf(input.actions);
@@ -790,9 +790,9 @@ export class CrewmateCards {
         return this.addCrewmateCard(task, input, head, presentationChecked);
       });
     }
-    // A game with a map is offered only at a version HeyGM checked itself
+    // A game is offered only at a version HeyGM checked itself
     // (docs/game-map.md); show_merge_card runs those checks. Reading whether
-    // the project has a map waits on the disk, so the card comes back here with it.
+    // the project is one waits on the disk, so the card comes back here with it.
     const gameUnchecked =
       mergesOwn(input.actions) && before?.delivery?.ci !== "merged"
         ? gameCheckRefusal(
@@ -801,22 +801,22 @@ export class CrewmateCards {
             "crewmate",
           )
         : undefined;
-    if (gameUnchecked && gameMapped === undefined && this.options.gameChecks)
+    if (gameUnchecked && isGame === undefined && this.options.gameChecks)
       return this.options.gameChecks
         .applies(task.id)
-        .then((mapped) =>
-          this.addCrewmateCard(task, input, checkedHead, presentationChecked, mapped),
+        .then((applies) =>
+          this.addCrewmateCard(task, input, checkedHead, presentationChecked, applies),
         );
     // The task's holds speak before the card's shape: a card the task
     // cannot take at all is refused for that, not for its headings.
     if (this.host.isPersonalTask(task.id) && settles(input.actions)) {
       throw new Error(
-        "Card refused: this task builds in place on the personal workspace - there is no merge, land, or discard. Show what you built on a note with no actions, then report; a card with actions is only for a genuine decision the captain must make.",
+        "Card refused: this task builds in place on the personal workspace - there is no merge, land, or discard. Show what you built on a note with no actions, then report; a card with actions is only for a genuine decision the user must make.",
       );
     }
     if (this.host.worksInPlace(task.id) && settles(input.actions)) {
       throw new Error(
-        "Card refused: this task works in place in the project's folder - there is no merge, land, or discard, and a merge card is never emitted. Report what you did with report; HeyGM closes the task once what it was for is done. A card is only for a question the captain must answer.",
+        "Card refused: this task works in place in the project's folder - there is no merge, land, or discard, and a merge card is never emitted. Report what you did with report; HeyGM closes the task once what it was for is done. A card is only for a question the user must answer.",
       );
     }
     if (deliverableOf(this.options.tasks.get(task.id)) === "operation" && settles(input.actions))
@@ -828,7 +828,7 @@ export class CrewmateCards {
     // closes when the captain resolves it.
     if (this.isAnswerTask(task.id) && settles(input.actions)) {
       throw new Error(
-        "Card refused: this task's deliverable is an answer, not a change - it commits nothing, pushes nothing, and opens no pull request, so there is nothing to merge or discard. Show the answer on this card without a merge or discard action; the captain's choice on it, or your finished report after they close it, is what closes the task.",
+        "Card refused: this task's deliverable is an answer, not a change - it commits nothing, pushes nothing, and opens no pull request, so there is nothing to merge or discard. Show the answer on this card without a merge or discard action; the user's choice on it, or your finished report after they close it, is what closes the task.",
       );
     }
     // A merge card names one pull request (INF-2490, INF-2744): its line
@@ -841,7 +841,7 @@ export class CrewmateCards {
     const record = this.options.tasks.get(task.id);
     if (mergesOwn(input.actions) && input.requiredActions === undefined)
       throw new CardRefusedError(
-        "Card refused: declare required_actions, including [] when none. Name every action the captain must take after merging.",
+        "Card refused: declare required_actions, including [] when none. Name every action the user must take after merging.",
         "shape",
         "required_actions is missing",
       );
@@ -868,11 +868,11 @@ export class CrewmateCards {
       const waiting = this.options.tasks.graph.blockerRefusal(task.id);
       if (waiting) {
         throw new Error(
-          `Card refused: this task still waits on open work, so the merge would be refused. ${waiting.text} Report under the five headings with report instead; the first mate clears the wait and tells you when to emit the merge card. ${softHoldWords("waits", "crewmate")}`,
+          `Card refused: this task still waits on open work, so the merge would be refused. ${waiting.text} Report under the five headings with report instead; the GM clears the wait and tells you when to emit the merge card. ${softHoldWords("waits", "crewmate")}`,
         );
       }
     }
-    if (gameUnchecked && gameMapped)
+    if (gameUnchecked && isGame)
       throw new CardRefusedError(
         `Card refused: ${gameUnchecked}`,
         "shape",
@@ -1244,9 +1244,9 @@ export class CrewmateCards {
         ? ` No button on this card can merge ${record.delivery.changeLabel ?? `#${record.delivery.prNumber}`}. If the rest needs that merged first, list it in the story's afterMerge and emit the merge card.`
         : "";
     const pausedWords = revisesHeld
-      ? " The captain has control of your browser and reads this card beside its page. Return control wakes you once."
+      ? " The user has control of your browser and reads this card beside its page. Return control wakes you once."
       : handoff
-        ? ` Your browser is paused for the captain: your browser commands refuse until the captain takes control and returns it, which wakes you once. End your turn when nothing else needs doing; ${appTool("report")} with waiting_on_captain naming this card.`
+        ? ` Your browser is paused for the user: your browser commands refuse until the user takes control and returns it, which wakes you once. End your turn when nothing else needs doing; ${appTool("report")} with waiting_on_captain naming this card.`
         : "";
     const placeWords = captainPlaceWords(this.options.captainPlaces?.latest(), this.host.now());
     const startLine = this.browser.startReminder(task.id, attachment);
@@ -1525,10 +1525,11 @@ export class CrewmateCards {
    *
    * `confirm` is deliberately NOT host-set. It means "the body already says
    * this branch has unlanded commits or uncommitted edits", which is a claim
-   * about the body, not a fact the host holds - and setting it would discard
-   * real work without the captain choosing. Left off, a discard that would
-   * destroy something returns the structured `unlanded-work` refusal and its
-   * ways out, which is the captain's confirmation (WI-12).
+   * about the body, not a fact the host holds. It asks the captain nothing:
+   * the `unlanded-work` refusal it passes holds only the first mate's own
+   * discard, never a card's press (`taskDrop.ts`). What asks the captain is
+   * the `confirmDiscard` mark every discard gets as its card is written
+   * (`discardsAsk`).
    *
    * The crewmate declares the merge without a label, as it is told
    * (FI3-249): every action the host keeps as declared needs words of its
@@ -1692,7 +1693,6 @@ export class CrewmateCards {
           {
             id: "discard",
             label: "Discard",
-            confirmDiscard: true,
             danger: true,
             effect: { kind: "settle", mode: "discard" },
           },
@@ -1795,5 +1795,5 @@ export function captainPlaceWords(place: CaptainPlace | undefined, now: number):
       : minutes === 1
         ? "1 minute ago"
         : `${minutes} minutes ago`;
-  return ` The captain's latest click or words came from their window on ${place.words}, ${ago}.`;
+  return ` The user's latest click or words came from their window on ${place.words}, ${ago}.`;
 }

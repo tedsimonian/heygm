@@ -28,13 +28,13 @@ export const MOCK_ANSWER_REPORT =
  * The first mate hears that report and closes the answer through settle_task answered.
  */
 export const MOCK_ANSWER_FINISHED_REPORT =
-  "The captain read the answer on the card, and nothing is left for me to do.";
+  "The user read the answer on the card, and nothing is left for me to do.";
 /**
  * With no marked answer card, the answer-delivery boundary refuses the finished report once
  * (INF-1610 piece 2); the author explains the explicit finish request, and its report stands.
  */
 export const MOCK_ANSWER_FINISHED_AGAIN =
-  "My card held the whole answer and the captain explicitly asked me to finish without a build; I have nothing more to show.";
+  "My card held the whole answer and the user explicitly asked me to finish without a build; I have nothing more to show.";
 
 export const answerTask: Scenario = () => {
   let saidWhy = false;
@@ -83,7 +83,7 @@ export const answerTask: Scenario = () => {
             name: "close_card",
             args: {
               card_id: cardId,
-              reason: "The captain explicitly finished without a build.",
+              reason: "The user explicitly finished without a build.",
             },
           },
           { name: "report", args: { text: MOCK_ANSWER_FINISHED_REPORT, finished: true } },

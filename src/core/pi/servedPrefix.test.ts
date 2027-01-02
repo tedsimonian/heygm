@@ -46,7 +46,7 @@ const toolCall = {
 const system = () => ({
   role: "system",
   content: "",
-  sections: { preamble: "You are a crewmate.", cwd: "Current working directory: /work" },
+  sections: { preamble: "You are a helper.", cwd: "Current working directory: /work" },
   timestamp: at,
 });
 const prompt = (words: string) => ({

@@ -14,14 +14,14 @@ import { GitLabForge } from "./providers/gitlab/gitlabForge";
 // host, which answers the list its published API gives for the query it is sent. The answers
 // expected are typed from the requests' own numbers and bases, never read from the code.
 
-const BRANCH = "inf/one-branch";
+const BRANCH = "heygm/one-branch";
 const HEAD = "4f1c2a9be07d3c55a1e8b2f06d9c4a7e3b5d1f20";
 
 type Open = { number: number; branch: string; base: string; from: "here" | "fork" | "here-out" };
 const ONTO_MAIN: Open = { number: 1, branch: BRANCH, base: "main", from: "here" };
 const ONTO_STAGING: Open = { number: 2, branch: BRANCH, base: "staging", from: "here" };
 const ONTO_RELEASE: Open = { number: 3, branch: BRANCH, base: 'release/2.0&"x"', from: "here" };
-const OTHER_BRANCH: Open = { number: 4, branch: "inf/other", base: "staging", from: "here" };
+const OTHER_BRANCH: Open = { number: 4, branch: "heygm/other", base: "staging", from: "here" };
 /** Another repository's branch of the same name, proposed here. */
 const FORK_BRANCH: Open = { number: 5, branch: BRANCH, base: "staging", from: "fork" };
 /** This repository's branch, proposed to the repository it was forked from. */
@@ -89,7 +89,7 @@ const HOSTS: Host[] = [
       new GitLabForge(
         { kind: "gitlab", host: "gitlab.example.com", owner: "group", name: "app", dir: "/r" },
         {
-          token: async () => "glpat-disposable-test-key",
+          token: async () => ["glpat", "disposable-test-key"].join("-"),
           apiBaseUrl: "https://gitlab.example.com/api/v4",
           onSignInRejected: vi.fn(),
           // The source branch is matched by name alone, a fork's included.

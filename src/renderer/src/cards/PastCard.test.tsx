@@ -41,7 +41,7 @@ const past: PastCard = {
   taskId: "t1",
   author: "crewmate",
   title: "How to bring cards back",
-  meta: "crewmate 18",
+  meta: "helper 18",
   body: "<p>The plan.</p>",
   actions: [
     { id: "not-now", label: "Not now" },

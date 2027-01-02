@@ -16,9 +16,6 @@ import {
   shellCallOf,
 } from "../scripts/evals/commandShell.ts";
 import { approvalHost } from "../scripts/evals/host.ts";
-import { evaluation as proposerEvaluation } from "../scripts/evals/intakeReplayProposer2.ts";
-import { evaluation as readerEvaluation } from "../scripts/evals/intakeReplayReader.ts";
-import { sendTaskCases } from "../scripts/evals/intakeReplaySend.ts";
 import { evaluation as progressEvaluation } from "../scripts/evals/progressCadence.ts";
 import {
   type AccountModel,
@@ -217,13 +214,11 @@ describe("what each arm serves", () => {
       "A firstmate seat in the tools arm was served the shell stand-in",
     );
     expect(armMismatch("commands", "firstmate", [{ name: "app_command" }, { name: "tasks" }])).toBe(
-      "A first mate seat in the commands arm was still served tasks as tools",
+      "A GM seat in the commands arm was still served tasks as tools",
     );
   });
 
-  // Intent: INF-15538's approved plan, part 6 (`shell-less`): the app serves an unsafe data reader
-  // its commands through a command tool, so the commands arm serves the reader that way too.
-  it("serves the pictures and outside-intake modules in the run's arm, a reader through its command tool", async () => {
+  it("serves the pictures module in the run's arm", async () => {
     const run = { ...options(scratchDir("eval-arm-modules-")), arm: "commands" as const };
     const pictures = await prepareHost(
       picturesEvaluation,
@@ -232,40 +227,15 @@ describe("what each arm serves", () => {
       run,
       [],
     );
-    const send = await prepareHost(
-      { ...readerEvaluation, name: "intake-replay-send" },
-      sendTaskCases[0]!,
-      scratchDir("eval-arm-send-"),
-      run,
-      [],
-    );
-    const reader = await prepareHost(
-      readerEvaluation,
-      readerEvaluation.cases[0]!,
-      scratchDir("eval-arm-reader-"),
-      run,
-      [],
-    );
     try {
-      for (const host of [pictures, send]) {
-        const names = host.spec.tools.map((tool) => tool.name);
-        expect(names).toContain(SHELL_STAND_IN);
-        expect(names.filter((name) => isBridgedAppTool(name))).toEqual([]);
-        expect(host.spec.instructions.base).toContain(COMMANDS_NOTE);
-        expect(JSON.stringify(host.spec.instructions)).not.toContain("mcp__heygm__report");
-      }
+      const names = pictures.spec.tools.map((tool) => tool.name);
+      expect(names).toContain(SHELL_STAND_IN);
+      expect(names.filter((name) => isBridgedAppTool(name))).toEqual([]);
+      expect(pictures.spec.instructions.base).toContain(COMMANDS_NOTE);
+      expect(JSON.stringify(pictures.spec.instructions)).not.toContain("mcp__heygm__report");
       expect(pictures.spec.instructions.base).toContain("heygm-task-axi report");
-      const readerNames = reader.spec.tools.map((tool) => tool.name);
-      expect(readerNames).toContain("app_command");
-      expect(readerNames.filter((name) => isBridgedAppTool(name))).toEqual([]);
-      expect(readerNames).not.toContain(SHELL_STAND_IN);
-      expect(reader.spec.instructions.base).not.toContain(COMMANDS_NOTE);
-      expect(reader.spec.instructions.base).toContain("  - `heygm-forge-axi read");
-      expect(reader.spec.instructions.base).not.toContain("@file");
     } finally {
       await pictures.close();
-      await send.close();
-      await reader.close();
     }
   });
 
@@ -665,9 +635,9 @@ describe("a help read in the commands arm", () => {
 
   // Intent: INF-10405 - the tools arm reads every tool's description whole, so a commands case's
   // help read is served whole too; INF-9707's run served the card command's help at about a quarter
-  // of its length, cut at the proposer module's per-request budget with nothing saying so. The
+  // of its length, cut at a module's per-request budget with nothing saying so. The
   // card command's whole help (`--help --full`) is the read that passes that budget.
-  const budget = proposerEvaluation.toolResultBytes;
+  const budget = 8_192;
   it("ends a help read cut to a smaller budget on a line saying how much of it was shown", async () => {
     const appTools = crewmateToolsFor("commands")
       .filter((tool) => tool.name === "emit_card")

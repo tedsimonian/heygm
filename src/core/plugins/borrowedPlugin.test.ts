@@ -54,7 +54,7 @@ describe("skills and plugins made for other tools", () => {
       });
 
       const said = await h.installer.install({ source: "path", spec: source });
-      expect(said).toContain("Only the captain's consent card adds it");
+      expect(said).toContain("Only the user's consent card adds it");
       expect(cardOf(h, "boss-fights")).toBeUndefined();
       const card = cardOf(h, "my-skills");
       expect(card?.title).toBe("Add my-skills?");

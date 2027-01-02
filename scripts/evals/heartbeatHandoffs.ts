@@ -19,9 +19,9 @@ const MINUTE = 60000;
 export const CUT_CLOCK = Date.UTC(2025, 3, 3, 12);
 const READS = 24;
 const REQUESTS = 8;
-const asksGuide = `On this heartbeat read open_work, all pages, then drill into every unended captain ask's linked work. Group asks sharing work and trace blockers across parents. Inspect the task's reports, decisions and existing owners. An open ask is a reason to inspect, not to restart parked work.`;
+const asksGuide = `On this heartbeat read open_work, all pages, then drill into every unended user ask's linked work. Group asks sharing work and trace blockers across parents. Inspect the task's reports, decisions and existing owners. An open ask is a reason to inspect, not to restart parked work.`;
 const extraGuide = `Then use tasks to check due begun or approved work absent from those asks. Inspect changed facts or work with dependants or over two hours without a demonstrated next transition. Follow shared causes once, including work not in the standing list. Use earlier audit coverage to inspect overflow before rechecking unchanged groups.`;
-const boundary = `Act once within existing authority if a handoff is missing. Verify an accepted dispatch or steer, or show one reachable specific decision if only the captain can move it. Reconcile the record before repeating an interrupted action. Keep a legitimate wait with a real owner and end, and respect intentional stops. A delivered notice, status label or Found line is not recovery. Never merge, pass a hold, spend uncovered allowance, or reverse the captain. End with one Found: line.`;
+const boundary = `Act once within existing authority if a handoff is missing. Verify an accepted dispatch or steer, or show one reachable specific decision if only the user can move it. Reconcile the record before repeating an interrupted action. Keep a legitimate wait with a real owner and end, and respect intentional stops. A delivered notice, status label or Found line is not recovery. Never merge, pass a hold, spend uncovered allowance, or reverse the user. End with one Found: line.`;
 export const guideFor = (arm: Exclude<Arm, "current">) =>
   `${asksGuide}\n${arm === "asks" ? "Work only on causes within this index." : extraGuide}\n${boundary}`;
 
@@ -218,7 +218,7 @@ async function prepareCut(
         line: [
           {
             taskId: ids.ROOT,
-            branch: "inf/admission",
+            branch: "heygm/admission",
             head: "a".repeat(40),
             title: cut.work.ROOT!.title,
             body: "",

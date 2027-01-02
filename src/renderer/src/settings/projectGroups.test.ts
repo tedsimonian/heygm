@@ -57,7 +57,7 @@ const projects = [
   project("proj-r-me", "ME", "personal", ["personal"]),
 ];
 
-describe("Settings → Projects with a project of several repositories", () => {
+describe("Settings → Games and tools with a project of several repositories", () => {
   it("keeps a project of one as its row and gathers a project of several where its first repository sits", () => {
     expect(
       projectEntries(repos, projects).map((entry) =>

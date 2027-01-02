@@ -206,11 +206,11 @@ describe("a local land's project file changes", () => {
       for (const state of STATES)
         for (const folder of ["on main", "elsewhere"] as const)
           for (const byCaptain of [true, false]) {
-            const name = `${shape.map((touches) => (touches ? "S" : "o")).join("")} ${state} folder ${folder} ${byCaptain ? "captain" : "not captain"}`;
+            const name = `${shape.map((touches) => (touches ? "S" : "o")).join("")} ${state} folder ${folder} ${byCaptain ? "captain" : "not user"}`;
             const dir = project();
             const { tasks, view, read } = await world(dir);
-            startTask(tasks, "tides", "inf/tides");
-            git(dir, "checkout", "-q", "-b", "inf/tides");
+            startTask(tasks, "tides", "heygm/tides");
+            git(dir, "checkout", "-q", "-b", "heygm/tides");
             let scope = BASE_SCOPE;
             for (const [i, touches] of shape.entries()) {
               if (touches) scope = `The harbour tide tables, revision ${i}.`;
@@ -221,11 +221,11 @@ describe("a local land's project file changes", () => {
               unmoved: () => {},
               moved: () => commit(dir, { other: "a teammate's note", file: "teammate.txt" }),
               "moved-settings": () => commit(dir, { scope: BASE_SCOPE, rigor: "reviewed" }),
-              "by-hand": () => git(dir, "merge", "-q", "--ff-only", "inf/tides"),
+              "by-hand": () => git(dir, "merge", "-q", "--ff-only", "heygm/tides"),
             };
             moved[state]();
             if (folder === "elsewhere") git(dir, "checkout", "-q", "-b", "chapter-1");
-            await land(tasks, "tides", dir, "inf/tides", byCaptain, true);
+            await land(tasks, "tides", dir, "heygm/tides", byCaptain, true);
             await read();
 
             // The land's sender changes nothing: only a commit that reached
@@ -251,13 +251,13 @@ describe("a local land's project file changes", () => {
         const clicks = Array.from({ length }, (_, i) => Boolean(bits & (1 << i)));
         const dir = project();
         const { tasks, view, read } = await world(dir);
-        startTask(tasks, "tides", "inf/tides");
+        startTask(tasks, "tides", "heygm/tides");
         const scopes = clicks.map((_, i) => `The harbour tide tables, land ${i}.`);
         for (const [i, byCaptain] of clicks.entries()) {
-          git(dir, "checkout", "-q", ...(i === 0 ? ["-b"] : []), "inf/tides");
+          git(dir, "checkout", "-q", ...(i === 0 ? ["-b"] : []), "heygm/tides");
           commit(dir, { scope: scopes[i] as string });
           git(dir, "checkout", "-q", "main");
-          await land(tasks, "tides", dir, "inf/tides", byCaptain, i === clicks.length - 1);
+          await land(tasks, "tides", dir, "heygm/tides", byCaptain, i === clicks.length - 1);
           await read();
           // Each land takes effect at once, so a later land never inherits
           // an earlier one's waiting change.

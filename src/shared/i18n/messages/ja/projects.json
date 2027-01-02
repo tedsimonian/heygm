@@ -5,7 +5,7 @@
     "plural": "count",
     "other": "{project} のタスク{count}件は、プルリクエストを作らずにローカルで作業するようになりました。"
   },
-  "projectsFolderCopyStranded": "{copy} の作業コピーが属するプロジェクトのフォルダが {folder} にないため、そのまま残しました。フォルダを移動した場合は、「設定 → プロジェクト」で新しい場所を入力してください。",
+  "projectsFolderCopyStranded": "{copy} の作業コピーが属するプロジェクトのフォルダが {folder} にないため、そのまま残しました。フォルダを移動した場合は、「設定 → ゲームとツール」で新しい場所を入力してください。",
   "projectsFolderFollowed": {
     "plural": "count",
     "other": "{project} は移動先のフォルダを使うようになりました。未完了のタスク{count}件も一緒に移りました。"
@@ -99,11 +99,11 @@
   "projectsSetupLeftFolder": "フォルダがまだプロジェクトのフォルダに残っているので、追加するともう一度クローンせずにそのフォルダをリンクします。",
   "projectsSetupPanels": {
     "plural": "count",
-    "other": "このファイルからパネルが{count}件加わり、オフの状態で届きます。設定のパネルでそれぞれオンにできます。"
+    "other": "このファイルからパネルが{count}件加わり、オフの状態で届きます。設定の見た目と音でそれぞれオンにできます。"
   },
   "projectsSetupRunbooks": {
     "plural": "count",
-    "other": "このファイルからランブックが{count}件加わり、オフの状態で届きます。設定のランブックでそれぞれオンにできます。"
+    "other": "このファイルからランブックが{count}件加わり、オフの状態で届きます。設定のGM とヘルパーでそれぞれオンにできます。"
   },
   "projectsSetupWorkLead": "「開始」をクリックすると {name} がプロジェクトに追加され、ヘルパーが作業を始めます。「開始」をクリックするまで、何も変更されません。",
   "projectsSetupWorkLeadInto": "「開始」をクリックするとリポジトリ {name} が {project}（キー {key}）に追加され、ヘルパーが作業を始めます。「開始」をクリックするまで、何も変更されません。",

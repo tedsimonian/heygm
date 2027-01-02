@@ -72,7 +72,7 @@ describe("a crewmate card's steps", () => {
     const h = await plannerWithPlanCard();
     const answer = await h.planCard({ required_actions: [DISK_REPORT] });
     expect(answer.text).toContain(
-      "Step run-deep-disk-report waits for the captain's approval of this plan and is not runnable yet",
+      "Step run-deep-disk-report waits for the user's approval of this plan and is not runnable yet",
     );
     expect(answer.text).toContain("takes now: true");
   });
@@ -96,7 +96,7 @@ describe("a crewmate card's steps", () => {
       `Step run-deep-disk-report is filed now as ${step?.key}, on a card of its own that is up now`,
     );
     expect(answer.text).toContain(`report with waits_on naming ${step?.key}`);
-    expect(answer.text).toContain("Step google-request waits for the captain's approval");
+    expect(answer.text).toContain("Step google-request waits for the user's approval");
     const plan = h.cardStore.listOpen().find((card) => card.taskId === h.taskId);
     const panel = plan?.body.slice(plan.body.indexOf("data-inf-plan-steps")) ?? "";
     expect(lines(panel)).toContain("Its own card is up now");

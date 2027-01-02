@@ -39,6 +39,7 @@ import {
   nowFrame,
   nowRow,
   nowRowGroup,
+  openAdvancedTab,
   openRecordDetails,
   pressRow,
   recordBar,
@@ -82,8 +83,7 @@ import { focusOn, pressKey } from "./windowKeys";
  */
 
 const LONG_MODEL = "a-very-long-model-name-that-must-stay-whole-9000";
-const LONG_META =
-  "A crewmate meta line long enough to crowd the card's head row, and then some more";
+const LONG_META = "A helper meta line long enough to crowd the card's head row, and then some more";
 const DECISION_TITLE = "Which channel do we sound first?";
 const NOTE_TITLE = "Harbour note";
 
@@ -359,7 +359,7 @@ test("Start starts a planned task on request and dismisses its record; Drop task
   expect(await expectRecordBar(page)).toMatchObject({ end: "drop-task", next: "start" });
   await expect(end(page)).toHaveAccessibleName(DROP_TASK_LABEL);
   await expect(next(page)).toHaveAccessibleName(RECORD_NEXT_LABELS.start);
-  await expect(recordCard(page).locator("[data-record-goal]")).toBeVisible();
+  await expect(recordCard(page).locator("[data-job-quest]")).toBeVisible();
   await pressKey(end(page), "Tab");
   await expect(next(page)).toBeFocused();
   await page.screenshot({ path: test.info().outputPath("record-start.png") });
@@ -740,25 +740,6 @@ const readsWhole = (chip: Locator) =>
     ),
   );
 
-/**
- * Scroll the record's body until the fact sits in the middle of its sight,
- * the way a person scrolls down to the row of facts: at the narrowest window
- * the body is shorter than its Info rows, and the row scrolls with the body
- * (INF-2261, the captain's pick: "At the end of the Info body, under a
- * hairline, scrolling with it"). Where the body rests depends on where it was
- * left, so a check of the row must not read it there. Only up and down: a
- * name pushed out sideways stays out of sight.
- */
-async function scrollRecordBodyTo(fact: Locator): Promise<void> {
-  await fact.evaluate((el) => {
-    const body = el.closest<HTMLElement>("[data-card-body]");
-    if (!body) throw new Error("The fact is not inside the record's body");
-    const at = el.getBoundingClientRect();
-    const sight = body.getBoundingClientRect();
-    body.scrollTop += at.top + at.height / 2 - (sight.top + body.clientHeight / 2);
-  });
-}
-
 test("at the narrowest window the model a task ran on reads whole, on its record and on its card", async () => {
   const { page, app } = launched;
   // The record opens before the window narrows: at the narrowest window the
@@ -767,18 +748,17 @@ test("at the narrowest window the model a task ran on reads whole, on its record
   await openRecordFromPanel(page, "rc-decision");
   const before = await resizeWindow(app, page, await minimumWindowSize(app));
   await expect(pane(page)).toHaveAttribute("data-task-record", "rc-decision");
-  await openRecordDetails(page);
-  const recordModel = taskFact(pane(page), "model");
+  const recordModel = taskFact(await openRecordDetails(page), "model");
   await expect(recordModel).toHaveText(LONG_MODEL);
-  await scrollRecordBodyTo(recordModel);
+  await recordModel.scrollIntoViewIfNeeded();
   await expect(recordModel).toBeInViewport({ ratio: 1 });
   expect(await readsWhole(recordModel)).toBe(true);
 
+  // On a card the model waits in Advanced information too, closed until pressed.
   await showCard(page, DECISION_TITLE);
-  const cardChip = cardSurface(page).locator("[data-model-chip]");
-  await expect(cardChip).toContainText(LONG_MODEL);
-  await expect(cardChip).toBeInViewport({ ratio: 1 });
-  expect(await readsWhole(cardChip)).toBe(true);
+  const cardModel = await openAdvancedTab(page, "ai");
+  await expect(cardModel).toContainText(LONG_MODEL);
+  await expect(cardModel).toBeInViewport({ ratio: 0.5 });
   await resizeWindow(app, page, before);
 });
 

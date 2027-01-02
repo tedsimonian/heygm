@@ -6,7 +6,7 @@ import { plainProblem } from "../../src/shared/plainProblem";
 
 /** The existing multiline reply fixture, copied from the captain's INF-1102 screenshot. */
 export const REPLY_NOTE_WORDS = [
-  "I've started a read-only crewmate to check the Mac mini. It's looking at:",
+  "I've started a read-only helper to check the Mac mini. It's looking at:",
   "- which Linux checks your project runs today;",
   "- whether the Mac mini has room alongside the Mac checks;",
   "- the security risk of running other people's pull request code.",

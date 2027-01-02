@@ -1,4 +1,5 @@
 import { motionEase, motionToken } from "../motion";
+import { keysElement } from "./keyFace";
 
 /**
  * The label an icon button shows under the pointer (design skill IconButton
@@ -141,14 +142,9 @@ function show(
       : null;
   el.replaceChildren(text);
   if (keys) {
-    const key = doc.createElement("span");
+    const key = keysElement(doc, keys);
     key.setAttribute("data-icon-label-keys", "");
-    Object.assign(key.style, {
-      marginInlineStart: "var(--space-2)",
-      fontFamily: "var(--font-mono)",
-      color: "var(--fg-3)",
-    } satisfies Partial<CSSStyleDeclaration>);
-    key.textContent = keys;
+    key.style.marginInlineStart = "var(--space-2)";
     el.append(key);
   }
   el.hidden = false;

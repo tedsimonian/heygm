@@ -686,7 +686,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@，操作 %3$@，遵循“设置” → “集成”中的规则。</string>
+      <string>%2$@，操作 %3$@，遵循“设置” → “游戏和工具”中的规则。</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -1179,6 +1179,34 @@
       <string>%1$ld 行</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>有 %1$ld 处需要看看</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>改动 %2$@ 会影响另外 %1$ld 个。</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1541,6 +1569,34 @@
       <string>ld</string>
       <key>other</key>
       <string>已将 %1$ld 个文件路径添加为文本</string>
+    </dict>
+  </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 位玩家</string>
+    </dict>
+  </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>评审发现有 %1$ld 个部分违背了你愿景中的这一行。我可以添加一项检查，下次自动发现它。</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -2495,6 +2551,20 @@
       <string>%1$ld 个工作中</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>这 %1$ld 个部分，你想怎么做？</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2744,7 +2814,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>它的文件带有 %1$ld 个面板，进入时处于关闭状态；可在“设置”→“面板”中逐一开启。</string>
+      <string>它的文件带有 %1$ld 个面板，进入时处于关闭状态；可在“设置”→“外观和声音”中逐一开启。</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -2758,7 +2828,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>它的文件带有 %1$ld 本操作手册，进入时处于关闭状态；可在“设置”→“操作手册”中逐一开启。</string>
+      <string>它的文件带有 %1$ld 本操作手册，进入时处于关闭状态；可在“设置”→“GM 和助手”中逐一开启。</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -3374,7 +3444,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>在你的电脑上，只重复这一次完全相同的读取，最多 %1$ld 次。你可以在设置 → 机密中停止。</string>
+      <string>在你的电脑上，只重复这一次完全相同的读取，最多 %1$ld 次。你可以在设置 → 隐私和数据中停止。</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>
@@ -4565,6 +4635,20 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld分</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 行需要看看</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

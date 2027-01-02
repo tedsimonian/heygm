@@ -6,7 +6,8 @@ import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
-import { settingRow, settingsSection } from "./settings";
+import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { usageTab } from "./usage";
 import { pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
@@ -33,11 +34,11 @@ function sharing(page: Page) {
 }
 
 function intelligence(page: Page) {
-  return page.locator('[role="tab"][id$="-tab-subscriptions"]');
+  return openSettingsPlace(page, "subscriptions", { item: "usage-connection" });
 }
 
 function general(page: Page) {
-  return page.locator('[role="tab"][id$="-tab-general"]');
+  return openSettingsPlace(page, "general", { item: "diagnostics" });
 }
 
 test("Administrator policy: Diagnostics and the person's reporting connection, locked in place with their source", async () => {
@@ -82,7 +83,7 @@ test("Administrator policy: Diagnostics and the person's reporting connection, l
         JSON.stringify({ disableDiagnostics: true, disableUsageConnection: true }),
       );
       await pressWindowKey(app.app, ",", ["meta"]);
-      await expect(settingsSection(page, "general")).toBeVisible();
+      await general(page);
       await expect(diagnostics.locator("[data-policy-locked-value]")).toHaveText(
         m.settingsPolicyOff(),
       );
@@ -98,6 +99,7 @@ test("Administrator policy: Diagnostics and the person's reporting connection, l
       expect(
         (await page.evaluate(() => window.heygm.settings.sharingPreview())).diagnostics.pending,
       ).toEqual([]);
+      await openSettingsPlace(page, "helpers");
       for (const key of ["disableDiagnostics", "disableUsageConnection"])
         await expect(
           settingRow(page, `policy-${key}`).locator("[data-policy-value]"),
@@ -117,7 +119,7 @@ test("Administrator policy: Diagnostics and the person's reporting connection, l
     });
 
     await test.step("the saved connection shows stopped, with Remove and no Edit, and a save is refused", async () => {
-      await intelligence(page).click();
+      await intelligence(page);
       await expect(connection).toBeVisible();
       await expect(connection).toContainText(
         m.settingsUsageConnectionLockedSaved({ host: new URL(endpoint.url).host }),
@@ -143,7 +145,7 @@ test("Administrator policy: Diagnostics and the person's reporting connection, l
       );
     });
 
-    await test.step("Settings → Usage names no reporting connection while it is stopped", async () => {
+    await test.step("Settings → AI and spending names no reporting connection while it is stopped", async () => {
       await runFromSearch(app.app, page, "settings.usage");
       await expect(usageTab(page).section).toBeVisible();
       await expect(usageTab(page).section.locator("[data-usage-reporting-connection]")).toHaveCount(
@@ -152,7 +154,7 @@ test("Administrator policy: Diagnostics and the person's reporting connection, l
     });
 
     await test.step("Remove, by keys, forgets it, and the row offers no Add", async () => {
-      await intelligence(page).click();
+      await intelligence(page);
       await pressKey(
         connection.getByRole("button", { name: m.settingsUsageConnectionRemove() }),
         "Enter",
@@ -170,10 +172,11 @@ test("Administrator policy: Diagnostics and the person's reporting connection, l
     await test.step("a policy file that is not JSON locks both and is named", async () => {
       writeFileSync(file, "{ disableDiagnostics: true");
       await expect(connection).toContainText(m.settingsUsageConnectionLockedNone());
-      await general(page).click();
+      await openSettingsPlace(page, "helpers");
       await expect(
         settingRow(page, "policy-unreadable").locator("[data-policy-source]"),
       ).toHaveText(file);
+      await general(page);
       await expect(diagnostics.locator("[data-policy-locked-value]")).toHaveText(
         m.settingsPolicyOff(),
       );
@@ -186,7 +189,7 @@ test("Administrator policy: Diagnostics and the person's reporting connection, l
       expect(view.diagnosticsLocked).toBeUndefined();
       expect(view.diagnostics.installId).toBeTruthy();
       expect(view.diagnostics.installId).not.toBe(installId);
-      await intelligence(page).click();
+      await intelligence(page);
       await expect(connection.locator("[data-usage-connection-add]")).toBeVisible();
       rmSync(file);
     });

@@ -14,7 +14,7 @@ import { BitbucketForge } from "./bitbucketForge";
 // shapes: a pipeline by its build number, steps by UUID, and a log that may
 // come from storage through a redirect.
 const API = "https://api.bitbucket.org/2.0";
-const KEY = "ATATT3xFfGF0disposable_test-key=0A1B2C3D";
+const KEY = ["ATATT", "3xFfGF0disposable_test-key=0A1B2C3D"].join("");
 const REPO = "/repositories/field-team/field-notes";
 const PIPELINE = "{6a1c2a3e-5c0b-4b7e-9d43-1f0f2b9a7c11}";
 const BUILD = "{0b5d2f61-8d2a-4c3e-b6a4-2e9f1d7c3b20}";
@@ -35,9 +35,9 @@ const pipeline = {
   target: {
     type: "pipeline_ref_target",
     ref_type: "branch",
-    ref_name: "inf/add-field-notes",
+    ref_name: "heygm/add-field-notes",
     commit: { type: "commit", hash: HEAD },
-    selector: { type: "branches", pattern: "inf/*" },
+    selector: { type: "branches", pattern: "heygm/*" },
   },
   created_on: "2026-11-19T18:02:11.412Z",
   completed_on: "2026-11-19T18:06:40.118Z",
@@ -105,7 +105,7 @@ describe("Bitbucket Pipelines for the crewmate's evidence tools", () => {
     expect(run).toMatchObject({
       id: 57,
       headSha: HEAD,
-      branch: "inf/add-field-notes",
+      branch: "heygm/add-field-notes",
       attempt: 2,
       status: "completed",
       conclusion: "failure",

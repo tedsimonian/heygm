@@ -200,36 +200,6 @@ h4 {
 	border-radius: var(--corner);
 }
 
-/* What works today: a colored dot and a word */
-.status {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	color: var(--ink);
-	font-weight: 700;
-	white-space: nowrap;
-}
-.status::before {
-	width: 0.65rem;
-	height: 0.65rem;
-	border-radius: 50%;
-	background: var(--idle);
-	content: '';
-}
-.status.works::before {
-	background: var(--done);
-}
-.status.testing::before {
-	background: var(--work);
-}
-.status-line {
-	margin: 1.25rem 0 0;
-	color: var(--muted);
-}
-.status-line .status {
-	margin-inline-end: 0.5rem;
-}
-
 /* The home page is as wide as the window. Without this, a visible scrollbar would make it slide sideways. */
 [data-has-hero] body {
 	overflow-x: clip;
@@ -288,7 +258,24 @@ h4 {
 		display: none;
 	}
 }
+/* The book stands for the word only where a phone has no room for it. */
+:is(.header, .mobile-preferences) .docs svg {
+	display: none;
+}
+/* The menu of a phone keeps its links and buttons on one line. */
+.mobile-preferences {
+	column-gap: 0.25rem;
+}
+.mobile-preferences .social-icons {
+	gap: 0.75rem;
+}
 @media (max-width: 34rem) {
+	[data-has-hero] div.header .docs svg {
+		display: block;
+	}
+	[data-has-hero] div.header :is(theme-button button, .languages summary) {
+		width: 2.1rem;
+	}
 	/* On a phone the pictures stand for the names, so every link fits. Screen readers still say the names. */
 	[data-has-hero] div.header :is(.word, .site-title span) {
 		position: absolute;

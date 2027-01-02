@@ -1,5 +1,10 @@
 import type { CustomNetworkMode } from "../../../pi/customApiPolicy";
-import type { IntegrationEventItem, IntegrationEventSpec, IntegrationLook } from "../../binding";
+import type {
+  IntegrationEventItem,
+  IntegrationEventSpec,
+  IntegrationLook,
+  IntegrationTell,
+} from "../../binding";
 import { heldApiFetch, type McpFetch, type McpResolver } from "./guardedFetch";
 import { retryAfterMs } from "./slack";
 
@@ -253,6 +258,7 @@ export type SlackLookOptions = {
 };
 
 type SlackMessage = {
+  text?: string;
   ts?: string;
   thread_ts?: string;
   user?: string;
@@ -537,13 +543,15 @@ export function slackEventLooks(
 
   const lookChannel = async (
     id: string,
-    cursor: string | null,
+    held: string | null,
     filter: Record<string, string> | undefined,
+    tell?: IntegrationTell,
   ): Promise<IntegrationLook> => {
     const channel = conversationOf(filter?.channel ?? "");
     if (!channel)
       throw new SlackLookError("channel takes a conversation's ID or a Slack link to it.");
     const mine = await whoAmI(id);
+    const cursor = held === null && tell ? tsOf(tell.since) : held;
     if (cursor === null || !TS.test(cursor)) {
       const answer = await call(id, "conversations.history", {
         channel,
@@ -575,9 +583,22 @@ export function slackEventLooks(
         message.subtype === "thread_broadcast",
       filter,
     );
+    const name = tell && (await conversationName(id, channel));
     return {
       cursor: newest(messages, cursor),
-      items: items.map(itemOf("message")),
+      ...(tell
+        ? {
+            items: [],
+            told: items.map(({ ts, author, link }) => ({
+              id: `${channel}/${ts}`,
+              words: messages.find((message) => message.ts === ts)?.text ?? "",
+              ...(author ? { who: author } : {}),
+              at: msOf(ts),
+              link,
+            })),
+            ...(name ? { where: name } : {}),
+          }
+        : { items: items.map(itemOf("message")) }),
     };
   };
 
@@ -715,9 +736,10 @@ export function slackEventLooks(
       event: string,
       cursor: string | null,
       filter?: Record<string, string>,
+      tell?: IntegrationTell,
     ): Promise<IntegrationLook> => {
       if (event === SLACK_THREAD_REPLIED) return lookThread(id, cursor, filter);
-      if (event === SLACK_MESSAGE_POSTED) return lookChannel(id, cursor, filter);
+      if (event === SLACK_MESSAGE_POSTED) return lookChannel(id, cursor, filter, tell);
       if (event === SLACK_MENTIONED) return lookMentions(id, cursor, filter);
       throw new SlackLookError(`${options.name(id)} tells of nothing called ${event}.`);
     },
@@ -794,7 +816,7 @@ function refusalWords(
 ): string {
   // i18n-exempt: words served to the agents, which stay English
   if (error === "missing_scope")
-    return `${name}'s sign-in lacks Slack's ${String(answer?.needed ?? "")} permission for ${method}. Sign in again in Settings → Integrations.`;
+    return `${name}'s sign-in lacks Slack's ${String(answer?.needed ?? "")} permission for ${method}. Sign in again in Settings → Games and tools.`;
   if (error === "channel_not_found")
     // i18n-exempt: words served to the agents, which stay English
     return `Slack finds no conversation by that ID that ${name}'s sign-in can read.`;

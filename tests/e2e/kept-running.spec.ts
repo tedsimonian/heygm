@@ -118,7 +118,7 @@ test("kept jobs are listed, checked and removed by keys, and a failed remove kee
 
     const section = settingsSection(page, PANEL);
     const job = (id: string) => section.locator(`[data-kept-job="${id}"]`);
-    await test.step("Enter on a row opens Settings → Automation with the keyboard on its Check", async () => {
+    await test.step("Enter on a row opens Settings → GM and helpers with the keyboard on its Check", async () => {
       // The panel's frame stays, folded away behind Settings (outside request #2080).
       await pressKey(row("task-1-s1"), "Enter");
       await expect(job("task-1-s1")).toContainText(BACKUP);

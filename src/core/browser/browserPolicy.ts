@@ -3,7 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 export function browserPolicyRefusal() {
   // i18n-exempt: the task command's answer is served to a model.
   return {
-    text: "Your organization disabled task browsers with the disableBrowser policy. Integrations, files, stops and Secrets remain available where granted. Links the captain clicks and their sign-ins still open in the default browser.",
+    text: "Your organization disabled task browsers with the disableBrowser policy. Integrations, files, stops and Secrets remain available where granted. Links the user clicks and their sign-ins still open in the default browser.",
     refused: "refused" as const,
   };
 }

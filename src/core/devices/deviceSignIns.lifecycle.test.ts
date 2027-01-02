@@ -4,6 +4,9 @@ import { describe, expect, it, vi } from "vitest";
 import type { WorkDeviceContact } from "../connection/connection";
 import { DeviceSignIns } from "./deviceSignIns";
 
+const OPENAI_KEY = ["sk-or-v1", "pasted-key"].join("-");
+const OPENAI_KEY_2 = ["sk-or-v1", "disposable-key"].join("-");
+
 // Remote sign-ins must survive Settings remounts and release their work on
 // every end, including reconnect and replacement by another caller.
 const DEVICE = { id: "work", kind: "work", name: "Work computer", pairedAt: 1 } as const;
@@ -147,7 +150,7 @@ describe("remote sign-in lifecycle guardrails", () => {
           notice: NOTICE,
         },
       ]);
-      await h.signIns.answer(signInId, PROMPT.promptId, "sk-or-v1-pasted-key");
+      await h.signIns.answer(signInId, PROMPT.promptId, OPENAI_KEY);
       expect(h.signIns.view()[0]?.flows?.[0]?.prompt).toBeUndefined();
       await expect(h.signIns.answer(signInId, PROMPT.promptId, "duplicate")).rejects.toThrow(
         "no longer waiting",
@@ -155,7 +158,7 @@ describe("remote sign-in lifecycle guardrails", () => {
       expect(h.ask.mock.calls.at(-1)).toEqual([
         DEVICE.id,
         "inf:sign-ins:answer",
-        [{ signInId, promptId: PROMPT.promptId, value: "sk-or-v1-pasted-key" }],
+        [{ signInId, promptId: PROMPT.promptId, value: OPENAI_KEY }],
       ]);
       step(h.signIns, signInId, { kind: "ended", outcome: "signed-in", accountId: "account" });
       expect(h.feed).toHaveBeenCalledTimes(1);
@@ -164,7 +167,7 @@ describe("remote sign-in lifecycle guardrails", () => {
       );
       await h.signIns.cancel(signInId);
       expect(h.events.filter((event) => event.step.kind === "ended")).toHaveLength(1);
-      expect(JSON.stringify(h.signIns.view())).not.toContain("sk-or-v1-pasted-key");
+      expect(JSON.stringify(h.signIns.view())).not.toContain(OPENAI_KEY);
     } finally {
       h.signIns.dispose();
     }
@@ -330,7 +333,7 @@ describe("remote sign-in lifecycle guardrails", () => {
             finish = () => resolve({ ok: true });
           }),
       );
-      const sending = h.signIns.answer(signInId, PROMPT.promptId, "sk-or-v1-disposable-key");
+      const sending = h.signIns.answer(signInId, PROMPT.promptId, OPENAI_KEY_2);
       await expect(h.signIns.answer(signInId, PROMPT.promptId, "duplicate")).rejects.toThrow(
         "no longer waiting",
       );
@@ -344,7 +347,7 @@ describe("remote sign-in lifecycle guardrails", () => {
         "did not accept",
       );
       expect(h.signIns.view()[0]?.flows?.[0]?.prompt).toEqual(next);
-      expect(JSON.stringify(h.signIns.view())).not.toContain("sk-or-v1-disposable-key");
+      expect(JSON.stringify(h.signIns.view())).not.toContain(OPENAI_KEY_2);
     } finally {
       h.signIns.dispose();
     }

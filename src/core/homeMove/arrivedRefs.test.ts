@@ -113,11 +113,11 @@ it.each(formats)(
     const { project, copy } = await serviceCopy(root, 1, format);
     const trip = await repositoryTrip(project);
     const settings = {
-      "branch.inf/fix-title.heygmTask": "t1",
-      "branch.inf/fix-title.remote": "heygm-inf/fix-title",
-      "branch.inf/fix-title.merge": "refs/heads/inf/fix-title",
-      "remote.heygm-inf/fix-title.url": "https://example.com/acme/project.git",
-      "remote.heygm-inf/fix-title.pushurl": "https://example.com/fork/project.git",
+      "branch.heygm/fix-title.heygmTask": "t1",
+      "branch.heygm/fix-title.remote": "heygm-heygm/fix-title",
+      "branch.heygm/fix-title.merge": "refs/heads/heygm/fix-title",
+      "remote.heygm-heygm/fix-title.url": "https://example.com/acme/project.git",
+      "remote.heygm-heygm/fix-title.pushurl": "https://example.com/fork/project.git",
     };
     for (const [key, value] of Object.entries(settings)) await git(copy, ["config", key, value]);
     await WORK.stage(copy, "draft");
@@ -127,7 +127,7 @@ it.each(formats)(
     for (const [key, value] of Object.entries(settings))
       expect(await git(project, ["config", key])).toBe(value);
     expect(await refsOf(project)).toBe(
-      [`refs/heads/inf/fix-title ${trip.main} `, ...trip.refs.split("\n")].sort().join("\n"),
+      [`refs/heads/heygm/fix-title ${trip.main} `, ...trip.refs.split("\n")].sort().join("\n"),
     );
   },
 );
@@ -139,7 +139,7 @@ it("keeps a task on its clone while the next cherry-pick is still pending", asyn
   await git(copy, ["checkout", "-qb", "edits"]);
   await WORK.commit(copy, "first edit");
   await WORK.commit(copy, "second edit");
-  await git(copy, ["checkout", "-q", "inf/fix-title"]);
+  await git(copy, ["checkout", "-q", "heygm/fix-title"]);
   await WORK.commit(copy, "task edit");
   await expect(
     git(copy, [...APP_GIT_IDENTITY, "cherry-pick", "edits~1", "edits"]),
@@ -149,7 +149,7 @@ it("keeps a task on its clone while the next cherry-pick is still pending", asyn
   const todo = join(admin, "sequencer", "todo");
   const pending = readFileSync(todo, "utf8");
   expect(pending).toContain(`pick ${await git(copy, ["rev-parse", "--short", "edits"])} `);
-  await expect(packWork(copy, "inf/fix-title", {}, join(root, "task.pack"))).rejects.toThrow(
+  await expect(packWork(copy, "heygm/fix-title", {}, join(root, "task.pack"))).rejects.toThrow(
     "in the middle of a merge, rebase or similar",
   );
   expect((await relinkCopy(root)).split("\n")[0]).toBe("clone");

@@ -116,7 +116,7 @@ try {
             answers: plan.resolution?.answers.map(
               (answer) => `- ${answer.name}: ${answer.values.join(", ")}`,
             ),
-          })}\n\nTask autonomy: false. Delivery: direct-pr. No captain merge authorization.`
+          })}\n\nTask autonomy: false. Delivery: direct-pr. No user merge authorization.`
         : `${buildFirstmateSystemPrompt()}\n\n${runbooks.firstmate().text}\n\n${firstmateGuidesRead}\n\nNative tool definitions:\n${JSON.stringify(tools)}`;
     writeFileSync(
       join(out, `${test.id}.txt`),

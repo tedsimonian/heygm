@@ -5,8 +5,6 @@ import { dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { commitMessage } from "../scripts/batch-regenerate.ts";
 import { signedInstallerChanges } from "../scripts/desktop-build.ts";
-import { stableReleases } from "../scripts/docs-site-whats-new.ts";
-import { stableChanges } from "../scripts/release-card.ts";
 import { run } from "../scripts/release-notes";
 import { webpBytes } from "./helpers/images";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
@@ -76,6 +74,7 @@ class Fixture {
 }
 
 const note = (id: string, title = `Title of ${id}`, extra: Record<string, unknown> = {}) => ({
+  bump: "patch",
   entries: [
     {
       id,
@@ -413,6 +412,16 @@ describe("the pull request's notes step", () => {
         exclusions: [{ id: "internal-test", reason: "Tests only." }],
       },
     });
+    // The next version needs to know how big the change is (docs/releases.md).
+    expect(() => f.cli("change", "--base", "main")).toThrow(
+      'release-notes/changes/internal-test.json: say how big the change is with "bump"',
+    );
+    f.commit("test: say how big it is", {
+      "release-notes/changes/internal-test.json": {
+        bump: "patch",
+        exclusions: [{ id: "internal-test", reason: "Tests only." }],
+      },
+    });
     expect(f.cli("change", "--base", "main")).toContain("release-notes/changes/internal-test.json");
     f.git("checkout", "-q", "main");
     f.git("merge", "-q", "--squash", "change");
@@ -420,6 +429,25 @@ describe("the pull request's notes step", () => {
     const source = f.git("rev-parse", "HEAD");
     expect(f.git("merge-base", base, source)).toBe(base);
     expect(f.cli("check", "--source", source, "--reviewed", source)).toContain("all covered");
+  });
+
+  it("asks nothing of a change for files that reached main after its pull request's own base", () => {
+    const { f, base } = released();
+    f.git("checkout", "-q", "-b", "change");
+    f.commit("feat: this change", { "release-notes/changes/mine.json": note("mine") });
+    f.git("checkout", "-q", "main");
+    const { bump: _bump, ...unsized } = note("other");
+    f.commit("feat: another change, from before sizes", {
+      "release-notes/changes/other.json": unsized,
+    });
+    // GitHub checks a pull request out as main with the change merged into it.
+    f.git("merge", "-q", "--no-ff", "--no-edit", "change");
+    expect(() => f.cli("change", "--base", base)).toThrow(/other\.json: say how big/);
+    const step =
+      /name: The change file is here\n.*\n\s+run: node scripts\/release-notes\.ts (.+)/.exec(
+        readFileSync(".github/workflows/checks.yml", "utf8"),
+      )?.[1];
+    expect(f.cli(...(step ?? "").split(" "))).toContain("adds release-notes/changes/mine.json,");
   });
 });
 
@@ -429,20 +457,19 @@ describe("the pull request's notes step", () => {
  * notes step of every change and every batch holds it to that.
  */
 describe("the docs site declaration", () => {
-  const PAGE = "docs-site/src/content/docs/settings.md";
-  /** A released fixture whose docs site has a hand-written Settings page and the generated Keyboard page. */
+  const PAGE = "website/src/content/docs/setup/settings.md";
+  /** A released fixture whose docs site has a Settings page. */
   function withSite(): Fixture {
     const { f } = released();
     f.commit("docs: start the site", {
       [PAGE]: "# Settings\n",
-      "docs-site/src/content/docs/keyboard.mdx": "# Keyboard\n",
       "release-notes/changes/site.json": { exclusions: [{ id: "site", reason: "Docs only." }] },
     });
     return f;
   }
   const declaring = (id: string, extra: Record<string, unknown>) => {
     const { noDocsSite: _reason, ...entry } = note(id).entries[0] as Record<string, unknown>;
-    return { entries: [{ ...entry, ...extra }] };
+    return { bump: "patch", entries: [{ ...entry, ...extra }] };
   };
 
   it("refuses a change whose feature note declares nothing or names a page it did not edit, and passes an edited page or a reason", () => {
@@ -453,21 +480,17 @@ describe("the docs site declaration", () => {
       "release-notes/changes/new.json": declaring("new-feature", {}),
     });
     expect(() => f.cli("change", "--base", "main")).toThrow(
-      'release-notes/changes/new.json: "new-feature" is a feature: name the docs site pages this change edited in "docsSite", or say in one sentence in "noDocsSite" why no page needs to change\nThe docs site\'s hand-written pages: settings (',
+      'release-notes/changes/new.json: "new-feature" is a feature: name the docs site pages this change edited in "docsSite", or say in one sentence in "noDocsSite" why no page needs to change\nThe docs site\'s pages: setup/settings (',
     );
     f.commit("feat: name the page", {
-      "release-notes/changes/new.json": declaring("new-feature", { docsSite: ["settings"] }),
+      "release-notes/changes/new.json": declaring("new-feature", { docsSite: ["setup/settings"] }),
     });
     expect(() => f.cli("change", "--base", "main")).toThrow(
-      `"new-feature" names "settings", but this change does not edit ${PAGE}`,
+      `"new-feature" names "setup/settings", but this change does not edit ${PAGE}`,
     );
-    f.commit("docs: name a generated page", {
-      "release-notes/changes/new.json": declaring("new-feature", { docsSite: ["keyboard"] }),
-    });
-    expect(() => f.cli("change", "--base", "main")).toThrow(/"keyboard" is written by a script/);
     f.commit("docs: update the page", {
       [PAGE]: "# Settings\n\nThe new row.\n",
-      "release-notes/changes/new.json": declaring("new-feature", { docsSite: ["settings"] }),
+      "release-notes/changes/new.json": declaring("new-feature", { docsSite: ["setup/settings"] }),
     });
     expect(f.cli("change", "--base", "main")).toContain("release-notes/changes/new.json");
     f.git("reset", "-q", "--hard", "main");
@@ -481,7 +504,10 @@ describe("the docs site declaration", () => {
     f.commit("fix: a fix", {
       "src.txt": "1",
       "release-notes/changes/new.json": declaring("new-fix", { kind: "fix" }),
-      "release-notes/changes/tool.json": { exclusions: [{ id: "tool", reason: "Tooling." }] },
+      "release-notes/changes/tool.json": {
+        bump: "patch",
+        exclusions: [{ id: "tool", reason: "Tooling." }],
+      },
     });
     expect(f.cli("change", "--base", "main")).toContain("ledger is consistent");
   });
@@ -491,19 +517,19 @@ describe("the docs site declaration", () => {
     f.git("checkout", "-q", "-b", "heygm-batch/1");
     f.commit("feat: names the page", {
       "src.txt": "1",
-      "release-notes/changes/named.json": declaring("named", { docsSite: ["settings"] }),
+      "release-notes/changes/named.json": declaring("named", { docsSite: ["setup/settings"] }),
     });
     f.commit("docs: another change edits the page", {
       [PAGE]: "# Settings\n\nEdited elsewhere.\n",
       "release-notes/changes/other.json": { exclusions: [{ id: "other", reason: "Docs only." }] },
     });
     expect(() => f.cli("batch", "--base", "main")).toThrow(
-      `release-notes/changes/named.json: "named" names "settings", but this change does not edit ${PAGE}`,
+      `release-notes/changes/named.json: "named" names "setup/settings", but this change does not edit ${PAGE}`,
     );
     f.git("reset", "-q", "--hard", "main");
     f.commit("feat: names and edits the page", {
       [PAGE]: "# Settings\n\nThe new row.\n",
-      "release-notes/changes/named.json": declaring("named", { docsSite: ["settings"] }),
+      "release-notes/changes/named.json": declaring("named", { docsSite: ["setup/settings"] }),
     });
     f.commit("feat: says why no page changes", {
       "src.txt": "1",
@@ -516,7 +542,9 @@ describe("the docs site declaration", () => {
     const f = withSite();
     const source = f.commit("feat: shipped", {
       [PAGE]: "# Settings\n\nThe new row.\n",
-      "release-notes/changes/shipped.json": declaring("shipped-change", { docsSite: ["settings"] }),
+      "release-notes/changes/shipped.json": declaring("shipped-change", {
+        docsSite: ["setup/settings"],
+      }),
     });
     const out = join(scratchDir("heygm-release-notes-out-"), "catalog.json");
     f.cli("generate", "--version", "1.0.1-alpha.7", "--source", source, "--out", out);
@@ -612,7 +640,7 @@ describe("the batch's notes step", () => {
   // contributor's commits as they wrote them.
   describe("an outside pull request", () => {
     const OUTSIDE_TITLE = "feat(cards): sort cards by their project";
-    const OUTSIDE_MESSAGE = `${OUTSIDE_TITLE}\n\nThe crew's verified words.\n\nHeyGM-Outside-Pull-Request: someone/heygm#42`;
+    const OUTSIDE_MESSAGE = `${OUTSIDE_TITLE}\n\nThe helpers' verified words.\n\nHeyGM-Outside-Pull-Request: someone/heygm#42`;
 
     /** A batch holding one crew change, ready to carry the contributor's three commits. */
     function withContributor(contributorNote: Record<string, unknown> = {}): Fixture {
@@ -753,7 +781,7 @@ describe("a stable promotion", () => {
     pin(f, "1.0.1-alpha.4");
     f.git("tag", "v1.0.1", alphaSource);
     expect(() => f.cli("manifest", "--version", "1.0.1", "--write")).toThrow(
-      /keeps the highlights the captain picked/,
+      /keeps the highlights the user picked/,
     );
     expect(() =>
       f.cli(
@@ -1166,7 +1194,6 @@ describe("a fresh history", () => {
       expect(() => f.cli("manifest", "--version", "1.0.3-alpha.8", "--write")).toThrow(diagnostic);
       expect(readFileSync(join(f.dir, "release-notes/archive.json"))).toEqual(before);
       if (file === path) {
-        expect(() => stableReleases(f.dir)).toThrow(diagnostic);
         writeFileSync(path, original);
       }
     }
@@ -1436,29 +1463,4 @@ describe("the post-merge signed installer source", () => {
     rmSync(join(f.dir, ".git", "objects", tagTree.slice(0, 2), tagTree.slice(2)));
     expect(() => select(f, main)).toThrow(/git diff .* failed/);
   });
-});
-
-// INF-8001: count merged-change files since the previous stable, not since the alpha.
-it("counts new notes and exclusions since the previous stable, not the alpha", () => {
-  const f = new Fixture();
-  const notes = "release-notes/changes";
-  const fixture = (id: string) =>
-    readFileSync(
-      join(import.meta.dirname, "fixtures/release-announce", notes, `${id}.json`),
-      "utf8",
-    );
-  const existing = `${notes}/feedback-command.json`;
-  f.commit("Previous stable", { [existing]: fixture("feedback-command") });
-  f.tag("0.8.7");
-  f.commit("A highlight ships in alpha", {
-    [`${notes}/tradeoff-chart-on-any-card.json`]: fixture("tradeoff-chart-on-any-card"),
-  });
-  f.tag("0.8.8-alpha.35");
-  const exclusion = `${notes}/discord-release-announcer.json`;
-  f.commit("Stable adds an exclusion and edits an existing note", {
-    [exclusion]: fixture("discord-release-announcer"),
-    [existing]: JSON.stringify(JSON.parse(fixture("feedback-command"))),
-  });
-  f.tag("0.8.8");
-  expect(stableChanges(f.dir, "0.8.8")).toEqual({ previous: "0.8.7", total: 2 });
 });

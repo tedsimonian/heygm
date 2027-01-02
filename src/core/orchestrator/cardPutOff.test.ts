@@ -194,7 +194,7 @@ describe("a card the captain's reply asks to see later", () => {
           host: "github.com",
           owner: "example",
           name: "meter",
-          branch: "inf/windows-check",
+          branch: "heygm/windows-check",
           delivery: "direct-pr",
           method: "squash",
         },
@@ -245,7 +245,7 @@ describe("a card the captain's reply asks to see later", () => {
         f: fixture(),
         taskId: "check",
         extra: { stale: true },
-        words: "answers only the captain's message this card waits on",
+        words: "answers only the user's message this card waits on",
       },
       {
         name: "a merge the app is merging",

@@ -43,7 +43,7 @@ const SHAPES: Shape[] = [
   { name: "no gate", gate: null, ends: "none" },
   // `IdleLadder.syncCaptainGate` and a parked decision.
   { name: "a parked decision", gate: { kind: "captain", ref: "card-meter-park" }, ends: "captain" },
-  { name: "an unnamed captain gate", gate: { kind: "captain" }, ends: "captain" },
+  { name: "an unnamed user gate", gate: { kind: "captain" }, ends: "captain" },
   { name: "the merge story", gate: { kind: "captain", ref: "card-meter-story" }, ends: "captain" },
   {
     name: "a later continuation",
@@ -153,7 +153,7 @@ describe("the task hold owner across readers", () => {
     for (const [index, c] of cases.entries()) {
       const { status, shape, captainWait } = c;
       const id = `meter-${index}`;
-      const label = `${status}, ${shape.name}, captain wait ${captainWait}`;
+      const label = `${status}, ${shape.name}, user wait ${captainWait}`;
       const open = status === "open";
       seedTask(tasks, { id, title: "Check the meter reading", status: open ? "queued" : "idle" });
       tasks.placement.setGate(id, shape.gate);
@@ -262,7 +262,7 @@ describe("the task hold owner across readers", () => {
       for (const state of ["live", "approved", "done", "dropped"] as const) {
         const id = `export-${state}-${open}`;
         const base = `reading-${state}-${open}`;
-        const branch = `inf/${base}`;
+        const branch = `heygm/${base}`;
         seedTask(tasks, {
           id: base,
           title: "Fix the negative reading",

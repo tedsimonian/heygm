@@ -56,7 +56,7 @@ describe("PluginInstaller", () => {
     });
     try {
       const said = await h.installer.install({ source: "path", spec: source });
-      expect(said).toContain("The captain is asked on a card");
+      expect(said).toContain("The user is asked on a card");
 
       const card = h.cards().find((entry) => entry.id === consentCardId("token-watch"));
       expect(card).toMatchObject({
@@ -211,7 +211,7 @@ describe("PluginInstaller", () => {
         "already one of the app's panels",
         { "manifest.json": manifest(), "panel.tsx": PANEL },
       ],
-      ["mine", "one of the captain's own", { "manifest.json": manifest(), "panel.tsx": PANEL }],
+      ["mine", "one of the user's own", { "manifest.json": manifest(), "panel.tsx": PANEL }],
       [
         "points-at-nothing",
         "there is no cards/notes.tsx",
@@ -260,7 +260,7 @@ describe("PluginInstaller", () => {
       writeFileSync(join(source, "manifest.json"), manifest({ version: "1.1.0" }));
       writeFileSync(join(source, "panel.tsx"), `${PANEL}// a fix\n`);
       expect(await h.installer.install({ source: "path", spec: source })).toContain(
-        "went in without asking the captain again",
+        "went in without asking the user again",
       );
       expect(h.cards()).toEqual([]);
       const updated = h.records.get("token-watch");
@@ -330,7 +330,7 @@ describe("PluginInstaller", () => {
       await h.personal.refresh();
       expect(h.installed()[0]).toMatchObject({ present: false, frame: null, sql: [] });
       expect(h.installed()[0]?.error?.message).toContain(
-        "now ask for something different from what the captain agreed to",
+        "now ask for something different from what the user agreed to",
       );
 
       // Server code dropped in beside the panel is refused, never loaded.
@@ -759,7 +759,7 @@ describe("PluginInstaller", () => {
     run("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "two");
     try {
       const said = await h.installer.install({ source: "git", spec: `${repo}#v1` });
-      expect(said).toContain("The captain is asked on a card");
+      expect(said).toContain("The user is asked on a card");
       expect(h.records.get("git-watch")?.pending).toMatchObject({
         source: "git",
         pinned: tagged,
@@ -808,7 +808,7 @@ describe("PluginInstaller", () => {
     });
     try {
       const said = await h.installer.install({ source: "npm", spec: pkg });
-      expect(said).toContain("The captain is asked on a card");
+      expect(said).toContain("The user is asked on a card");
       const staged = h.records.get("token-meter")?.pending;
       expect(staged?.pinned).toMatch(/^@acme\/token-meter@2\.0\.0 sha512-/);
       expect(existsSync(sentinel)).toBe(false);
@@ -1241,7 +1241,7 @@ describe("adding runbooks through the panel installer's consent", () => {
       }
       try {
         expect(await h.installer.install({ source, spec: dir })).toContain(
-          "Only the captain's consent card adds it",
+          "Only the user's consent card adds it",
         );
         expect(h.books.list().some((book) => book.id === id)).toBe(false);
         const card = h.cards().find((card) => card.id === consentCardId(id));

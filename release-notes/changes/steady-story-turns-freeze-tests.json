@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "steady-story-turns-freeze-tests",
+      "reason": "Three tests failed now and then on a busy computer, and one could hang for an hour. Only the tests change; the app does not."
+    }
+  ]
+}

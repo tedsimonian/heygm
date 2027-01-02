@@ -1,21 +1,23 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { StoryModelRef } from "@shared/story/types";
 import { useEffect } from "react";
+import { useModelNames } from "../app/useModelNames";
 import { Button } from "../design";
 import { openTaste } from "../story/openStory";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { FIRSTMATE_SELECT_STYLE, firstmateModelKey, firstmateModelOptionLabel } from "./GeneralTab";
+import { MissingModelNote, ModelGroups } from "./modelGroups";
 import { SettingRow } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
 
 const keyOf = ({ provider, id }: StoryModelRef) => JSON.stringify([provider, id]);
 
 /** Which connected model writes for the story (docs/story.md, "The writing model"). */
-export function StoryWriterRow({ accountsKey }: { accountsKey: string }) {
+export function StoryWriterRow() {
   const save = useSettingSave(() => window.heygm.story.writer());
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a sign-in or sign-out changes the list
   useEffect(() => {
     void save.refresh();
-  }, [save.refresh, accountsKey]);
+  }, [save.refresh]);
+  const nameOf = useModelNames();
   const view = save.value;
   const picked = view?.picked ?? null;
   const listed = view?.models.some((model) => picked && keyOf(model) === keyOf(picked));
@@ -49,23 +51,31 @@ export function StoryWriterRow({ accountsKey }: { accountsKey: string }) {
           {picked && !listed ? (
             <option value={keyOf(picked)}>{m.storyWriterGone({ model: picked.id })}</option>
           ) : null}
-          {view?.models.map((model) => (
-            <option key={keyOf(model)} value={keyOf(model)}>
-              {model.name}
-            </option>
-          ))}
+          <ModelGroups models={view?.models ?? []}>
+            {(model) => (
+              <option key={keyOf(model)} value={keyOf(model)}>
+                {firstmateModelOptionLabel(
+                  model,
+                  new Map([[firstmateModelKey(model), nameOf(firstmateModelKey(model))]]),
+                )}
+              </option>
+            )}
+          </ModelGroups>
         </select>
       }
       below={
-        // Off until the list is here, so opening Settings at this row lands on the list and not on this.
-        <Button
-          variant="ghost"
-          data-story-taste-open=""
-          disabled={view === null}
-          onClick={openTaste}
-        >
-          {m.storyTasteOpen()}
-        </Button>
+        <>
+          <MissingModelNote />
+          {/* Off until the list is here, so opening Settings at this row lands on the list and not on this. */}
+          <Button
+            variant="ghost"
+            data-story-taste-open=""
+            disabled={view === null}
+            onClick={openTaste}
+          >
+            {m.storyTasteOpen()}
+          </Button>
+        </>
       }
     />
   );

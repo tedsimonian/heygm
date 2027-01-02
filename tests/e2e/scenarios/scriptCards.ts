@@ -39,7 +39,7 @@ function scriptCardToolCalls(port: number): ScriptedCall[] {
         '<script>const ns = "http://www.w3.org/2000/svg";' +
         'const svg = document.createElementNS(ns, "svg");' +
         'svg.setAttribute("viewBox", "0 0 480 40"); svg.setAttribute("width", "100%");' +
-        'svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "One crewmate, running");' +
+        'svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "One helper, running");' +
         'const dot = document.createElementNS(ns, "circle");' +
         'dot.setAttribute("cx", "12"); dot.setAttribute("cy", "20"); dot.setAttribute("r", "6");' +
         'dot.setAttribute("style", "fill:var(--ok)"); svg.append(dot);' +

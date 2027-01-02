@@ -686,7 +686,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@, hành động %3$@, theo quy tắc trong Cài đặt → Tích hợp.</string>
+      <string>%2$@, hành động %3$@, theo quy tắc trong Cài đặt → Trò chơi và công cụ.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -1179,6 +1179,34 @@
       <string>%1$ld dòng</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld chỗ cần xem</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Thay đổi %2$@ sẽ ảnh hưởng đến %1$ld thứ khác.</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1541,6 +1569,34 @@
       <string>ld</string>
       <key>other</key>
       <string>Đã thêm %1$ld đường dẫn tệp dưới dạng văn bản</string>
+    </dict>
+  </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld người chơi</string>
+    </dict>
+  </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Giám khảo thấy %1$ld phần trái với dòng này trong tầm nhìn của bạn. Tôi có thể thêm một lượt kiểm tra để lần sau tự tìm ra.</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -2495,6 +2551,20 @@
       <string>%1$ld đang làm</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Bạn muốn làm %1$ld phần này thế nào?</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2744,7 +2814,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Các tệp của nó có %1$ld bảng, ban đầu ở trạng thái tắt; bạn có thể bật từng bảng trong Cài đặt → Bảng.</string>
+      <string>Các tệp của nó có %1$ld bảng, ban đầu ở trạng thái tắt; bạn có thể bật từng bảng trong Cài đặt → Giao diện và âm thanh.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -2758,7 +2828,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Các tệp của nó có %1$ld quy trình, ban đầu ở trạng thái tắt; bạn có thể bật từng quy trình trong Cài đặt → Quy trình.</string>
+      <string>Các tệp của nó có %1$ld quy trình, ban đầu ở trạng thái tắt; bạn có thể bật từng quy trình trong Cài đặt → GM và trợ thủ.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -3374,7 +3444,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Trên máy tính của bạn, chỉ lặp lại đúng lần đọc này, tối đa %1$ld lần. Bạn có thể dừng trong Cài đặt → Bí mật.</string>
+      <string>Trên máy tính của bạn, chỉ lặp lại đúng lần đọc này, tối đa %1$ld lần. Bạn có thể dừng trong Cài đặt → Quyền riêng tư và dữ liệu.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>
@@ -4565,6 +4635,20 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld phút</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld dòng cần xem</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

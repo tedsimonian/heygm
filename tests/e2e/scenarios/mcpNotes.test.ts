@@ -111,6 +111,6 @@ for (const slow of ["shell job", "kept integration answer"] as const) {
       slow === "shell job" ? [] : [INTEGRATIONS_COMMAND, INTEGRATIONS_COMMAND],
     );
     result("Reported.");
-    expect(next()).toEqual({ text: "Waiting for the captain." });
+    expect(next()).toEqual({ text: "Waiting for the user." });
   });
 }

@@ -97,7 +97,7 @@ function computer() {
     { profile: { info_cache: { Default: {} } } },
   );
   // The work service's folder.
-  writeJson(join(workDir, "home.json"), { grant: "kept until the first mate starts" });
+  writeJson(join(workDir, "home.json"), { grant: "kept until the GM starts" });
   writeJson(join(workDir, "installed.json"), { version: 1, service: null, app: "app/1" });
   writeJson(join(workDir, "app", "1", "launcher.json"), {});
   writeJson(join(workDir, "route.json"), {});

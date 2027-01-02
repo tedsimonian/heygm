@@ -1,7 +1,7 @@
 import { isSlackAddress } from "@shared/slack";
 import { isXAddress } from "@shared/x";
 import type { CustomNetworkMode } from "../../../pi/customApiPolicy";
-import type { IntegrationLook } from "../../binding";
+import type { IntegrationLook, IntegrationTell } from "../../binding";
 import type { McpKnownService } from "./mcpActions";
 import type { McpIntegrationOptions } from "./mcpIntegrationOptions";
 import { parseRuns } from "./runs";
@@ -59,9 +59,11 @@ export function serviceEventLooks(
     event: string,
     cursor: string | null,
     filter?: Record<string, string>,
+    tell?: IntegrationTell,
   ): Promise<IntegrationLook> | undefined => {
     const service = serviceOf(server);
-    if (service === "slack" && isSlackEvent(event)) return slack.look(id, event, cursor, filter);
+    if (service === "slack" && isSlackEvent(event))
+      return slack.look(id, event, cursor, filter, tell);
     if (service === "x" && isXEvent(event)) return x.look(id, event, cursor, filter);
     return undefined;
   };

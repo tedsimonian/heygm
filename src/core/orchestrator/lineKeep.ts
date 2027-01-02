@@ -95,6 +95,6 @@ export function keepInLine(
   return {
     ok: true,
     // i18n-exempt: a tool answer served to the first mate
-    text: `Kept ${handle} where it waits, from ${source}. Later line waits on its computer leave it off the move card until it closes; a move the captain asks for still goes.`,
+    text: `Kept ${handle} where it waits, from ${source}. Later line waits on its computer leave it off the move card until it closes; a move the user asks for still goes.`,
   };
 }

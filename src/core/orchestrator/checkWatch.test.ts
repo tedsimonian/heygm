@@ -609,7 +609,7 @@ describe("CheckWatcher at a version the captain's approval covers (INF-4018)", (
     await at(minutes(1));
     expect(steers).toHaveLength(1);
     const words = renderWake(steers[0]!);
-    expect(words).toContain(`The captain's merge approval is kept and covers ${HEAD}`);
+    expect(words).toContain(`The user's merge approval is kept and covers ${HEAD}`);
     expect(words).toContain("Put up no merge card: the approval waits for these checks.");
     expect(words).toContain("Merge anyway case");
     expect(words).not.toContain("offer its merge when ready");

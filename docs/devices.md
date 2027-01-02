@@ -70,7 +70,7 @@ The first mate can only put up the app's card for it (`device-ability`),
 which says what the switch does and whose press turns it;
 only the captain's press,
 there or in the row,
-turns one (`primitives/app-actions.md`,
+turns one (`docs/primitives/app-actions.md`,
 "A card whose press changes the setting").
 
 ### Can run and Runs your first mate
@@ -1100,7 +1100,7 @@ A move leaves them behind with the old home, since they name the old computer (b
 
 The captain can move the first mate, while it runs, to a paired computer that runs work, as from a MacBook to a Mac mini.
 Only the captain's click starts a move: turning Runs your first mate on in that computer's row in Settings -> Devices, or choosing that computer when turning Runs, Can run or Can control off on this computer's row asks where the first mate moves (above, "Can run and Runs your first mate"); nothing moves the first mate by itself, and the first mate has no tool for it.
-Move now stays off while that computer is out of reach, on another version or being updated, a computer being removed is never offered (design skill `components/devices/DevicesTab`, "Moving your first mate").
+Move now stays off while that computer is out of reach, on another version or being updated, a computer being removed is never offered (design skill `components/devices/DevicesTab`, "Moving your GM").
 Every controlling window with the switches follows `inf:home-move:progress` and `inf:standby:views`, and can cancel a move until the first mate starts stopping for the last copy.
 The old home runs the move (`OutgoingHomeMove`, `src/core/homeMove/outgoing.ts`) and the computer it moves to answers its orders (`IncomingHomeMove`, `src/core/homeMove/arriving.ts`), over the connection that computer already keeps with it, under the contract change `home-move` (`src/shared/contract-changes/home-move.md`).
 Pairing and its key checks are left as they are: the new home shows the same key, so every device that trusted the old one trusts it.
@@ -1199,7 +1199,15 @@ A Cancel before the stop takes effect at the next order that would cross, so a p
 
 ### Where a move stands
 
-Once a move starts, the Ready list under the destination's row gives way to the move panel (`MovePanel`, `src/renderer/src/settings/MovePanel.tsx`; design skill `components/devices/DevicesTab`, "Moving your first mate"), which reads the steps every push carries beside its stage and words (`move`, `homeMoveStepsSchema`, `src/shared/homeMove.ts`; contract change `home-move-steps`).
+Once a move starts,
+the Ready list under the destination's row gives way to the move panel (`MovePanel`,
+`src/renderer/src/settings/MovePanel.tsx`;
+design skill `components/devices/DevicesTab`,
+"Moving your GM"),
+which reads the steps every push carries beside its stage and words (`move`,
+`homeMoveStepsSchema`,
+`src/shared/homeMove.ts`;
+contract change `home-move-steps`).
 The old home keeps them (`MoveSteps`, `src/core/homeMove/steps.ts`) in six steps, in the order the move does them: the started tasks moving first, packing and sending the projects, listing the record's files, copying the record while the first mate works, the last copy after it stops, and starting it on that computer.
 Each step is next, now, waiting for the destination, failed or done; once a step begins, every earlier one is done with its end time, so no row stands for work already done.
 Each step's count says what it did: tasks moved of those asked, projects sent of all, files listed of those the Ready list's walk counted, and bytes copied of the record's measured size; a step not begun shows what the Ready list measured.
@@ -1328,7 +1336,9 @@ The mark goes aside with the record once the old home starts again as a Mac of t
 ### A destination that never answers
 
 A destination that stays out of reach may never come back, and the old home would wait for it forever.
-Once it has been out of reach for `START_HERE_OFFER_MS` since the old home stopped, the move panel in the old home's Settings -> Devices offers Start my first mate here again (design skill `components/devices/DevicesTab`, "Moving your first mate").
+Once it has been out of reach for `START_HERE_OFFER_MS` since the old home stopped,
+the move panel in the old home's Settings -> Devices offers Start my first mate here again (design skill `components/devices/DevicesTab`,
+"Moving your GM").
 In a controlling window the offer names the old home instead: Start my first mate on Studio again, followed by Start it on Studio.
 It starts nothing by itself: Keep waiting has focus, and the captain must confirm after the warning that the destination may run the first mate too if it comes back.
 The confirmation reaches the old home through the move's hold, which refuses every other change, from a controlling window as well as one beside a command (`docs/connection.md`, "Holding for a move").

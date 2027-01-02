@@ -30,7 +30,7 @@ afterEach(closeOpened);
  * its `browse` is the person's browser.
  */
 describe("an MCP server that asks for a sign-in", () => {
-  const SIGNED_OUT = "Notes is signed out. Sign in again in Settings → Integrations.";
+  const SIGNED_OUT = "Notes is signed out. Sign in again in Settings → Games and tools.";
 
   async function signInWorld(
     era: StandInEra,
@@ -214,7 +214,7 @@ describe("an MCP server that asks for a sign-in", () => {
   describe.each(["legacy", "modern"] as const)(
     "that asks only at a tool call, in the %s era",
     (era) => {
-      const ASKS = "Notes asks for a sign-in. Sign in to it in Settings → Integrations.";
+      const ASKS = "Notes asks for a sign-in. Sign in to it in Settings → Games and tools.";
 
       it("refuses the call, offers Sign in on its row, and signs in where the call's 401 pointed", async () => {
         const world = await signInWorld(era, {
@@ -428,7 +428,7 @@ describe("an MCP server that asks for a sign-in", () => {
     await expect(
       world.service.add("mcp", { name: "Notes", runs: world.standIn.url }),
     ).rejects.toThrow(
-      `Notes asks for a sign-in, which the captain makes in their browser. Offer it with app_change integration-add, value {"kind":"mcp","name":"Notes","runs":"${world.standIn.url}"}: its card opens the MCP server form filled in.`,
+      `Notes asks for a sign-in, which the user makes in their browser. Offer it with app_change integration-add, value {"kind":"mcp","name":"Notes","runs":"${world.standIn.url}"}: its card opens the MCP server form filled in.`,
     );
     expect(world.pages).toEqual([]);
     expect(world.service.view().integrations).toEqual([]);

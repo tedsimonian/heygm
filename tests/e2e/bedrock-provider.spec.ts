@@ -20,7 +20,7 @@ import {
 import { BEDROCK_BILLED } from "../../src/shared/quota";
 import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
-import { chooseWhereFirstMateLives } from "./firstLaunch";
+import { chooseWhereFirstMateLives, firstGameBox, justTalkFromStart } from "./firstLaunch";
 import { cardBody } from "./frames";
 import { leaveSettings } from "./handoverCards";
 import { bubbleWords, mateBubble } from "./lastTurn";
@@ -52,6 +52,7 @@ import {
   startBedrockStandIn,
 } from "./scenarios/bedrock";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { closeOpenCards, showCard } from "./stack";
 import { pressKey, runFromSearch } from "./windowKeys";
 
@@ -87,18 +88,17 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     await expect
       .poll(() => aws.calls.find((call) => call.model === BEDROCK_MODEL && call.check)?.signed)
       .toBe(true);
-    await expect(promptInput(page)).toBeEnabled();
+    await expect(firstGameBox(page)).toBeEnabled();
     const { userDataDir, homeDir } = launched;
     const checks = aws.calls.filter((call) => call.check).length;
     expect(checks).toBeGreaterThan(1);
     await launched.close();
     launched = await launchApp({ userDataDir, homeDir, env });
     page = launched.page;
-    const input = promptInput(page);
-    await expect(input).toBeEnabled();
+    await expect(firstGameBox(page)).toBeEnabled();
     expect(aws.calls.filter((call) => call.check)).toHaveLength(checks);
-    await input.fill("Reply to this test message.");
-    await pressKey(input, "Enter");
+    await justTalkFromStart(page, "Reply to this test message.");
+    const input = promptInput(page);
     const reply = bubbleWords(mateBubble(page));
     await expect(reply).toHaveText(BEDROCK_REPLY);
     await expect(reply).toBeVisible();
@@ -264,7 +264,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     // reply costs $0.0165 at the listed prices, so the amount has cents.
     // Opening Settings can serve one more check, so the amount is read again.
     await runFromSearch(launched.app, page, "settings.open");
-    await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+    await openSettingsPlace(page, "accounts");
     const drawn = settingsSection(page, "subscriptions").locator(
       `[data-account-row="${account.id}"] [data-account-spend="${account.id}"]`,
     );
@@ -315,7 +315,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     ).resolves.toEqual(mockSeat);
     await expect(promptInput(page)).toBeEnabled();
     const decisionTitle = "Fallback decision check";
-    const pinnedTitle = "Withheld Bedrock crew check";
+    const pinnedTitle = "Withheld Bedrock helper check";
     const dispatch = async (title: string, pin?: string) => {
       const words = `Please ${CLASSIFY_CHORE_MARKER} for ${title}.`;
       await waitForFirstmateIdle(page);
@@ -406,12 +406,12 @@ test("a Bedrock account sent through the organization's own address names it on 
     const key = page.getByPlaceholder(BEDROCK_SIGN_IN.key);
     await key.fill(BEDROCK_KEY);
     await pressKey(key, "Enter");
-    await expect(promptInput(page)).toBeEnabled();
+    await expect(firstGameBox(page)).toBeEnabled();
     expect(
       gateway.calls.some((call) => call.model === BEDROCK_MODEL && call.check && call.signed),
     ).toBe(true);
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-    await pressKey(page.getByRole("tab", { name: "Intelligence", exact: true }), "Enter");
+    await openSettingsPlace(page, "accounts", { keys: true });
     await expect(
       page.getByText(m.settingsSubscriptionsSentThrough({ host }), { exact: false }),
     ).toBeVisible();
@@ -452,15 +452,14 @@ test("a named Bedrock profile that cannot resolve offers recovery without claimi
     const profile = page.getByPlaceholder("default", { exact: true });
     await profile.fill(BEDROCK_PROFILE);
     await pressKey(profile, "Enter");
-    const input = promptInput(page);
-    await expect(input).toBeEnabled();
+    await expect(firstGameBox(page)).toBeEnabled();
     expect(
       aws.calls.some((call) => call.model === BEDROCK_MODEL && call.check && call.signed),
     ).toBe(true);
     const requestsBeforeRenewal = aws.calls.filter((call) => !call.check).length;
     aws.requireProfileRotation(launched.homeDir);
-    await input.fill("Answer after the AWS sign-in renews.");
-    await pressKey(input, "Enter");
+    await justTalkFromStart(page, "Answer after the AWS sign-in renews.");
+    const input = promptInput(page);
     const reply = bubbleWords(mateBubble(page));
     await expect(reply).toHaveText(BEDROCK_REPLY);
     await expect(reply).toBeVisible();
@@ -509,7 +508,7 @@ test("a named Bedrock profile that cannot resolve offers recovery without claimi
     const accountId = rows.find((row) => row.providerId === BEDROCK_PROVIDER_ID)?.id;
     if (!accountId) throw new Error("The connected profile has no account row.");
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-    await pressKey(page.getByRole("tab", { name: "Intelligence", exact: true }), "Enter");
+    await openSettingsPlace(page, "accounts", { keys: true });
     const signIn = page
       .locator(`[data-account-row="${accountId}"]`)
       .getByRole("button", { name: "Sign in", exact: true });
@@ -577,7 +576,7 @@ test("shared AWS recovery restores successful regions and keeps a denied region 
       );
     const { page } = launched;
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-    await pressKey(page.getByRole("tab", { name: "Intelligence", exact: true }), "Enter");
+    await openSettingsPlace(page, "accounts", { keys: true });
     expect(await outcomes()).toEqual({
       models: [DENIED_BEDROCK_MODEL],
       restored: "signed_out",

@@ -139,10 +139,10 @@ export function sinceSeenNotice(input: {
   const { seen, head } = input;
   if (!seen || !head)
     return input.summary
-      ? " since_seen was left out: the captain saw no earlier merge card for this change at another version or story."
+      ? " since_seen was left out: the user saw no earlier merge card for this change at another version or story."
       : "";
   const lines = input.lines?.head === head ? input.lines : undefined;
-  const facts = ` The captain ${actWords(seen)} on ${seenAtWords(seen.at)}: ${versionWords(seen.headSha, seen.presentationRevision, seen.lines)}. This card offers ${versionWords(head, input.revision, lines)}.`;
+  const facts = ` The user ${actWords(seen)} on ${seenAtWords(seen.at)}: ${versionWords(seen.headSha, seen.presentationRevision, seen.lines)}. This card offers ${versionWords(head, input.revision, lines)}.`;
   return input.summary
     ? `${facts} Your since_seen summary is drawn first on this card.`
     : `${facts} Show this card again with the same id and since_seen: what changed since then, in your own words.`;

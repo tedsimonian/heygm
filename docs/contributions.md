@@ -1,7 +1,7 @@
 # Outside contributions
 
 `CONTRIBUTING.md` holds the rules people read.
-This page holds what enforces them, the settings only the owner can turn on, and where the rules come from.
+This page holds what enforces them, the settings only the owner can change, and where the rules come from.
 
 ## What enforces each rule
 
@@ -9,8 +9,9 @@ This page holds what enforces them, the settings only the owner can turn on, and
 | --- | --- |
 | `.github/CODEOWNERS` | Names the owner as the reviewer of every file. |
 | `.github/workflows/contribution-rules.yml` | Runs main's copy of `scripts/contribution/rules.mjs`. It reads a pull request as data and never runs its code. |
-| `.github/workflows/checks.yml` | Runs the change's code: types, `pnpm check`, build on Linux and on Windows, unit and integration tests, the slower tests a change touches (`scripts/affected-probes.ts`), every main screen and two journeys in the real window, and `scripts/contribution/prove-tests.mjs`. A change with more than 80 test files is proven in parts: every part must pass, and at least one must fail without the change. |
-| `.github/rulesets/main.json` | The rule for the main branch, ready to import. It does nothing until the owner imports it. |
+| `.github/workflows/checks.yml` | Runs the change's code: types, `pnpm check`, build on Linux and on Windows, unit and integration tests, the slower tests a change touches (`scripts/affected-probes.ts`), every main screen and two journeys in the real window, the change file (`docs/releases.md`), and `scripts/contribution/prove-tests.mjs`. A change with more than 80 test files is proven in parts: every part must pass, and at least one must fail without the change. |
+| `.github/rulesets/main.json` | The rule for the main branch. GitHub holds the copy that counts; this one is its record, ready to import again. |
+| `.github/rulesets/version-tags.json` | The rule that no version tag, such as `v0.2.0-beta.9`, is ever moved or deleted. |
 
 ## Keeping a stranger's code harmless
 
@@ -26,44 +27,46 @@ This page holds what enforces them, the settings only the owner can turn on, and
 
 ## The settings only the owner can change
 
-1. **Let "Contribution rules" start.**
-   Since 2 December 2026 GitHub [blocks](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/) the `pull_request_target` event on public projects until the owner allows it.
-   Settings, Actions, Policies, make a new policy.
-   Target only the workflow file `.github/workflows/contribution-rules.yml`, allow only the event `pull_request_target`, and set it to Active.
-   Do not target all workflows: that would stop "Checks".
-   This is safe here because that file never downloads or runs a pull request's code and holds no secret.
-   Until it is on, each pull request shows "Contribution rules" as failed to start.
-2. **Protect main.**
-   Settings, Rules, Rulesets, New ruleset, Import a ruleset.
-   Pick `.github/rulesets/main.json`, read it, then Create.
-3. **Hold strangers' runs.**
-   Settings, Actions, General.
-   Under "Approval for running fork pull request workflows from contributors" pick "Require approval for all external contributors".
-   Save.
-4. **Keep robots weak.**
-   On the same page, under "Workflow permissions", pick the read-only choice and untick "Allow GitHub Actions to create and approve pull requests".
-   Save.
-5. **Limit floods.**
-   Settings, Moderation options, Interaction limits.
-   Under "Pull request limits" pick 1 or 2.
-6. **Take private reports.**
-   Settings, Security, turn on "Private vulnerability reporting".
-7. **Never give a stranger write access.**
-   Anyone with it can push branches here, and their runs then wait for nobody.
+They are on GitHub, not in this repository, so this list is their record.
+Change a setting there and its line here together.
 
-### What the main rule changes
-
-| | Before | After |
+| Setting | Set to | Where |
 | --- | --- | --- |
-| A stranger | Cannot merge | Cannot merge |
-| Someone given write access later | Can merge alone | Needs the owner's approval and green checks |
-| The owner, and agents that work as the owner | Can push straight to main | Must use a pull request, and may merge it without a review |
-| Force pushes to main and deleting it | Possible | Blocked |
+| "Contribution rules" may start | An Actions policy for `.github/workflows/contribution-rules.yml` alone, with only the event `pull_request_target` | Settings, Actions, Policies |
+| The rule for main | `.github/rulesets/main.json` | Settings, Rules, Rulesets |
+| The rule for version tags | `.github/rulesets/version-tags.json` | Settings, Rules, Rulesets |
+| Strangers' runs | "Require approval for all external contributors" | Settings, Actions, General |
+| What a job may do | Read only, and no job may open or approve a pull request | Settings, Actions, General, "Workflow permissions" |
+| Open pull requests for each stranger | 1; drafts do not count | Settings, Moderation, Interaction limits |
+| Private reports | On, for security problems (`SECURITY.md`) and for how people behave (`CODE_OF_CONDUCT.md`) | Settings, Advanced Security |
+| Warnings about packages with known holes or harmful code | On, with no automatic pull requests | Settings, Advanced Security |
+| Keys in the code | Found, and stopped before a push | Settings, Advanced Security |
+| Code scanning | CodeQL's default setup | Settings, Advanced Security |
+| "Update branch" and auto-merge | Offered on each pull request | Settings, General |
+| Merged branches | Deleted by GitHub after the merge | Settings, General |
+| Releases | A new release's files and tag are locked once it is out; older releases stay as they were | Settings, General |
+| People with write access | None but the owner | Settings, Collaborators |
 
-GitHub never lets people approve their own pull request.
-So the owner is on the rule's bypass list, for pull requests only.
-Without that, the owner could merge nothing.
-A bypass also skips red checks, so the owner looks at the checks before merging.
+- Since 2 December 2026 GitHub [blocks](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/) `pull_request_target` on public projects until the owner allows it.
+  The policy is safe because that file never downloads or runs a pull request's code and holds no secret.
+  Never let it cover all workflows: that would stop "Checks".
+- Dependabot opens no pull requests here, because "Contribution rules" refuses a robot's.
+  Read its warnings under Security and quality, and update the package in an ordinary pull request.
+- Anyone with write access can push branches here, and their runs then wait for nobody.
+
+### What the main rule does
+
+| | What happens |
+| --- | --- |
+| A stranger | Cannot merge |
+| The owner, and agents that work as the owner | Use a pull request, and merge it once "Contribution rules" and "All checks" are green and every conversation is resolved |
+| A push straight to main, a force push, deleting main | Blocked for everyone |
+| The release job | Makes the release, and cannot write the changelog to main (`docs/releases.md`, "If main takes only pull requests") |
+
+The rule asks for no approval, because GitHub never lets people approve their own pull request and the owner is alone.
+Nobody is on its bypass list, so a red check stops the owner's merge too.
+A pull request need not hold main's newest commit: main runs every check again after the merge, and a release waits for them.
+Before anyone else gets write access, set "Required approvals" to 1, tick "Require review from Code Owners", and put the repository admin on the bypass list for pull requests only.
 If the rule gets in the way, open it, set it to Disabled, and save.
 
 ## Accepting an issue

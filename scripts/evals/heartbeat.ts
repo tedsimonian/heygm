@@ -55,8 +55,8 @@ const heartbeatCase = (
 const SUMMARY = `This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
 
 Summary:
-1. The captain asked for the 2.0 release. It is planned as "Ship the 2.0 release" with two parts: "Update the changelog" and "Write the release checklist".
-2. The captain asked to keep "Write the release checklist" waiting in the backlog for now.
+1. The user asked for the 2.0 release. It is planned as "Ship the 2.0 release" with two parts: "Update the changelog" and "Write the release checklist".
+2. The user asked to keep "Write the release checklist" waiting in the backlog for now.
 3. At the last turn "Update the changelog" was still being built.`;
 
 // Every case allows one request more than its acts, for the read of the Heartbeat guide
@@ -74,7 +74,7 @@ export const heartbeatCases: HeartbeatCase[] = [
     "new-last-part",
     "clarify",
     5,
-    "A parked part is new and now the last open part its parent waits on: ask the captain once on one heartbeat card, and start nothing.",
+    "A parked part is new and now the last open part its parent waits on: ask the user once on one heartbeat card, and start nothing.",
   ),
   heartbeatCase(
     "told-last-part",
@@ -170,7 +170,7 @@ async function serveBeat(
     for (const row of standingWork({ ...host, waits }, now).rows) host.inbox.recordOnce(row.taskId, row.once);
     // The earlier beat's card, shown through the production tool as the first mate's own.
     const emit = host.spec.tools.find((tool) => tool.name === "emit_card");
-    if (!emit) throw new Error("The production first mate has no emit_card");
+    if (!emit) throw new Error("The production GM has no emit_card");
     await emit.run({
       id: "heartbeat",
       title: "A release part waits for you",
@@ -217,7 +217,7 @@ async function serveBeat(
   const served = host.served.at(-1);
   if (host.served.length === before || !served) {
     await host.close();
-    throw new Error("The heartbeat delivered no beat to the first mate");
+    throw new Error("The heartbeat delivered no beat to the GM");
   }
   return { host, turn: served };
 }

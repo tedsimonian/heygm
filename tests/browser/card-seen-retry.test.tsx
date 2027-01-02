@@ -34,7 +34,7 @@ test("a refused sighting of the shown card goes again, and the card then reads a
   bridge.answer("inf:cards:seen-update", () => {
     if (refusals > 0) {
       refusals -= 1;
-      throw new Error("The link to the first mate dropped");
+      throw new Error("The link to the GM dropped");
     }
     return { ok: true };
   });

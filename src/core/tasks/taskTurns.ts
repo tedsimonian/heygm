@@ -380,11 +380,12 @@ export class TaskTurns {
     },
   ): number {
     const at = this.writer.now();
-    const summary = input.summary?.trim() || reportSummary(input.text) || null;
+    const words = redactObserveText(input.text);
+    const summary = redactObserveText(input.summary?.trim() ?? "") || reportSummary(words) || null;
     const recovery = reportRecoveryOf(input.declared);
     const text = recovery.overflow
-      ? `${input.text}\n\nFull recovery details: ${recovery.overflow}`
-      : input.text;
+      ? `${words}\n\nFull recovery details: ${recovery.overflow}`
+      : words;
     const wait = input.declared?.wait;
     const finished = input.declared?.finished === true;
     const request = input.declared?.needsFirstmate;
@@ -583,7 +584,7 @@ export class TaskTurns {
       });
       return {
         ok: true as const,
-        text: `Held ${name} until ${formatServedLocalTime(hold.until)}: ${reason}. Any turn of it ends the hold; if it is still held at that time, it hears once that its time came. A captain reply it has not answered still brings reminders.`,
+        text: `Held ${name} until ${formatServedLocalTime(hold.until)}: ${reason}. Any turn of it ends the hold; if it is still held at that time, it hears once that its time came. A user reply it has not answered still brings reminders.`,
       };
     });
     return run();
@@ -682,7 +683,8 @@ export class TaskTurns {
    */
   holdReport(id: string, input: { text: string; summary?: string }): number {
     const at = this.writer.now();
-    const summary = reportSummary(input.summary?.trim() || input.text);
+    const text = redactObserveText(input.text);
+    const summary = reportSummary(redactObserveText(input.summary?.trim() ?? "") || text);
     const line = saidLine(said("recordNoteTaskReportHeld", { summary }));
     const run = this.writer.write(() => {
       this.writer.patch(id, { updatedAt: at });
@@ -693,7 +695,7 @@ export class TaskTurns {
         kind: "note",
         text: line.text,
         data: {
-          heldReport: { text: input.text, ...(summary ? { summary } : {}) },
+          heldReport: { text, ...(summary ? { summary } : {}) },
           news: false,
           said: line.said,
         },
@@ -1045,7 +1047,7 @@ function holdRefusal(
   const name = record.key || record.id;
   if (waitingStep(record))
     // i18n-exempt: a tool answer served to the first mate, not shown to a person
-    return `${name} is a step for the captain, which no time holds: its card waits for an outside event with hold.on_event, or for a tag with side_effect and moment tag.`;
+    return `${name} is a step for the user, which no time holds: its card waits for an outside event with hold.on_event, or for a tag with side_effect and moment tag.`;
   return record.kind !== "work" || record.status !== "active"
     ? `${name} has not started; only a started task is held. A queued task waits on its start instead.`
     : record.backlogSince != null
@@ -1053,7 +1055,7 @@ function holdRefusal(
       : record.activity === "running" || record.activity === "starting"
         ? `${name} has a turn running; hold it once that turn ends.`
         : liveGates(record).decision
-          ? `${name} already waits on the captain; that wait stands, so nothing changed.`
+          ? `${name} already waits on the user; that wait stands, so nothing changed.`
           : !Number.isFinite(hold.until) || hold.until <= at
             ? "That time has already passed; give a time still to come."
             : !hold.reason.trim()

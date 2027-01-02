@@ -1083,6 +1083,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           keepGoing: false,
           secretKeep: false,
           eventScreen: false,
+          playerMessages: false,
           secretBring: false,
           savedReset: false,
           autoSavedResets: false,

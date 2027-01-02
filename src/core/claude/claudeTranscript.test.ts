@@ -104,7 +104,10 @@ it("reads the first mate seat's session from the client's own transcript while i
     uuid: "a1",
     parentUuid: "u1",
     timestamp: "2026-11-25T20:32:25.000Z",
-    message: { role: "assistant", content: [{ type: "text", text: "The crew has it under way." }] },
+    message: {
+      role: "assistant",
+      content: [{ type: "text", text: "The helpers have it under way." }],
+    },
   };
   const served = join(recordDir, `${session}.served.jsonl`);
   writeFileSync(

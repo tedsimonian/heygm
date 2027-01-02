@@ -39,9 +39,9 @@ export const REBUILD_WORDS = {
     `Rebuild declaration refused: the task's working copy could not take ${branch} as the task's branch: ${why} Nothing moved.`,
   /** Replaces a refusal's closing "Nothing moved." when the working copy's marks could not go back. */
   notRestored: (own: string, branch: string, why: string) =>
-    `The task's record still names ${own}, but its working copy could not put the task's mark and remote back on ${own} from ${branch}: ${why} Until they are back, that working copy reads ${branch} as the task's branch: declare the rebuild again once the working copy can be reached, or report this to the first mate.`,
+    `The task's record still names ${own}, but its working copy could not put the task's mark and remote back on ${own} from ${branch}: ${why} Until they are back, that working copy reads ${branch} as the task's branch: declare the rebuild again once the working copy can be reached, or report this to the GM.`,
   approved: (branch: string, issuer: MergeIssuer | undefined) =>
-    `Rebuild declaration refused: ${approvalOwner(issuer)} merge approval stands on ${branch}, and the move would leave it naming a branch that is no longer the task's. Deliver the approved version, or report the rebuild to the first mate, who can end the approval. Nothing moved.`,
+    `Rebuild declaration refused: ${approvalOwner(issuer)} merge approval stands on ${branch}, and the move would leave it naming a branch that is no longer the task's. Deliver the approved version, or report the rebuild to the GM, who can end the approval. Nothing moved.`,
   moved: (from: string, head: string | undefined, to: string) =>
     `Moved this task's change from ${from} to ${to}. ${from} is not deleted${head ? `, and its tip ${head.slice(0, 12)} is kept on the task's record` : ""}. Readings, the merge card, the batch and the review now follow ${to}; its reading follows.`,
   /** A task whose work merges locally: no reading follows, and its story is prepared for the new branch. */

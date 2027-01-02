@@ -56,7 +56,7 @@
   "remoteLoginLeaveStays": "マージされていない作業はそこに残ります。そのGMがまだ応答する場合は、何も変わりません。",
   "remoteLoginLeftOther": "{device} は、作業を実行していた別のGMから離脱しました。",
   "remoteLoginLeftOtherKept": "{device} は、作業を実行していた別のGMから離脱しました。マージされていない作業はそこに残ります。",
-  "remoteLoginLeftOtherUnremoved": "HeyGM は、別の一等航海士のために {device} に設定したものをすべては削除できませんでした。",
+  "remoteLoginLeftOtherUnremoved": "HeyGM は、別の GM のために {device} に設定したものをすべては削除できませんでした。",
   "remoteLoginLettingIn": "{address} で HeyGM 専用のキーを許可しています。",
   "remoteLoginLettingInRow": "{address} で HeyGM 専用のキーを許可しています…",
   "remoteLoginNeedsTools": "{name} でGMの作業を実行するには、{names} が必要です。",

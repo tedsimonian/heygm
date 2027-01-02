@@ -53,7 +53,7 @@ describe("capture_panel's words when the capture finds no picture", () => {
   }
 
   const noWindow =
-    '"tokyo-clock" could not be photographed: the capture found no HeyGM window open on this computer, and only an open window draws the panels; capture again once the captain\'s window is open';
+    '"tokyo-clock" could not be photographed: the capture found no HeyGM window open on this computer, and only an open window draws the panels; capture again once the user\'s window is open';
 
   it("says no window was found for a docked panel the window said was drawn", async () => {
     const result = await tools(async () => "no-window", "docked").capture("tokyo-clock", "t-1");

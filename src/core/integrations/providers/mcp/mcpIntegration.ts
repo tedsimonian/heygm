@@ -838,7 +838,7 @@ export function mcpIntegration(
           const moved = await keepValues(keys, name, typed);
           if (!moved)
             throw new McpConnectError(
-              "HeyGM keeps a server's keys in Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings → Secrets.",
+              "HeyGM keeps a server's keys in Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings → Privacy and data.",
             );
           kept = moved.kept;
           runs = moved.runs;
@@ -879,7 +879,7 @@ export function mcpIntegration(
           // refusal carries what passes (docs/principles.md).
           if (!signIn)
             throw new McpConnectError(
-              `${name} asks for a sign-in, which the captain makes in their browser. Offer it with ${seatTool("app_change")} integration-add, value ${JSON.stringify({ kind: "mcp", name, runs: address })}: its card opens the ${INTEGRATION_KIND_NAMES.mcp} form filled in.`,
+              `${name} asks for a sign-in, which the user makes in their browser. Offer it with ${seatTool("app_change")} integration-add, value ${JSON.stringify({ kind: "mcp", name, runs: address })}: its card opens the ${INTEGRATION_KIND_NAMES.mcp} form filled in.`,
             );
           mine = await signInFor(id, name, address, network ?? "public", challenge, signIn);
           link = await connectSignedIn({ id, name, runs, network });
@@ -1122,7 +1122,7 @@ export function mcpIntegration(
         : toolAnswer(result, tool.tool);
     },
 
-    look: async (id, event, cursor, filter): Promise<IntegrationLook> => {
+    look: async (id, event, cursor, filter, tell): Promise<IntegrationLook> => {
       const server = serverOf(id);
       if (event === ANSWER_CHANGED)
         return lookAtAction(
@@ -1131,7 +1131,7 @@ export function mcpIntegration(
           cursor,
           filter,
         );
-      const told = serviceLook(server, id, event, cursor, filter);
+      const told = serviceLook(server, id, event, cursor, filter, tell);
       if (told) return told;
       if (event !== MCP_RESOURCE_EVENT || !server.subscribe || server.resources.length === 0)
         throw new McpConnectError(`${server.name} tells of nothing called ${event}.`);

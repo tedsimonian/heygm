@@ -59,7 +59,7 @@ describe("the doors that bring a card or a release note forward, driven through 
     const state = tools.find((t) => t.name === "app_state");
     if (!change || !state) throw new Error("Missing app tools");
     const ask = (value: unknown) =>
-      change.run({ action: "show-card", value, evidence: "captain asked for the earlier plan" });
+      change.run({ action: "show-card", value, evidence: "user asked for the earlier plan" });
     const shown = () => events.filter((e) => e.type === "past_card_shown");
     const operations = () => core.services.tasks.list().filter((t) => t.kind === "operation");
     const supervisor = core.services.supervisor;
@@ -163,7 +163,7 @@ describe("the doors that bring a card or a release note forward, driven through 
         (l: { action: string }) => l.action === "card-aside",
       );
       expect(line).toMatchObject({ tier: "asked", firstmateAllowed: true, allowedNow: true });
-      expect(line.line).toContain("only when the captain asks you to");
+      expect(line.line).toContain("only when the user asks you to");
 
       const aside = await ask("card-aside", "card-move-one");
       expect(aside.current.off_stack).toContainEqual({ id: "card-move-one", place: "aside" });
@@ -212,7 +212,7 @@ describe("the doors that bring a card or a release note forward, driven through 
     const state = tools.find((t) => t.name === "app_state");
     if (!change || !state) throw new Error("Missing app tools");
     const ask = (value: unknown) =>
-      change.run({ action: "show-whats-new", value, evidence: "captain asked what is new" });
+      change.run({ action: "show-whats-new", value, evidence: "user asked what is new" });
     const shown = () =>
       events.filter((e) => e.type === "past_card_shown" || e.type === "open_card_shown");
     const operations = () => core.services.tasks.list().filter((t) => t.kind === "operation");
@@ -238,7 +238,7 @@ describe("the doors that bring a card or a release note forward, driven through 
       // nothing was new, still open.
       supervisor.cards.hostCards.addSystemNoteCard(
         "card-note-listed",
-        "What’s new in stable 0.0.2",
+        "What’s new in 0.0.2",
         "Changes.",
       );
       supervisor.pressNote("card-note-listed");

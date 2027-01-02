@@ -115,7 +115,7 @@ function seed(userDataDir: string) {
     tasks.starts.dispatch(task.id, {
       workspace: { repoDir: "", worktreeDir: "", branch: id },
       accountId: null,
-      assignee: "crewmate 7",
+      assignee: "helper 7",
     });
     const sessions = crewmateSessionsDir(appPathsFor(userDataDir), task.id);
     mkdirSync(sessions, { recursive: true });

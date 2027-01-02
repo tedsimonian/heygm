@@ -169,8 +169,7 @@ function statusOf(
   // i18n-exempt: a record word the decision is searched by, never shown as is.
   if (leftOut(candidate, input.project)) return "skipped: not used on this project";
   if (isExhausted(candidate)) return "skipped: exhausted";
-  if (candidate.accountId === input.protect?.accountId)
-    return "skipped: reserved for the first mate";
+  if (candidate.accountId === input.protect?.accountId) return "skipped: reserved for the GM";
   return "eligible";
 }
 
@@ -292,9 +291,7 @@ function choose(input: AccountSelectionInput): Omit<AccountSelectionDecision, "c
   const alternatives = live.filter((candidate) => candidate.accountId !== protectedId);
   const flagship = live.find((candidate) => candidate.accountId === protectedId);
   if (flagship && alternatives.length === 0) {
-    reasons.push(
-      `picked ${flagship.label}: reserved for the first mate, but it is the only candidate`,
-    );
+    reasons.push(`picked ${flagship.label}: reserved for the GM, but it is the only candidate`);
     return { accountId: flagship.accountId, reasons };
   }
   if (flagship) {
@@ -303,9 +300,7 @@ function choose(input: AccountSelectionInput): Omit<AccountSelectionDecision, "c
       typeof flagship.effectivePercentRemaining === "number"
         ? `${Math.round(flagship.effectivePercentRemaining)}% left`
         : "quota unknown";
-    reasons.push(
-      `skipped ${flagship.label}: reserved for the first mate (floor ${floor}%, ${remaining})`,
-    );
+    reasons.push(`skipped ${flagship.label}: reserved for the GM (floor ${floor}%, ${remaining})`);
   }
 
   const measured = alternatives.filter(

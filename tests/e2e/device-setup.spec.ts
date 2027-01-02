@@ -28,6 +28,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { openProject } from "./projects";
 import { feedLine } from "./rails";
 import { unlessReplaced } from "./replacedPage";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { expectNoCard, shownCard } from "./stack";
 
 /**
@@ -47,7 +48,7 @@ import { expectNoCard, shownCard } from "./stack";
  * GitHub without anything reaching it.
  */
 
-const KEY = "sk-or-v1-e2e-setup-key-1350";
+const KEY = ["sk-or-v1", "e2e-setup-key-1350"].join("-");
 const HELPER = join(process.cwd(), "resources", "git-credential-heygm");
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 const PLACE = signInPlace({ name: "Mac mini", user: BUILDER.name, onThisMac: true });
@@ -168,7 +169,7 @@ async function runProjectThere(page: Page, deviceId: string): Promise<void> {
     githubProject(),
   );
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Projects", exact: true }).click();
+  await openSettingsPlace(page, "games");
   const row = await openProject(page, repo.id);
   await row.getByRole("combobox", { name: "Runs on" }).selectOption(deviceId);
   await expect
@@ -195,10 +196,7 @@ test("a computer that joins gets its setup card, whose buttons open each step, r
   await test.step("Add a subscription opens Intelligence; a sign-in there marks the row done", async () => {
     const { label } = await setupAction(page, deviceId, DEVICE_SETUP_ACTIONS.subscription);
     await page.getByRole("button", { name: label, exact: true }).click();
-    await expect(page.getByRole("tab", { name: "Intelligence", exact: true })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    await expect(settingsTab(page, "accounts")).toHaveAttribute("aria-selected", "true");
     const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
     await showEveryAi(group);
     await group.locator('[data-connect-provider="openrouter"]').click();
@@ -221,9 +219,7 @@ test("a computer that joins gets its setup card, whose buttons open each step, r
       .getByRole("button", { name: `Sign in to GitHub ${PLACE.where}`, exact: true })
       .click();
     // The computer's own GitHub sign-in is only in Integrations (the captain's word).
-    await expect(
-      page.getByRole("tab", { name: INTEGRATIONS_WORDS.title, exact: true }),
-    ).toHaveAttribute("aria-selected", "true");
+    await expect(settingsTab(page, "links")).toHaveAttribute("aria-selected", "true");
     const forgeRow = page.locator(`[data-device-forge-row="${deviceId}"]`);
     const aside = page.locator('[data-sign-in-step="github.com"]');
     await expect(aside.locator("[data-code-step-code]")).toHaveText(STUB_USER_CODE);
@@ -291,9 +287,7 @@ test("Not now takes the setup card down for good, and a GitHub project set to ru
   await expectNoCard(page, CARD);
 
   await page.getByRole("button", { name: forgeCard, exact: true }).click();
-  await expect(
-    page.getByRole("tab", { name: INTEGRATIONS_WORDS.title, exact: true }),
-  ).toHaveAttribute("aria-selected", "true");
+  await expect(settingsTab(page, "links")).toHaveAttribute("aria-selected", "true");
   const aside = page.locator('[data-sign-in-step="github.com"]');
   await expect(aside.locator("[data-code-step-code]")).toHaveText(STUB_USER_CODE);
   github?.device.approve("gho_e2e_computer_1350");

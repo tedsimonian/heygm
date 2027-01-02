@@ -398,7 +398,7 @@ export type HeldCommands = {
  */
 // i18n-exempt: served to a crewmate's model in English
 export const READER_RECORD_REFUSAL =
-  "An unsafe data reader cannot read the task record or the captain's conversation with the first mate, since words anyone can write reach it. Ask the first mate with heygm-task-axi report --needs-firstmate for each fact you need; your own report, progress and followup still pass.";
+  "An unsafe data reader cannot read the task record or the user's conversation with the GM, since words anyone can write reach it. Ask the GM with heygm-task-axi report --needs-firstmate for each fact you need; your own report, progress and followup still pass.";
 
 /** The reads an unsafe data reader's command tool refuses, by tool. */
 export const READER_RECORD_REFUSALS: Readonly<Record<string, string>> = {

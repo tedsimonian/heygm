@@ -142,14 +142,18 @@ Lists only ever grow by a suggestion, so using one never drops the person's own 
 
 ## The writing model
 
-Settings → Intelligence, "Story writing model", picks any connected model that can write.
+Settings → Intelligence, "Story writing model", picks any connected model that can write, listed under the company its account is with.
 With no pick, HeyGM uses the strongest slotted model below the costliest slot.
 
 "Pick by a blind test", there and under Help me write, lets the person judge with their own eyes (`src/renderer/src/story/Taste.tsx`).
 They say what moment to write and tick two to four connected models, and each writes that moment once with the pages it touches, a page still waiting for approval marked as a draft.
 The texts come back in a random order, with no name in the window's text or labels until the person picks one; the pick becomes the writing model.
 A model that gives no text is named as missing, never replaced by another, and one text alone is not shown, since there is nothing to compare it with.
-A wish typed in Help me write starts the test, and both boxes keep their words while the window runs (`typed.ts`); leaving the test goes back to where it was opened, Help me write or Settings.
+A wish typed in Help me write starts the test,
+and both boxes keep their words,
+also while the window is closed (`typed.ts`);
+leaving the test goes back to where it was opened,
+Help me write or Settings.
 
 A picked model that is not connected is never replaced by another, since the voice is what was picked: the Story screen says so and asks for nothing.
 

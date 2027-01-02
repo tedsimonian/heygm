@@ -141,7 +141,7 @@ export type BedrockClaudeSetup = {
  */
 export const CLAUDE_BYPASS_WITHHELD_TEXT =
   // i18n-exempt: served to the first mate, which words it for the captain.
-  "A Claude Code policy on this computer or in its Claude organization turns permission bypass off, and the client would not run in its auto mode either, so each of this crewmate's commands and edits would wait for a yes HeyGM cannot give. Its turn stopped. It can go on once an administrator of that policy allows permission bypass or auto mode, or on a model that is not Claude";
+  "A Claude Code policy on this computer or in its Claude organization turns permission bypass off, and the client would not run in its auto mode either, so each of this helper's commands and edits would wait for a yes HeyGM cannot give. Its turn stopped. It can go on once an administrator of that policy allows permission bypass or auto mode, or on a model that is not Claude";
 
 /**
  * Why a Claude crewmate's turn stopped when a policy the read before its
@@ -152,7 +152,7 @@ export const CLAUDE_BYPASS_WITHHELD_TEXT =
  */
 export const CLAUDE_BYPASS_TURNED_OFF_TEXT =
   // i18n-exempt: served to the first mate, which words it for the captain.
-  "A Claude Code policy in this computer's Claude organization turned permission bypass off after this crewmate's Claude client started, and the client would not move to its auto mode, so its turn stopped. Its next turn starts a client that asks for the mode that policy allows";
+  "A Claude Code policy in this computer's Claude organization turned permission bypass off after this helper's Claude client started, and the client would not move to its auto mode, so its turn stopped. Its next turn starts a client that asks for the mode that policy allows";
 
 /**
  * The shared admission check for home and placed Claude work, for the

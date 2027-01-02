@@ -78,7 +78,7 @@ export const CONVERSATION_TOOL = crewmateTool({
   label: "Conversation",
   description:
     // i18n-exempt: served to the crew in English
-    "Page the captain's own messages to the first mate, their card button presses and the lines they typed under cards, in a past window, newest first.",
+    "Page the user's own messages to the GM, their card button presses and the lines they typed under cards, in a past window, newest first.",
   parameters: Type.Object({
     since: Type.Optional(
       // i18n-exempt: served to the crew in English

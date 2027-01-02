@@ -37,7 +37,7 @@ const checklist = [
   ),
   ...["en", "de", "es", "fr", "ja", "ko", "pt-BR", "zh-CN"].flatMap((language) =>
     ["devices", "remote-access", "phone", "settings", "security", "pairing"].map(
-      (page) => `docs-site/src/content/docs/${language}/${page}.md`,
+      (page) => `website/src/content/docs/${language}/${page}.md`,
     ),
   ),
   ...[
@@ -181,7 +181,7 @@ const record = (overrides: Partial<LiveValidation> = {}): LiveValidation =>
 
 const facts = (overrides: Partial<ReviewBriefFacts> = {}): ReviewBriefFacts => ({
   builderTitle: "Add a switch that stops every remote connection",
-  branch: "inf/remote-off-switch",
+  branch: "heygm/remote-off-switch",
   headSha: HEAD,
   changedFiles: checklist,
   builderReport:
@@ -325,7 +325,7 @@ describe("renderReviewHandoff", () => {
   it("serves the constraints and delivery note a review was started with again when they changed, and names them left out when not (#564)", () => {
     const ask =
       "On any card you raise, show what src/meter.ts looks like today on the default branch before the first question.";
-    const note = "The captain wants today's file on the card.";
+    const note = "The user wants today's file on the card.";
     const started = {
       ...intent,
       constraints: [{ kind: "free" as const, text: ask }],

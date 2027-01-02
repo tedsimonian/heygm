@@ -326,7 +326,7 @@ describe("the native gate on an affected request", () => {
     "package.json",
     "pnpm-lock.yaml",
     "scripts/generate-phone-theme.ts",
-  ])("honors the captain's narrower lane by skipping %s alone", (path) => {
+  ])("honors the user's narrower lane by skipping %s alone", (path) => {
     expect(eligible(phoneDecision([path]).run)).toBe("false");
   });
   // INF-496 (captain: "Skip it too: the phone still sees only a number"): the phone sees
@@ -1218,7 +1218,7 @@ describe("a phone request's last pass", () => {
 
   it("looks for the last pass on a branch, never on main, before the chooser reads it", () => {
     const branch = {
-      github: { event_name: "workflow_dispatch", ref: "refs/heads/inf/a-change" },
+      github: { event_name: "workflow_dispatch", ref: "refs/heads/heygm/a-change" },
       inputs: { affected: true, evidence_run: "" },
     };
     expect(holds(condition(find), branch)).toBe(true);

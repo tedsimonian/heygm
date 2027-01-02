@@ -74,7 +74,7 @@ function project(changes: number) {
       ...files.map(([path, text]) => `M 100644 inline ${path}\n${data(text)}`),
       "\n",
     ].join("");
-  const branch = (i: number) => `inf/change-${i}`;
+  const branch = (i: number) => `heygm/change-${i}`;
   // Held changes are 0 to HELD - 1; each clashing change, first in the waiting line, edits one's file.
   const fileOf = (i: number) => (i >= HELD && i - HELD < CLASHING ? i - HELD : i);
   const stream = [
@@ -250,7 +250,7 @@ export async function measureBatches(line: number, gitStarts: () => number): Pro
     await idle();
     const arrivals = since(before);
     saves.mockRestore();
-    if (ahead === undefined) throw new Error("The crewmate's write was never saved");
+    if (ahead === undefined) throw new Error("The helper's write was never saved");
     if (batches.record(REPO).line.length !== line)
       throw new Error(`${batches.record(REPO).line.length} of ${line} changes wait in line`);
 

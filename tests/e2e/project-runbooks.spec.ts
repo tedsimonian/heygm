@@ -15,6 +15,7 @@ import { heroShot, regionShot } from "./pictures";
 import { servedInstructions } from "./providerRequest";
 import { feedLine } from "./rails";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -95,7 +96,7 @@ test("a project's own runbook arrives off and turns on only through its add card
     expect((await book())?.enabled).toBe(false);
 
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+    await openSettingsPlace(page, "guides");
     await resizeWindow(at.app, page, { width: 1280, height: 900 });
     const group = page.locator('[data-runbooks-group="projects"]');
     const row = settingRow(page, `runbook-${id}`);
@@ -123,7 +124,7 @@ test("a project's own runbook arrives off and turns on only through its add card
     await expectNoCard(page, title);
     await expect(feedLine(page, runbookAddedLine("Release", "harbour", undefined))).toBeVisible();
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+    await openSettingsPlace(page, "guides");
     await expect(control).toHaveAttribute("aria-checked", "true");
     await regionShot(group, testInfo.outputPath("project-runbooks-on.png"));
     const evidence =
@@ -153,7 +154,7 @@ test("a project's own runbook arrives off and turns on only through its add card
       .toBe(changed);
     expect((await book())?.project?.commit).toBe(source.head);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+    await openSettingsPlace(page, "guides");
     const waiting = row.locator("[data-runbook-waiting]");
     await expect(waiting).toContainText(
       m.settingsRunbooksProjectWaiting({ commit: changed.slice(0, 7) }),

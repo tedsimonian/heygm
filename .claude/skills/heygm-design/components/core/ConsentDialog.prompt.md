@@ -1,6 +1,6 @@
 The one dialog that asks the person to agree before something is shared with or charged by someone other than the models they already use.
-Besides the custom API connection's own dialog, it is the only modal Settings opens: every other form there stays inline (`AddProject.prompt.md`).
-Every consent takes this dialog, whatever asks for it: turning on a decision model that is reached with the person's own key (Jev or Gemini Decision 1, with its key field inside), picking a decision model from a provider such as OpenRouter or OpenCode Go, and turning on a use whose answering model was approved on an older screen (`docs/decision-models.md`, "The uses").
+Besides the custom API connection's own dialog, it is the only modal Settings opens: every other form there stays inline (`../projects/AddProject`).
+Every consent takes this dialog, whatever asks for it: turning on a decision model reached with the person's own key, with its key field inside, or one from a provider such as OpenRouter; turning on a decision use or a live voice; an administrator's command on another computer; and a paired device that asks for a yes at this computer.
 
 **The surface.**
 The modal-level surface command search and the picture viewer use: `--bg-0` at 80% under `--blur-overlay`, over the whole window.
@@ -31,7 +31,7 @@ The card's title says the act ("Add Studio workflows?", "Add the PR checks panel
 A runbook's description leads, then the rows: From (the author, then the whole source in mono on its own line at `--text-sm` / `--fg-3`, a folder's own name lit in `--fg-1`), Reaches, Turns off (only when it replaces a built-in) and Shows a panel or Shows panels, one value for each panel: its name, then one `--text-sm` line for each thing it may do.
 A panel's own card has From, Reads, Uses, Moves and Changes, the settings it may change, one value each.
 Labels sit in a column of their own at `--text-sm` / `--fg-3`, values at `--fg-2` with names at weight 500 in `--fg-1`, baseline aligned, `--space-2` between rows and `--space-4` between the columns.
-Under the rows one quiet line at `--text-sm` / `--fg-3` says what holds for every panel once: it runs no code of its own and sends nothing off this computer.
+Under the rows one quiet line at `--text-sm` / `--fg-3` says once what holds for every panel: it runs no code of its own in the app and sends nothing off this computer, except through the integrations it uses.
 Every permission stays in the open in plain words; the exact names, each integration's rule and reason, the moves and settings fine print and what a panel keeps fold under a borderless Full details, with a `h6` per panel on a runbook's card.
 
 ```jsx

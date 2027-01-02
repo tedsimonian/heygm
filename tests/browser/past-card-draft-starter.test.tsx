@@ -18,7 +18,7 @@ import { openSize, openWindow } from "./window";
 const ID = "past-draft-starter";
 const TITLE = "Answered card with a feedback starter";
 const WORDS = "Feedback on this plan:";
-const BODY = `<p>Which plan should the crew build?</p>
+const BODY = `<p>Which plan should the helpers build?</p>
 <p><button type="button" data-inf-action="approve">Approve and build</button></p>
 <p><button type="button" data-inf-draft="${WORDS}">Write feedback</button></p>`;
 

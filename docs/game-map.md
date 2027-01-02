@@ -3,7 +3,7 @@
 A game map is one file in a game's own folder, `.heygm/game-map.json`, that says how to open the game, how HeyGM checks it and what a player can do.
 Each step is a plain command, so any engine fits, and a game with no engine too.
 HeyGM runs the map's checks itself on the exact version a crewmate offers, before its merge card goes up, so the result is a fact the app saw and never a crewmate's word.
-A project with no map is delivered as before.
+A game with no map gets the basic check below, and a project that is not a game is delivered as before.
 
 ## The file
 
@@ -46,6 +46,42 @@ a plan that passes either way answers could not tell.
 A failed play goes back to the crewmate with each failed check and the folder of its pictures.
 A plan that is missing, is not JSON or cannot be played fails, since only the crewmate can mend it.
 
+## A game with no map
+
+A project is a game when `GameNotebook.look` finds its path, its vision page or its notebook.
+With no map, HeyGM checks the offered version itself, for every job on the game, small ones and the first version included (`src/core/factory/basicCheck.ts`).
+It spends no tokens, asks nobody anything and needs nothing from the project.
+
+HeyGM finds the game's page the way **Play** does (`pageIn`, `src/core/game/gamePlay.ts`) and watches it for 5 seconds in the playtester's hidden page (`Playtests.watch`, `docs/playtest.md`).
+Each thing it looks for is a row of its own (`BASIC_CHECKS`), and the card words each in the person's language:
+
+| Row | Passes when |
+|---|---|
+| `opens` | A picture comes within 20 seconds, and the game is still open at the end |
+| `answers` | The page never stops answering; a picture that stands still is no freeze, since a title does too |
+| `shows` | The picture at the end is more than one color |
+| `clean-log` | The game's log names no error, a missing file of its own included |
+| `own-files` | The game asked for nothing from the internet |
+
+It presses no key and claims nothing about the controls, so there is no second play with the keys left out.
+A failure goes back to the helper as a map's failed check does, with the folder of the picture and the log.
+Where the game asked for something from the internet other than Google's letters,
+or drew with WebGL on a computer without a graphics card,
+an error or an empty picture reads as could not tell,
+because the hidden page may be the reason.
+
+A game HeyGM cannot open reads **not checked** on the card, with the reason in the open (`BasicOutcome`), and holds nothing:
+
+- no committed page to open, as for a game made with an engine, or a page git ignores, which was built nobody knows when;
+- its files are on another computer;
+- this copy of the app has no page to open it in.
+
+A helper on a game with no map is told once, at its merge card, to add one with the `game-map` skill, together with a check for its own change (`delivery.gameMapAsked`).
+Its next call goes on, with a map or without, and the user's own words for `game-check` pass it too.
+A plain small job and the job that makes the first version never hear it, nor does a helper whose Game craft runbook is off.
+
+A plain small job's helper knows of no merge card, so the app waits for its whole check, however long, and the GM reads a failure with the helper's report (`src/core/orchestrator/plainWork.ts`).
+
 ## The four answers
 
 | Answer | When |
@@ -63,13 +99,18 @@ A run whose checks changed files the game tracks is thrown away, since its resul
 
 The result is the task's `delivery.gameCheck`, bound to its commit.
 The soft hold `game-check` (`docs/delivery-rigor.md`,
-"The holds") refuses a merge card,
+"The holds") refuses a game's merge card,
 from `show_merge_card` and `emit_card` alike,
 and a merge at the click,
 while that exact version has no result or a failed one (`gameCheckRefusal`,
 `src/core/factory/gameCheckWords.ts`).
 The user's own words pass it, as they pass the other soft holds.
 "Could not tell" and "not tested" hold nothing: the card's fact strip shows them as a warning, with each check on rest, and the person decides.
+
+## After the checks
+
+A version of a game with a vision page is then read by the judge (`docs/game-judge.md`), which holds nothing.
+The task keeps how each version it offered fared in `delivery.gameVersions`.
 
 ## Not covered
 

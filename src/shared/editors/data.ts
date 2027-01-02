@@ -190,6 +190,24 @@ export function editsBetween(
   return [{ at, was, now }];
 }
 
+/**
+ * The same edits, each first naming the list record it is inside. A place in a
+ * list is a number, and a record a helper put in front moves every number on:
+ * without the name, an edit could land in a neighbor that holds the same value.
+ */
+export function namedEdits(was: JsonObject, now: JsonObject): EditorEdit[] {
+  const edits = editsBetween(was, now);
+  const names = new Map<string, EditorEdit>();
+  for (const { at } of edits)
+    for (let n = 1; n < at.length; n++) {
+      const record = valueAt(was, at.slice(0, n));
+      if (!namesItself(record) || !Array.isArray(valueAt(was, at.slice(0, n - 1)))) continue;
+      const id = [...at.slice(0, n), "id"];
+      names.set(id.join("/"), { at: id, was: record.id, now: record.id });
+    }
+  return [...names.values(), ...edits];
+}
+
 /** The data with every edit in, or null when one no longer finds what the person saw. */
 export function withEdits(data: JsonObject, edits: readonly EditorEdit[]): JsonObject | null {
   let next: Json = data;

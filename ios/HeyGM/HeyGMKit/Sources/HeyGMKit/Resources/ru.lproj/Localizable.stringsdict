@@ -974,13 +974,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@, действие %3$@, по её правилу в разделе Настройки → Интеграции.</string>
+      <string>%2$@, действие %3$@, по её правилу в разделе Настройки → Игры и инструменты.</string>
       <key>few</key>
-      <string>%2$@, действия %3$@, по её правилу в разделе Настройки → Интеграции.</string>
+      <string>%2$@, действия %3$@, по её правилу в разделе Настройки → Игры и инструменты.</string>
       <key>many</key>
-      <string>%2$@, действия %3$@, по её правилу в разделе Настройки → Интеграции.</string>
+      <string>%2$@, действия %3$@, по её правилу в разделе Настройки → Игры и инструменты.</string>
       <key>other</key>
-      <string>%2$@, действия %3$@, по её правилу в разделе Настройки → Интеграции.</string>
+      <string>%2$@, действия %3$@, по её правилу в разделе Настройки → Игры и инструменты.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -1683,6 +1683,46 @@
       <string>%1$ld строки</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld место стоит проверить</string>
+      <key>few</key>
+      <string>%1$ld места стоит проверить</string>
+      <key>many</key>
+      <string>%1$ld мест стоит проверить</string>
+      <key>other</key>
+      <string>%1$ld места стоит проверить</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Изменение %2$@ затронет ещё %1$ld вещь.</string>
+      <key>few</key>
+      <string>Изменение %2$@ затронет ещё %1$ld вещи.</string>
+      <key>many</key>
+      <string>Изменение %2$@ затронет ещё %1$ld вещей.</string>
+      <key>other</key>
+      <string>Изменение %2$@ затронет ещё %1$ld вещи.</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2201,6 +2241,46 @@
       <string>Добавлено %1$ld путей к файлам в виде текста</string>
       <key>other</key>
       <string>Добавлено %1$ld пути к файлам в виде текста</string>
+    </dict>
+  </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld игрок</string>
+      <key>few</key>
+      <string>%1$ld игрока</string>
+      <key>many</key>
+      <string>%1$ld игроков</string>
+      <key>other</key>
+      <string>%1$ld игрока</string>
+    </dict>
+  </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Судья нашёл, что %1$ld часть нарушает эту строку вашего видения. Я могу добавить проверку, которая в следующий раз найдёт это сама.</string>
+      <key>few</key>
+      <string>Судья нашёл, что %1$ld части нарушают эту строку вашего видения. Я могу добавить проверку, которая в следующий раз найдёт это сама.</string>
+      <key>many</key>
+      <string>Судья нашёл, что %1$ld частей нарушают эту строку вашего видения. Я могу добавить проверку, которая в следующий раз найдёт это сама.</string>
+      <key>other</key>
+      <string>Судья нашёл, что %1$ld части нарушают эту строку вашего видения. Я могу добавить проверку, которая в следующий раз найдёт это сама.</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -3563,6 +3643,26 @@
       <string>%1$ld в работе</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Как вы хотите делать эту %1$ld часть?</string>
+      <key>few</key>
+      <string>Как вы хотите делать эти %1$ld части?</string>
+      <key>many</key>
+      <string>Как вы хотите делать эти %1$ld частей?</string>
+      <key>other</key>
+      <string>Как вы хотите делать эти %1$ld части?</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3914,13 +4014,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>В его файлах есть %1$ld панель. Она появится выключенной; включить её можно в Настройках, в разделе «Панели».</string>
+      <string>В его файлах есть %1$ld панель. Она появится выключенной; включить её можно в Настройках, в разделе «Вид и звук».</string>
       <key>few</key>
-      <string>В его файлах есть %1$ld панели. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Панели».</string>
+      <string>В его файлах есть %1$ld панели. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Вид и звук».</string>
       <key>many</key>
-      <string>В его файлах есть %1$ld панелей. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Панели».</string>
+      <string>В его файлах есть %1$ld панелей. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Вид и звук».</string>
       <key>other</key>
-      <string>В его файлах есть %1$ld панели. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Панели».</string>
+      <string>В его файлах есть %1$ld панели. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Вид и звук».</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -3934,13 +4034,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>В его файлах есть %1$ld руководство. Оно появится выключенным; включить его можно в Настройках, в разделе «Руководства».</string>
+      <string>В его файлах есть %1$ld руководство. Оно появится выключенным; включить его можно в Настройках, в разделе «GM и помощники».</string>
       <key>few</key>
-      <string>В его файлах есть %1$ld руководства. Они появятся выключенными; включить каждое можно в Настройках, в разделе «Руководства».</string>
+      <string>В его файлах есть %1$ld руководства. Они появятся выключенными; включить каждое можно в Настройках, в разделе «GM и помощники».</string>
       <key>many</key>
-      <string>В его файлах есть %1$ld руководств. Они появятся выключенными; включить каждое можно в Настройках, в разделе «Руководства».</string>
+      <string>В его файлах есть %1$ld руководств. Они появятся выключенными; включить каждое можно в Настройках, в разделе «GM и помощники».</string>
       <key>other</key>
-      <string>В его файлах есть %1$ld руководства. Они появятся выключенными; включить каждое можно в Настройках, в разделе «Руководства».</string>
+      <string>В его файлах есть %1$ld руководства. Они появятся выключенными; включить каждое можно в Настройках, в разделе «GM и помощники».</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -4814,13 +4914,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>На вашем компьютере повторяет только это чтение, до %1$ld раза. Остановить его можно в разделе Настройки → Секреты.</string>
+      <string>На вашем компьютере повторяет только это чтение, до %1$ld раза. Остановить его можно в разделе Настройки → Приватность и данные.</string>
       <key>few</key>
-      <string>На вашем компьютере повторяет только это чтение, до %1$ld раз. Остановить его можно в разделе Настройки → Секреты.</string>
+      <string>На вашем компьютере повторяет только это чтение, до %1$ld раз. Остановить его можно в разделе Настройки → Приватность и данные.</string>
       <key>many</key>
-      <string>На вашем компьютере повторяет только это чтение, до %1$ld раз. Остановить его можно в разделе Настройки → Секреты.</string>
+      <string>На вашем компьютере повторяет только это чтение, до %1$ld раз. Остановить его можно в разделе Настройки → Приватность и данные.</string>
       <key>other</key>
-      <string>На вашем компьютере повторяет только это чтение, до %1$ld раз. Остановить его можно в разделе Настройки → Секреты.</string>
+      <string>На вашем компьютере повторяет только это чтение, до %1$ld раз. Остановить его можно в разделе Настройки → Приватность и данные.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>
@@ -6521,6 +6621,26 @@
       <string>%1$ld мин</string>
       <key>other</key>
       <string>%1$ld мин</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>посмотрите %1$ld строку</string>
+      <key>few</key>
+      <string>посмотрите %1$ld строки</string>
+      <key>many</key>
+      <string>посмотрите %1$ld строк</string>
+      <key>other</key>
+      <string>посмотрите %1$ld строки</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

@@ -71,7 +71,7 @@ export function clusterFixture(
         worktreeDir,
         deviceId: ids[m],
         sessionFile: ids[m] ? `placed-${m}-${i}.jsonl` : undefined,
-        outcome: "Waiting for the captain.",
+        outcome: "Waiting for the user.",
         ...facts?.(m, i),
       });
     }

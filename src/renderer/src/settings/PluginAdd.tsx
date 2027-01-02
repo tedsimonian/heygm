@@ -42,7 +42,7 @@ export function PluginAdd() {
         <form
           data-plugin-add=""
           onSubmit={(event) => void check(event)}
-          style={{ display: "grid", gap: ROW_GAP }}
+          style={{ display: "grid", gap: ROW_GAP, flexBasis: "100%" }}
         >
           <div style={{ display: "flex", gap: ROW_GAP, alignItems: "center" }}>
             <div style={{ flex: 1, minWidth: 0 }}>

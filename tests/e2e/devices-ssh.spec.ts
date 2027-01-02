@@ -13,6 +13,7 @@ import { SSH_SERVER_AVAILABLE } from "../helpers/sshServer";
 import { STAND_IN_JOINED, standInProgram } from "../helpers/standInFirstmate";
 import {
   addByAddress,
+  addDevice,
   linkInTab,
   moveThisMac,
   openDevices,
@@ -216,7 +217,7 @@ test("a Mac a command added that macOS holds on the local network: Devices says 
   const runs: HelperRun[] = [];
   try {
     await openDevices(app.page);
-    await app.page.locator('[data-device-add="mac"]').click();
+    await addDevice(app.page, "mac");
     await app.page.getByRole("button", { name: "Run a command there", exact: true }).click();
     const command = (await linkInTab(app.page).textContent()) ?? "";
     const link = command.slice(

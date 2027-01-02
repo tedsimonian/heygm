@@ -32,7 +32,7 @@ const OPEN_ROWS = 6;
 
 /**
  * A card's files for the captain (docs/card-authoring.md, "Files for the
- * captain"; the design skill's ResponseCard, "Files for the captain"): one
+ * captain"; the design skill's ResponseCard, "Files for the person"): one
  * row of host chrome per file between the body and the buttons - its name,
  * its size and Save, and on a merge card what the file is beside the
  * version it offers. The card holds only a reference: Save asks this

@@ -522,6 +522,8 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       if (form.page === undefined) return;
       if (form.on) showPage(data.page, data.focus === true);
       else form.page = data.page;
+    } else if (data.type === "part") {
+      if (form.on) showPart(data.part);
     } else if (data.type === "fill") {
       // Another window's change to the draft: applied to the body on screen.
       if (form.on && !form.locked && Array.isArray(data.answers)) fillForm(data.answers, true);
@@ -1088,4 +1090,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-uoKi1RkTgI+CRLJPfabyf95YFl71x8b1GLZyQYzl3v4=";
+export const FRAME_BRIDGE_SHA256 = "sha256-P4ndMskgpNhnfaWYgHf9NLRyiNyLA4Yz5Ev1SPPwptA=";

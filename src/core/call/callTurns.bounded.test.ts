@@ -95,7 +95,7 @@ const ALPHABET: Step[] = [
     },
   },
   {
-    name: "captain cuts in",
+    name: "user cuts in",
     after: 100,
     events: (run, at) => {
       const reply = run.reply;

@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "remove-old-merge-study",
+      "reason": "Repo rule: removes the original team's offline research on which AI model should judge merges; the scorer for the shipped merge question stays and nothing in the app changes."
+    }
+  ]
+}

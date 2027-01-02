@@ -46,9 +46,9 @@ export const MOCK_FARES_BUTTON = "View search";
 export const MOCK_FARES_ASKED_REPORT = "I compared three fares and asked which one to prepare.";
 export const MOCK_AIRLINE_SIGN_IN_TITLE = "Sign in to Aurora Air to hold the fare";
 export const MOCK_AIRLINE_SIGN_IN_ACTION = BROWSER_SIGN_IN_STEP;
-export const MOCK_AIRLINE_SIGN_IN_REPORT = "I asked the captain to sign in to Aurora Air.";
+export const MOCK_AIRLINE_SIGN_IN_REPORT = "I asked the user to sign in to Aurora Air.";
 export const MOCK_SIGN_IN_CLOSED_REPORT =
-  "The captain closed my sign-in request without choosing; my browser stays paused on the sign-in for the captain.";
+  "The user closed my sign-in request without choosing; my browser stays paused on the sign-in for the user.";
 export const MOCK_REVIEW_PAY_ACTION = BROWSER_PAY_STEP;
 export const MOCK_REVIEW_STOP_ACTION = "Stop here";
 export const MOCK_REVIEW_REPORT_PREFIX = "I prepared the booking and stopped before paying.";
@@ -337,7 +337,7 @@ export const MOCK_LOST_SAID = {
   restart: "After the restart my browser was gone:",
 } as const;
 export const MOCK_LOST_ASKED_AGAIN_REPORT =
-  "My browser was gone when the captain chose to check, so I opened My bookings again and asked anew.";
+  "My browser was gone when the user chose to check, so I opened My bookings again and asked anew.";
 export const unknownCardTitle = (site: string): string => `The payment on ${site} is unknown`;
 
 function unknownCard(site: string, id: string, lead: string): ScriptedCall {
@@ -473,8 +473,8 @@ function taskBrowserLostStep(body: string): ScriptedCall[] | undefined {
  * Every value it reports is read off the tool results.
  */
 export const TASK_BROWSER_UNPAID_MARKER = "prepare the Lisbon payment at ";
-export const MOCK_UNPAID_ASKED_REPORT = "I prepared the payment for the captain to make.";
-export const MOCK_UNPAID_REPORT_PREFIX = "The captain handed the payment page back unpaid.";
+export const MOCK_UNPAID_ASKED_REPORT = "I prepared the payment for the user to make.";
+export const MOCK_UNPAID_REPORT_PREFIX = "The user handed the payment page back unpaid.";
 export const MOCK_UNPAID_PICTURE = "unpaid-payment";
 /** The card fields the crewmate reads after the return, by their labels on the page. */
 export const MOCK_UNPAID_FIELDS = ["Card number", "Expiry", "Security code"] as const;

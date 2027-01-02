@@ -76,7 +76,7 @@ const repo: PanelBatchRepo = {
     change(
       6,
       "INF-15617",
-      "feat(forge): seal code-host sign-ins for the computer a first mate moves away from",
+      "feat(forge): seal code-host sign-ins for the computer a GM moves away from",
       {
         practice: "fits",
       },

@@ -11,7 +11,7 @@ import { AwakeHold, type AwakePort } from "./stayAwake";
  * again each local quarter hour only while the answer depends on the time;
  * none, unsure or a failure keeps the default of staying awake plugged in.
  */
-const NIGHTS = "Let my MacBook sleep after 10 PM, even when the crew is still working.";
+const NIGHTS = "Let my MacBook sleep after 10 PM, even when the helpers are still working.";
 const MERGES = "Always squash pull requests when merging.";
 
 const input = (directions: readonly string[]): AwakeChoiceInput => ({

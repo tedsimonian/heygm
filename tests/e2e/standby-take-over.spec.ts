@@ -294,7 +294,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
       stream: readStandbyState(miniDir).stream,
       seq: readStandbyState(miniDir).seq,
     });
-    if (!studio) throw new Error("The work mode never started the first mate.");
+    if (!studio) throw new Error("The work mode never started the GM.");
     const home = await studio;
     // Its work mode's run ends once the first mate there took its work over
     // (docs/devices.md, "The work already there"), so Mac Studio is one device.

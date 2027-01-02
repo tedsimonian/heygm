@@ -370,10 +370,10 @@
   "storyWriteTitle": "ひとつの場所にすべて書く",
   "storyWriterAuto": "HeyGM が選ぶ",
   "storyWriterAutoNow": "HeyGM が選ぶ（現在は {model}）",
-  "storyWriterDescription": "物語を書くのを手伝い、矛盾を探す AI モデルです。モデルによって文章の雰囲気が違うので、いくつか試してください。承認するまでは、書かれたものはすべて提案です。",
+  "storyWriterDescription": "書くのを手伝い、食い違いを探します。書いた言葉は、あなたが承認するまで提案のままです。",
   "storyWriterGone": "{model}（未接続）",
   "storyWriterNow": "{model} が書きます。設定で変更できます。",
   "storyWriterSaveFailed": "モデルを保存できませんでした。もう一度試してください。",
-  "storyWriterTitle": "物語を書くモデル",
+  "storyWriterTitle": "ストーリーの文章を書くモデル",
   "storyYes": "はい"
 }

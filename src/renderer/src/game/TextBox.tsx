@@ -114,6 +114,9 @@ export function TextBox({
         }
       : undefined;
   const drop = useFileDrop(intake);
+  const attach = intake && <AddFilesButton intake={intake} size={40} label={m.gameAttach()} />;
+  // A big box gives its words the whole width, with the buttons in a row under them.
+  const big = rows >= 3;
   return (
     <div
       className="fm-game-box"
@@ -121,9 +124,9 @@ export function TextBox({
       data-drop={drop.over ? "over" : undefined}
       {...drop.handlers}
     >
-      <div className="fm-game-box-row">
+      <div className="fm-game-box-row" data-big={big || undefined}>
         {intake && picker.input}
-        {intake && <AddFilesButton intake={intake} size={40} label={m.gameAttach()} />}
+        {!big && attach}
         <textarea
           ref={field}
           id={id}
@@ -158,6 +161,7 @@ export function TextBox({
             else event.currentTarget.form?.requestSubmit();
           }}
         />
+        {big && attach}
         {canTalk && !onCall && !dictation.recording && (
           <IconButton
             label={m.gameSpeak()}

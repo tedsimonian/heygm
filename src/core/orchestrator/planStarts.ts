@@ -36,7 +36,10 @@ export { keepPlanSteps } from "../tasks/planSteps";
  * call never came.
  */
 export type PlanStartHost = {
-  options: Pick<CrewSupervisorOptions, "tasks" | "repos" | "gameNotebook" | "gamePlanApproved">;
+  options: Pick<
+    CrewSupervisorOptions,
+    "tasks" | "repos" | "gameNotebook" | "gamePlanApproved" | "keepBuilding"
+  >;
   cards: Pick<CardService, "newestResolutionForTask" | "holdStepsForTurn">;
   intake: Pick<TaskIntake, "plan" | "announcePlanned" | "closeUnhandled" | "dropTask">;
   /** The captain's pending Starts (`HostOps.pendingStarts`), and ending one without a start. */
@@ -64,7 +67,7 @@ export function refuseStepWhen(actions: readonly RequiredAction[] | undefined): 
   const conditional = actions?.find((step) => step.when);
   if (conditional)
     throw new CardRefusedError(
-      `Card refused: step ${conditional.id} carries when, which only a plan card's step takes, since only start_plan reads the captain's answers. Leave when out of a merge card's required actions.`,
+      `Card refused: step ${conditional.id} carries when, which only a plan card's step takes, since only start_plan reads the user's answers. Leave when out of a merge card's required actions.`,
       "shape",
       "a step's when on a task that is not an answer",
     );
@@ -244,6 +247,8 @@ export function startApprovedPlan(
       standing: TaskRecord[];
       /** Each part's or step's event watch as made: ok, or why it waits only on its other waits. */
       watched: { id: string; ok: boolean; text: string }[];
+      /** The games whose parts follow each other, on the answer the card brought. */
+      keepsBuilding?: string[];
     })
   | { refused: string } {
   const offer = host.options.tasks.get(planId)?.delivery?.requiredActionOffer;
@@ -304,8 +309,14 @@ export function startApprovedPlan(
   const replaced = parts.length
     ? open.filter((task) => host.pendingStarts.has(task.id) && giveWay(host, task, parts))
     : [];
+  const keepsBuilding: string[] = [];
   for (const repoId of new Set(parts.map((part) => part.repoId)))
-    if (repoId) host.options.gamePlanApproved?.(repoId);
+    if (repoId) {
+      host.options.gamePlanApproved?.(repoId);
+      if (host.options.gameNotebook?.isGame(repoId))
+        host.options.keepBuilding?.planStarted(repoId, planId, origin ? resolution : undefined);
+      if (host.options.keepBuilding?.isOn(repoId)) keepsBuilding.push(repoId);
+    }
   host.sweepGates();
   return {
     ...started,
@@ -317,6 +328,7 @@ export function startApprovedPlan(
     replaced,
     standing: open.filter((task) => !replaced.includes(task)),
     watched,
+    keepsBuilding,
   };
 }
 

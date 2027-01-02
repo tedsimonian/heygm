@@ -306,7 +306,7 @@ it.each(["move", "close", "discard", "closed"] as const)(
     seedTask(tasks, { id: "front", title: "Run the journey suite", status: "running" });
     seedTask(tasks, { id: "leaving", title: "Run the journey suite", status: "queued" });
     tasks.starts.dispatch("leaving", {
-      workspace: { repoDir: "/work/gauge", worktreeDir: "", branch: "inf/gauge-scale" },
+      workspace: { repoDir: "/work/gauge", worktreeDir: "", branch: "heygm/gauge-scale" },
       accountId: null,
       assignee: "crewmate",
     });

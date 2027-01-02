@@ -24,6 +24,7 @@ import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import {
   activityFrame,
+  closeAdvanced,
   dockRegion,
   expandDock,
   expectRecordBody,
@@ -40,7 +41,6 @@ import {
   showRecordTab,
   taskCheckWords,
   taskFact,
-  taskKeyLinks,
 } from "./rails";
 import { readSavedData } from "./savedData";
 import {
@@ -128,8 +128,11 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
         )
         .toContain(STALE_CHECKS_CARD);
       const frame = cardBody(app.page, STALE_CHECKS_CARD);
-      await expect(factsStrip(frame).checks).toBeVisible();
-      await expect(factsStrip(frame).checks).toHaveText(CHECK_WORDS.green);
+      // Passed checks need nothing from the person, so the card leaves them to Advanced information.
+      await expect(factsStrip(frame).checks).toHaveCount(0);
+      await openRecordDetails(app.page);
+      await expect(factsStrip(frame).checks).toContainText(CHECK_WORDS.green);
+      await closeAdvanced(app.page);
       // The merge names what a click does (INF-23): on passed checks it merges.
       const merge = (words: string) =>
         app.page.locator("[data-card-layer]").getByRole("button", { name: words, exact: true });
@@ -254,21 +257,21 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
         ),
       );
       // F12/F21: the record and its Activity read the same facts, without a second verdict or running clock.
-      await taskKeyLinks(cardSurface(app.page)).first().click();
+      await cardSurface(app.page).locator("[data-card-task]").first().click();
       await expect(recordCard(app.page)).toBeVisible();
       await expectRecordBody(app.page);
-      await openRecordDetails(app.page);
+      const facts = await openRecordDetails(app.page);
       await expectRecordSized(app.page);
-      await expect(taskCheckWords(recordCard(app.page))).toHaveText(expectedWords);
-      if (unreadable) await expect(taskCheckWords(recordCard(app.page))).toContainText(refusal);
+      await expect(taskCheckWords(facts)).toHaveText(expectedWords);
+      if (unreadable) await expect(taskCheckWords(facts)).toContainText(refusal);
       // Keep the actual value and separately rendered schedule in passing CI's JSON report too.
       await test.info().attach("check-facts", {
         body: JSON.stringify({
           kind,
           checks: ledger()?.delivery?.checks,
           ci: ledger()?.delivery?.ci,
-          value: await taskCheckWords(recordCard(app.page)).innerText(),
-          cell: await taskFact(recordCard(app.page), "checks").innerText(),
+          value: await taskCheckWords(facts).innerText(),
+          cell: await taskFact(facts, "checks").innerText(),
         }),
         contentType: "application/json",
       });

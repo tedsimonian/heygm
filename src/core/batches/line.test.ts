@@ -778,16 +778,16 @@ describe("a change built on another change's approved version", () => {
 describe("a change stacked on the branch of another change in line", () => {
   const ENOTEMPTY: BatchChange = {
     taskId: "INF-15303",
-    branch: "inf/delete-all-tasks-stops-at-enotempty-while-a-0f01",
+    branch: "heygm/delete-all-tasks-stops-at-enotempty-while-a-0f01",
     head: "3618fe1032d629233b507d76b5f135362207854d",
     title: "fix(tasks): remove a still-closing session's folder at the end of the purge's wait",
-    body: "- Delete all tasks no longer stops at ENOTEMPTY while a crewmate writes.",
+    body: "- Delete all tasks no longer stops at ENOTEMPTY while a helper writes.",
     // Dec 19, 5:43 PM Pacific.
     at: Date.UTC(2026, 11, 20, 1, 43),
   };
   const PURGED: BatchChange = {
     taskId: "INF-15353",
-    branch: "inf/remove-a-purged-tasks-folder-left-by-a-session-c9d6",
+    branch: "heygm/remove-a-purged-tasks-folder-left-by-a-session-c9d6",
     head: "0a7b73711a5ef6e02576c9ea5416d24a1a34ee65",
     title:
       "fix(tasks): remove at the next start a purged task's folder a closing session wrote into",

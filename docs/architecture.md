@@ -138,7 +138,12 @@ flowchart TB
 ```
 
 **The loop.**
-Every user turn goes to the **first mate agent** - one persistent model session (a rolling record under `userData/firstmate/`, resumed across restarts) whose system prompt decides per turn: **answer** (a note card), **ask** (one concise decision card), **steer** (route feedback to a running crewmate), or **spawn** (write a brief and commission a crewmate).
+Every user turn goes to the **first mate agent** - one persistent model session (a rolling record under `userData/firstmate/`,
+resumed across restarts) whose system prompt decides per turn:
+**answer** (a note card),
+**ask** (one concise decision card),
+**steer** (route feedback to a running crewmate),
+or **spawn** (write a brief and commission a helper).
 One message skips it (rev-16): `/feedback` while the first mate cannot answer, which the app turns into a feedback task itself (`docs/feedback.md`, "When the first mate cannot answer").
 The backend's built-ins stay off structurally (`builtins: "none"` on the seat's spec); every capability is an app-owned typed tool from the one tool spec (`FIRSTMATE_TOOLS`, `src/core/session/tools.ts`): `emit_card`, `close_card`, the crew tools (`spawn_crewmate` with queue gates, `steer_crewmate`, `interrupt_crewmate`, `settle_task`, `crew_status`), the task graph, the schedule tools (`schedule_prompt`, `cancel_schedule`) and typed lookups - no bash and no built-in file reads since contract v2.
 With its commands on, two read-only verbs, `heygm-project-axi read` and `search`, read inside one project's folder; any wider reading is a crewmate's job (`docs/orchestrator-contract.md`, `docs/axi-commands.md`, "The first mate's reads").
@@ -316,7 +321,28 @@ A Pi-served session - the seat, a crewmate or a question - is a Pi `AgentSession
 - **Auth (decision D-5, generalized by rev-7)**: **app-scoped auth stores under `userData`, using Pi's own `login()` flows** via `ModelRuntime.create({ authPath })` - Pi implements the OAuth dance (external browser + loopback callback) per provider; auto-refresh is Pi's.
   We hand-roll nothing.
   Since the account broker (§16) there is one store *per account* under `userData/accounts/`, each with its own `ModelRuntime`; the base `userData/auth/` runtime serves custom providers (models.json) and account-less sessions.
-- **Provider set (current offering)**: **Codex, xAI, Kimi Code, GitHub Copilot and OpenCode Go** are Pi subscriptions (OpenCode Go signs in only with a pasted key); a key sign-in to any of them or to OpenRouter is read from the account's own store and never from a variable on the computer such as `XAI_API_KEY`, `OPENROUTER_API_KEY`, `KIMI_API_KEY`, `COPILOT_GITHUB_TOKEN` or `OPENCODE_API_KEY`, so such a variable signs no account in and lends no account's runtime that provider's models (`storedKeyOnly`, registered for every catalog Pi provider but Amazon Bedrock in `src/core/pi/modelRuntime.ts`); every runtime, the catalog runtime included, also registers HeyGM's own `google-ai-plan` and `google-ai-ultra` providers with no sign-in and no models in place of Pi's, so no runtime offers a Google sign-in through Pi's own Google client (`googleAiPlanGuards`); **Claude** runs on its own client and serves the first mate as well as crew (rev-9), and **Antigravity** runs crewmates only on the person's installed program (`docs/antigravity-client.md`); **OpenRouter** connects either by signing in with a browser or with an API key (labeled "API key", the same words as every other API-key sign-in).
+- **Provider set (current offering)**:
+  **Codex,
+  xAI,
+  Kimi Code,
+  GitHub Copilot and OpenCode Go** are Pi subscriptions (OpenCode Go signs in only with a pasted key);
+  a key sign-in to any of them or to OpenRouter is read from the account's own store and never from a variable on the computer such as `XAI_API_KEY`,
+  `OPENROUTER_API_KEY`,
+  `KIMI_API_KEY`,
+  `COPILOT_GITHUB_TOKEN` or `OPENCODE_API_KEY`,
+  so such a variable signs no account in and lends no account's runtime that provider's models (`storedKeyOnly`,
+  registered in `src/core/pi/modelRuntime.ts` for every provider Pi builds in but Amazon Bedrock);
+  a provider Pi builds in and HeyGM does not offer,
+  such as OpenAI with `OPENAI_API_KEY`,
+  takes the computer's variable only while the app's `models.json` defines it;
+  every runtime,
+  the catalog runtime included,
+  also registers HeyGM's own `google-ai-plan` and `google-ai-ultra` providers with no sign-in and no models in place of Pi's,
+  so no runtime offers a Google sign-in through Pi's own Google client (`googleAiPlanGuards`);
+  **Claude** runs on its own client and serves the first mate as well as crew (rev-9),
+  and **Antigravity** runs crewmates only on the person's installed program (`docs/antigravity-client.md`);
+  **OpenRouter** connects either by signing in with a browser or with an API key (labeled "API key",
+  the same words as every other API-key sign-in).
   Amazon Bedrock serves Claude models through the built-in agent after connecting a named AWS profile or a Bedrock API key with an AWS region, sent straight to AWS or through the organization's own address; with that address it may connect with no key (§1).
   Browser sign-in opens `openrouter.ai/auth`, exchanges the returned authorization with `POST openrouter.ai/api/v1/auth/keys`, and listens on a local loopback callback while sign-in is underway.
   The standing rule (captain, 2026-09-24, widened 2026-11-11 and 2026-12-11): supported subscriptions are only those that run through Pi; Claude, Antigravity and Cursor (through Grok Build, crew only) are the three exceptions (`docs/principles.md`).
@@ -401,7 +427,13 @@ A tree the pool cannot give is **cloned where the disk clones** (APFS on a Mac; 
 A task's branch is named once, when its working copy is first made, and its record keeps that name until its builder declares the work rebuilt on another branch, which takes the task's record, mark and remote (`src/core/workspace/taskBranches.ts`; `docs/forge.md`, "A rebuild on a new branch").
 The `branch` the first mate writes when filing or starting the task is final: the app neither slugs it nor appends a code.
 The first mate reads the destination's instructions through the plan or a crewmate, applies the relevant standing directions and uses its runbook's words for gaps (`docs/runbooks.md`, "Built-ins").
-A task with no written name starts with `inf/` and a slug of its title: Latin letters, accents dropped, and digits, lowercased and joined by hyphens, at most 48 characters cut at a hyphen, and the task's key when the title has none.
+A task with no written name starts with `heygm/` and a slug of its title:
+Latin letters,
+accents dropped,
+and digits,
+lowercased and joined by hyphens,
+at most 48 characters cut at a hyphen,
+and the task's key when the title has none.
 Only for an unnamed task the app adds a hyphen and a code from the task's id, its first four characters, and one more for as long as that name is taken: by a branch or a remote-tracking branch of the repository, or as the saved branch of another task of the same project, closed ones included.
 A branch the repository already marks as the task's, left by a start that did not finish or whose answer was lost, is the name chosen then, whatever name a later attempt sends.
 Under the restart rule, a start marks a branch Git made but the previous start did not mark only when it is checked out in the task's own working copy of the same project, no other task's mark or saved name claims it, and it is the name that start would choose; any other branch is left as it was (`branchForWorktree`).
@@ -835,6 +867,10 @@ A Claude subscription is reachable only through Claude's own client - its OAuth 
   `resolveModel` (`firstmateModelPick.ts`) derives only a model that can answer the first mate (its role, and an account the seat can stand on), and ranks high → medium → premium → low across Pi and Claude without provider preference; within a level a model whose description says it reads pictures goes first, so a pasted picture reaches a first mate that can read it, while the level still outranks pictures.
   An Auto derivation may choose Claude, while a later cross-provider move still asks the captain.
   A saved model on a provider that no longer serves the first mate is replaced at the next attach by the Auto pick, which is saved; when the build still offers that provider for crewmates only (Antigravity), one card also names the new model and the first turn gets the `seat-moved` wake carrying the recent turns (`crewOnlyFirstmate`, `firstmateCrewOnlyCard`, `FirstmateSeat.leaveCrewOnly`); with no other model, the first-run gate asks for a subscription.
+  A saved model of a provider Pi builds in and HeyGM does not offer is replaced the same way, with no card, when only a key set on the computer could ever have served it (`savedPick`).
+  That is so when no sign-in to the provider is stored and `models.json` was read and does not define it (`onlyComputerKeyServed`).
+  A saved model its definition or sign-in cannot serve right now stays, such as one whose variable is unset or whose `models.json` cannot be read for one start.
+  The bare `anthropic` provider is the exception: a saved model on it is replaced even when `models.json` defines it (`resolveModel`).
   The first-run gate counts the same models, and stays down while an account the seat could stand on is only paused by a typed cut-off (`Flagship.standsOnCutOff`): the pause card speaks for it.
   Before rev-9 the same gate made Claude crewmate-only.
   Asserted in `flagship.test.ts` and e2e.
@@ -1354,13 +1390,20 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 Host adapters and system integrations read it, while explicitly supplied platform inputs remain usable in focused tests.
 `src/shared/platform.ts` owns the desktop profile: the fallback login shell and whether Electron supports native login items.
 Mac uses zsh and its existing login-item APIs; Linux uses sh and never calls those APIs.
-The same file owns each desktop's conventions (`desktopConventions`, read in the main process through `hostDesktop()` and in the page through `thisDesktop()`), the design skill's "Linux desktop conventions" in typed form; a Mac keeps every one of today's.
-Linux has them, Windows shares them where it has them, and a platform the app has none for keeps a Mac's.
+The same file owns each desktop's conventions (`desktopConventions`,
+read in the main process through `hostDesktop()` and in the page through `thisDesktop()`),
+the design skill's "One window on every desktop" in typed form.
+The window looks the same on every desktop, and only what the system or its keyboard decides differs; a platform the app has no conventions for takes a Mac's.
 A unit that needs one takes it from its composer rather than reading the host itself: the core's default dictation key comes from `host.app.platform`, and the shell's keys from `ShellOptions.keySystem`, so a unit test reads the same on a Mac and on the Linux runner.
 
 - Keys: a Mac's ⌘, or Ctrl in ⌘'s place on every other desktop (`docs/keyboard.md`, "Keys on each system").
-- Window controls: a Mac's inset buttons under `hiddenInset`, centred on the top bar's line (`src/shared/macWindowButtons.ts`), or a window with no system frame or menu bar whose top bar draws Minimize, Maximize or Restore and Close window at its right (`src/main/windowControls.ts`, the host channels `inf:window:control` and `inf:window:state`).
-  Such a desktop sets no application menu, so no window carries Electron's default menu or its keys; the window takes Ctrl+Q and Ctrl+W itself (`followWindowCommands`).
+- Window controls:
+  on every desktop the window has no system frame,
+  and its top bar draws Minimize,
+  Maximize or Restore and Close window at its right (`src/main/windowControls.ts`,
+  the host channels `inf:window:control` and `inf:window:state`).
+- App menu: a Mac shows the front app's menu at the top of the screen, which no app can leave out, so HeyGM fills it there (`menuBar`).
+  Any other desktop sets no application menu, so no window carries Electron's default menu or its keys; the window takes Ctrl+Q and Ctrl+W itself (`followWindowCommands`).
 - Closing: a Mac keeps HeyGM in its Dock; another desktop keeps it working with its icon in the top bar (`src/main/trayIcon.ts`, drawn by `scripts/render-app-icon.mjs`).
   Pressing that icon, a second launch or a notification's click opens the window again, shown and focused, even one that is there but hidden (`bringWindowForward`, `src/main/runCommand.ts`); a development run quits on either desktop, except one `pnpm dev`'s starter started, which keeps working as the installed app does (`docs/alpha.md`, "Updates from source").
 - Showing a new window: it is made hidden and shows once its page first painted, so it never opens blank; where Chromium draws on Wayland, a compositor sends no frame to a window not yet shown, so it shows once its page finished loading instead (`src/main/showWhenReady.ts`).
@@ -1374,12 +1417,12 @@ A unit that needs one takes it from its composer rather than reading the host it
 - Certificates: every TLS connection of the app's own process that names no certificate list of its own trusts this computer's list as Node read it at start, Node's bundled list included (`trustComputerRootsInBackground`, `src/core/trustedRoots.ts`), on every desktop.
   The app, its windowless run and the work mode read the system list on a thread of their own, since a Mac checks each keychain certificate in turn, and each awaits it before its first request; the commands that answer and end read nothing.
   The platform fetch behind the ChatGPT sign-in, the allowance readers and every project host's requests reaches a company proxy or server this computer trusts; a custom API keeps its own list (`docs/custom-api.md`), and a root the computer trusts only after the app started counts once it starts again.
-- Settings: Show in dock only with a Dock, and Window wash only over a translucent window.
+- Settings: the same rows on every desktop.
 - Dictation: right ⌥ by default on a Mac, right Ctrl elsewhere, where right Alt types accented letters.
 - Stopping a helper: on a Mac, Electron's `utilityProcess.kill()` waits on the main thread for the helper to exit, up to 2 seconds before its SIGKILL and then until the exit, so a helper stuck in a read freezes the whole app.
   Every utility process the main process forks is stopped through `stopsWithoutWaiting` (`src/main/host/stopWithoutWaiting.ts`) instead, on every desktop: SIGTERM at once and SIGKILL 2 seconds later if it is still running, from a timer, while Electron still reports its exit.
 
-The page learns its desktop from a preload argument marked on the document as `data-platform`, before its first paint, as it learns the window's material (`docs/translucent-window.md`); a page with no mark reads as a Mac's.
+The page learns its desktop from a preload argument marked on the document as `data-platform`, before its first paint; a page with no mark reads as a Mac's.
 On a Mac it also learns the macOS major version main reads with Electron's `process.getSystemVersion()`, marked as `data-macos-version` (`thisDesktop().macVersion`), since Chromium's user agent says 10_15_7 on every macOS; the Reduced motion panel names the settings page that version keeps Reduce motion on.
 Speech follows what the computer can do, not its name: whether it has a graphics card and what its speech library lists (section 8, "Where speech runs").
 Words and installers are separate adapters added in their respective Linux pieces.

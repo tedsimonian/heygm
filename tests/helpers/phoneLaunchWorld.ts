@@ -26,9 +26,9 @@ export const LAUNCH_HOME_NAME = "Mac mini";
 export const LAUNCH_COMPUTERS = ["Linux VPS", "Windows PC"] as const;
 
 export const LAUNCH_ASK = "Continue the remaining work for our launch";
-export const LAUNCH_REPLY = "Eight crewmates are on the launch.";
+export const LAUNCH_REPLY = "Eight helpers are on the launch.";
 const MOVE_ASK = "Run the social posts on the Linux VPS and the demo on the Windows PC";
-const MOVE_REPLY = "Five crewmates moved to your other computers.";
+const MOVE_REPLY = "Five helpers moved to your other computers.";
 
 /** The launch video's models, each as the person's subscriptions name it, served by the test home's stand-in. */
 export const LAUNCH_MODELS = [
@@ -61,7 +61,7 @@ const LAUNCH_CREW: {
 
 /** What each crewmate is doing now, the line its summary shows. */
 const NOW: Record<string, string> = {
-  social: "Writing the second post, about the crew working while you sleep.",
+  social: "Writing the second post, about the helpers working while you sleep.",
 };
 
 const PROJECTS = {

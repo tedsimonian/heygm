@@ -29,12 +29,13 @@ import { seedHostedOrigins } from "./projectSeed";
 import { projectLine, projectSettings } from "./projects";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
-import { recordCard, taskKeyLinks, taskKeyPart } from "./rails";
+import { openRecordDetails, taskKeyLinks, taskKeyPart } from "./rails";
 import { readSavedData } from "./savedData";
 import { BASIS_PROBE, basisPlacement } from "./scenarios/basisPlacement";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, shownCard } from "./stack";
-import { SEEDED_USAGE_TASKS, seedUsageLedger } from "./usage";
+import { openUsageNumbers, SEEDED_USAGE_TASKS, seedUsageLedger } from "./usage";
 import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
@@ -60,9 +61,7 @@ test("the captain sets the app's cost limit by keys and sees which recent tasks 
       days: RECENT_COST_DAYS,
     });
     await pressWindowKey(app, ",", ["meta"]);
-    const intelligence = page.locator('[role="tab"][id$="-tab-subscriptions"]');
-    await focusOn(intelligence);
-    await pressKey(intelligence, "Enter");
+    await openSettingsPlace(page, "subscriptions", { item: "cost-limit", keys: true });
     const row = settingRow(page, "cost-limit");
     const toggle = row.getByRole("switch", { name: COST_LIMIT_WORDS.switchLabel });
     const amount = row.getByRole("spinbutton", { name: COST_LIMIT_WORDS.amountLabel });
@@ -103,9 +102,7 @@ test("the person sets when a paid art or sound job asks, by keys", async () => {
     const { app, page } = launched;
     const saved = () => readSavedData(userDataDir, (db) => new SettingsStore(db).getPaidJobLimit());
     await pressWindowKey(app, ",", ["meta"]);
-    const intelligence = page.locator('[role="tab"][id$="-tab-subscriptions"]');
-    await focusOn(intelligence);
-    await pressKey(intelligence, "Enter");
+    await openSettingsPlace(page, "subscriptions", { item: "paid-job-limit", keys: true });
     const row = settingRow(page, "paid-job-limit");
     const toggle = row.getByRole("switch", { name: m.settingsPaidJobLimitSwitchLabel() });
     const amount = row.getByRole("spinbutton", { name: m.settingsPaidJobLimitAmountLabel() });
@@ -159,9 +156,7 @@ test("the captain sets a project's cost limit by keys and reads family spend in 
     const saved = () =>
       readSavedData(userDataDir, (db) => new CostLimitStore(db).limitOf("project", "repo-fm"));
     await pressWindowKey(app, ",", ["meta"]);
-    const projects = page.locator('[role="tab"][id$="-tab-projects"]');
-    await focusOn(projects);
-    await pressKey(projects, "Enter");
+    await openSettingsPlace(page, "projects", { keys: true });
     const expand = projectLine(page, "repo-fm").getByRole("button");
     await focusOn(expand);
     await pressKey(expand, "Enter");
@@ -195,29 +190,21 @@ test("the captain sets a project's cost limit by keys and reads family spend in 
     await pressKey(follow, "Space");
     await expect.poll(saved).toBeNull();
     // A fresh read supplies the same persisted choice after the tab remounts.
-    const usage = page.locator('[role="tab"][id$="-tab-usage"]');
-    await focusOn(usage);
-    await pressKey(usage, "Enter");
-    // Each task's cost waits behind the tab's own fold.
-    const numbers = page.getByText(m.settingsUsageAllNumbers(), { exact: true });
-    await focusOn(numbers);
-    await pressKey(numbers, "Enter");
+    await openUsageNumbers(app, page);
     const taskKey = taskKeyPart(
       taskKeyLinks(page.locator(`[data-usage-task="${parent.key}"]`)),
       "number",
     );
     await focusOn(taskKey);
     await pressKey(taskKey, "Enter");
-    const details = recordCard(page).locator("[data-record-details]");
-    await focusOn(details);
-    await pressKey(details, "Enter");
-    const cost = recordCard(page).locator("[data-record-cost]");
+    const cost = (await openRecordDetails(page)).locator("[data-record-cost]");
     await expect(cost).toContainText(
       taskCostWords({ ...spent, limit: DEFAULT_COST_LIMIT, source: "app" }).amount,
     );
     // The compact strip preserves room for the record's frame. Its complete
     // family/source explanation remains readable from the keyboard (the
     // task-record-height and prepared-card regressions in the cost display).
+    await openRecordDetails(page);
     await focusOn(cost, { focusVisible: true });
     await expect(page.locator("[data-icon-label]")).toBeVisible();
     await expect(page.locator("[data-icon-label]")).toContainText(

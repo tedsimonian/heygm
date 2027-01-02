@@ -63,7 +63,7 @@ describe.skipIf(process.platform === "win32")("whose runs a started app's line t
         title: "Run the desktop checks",
         status: "idle",
         startPolicy: "on-request",
-        branch: "inf/desktop-checks",
+        branch: "heygm/desktop-checks",
       });
       await takesOnlyItsOwn(core.services.loadLine, core.services.shellGroups, task.id);
     } finally {

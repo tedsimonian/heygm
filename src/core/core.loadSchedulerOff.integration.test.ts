@@ -46,7 +46,7 @@ it("refuses turning the home's scheduler off while a run waits, naming how many,
       title: "Run the desktop checks",
       status: "idle",
       startPolicy: "on-request",
-      branch: "inf/desktop-checks",
+      branch: "heygm/desktop-checks",
     });
     core.services.shellGroups.add(117, task.id);
     await core.services.computerResourceFeed.readCurrent();

@@ -59,7 +59,7 @@ function recorded(count: number, from: string | null = null, start = 0): Session
                   {
                     type: "tool_result",
                     tool_use_id: `toolu_${at - 1}`,
-                    content: "crewmate 9: running INF-2342\ncrewmate 12: idle",
+                    content: "helper 9: running INF-2342\ncrewmate 12: idle",
                   },
                 ],
               },

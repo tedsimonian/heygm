@@ -242,7 +242,7 @@ async function discordService() {
   const call = (task: string, action: string, input: unknown) =>
     service
       .forTask(task)
-      .call("Discord", action, input, undefined, "Tell the crew the build is out.");
+      .call("Discord", action, input, undefined, "Tell the helpers the build is out.");
   const latest = () => {
     const ask = [...kept.values()].at(-1);
     if (!ask) throw new Error("no ask was kept");
@@ -304,7 +304,7 @@ describe("Discord through the integrations service", () => {
     expect(card.body).toContain(`channels/${S.general}/messages/${own[0]}`);
     expect((await f.service.sendAsk("task-1", f.latest().id, "always")).outcome).toEqual({
       kind: "refused",
-      why: "The captain's card offered no lasting yes for this call. Nothing ran.",
+      why: "The user's card offered no lasting yes for this call. Nothing ran.",
     });
     await f.call("task-1", "delete_message", { channel: S.general, message: own[0] });
     expect((await f.service.sendAsk("task-1", f.latest().id, "task")).outcome).toEqual({
@@ -569,7 +569,7 @@ describe("a Discord row", () => {
     });
     expect(answer.file).toBeUndefined();
     expect(answer.text).toBe(
-      "release-notes-1.4.md is 60 MB, past the 50 MB save_attachment saves, so nothing was saved. Ask the captain to download it from Discord.",
+      "release-notes-1.4.md is 60 MB, past the 50 MB save_attachment saves, so nothing was saved. Ask the user to download it from Discord.",
     );
     expect(world.discord.attachmentsServed).toBe(0);
   });

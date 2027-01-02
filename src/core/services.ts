@@ -39,13 +39,9 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
-import { startFreshChoices } from "./game/freshChoices";
 import { GameEditors } from "./game/gameEditors";
-import { GameMemories } from "./game/gameMemories";
-import { GameNotebook } from "./game/gameNotebook";
-import { GameNotebookReads } from "./game/gameNotebookReads";
-import { GamePaths } from "./game/gamePaths";
-import { GamePlay } from "./game/gamePlay";
+import { startHomeGames } from "./game/homeGames";
+import { startHomePlayerMail } from "./game/homePlayerMail";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
@@ -659,6 +655,8 @@ async function buildServices(
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
     playtests,
+    isGame: (repoId) => gameNotebook.lookAt(repoId),
+    judge: () => games.judgeAsker,
     holdUpdates: () => holdUpdates(),
     tasks,
     repos,
@@ -790,48 +788,29 @@ async function buildServices(
     emit,
     now: ticker.now,
   });
-  const freshChoices = startFreshChoices({
+  const games = startHomeGames({
+    host,
     paths,
-    settings,
-    vault,
-    baseRuntime: auth.modelRuntime,
-    models: questionModels,
-    selectAccount: (taskId, provider) => homeRouting.accounts.selectForSpawn(taskId, provider),
-    recordUsage,
-  });
-  const gameNotebook = new GameNotebook({
+    db,
+    tasks,
     repos,
-    reads: new GameNotebookReads(db),
-    atWork: (repoId) =>
-      tasks.listActive().filter((task) => task.repoId === repoId && task.backlogSince == null),
-    tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
+    emit,
     now: ticker.now,
-  });
-  const gamePlay = new GamePlay({
-    // A copy someone is still writing in is not ready to play.
-    copies: (repoId) =>
-      tasks
-        .listActive()
-        .filter(
-          (task) =>
-            task.repoId === repoId &&
-            !task.deviceId &&
-            task.activity !== "running" &&
-            task.activity !== "starting",
-        )
-        .sort((a, b) => b.createdAt - a.createdAt)
-        .flatMap((task) => task.worktreeDir ?? []),
-    copyOf: (taskId) => {
-      const task = tasks.listActive().find(({ id }) => id === taskId);
-      return task && !task.deviceId ? (task.worktreeDir ?? null) : null;
+    tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
+    judges: () => playtests.judges(),
+    crew: () => supervisor,
+    note: (line) => broadcastEvent({ type: "firstmate_note", ...line }),
+    questions: {
+      paths,
+      settings,
+      vault,
+      baseRuntime: auth.modelRuntime,
+      models: questionModels,
+      selectAccount: homeRouting.accounts.selectForSpawn.bind(homeRouting.accounts),
+      recordUsage,
     },
-    openExternal: (url) => host.openExternal(url),
   });
-  const gamePaths = new GamePaths({
-    repos,
-    playable: async (repo) => (await gamePlay.find(repo)) !== null,
-    written: (id) => gameNotebook.look([id]),
-  });
+  const { gameNotebook, gamePlay, gameDiaries, gamePaths, gameTurns } = games;
   workspace.bindBeforeLanding((repoDir) => gamePaths.keepBeforeLanding(repoDir));
   void gameNotebook.look(repos.list().map(({ id }) => id));
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
@@ -1003,6 +982,7 @@ async function buildServices(
     knowledge,
     story,
     gameNotebook,
+    keepBuilding: games.keepBuilding,
     gamePlanApproved: (id) => void gamePaths.planApproved(id).catch(() => {}),
     inbox,
     router,
@@ -1236,6 +1216,19 @@ async function buildServices(
   supervisor.hostOps.setDeclineOffer((arg) => {
     offerAnswers.recordFromArg(arg);
   });
+  const playerMail = startHomePlayerMail({
+    paths,
+    gamePaths,
+    integrations,
+    supervisor,
+    gameTurns,
+    scheduler: () => automationScheduler,
+    repos,
+    ...(standIns.steamUrl ? { steam: standIns.steamUrl } : {}),
+    emit,
+    note: (text) => broadcastEvent({ type: "firstmate_note", text }),
+    now: ticker.now,
+  });
   const { scheduleStore, eventScreenOffer, scheduler, projectFiles } = startHomeAutomation({
     db,
     decisions,
@@ -1253,6 +1246,7 @@ async function buildServices(
     repos,
     defaultBranchHead: (repoDir, fetch) => workspace.projectFilesHead(repoDir, fetch),
     offerAnswers,
+    gathersPlayers: (cardId) => playerMail.ran(cardId),
   });
   automationScheduler = scheduler;
   // Restored cards drew their project-files lines before the rules had names.
@@ -1578,6 +1572,7 @@ async function buildServices(
   reconcileFirstRun = () => firstLaunch.reconcile();
   onCardsChanged = () => {
     firstLaunch.cardsChanged();
+    games.keepBuilding.soon();
     // A revision of the card in front reaches a call's voice with its new version.
     calls.cardsChanged();
   };
@@ -1644,7 +1639,11 @@ async function buildServices(
     ticker,
     step,
     jobs,
-    stopGameChecks: () => changeDelivery.games.dispose(),
+    stopGameChecks: () => {
+      changeDelivery.games.dispose();
+      changeDelivery.judge.dispose();
+      gameDiaries.dispose();
+    },
     shellGroups,
     providerViews,
     computerPort,
@@ -1719,8 +1718,10 @@ async function buildServices(
     gameEditors: new GameEditors({ repos, notebook: gameNotebook, steer: supervisor.steer }),
     gamePaths,
     gamePlay,
-    freshChoices,
-    gameMemories: new GameMemories(paths.gameMemoryFile),
+    gameDiaries,
+    freshChoices: games.freshChoices,
+    playerMail,
+    gameMemories: games.gameMemories,
     gameNotebook,
     projectSetups,
     projectContributions,

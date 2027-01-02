@@ -882,7 +882,7 @@ export class Router {
       rule: "R0",
       served: routed.servedBucket ?? routed.bucket,
       // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
-      reasons: [`rule R0: the captain named ${ref.provider}/${ref.id}, served without an account`],
+      reasons: [`rule R0: the user named ${ref.provider}/${ref.id}, served without an account`],
     });
   }
 

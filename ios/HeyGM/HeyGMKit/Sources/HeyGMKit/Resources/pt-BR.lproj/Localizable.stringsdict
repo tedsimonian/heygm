@@ -878,11 +878,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@, ação %3$@, sob a regra dela em Ajustes → Integrações.</string>
+      <string>%2$@, ação %3$@, sob a regra dela em Ajustes → Jogos e ferramentas.</string>
       <key>many</key>
-      <string>%2$@, ações %3$@, sob a regra dela em Ajustes → Integrações.</string>
+      <string>%2$@, ações %3$@, sob a regra dela em Ajustes → Jogos e ferramentas.</string>
       <key>other</key>
-      <string>%2$@, ações %3$@, sob a regra dela em Ajustes → Integrações.</string>
+      <string>%2$@, ações %3$@, sob a regra dela em Ajustes → Jogos e ferramentas.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -1515,6 +1515,42 @@
       <string>%1$ld linhas</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld coisa para olhar</string>
+      <key>many</key>
+      <string>%1$ld coisas para olhar</string>
+      <key>other</key>
+      <string>%1$ld coisas para olhar</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Mudar %2$@ afeta %1$ld outra coisa.</string>
+      <key>many</key>
+      <string>Mudar %2$@ afeta %1$ld outras coisas.</string>
+      <key>other</key>
+      <string>Mudar %2$@ afeta %1$ld outras coisas.</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1981,6 +2017,42 @@
       <string>%1$ld caminhos de arquivo adicionados como texto</string>
       <key>other</key>
       <string>%1$ld caminhos de arquivo adicionados como texto</string>
+    </dict>
+  </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld jogador</string>
+      <key>many</key>
+      <string>%1$ld de jogadores</string>
+      <key>other</key>
+      <string>%1$ld jogadores</string>
+    </dict>
+  </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>O juiz viu que %1$ld parte não segue esta linha da sua visão. Posso adicionar uma verificação que encontre isso sozinha na próxima vez.</string>
+      <key>many</key>
+      <string>O juiz viu que %1$ld de partes não seguem esta linha da sua visão. Posso adicionar uma verificação que encontre isso sozinha na próxima vez.</string>
+      <key>other</key>
+      <string>O juiz viu que %1$ld partes não seguem esta linha da sua visão. Posso adicionar uma verificação que encontre isso sozinha na próxima vez.</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -3207,6 +3279,24 @@
       <string>%1$ld trabalhando</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Como você quer construir esta parte?</string>
+      <key>many</key>
+      <string>Como você quer construir estas %1$ld de partes?</string>
+      <key>other</key>
+      <string>Como você quer construir estas %1$ld partes?</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3524,11 +3614,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Os arquivos dele trazem %1$ld painel, que chega desativado; ative-o em Ajustes, Painéis.</string>
+      <string>Os arquivos dele trazem %1$ld painel, que chega desativado; ative-o em Ajustes, Aparência e som.</string>
       <key>many</key>
-      <string>Os arquivos dele trazem %1$ld painéis, que chegam desativados; ative cada um em Ajustes, Painéis.</string>
+      <string>Os arquivos dele trazem %1$ld painéis, que chegam desativados; ative cada um em Ajustes, Aparência e som.</string>
       <key>other</key>
-      <string>Os arquivos dele trazem %1$ld painéis, que chegam desativados; ative cada um em Ajustes, Painéis.</string>
+      <string>Os arquivos dele trazem %1$ld painéis, que chegam desativados; ative cada um em Ajustes, Aparência e som.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -3542,11 +3632,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Os arquivos dele trazem %1$ld manual, que chega desativado; ative-o em Ajustes, Manuais.</string>
+      <string>Os arquivos dele trazem %1$ld manual, que chega desativado; ative-o em Ajustes, GM e ajudantes.</string>
       <key>many</key>
-      <string>Os arquivos dele trazem %1$ld manuais, que chegam desativados; ative cada um em Ajustes, Manuais.</string>
+      <string>Os arquivos dele trazem %1$ld manuais, que chegam desativados; ative cada um em Ajustes, GM e ajudantes.</string>
       <key>other</key>
-      <string>Os arquivos dele trazem %1$ld manuais, que chegam desativados; ative cada um em Ajustes, Manuais.</string>
+      <string>Os arquivos dele trazem %1$ld manuais, que chegam desativados; ative cada um em Ajustes, GM e ajudantes.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -4334,11 +4424,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>No seu computador, repete só esta leitura exata, até %1$ld vez. Você pode pará-la em Ajustes → Segredos.</string>
+      <string>No seu computador, repete só esta leitura exata, até %1$ld vez. Você pode pará-la em Ajustes → Privacidade e dados.</string>
       <key>many</key>
-      <string>No seu computador, repete só esta leitura exata, até %1$ld vezes. Você pode pará-la em Ajustes → Segredos.</string>
+      <string>No seu computador, repete só esta leitura exata, até %1$ld vezes. Você pode pará-la em Ajustes → Privacidade e dados.</string>
       <key>other</key>
-      <string>No seu computador, repete só esta leitura exata, até %1$ld vezes. Você pode pará-la em Ajustes → Segredos.</string>
+      <string>No seu computador, repete só esta leitura exata, até %1$ld vezes. Você pode pará-la em Ajustes → Privacidade e dados.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>
@@ -5869,6 +5959,24 @@
       <string>%1$ld min</string>
       <key>other</key>
       <string>%1$ld min</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld linha para olhar</string>
+      <key>many</key>
+      <string>%1$ld linhas para olhar</string>
+      <key>other</key>
+      <string>%1$ld linhas para olhar</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

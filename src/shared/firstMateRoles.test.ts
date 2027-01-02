@@ -193,10 +193,10 @@ function starts(): World[] {
 
 function problem(world: World): string | null {
   const runners = world.filter((each) => each.roles.runs);
-  if (runners.length !== 1) return `${runners.length} computers run the first mate`;
+  if (runners.length !== 1) return `${runners.length} computers run the GM`;
   const [one] = runners;
-  if (!one?.roles.run) return `${one?.id} runs the first mate with Can run off`;
-  if (!one.roles.control) return `${one.id} runs the first mate with Can control off`;
+  if (!one?.roles.run) return `${one?.id} runs the GM with Can run off`;
+  if (!one.roles.control) return `${one.id} runs the GM with Can control off`;
   // A listed computer keeps at least one of Can control, Can take work and Can run.
   const idle = world.find((each) => !each.roles.control && !each.roles.work && !each.roles.run);
   if (idle) return `${idle.id} is listed with nothing left to do`;

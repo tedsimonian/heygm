@@ -49,7 +49,6 @@ describe("generate-self-source", () => {
       /^DATA-TERMS\.md$/,
       /^\.github\/readme\//,
       /^release-notes\/pictures\//,
-      /^docs-site\/public\/.*\.(jpg|png|webp)$/,
     ];
     const tracked = spawnSync("git", ["ls-tree", "-rz", "--name-only", "HEAD"], {
       cwd: repoRoot,
@@ -75,7 +74,7 @@ describe("generate-self-source", () => {
     expect(existsSync(join(selfSource, "docs/architecture.md"))).toBe(true);
     expect(existsSync(join(selfSource, "tests/release-contract.test.ts"))).toBe(true);
     expect(existsSync(join(selfSource, "electron-builder.yml"))).toBe(true);
-    expect(existsSync(join(selfSource, ".github/upstream-workflows/release.yml"))).toBe(true);
+    expect(existsSync(join(selfSource, ".github/upstream-workflows/windows.yml"))).toBe(true);
     expect(existsSync(join(selfSource, ".claude/skills/heygm-design/SKILL.md"))).toBe(true);
     expect(existsSync(join(selfSource, "node_modules"))).toBe(false);
     // docs/runbooks.md, "Built-in panels": a copy of a built-in runbook carries its

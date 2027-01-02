@@ -58,7 +58,7 @@ function work(tasks: TaskService, id: string, title: string, parentId?: string) 
   tasks.starts.dispatch(id, {
     workspace: { repoDir: "", worktreeDir: `/w/${id}`, branch: `fm/task-${id}` },
     accountId: null,
-    assignee: `crewmate ${id}`,
+    assignee: `helper ${id}`,
   });
 }
 
@@ -87,7 +87,7 @@ describe("whom an event concerns (FI3-1189's rule 1)", () => {
     tasks.starts.dispatch("hang", {
       workspace: { repoDir: "", worktreeDir: "/w/hang", branch: "fm/task-hang" },
       accountId: null,
-      assignee: "crewmate 4",
+      assignee: "helper 4",
     });
     merge(tasks, "hang", 12);
     const hang = keyOf("hang");
@@ -264,7 +264,7 @@ describe("whom an event concerns (FI3-1189's rule 1)", () => {
     tasks.starts.dispatch("builder", {
       workspace: { repoDir: "", worktreeDir: "/w/builder", branch: "fm/task-builder" },
       accountId: null,
-      assignee: "crewmate builder",
+      assignee: "helper builder",
     });
     merge(tasks, "builder", 364);
     tasks.create({

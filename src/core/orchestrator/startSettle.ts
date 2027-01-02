@@ -29,7 +29,7 @@ export class StartFailure extends Error {
     readonly reason: string,
     options?: ErrorOptions,
   ) {
-    super(`Could not commission a crewmate: ${reason}`, options);
+    super(`Could not commission a helper: ${reason}`, options);
   }
 }
 

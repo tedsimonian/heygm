@@ -43,6 +43,7 @@ import {
   PERSONAL_REMOVE_PROMPT_MARKER,
   personalPanels,
 } from "./scenarios/personalPanels";
+import { openSettingsPlace } from "./settingsPlaces";
 import { clickInBody, showCard, shownEntry } from "./stack";
 import { setThemeViaSettings } from "./theme";
 
@@ -660,10 +661,10 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       ).toEqual([]);
 
       // Settings -> Projects shows that workspace as what it is: one locked
-      // row that reads "builds in place" (the captain's words, primitives/projects-and-working-copies.md)
+      // row that reads "builds in place" (the captain's words, docs/primitives/projects-and-working-copies.md)
       // instead of a delivery posture, an autonomy switch or a rigor tier.
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Projects" }).click();
+      await openSettingsPlace(page, "games");
       const line = projectLine(page, repoId(userDataDir));
       await expect(line).toBeVisible();
       await expect(line.getByText(PROJECT_ROW_WORDS.personal).first()).toBeVisible();

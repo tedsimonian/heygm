@@ -15,6 +15,7 @@ import type { TaskDetail } from "../../src/shared/tasks";
 import { SAMPLE_NOTES, serveNotesHttp } from "../helpers/mcpStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { startCustomApiFixture } from "./customApiFixture";
+import { justTalkFromStart } from "./firstLaunch";
 import { STUB_LOGIN, startGitHubStub } from "./githubStub";
 import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -45,6 +46,7 @@ import {
   upgradedTaskRead,
 } from "./scenarios/upgradedTaskRead";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { closeOpenCards } from "./stack";
 import { seedCrewTranscript } from "./transcriptFixtures";
 import { pressKey, runFromSearch, typeInto } from "./windowKeys";
@@ -198,7 +200,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     const account = await test.step("set up: only a custom connection, in use", async () => {
       const connected = await connectCustomOnly(page, server.baseUrl, protocol);
       await expect.poll(() => gateOpen(page)).toBe(false);
-      await askFirstmate(page, "Please pause the work for now");
+      await askFirstmate(page, "Please pause the work for now", undefined, justTalkFromStart);
       return connected;
     });
 
@@ -252,7 +254,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
 
     await test.step("crew use takes a click on the Models board", async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Intelligence" }).click();
+      await openSettingsPlace(page, "accounts");
       const models = await openModelsBoard(page);
       const panel = await openModelPanel(page, levelLane(models, "high"), CREW_MODEL);
       await setLevelInPanel(panel, CREW_MODEL, "low", true);
@@ -492,7 +494,7 @@ async function firstmateRead(app: LaunchedApp, key: string): Promise<Record<stri
     .map(sinceLastUser)
     .filter((turn) => turn.user.includes(prompt))
     .find((turn) => turn.results.length === UPGRADED_TASK_FIELDS.length);
-  if (!read) throw new Error("The first mate did not read every field.");
+  if (!read) throw new Error("The GM did not read every field.");
   return Object.fromEntries(
     UPGRADED_TASK_FIELDS.map((field, index) => {
       const page = read.results[index] ?? "";
@@ -986,7 +988,7 @@ function seedRunningWork(userDataDir: string): Record<keyof typeof RUNNING, stri
       text: "Two palettes both pass contrast. Which one should the chart use?",
       declared: {
         wait: { reason: WAITING_REASON },
-        checkBack: { minutes: 24 * 60, waitingFor: "the captain's pick" },
+        checkBack: { minutes: 24 * 60, waitingFor: "the user's pick" },
       },
     });
 

@@ -32,6 +32,7 @@ import {
   recordFact,
   recordFrame,
 } from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
@@ -113,7 +114,7 @@ async function projectOnThisComputer(page: Page, path = projectWithOrigin()) {
 }
 
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
-  if (!app.mockProvider) throw new Error("Asking Firstmate needs the mock provider");
+  if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
   await waitForFirstmateIdle(app.page);
   const answer = app.mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
@@ -159,9 +160,9 @@ test("a project runs on a computer chosen in Settings or by asking, and one with
     window.heygm.repos.setup({ kind: "init", name: "notes" }),
   );
 
-  await test.step("Settings -> Projects: choose the computer, and the line and the feed say so", async () => {
+  await test.step("Settings -> Games and tools: choose the computer, and the line and the feed say so", async () => {
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Projects", exact: true }).click();
+    await openSettingsPlace(page, "games");
     const row = await openProject(page, repo.id);
     const runsOn = row.getByRole("combobox", { name: "Runs on" });
     await expect(runsOn).toHaveValue("");

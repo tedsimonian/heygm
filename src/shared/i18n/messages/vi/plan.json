@@ -12,6 +12,14 @@
   "planNeedTaskMerged": "{key} “{title}” được gộp",
   "planNeedTaskMergedFor": "{key} “{title}” được gộp, để {why}",
   "planNeedYourYes": "bạn chơi thử và đồng ý",
+  "planPaceAsk": {
+    "plural": "count",
+    "other": "Bạn muốn làm {count} phần này thế nào?"
+  },
+  "planPaceKeep": "Làm tiếp liên tục",
+  "planPaceKeepWhy": "Các phần nối tiếp nhau. Bạn nhận hình ảnh khi từng phần xong, và nó dừng khi cần bạn.",
+  "planPaceWithMe": "Chơi từng phần cùng tôi",
+  "planPaceWithMeWhy": "HeyGM dừng sau mỗi phần để bạn chơi thử và có thể đổi ý.",
   "planPartAnswers": "Tìm câu trả lời và không thay đổi gì",
   "planPartCareful": "Xây dựng phần {part} kèm lượt rà soát cẩn thận",
   "planPartOnlyIf": "Chỉ khi bạn chọn “{choice}”",

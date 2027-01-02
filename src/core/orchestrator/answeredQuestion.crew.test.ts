@@ -26,7 +26,7 @@ fakeCrewTimersEachTest();
 // The incident's question: a reviewer asked it again under a new card id.
 const QUESTION = {
   title: "Review of INF-6521: one question waits",
-  body: `<p>The change keeps words the captain placed.</p><fieldset><legend>Keep the words?</legend><label><input type="radio" name="placed-kept-words" value="fix-now" data-inf-recommended> Fix the words now</label><label><input type="radio" name="placed-kept-words" value="leave"> Leave as built</label><label><input type="radio" name="placed-kept-words" value="other" data-inf-write-in> Something else</label></fieldset>`,
+  body: `<p>The change keeps words the user placed.</p><fieldset><legend>Keep the words?</legend><label><input type="radio" name="placed-kept-words" value="fix-now" data-inf-recommended> Fix the words now</label><label><input type="radio" name="placed-kept-words" value="leave"> Leave as built</label><label><input type="radio" name="placed-kept-words" value="other" data-inf-write-in> Something else</label></fieldset>`,
   actions: [
     { id: "send", label: "Send my answer", default: true },
     { id: "not-now", label: "Not now", declines: true as const },
@@ -117,7 +117,7 @@ describe("a question the captain already answered, through the crew", () => {
       // record holds the wake either way.
       const report = ledger.find((text) => text.includes(`reported on task ${taskId}`));
       expect(report).toContain("Pushed the fix.");
-      const sentence = `Its reviewer's Review finding card is on the captain's screen: ${card} "${QUESTION.title}". The app already handed those findings to the reviewer and sends the captain's choice to this task, so ask nobody for a card about them.`;
+      const sentence = `Its reviewer's Review finding card is on the user's screen: ${card} "${QUESTION.title}". The app already handed those findings to the reviewer and sends the user's choice to this task, so ask nobody for a card about them.`;
       if (up) expect(report).toContain(sentence);
       else expect(report).not.toContain("Review finding card");
     },
@@ -126,7 +126,7 @@ describe("a question the captain already answered, through the crew", () => {
   // INF-1879: putting a card aside changes what is visible, not who owes
   // the choice or whether the first mate reads a finished outcome once.
   it.each(["decision", "note"] as const)(
-    "preserves the captain's turn for a put-aside %s",
+    "preserves the user's turn for a put-aside %s",
     async (kind) => {
       const crewmate = fakeCrewmate();
       const { supervisor, specs, tasks, ops, sorts } = setup(crewmate);
@@ -160,7 +160,7 @@ describe("a question the captain already answered, through the crew", () => {
         });
       } else {
         expect(ops.at(-1)).toContain("note is put aside");
-        expect(ops.at(-1)).not.toContain("on the captain's screen");
+        expect(ops.at(-1)).not.toContain("on the user's screen");
       }
     },
   );
@@ -190,7 +190,7 @@ describe("a question the captain already answered, through the crew", () => {
       h.emitCard.run({ ...card, id: "b", title: "Second ask after Decline" }),
     ).rejects.toThrow(
       new RegExp(
-        `the captain declined every choice on card "${first.id}"[\\s\\S]*Their words: "${typed}"[\\s\\S]*asks_again \\{card: "${first.id}", why\\}`,
+        `the user declined every choice on card "${first.id}"[\\s\\S]*Their words: "${typed}"[\\s\\S]*asks_again \\{card: "${first.id}", why\\}`,
       ),
     );
     expect(h.supervisor.cards.snapshot().map((entry) => entry.title)).not.toContain(

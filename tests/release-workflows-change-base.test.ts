@@ -7,7 +7,7 @@ import { promisify } from "node:util";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { batchBase } from "../scripts/affected-phone.ts";
 import { pathWithOwnPython } from "./helpers/ownPython";
-import { ciJobs, loadCi, loadYamlFile, root } from "./helpers/releaseWorkflows";
+import { loadYamlFile, root } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // The branch check's step that finds a change's base, and the phone request's
@@ -15,7 +15,6 @@ import { scratchDir } from "./helpers/scratchDirs";
 // scratch origin.
 vi.setConfig({ testTimeout: 10_000 });
 
-const BRANCH_CHECKOUT = "Check out the branch with main, the batches and the release tags";
 const PHONE_CHECKOUT = "Check out the request with main, the batches and the practice versions";
 
 /**
@@ -25,21 +24,22 @@ const PHONE_CHECKOUT = "Check out the request with main, the batches and the pra
  * that version, never the whole batch from main. The captain's later ask
  * ("we simply rely on them being covered by the batch's checks run") has the
  * step name that version as its `batch` output, which every later step skips
- * on. The real step's script runs in a scratch checkout that ci.yml's own
+ * on. The real step's script runs in a scratch checkout that a
  * checkout of a pushed branch made from a scratch origin, and against a
  * stand-in for GitHub's list of the batch workflow's runs and each run's
  * jobs.
  */
-describe("the change's base (ci.yml)", () => {
+describe("the change's base", () => {
   // The four jobs of the branch check share one composite action; its script
   // is what runs.
   const action = loadYamlFile(".github/actions/change-base/action.yml") as {
     runs: { steps: { run?: string }[] };
   };
   const step = action.runs.steps[0];
-  const branchCheckout =
-    loadCi().jobs["code-checks"]?.steps.find((candidate) => candidate.name === BRANCH_CHECKOUT)
-      ?.run ?? "false";
+  const branchCheckout = readFileSync(
+    join(root, "tests/fixtures/change-base/branch-checkout.sh"),
+    "utf8",
+  );
   const repository = "tedsimonian/heygm";
   // The sign-in git sends for the run's token, "token-of-this-run", as
   // x-access-token:<token> in base64.
@@ -325,15 +325,15 @@ describe("the change's base (ci.yml)", () => {
     git("checkout", "-q", "-b", "heygm-batch/7");
     const held = commit("change-1.txt");
     git("checkout", "-q", "main");
-    git("checkout", "-q", "-b", "inf/someone-else");
+    git("checkout", "-q", "-b", "heygm/someone-else");
     commit("other.txt");
     git("checkout", "-q", "main");
     const later = commit("main-later.txt");
-    git("checkout", "-q", "-b", "inf/this-change", first);
+    git("checkout", "-q", "-b", "heygm/this-change", first);
     const head = commit("change.txt");
     const checked = checkout("push");
     expect(checkedGit("for-each-ref", "--format=%(refname) %(objectname)").split("\n")).toEqual([
-      `refs/heads/inf/this-change ${head}`,
+      `refs/heads/heygm/this-change ${head}`,
       `refs/remotes/origin/heygm-batch/7 ${held}`,
       `refs/remotes/origin/main ${later}`,
       `refs/tags/v0.8.13 ${first}`,
@@ -355,7 +355,7 @@ describe("the change's base (ci.yml)", () => {
     const held = commit("change-2.txt");
     git("checkout", "-q", "main");
     commit("main-later.txt");
-    git("checkout", "-q", "-b", "inf/repair-held", held);
+    git("checkout", "-q", "-b", "heygm/repair-held", held);
     commit("repair.txt");
     const repair = { env: `CHANGE_BASE=${held}`, output: `batch=${held}` };
     expect(await changeBase()).toMatchObject(repair);
@@ -370,7 +370,7 @@ describe("the change's base (ci.yml)", () => {
     commit("change-1.txt");
     git("checkout", "-q", "-b", "heygm-batch/newer");
     const newer = commit("change-2.txt");
-    git("checkout", "-q", "-b", "inf/repair-newer");
+    git("checkout", "-q", "-b", "heygm/repair-newer");
     commit("repair.txt");
     expect(await changeBase()).toMatchObject({
       env: `CHANGE_BASE=${newer}`,
@@ -384,11 +384,11 @@ describe("the change's base (ci.yml)", () => {
     git("checkout", "-q", "-b", "heygm-batch/7");
     const version = commit("change-1.txt");
     git("checkout", "-q", "main");
-    git("checkout", "-q", "-b", "inf/ordinary");
+    git("checkout", "-q", "-b", "heygm/ordinary");
     commit("ordinary.txt");
     git("checkout", "-q", "main");
     commit("main-later.txt");
-    git("checkout", "-q", "inf/ordinary");
+    git("checkout", "-q", "heygm/ordinary");
     // The batch's runs name its version, which the branch does not hold.
     const api = await standIn({ runs: [batchRun(version)] });
     // It names no batch version, so its check runs every step.
@@ -419,7 +419,7 @@ describe("the change's base (ci.yml)", () => {
     git("checkout", "-q", "-b", "heygm-batch/94722bef");
     commit("change-1.txt");
     const earlier = commit("change-2.txt");
-    git("checkout", "-q", "-b", "inf/repair-earlier");
+    git("checkout", "-q", "-b", "heygm/repair-earlier");
     commit("repair.txt");
     // The app combines the batch again on main's newer version: the same
     // changes under new commits, and the earlier version is no branch's.
@@ -428,7 +428,7 @@ describe("the change's base (ci.yml)", () => {
     git("checkout", "-q", "-B", "heygm-batch/94722bef", later);
     commit("change-1.txt");
     const current = commit("change-2.txt");
-    git("checkout", "-q", "inf/repair-earlier");
+    git("checkout", "-q", "heygm/repair-earlier");
     const api = await standIn({ runs: [batchRun(current), batchRun(earlier)] });
     expect(await changeBase(api)).toMatchObject({
       env: `CHANGE_BASE=${earlier}`,
@@ -442,7 +442,7 @@ describe("the change's base (ci.yml)", () => {
     git("checkout", "-q", "-b", "heygm-batch/94722bef");
     const change = commit("change-1.txt");
     git("push", "-q", "origin", "heygm-batch/94722bef");
-    git("checkout", "-q", "-b", "inf/repair-merged");
+    git("checkout", "-q", "-b", "heygm/repair-merged");
     commit("repair.txt");
     // A rebase merge writes the change again on main, and the app deletes
     // the batch branch.
@@ -451,7 +451,7 @@ describe("the change's base (ci.yml)", () => {
     git("cherry-pick", change);
     git("branch", "-q", "-D", "heygm-batch/94722bef");
     git("push", "-q", "origin", "--delete", "heygm-batch/94722bef");
-    git("checkout", "-q", "inf/repair-merged");
+    git("checkout", "-q", "heygm/repair-merged");
     const api = await standIn({ runs: [batchRun(change)] });
     expect(await changeBase(api)).toMatchObject({
       env: `CHANGE_BASE=${change}`,
@@ -464,13 +464,13 @@ describe("the change's base (ci.yml)", () => {
     commit("main.txt");
     git("checkout", "-q", "-b", "heygm-batch/94722bef");
     const earlier = commit("change-1.txt");
-    git("checkout", "-q", "-b", "inf/repair-regenerated");
+    git("checkout", "-q", "-b", "heygm/repair-regenerated");
     commit("repair.txt");
     // The batch's checks push the regenerated files on top with the run's
     // own token, which starts no run of its own.
     git("checkout", "-q", "heygm-batch/94722bef");
     commit("regenerated.txt");
-    git("checkout", "-q", "inf/repair-regenerated");
+    git("checkout", "-q", "heygm/repair-regenerated");
     const api = await standIn({ runs: [batchRun(earlier)] });
     expect(await changeBase(api)).toMatchObject({
       env: `CHANGE_BASE=${earlier}`,
@@ -481,7 +481,7 @@ describe("the change's base (ci.yml)", () => {
   it("counts only runs from this repository's own batch branches", async () => {
     const { git, commit, changeBase } = scratch();
     const left = commit("main.txt");
-    git("checkout", "-q", "-b", "inf/built-on-others");
+    git("checkout", "-q", "-b", "heygm/built-on-others");
     const fork = commit("fork-version.txt");
     const task = commit("task-version.txt");
     commit("own.txt");
@@ -490,7 +490,7 @@ describe("the change's base (ci.yml)", () => {
     const api = await standIn({
       runs: [
         batchRun(fork, { from: "contributor/heygm" }),
-        batchRun(task, { branch: "inf/copy-on-select-setting-10dc" }),
+        batchRun(task, { branch: "heygm/copy-on-select-setting-10dc" }),
       ],
     });
     expect(await changeBase(api)).toMatchObject({ env: `CHANGE_BASE=${left}`, output: "" });
@@ -499,7 +499,7 @@ describe("the change's base (ci.yml)", () => {
   it("counts no run whose batch job did not start", async () => {
     const { git, commit, changeBase } = scratch();
     const left = commit("main.txt");
-    git("checkout", "-q", "-b", "inf/built-on-a-refused-run");
+    git("checkout", "-q", "-b", "heygm/built-on-a-refused-run");
     const refused = commit("refused-version.txt");
     commit("own.txt");
     // A branch of this repository under the batch prefix whose pull request
@@ -515,7 +515,7 @@ describe("the change's base (ci.yml)", () => {
   it("counts no run cancelled before its batch workflow's jobs were listed", async () => {
     const { git, commit, changeBase } = scratch();
     const left = commit("main.txt");
-    git("checkout", "-q", "-b", "inf/built-on-a-wrapper-run");
+    git("checkout", "-q", "-b", "heygm/built-on-a-wrapper-run");
     const wrapper = commit("wrapper-version.txt");
     commit("own.txt");
     const api = await standIn({ runs: [batchRun(wrapper, { jobs: wrapperOnlyJobs })] });
@@ -531,7 +531,7 @@ describe("the change's base (ci.yml)", () => {
     const earlier = commit("change-1.txt");
     git("checkout", "-q", "-B", "heygm-batch/94722bef", left);
     commit("change-1-again.txt");
-    git("checkout", "-q", "-b", "inf/merged-a-batch", left);
+    git("checkout", "-q", "-b", "heygm/merged-a-batch", left);
     commit("own.txt");
     // The branch is built on main and merges the earlier version in, so the
     // version is its second parent's, never the branch's own line.
@@ -572,7 +572,7 @@ describe("the change's base (ci.yml)", () => {
     const practice = practiceOn(repo, left, ["change-ahead-1.txt", "change-ahead-2.txt"]);
     git("checkout", "-q", "main");
     commit("main-later.txt");
-    git("checkout", "-q", "-b", "inf/rebuilt-on-practice", practice);
+    git("checkout", "-q", "-b", "heygm/rebuilt-on-practice", practice);
     commit("own.txt");
     const rebuilt = { env: `CHANGE_BASE=${practice}`, output: `batch=${practice}` };
     const result = await changeBase();
@@ -591,7 +591,7 @@ describe("the change's base (ci.yml)", () => {
     git("checkout", "-q", "-b", "heygm-batch/f6cd5837");
     const batch = commit("change-in-batch.txt");
     const practice = practiceOn(repo, batch, ["change-ahead.txt"]);
-    git("checkout", "-q", "-b", "inf/rebuilt-over-batch", practice);
+    git("checkout", "-q", "-b", "heygm/rebuilt-over-batch", practice);
     commit("own.txt");
     expect(await changeBase()).toMatchObject({
       env: `CHANGE_BASE=${practice}`,
@@ -604,7 +604,7 @@ describe("the change's base (ci.yml)", () => {
     const { git, commit, changeBase } = repo;
     const left = commit("main.txt");
     practiceOn(repo, left, ["change-ahead.txt"]);
-    git("checkout", "-q", "-b", "inf/ordinary", left);
+    git("checkout", "-q", "-b", "heygm/ordinary", left);
     commit("own.txt");
     expect(await changeBase()).toMatchObject({ env: `CHANGE_BASE=${left}`, output: "" });
   });
@@ -627,21 +627,21 @@ describe("the change's base (ci.yml)", () => {
     commit("main.txt");
     git("checkout", "-q", "-b", "heygm-batch/7");
     const held = commit("change-1.txt");
-    git("checkout", "-q", "-b", "inf/repair-held");
+    git("checkout", "-q", "-b", "heygm/repair-held");
     const fix = commit("repair.txt");
-    git("checkout", "-q", "-b", "inf/started-on-the-fix");
+    git("checkout", "-q", "-b", "heygm/started-on-the-fix");
     commit("own.txt");
     const api = await standIn({
       runs: [],
-      pushes: [pushRun(fix, "inf/repair-held")],
+      pushes: [pushRun(fix, "heygm/repair-held")],
     });
     const result = await changeBase(api);
     expect(result).toMatchObject({ env: `CHANGE_BASE=${held}`, output: "" });
     expect(result.log).toContain(
-      `::notice title=Checked on its own::This branch is built on the batch version ${held}, and carries commit ${fix}, which branch inf/repair-held pushed`,
+      `::notice title=Checked on its own::This branch is built on the batch version ${held}, and carries commit ${fix}, which branch heygm/repair-held pushed`,
     );
     // The fix's own branch, whose runs name only its own commits, still skips.
-    git("checkout", "-q", "inf/repair-held");
+    git("checkout", "-q", "heygm/repair-held");
     expect(await changeBase(api)).toMatchObject({
       env: `CHANGE_BASE=${held}`,
       output: `batch=${held}`,
@@ -653,11 +653,11 @@ describe("the change's base (ci.yml)", () => {
     const { git, commit, changeBase } = repo;
     const left = commit("main.txt");
     const practice = practiceOn(repo, left, ["held-change-1.txt", "held-change-2.txt"]);
-    git("checkout", "-q", "-b", "inf/repair-held", practice);
+    git("checkout", "-q", "-b", "heygm/repair-held", practice);
     const fix = commit("repair.txt");
-    git("checkout", "-q", "-b", "inf/started-on-the-fix");
+    git("checkout", "-q", "-b", "heygm/started-on-the-fix");
     commit("own.txt");
-    const api = await standIn({ runs: [], pushes: [pushRun(fix, "inf/repair-held")] });
+    const api = await standIn({ runs: [], pushes: [pushRun(fix, "heygm/repair-held")] });
     const result = await changeBase(api);
     expect(result).toMatchObject({ env: `CHANGE_BASE=${practice}`, output: "" });
     expect(result.log).toContain(
@@ -670,12 +670,12 @@ describe("the change's base (ci.yml)", () => {
     commit("main.txt");
     git("checkout", "-q", "-b", "heygm-batch/7");
     const held = commit("change-1.txt");
-    git("checkout", "-q", "-b", "inf/repair-held");
+    git("checkout", "-q", "-b", "heygm/repair-held");
     const first = commit("repair.txt");
     const second = commit("repair-again.txt");
     const api = await standIn({
       runs: [],
-      pushes: [pushRun(first, "inf/repair-held"), pushRun(second, "main")],
+      pushes: [pushRun(first, "heygm/repair-held"), pushRun(second, "main")],
     });
     expect(await changeBase(api)).toMatchObject({
       env: `CHANGE_BASE=${held}`,
@@ -694,7 +694,7 @@ describe("the change's base (ci.yml)", () => {
     commit("main.txt");
     git("checkout", "-q", "-b", "heygm-batch/7");
     const held = commit("change-1.txt");
-    git("checkout", "-q", "-b", "inf/repair-unread");
+    git("checkout", "-q", "-b", "heygm/repair-unread");
     commit("repair.txt");
     const result = await changeBase(await standIn({ status: 403 }));
     expect(result).toMatchObject({ env: `CHANGE_BASE=${held}`, output: "" });
@@ -705,20 +705,17 @@ describe("the change's base (ci.yml)", () => {
    * INF-17455: "A change stacked on another change's approved version is
    * measured for file growth from that version, so only its own lines count,
    * and a base change that passes the size check does not fail the change
-   * above it." The code checks' own base step, headroom step and job names are
-   * read from ci.yml, so the reader of GitHub's record cannot drift from them.
+   * above it." The step and the job are named as GitHub's record names them.
    */
   describe("the size headroom's base", () => {
-    const codeChecks = loadCi().jobs["code-checks"]?.steps ?? [];
-    const headroom = codeChecks.find((candidate) => candidate.run?.includes("--headroom"));
-    const sizeHeadroom = String(
-      codeChecks.find((candidate) => candidate.uses === "./.github/actions/change-base")?.with?.[
-        "size-headroom"
-      ],
-    );
+    const headroom = {
+      name: "Size headroom",
+      run: 'node scripts/file-sizes.ts --headroom --base "$SIZE_BASE"',
+    };
+    const sizeHeadroom = "true";
     const codeChecksName = (event: "push" | "workflow_dispatch") =>
-      ciJobs(event, false).find((job) => job.id === "code-checks")?.name ?? "";
-    const other = "inf/split-shared-files";
+      `${event === "push" ? "Branch push" : "Manual request"} · Code checks (Linux)`;
+    const other = "heygm/split-shared-files";
 
     /** A ci.yml run of the code checks at `sha`, as GitHub lists it: the job's end and its size headroom's. */
     const checked = (
@@ -738,7 +735,7 @@ describe("the change's base (ci.yml)", () => {
           conclusion: job,
           steps: [
             { name: "Find the change's base", conclusion: "success" },
-            { name: headroom?.name ?? "", conclusion: size },
+            { name: headroom.name, conclusion: size },
           ],
         },
       ],
@@ -752,7 +749,7 @@ describe("the change's base (ci.yml)", () => {
       const bases = Object.fromEntries(handed.split("\n").map((line) => line.split("=")));
       return promisify(execFile)(
         "bash",
-        ["--noprofile", "--norc", "-eo", "pipefail", "-c", headroom?.run ?? "false"],
+        ["--noprofile", "--norc", "-eo", "pipefail", "-c", headroom.run],
         { cwd: join(dir, "checked"), env: { ...env, ...bases } },
       ).then(
         () => "",
@@ -778,7 +775,7 @@ describe("the change's base (ci.yml)", () => {
       const batch = commit(migrations, lines(1800));
       git("checkout", "-q", "-b", other);
       const below = commit(migrations, lines(1802));
-      git("checkout", "-q", "-b", "inf/docs-facts");
+      git("checkout", "-q", "-b", "heygm/docs-facts");
       commit("docs/helper/own.md");
       return { ...repo, repo, batch, below };
     }
@@ -816,11 +813,11 @@ describe("the change's base (ci.yml)", () => {
     it("measures a pull request from its base and asks GitHub nothing", async () => {
       const { git, commit, changeBase } = scratch();
       const main = commit("main.txt");
-      git("checkout", "-q", "-b", "inf/proposed");
+      git("checkout", "-q", "-b", "heygm/proposed");
       const below = commit("below.txt");
       commit("own.txt");
       git("checkout", "-q", "main");
-      git("merge", "-q", "--no-ff", "-m", "merge", "inf/proposed");
+      git("merge", "-q", "--no-ff", "-m", "merge", "heygm/proposed");
       const api = await standIn({ runs: [], pushes: [checked(below, "success", "success")] });
       const { env } = await changeBase(api, "pull_request", "20", { sizeHeadroom });
       expect(env).toBe(`CHANGE_BASE=${main}\nSIZE_BASE=${main}`);
@@ -835,7 +832,7 @@ describe("the change's base (ci.yml)", () => {
       const below = commit("below.txt");
       git("checkout", "-q", "main");
       const later = commit("main-later.txt");
-      git("checkout", "-q", "-b", "inf/started-on-it", below);
+      git("checkout", "-q", "-b", "heygm/started-on-it", below);
       git("merge", "-q", "--no-ff", "-m", "merge", "main");
       commit("own.txt");
       const api = await standIn({ runs: [], pushes: [checked(below, "success", "success")] });
@@ -873,7 +870,7 @@ describe("the change's base (ci.yml)", () => {
         },
         "passed on this very branch": {
           counts: false,
-          run: (sha) => checked(sha, "success", "success", { branch: "inf/this-change" }),
+          run: (sha) => checked(sha, "success", "success", { branch: "heygm/this-change" }),
         },
         "passed on a batch's branch": {
           counts: false,
@@ -923,7 +920,7 @@ describe("the change's base (ci.yml)", () => {
             PATH: pathWithOwnPython(process.env.PATH),
             GITHUB_API_URL: api.url,
             GITHUB_REPOSITORY: repository,
-            OWN_BRANCH: "inf/this-change",
+            OWN_BRANCH: "heygm/this-change",
             DEFAULT_BRANCH: "main",
           },
         },
@@ -948,7 +945,7 @@ describe("the change's base (ci.yml)", () => {
     const { git, commit, changeBase, gitStandIn } = repo;
     const left = commit("main.txt");
     const practice = practiceOn(repo, left, ["change-ahead.txt"]);
-    git("checkout", "-q", "-b", "inf/listed-on-a-third-try", practice);
+    git("checkout", "-q", "-b", "heygm/listed-on-a-third-try", practice);
     commit("own.txt");
     const github = await gitStandIn({ refuseFirst: 2 });
     const result = await changeBase(undefined, "push", "20", {
@@ -966,7 +963,7 @@ describe("the change's base (ci.yml)", () => {
     const { git, commit, changeBase, gitStandIn } = repo;
     const left = commit("main.txt");
     const practice = practiceOn(repo, left, ["change-ahead.txt"]);
-    git("checkout", "-q", "-b", "inf/unlisted", practice);
+    git("checkout", "-q", "-b", "heygm/unlisted", practice);
     commit("own.txt");
     const github = await gitStandIn({ refuseFirst: 3 });
     const failed = await changeBase(undefined, "push", "20", {
@@ -991,12 +988,12 @@ describe("the change's base (ci.yml)", () => {
     git("tag", "phone-v0.26.0", left);
     git("checkout", "-q", "-b", "heygm-batch/7");
     const held = commit("change-1.txt");
-    git("checkout", "-q", "-b", "inf/someone-else", left);
+    git("checkout", "-q", "-b", "heygm/someone-else", left);
     const stacked = commit("other.txt");
     const practice = practiceOn(repo, left, ["change-ahead.txt"]);
     git("checkout", "-q", "main");
     const later = commit("main-later.txt");
-    git("checkout", "-q", "-b", "inf/on-practice", practice);
+    git("checkout", "-q", "-b", "heygm/on-practice", practice);
     const head = commit("own.txt");
     git("push", "-q", "--force", "--all", "origin");
     git("push", "-q", "--force", "--tags", "origin");
@@ -1019,14 +1016,14 @@ describe("the change's base (ci.yml)", () => {
           GITHUB_SERVER_URL: repo.dir,
           GITHUB_REPOSITORY: "origin.git",
           GITHUB_SHA: head,
-          GITHUB_REF_NAME: "inf/on-practice",
+          GITHUB_REF_NAME: "heygm/on-practice",
         },
         stdio: "pipe",
       });
     };
     requestCheckout("");
     expect(checkedGit("for-each-ref", "--format=%(refname) %(objectname)").split("\n")).toEqual([
-      `refs/heads/inf/on-practice ${head}`,
+      `refs/heads/heygm/on-practice ${head}`,
       `refs/heygm/practice/725b77f7 ${practice}`,
       `refs/remotes/origin/heygm-batch/7 ${held}`,
       `refs/remotes/origin/main ${later}`,
@@ -1039,8 +1036,8 @@ describe("the change's base (ci.yml)", () => {
       batch: practice,
     });
     // A stacked branch's base, named by its branch, is fetched beside them.
-    requestCheckout("inf/someone-else");
-    expect(checkedGit("rev-parse", "origin/inf/someone-else")).toBe(stacked);
+    requestCheckout("heygm/someone-else");
+    expect(checkedGit("rev-parse", "origin/heygm/someone-else")).toBe(stacked);
   });
 
   it("never asks a pull request for practice versions, whose commits a fork may carry", async () => {
@@ -1048,11 +1045,11 @@ describe("the change's base (ci.yml)", () => {
     const { git, commit, changeBase } = repo;
     const left = commit("main.txt");
     const practice = practiceOn(repo, left, ["change-ahead.txt"]);
-    git("checkout", "-q", "-b", "inf/pull-request", practice);
+    git("checkout", "-q", "-b", "heygm/pull-request", practice);
     commit("own.txt");
     // A pull request's merge commit, whose first parent is its base.
     git("checkout", "-q", "main");
-    git("merge", "-q", "--no-ff", "-m", "merge", "inf/pull-request");
+    git("merge", "-q", "--no-ff", "-m", "merge", "heygm/pull-request");
     expect(await changeBase(undefined, "pull_request")).toMatchObject({
       env: `CHANGE_BASE=${left}`,
       output: "",
@@ -1062,14 +1059,14 @@ describe("the change's base (ci.yml)", () => {
   it("never asks a pull request's runs, whose commits a fork may carry", async () => {
     const { git, commit, changeBase } = scratch();
     commit("main.txt");
-    git("checkout", "-q", "-b", "inf/pull-request");
+    git("checkout", "-q", "-b", "heygm/pull-request");
     const version = commit("change-1.txt");
     commit("own.txt");
     // A pull request's merge commit, whose first parent is its base.
     git("checkout", "-q", "main");
     commit("main-later.txt");
     const base = git("rev-parse", "HEAD");
-    git("merge", "-q", "--no-ff", "-m", "merge", "inf/pull-request");
+    git("merge", "-q", "--no-ff", "-m", "merge", "heygm/pull-request");
     const api = await standIn({ runs: [batchRun(version)] });
     expect(await changeBase(api, "pull_request")).toMatchObject({
       env: `CHANGE_BASE=${base}`,
@@ -1081,7 +1078,7 @@ describe("the change's base (ci.yml)", () => {
   it("runs every step when GitHub's runs cannot be read", async () => {
     const { git, commit, changeBase } = scratch();
     const left = commit("main.txt");
-    git("checkout", "-q", "-b", "inf/unread");
+    git("checkout", "-q", "-b", "heygm/unread");
     commit("own.txt");
     const api = await standIn({ status: 403 });
     const result = await changeBase(api);
@@ -1094,7 +1091,7 @@ describe("the change's base (ci.yml)", () => {
   it("runs every step when GitHub's answer outlasts the deadline", async () => {
     const { git, commit, changeBase } = scratch();
     const left = commit("main.txt");
-    git("checkout", "-q", "-b", "inf/slow");
+    git("checkout", "-q", "-b", "heygm/slow");
     commit("own.txt");
     const api = await standIn({ slow: true });
     const started = Date.now();

@@ -132,7 +132,7 @@ It has no sign-in, and a packaged build never connects it.
 
 ## The rules
 
-Which yes lets a call go without a card is decided by the one check every outside write passes (`primitives/cards-and-consent.md`, "What a yes covers").
+Which yes lets a call go without a card is decided by the one check every outside write passes (`docs/primitives/cards-and-consent.md`, "What a yes covers").
 Every action of every new or existing connection starts at Asks you (`ask`), including reads (the captain's accepted INF-950 plan), except where the connection's place asks the person itself or the action follows its group's standing rule ("Group rules").
 Always allowed (`allow`) runs it without a card; Off (`never`) refuses it.
 A binding whose place puts its own question to the person before reading or changing what others own or see declares it (`IntegrationBinding.asksItself`: the place's name and the effects it asks about); Google does, with reads and changes, and GitHub and MCP servers do not, since no MCP server's question is relayed (INF-10361, the captain's answer "Reads and changes: HeyGM asks only before sends").
@@ -511,6 +511,49 @@ A program's version is pinned in its line where a package runner fetches it, so 
 A server the person added by hand is the same tool when its address or a package its line names is the entry's (`gameToolOf`), so it follows the same rules.
 An entry's `startsOff` tools are switched off once, when the server is added: PixelLab's deletions, ElevenLabs' phone calls and voice copying, and the Godot tool that edits other AI apps' settings.
 The person switches them on in the row.
+
+## Player messages and crash reports
+
+Settings has one more row of buttons under that heading, for the places a game's player messages come from (`docs/game-path.md`, "Player messages").
+Discord, Slack and Gmail open the same setups as their own buttons above.
+The three crash tools are MCP servers in the shape of a game tool (`PLAYER_TOOLS`, `src/shared/gameTools.ts`), read from their makers' own pages on 2026-12-29:
+
+| Tool | What it runs | Sign-in | What a gathering reads |
+| --- | --- | --- | --- |
+| [Sentry](https://github.com/getsentry/toolkit) | `https://mcp.sentry.dev/mcp` | in the browser | `search_issues`: open issues of the last 7 days, most players first |
+| [BugSplat](https://docs.bugsplat.com/api-reference/mcp-server) | `https://api.bugsplat.com/mcp` | in the browser | `list-groups`: open crash groups, most players first |
+| [Firebase Crashlytics](https://firebase.google.com/docs/crashlytics/ai-assistance-mcp) | `firebase-tools` with `mcp --only crashlytics`, version pinned | the Firebase command line's own | `crashlytics_get_report`: the `topIssues` report |
+
+HeyGM only reads there, so each tool that writes in one starts switched off (`startsOff`), and the person switches one on in the row.
+BugSplat's own package, `bugsplat-mcp`, which reads one database with a client ID and secret, is known as the same tool when the person adds it by hand.
+**Another tool** opens the ordinary MCP form: any server with a read-only tool can be a place, through the read and input of its "Its answer changes" event ("A watch").
+
+### Reading words for a game
+
+`IntegrationsService.gather` is the one read that answers what people wrote, whole, and it answers the host, never an agent.
+Off, Paused, Use on and the administrator's limits hold as for any look, and the connection must still be the one the person picked; no rule asks, because the person's setup named the place.
+A binding's `look` answers the words when it is asked to (`IntegrationTell`):
+Discord's messages or a forum's new posts,
+a Slack conversation's messages,
+and Gmail's new conversations,
+each read as `read_message` reads it,
+so that action's switch holds too.
+Any other server's read is answered whole, as a watch's first answer.
+When Gmail asks the person before it lets a mail be read, the look stops there with Gmail's question, and the person's choice goes back with the next one.
+
+### Steam reviews
+
+Steam's reviews are open to anyone,
+so the app reads them itself,
+with no key (`steamReviewsSince`,
+`src/core/game/steamReviews.ts`):
+`GetAppReviews` of [`IUserReviewsService`](https://partner.steamgames.com/doc/webapi/IUserReviewsService),
+every language,
+newest first,
+up to ten pages of 100.
+The person pastes the store page or the app's number.
+A review's own address names the player, so a note links to the game's list of reviews instead.
+Steam answers a busy address with 429, and the next gathering reads on from the same place.
 
 ## Paid actions
 
@@ -1042,7 +1085,13 @@ The host authors it with one button, Got it, so it wears the red attention badge
 Only a run that worked is recorded, so a script refused because the inbox is off, which the removal changes nothing for, raises nothing.
 The card goes up once per folder, under an id the folder names: the inbox keeps each folder it warned about (`old-name-warned.json`, 0600), so the same folder never raises it again and a run from another folder does; a run an earlier version recorded raises it at the next start (`Inbox.warnOldNameThrough`, wired in `services.ts`).
 Pausing or deleting the rule in Automation stops the wakes, and the inbox still records.
-Asked to turn the inbox on, the first mate's `integration-add` with the kind `inbox` offers one card, "Turn on the HeyGM command", whose Open Integrations opens Settings -> Integrations with the box's switch focused (`item` `inbox`, `primitives/app-actions.md`), where only the captain's own switch turns it on; it is refused while the inbox is already on.
+Asked to turn the inbox on,
+the first mate's `integration-add` with the kind `inbox` offers one card,
+"Turn on the HeyGM command",
+whose Open Integrations opens Settings -> Integrations with the box's switch focused (`item` `inbox`,
+`docs/primitives/app-actions.md`),
+where only the captain's own switch turns it on;
+it is refused while the inbox is already on.
 The switch is the inbox's pause (INF-1567, the captain's direction C: "the switch is the pause, and Delete moves to Data"): off sets the connection's `paused` setting, the same one a row's Pause sets, so the command refuses every verb with "heygm-axi is off", the rule's look is refused and it is told nothing, and the key and the log stay; on clears it, and the same line works again.
 Deleting it, in the tab's Data section, deletes the key, the log, the old name's last run and the folders it warned about (`inf:integrations:remove`), and the command is off until it is turned on again.
 A development or test run may name the link's folder with `HEYGM_INBOX_LINK_DIR`, so nothing touches the real `/usr/local/bin`.

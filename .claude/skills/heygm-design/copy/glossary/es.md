@@ -3,7 +3,7 @@
 This file is read by anyone who uses HeyGM in Spanish, in Latin America, Spain or anywhere else, most of whom have never opened a terminal.
 The register is calm, plain and warm neutral international Spanish, the way a careful colleague talks, with no regionalisms, never cute and never salesy.
 The person is addressed as "tú" ("tu proyecto", "elige", "puedes"), never "usted" and never "vos".
-Where grammar forces a gender for the person, the masculine default is used ("capitán", "despierto"), and a neutral form is preferred where one reads naturally ("Te damos la bienvenida" rather than "Bienvenido").
+Where grammar forces a gender for the person, the masculine default is used ("ayudante", "despierto"), and a neutral form is preferred where one reads naturally ("Te damos la bienvenida" rather than "Bienvenido").
 Questions open with ¿ and close with ?, quotation marks are « », a decimal comma is used ("1,6 GB"), and a space sits between a number and its unit or "%" ("3 min", "1,6 GB", "40 %").
 The plural forms are "one", "many" and "other"; "many" takes "de" before a noun ("1.000.000 de líneas"), as Spanish reads a round million, and repeats the "other" wording before an adjective ("1.000.000 nuevas").
 A count in a message without a plural form sits after a colon ("nuevos: 3", "eliminadas: 2") so the words agree with any number.
@@ -38,7 +38,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | audit event | evento de auditoría | Plural "eventos de auditoría". |
 | audit log (sent to an organization's collector) | registro de auditoría | |
 | Automatic review | Revisión automática | a Helper actions mode |
-| automation | automatización | The Settings section and each scheduled prompt in it; feminine ("creada por tu primer oficial"). |
+| automation | automatización | The Settings section and each scheduled prompt in it; feminine ("creada por tu GM"). |
 | AWS profile (what an Amazon Bedrock sign-in uses) | perfil de AWS | |
 | backlog | pendientes | |
 | batch (your approved changes, combined) | lote | As in "la comprobación del lote"; masculine. |
@@ -50,9 +50,9 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | built in place, builds in place | construido en el lugar, construye en el lugar | Delivery with no working copy and no pull request. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | marca de caché | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Calendar, Drive, Documentos, Hojas de cálculo | Google's own Spanish names; Gmail stays Gmail. |
-| call (a voice call with the first mate) | llamada | Feminine; the same word as an integration's call, told apart by context ("llamada de prueba", "colgar"). |
+| call (a voice call with the GM) | llamada | Feminine; the same word as an integration's call, told apart by context ("llamada de prueba", "colgar"). |
 | call (one request an integration action sends) | llamada | "{place} detuvo la llamada". |
-| Can run your first mate, Runs your first mate (a computer's switches) | Puede ejecutar a tu primer oficial; Ejecuta a tu primer oficial | Same verb as the runner's fixed reason. |
+| Can run your GM, Runs your GM (a computer's switches) | Puede ejecutar a tu GM; Ejecuta a tu GM | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Cancelar la mudanza | The record's button while the move waits. |
 | card | tarjeta | Feminine: "Revisada", "Escrita". |
 | Chat (card button) | Conversar | A verb, as buttons are; pages name it as the button shows, never "Chat". |
@@ -106,25 +106,25 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | file (to the backlog) | anotar | "Por qué se anotó"; only for the backlog, never for work that starts now. |
 | file picker (the computer's own) | selector de archivos | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | huella digital |  |
-| first-mate guide (a runbook's guidance for the first mate) | guía del primer oficial | Feminine; "guías" as the card's consent rows already say. |
 | fold (where an iPhone Duo folds) | el pliegue | |
 | folder picker (the computer's own) | selector de carpetas | What Work in a folder on my computer opens: "el selector de carpetas de tu computadora". |
 | font (Settings → Appearance) | fuente | |
 | frame (a frame inside a web page) | marco | In the administrator guide's section on the helpers' browser. |
 | Full access | Acceso total | a Helper actions mode |
 | gate | control | The checks work passes before it merges: "Aquí nada pasa por un control." |
-| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's guidance for the GM) | guía del GM | Feminine; "guías" as the card's consent rows already say. |
 | Group Policy (Windows) | directiva de grupo | Windows' own Spanish word. |
 | guest (an anonymous viewer of a shared card) | invitado | "Invitado 3"; masculine default. |
 | guidance (words held for a helper) | orientación |  |
 | hand-over folder | carpeta de entrega |  |
-| harness (the program the crew runs in, which enforces its rules) | entorno de ejecución | "HeyGM es su propio entorno de ejecución". |
+| harness (the program the helpers run in, which enforces its rules) | entorno de ejecución | "HeyGM es su propio entorno de ejecución". |
 | header (a request's) | encabezado | |
 | heartbeat (the metric a computer sends its collector) | latido | |
 | heavy run (a build, a test suite or another heavy command a helper declares) | ejecución pesada | As in "la cola de ejecuciones pesadas", the heavy-run line. |
 | held (a batch that stopped) | retenido | "Lote retenido", "Retenido desde las {since}"; the same verb as "lo retiene" on a merge a rule holds. |
-| held button (a card button held for the captain's click) | botón que espera tu clic | A live voice confirms it by voice or leaves it to the click. |
-| helper (one of the GM's helpers) | ayudante | "crew" and "crewmate" are no longer shown. |
+| held button (a card button held for the person's click) | botón que espera tu clic | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | ayudante | Each does one kind of work. |
 | Helper actions | Acciones de los ayudantes | Settings → General's setting |
 | helper sections (a runbook's guidance for helpers) | secciones de los ayudantes | Listed among a runbook's changed parts. |
 | Helper use (a secret's label for Always allowed or Asks you) | Uso por los ayudantes | |
@@ -207,7 +207,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | priority: urgent / high / normal / low (a task's) | Urgente / Alta / Normal / Baja | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | proyecto | |
 | project files (a repository's `.heygm` folder) | archivos del proyecto | The docs page and glossary entry for the folder. |
-| prompt (an automation's) | indicación | What the first mate is told on a schedule, as in "Indicación de la tarea"; never "prompt". |
+| prompt (an automation's) | indicación | What the GM is told on a schedule, as in "Indicación de la tarea"; never "prompt". |
 | provider | proveedor | |
 | pull request | solicitud de incorporación de cambios | GitHub's own Spanish docs say "solicitud de incorporación de cambios"; feminine; kept whole even in labels so one thing keeps one name. |
 | purge (task data) | eliminar | "Eliminar los datos de las tareas", "{count} tareas eliminadas"; plainer than "purgar". |
@@ -256,7 +256,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Settings | Configuración | The app's settings window and menu item; a project's own settings are "los ajustes de este proyecto". |
 | sign-in / sign in | inicio de sesión / iniciar sesión | "tu inicio de sesión", "vuelve a iniciar sesión". |
 | skill (a runbook's, for helpers) | habilidad | Feminine, as the Runbooks examples already say. |
-| spending budget (a pay-per-use account's own amount per day, week or month) | presupuesto de gasto | "Presupuesto" alone on the button, the row and the task's facts; the crew "reparte su trabajo" (paces) according to it. |
+| spending budget (a pay-per-use account's own amount per day, week or month) | presupuesto de gasto | "Presupuesto" alone on the button, the row and the task's facts; the helpers pace their work according to it. |
 | squash (the host's merge method) | squash | Kept as GitHub's method name, as its Spanish docs say "fusión con squash". |
 | Stable, Alpha (the update channels) | Estable, Alfa | Quoted in a sentence, as in: en el canal «Estable». |
 | standing reply (your words kept on a task, which pass its holds) | respuesta vigente | Feminine. |
@@ -283,7 +283,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | the record (a task's record) | el registro, registro de la tarea | |
 | Theme: Device / Dark / Light | Dispositivo / Oscuro / Claro |  |
 | this computer | esta computadora | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
-| This phone, This iPad (the phone's Settings side) | Este teléfono; Este iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
+| This phone, This iPad (the phone's Settings side) | Este teléfono; Este iPad | The side of the phone's Settings for the device's own settings; the other side is GM. |
 | thread (a card's) | hilo | |
 | time zone | zona horaria | As Settings → Automation names it; "hora de {zone}" for times in a zone. |
 | token (a Discord bot's) | token | «el token del bot»; kept because the person copies it with Discord's Reset Token button. |

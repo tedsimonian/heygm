@@ -1,4 +1,4 @@
-The parts a game's editor is built from (`docs/game-editors.md`), also in `@heygm/ui` for a panel made of code: `Collection`, `GameTable`, `SkillTree`, `LevelCurve`, `DropChances`, `MapGrid`, and the fields `GameField`, `GameRecord` and `GameSlider`.
+The parts a game's editor is built from (`docs/game-editors.md`; the screen around them is `EditorsAndStory.prompt.md`), also in `@heygm/ui` for a panel made of code: `Collection`, `GameTable`, `SkillTree`, `LevelCurve`, `DropChances`, `MapGrid`, and the fields `GameField`, `GameRecord` and `GameSlider`.
 Each draws the value it is given and tells its owner every edit through `onEdit(at, now)`; it keeps no copy of the game's data.
 `--accent` edges what is chosen or taken, and `--hot` the dots, the line being dragged and the keyboard's place; the rest of a drawing uses `--control-line`, `--control-edge` and `--bg-2`, so a big tree stays calm.
 All of a kind stands at the left, and the fields of the one that is picked beside it, 290 wide, or under it in a narrow window.

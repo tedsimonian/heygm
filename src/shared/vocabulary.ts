@@ -442,10 +442,10 @@ export const READ_WORDS: Record<string, string> = {
   get "batches.list"() {
     return m.batchesReadWords();
   },
-  "knowledge.collections": "what your crew learned, counted by collection",
-  "knowledge.graph": "how the ideas your crew learned connect",
-  "knowledge.concepts": "the ideas your crew learned",
-  "knowledge.findings": "what your crew found, with how well it was checked",
+  "knowledge.collections": "what your helpers learned, counted by collection",
+  "knowledge.graph": "how the ideas your helpers learned connect",
+  "knowledge.concepts": "the ideas your helpers learned",
+  "knowledge.findings": "what your helpers found, with how well it was checked",
   "knowledge.entry": "each idea and finding in full, with its evidence",
   "knowledge.directions": "your standing directions",
   "knowledge.direction": "a standing direction and its edit history",

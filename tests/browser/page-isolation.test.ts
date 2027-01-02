@@ -21,8 +21,11 @@ function kept() {
 
 const NOTHING_KEPT = { localStorage: 0, sessionStorage: 0, cookies: "", reducedMotion: false };
 
-test("a file starts with no storage, cookies or bridge an earlier file left", () => {
+const databases = async () => (await indexedDB.databases()).map(({ name }) => name);
+
+test("a file starts with no storage, cookies or bridge an earlier file left", async () => {
   expect(kept()).toEqual(NOTHING_KEPT);
+  expect(await databases()).toEqual([]);
   expect(["heygm", "firstmate", "require", "process"].filter((name) => name in window)).toEqual([]);
 });
 
@@ -32,6 +35,14 @@ test("a fresh page clears what a file kept", async () => {
   // biome-ignore lint/suspicious/noDocumentCookie: a cookie a file sets, as a page does.
   document.cookie = "left_behind=yes";
   await commands.emulateReducedMotion("reduce");
+  await new Promise<void>((resolve) => {
+    const asked = indexedDB.open("left-behind");
+    asked.onsuccess = () => {
+      asked.result.close();
+      resolve();
+    };
+  });
+  expect(await databases()).toEqual(["left-behind"]);
   expect(kept()).toEqual({
     localStorage: 1,
     sessionStorage: 1,
@@ -41,4 +52,5 @@ test("a fresh page clears what a file kept", async () => {
 
   await freshPage();
   expect(kept()).toEqual(NOTHING_KEPT);
+  expect(await databases()).toEqual([]);
 });

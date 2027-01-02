@@ -59,13 +59,13 @@ import Testing
     @Test func keepSendsEachValueWithThePassInItsOwnRequest() async throws {
         let ask = try #require(PhoneSecretAsk.of(try Self.card()))
         let home = Home()
-        let outcome = try await ask.keep(["s1": "sk_test_invented", "s2": "whsec_invented"], home: home)
+        let outcome = try await ask.keep(["s1": "invented_payment_key", "s2": "whsec_invented"], home: home)
         #expect(outcome == .kept)
         #expect(home.sent.count == 1)
         #expect(home.sent.first?.channel == .secretKeep)
         #expect(home.sent.first?.input["pass"] as? String == "pass-keep")
         let values = try #require(home.sent.first?.input["values"] as? [[String: String]])
-        #expect(values == [["field": "s1", "value": "sk_test_invented"], ["field": "s2", "value": "whsec_invented"]])
+        #expect(values == [["field": "s1", "value": "invented_payment_key"], ["field": "s2", "value": "whsec_invented"]])
     }
 
     @Test func aKeepTheHomeRefusesSaysWhy() async throws {

@@ -10,6 +10,7 @@ import { resizeWindow } from "./layout";
 import { regionShot, windowShot } from "./pictures";
 import { feedLine } from "./rails";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -49,7 +50,7 @@ test("add a plugin from Settings, read what it brings, and remove it", async ({}
   const books = () => at.page.evaluate(() => window.heygm.settings.getRunbooks());
   const openRunbooks = async () => {
     await at.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await at.page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+    await openSettingsPlace(at.page, "guides");
   };
   try {
     await resizeWindow(at.app, at.page, { width: 1280, height: 900 });

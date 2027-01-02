@@ -15,7 +15,7 @@ const PROSE_BODY: WakeBody =
 const SHAPES: { name: string; body: WakeBody; ofKind: boolean }[] = [
   { name: "turn-resumed", body: KIND_BODY, ofKind: true },
   {
-    name: "captain words naming it",
+    name: "user words naming it",
     body: {
       facts: {
         kind: "captain-turn",

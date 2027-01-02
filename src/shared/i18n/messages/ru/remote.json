@@ -56,7 +56,7 @@
   "remoteLoginLeaveStays": "Работа, которая так и не была слита, останется там. Если тот GM ещё отвечает, ничего не изменится.",
   "remoteLoginLeftOther": "{device} покинул другого GM, для которого выполнял работу.",
   "remoteLoginLeftOtherKept": "{device} покинул другого GM, для которого выполнял работу. Его неслитая работа остаётся там.",
-  "remoteLoginLeftOtherUnremoved": "HeyGM не смог удалить всё, что настроил на компьютере {device} для другого старпома.",
+  "remoteLoginLeftOtherUnremoved": "HeyGM не смог удалить всё, что настроил на компьютере {device} для другого GM.",
   "remoteLoginLettingIn": "HeyGM разрешает вход своему ключу на компьютере по адресу {address}.",
   "remoteLoginLettingInRow": "HeyGM разрешает вход своему ключу на компьютере по адресу {address}…",
   "remoteLoginNeedsTools": "Компьютеру {name} нужно установить {names}, прежде чем он сможет выполнять работу вашего GM.",

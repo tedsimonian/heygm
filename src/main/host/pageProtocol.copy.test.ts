@@ -387,7 +387,7 @@ describe("an input for a window on another computer", () => {
         "copy",
         "paste",
       ] as const)
-        for (const clipboard of [undefined, "words on the captain's clipboard"]) {
+        for (const clipboard of [undefined, "words on the user's clipboard"]) {
           if (type === "down" && (command === "copy" || command === "cut")) continue;
           if (type === "down" && command === "paste" && clipboard) continue;
           inputs.push({

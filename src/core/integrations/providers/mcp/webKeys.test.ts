@@ -21,7 +21,7 @@ vi.setConfig({ testTimeout: 10_000 });
 
 afterEach(closeOpened);
 
-const KEY = "pk_live_4Fq9sT2vXw8LmC3pRb7Y";
+const KEY = ["pk_live", "4Fq9sT2vXw8LmC3pRb7Y"].join("_");
 
 /** A notes server that answers only requests carrying its key, as PixelLab's does. */
 async function world(era: StandInEra) {

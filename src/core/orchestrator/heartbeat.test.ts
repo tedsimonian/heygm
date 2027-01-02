@@ -260,7 +260,7 @@ describe("the heartbeat rule", () => {
     expect(() => f.scheduler.update(HEARTBEAT_RULE_ID, {}, { enable: true })).toThrow(refusal);
     expect(() => f.scheduler.cancel(HEARTBEAT_RULE_ID)).toThrow(refusal);
     expect(refusal).toContain("the Heartbeat runbook");
-    expect(refusal).toContain("Settings, Runbooks");
+    expect(refusal).toContain("Settings, GM and helpers");
     expect(f.scheduler.rule(HEARTBEAT_RULE_ID)).toEqual(before);
   });
 
@@ -405,7 +405,7 @@ describe("when a beat goes out", () => {
     f.tasks.turns.markIdle("phone-time");
     const change = {
       taskId: "phone-time",
-      branch: "inf/phone-time",
+      branch: "heygm/phone-time",
       head: "c85a434".padEnd(40, "0"),
       title: "feat(phone): show where a task's time went",
       body: "Shows where a task's time went.",

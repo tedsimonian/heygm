@@ -104,8 +104,10 @@ async function discordEvents() {
     },
   );
   /** A message `seconds` after now on Discord's clock. */
-  const post = (seconds: number, message: Omit<DiscordStandInPost, "at" | "words">) =>
-    discord.post({ words: WORDS, ...message, at: now + seconds * 1000 });
+  const post = (
+    seconds: number,
+    message: Omit<DiscordStandInPost, "at" | "words"> & { words?: string },
+  ) => discord.post({ words: WORDS, ...message, at: now + seconds * 1000 });
   /** The app's tick, `minutes` on, a minute at a time, with its looks answered. */
   const tick = async (minutes: number) => {
     for (let minute = 0; minute < minutes; minute += 1) {
@@ -137,6 +139,13 @@ async function discordEvents() {
         .allFor(FIRSTMATE_RECIPIENT)
         .map((row) => renderWake(row))
         .join("\n"),
+    gather: (channel: string, cursor: string | null, since: number) =>
+      app.integrations.gather(
+        { id: "discord", event: "message_posted", filter: { channel } },
+        cursor,
+        { since },
+        null,
+      ),
     look: (event: string, cursor: string | null, filter?: Record<string, string>) =>
       app.integrations.look("discord", event, cursor, filter),
     /** The app closed and opened again: nothing is kept but the bots file and the rules' cursors. */
@@ -824,4 +833,34 @@ describe("each message and thread by someone else after a rule starts listening 
       await h.discord.close();
     }
   });
+});
+
+/** A game's player messages (docs/game-path.md, "Player messages") read the words, which no agent's look tells. */
+it("tells a channel's words and a forum's posts to the app's own gathering, back to a moment", async () => {
+  const h = await discordEvents();
+  const since = h.at() - 3_600_000;
+  h.post(-7_200, { channel: S.general, by: JO, words: "long ago" });
+  h.post(-60, { channel: S.general, by: JO, words: "it closed on level 3" });
+  h.post(-50, { channel: S.general, by: BOT, words: "the bot's own" });
+  const first = await h.gather(S.general, null, since);
+  expect(first).toMatchObject({
+    items: [],
+    where: "#general",
+    told: [{ words: "it closed on level 3", who: JO }],
+  });
+  expect(first.told?.[0]?.link).toContain(`${GENERAL_LINK}/`);
+  h.post(-10, { channel: S.general, by: SAM, words: "same here" });
+  expect((await h.gather(S.general, first.cursor, since)).told).toMatchObject([
+    { words: "same here", who: SAM },
+  ]);
+  h.discord.openThread({
+    channel: S.ideas,
+    by: JO,
+    name: "A map",
+    words: "please add one",
+    at: h.at() - 60_000,
+  });
+  const forum = await h.gather(S.ideas, null, since);
+  expect(forum.told).toMatchObject([{ words: "A map\nplease add one", who: JO }]);
+  expect((await h.gather(S.ideas, forum.cursor, since)).told).toEqual([]);
 });

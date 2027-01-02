@@ -35,11 +35,11 @@ class CardsSecretJourney : SecretsJourney() {
         assertEquals("waiting", replace.getString("state"))
         val replaceTitle = replace.getString("title")
         val stale = replace.getString("stale")
-        type(replaceTitle, "secret-ask-s1", "ya29.invented_phone_replacement")
+        type(replaceTitle, "secret-ask-s1", "invented_phone_replacement")
         revealText(stale, timeout = 20_000)
         picture("0-secret-ask-stale")
         reveal(By.res("card-title").text(replaceTitle), "the card titled $replaceTitle, still up")
-        type(replaceTitle, "secret-ask-s1", "ya29.invented_phone_replacement")
+        type(replaceTitle, "secret-ask-s1", "invented_phone_replacement")
         cardGone(replaceTitle)
 
         val asked = home("secrets-ask-keep")
@@ -78,7 +78,7 @@ class CardsSecretJourney : SecretsJourney() {
         requireVisible(By.res("thread-return"), "Card, which turns the card back to its face").tapWhenStill()
         if (!device.wait(Until.gone(By.res("card-back")), WAIT_MS)) fail("The card stayed on its back\n${dump()}")
 
-        type(title, "secret-ask-s1", "sk_test_invented_phone_value", enter = false)
+        type(title, "secret-ask-s1", "invented_phone_value", enter = false)
         picture("2-secret-ask-typed")
         // A return in the only field saves, as the Save secret button does.
         device.pressEnter()

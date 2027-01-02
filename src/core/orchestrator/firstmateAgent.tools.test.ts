@@ -280,7 +280,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
 
   it("starts a filed task on the model the captain named through native tools, never a replacement (FI3-436)", async () => {
     const { agent, specs, tasks } = setup();
-    await agent.converse("start FI3-431 with a fable crewmate");
+    await agent.converse("start FI3-431 with a fable helper");
     const tools = piToolsOf(specs[0]?.tools ?? []) as unknown as GraphTool[];
     const text = async (name: string, params: Record<string, unknown>) => {
       const tool = tools.find((entry) => entry.name === name);
@@ -331,7 +331,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
   // end it too", keeping "the choice on the task's shape".
   it("ends a waiting switch with an empty model on started work and keeps the model the task names", async () => {
     const { agent, specs, tasks } = setup();
-    await agent.converse("start the color work with a fable crewmate");
+    await agent.converse("start the color work with a fable helper");
     const tools = piToolsOf(specs[0]?.tools ?? []) as unknown as GraphTool[];
     const text = async (name: string, params: Record<string, unknown>) => {
       const tool = tools.find((entry) => entry.name === name);
@@ -358,7 +358,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
   // work, and the change goes to the open conversation (`EffortSwitches`).
   it("names a reasoning effort on started work and hands it to the open conversation", async () => {
     const { agent, specs, tasks, supervisor } = setup();
-    await agent.converse("start the color work with a fable crewmate");
+    await agent.converse("start the color work with a fable helper");
     const tools = piToolsOf(specs[0]?.tools ?? []) as unknown as GraphTool[];
     const text = async (name: string, params: Record<string, unknown>) => {
       const tool = tools.find((entry) => entry.name === name);
@@ -381,7 +381,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
   // with an effort switches once at that effort".
   it("hands a model switch and an effort named in one call to one switch, answering with the switch's words alone", async () => {
     const { agent, specs, tasks, supervisor } = setup();
-    await agent.converse("start the color work with a fable crewmate");
+    await agent.converse("start the color work with a fable helper");
     const tools = piToolsOf(specs[0]?.tools ?? []) as unknown as GraphTool[];
     const text = async (name: string, params: Record<string, unknown>) => {
       const tool = tools.find((entry) => entry.name === name);
@@ -397,14 +397,14 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
       order.push("move");
       return {
         ok: true,
-        text: 'SCR-1 "Colors" moves to Fable 5.1 once its crewmate\'s turn ends.',
+        text: 'SCR-1 "Colors" moves to Fable 5.1 once its helper\'s turn ends.',
       };
     });
     const asked = vi.spyOn(supervisor.moves.efforts, "asked").mockImplementation(() => {
       order.push("effort");
       return {
         ok: true,
-        text: 'SCR-1 "Colors" reopens at low effort once its crewmate\'s turn ends.',
+        text: 'SCR-1 "Colors" reopens at low effort once its helper\'s turn ends.',
       };
     });
 
@@ -417,7 +417,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     expect(asked).toHaveBeenCalledWith(id, "firstmate", undefined, undefined);
     expect(order).toEqual(["move", "effort"]);
     expect(tasks.get(id)?.shape?.override_reasoning).toBe("low");
-    expect(answer).toContain("moves to Fable 5.1 once its crewmate's turn ends.");
+    expect(answer).toContain("moves to Fable 5.1 once its helper's turn ends.");
     expect(answer).not.toContain("reopens at low effort");
   });
 
@@ -425,7 +425,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     // This harness routes nothing and its crew sessions name no model, so
     // nothing confirms the one the captain named.
     const { agent, session, specs, tasks } = setup();
-    await agent.converse("start the color lesson with a fable crewmate");
+    await agent.converse("start the color lesson with a fable helper");
     const tools = piToolsOf(specs[0]?.tools ?? []) as unknown as GraphTool[];
     const spawn = tools.find((entry) => entry.name === "spawn_crewmate");
     if (!spawn) throw new Error("missing spawn_crewmate");
@@ -436,7 +436,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
           {
             title: "Teach working colors",
             goal: "First run teaches the working and idle colors",
-            user_words: "start the color lesson with a fable crewmate",
+            user_words: "start the color lesson with a fable helper",
             shape: { override_model_id: "claude-fable-5-1" },
           },
           undefined,
@@ -1243,7 +1243,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
         repo_id: personal.id,
       }),
     ).toBe(
-      "Nothing was filed. An unsafe data reader never runs in the personal workspace, whose files are the captain's own: name another project as repo_id, or none for an empty folder of its own.",
+      "Nothing was filed. An unsafe data reader never runs in the personal workspace, whose files are the user's own: name another project as repo_id, or none for an empty folder of its own.",
     );
     expect(tasks.list().map((record) => record.title)).toEqual(["Fix"]);
 
@@ -1295,7 +1295,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
           host: "github.com",
           owner: "example",
           name: "nimbus-api",
-          branch: "inf/feature-a1b2",
+          branch: "heygm/feature-a1b2",
           delivery: "direct-pr",
           method: "squash",
         },
@@ -1346,13 +1346,13 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     const answer = await text("update_task", {
       task: "SCR-1",
       start_policy: "on-request",
-      reason: "The captain asked to pause it.",
+      reason: "The user asked to pause it.",
     });
     expect(answer).toContain("back to the backlog");
     expect(moving).toHaveBeenCalledWith(
       started.id,
       { actor: "firstmate", via: "tool", decision: null },
-      "The captain asked to pause it.",
+      "The user asked to pause it.",
     );
     expect(tasks.get(started.id)).toMatchObject({ status: "active" });
     expect(tasks.get(started.id)?.backlogSince).toEqual(expect.any(Number));
@@ -1387,14 +1387,14 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
       task: "SCR-1",
       start_policy: "on-request",
       captain_stop: true,
-      reason: "The captain asked to pause it.",
+      reason: "The user asked to pause it.",
     });
     expect(parked).toContain("back to the backlog");
-    expect(parked).toContain("Recorded that the captain asked SCR-1 to wait.");
+    expect(parked).toContain("Recorded that the user asked SCR-1 to wait.");
     expect(tasks.starts.stoppedByCaptain(tasks.get(started.id) ?? started)).toBe(true);
     expect(
       await text("update_task", { task: "SCR-1", start_policy: "on-request", captain_stop: true }),
-    ).toContain("SCR-1 is already recorded as stopped by the captain.");
+    ).toContain("SCR-1 is already recorded as stopped by the user.");
 
     await text("create_task", {
       title: "Color tokens",
@@ -1406,7 +1406,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     const open = tasks.byKey("SCR-2");
     if (!open) throw new Error("The open task was not filed");
     expect(await text("update_task", { task: "SCR-2", captain_stop: true })).toContain(
-      "Recorded that the captain asked SCR-2 to wait.",
+      "Recorded that the user asked SCR-2 to wait.",
     );
     expect(tasks.starts.stoppedByCaptain(tasks.get(open.id) ?? open)).toBe(true);
 
@@ -1442,7 +1442,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
       user_words: "file it as its own task for later",
       captain_stop: true,
     });
-    expect(filed).toContain("Recorded that the captain asked SCR-1 to wait.");
+    expect(filed).toContain("Recorded that the user asked SCR-1 to wait.");
     const later = tasks.byKey("SCR-1");
     if (!later) throw new Error("The task was not filed");
     expect(later.startPolicy).toBe("on-request");

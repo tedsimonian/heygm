@@ -1,6 +1,6 @@
 A picker lists every choice the app supports, with what each one needs, never only the choices the person's sign-ins already reach.
 A list of only what is reachable reads as all there is: a person with one sign-in sees one choice and never learns the others exist, and the first sign-in removes any line that named them.
-Settings → Intelligence → Live voice is the first list built this way (`src/renderer/src/settings/LiveVoiceGroup.tsx`, `docs/live-voice.md`, "Settings"), and Decisions the second (`src/renderer/src/settings/DecisionsGroup.tsx`, `docs/decision-models.md`, "Every provider in the list"); both draw their rows from `src/renderer/src/settings/SupportedChoices.tsx`.
+Two lists in Settings → AI and spending → More options are built this way: Live voice, a page of its own (`src/renderer/src/settings/LiveVoiceGroup.tsx`, `docs/live-voice.md`, "Settings"), and Decisions, on Models for jobs (`src/renderer/src/settings/DecisionsGroup.tsx`, `docs/decision-models.md`, "Every provider in the list"); both draw their rows from `src/renderer/src/settings/SupportedChoices.tsx`.
 
 **What decides ready.**
 The computer that holds the sign-ins sends the whole list, one entry per supported provider in a fixed order, each `ready` with its choices or `locked` with a closed reason code read from typed facts (a plan, a key kind, a switch, a region).
@@ -8,7 +8,7 @@ The window draws what it is sent; it never guesses from names or words what a si
 Only a ready choice can be picked.
 
 **The rows.**
-The list is a section of its own beside Models, never a box inside it: a `SectionLabel`, a one-line intro at `--text-sm`, then one `--bg-1` box with a `--line-1` hairline and no box inside it.
+The list is a section of its own: a `SectionLabel` and a one-line intro at `--text-sm`, both left out on a page of its own that already says them, then one `--bg-1` box with a `--line-1` hairline and no box inside it.
 In the box a `radiogroup` named by the group's label, its first row the choice the feature makes without a pick ("Calls off", or Decisions' "Auto"), so leaving it is a choice in the list and not a menu item.
 A provider that is ready opens with a `--line-1` hairline above it, its name in the label style and "ready" beside it in mono at `--text-xs` in `--ok`.
 Rows sit two to a line, one to a line where the box is 640 px or narrower; an open picker and a ready provider take the whole line.
@@ -24,7 +24,7 @@ Nothing locked is a radio; a provider nothing on this computer can unlock (no pr
 
 **The keys.**
 Every row and button is in the tab order; Enter or Space picks or starts the step.
-A command that sends the person here with nothing picked lands on the first choice to pick, or the first unlock button when none is ready, and never depends on Models being open.
+A command that sends the person here with nothing picked lands on the first choice to pick, or the first unlock button when none is ready.
 The list is read again when the sign-ins change and when an unlock step closes, so a new choice appears without reopening Settings.
 A kept key's Replace and Remove sit in a `RowMenu` on its provider's row, not on the group.
 

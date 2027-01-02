@@ -172,7 +172,7 @@
   "accountsCustomApiContextFor": "{name} 的上下文 token 數",
   "accountsCustomApiCrewUse": "助手如何使用這些模型，在「智慧等級」下方的模型面板設定。",
   "accountsCustomApiCrewUseRemote": "助手如何使用這些模型，在「智慧等級」下方的模型面板設定。這裡的模型只在 {who} 上執行。",
-  "accountsCustomApiCrewUseSettings": "助手如何使用這些模型，在「設定」的「智慧等級」中的模型面板設定。",
+  "accountsCustomApiCrewUseSettings": "助手如何使用這些模型，在「設定」的「AI 和花費」中的模型面板設定。",
   "accountsCustomApiDestinationMixed": "HeyGM 無法傳送到這個位址。DNS 回應了 {answered}。這些回應指向不只一種網路。",
   "accountsCustomApiDestinationMixedNever": "HeyGM 無法傳送到這個位址。DNS 回應了 {answered}。這些回應指向不只一種網路。對於指向 {here}、鏈路本機位址或雲端中繼資料位址的回應，HeyGM 不設例外。",
   "accountsCustomApiDestinationRefused": "HeyGM 無法傳送到這個位址：它指向保留位址，或指向不只一種網路。",

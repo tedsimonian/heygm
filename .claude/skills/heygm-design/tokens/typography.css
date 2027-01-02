@@ -1,5 +1,5 @@
-/* HeyGM — typography. Space Grotesk for UI and display, JetBrains Mono for data, keybinds, code. */
-/* Each stack is the chosen face, the faces for other scripts, then the computer's own. The faces are HeyGM's until the captain chooses a font in Settings → Appearance (README "Type", "The font choice"). --font-text is what the crew writes on cards and follows the app's face unless a reading font is chosen. */
+/* HeyGM — typography. Pixelify Sans for titles, Onest for words, JetBrains Mono for data, keys and code. */
+/* Each stack is the chosen face, the faces for other scripts, then the computer's own. The faces are HeyGM's until the person chooses a font in Settings → Look and sound (README "Type", "The font choice"). --font-text is what the GM and its helpers write on cards and follows the app's face unless a reading font is chosen. */
 :root{
   --font-ui-face:"Onest";
   --font-title-face:"Pixelify Sans";
@@ -15,7 +15,7 @@
   --text-md:16px;   /* card titles, input text */
   --text-lg:19px;   /* section titles */
   --text-xl:26px;   /* card headlines */
-  --text-display:40px; /* null-state greeting */
+  --text-display:40px; /* the greeting */
   --leading-tight:1.15;
   --leading-body:1.55;
   --tracking-label:0.09em; /* uppercase micro labels */
@@ -33,7 +33,7 @@ body{
   font-variant-ligatures: no-common-ligatures; /* the title face joins "fi" into a shape that reads as "A" */font-family:var(--font-ui);font-size:var(--text-base);line-height:var(--leading-body);color:var(--text-body);background:var(--bg-0);-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 a:hover{color:var(--accent-strong)}
-/* The languages Space Grotesk and JetBrains Mono do not draw take this computer's own typeface for their script, after the chosen face so Latin words keep it (docs/i18n.md, "Typefaces for every language"). The document's lang names the language (src/renderer/src/app/language.ts); the app puts the computer's other languages' scripts after it. */
+/* The languages Onest and JetBrains Mono do not draw take this computer's own typeface for their script, after the chosen face so Latin words keep it (docs/i18n.md, "Typefaces for every language"). The document's lang names the language (src/renderer/src/app/language.ts); the app puts the computer's other languages' scripts after it. */
 :root:lang(zh-Hans){--font-script-ui:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei";--font-script-mono:"PingFang SC","Noto Sans Mono CJK SC"}
 :root:lang(zh-Hant){--font-script-ui:"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei";--font-script-mono:"PingFang TC","Noto Sans Mono CJK TC"}
 :root:lang(ja){--font-script-ui:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic UI";--font-script-mono:"Hiragino Sans","Noto Sans Mono CJK JP"}

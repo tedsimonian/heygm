@@ -15,12 +15,12 @@ import { boundTool } from "../session/tools";
 export const ASK_SECRET_TOOL_NAME = "ask_secret";
 
 export const ASK_SECRET_TOOL_DESCRIPTION =
-  "Ask the captain to keep a key, token or password in Secrets: name each short (place only tells two of one name apart) or a reference to replace, and why; never a value. Give how when the captain must make or find it. The app raises its masked card; emit none. You hear once what was kept; cancel withdraws. Never ask for one in another tool: a crewmate moves it (bring-secrets skill).";
+  "Ask the user to keep a key, token or password in Secrets: name each short (place only tells two of one name apart) or a reference to replace, and why; never a value. Give how when the user must make or find it. The app raises its masked card; emit none. You hear once what was kept; cancel withdraws. Never ask for one in another tool: a helper moves it (bring-secrets skill).";
 
 export const GIVE_SECRET_TOOL_NAME = "give_secret";
 
 export const GIVE_SECRET_TOOL_DESCRIPTION =
-  "Give a kept secret, by reference, to a connection that runs a program (an MCP server), in the variable it reads; never ask the captain to paste one. runs adds the connection too. The app checks first, then raises its one card; emit none. You hear once how it ended; cancel withdraws.";
+  "Give a kept secret, by reference, to a connection that runs a program (an MCP server), in the variable it reads; never ask the user to paste one. runs adds the connection too. The app checks first, then raises its one card; emit none. You hear once how it ended; cancel withdraws.";
 
 /** What the first mate's ask and give reach: the Secrets owner's, for the first mate. */
 export type SecretAskReach = Partial<Pick<SecretGiveCommand, "give" | "cancelGive">> & {

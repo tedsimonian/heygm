@@ -33,13 +33,14 @@ import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { addedProjects } from "./projects";
 import { promptInput } from "./prompt";
-import { expandDock, noteLines, putInLine, taskKey } from "./rails";
+import { expandDock, noteLines, openAdvancedTab, putInLine, taskKey } from "./rails";
 import {
   GITHUB_CHANGE_PROMPT_MARKER,
   githubChange,
   MOCK_GITHUB_CHANGE,
   MOCK_GITHUB_CHANGE_CARD_TITLE,
 } from "./scenarios/githubChange";
+import { openSettingsPlace } from "./settingsPlaces";
 import { factsStrip, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -77,7 +78,7 @@ test("signs in to a Bitbucket Data Center server with an HTTP access token, and 
     const { page } = launched;
     await resizeWindow(launched.app, page, { width: 1280, height: 800 });
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await pressKey(page.getByRole("tab", { name: "Integrations", exact: true }), "Enter");
+    await openSettingsPlace(page, "links", { keys: true });
     const section = page.locator("[data-integrations]");
     await pressKey(
       section.locator("[data-connect-chips]").getByRole("button", { name: BITBUCKET.name }),
@@ -169,7 +170,7 @@ async function seededMerge(
   const taskId = "notestask";
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = `inf/sync-notes-${taskId}`;
+  const branch = `heygm/sync-notes-${taskId}`;
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");
   git("-C", repoDir, "config", "user.email", "test@localhost");
@@ -233,7 +234,7 @@ async function seededMerge(
     author: "crewmate",
     priority: 30,
     title: READY_CARD_TITLE,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: "<p>The notes sync on time; the build passed.</p>",
     status: "ready",
     createdAt: Date.now(),
@@ -402,7 +403,7 @@ test("a crewmate opens a pull request on a Data Center server, its build statuse
     const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
       (row) => row.title === title,
     );
-    if (!task) throw new Error("The crewmate's task is missing");
+    if (!task) throw new Error("The helper's task is missing");
     const branch = task.repo?.branch ?? "";
     const pushed = git("-C", bare, "rev-parse", `refs/heads/${branch}`);
     // One pull request from the task's branch, and the checks are the builds on the version pushed.
@@ -411,6 +412,7 @@ test("a crewmate opens a pull request on a Data Center server, its build statuse
     );
     expect(stub.requests()).toContain(`GET /rest/build-status/latest/commits/${pushed}`);
     const webUrl = `https://${DATA_CENTER_HOST}/projects/FLD/repos/field-notes/pull-requests/1`;
+    await openAdvancedTab(page, "ai");
     const facts = factsStrip(cardBody(page, cardTitle));
     await expect(facts.change.locator(`a[href="${webUrl}"]`)).toHaveText("#1");
     const reading = task.delivery?.checks;

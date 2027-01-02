@@ -73,8 +73,10 @@ import {
   setupWithAccount,
   withMovedAccount,
 } from "./forge/projectAccountChoice";
+import { lookAtArt } from "./game/artFolder";
 import { firstVersionTask } from "./game/firstVersion";
 import { lookAtGame } from "./game/gamePlay";
+import { answerRound, fixPlayerNote } from "./game/homePlayerMail";
 import { smallChangeTask } from "./game/smallChange";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
@@ -188,7 +190,7 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
 ]);
 
 /** A request that names the window asking it, asked by something that is not a window. */
-const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first mate.";
+const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its GM.";
 
 /** Whether a window is in front or someone is at its computer, said by something that is not a window. */
 // i18n-exempt: an error for a caller that is not a window, never shown
@@ -561,6 +563,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         ...firstVersionTask({ name: journey.name, folder, genre: journey.answers.genre }),
         repoId,
       });
+      // A game made with an engine has no page to take a picture of.
+      if ((journey.answers.engine ?? { kind: "none" }).kind === "none")
+        services.gameDiaries.expect(taskId, repoId);
       return { taskId };
     },
     "inf:game:small-change": async (repoId, words) => {
@@ -571,6 +576,15 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       });
       return { taskId };
     },
+    "inf:game:fix-note": (repoId, noteId) => fixPlayerNote(services, repoId, noteId),
+    "inf:game:rounds": () => services.gamePaths.rounds(),
+    "inf:game:round-answer": (repoId, round, addCheck) =>
+      answerRound(services, repoId, round, addCheck),
+    // What players said, gathered from the places the person chose.
+    "inf:game:mail": (repoId) => services.playerMail.view(repoId),
+    "inf:game:mail-save": (repoId, setup) => services.playerMail.save(repoId, setup),
+    "inf:game:mail-gather": (repoId, answer) =>
+      services.playerMail.gather(repoId, answer ?? undefined),
     "inf:game:play": async (repoId, { step, taskId }) => {
       const repo = gameRepo(services, repoId);
       if (!repo) throw new Error(m.gameProjectGone());
@@ -588,7 +602,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:game:fresh-choices": async (repoId, ask) =>
       services.freshChoices.think((await services.gamePaths.open(repoId)).journey, ask),
     "inf:game:look": (path) => lookAtGame(path),
+    "inf:game:look-art": (path) => lookAtArt(path),
     "inf:game:picture": (repoId, file) => services.gamePaths.picture(repoId, file),
+    "inf:game:diaries": () => services.gameDiaries.view(),
+    "inf:game:diary-picture": (taskId, id) => services.gameDiaries.picture(taskId, id),
     "inf:game:add-picture": (repoId, from, mine) =>
       services.gamePaths.addPicture(repoId, from, mine),
     // The editors of a game's own systems (docs/game-editors.md).
@@ -845,7 +862,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.broadcastEvent({ type: "past_card_shown", cardId });
       return past;
     },
-    // Pointing, as show-card does (primitives/app-actions.md): the window
+    // Pointing, as show-card does (docs/primitives/app-actions.md): the window
     // opens the record or the Settings page, and nothing is stored.
     "inf:tasks:show": (ref) => {
       const task = services.tasks.get(ref) ?? services.tasks.byKey(ref);
@@ -894,7 +911,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       }
       const record = services.tasks.get(page.taskId);
       const repo = record?.repoId ? services.repos.get(record.repoId) : undefined;
-      if (!repo) return { refusal: "This page's project is no longer in Settings → Projects." };
+      if (!repo)
+        return { refusal: "This page's project is no longer in Settings → Games and tools." };
       const found = projectPageFile(repo.path, page.path);
       if ("refusal" in found) return { refusal: found.refusal };
       if (services.browserDisabled?.(page.taskId)) return { refusal: browserPolicyResult().text };

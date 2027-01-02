@@ -334,7 +334,7 @@ describe.runIf(process.platform === "darwin")("a resting task's files on a Mac",
       repo,
       undefined,
       undefined,
-      "inf/resting",
+      "heygm/resting",
     );
     const temp = join(paths.crewmatesDir, "resting1", "temp");
     mkdirSync(temp, { recursive: true });

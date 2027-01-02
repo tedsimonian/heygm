@@ -782,9 +782,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@, action %3$@, under its rule in Settings → Integrations.</string>
+      <string>%2$@, action %3$@, under its rule in Settings → Games and tools.</string>
       <key>other</key>
-      <string>%2$@, actions %3$@, under its rule in Settings → Integrations.</string>
+      <string>%2$@, actions %3$@, under its rule in Settings → Games and tools.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -1347,6 +1347,38 @@
       <string>%1$ld lines</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld thing to look at</string>
+      <key>other</key>
+      <string>%1$ld things to look at</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Change %2$@, and it touches %1$ld other thing.</string>
+      <key>other</key>
+      <string>Change %2$@, and it touches %1$ld other things.</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1761,6 +1793,38 @@
       <string>Added %1$ld file path as text</string>
       <key>other</key>
       <string>Added %1$ld file paths as text</string>
+    </dict>
+  </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld player</string>
+      <key>other</key>
+      <string>%1$ld players</string>
+    </dict>
+  </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>The judge found this line of your vision broken in %1$ld part. I can add a check that finds it by itself next time.</string>
+      <key>other</key>
+      <string>The judge found this line of your vision broken in %1$ld parts. I can add a check that finds it by itself next time.</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -2851,6 +2915,22 @@
       <string>%1$ld working</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>How do you want to build this part?</string>
+      <key>other</key>
+      <string>How do you want to build these %1$ld parts?</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3134,9 +3214,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Its files bring %1$ld panel, which arrives off; Settings, Panels turns it on.</string>
+      <string>Its files bring %1$ld panel, which arrives off; Settings → Look and sound turns it on.</string>
       <key>other</key>
-      <string>Its files bring %1$ld panels, which arrive off; Settings, Panels turns each on.</string>
+      <string>Its files bring %1$ld panels, which arrive off; Settings → Look and sound turns each on.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -3150,9 +3230,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Its files bring %1$ld runbook, which arrives off; Settings, Runbooks turns it on.</string>
+      <string>Its files bring %1$ld runbook, which arrives off; Settings → GM and helpers turns it on.</string>
       <key>other</key>
-      <string>Its files bring %1$ld runbooks, which arrive off; Settings, Runbooks turns each on.</string>
+      <string>Its files bring %1$ld runbooks, which arrive off; Settings → GM and helpers turns each on.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -3854,9 +3934,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>On your computer, repeats only this exact read, up to %1$ld time. You can stop it in Settings → Secrets.</string>
+      <string>On your computer, repeats only this exact read, up to %1$ld time. You can stop it in Settings → Privacy and data.</string>
       <key>other</key>
-      <string>On your computer, repeats only this exact read, up to %1$ld times. You can stop it in Settings → Secrets.</string>
+      <string>On your computer, repeats only this exact read, up to %1$ld times. You can stop it in Settings → Privacy and data.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>
@@ -5217,6 +5297,22 @@
       <string>%1$ldm</string>
       <key>other</key>
       <string>%1$ldm</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld line to look at</string>
+      <key>other</key>
+      <string>%1$ld lines to look at</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

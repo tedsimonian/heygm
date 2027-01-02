@@ -91,6 +91,7 @@ export const CLOSED_STAND_INS: { [K in keyof StandIns]-?: Closed } = {
   piCatalogUrl: setting("PI_CATALOG_URL", at("/pi-dev")),
   pushRelayUrl: setting("PUSH_RELAY_URL", at("/v1/push")),
   shareServiceUrl: setting("SHARE_SERVICE_URL", CLOSED_ORIGIN),
+  steamUrl: setting("STEAM_URL", CLOSED_ORIGIN),
   jevUrl: setting("JEV_URL", at("/jev")),
   geminiUrl: setting("GEMINI_DECISIONS_URL", at("/gemini-decisions")),
   openRouterDecisionsBaseUrl: setting("OPENROUTER_DECISIONS_BASE_URL", at("/openrouter-decisions")),

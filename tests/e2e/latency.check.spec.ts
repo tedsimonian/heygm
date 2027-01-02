@@ -74,7 +74,7 @@ const LIST_REDRAW_MS = 4;
 const CORE_COST_MS = 5;
 
 /** What the captain types, one key at a time, as a question to the first mate. */
-const TYPED = "How is the history coming along, and what did the crew change this afternoon?";
+const TYPED = "How is the history coming along, and what did the helpers change this afternoon?";
 /** How long the scrolling and the quiet stretch each run. */
 const STRETCH_MS = 5_000;
 /** How far each frame of the scroll moves the list, in pixels. */
@@ -235,9 +235,7 @@ async function timedAsk(page: Page, text: string, timeout: number): Promise<numb
       ).__timedAsk;
       return timed.at.answered ? timed.at.answered - timed.at.sent : 0;
     });
-  await expect
-    .poll(read, { timeout, message: `the first mate answers "${text}"` })
-    .toBeGreaterThan(0);
+  await expect.poll(read, { timeout, message: `the GM answers "${text}"` }).toBeGreaterThan(0);
   const ms = await read();
   await page.evaluate(() =>
     (window as unknown as { __timedAsk: { stop: () => void } }).__timedAsk.stop(),
@@ -614,7 +612,7 @@ const BURST_CHARACTERS = 50;
 const BURST_SPACING_MS = 52;
 /** A key whose character reached the screen later than this was one a person feels. */
 const FELT_KEY_MS = 200;
-const BURST_TEXT = "the crew changed the history while i was typing this ";
+const BURST_TEXT = "the helpers changed the history while i was typing this ";
 
 function processTree(root: number): { pids: number[]; rssMiB: number } {
   const rows = execFileSync("ps", ["-A", "-o", "pid=,ppid=,rss="], { encoding: "utf8" })

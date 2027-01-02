@@ -19,7 +19,7 @@ import { ForgeError } from "../../forge";
 
 const SCOPE =
   // i18n-exempt: served to the crewmate in the gateway's answer
-  "A read reaches whatever the key may read through the REST API (the part after /2.0); a write to this task's own repository goes at once, and any other waits on the captain's click.";
+  "A read reaches whatever the key may read through the REST API (the part after /2.0); a write to this task's own repository goes at once, and any other waits on the user's click.";
 
 export const BITBUCKET_PAGE_PARAM = "pagelen";
 

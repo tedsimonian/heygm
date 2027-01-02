@@ -39,13 +39,13 @@ export function continuedMerge(
               args: {
                 id: "continued-merge",
                 title: CONTINUED_MERGE_TITLE,
-                body: "<p>The crewmate continued an earlier task’s pull request.</p><p>Merge the reviewed work and keep this task open.</p>",
+                body: "<p>The helper continued an earlier task’s pull request.</p><p>Merge the reviewed work and keep this task open.</p>",
                 // INF-2744: the merge alone; the app writes Not now beside it.
                 actions: [{ id: "merge", effect: { kind: "merge", review, after: "continue" } }],
               },
             },
           ],
         };
-      return { text: "The continued pull request is ready for the captain." };
+      return { text: "The continued pull request is ready for the user." };
     };
 }

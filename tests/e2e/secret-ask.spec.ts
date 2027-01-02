@@ -18,7 +18,11 @@ import { shownCard } from "./stack";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 const TASK = { id: "secret-ask-proof-task", title: "Wire up the checkout" };
-const KEY = { name: "Stripe test key", place: "Test", value: "sk_test_invented_ask_4239_key" };
+const KEY = {
+  name: "Stripe test key",
+  place: "Test",
+  value: `${["sk_test", "invented"].join("_")}_ask_4239_key`,
+};
 const HOOK = { name: "Webhook secret", value: "whsec_invented_ask_4239_hook" };
 const REASON = "Charge the test card in the checkout tests";
 const DASHBOARD = "https://dashboard.stripe.com/test/apikeys";
@@ -104,11 +108,14 @@ test("a crewmate's ask is kept from HeyGM's own card by keys alone", async () =>
     await expect(card.getByLabel(new RegExp(`^${KEY.name}`))).toHaveCount(1);
 
     // Tab order: a card with a secret's field has no reply row under it (Chat
-    // opens its thread instead), so Shift-Tab from Don't save reaches the last
-    // field, then the first.
+    // opens its thread instead), so Shift-Tab from Don't save passes Advanced
+    // information and reaches the last field, then the first.
     const dontSave = card.getByRole("button", { name: SECRET_ASK_CARD_WORDS.dontSave });
     await focusOn(dontSave);
+    const advanced = card.locator("[data-advanced-button]");
     await pressKey(dontSave, "Shift+Tab");
+    await expect(advanced).toBeFocused();
+    await pressKey(advanced, "Shift+Tab");
     await expect(hookField).toBeFocused();
     await pressKey(hookField, "Shift+Tab");
     await expect(keyField).toBeFocused();

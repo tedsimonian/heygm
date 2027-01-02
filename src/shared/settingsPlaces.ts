@@ -8,7 +8,7 @@ import { UPDATE_WORDS } from "./updateWords";
 /**
  * One place in Settings a card's button, the first mate's `show-settings` or
  * a panel's `point.openSettings` can land on (docs/card-authoring.md,
- * "Actions and effects"; primitives/app-actions.md, "Pointing"): a built-in
+ * "Actions and effects"; docs/primitives/app-actions.md, "Pointing"): a built-in
  * section's id, the row's own id - the `data-setting` its `SettingRow`
  * draws, or the box that holds the setting - and the title Settings shows
  * it under, in the window's language.
@@ -26,11 +26,9 @@ export type SettingsPlace = {
   /**
    * The kind of window that draws the row, where not every one does:
    * `home-settings` where the first mate lives and in views of a first
-   * mate that offers those settings; `dock` only where the first mate lives
-   * and the desktop has a Dock; `command` only in the window beside the
+   * mate that offers those settings; `command` only in the window beside the
    * command running the first mate (`ThisMac.byCommand`); `resets` where
    * the first mate lives or on a computer that may reset it (`homeResets`);
-   * `material` on a desktop whose window can use system translucency;
    * `tmux` only under the tmux preset; `grouping` only where Group crew
    * animation shows (two projects, a second computer that runs work, or a
    * choice other than By computer); `presence` only where this computer
@@ -39,16 +37,7 @@ export type SettingsPlace = {
    * Settings draws. Command search lists a row only where its window draws
    * it, so never a `state` row.
    */
-  drawnOn?:
-    | "dock"
-    | "command"
-    | "resets"
-    | "home-settings"
-    | "material"
-    | "tmux"
-    | "grouping"
-    | "presence"
-    | "state";
+  drawnOn?: "command" | "resets" | "home-settings" | "tmux" | "grouping" | "presence" | "state";
 };
 
 const FONT_ROW_PREFIX = "font-";
@@ -58,6 +47,7 @@ export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | 
   [FONT_ROW_PREFIX]: FONT_SLOTS,
   "image-generation-": null,
   "policy-": null,
+  "open-": null,
   "project-panel-": null,
   "runbook-": null,
   "web-search-": null,
@@ -115,7 +105,6 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     words: m.settingsPlaceWordsStartAtLogin,
     drawnOn: "home-settings",
   },
-  { section: "general", item: "show-in-dock", title: m.settingsGeneralShowInDock, drawnOn: "dock" },
   {
     section: "general",
     item: "notifications",
@@ -129,6 +118,8 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     words: m.settingsPlaceWordsPrivateDetails,
   },
   { section: "general", item: "playtest", title: m.playtestLook },
+  { section: "general", item: "game-judge", title: m.playtestJudge },
+  { section: "general", item: "keep-building", title: m.gameKeepDefault },
   { section: "general", item: "crew-actions", title: m.settingsCrewActions },
   { section: "general", item: "hooks", title: m.settingsHooks },
   {
@@ -137,6 +128,9 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsGeneralDictation,
     words: m.settingsPlaceWordsDictation,
   },
+  { section: "panels", item: "keep-work", title: m.shellWorkTitle },
+  { section: "panels", item: "keep-activity", title: m.settingsKeepOpenActivity },
+  { section: "panels", item: "news-as-cards", title: m.settingsKeepOpenCards },
   {
     section: "general",
     item: "your-panels",
@@ -207,6 +201,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     drawnOn: "state",
   },
   { section: "appearance", item: "language", title: m.settingsLanguage },
+  { section: "appearance", item: "look", title: m.settingsLook },
   {
     section: "appearance",
     item: "size",
@@ -220,6 +215,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsAppearanceKeepMaximized,
   },
   { section: "appearance", item: "side-by-side-views", title: m.settingsAppearanceSideBySide },
+  { section: "appearance", item: "keep-studio-open", title: m.settingsAppearanceStudioOpen },
   {
     section: "appearance",
     item: "crew-labels",
@@ -231,12 +227,6 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "crew-grouping",
     title: m.settingsAppearanceCrewGrouping,
     drawnOn: "grouping",
-  },
-  {
-    section: "appearance",
-    item: "window-wash",
-    title: m.settingsAppearanceWash,
-    drawnOn: "material",
   },
   {
     section: "appearance",

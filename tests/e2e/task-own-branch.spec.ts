@@ -58,7 +58,7 @@ function projectWithBranches(): string {
 }
 
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
-  if (!app.mockProvider) throw new Error("Asking the first mate needs the mock provider");
+  if (!app.mockProvider) throw new Error("Asking the GM needs the mock provider");
   await waitForFirstmateIdle(app.page);
   const answer = app.mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),

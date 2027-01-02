@@ -26,6 +26,8 @@
   "playtestHow": "Cách cài đặt",
   "playtestHowLabel": "{engine}: cách cài đặt",
   "playtestInstalled": "Đã cài đặt",
+  "playtestJudge": "Chấm mỗi phiên bản theo tầm nhìn của tôi",
+  "playtestJudgeNote": "Một AI khác đọc mỗi phiên bản hoàn thành của trò chơi có trang tầm nhìn. Nó báo cho trợ thủ một lần điều gì trái với các dòng của bạn, và thẻ cho bạn biết phần còn lại. Nó không bao giờ cản bạn và dùng một ít gói AI của bạn.",
   "playtestLatest": "Lần kiểm tra gần đây",
   "playtestLook": "Tìm công cụ làm game",
   "playtestLookAgain": "Tìm lại",

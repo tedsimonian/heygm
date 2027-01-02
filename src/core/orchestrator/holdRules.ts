@@ -247,7 +247,7 @@ export class HoldRules {
     if (until === undefined)
       return {
         ok: false,
-        text: "hold.until takes an ISO time, such as 2026-11-20T09:00:00-08:00; only an unstarted part waiting for its outside event, unstarted work blocked by work, such as a side-effect task, or a step for the captain holds on on_event alone.",
+        text: "hold.until takes an ISO time, such as 2026-11-20T09:00:00-08:00; only an unstarted part waiting for its outside event, unstarted work blocked by work, such as a side-effect task, or a step for the user holds on on_event alone.",
       };
     const waited = hold.onUpdate ? this.updateWait(taskId, hold.onUpdate.version) : undefined;
     if (waited && "refusal" in waited) return { ok: false, text: waited.refusal };

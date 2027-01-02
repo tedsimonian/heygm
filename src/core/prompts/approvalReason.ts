@@ -7,4 +7,4 @@
  * write's reason and the integration call's and ask-ahead's.
  */
 export const APPROVAL_REASON_WORDS =
-  "which the captain reads on the app's approval card as your only words there: written for a captain who has forgotten the task, naming any choice of theirs it changes and what follows it";
+  "which the user reads on the app's approval card as your only words there: written for a user who has forgotten the task, naming any choice of theirs it changes and what follows it";

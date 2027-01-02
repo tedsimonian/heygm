@@ -9,4 +9,4 @@
  */
 // i18n-exempt: served to the first mate's model, never shown to a person
 export const CAPTAIN_WAIT_WORDS =
-  "Only the captain's words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause.";
+  "Only the user's words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause.";

@@ -12,8 +12,9 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot, windowShot } from "./pictures";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, shownCard } from "./stack";
-import { focusOn as focusControl, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
+import { pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /** A panel's files: a manifest asking for `reads`, and a page that shows which version draws. */
 function panelFiles(folder: string, version: string, reads: string[]): Record<string, string> {
@@ -223,9 +224,7 @@ test("a project's own panel arrives off, draws only in its project, and asks bef
 
     await test.step("the panels switch takes it away, and the off list names its project", async () => {
       await pressWindowKey(app, ",", ["meta"]);
-      const tab = page.locator('[role="tab"][id$="-tab-general"]');
-      await focusControl(tab);
-      await pressKey(tab, "Enter");
+      await openSettingsPlace(page, "general", { item: "your-panels", keys: true });
       const yours = page.locator('[data-setting="your-panels"] [role="switch"]');
       await pressKey(yours, "Space");
       await expect(yours).toHaveAttribute("aria-checked", "false");

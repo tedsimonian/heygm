@@ -3,6 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { INBOX_WORDS } from "../../src/shared/integrations";
 import { launchApp } from "./launch";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import {
   commandSearch,
   focusOn,
@@ -62,7 +63,7 @@ test("⌘K, Find a setting and Settings' field find a setting by its words and l
       await page.keyboard.press("Enter");
       await expect(search.dialog).toHaveCount(0);
 
-      const row = settingsSection(page, "integrations").locator('[data-setting="inbox"]');
+      const row = settingRow(page, "inbox");
       const toggle = row.getByRole("switch", { name: INBOX_WORDS.toggle });
       await expect(toggle).toBeFocused();
       await expect(row).toHaveAttribute("data-setting-landed", "on");
@@ -88,7 +89,7 @@ test("⌘K, Find a setting and Settings' field find a setting by its words and l
       await expect(search.dialog.locator("[data-command-setting]")).toHaveCount(all);
 
       await typeInto(search.field, "theme");
-      await expect(search.rows).toHaveCount(1);
+      await expect(search.rows.first()).toHaveAttribute("data-command-setting", "theme");
       await page.keyboard.press("ArrowDown");
       await page.keyboard.press("ArrowUp");
       await expect(search.row("theme")).toHaveAttribute("aria-selected", "true");
@@ -112,14 +113,17 @@ test("⌘K, Find a setting and Settings' field find a setting by its words and l
       await page.keyboard.press("Escape");
       await expect(search.dialog).toHaveCount(0);
       for (const section of new Set(listed.map((row) => row.section))) {
-        await page.locator(`[data-settings-tab="${section}"]`).click();
-        const drawn = settingsSection(page, section);
-        await expect(drawn).toBeVisible();
-        for (const { item } of listed.filter((row) => row.section === section))
+        for (const { item } of listed.filter((row) => row.section === section)) {
+          // The project's links stand under the list of pages, on no page.
+          const drawn =
+            section === "community"
+              ? page.locator("[data-community]")
+              : await openSettingsPlace(page, section, { item });
           await expect(
             drawn.locator(`[data-setting="${item}"]`).first(),
             `${section} › ${item}`,
           ).toBeAttached();
+        }
       }
     });
 
@@ -134,23 +138,32 @@ test("⌘K, Find a setting and Settings' field find a setting by its words and l
       await expect(chosen).toBeFocused();
     });
 
-    await test.step("typing in the field opens the search with those words, and Escape gives focus back to it", async () => {
+    await test.step("typing in the field lists what it finds on the page, Escape empties it, and Enter goes to the first one", async () => {
       const field = page.getByRole("searchbox", { name: m.commandSettingsFind(), exact: true });
-      const search = settingSearch(page);
+      const found = page.locator("[data-settings-found]");
       await focusOn(field);
       await typeInto(field, "volume");
-      await expect(search.field).toHaveValue("volume");
-      await expect(search.row("ambient-volume")).toBeVisible();
+      await expect(found.locator('[data-settings-found-row="ambient-volume"]')).toBeVisible();
       await page.keyboard.press("Escape");
-      await expect(search.dialog).toHaveCount(0);
+      await expect(found).toHaveCount(0);
       await expect(field).toBeFocused();
       await expect(field).toHaveValue("");
 
+      await typeInto(field, "cost limit");
+      await expect(found.locator("[data-settings-found-row]").first()).toHaveAttribute(
+        "data-settings-found-row",
+        "cost-limit",
+      );
+      await page.keyboard.press("Escape");
+      await expect(found).toHaveCount(0);
+
       await typeInto(field, "notify");
-      await expect(search.field).toHaveValue("notify");
-      await expect(search.row("notifications")).toHaveAttribute("aria-selected", "true");
+      const first = found.getByRole("button").first();
+      await expect(found.locator('[data-settings-found-row="notifications"]')).toBeVisible();
       await page.keyboard.press("Enter");
-      await expect(search.dialog).toHaveCount(0);
+      await expect(first).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(found).toHaveCount(0);
       await expect(settingRow(page, "notifications")).toHaveAttribute("data-setting-landed", "on");
       await expect(settingsSection(page, "general")).toBeVisible();
     });

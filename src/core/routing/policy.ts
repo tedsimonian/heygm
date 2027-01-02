@@ -30,11 +30,11 @@ export function tierFor(
     return {
       rule: "R0",
       pin: shape.override_model_id,
-      reason: `rule R0: the captain named ${shape.override_model_id}`,
+      reason: `rule R0: the user named ${shape.override_model_id}`,
     };
   }
   if (shape.premium_ask) {
-    return { rule: "R1a", bucket: "premium", reason: "rule R1a: the captain asked for premium" };
+    return { rule: "R1a", bucket: "premium", reason: "rule R1a: the user asked for premium" };
   }
   if (shape.escalation) {
     const { from, attempt, floor } = shape.escalation;
@@ -59,7 +59,7 @@ export function tierFor(
       rule: "R11",
       bucket: intelligence,
       reason: shape.intelligence
-        ? `rule R11: the first mate requested ${intelligence}`
+        ? `rule R11: the GM requested ${intelligence}`
         : `rule R11: the program chose ${intelligence} for this part`,
     };
   }

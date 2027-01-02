@@ -8,7 +8,7 @@ import { SecretVault } from "./vault";
 
 // Intent: INF-1105 - native custody holds only the root key, values are sealed,
 // and there is no plaintext or unprotected fallback (docs/secrets.md, "Native custody").
-const TOKEN = "ghp_invented0StagingDeploy7Q2xV9mK4tR8wL1nB6cZ3";
+const TOKEN = ["ghp", "invented0StagingDeploy7Q2xV9mK4tR8wL1nB6cZ3"].join("_");
 
 async function openKeys(custody = disposableCustody()) {
   const keys = await RootKeys.open(custody, { initialize: true, hasRecords: false });

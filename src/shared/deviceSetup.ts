@@ -136,7 +136,7 @@ export function deviceSetupRows(facts: DeviceSetupFacts): DeviceSetupRow[] {
         subscriptions.length > 0
           ? `signed in to ${namesInWords(subscriptions)}`
           : signIns?.providers.length || signIns?.custom?.length
-            ? `Sign in under ${facts.place.label} in Settings → Intelligence.`
+            ? `Sign in under ${facts.place.label} in Settings → AI and spending.`
             : `Add a sign-in on ${who}.`,
     },
     {
@@ -147,7 +147,7 @@ export function deviceSetupRows(facts: DeviceSetupFacts): DeviceSetupRow[] {
         github !== undefined
           ? `signed in${github.login ? ` as ${github.login}` : ""}`
           : signIns?.forges?.hosts.some((host) => host.host === GITHUB_HOST)
-            ? `Needed for a project that lives on GitHub. Sign in under ${facts.place.label} in Settings → Integrations.`
+            ? `Needed for a project that lives on GitHub. Sign in under ${facts.place.label} in Settings → Games and tools.`
             : `Needed for a project that lives on GitHub. ${who} does not offer GitHub sign-in here.`,
     },
     {
@@ -281,7 +281,7 @@ export function noSignInsWaitLine(label: string, subject: string): string {
 
 /** Start now's refusal for the same wait. */
 export function noSignInsStartRefusal(handle: string, who: string): string {
-  return `${handle} waits for ${who}, which has no sign-ins yet. Sign it in to one in Settings → Intelligence.`;
+  return `${handle} waits for ${who}, which has no sign-ins yet. Sign it in to one in Settings → AI and spending.`;
 }
 
 /**

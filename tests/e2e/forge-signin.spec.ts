@@ -27,7 +27,7 @@ import type { LaunchedApp } from "./launch";
 import { minimumWindowSize, overflows, resizeWindow, within } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { regionShot } from "./pictures";
-import { putInLine } from "./rails";
+import { openAdvancedTab, openCardRest, putInLine } from "./rails";
 import { readSavedData } from "./savedData";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
 import {
@@ -116,7 +116,7 @@ test.afterEach(async () => {
 
 const healthLines = () => healthLinesIn(userDataDir);
 
-test("Settings -> Integrations offers the GitHub sign-in as optional, and each way a code can end", async () => {
+test("Settings -> Games and tools offers the GitHub sign-in as optional, and each way a code can end", async () => {
   await arrange({ signedIn: false });
   const { page } = launched;
   // GitHub's sign-in is only in Integrations; that Projects holds none is
@@ -376,6 +376,7 @@ test("a crewmate opens its change on GitHub with its own tools, and the captain'
   expect(github.requests()).toContain("POST /repos/octo/meterlab/pulls");
 
   const frame = cardBody(page, MOCK_GITHUB_CHANGE_CARD_TITLE);
+  await openAdvancedTab(page, "ai");
   const facts = factsStrip(frame);
   const link = facts.change.locator('a[href="https://github.com/octo/meterlab/pull/100"]');
   await expect(link).toHaveText("#100");
@@ -407,10 +408,9 @@ test("a crewmate opens its change on GitHub with its own tools, and the captain'
     .filter((paragraph) => paragraph.trim() && !tiered.includes(paragraph));
   expect(legacyOnly).not.toEqual([]);
   for (const paragraph of legacyOnly) expect(published).not.toContain(paragraph);
-  await expect(frame.locator("li").last()).toContainText(
-    MOCK_GITHUB_STORY.checked[0]?.result ?? "",
-  );
-  const evidence = frame.locator("details");
+  const rest = await openCardRest(page);
+  await expect(rest.locator("li").last()).toContainText(MOCK_GITHUB_STORY.checked[0]?.result ?? "");
+  const evidence = rest.locator("details");
   await expect(evidence).toHaveCount(1);
   await expect(evidence).not.toHaveAttribute("open", "");
   await expect(evidence.locator("p")).toBeHidden();

@@ -27,10 +27,10 @@ export const PANEL_UNREADABLE = {
   layout: "its value places every panel, not only the panel reading it",
   home: "only the computer that holds it reads it, never a view of it",
   read: "a panel reads it through a read of its own (quota.snapshot, automation.list or automation.kept)",
-  unchecked: "how the crew's models are chosen: not yet checked field by field for a panel",
-  own: "a person's own ambient styles or color themes, in their own words: read by the first mate and Settings, not yet offered to a panel",
+  unchecked: "how the helpers' models are chosen: not yet checked field by field for a panel",
+  own: "a person's own ambient styles or color themes, in their own words: read by the GM and Settings, not yet offered to a panel",
   later:
-    "a Settings line the first mate gained beside settings.current: not yet checked field by field for a panel",
+    "a Settings line the GM gained beside settings.current: not yet checked field by field for a panel",
 } as const;
 export type PanelUnreadable = keyof typeof PANEL_UNREADABLE;
 
@@ -67,7 +67,7 @@ export type PanelSettingValuesRead = {
 
 /**
  * Every action catalog line, with what a panel may read of it
- * (primitives/live-reads.md, "settings.current"). A line added to the
+ * (docs/primitives/live-reads.md, "settings.current"). A line added to the
  * catalog does not compile until it is named here: a panel value, or a
  * ground from `PANEL_UNREADABLE`.
  */

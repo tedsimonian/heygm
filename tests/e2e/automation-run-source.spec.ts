@@ -109,8 +109,8 @@ test("a rule's run read beside the captain's parked words keeps its round when t
       `round ${round?.key}: origin ${JSON.stringify(tasks.capture.automationStart(round?.id ?? ""))}`,
       `asks attached to the round: ${tasks.capture.asksFor(round?.id ?? "").length}`,
       `parked message ${ask.id}: task ${tasks.capture.getAsk(ask.id)?.taskId ?? "none"} (round ${round?.id})`,
-      `first mate heard the refusal: ${bodies().some((body) => body.includes(REFUSED))}`,
-      `crewmate briefed as the rule's: ${bodies().some((body) => body.includes(SERVES_RULE))}`,
+      `GM heard the refusal: ${bodies().some((body) => body.includes(REFUSED))}`,
+      `helper briefed as the rule's: ${bodies().some((body) => body.includes(SERVES_RULE))}`,
     ].join("\n");
     writeFileSync(test.info().outputPath("run-source.txt"), kept);
     const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;

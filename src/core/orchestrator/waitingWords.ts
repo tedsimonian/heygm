@@ -44,5 +44,5 @@ export function waitingWords(messages: readonly WaitingMessage[]): string {
   const ids = messages.map((message) => message.id).join(", ");
   const them = messages.length === 1 ? "it" : "them";
   // The quoted words come last, so no stop follows their own.
-  return `If its crewmate no longer needs ${them}, close with ${seatTool("settle_task")} done and drop_waiting [${ids}], which drops ${them} as the close goes through. Waiting: ${messages.map(messageWords).join("; ")}`;
+  return `If its helper no longer needs ${them}, close with ${seatTool("settle_task")} done and drop_waiting [${ids}], which drops ${them} as the close goes through. Waiting: ${messages.map(messageWords).join("; ")}`;
 }

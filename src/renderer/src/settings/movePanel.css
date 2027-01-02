@@ -1,5 +1,5 @@
 /* The move panel under the destination's row (design skill
-   components/devices/DevicesTab, "Moving your first mate"): raised on --bg-2
+   components/devices/DevicesTab, "Moving your GM"): raised on --bg-2
    so it never reads as one more line of the Ready list, one bar of six
    segments whose widths are the steps' shares, and a row per step. */
 .fm-move-panel {

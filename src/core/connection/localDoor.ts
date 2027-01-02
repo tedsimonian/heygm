@@ -171,7 +171,7 @@ export async function dialLocalDoor(
   refused?: (run: LocalDoorRun) => void,
 ): Promise<WebSocket> {
   const door = readLocalDoor(dir);
-  if (!door) throw new Error("The first mate on this computer is not open.");
+  if (!door) throw new Error("The GM on this computer is not open.");
   const socket = await pinnedSocket({ address: door.address }, door.pin, null, {
     relay: null,
     ...(timeoutMs === undefined ? {} : { timeoutMs }),

@@ -1,19 +1,10 @@
-import { mkdir } from "node:fs/promises";
 import { type FreshAsk, type FreshChoice, freshChoiceSchema } from "@shared/game/ownAnswers";
 import type { Journey } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 import { z } from "zod";
-import type { AppPaths } from "../paths";
-import type { AccountVault } from "../pi/accountVault";
-import type { ModelRuntime } from "../pi/types";
-import {
-  QuestionTurns,
-  type QuestionTurnsOptions,
-  type QuestionUsage,
-} from "../session/questionTurns";
-import type { SettingsStore } from "../storage/settingsStore";
 import { jsonIn } from "../story/storyWriter";
 import { gamePages } from "./gamePages";
+import { type GameTurns, middleModel } from "./gameTurns";
 
 /** Four small drawings from a slow model still end. */
 const THINK_TIMEOUT_MS = 2 * 60_000;
@@ -38,22 +29,11 @@ const answerSchema = z.object({ choices: z.array(z.unknown()).max(20) });
 
 /** New answers to one question, from the person's own model, in one turn without tools. */
 export class FreshChoices {
-  constructor(
-    private readonly options: {
-      turns: Pick<QuestionTurns, "turn" | "pinState">;
-      /** The models in use, each with its slot. */
-      slotted: () => { provider: string; id: string; slot?: string }[];
-      recordUsage: (input: { taskId: string } & QuestionUsage) => void;
-    },
-  ) {}
+  constructor(private readonly options: GameTurns) {}
 
   async think(journey: Journey, ask: FreshAsk): Promise<FreshChoice[]> {
-    const { turns, slotted, recordUsage } = this.options;
-    const ready = slotted().filter((model) => turns.pinState(model) === "ready");
-    // A middle model draws well enough; the costliest kind is never taken for this.
-    const named = ["medium", "high", "low"]
-      .map((slot) => ready.find((model) => model.slot === slot))
-      .find((model) => model !== undefined);
+    const { turns, recordUsage } = this.options;
+    const named = middleModel(this.options);
     if (!named) throw new Error(m.gameFreshNoModel());
     const drawn = DRAWN.has(ask.question);
     const turn = await turns.turn({
@@ -69,7 +49,7 @@ export class FreshChoices {
       ].join("\n\n"),
       signal: AbortSignal.timeout(THINK_TIMEOUT_MS),
       json: true,
-      named: { provider: named.provider, id: named.id },
+      named,
       timeoutMs: THINK_TIMEOUT_MS,
     });
     for (const burned of [...(turn.usage ? [turn.usage] : []), ...(turn.observed ?? [])])
@@ -86,34 +66,4 @@ export class FreshChoices {
     if (choices.length === 0) throw new Error(m.gameFreshFailed());
     return choices.slice(0, HOW_MANY);
   }
-}
-
-export function startFreshChoices(options: {
-  paths: Pick<AppPaths, "firstmateHomeDir">;
-  settings: Pick<SettingsStore, "getFirstmateAccount">;
-  vault: Pick<AccountVault, "runtimeFor">;
-  baseRuntime: ModelRuntime;
-  models: Pick<
-    QuestionTurnsOptions,
-    "availableModels" | "capabilityFor" | "quotaModels" | "sessions" | "noteCutOff"
-  >;
-  selectAccount: QuestionTurnsOptions["selectAccount"];
-  recordUsage: ConstructorParameters<typeof FreshChoices>[0]["recordUsage"];
-}): FreshChoices {
-  const { paths, settings, vault, models } = options;
-  return new FreshChoices({
-    turns: new QuestionTurns({
-      homeDir: paths.firstmateHomeDir,
-      ...models,
-      selectAccount: options.selectAccount,
-      flagshipAccountId: () => settings.getFirstmateAccount(),
-      runtimeFor: (accountId) => vault.runtimeFor(accountId),
-      baseRuntime: options.baseRuntime,
-      prepareHome: async () => {
-        await mkdir(paths.firstmateHomeDir, { recursive: true });
-      },
-    }),
-    slotted: models.availableModels,
-    recordUsage: options.recordUsage,
-  });
 }

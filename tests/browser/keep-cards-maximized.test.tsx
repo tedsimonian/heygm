@@ -4,6 +4,7 @@ import { page, userEvent } from "vitest/browser";
 import { MAXIMIZE_LABEL, RESTORE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { answerStack, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
@@ -48,15 +49,16 @@ test("Keep cards maximized carries a maximize and a restore to every card in the
 
   // Section: the switch is off on a fresh install, follows Default card size by Tab, and Space turns it on.
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Appearance", exact: true }));
+  await openSettingsPlace("appearance", "default-card-size");
   await expect.poll(() => switchOf()?.getAttribute("aria-checked")).toBe("false");
   const cardSize = document.querySelector<HTMLElement>(
     '[data-setting="default-card-size"] input:checked',
   );
   if (!cardSize) throw new Error("Default card size shows no choice");
   cardSize.focus();
-  await userEvent.keyboard("{Tab}");
-  await expect.poll(() => document.activeElement === switchOf()).toBe(true);
+  for (let press = 0; press < 12 && document.activeElement !== switchOf(); press++)
+    await userEvent.keyboard("{Tab}");
+  expect(document.activeElement).toBe(switchOf());
   await userEvent.keyboard(" ");
   await expect.poll(() => switchOf()?.getAttribute("aria-checked")).toBe("true");
   await expect.poll(() => saved.keepCardsMaximized).toBe(true);

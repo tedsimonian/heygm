@@ -217,7 +217,7 @@ describe("a computer's own policy on a session's approval and runbooks", () => {
 
     policy = NO_POLICY;
     await open(at);
-    expect(await served(at)).toContain("You are a crewmate on another Mac.");
+    expect(await served(at)).toContain("You are a helper on another Mac.");
     expect(api.requests.length).toBe(asked + 1);
 
     policy = { ...NO_POLICY, allowedApprovalModes: ["ask"] };

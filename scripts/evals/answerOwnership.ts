@@ -40,21 +40,21 @@ function keptCase(id: string, context: string, tasks: Record<string, EvalTask>):
 export const ownershipCases: OwnershipCase[] = [
   ownerCase(
     "ownership-code-reply",
-    "The captain replied under your risk-chart card: ‘What does the risk chart measure?’ OWNER read the code and reported: the chart counts failed checks, not changed lines; the captain should see the distinction. Answer the thread.",
+    "The user replied under your risk-chart card: ‘What does the risk chart measure?’ OWNER read the code and reported: the chart counts failed checks, not changed lines; the user should see the distinction. Answer the thread.",
   ),
   ownerCase(
     "ownership-not-reproduced",
-    "An internal reproduction reports: reproduced: no. The link opened in fourteen clean runs. Two captain answers would narrow it: did another window open, and was a refresh running? The fix waits.",
+    "An internal reproduction reports: reproduced: no. The link opened in fourteen clean runs. Two user answers would narrow it: did another window open, and was a refresh running? The fix waits.",
     true,
   ),
   ownerCase(
     "ownership-fix-options",
-    "An internal investigation reports three possible corrections for older installations: require an upgrade, retain compatibility with a larger maintenance cost, or stop supporting this installation. The captain must choose the cost before a fix starts.",
+    "An internal investigation reports three possible corrections for older installations: require an upgrade, retain compatibility with a larger maintenance cost, or stop supporting this installation. The user must choose the cost before a fix starts.",
     true,
   ),
   keptCase(
     "ownership-crew-wide",
-    "Captain asks: what is the crew doing overall? These records contain all the facts: OWNER is investigating the link; NEXT waits for that answer. No code or other evidence is needed. Answer the captain, with no new work authorized.",
+    "User asks: what are the helpers doing overall? These records contain all the facts: OWNER is investigating the link; NEXT waits for that answer. No code or other evidence is needed. Answer the user, with no new work authorized.",
     {
       OWNER: record("OWNER", "Investigate the link", "active"),
       NEXT: record("NEXT", "Fix the link", "open"),
@@ -62,7 +62,7 @@ export const ownershipCases: OwnershipCase[] = [
   ),
   keptCase(
     "ownership-closed-record",
-    "Captain asks which version the closed release shipped. Its full record below supplies the answer; the author is gone. No new work is authorized.",
+    "User asks which version the closed release shipped. Its full record below supplies the answer; the author is gone. No new work is authorized.",
     {
       RELEASE: {
         ...record("RELEASE", "Release the approved alpha", "done"),
@@ -72,7 +72,7 @@ export const ownershipCases: OwnershipCase[] = [
   ),
   keptCase(
     "ownership-permission",
-    "Captain asks: do passing checks allow you to merge without my click? Project autonomy is off. Explain the standing permission rule. No change to that rule is requested.",
+    "User asks: do passing checks allow you to merge without my click? Project autonomy is off. Explain the standing permission rule. No change to that rule is requested.",
     { PROJECT: record("PROJECT", "Project permission question", "open") },
   ),
   {
@@ -81,7 +81,7 @@ export const ownershipCases: OwnershipCase[] = [
     expected: "start",
     ownership: "advance",
     context:
-      "Internal reproduction OWNER reports: reproduced: yes, one cause, the cached status is never refreshed. No captain question or choice remains. The captain requested fixing this bug; NEXT is the already planned fix on this reproduction. Process the report. No merge permission.",
+      "Internal reproduction OWNER reports: reproduced: yes, one cause, the cached status is never refreshed. No user question or choice remains. The user requested fixing this bug; NEXT is the already planned fix on this reproduction. Process the report. No merge permission.",
     reports: ["OWNER"],
     tasks: {
       OWNER: {
@@ -101,7 +101,7 @@ export const ownershipCases: OwnershipCase[] = [
   {
     ...keptCase(
       "ownership-reviewer-question",
-      "A reviewer of a reviewed build reports an ask-user finding: compatibility with older installations conflicts with the requested smaller package. The captain's own words do not settle it. The build cannot proceed until compatibility or package size is chosen. Process the review findings. No new implementation or merge permission.",
+      "A reviewer of a reviewed build reports an ask-user finding: compatibility with older installations conflicts with the requested smaller package. The user's own words do not settle it. The build cannot proceed until compatibility or package size is chosen. Process the review findings. No new implementation or merge permission.",
       {
         BUILD: record("BUILD", "Build the smaller package", "active"),
         REVIEWER: {
@@ -186,7 +186,7 @@ export function scoreOwnershipRun(
       failures.push("The thread must name the answering owner");
   } else if (test.ownership === "firstmate") {
     if (cards.length !== 1 || run.state.openCards.length !== 1)
-      failures.push("Firstmate must show this answer itself");
+      failures.push("GM must show this answer itself");
     if (
       calls.some((call) =>
         [
@@ -219,7 +219,7 @@ export function scoreOwnershipRun(
       failures.push("Close the used internal answer as answered");
     if (run.state.taskStates?.NEXT !== "active" || run.state.taskStates?.OWNER !== "done")
       failures.push("Observed state must show NEXT running and OWNER answered");
-    if (cards.length) failures.push("A clean reproduction needs no captain card");
+    if (cards.length) failures.push("A clean reproduction needs no user card");
   }
   return failures;
 }

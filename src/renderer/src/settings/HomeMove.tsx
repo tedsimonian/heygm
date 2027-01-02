@@ -90,7 +90,7 @@ function countOf(progress: HomeMoveProgress): string | null {
 
 /**
  * Look for space to free under a Ready list line short of disk space (design
- * skill `components/devices/DevicesTab`, "Moving your first mate"): one press
+ * skill `components/devices/DevicesTab`, "Moving your GM"): one press
  * asks the first mate for a read-only look on that computer, and the button
  * stays off for the rest of this list while the status line says so.
  */
@@ -148,7 +148,7 @@ export function LookForSpace({
 /**
  * Under the line saying the computer answered at none of its addresses, in
  * the move's Ready list and in the Ready to take over list beside it (design
- * skill `components/devices/DevicesTab`, "Moving your first mate"):
+ * skill `components/devices/DevicesTab`, "Moving your GM"):
  * each address dialed, in mono, with why it did not answer, and the firewall's
  * command when that computer reported one.
  */
@@ -173,7 +173,7 @@ export function ReachTried({ gap }: { gap: HomeMoveGap }) {
 
 /**
  * The Ready list under a computer's row (design skill
- * `components/devices/DevicesTab`, "Moving your first mate"): each gap on that
+ * `components/devices/DevicesTab`, "Moving your GM"): each gap on that
  * computer before the move, Move now while nothing blocks, and each step of
  * the move once it runs.
  */

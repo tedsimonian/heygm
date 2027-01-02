@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-keep-building-picture",
+      "reason": "Repo rule: the public website shows the Build page of the app; nothing in the app changes."
+    }
+  ]
+}

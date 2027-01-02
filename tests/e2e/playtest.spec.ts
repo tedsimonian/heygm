@@ -1,6 +1,7 @@
 import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
+import { basicRows } from "../../src/core/factory/basicCheck";
 import type { Playtests } from "../../src/core/playtest/playtests";
 import { PLAYTESTS } from "../../src/main/host/playtestSymbol";
 import * as m from "../../src/shared/i18n/messages.generated";
@@ -10,6 +11,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { regionShot } from "./pictures";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
 
 const fixtures = resolve(import.meta.dirname, "../fixtures/playtest");
@@ -68,6 +70,19 @@ function runInApp(app: ElectronApplication, gameDir: string, plan: unknown) {
         plan: asked.plan,
       }),
     { gameDir, plan, key: PLAYTESTS.description ?? "" },
+  ) as Promise<PlaytestReport>;
+}
+
+/** Opens the page the way HeyGM's own check of a game with no map does. */
+function watchInApp(app: ElectronApplication, gameDir: string) {
+  return app.evaluate(
+    (_electron, asked) =>
+      (Reflect.get(globalThis, Symbol.for(asked.key)) as Playtests).watch({
+        gameDir: asked.gameDir,
+        folder: "web",
+        page: "index.html",
+      }),
+    { gameDir, key: PLAYTESTS.description ?? "" },
   ) as Promise<PlaytestReport>;
 }
 
@@ -181,7 +196,7 @@ test("a game is played only after a yes from the keyboard, and each result says 
 
     await test.step("Settings shows the results, finds engines after a yes and takes the yes back", async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "General", exact: true }).click();
+      await openSettingsPlace(page, "engines");
       const general = settingsSection(page, "general");
       const section = general.getByRole("region", { name: m.playtestSection() });
       await expect(settingRow(page, "playtest-latest")).toContainText(m.playtestPassed());
@@ -223,6 +238,29 @@ test("a game is played only after a yes from the keyboard, and each result says 
       await again.click();
       await expect(again).toHaveCount(0);
     });
+  } finally {
+    await close();
+  }
+});
+
+test("a game with no map is watched without a question, and a broken one is caught", async () => {
+  test.setTimeout(150_000);
+  const { app, page, close } = await launchApp();
+  try {
+    const wrong = async (fault: string) => {
+      const { basic, rows } = basicRows(await watchInApp(app, webGame(fault)));
+      expect(basic).toBe("ran");
+      return Object.fromEntries(
+        rows.flatMap(({ id, result }) => (result === "passed" ? [] : [[id, result]])),
+      );
+    };
+    expect(await wrong("")).toEqual({});
+    expect(await wrong("throw")).toEqual({ "clean-log": "failed" });
+    expect(await wrong("outside")).toEqual({ "own-files": "could-not-tell" });
+    expect(await wrong("blank")).toMatchObject({ opens: "failed" });
+    // A fast computer sees a picture before the game freezes, and a slow one never does.
+    expect(Object.values(await wrong("freeze"))).toContain("failed");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   } finally {
     await close();
   }

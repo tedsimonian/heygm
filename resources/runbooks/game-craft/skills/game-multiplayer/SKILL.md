@@ -7,7 +7,7 @@ description: "Plan, build and test a game for more than one player, in any engin
 
 Playing online changes how the whole game is built. Decide early, prove it with two plain boxes, and test on a bad connection from the first week.
 
-Two studios show the price of waiting. One added rollback to a finished fighting game: about 8 years of work for one person. Another planned for it: about 2 weeks ([netcode costs](https://words.infil.net/w02-netcode-p5.html)). The makers of Ship of Fools reworked a year of content after building for one couch first, and say to keep online play in mind from the start ([Unity](https://unity.com/blog/games/couch-co-op-multiplayer-ship-of-fools)).
+Two studios show how far the price can differ. One added rollback to a finished fighting game: about 8 years of work in total, shared by many programmers over 10 months. For another it took about 2 weeks ([netcode costs](https://words.infil.net/w02-netcode-p5.html)). The makers of Ship of Fools reworked a year of content after building for one couch first, and say to keep online play in mind from the start ([Unity](https://unity.com/blog/games/couch-co-op-multiplayer-ship-of-fools)).
 
 Lines marked **Ours** are HeyGM's judgment, not a source's.
 

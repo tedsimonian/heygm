@@ -1,0 +1,49 @@
+/* The helper that tells a card when something is in the way, and its bubble (HelperTeller.tsx). */
+.fm-teller {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+  width: 104px;
+  padding: var(--space-4) 0 0 var(--space-3);
+  box-sizing: border-box;
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+  text-align: center;
+}
+.fm-teller b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.fm-teller .fm-game-gm {
+  width: 84px;
+  aspect-ratio: 1.6;
+}
+[data-card-told] {
+  position: relative;
+}
+[data-card-told] > [data-card-middle] {
+  min-width: 0;
+  margin: var(--space-3) var(--space-4) var(--space-3) var(--space-4);
+  border: 2px solid var(--line-2);
+  border-radius: var(--radius-l);
+  background: var(--bg-1);
+}
+/* The bubble's tail points at who speaks. */
+[data-card-told]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: calc(104px + var(--space-4) - 9px);
+  top: 52px;
+  width: 11px;
+  height: 14px;
+  background:
+    linear-gradient(to left, var(--bg-1), var(--bg-1)) content-box,
+    var(--line-2);
+  padding: 2px 0 2px 2px;
+}
+[data-card-told] > [data-card-middle] > [data-card-title] {
+  padding-top: var(--space-3) !important;
+}

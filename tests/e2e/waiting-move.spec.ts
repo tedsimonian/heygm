@@ -178,7 +178,7 @@ async function start(
   options: { project: string; runsOn: string | null; title: string; words: string },
 ): Promise<{ id: string; key: string }> {
   const { page, mockProvider } = app;
-  if (!mockProvider) throw new Error("Asking Firstmate needs the mock provider");
+  if (!mockProvider) throw new Error("Asking GM needs the mock provider");
   const repo = await page.evaluate(
     async ([path, name, runsOn]) => {
       const result = await window.heygm.repos.setup({ kind: "adopt", path, name });

@@ -16,7 +16,7 @@ export const ESCALATE_PROMPT_MARKER = "not good enough, escalate the task ";
 export const BLOCKED_REPORT_PROMPT_MARKER = "report that you are blocked";
 
 export const MOCK_BLOCKED_REPORT =
-  "I cannot get the meter to reset, so I am blocked; escalate this to the captain.";
+  "I cannot get the meter to reset, so I am blocked; escalate this to the user.";
 
 const BLOCKED_REPORT_NEEDLE = "I cannot get the meter to reset";
 

@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { openDevicesPage } from "./deviceFixtures";
 import { launchApp } from "./launch";
+import { openSettingsPlace } from "./settingsPlaces";
 import { runFromSearch } from "./windowKeys";
 
 /**
@@ -25,21 +27,29 @@ test("Settings asks before removing every sign-in, names its switches and picks 
     await all.getByRole("button", { name: m.settingsWebsiteSignInsRemoveAll() }).click();
     await expect(all.locator("[data-website-sign-ins-question]")).toHaveCount(0);
 
-    const tab = (name: string) => page.getByRole("tab", { name, exact: true }).click();
-    await tab("General");
+    await openSettingsPlace(page, "basics");
     await expect(page.locator('[data-setting="start-at-login"]')).toBeVisible();
-    const names = await page
-      .getByRole("switch")
-      .evaluateAll((all) => all.map((one) => one.getAttribute("aria-label")));
-    expect(names.length).toBeGreaterThan(4);
+    const names: (string | null)[] = [];
+    for (const place of ["basics", "look", "keyboard-voice", "helpers", "privacy"]) {
+      const shown = await openSettingsPlace(page, place);
+      names.push(
+        ...(await shown
+          .getByRole("switch")
+          .evaluateAll((all) => all.map((one) => one.getAttribute("aria-label")))),
+      );
+    }
+    expect(names.length).toBeGreaterThan(8);
     expect(names.every((name) => !!name)).toBe(true);
     await expect(page.getByRole("button", { name: m.settingsSharingPrivacyPolicy() })).toHaveCount(
       0,
     );
 
-    await tab("Devices");
+    await openSettingsPlace(page, "devices");
+    await openDevicesPage(page, "add");
     await expect(page.locator('[data-device-add="mac"]')).toBeVisible();
     await expect(page.locator('[data-device-add="phone"]')).toHaveCount(0);
+    await openDevicesPage(page, "network");
+    await expect(page.locator("[data-device-topology]")).toBeVisible();
     await expect(page.locator("[data-device-topology] ellipse")).toHaveCount(0);
 
     await runFromSearch(app, page, "settings.automation");

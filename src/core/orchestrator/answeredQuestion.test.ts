@@ -32,7 +32,7 @@ function findingCard(
     .join("");
   return {
     title: "Review of INF-6521: one question waits",
-    body: `<p>The change keeps words the captain placed.</p><fieldset><legend>${legend}</legend>${options}<label><input type="radio" name="${QUESTION}" value="other" data-inf-write-in> Something else</label></fieldset>`,
+    body: `<p>The change keeps words the user placed.</p><fieldset><legend>${legend}</legend>${options}<label><input type="radio" name="${QUESTION}" value="other" data-inf-write-in> Something else</label></fieldset>`,
     actions: [
       { id: "send", label: "Send my answer", default: true },
       { id: "not-now", label: "Not now", declines: true },
@@ -107,7 +107,7 @@ describe("a question the captain already answered", () => {
     );
     answer(cards, first);
     const again = {
-      ...findingCard("Should the placed words stay as the captain wrote them?"),
+      ...findingCard("Should the placed words stay as the user wrote them?"),
       title: "Review of INF-6521: the wording question",
       id: "b",
     };
@@ -273,7 +273,7 @@ describe("a question the captain already answered", () => {
     };
     expect(() => cards.emitCrewmateCard("builder", again, "m")).toThrow(
       new RegExp(
-        `Card refused: the captain declined every choice on card "card-builder-a" \\("Review of INF-6521: one question waits"\\), closed at 1970-01-01T00:00:01\\.000Z\\.\\nIts question "placed-kept-words" asked: "Keep the words\\?", with the options "fix-now", "leave"\\.\\nTheir words: "${typed}"\\n[\\s\\S]*asks_again \\{card: "card-builder-a", why\\}`,
+        `Card refused: the user declined every choice on card "card-builder-a" \\("Review of INF-6521: one question waits"\\), closed at 1970-01-01T00:00:01\\.000Z\\.\\nIts question "placed-kept-words" asked: "Keep the words\\?", with the options "fix-now", "leave"\\.\\nTheir words: "${typed}"\\n[\\s\\S]*asks_again \\{card: "card-builder-a", why\\}`,
       ),
     );
     expect(cards.get("card-builder-b")).toBeUndefined();
@@ -306,7 +306,7 @@ describe("a question the captain already answered", () => {
     } catch (error) {
       caught = error instanceof Error ? error.message : String(error);
     }
-    expect(caught).toContain('the captain declined every choice on card "card-builder-a"');
+    expect(caught).toContain('the user declined every choice on card "card-builder-a"');
     expect(caught).not.toContain("Their words:");
     expect(caught).toContain('asks_again {card: "card-builder-a", why}');
   });

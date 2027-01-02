@@ -185,6 +185,7 @@ export function OverlayMessage({ alone }: { alone: boolean }) {
           transcribing: false,
           returnToMessageKey,
           onCall,
+          drawKeys: true,
         })}
         call={call}
         onFocusChange={setFocused}

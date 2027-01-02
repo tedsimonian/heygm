@@ -4,6 +4,7 @@ import { createServer as createSecureServer } from "node:https";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { expect, type Locator, test } from "@playwright/test";
+import { helperName } from "@shared/helperNames";
 import type { TaskDetail } from "@shared/tasks";
 import { PAGE_UNANSWERED_OPENING } from "../../src/core/prompts/pageUnanswered";
 import { MAXIMIZE_LABEL, RESTORE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
@@ -20,20 +21,16 @@ import {
   POINTED_AT,
   pointedAtLines,
 } from "../../src/shared/cardNotes";
-import { CREWMATE_TAB_LABEL } from "../../src/shared/crewTranscript";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
   ACTIVITY_TAB_LABEL,
   browserTabLabel,
   INFO_TAB_LABEL,
-  RETURN_CONTROL_LABEL,
-  RETURN_CONTROL_NOTICE,
-  TAKE_CONTROL_LABEL,
   TASK_BROWSER_PAGE,
 } from "../../src/shared/taskBrowser";
 import { customApiCaFixture } from "../helpers/customApiCaFixture";
 import { scratchDir } from "../helpers/scratchDirs";
-import { crewComposer, crewmateView, sentWords } from "./crewmateTab";
+import { crewComposer, crewmateView, RANDOM_HELPER, sentWords } from "./crewmateTab";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type Rect, resizeWindow, within } from "./layout";
@@ -198,7 +195,7 @@ test("the captain opens a task's browser from its record and watches the crewmat
       await expectRecordBody(page);
       const line = taskFact(recordCard(page), "browser");
       await expect(line).toHaveAttribute("data-browser-driver", "crewmate");
-      await expect(line).toContainText(new URL(watchedUrl).host);
+      await expect(line).toHaveAttribute("title", new URL(watchedUrl).host);
       await shoot(recordCard(page), "record-after-dark.png");
       await line.locator("[data-browser-open]").click();
       await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "watching");
@@ -212,7 +209,7 @@ test("the captain opens a task's browser from its record and watches the crewmat
         INFO_TAB_LABEL,
         m.taskTabTimeline(),
         ACTIVITY_TAB_LABEL,
-        CREWMATE_TAB_LABEL,
+        RANDOM_HELPER,
         browserTabLabel("Sign up"),
       ]);
       await shoot(view(page, task.id), "tabs-browser-dark.png");
@@ -352,9 +349,11 @@ test("the captain opens a task's browser from its record and watches the crewmat
     });
 
     await test.step("taking the page from the record's browser keeps the Crewmate lane and the privacy notice", async () => {
-      await browser.getByRole("button", { name: TAKE_CONTROL_LABEL }).click();
+      await browser.getByRole("button", { name: m.cardPageTake() }).click();
       await expect(browser).toHaveAttribute("data-browser-state", "captain");
-      await expect(browser.locator("[data-browser-sharing]")).toContainText(RETURN_CONTROL_NOTICE);
+      await expect(browser.locator("[data-browser-sharing]")).toContainText(
+        m.cardPageGiveNotice({ helper: helperName("random") }),
+      );
       await pressWindowKey(app, "l", ["meta", "shift"]);
       await expect(field).toBeFocused();
       await expect(sentWords(crewDock, "captain")).toHaveText(steer);
@@ -363,7 +362,7 @@ test("the captain opens a task's browser from its record and watches the crewmat
       await pressWindowKey(app, "\\", ["meta"]);
       await expect(foldedCrew).toBeVisible();
       await expect(browser.locator("[data-browser-page]")).toBeFocused();
-      await browser.getByRole("button", { name: RETURN_CONTROL_LABEL }).click();
+      await browser.getByRole("button", { name: m.cardPageGive() }).click();
       await expect(browser).not.toHaveAttribute("data-browser-state", "captain");
     });
 
@@ -576,7 +575,7 @@ test("the captain points at a task's running page by keys and by pointer, and it
           });
         })()`,
       );
-      await browser.getByRole("button", { name: TAKE_CONTROL_LABEL }).click();
+      await browser.getByRole("button", { name: m.cardPageTake() }).click();
       await expect(browser).toHaveAttribute("data-browser-state", "captain");
       await pointAt.click();
       await expect(layer).toBeVisible();
@@ -600,7 +599,7 @@ test("the captain points at a task's running page by keys and by pointer, and it
       // The page takes presses in the order they were made, so the one that made the mark never reached it.
       await clickOnPage(app, page, task.id, watchedUrl, "send");
       await expect.poll(() => pageSays(app, watchedUrl, "out")).toBe("1");
-      await browser.getByRole("button", { name: RETURN_CONTROL_LABEL }).click();
+      await browser.getByRole("button", { name: m.cardPageGive() }).click();
       await expect(browser).not.toHaveAttribute("data-browser-state", "captain");
     });
   } finally {

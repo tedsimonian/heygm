@@ -60,7 +60,7 @@ test("a crewmate reads the last day's tasks and the captain's conversation throu
   expect(crewmate.length).toBeGreaterThan(1);
   for (const body of crewmate) {
     expect(servedInstructions(body)).toContain(
-      "heygm-task-axi tasks reads the backlog, and with since and until a past window's tasks with their decisions and token use; heygm-task-axi conversation reads the captain's own messages and card answers in such a window",
+      "heygm-task-axi tasks reads the backlog, and with since and until a past window's tasks with their decisions and token use; heygm-task-axi conversation reads the user's own messages and card answers in such a window",
     );
   }
   // The reads' answer, as the crewmate's next request carries it back.

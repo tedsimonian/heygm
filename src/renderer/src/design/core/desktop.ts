@@ -44,6 +44,6 @@ export const WINDOW_CONTROLS = { width: 3 * 32 + 2 * 6, inset: 16 } as const;
  * How far a surface that covers the top bar keeps its contents from the
  * window's right edge, px, where the app draws the window's buttons: their
  * width, their inset, and `--space-3` before them (design skill readme,
- * "Linux desktop conventions").
+ * "One window on every desktop").
  */
 export const WINDOW_CONTROLS_CLEARANCE = WINDOW_CONTROLS.inset + WINDOW_CONTROLS.width + 12;

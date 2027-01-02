@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-studio-page",
+      "reason": "Repo rule: the public product page and the README show the new studio screens and what the first release will do; nothing in the app changes."
+    }
+  ]
+}

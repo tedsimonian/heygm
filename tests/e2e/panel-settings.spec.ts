@@ -10,7 +10,7 @@ import { seedPersonalWorkspace } from "./personalFixtures";
 
 /**
  * A panel reads the app's settings (INF-5326's approved piece 4,
- * primitives/live-reads.md "settings.current"): a panel of the captain's own
+ * docs/primitives/live-reads.md "settings.current"): a panel of the captain's own
  * that declares the read shows the music's state and the theme, and shows
  * each change the window's Settings makes as it lands; a setting with no
  * panel value is refused, and so is the read to a panel that does not declare

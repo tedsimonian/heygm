@@ -326,14 +326,14 @@ describe("the task graph (R1)", () => {
     await supervisor.watch.sweepGates(Date.now());
     await supervisor.watch.sweepGates(Date.now());
     expect(wakes()).toHaveLength(1);
-    if (!row) throw new Error("The first mate did not receive the dead wait.");
+    if (!row) throw new Error("The GM did not receive the dead wait.");
     inbox.ack([row.id]);
     expect(tasks.graph.unlink(first.taskId, second.taskId, "blocks", "firstmate")).toBe(true);
     expect(supervisor.intake.linkTasks(first.taskId, second.taskId, "blocks")).toMatch(/^Recorded/);
     await supervisor.watch.sweepGates(Date.now());
     expect(wakes()).toHaveLength(1);
     const recreated = wakes()[0];
-    if (!recreated) throw new Error("The first mate did not receive the recreated wait.");
+    if (!recreated) throw new Error("The GM did not receive the recreated wait.");
     inbox.ack([recreated.id]);
     clock += INBOX_DEDUPE_WINDOW_MS + 60_000;
     vi.setSystemTime(clock);
@@ -621,7 +621,7 @@ describe("the task graph (R1)", () => {
           host: "github.com",
           owner: "example",
           name: "nimbus-api",
-          branch: "inf/fix-reading-a1b2",
+          branch: "heygm/fix-reading-a1b2",
           delivery: "direct-pr",
           method: "squash",
         },
@@ -778,7 +778,7 @@ describe("the task graph (R1)", () => {
     expect(wakes().map((row) => [row.ref, renderWake(row)])).toEqual([
       [
         "tell-item",
-        `[fm-op] queued side-effect task tell-item ${tasks.get("tell-item")?.key} "Tell the issue how the fix ended" stays unstarted: every task it waits on closed with nothing merged (${tasks.get("plan")?.key} "Plan the negative reading fix" (answered)), so nothing has shipped for its outside action to tell. Read its goal and the person's standing directions first: they may already record the captain's word on what the outside item hears. When another task now carries the work it tells of, link it with link_tasks blocks from that task to ${tasks.get("tell-item")?.key}, so it waits on that work. When its goal says the outside item hears anyway, start it with update_task start_now. When nothing is left to tell, drop it with update_task drop and a reason, with replaced_by naming the task that covers it when one does. Ask the captain on a card naming it in task_id only when neither its goal nor the directions say.`,
+        `[fm-op] queued side-effect task tell-item ${tasks.get("tell-item")?.key} "Tell the issue how the fix ended" stays unstarted: every task it waits on closed with nothing merged (${tasks.get("plan")?.key} "Plan the negative reading fix" (answered)), so nothing has shipped for its outside action to tell. Read its goal and the person's standing directions first: they may already record the user's word on what the outside item hears. When another task now carries the work it tells of, link it with link_tasks blocks from that task to ${tasks.get("tell-item")?.key}, so it waits on that work. When its goal says the outside item hears anyway, start it with update_task start_now. When nothing is left to tell, drop it with update_task drop and a reason, with replaced_by naming the task that covers it when one does. Ask the user on a card naming it in task_id only when neither its goal nor the directions say.`,
       ],
     ]);
 

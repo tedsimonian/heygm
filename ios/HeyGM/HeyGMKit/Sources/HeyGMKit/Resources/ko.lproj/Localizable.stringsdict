@@ -686,7 +686,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@, 액션 %3$@, 설정 → 연동의 규칙을 따라요.</string>
+      <string>%2$@, 액션 %3$@, 설정 → 게임과 도구의 규칙을 따라요.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -1179,6 +1179,34 @@
       <string>%1$ld줄</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>살펴볼 것 %1$ld개</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%2$@을(를) 바꾸면 다른 %1$ld개에 영향을 줘요.</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1541,6 +1569,34 @@
       <string>ld</string>
       <key>other</key>
       <string>파일 경로 %1$ld개를 텍스트로 추가했어요</string>
+    </dict>
+  </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>플레이어 %1$ld명</string>
+    </dict>
+  </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>부분 %1$ld개에서 비전의 이 줄에 어긋나는 점이 나왔어요. 다음엔 저절로 찾아내도록 검사를 추가할 수 있어요.</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -2495,6 +2551,20 @@
       <string>%1$ld개 작업 중</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>이 %1$ld개 부분을 어떻게 만들까요?</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2744,7 +2814,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>파일에 패널 %1$ld개가 들어 있고, 꺼진 채로 들어와요. 설정, 패널에서 각각 켤 수 있어요.</string>
+      <string>파일에 패널 %1$ld개가 들어 있고, 꺼진 채로 들어와요. 설정, 모양과 소리에서 각각 켤 수 있어요.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -2758,7 +2828,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>파일에 런북 %1$ld개가 들어 있고, 꺼진 채로 들어와요. 설정, 런북에서 각각 켤 수 있어요.</string>
+      <string>파일에 런북 %1$ld개가 들어 있고, 꺼진 채로 들어와요. 설정, GM과 도우미에서 각각 켤 수 있어요.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -3374,7 +3444,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>이 컴퓨터에서 정확히 이 읽기만 최대 %1$ld번 반복해요. 설정 → 비밀 정보에서 멈출 수 있어요.</string>
+      <string>이 컴퓨터에서 정확히 이 읽기만 최대 %1$ld번 반복해요. 설정 → 개인정보와 데이터에서 멈출 수 있어요.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>
@@ -4537,6 +4607,20 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld분</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>살펴볼 줄 %1$ld개</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

@@ -52,7 +52,7 @@ async function target(
       title: "Fix the ledger footer",
       repoId: "repo-ledger",
       status: "running",
-      branch: "inf/ledger-footer",
+      branch: "heygm/ledger-footer",
       sessionFile: "/sessions/ledger-footer.jsonl",
     });
     const to = [{ computerId: macMini.id, roomFor: 2 }];

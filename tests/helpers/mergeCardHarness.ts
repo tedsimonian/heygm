@@ -420,8 +420,8 @@ export const approvedThenPushed = async (later: string[], use?: () => boolean) =
 /** What may change while a held note waits. */
 export const NOTE_CHANGES = [
   "nothing",
-  "the direction revised in the captain's words",
-  "the direction revised without the captain's words",
+  "the direction revised in the user's words",
+  "the direction revised without the user's words",
   "the direction retired",
   "the merge question turned off",
   "the task set to ask first",
@@ -435,10 +435,10 @@ export const changeAfter = (
   const { supervisor, tasks: record, taskId } = h.at;
   ({
     nothing: () => {},
-    "the direction revised in the captain's words": () => {
+    "the direction revised in the user's words": () => {
       h.directions[0] = { ...TEST_DIRECTION, revision: 6 };
     },
-    "the direction revised without the captain's words": () => {
+    "the direction revised without the user's words": () => {
       h.directions[0] = { ...TEST_DIRECTION, revision: 6, heard: undefined };
     },
     "the direction retired": () => {

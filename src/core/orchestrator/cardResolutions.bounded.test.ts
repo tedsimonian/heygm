@@ -42,9 +42,9 @@ const IDS = [
   SETTLED_BY_REPLY_ACTION_ID,
   NOTE_DONE_ACTION_ID,
 ] as const;
-const ENDINGS = ["captain picks", "app picks", "author withdraws", "duplicate flag"] as const;
+const ENDINGS = ["user picks", "app picks", "author withdraws", "duplicate flag"] as const;
 type Ending = (typeof ENDINGS)[number];
-const OWNERS = ["first mate question", "crewmate answer"] as const;
+const OWNERS = ["GM question", "helper answer"] as const;
 
 function* cases() {
   for (const owner of OWNERS)
@@ -53,7 +53,7 @@ function* cases() {
         for (const ending of ENDINGS) yield { owner, id, putOff, ending };
 }
 
-const picks = (ending: Ending) => ending === "captain picks" || ending === "app picks";
+const picks = (ending: Ending) => ending === "user picks" || ending === "app picks";
 
 describe("a declared choice keeps its outcome whatever its id", () => {
   it("ends every card as the rule says, over every id, choice kind, owner and ending", () => {
@@ -80,7 +80,7 @@ describe("a declared choice keeps its outcome whatever its id", () => {
       };
       const taskId = `t${n}`;
       let cardId: string;
-      if (c.owner === "first mate question") {
+      if (c.owner === "GM question") {
         cardId = cards.addFirstmateCard(input);
         tasks.capture.fileDecision({ id: taskId, title: input.title, cardId });
       } else {
@@ -99,32 +99,32 @@ describe("a declared choice keeps its outcome whatever its id", () => {
         card?.actions.map((action) => action.id),
         where,
       ).toContain(c.id);
-      if (c.ending === "captain picks") cards.resolve(card, c.id, c.id);
+      if (c.ending === "user picks") cards.resolve(card, c.id, c.id);
       else if (c.ending === "app picks") cards.resolve(card, c.id, c.id, undefined, "host");
       else if (c.ending === "author withdraws")
         cards.close(
           cardId,
-          c.owner === "first mate question" ? { kind: "firstmate" } : { kind: "crewmate", taskId },
+          c.owner === "GM question" ? { kind: "firstmate" } : { kind: "crewmate", taskId },
         );
       else cards.flagDuplicate({ cardId, duplicateOf: original, note: "same ask" });
 
       const record = tasks.get(taskId);
       if (picks(c.ending) && c.putOff) {
-        expect(record?.status, where).toBe(c.owner === "first mate question" ? "open" : "active");
+        expect(record?.status, where).toBe(c.owner === "GM question" ? "open" : "active");
       } else if (picks(c.ending)) {
         expect(record, where).toMatchObject({ status: "done", closedReason: "answered" });
-        if (c.owner === "first mate question")
+        if (c.owner === "GM question")
           expect(tasks.timeline(taskId).at(-1)?.text, where).toBe(`chose "${label}"`);
-      } else if (c.owner === "first mate question") {
+      } else if (c.owner === "GM question") {
         expect(record, where).toMatchObject({ status: "dropped", closedReason: "superseded" });
       } else {
         expect(record?.status, where).toBe("active");
       }
-      if (c.owner === "crewmate answer") {
+      if (c.owner === "helper answer") {
         const resolved = tasks.timeline(taskId).filter((event) => event.kind === "card_resolved");
         expect(resolved, where).toHaveLength(1);
         const [event] = resolved;
-        expect(event && isCaptainAnswer(event), where).toBe(c.ending === "captain picks");
+        expect(event && isCaptainAnswer(event), where).toBe(c.ending === "user picks");
       }
     }
     // Two owners, ten ids, ordinary or put-off, four endings.

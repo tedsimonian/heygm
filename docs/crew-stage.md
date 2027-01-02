@@ -16,7 +16,7 @@ Nothing on it circles or orbits: a cartridge travels only when something happene
 | It needs the person | It pops halfway out of its slot, its light and its area's name say so, and the GM's face asks. |
 | Its work is checked | It stays in its slot, and its little screen shows a looking glass with a light going over it. |
 | It rests | It lies in the tray to the left of the console. |
-| It finishes | It shows a tick in its slot, comes out of it, goes over to the case to the right of the console and is pushed in; the lid closes, and only then its count goes up. While a card covers the board, it waits for the card to close. From another computer it comes through the cable and the console first. |
+| It finishes | It shows a tick in its slot, and comes out of it while the case comes up to the right of the console; it is pushed in, the lid closes, the new count shows on it, and the case goes away. While a card covers the board, it waits for the card to close. From another computer it comes through the cable and the console first. |
 | Its work is dropped | It fades where it stands and goes into no case. |
 | It waits on or reviews another crewmate | An arrow runs from its cartridge to the other one, across computers too. |
 | Another computer joins | A new circuit is etched from the console to the board's edge, a connector rises there, and the computer slides in and plugs its cable in. |
@@ -47,8 +47,9 @@ Nothing on it circles or orbits: a cartridge travels only when something happene
   - One to five plus signs say how hard the model thinks: low, medium, high, extra high, max (`runsOf` in `places.ts`).
     None is lit for a model that does not reason, or whose record cannot say.
     The board's row carries the level (`TaskView.reasoning`), and a cartridge keeps what it last knew while it leaves.
-- **The case** holds what the fact "finished" counts and its list names (`app/work/finishedCase.ts`), the last eight in view and all of them in its count.
-  A press on it, or Enter, opens its lid and that list beside it (`app/work/useBesideCase.ts`).
+- **The case** is there only while finished work is put away in it, and nothing on the board opens it.
+  It holds what the fact "finished" counts and its list names (`app/work/finishedCase.ts`), the last eight in view and all of them in its count.
+  The person finds finished work at that fact, under the board.
   News that tells of no piece of work has a plain gray shell.
 - **Alone**: with nobody out and the greeting up, the console stands in the middle with no table.
 - **Reduced motion** lands every change at once and shows the GM's steady face: resting, listening or working.
@@ -63,7 +64,7 @@ Nothing on it circles or orbits: a cartridge travels only when something happene
   where each stands in `data-cartridges-at`,
   the arrows in `data-crew-arrows`,
   what only a number counts in `data-piled`,
-  and the case's count and lid in `data-case`.
+  and the case's count and whether it is away, open or shut in `data-case`.
 - **Pictures**: `cartridge/art/README.md` says how they are made.
 
 ### The board and its areas
@@ -626,7 +627,7 @@ The other facts stay one line, the panel is as wide as its longest line up to 36
 The strip's row never wraps:
 a value the record cannot say leaves no gap,
 a pull request's number and the checks' time are never cut,
-and the rest gives way in the design skill's order (`components/mate/Crewmate`),
+and the rest gives way in the design skill's order (`components/gm/Helper`),
 each part ending in an ellipsis inside its cell.
 The status may wrap, to two lines at most, as may the task title and the project.
 A cut-short line is not expanded in place; the record has the full text.

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, type FrameLocator, type Page, test } from "@playwright/test";
+import { expect, type FrameLocator, test } from "@playwright/test";
 import { CAPTAIN_WORDS } from "../../src/core/orchestrator/captainWakes";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
@@ -21,7 +21,7 @@ import { carriedWithChoiceWords } from "../../src/shared/choiceCarried";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { AS_BUILT_WORDS, DEFAULT_WORDS } from "../../src/shared/plugins/bridge";
 import { scratchDir } from "../helpers/scratchDirs";
-import { bodyIn, cardBody, cardBodyElement } from "./frames";
+import { bodyIn, cardBody } from "./frames";
 import { seedRepo } from "./githubStub";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -998,7 +998,7 @@ test("a question the captain may skip tags its Default, rings it until touched, 
 });
 
 const PLUGIN_PLAN_TITLE = "Two calls settle the plugin skills plan";
-const PLUGIN_PLAN_LEAD = `<div class="pf"><p>One change gives crewmates the skills of turned-on plugins.</p>
+const PLUGIN_PLAN_LEAD = `<div class="pf"><p>One change gives helpers the skills of turned-on plugins.</p>
       <figure aria-label="Where skills come from"><svg viewBox="0 0 750 40" width="100%"><rect class="lit" width="200" height="30"/><text x="10" y="20">Plugins</text></svg></figure>`;
 const PLUGIN_FILES = `<fieldset><legend>1. What travels with a plugin's skills?</legend>
       <label><input type="radio" name="plugin_files" value="skill-folders"> Only its skill folders</label>
@@ -1088,14 +1088,22 @@ for (const { shape, decoration, folded } of [
       const frame = cardBody(page, PLUGIN_PLAN_TITLE);
       const entry = shownEntry(page);
       const recommended = frame.locator('input[value="own-files"]');
-      const approve = entry.getByRole("button", { name: "Approve and build", exact: true });
+      const approve = entry.locator('[data-card-press="build"]');
+      const part = (name: string) => entry.locator(`[data-card-part="${name}"]`);
       await expect(entry.locator("[data-card-question-step]")).toHaveCount(2);
       await expect(frame.locator("input:checked")).toHaveCount(0);
       await expect(frame.locator("[data-inf-default-label]")).toHaveCount(2);
       await expect(answersLine(page)).toHaveText(pickedLine(0, 2, 0, { defaults: 2 }));
+      // The plan opens on its picture, and nobody agrees to a question they never saw: the
+      // default button leads to the questions until a step has opened their tab.
+      await expect(part("try")).toHaveAttribute("aria-selected", "true");
+      await expect(recommended).toBeHidden();
+      await expect(approve).toContainText(m.cardPartToAsk());
       await focusOn(approve);
       await pressWindowKey(app, "J", ["meta"]);
       await untilFocused(recommended);
+      await expect(part("ask")).toHaveAttribute("aria-selected", "true");
+      await expect(approve).not.toContainText(m.cardPartToAsk());
       if (folded) {
         await expect(frame.locator("details")).toHaveAttribute("open", "");
         await frame
@@ -1107,15 +1115,23 @@ for (const { shape, decoration, folded } of [
       await untilFocused(recommended);
       if (shape === "script outside a figure") {
         const zoom = frame.getByRole("button", { name: "Increase preview size" });
+        // The preview's own controls stand under Try it; a step from them opens the questions.
+        // By key, since a step is still scrolling its question into view as its focus lands.
+        const openPreview = async () => {
+          await pressKey(part("try"), "Enter");
+          await expect(part("try")).toHaveAttribute("aria-selected", "true");
+        };
         await focusOn(approve);
         await pressWindowKey(app, "J", ["meta", "shift"]);
         await untilFocused(frame.locator('input[value="claude-code"]'));
+        await openPreview();
         await pressKey(zoom, "=");
         await expect(frame.locator("#preview-size")).toHaveText("125%");
         await frameHoldsWindowFocus(zoom);
         await pressWindowKey(app, "{", ["shift"]);
         await pressKey(zoom, "Shift+BracketLeft");
         await untilFocused(recommended);
+        await openPreview();
         await focusOn(zoom);
         await pressWindowKey(app, "}", ["shift"]);
         await pressKey(zoom, "Shift+BracketRight");
@@ -1123,6 +1139,7 @@ for (const { shape, decoration, folded } of [
         await pressWindowKey(app, "J", ["meta", "shift"]);
         await untilFocused(recommended);
         const sources = frame.getByRole("button", { name: "Show or hide the source question" });
+        await openPreview();
         await pressKey(sources, "Enter");
         await expect(entry.locator("[data-card-question-step]")).toHaveCount(0);
         // Every question left has its answer, so the count is only heard.
@@ -1686,7 +1703,7 @@ test("a note's Done and Got it take the words left in the card's field with them
   // A turn the first mate was served whose input carries the words.
   const firstmateHeard = (words: string) =>
     (launched.mockProvider?.requestBodies() ?? []).some(
-      (body) => body.includes(words) && !body.includes("You are a crewmate"),
+      (body) => body.includes(words) && !body.includes("You are a helper"),
     );
   const captainLines = async (cardId: string) =>
     (await page.evaluate((id) => window.heygm.cards.thread(id), cardId)).messages
@@ -1697,6 +1714,21 @@ test("a note's Done and Got it take the words left in the card's field with them
     // captain's reply under it.
     await showCard(page, NOTE_TITLE);
     await expect(noteDone(page)).toHaveAttribute("data-note-done", "got-it");
+    // A card the captain pages to takes presses at once (docs/keyboard.md, "Handlers").
+    await stageAtRest(page);
+    const held = await page.evaluateHandle(() => {
+      const seen: string[] = [];
+      new MutationObserver((changes) => {
+        for (const { target } of changes)
+          if ((target as Element).hasAttribute("data-card-settling")) seen.push("held");
+      }).observe(document.body, { subtree: true, attributeFilter: ["data-card-settling"] });
+      return seen;
+    });
+    await showCard(page, ANSWER_NOTE_TITLE);
+    await stageAtRest(page);
+    await showCard(page, NOTE_TITLE);
+    await stageAtRest(page);
+    expect(await held.jsonValue()).toEqual([]);
     // A picture goes with the note's button as with any choice (INF-5608): it stays
     // lit, and the picture goes as the reply under the note.
     await pastePictures(cardReply(page).field, [{ name: "chart.png" }]);

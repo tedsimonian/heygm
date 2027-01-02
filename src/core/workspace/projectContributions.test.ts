@@ -1100,7 +1100,7 @@ describe("approved once-per-project contribution consent", () => {
       repoId: world.repo.id,
       status: "queued",
     });
-    expect(await service.prepareTask(snapshot.id, tasks, false)).toContain("captain's choice");
+    expect(await service.prepareTask(snapshot.id, tasks, false)).toContain("user's choice");
     expect(world.repos.get(world.repo.id)?.contribution?.destination).toBeNull();
     expect(world.create).not.toHaveBeenCalled();
     await service.answer(world.choose(world.cards[0], "contribute-upstream"));
@@ -1180,7 +1180,7 @@ describe("approved once-per-project contribution consent", () => {
       status: "queued",
     });
     expect(await service.prepareTask(task.id, tasks, false)).toContain(
-      "contribution card needs the captain's choice",
+      "contribution card needs the user's choice",
     );
     world.operations.inspect = async () => ({
       project: world.upstream,
@@ -1214,7 +1214,7 @@ describe("approved once-per-project contribution consent", () => {
       shape: { kind: "fix" },
     });
     expect(await service.prepareTask(held.id, tasks, false)).toContain(
-      "contribution card needs the captain's choice",
+      "contribution card needs the user's choice",
     );
     const notNow = world.offer().actions.find((action) => action.id === "not-now")?.effect;
     expect(notNow).toMatchObject({ kind: "host", op: "decline-project-change" });
@@ -1231,7 +1231,7 @@ describe("approved once-per-project contribution consent", () => {
       shape: { kind: "fix" },
     });
     expect(await service.prepareTask(later.id, tasks, false)).toContain(
-      "contribution card needs the captain's choice",
+      "contribution card needs the user's choice",
     );
   });
 });

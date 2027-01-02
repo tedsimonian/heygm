@@ -1,10 +1,10 @@
-Find, in the top bar: the window's commands, the game's story, the work, open cards and Settings' rows by name, over everything in the window: the keyboard's way to anything the app does without a mouse.
+Find, the magnifying glass in the top bar: the window's commands, the game's story, the work, open cards and Settings' rows by name, over everything in the window, and the keyboard's way to anything the app does without a mouse.
 It opens on its key (`⌘K`) from wherever focus is, a card's or a panel's frame included, and closes on the same key, Escape, or a click beside it.
 It is host chrome, never inside a card, and nothing in a card can open it.
 
 **The surface.**
 The modal-level surface the picture viewer uses: `--bg-0` at 80% under `--blur-overlay`, over the whole window.
-On it one panel, centred across the window and 18% down from its top: `--bg-2`, a 2px `--line-2` edge, `--radius-l`, `--shadow-2`, `--space-3` of padding, as wide as six `--space-9` or the window less `--space-6` at each side.
+On it one panel, centred across the window and 18% down from its top: `--bg-2`, a 2px `--control-edge` line, `--radius-l`, `--shadow-2`, `--space-3` of padding, as wide as six `--space-9` or the window less `--space-6` at each side.
 `role="dialog"`, `aria-modal`, named "Find a scene, a task, a setting", "Search open cards" in the cards-only view, or "Search settings" in the settings-only one.
 It grows in like a popover, from `--scale-pop` over `--dur-quick`, and fades out over `--dur-popover-out`, inert while it fades; reduced motion makes both a cut.
 
@@ -15,9 +15,11 @@ What is typed narrows the list to the commands whose words hold every typed word
 
 **The rows.**
 The rows stand in groups, each under a quiet sentence-case heading (`--text-sm`, weight 600, `--fg-3`) that is never a row.
-Before any words are typed: Do something (four commands most people want), In your game (three pages of the story), Work (the three newest open tasks), then Everything else you can do, which holds only the commands that can run now.
-Typing finds every command first, then up to six story pages by name or kind, six tasks by title or work area, cards and settings.
-A story page opens on the Story screen, a task opens its record.
+Before any words are typed: Do something (four commands most people want), In your game (three pages of the story), Work (the three newest open tasks), then Everything else you can do, which holds only the commands that can run now, and last the GMs while several are kept.
+Typing finds every command first, then the GMs, up to six story pages by name or kind, six tasks by title or work area, six cards, and settings.
+In each group the closest name comes first.
+A story page opens on the Story screen, a task opens its record; what kind of page or where the task stands reads at the row's end at `--text-sm` / `--fg-3`.
+A row is at least `--control-height` tall, and the list scrolls past half the window.
 One row per command, in the catalog's order: its words at `--text-base`, `--fg-2`, and at the row's end its first key in one `KeyCap` (`⇧⌘L`), or nothing for a command chosen only by name.
 The chosen row has an `--accent-dim` fill and its words in `--fg-1`; it is the panel's only accent.
 A command that cannot run now, once words find it, says so: its words in `--fg-3`, and under them, at `--text-sm` / `--fg-3`, the reason in a few plain words ("This is the only card", "A recording is running").
@@ -27,13 +29,13 @@ Ask your GM instead, it knows the game.", at `--text-sm` / `--fg-3`.
 A panel's own commands follow the app's, each panel's under its title: the title as a heading above its rows, never a row itself, and typing the panel's title finds them.
 Open cards follow under a Cards heading, only after words are typed.
 Each word can match the title, project, task key or author.
-A row has the card title and a `--text-sm` / `--fg-3` line for the project (First mate for its own cards), task key when present, and Shown, New, Put aside or Other project.
+A row has the card title and a `--text-sm` / `--fg-3` line for the project (GM for its own cards), task key when present, and Shown, New, Put aside or Other project.
 List them in pager order, then put aside newest card first, then held by project focus.
 A put-aside card on a view with changes off stays listed with its refusal beneath the context.
 Go to a card opens the same search with only cards, all listed before any words are typed.
 Settings' rows follow the cards under a Settings heading, only after words are typed.
-A row has the setting's title and a `--text-sm` / `--fg-3` line naming its section, in Settings' own order; a row this window does not draw is never listed.
-Find a setting, and the search field over Settings' tabs, open the same search with only Settings' rows, all listed before any words are typed: named "Search settings", its hint ending "Enter opens", and from the field it starts with the words typed there.
+A row has the setting's title and a `--text-sm` / `--fg-3` line naming its page, in Settings' own order; a row this window does not draw is never listed.
+Find a setting, and the search field over Settings' pages, open the same search with only Settings' rows, all listed before any words are typed: named "Search settings", its hint ending "Enter opens", and from the field it starts with the words typed there.
 Under the list one hint at `--text-xs` / `--fg-3`: "Arrow keys choose · Enter runs · Escape goes back".
 
 **The keys.** ↑ and ↓ move the chosen row, wrapping at either end; Enter runs it; Escape closes the search and nothing else; Tab stays in the field.

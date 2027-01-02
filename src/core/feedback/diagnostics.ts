@@ -68,7 +68,7 @@ export function diagnosticsLines(
   if (start)
     // i18n-exempt: the diagnostics block goes in a public issue for HeyGM's maker, in English
     lines.push(
-      `- Background first mate's latest start (this computer): ${start.outcome === "never-ran" ? "never ran" : "started"} · runs ${Math.max(0, Math.round(start.runs))} · ${start.directStart ? "direct start asked" : "no direct start asked"}`,
+      `- Background GM's latest start (this computer): ${start.outcome === "never-ran" ? "never ran" : "started"} · runs ${Math.max(0, Math.round(start.runs))} · ${start.directStart ? "direct start asked" : "no direct start asked"}`,
     );
   const task = facts.task;
   if (task) {

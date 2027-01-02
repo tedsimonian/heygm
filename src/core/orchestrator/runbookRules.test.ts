@@ -165,7 +165,7 @@ describe("rules a runbook brings", () => {
     const before = f.store.get(id);
     const refusal = broughtRuleRefusal("Weekly review");
     expect(refusal).toBe(
-      "This automation comes with the Weekly review runbook, so it cannot be edited or deleted. Pause it, or turn the runbook off in Settings, Runbooks.",
+      "This automation comes with the Weekly review runbook, so it cannot be edited or deleted. Pause it, or turn the runbook off in Settings, GM and helpers.",
     );
     expect(() => f.scheduler.update(id, { prompt: "Something else." })).toThrow(refusal);
     expect(() => f.scheduler.cancel(id)).toThrow(refusal);

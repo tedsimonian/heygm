@@ -14,6 +14,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   askedOn,
   completionBody,
+  endTurn,
   type FakeCrewmate,
   fakeCrewmate,
   fakeCrewTimersEachTest,
@@ -29,8 +30,11 @@ import {
 import { deferred } from "../../../tests/helpers/deferred";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { cardReader } from "../decisions/cardReader";
+import { EMIT_CARD_TOOL } from "../pi/cardTool";
+import { bindTool } from "../session/tools";
 import { seedTask } from "../tasks/seedTask";
 import type { TaskService } from "../tasks/taskService";
+import type { CrewmateSpec } from "./crewSession";
 import { FIRSTMATE_FAILURE_CARD_ID } from "./hostCards";
 
 fakeCrewTimersEachTest();
@@ -137,7 +141,7 @@ describe("CrewSupervisor", () => {
     await tick();
     specs[0]?.onCard?.({
       title: "Pick a course",
-      body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+      body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
       actions: [
         { id: "hold", label: "Hold course" },
         { id: "change", label: "Plot new course", default: true },
@@ -207,7 +211,7 @@ describe("CrewSupervisor", () => {
     expect(owned.taskId).toBe(ownerId);
 
     const firstmateId = supervisor.addFirstmateCard({
-      title: "Firstmate note",
+      title: "GM note",
       body: "not yours",
       actions: [],
     });
@@ -254,7 +258,7 @@ describe("CrewSupervisor", () => {
     const owned = cards().find((card) => card.title === "Owner note") as Card;
 
     expect(() =>
-      supervisor.closeCard(owned.id, { kind: "firstmate" }, "answered by the captain"),
+      supervisor.closeCard(owned.id, { kind: "firstmate" }, "answered by the user"),
     ).toThrow(/not yours to close/);
     // INF-13256 piece 3: a note shows no Decline, so the refusal names none to use.
     expect(() => supervisor.closeCard(owned.id, { kind: "firstmate" })).toThrow(
@@ -267,6 +271,71 @@ describe("CrewSupervisor", () => {
     expect(cards().find((card) => card.id === owned.id)).toBeDefined();
     expect(cardStore.chosenAction(owned.id)).toBeUndefined();
     expect(supervisor.facts.crewStatus(ownerId)[0]?.status).not.toBe("completed");
+  });
+
+  // #3161: a card's "Send my answers" and its "Not now" each carried a discard,
+  // so either press ended the task and dropped its branch unasked.
+  it("refuses the reported card whose answers and Not now both discard, and shows it once neither does", async () => {
+    const crewmate = fakeCrewmate();
+    const { supervisor, specs, cards } = setup(crewmate);
+    const { taskId } = await supervisor.intake.commission({
+      title: "Chart the harbour",
+      intent: intentOf("chart"),
+    });
+    await tick();
+    const emitCard = bindTool(EMIT_CARD_TOOL, specs[0] as CrewmateSpec);
+    const emit = (send?: typeof SETTLE_DISCARD, notNow?: typeof SETTLE_DISCARD) =>
+      emitCard.run({
+        title: "The harbour chart needs a depth unit",
+        id: "depth-unit",
+        asking: true,
+        body: `<p>The chart is half drawn, and I need one choice from you to finish it.</p>
+<fieldset><legend>Which depth unit should the chart use?</legend>
+<label><input type="radio" name="depth-unit" value="metres" required data-inf-recommended> Metres</label>
+<label><input type="radio" name="depth-unit" value="fathoms"> Fathoms</label>
+<label><input type="radio" name="depth-unit" value="else" data-inf-write-in> Something else</label></fieldset>`,
+        actions: [
+          { id: "send", label: "Send my answers", default: true, ...(send && { effect: send }) },
+          { id: "not-now", label: "Not now", ...(notNow && { effect: notNow }) },
+        ],
+      } as never);
+    await expect(emit(SETTLE_DISCARD, SETTLE_DISCARD)).rejects.toThrow(
+      /2 actions carry settle discard \(send, not-now\).*put settle discard on one button of its own/,
+    );
+    await expect(emit(SETTLE_DISCARD)).rejects.toThrow(/sending the answers would end the task/);
+    await emit();
+    await endTurn(crewmate, taskId);
+    expect(cards().map((card) => card.title)).toEqual(["The harbour chart needs a depth unit"]);
+  });
+
+  // #3161: the crew's four honest discard cards on record share this shape - one
+  // discard, last and the default, beside a harmless choice, asking nothing.
+  it.each([
+    ["Measure first: costs a test run", "Drop it: nothing is built yet"],
+    ["Keep it open", "Drop my branch"],
+    ["Keep it and bring it up to date", "Discard PR #673"],
+    ["Keep it", "Discard the working copy"],
+  ])("shows an honest discard beside %s, which asks first", async (keep, drop) => {
+    const crewmate = fakeCrewmate();
+    const { supervisor, specs, cards } = setup(crewmate);
+    const { taskId } = await supervisor.intake.commission({
+      title: "Fix the window",
+      intent: intentOf("fix it"),
+    });
+    await tick();
+    await bindTool(EMIT_CARD_TOOL, specs[0] as CrewmateSpec).run({
+      title: "The default branch already has this fix",
+      id: "redundant",
+      asking: true,
+      body: "<p>The default branch already fixes this the same way, so my branch adds nothing.</p>",
+      actions: [
+        { id: "keep", label: keep },
+        { id: "drop", label: drop, default: true, effect: SETTLE_DISCARD },
+      ],
+    } as never);
+    await endTurn(crewmate, taskId);
+    const asks = cards()[0]?.actions.map(({ id, confirmDiscard }) => [id, confirmDiscard]);
+    expect(asks?.filter(([, marked]) => marked)).toEqual([["drop", true]]);
   });
 
   it.each(["land", "merge-pr", "discard"] as const)(
@@ -469,7 +538,7 @@ describe("emit_card stable id revision", () => {
 
     supervisor.addFirstmateCard({
       id: "fm-flagship-move",
-      title: "Firstmate has used up its allowance",
+      title: "GM has used up its allowance",
       body: "Revised ladder copy.",
       actions: [
         {
@@ -534,13 +603,13 @@ describe("emit_card stable id revision", () => {
     const result = await specs[0]?.onCard?.({
       id: "card-fm-auth",
       title: "Not auth",
-      body: "Crewmate copy.",
+      body: "Helper copy.",
       actions: [],
     });
     await tick();
     expect(result).toMatchObject({ effect: "refused", cardId: "card-fm-auth" });
     expect(cards().find((card) => card.id === "card-fm-auth")?.body).toBe("Sign in needed.");
-    expect(cards().some((card) => card.body === "Crewmate copy.")).toBe(false);
+    expect(cards().some((card) => card.body === "Helper copy.")).toBe(false);
     expect(cards()).toHaveLength(1);
   });
 });
@@ -559,7 +628,7 @@ describe("a card places the captain gate (cards as tasks)", () => {
     const { supervisor, tasks } = setup(fakeCrewmate());
     supervisor.cards.hostCards.addFirstmatePauseCard({
       pause: "no_headroom",
-      body: "<p>Move Firstmate?</p>",
+      body: "<p>Move GM?</p>",
       providerName: "Grok",
       move: { providerId: "openai-codex", providerName: "Codex" },
     });
@@ -572,7 +641,7 @@ describe("a card places the captain gate (cards as tasks)", () => {
     });
     supervisor.cards.hostCards.addFirstmatePauseCard({
       pause: "no_headroom",
-      body: "<p>Move Firstmate?</p>",
+      body: "<p>Move GM?</p>",
       providerName: "Grok",
       move: { providerId: "openai-codex", providerName: "Codex" },
     });
@@ -668,7 +737,7 @@ describe("a card places the captain gate (cards as tasks)", () => {
     await tick();
     specs[0]?.onCard?.({
       title: "Pick a course",
-      body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+      body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
       actions: [
         { id: "hold", label: "Hold course" },
         { id: "change", label: "Plot new course", default: true },
@@ -730,7 +799,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
     });
     await tick();
     const cardId = syncCardId(harness.specs[0]?.onCard?.(card)) ?? "";
-    harness.specs[0]?.onReport?.("Intent: the card is up for the captain.");
+    harness.specs[0]?.onReport?.("Intent: the card is up for the user.");
     crewmate.finishPrompt();
     await tick();
     expect(staged(harness, cardId)?.title).toBe(card.title);
@@ -760,7 +829,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
     const replied = Date.now();
     harness.supervisor.cardActions.replyToCard(
       cardId,
-      "one general catch-all for every idle crewmate - what about a heartbeat?",
+      "one general catch-all for every idle helper - what about a heartbeat?",
     );
     await tick();
     expect(staged(harness, cardId)).toBeUndefined();
@@ -772,7 +841,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
     expect(harness.cards().at(-1)?.id).toBe(cardId);
     expect(harness.events).toContainEqual({
       type: "firstmate_note",
-      text: 'You asked crewmate 1 under "Idle crew recovery"',
+      text: 'You asked helper 1 under "Idle crew recovery"',
     });
     const spec = harness.specs[0];
 
@@ -786,7 +855,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
     expect(staged(harness, cardId)).toBeUndefined();
 
     await at(replied, 10 * S);
-    spec?.onProgress?.("Captain redirected the investigation toward one general catch-all.");
+    spec?.onProgress?.("User redirected the investigation toward one general catch-all.");
     await at(replied, 167 * S);
     syncCardId(
       spec?.onCard?.({
@@ -796,7 +865,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
         reply: "I rewrote the card around one reconciler; the choices now lead with building it.",
         answersMessage: askedOn(harness.supervisor, cardId),
         title: "General idle crew recovery · round 2",
-        body: "<p>One reconciler reads every idle crewmate on a durable clock.</p><p>Every idle case in the record is one missing witness.</p>",
+        body: "<p>One reconciler reads every idle helper on a durable clock.</p><p>Every idle case in the record is one missing witness.</p>",
         actions: [
           { id: "one-reconciler", label: "Build the reconciler", default: true },
           { id: "heartbeat", label: "Add a heartbeat" },
@@ -808,7 +877,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
     expect(staged(harness, cardId)).toBeUndefined();
 
     await at(replied, 185 * S);
-    spec?.onReport?.("Intent: assess a general catch-all for all idle crewmates.");
+    spec?.onReport?.("Intent: assess a general catch-all for all idle helpers.");
     await tick();
     expect(staged(harness, cardId)).toBeUndefined();
     expect(harness.cards().find((card) => card.id === cardId)).toMatchObject({
@@ -860,8 +929,8 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
     const crewmate = fakeCrewmate();
     const harness = setup(crewmate);
     const { cardId, stable } = await onTheStage(harness, crewmate, {
-      title: "Choose how crewmates use GitHub",
-      body: "<p>Three questions decide how crewmates reach GitHub.</p><p>The cautious plan answers all three the safe way.</p>",
+      title: "Choose how helpers use GitHub",
+      body: "<p>Three questions decide how helpers reach GitHub.</p><p>The cautious plan answers all three the safe way.</p>",
       actions: [
         { id: "lock-cautious-plan", label: "Use the cautious plan", default: true },
         { id: "answer-in-thread", label: "Answer in the thread" },
@@ -889,7 +958,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
       // Every revision after the turn's answer says what it changed (INF-1623).
       reply: "I changed the card to ask question 4 of 6 on its own.",
       title: "Choose GitHub access one question at a time",
-      body: "<p>Question 4 of 6: may a crewmate open a proposed change on its own?</p><p>Your first three answers are recorded.</p>",
+      body: "<p>Question 4 of 6: may a helper open a proposed change on its own?</p><p>Your first three answers are recorded.</p>",
       actions: [
         { id: "lock-cautious-plan", label: "Use the cautious plan", default: true },
         { id: "answer-in-thread", label: "Answer in the thread" },
@@ -902,7 +971,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
 
     await at(replied, 79 * S);
     spec?.onReport?.(
-      "Captain asked for clickable choices; I answered yes in the thread and revised the card.",
+      "User asked for clickable choices; I answered yes in the thread and revised the card.",
     );
     await tick();
     expect(staged(harness, cardId)).toBeUndefined();
@@ -1118,16 +1187,16 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
       body: old,
       actions: [],
     });
-    harness.supervisor.cardActions.replyToCard(cardId, "wake the first mate instead?");
+    harness.supervisor.cardActions.replyToCard(cardId, "wake the GM instead?");
     await tick();
     const asked = askedOn(harness.supervisor, cardId);
     const spec = harness.specs[0];
     const revision = {
       id: stable,
       title: "Merging through the swept batch",
-      body: "<h2>Gaps</h2><p>Wake the first mate to plan a queue workflow.</p>",
+      body: "<h2>Gaps</h2><p>Wake the GM to plan a queue workflow.</p>",
       actions: [],
-      reply: "Under Gaps the starter workflow is now waking the first mate.",
+      reply: "Under Gaps the starter workflow is now waking the GM.",
     };
     const before = harness.supervisor.cards.thread(cardId).messages.map((m) => m.who);
     expect(() => spec?.onCard?.(revision)).toThrow(`answers_message ${asked}`);
@@ -1215,7 +1284,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
     await tick();
     harness.supervisor.cards.setMinimized(cardId, true);
     const spec = harness.specs[0];
-    spec?.onReply?.({ cardId, text: "I'm asking the first mate which copies count as warm." });
+    spec?.onReply?.({ cardId, text: "I'm asking the GM which copies count as warm." });
     syncCardId(
       spec?.onCard?.({
         id: stable,
@@ -1373,7 +1442,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
     const { supervisor, cards, specs } = setup(crewmate, { readerCheck: cardReader(models) });
     const { taskId } = await supervisor.intake.commission({
       title: "reader",
-      intent: intentOf("show a card the captain reads"),
+      intent: intentOf("show a card the user reads"),
     });
     await tick();
     const onCard = specs[0]?.onCard;

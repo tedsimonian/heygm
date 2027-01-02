@@ -396,8 +396,7 @@ iPad and Android cards carry the same chip.
 
 On github.com,
 `check_change` pull also reads the description,
-and `readPipelineAttestation` beside `pipelineAttestationSection` keeps only HeyGM's own Careful record,
-read as the project check `scripts/careful-review-check.mjs` reads it:
+and `readPipelineAttestation` beside `pipelineAttestationSection` keeps only HeyGM's own Careful record:
 the signature line,
 then the first record,
 naming producer `heygm`,
@@ -846,6 +845,11 @@ The five report headings remain the report's; the review and live validation are
 **The autonomy hold.**
 Autonomy - who merges a task's green work - now has the shape delivery and rigor have (contract v3.9, captain ruling F7 A of 2026-09-20: "this should actually be the same - repo default, per-task ask allowed").
 The repository's `autonomy` column is the default, the first mate relays the captain's own words for one task as `autonomy_ask` on `spawn_crewmate`, or a heard direction naming the task's kind while the merge decision use is on ("Merging set at start from a direction"), and `autonomyFor` (`src/shared/repos.ts`, beside `deliveryFor`) is the one derivation: the ask, then the repository.
+In a game the person lets build on by itself,
+a checked part of its approved plan merges as on their own ask,
+where neither the task nor the repository says otherwise (`TaskService.policiesOf`;
+`docs/game-path.md`,
+"Keep building").
 The ask is read by PRESENCE, so `autonomy_ask: false` - "ask me before merging this one" on an autonomous repository - is an ask, not a silence.
 The mint stamps the effective value on `WorkShape.autonomy` the quiet way rigor is stamped, as provenance; every reader that decides anything derives it live from the record instead, so turning a repository autonomous reaches work already in flight.
 
@@ -951,7 +955,13 @@ A failed batch still needs a repair.
   An approval issued under a direction or under the project setting after the merge question is bound to its offered commit.
   A new commit needs a new merge offer after its checks pass, even if the repair leaves the work unchanged; `conflictRepair` cannot extend that approval.
   For an approval that can carry, any new version after the approved one is a repair - bringing the change up to date, a reworded commit, a fix for what refused the merge - and the crewmate declares it with `check_change conflictRepair` (`fromHead`, `toHead`, `newBase`, `impact`, `changedPaths`, `evidence`, `validation`).
-  The host checks the closed facts with git: the repair starts from the candidate head, `toHead` is a commit here, `newBase` - the default branch commit the repaired change sits on, newer or the one it already had - is in it, and every path that differs between the ORIGINAL approved change and the repaired one is named, so drift across several repairs adds up.
+  The host checks the closed facts with git:
+  the repair starts from the candidate head,
+  `toHead` is a commit here,
+  `newBase` - the commit the repaired change sits on,
+  newer or the one it already had - is in it and its work is approved (below),
+  and every path that differs between the ORIGINAL approved change and the repaired one is named,
+  so drift across several repairs adds up.
   A contributor review's update that is no commit here is first fetched from its pull request's head where the project lives (docs/forge.md, "A requested merge").
   Before those checks it writes each of `fromHead`, `toHead` and `newBase` given as a short commit id as the whole id of the one commit it names here, and refuses a short id that names more than one (`wholeRepairHeads`): the merge compares the branch head it reads with the recorded heads as whole ids.
   Generated files count among those paths, so the crewmate diffs the two heads before it declares.
@@ -976,20 +986,51 @@ A failed batch still needs a repair.
   and each keeps the tasks whose change it carried at a version that had not merged by then,
   since it is never that change's own base;
   a repair declared later reads the approved change from where the two meet.
-  They say only what an approved version was built on:
-  a repair's `newBase` is checked against the other versions alone (`changeBaseCandidates`),
-  so a repair that sits on an ended batch's version is refused.
-  On a Careful change, `newBase` is one of those versions,
-  the newest commit of the branch the change merges into,
-  or another task's version that no record of the change names (`CheckChangeTool.baseAtTarget`, INF-18671).
-  Such a version counts only where a merge approval of its task puts it into that same branch when the repair is declared:
-  the approval covers that version, stands or was spent by its merge, and names the project's address the repaired change goes to,
+  What a repair may sit on is the rule below.
+  At any rigor,
+  a repair keeps the approval only on a `newBase` whose work is approved for the branch the change merges into (`repairBaseRefusal`,
+  `src/core/orchestrator/repairBase.ts`,
+  INF-18671,
+  INF-18695),
+  since a repair is read from its new base and any other work under it would merge unnamed.
+  That base is one of three:
+  a commit of that branch,
+  its newest or an older one,
+  since the branch moves while a repair is checked;
+  a batch or practice version the record names (`batchBaseCarries`),
+  either one the app itself named to the change's crewmate,
+  to rebuild on or to build a held batch's fix on,
+  or one whose every other change still goes in at the version it had there,
+  an ended batch's version included;
+  or another task's version,
+  the part the change was built on included,
+  that a merge approval of its task puts into that same branch,
+  whether or not a record of the change names it.
+  Such an approval covers that version, stands or was spent by its merge, and names the project's address the repaired change goes to,
   its task is open or closed with its work merged (`TaskGraph.approvedBy`),
-  and the request the approval names merges there (`CheckChangeTool.approvedInto`), whatever request the task opened since.
-  Any other is refused, since a repair is read from its new base and the work under it would go in unnamed.
-  So is a version approved for an earlier request of its branch that the record never saw merge, unless the approval kept that request's review.
-  The app reads that approval once, at the declaration:
-  one withdrawn later, or already waiting on newer words or an undecided repair, does not end this change's own approval,
+  and the request it names merges into that branch, whatever request the task opened since.
+  So a version approved for an earlier request of its branch that the record never saw merge is refused, unless the approval kept that request's review.
+  A version recorded with no changes, as an ended batch's is once they all merged, stands for nobody:
+  the record cannot say whose work it holds.
+  From any batch version the combine takes the change's own difference or leaves the change out,
+  so what lies under a change that version carried is not asked about.
+  Under another task's version every other task's work must go in by the same rule (`stackGoesInto`),
+  since an approval covers its own task's work alone and the whole branch may merge from there:
+  the part that task's record names and the base its approval last moved onto, while the version still holds them and whatever became of them,
+  and any other version that goes in by itself (`otherVersionsUnder`), and so on down.
+  A git read that fails on the way refuses the repair, and its crewmate declares it again.
+  A task the change's own record puts it behind is not asked, nor is the work under its version,
+  since the line holds the change until that one merges.
+  Work no approval ever covered, or that a dropped task left and no record names, goes in with the approved version above it, as part of what was approved there.
+  The branch the change itself merges into is read from the approval being repaired in the same way, never from a request its task opened since;
+  once every row of its branch names another request, every repair is refused, since nothing says where the approved one goes.
+  A repair on any other base is refused with the bases that pass,
+  and so is one whose branch cannot be read where the project lives,
+  which its crewmate declares again;
+  a `changed-work` declaration names any base,
+  since it ends the approval.
+  The app reads the base once, at the declaration:
+  an approval withdrawn later, or already waiting on newer words or an undecided repair, does not end this change's own approval,
   so that work can still go in under this change.
   Another task's version under the approved head is read as the base too when no record of the change names it, since a crewmate may move its branch onto one by itself (`stackedOnVersions`, INF-17265): the nearest version recorded on another task's change in the project that holds the base above and each other such version.
   It counts only while that work goes in by itself: that task's change had a merge approval at one of its versions, the task did not close without its work merging, and the version carries no earlier version of this change.
@@ -1191,7 +1232,7 @@ The last column names exceptions, not the normal owner.
 | `parts` | soft | record | close, merge | crewmate | a close while the task's planned parts are open | `proceed_with_open`, the override, or the captain's words on the close |
 | `checks` | soft | record | merge | outside | a merge card or merge while the checks failed or are running | Merge anyway on the merge card, or the override |
 | `proof` | soft | record | close, merge | crewmate | the first mate's own close as done while its crewmate has not reported, its own pull request is open, or its unmerged work goes nowhere the close names; and the merge card while the live proof at its version is not accepted | the override, or the captain's words on the close |
-| `game-check` | soft | record | merge | crewmate | a merge card, or a merge, of a game with a map (docs/game-map.md) while HeyGM has not checked that exact version, or a check of it failed | the override |
+| `game-check` | soft | record | merge | crewmate | a merge card, or a merge, of a game (docs/game-map.md) while HeyGM has not checked that exact version, or a check of it failed; and once for each helper, the merge card of a game with no map until it has heard to add one | the override |
 | `story` | soft | consent | publish, merge | crewmate | a GitHub or GitLab pull request opened, or merged, without its current published story | the override |
 | `escalation` | soft | made-up number | escalate | captain | a stronger model past the ladder's top | the captain names the model |
 | `program-bound` | soft | consent | file | firstmate, crewmate | a program's task() call past its bound | on the captain's words the crewmate that started it raises the bound with `start_program`, or the first mate with `update_task program_bound` |

@@ -5,7 +5,7 @@ import {
   readEditor,
   sourceOf,
 } from "@shared/editors/editor";
-import { type LostLink, lostLinks, nameAt, namesIn } from "@shared/editors/links";
+import { type LostLink, lostLinks, nameAt } from "@shared/editors/links";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -14,10 +14,13 @@ import { Button } from "../design";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { Disclosure } from "../design/panel/Disclosure";
 import { PanelBoundary } from "../personal/panelBoundary";
+import { ConnectsScreen } from "./ConnectsScreen";
 import { useDrafts } from "./drafts";
 import { EditorPicture } from "./EditorPicture";
 import type { LinkTo } from "./EditorSurface";
+import { knowNames, knownName } from "./known";
 import { AskGm, tellGm, WhoseChange } from "./questions";
+import { useConnected } from "./useConnected";
 import { useEditor } from "./useEditor";
 import "./editors.css";
 
@@ -32,8 +35,10 @@ let lastOpen: string | null = null;
 const SAID_MS = 5_000;
 
 type Back = { key: string; title: string; opened: LinkTo | null };
-/** What the games' records are called, so one that was removed can still be named. */
-const known = new Map<string, string>();
+/** The page of how a game connects, among the editors' own keys; no editor's id has a slash. */
+const CONNECTS = "connects/";
+/** The thing of each game that was open last, in an editor or in the picture, by its key there. */
+const lastThing = new Map<string, string>();
 /** How many editors there were when the GM was asked for one, until it is here. */
 let askedAt: number | null = null;
 const LOOK_MS = 10_000;
@@ -47,6 +52,14 @@ const Waiting = ({ count }: { count: number }) => (
   </small>
 );
 
+const ToLook = ({ count }: { count: number }) =>
+  count > 0 && (
+    <small data-editors-unsaved="">
+      <i data-light="wait" />
+      {m.connectsLook({ count })}
+    </small>
+  );
+
 /**
  * The editors of the person's games (docs/game-editors.md): each shows one
  * system of a game, such as its powers, and what is changed on it is changed
@@ -55,6 +68,8 @@ const Waiting = ({ count }: { count: number }) => (
 export function EditorsScreen() {
   const [editors, setEditors] = useState<EditorListing[] | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
+  /** With more than one game, each editor stands under the name of its own. */
+  const [named, setNamed] = useState(false);
   const [openKey, setOpenKey] = useState(lastOpen);
   const [goTo, setGoTo] = useState<LinkTo | undefined>(undefined);
   /** The editor a link was pressed in, and the record that was open there. */
@@ -68,6 +83,11 @@ export function EditorsScreen() {
     timer.current = setTimeout(() => setSaid(""), SAID_MS);
   }, []);
   const drafts = useDrafts();
+  const connected = useConnected(editors, drafts, {
+    page: openKey,
+    watching: openKey?.startsWith(CONNECTS) ?? false,
+  });
+  const [, draw] = useState(0);
   const read = useCallback(
     () =>
       window.heygm.game.editors().then(
@@ -84,6 +104,10 @@ export function EditorsScreen() {
   );
   useEffect(() => {
     void read();
+    void window.heygm.repos
+      .list()
+      .then((all) => setNamed(all.filter(({ kind }) => kind === "project").length > 1))
+      .catch(() => {});
     const again = () => void read();
     window.addEventListener("focus", again);
     const every = setInterval(again, LOOK_MS);
@@ -96,6 +120,8 @@ export function EditorsScreen() {
 
   if (!editors) return <div data-editors-screen="" />;
   const open = editors.find((editor) => keyOf(editor) === openKey);
+  const picture = editors.find(({ repoId }) => openKey === `${CONNECTS}${repoId}`);
+  const found = picture && connected.get(picture.repoId);
   if (askedAt !== null && editors.length > askedAt) askedAt = null;
   const games = [...new Map(editors.map(({ repoId, game }) => [repoId, game]))];
   const show = (key: string | null) => {
@@ -142,14 +168,14 @@ export function EditorsScreen() {
             <button
               type="button"
               data-editors-item=""
-              aria-current={open ? undefined : "page"}
+              aria-current={open || found ? undefined : "page"}
               onClick={() => show(null)}
             >
               {m.editorsAll()}
             </button>
             {games.map(([repoId, game]) => (
               <section key={repoId}>
-                {games.length > 1 && <h3>{game}</h3>}
+                {named && <h3>{game}</h3>}
                 {editors
                   .filter((editor) => editor.repoId === repoId)
                   .map((editor) => (
@@ -166,6 +192,21 @@ export function EditorsScreen() {
                       )}
                     </button>
                   ))}
+                {connected.has(repoId) && (
+                  <>
+                    {!named && <hr />}
+                    <button
+                      type="button"
+                      data-editors-item=""
+                      data-editors-connects=""
+                      aria-current={repoId === picture?.repoId ? "page" : undefined}
+                      onClick={() => show(`${CONNECTS}${repoId}`)}
+                    >
+                      {m.connectsTitle()}
+                      <ToLook count={connected.get(repoId)?.look.length ?? 0} />
+                    </button>
+                  </>
+                )}
               </section>
             ))}
           </nav>
@@ -187,6 +228,24 @@ export function EditorsScreen() {
                 }
               }
             />
+          ) : picture && found ? (
+            <ConnectsScreen
+              key={picture.repoId}
+              repoId={picture.repoId}
+              found={found}
+              picked={lastThing.get(picture.repoId) ?? null}
+              onPick={(thing) => {
+                if (thing) lastThing.set(picture.repoId, thing.key);
+                else lastThing.delete(picture.repoId);
+                draw((n) => n + 1);
+              }}
+              onOpen={(thing, editor) => {
+                lastThing.set(picture.repoId, thing.key);
+                show(`${picture.repoId}/${editor}`);
+                setBack({ key: openKey ?? "", title: m.connectsTitle(), opened: null });
+                setGoTo({ source: thing.source, id: thing.id });
+              }}
+            />
           ) : (
             <main data-editors-main="">
               <header data-editors-head="">
@@ -202,7 +261,7 @@ export function EditorsScreen() {
               {askedAt !== null && <p role="status">{m.editorsAsked()}</p>}
               {games.map(([repoId, game]) => (
                 <section key={repoId} data-editors-game="">
-                  {games.length > 1 && <h3>{game}</h3>}
+                  {named && <h3>{game}</h3>}
                   <div data-editors-cards="">
                     {editors
                       .filter((editor) => editor.repoId === repoId)
@@ -223,6 +282,7 @@ export function EditorsScreen() {
       )}
       {asking && (
         <AskGm
+          about="all"
           title={m.editorsAskTitle()}
           hint={m.editorsAskHint()}
           worded={(words) => m.editorsAskWords({ words })}
@@ -323,6 +383,8 @@ function OpenEditor({
   }, [file]);
   /** What Google's library threw at this file, told like any other problem of the editor. */
   const [refused, setRefused] = useState<{ file: string | null; why: string } | null>(null);
+  /** What a test failed with, on the game's own numbers too; a new script or a mended rule starts over. */
+  const [broken, setBroken] = useState<{ tries: string; why: string } | null>(null);
   const readPicture = useCallback(
     (path: string) => window.heygm.game.editorPicture(repoId, path),
     [repoId],
@@ -365,14 +427,16 @@ function OpenEditor({
 
   const lost = useMemo(() => {
     if (!editor || Object.keys(data).length === 0) return [];
-    for (const { at, name } of namesIn(editor, data)) known.set(`${repoId}${at}`, name);
+    knowNames(repoId, editor, data);
     return lostLinks(editor, data);
   }, [editor, data, repoId]);
   const lostWords = ({ name, source, to }: LostLink) =>
-    m.editorLost({ name, gone: known.get(`${repoId}${nameAt(source, to)}`) ?? to });
+    m.editorLost({ name, gone: knownName(repoId, source, to) ?? to });
+  const tries = JSON.stringify(view?.tries);
   const problems = [
     ...(view?.problems ?? []),
     ...(refused?.file === file ? [refused.why] : []),
+    ...(broken && broken.tries === tries ? [broken.why] : []),
     ...(trouble?.kind === "failed" && !view ? [trouble.why] : []),
   ];
   const fix = async () => {
@@ -512,6 +576,9 @@ function OpenEditor({
             editor={editor}
             file={held.file}
             data={data}
+            saved={held.saved}
+            tries={view.tries}
+            onBroken={(why) => setBroken({ tries, why })}
             onEdit={edit}
             readPicture={readPicture}
             place={keyOf(listing)}
@@ -521,10 +588,13 @@ function OpenEditor({
                 listing,
                 { source: sourceOf(editor, path), id: record },
                 opened,
-                opened ? known.get(`${repoId}${nameAt(opened.source, opened.id)}`) : undefined,
+                opened ? knownName(repoId, opened.source, opened.id) : undefined,
               )
             }
-            onOpen={setOpened}
+            onOpen={(at) => {
+              setOpened(at);
+              if (at) lastThing.set(repoId, nameAt(at.source, at.id));
+            }}
           />
         </Suspense>
       </PanelBoundary>
@@ -539,6 +609,7 @@ function OpenEditor({
       )}
       {asking && (
         <AskGm
+          about={keyOf(listing)}
           title={m.editorAskTitle({ editor: editor.title })}
           hint={m.editorAskHint()}
           worded={(words) => m.editorAskWords({ editor: listing.title, game: listing.game, words })}

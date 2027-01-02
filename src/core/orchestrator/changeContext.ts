@@ -20,6 +20,8 @@ import { seatTool } from "../axi/appToolWords";
 import type { Batches } from "../batches/batches";
 import { fixBase } from "../batches/combine";
 import { declarationOf, heldVersions } from "../batches/line";
+import type { GameChecksHost } from "../factory/gameChecks";
+import type { JudgeAsker } from "../factory/gameJudge";
 import {
   type Forge,
   ForgeBranchMissing,
@@ -129,8 +131,12 @@ export type ChangeDeliveryOptions = {
    * to act on. A wake with `once` goes out once per task and name.
    */
   steer?: (taskId: string, wake: TypedWake) => void;
-  /** The playtester a game map's play plans run through (docs/game-map.md). */
-  playtests?: Pick<Playtests, "run"> | undefined;
+  /** The playtester HeyGM's checks of a game run through (docs/game-map.md). */
+  playtests?: Pick<Playtests, "run" | "watch"> | undefined;
+  /** What the checks of a game know of the project and its helpers. */
+  games?: Pick<GameChecksHost, "isGame" | "teachesMaps">;
+  /** Who judges a version of a game against the person's vision; read late, since the models come after. */
+  judge?: () => JudgeAsker | undefined;
   /**
    * Whether an enabled runbook asks for the comment wake (docs/forge.md,
    * "Comments on a pull request"), read at each use. Absent or false, no
@@ -461,7 +467,7 @@ export class ChangeContext {
 
   /**
    * Make the named pull request the task's current change (INF-2490,
-   * `primitives/changes.md`): the slot's readings then follow it. The task's
+   * `docs/primitives/changes.md`): the slot's readings then follow it. The task's
    * own branch needs no selection; any other branch is selected by the
    * review that named it. The review is kept either way.
    */
@@ -673,6 +679,25 @@ export class ChangeContext {
   }
 
   /**
+   * Where `commit` leaves the branch `into`, read from that branch's tip where
+   * the project lives now: `commit` itself when the branch holds it, undefined
+   * when they share no history. Throws when that cannot be read.
+   */
+  async forkPoint(
+    dir: string,
+    task: TaskRecord | undefined,
+    forge: Forge,
+    into: string,
+    commit: string,
+  ): Promise<string | undefined> {
+    return this.defaultRangeBase(dir, task, forge, commit, into).catch((caught: unknown) => {
+      // `git merge-base` ends with 1 for a commit that shares no history with the branch.
+      if ((caught as { code?: unknown }).code === 1) return undefined;
+      throw caught;
+    });
+  }
+
+  /**
    * Where a change's commit range starts: its merge base with the branch it
    * goes onto - the branch it names (`onto`), else the task's own, else the
    * project's working branch, else the host default. Read the name and tip
@@ -844,5 +869,5 @@ export function placeWords(forge: Forge): string {
 }
 
 export function crewSignInText(fact: SignInFact): string {
-  return `${notSignedInText(fact.name, fact.host)}. Report this as a blocker: the captain signs in to ${fact.name} in the app's Settings. Do not sign in yourself, and do not look for another way in.`;
+  return `${notSignedInText(fact.name, fact.host)}. Report this as a blocker: the user signs in to ${fact.name} in the app's Settings. Do not sign in yourself, and do not look for another way in.`;
 }

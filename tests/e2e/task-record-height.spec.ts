@@ -41,7 +41,7 @@ const LONG_PLAN: PlanItem[] = [
   ...PLAN,
   { label: "Watch the release run to green", short: "Watch", state: "next" },
   { label: "Check the published notes", short: "Notes", state: "next" },
-  { label: "Tell the captain the alpha is out", short: "Tell", state: "next" },
+  { label: "Tell the user the alpha is out", short: "Tell", state: "next" },
 ];
 const ROUTING: CrewRouting = {
   shape: { kind: "fix", basis: "tall-crew-basis", basis_verified: true },
@@ -96,11 +96,13 @@ test("a task card with a long Progress list opens to show all of it, without a s
         if (!key) throw new Error(`The seeded task ${id} is missing`);
         await pressRow(page, key);
         await expect(recordCard(page)).toHaveAttribute("data-task-record", id);
-        await expect(
-          recordCard(page).locator("[data-task-plan-list] [data-plan-label]"),
-        ).toHaveText(plan.map((item) => item.label));
-        await openRecordDetails(page);
-        await expect(recordCard(page).locator("[data-task-fact-strip]")).toBeVisible();
+        await expect(recordCard(page).locator("[data-quest-step]")).toHaveCount(plan.length);
+        for (const [at, item] of plan.entries())
+          await expect(recordCard(page).locator("[data-quest-step]").nth(at)).toContainText(
+            item.label,
+          );
+        const facts = await openRecordDetails(page);
+        await expect(facts.locator("[data-task-fact-strip]")).toBeVisible();
         await expect(
           recordFrame(page).locator('[data-record-section="details"] > summary'),
         ).toBeVisible();

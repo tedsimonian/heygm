@@ -2,13 +2,13 @@ import { repairTrialOf } from "@shared/batches";
 import type { CheckChangeInput, MergeRepairDeclaration } from "@shared/checkRepair";
 import { checksThatRan } from "@shared/checkSnapshot";
 import { said } from "@shared/i18n/said";
-import { deliveryForRecord, opensPullRequest, type RepoView } from "@shared/repos";
+import { deliveryForRecord, opensPullRequest } from "@shared/repos";
 import { branchWorkGoesInto } from "@shared/workingBranch";
 import { appTool } from "../axi/appToolWords";
 import { type BatchPassedRefusal, NO_DECLARED_FIX_REFUSAL } from "../batches/batches";
 import { keepsHeldVersion } from "../batches/line";
 import { type Forge, type ForgeChange, isSignInForgeFailure } from "../forge";
-import type { CarefulApproval, MergeAuthorization, TaskRecord } from "../storage/taskRecords";
+import type { TaskRecord } from "../storage/taskRecords";
 import { readChangeReading } from "../workspace/changeReading";
 import { git } from "../workspace/git";
 import { landingBranch } from "../workspace/localLand";
@@ -52,8 +52,8 @@ import {
 } from "./mergeAuthorization";
 import type { MergeReviews } from "./mergeReviews";
 import { publicationRepo, savedRequestAtRepo } from "./publicationRepo";
+import { repairBaseRefusal } from "./repairBase";
 import { taskChangeReader } from "./reviewCarry";
-import { approvedWhere } from "./stackApproval";
 
 /** What check_change answers a declaration about the project's held batch. */
 export const BATCH_DECLARATION_WORDS = {
@@ -95,7 +95,7 @@ export const BATCH_DECLARATION_WORDS = {
       ? `Recorded: the early run passed on its rerun. Its failed checks are answered at that version while the held version stays held; once every other check passes and the fix is approved at that version and words, that commit merges as it is. If a check fails that you did not answer, the early run fails again.`
       : `Recorded: the held version passed on its rerun. Its failed checks are answered at that version, and the batch merges once every other check passes.${fix ? ` This task's change is declared its fix too: it goes to the next batch with the changes waiting in line, so push it, confirm its story with ${appTool("open_change")} and show its merge card as usual.` : ""} If a check fails that you did not answer, the batch holds again.`,
   reason: (task: string) =>
-    `Batch declaration refused: ${task} has no reason. Its crewmate reads the reason, so say what its change broke.`,
+    `Batch declaration refused: ${task} has no reason. Its helper reads the reason, so say what its change broke.`,
   notMember: (task: string, members: readonly string[]) =>
     `Batch declaration refused: ${task} is not in the held batch. It carries ${members.join(", ")}.`,
   get fix() {
@@ -105,11 +105,11 @@ export const BATCH_DECLARATION_WORDS = {
     "Recorded: this task's change is the held batch's fix, and its approved version already waits in line, so it joins the held batch now behind the changes already there, and changes approved meanwhile wait for the next batch. The batch is combined again and its checks run again; show no new merge card for this version.",
   // i18n-exempt: a tool answer served to the agent, not shown to a person
   fixNext: (approved: boolean) =>
-    `Recorded: this task's change is the held batch's fix. The held version passed its checks and waits only for a rule of the default branch or for the merges its project allows, so it merges as it is once they let it, and this task's change goes to the next batch. ${approved ? "Its approved version already waits in line: show no new merge card for this version." : `Push it, confirm its story with ${appTool("open_change")} and show its merge card as usual.`} If a check fails at the held version first, the approved fix joins the held batch instead. If the rule itself needs this change, such as a required review that asks for it, ask the first mate with ${appTool("report")} needs_firstmate to try the held batch again once this change is approved: that combines the batch again with its approved fix.`,
+    `Recorded: this task's change is the held batch's fix. The held version passed its checks and waits only for a rule of the default branch or for the merges its project allows, so it merges as it is once they let it, and this task's change goes to the next batch. ${approved ? "Its approved version already waits in line: show no new merge card for this version." : `Push it, confirm its story with ${appTool("open_change")} and show its merge card as usual.`} If a check fails at the held version first, the approved fix joins the held batch instead. If the rule itself needs this change, such as a required review that asks for it, ask the GM with ${appTool("report")} needs_firstmate to try the held batch again once this change is approved: that combines the batch again with its approved fix.`,
   fixAndSentBack: (count: number) =>
-    `Sent back ${count === 1 ? "one change" : `${count} changes`}: each lost its approval and its crewmate was told the reason. Recorded: this task's change is the held batch's fix, and the batch stays held at its version, combining nothing, until it is approved. Push it, confirm its story with ${appTool("open_change")} and show its merge card as usual, unless its approved version already waits in line: then it joins at once. Once its story is confirmed, the batch runs its checks at its held version plus the fix, without the changes sent back; approved at that version once they passed, the batch merges as it is. Otherwise the batch is combined again with the fix and the remaining changes alone, and its checks run again; changes waiting in line go up in the next batch.`,
+    `Sent back ${count === 1 ? "one change" : `${count} changes`}: each lost its approval and its helper was told the reason. Recorded: this task's change is the held batch's fix, and the batch stays held at its version, combining nothing, until it is approved. Push it, confirm its story with ${appTool("open_change")} and show its merge card as usual, unless its approved version already waits in line: then it joins at once. Once its story is confirmed, the batch runs its checks at its held version plus the fix, without the changes sent back; approved at that version once they passed, the batch merges as it is. Otherwise the batch is combined again with the fix and the remaining changes alone, and its checks run again; changes waiting in line go up in the next batch.`,
   sentBack: (count: number) =>
-    `Sent back ${count === 1 ? "one change" : `${count} changes`}: each one's crewmate was told the reason, with its earlier send-backs and the batch's checks that never ran on it, and a kept approval waits for its repair. The rest of the batch is being combined again, with nothing from the line, and its checks run again; with no change left, the batch ends and the line forms the next one.`,
+    `Sent back ${count === 1 ? "one change" : `${count} changes`}: each one's helper was told the reason, with its earlier send-backs and the batch's checks that never ran on it, and a kept approval waits for its repair. The rest of the batch is being combined again, with nothing from the line, and its checks run again; with no change left, the batch ends and the line forms the next one.`,
 } as const;
 
 /**
@@ -118,7 +118,7 @@ export const BATCH_DECLARATION_WORDS = {
  */
 export const PROJECT_ABSENCE_WORDS = {
   recorded:
-    "Recorded for the whole project: it runs no checks. Every later change in it reads no checks with nothing watched, and its merge card can go up at once. The captain sees this as Require pull request checks off in the project's settings and can turn it back on. The first check that runs on any of its changes ends the record.",
+    "Recorded for the whole project: it runs no checks. Every later change in it reads no checks with nothing watched, and its merge card can go up at once. The user sees this as Require pull request checks off in the project's settings and can turn it back on. The first check that runs on any of its changes ends the record.",
   already: "The project was already recorded as running no checks; that record stays as it was.",
   withPull:
     "Absence declaration refused: project true goes with your own change's declaration only. Leave pull out, or leave project out to declare this pull request's version alone.",
@@ -410,7 +410,6 @@ export class CheckChangeTool {
       const careful = currentCarefulApproval(record);
       const approvedHead = keptBefore?.approvedHead ?? careful?.head;
       const builtOn = approvedBaseCandidates(this.options.tasks, record, this.options.repos);
-      const newBases = changeBaseCandidates(this.options.tasks, record, this.options.repos);
       const stackedOn =
         approvedHead && dir
           ? await stackedOnVersions(
@@ -443,6 +442,15 @@ export class CheckChangeTool {
                 why: caught instanceof Error ? caught.message : String(caught),
               }),
             );
+      const baseRefusal = approvedHead
+        ? await repairBaseRefusal(
+            this.context,
+            { ...located, record },
+            conflictRepair.newBase.trim(),
+            keptBefore,
+            careful?.target,
+          )
+        : undefined;
       const atTarget = Boolean(
         careful &&
           repo &&
@@ -450,12 +458,7 @@ export class CheckChangeTool {
           (await repairHeadIsCurrent(forge, careful.target, conflictRepair.toHead.trim()).catch(
             () => false,
           )) &&
-          (newBases.includes(conflictRepair.newBase.trim()) ||
-            (await this.baseAtTarget(
-              { record, repo, forge },
-              careful.target,
-              conflictRepair.newBase.trim(),
-            ).catch(() => false))),
+          !baseRefusal,
       );
       // Only a check that asked this change's story for the record holds the
       // repair on it; a project whose check files merely name the record lets
@@ -472,7 +475,7 @@ export class CheckChangeTool {
       const sameCareful = currentCarefulApproval(currentRecord)?.offerId === careful?.offerId;
       if (careful && sameCareful && !atTarget && conflictRepair.impact !== "changed-work")
         // i18n-exempt: tool refusal served only to the crewmate
-        return "Repair declaration refused: the host could not verify the repaired head and its base at the approved destination. toHead must be the head pushed there, and newBase the newest commit of the branch it merges into, a version this change's record names, or a version of another task that its own merge approval covers for that branch.";
+        return `Repair declaration refused: the host could not verify the repaired head and its base at the approved destination: ${baseRefusal ?? "toHead must be the head pushed there."}`;
       if (careful && sameCareful && requiresAttestation) {
         requireRepairAttestation(
           this.options.tasks,
@@ -511,7 +514,7 @@ export class CheckChangeTool {
         this.options.tasks,
         record.id,
         conflictRepair,
-        facts,
+        { ...facts, ...(baseRefusal ? { baseRefusal } : {}) },
         this.context.now(),
         target ? this.options.repos.get(target.repoId)?.batch : undefined,
         atTarget && sameCareful,
@@ -790,61 +793,6 @@ export class CheckChangeTool {
       : BATCH_DECLARATION_WORDS.sentBack(changes.length);
   }
 
-  /**
-   * Whether `newBase`, which the change's record does not name, is where a
-   * repair may sit at its approval's destination: the newest commit of the
-   * branch it merges into, or another task's version that a merge approval
-   * puts into that same branch, since a crewmate may move its branch onto one
-   * by itself (INF-18671). A repair's paths are read from its new base, so
-   * work under it that nobody approved there would go in unnamed.
-   */
-  private async baseAtTarget(
-    at: { record: TaskRecord; repo: RepoView; forge: Forge },
-    target: CarefulApproval["target"],
-    newBase: string,
-  ): Promise<boolean> {
-    const { record, repo, forge } = at;
-    const into = target.base ?? (await this.context.workBranch(repo, forge, record));
-    const place = publicationRepo(record, repo);
-    for (const { task, approval } of this.options.tasks.graph.approvedBy(
-      { id: record.id, repoId: target.repoId },
-      newBase,
-    ))
-      if (
-        approvedWhere(approval, place) === true &&
-        (await this.approvedInto(task, approval, repo, forge)) === into
-      )
-        return true;
-    return (await forge.branchHead?.(into)) === newBase;
-  }
-
-  /**
-   * The branch a task's merge approval puts its work into: the reviewed
-   * request's own base, else that of the change the approval names by branch
-   * and number. A branch's row follows its newest request, and an earlier one
-   * keeps a row of its own only once it merged (`ChangeStore.keepEarlier`), so
-   * a row under another number says nothing about this approval. Undefined
-   * when no record says.
-   */
-  private async approvedInto(
-    task: TaskRecord,
-    approval: MergeAuthorization,
-    repo: RepoView,
-    forge: Forge,
-  ): Promise<string | undefined> {
-    if (approval.review) return approval.review.base;
-    const { repoId, branch, prNumber } = approval.target;
-    const change = this.options.tasks
-      .changesFor(task.id)
-      .find(
-        (item) =>
-          item.repoId === repoId && item.head.branch === branch && item.handle?.number === prNumber,
-      );
-    if (!change || change.base) return change?.base ?? undefined;
-    // A pushed branch with no request of its own goes where the task's work goes.
-    return prNumber === undefined ? this.context.workBranch(repo, forge, task) : undefined;
-  }
-
   private recordDetachedRepair(
     taskId: string,
     approval: NonNullable<ReturnType<typeof currentCarefulApproval>>,
@@ -918,7 +866,7 @@ export class CheckChangeTool {
     const checks = await this.checks.run(record.id, "crewmate");
     return [
       checks.text,
-      "Absence evidence stored for this version. A merge offer expresses the crew's judgment; this evidence grants no merge permission.",
+      "Absence evidence stored for this version. A merge offer expresses the helpers' judgment; this evidence grants no merge permission.",
     ].join("\n");
   }
 }

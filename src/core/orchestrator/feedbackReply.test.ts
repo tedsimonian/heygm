@@ -43,7 +43,7 @@ describe("a /feedback reply under a crewmate's card", () => {
           ],
         }),
       ) ?? "";
-    harness.specs[0]?.onReport?.("Intent: the card is up for the captain.");
+    harness.specs[0]?.onReport?.("Intent: the card is up for the user.");
     crewmate.finishPrompt();
     await tick();
     const shown = harness.cards().find((card) => card.id === cardId);
@@ -82,7 +82,7 @@ describe("a /feedback reply under a crewmate's card", () => {
         text: "Monday leaves no day for the checks.",
         answersMessage: asked,
       }),
-    ).toContain(`It answers the captain's message ${asked}.`);
+    ).toContain(`It answers the user's message ${asked}.`);
     // That answer ends the hold: nothing keeps nudging the crewmate.
     expect(harness.supervisor.cards.owed(cardId)).not.toBe("author");
   });

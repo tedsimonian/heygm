@@ -89,6 +89,8 @@ const fields = z.array(fieldSchema).min(1).max(40);
 
 const children = z.array(id).min(1).max(60);
 const about = (text: string) => ({ description: text });
+/** What it means for a player that nothing leads to a record; without it, that is nothing to look at. */
+const unreached = words.optional();
 
 /**
  * Google's parts, from A2UI's basic catalog: each takes no more than Google's
@@ -158,10 +160,11 @@ const GAME_SCHEMAS = {
       fields,
       picture: key.optional(),
       group: key.optional(),
+      unreached,
     })
     .meta(
       about(
-        "Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity.",
+        "Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity. unreached is what a player notices when nothing leads to a record, see step 4.",
       ),
     ),
   Record: z
@@ -172,8 +175,12 @@ const GAME_SCHEMAS = {
       ),
     ),
   Table: z
-    .strictObject({ items: bound, name: key, fields })
-    .meta(about("Many of one kind as a sheet, to compare and edit numbers side by side.")),
+    .strictObject({ items: bound, name: key, fields, unreached })
+    .meta(
+      about(
+        "Many of one kind as a sheet, to compare and edit numbers side by side. unreached as in Collection.",
+      ),
+    ),
   SkillTree: z
     .strictObject({
       nodes: bound,
@@ -240,6 +247,22 @@ const GAME_SCHEMAS = {
     .meta(
       about(
         "A grid to paint: a level, a room, a bag. rows is a list of texts with one character for each tile, or a list of lists. A tile's picture is the path of the game's own tile picture.",
+      ),
+    ),
+  Try: z
+    .strictObject({
+      // i18n-exempt: the parts page and its refusals, served to a crewmate in English
+      run: z.string().regex(/^[\w-]{1,60}\.[jt]s$/, "a file beside the editor, such as drops.js"),
+      button: words,
+      label: words,
+      unit: z.string().max(20).optional(),
+      max: z.number().positive().optional(),
+      pick: bound.optional(),
+      name: key.default("name"),
+    })
+    .meta(
+      about(
+        "Tries the numbers as they stand, saved or not: a button that does one thing once, and bars that compare one number before and with the change. run is a file with the game's own rule, see Try it. label says what the bars measure, unit follows the number, max is a full bar. pick is a list the person picks one of to try.",
       ),
     ),
 } as const;

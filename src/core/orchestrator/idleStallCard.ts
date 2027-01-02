@@ -146,7 +146,7 @@ export function raiseStallCard(
       pullRequestLine(record),
       recovery,
       lastLine,
-      `<p>${nudges} Back to backlog parks it with its work kept until you start it, and your GM hears once if news reaches it. Discard ends it and throws its work away. For anything else, reply here.</p>`,
+      `<p>${nudges} Back to backlog parks it with its work kept until you start it, and your GM hears once if news reaches it. Discard ends it without merging, but keeps its work saved. For anything else, reply here.</p>`,
     ].join(""),
     // The captain's choice on INF-1670: a reply here goes to the first
     // mate, which can always answer, and nuanced operations ride it.
@@ -182,7 +182,7 @@ export function raiseStallCard(
     record.title,
     `host card ${id}: "${card.title}"`,
     "captain",
-    "two wakes about this idle crewmate went ignored; the host raised its own card.",
+    "two wakes about this idle helper went ignored; the host raised its own card.",
     "idle-card",
     () => {
       host.raiseCard(card);

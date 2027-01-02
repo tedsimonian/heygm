@@ -1,201 +1,83 @@
-# HeyGM — Design System
+# HeyGM's design system
 
-HeyGM is an AI assistant for software development and general knowledge work, shipped as an Electron desktop app (light + dark theme, dark default).
-**Your own AI studio**: a first mate and crew that work for you, on a computer that is yours.
-Each piece of work is made with care and recorded.
-The product feeling: **calm, peaceful, confident, futuristic, a bit of space-travel fantasy, minimal, distraction-free**.
+HeyGM is a desktop app for making games: an agent harness and a software factory, drawn as a game studio on your desk.
+The person brings an idea and the AI subscription they already have, and a team of AI agents designs, builds and tests the game with them, from the first sketch to launch day and the updates after it.
+It runs on Windows, Mac and Linux, in a dark and a light look, with dark as the default.
 
-## Product concepts
-- **The input** — the default state of the app is a single text input.
-  Placeholder: `press/hold [keybind] to talk` (default keybind: right ⌥, quick press to toggle or hold to talk).
-  It takes more than one line: the pill grows upward into a rounded rectangle as the draft grows, and the stage (the first mate and the card) lifts with it (`components/voice/VoiceInput.prompt.md`).
-  Activated, its foot row becomes a live waveform with three controls: abandon (left end), accept, submit (rightmost), while the draft stays on screen.
-- **The first launch** (captain decisions 2026-09-19; the app's `docs/first-launch.md`) — while no subscription can serve the first mate, the null state asks one thing at a time under the character, with one filled button on each page, and the rest one press deeper.
-  The start says "Let's connect your AI" in the display type, one `--text-md --fg-2` line, and one button for what Claude still needs here: **Sign in to Claude**, **Set up Claude**, or **Choose your AI** where it cannot be set up.
-  **Use another AI**, ghost, opens the list (`components/core/ConnectChips`); **Use another computer**, a corner button at the top right, opens "Where should I live?" over three equal choices, reached with Tab and the arrow keys: This computer, Another computer, and I already run somewhere.
-  An organization's remote access policy leaves only the choices its kinds allow, with its line ("Set by your organization · Connections from other devices: …") at `--text-sm --fg-3` in place of what it took away; with remote access off there is no corner button.
-  An install has its own page: the client's name, one line with the step and its time, `components/core/Blocks`, and at the end one button, Sign in or Try again.
-  A quiet **Back** stands on every page but the start.
-  The input waits hidden until a subscription answers, so the whole step fits the window (a card takes the stage from the welcome, and the input then shows, disabled, with the line "connect a subscription first"), and voice-key presses are ignored.
-  It is state, not a flag: it returns if the last such subscription is removed.
-  When the only thing missing is one fresh check of the custom connection the first mate was chosen on (its saved checks are an earlier version's), the caption names that connection instead - "Check Operator gateway again to begin" - with one sentence on what the check covers and that it may use billable tokens, and a primary Button "Check again" (pending "Checking...") that runs it in place; a failure takes that sentence's place in `--danger`, the list stays below, and the input reads "check your connection first".
-  Another computer opens "Set me up on another computer" in the stage's framed aside, the address form of Join by its address, then seven steps in a list as it sets the first mate up there over SSH (`components/devices/SetUpThere`); its "Set it up with commands" opens the commands instead - install HeyGM, `heygm start-at-boot`, `heygm link`, each command in a mono box with Copy - ending at a primary "Paste its link" that opens I already run somewhere's paste box.
-  I already run somewhere opens the group `YOUR FIRST MATE IS ON ANOTHER COMPUTER`, which offers another way in: on a Mac or an x64 or ARM64 Linux computer "+ Set up from your first mate's computer" leads, showing this computer's address to type there, then "+ Paste its link" and "+ Join by its address"; this computer then joins Your devices on another computer, controls its first mate and can run its work (`components/devices/JoinAnotherMac`).
-  For an eligible new setup, the host commits no How we work card (INF-9573, 2026-12-05): once a usable subscription closes the gate, the empty stage shows the greeting in the gate caption's place under the first mate (`StageGreeting`, and `PhoneStageGreeting` on iPhone and iPad) while no message was accepted and no card is up, and leaves at the first accepted message (`markFirstTurn`).
-  It reads "What should we work on first?" in the display type, "Tell me in the message box.", then "Or start with one:" over four outcome starters — Build something new ("Build me "), Work in a folder on my computer (opens the folder picker, adds the project, and drafts "In <project>, "; "Work in the folder " in a view or on the phone), Clone a project ("Clone the project at "), and Find something out ("Find out ").
-  Every press drafts through `beginDraft`, sends nothing, and is refused while the box is held; focus stays in the message box and Tab reaches every starter.
-  An existing profile with a saved How we work welcome card keeps that card; on a first installation no What's new card follows the greeting.
-  When a new person's first crewmate starts, the app shows one more note, once, titled "A crewmate is on it" (INF-5532; copy in the app's `src/shared/firstCrewmateNote.ts`): one sentence on the handoff, a 180 px stage where the real first mate sends the crewmate off into its orbit (INF-5609), two wrapping text panels side by side - Now, beside the real crewmate at 40 px, working, and Later, beside a card on `--accent-dim` with an `--accent` border - then two sentences saying cards are the only part that needs the person and the card can be put away.
-  Regular width, a reply row the first mate answers, one Got it; a welcome still open steps aside for it.
-  Older installations and preconfigured starts are skipped; pending survives restart, creation is atomic and once-only, dismissal stays final, and an accepted first ask skips any still-uncreated introduction.
-  A paused account alone does not qualify.
-  Existing cards stay shown, and focus and panel choices stay unchanged.
-  There is no tour of the window and no coach mark on it; the presentation stays inside its card; the caption dissolves as before, and the input reads "give your first mate a task, or press/hold right ⌥ to talk" until the captain's first turn.
-  That first turn shows what every turn shows above the input: the captain's message, and under it the first mate's line working, then replying (`components/voice/VoiceInput.prompt.md`, "The last turn"); nothing is written above the character.
-  Nothing in the first launch surfaces personalize.
-- **First mate** — the character.
-  On the home stage it is the **GM's console**: a red handheld whose pixel screen is its face, standing on its table (`src/renderer/src/character/cartridge/`, pictures and rules in `docs/crew-stage.md`, "The cartridge table").
-  The console itself moves only when a cartridge leaves it or comes back; its face says the rest: resting, listening, working, thinking, asking, pleased, sorry.
-  A first-run card's own stage draws the same console and cartridges, smaller (`src/renderer/src/character/stage/`).
-  Its base states are resting, listening (typing holds it exactly like voice) and working; shortening its conversation is a look over working, never a state.
-  A passing face overlays them and goes home on its own: hello as the app opens, a star face for landed work, a sorry face for a failed turn, and a wink now and then, or when the captain's own press closes the last card on the screen.
-  Attention always cuts a passing face short; a turn that starts, or a message the captain sends, lets it play to its end.
-  Five replies answer what carries no card: nod "got it", salute "on it", tick "all set", tuck "noted", aww "any time".
-  One asked for during the GM's own turn plays as that turn ends.
-  The agent's emotes are its face only and carry no words (INF-772), and the app's own replies carry "Got it", "Noted" and "All set"; nothing is written above the character.
-  On a captain's turn the first mate's closing sentence is its reply beside the captain's message above the input, and the app's words fill in when it wrote none (`components/voice/VoiceInput.prompt.md`, "The last turn").
-  A card landing on the stack unseen presses the console once, gently: it changes no state and stays unseen while cards are up, where the pager's dot and count are the notice.
-  No token count ever shows, it changes no state, the resting character is untouched, and under reduced motion it does not play.
-  Transitions are continuous morphs with named clips.
-  Big and central in null state; stays mounted behind the cards, with its whole frame (crew, the line above it and model labels included) fading to hidden over `--dur-slow` whenever the stack has an entry and back when the last closes; reduced motion snaps; agents keep running, and once the fade ends the figures' animation loops stop until the character shows again.
-  Voice activation is keybind-only — a plain click on the input focuses it for typing.
-- **Cards, not chat** - agent responses arrive as a prioritized stack of cards, one shown at a time.
-  ONE card shape: its chip is derived from what it is, never declared - a card with actions is a decision, one without a note, one the app itself raised (sign in, the first mate down, a crewmate stuck past every nudge) an attention; a working preview is a decision whose body is interactive (`components/cards/ResponseCard`).
-  Message bubbles are only for the captain's words: the last turn above the input (INF-1770's Chat layout, `components/voice/VoiceInput.prompt.md`), the You asked line under a card's title (INF-1958), and the conversation opened from a round of the last turn (INF-6337, `components/cards/Conversation.prompt.md`); ordinary cards stay cards.
-  A record of something the captain already did never takes a control's shape, such as a button's outline or accent fill; it says the act in the past tense, as the conversation's Chose “…” does.
-  A new card never takes the shown card's place, and it is never gone unseen: it lands on the stack unread, the pager marks it (an accent dot on the arrow that leads to it, one "1 new" badge beside the pager - `components/cards/CardStack`) until it is paged to, and the first mate gives one notice pulse.
-  Notes stay on the stack regardless of age or reading; only ordinary lifecycle actions remove them.
-  Reading the exact released update on a foreground desktop, iPhone or iPad clears its new mark everywhere without moving anyone's selection.
-  A closed card can be read again as a **past card** (`components/cards/ResponseCard`, "Past card"): a shell-held, read-only entry with a PAST strip, the version last seen with its figures, the submitted answers, the offered buttons shown inert with the chosen one marked, and its thread beside it with no reply row.
-- **Tasks** — every ask the captain makes lands in a task record (`FM3K-12` keys, each project holding one or more managed repositories, plus Scratch).
-  The captain reads the record in two places and writes it in none: the **now panel** (right side rail; `components/now/NowPanel`) is what IS - the host title row carries its header buttons, Search tasks, Group tasks and Open task board, between the panel title and collapse button, and Open task board stays beside the collapsed counts; expanded content has rows for "waiting on you" and "working", and "queued" / "backlog" / "done · 7d" collapsed to a count, with no waiting/working counts line.
-  Collapsed Tasks says its waiting/working counts as its collapsed summary.
-  Everything richer hides behind a rest or a click: resting on a row opens the crew summary beside it (the same panel a crewmate opens).
-  Open task board (⌘B) shows every task as a focused **task board** on the stage (`components/now/TaskBoard`): Waiting on you above Backlog, Queued and Working, with Backlog, Done · 7d and dropped work as paged lists, the Tasks panel's own card on the stack, its tiles following the row's card-first rule.
-  Clicking a row restores put-aside cards and shows its waiting decision, deferred required action or newest showable card, falling back to the task's **record card** (`ResponseCard` kind `record`, body `components/cards/TaskRecord`): the crew summary's shared facts (Now, the plan the crewmate reported as a list), then goal, the captain's words verbatim, graph, timeline tail (each report line opens to its whole text), then the fact strip - the model, the pull request and its checks, the merge card's own shape - just above the action bar, everything on one left edge and every pull request number a link to its page.
-  Each task has at most one shell-held entry: opening focuses it at the front immediately, records page with cards, Hide or Esc closes only the shown record, and outside clicks do nothing.
-  Rows stay selected while their records are open, even when paged away.
-  Every open record ends in the same action bar - Drop task at its left edge, and Start, Continue, Show the card or nothing at its right edge, read off the task's state; a dropped work record with no replacement or parts offers Start again in the next slot, while Done has no bar - and merge, discard and keep stay on cards (the captain's 4A, 2026-09-28; Drop task, FI3-243; one bar, FI3-565 piece 4).
-  Every other write, from a steer to a merge, happens by talking to the first mate; a shown record card is what points the turn at that task.
-  A task whose crewmate uses its own browser on this computer adds a Browser line to its record, and its `Open` brings the **task browser** view to the stage (`components/cards/TaskBrowser`): the task card's own top with Hide in its corner, one row of browser chrome, the live page and a foot line, where the captain watches the crewmate drive.
-  A crewmate's card may carry the same door as a **live attachment** labeled by the crewmate (`Try it`, `View booking`): a Browser strip between its body and its buttons whose click opens the view and answers nothing (`components/cards/ResponseCard`).
-  The same door may name a page from the task's project, such as a finished game's `Play`: its click opens that page in the task's browser view with the captain in control, even after the task closed, and answers nothing.
-  A model named in a container's top row is always the model chip (`components/core/Badge`), never truncated and never pushed out of view.
-- **Knowledge** (all builds, stable included) — your directions and your knowledge graph: concepts and findings with their evidence.
-  A compact **Knowledge panel** under Tasks in the right rail shows up to four directions in their own words with quiet links to all directions and the graph, and Open Knowledge puts up the **knowledge browser** on the stage (`components/knowledge/KnowledgeBrowser`): a 3D map of concepts the captain orbits like a game camera, Concepts and Findings lists, and one inspector with Overview, Evidence, History and Used in.
-  Browsing writes nothing; standing directions have their own list and inspector.
-- **Crewmates** — background workers the first mate delegates to.
-  On the home stage each is a **cartridge**: its shell says the strength of the model it runs on, its label film says what it is doing, and four lamps count the steps its work has saved.
-  **Nothing circles or orbits, and a cartridge moves only when something happened**: it clicks into the slot of its kind of job (Art, Story, Levels, Sound, Code, Tests) when it starts, pops halfway out when it needs the person, lies in the case while it rests, and goes home for a star when it is finished.
-  A quiet name stands over each cartridge while a place has room for the names, shown by default and switchable in Settings → Appearance; pointing at one opens its summary.
-  Above the strip, an **ActivityFeed** thread logs major crewmate events (spawn / report / decommission) — one-line rows with a colored type dot at the far left and a mono timestamp at the right, chromeless 1px rail, newest at the bottom, a thin left-edge thumb on the rail and a top dissolve when history outgrows the column.
-  Both live in the left side rail as host-framed panels (the feed docks to the bottom, hugs its content, and caps its body at 320px; a feed row wraps to at most two lines at the rail's width); with nothing to show they are absent, and so is the rail.
-  Every other computer is a second console on its own mat beside the table, its link cable plugged into ours, under its quiet machine name, with its own cartridges in its slots.
-  A machine name shows only on a computer with crew, and only while some computer other than home has crew; an unreachable computer dims, its plug comes out, and an Out of reach line stands under its name, never guessed activity.
-  A control-only computer stays in Devices, and a known other user on the computer where the first mate lives belongs to the home cluster.
-  The crew layer is the window, drawn under the rails, their panels, the cards and the message box, and nothing in the app moves for it; the whole scene, the first mate included, fits the room the rails leave it (`docs/crew-stage.md`, "The room the panels leave") and slides into it, shrinking at rest only when the window is shorter than it or that room narrower.
-  The bare stage pans and zooms up to full size without scroll bars; its keyboard browsing outline follows the room.
-  The pointer stays the arrow at rest and shows the closed hand only while a drag pans the scene.
-  Arrows run from a crewmate that waits or reviews to the one it waits on or reviews, across computers too.
-  More than six computers use a keyboard-reachable paged overview with home on every page, never a work limit; every glyph remains keyboard-inspectable even when its model name is hidden.
-  Geometry and the live placement projection are owned by `docs/crew-stage.md`.
-- **Side rails** - two dock columns, left and right, framing the stage (character, cards, input) on the home view.
-  Empty by default and invisible when empty: zero width, no border, no header, no affordance, so a window with nothing docked is pixel-identical to one without rails.
-  A rail is a vertical stack of host-framed panels at one fixed width (`--rail-width`, never resizable); the host owns each panel's title, attribution, and collapse, and a panel styles only its body region.
-  A rail holds any number of panels, and its expanded panels share its height and scroll their bodies.
-  When it runs out of room, middle panels fold to headers, then into a counted More row; `components/panel/Panel.prompt.md` owns the four-row minimum, pin and lasting More move.
-  Every panel's header is its handle: dragging it moves the panel along its rail or to the other, with no arrange mode, and Settings → Panels lists the same saved arrangement (`components/panel/Panel.prompt.md`, "Moving a panel"; `components/core/PanelsSettings.prompt.md`).
-  The stage insets and is never covered.
-  Nothing on a rail is drawn under the message box: where the window-centred box reaches into a rail's columns on a narrow page, a rail with an expanded panel, or one folded only for that room, ends above the box and its last-turn lane (with no room there for its headers, it keeps its height as headers only: `docs/renderer.md`, "The header-only fallback"), and the box stands on a collapsed header at a rail's foot.
-  A feed that gets shorter there keeps its newest line in sight.
-  Rails carry contributed UX (the plugin system's `side-panel` slot); the app's own feed is the one panel on the left, and the now panel the one on the right.
-  Once three of the captain's crewmates have finished their tasks and the captain has no panel of their own, the left rail opens with the create-your-own-panel slot, an empty dashed outline that invites one (`components/panel/Panel.prompt.md`); a panel of the captain's that names no place lands there.
-  A panel declares its size: `content` hugs what it shows, `fill` takes the rail height its siblings leave.
-  The app never attributes its own panels; a third party's panel carries its name in the header.
-- **Subscriptions** - users add AI subscriptions (Claude, Codex, Grok, Kimi Code, Copilot, OpenCode Go) and connect OpenRouter with a browser sign-in or API key.
-  The app discovers each subscription's models; you place them in four slots - premium, high, medium, low - and a starter placement is filled in when a subscription connects; it routes tasks by slot and remaining quota.
-  Users can override model choice.
-  In Settings → Intelligence a provider that runs one account at a time draws its accounts as one group with a rail and one lit stop (`components/core/OneAtATime.prompt.md`).
-- **Where your projects live** - the app's own sign-ins to the places projects live (GitHub, GitHub Enterprise and GitLab), and each other computer's own GitHub sign-in, all in Settings -> Integrations (`components/projects/ForgeRow`, `components/integrations/IntegrationRow`): a chip row and a browser-code aside like the subscriptions'; Settings -> Projects holds no sign-in.
-- **Runbooks** - Settings → Runbooks sits immediately after Intelligence, with the same visibility rules.
-  Built in lists Common workflows, Delivery judgment, Testing rules, Rigor levels, Commit and PR naming, Clean UI, Programs, Casual projects, Lessons, Batched pull requests, then Computer cleanup; Yours lists added and personal runbooks, including unreadable folders with their reason and no switch.
-  Each built-in has a secondary View button beside its switch; its rest label says it opens a read-only temporary copy and to ask the first mate to customize it.
-  Make your own holds Your runbooks folder with Open folder, then short examples of what to ask the first mate; elsewhere the folder row names the computer that holds it.
-  It uses the shared Settings rows, section gaps, buttons, switches and focus rings, with no in-app editor or copy button.
-- **Automation** - Settings -> Automation: the rules as a list of Rows (dot, name, the short next run or a red Failing) with New automation at its foot, beside one automation's page.
-  The page is four parts, each holding its own actions: a header with the name as its title, the state word beside its dot, the schedule, the next run in mono and Pause or Resume at its end; one tinted note under it (red for Failing, no colored border); then Setup, History and Notes on a tab strip with a 2px accent underline, as a project's Repositories strip has.
-  Setup groups When into one block with one live caption, puts schedule details as small buttons under the prompt, folds Preview, and ends on a ruled foot: Save lit only after a change, Discard changes, Delete at the far end asking once as Delete for good.
-  A history row leads with its date in mono and its state, then what it found and led to, with Details folded.
-- **Integrations** - Settings -> Integrations, between Automation and Devices (`components/integrations/IntegrationRow`): one row per connection outside the projects, signed in as the person, on the forge rows' rhythm, ending with a chevron, after its ⋯ menu, that opens its actions.
-  A project kept on this computer never needs it, and nothing anywhere suggests it does.
-- **Projects** - Settings -> Projects draws every project as one line in one list box: the project's name and, in quiet mono words after it, only what is set differently from a new project (builds in place, linked with its folder when it sits outside the projects folder, local merge, merges on its own, Quick or Careful care, runs on a named computer), and a chevron pointing right.
-  A line opens the project's own page: Back, its heading, then at once its settings, each named with an info mark beside it: with several repositories under a strip of tabs, one per repository and a last one, Whole project, for the project's own Name and tags, with Add a repository after them (`components/projects/ProjectPage`, `components/projects/ProjectRepositories`).
-- **Projects folder** - one line among Add project's choices, which one button at the foot of the Projects list box opens (`components/projects/ProjectsFolder`): the folder the first mate clones into and starts new projects in, chosen with the system's folder picker, "default" while it is the app's own.
-  Projects already set up never move.
-- **A project at a glance** - every task key is two links, in a card's head, title, body and thread, the record, Activity and Settings alike, its project part and its number part (`components/core/TaskKey`, "Two parts"): resting on the project part opens the project's summary, with its name, its pill's counts and its repositories (`components/projects/ProjectSummary`).
-- **Devices** (captain's picks on FI3-681 and FI3-682, 2026-10-03; pairing's rules are the app's `docs/devices.md`) - the first mate lives on one computer, and the person adds their other computers once.
-  Any added computer can control that first mate while HeyGM is open on it - the same cards, feed, Tasks and conversation, keeping no record - and can run the work of a project set to run on it, with sign-ins of its own.
-  Running as another user on this computer runs work with sign-ins of its own, and controls the first mate only once the first mate moves there.
-  Like every user on the computer, it can read files in the person's home folder outside private folders such as Desktop and Documents, and every word about it says so.
-  Settings → Devices, after Usage, holds one list, **Your devices**: This computer, running as another user, then each computer, each with Remove, beside the link or command panel and the address a link sends a computer to (`components/devices/DevicesTab`).
-  A computer joins by a link pasted at its first launch (`components/devices/JoinAnotherMac`), by one command run in Terminal there, or by its address over Remote Login (`components/devices/AddAMac`); a link or command exists only after the captain's own click, works once for ten minutes, and never enters a card, a feed line or a conversation.
-  A computer that controls names "MacBook Pro" at its top bar's left, its dot saying "Controlling MacBook Pro", keeps its own appearance, says "out of reach · as of" and refuses changes while it cannot reach that computer, and leaves with Leave (`components/devices/RemoteControl`).
-  A window opened while HeyGM started by a command runs this computer's first mate follows that first mate's look and keys; once the command stops, one notice over the whole window says so, waits where the command will be started again, and otherwise offers Start it here beside Quit (`components/devices/CommandStopped`).
-  Each device's sign-ins are made in Settings → Intelligence, grouped by device, and what the person types there is kept nowhere (`components/devices/SignInOnAMac`).
-  The moment a computer that runs work joins, the app raises one card of its own, "Finish setting up Mac mini", one row per thing it still needs with the button that opens that step in Settings, revised as each need is met and down by itself once it is set up (`components/devices/FinishSetup`).
-  A project's Runs on menu offers Automatic for a compatible computer with room for each new task, or an explicit computer (`components/devices/RunsOn`).
-  A started task stays on its computer, and `components/machines/MachineRow` is a device's row.
-  Asking the first mate sets one task's own Runs on before it starts, which its record shows read-only.
+The feeling is a good handheld game: **warm, calm, playful in its pictures and plain in its words, with one thing at a time on the screen**.
+The studio is quiet until something happens, and the person has the last word.
 
-## Sources
-- Quota-tracking domain model: see `docs/quota.md` at the project root for provider scopes, quota windows, pace and runway.
-- No Figma, codebase, or brand assets were provided.
-  The logo is the GM's console ("ICONOGRAPHY"); beside it "HeyGM" is set in Pixelify Sans.
-  All visuals here are original.
+This page holds what is the same on every screen.
+A part's own rules are in its page under `components/`; read that page before you change the part, and change it with the part.
+How HeyGM sounds is the app's `docs/voice.md` and `docs/voice/app.md`, and the word for each thing is `copy/Vocabulary.prompt.md`.
+
+## The parts of the app
+
+- **The studio** is Home: the GM's console in the middle of a circuit board, and one row of buttons under it, Resume, Play, Talk to your GM and New Game (`docs/renderer.md`, "The studio"; `docs/crew-stage.md`).
+  It shows one thing at a time: a question or a problem as a card, else the board with one line of counts.
+  Before there is a game, Home asks what game to make.
+- **The GM**, short for game master, is the one agent the person talks to: a red handheld whose pixel screen is its face (`components/gm/Gm.prompt.md`).
+  It plans the work and hands each job to a helper.
+- **Helpers** are the agents that do the work, each named by its kind of job, such as "Art guy", and drawn as a cartridge (`components/gm/Helper.prompt.md`).
+  A cartridge clicks into the area of its job, Game design, Story, Levels, UI, Sound, Art, Animation, Code, Tests or Release, pops halfway out when it needs the person, and goes into the case when its work is finished.
+  **Nothing circles or orbits, and nothing on the board moves unless something happened.**
+  The board grows with the work, and a computer the person adds stands at its edge, plugged in by a cable.
+- **Cards, not chat.**
+  The GM and its helpers ask and report with cards, one shown at a time (`components/cards/ResponseCard.prompt.md`, `components/cards/CardStack.prompt.md`).
+  Speech bubbles are for messages between the person and the GM.
+  A question or a problem comes forward as a card; news waits in Finished.
+  A new card never takes the shown card's place, and a record of something already done never looks like a button.
+- **The side place** is the one spot on the right where the chat, Activity, Tasks and the other panels open as tabs (`docs/renderer.md`, "The side place"; `components/panel/Panel.prompt.md`).
+  It is closed until the person opens it.
+  "Keep everything open on the studio" in Settings puts the message box under the board and the panels on a rail at each side instead.
+- **The message box** stands at the foot of the chat, takes typing, voice, files and pictures, and never loses a draft (`components/voice/VoiceInput.prompt.md`).
+- **The Roadmap** takes a game through eight steps: Idea, Prototype, Plan, Build, Demo, Polish, Release and New Game+ (`components/game/GameScreens.prompt.md`).
+  It guides and never gates: every question can be skipped and every step opened again.
+- **Story and Editors** hold the game's own world and its systems (`components/game/EditorsAndStory.prompt.md`, `components/game/GameParts.prompt.md`).
+  An editor is made for one person's game from shared parts, so every editor feels the same.
+- **The top bar** holds the game in use at its start, Studio, Roadmap, Story and Editors in the middle, and Panels, Find and Settings at the end.
+- **Tasks** are the record of every piece of work: the Tasks tab, the task board and each task's own record card (`components/now/NowPanel.prompt.md`, `components/now/TaskBoard.prompt.md`, `components/cards/TaskRecord.prompt.md`).
+  A task's key, such as `MOTH-12`, is a link wherever it stands (`components/core/TaskKey.prompt.md`).
+- **Settings** has eight pages with at most six options on each before **More options** (`components/core/SettingsTabs.prompt.md`, `docs/settings.md`).
+- **Devices**: the GM lives on one computer, and the person's other computers can control it, take work, or both (`components/devices/DevicesTab.prompt.md`).
+  A computer goes by its own name, and one that does not answer is "out of reach", never guessed at.
+- **The first launch** asks one thing at a time, with one filled button on each page, until an AI can answer (`docs/first-launch.md`).
+  The questions about a first game follow.
 
 ## CONTENT FUNDAMENTALS
-- **Tone:** calm, competent, low-ceremony.
-  The app talks like a trusted first officer: brief status, clear options, no exclamation points, no cheerleading.
-- **Casing:** sentence case everywhere, including buttons ("Add subscription", "Submit").
-  Micro-labels are uppercase with wide tracking (`CREW`, `QUOTA`, `ON PACE`).
-- **Person:** the app addresses the user as "you"; the first mate refers to itself sparingly and never says "I'm excited".
-  Task copy is factual: "Refactor finished.
-  14 files changed."
-- **Vocabulary:** every word the app shows is written for someone who has never opened a terminal (`copy/Vocabulary.prompt.md`, the plain-language pass): the say / never-say table is the one home - your project, a pull request, the checks, a branch, a working copy for the isolated copy, merge, a commit, lint, your plan's allowance, your sign-in - and a technical name is allowed only where the person chose it, where it is the thing itself on screen in mono, or one click deeper.
-  The first mate and crew write their own cards in the words they judge clearest, technical terms included; the table governs the app's own words.
-  Never a banned-word list.
-- **Numbers & data** are always mono (JetBrains Mono): quotas, percentages, host specs, keybinds.
+- **Voice:** `docs/voice.md` and `docs/voice/app.md` own it.
+  In short: one fact in a sentence, everyday words, no figure of speech in a button, no cheering and no apology.
+- **Casing:** sentence case everywhere, buttons included ("Add a game", "Talk to your GM").
+  Micro-labels are uppercase with wide tracking.
+- **Person:** the app calls the person "you" and the agent "your GM"; the GM and its helpers say "I".
+- **Vocabulary:** the say / never-say table is the one home of the app's words (`copy/Vocabulary.prompt.md`), written for someone who has never opened a terminal.
+  A technical name is allowed only where the person chose it, where it is the thing itself on screen in mono, or one click deeper.
+  The table governs the app's own words, not what the GM and its helpers write, and it is never a banned-word list.
+- **Numbers and data** are always mono (JetBrains Mono): allowances, percentages, prices, versions and keys.
 - **Emoji:** never.
-- **Examples:** placeholder — "press/hold right ⌥ to talk"; decision card title — "Two ways to fix the flaky test"; crew strip — "3 working · 5 idle"; quota — "62% left · on pace · resets Fri".
-- **Card bodies:** semantic HTML in a sandboxed iframe, never one unstructured paragraph.
-  The text the models read is `CARD_AUTHORING` (`src/core/prompts/cardContract.ts`, orchestrator contract v3.6 - the authoring half every persona includes once; the call mechanics live beside it in `CARD_MECHANICS`); this bullet is the design side of the same rule and must not drift from it.
-  A card opens by orienting a reader who has forgotten its work - the ask it serves or what the crew found, and where that stands - then gives its answer in one sentence and ends with what happens next and who acts (finished code-work merge cards are the exception: the title alone carries the answer, and the body opens at Why, then What changed, Before and After; `docs/card-authoring.md` owns that loose outline).
-  An answer that explains how something works, compares options, or shows state, shape or layout is drawn - that sentence, then the figure or figures carrying it: inline SVG figures, small tables, a picture a crewmate names from its working copy, or (from a crewmate) an interactive prototype.
-  This is a fact about the card, not a judgment the author makes: the audit `fm3000-card-visual-density-audit-s1` found the old conditional wording obeyed 0 times in 11 by the model family most work routes to, while every concrete rule in the same document was obeyed at or near 100%.
-  Each part of an explanation gets its own figure, never one crowded drawing, and a figure carries its own names and numbers, the deciding one at display size.
-  The open body is the answer, the figures, one sentence beside each, and any questions; the rest - reasons, steps, caveats, a builder's spec, evidence, paths - folds in a `<details>` whose `<summary>` names what is inside.
-  Long text is supporting material, folded by default, never the card's first read.
-  The host retains kind, title, the minimize corner, pager, and footer actions.
-  A preview or a drawing of a project's screens takes that project's own look instead, read from its source - its colors, type, spacing and controls, which for HeyGM's own screens is this design system - and restyles every element it draws, since the frame stylesheet dresses whatever it leaves bare; the card's own answer, explanation and questions keep the app's look.
-  Use design tokens for app UI: body `--text-base` / `--fg-2`; headings `--text-md` or `--text-base` / `--fg-1` / weight 500 (`h4` `--text-base` / `--fg-2`, `h5` `--text-sm`, `h6` the uppercase tracked micro label in `--text-xs` / `--fg-3`); code and `kbd` `--font-mono` / `--text-sm` (`kbd` is the keycap: `--bg-3`, `--line-1` with a 2px bottom edge, `--radius-s`); links `--accent`; `mark` `--fg-1` on `--accent-dim`; old and new wording of one passage in a `figure[data-inf-wording]` (an author writes its two plain-text quotes, `blockquote[data-inf-before]` and `blockquote[data-inf-after]`, and the app labels and marks them) sit side by side in columns of at least 20rem and stack below that, removed words a `del` struck through on `--danger-dim` and added words an `ins` on `--ok-dim`, both `--fg-1`; `details` a `--line-1` / `--radius-m` panel whose `summary` is `--fg-1` / weight 500 with a `--fg-3` disclosure caret; `figcaption` `--text-sm` / `--fg-3`; a picture (`img`) is a block that never reaches past the body's width, and one that would stand taller than 360 px shrinks to fit 360 px, whole, letterboxed on `--bg-1` - never cropped; several in a `figure.inf-pictures` are a group, lead and strip: the first leads under that rule, the rest are 88 x 60 thumbnails (`--line-1` border, `--radius-s`) cropped to their top, five shown and then a mono `+N` tile on `--bg-1` counting the rest, beside the fifth while the line has room, and the `figcaption` under them is the group's caption.
-  Something new is a figure marked `data-inf-new`: it draws a **New** tag - `--font-mono` / `--text-xs` / `--fg-1` on `--accent-dim` with a `--accent` hairline and `--radius-s`, inset `--space-1` from the figure's top-left corner - so a picture with no before reads as new, never as an omission; the mark sits on the figure, never on its `img`, which cannot draw the tag; a merge card's Before and After each hold as many pictures as the change needs, a view in both keeping the same order and caption, and a card for a change nobody can see carries one sentence in an element marked `data-inf-no-picture`.
-  A click on any picture, or on a group's `+N` tile, opens it large in the picture viewer over the window, paging every picture of the card (`components/cards/PictureViewer.prompt.md`).
-  An element marked `data-inf-theme="dark"` or `data-inf-theme="light"` shows only while the frame is in that theme, so a dark and a light picture of one view swap with the theme; the startup note's highlights carry their hero pair this way, each picture on a mat - a `--line-1` hairline panel on `--bg-1` with `--space-3` of padding and `--radius-s` - so a picture of a card keeps one visible edge instead of two (`docs/release-notes.md`).
-  Figures are inline SVG, written by hand, and no shape is prescribed - draw whatever the explanation calls for.
-  All of SVG renders (any shape, path, gradient, filter, marker, wrapped text via `<foreignObject>`).
-  What makes a figure belong to the app is the design system: a `viewBox` 750 units wide with `width="100%"` for a full-width drawing, or a pixel width when the drawing is smaller so the card only shrinks it, `--fg-2` inherited as `currentColor`, color from theme tokens through `style` (`fill:var(--accent)`, `stroke:var(--line-2)`) so it follows light and dark, `--accent` on the single most-current or lit element within each figure - one accent per figure, not one per card - non-accent tokens for everything else it draws, and `--ok` / `--warn` / `--danger` / `--idle` only for real state, in `StatusDot`'s language (`components/viz/Viz.prompt.md`).
-  External resources are forbidden - the frame loads nothing - though an image the body carries itself as a `data:` URI renders, and so does a picture the host verified and serves from its own copy, and a preview's project font file, which the host checks, loads and serves from its own copy the same way (`docs/card-authoring.md`, "Fonts by reference"), and so do the code library and binary files a script names; `data-inf-action` may mirror a declared action, except any action carrying an effect (`settle`, `open`, or the app's own `host` op), which is the footer button's alone.
-  A card carrying a settle effect or a validated independent review shows the host-rendered fact strip (`.inf-facts`) in its foot, so it stays in view however long the body is: at the start of the buttons' row when every fact and every button fit there on one line, otherwise across the card above the buttons; its hairline shows only where it follows a body (a past card).
-  The strip is a status line (INF-3709's plan): one state per fact the task has - checks, each requested run, the batch check, a review, the captain's override - each a `StatusDot`-language mark and its words on one line, sorted failing, warning, running or waiting, passed, with a failing or warning state in `--fg-1`.
-  At the line's far end stands the reference in quiet mono: the project, the pull request by the label the project's host gave it (`#N` on GitHub, the pushed branch on a plain Git host) as a link only where the host has a page, underlined only while the pointer rests on it, the change's lines (`+316 −13`), and the task's care only when it is not Default.
-  Check counts, how long the checks took, when they started and were last read, and the review's version, risk and risk note wait for rest, by pointer or by keyboard focus; what needs the captain - the queue's words under a failed batch check, a row per failed check - stands under the line in the open (`components/cards/ResponseCard.prompt.md`).
-  A cell never wraps internally: a too-long value truncates with an ellipsis, and only whole cells wrap to the next row.
-  The body never repeats these facts.
-  At the start of the body on a merge card that comes back after the captain saw an earlier one, the host draws the crewmate's summary of what changed since (`.inf-since-seen`): its own `h6` micro label naming the captain's last act on the earlier card and when, "You approved an earlier version · Nov 18, 4:50 PM", "You chose “Not now” · Nov 18, 4:50 PM" or "Since the card you saw · Nov 10, 12:33 PM", then the crewmate's words as plain paragraphs in body text, before the story's Why; with no summary the label stands alone.
-  At the end of the body on a card whose button merges, the host draws "Filed while working on this" (`.inf-followups`): one row per open follow-up filed from the task - key in `--font-mono`, title cut with an ellipsis, and one word at the end, which moves to a line of its own under the title when the card is too narrow to keep the title 8em wide beside it (must close first in `--warn` with the warning mark, starts once this merges, “after this merges, waits for your Start” for an on-request one, working, queued, backlog), the full sentence on hover, followed for a crew filing by the first mate's verdict or that the first mate has not looked at it yet.
-  At the end of the body on a card whose button sends something where the project lives, the host draws what the click sends, once (`.inf-call`): a `--line-1` / `--radius-m` panel with the `h6` micro label naming where it goes, the call in `--font-mono`, and one `--text-sm` line in `--fg-3`.
-  For a merge past the branch rules it reads the pull request, its version and squash, then one row per rule it skips with its rule set in `--fg-3` and one `--warn` row per failed check, and its `--fg-3` line names each rule set GitHub exempts the sign-in from, whose rules get no row; the host names the button `Merge, skipping the rules`, or `Merge with failed checks` when it skips no rule; the author's `Not now` stays beside it.
-  For a write a crewmate asks to send (`request_write`) it reads the method and path, then the JSON body in a `pre` on `--bg-1` with `--radius-s`, at most 240 px tall and scrolled inside, and the host names the button `Send it to GitHub` after the host's own name, or `Submit feedback` for a `/feedback` draft; the author's `Not now` stays beside it.
-  A card revised since the captain last looked carries the host's revised line under its title and a 2 px `--accent` change bar in the body's margin beside each new paragraph, list item, table row, figure or question - "Rewritten" and no bars when more than half is new, the line alone on a playable preview - a body with a `<style>` sheet, a `<canvas>` or a script outside every figure (`components/cards/ResponseCard.prompt.md`); a body never draws its own.
-  A decision asks each question in the body inside the section it is about - each finding or proposal its own, never one list at the end; a choice among sections after their comparison - as ordinary named form controls presented however suits that decision, arriving unpicked with the recommendation marked `data-inf-recommended`, `required` on a must-pick, a bound `<label>` per option - and a pick sends nothing: the footer counts the picks and its button sends them all (`components/cards/ResponseCard.prompt.md`).
-  A `<script>` may add behavior - draw a `<canvas>` in token colors read from the frame's computed style, toggle a view, raise a declared action with `inf.action`, move a figure - and loads nothing but a code library or binary file the body names by path, which the host keeps and serves from its own copy (`docs/card-authoring.md`, "Code and binary files by reference").
-  A `<button data-inf-draft="words">` needs no script: the captain's own press puts its one line of words at the start of the message box, caret after them, sending nothing.
-  Text the captain takes out of the app as written - a drafted email, a reply to paste, a command - sits whole in one block marked `data-inf-copy`: a `--line-1` / `--radius-m` box on `--bg-1`, with the bridge's own Copy floated into its top-right corner as a `--text-xs` button on `--bg-2` that reads Copied in `--ok` for 1.5 s; a press copies the block's shown text as plain text (`docs/card-authoring.md`, "Text to take out").
-  A figure moves only when motion shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control.
-  Every other figure stays still, including timelines, charts, numbered steps and flows; a cursor or highlight sweeping a drawing that already shows every state adds nothing.
-  Previews are exempt: they draw something that does not exist yet.
-  A moving figure may start on arrival, a press or a drag, and may play once or loop, resting on its resting markup under reduced motion, its script inside its `<figure>`, so the card stays prose (`components/viz/Viz.prompt.md`, Motion); the captain's ask for a card's look, layout, motion or interaction overrides these defaults.
-  A card whose script stops answering is replaced by one quiet line in the body (`--fg-3`, `--text-sm`: "This card stopped responding.") with a secondary small "Retry" Button beside it; the card chrome stays.
+
+### A card's body
+
+`docs/card-authoring.md` owns what an author writes, and `CARD_AUTHORING` in `src/core/prompts/cardContract.ts` is the text the models read; `components/cards/ResponseCard.prompt.md` draws the card around it.
+This is the look of the body itself, and it must agree with both.
+
+- **Order:** the answer in one sentence, the picture or drawing that carries it, one sentence beside each, then the questions.
+  Reasons, steps, evidence and paths fold in a `<details>` whose `<summary>` names what is inside.
+- **Type:** body `--text-base` / `--fg-2`; `h2` and `h3` `--text-md` or `--text-base` / `--fg-1` / weight 500; `h4` `--text-base` / `--fg-2`; `h5` `--text-sm`; `h6` the uppercase tracked micro label in `--text-xs` / `--fg-3`; `figcaption` `--text-sm` / `--fg-3`; links `--accent`.
+- **Code and keys:** `code` and `kbd` are `--font-mono` / `--text-sm`; `kbd` is the keycap, `--bg-3`, `--line-1` with a 2px bottom edge, `--radius-s`.
+- **A fold:** `details` is a `--line-1` / `--radius-m` panel whose `summary` is `--fg-1` / weight 500 with a `--fg-3` caret.
+- **Pictures:** a picture never reaches past the body's width and shrinks whole to 360px tall, letterboxed on `--bg-1`, never cropped; `components/cards/ResponseCard.prompt.md`, "Figures and pictures", has groups and pairs.
+  A click opens it large (`components/cards/PictureViewer.prompt.md`).
+- **Something new** is a figure marked `data-inf-new`, which draws a **New** tag: `--font-mono` / `--text-xs` / `--fg-1` on `--accent-dim` with an `--accent` hairline and `--radius-s`, `--space-1` in from the figure's top-left corner.
+- **Dark and light:** an element marked `data-inf-theme="dark"` or `data-inf-theme="light"` shows only in that theme, so a pair of pictures of one view swaps with it.
+- **Text to take out**, such as an email to paste, sits whole in one block marked `data-inf-copy`: a `--line-1` / `--radius-m` box on `--bg-1` with Copy in its top-right corner as a `--text-xs` button on `--bg-2`, which reads Copied in `--ok` for 1.5s.
+- **Drawings** are inline SVG written by hand, colored by tokens through `style` so they follow dark and light, with `--accent` on the one most important thing in each (`components/viz/Viz.prompt.md`).
+  No shape is prescribed.
+- **Motion** only where one still drawing cannot show it; every other figure stays still, and a moving one rests on its still markup under reduced motion.
+- **A preview of the person's game or project** takes that project's own look, read from its source, and restyles every element it draws; the card's own words keep HeyGM's look.
+- **Nothing loads from outside.**
+  A body draws with what it carries and with the pictures, fonts and files the app keeps and serves itself.
+- **The app draws its own facts** around a body, such as checks, what a button will send and what changed since the last look, so a body never repeats them.
 
 ## VISUAL FOUNDATIONS
 - **Palette:** a warm, almost grey plum base (`--bg-0 #1a171d` dark, `#f3efee` light), mint for what is calm or chosen (`--accent #7fd8b5` / `#0f6b4c`), blue for work going on (`--hot #a3c2ff` / `#2557a8`), and one yellow main button with dark words (`--button-main`) per view.
@@ -204,42 +86,39 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   The calm family (accent, ok) and the working family (`--hot`) never swap, and `--danger` is only for what failed or is lost.
   Everything else is neutral gray.
   Light theme via `[data-theme="light"]`.
-  **Themes:** a color theme lays its own values over every color token (the app's `docs/themes.md`), so the two families hold in it too: its accent is the calm family and its hot and danger the hot one, kept apart by the theme's distance checks.
+  **Themes:** a color theme lays its own values over every color token (the app's `docs/themes.md`), so the families hold in it too: its accent is calm, its hot is work going on and its danger is what failed, kept apart by the theme's distance checks.
   A view reads only the tokens and never names a color a theme would have to override; words on an accent fill use `--on-accent`, never a fixed dark.
   A theme sits on Dark or Light, its base, so a view that asks `data-theme` still gets one of the two.
-  One accent at a time within each thing being read - a screen's chrome, and inside a card each figure on its own, so a card with several figures may light one element per figure; large areas are the tint over the desktop - `--material-tint`, the void at 40% by default - and read against the blurred desktop rather than as a fixed opaque color.
+  One accent at a time within each thing being read - a screen's chrome, and inside a card each figure on its own, so a card with several figures may light one element per figure.
 - **Type:** Pixelify Sans for titles (`--font-title`, with `font-variant-ligatures: none`, since its "fi" joins into another letter; Handjet draws Vietnamese titles, which Pixelify Sans lacks), Onest for every other word (`--font-ui`), JetBrains Mono for data.
   The phone apps keep Space Grotesk.
-  **The font choice:** Settings → Appearance lets a person put any installed font, or the computer's own, in three places - the app (`--font-ui`), reading, what the crew writes on cards (`--font-text`, the app's face unless chosen), and code (`--font-mono`).
+  **The font choice:** Settings → Look and sound lets a person put any installed font, or the computer's own, in three places - the app (`--font-ui`), reading, what the GM and its helpers write on cards (`--font-text`, the app's face unless chosen), and code (`--font-mono`).
   The choice sets only each stack's face (`--font-ui-face`, `--font-text-face`, `--font-mono-face`), with HeyGM's own face after it for any letter it lacks, so every view follows by reading the tokens; a view never names a font outright.
   Previews drawn in a project's own look keep their own fonts.
   A layout never assumes a font's glyph width: a mono key hint reserves `--key-glyph`, which the window measures from the chosen code font.
-  Display is light (300–400) and large with tight tracking; labels are 11px uppercase tracked +0.09em.
+  The greeting is `--text-display` at weight 600, card titles and headings are weight 600, and micro labels are `--text-xs`, uppercase, tracked +0.09em.
   **One line beside a dot or an icon centres its letters, never its line box:** in a one-line row (a panel header, a feed line), every run of words is trimmed to its letters with `text-box: trim-both ex alphabetic` - an uppercase title with `cap alphabetic` - so each run's x-height (an uppercase title's cap height) sits on the same centre as the dot and the chevron at every Size and screen density.
-  A line box centred by its box puts the baseline where that font's metrics round at device pixels, so 12.5px words drift below an 11px mono age and the dot on a 2x screen.
+  A line box centred by its box puts the baseline where that font's metrics round at device pixels, so words drift below a mono age and the dot on a 2x screen.
   A trimmed run that cuts with an ellipsis clips only sideways (`overflow-x: clip`), so its descenders stay whole, and a row of trimmed runs keeps its height with a `min-height` of one line.
 - **Spacing:** 4px scale, generous by default (`--space-5..8` between regions).
-  Emptiness is a feature — the null state is ~90% empty.
+  Empty room is a feature: the studio keeps most of the window clear.
   Settings has two gaps, owned by `settingRows.tsx` (`SECTION_GAP` 32 above a section, `ROW_GAP` 12 between rows and from a label or intro line to its first row) plus `LABEL_GAP` 8 from a label to its intro line; a tab never writes its own.
   Settings' tabs stand in one column on the left of the page, the section beside them (`components/core/SettingsTabs.prompt.md`).
 - **Direction:** every layout runs both ways, so a right-to-left language (Arabic, Hebrew) mirrors it.
-  A side is named by its logical form - `margin-inline-start`, `padding-inline-end`, `border-inline-start`, `inset-inline-end`, `text-align: start` - never `left` or `right`; a box centred with `left: 50%` and `translateX(-50%)` mirrors to itself and stays physical, and a measured coordinate (a pointer's, an orbit's) is never mirrored.
-  The rails stay where a person docked them, and the first mate and the crew orbit are drawn the same both ways (the app's `docs/i18n.md`, "Right to left").
-  A crewmate's words, such as a task's title, Now line and step names, sit in an element marked `dir="auto"`, so English in an Arabic window reads left to right and an ellipsis cuts its end, never its start; its lines still begin at the language's side, `text-align: left` or `right` under the panel's `:dir()` (`taskFacts.css`).
+  A side is named by its logical form - `margin-inline-start`, `padding-inline-end`, `border-inline-start`, `inset-inline-end`, `text-align: start` - never `left` or `right`; a box centred with `left: 50%` and `translateX(-50%)` mirrors to itself and stays physical, and a measured coordinate (a pointer's, a cartridge's) is never mirrored.
+  The side place and the rails stay where they are, and the board is drawn the same both ways (the app's `docs/i18n.md`, "Right to left").
+  A helper's words, such as a task's title, Now line and step names, sit in an element marked `dir="auto"`, so English in an Arabic window reads left to right and an ellipsis cuts its end, never its start; its lines still begin at the language's side, `text-align: left` or `right` under the panel's `:dir()` (`taskFacts.css`).
   A count read in order - a page count 2 / 6, a clock 0:01 / 0:03, a length 16,240 / 20,000, a picture's size 480 × 270 - sits in an element marked `dir="ltr"`, so it reads the same both ways.
 - **Languages:** each translated language has a glossary in `copy/glossary/<tag>.md`: its register, its typography and one word for each term of the Vocabulary, so every translation of the app says a thing the same way (`copy/glossary/README.md`).
   Chinese, Japanese, Korean and Arabic take this computer's own typeface for their script after Onest and JetBrains Mono, with tracking at zero, and Russian takes it for Cyrillic with the brand's own tracking (`tokens/typography.css`).
-- **Backgrounds:** the window is translucent on macOS (the app's `docs/translucent-window.md`): native under-window material on shown Macs, tinted once by the body with `--material-tint` at the chosen wash opacity (40% by default); the app paints no other window-sized surface, no imagery, no gradients except a barely-there radial glow behind the first mate (`--accent-glow` at low opacity, lifted by `--halo-boost`).
-  No textures, no patterns.
-  Panels stay chromeless on the tint and the voice input's shell is its hairline alone; cards paint solid `--bg-2` without blur; only modal overlays keep their own blur.
-  Hairlines (`--line-1`) and tertiary text (`--fg-3`) are set for the material, not the opaque void.
-  Reduce transparency in macOS accessibility brings the opaque `--bg-0` back.
-  While Settings shows, the same one tint rises to at least 65%, and a stronger wash is kept (`components/core/SettingsTabs.prompt.md`, "On the see-through window").
+- **Backgrounds:** the window is opaque on every desktop, the body painting `--bg-0` once; the app paints no other window-sized surface, gradient, texture or pattern.
+  Pictures belong to the game and to the GM's world: the studio's board, the Roadmap's board, a drawn answer, a picture of the game.
+  Panels stay chromeless on it and the voice input's shell is its hairline alone; cards paint solid `--bg-2` without blur; only modal overlays keep their own blur.
 - **Borders & cards:** 1px hairlines `--line-1`.
   Cards, stack peeks and card/thread pairs are solid `--bg-2`, with no backdrop blur, `--line-1` borders and the unchanged highlight/drop shadow.
   Legacy `--acrylic-*` names remain as material aliases.
   Frames stay transparent and the picture viewer is unchanged.
-  On the see-through window, Settings' boxes fill with `--bg-1` or `--bg-2` at 55% and each section's rows join into one box parted by hairlines; opaque windows keep solid `--bg-1` boxes, one per row (`components/core/SettingsTabs.prompt.md`).
+  Settings' boxes are solid `--bg-1`, one per row (`components/core/SettingsTabs.prompt.md`).
   No colored left-border accents.
 - **Radii:** 6 / 10 / 16 / pill.
   The voice input is a pill at one line; taller, it keeps `--prompt-radius` (half its one-line height), never a larger one.
@@ -248,25 +127,25 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   On a rounded box the edge is a bar of its own on the box's start side that stops one corner radius short of each end, never a one-sided border or inset shadow on the box, which follows its corners; a thin bar alone, such as a drop line, a change bar or a note's bar, has square ends too.
   An outline all round a chip or a chosen choice follows its shape and is not an edge.
 - **Shadows/glow:** shadows are for depth only (dark, diffuse).
-  Glow (`--glow-accent`) is reserved for the first mate and active states.
-- **Motion:** 160 in place (`--dur-fast`), 360 for a surface (`--dur-med`), 700 for a dissolve (`--dur-slow`); the card stack, popovers, hover summaries and icon-button labels have their own moves below (the captain's Build it on FI3-747's livelier-motion prototype, 2026-10-03).
+  Glow (`--glow-accent`) marks what is active, and nothing glows for decoration.
+- **Motion:** 160 in place (`--dur-fast`), 360 for a surface (`--dur-med`), 700 for a dissolve (`--dur-slow`); the card stack, popovers, hover summaries and icon-button labels have their own moves below.
   Entrances and moves use `--ease-out`, the glide (`cubic-bezier(0.32,0.72,0,1)`); state and bars use `--ease-drift`.
   Paging with the arrows slides the next card in from the arrow's side as the drawing it replaces slides out the other way, `--move-page` (32px) over `--dur-page` (300ms), and the page number slides with it.
   A close takes effect at once and never waits: the card leaves the stack, and only its drawing drops away, `--move-drop` (10px) down to `--scale-stack` (97%), fading over `--dur-quick` (200ms).
   Meanwhile the next card comes forward from the stack's edge, `--move-stack` (8px) up and from `--scale-stack`, over `--dur-page`, and the peeks behind it move up one place; the last card drops away the same way.
   A card on an empty stage fades, rises `--move-arrive` (12px) and grows from `--scale-arrive` (98%) over `--dur-arrive` (420ms); any other replacement is one crossfade over `--dur-fast`; first paint is static.
   Popovers - the update panel, the Reduced motion panel and every row menu - grow from their button's centre, from `--scale-pop` (94%) over `--dur-quick`, and fade out over `--dur-popover-out` (120ms), inert while they fade.
-  A hover summary slides `--move-summary` (8px) out from what it describes over `--dur-quick` while its hairline draws; resting on another row, key or crewmate while one shows, or within 300ms after it went, moves it there at once; letting go fades it over `--dur-summary-out` (100ms).
+  A hover summary slides `--move-summary` (8px) out from what it describes over `--dur-quick` while its hairline draws; resting on another row, key or helper while one shows, or within 300ms after it went, moves it there at once; letting go fades it over `--dur-summary-out` (100ms).
   An icon button's label is drawn by the app, never the native title, for the pointer's rest and the keyboard's focus alike: the first waits `--delay-label` (500ms) and fades in, the next moves over from its neighbour at once, and leaving or a press takes it away at once.
   While it shows, it stays beside its button when the button moves under it, as when a value beside it refreshes and the row wraps, with no motion of its own.
   Animate opacity and transform; the sole geometry exception is replacement-only card-shell height over `--dur-med`, after initialized destination-width drawing, without scaling content or tweening width.
   Never animate same-entry growth, new blur or perpetual UI motion, and never bounce; state commits immediately and never waits for motion.
-  The text cursor blinks for 10 s after the last key, press or move of focus, then holds steady until the next one (the captain's pick on INF-10265; `app/caretBlink.ts`).
+  The text cursor blinks for 10 s after the last key, press or move of focus, then holds steady until the next one (`app/caretBlink.ts`).
   The ambient sound control alone may move while music plays: its four bars rise and fall slowly with the music, each band against its own recent range, at the same height at any volume above zero, stop while hidden or quiet, and hold still under reduced motion.
   The shared `tokens/effects.css` rule zeroes every duration token under reduced motion in the shell and every frame, so each move above is a cut, and a summary opens after the beat and closes at once.
   Only opacity-only fades of 160 ms or less may opt in with `--dur-fade` (160 ms), which stays nonzero; drift, size and blur transitions stop.
   Frame bodies share the stylesheet; an author’s own scripts are untouched.
-  The first mate and crewmate structures keep their intentional motion and their own reduced-motion guards; never bounces, never spins UI chrome.
+  The board moves by its own rules and holds still under reduced motion (`docs/crew-stage.md`); UI chrome never bounces and never spins.
 - **Expand arrows:** a row that opens in place ends with its expand arrow, the last control at the line's end after its buttons and ⋯ menu, as side panel headers, Tasks groups, the Models heading and Settings' integration rows do; a fold's leading triangle, such as a card section's or a `details` summary's caret, stays at the start of its line.
 - **Hover:** background lifts one step (`--bg-3`) or opacity 0.8→1; text stays put.
   **Press:** no shrink; background darkens slightly.
@@ -275,7 +154,7 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   **Facts shown on rest:** a fact the app shows on rest - a mark's meaning, a reset time, the exact time behind a short age, why a chip cannot be pressed, words cut short - is drawn in the icon button's label, never the native title, for the pointer's rest and the keyboard's focus alike.
   The element that holds it is a Tab stop of its own (words cut short only while cut), and its accessible name or description carries the same words, because the label is hidden from assistive technology (`docs/keyboard.md`, "Facts shown on rest").
   A control that cannot be pressed for a reason is marked off rather than disabled - dimmed, still a Tab stop, its reason on rest and as its description - and a fact that sits inside a control rides that control's focus and description.
-- **Personal details on screen:** an email address, a network address written as numbers or a key never draws in the open while Settings → General → Show personal details is off, so a screen share, recording or stream shows none (`docs/private-details.md`).
+- **Personal details on screen:** an email address, a network address written as numbers or a key never draws in the open while Show personal details in Settings is off, so a screen share, recording or stream shows none (`docs/private-details.md`).
   Draw them as ordinary text and the window's pass covers them with a bar; a new surface that draws outside the DOM's text, such as a canvas, a native list's option or a system notification, hides them itself, with a stand-in (Email 1, Email 2) where two must be told apart (`PrivateText`, `withStandIns`).
   Names, computer names, user names and folder paths stay drawn, and pictures stay as drawn.
 - **Controls:** a dropdown, checkbox, radio, slider and scrollbar take their one look from the app's `design/controls.css`, in the window and in every frame: write the plain element and set at most its width, never its border, fill, padding or font.
@@ -288,20 +167,20 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
 ### Long developer lists
 
 Observe keeps its existing two-pane layout and token styling.
-Long transcripts and crew lists mount only the viewport plus a small overscan, with measured variable-height rows rather than clipped text or fixed-height guesses.
+Long transcripts and lists of helpers mount only the viewport plus a small overscan, with measured variable-height rows rather than clipped text or fixed-height guesses.
 Scrollers persist across updates.
 Reading history stays anchored to the same row when data or width changes; streaming follows the bottom only while the reader is there.
-Main, Crew, Review, and Panels keep their worded group headings.
-The retired supervision session is not a group.
+Every group keeps its worded heading.
 Windowing adds no animation or new chrome, and keyboard selection must still reach offscreen sessions.
 
-## LINUX DESKTOP CONVENTIONS
+## ONE WINDOW ON EVERY DESKTOP
 
-The app on Linux is the same app in the same design system: one window, the same tokens, type, cards and character.
-Where a Mac and a Linux desktop differ, the app follows the computer it runs on, and a Mac keeps everything above unchanged (the captain's picks on FI3-1432; the app's `docs/architecture.md`, "Desktop platform facts", owns which system gets which).
+The app is the same app on a Mac, on Windows and on Linux: one window, with the same tokens, type, cards, figures, motion, buttons and Settings rows.
+Never draw a screen, a control or a surface that only one system has.
+Only what the system or its keyboard decides differs, as listed here (the app's `docs/architecture.md`, "Desktop platform facts", owns which system gets which).
 What differs is decided by the system, never by the person's choice of desktop: Ubuntu, Fedora, Arch, Omarchy and NixOS read the same.
 
-- **Keys:** Ctrl takes ⌘'s place in every key the app gives.
+- **Keys:** a Mac takes ⌘, and Ctrl takes its place on Windows and Linux in every key the app gives.
   Ctrl+K searches commands, Ctrl+L goes to the main message, Ctrl+, opens Settings, Ctrl+Shift+[ and Ctrl+Shift+] page the cards, and Ctrl+Plus, Ctrl+Minus and Ctrl+0 change the size.
   The message box's Mac-style Control keys (Ctrl+U, Ctrl+K, Ctrl+W, Ctrl+Y and Ctrl+P) are off, so Ctrl+K is search everywhere; ↑ still brings back the last message, and Ctrl+Z and Ctrl+Shift+Z or Ctrl+Y step through the field's own undo.
   Ctrl+Q quits HeyGM and Ctrl+W closes the window.
@@ -312,19 +191,18 @@ What differs is decided by the system, never by the person's choice of desktop: 
   Words that name a key elsewhere follow it: "Ctrl+Plus and Ctrl+Minus change the same size", "Hold Alt as you drop".
 - **The dictation key:** right Ctrl by default, because right Alt types accented letters on many Linux keyboards; the choices read right Alt, right Super and right Ctrl, and the key cap shows `Ctrl`, `Alt` or `Super`.
   The input's placeholder names it: "type, or press/hold right Ctrl to talk", and an input too narrow even for "press/hold right Ctrl to talk" reads "hold right Ctrl to talk".
-- **Dictation without a graphics card:** a Linux computer with no graphics card speech can run on has no dictation, as on a Mac without one: the placeholder reads "message your first mate", the key does nothing, and nothing says why.
-- **Window controls:** the window has no system title bar and no menu bar.
-  The top bar keeps its 52 px, its drag and its 16 px left edge, with no 96 px room for the Mac's buttons, which a Mac's window centres on the bar's line, 20 px in from its left edge.
-  Its right end holds the window controls, as Linux desktops put them: three neutral 32 px `IconButton`s, 6 px apart like the top bar's other buttons, Minimize (Lucide `minus`), Maximize or Restore (Lucide `square`, or `copy` while the window is maximized) and Close window (Lucide `x`), 16 px from the window's right edge and `--space-3` past the app's own buttons.
+- **Dictation without a graphics card:** a Linux computer with no graphics card speech can run on has no dictation, as on a Mac without one: the placeholder reads "message your GM", the key does nothing, and nothing says why.
+- **Window controls:** the same on every desktop: the window has no system title bar, and a Mac's colored buttons are not drawn.
+  The top bar keeps its 52 px, its drag and its 16 px left edge.
+  Its right end holds the window controls: three neutral 32 px `IconButton`s, 6 px apart like the top bar's other buttons, Minimize (Lucide `minus`), Maximize or Restore (Lucide `square`, or `copy` while the window is maximized) and Close window (Lucide `x`), 16 px from the window's right edge and `--space-3` past the app's own buttons.
   Each draws its label under it like every icon button, takes Tab in the top bar's order after the Settings gear, and draws the focus ring.
-  They float over everything the window shows, the picture viewer and command search included, as the Mac's buttons do, and every surface that covers the top bar clears them at its right edge as it clears the Mac's at its left.
-- **Menus:** there is no menu bar.
+  They float over everything the window shows, the picture viewer and command search included, and every surface that covers the top bar clears them at its right edge.
+- **Menus:** the window has no menu bar; a Mac also shows the app's menu at the top of the screen, as it does for every app.
   Settings is the gear and Ctrl+,; Keyboard settings, Reset all keys and What's new are in Settings and command search.
-- **Closing the window:** the first mate and its crew keep working.
+- **Closing the window:** the GM and its helpers keep working.
   The app's icon stays in the desktop's top bar while HeyGM runs: the logo, without a tile behind it, and pressing it opens the window again.
   Its menu holds Open HeyGM and Quit HeyGM, in that order; opening HeyGM again from the desktop's app list also opens the window.
 - **Settings:** Start at login stays, with the same words, and writes the desktop's autostart entry.
-  Show in dock and Window wash are absent: Linux has no Dock, and the window is the opaque void (`--bg-0`), so nothing washes over a desktop behind it.
 - **The system's settings:** a line that sends the person to their settings names the desktop's, never macOS's.
   The Reduced motion panel ends "To change it, turn animations back on in your desktop's accessibility settings."
   The microphone line ends "Turn it on in your desktop's privacy settings."
@@ -332,14 +210,14 @@ What differs is decided by the system, never by the person's choice of desktop: 
 
 ## Disk-image installation
 
-The Mac installer window is First light: a sunrise over a planet's edge, the feeling of a ship getting ready for takeoff.
+The Mac installer window is a cartridge going into the console: the app lies on a yellow cartridge's label, and Applications is on the screen of the GM's red console.
 The window is 600 by 360 points; Finder centres the app at (140, 190) and the Applications shortcut at (460, 190), 96 pt icons with 13 pt names.
-The headline "Ready for takeoff" sits in the starry sky in Space Grotesk 500, with the app icon's hexagon drawn as a faint constellation at the upper left.
-Finder draws icon names in black over a background picture and never swaps the picture in dark mode, so the icons, their names, the drag line and the foot line all sit on the bright ground below the horizon.
-One accent-blue arc runs from the app to Applications over "Drag to Applications"; the foot line says to open the installed copy and eject the image.
+The headline "Let’s make a game" is in Pixelify Sans 600, and the other words are in Onest.
+Finder draws icon names in black over a background picture and never swaps the picture in dark mode, so the label and the screen are both light and hold the icon with its name.
+One arrow of pixel blocks runs from the cartridge to the console over "Drag HeyGM to Applications"; the foot line says to open the installed copy and eject the image.
 The window has no wizard, license dialog or motion, and its title is just "HeyGM".
-The artwork source is `packaging/build/dmg-background.svg`, with literal colors because the sky and sunrise are not theme colors.
-`scripts/render-dmg-background.mjs` renders it with the skill's Space Grotesk to `dmg-background.png` and `dmg-background@2x.png`, which the disk image joins into one Retina picture.
+The artwork source is `packaging/build/dmg-background.svg`, with the look's light colors written out because the picture is the same in every theme.
+`scripts/render-dmg-background.mjs` renders it with the skill's own fonts to `dmg-background.png` and `dmg-background@2x.png`, which the disk image joins into one Retina picture.
 
 ## ICONOGRAPHY
 - **Icon set:** [Lucide](https://lucide.dev) via CDN (`lucide` UMD), stroke 1.5, sized 14–18px, colored `currentColor`.
@@ -353,41 +231,33 @@ The artwork source is `packaging/build/dmg-background.svg`, with literal colors 
   A Mac shows `assets/app-icon.svg`: the same console on a cream tile, 74% of its width.
   The source is a square 1024 base; `scripts/render-app-icon.mjs` scales it into an 824px rounded body (185px radius) with a 100px transparent margin. macOS 12–15 draw the supplied shape; macOS 26 normalizes it with the system squircle.
   Do not depend on the system mask to shape the legacy icon.
-  The phone apps still carry the original project's icon.
   Android's adaptive icon keeps its proportions with the tile filling the 72 dp a mask shows, so the mark stays whole in every launcher's shape; a themed icon is the mark alone in the launcher's one color, its two rings and dots alike.
-- The first mate and crewmate structures are canvas-rendered, never SVG icons.
+- The GM and the helpers are drawn as pictures on the board, never as icons of the set.
 - **Wordmark:** "HeyGM" in Pixelify Sans, beside the console.
 
 ## Index
-- `styles.css` → `tokens/` (colors, typography, spacing, effects, fonts)
-- `components/core/` — Blocks (the bar of every install, download and update), Button, IconButton, Input, Switch, ViewControls (the bar of a view that zooms and drags), GroupedPills, SelectGroup, Badge, KeyCap, StatusDot, InfoMark (what a setting's few words leave out, on rest), RowMenu, and CommandSearch, ConsentDialog (the one dialog that asks before something is shared or charged), KeyboardSettings, NextKeysHint (the next keys after a two-key shortcut's first), KeyReminder (an action's key after a mouse click on it), PanelsSettings, ProjectsPicker (which projects a setting applies to), SettingsTabs, TabStrip (a hairline row of tabs over the panel it switches), ProjectFocus (the top bar's project pill), TaskKey, the rule for every task key the app shows, TaskPriorityMark, the chevron beside it on urgent, high and low work, SupportedChoices, the rule that a picker lists every supported choice with what it needs, and ProviderSettings, one control for a setting each provider takes its own way, with a note where one does not (prompt pages only)
-- `components/mate/` — Firstmate (4D character), Crewmate (3D mini), CrewStrip
-- `components/voice/` — VoiceInput (idle ↔ recording states, and the call with the first mate: the Call button, its row and the top bar's chip)
-- `components/cards/` — ResponseCard, CardStack, TaskRecord (the record card's body), TaskCrewmate (a task's Crewmate tab: its crewmate's session as a transcript, and a prompt that steers it), TaskBrowser (a task's own browser on the stage), PanelCard (one of a panel's cards on the stack)
-- `components/now/` — NowPanel (the right rail's now panel: rows, group headers, the counts line)
-- `components/knowledge/` — KnowledgeBrowser: the Knowledge panel and its browser, a 3D concept graph, Concepts and Findings, and one inspector (all builds; prompt page only)
-- `components/panel/` — the five panel primitives every side panel is built from (`Panel.prompt.md`): Row, FeedLine, MicroLabel, Empty, Disclosure
-- `components/quota/` — QuotaMeter, QuotaMicroMeter, SubscriptionCard, SlotBadge
-- `components/devices/` — DevicesTab, JoinAnotherMac, SetUpThere, RemoteControl, AddAMac, SignInOnAMac, RunsOn, FinishSetup: Your devices, controlling the first mate from another computer, running its work there, and finishing a computer's setup (prompt pages only)
-- `components/machines/` — MachineRow, a device's row in Your devices
-- `components/usage/` — UsageTab: Settings → Usage, the fleet's recorded model usage in tokens or estimated dollars (prompt page only)
-- `copy/` — the vocabulary: the words the app says and never says (`Vocabulary.prompt.md`)
-- `components/viz/` — how a figure should look to belong in the app (`Viz.prompt.md`): scaling, token color, state-color semantics, type, weight, motion.
-  No prescribed shapes and no helper — a card body hand-writes its SVG.
-- `ui_kits/firstmate/` — full app screens (null state, listening, working w/ card stack, and Settings: General, Appearance, Projects, Intelligence, Devices)
-- `guidelines/` — foundation specimen cards (including card-body markdown)
-- `SKILL.md` — agent skill entry point
+- `SKILL.md`: where an AI helper starts.
+- `tokens/`: colors, typography, spacing, effects, fonts and the rails' width, as CSS.
+  The app's copy is `src/renderer/src/design/tokens/`, and `look/apply-look.mjs` writes a new look into both.
+- `_adherence.oxlintrc.json`: the checks that keep raw colors, raw sizes and made-up props out of the app's code.
+- `copy/`: the Vocabulary and one glossary for each language.
+- `assets/`: the fonts and the app icon.
+- `components/gm/`: Gm, Helper, ActivityFeed.
+- `components/game/`: GameScreens (New Game, the Roadmap, a step, a question, the cost), EditorsAndStory, GameParts (the parts an editor is built from).
+- `components/cards/`: ResponseCard, CardStack, CardThread, Conversation, TaskRecord, TaskHelper (a helper's own session), TaskBrowser, PictureViewer, FileViewer, SharePanel, PanelCard.
+- `components/voice/`: VoiceInput, the message box and a call.
+- `components/now/`: NowPanel (Tasks) and TaskBoard.
+- `components/panel/`: Panel, the pieces every panel is made of, and where a panel stands.
+- `components/core/`: the controls, such as Button, IconButton, Input, Switch, GroupedPills, SelectGroup, TabStrip, RowMenu, KeyCap, StatusDot, Badge, InfoMark, WordCard, Blocks, ViewControls and QuestionSheet; and the pieces around them, such as SettingsTabs, CommandSearch, ConsentDialog, UpdatePanel, TaskKey and ProjectFocus.
+- `components/devices/` and `components/machines/`: the person's other computers and phones.
+- `components/projects/`, `components/integrations/` and `components/secrets/`: Your games, connections, and keys and sign-ins.
+- `components/quota/` and `components/usage/`: AI accounts, models for jobs, and what was used.
+- `components/knowledge/`: KnowledgeBrowser.
+- `components/viz/`: how a drawing belongs in the app.
 
-## Intentional additions
-From-scratch system (no source inventory), so the component set was authored to the product brief.
-KeyCap exists because keybinds are a first-class UI concept here.
-
-## Offline completeness
-This package is fully self-contained; nothing loads from a CDN at runtime.
+## Fonts
 - Fonts: Pixelify Sans, Handjet, Onest, JetBrains Mono and the phones' Space Grotesk as woff2 binaries are vendored in `assets/fonts/` (SIL Open Font License 1.1); `tokens/fonts.css` declares local `@font-face` rules.
+  "HeyGM Signs" (Inter, Noto Sans Symbols 2, Noto Sans Math) stands after every face and draws the arrows, key pictures and other signs a face lacks, so a new sign is added there before it is used (`docs/fonts.md`, "Signs").
   Pixelify Sans is our changed copy: its C, B and 2 are redrawn, since they read as O, 8 and S. Regeneration instructions are in the header of that file.
-- Mock runtime: the click-through pages (`ui_kits/`, `components/*.card.html`) load React 18.3.1, ReactDOM, and Babel standalone 7.29.0 from `vendor/` (verified against the upstream SRI hashes).
-  This runtime is for the mock only - production code bundles its own dependencies.
-  The app mock and the quota and voice cards load components the prebuilt `_ds_bundle.js` carries stale from their sources, which the browser reads only over HTTP, so serve the skill directory rather than opening those pages from disk.
 - Icons: components draw their icons inline; nothing loads Lucide at runtime.
   Production code should depend on the `lucide-react` npm package (bundled at build time), never the CDN.

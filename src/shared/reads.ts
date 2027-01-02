@@ -396,7 +396,7 @@ export const readCatalog = {
     invalidate: { pollMs: 60_000 },
     // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
     description:
-      "The host the usage report sends every model's work to, from a company's Claude Code reporting setup; claudeOnly, set only by older builds, when only Claude's own records go there; null when no host is known, which includes Claude's own client reporting straight to a company setup this app cannot read; connection is the host of the reporting connection the person added in Settings → Intelligence, which gets the same work too; connectionRefusal is why that connection's last send did not get through (unreachable, secure-connection or refused), until a send does or the person saves it again.",
+      "The host the usage report sends every model's work to, from a company's Claude Code reporting setup; claudeOnly, set only by older builds, when only Claude's own records go there; null when no host is known, which includes Claude's own client reporting straight to a company setup this app cannot read; connection is the host of the reporting connection the person added in Settings → AI and spending, which gets the same work too; connectionRefusal is why that connection's last send did not get through (unreachable, secure-connection or refused), until a send does or the person saves it again.",
   }),
   "usage.tasks": entry({
     channel: "inf:usage:tasks",
@@ -448,7 +448,7 @@ export const readCatalog = {
     invalidate: { pollMs: WRAPPED_POLL_MS },
     // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
     description:
-      "What the crew did over a period (this year, the last 30 days or all time), counts and measures only: tasks finished, changes merged, decisions the captain made and how many kept or changed the recommended choice, the weekday with most tasks finished, each model's whole-percent share of crew time, tokens, the estimated dollars Usage shows, estimated crew time, the most tasks working at once, the longest run of days with a finished task, and tasks finished each day. A number with nothing recorded is absent.",
+      "What the helpers did over a period (this year, the last 30 days or all time), counts and measures only: tasks finished, changes merged, decisions the user made and how many kept or changed the recommended choice, the weekday with most tasks finished, each model's whole-percent share of helper time, tokens, the estimated dollars Usage shows, estimated helper time, the most tasks working at once, the longest run of days with a finished task, and tasks finished each day. A number with nothing recorded is absent.",
   }),
   // The captain's own panels, as the app has them mounted right now
   // (talk-to-personalize Step 5). Observe's Panels group: not a session -
@@ -581,7 +581,7 @@ export const readCatalog = {
           event.type === "tool_end") &&
           event.taskId === args.id),
     },
-    description: "One task in full: goal, the captain's words, graph, report, timeline, delivery.",
+    description: "One task in full: goal, the user's words, graph, report, timeline, delivery.",
   }),
   // The task card's Crewmate tab (docs/task-card-tabs.md, "The Crewmate
   // tab"): the crewmate's sessions as a transcript, re-read when the task
@@ -608,7 +608,7 @@ export const readCatalog = {
         (current as CrewTranscript).revision === (next as CrewTranscript).revision,
     },
     description:
-      "One task's crewmate session as a transcript: its words, calls, blocks and what it was told.",
+      "One task's helper session as a transcript: its words, calls, blocks and what it was told.",
   }),
   // What the crewmate is writing in its running turn, before its session holds it.
   "tasks.crewmate.live": entry({
@@ -621,7 +621,7 @@ export const readCatalog = {
         (current as CrewLive).text === (next as CrewLive).text &&
         (current as CrewLive).since === (next as CrewLive).since,
     },
-    description: "What one task's crewmate is writing in its running turn, and since when.",
+    description: "What one task's helper is writing in its running turn, and since when.",
   }),
   // Typed text finds closed work the board no longer lists (FI3-579 piece
   // 3). Re-read when the board changes, so a dropped task appears at once.
@@ -780,10 +780,9 @@ export const readCatalog = {
     args: noArgs,
     toRequest: () => [],
     invalidate: { valueFromPush: "inf:shell:preferences" },
-    description:
-      "The theme, the rail layout, and the panels switch the host applies for the captain.",
+    description: "The theme, the rail layout, and the panels switch the host applies for the user.",
   }),
-  // The app settings a panel may read (primitives/live-reads.md,
+  // The app settings a panel may read (docs/primitives/live-reads.md,
   // "settings.current"): each named action catalog line's panel value, and
   // never a line without one. A look change pushes the whole preferences;
   // every other catalog change leaves a `personalized` line.

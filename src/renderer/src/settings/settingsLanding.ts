@@ -6,7 +6,7 @@ import { motionToken } from "../design/motion";
 
 /**
  * Landing on one Settings row (docs/card-authoring.md, "Actions and effects";
- * primitives/app-actions.md, "Pointing"): a card's button, the first mate's
+ * docs/primitives/app-actions.md, "Pointing"): a card's button, the first mate's
  * `show-settings` or a panel's `point.openSettings` names a section and a row
  * the shared list holds (`src/shared/settingsPlaces.ts`), and Settings opens
  * that section, scrolls the row into view, rings its control and marks the

@@ -43,16 +43,25 @@ export function RowKeptLine({ kind }: { kind: "app" | "runbook" }) {
       data-panels-kept={kind}
       role="status"
       style={{
-        marginInlineStart: "auto",
+        // Its button keeps its whole width on a narrow row; its words give way.
+        flex: "1 0 auto",
         display: "flex",
         alignItems: "center",
         gap: "var(--space-2)",
-        minWidth: 0,
         fontSize: "var(--text-sm)",
         color: "var(--fg-3)",
       }}
     >
-      <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+      <span
+        style={{
+          flex: "1 1 0",
+          width: 0,
+          textAlign: "end",
+          whiteSpace: "nowrap",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+        }}
+      >
         {kind === "app" ? m.settingsPanelsAppOnlyHides() : m.settingsPanelsRunbookOnly()}
       </span>
       {kind === "runbook" && (

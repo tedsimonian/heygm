@@ -66,7 +66,7 @@ test("the approved crew camera pans, zooms at the pointer and returns to the who
     if (!bare) throw new Error("The camera's room shows no bare stage");
     await page.mouse.move(bare.x, bare.y);
     await nextFrame(page);
-    expect(await crewInspecting(page), "The chosen bare stage is on a crewmate").toBeNull();
+    expect(await crewInspecting(page), "The chosen bare stage is on a helper").toBeNull();
     await page.mouse.dblclick(bare.x, bare.y);
     await expect.poll(async () => (await center()).scale).toBeGreaterThan(rest.scale * 1.2);
     await page.getByRole("button", { name: "Reset view", exact: true }).click();
@@ -121,7 +121,7 @@ test("the approved crew camera pans, zooms at the pointer and returns to the who
         y > room.height / 5 &&
         y < (room.height * 4) / 5,
     );
-    if (!glyph?.id) throw new Error("No painted crewmate is in the zoomed room");
+    if (!glyph?.id) throw new Error("No painted helper is in the zoomed room");
     const mask = await page.addStyleTag({
       content: "[data-crew-model-name] { pointer-events: none !important; }",
     });

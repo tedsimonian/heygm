@@ -223,7 +223,7 @@ const KEPT_MERGE: MergeAuthorization = {
     owner: "example",
     name: "settings",
     prNumber: 41,
-    branch: "inf/settings-page",
+    branch: "heygm/settings-page",
     delivery: "direct-pr",
     method: "squash",
   },
@@ -869,7 +869,7 @@ describe("the first mate hears how many more pictures came", () => {
     await tickFirstmate();
     expect(h.session.promptImages[0]).toEqual(nine.slice(0, 4));
     expect(h.session.prompts[0]).toContain(
-      "[First mate: 5 more pictures came with this message than reached you. If the ask needs them, start or steer a crewmate from this message; it gets every picture. Do not ask for them again.]",
+      "[GM: 5 more pictures came with this message than reached you. If the ask needs them, start or steer a helper from this message; it gets every picture. Do not ask for them again.]",
     );
     // The ask keeps all nine, which a crewmate started or steered from it gets.
     const [ask] = h.tasks.capture.listAsks();

@@ -132,7 +132,7 @@ test("a crewmate's card opens the account's reader sheet filled in, and only Run
   // with the crewmate's command in its field and focus on it; nothing is set.
   await pressCard();
   await expect
-    .element(page.getByRole("tab", { name: "Intelligence", exact: true, selected: true }))
+    .element(page.getByRole("tab", { name: "AI and spending", exact: true, selected: true }))
     .toBeVisible();
   expect(document.activeElement).toBe(field());
   expect(bridge.requests("inf:accounts:allowance-reader")).toEqual([]);

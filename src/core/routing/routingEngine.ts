@@ -440,7 +440,7 @@ function readingFact(
 export function route(input: RoutingInput): RoutingDecision {
   const bucket = input.bucket ?? "medium";
   const reasons: string[] = [
-    input.bucket ? `bucket ${bucket} (the first mate's judgment)` : `bucket ${bucket} (default)`,
+    input.bucket ? `bucket ${bucket} (the GM's judgment)` : `bucket ${bucket} (default)`,
   ];
 
   const availableKeys = new Set(input.available.map((m) => `${m.provider}/${m.id}`));

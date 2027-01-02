@@ -305,7 +305,7 @@ export class CardEmits {
     const write = input.actions.find((action) => action.effect?.kind === "request_write");
     if (write && (context.author !== "crewmate" || !context.taskId)) {
       throw new Error(
-        `Action "${write.id}" asks to send a crewmate's write, which only that crewmate's card may.`,
+        `Action "${write.id}" asks to send a helper's write, which only that helper's card may.`,
       );
     }
     input = this.putOffsChecked(input, context.taskId);
@@ -342,7 +342,7 @@ export class CardEmits {
       throw new LocalMergeConflict(clash);
     if (context.author === "firstmate" && task?.delivery?.presentation && !ready && ownMerge) {
       throw new Error(
-        `Task ${task.id}'s saved change story is not published at its newest revision, so a merge button cannot carry it yet. Steer the crewmate to publish its story, or to emit its own merge card. The card is unchanged.`,
+        `Task ${task.id}'s saved change story is not published at its newest revision, so a merge button cannot carry it yet. Steer the helper to publish its story, or to emit its own merge card. The card is unchanged.`,
       );
     }
     // A crewmate's review link is the host's own (`emitCrewmateCard`); the
@@ -432,7 +432,7 @@ export class CardEmits {
       const waiting = this.host.cardStore.awaitingAuthor(resolved);
       if (waiting && !answer) {
         throw new Error(
-          `Card refused: the captain's reply under card "${resolved}" waits on your answer, and a revision alone does not give it. Call ${appTool("emit_card")} again with the same id and the same card plus reply: one to three sentences answering them and saying what you changed on the card and under which heading, with answers_message naming their message when it answers it. The card and its thread are unchanged.`,
+          `Card refused: the user's reply under card "${resolved}" waits on your answer, and a revision alone does not give it. Call ${appTool("emit_card")} again with the same id and the same card plus reply: one to three sentences answering them and saying what you changed on the card and under which heading, with answers_message naming their message when it answers it. The card and its thread are unchanged.`,
         );
       }
       if (answer && answer.length > CARD_REPLY_MAX_CHARS) {
@@ -459,7 +459,7 @@ export class CardEmits {
         named.facts.answersMessage !== asked.id
       ) {
         throw new Error(
-          `Card refused: the captain's message ${asked.id} under card "${resolved}" waits on your answer, and this reply does not name it, so the card would keep showing them the version they replied under. Call ${appTool("emit_card")} again with the same id and the same card plus answers_message ${asked.id} when the reply answers them, or interim true when it is a progress note and you answer later. The card and its thread are unchanged.`,
+          `Card refused: the user's message ${asked.id} under card "${resolved}" waits on your answer, and this reply does not name it, so the card would keep showing them the version they replied under. Call ${appTool("emit_card")} again with the same id and the same card plus answers_message ${asked.id} when the reply answers them, or interim true when it is a progress note and you answer later. The card and its thread are unchanged.`,
         );
       }
       const revised = buildEmittedCard(resolved, input, context, existing.createdAt);
@@ -476,7 +476,7 @@ export class CardEmits {
       // answer would otherwise follow it with no word on what it changed.
       if (changed && !answer && this.stack.stage.of(existing).answering) {
         throw new Error(
-          `Card refused: you answered the captain's reply under card "${resolved}" in this turn, and this revision changes the card again without saying how. Call ${appTool("emit_card")} again with the same id and the same card plus reply: one to three sentences saying what you changed on the card and under which heading. The card and its thread are unchanged.`,
+          `Card refused: you answered the user's reply under card "${resolved}" in this turn, and this revision changes the card again without saying how. Call ${appTool("emit_card")} again with the same id and the same card plus reply: one to three sentences saying what you changed on the card and under which heading. The card and its thread are unchanged.`,
         );
       }
       // A card off the stage stays off it; one on it keeps showing what it
@@ -573,7 +573,7 @@ export class CardEmits {
         : [];
     if (waiting.length > 0) {
       throw new Error(
-        `Card refused: reply answers the captain's reply under ${waitingCardWords(waiting)}, and ${stableId ? `id "${stableId}" names a new card` : "a card without that card's id is a new card"}, so that answer would be lost. Revise that card under its own id carrying this reply, or answer it with ${appTool("reply")} on its card_id and emit this card without reply. Nothing was shown.`,
+        `Card refused: reply answers the user's reply under ${waitingCardWords(waiting)}, and ${stableId ? `id "${stableId}" names a new card` : "a card without that card's id is a new card"}, so that answer would be lost. Revise that card under its own id carrying this reply, or answer it with ${appTool("reply")} on its card_id and emit this card without reply. Nothing was shown.`,
       );
     }
     const id = resolved && !this.stack.cards.has(resolved) ? resolved : context.mintId();
@@ -693,10 +693,10 @@ export class CardEmits {
     const now =
       author === "firstmate"
         ? `${seatTool("update_task")} raise_put_off on its task brings it back now`
-        : "report their words with needs_firstmate and the first mate brings it back now";
+        : "report their words with needs_firstmate and the GM brings it back now";
     // i18n-exempt: a refusal served only to the author's model
     throw new Error(
-      `Card refused: card "${id}" ("${title}") is put off, and it comes back by itself at its moment with its own body and choices. Nothing was shown. Only when the captain asks to see it sooner, ${now}; anything new for them goes on a card of its own, with an id and title of its own.`,
+      `Card refused: card "${id}" ("${title}") is put off, and it comes back by itself at its moment with its own body and choices. Nothing was shown. Only when the user asks to see it sooner, ${now}; anything new for them goes on a card of its own, with an id and title of its own.`,
     );
   }
 
@@ -722,7 +722,7 @@ export class CardEmits {
     if (read && past.actions.length === 0 && (past.ending.by ?? "captain") === "captain") {
       if (this.renewingValidationQuestion(past)) return;
       throw new Error(
-        `Card refused: the captain closed your note "${id}" ("${past.title}"), so it stays closed and nothing was shown. Their close is their read of it, and a closed note is never raised again. When nothing is left, ${appTool("report")} finished. Only something new that they must see goes on a new card, with an id and title of its own.`,
+        `Card refused: the user closed your note "${id}" ("${past.title}"), so it stays closed and nothing was shown. Their close is their read of it, and a closed note is never raised again. When nothing is left, ${appTool("report")} finished. Only something new that they must see goes on a new card, with an id and title of its own.`,
       );
     }
     if (!chosenByCaptain(past)) return;
@@ -733,12 +733,12 @@ export class CardEmits {
         ? ` Their answers to the card's questions:\n${cardAnswerLines(past.answers).join("\n")}`
         : "";
       throw new Error(
-        `Card refused: the captain already answered card "${id}" ("${past.title}") by choosing ${choice}, and that answer has not reached you yet, so this revision was written without it.${answers} Act on that answer; it also reaches you as its own message. The card stays closed.`,
+        `Card refused: the user already answered card "${id}" ("${past.title}") by choosing ${choice}, and that answer has not reached you yet, so this revision was written without it.${answers} Act on that answer; it also reaches you as its own message. The card stays closed.`,
       );
     }
     if (input.actions.length > 0) {
       throw new Error(
-        `Card refused: the captain already answered card "${id}" ("${past.title}") by choosing ${choice}, so a card with actions under its id would ask them that question again. Ask a new question on a new card, without this id and under a title of its own; a revision without actions, which only tells them something, shows as a note. The card stays closed.`,
+        `Card refused: the user already answered card "${id}" ("${past.title}") by choosing ${choice}, so a card with actions under its id would ask them that question again. Ask a new question on a new card, without this id and under a title of its own; a revision without actions, which only tells them something, shows as a note. The card stays closed.`,
       );
     }
   }
@@ -788,7 +788,6 @@ export function buildEmittedCard(
         ...(danger ? { danger: true } : {}),
         ...(action.declines ? { declines: true as const } : {}),
         ...(action.care ? { care: action.care } : {}),
-        ...(action.confirmDiscard ? { confirmDiscard: true as const } : {}),
         ...(action.critique ? { critique: true as const } : {}),
         ...(action.until ? { until: action.until } : {}),
       };

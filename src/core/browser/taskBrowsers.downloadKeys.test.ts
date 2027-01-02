@@ -189,9 +189,9 @@ describe('a key in a download (docs/task-browser.md, "A key in a download")', ()
     const [whole] = await keepCardFiles([copy], root);
     expect(whole?.name).toBe("keys.csv");
     expect(readFileSync(whole?.path as string, "utf8")).toBe(FILE);
-    writeFileSync(copy, "the crewmate's own table\n");
+    writeFileSync(copy, "the helper's own table\n");
     const [changed] = await keepCardFiles([copy], root);
-    expect(readFileSync(changed?.path as string, "utf8")).toBe("the crewmate's own table\n");
+    expect(readFileSync(changed?.path as string, "utf8")).toBe("the helper's own table\n");
   });
 
   it("never saves over a kept file, though its copy is gone", async () => {

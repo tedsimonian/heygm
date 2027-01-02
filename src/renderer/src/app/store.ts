@@ -37,6 +37,7 @@ import { readCardsAgain } from "./cardsReadAgain";
 import { type ComposerSlice, composerSlice, mainInputHeld, mainSendWaits } from "./composer";
 import { keepWordsByFirstMate } from "./firstMateWords";
 import { followPolicy } from "./followPolicy";
+import { keepReplies, mirrorReplyDrafts } from "./keptReplies";
 import { followOverlayLending } from "./lendDraft";
 import { conversationFocus, projectFocus } from "./projectFocus";
 import { mirrorReviewModelPicks } from "./reviewModelPicks";
@@ -565,8 +566,10 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     window.heygm.cards.onThread((thread) => get().applyThread(thread.cardId, thread.messages));
     // Each open card's unsent draft follows every window (./cardDrafts.ts).
     startCardDrafts(get, set, useShellStore.subscribe);
-    // The message box's words stay with the first mate they were typed for (./firstMateWords.ts).
+    // The message box's message stays with the first mate it was typed for, and outlives
+    // a close (./firstMateWords.ts), as every reply's pastes, files and pictures do (./keptReplies.ts).
     keepWordsByFirstMate(get, set, useShellStore.subscribe);
+    keepReplies(get, set, useShellStore.subscribe);
     // The card overlay's message box borrows the main message and gives it back (./lendDraft.ts).
     followOverlayLending(get, set);
     // A click on a card's notification brings that card to the front, here or
@@ -743,7 +746,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     if (event.type === "past_card_shown") get().openPastCard(event.cardId);
     if (event.type === "open_card_shown") get().focusCard(event.cardId);
     // The first mate's show-task and show-settings point as a panel's
-    // `point.openRecord` and `point.openSettings` do (primitives/app-actions.md).
+    // `point.openRecord` and `point.openSettings` do (docs/primitives/app-actions.md).
     if (event.type === "task_record_shown") {
       beginPointing();
       if (get().view !== "home") get().setView("home");
@@ -878,6 +881,10 @@ export const useShellStore = create<ShellState>()((set, get) => ({
 // every retirement the shell makes (./savedCardAnswers.ts, INF-2710).
 useShellStore.subscribe((state, previous) =>
   mirrorCardAnswers(state.cardAnswers, previous.cardAnswers),
+);
+// So do the words of its reply, and of a line to a helper (./keptReplies.ts).
+useShellStore.subscribe((state, previous) =>
+  mirrorReplyDrafts(state.replyDrafts, previous.replyDrafts),
 );
 useShellStore.subscribe((state, previous) =>
   mirrorReviewModelPicks(state.reviewModelPicks, previous.reviewModelPicks),

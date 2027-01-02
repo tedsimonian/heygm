@@ -314,7 +314,7 @@ describe("the rows Set by your organization for the update channel and runbooks"
     expect(shipped({ updateChannel: "alpha" }, null)).toEqual([
       [
         "policy-updateChannel",
-        `Update channel${m.settingsPolicyUpdateChannelAlpha()}${m.settingsPolicyFrom({ sources: m.settingsPolicySourceProfile() })}Alpha`,
+        `Update channel${m.settingsPolicyUpdateChannelAlpha()}${m.settingsPolicyFrom({ sources: m.settingsPolicySourceProfile() })}Beta`,
       ],
     ]);
   });

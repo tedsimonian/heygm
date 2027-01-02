@@ -39,6 +39,8 @@ import { frameServedInput, type ServedSegmentInput } from "../src/shared/servedF
 import { claudeCrewTwin, crewSessionsDir, crewTwinTime, piCrewTwin } from "./helpers/crewTwins.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
+const ANTHROPIC_KEY = ["sk-ant-api03", "LIVEKEYLIVEKEYLIVEKEY"].join("-");
+
 /**
  * WI-19: the replay harness over the committed captain-session fixtures.
  * The engine runs the real FirstmateAgent and CrewSupervisor over recorded
@@ -144,7 +146,7 @@ describe("the fixtures replay against the current code", () => {
     const sources = fixture("sep14");
     const recorded = readFirstmateRecording(sources.orchestratorFiles).captain;
     const last = recorded.find((turn) => turn.user === "who sets delivered?");
-    if (!last) throw new Error("sep14 is missing the captain turn that arrived during a drain");
+    if (!last) throw new Error("sep14 is missing the user turn that arrived during a drain");
     const to = last.at + 30_000;
     const report = await replaySession({ ...sources, window: { from: null, to } });
     expect(report.details.captain_turn_order).toEqual(
@@ -1229,7 +1231,7 @@ describe("the CLI", () => {
             content: [
               {
                 type: "text",
-                text: "[fm-op] context (not the user)\nquota: none\n\n[user]\nuse sk-ant-api03-LIVEKEYLIVEKEYLIVEKEY now",
+                text: `[fm-op] context (not the user)\nquota: none\n\n[user]\nuse ${ANTHROPIC_KEY} now`,
               },
               { type: "image", mimeType: "image/png", data: "iVBORw0KGgoAAAANSUhEUg" },
             ],
@@ -1243,7 +1245,7 @@ describe("the CLI", () => {
         captain_asks: [
           {
             id: "a1",
-            text: "token sk-ant-api03-LIVEKEYLIVEKEYLIVEKEY",
+            text: `token ${ANTHROPIC_KEY}`,
             images_json: '[{"data":"x"}]',
           },
         ],
@@ -1252,7 +1254,7 @@ describe("the CLI", () => {
             id: 1,
             card_id: "card-fm-1-a1b2c3",
             who: "captain",
-            text: "use sk-ant-api03-LIVEKEYLIVEKEYLIVEKEY for it",
+            text: `use ${ANTHROPIC_KEY} for it`,
             at: Date.parse("2026-09-14T00:00:02.000Z"),
           },
         ],
@@ -1518,7 +1520,7 @@ describe("a Claude-served crewmate's record (the session contract's step 6)", ()
           title: "Plan: solid cards",
           body: "<p>Plan.</p>",
         }),
-        queued("s1", 5, "The captain replied in the thread on your card.", "prompt"),
+        queued("s1", 5, "The user replied in the thread on your card.", "prompt"),
         call("a3", 6, "mcp__firstmate__report", { text: "Revised." }),
       ]
         .map((entry) => JSON.stringify(entry))

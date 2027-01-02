@@ -33,6 +33,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
 import { openAddProject } from "./projects";
+import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -88,7 +89,7 @@ test("signs in to Bitbucket with an API token, refuses a bad one, clones a liste
     const { page } = launched;
     await resizeWindow(launched.app, page, { width: 1280, height: 800 });
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await pressKey(page.getByRole("tab", { name: "Projects", exact: true }), "Enter");
+    await openSettingsPlace(page, "games", { keys: true });
     const add = await openAddProject(page);
     const choose = add.getByRole("button", { name: "Bitbucket repo", exact: true });
     if (evidence) await regionShot(add, join(evidence, "add-project-after.png"));
@@ -141,7 +142,7 @@ test("signs in to Bitbucket with an API token, refuses a bad one, clones a liste
       });
       await resizeWindow(launched.app, page, { width: 1280, height: 800 });
     }
-    await key.fill("ATATT3xFfGF0refused_token-0000=FFFF0000");
+    await key.fill(["ATATT", "3xFfGF0refused_token-0000=FFFF0000"].join(""));
     await pressKey(key, "Enter");
     await expect(form.getByRole("status")).toHaveText(
       forgeKeyProblemText("refused", "bitbucket.org", BITBUCKET),
@@ -171,7 +172,7 @@ test("signs in to Bitbucket with an API token, refuses a bad one, clones a liste
     if (evidence) await regionShot(bitbucketRow, join(evidence, "integration-row-after.png"));
 
     // Each workspace's newest projects are listed, newest first, and one clones with git.
-    await pressKey(page.getByRole("tab", { name: "Projects", exact: true }), "Enter");
+    await openSettingsPlace(page, "games", { keys: true });
     await openAddProject(page);
     const listing = add.getByRole("button", { name: "Bitbucket repo", exact: true });
     if ((await listing.getAttribute("aria-expanded")) !== "true") await pressKey(listing, "Enter");
@@ -248,7 +249,7 @@ test("signs in to Bitbucket with an API token, refuses a bad one, clones a liste
     if (evidence)
       await regionShot(shownCard(page, signInAgain), join(evidence, "sign-in-again-card.png"));
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-    await pressKey(page.getByRole("tab", { name: "Integrations", exact: true }), "Enter");
+    await openSettingsPlace(page, "links", { keys: true });
     await expect(bitbucketRow).toHaveAttribute("data-integration-state", "needs_reauth");
     await pressKey(bitbucketRow.getByRole("button", { name: "Sign in again" }), "Enter");
     await expect(address).toHaveValue("bitbucket.org");

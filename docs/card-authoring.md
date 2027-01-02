@@ -95,7 +95,7 @@ The effects an agent may declare:
 | effect | what the host does |
 |---|---|
 | `{ kind: "settle", mode: "merge" }` | Settles the card's task by the repository's delivery posture: on a direct-pr repository it re-checks every check on the proposed change's head, puts the change in where the project lives - merges the pull request on GitHub, fast-forwards the default branch onto the sent-up working copy on a plain Git host, never forced (`docs/forge.md`) - and only then removes the task worktree; on a local-only repository it merges the task branch into the current checkout and removes the worktree. The agent never learns which - one effect, one button, labelled "Merge the pull request" or "Add it to the game" by the posture the brief named ("Merge in the next batch" on batched pull requests, whose click puts the change in line for its next batch), and, where a click keeps the captain's approval (`docs/delivery-rigor.md`, "A kept merge approval"), "Merge when checks pass" while checks are pending or unreadable, and "Merge after fixing errors" when checks fail, unless the captain's override passes the checks at the card's version. |
-| `{ kind: "settle", mode: "discard" }` | Discard drops the task without merging. On a merge card, the app asks for confirmation first. The app saves unmerged work on the task's kept ref (`refs/heygm/kept/<task-id>`) before removing the working copy. |
+| `{ kind: "settle", mode: "discard" }` | Discard drops the task without merging. On every card, whoever wrote it, the button reads Discard and its first press asks for confirmation; nothing runs until the second. The app saves unmerged work on the task's kept ref (`refs/heygm/kept/<task-id>`) before removing the working copy. |
 | `{ kind: "open", target: "settings" \| "subscriptions" \| "projects", sign_in?, section?, item? }` | The shell opens Settings on that section. `sign_in` names the host whose sign-in Settings -> Projects starts on arrival (github.com's lands on Settings -> Integrations, which owns it, `docs/integrations.md`), exactly as a "Not signed in to <host>" refusal's way names it (contract v4.9), so the code is already on screen. `section` and `item`, with target `settings`, name one row from the shared list of places (`src/shared/settingsPlaces.ts`), such as `integrations` and `inbox` for the HeyGM command switch: the button's label on rest and focus names it ("Settings › Integrations › HeyGM command"), and its press opens that section with the row in view, its control focused with the ring and the row marked until focus or a press leaves it. The host refuses a section or row the list lacks and names the ones it holds; a listed row this window does not draw, such as Show in dock away from a Mac, opens its section with one line saying this computer has no such setting. |
 
 A settle effect needs the card's `task_id`.
@@ -127,7 +127,13 @@ The crewmate is told to declare no labels, so its `emit_card` schema asks for no
 The first mate's schema still asks every action for a label, because no host words its buttons.
 
 Two things the host deliberately does not take over.
-The host marks only the Discard it adds beside Merge with `confirmDiscard: true` on the action, not `confirm` on the effect.
+The host marks every discard with `confirmDiscard: true` on the action,
+not `confirm` on the effect:
+the one it adds beside Merge,
+a crewmate's,
+the first mate's and the stuck-task card's (`discardsAsk` in `src/shared/cards.ts`,
+applied as a card is written and as a saved one is read).
+The mark also words the button Discard in place of the label its author gave.
 On desktop and both phone apps the first press asks inline, including a choice shortcut or a pick from the swipe menu.
 Cancel takes focus and sends nothing; only the second Discard sends the choice, which drops the task and saves unmerged work on the task's kept ref.
 Only the first mate's own `settle_task` discard needs `confirm: true` to bypass the `unlanded-work` refusal.
@@ -135,6 +141,7 @@ And a non-settle action the author declared - its own deferral, a question it wa
 
 There is still no keep button; putting this merge card aside starts no author turn and keeps the task, working copy and any PR open.
 Clicking a settle action never comes back as a steer: the host runs it and reports the outcome to the first mate, which re-settles or raises a decision when the outcome is a refusal.
+"The shape lint" below names the discards refused before the card goes up.
 Do not put settle effects on intermediate questions, and if a merge card is already open reuse its `emit_card` id so it updates in place.
 
 Cards minted before P1 carried these semantics as reserved action ids (`keep`, `merge-pr`, `land`, `discard`, `open-settings`, ...).
@@ -298,10 +305,10 @@ The strip is at most two parts: the status line, and under it what needs the cap
 
 ## The risk chart
 
-A merge card shows its crewmate's assessment of the change's risk as a radar at the card's top right (FI3-1127's plan, built in FI3-1128).
+A merge card carries its crewmate's assessment of the change's risk (FI3-1127's plan, built in FI3-1128); a past card draws it as a radar at its top right.
 So does the story note of a task that merges on its own, from the same saved story (INF-1219).
 It has seven dimensions, clockwise from the top, each at three levels in words: Blast radius, Behavior, Undo, Evidence, Sensitivity, Novelty and Dependencies (`RISK_WORDS`, `src/shared/risk.ts`).
-There is no overall level anywhere - not on the chart, the strip, the task record or the feed - so nothing sums the seven up: the shape and the dots are the reading.
+The seven ratings stand in Advanced information, and the card shows one warning read from the worst of them ([Short cards and Advanced information](advanced-information.md), "A risky change").
 
 **The declaration.**
 A crewmate's merge card passes `risk`, a top-level `emit_card` parameter whose own description carries every rule, so it reaches a Claude crewmate whole (`docs/claude-client.md`).
@@ -317,7 +324,12 @@ The assessment rides the card (`Card.risk`, `cards.risk_json`) and the task's de
 A self-merging task's story note keeps them the same way; it is the one card with a risk and no actions, which is how the host and the stage know it takes the fact strip (`takesTaskFacts`, `src/shared/cards.ts`).
 
 **The chart.**
-The card's chrome draws it (`RiskChart` in `src/renderer/src/design/cards/`), never the body: 128 px tall, level with the headline's top and flush with the card's content edge, as wide as its labels need (216 px for the seven names), with rings 80 px across (`riskRadarGeometry`).
+A past card's chrome draws it (`RiskChart` in `src/renderer/src/design/cards/`),
+never the body:
+128 px tall,
+level with the headline's top and flush with the card's content edge,
+as wide as its labels need (216 px for the seven names),
+with rings 80 px across (`riskRadarGeometry`).
 Three faint rings and the axes are in the line tokens, the shape of the levels is in the accent, and each dot is in its level's color from the checks: low `--ok`, medium `--warn`, high `--danger`.
 The headline and the revised line give way by the chart's width.
 The body carries the app's spacer at its start (`INSET_SPACER`), floated right and as big as the chart's box over the body, which the stage measures and sends the frame (the bridge's `inset`, as `--inf-inset-width` and `--inf-inset-height`), so Why and What changed flow around the chart.
@@ -345,7 +357,14 @@ The files command’s closed places are refused on that computer, links and othe
 The card carries only the reference (`cardFileSchema`, `src/shared/cardFiles.ts`): the name, size, sha256 and where the copy is, and the home stamps `computer` with the computer the task runs on, never what the crewmate claimed.
 The bytes never ride the card: they move only when the captain clicks Save or View on a computer or presses Open on the iPhone or iPad.
 
-Each file draws one row of host chrome between the body and the buttons (`CardFiles`, `src/renderer/src/cards/CardFiles.tsx`; the design skill's ResponseCard, "Files for the captain"): its name, its size, View for a file the viewer shows (below) and Save, and on a merge card where the file came from.
+Each file draws one row of host chrome between the body and the buttons (`CardFiles`,
+`src/renderer/src/cards/CardFiles.tsx`;
+the design skill's ResponseCard,
+"Files for the person"):
+its name,
+its size,
+View for a file the viewer shows (below) and Save,
+and on a merge card where the file came from.
 Save is never a card action: it answers nothing, runs no effect, and the body's frame never sees it.
 The click asks the window's own process (`inf:cards:save-file`, a host channel), which asks the home for the file a piece of 1 MB at a time (`inf:cards:file`, a `views` read) and saves it into Downloads on the computer whose window was clicked (`saveIntoDownloads`, `src/core/files/downloadsSave.ts`).
 The pieces land in a hidden part file, checked against the card's size and sha256, and only then take a name.
@@ -462,6 +481,12 @@ A refused card is never shown, and the refusal text names the fix:
 - consent: a decision, a preview included, marks an option on every radio or select question the captain may skip (INF-4425): one that is not `required`, arrives unanswered and marks no option `data-inf-recommended` is refused, with the question's name and both fixes - mark the option a skip should send, or add `required` ("Questions in the body" below);
 - consent: a decision, a preview included, ends every radio group, select and group of two or more checkboxes with a Something else row (FI3-1002): one without the row and without `data-inf-options-only` is refused, with the question's name and the row to add ("Something else" below);
 - consent: an action whose id or label reads like a merge or a landing carries a `settle` effect - a "Merge the pull request" button with no effect would run nothing when clicked, which is exactly the Sep 4-5 dogfood failure - and no action from an agent carries the host's own effect;
+- consent:
+  a `settle discard` sits on one button of its own (`discardRefusal`):
+  a card that puts it on more than one button,
+  on a button marked `declines`,
+  or on the default button while its body asks a named question is refused,
+  and the refusal says what passes - no effect on the buttons that send answers or say no;
 - consent, at the crewmate boundary only: a declared merge card has **Why**, **What changed**, **Before**, **After** headings in order; `COMPLETION_CARD_HEADINGS` in `src/shared/cardHeadings.ts` is their shared home, and `bodyHeadings` reads the markup, not mentions in prose; each heading may instead be the catalog's words for it in the language the app speaks (`cardHeadingWhy` and its three siblings, read by `languageCompletionHeadings` in `src/core/prompts/captainLanguage.ts`), and the Before and After picture rule reads those sections too, while a saved story keeps the host's English outline; the refusal names the first missing or misplaced heading and its repair; completion notes follow the standing instruction alone because the host cannot distinguish them from other notes;
 - a product fact (INF-680): a decision, a preview included, that names a control or stages a setting `anything_else` is refused, because that is the answer the words in the app's own field ride with a click ("The card's one field" below);
 - a product fact: measurable figure text that would draw under 11px in the usual 750px column is refused, and the refusal names the repair: a full-width drawing of at most 750 units, or larger type, and a pixel width for a smaller drawing.
@@ -1154,6 +1179,25 @@ The page comes from a tool's answer, never a guess: a task's is the `change` on 
 A number whose page no answer gave stays plain mono, and a title holds no link.
 The frame stylesheet draws a link in mono as every pull request link the app draws (`a.inf-mono`): `--accent`, underlined only while the pointer rests on it, with the focus ring, and a click opens the page through the safe opener above.
 How often recorded cards follow it is scored by hand (`pr_link_share`, `docs/replay-harness.md`), never linted.
+
+## Tabs in a long card
+
+A body that holds a picture or a preview,
+and also asks two or more questions or goes on for more than 60 words after it,
+is long:
+the card draws it one part at a time,
+under up to three tabs named Try it,
+Questions and The long version.
+The frame sorts the body's own top-level parts (`readParts`,
+`src/shared/plugins/framePartsScript.ts`):
+the picture or preview with the words before it is what to try,
+a part with a question and its heading is Questions,
+and the other later words are the long version.
+A body that asks one question at a time keeps its pages instead.
+Nothing in the body is moved, so its scripts and its answers stay as they were.
+The frame tells the window which parts it found and which one shows (`parts` in the bridge's answers), the window draws the tabs (`CardParts`), and a press sends the part back (`showPartInBodies`).
+Until the person opened Questions, the default button reads Go to the questions and opens them, because a suggested option counts as an answer and nobody can agree to a question they never saw.
+A person who reaches a question from the keyboard sees its tab open by itself.
 
 ## Questions in the body
 

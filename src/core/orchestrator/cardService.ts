@@ -10,6 +10,7 @@ import {
   NOTE_DONE_ACTION_ID,
   noteDoneOf,
 } from "@shared/cardLeave";
+import { noteTexts } from "@shared/cardNotes";
 import type { CardPlace, CardPlaces } from "@shared/cardPlace";
 import type { CardRevisionLinks } from "@shared/cards";
 import {
@@ -69,6 +70,7 @@ import {
 } from "./cardThreads";
 import { costCardId } from "./costLimits";
 import { ENDED_STAYS, EndedCards } from "./endedCards";
+import { noteGameWords } from "./gameWords";
 import { HostCardStack } from "./hostCardStack";
 import { withHostAnswerer } from "./hostCards";
 import { PutOffs } from "./putOffs";
@@ -123,7 +125,7 @@ import { StackOrder } from "./stackRanks";
  * action the captain chose. A reply in its thread is not on that record.
  */
 export const WITHDRAWN_UNCHOSEN =
-  "The captain chose none of its actions: its record ends as your withdrawal.";
+  "The user chose none of its actions: its record ends as your withdrawal.";
 
 /**
  * What close_card answers for a card that has already left the stack,
@@ -1010,7 +1012,7 @@ export class CardService {
 
   /**
    * An author explicitly withdraws its own offer: resolve the row, remove
-   * the card from the stack and broadcast. Does not decommission a crewmate.
+   * the card from the stack and broadcast. Does not decommission a helper.
    */
   close(
     cardId: string,
@@ -1039,12 +1041,12 @@ export class CardService {
       // The app's spent-start card takes the captain's words through its own action.
       if (card.author === "host" && card.id.startsWith(SPENT_START_CARD_PREFIX))
         throw new Error(
-          `Card "${id}" is not yours to close: it is the app's spent-start card, which goes by itself once its work starts or the allowance is back. To answer it from the captain's words, use ${seatTool("app_change")} spent-start.`,
+          `Card "${id}" is not yours to close: it is the app's spent-start card, which goes by itself once its work starts or the allowance is back. To answer it from the user's words, use ${seatTool("app_change")} spent-start.`,
         );
       // The app's cost-limit card takes the captain's words through the limit itself.
       if (card.author === "host" && card.taskId && card.id === costCardId(card.taskId))
         throw new Error(
-          `Card "${id}" is not yours to close: it is the app's cost-limit card, which goes once the captain chooses on it or its hold lifts. To answer it from the captain's words, use ${seatTool("update_task")} cost_limit, or ${seatTool("update_task")} override with the cost-limit hold.`,
+          `Card "${id}" is not yours to close: it is the app's cost-limit card, which goes once the user chooses on it or its hold lifts. To answer it from the user's words, use ${seatTool("update_task")} cost_limit, or ${seatTool("update_task")} override with the cost-limit hold.`,
         );
       // Only a card that shows a Decline is ended by one (`appDeclineOf`); the
       // app's own cards are attentions and never take one.
@@ -1052,12 +1054,12 @@ export class CardService {
         appDeclineOf(card) !== undefined || card.actions.some((action) => action.declines);
       throw new Error(
         declines
-          ? `Card "${id}" is not yours to close: only its author withdraws it, and the captain ends a card with Decline or a choice. To pass the captain's words to its author, write on its thread with ${seatTool("emit_card")} under its full id carrying a reply alone, or revise it there with expected_revision; once its task has closed, tell the captain that Decline ends it.`
-          : `Card "${id}" is not yours to close: only its author withdraws it, and the captain ends it with its own buttons; it has no Decline. To pass the captain's words to its author, write on its thread with ${seatTool("emit_card")} under its full id carrying a reply alone, or revise it there with expected_revision.`,
+          ? `Card "${id}" is not yours to close: only its author withdraws it, and the user ends a card with Decline or a choice. To pass the user's words to its author, write on its thread with ${seatTool("emit_card")} under its full id carrying a reply alone, or revise it there with expected_revision; once its task has closed, tell the user that Decline ends it.`
+          : `Card "${id}" is not yours to close: only its author withdraws it, and the user ends it with its own buttons; it has no Decline. To pass the user's words to its author, write on its thread with ${seatTool("emit_card")} under its full id carrying a reply alone, or revise it there with expected_revision.`,
       );
     }
     if (actor.kind === "crewmate" && card.taskId !== actor.taskId) {
-      throw new Error(`Crewmate cannot close card "${id}" (not emitted by this task).`);
+      throw new Error(`Helper cannot close card "${id}" (not emitted by this task).`);
     }
     const stepRefusal =
       actor.kind === "firstmate" ? this.requiredActions.firstmateCloseRefusal(card) : undefined;
@@ -1195,6 +1197,11 @@ export class CardService {
     });
     if ((who === "captain" && !facts.owesNoAnswer) || answered)
       this.releases.applyHold(cardId, held);
+    if (who === "captain" && !facts.owesNoAnswer && card)
+      noteGameWords(this.host.tasks, card, [
+        facts.captainText ?? text,
+        ...noteTexts(facts.notes ?? []),
+      ]);
     if (answered && !contributed && card && (who === "crewmate" || who === "firstmate"))
       this.stage.hold(card, { answering: true });
     // Another writer's answer reaches the stage when that writer's turn ends.

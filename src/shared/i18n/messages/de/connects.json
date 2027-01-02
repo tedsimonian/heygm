@@ -1,0 +1,20 @@
+{
+  "connectsAlone": "{name} ist noch mit nichts verbunden.",
+  "connectsFewer": "Weniger zeigen",
+  "connectsFine": "Nichts fehlt.",
+  "connectsHint": "Klick etwas an, um zu sehen, was davon abhängt.",
+  "connectsLook": {
+    "plural": "count",
+    "one": "{count} Sache zum Ansehen",
+    "other": "{count} Sachen zum Ansehen"
+  },
+  "connectsMore": "{count} weitere",
+  "connectsOpen": "{name} öffnen",
+  "connectsTitle": "Wie alles zusammenhängt",
+  "connectsTouches": {
+    "plural": "count",
+    "one": "Änderst du {name}, betrifft das {count} andere Sache.",
+    "other": "Änderst du {name}, betrifft das {count} andere Sachen."
+  },
+  "connectsUnreached": "Nichts führt zu {name}."
+}

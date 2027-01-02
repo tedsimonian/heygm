@@ -41,6 +41,9 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
   for (const node of root.querySelectorAll(
     [
       "[data-card-title]",
+      // The reasons a helper gave for a risk rating.
+      "[data-risk-band] li",
+      "[data-advanced-risks] .why",
       "[data-card-meta]",
       "[data-last-turn-words]",
       "[data-last-turn] .status",
@@ -56,8 +59,14 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
       "textarea",
       "[data-thread-message]:not([data-thread-message=host]) > div:nth-child(2) > span:first-child",
       "[data-revision-link]",
+      // The running version, under Settings' list, reads the same in every language.
+      '[data-settings-foot] [data-settings-open="version"]',
+      // An AI's own name reads the same in every language.
+      "[data-connect-provider] > b",
+      ".fm-connect-account > b",
       // A key chord reads the same in every language.
       "[data-keyboard-call-mute-key]",
+      "[data-key-cap]",
     ].join(","),
   )) {
     const walker = doc.createTreeWalker(node, NodeFilter.SHOW_TEXT);
@@ -113,8 +122,9 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
               );
       failures.push(`${key} ${kind}: ${valueKey}`);
     };
-    // One translated sentence around an element of its own: a duration's span, an offered version's link.
-    if (el.matches("[data-time-whole], [data-update-line]")) {
+    // One translated sentence around an element of its own: a duration's span, an offered version's
+    // link, a key drawn among the words.
+    if (el.matches("[data-time-whole], [data-update-line], :has(> [data-key-in-words])")) {
       inspect(el.textContent ?? "", "text");
       continue;
     }

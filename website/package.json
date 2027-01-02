@@ -10,8 +10,10 @@
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",
     "@fontsource-variable/onest": "^6.0.0",
+    "@fontsource/handjet": "^6.0.2",
     "@fontsource/pixelify-sans": "^6.0.0",
     "astro": "^7.5.3",
+    "posthog-js": "^1.467.18",
     "sharp": "^0.35.6",
     "three": "^0.188.0"
   },
@@ -20,5 +22,11 @@
   },
   "devDependencies": {
     "@types/three": "^0.188.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }

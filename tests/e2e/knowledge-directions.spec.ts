@@ -50,7 +50,7 @@ const DIRECTION = {
   id: "release-review",
   first: "Ask me before publishing a Harbor release.",
   text: "Do not publish a Harbor release until I approve its release card.",
-  evidence: "The captain clarified the release approval boundary.",
+  evidence: "The user clarified the release approval boundary.",
   /** The card the captain's words for its first revision were heard on. */
   heardOn: { from: "card", card: "card-release-review", title: "Ask before each release?" },
 } as const;
@@ -89,7 +89,7 @@ test("directions stay distinct from personal facts in the browser and in Firstma
         id: `z-rule-${i}`,
         scope: HARBOR.id,
         text: `Standing project direction ${i}: `.padEnd(99, "x"),
-        reason: "The captain set this direction.",
+        reason: "The user set this direction.",
       });
     }
     // The direction inspected below is the newest instruction on the first page.
@@ -105,7 +105,7 @@ test("directions stay distinct from personal facts in the browser and in Firstma
       requestId: "walks-concept",
       kind: "concept",
       title: PERSONAL.title,
-      explanation: "Where the captain likes to walk.",
+      explanation: "Where the user likes to walk.",
     });
     expect(concept.committed).toBe(true);
     const kept = await knowledge.record(actor, {
@@ -114,9 +114,9 @@ test("directions stay distinct from personal facts in the browser and in Firstma
       kind: "finding",
       statement: PERSONAL.text,
       basis: "observation",
-      conditions: "The captain described his current routine.",
+      conditions: "The user described his current routine.",
       about: concept.ids,
-      sources: [{ kind: "quote", text: PERSONAL.text, citation: "The captain's own words" }],
+      sources: [{ kind: "quote", text: PERSONAL.text, citation: "The user's own words" }],
     });
     expect(kept.committed, kept.text).toBe(true);
     fact = kept.ids[0] as string;

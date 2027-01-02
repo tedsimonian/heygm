@@ -78,7 +78,7 @@ describe("the task's own pull request", () => {
     const held = await world.done.close(TASK, { why: "finished", evidence: EVIDENCE });
     expect(held).toMatchObject({ ok: false });
     expect(held.text).toContain(
-      `its own pull request #${PR} is still open. Its merge card merges it: steer its crewmate with steer_crewmate to show it.`,
+      `its own pull request #${PR} is still open. Its merge card merges it: steer its helper with steer_crewmate to show it.`,
     );
     expect(held.text).toContain(
       "When another task carries its work, close this one with why carried_on.",
@@ -94,7 +94,7 @@ describe("the task's own pull request", () => {
       captainWords: WORDS,
     });
     expect(closed).toMatchObject({ ok: true });
-    expect(closed.text).toContain("as finished on the captain's word");
+    expect(closed.text).toContain("as finished on the user's word");
     expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "finished" });
     // A window in another language words the close; agents read its English.
     expect(lastLine(activityWords(world.tasks, TASK, "status", "fr"))).toEqual({
@@ -130,7 +130,7 @@ describe("the task's own pull request", () => {
     const held = await world.done.close(TASK, { why: "finished", evidence: EVIDENCE });
     expect(held).toMatchObject({ ok: false });
     expect(held.text).toContain(
-      `its own pull request #${PR} to the original project is still open, and that project's maintainers merge it: leave this task open while its crewmate follows their answer.`,
+      `its own pull request #${PR} to the original project is still open, and that project's maintainers merge it: leave this task open while its helper follows their answer.`,
     );
     expect(held.text).not.toContain("merge card");
   });
@@ -196,7 +196,7 @@ describe("a pull request the task did not open", () => {
       repoId: "project",
       repoDir: "/not-mounted/project",
       worktreeDir: "/not-mounted/review",
-      branch: "inf/review-outside-164",
+      branch: "heygm/review-outside-164",
       outcome: ANSWER,
     });
     seedDelivery(world.tasks, REVIEWER, {
@@ -260,7 +260,7 @@ describe("a held batch's repair", () => {
   const BASE = "8".repeat(40);
   const HELD = "d".repeat(40);
   const FAILED = ["verify / linux"];
-  const REPORT = "The date parser change breaks two journeys; it went back to its crewmate.";
+  const REPORT = "The date parser change breaks two journeys; it went back to its helper.";
   const SENT_BACK = "The parser change reads a date with no time zone as the computer's own.";
   const members: BatchMember[] = [
     ["t-parser", "fix(parser): read dates with a time zone"],
@@ -268,7 +268,7 @@ describe("a held batch's repair", () => {
     ["t-export", "fix(export): keep the column order"],
   ].map(([taskId, title], at) => ({
     taskId: taskId as string,
-    branch: `inf/${taskId}`,
+    branch: `heygm/${taskId}`,
     head: String(at + 1).repeat(40),
     title: title as string,
     body: "",
@@ -314,7 +314,7 @@ describe("a held batch's repair", () => {
       repoId: "project",
       repoDir: "/not-mounted/project",
       worktreeDir: "/not-mounted/repair",
-      branch: "inf/repair-batch",
+      branch: "heygm/repair-batch",
       outcome: REPORT,
     });
     const review: MergeReview = {
@@ -830,7 +830,7 @@ describe("guidance its crewmate never took", () => {
     world.inbox.enqueue(TASK, "Re-run the meter bench with the new clock.");
     const held = await world.done.close(TASK, { why: "finished", evidence: EVIDENCE });
     expect(held).toMatchObject({ ok: false });
-    expect(held.text).toContain("guidance is still queued for its crewmate");
+    expect(held.text).toContain("guidance is still queued for its helper");
     expect(world.tasks.get(TASK)?.status).toBe("active");
   });
 
@@ -853,7 +853,7 @@ describe("guidance its crewmate never took", () => {
       dropWaiting: [id],
     });
     expect(closed).toMatchObject({ ok: true });
-    expect(closed.text.startsWith(`Dropped message ${id} from its crewmate's lane.`)).toBe(true);
+    expect(closed.text.startsWith(`Dropped message ${id} from its helper's lane.`)).toBe(true);
     expect(world.inbox.get(id)).toBeUndefined();
     expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "finished" });
     expect(
@@ -969,7 +969,7 @@ describe("an answer carried on by the task the captain's reply under its card st
   const ANSWER_CARD = `card-${ANSWER}-10`;
   const CARRIER = "split-explain";
   const REPLY =
-    "ok i want a clear architectural explanation how this aspect works holistically, done by a fable crewmate";
+    "ok i want a clear architectural explanation how this aspect works holistically, done by a fable helper";
 
   /** The answer task, its crewmate's card with the captain's reply under it, and the task he asked for. */
   function answered(world: SettleWorld, card: { actions?: Card["actions"]; id?: string } = {}) {
@@ -1022,10 +1022,10 @@ describe("an answer carried on by the task the captain's reply under its card st
       refusal: 'its answer "The view and background split is in the latest alpha" is still up',
     },
     {
-      card: "withdrawn by its crewmate",
+      card: "withdrawn by its helper",
       arrange: (world: SettleWorld) =>
         world.cards.close(ANSWER_CARD, { kind: "crewmate", taskId: ANSWER }, "Passed on."),
-      refusal: "the captain asked for its answer",
+      refusal: "the user asked for its answer",
     },
   ])(
     "closes once the carrier started from his reply, its card $card",
@@ -1051,10 +1051,10 @@ describe("an answer carried on by the task the captain's reply under its card st
       hold: "its card still asks",
       arrange: (world: SettleWorld) =>
         answered(world, { actions: [{ id: "deeper", label: "Look deeper", default: true }] }),
-      refusal: "still asks the captain",
+      refusal: "still asks the user",
     },
     {
-      hold: "it waits on the captain",
+      hold: "it waits on the user",
       arrange: (world: SettleWorld) => {
         const answer = answered(world);
         seedDelivery(world.tasks, ANSWER, {
@@ -1062,12 +1062,12 @@ describe("an answer carried on by the task the captain's reply under its card st
         });
         return answer;
       },
-      refusal: "its crewmate's last report waits on the captain's decision",
+      refusal: "its helper's last report waits on the user's decision",
     },
     {
-      hold: "his reply was under the first mate's card, not its answer",
+      hold: "his reply was under the GM's card, not its answer",
       arrange: (world: SettleWorld) => answered(world, { id: "card-fm-split" }),
-      refusal: "the captain asked for its answer",
+      refusal: "the user asked for its answer",
     },
   ])("still holds when $hold", async ({ arrange, refusal }) => {
     const world = settleWorld();
@@ -1127,11 +1127,11 @@ describe("an answer carried on by the task the captain's reply under its card st
       expect(held.text).toContain(
         "started with spawn_crewmate from_card naming that card, carries it on",
       );
-      expect(held.text).toContain("Its crewmate's report with finished true passes it too.");
+      expect(held.text).toContain("Its helper's report with finished true passes it too.");
       expect(held.text.indexOf("finished true")).toBeLessThan(held.text.indexOf(OVERRIDE));
 
       world.tasks.turns.recordReport(ANSWER, {
-        text: "The captain read the answer and asked for the deeper explanation.",
+        text: "The user read the answer and asked for the deeper explanation.",
         declared: { finished: true },
       });
       const closed = await world.done.close(ANSWER, { why: "answered" });
@@ -1156,7 +1156,7 @@ describe("an answer carried on by the task the captain's reply under its card st
       answered(world, { actions: [{ id: "deeper", label: "Look deeper", default: true }] });
       const held = await world.done.close(ANSWER, { why: "answered" });
       expect(held).toMatchObject({ ok: false });
-      expect(held.text).toContain("still asks the captain");
+      expect(held.text).toContain("still asks the user");
       expect(held.text).not.toContain("from_card");
     });
   });
@@ -1256,7 +1256,7 @@ it("refuses settle_task done on a step before consulting captain words", async (
   const step = tasks.listOpen().find((row) => row.delivery?.captainAction);
   if (!step) throw new Error("The offer filed no required action");
   const settle = tools.find(({ name }) => name === "settle_task");
-  if (!settle) throw new Error("The first mate has no settle_task tool");
+  if (!settle) throw new Error("The GM has no settle_task tool");
 
   const result = await settle.run({
     task_id: step.key,
@@ -1288,7 +1288,7 @@ describe("a close refusal names a wait's own owner and the first mate's way firs
         world.tasks.placement.setGate(TASK, { kind: "at-time", until });
       },
       owner:
-        "waiting for the nightly build. The captain owns no part of this wait: the job's end or that time wakes its crewmate, so wait for its report, then close it.",
+        "waiting for the nightly build. The user owns no part of this wait: the job's end or that time wakes its helper, so wait for its report, then close it.",
     },
     {
       gate: "an app update on a computer that runs work",
@@ -1302,7 +1302,7 @@ describe("a close refusal names a wait's own owner and the first mate's way firs
         "it waits until HeyGM is updated on the computer it runs on to 0.8.21 or later, or until ",
     },
   ])(
-    "names $gate as a wait the captain does not own, which their words still pass",
+    "names $gate as a wait the user does not own, which their words still pass",
     async ({ arrange, owner }) => {
       const world = settleWorld();
       world.live.pull = merged(PR);
@@ -1310,7 +1310,7 @@ describe("a close refusal names a wait's own owner and the first mate's way firs
       const held = await world.done.close(TASK, { why: "finished", evidence: EVIDENCE });
       expect(held).toMatchObject({ ok: false });
       expect(held.text).toContain(owner);
-      expect(held.text).not.toContain("the captain's decision");
+      expect(held.text).not.toContain("the user's decision");
       // The owner's way comes before the captain's words.
       expect(held.text.indexOf(owner)).toBeLessThan(held.text.indexOf("Soft hold waits"));
 
@@ -1344,7 +1344,7 @@ describe("a close refusal names a wait's own owner and the first mate's way firs
     world.live.pull = merged(PR);
     world.tasks.placement.setGate(TASK, { kind: "captain", ref: "card-meter-park" });
     const held = await world.done.close(TASK, { why: "finished", evidence: EVIDENCE });
-    expect(held.text).toContain("it still waits on the captain's decision.");
+    expect(held.text).toContain("it still waits on the user's decision.");
     expect(held.text).toContain("Soft hold decisions");
   });
 

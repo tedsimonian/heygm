@@ -115,7 +115,7 @@ describe("a rebuilt Careful change the captain approved", () => {
     expect(b.wake).not.toContain(carefulUnreviewedText({ head: REBUILT }));
     expect(b.wake).not.toContain("start its review");
     expect(b.wake).toContain(
-      `At ${REBUILT.slice(0, 7)} the captain's approval history routes this work through repair, not a routine Careful code or proof read. Tell the builder to check and declare the repair if not yet recorded.`,
+      `At ${REBUILT.slice(0, 7)} the user's approval history routes this work through repair, not a routine Careful code or proof read. Tell the builder to check and declare the repair if not yet recorded.`,
     );
     expect(b.sort?.rule).not.toBe("careful-unreviewed");
     expect(b.review ?? "").not.toContain("waiting for its Careful review");

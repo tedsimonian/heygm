@@ -142,6 +142,35 @@ Plain AI's editors do much the same, by its own report; they were not opened or 
 
 What this does not show: two runs a side, one small game, one kind of AI, no blind judges. The editors were pressed by a script, not a person.
 
+### 2026-12-28, trying a change before it is kept (`jobs/try/`)
+
+The game of `jobs/editor/`, asked for a screen of its powers where a change can be tried first. The marks were written before any run. Claude Sonnet, thousands of tokens above an empty helper's.
+
+| Side | Runs | Lines added |
+|---|---|---|
+| Plain AI, building its own page | 19, 22 | 287, 352 |
+| With the `game-editors` skill, first words for `Try` | 19, 19 | 79, 75 |
+| With `Row` and Infinity named, as shipped but for one example line | 18, 17 | 68, 83 |
+
+**About 13% fewer tokens (18 against 20.5), for a quarter of the lines.** All four editors opened in the app with nothing wrong and gave the right time for Spark, 7 seconds before and 3.5 after its damage was doubled. All four moved the game's rule into one file that the game and the test both read. The first two showed 999 for a power that never wins, so the part now takes Infinity and says Never.
+Both plain pages do the job by their own report; they were not opened or marked here, and each needs Python.
+
+What this does not show: two runs a side for each wording, one small game, one kind of AI, no blind judges, and not the GM's turn. The editors were pressed by a script, not a person.
+
+### 2026-12-28, an editor for a game opened from the disk (`jobs/disk/`)
+
+A frog game in one `index.html` that opens by a double-click, where a page can read no JSON file. On Windows a helper in the app had spent over five minutes looking for a way. Both sides had the `game-editors` skill; one had the new sentence on `.data.js` files. Claude Sonnet, thousands of tokens in all, an empty helper's 53.3 included.
+
+| Side | Runs | Made an editor | Changes reach the game's file |
+|---|---|---|---|
+| Skill as it was | 70.2, 72.2 | 0 of 2 | no |
+| With the new sentence | 71.1, 70.4 | 2 of 2 | yes |
+| And three small wordings after the Windows test | 71.6, 70.1 | 2 of 2 | not pressed, only read by the app's own checks |
+
+**The same tokens, and the job done.** The old side built sliders into the page, kept in that browser alone. Both new editors opened in the app with nothing wrong. A speed of 200 was tried and saved, and the page opened from the disk in Chromium held it.
+
+What this does not show: two runs a side, one tiny game, one kind of AI, marks set after the runs, and no person at the keys.
+
 ### 2026-12-27, questions that show pictures
 
 Typed is the page above: eight questions in words. Both sides asked first, so plain AI was not run again. Six new people were written by Claude Opus, which had not seen the pages; Claude Sonnet asked, answered and built; two Claude Opus judges a pair saw them in opposite orders. Points are out of 20, one number a judge.
@@ -319,3 +348,17 @@ Same method as the five guides above. Two small browser games: one kept a pictur
 
 **It did not pass, so it does not go in.** Plain AI found both causes by measuring. By the marks written first, round two was not run. Tokens are thousands above two empty helpers'.
 What this does not show: Unity, Godot, Unreal, a graphics card, a real phone, other models, or bigger games. Full marks on both sides mean these two games were too easy to tell a difference. The guide became a lesson for people (`website/src/content/docs/learn/stutter.mdx`).
+
+### 2026-12-28, an engine the app does not list, with and without one line
+
+The line, in `game/engine.md`: "read the official manual of the installed version, then make a tiny test run, before you build". Each side built the same small catch-and-dodge game in the same folder. Claude Sonnet, one run a side. The marks were written before any run: ten checks by a program, then two Claude Opus judges who did not know the sides, with the letters swapped, 20 points a game each. Tokens are the helpers' whole totals in thousands, not above an empty helper's.
+
+| Engine | Tokens, plain | Tokens, with the line | Points, plain, of 40 | Points, with the line | Votes |
+|---|---|---|---|---|---|
+| Excalibur 1.0.1 | 91 | 97 | 33 | 29 | plain, both |
+| LittleJS 1.31.6 | 100 | 139 | 30 | 33 | the line, both |
+| Pyxel 3.0.8 | 95 | 97 | 33 | 30 | plain, both |
+
+**Loss: 16% more tokens (333 against 286) for no better work.** All six games passed the checks, and plain AI won 4 of 6 votes. So the line does not go in, and the page no longer promises what it said.
+
+What this does not show: one run a side, so a gap of a few points is luck; engines with an editor of their own; rare engines with little written about them. The helpers could look up documentation online, and nobody counted which ones did. A helper without that reach may need the line more.

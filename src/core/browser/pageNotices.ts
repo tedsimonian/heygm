@@ -16,7 +16,7 @@ const NOTICES_KEPT = 50;
 
 /** How a crewmate asks for a private site, which only the captain's click allows. */
 const ALLOW_WORDS =
-  "The captain can allow a private site for task browsers by its name: if the task needs one, ask the first mate in your report (needs_firstmate), naming the site.";
+  "The user can allow a private site for task browsers by its name: if the task needs one, ask the GM in your report (needs_firstmate), naming the site.";
 
 /**
  * A host the page asked for and did not get: refused by policy, or by its
@@ -52,14 +52,14 @@ const BLOCKED_WORDS: readonly [Blocked["kind"], readonly [string, string]][] = [
     "private",
     [
       `Blocked what the page asked for on ${HERE.this}'s network or another private one: `,
-      `This browser reaches public websites, the pages on ${HERE.this} you open and the private sites the captain allowed, never another device; a public name that leads to a private address is refused at the connection. ${ALLOW_WORDS}`,
+      `This browser reaches public websites, the pages on ${HERE.this} you open and the private sites the user allowed, never another device; a public name that leads to a private address is refused at the connection. ${ALLOW_WORDS}`,
     ],
   ],
   [
     "insecure",
     [
       "Blocked what the page asked for from websites over plain http: ",
-      "This browser reaches public websites only over https; a private site the captain allowed opens over http too.",
+      "This browser reaches public websites only over https; a private site the user allowed opens over http too.",
     ],
   ],
   [
@@ -73,7 +73,7 @@ const BLOCKED_WORDS: readonly [Blocked["kind"], readonly [string, string]][] = [
     "scheme",
     [
       "Blocked what the page asked for that is not a web address: ",
-      "This browser opens no other app, and never the captain's own browser.",
+      "This browser opens no other app, and never the user's own browser.",
     ],
   ],
   [
@@ -120,14 +120,14 @@ export function blockedPageWords(
     case "policy":
       return `${lead}, an address your organization's policy keeps this browser from, so nothing from it loaded. Do not try to reach it another way; if the task needs it, say so in your report.`;
     case "local":
-      return `${lead}, another server on ${HERE.this} that this task has not opened, so nothing from it loaded; a sign-in often ends at such an address. To let it load, open that server with ${browserCommand(`open ${block.origin}`)}, then go ${browserCommand("back")} to load this page again with its whole address, which you are not shown. If it still does not finish, ask the captain on a card to sign in again.`;
+      return `${lead}, another server on ${HERE.this} that this task has not opened, so nothing from it loaded; a sign-in often ends at such an address. To let it load, open that server with ${browserCommand(`open ${block.origin}`)}, then go ${browserCommand("back")} to load this page again with its whole address, which you are not shown. If it still does not finish, ask the user on a card to sign in again.`;
     case "private":
       return `${lead}, an address on ${HERE.this}'s network or another private one, so nothing from it loaded. ${ALLOW_WORDS}`;
     case "insecure":
       // The captain's Open over http loaded it; the return took that back, not the page.
       if (heldHttp) {
         // i18n-exempt: served only to the crewmate's model
-        return `The captain opened ${block.host} over plain http while holding this page, which may still show what it loaded then. The browser now refuses that site's requests and any move to it, since it reaches public websites only over https.`;
+        return `The user opened ${block.host} over plain http while holding this page, which may still show what it loaded then. The browser now refuses that site's requests and any move to it, since it reaches public websites only over https.`;
       }
       return `${lead}, a website over plain http, so nothing from it loaded. This browser reaches public websites only over https.`;
   }
@@ -141,7 +141,7 @@ export function blockedPageWords(
  */
 export function askedAppWords(site: string): string {
   // i18n-exempt: served only to the crewmate's model
-  return `While the captain held this page, ${site} asked to open another app, which this browser never opens. If the sign-in did not finish, look on the page for another way, such as a code or a password, or ask the captain on a card.`;
+  return `While the user held this page, ${site} asked to open another app, which this browser never opens. If the sign-in did not finish, look on the page for another way, such as a code or a password, or ask the user on a card.`;
 }
 
 /**
@@ -155,11 +155,11 @@ export function refusalWords(refusal: HostBrowserRefusal): string {
     case "certificate":
       return `${site}: its certificate did not verify (${refusal.code}), so nothing came from it. This browser never goes past a certificate error.`;
     case "sign-in-box":
-      return `${site}: it asked for a browser sign-in box, which this browser does not answer. If the task needs that site, ask the captain on a card.`;
+      return `${site}: it asked for a browser sign-in box, which this browser does not answer. If the task needs that site, ask the user on a card.`;
     case "client-certificate":
       return `${site}: it asked for a client certificate, which this browser never offers.`;
     case "passkey":
-      return `${site}: it asked for a passkey, which this browser does not have, so it told the site at once that none is available. Look on the page for another way, such as a password or a code; a sign-in is still the captain's to make ({{tool:emit_card}} browser_handoff).`;
+      return `${site}: it asked for a passkey, which this browser does not have, so it told the site at once that none is available. Look on the page for another way, such as a password or a code; a sign-in is still the user's to make ({{tool:emit_card}} browser_handoff).`;
   }
 }
 
@@ -181,7 +181,7 @@ const ANSWER_WORDS: Record<Exclude<AddressKind, "public">, readonly [string, str
   private: [
     "an address on a private network such as an office or VPN network",
     "addresses on a private network such as an office or VPN network",
-    `Task browsers reach public websites, the pages on ${HERE.this} you open and the private sites the captain allowed.`,
+    `Task browsers reach public websites, the pages on ${HERE.this} you open and the private sites the user allowed.`,
   ],
   "this-computer": [
     `an address on ${HERE.this}`,
@@ -237,7 +237,7 @@ export function guardRefusalLead(site: string, refusal: GuardRefusal): string | 
   const { named, after } = nonPublic(skipped);
   const allow =
     !refusal.listed && skipped.some((answer) => answer.kind === "private")
-      ? ` The captain can allow it for task browsers: if the task needs ${refusal.host}, ask the first mate in your report (needs_firstmate), naming ${refusal.host}.`
+      ? ` The user can allow it for task browsers: if the task needs ${refusal.host}, ask the GM in your report (needs_firstmate), naming ${refusal.host}.`
       : "";
   switch (refusal.kind) {
     case "private": {
@@ -245,7 +245,7 @@ export function guardRefusalLead(site: string, refusal: GuardRefusal): string | 
         return `${site} leads to an address that is not on the internet, so the browser refused it at the connection. ${ANSWER_WORDS.private[2]}`;
       }
       if (refusal.listed) {
-        return `${site} is on the captain's private sites list, but leads only to ${named.join("; and to ")}, which no task browser reaches, so the browser refused it at the connection.`;
+        return `${site} is on the user's private sites list, but leads only to ${named.join("; and to ")}, which no task browser reaches, so the browser refused it at the connection.`;
       }
       return `${site} leads to ${named.join("; and to ")}, so the browser refused it at the connection. ${after.join(" ")}${allow}`;
     }
@@ -425,7 +425,7 @@ export class PageNotices {
     if (signedIn && this.errors.length > 0) {
       const count = this.errors.length;
       lines.push(
-        `The page logged ${count === 1 ? "an error" : `${count} errors`}; on a page that may show the captain's account their words are not passed on.`,
+        `The page logged ${count === 1 ? "an error" : `${count} errors`}; on a page that may show the user's account their words are not passed on.`,
       );
       this.errors.length = 0;
     } else {

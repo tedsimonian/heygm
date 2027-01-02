@@ -782,9 +782,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@, Aktion %3$@, nach ihrer Regel unter Einstellungen → Integrationen.</string>
+      <string>%2$@, Aktion %3$@, nach ihrer Regel unter Einstellungen → Spiele und Werkzeuge.</string>
       <key>other</key>
-      <string>%2$@, Aktionen %3$@, nach ihrer Regel unter Einstellungen → Integrationen.</string>
+      <string>%2$@, Aktionen %3$@, nach ihrer Regel unter Einstellungen → Spiele und Werkzeuge.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -1347,6 +1347,38 @@
       <string>%1$ld Zeilen</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld Sache zum Ansehen</string>
+      <key>other</key>
+      <string>%1$ld Sachen zum Ansehen</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Änderst du %2$@, betrifft das %1$ld andere Sache.</string>
+      <key>other</key>
+      <string>Änderst du %2$@, betrifft das %1$ld andere Sachen.</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1761,6 +1793,38 @@
       <string>%1$ld Dateipfad als Text hinzugefügt</string>
       <key>other</key>
       <string>%1$ld Dateipfade als Text hinzugefügt</string>
+    </dict>
+  </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld Spieler</string>
+      <key>other</key>
+      <string>%1$ld Spieler</string>
+    </dict>
+  </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Der Juror fand diese Zeile deiner Vision in %1$ld Teil verletzt. Ich kann eine Prüfung hinzufügen, die es beim nächsten Mal von selbst findet.</string>
+      <key>other</key>
+      <string>Der Juror fand diese Zeile deiner Vision in %1$ld Teilen verletzt. Ich kann eine Prüfung hinzufügen, die es beim nächsten Mal von selbst findet.</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -2851,6 +2915,22 @@
       <string>%1$ld arbeiten</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Wie möchtest du diesen Teil bauen?</string>
+      <key>other</key>
+      <string>Wie möchtest du diese %1$ld Teile bauen?</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3134,9 +3214,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Seine Dateien bringen %1$ld Panel mit, das ausgeschaltet ankommt; unter Einstellungen, Panels schaltest du es ein.</string>
+      <string>Seine Dateien bringen %1$ld Panel mit, das ausgeschaltet ankommt; unter Einstellungen, Aussehen und Ton schaltest du es ein.</string>
       <key>other</key>
-      <string>Seine Dateien bringen %1$ld Panels mit, die ausgeschaltet ankommen; unter Einstellungen, Panels schaltest du jedes ein.</string>
+      <string>Seine Dateien bringen %1$ld Panels mit, die ausgeschaltet ankommen; unter Einstellungen, Aussehen und Ton schaltest du jedes ein.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -3150,9 +3230,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Seine Dateien bringen %1$ld Leitfaden mit, der ausgeschaltet ankommt; unter Einstellungen, Leitfäden schaltest du ihn ein.</string>
+      <string>Seine Dateien bringen %1$ld Leitfaden mit, der ausgeschaltet ankommt; unter Einstellungen, GM und Helfer schaltest du ihn ein.</string>
       <key>other</key>
-      <string>Seine Dateien bringen %1$ld Leitfäden mit, die ausgeschaltet ankommen; unter Einstellungen, Leitfäden schaltest du jeden ein.</string>
+      <string>Seine Dateien bringen %1$ld Leitfäden mit, die ausgeschaltet ankommen; unter Einstellungen, GM und Helfer schaltest du jeden ein.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -3854,9 +3934,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Wiederholt auf deinem Computer nur genau dieses Lesen, bis zu %1$ld-mal. Du kannst es in Einstellungen → Geheimnisse beenden.</string>
+      <string>Wiederholt auf deinem Computer nur genau dieses Lesen, bis zu %1$ld-mal. Du kannst es in Einstellungen → Datenschutz und Daten beenden.</string>
       <key>other</key>
-      <string>Wiederholt auf deinem Computer nur genau dieses Lesen, bis zu %1$ld-mal. Du kannst es in Einstellungen → Geheimnisse beenden.</string>
+      <string>Wiederholt auf deinem Computer nur genau dieses Lesen, bis zu %1$ld-mal. Du kannst es in Einstellungen → Datenschutz und Daten beenden.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>
@@ -5217,6 +5297,22 @@
       <string>%1$ld Min.</string>
       <key>other</key>
       <string>%1$ld Min.</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld Zeile zum Ansehen</string>
+      <key>other</key>
+      <string>%1$ld Zeilen zum Ansehen</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

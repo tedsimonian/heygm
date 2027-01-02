@@ -155,9 +155,7 @@ describe("the deliverable axis (Task B)", () => {
     specs[0]?.onCard?.(consent);
     await tick();
     const asked = cards().find((entry) => entry.taskId === taskId) as Card;
-    specs[0]?.onReport?.(
-      "The unsigned test app is rebuilt; signing waits on the captain's consent.",
-    );
+    specs[0]?.onReport?.("The unsigned test app is rebuilt; signing waits on the user's consent.");
     crewmate.finishPrompt();
     await tick();
 
@@ -222,7 +220,7 @@ describe("the deliverable axis (Task B)", () => {
     const { taskId } = await supervisor.intake.commission({
       title: "Build the agreed iOS app card, Activity and tab fixes",
       intent: {
-        goal: "Build the approved INF-944 plan for the HeyGM iOS app as one change. Before deciding the action buttons, first show the captain a playable preview comparing the Mac's row buttons with glass buttons on its own card, and build the buttons only after he picks.",
+        goal: "Build the approved INF-944 plan for the HeyGM iOS app as one change. Before deciding the action buttons, first show the user a playable preview comparing the Mac's row buttons with glass buttons on its own card, and build the buttons only after he picks.",
         userWords: "the action buttons are WAY too big... looking very odd on the phone.",
         constraints: [
           {
@@ -292,7 +290,7 @@ describe("the deliverable axis (Task B)", () => {
     ["before", true],
     ["after", false],
   ])(
-    "closes answered and wakes the first mate when the chosen-on turn ends %s the close (INF-721)",
+    "closes answered and wakes the GM when the chosen-on turn ends %s the close (INF-721)",
     async (_order, endsWithAbort) => {
       const crewmate = fakeCrewmate();
       const { supervisor, tasks, specs, cards, inbox, taskId } = await investigation(crewmate);
@@ -420,7 +418,7 @@ describe("the deliverable axis (Task B)", () => {
     specs[0]?.onCard?.({ title: "The answer", body: "<p>Found it.</p>", actions: [] });
     await tick();
     const card = cards().find((entry) => entry.taskId === taskId) as Card;
-    specs[0]?.onReport?.("The answer is on its card for the captain to read.", undefined, {
+    specs[0]?.onReport?.("The answer is on its card for the user to read.", undefined, {
       wait: { reason: "read the answer", cardId: card.id },
     });
     crewmate.finishPrompt();
@@ -458,7 +456,7 @@ describe("the deliverable axis (Task B)", () => {
     });
     await tick();
     const card = harness.cards().find((entry) => entry.taskId === harness.taskId) as Card;
-    harness.specs[0]?.onReport?.("The answer is on its card for the captain to read.", undefined, {
+    harness.specs[0]?.onReport?.("The answer is on its card for the user to read.", undefined, {
       wait: { reason: "read the answer", cardId: card.id },
     });
     crewmate.finishPrompt();
@@ -603,7 +601,7 @@ describe("the deliverable axis (Task B)", () => {
     });
     const settled = await supervisor.settling.done.close(taskId, { why: "answered" });
     expect(settled.ok).toBe(false);
-    expect(settled.text).toContain('its card "Own vs rent for Mac CI" still asks the captain');
+    expect(settled.text).toContain('its card "Own vs rent for Mac CI" still asks the user');
     expect(tasks.get(taskId)?.status).toBe("active");
     expect(supervisor.cards.snapshot().map((entry) => entry.id)).toContain(fmCardId);
   });
@@ -828,7 +826,7 @@ describe("the deliverable axis (Task B)", () => {
     expect(brief).toContain('"tiltDeg":57');
     expect(brief).toContain("latest submitted settings/answers");
     expect(brief).toContain(earlyAmendment);
-    expect(brief).toContain("- crewmate: Later discussion 14");
+    expect(brief).toContain("- helper: Later discussion 14");
     // A blank message says nothing, so the thread quotes none.
     expect(brief).not.toContain("- host:");
     tasks.turns.recordReport(answer.taskId, { text: "A later short closure." });
@@ -893,7 +891,7 @@ describe("the deliverable axis (Task B)", () => {
       supervisor.addFirstmateCard({
         taskId: mock.taskId,
         title: "The prototype did not have build approval",
-        body: "<p>A Firstmate note about the build.</p>",
+        body: "<p>A GM note about the build.</p>",
         actions: [],
       }),
     );
@@ -901,7 +899,7 @@ describe("the deliverable axis (Task B)", () => {
       supervisor.addFirstmateCard({
         taskId: mock.taskId,
         title: "Keep the build going?",
-        body: "<p>A Firstmate decision about the build.</p>",
+        body: "<p>A GM decision about the build.</p>",
         actions: [{ id: "keep-going", label: "Keep going", default: true }],
       }),
       "keep-going",
@@ -937,13 +935,13 @@ describe("the deliverable axis (Task B)", () => {
     expect(brief).toContain(`grounded in ${key}`);
     expect(handedCard(brief).body).toBe(prototypeBody);
     expect(brief).not.toContain(prototypeBody);
-    expect(brief).toContain('The captain closed it by choosing "Build it".');
-    expect(brief).toContain("The captain's latest submitted settings/answers");
+    expect(brief).toContain('The user closed it by choosing "Build it".');
+    expect(brief).toContain("The user's latest submitted settings/answers");
     expect(brief).toContain('"maxWidthPx":360');
     for (const later of [
       "Completion card body.",
-      "A Firstmate note about the build.",
-      "A Firstmate decision about the build.",
+      "A GM note about the build.",
+      "A GM decision about the build.",
       '"Keep going"',
     ]) {
       expect(brief).not.toContain(later);
@@ -983,7 +981,7 @@ describe("the deliverable axis (Task B)", () => {
       title: "Mock the meter",
       status: "completed",
       shape: { kind: "plan", kind_source: "classifier:test", deliverable: "answer" },
-      outcome: "Two meters; the captain picked the tilted one.",
+      outcome: "Two meters; the user picked the tilted one.",
     });
     supervisor.cards.addMessage("card-proto7-1", "captain", "tilt it a little less");
     supervisor.cardActions.act("card-proto7-1", "build-it", "chrome", {
@@ -1008,10 +1006,10 @@ describe("the deliverable axis (Task B)", () => {
     for (const html of ["<style>", "<script>", "data-tilt", "app-frame://"]) {
       expect(brief).not.toContain(html);
     }
-    expect(brief).toContain(`open them to see the design the captain saw:\n- ${pictureFile}`);
-    expect(brief).toContain('The captain closed it by choosing "Build it".');
+    expect(brief).toContain(`open them to see the design the user saw:\n- ${pictureFile}`);
+    expect(brief).toContain('The user closed it by choosing "Build it".');
     expect(brief).toContain("- tilt:");
-    expect(brief).toContain("- captain: tilt it a little less");
+    expect(brief).toContain("- user: tilt it a little less");
   });
 
   it("hands a follow-up its origin's card as a file too", async () => {
@@ -1110,7 +1108,7 @@ describe("the deliverable axis (Task B)", () => {
     await tick();
     expect(tasks.get(planned.id)?.status).toBe("active");
     const brief = builder.promptCalls.at(-1) ?? "";
-    expect(brief).toContain(`Its card, as the captain read it:\n${body}`);
+    expect(brief).toContain(`Its card, as the user read it:\n${body}`);
     expect(brief).not.toContain("open it to read the card");
   });
 });
@@ -1129,7 +1127,7 @@ describe("branch_from work on another computer (INF-3718)", () => {
     });
     const refused = branchFromSource(tasks, source.key, "repo-1");
     expect(refused).toEqual({
-      refused: `branch_from ${source.key}'s working copy is on another computer, so nothing here can branch from it yet. What works now: leave branch_from out and name its branch fm/task-away1, if it pushed it, in the brief for the new crewmate to start from. Or call again with branch_from once ${source.key}'s work is home and saved.`,
+      refused: `branch_from ${source.key}'s working copy is on another computer, so nothing here can branch from it yet. What works now: leave branch_from out and name its branch fm/task-away1, if it pushed it, in the brief for the new helper to start from. Or call again with branch_from once ${source.key}'s work is home and saved.`,
     });
   });
 });
@@ -1150,7 +1148,7 @@ describe("branch_from a closed task whose work is still on another computer", ()
       status: "idle",
       repoId: "repo-1",
       worktreeDir: "/work/part1",
-      branch: "inf/first-step",
+      branch: "heygm/first-step",
       deviceId: "mini-1",
     });
     tasks.close(closed.id, { status: "done", reason: "landed", actor: "host" });
@@ -1164,12 +1162,12 @@ describe("branch_from a closed task whose work is still on another computer", ()
       status: "running",
       repoId: "repo-1",
       worktreeDir: "/work/part2",
-      branch: "inf/second-step",
+      branch: "heygm/second-step",
       deviceId: "mini-1",
     });
     const refused = handOffShape(tasks, { branch_from: running.key }, "repo-1");
     expect(refused).toEqual({
-      refused: `branch_from ${running.key}'s working copy is on another computer, so nothing here can branch from it yet. What works now: leave branch_from out and name its branch inf/second-step, if it pushed it, in the brief for the new crewmate to start from. Or call again with branch_from once ${running.key}'s work is home and saved.`,
+      refused: `branch_from ${running.key}'s working copy is on another computer, so nothing here can branch from it yet. What works now: leave branch_from out and name its branch heygm/second-step, if it pushed it, in the brief for the new helper to start from. Or call again with branch_from once ${running.key}'s work is home and saved.`,
     });
   });
 
@@ -1204,7 +1202,7 @@ describe("branch_from a closed task whose work is still on another computer", ()
                 status: unstarted ? "queued" : status === "in-place" ? "running" : "idle",
                 repoId: "repo-1",
                 ...(copyless ? {} : { worktreeDir: `/work/${id}` }),
-                ...(hasBranch ? { branch: `inf/source-${cases}` } : {}),
+                ...(hasBranch ? { branch: `heygm/source-${cases}` } : {}),
                 ...(elsewhere ? { deviceId: "mini-1" } : {}),
               });
               // Claimed for its start, with its working copy still being made.
@@ -1231,7 +1229,7 @@ describe("branch_from a closed task whose work is still on another computer", ()
               const home = present && !elsewhere && hasBranch;
               expect("refused" in start, where).toBe(!(home || saved));
               if (!("refused" in start))
-                expect(start.ref, where).toBe(home ? `inf/source-${cases - 1}` : keptRef);
+                expect(start.ref, where).toBe(home ? `heygm/source-${cases - 1}` : keptRef);
               // Closed with its work only on another computer: it waits, never starts.
               const onItsWay = closed && present && elsewhere && !saved;
               expect(waits !== undefined, where).toBe(onItsWay);

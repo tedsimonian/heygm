@@ -53,8 +53,10 @@ async function clickedMerges() {
   const [first = "", second = ""] = cards;
   seedDelivery(f.tasks, task.id, {
     mergeAuthorization: {
-      ...approval(first, "inf/meter-kwh-a1b2", "0f3c9a1e4b7d2c6a8e5f1b3d9c7a2e4f6b8d0c1a"),
-      queued: [approval(second, "inf/meter-help-c3d4", "7b2e9d4c1a6f3e8b5d0c2a7f9e4b1d6c3a8f5e2b")],
+      ...approval(first, "heygm/meter-kwh-a1b2", "0f3c9a1e4b7d2c6a8e5f1b3d9c7a2e4f6b8d0c1a"),
+      queued: [
+        approval(second, "heygm/meter-help-c3d4", "7b2e9d4c1a6f3e8b5d0c2a7f9e4b1d6c3a8f5e2b"),
+      ],
     },
   });
   const call = async (tool: string, args: Record<string, unknown>) =>
@@ -69,7 +71,7 @@ describe("a merge the captain chose on a card, ended by the first mate", () => {
     const { f, task, cards, call, lastLine } = await clickedMerges();
     const refused = await call("update_task", { delivery: "direct-pr" });
     expect(refused).toBe(
-      `Not updated: this edit ends the captain's merge click; the captain chose it on card ${cards.join(", ")}; pass reason, which the app writes in that card's thread as your line.`,
+      `Not updated: this edit ends the user's merge click; the user chose it on card ${cards.join(", ")}; pass reason, which the app writes in that card's thread as your line.`,
     );
     expect(f.tasks.get(task.id)?.delivery?.mergeAuthorization?.status).toBe("standing");
 
@@ -89,7 +91,7 @@ describe("a merge the captain chose on a card, ended by the first mate", () => {
     const { f, task, cards, call, lastLine } = await clickedMerges();
     const refused = await call("interrupt_crewmate", { mode: "interrupt" });
     expect(refused).toBe(
-      `Not interrupted: it ends the captain's merge click; the captain chose it on card ${cards.join(", ")}; pass closing_sentence, which the app writes in that card's thread as your line.`,
+      `Not interrupted: it ends the user's merge click; the user chose it on card ${cards.join(", ")}; pass closing_sentence, which the app writes in that card's thread as your line.`,
     );
     expect(f.tasks.get(task.id)?.delivery?.mergeAuthorization?.status).toBe("standing");
 
@@ -124,7 +126,7 @@ describe("a merge the captain chose on a card, ended by the first mate", () => {
       mode: "done",
       why: "finished",
       evidence:
-        "The meter reads kilowatt-hours in the crewmate's report, with its unit tests passing.",
+        "The meter reads kilowatt-hours in the helper's report, with its unit tests passing.",
       captain_words: "turn",
       closing_sentence: why,
     });
@@ -146,7 +148,7 @@ describe("a merge the captain chose on a card, ended by the first mate", () => {
     const carriedOn = { mode: "done", why: "carried_on", carried_by: carrier.key };
     const refused = await call("settle_task", carriedOn);
     expect(refused).toBe(
-      `Not closed: it ends the captain's merge click; the captain chose it on card ${cards.join(", ")}; pass closing_sentence, which the app writes in that card's thread as your line.`,
+      `Not closed: it ends the user's merge click; the user chose it on card ${cards.join(", ")}; pass closing_sentence, which the app writes in that card's thread as your line.`,
     );
     expect(f.tasks.get(task.id)?.status).not.toBe("done");
     expect(f.tasks.get(task.id)?.delivery?.mergeAuthorization?.status).toBe("standing");

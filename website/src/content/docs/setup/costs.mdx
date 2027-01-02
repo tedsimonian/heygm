@@ -1,0 +1,50 @@
+---
+title: Costs and limits
+description: HeyGM is free. You decide what the rest may cost.
+---
+import Try from '../../../components/Try.astro';
+import Look from '../../../components/Look.astro';
+
+HeyGM is free and open source. There's no HeyGM subscription, no credits to buy and no cut of your game. You pay only for the AI and the tools you choose to connect.
+
+<Try
+	scene="budget"
+	title="Where should it stop?"
+	alt="Coins fill a line until they reach a flag. Then the GM stops and asks."
+	slide={{ key: 'limit', label: 'Your cost limit for a job', from: 5, to: 50, at: 20, low: '$5', high: '$50' }}
+/>
+
+## Two limits, both yours
+
+- **The cost limit** is where a job stops at a safe point and asks you before it spends more. It starts at $50. Raise it, lower it, turn it off, or set a different one for each game.
+- **The limit for paid art and sound** covers tools that charge your account, like a voice or a 3D model. It starts at $1, and small jobs add up toward it. New 3D models always ask first until you change that.
+
+Both live in **Settings > AI and spending**.
+
+## You see it coming
+
+<Look
+	alt="The start sheet of a new game. It shows the idea, what a small first version usually costs, and where the spending stops."
+	stops={[
+		{ screen: 'cost', area: '18 40 64 28', name: 'Before', text: 'Every new game shows what a first version usually costs on your AI account, and where it stops.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'During', text: 'Open any job to see what it has spent so far.' },
+	]}
+/>
+
+Afterwards, **What you used** shows your tokens and likely cost by day, model, game and job. HeyGM uses the same numbers to suggest ways to spend less, such as moving simple jobs to a smaller model. It counts how often work passes the first time too, and [what a finished part costs](../../features/keep-building/#a-card-after-every-round).
+
+## What costs what
+
+| What you use | What it costs |
+| --- | --- |
+| **HeyGM** | Nothing |
+| **An AI subscription you already have** | Nothing extra. The work counts toward your plan's own limits |
+| **A pay-as-you-go AI** | What the provider charges for each use |
+| **A model on your own computer** | Electricity |
+| **Paid art and sound tools** | What that tool charges your account |
+| **Free art and sound packs** | Nothing, as long as you follow the license |
+
+Stores and some engines have costs of their own. It's worth knowing both before you choose.
+
+- [Compare the stores](../../guides/stores/)
+- [Compare engine fees](../../guides/engines/#what-engines-cost)

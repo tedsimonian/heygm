@@ -1,6 +1,6 @@
 What a setting's few words leave out, one rest away: a 14 px Lucide `info` circle beside the setting's name.
 ```jsx
-<SettingRow title="Hooks" titleTag={<InfoMark words="Hooks run on every model. A hook can stop a call or fail its result. …" />} description="Run your own Claude Code hooks before and after each crewmate call." />
+<SettingRow title="Hooks" titleTag={<InfoMark words="Hooks run on every model. A hook can stop a call or fail its result. …" />} description="Run your own Claude Code hooks before and after each step a helper takes." />
 <InfoMark words="Takes it off this list. Its folder and finished tasks stay." />
 ```
 A row says at most one short line in the open, and only what a person needs to choose: a title that says it all has none.

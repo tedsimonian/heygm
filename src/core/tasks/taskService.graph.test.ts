@@ -153,7 +153,7 @@ describe("the task graph (task-system P2)", () => {
             host: "github.com",
             owner: "example",
             name: "nimbus-api",
-            branch: "inf/first-part-a1b2",
+            branch: "heygm/first-part-a1b2",
             delivery: "direct-pr",
             method: "squash",
           },
@@ -197,7 +197,7 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.approvedBase(tasks.get("later")!)).toMatchObject({
         task: { id: "first" },
         head: APPROVED,
-        branch: "inf/first-part-a1b2",
+        branch: "heygm/first-part-a1b2",
       });
       expect(tasks.graph.waitingOn("later")).toEqual([]);
       expect(tasks.graph.waitingOn("plain").map((r) => r.id)).toEqual(["first"]);
@@ -234,7 +234,7 @@ describe("the task graph (task-system P2)", () => {
 
       tasks.placement.setBuiltOn(later.id, {
         task: first.key,
-        branch: "inf/first-part-a1b2",
+        branch: "heygm/first-part-a1b2",
         head: APPROVED,
       });
       expect(tasks.graph.blockersHoldingClose("later")).toEqual([]);
@@ -407,7 +407,7 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.awaitsStart(record)).toBe(true);
       // The careful review's finding f2: its queue line says only the first mate starts it.
       expect(queryTasks(tasks, { key: tell.key }).rows[0]?.waiting).toMatch(
-        /^Waiting for the first mate’s go · /,
+        /^Waiting for the GM’s go · /,
       );
 
       // One wait that merged is work to tell: the task starts.
@@ -913,7 +913,7 @@ describe("the task graph (task-system P2)", () => {
       expect(() =>
         tasks.updateFields("started", { repository: "harbor-ledger-api" }, "firstmate"),
       ).toThrow(
-        `Refused: ${tasks.get("started")?.key} has started, so it moves to the harbor-ledger-api repository only while it has no commits of its own: its crewmate stops and it starts again there.`,
+        `Refused: ${tasks.get("started")?.key} has started, so it moves to the harbor-ledger-api repository only while it has no commits of its own: its helper stops and it starts again there.`,
       );
 
       work("caller", { repoId: "r-app" });
@@ -1214,7 +1214,7 @@ describe("the task graph (task-system P2)", () => {
       ]);
       expect(tasks.graph.closeRefusal("c1")).toBeUndefined();
       const dropped = tasks.dropWithChildren("parent", {
-        reason: "the captain changed course",
+        reason: "the user changed course",
         actor: "firstmate",
       });
       expect(dropped.map((r) => r.id)).toEqual(["c2a", "c2"]);
@@ -1222,7 +1222,7 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.get("c2")).toMatchObject({ status: "dropped", closedReason: "superseded" });
       expect(tasks.get("c1")).toMatchObject({ status: "done", closedReason: "landed" });
       expect(tasks.get("parent")).toMatchObject({ status: "dropped", closedReason: "cancelled" });
-      expect(tasks.timeline("parent").at(-1)?.text).toBe("dropped - the captain changed course");
+      expect(tasks.timeline("parent").at(-1)?.text).toBe("dropped - the user changed course");
       expect(tasks.timeline("c2").at(-1)?.text).toBe('superseded - "PARENT" (SCR-1) was dropped');
       expect(tasks.graph.closeRefusal("parent")).toBeUndefined();
     });

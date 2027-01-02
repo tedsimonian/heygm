@@ -167,7 +167,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "Your own AI studio: a first mate and crew that work for you";
+    description = "Your own AI studio: a GM and helpers that work for you";
     homepage = "https://heygm.invalid/";
     license = lib.licenses.mit;
     mainProgram = "heygm";

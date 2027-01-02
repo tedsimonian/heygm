@@ -621,7 +621,7 @@ describe("the merge of a change that joins a batch", () => {
 
     it.each<[string, Hold, string]>([
       [
-        "a crewmate's open question",
+        "a helper's open question",
         (_at, kept) => {
           askZone(kept);
           return () => kept.stack.takeDown(QUESTION, "The zone order is settled.");
@@ -629,7 +629,7 @@ describe("the merge of a change that joins a batch", () => {
         'the open question "Which zone reads first?" needs an answer',
       ],
       [
-        "a recorded wait on the captain",
+        "a recorded wait on the user",
         (at) => {
           at.tasks.turns.recordReport(TASK, {
             text: "Choose the zone order before merging.",
@@ -637,15 +637,15 @@ describe("the merge of a change that joins a batch", () => {
           });
           return () => at.tasks.turns.recordReport(TASK, { text: "The zone order is chosen." });
         },
-        "the crewmate is waiting on the captain: Choose the zone order",
+        "the helper is waiting on the user: Choose the zone order",
       ],
       [
-        "a captain gate",
+        "a user gate",
         (at) => {
           at.tasks.placement.setGate(TASK, { kind: "captain", ref: "card-plan" });
           return () => at.tasks.placement.setGate(TASK, null);
         },
-        "the task is parked on the captain",
+        "the task is parked on the user",
       ],
       [
         "a scheduled continuation",
@@ -1022,11 +1022,11 @@ describe("the merge of a change that joins a batch", () => {
     expect(
       await at.service.merges.merge(
         TASK,
-        at.guard({ held: () => "the captain's newer words wait for the crewmate's declaration" }),
+        at.guard({ held: () => "the user's newer words wait for the helper's declaration" }),
       ),
     ).toEqual({
       ok: false,
-      text: "Cannot merge yet: the captain's newer words wait for the crewmate's declaration.",
+      text: "Cannot merge yet: the user's newer words wait for the helper's declaration.",
       plainSaid: { m: "settleHoldGuidance" },
       stop: "guidance",
     });
@@ -1132,7 +1132,7 @@ describe("the merge of a change that joins a batch", () => {
     });
     expect(await at.service.merges.merge(TASK, guard)).toEqual({
       ok: false,
-      text: `Cannot merge yet: the change was left out of its batch because ${reason}. Its crewmate was told to rebuild it on its batch's version ${on} (branch ${branch}) and declare that push with check_change conflictRepair, giving ${on} as newBase; the rebuilt version then goes in line behind that batch's changes and those already waiting, for the next batch.`,
+      text: `Cannot merge yet: the change was left out of its batch because ${reason}. Its helper was told to rebuild it on its batch's version ${on} (branch ${branch}) and declare that push with check_change conflictRepair, giving ${on} as newBase; the rebuilt version then goes in line behind that batch's changes and those already waiting, for the next batch.`,
       plain: reason,
       plainSaid: { m: "settleHoldBatchLeftOut" },
       stop: "queue",
@@ -1149,7 +1149,7 @@ describe("the merge of a change that joins a batch", () => {
     await at.pass();
     expect(await at.service.merges.merge(TASK, guard)).toEqual({
       ok: false,
-      text: "Cannot merge yet - the checks of its batch, #31, failed: unit-tests. Its crewmate reads them there and repairs the change in a new version.",
+      text: "Cannot merge yet - the checks of its batch, #31, failed: unit-tests. Its helper reads them there and repairs the change in a new version.",
       plain: "the checks of its batch failed",
       plainSaid: { m: "settleHoldBatchChecksFailed" },
       notGreen: true,
@@ -1198,7 +1198,7 @@ describe("the merge of a change that joins a batch", () => {
     ).toBeUndefined();
     expect(await at.service.merges.merge(TASK, guard)).toEqual({
       ok: false,
-      text: `Cannot merge yet - the change was sent back from its batch #31: ${reason} Its crewmate repairs it in a new version.`,
+      text: `Cannot merge yet - the change was sent back from its batch #31: ${reason} Its helper repairs it in a new version.`,
       plain: "it was sent back from its batch",
       plainSaid: { m: "settleHoldBatchSentBack" },
       notGreen: true,
@@ -1445,6 +1445,7 @@ describe("the merge of a change that joins a batch", () => {
       });
 
       at.forge.pushed = project.repaired;
+      at.forge.mainHead = project.base;
       at.forge.states = ["pending"];
       const answer = await at.service.checkTool.checkForCrew(TASK, {
         conflictRepair: {
@@ -1610,7 +1611,7 @@ describe("the merge of a change that joins a batch", () => {
 describe("a change whose crewmate renamed its task's branch", () => {
   const ID = "cd34ef56";
   const OWN = `fm/task-${ID}`;
-  const RENAMED = "inf/split-core-connection-test";
+  const RENAMED = "heygm/split-core-connection-test";
   /** The story prepare_change saved for `branch`, the one the working copy had checked out. */
   const prepared = (at: ReturnType<typeof home>, taskId: string, branch: string, head = HEAD) =>
     at.tasks.delivery.updateChangePresentation(
@@ -1674,7 +1675,7 @@ describe("a change whose crewmate renamed its task's branch", () => {
   // open_change branch and opened a pull request of its own in a batching project (INF-11955,
   // the captain's "Start the fix now"). Only a stacked change's base opens one.
   it.each([
-    ["renamed from another branch than the task's own", ["inf/draft"]],
+    ["renamed from another branch than the task's own", ["heygm/draft"]],
     ["read by a computer that sends no former names", undefined],
   ])(
     "on another computer refuses a branch %s, named or not, and opens it only stacked",
@@ -1702,7 +1703,7 @@ describe("a change whose crewmate renamed its task's branch", () => {
         title: STORY.title,
         presentation: 1,
         branch: RENAMED,
-        base: "inf/parser-zones",
+        base: "heygm/parser-zones",
       });
       expect(opened(at)).toEqual([`openChange ${RENAMED} ${STORY.title}`]);
     },

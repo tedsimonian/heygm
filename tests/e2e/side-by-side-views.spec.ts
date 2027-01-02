@@ -7,6 +7,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { leaveSettings } from "./handoverCards";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { pressWindowKey, runFromSearch } from "./windowKeys";
 
@@ -229,7 +230,7 @@ test("a wider window stands all three columns, a maximized card covers them, and
 
     // Turned off in Appearance, the same window shows one view.
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(page, "appearance", { item: "side-by-side-views" });
     const sideBySide = page.locator('[data-setting="side-by-side-views"]').getByRole("switch");
     await expect(sideBySide).toHaveAttribute("aria-checked", "true");
     await sideBySide.click();

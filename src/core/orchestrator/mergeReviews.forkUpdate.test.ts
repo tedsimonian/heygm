@@ -54,7 +54,10 @@ describe("a contributor review's update declared from a computer that runs work"
     const host = join(scratch, "host.git");
     // Named, so its clone checks out main where git's default branch is still master.
     execFileSync("git", ["init", "--quiet", "--bare", "--initial-branch=main", host]);
-    git(home, "remote", "add", "origin", host);
+    // The checkout names the project's own address, which this computer's git reads from `host`.
+    const address = "https://github.com/x/y.git";
+    git(home, "remote", "add", "origin", address);
+    git(home, "config", `url.${host}.insteadOf`, address);
     git(home, "push", "--quiet", "origin", "main");
     const there = join(scratch, "working-copy");
     execFileSync("git", ["clone", "--quiet", host, there]);
@@ -109,9 +112,7 @@ describe("a contributor review's update declared from a computer that runs work"
 
     const said = await at.service.checkTool.checkForCrew(at.task.id, { conflictRepair: repair });
 
-    expect(said).toContain(
-      `Repair accepted: the captain's kept merge approval now covers ${update}`,
-    );
+    expect(said).toContain(`Repair accepted: the user's kept merge approval now covers ${update}`);
     expect(at.tasks.get(at.task.id)?.delivery?.mergeAuthorization?.lineage).toMatchObject([
       { fromHead: approved, toHead: update, newBase, impact: "none" },
     ]);
@@ -135,12 +136,12 @@ describe("a contributor review's update declared from a computer that runs work"
   // refused as "The contributor's source or version changed". The goal: it merges, or joins its
   // batch, at that update with no further review.
   it.each(["alone", "in its batch"] as const)(
-    "merges %s at the declared update when the captain approved it on its saved-story card",
+    "merges %s at the declared update when the user approved it on its saved-story card",
     async (way) => {
       const { at, update, repair, story, lined } = await placedForkReview("story", way);
       expect(
         await at.service.checkTool.checkForCrew(at.task.id, { conflictRepair: repair }),
-      ).toContain(`Repair accepted: the captain's kept merge approval now covers ${update}`);
+      ).toContain(`Repair accepted: the user's kept merge approval now covers ${update}`);
       const guard: MergeGuard = {
         head: update,
         prNumber: 23,

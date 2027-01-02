@@ -1,3 +1,4 @@
+import { FIX_PLAYER_NOTE_OP } from "./game/playerNoteOp.ts";
 import { CHANGE_SETTING_OP } from "./settingPress.ts";
 import { TERMINAL_STEP_OP } from "./terminalStep.ts";
 
@@ -40,7 +41,7 @@ import { TERMINAL_STEP_OP } from "./terminalStep.ts";
  * `turn-on-event-screen` (`arg` = the disclosure version the card showed;
  * docs/automation.md, "Offering the screen"). A setting's own card changes it
  * with `change-setting` (`arg` = `SettingPressArg` as JSON;
- * primitives/app-actions.md, "A card whose press changes the setting"). A rule's run card answers
+ * docs/primitives/app-actions.md, "A card whose press changes the setting"). A rule's run card answers
  * its rows with `answer-run-card` (`arg` = `send` or `decline` and the
  * rule's id, joined by a colon; docs/automation.md, "A run's card"). `plan-queue`
  * and `keep-delivery` are retired: a card saved by an earlier version may
@@ -96,6 +97,8 @@ export const HOST_OPS = [
   "secrets-decision",
   "secrets-keep",
   "turn-on-event-screen",
+  // Starts the work on one of a game's player notes (`arg` = the game's folder id and the note's, joined by a colon).
+  FIX_PLAYER_NOTE_OP,
   "secrets-bring",
   CHANGE_SETTING_OP,
   "answer-run-card",

@@ -15,11 +15,12 @@
  *   node scripts/release-notes.ts change --base <ref>
  *     The pull request's own check, under a second, with no install and only
  *     the base commit fetched: the commits since the merge base of <ref> and
- *     HEAD add a file under release-notes/changes/ declaring a note or an
- *     exclusion - the file that credits the change's squash commit at the next
- *     alpha - and the ledger passes `ledgerProblems`. Each feature, improvement
+ *     HEAD add a file under release-notes/changes/ declaring how big the
+ *     change is (`bump`) and a note or an exclusion - the file that credits
+ *     the change's squash commit at the next alpha - and the ledger passes
+ *     `ledgerProblems`. Each feature, improvement
  *     or removal note in an added file names the docs site pages the change
- *     edited, or says why none needs to. ci.yml runs it first.
+ *     edited, or says why none needs to. checks.yml runs it.
  *
  *   node scripts/release-notes.ts batch --base <ref>
  *     A batch pull request's check (batch-checks.yml's notes job), with full
@@ -100,7 +101,6 @@ import {
   DOCS_SITE_DIR,
   docsSiteProblems,
   entryCommits,
-  GENERATED_DOCS_SITE_PAGES,
   heroFiles,
   highlightCandidates,
   isOutsidePullRequestMerge,
@@ -122,7 +122,7 @@ import {
   validateLedger,
   verifyCatalog,
 } from "../src/core/releaseNotes/catalog.ts";
-import { compareSemver, isAlphaVersion, isStableVersion, parseSemver } from "../src/shared/semver.ts";
+import { compareSemver, isEarlyVersion, isStableVersion, parseSemver } from "../src/shared/semver.ts";
 import { isRegenerated } from "./batch-regenerate.ts";
 import { isDesktopPath, signedInstallerChanges } from "./desktop-build.ts";
 
@@ -453,7 +453,7 @@ function promotedFromTag(repo: Repo, version: string, source: string): string | 
   const alphaAt = (commit: string) =>
     repo
       .tags()
-      .filter((tag) => tag.commit === commit && isAlphaVersion(tag.version))
+      .filter((tag) => tag.commit === commit && isEarlyVersion(tag.version))
       .map((tag) => tag.version)
       .sort((a, b) => compareSemver(a, b) ?? 0)
       .at(-1) ?? null;
@@ -479,7 +479,7 @@ function derive(
   const inherited = [...detachedReleases(repo, loaded).values()].flatMap((item) => item.entryIds);
   return {
     version: release.version,
-    channel: isAlphaVersion(release.version) ? "alpha" : "stable",
+    channel: isEarlyVersion(release.version) ? "alpha" : "stable",
     sourceCommit: release.sourceCommit,
     date: repo.date(release.sourceCommit),
     promotedFrom: release.promotedFrom,
@@ -578,15 +578,15 @@ function validate(repo: Repo, loaded: Loaded, extendingArchive = false): string[
   return problems;
 }
 
-/** The docs site's hand-written English pages, each name to its path. */
+/** The docs site's English pages, each name to its path. */
 function docsSitePages(root: string): Map<string, string> {
   const pages = new Map<string, string>();
   const dir = join(root, DOCS_SITE_DIR);
   if (!existsSync(dir)) return pages;
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const match = /^(.+)\.mdx?$/.exec(entry.name);
-    if (!entry.isFile() || !match || GENERATED_DOCS_SITE_PAGES.includes(match[1] as string)) continue;
-    pages.set(match[1] as string, `${DOCS_SITE_DIR}/${entry.name}`);
+  for (const entry of readdirSync(dir, { recursive: true, encoding: "utf8" })) {
+    const path = entry.replaceAll("\\", "/");
+    const match = /^(.+)\.mdx?$/.exec(path);
+    if (match) pages.set(match[1] as string, `${DOCS_SITE_DIR}/${path}`);
   }
   return pages;
 }
@@ -594,7 +594,7 @@ function docsSitePages(root: string): Map<string, string> {
 function docsSiteRefusal(problems: string[], pages: Map<string, string>): Refusal {
   return new Refusal([
     ...problems,
-    `The docs site's hand-written pages: ${[...pages.keys()].sort().join(", ")} (docs/release-notes.md, "The docs site declaration").`,
+    `The docs site's pages: ${[...pages.keys()].sort().join(", ")} (docs/release-notes.md, "The docs site declaration").`,
   ]);
 }
 
@@ -621,6 +621,12 @@ function change(repo: Repo, flags: Map<string, string | true>): string {
     throw new Refusal([
       `this change adds no file under ${NOTES_DIR}/changes/ with a note or an exclusion.`,
       "Add a plain-language note for a change a person notices, or an exclusion with a reason for internal work, in a new file (docs/release-notes.md).",
+    ]);
+  const unsized = declared.filter((item) => item.file.bump === undefined).map((item) => item.path);
+  if (unsized.length > 0)
+    throw new Refusal([
+      `${unsized.join(", ")}: say how big the change is with "bump" beside "entries".`,
+      '"patch" for a fix or something small, "minor" for something new, "major" for a change that breaks what people already have (docs/releases.md).',
     ]);
   const pages = docsSitePages(repo.root);
   const edited = new Set(
@@ -1010,7 +1016,7 @@ function manifest(repo: Repo, flags: Map<string, string | true>): string {
     if (problems.length > 0) throw new Refusal(problems);
   } else if (pinned.promotedFrom !== null && flags.get("write") === true)
     throw new Refusal([
-      `stable ${version} was promoted from ${pinned.promotedFrom}, so its record keeps the highlights the captain picked: pass --highlights <id>,<id>,<id>, lead first, as its private release names them`,
+      `stable ${version} was promoted from ${pinned.promotedFrom}, so its record keeps the highlights the user picked: pass --highlights <id>,<id>,<id>, lead first, as its private release names them`,
     ]);
   const text = `${JSON.stringify(pinned, null, 2)}\n`;
   if (flags.get("write") === true) {
@@ -1082,9 +1088,9 @@ function archive(repo: Repo, flags: Map<string, string | true>): string {
   const previousRepositories = chain && loaded.archive
     ? [...(loaded.archive.previousRepositories ?? []), loaded.archive.repository]
     : loaded.archive?.previousRepositories;
-  const tags = repo.tags().filter((tag) => isStableVersion(tag.version) || isAlphaVersion(tag.version));
+  const tags = repo.tags().filter((tag) => isStableVersion(tag.version) || isEarlyVersion(tag.version));
   const historyTags = tags.filter((tag) => repo.sharesHistory(tag.commit));
-  if (chain && (!historyTags.some((tag) => isStableVersion(tag.version)) || !historyTags.some((tag) => isAlphaVersion(tag.version))))
+  if (chain && (!historyTags.some((tag) => isStableVersion(tag.version)) || !historyTags.some((tag) => isEarlyVersion(tag.version))))
     throw new Refusal(["Chaining requires this history's published stable and alpha tags."]);
   const pinned = new Set(loaded.manifests.map((item) => item.manifest.version));
   const files = new Map<string, string>();

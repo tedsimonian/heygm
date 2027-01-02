@@ -26,14 +26,17 @@ jobs:
       contents: read
       pages: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Asks GitHub for the site's address, so the build follows the Pages settings.
       - id: pages
-        uses: actions/configure-pages@v6
-      - uses: withastro/action@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
         env:
           PAGES_HOST: ${{ steps.pages.outputs.host }}
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Only the live site counts visits, so no other build gets the token.
+          POSTHOG_TOKEN: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.POSTHOG_TOKEN || '' }}
+          POSTHOG_REGION: ${{ vars.POSTHOG_REGION }}
         with:
           path: website
           node-version: 24
@@ -51,4 +54,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

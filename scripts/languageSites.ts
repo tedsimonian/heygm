@@ -10,6 +10,7 @@ import {
   screenAdditions,
   screenPlatforms,
   seedFolder,
+  settingsLayoutFile,
 } from "./languageDebt.ts";
 
 const path = "scripts/languageSites.json";
@@ -26,12 +27,13 @@ export function growthProblems() {
   if (!git(["ls-tree", base, "--", path]).trim()) return [];
   const before: typeof sites = JSON.parse(git(["show", `${base}:${path}`]));
   const seeds = seedsDrawn(base);
+  const settings = settingsDrawn(base);
   return [
     ...additions(before.turns, turns),
     ...additions(before.fills, fills),
     // Compare each platform separately so widening an exception to every runner is growth.
     ...screenPlatforms.flatMap((platform) =>
-      screenAdditions(before.screens, sites.screens, platform, drawnBefore(seeds)).map(
+      screenAdditions(before.screens, sites.screens, platform, drawnBefore(seeds, settings)).map(
         (issue) => `${platform}: ${issue}`,
       ),
     ),
@@ -56,4 +58,11 @@ export function seedsDrawn(base: string, cwd?: string) {
       .filter(Boolean)
       .map((seed) => basename(seed, ".ts")),
   );
+}
+
+/** Settings' pages and inner pages under `base`, by the ids its layout gives them; none before it had one. */
+export function settingsDrawn(base: string, cwd?: string) {
+  const found = spawnSync("git", ["show", `${base}:${settingsLayoutFile}`], { cwd, encoding: "utf8" });
+  if (found.status !== 0) return new Set<string>();
+  return new Set([...found.stdout.matchAll(/^ {2}"?([a-z-]+)"?: (?:\{|inner\()/gm)].map(([, id]) => id as string));
 }

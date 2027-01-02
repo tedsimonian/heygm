@@ -17,7 +17,9 @@ import {
   type Editor,
   type EditorData,
   listOf,
+  placeShown,
   sourceOf,
+  type TryScript,
 } from "@shared/editors/editor";
 import {
   type Bound,
@@ -28,7 +30,15 @@ import {
   type PartName,
 } from "@shared/editors/parts";
 import { withPicks } from "@shared/editors/rows";
-import { type ComponentProps, createContext, useContext, useEffect, useMemo, useRef } from "react";
+import {
+  type ComponentProps,
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { z } from "zod/v3";
 import {
   Collection,
@@ -44,10 +54,16 @@ import {
   type PropertyEdits,
   SkillTree,
 } from "../design";
+import { TryIt } from "./TryIt";
 
 export type EditorSurfaceProps = {
   editor: Editor;
   data: EditorData;
+  /** The game's files without the person's changes, which a test compares with. */
+  saved: EditorData;
+  /** The script behind each test, by its file's name, and who hears when one is broken. */
+  tries: Record<string, TryScript>;
+  onBroken?: ((why: string) => void) | undefined;
   /** The editor's own file, where its properties are changed. */
   file: Json | undefined;
   /** An edit at a place counted from the data's own names. */
@@ -65,7 +81,8 @@ export type EditorSurfaceProps = {
 /** A record of the game: its list, by the game's own file (`sourceOf`), and its id. */
 export type LinkTo = { source: string; id: string };
 
-const Shown = createContext<EditorSurfaceProps | null>(null);
+type ShownProps = EditorSurfaceProps & { opened: LinkTo | null };
+const Shown = createContext<ShownProps | null>(null);
 const SURFACE = "editor";
 const noLink = () => null;
 
@@ -139,8 +156,8 @@ function propertiesOf(
   };
 }
 
-function Drawn({ part, shown }: { part: GamePart; shown: EditorSurfaceProps }) {
-  const { editor, data, onEdit, readPicture, goTo, onOpen } = shown;
+function Drawn({ part, shown }: { part: GamePart; shown: ShownProps }) {
+  const { editor, data, onEdit, readPicture, goTo, onOpen, opened } = shown;
   const list = listOf(part);
   const source = list && sourceOf(editor, list["@path"]);
   const opening = {
@@ -249,6 +266,20 @@ function Drawn({ part, shown }: { part: GamePart; shown: EditorSurfaceProps }) {
           readPicture={readPicture}
         />
       );
+    case "Try": {
+      const { run, id: _id, component: _component, ...rest } = part;
+      const of = part.pick && sourceOf(editor, part.pick["@path"]);
+      return (
+        <TryIt
+          {...rest}
+          script={shown.tries[run]}
+          saved={shown.saved}
+          data={data}
+          opened={opened && opened.source === of ? opened.id : undefined}
+          onBroken={(why) => shown.onBroken?.(`${run}: ${why}`)}
+        />
+      );
+    }
   }
 }
 
@@ -335,7 +366,16 @@ const openTabs = (within: HTMLElement): ReturnType<typeof tabsTo> =>
  * copy follows it, and what one of Google's parts writes there becomes an edit.
  */
 export function EditorSurface(props: EditorSurfaceProps) {
-  const { editor, data, onEdit, goTo, openLink, place } = props;
+  const { editor, data, onEdit, goTo, openLink, place, onOpen } = props;
+  const [opened, setOpened] = useState<LinkTo | null>(null);
+  const shown = {
+    ...props,
+    opened,
+    onOpen: (at: LinkTo | null) => {
+      setOpened(at);
+      onOpen?.(at);
+    },
+  };
   const whole = useRef<HTMLDivElement>(null);
   // A changed property leaves the editor's shape as it was, so an open tab and an open card stay open.
   const shape = JSON.stringify(editor.components.map((part) => ({ ...part, fields: undefined })));
@@ -360,8 +400,8 @@ export function EditorSurface(props: EditorSurfaceProps) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: a link is followed once, when it is pressed
   useEffect(() => {
     const part = editor.components.find((one) => {
-      const list = listOf(one);
-      return goTo && list && sourceOf(editor, list["@path"]) === goTo.source;
+      const path = placeShown(one);
+      return goTo && path !== undefined && sourceOf(editor, path) === goTo.source;
     });
     if (part && whole.current) pressTabs(whole.current, tabsTo(editor, part.id));
   }, [goTo]);
@@ -373,7 +413,7 @@ export function EditorSurface(props: EditorSurfaceProps) {
     return () => void tabsLeft.set(place, openTabs(here));
   }, [place]);
   return (
-    <Shown.Provider value={props}>
+    <Shown.Provider value={shown}>
       <OpenLink.Provider value={openLink ?? noLink}>
         <MarkdownContext.Provider value={renderMarkdown}>
           <div ref={whole} style={{ display: "contents" }}>

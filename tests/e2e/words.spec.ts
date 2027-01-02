@@ -7,12 +7,13 @@ import type { CardAnswer } from "../../src/shared/cards";
 import { wordName, wordText } from "../../src/shared/heygmWords";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
-import { cardBody, cardBodySelector } from "./frames";
+import { cardBody, cardBodySelector, panelBody } from "./frames";
 import { askFirstmate, conversation, mateBubble } from "./lastTurn";
 import { launchApp } from "./launch";
 import { minimumWindowSize, resizeWindow, settled } from "./layout";
 import type { Scenario } from "./mockProvider";
 import { readSavedData } from "./savedData";
+import { openSettingsPlace, settingsPanel } from "./settingsPlaces";
 import { setThemeViaSettings } from "./theme";
 import { pressKey, runFromSearch, typeInto } from "./windowKeys";
 
@@ -88,7 +89,9 @@ const shoot = async (page: Page, name: string) => {
   if (shots) await page.screenshot({ path: join(shots, `${name}.png`) });
 };
 
+// Dark talks in the studio's side place; light in the studio that keeps everything open.
 for (const theme of ["dark", "light"] as const) {
+  const quiet = theme === "dark";
   test(`words say what they mean in chat, cards and Settings, ${theme}`, async () => {
     test.setTimeout(120_000);
     const userDataDir = scratchDir("heygm-words-");
@@ -96,14 +99,23 @@ for (const theme of ["dark", "light"] as const) {
     const { page, app, close } = await launchApp({
       userDataDir,
       withMockProvider: true,
-      lists: "new-profile",
+      ...(quiet ? { lists: "new-profile" as const } : {}),
       scenarios: [handsOver],
     });
     const card = page.locator("[data-word-card]");
+    const reply = quiet
+      ? page.locator("[data-side-chat] [data-conversation-round]").last()
+      : mateBubble(page);
     const body = page.locator("body");
     const away = () => page.mouse.move(2, 2);
     try {
       await setThemeViaSettings(page, theme);
+      if (quiet) {
+        // A question on the stage puts the message box away; Panels brings the chat back.
+        await page.getByRole("button", { name: m.shellSidePanels(), exact: true }).click();
+        await expect(panelBody(page, "activity").getByText("Nothing here yet.")).toBeVisible();
+        await page.locator('[data-side-tab="chat"]').click();
+      }
       await askFirstmate(page, ASK);
 
       // A card's page: the first of each, no word a game has too, none in a button.
@@ -118,15 +130,15 @@ for (const theme of ["dark", "light"] as const) {
       await away();
       await expect(card).toHaveCount(0);
 
-      // The GM's line above the message box: once, though it says "art guy" twice.
-      await expect(mateBubble(page)).toBeVisible();
+      // The GM's words in the talk: once, though it says "art guy" twice.
+      await expect(reply).toBeVisible();
       const said = await lineOf(body, "coding guy");
       await page.mouse.move(said.x, said.y);
       await expect(card).toContainText(wordText("code"));
       await shoot(page, `${theme}-chat`);
       await page.keyboard.press("Escape");
       await expect(card).toHaveCount(0);
-      await expect(mateBubble(page)).toBeVisible();
+      await expect(reply).toBeVisible();
       expect((await words(body)).filter((word) => word === "art guy")).toHaveLength(1);
 
       // Every word's card leads to the list, open at that word.
@@ -139,28 +151,30 @@ for (const theme of ["dark", "light"] as const) {
       await page.keyboard.press("Escape");
       await expect(list).toHaveCount(0);
 
-      // A press on a word in the GM's line opens the conversation, and no word's card.
-      await away();
-      const again = await lineOf(body, "coding guy");
-      await page.mouse.move(again.x, again.y);
-      await page.mouse.click(again.x, again.y);
-      await expect(conversation(page)).toBeVisible();
-      await expect.poll(() => words(conversation(page))).toContain("coding guy");
-      await expect(card).toHaveCount(0);
-      await runFromSearch(app, page, "firstmate.reply");
-      await page.keyboard.press("Escape");
-      await expect(mateBubble(page)).toBeVisible();
+      // A press on a word in the GM's line under the board opens the conversation, and no word's card.
+      if (!quiet) {
+        await away();
+        const again = await lineOf(body, "coding guy");
+        await page.mouse.move(again.x, again.y);
+        await page.mouse.click(again.x, again.y);
+        await expect(conversation(page)).toBeVisible();
+        await expect.poll(() => words(conversation(page))).toContain("coding guy");
+        await expect(card).toHaveCount(0);
+        await runFromSearch(app, page, "firstmate.reply");
+        await page.keyboard.press("Escape");
+        await expect(mateBubble(page)).toBeVisible();
+      }
 
       // Settings underlines the words a game has too.
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+      await openSettingsPlace(page, "guides");
       const rigor = await lineOf(body, "Rigor");
       await page.mouse.click(rigor.x, rigor.y);
       await expect(card).toContainText(wordText("rigor"));
       await shoot(page, `${theme}-settings`);
       await page.keyboard.press("Escape");
       await expect(card).toHaveCount(0);
-      await expect(page.getByRole("tab", { name: "Runbooks", exact: true })).toBeVisible();
+      await expect(settingsPanel(page, "guides")).toBeVisible();
       await page.keyboard.press("Escape");
 
       // The list alone, by keyboard, in the smallest window: search, no match, and the switch.
@@ -180,7 +194,8 @@ for (const theme of ["dark", "light"] as const) {
       await expect.poll(() => words(body)).toEqual([]);
       await expect.poll(() => words(page_)).toEqual([]);
       await page.reload();
-      await expect(mateBubble(page)).toBeVisible();
+      // The side place starts closed; the strip above the message box is always there.
+      if (!quiet) await expect(reply).toBeVisible();
       await expect.poll(() => words(page_)).toEqual([]);
       await runFromSearch(app, page, "words.open");
       await expect(underline).not.toBeChecked();

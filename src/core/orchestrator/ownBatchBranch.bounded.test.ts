@@ -30,8 +30,8 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 const ID = "cd34ef56";
 const OWN = `fm/task-${ID}`;
-const OTHER = "inf/managed-remote-access-narrow";
-const STACK = "inf/parser-zones";
+const OTHER = "heygm/managed-remote-access-narrow";
+const STACK = "heygm/parser-zones";
 
 type Kind = "own" | "renamed" | "fresh";
 type Where = "this-mac" | "other-computer";
@@ -132,7 +132,7 @@ const outcomeOf = (
     ? "opened"
     : answer.startsWith("Nothing was published")
       ? "refused"
-      : answer.includes("Report this as a blocker: the captain signs in")
+      : answer.includes("Report this as a blocker: the user signs in")
         ? "blocked"
         : "batch",
   words: answer,

@@ -21,6 +21,7 @@ import {
   personalize,
 } from "./scenarios/personalize";
 import { PERSONALIZE_THEME_PROMPT_MARKER, personalizeTheme } from "./scenarios/personalizeTheme";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -67,7 +68,7 @@ test("switch to light flips the theme with one feed line and no card", async () 
   });
   await expect.poll(() => theme(page)).toBe("light");
   await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+  await openSettingsPlace(page, "basics");
   await expect(page.getByRole("radio", { name: "Light", exact: true })).toBeChecked();
   await page.screenshot({ path: test.info().outputPath("theme-after.png") });
   await page.keyboard.press("Escape");

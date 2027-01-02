@@ -12,6 +12,17 @@
   "planNeedTaskMerged": "zadanie {key} „{title}” zostanie scalone",
   "planNeedTaskMergedFor": "zadanie {key} „{title}” zostanie scalone – potrzebne dla: {why}",
   "planNeedYourYes": "zagrasz i powiesz „tak”",
+  "planPaceAsk": {
+    "plural": "count",
+    "one": "Jak chcesz zbudować tę część?",
+    "few": "Jak chcesz zbudować te {count} części?",
+    "many": "Jak chcesz zbudować te {count} części?",
+    "other": "Jak chcesz zbudować te {count} części?"
+  },
+  "planPaceKeep": "Buduj dalej",
+  "planPaceKeepWhy": "Części idą jedna po drugiej. Dostajesz obrazki, gdy są gotowe, a wszystko staje, gdy coś cię potrzebuje.",
+  "planPaceWithMe": "Graj ze mną w każdą część",
+  "planPaceWithMeWhy": "HeyGM zatrzymuje się po każdej części, żeby można było zagrać i zmienić zdanie.",
   "planPartAnswers": "Znajduje odpowiedź i niczego nie zmienia",
   "planPartCareful": "Zbuduj część {part} ze staranną recenzją",
   "planPartOnlyIf": "Tylko jeśli wybierzesz „{choice}”",

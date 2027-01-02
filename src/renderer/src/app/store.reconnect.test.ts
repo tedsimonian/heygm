@@ -35,7 +35,7 @@ function view(contact: "in-reach" | "lost", caughtUp = 0): Extract<ThisMac, { ro
 
 const NOTES: ReleaseNotesView = {
   version: "0.8.2-alpha.628",
-  name: "alpha 0.8.2-alpha.628",
+  name: "0.8.2-alpha.628",
   notes: [],
 };
 
@@ -72,7 +72,7 @@ function task(id: string, activity: TaskView["activity"]): TaskView {
     blockedBy: [],
     blocks: [],
     children: { total: 0, closed: 0 },
-    assignee: "crewmate 1",
+    assignee: "helper 1",
     model: null,
     tier: null,
     repo: null,

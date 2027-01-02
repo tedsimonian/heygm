@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "remove-old-docs-site",
+      "reason": "Removes the original project's docs website from the repository. HeyGM's own docs are in website/, and nothing in the app changes."
+    }
+  ]
+}
