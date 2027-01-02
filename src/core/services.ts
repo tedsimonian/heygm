@@ -1477,8 +1477,7 @@ async function buildServices(
   });
   if (!options.paused) ticker.start();
   homeJobs.attachOwners({ gm, supervisor, broadcastEvent });
-  // Boot recovery (bootRecovery.ts): safe mode, unfinished steer copies, each job end the last
-  // run left, then the cut-off, inbox and idle sweeps; supervision-lane wakes go to the GM.
+  // Boot recovery (bootRecovery.ts); supervision-lane wakes go to the GM.
   const recovered = options.paused
     ? undefined
     : recoverAtBoot({
@@ -1488,6 +1487,7 @@ async function buildServices(
         inbox,
         sweepRead: startReads.sweep,
         now: ticker.now,
+        openForMs: standIns.openForMs,
         broadcastEvent,
       });
   const { claudeCards, syncClaudeCards, syncSignInAgain } = startHomeAccountCards({

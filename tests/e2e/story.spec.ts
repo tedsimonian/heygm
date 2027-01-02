@@ -58,10 +58,7 @@ test("a person has a page written, uses it, approves it and settles a clash by k
       await focusOn(button);
       await pressKey(button, "Enter");
     };
-    const world = screen.getByRole("radio", { name: m.storyWorld() });
-    await focusOn(screen.getByRole("radio", { name: m.storyBoard() }));
-    await page.keyboard.press("ArrowRight");
-    await expect(world).toBeChecked();
+    // A card opens its short form, which has the way to the whole page.
     await pressKey(row(mara), "Enter");
     await pressKey(screen.locator("[data-story-open-page]"), "Enter");
     await expect(screen.locator("[data-story-name-shown]")).toHaveText("Mara Vell");
@@ -83,11 +80,10 @@ test("a person has a page written, uses it, approves it and settles a clash by k
       .poll(() => saved(mara))
       .toMatchObject({ version: 2, content: { body: WRITTEN_BODY } });
 
-    await press(m.storyBackWorld());
+    await press(m.storyBackPlain());
     await expect(row(mara)).toBeFocused();
-    await focusOn(world);
-    await page.keyboard.press("ArrowLeft");
     await pressKey(row(duel), "Enter");
+    await pressKey(screen.locator("[data-story-open-page]"), "Enter");
     await press(m.storyMore());
     await press(m.storyCheck());
     const clash = screen.locator("[data-story-clash]");
@@ -159,6 +155,7 @@ test("a story word shows what it is connected to and where it first appears", as
     const row = screen.locator(`[data-story-item="${duel}"]`);
     await focusOn(row);
     await pressKey(row, "Enter");
+    await pressKey(screen.locator("[data-story-open-page]"), "Enter");
     const card = page.locator("[data-story-card]");
 
     const name = screen.locator(`[data-story-name="${dalia}"]`).first();
@@ -228,8 +225,9 @@ test("an empty story leads somewhere, and only a page with words can be approved
     await page.evaluate(() => window.heygm.repos.setup({ kind: "init", name: "moth-post" }));
     await runFromSearch(app, page, "story.open");
     const pages = screen.locator('[data-story-item]:not([data-story-item="outline"])');
-    await focusOn(screen.getByRole("radio", { name: m.storyToolWrite() }));
-    await page.keyboard.press("ArrowRight");
+    await pressKey(screen.locator('[data-story-tells="chapters"]'), "Enter");
+    await pressKey(screen.locator("[data-story-more-tools] summary"), "Enter");
+    await pressKey(screen.locator('[data-story-tool="pages"]'), "Enter");
     await test.step("the arrows look through the page kinds and make nothing", async () => {
       const add = screen.getByLabel(m.storyAddPage());
       await focusOn(add);
@@ -262,30 +260,30 @@ test("an empty story leads somewhere, and only a page with words can be approved
 });
 
 /**
- * The storyboard, the world and Find (docs/story.md, "The screen").
+ * The story line and Find (docs/story.md, "The screen").
  *
  * - Promised result: Find opens a scene by its name; a choice leads to the
- *   scene it names; approving turns its lamp; Earlier moves a scene, over a
- *   chapter's edge too, and keeps the keyboard's place; a new scene lands
- *   last with its name ready to type; taking a page out can be undone.
+ *   scene it names, which can be approved; Earlier moves a scene, over a
+ *   chapter's edge too, and keeps the keyboard's place; a new scene lands in
+ *   the chapter it was added to; taking a page out can be undone.
  * - Data: `seedStory`, two chapters with three scenes.
- * - Completion signal: the storyboard, and the saved outline and versions.
+ * - Completion signal: the plan, and the saved outline and versions.
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; its own userData and HOME.
  */
-test("the storyboard opens, orders, approves and adds scenes", async () => {
+test("the story line opens, orders, approves and adds scenes", async () => {
   test.setTimeout(120_000);
   const userDataDir = scratchDir("heygm-story-");
   const ids = seedStory(userDataDir);
   const { page, close } = await launchApp({ userDataDir, withMockProvider: true });
+  const saved = <T>(read: (store: StoryStore) => T) =>
+    readSavedData(userDataDir, (held) => read(new StoryStore(held)));
   const order = () =>
-    readSavedData(userDataDir, (held) =>
-      new StoryStore(held).book(ids.project).outline.chapters.map(({ scenes }) => scenes),
-    );
+    saved((store) => store.book(ids.project).outline.chapters.map(({ scenes }) => scenes));
   try {
     const screen = page.locator("[data-story-screen]");
     const shown = screen.locator("[data-story-name-shown]");
-    const shot = (id: string) => screen.locator(`[data-story-item="${id}"]`);
+    const card = (id: string) => screen.locator(`[data-story-item="${id}"]`);
     const press = (name: string) =>
       pressKey(screen.getByRole("button", { name, exact: true }), "Enter");
 
@@ -299,41 +297,48 @@ test("the storyboard opens, orders, approves and adds scenes", async () => {
     await test.step("a choice leads to its scene, which can be approved", async () => {
       await press(STORY.choice);
       await expect(shown).toHaveText(STORY.second);
+      expect(saved((store) => store.page(ids.second)?.approved)).toBeUndefined();
       await press(m.storyApproveScene());
       await expect(screen.locator("[data-story-state-line]")).toHaveText(m.storyApproved());
-      await press(m.storyBack());
-      await expect(shot(ids.second)).toContainText(m.storyStateApproved());
-      await expect(shot(ids.third)).toContainText(m.storyWaitsForYou());
+      expect(saved((store) => store.page(ids.second)?.approved?.version)).toBe(1);
+      await press(m.storyBackPlain());
+      await expect(shown).toHaveText(STORY.first);
+      await press(m.storyBackPlain());
+      await expect(card(ids.second)).toContainText(m.storyStageReady());
     });
     await test.step("Earlier crosses into the chapter before and keeps the keyboard", async () => {
-      await press(m.storyOrder());
-      const earlier = screen.getByRole("button", {
-        name: m.storyMoveEarlier({ name: STORY.third }),
-      });
+      await pressKey(card(ids.third), "Enter");
+      await press(m.storyWriteIt());
+      await expect(screen.locator(`[data-story-writing="${ids.third}"]`)).toBeVisible();
+      const earlier = screen.getByRole("button", { name: m.storyEarlier(), exact: true });
       await pressKey(earlier, "Enter");
       await expect.poll(order).toEqual([[ids.first, ids.second, ids.third], []]);
       await expect(earlier).toBeFocused();
       await pressKey(earlier, "Enter");
       await expect.poll(order).toEqual([[ids.first, ids.third, ids.second], []]);
-      await press(m.storyOrderDone());
     });
-    await test.step("a new scene comes last, its name ready to type over", async () => {
-      await press(m.storyAddSceneLast());
-      const title = screen.locator("[data-story-title]");
-      await expect(title).toBeFocused();
-      await title.pressSequentially(LAST_SCENE);
-      await expect(title).toHaveValue(LAST_SCENE);
-      await press(m.storyBack());
-      const last = screen.locator("[data-story-chapter]").last().locator("[data-story-shot]");
-      await expect(last).toHaveCount(1);
-      await expect(last).toContainText(LAST_SCENE);
+    await test.step("a new scene lands in the chapter it was added to", async () => {
+      const plan = screen.getByRole("radio", { name: m.storyPlan(), exact: true });
+      await focusOn(screen.getByRole("radio", { name: m.storyToolWrite(), exact: true }));
+      await page.keyboard.press("ArrowLeft");
+      await expect(plan).toBeChecked();
+      const chapter = screen.locator('[data-story-chapter="two"]');
+      await pressKey(chapter.locator("[data-story-plus]"), "Enter");
+      await typeInto(screen.locator("[data-story-answer-field]"), LAST_SCENE);
+      await page.keyboard.press("Enter");
+      await press(m.storyEnough());
+      const made = chapter.locator("[data-story-piece-card]");
+      await expect(made).toHaveCount(1);
+      await expect(made).toContainText(LAST_SCENE);
+      await expect(made).toBeFocused();
     });
     await test.step("a page taken out comes back with Undo", async () => {
-      await pressKey(shot(ids.first), "Enter");
+      await pressKey(card(ids.first), "Enter");
+      await pressKey(screen.locator("[data-story-open-page]"), "Enter");
       await press(m.storyMore());
       await pressKey(screen.locator("[data-story-remove]"), "Enter");
-      await expect(shot(ids.second)).toBeVisible();
-      await expect(shot(ids.first)).toHaveCount(0);
+      await expect(card(ids.second)).toBeVisible();
+      await expect(card(ids.first)).toHaveCount(0);
       await press(m.storyUndo());
       await expect(shown).toHaveText(STORY.first);
     });

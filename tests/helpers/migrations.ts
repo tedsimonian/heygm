@@ -109,7 +109,7 @@ const REVERSE_GAME_NOTEBOOK =
 const REVERSE_TOOL_DAYS = "DROP TABLE IF EXISTS tool_days;\n";
 /** Reverse a game's story (docs/story.md), which came with one migration. */
 const REVERSE_STORY =
-  "DROP TABLE IF EXISTS story_books; DROP TABLE IF EXISTS story_pages; DROP TABLE IF EXISTS story_versions; DROP TABLE IF EXISTS story_suggestions; DROP TABLE IF EXISTS story_uses; DROP TABLE IF EXISTS story_on_purpose;\n";
+  "DROP TABLE IF EXISTS story_books; DROP TABLE IF EXISTS story_pages; DROP TABLE IF EXISTS story_versions; DROP TABLE IF EXISTS story_suggestions; DROP TABLE IF EXISTS story_uses; DROP TABLE IF EXISTS story_on_purpose; DROP TABLE IF EXISTS story_placed; DROP TABLE IF EXISTS story_asked;\n";
 /** An earlier task's records, undone, newest first, after the later tables over them. */
 export const REVERSE_RUNNING_WORK =
   REVERSE_TOOL_DAYS +

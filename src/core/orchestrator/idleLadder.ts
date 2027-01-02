@@ -314,13 +314,22 @@ export class IdleLadder {
   /** The pass over every live task (`idlePass.ts`). */
   private readonly pass: IdlePass;
 
+  /**
+   * When HeyGM last began to run: its start, or the first pass after the
+   * computer slept (`reopened`). Time before it is no reason to start paid
+   * work (`waited`).
+   */
+  private openedAt = 0;
+
   constructor(private readonly host: IdleLadderHost) {
     this.owners = new WaitOwners(
       host,
       (taskId, now) => this.jobInBound(taskId, now),
       (record, now) => this.timerPastBound(record, now),
     );
-    this.nextMove = new NextMove(host, this.owners, STALL_WAKE_MS, IDLE_IGNORED_MS);
+    this.nextMove = new NextMove(host, this.owners, STALL_WAKE_MS, IDLE_IGNORED_MS, (since, now) =>
+      this.waited(since, now),
+    );
     this.steers = new DependencySteers(host, (record) => this.liveWaits(record));
     this.timedWaits = new TimedWaits(host, (taskId) => this.decisionCardsFor(taskId));
     this.accountHolds = new AccountHolds(host);
@@ -841,6 +850,21 @@ export class IdleLadder {
     return this.pass.runInTurns(now, nextTurn);
   }
 
+  /** HeyGM runs again after it was closed or its computer slept (`openedAt`). */
+  reopened(now: number): void {
+    this.openedAt = now;
+  }
+
+  /**
+   * How long something has waited while HeyGM ran. Every step that starts a
+   * model turn counts by it, so opening the app never starts paid work
+   * because of the hours it was closed. A card costs nothing and counts the
+   * whole wait.
+   */
+  private waited(since: number, now: number): number {
+    return now - Math.max(since, this.openedAt);
+  }
+
   reconcileIdleTask(taskId: string, now: number): void {
     let record = this.host.tasks.get(taskId);
     if (!record || TaskService.isClosed(record) || record.kind !== "work") return;
@@ -868,7 +892,7 @@ export class IdleLadder {
       witnesses.mergeInLine &&
       this.host.runtime(taskId) !== undefined &&
       record.idleSince != null &&
-      now - record.idleSince >= STALL_WAKE_MS
+      this.waited(record.idleSince, now) >= STALL_WAKE_MS
     )
       this.steers.tellMergeLine(record);
     if (turn === "person" || turn === "moving") return;
@@ -1000,7 +1024,7 @@ export class IdleLadder {
    */
   private checkFinishedOpen(record: TaskRecord, witnesses: Witnesses, now: number): void {
     const finishedAt = record.delivery?.finishedAt;
-    if (finishedAt === undefined || now - finishedAt < FINISHED_OPEN_MS) return;
+    if (finishedAt === undefined || this.waited(finishedAt, now) < FINISHED_OPEN_MS) return;
     if (
       witnesses.inBacklog ||
       witnesses.decisionCardOpen ||
@@ -1050,7 +1074,7 @@ export class IdleLadder {
     if (this.computerOutages.quiet(record.id)) return;
     const outage = this.host.inbox.outage(record.id);
     if (outage.failures === 0 || outage.since === null) return;
-    if (now - outage.since < STILL_DOWN_MS) return;
+    if (this.waited(outage.since, now) < STILL_DOWN_MS) return;
     if (this.host.inbox.woken(record.id, stillDownOnce(outage.since))) return;
     // A spent allowance waits for its reset, as the outage's first wake said:
     // still failing fifteen minutes in is nothing new (outside issue #2037).
@@ -1149,7 +1173,8 @@ export class IdleLadder {
    * nudge - its helper cannot act - and is woken at the nudge's time
    * plus ten, and so is one whose helper reported a wait with an end:
    * it already said what blocks it and what ends that. A
-   * restart or a sleep changes nothing: the next tick reads the same row.
+   * restart or a sleep keeps the rung and the count, and the nudge and the
+   * wakes wait their whole time again from there (`waited`).
    */
   private climb(
     record: TaskRecord,
@@ -1173,7 +1198,7 @@ export class IdleLadder {
       return;
     }
     if (rung === 0 && turn !== "owed") {
-      if (now - idleSince < STALL_WAKE_MS) return;
+      if (this.waited(idleSince, now) < STALL_WAKE_MS) return;
       // The nudge would only ask it again to finish or say what blocks it.
       // Skipped counts as taken, so the GM's wake keeps its time; a
       // person reply still waiting is answered first, so it is nudged.
@@ -1192,8 +1217,9 @@ export class IdleLadder {
     if (rung <= 1) {
       // Skipped (the last turn failed at the provider, or the helper
       // cannot act) counts as taken when due.
-      const nudgedAt = (rung === 1 ? lastAct : null) ?? idleSince + STALL_WAKE_MS;
-      if (now - nudgedAt < IDLE_WAKE_MS - STALL_WAKE_MS) return;
+      const nudgedAt =
+        (rung === 1 ? lastAct : null) ?? Math.max(idleSince, this.openedAt) + STALL_WAKE_MS;
+      if (this.waited(nudgedAt, now) < IDLE_WAKE_MS - STALL_WAKE_MS) return;
       this.wake(record, runtime, now, 1, turn);
       return;
     }
@@ -1213,6 +1239,7 @@ export class IdleLadder {
     const owner = this.owners.ownerOf(record, ownerPass(), now);
     if (owner && owner.kind !== "person" && owner.kind !== "gm") return;
     if (count < 2 || owner?.kind === "gm") {
+      if (this.waited(since, now) < IDLE_IGNORED_MS) return;
       this.wake(record, runtime, now, count + 1, turn, owner?.kind === "gm");
       return;
     }
@@ -1249,7 +1276,7 @@ export class IdleLadder {
       this.host.tasks.turns.recordRecovery(record.id, { rung: 2, count, at: now });
       return;
     }
-    if (now - since < IDLE_IGNORED_MS) return;
+    if (this.waited(since, now) < IDLE_IGNORED_MS) return;
     this.wake(record, runtime, now, count + 1, "asked");
   }
 
@@ -1337,7 +1364,7 @@ export class IdleLadder {
     turn: Exclude<IdleTurn, "person" | "moving">,
     yours = false,
   ): void {
-    const idleMs = now - (record.idleSince ?? now);
+    const idleMs = this.waited(record.idleSince ?? now, now);
     const note = turn === "nobody" ? this.noteFor(record.id) : undefined;
     const nudged = turn === "nobody" || turn === "thread" ? this.episodeNudged(record) : false;
     // The wait it declared is why no nudge went.

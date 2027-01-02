@@ -961,6 +961,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): GmApi {
       saveOutline: (save) => invoke("gm:story:outline:save", save),
       savePage: (save) => invoke("gm:story:page:save", save),
       approve: (page) => invoke("gm:story:page:approve", page),
+      build: (build) => invoke("gm:story:pages:build", build),
       remove: (page) => invoke("gm:story:page:remove", page),
       answerSuggestion: (answer) => invoke("gm:story:suggestion:answer", answer),
       write: (ask, untitled) => invoke("gm:story:write", ask, untitled),

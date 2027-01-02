@@ -645,7 +645,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       from: Type.Optional(
         Type.String({
           description:
-            "With autonomy or start_now on a task its helpers stopped: where the user's words for this edit or start are (as override's from); omit for this turn's, or pass reason naming how what the stop waited for cleared instead.",
+            "With autonomy or start_now on a task its helpers stopped: where the user's words for this edit or start are (as override's from); omit for this turn's, or pass reason naming how what the stop waited for cleared instead. With unstick move to a model that costs more: where the user's yes is.",
         }),
       ),
       // The description says how to drop a task (drop true with reason), and the
@@ -957,7 +957,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       const edits = {
         task: params.task,
         ...(params.correct_required_action ? { correctRequiredAction: true } : {}),
-        ...(params.autonomy !== undefined && params.from?.trim()
+        ...((params.autonomy !== undefined || params.unstick === "move") && params.from?.trim()
           ? { from: params.from.trim() }
           : {}),
         ...(Object.keys(policies).length ? { policies } : {}),

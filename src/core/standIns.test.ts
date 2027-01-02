@@ -13,6 +13,7 @@ import { readStandIns } from "./standIns";
 /** Every stand-in this run can name, each set to a value the read keeps. */
 const NAMED = {
   HEYGM_EARLY_LAUNCH_MS: "2500",
+  HEYGM_OPEN_FOR_MS: "3600000",
   HEYGM_INBOX_GRACE_MS: "40",
   HEYGM_DISK_FREE_GIB: "200",
   HEYGM_QUOTA_FIXTURE_DIR: " /fixtures/quota ",
@@ -55,6 +56,7 @@ describe("readStandIns", () => {
   it("reads every stand-in an unpackaged run names, trimmed", () => {
     expect(readStandIns(false, NAMED)).toEqual({
       earlyLaunchMs: 2500,
+      openForMs: 3_600_000,
       inboxGraceMs: 40,
       diskFreeBytes: 214_748_364_800,
       quotaFixtureDir: "/fixtures/quota",

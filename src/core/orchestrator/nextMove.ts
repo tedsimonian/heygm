@@ -103,13 +103,15 @@ export class NextMove {
    * `settleMs` is how long a part stands before the GM hears: the
    * ladder's first rung (`STALL_WAKE_MS`). `repeatMs` is how long a wake
    * goes unanswered before the next: the ladder's `IDLE_IGNORED_MS`. Both
-   * are passed in by the ladder.
+   * are passed in by the ladder, as is `waited`, which leaves out the time
+   * HeyGM was closed: a wake is paid work, so it counts by that.
    */
   constructor(
     private readonly host: IdleLadderHost,
     private readonly owners: WaitOwners,
     private readonly settleMs: number,
     private readonly repeatMs: number,
+    private readonly waited: (since: number, now: number) => number = (since, now) => now - since,
   ) {}
 
   /** One pass over every live part that waits for a start; runs inside the ladder's projection. */
@@ -439,6 +441,11 @@ export class NextMove {
       this.raiseCard(found, now);
       return;
     }
+    const waited =
+      unanswered > 0 && last
+        ? this.waited(last.at, now) >= this.repeatMs
+        : this.waited(found.settledFrom, now) >= this.settleMs;
+    if (!waited) return;
     const cleared = found.stands === "backlog" ? this.clearedWait(record.id, since) : undefined;
     const dropped = found.stands === "backlog" ? this.droppedWaits(record.id) : [];
     const wake: TypedWake = {
