@@ -128,6 +128,8 @@ export type Browser = {
   guard: ConnectionGuardHandle;
   /** Origins on this Mac the helper opened: the local servers every page of it reaches. */
   origins: Set<string>;
+  /** The origins another task's browser had open first: a picture there may show that task's page. */
+  sharedOrigins: Set<string>;
   /**
    * Origins on this Mac a page's own top-level move reached, such as a
    * sign-in's return to a program (docs/task-browser.md, "Where a page may
@@ -242,7 +244,7 @@ export type Browser = {
   cancelIdle?: () => void;
   /** Stops the pictures the person watches. */
   stopWatching?: () => void;
-  /** The project folder it serves for a page the person opened; it closes with the browser. */
+  /** The folder it serves for a page the person or the helper opened; it closes with the browser. */
   server?: ProjectServer;
   /**
    * Started by the person's own click on a page from the project, with no
@@ -279,6 +281,8 @@ export type BrowsersCore = {
   /** No room under the limit, counting browsers still starting. */
   full(): boolean;
   readonly timer: (ms: number, fn: () => void) => () => void;
+  /** A folder served to one browser, at an address no other program has; nothing when it cannot be. */
+  serveFolder(folder: string): Promise<ProjectServer | undefined>;
   /** The last ref book a task's browsers numbered in this run, or 0. */
   lastBook(taskId: string): number;
   /** One task's browser as the person reads it. */

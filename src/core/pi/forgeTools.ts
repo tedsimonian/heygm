@@ -156,6 +156,7 @@ export function prepareChangeStoryDescription(mode?: AppToolWordsMode): string {
     `requiredActions entries follow ${appTool("emit_card", mode)}'s required_actions rules; keep helper work in afterMerge.`,
     "base, head and captureHead are full 40-char git rev-parse commit ids; later revisions keep the first base and kept Before media.",
     "Before media name base, After media head; another version needs applicability and is kept, not displayed. Kind new has no Before.",
+    "Before and After media photograph the running result, never draw it; one this task's browser did not take needs takenWith, how it was taken.",
     "layout adjacent needs 2 media per state.",
     "Every After picture or poster carries faults, your answer for its final take to what a person using the view would call wrong: [] when nothing. Faults your change caused are refused (fix, retake, re-answer); before-change/chosen faults stay on the record, never drawn.",
     "One map view may sit beside noPicture when nothing on screen changed.",

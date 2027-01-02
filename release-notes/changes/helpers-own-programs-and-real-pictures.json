@@ -1,0 +1,36 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "helpers-stop-only-their-own-programs",
+      "kind": "fix",
+      "area": "helpers",
+      "title": "Helpers leave your other programs alone",
+      "body": "A helper stops only the programs it started, never one it found by its name or its port. HeyGM now shows a web game from its files by itself, so two helpers at work on one game each see their own copy.",
+      "noPicture": "Nothing on screen looks different; helpers open and stop programs another way.",
+      "noDocsSite": "No page says how a helper opens a game or stops a program, so none says otherwise.",
+      "provenance": { "origin": "change" }
+    },
+    {
+      "id": "before-and-after-pictures-are-photographs",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Before and after pictures show the real game",
+      "body": "A card’s before and after pictures come from HeyGM’s own look at your running game. A picture from anywhere else is sent back to the helper until it says how it photographed the game.",
+      "noPicture": "The card looks the same; only which pictures it takes changed.",
+      "noDocsSite": "No page says where a card’s pictures come from, so none says otherwise.",
+      "provenance": { "origin": "change" }
+    },
+    {
+      "id": "cards-keep-the-reason-after-a-colon",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Cards show why a tool refused",
+      "body": "A card that says a tool refused now shows the reason right under it. Before, the reason could stand only in Advanced information.",
+      "noPicture": "One more line of the card’s own words stays in sight.",
+      "noDocsSite": "No page says which of a card’s words stay in sight, so none says otherwise.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

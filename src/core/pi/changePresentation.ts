@@ -16,6 +16,7 @@ import {
 import { APP_FRAME_SCHEME } from "@shared/csp";
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import { parseWithZodRefusal } from "@shared/zodRefusal";
+import { browserCommand } from "../browser/commandWords";
 import { presentationHtmlText } from "../forge";
 import { packStoryMap, type StoryMap } from "../forge/storyMap";
 import { git } from "../workspace/git";
@@ -171,6 +172,28 @@ async function fullCommitIdsFit(
   if (problems.length) throw new Error(`Story refused: ${problems.join(" ")}`);
 }
 
+/**
+ * A before or after picture is a photograph of the running result. The app
+ * knows the ones the task's own browser took, and the author says how it
+ * took any other: a helper that drew its two pictures by hand, never opening
+ * the game, showed the person a change that was in the wrong place.
+ */
+function unphotographed(
+  selected: readonly PresentationMedia[],
+  pictures: readonly CardPicture[],
+  taken: ReadonlySet<string>,
+): void {
+  const unsaid = selected.filter(
+    (media, index) =>
+      !media.poster && !media.takenWith && !taken.has(pictures[index]?.sha256 ?? ""),
+  );
+  if (unsaid.length === 0) return;
+  // i18n-exempt: refusal served only to the helper
+  throw new Error(
+    `Story refused: this task's browser did not take ${unsaid.map(({ path }) => path).join(", ")}, or took it at an address another task's browser had open first. A before or after picture is a photograph of the running result, never a drawing of it. Open the page with ${browserCommand("open <url or file.html>")} and take it with ${browserCommand("screenshot <name>")}, the Before from the files at base. For a picture another program took of the running result, or one you cropped or converted, add takenWith saying how. When neither can show the change, give noPicture instead.`,
+  );
+}
+
 /** Validate selected bytes using the existing card reader, without displaying a card. */
 export async function stageChangePresentation(
   input: ChangePresentationDraft,
@@ -202,6 +225,7 @@ export async function stageChangePresentation(
     const verified = await verifyCardImages(body, root, (file) => copies.add(file));
     if (verified.pictures.length !== selected.length)
       throw new Error("Evidence must name contained local files, never URLs or embedded data.");
+    if (root.taken) unphotographed(selected, verified.pictures, await root.taken());
     const assets: PresentationAsset[] = [];
     const add = (asset: PresentationAsset) => {
       if (!assets.some((kept) => kept.id === asset.id)) assets.push(asset);
