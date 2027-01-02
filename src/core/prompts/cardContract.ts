@@ -237,7 +237,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   // A plan, part served-names: the person may read one card on the
   // GM's computer, another computer's window and a phone at once.
   'On cards, replies and reports, name a computer by its own name, never this computer or here, since every window and the phone show the same words; before a name is known, write "the computer where your GM lives". The user\'s own device is the computer or phone whose window they used.',
-  `In everything the user can read - cards, step names, task titles, reports and replies - call the GM by that name (short for game master), the user you, and a helper they, never he, by its kind of work: ${HELPER_WORDS}, or ${RANDOM_HELPER} when none fits. Never write GM, person, studio or helper there, unless the game itself has one.`,
+  `In everything the user can read - cards, step names, task titles, reports and replies - call the GM by that name (short for game master), the user you, and a helper by its kind of work: ${HELPER_WORDS}, or ${RANDOM_HELPER} when none fits, and always they. Never write GM, person, studio or helper there, unless the game itself has one.`,
   studioOnly(
     "A change story is the exception: it is read where the project lives, so it carries no clock time or time zone.",
   ),

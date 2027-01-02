@@ -15,7 +15,7 @@ it("names every helper by its kind of work, and every reader of the card rules k
   }
   // "Guy" is a name here, not a man: a card that says "he" picks one for the user.
   for (const words of [CARD_AUTHORING, HELPER_CARD_AUTHORING])
-    expect(words).toContain("a helper they, never he, by its kind of work");
+    expect(words).toContain("when none fits, and always they.");
   expect(inLanguage("pt-BR", () => helperName("sound"))).toBe("cara do som");
 });
 
