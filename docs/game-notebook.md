@@ -53,6 +53,7 @@ The GM holds no such tool, which keeps its fixed text short: it reads the files 
 A builder's brief also says what changed in the game last and where:
 the newest three commits of the default branch with their files and the functions each touched,
 and the other jobs at work in the same game with the files they have changed so far (`src/core/game/newestChanges.ts`).
+A function is named only when it holds the changed line; anywhere else the line number says the place.
 The app reads it from git when the brief is written, so it costs no model call, is never out of date and is kept nowhere.
 It is cut to a few lines, since a longer list would cost more than the search it saves.
 A small job with nothing added, a review and a job that only answers do not get it.

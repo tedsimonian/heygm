@@ -24,14 +24,12 @@ const PART_MAX = 40;
 /** A file the app keeps for itself is no place a helper looks for the game. */
 const GAME_FILES = ["--", ".", ":(exclude).heygm"];
 
-/**
- * Where a changed line lies, named by the function or class above it. Git's
- * own rule reads only lines with nothing in front, and a game in one page
- * indents its script.
- */
-// i18n-exempt: a git setting, never shown to a person
-const PART_NAMES =
-  "diff.default.xfuncname=^[ \t]*(((export|default|async|public|private|protected|static|override|virtual|pub|local)[ \t]+)*(function|class|func|def|fn|void|struct|interface)[ \t]+[A-Za-z_$].*)$";
+const NAMED = [
+  /^\s*\(?(?:(?:export|default|async|public|private|protected|static|override|virtual|pub|local)\s+)*(?:function|class|func|def|fn|void|struct|interface)\b\s*\*?\s*([\w$]+)/,
+  /^\s*(?:export\s+)?(?:const|let|var)\s+([\w$]+)\s*=\s*(?:async\s*)?(?:function\b|\([^()]*\)\s*=>|[\w$]+\s*=>)/,
+];
+/** The second half of a head written over several lines, or a brace on its own line: still the head. */
+const HEAD_GOES_ON = /^\s*(?:\{|\)[^;]*[{:])\s*$/;
 
 export type GameChange = {
   subject: string;
@@ -73,7 +71,7 @@ function readLog(log: string): Commit[] {
 }
 
 async function changeOf(repoDir: string, { sha, subject, paths }: Commit): Promise<GameChange> {
-  const files = await filesOf(repoDir, ["show", "--format=", sha], paths);
+  const files = await filesOf(repoDir, ["show", "--format=", sha], sha, paths);
   return { subject: short(subject, SUBJECT_MAX), files, more: paths.length - files.length };
 }
 
@@ -85,24 +83,32 @@ export async function landedChange(
 ): Promise<Pick<GameChange, "files" | "more"> & { paths: string[] }> {
   const names = await git(repoDir, ["diff", "--name-only", "-z", from, to, ...GAME_FILES]);
   const paths = names.split("\0").filter(Boolean);
-  const files = await filesOf(repoDir, ["diff", from, to], paths);
+  const files = await filesOf(repoDir, ["diff", from, to], to, paths);
   return { files, more: paths.length - files.length, paths };
 }
 
-function filesOf(repoDir: string, read: readonly string[], paths: readonly string[]) {
+function filesOf(
+  repoDir: string,
+  read: readonly string[],
+  version: string,
+  paths: readonly string[],
+) {
   return Promise.all(
     paths
       .slice(0, FILES)
-      .map(async (path) => ({ path, parts: await partsOf(repoDir, read, path) })),
+      .map(async (path) => ({ path, parts: await partsOf(repoDir, read, version, path) })),
   );
 }
 
 /** The functions and classes a change touched in one file, or the line outside them; none for a new file or a picture. */
-async function partsOf(repoDir: string, read: readonly string[], path: string): Promise<string[]> {
+async function partsOf(
+  repoDir: string,
+  read: readonly string[],
+  version: string,
+  path: string,
+): Promise<string[]> {
   const [verb = "", ...versions] = read;
   const patch = await git(repoDir, [
-    "-c",
-    PART_NAMES,
     verb,
     "--unified=0",
     "--no-color",
@@ -111,17 +117,39 @@ async function partsOf(repoDir: string, read: readonly string[], path: string): 
     "--",
     path,
   ]).catch(() => "");
+  const places = [...patch.matchAll(/^@@ -(\d+)\S* \+(\d+)\S* @@/gm)]
+    .filter(([, was]) => was !== "0")
+    .map(([, , now]) => Number(now));
+  if (places.length === 0) return [];
+  const whole = git(repoDir, ["show", `${version}:${path}`], { trim: false });
+  const lines = (await whole.catch(() => "")).split("\n");
   const names = new Set<string>();
-  for (const [, was, now, line = ""] of patch.matchAll(/^@@ -(\d+)\S* \+(\d+)\S* @@(.*)$/gm)) {
-    if (was === "0") continue;
-    const name = /\b(?:function|class|func|def|fn|void|struct|interface)\s+([\w$]+)/.exec(
-      line,
-    )?.[1];
+  for (const line of places) {
+    const name = holderOf(lines, line);
     // Every shader has a `main`, so its name says no place; a line does.
     // i18n-exempt: a helper's brief, served to a model
-    names.add(name && name !== "main" ? short(name, PART_MAX) : `near line ${now}`);
+    names.add(name && name !== "main" ? short(name, PART_MAX) : `near line ${line}`);
+    if (names.size === PARTS) break;
   }
-  return [...names].slice(0, PARTS);
+  return [...names];
+}
+
+/**
+ * The function or class that holds a line, read from how far each line is set
+ * in. Git's own rule takes the last head above the line even when that function
+ * has already ended, and a wrong name sends a helper to the wrong place.
+ */
+function holderOf(lines: readonly string[], line: number): string | undefined {
+  let inner = Number.POSITIVE_INFINITY;
+  for (let at = line - 1; at >= 0 && inner > 0; at--) {
+    const text = lines[at] ?? "";
+    const depth = text.search(/\S/);
+    if (depth < 0 || depth >= inner || HEAD_GOES_ON.test(text)) continue;
+    const name = NAMED.map((head) => head.exec(text)?.[1]).find(Boolean);
+    if (name) return name;
+    inner = depth;
+  }
+  return undefined;
 }
 
 /** The other jobs at work in this game now, with the files each has changed so far. */

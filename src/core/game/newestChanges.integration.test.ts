@@ -89,6 +89,39 @@ it("names the line where no function says the place", async () => {
   expect(newest?.files).toEqual([{ path: "paint.js", parts: ["near line 7"] }]);
 });
 
+it("names the function that holds the line, never one that ended above it", async () => {
+  const { dir, commit } = game();
+  const page = (n: number) =>
+    [
+      "",
+      "function upload() {",
+      "  return 1;",
+      "}",
+      "(function buildProps() {",
+      "  const cactus = [",
+      `    ${n},`,
+      "  ];",
+      "})();",
+      `const SPEED = ${n};`,
+      "const steer = (car) => {",
+      `  car.turn(${n});`,
+      "};",
+      "function paint(",
+      "  car,",
+      ") {",
+      "",
+      `  car.color = ${n};`,
+      "}",
+      "",
+    ].join("\n");
+  commit("Add props", { "props.js": page(1) });
+  commit("Lighten cactus greens", { "props.js": page(2) });
+  const [newest] = await newestGameChanges(dir);
+  expect(newest?.files).toEqual([
+    { path: "props.js", parts: ["buildProps", "near line 10", "steer", "paint"] },
+  ]);
+});
+
 it("stays short however much changed", async () => {
   const { dir, commit } = game();
   for (let round = 0; round < 6; round++)
