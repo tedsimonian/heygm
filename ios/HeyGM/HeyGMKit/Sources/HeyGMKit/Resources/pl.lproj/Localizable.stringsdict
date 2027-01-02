@@ -2123,6 +2123,46 @@
       <string>Dodano %1$ld ścieżki pliku jako tekst</string>
     </dict>
   </dict>
+  <key>gameCostOwnFirst</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Twoja ostatnia pierwsza wersja zużyła około %2$@.</string>
+      <key>few</key>
+      <string>Twoje ostatnie %1$ld pierwsze wersje zużyły około %3$@ do %2$@.</string>
+      <key>many</key>
+      <string>Twoje ostatnie %1$ld pierwszych wersji zużyło około %3$@ do %2$@.</string>
+      <key>other</key>
+      <string>Twoje ostatnie %1$ld pierwszej wersji zużyło około %3$@ do %2$@.</string>
+    </dict>
+  </dict>
+  <key>gameCostParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ostatnia gotowa część tej gry zużyła około %2$@.</string>
+      <key>few</key>
+      <string>Ostatnie %1$ld gotowe części tej gry zużyły około %3$@ do %2$@ każda.</string>
+      <key>many</key>
+      <string>Ostatnie %1$ld gotowych części tej gry zużyło około %3$@ do %2$@ każda.</string>
+      <key>other</key>
+      <string>Ostatnie %1$ld gotowej części tej gry zużyło około %3$@ do %2$@ każda.</string>
+    </dict>
+  </dict>
   <key>gameMailPlayers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

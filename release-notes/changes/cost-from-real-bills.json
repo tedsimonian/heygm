@@ -1,0 +1,16 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "cost-from-real-bills",
+      "kind": "improvement",
+      "area": "usage",
+      "title": "The cost you see first now comes from real bills",
+      "body": "Before a first version starts, HeyGM shows what your own last first versions cost, and what a small 2D and a rich 3D game cost in our tests. Before the next part of a game, it shows what that game's last parts cost. The extra check HeyGM may start is counted.",
+      "noDocsSite": "The docs site names no amounts for a first version.",
+      "noPicture": "Only the words of the cost note change.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

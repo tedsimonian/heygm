@@ -62,9 +62,18 @@
   "gameConsoleNote": "任天堂、ソニー、マイクロソフトなどのゲーム機メーカーに、まず承認してもらう必要があります。先にパソコン版を作れば、待つ間も遊んで試せます。",
   "gameContinue": "続ける",
   "gameCostChange": "この金額を変える",
-  "gameCostFirst": "私たちのテストでは、小さな最初のバージョンで約 {low}～{high} かかりました。大きなゲームはもっとかかります。",
+  "gameCostFirst": "私たちのテストでは、小さな2Dゲームで約 {low}～{high} かかりました。作り込んだ3Dゲームでは、HeyGMが始めた追加の確認も含めて約 {deep} でした。あなたのゲームはもっとかかることがあります。",
   "gameCostLimit": "約 {limit} になったら止まって、あなたに聞きます。",
   "gameCostNoLimit": "費用の上限がオフなので、止まって聞くことはありません。",
+  "gameCostOnlyFirst": "このゲームの最初のバージョンは約 {usd} かかりました。ほかの部分はまだ測っていません。",
+  "gameCostOwnFirst": {
+    "plural": "count",
+    "other": "あなたの直近{count}件の最初のバージョンは、約 {low}～{high} かかりました。"
+  },
+  "gameCostParts": {
+    "plural": "count",
+    "other": "このゲームの直近{count}件の完成した部分は、それぞれ約 {low}～{high} かかりました。"
+  },
   "gameCostUses": "つないだ AI アカウントを使います。",
   "gameCutEpic": "毎年、最初の100万ドルまでは0%、そのあとは12%です。",
   "gameCutGooglePlay": "多くの国では、毎年最初の100万ドルまでは10%、それを超えると高くなり、Google で支払うとさらに5%です。プレイヤーのいる国を調べてください。",

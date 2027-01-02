@@ -46,7 +46,7 @@ Show me new ones" adds new tiles under "New ones, made for your game".
 A helper's questions come as a card, one at a time (`docs/card-authoring.md`, "One question at a time"): a row of blocks shows how far, tiles hold a drawing over its words side by side while they fit, the picked one gets the `--accent` edge, and the button says what it takes, such as "Use “{choice}”".
 
 **The cost note** (`CostNote.tsx`).
-Every button that starts paid work by itself has it above, on `--accent-dim`, padded `--space-3` by `--space-4`: which account pays, what a small first version cost before, and in bold the amount at which the GM stops and asks, with a small secondary "Change this amount".
+Every button that starts paid work by itself has it above, on `--accent-dim`, padded `--space-3` by `--space-4`: which account pays, what such work cost before (the person's own games first, then our tests), and in bold the amount at which the GM stops and asks, with a small secondary "Change this amount".
 It leaves out what it cannot read and never guesses.
 
 **The smaller change** (`SmallChange.tsx`).

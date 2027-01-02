@@ -1552,7 +1552,7 @@ test("the start says what it costs, and nothing runs before the yes", async () =
     await start.click();
     await expect(yes).toBeFocused();
     await expect(cost).toContainText(m.gameCostUses());
-    await expect(cost).toContainText(m.gameCostFirst({ low: "$3", high: "$5" }));
+    await expect(cost).toContainText(m.gameCostFirst({ low: "$3", high: "$5", deep: "$16" }));
     await expect(cost).toContainText(m.gameCostLimit({ limit: "$50" }));
     await picture(page, "61-cost");
     // The longest idea leaves the cost and the yes in sight in the smallest window.
