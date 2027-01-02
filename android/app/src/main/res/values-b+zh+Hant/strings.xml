@@ -2547,6 +2547,7 @@
     <string name="editorMovedTitle">你想要哪一個？</string>
     <string name="editorName">名稱</string>
     <string name="editorNew">新項目</string>
+    <string name="editorNext">下一個</string>
     <string name="editorNo">否</string>
     <plurals name="editorNotInGame">
         <item quantity="other">%1$s 項變更還沒進入遊戲</item>
@@ -2558,6 +2559,7 @@
     <string name="editorPickGone">%1$s:已不在你的遊戲中</string>
     <string name="editorPickNone">尚未選擇</string>
     <string name="editorPickOne">點一個來修改。</string>
+    <string name="editorPrevious">上一個</string>
     <string name="editorProblem">這個編輯器有一部分與你的遊戲對不上了。</string>
     <string name="editorProblemWhy">出了什麼問題</string>
     <string name="editorProperties">你的屬性</string>
@@ -2595,6 +2597,9 @@
     <string name="editorRowDown">下移:%1$s</string>
     <string name="editorRowUp">上移:%1$s</string>
     <string name="editorRowsNone">還沒有</string>
+    <string name="editorRunChanged">用你的改動來玩</string>
+    <string name="editorRunFailed">你的遊戲沒能在這裡啟動。</string>
+    <string name="editorRunStarting">正在啟動你的遊戲</string>
     <string name="editorSame">與你的遊戲一致</string>
     <string name="editorSave">儲存</string>
     <plurals name="editorSaveCount">
@@ -2637,9 +2642,12 @@
     <plurals name="editorUnsaved">
         <item quantity="other">%1$s 項變更未儲存</item>
     </plurals>
+    <string name="editorUnsavedMark">尚未儲存</string>
     <string name="editorView">檢視</string>
-    <string name="editorViewCards">卡片</string>
+    <string name="editorViewGame">你的遊戲</string>
+    <string name="editorViewPicture">圖片</string>
     <string name="editorViewTable">表格</string>
+    <string name="editorWas">之前是 %1$s</string>
     <string name="editorWeight">權重</string>
     <string name="editorWontOpen">打不開</string>
     <string name="editorWontOpenBody">它要顯示的內容已不在遊戲裡原來的位置。你的遊戲沒事，也沒有遺失任何東西。</string>

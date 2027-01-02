@@ -3,6 +3,7 @@ import {
   type Json,
   type JsonObject,
   placeOf,
+  sameValue,
   textOf,
   valueAt,
   withEntry,
@@ -16,22 +17,19 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "../core/Button";
 import { GroupedPills } from "../core/GroupedPills";
 import { Input } from "../core/Input";
-import { GamePicture, GameRecord } from "./GameField";
+import { GameRecord } from "./GameField";
 import { GameTable } from "./GameTable";
 import type { PropertyEdits } from "./Properties";
 import {
   column,
-  details,
-  frame,
   type GameEdit,
   type GoTo,
   type PictureReader,
-  picked,
+  pictureKey,
   row,
   group as set,
-  small,
-  useRing,
 } from "./parts";
+import { type GameInPlace, Showcase } from "./Showcase";
 
 export type CollectionProps = {
   /** The records: a list, or an object that names each by its key. */
@@ -48,6 +46,12 @@ export type CollectionProps = {
   goTo?: GoTo | undefined;
   /** Hears which one is open, so its owner can come back to it. */
   onOpen?: ((id: string | null) => void) | undefined;
+  /** The records as the game holds them, so what is not saved yet shows. */
+  saved?: Json | undefined;
+  /** The running game, which then stands in the big picture's place. */
+  game?: GameInPlace | undefined;
+  /** What stands under the open one's fields, such as a test of it. */
+  after?: React.ReactNode;
 };
 
 /** A blank record in the shape of the others, so the game can read it. */
@@ -87,7 +91,7 @@ export function blankRecord(
   }, blank);
 }
 
-/** Many of one kind as cards or as a table: powers, items, enemies. A card opens beside them, to edit. */
+/** Many of one kind: powers, items, enemies. One is open as a big picture with its fields beside it; a table compares them all. */
 export function Collection({
   value,
   name,
@@ -99,32 +103,35 @@ export function Collection({
   properties,
   goTo,
   onOpen,
+  saved,
+  game,
+  after,
 }: CollectionProps) {
   const [find, setFind] = useState("");
   const [kind, setKind] = useState("");
-  const [look, setLook] = useState<"cards" | "table">("cards");
+  const [look, setLook] = useState<"game" | "picture" | "table">(
+    game && !game.off ? "game" : "picture",
+  );
   const [openId, setOpenId] = useState<string | null>(null);
   useEffect(() => {
     if (!goTo) return;
     setFind("");
     setKind("");
-    setLook("cards");
+    setLook((now) => (now === "table" ? "picture" : now));
     setOpenId(goTo.id);
   }, [goTo]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: told once for each one opened
   useEffect(() => onOpen?.(openId), [openId]);
   const beside = useRef<HTMLElement>(null);
-  // In a narrow window the fields stand under the cards, so the press brings them up.
   // A new one has its name to type first.
   const fresh = useRef(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: once for each one opened
   useEffect(() => {
-    if (openId === null) return;
-    const top = beside.current?.getBoundingClientRect().top ?? 0;
-    // Beside the cards it is in view already, and the page stays where it is.
-    if (top < 0 || top > window.innerHeight - 160)
-      beside.current?.scrollIntoView({ block: "nearest" });
-    if (fresh.current) beside.current?.querySelector("input")?.select();
+    if (!fresh.current) return;
     fresh.current = false;
+    // In a narrow window the fields stand under the picture, so a new one brings them up.
+    beside.current?.querySelector("input")?.select();
+    beside.current?.querySelector("input")?.scrollIntoView({ block: "nearest" });
   }, [openId]);
   const entries = entriesOf(value);
   const wordsOf = (record: JsonObject, key: string) => textOf(valueAt(record, placeOf(key)));
@@ -148,7 +155,9 @@ export function Collection({
         ) ||
         wordsOf(record, name).toLowerCase().includes(sought)),
   );
-  const open = entries.find(({ id }) => id === openId);
+  // One is always open: the first, until the person picks.
+  const open = entries.find(({ id }) => id === openId) ?? entries[0];
+  const before = new Map(entriesOf(saved).map(({ id, value: record }) => [id, record]));
   const add = (record: JsonObject) => {
     const next = withEntry(value, record);
     onEdit([], next.data);
@@ -157,13 +166,22 @@ export function Collection({
     fresh.current = true;
     setOpenId(next.id);
   };
-  // Two short facts on a card; the table compares the rest.
-  const facts = fields
-    .filter(
-      ({ key, kind: of }) =>
-        key !== name && key !== group && (of === "number" || of === "choice" || of === "pick"),
-    )
-    .slice(0, 2);
+  // One short fact under each name; the table compares the rest.
+  const fact = fields.find(({ key, kind: of }) => key !== name && of === "number");
+  const pictured = pictureKey(
+    entries.map((entry) => entry.value),
+    picture,
+  );
+  const items = entries.map(({ id, value: record }) => {
+    const held = fact ? shownAs(fact, valueAt(record, placeOf(fact.key))) : "";
+    return {
+      id,
+      label: wordsOf(record, name) || id,
+      picture: pictured ? wordsOf(record, pictured) : "",
+      fact: fact && held ? `${fact.label} ${held}${fact.unit ? ` ${fact.unit}` : ""}` : "",
+      changed: saved !== undefined && !sameValue(record, before.get(id)),
+    };
+  });
 
   return (
     <div style={column("var(--space-4)")}>
@@ -196,10 +214,14 @@ export function Collection({
           htmlName={view}
           value={look}
           options={[
-            { value: "cards", label: m.editorViewCards() },
+            ...(game ? [{ value: "game" as const, label: m.editorViewGame() }] : []),
+            { value: "picture", label: m.editorViewPicture() },
             { value: "table", label: m.editorViewTable() },
           ]}
-          onChange={setLook}
+          onChange={(next) => {
+            setLook(next);
+            if (next !== "table") game?.onShow(next === "game");
+          }}
         />
         <span style={{ marginInlineStart: "auto" }}>
           <Button
@@ -221,100 +243,34 @@ export function Collection({
           only={new Set(shown.map(({ id }) => id))}
         />
       )}
-      <div
-        style={{
-          display: look === "cards" ? "flex" : "none",
-          flexWrap: "wrap",
-          alignItems: "flex-start",
-          gap: "var(--space-5)",
-        }}
-      >
-        <ul
-          style={{
-            // The fields beside them keep their width, and the cards take the rest.
-            flex: "99 1 340px",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(168px, 1fr))",
-            gap: "var(--space-3)",
-            alignContent: "start",
-            margin: 0,
-            padding: 0,
-            listStyle: "none",
-          }}
+      <div style={{ display: look === "table" ? "none" : "block" }}>
+        <Showcase
+          items={items}
+          only={new Set(shown.map(({ id }) => id))}
+          openId={open?.id}
+          onPick={setOpenId}
+          readPicture={readPicture}
+          place={look === "game" ? game?.view : undefined}
+          empty={entries.length === 0 ? m.editorNothingYet() : m.editorNothingFound()}
         >
-          {shown.map(({ id, value: record }) => (
-            <li key={id} style={{ display: "grid" }}>
-              <CardButton open={id === openId} onPress={() => setOpenId(id === openId ? null : id)}>
-                <span style={{ ...row("var(--space-3)"), flexWrap: "nowrap" }}>
-                  <GamePicture
-                    path={picture ? wordsOf(record, picture) : ""}
-                    label={wordsOf(record, name) || id}
-                    read={readPicture}
-                    size={36}
-                  />
-                  <span style={column("0px")}>
-                    <span style={{ fontWeight: 600, overflowWrap: "anywhere" }}>
-                      {wordsOf(record, name) || id}
-                    </span>
-                    {group && wordsOf(record, group) && (
-                      <span style={small}>
-                        {groupLabels.get(wordsOf(record, group)) ?? wordsOf(record, group)}
-                      </span>
-                    )}
-                  </span>
-                </span>
-                {facts.map((field) => {
-                  const held = shownAs(field, valueAt(record, placeOf(field.key)));
-                  if (!held) return null;
-                  return (
-                    <span
-                      key={field.key}
-                      style={{ ...small, display: "flex", gap: "var(--space-2)" }}
-                    >
-                      <span style={{ flex: 1 }}>{field.label}</span>
-                      <span style={{ color: "var(--fg-1)", fontWeight: 600, whiteSpace: "nowrap" }}>
-                        {held}
-                        {field.unit ? ` ${field.unit}` : ""}
-                      </span>
-                    </span>
-                  );
-                })}
-              </CardButton>
-            </li>
-          ))}
-          {shown.length === 0 && (
-            <li style={small}>
-              {entries.length === 0 ? m.editorNothingYet() : m.editorNothingFound()}
-            </li>
-          )}
-        </ul>
-        <section
-          ref={beside}
-          aria-label={open ? wordsOf(open.value, name) || open.id : m.editorPickOne()}
-          style={{
-            ...details,
-            // Rows stand in rows, so they ask for more of the width.
-            ...(fields.some((field) => field.kind === "list")
-              ? { flex: "1 1 400px", maxWidth: 520 }
-              : {}),
-            // It stays beside the cards while the person looks through them.
-            position: "sticky",
-            top: 88,
-            maxHeight: "calc(100vh - 170px)",
-            overflowY: "auto",
-          }}
-        >
-          {open ? (
-            <>
+          {open && (
+            <section
+              ref={beside}
+              aria-label={wordsOf(open.value, name) || open.id}
+              style={column("var(--space-4)")}
+            >
               <GameRecord
                 key={open.id}
                 fields={fields}
                 value={open.value}
+                saved={before.get(open.id)}
                 name={wordsOf(open.value, name) || open.id}
                 onEdit={(at, now) => onEdit([open.key, ...at], now)}
                 readPicture={readPicture}
                 properties={properties}
-              />
+              >
+                {after}
+              </GameRecord>
               <div style={{ ...set, ...row("var(--space-2)"), flexDirection: "row" }}>
                 <Button size="sm" variant="secondary" onClick={() => add(open.value)}>
                   {m.editorCopy()}
@@ -323,52 +279,19 @@ export function Collection({
                   size="sm"
                   variant="danger"
                   onClick={() => {
-                    setOpenId(null);
+                    // The one beside it opens, never the first of a long row.
+                    const at = entries.indexOf(open);
+                    setOpenId((entries[at + 1] ?? entries[at - 1])?.id ?? null);
                     onEdit([], withoutEntry(value, open.key));
                   }}
                 >
                   {m.editorRemove()}
                 </Button>
               </div>
-            </>
-          ) : (
-            <span style={small}>{m.editorPickOne()}</span>
+            </section>
           )}
-        </section>
+        </Showcase>
       </div>
     </div>
-  );
-}
-
-function CardButton({
-  open,
-  onPress,
-  children,
-}: {
-  open: boolean;
-  onPress: () => void;
-  children: React.ReactNode;
-}) {
-  const { ring, lit, ...focus } = useRing();
-  return (
-    <button
-      type="button"
-      aria-pressed={open}
-      onClick={onPress}
-      {...focus}
-      style={{
-        ...frame,
-        ...column("var(--space-2)"),
-        padding: "var(--space-3)",
-        color: "var(--fg-1)",
-        font: "inherit",
-        textAlign: "start",
-        cursor: "pointer",
-        ...(open ? picked : {}),
-        ...(lit ? ring : {}),
-      }}
-    >
-      {children}
-    </button>
   );
 }

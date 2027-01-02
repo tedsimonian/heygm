@@ -223,7 +223,7 @@ describe("the plugin frame boundary", () => {
     expect(app.get("connect-src")).toEqual(["'self'", "app-model:"]);
     // The host's own frame scheme, served in-process, is the one addition:
     // it carries template documents and fonts, never a plugin's origin.
-    expect(app.get("frame-src")).toEqual(["'self'", "app-frame:"]);
+    expect(app.get("frame-src")).toEqual(["'self'", "app-frame:", "app-game:"]);
     expect(app.get("font-src")).toEqual(["'self'", "app-frame:"]);
     expect(app.get("script-src")).not.toContain("'unsafe-inline'");
     // No panel code runs in the window: the old in-window panel scheme is

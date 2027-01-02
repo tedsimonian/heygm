@@ -2365,6 +2365,7 @@ public enum PhoneMessages {
     public static func `editorMovedTitle`() -> String { PhoneWords.format("editorMovedTitle", []) }
     public static func `editorName`() -> String { PhoneWords.format("editorName", []) }
     public static func `editorNew`() -> String { PhoneWords.format("editorNew", []) }
+    public static func `editorNext`() -> String { PhoneWords.format("editorNext", []) }
     public static func `editorNo`() -> String { PhoneWords.format("editorNo", []) }
     public static func `editorNotInGame`(`count`: Int) -> String { PhoneWords.format("editorNotInGame", [`count`]) }
     public static func `editorNothingFound`() -> String { PhoneWords.format("editorNothingFound", []) }
@@ -2374,6 +2375,7 @@ public enum PhoneMessages {
     public static func `editorPickGone`(`name`: String) -> String { PhoneWords.format("editorPickGone", [`name`]) }
     public static func `editorPickNone`() -> String { PhoneWords.format("editorPickNone", []) }
     public static func `editorPickOne`() -> String { PhoneWords.format("editorPickOne", []) }
+    public static func `editorPrevious`() -> String { PhoneWords.format("editorPrevious", []) }
     public static func `editorProblem`() -> String { PhoneWords.format("editorProblem", []) }
     public static func `editorProblemWhy`() -> String { PhoneWords.format("editorProblemWhy", []) }
     public static func `editorProperties`() -> String { PhoneWords.format("editorProperties", []) }
@@ -2411,6 +2413,9 @@ public enum PhoneMessages {
     public static func `editorRowDown`(`name`: String) -> String { PhoneWords.format("editorRowDown", [`name`]) }
     public static func `editorRowUp`(`name`: String) -> String { PhoneWords.format("editorRowUp", [`name`]) }
     public static func `editorRowsNone`() -> String { PhoneWords.format("editorRowsNone", []) }
+    public static func `editorRunChanged`() -> String { PhoneWords.format("editorRunChanged", []) }
+    public static func `editorRunFailed`() -> String { PhoneWords.format("editorRunFailed", []) }
+    public static func `editorRunStarting`() -> String { PhoneWords.format("editorRunStarting", []) }
     public static func `editorSame`() -> String { PhoneWords.format("editorSame", []) }
     public static func `editorSave`() -> String { PhoneWords.format("editorSave", []) }
     public static func `editorSaveCount`(`count`: Int) -> String { PhoneWords.format("editorSaveCount", [`count`]) }
@@ -2447,9 +2452,12 @@ public enum PhoneMessages {
     public static func `editorUndo`() -> String { PhoneWords.format("editorUndo", []) }
     public static func `editorUnreadable`() -> String { PhoneWords.format("editorUnreadable", []) }
     public static func `editorUnsaved`(`count`: Int) -> String { PhoneWords.format("editorUnsaved", [`count`]) }
+    public static func `editorUnsavedMark`() -> String { PhoneWords.format("editorUnsavedMark", []) }
     public static func `editorView`() -> String { PhoneWords.format("editorView", []) }
-    public static func `editorViewCards`() -> String { PhoneWords.format("editorViewCards", []) }
+    public static func `editorViewGame`() -> String { PhoneWords.format("editorViewGame", []) }
+    public static func `editorViewPicture`() -> String { PhoneWords.format("editorViewPicture", []) }
     public static func `editorViewTable`() -> String { PhoneWords.format("editorViewTable", []) }
+    public static func `editorWas`(`value`: String) -> String { PhoneWords.format("editorWas", [`value`]) }
     public static func `editorWeight`() -> String { PhoneWords.format("editorWeight", []) }
     public static func `editorWontOpen`() -> String { PhoneWords.format("editorWontOpen", []) }
     public static func `editorWontOpenBody`() -> String { PhoneWords.format("editorWontOpenBody", []) }
@@ -14589,6 +14597,7 @@ extension PhoneWords {
         "editorMovedTitle": [],
         "editorName": [],
         "editorNew": [],
+        "editorNext": [],
         "editorNo": [],
         "editorNotInGame": ["count"],
         "editorNothingFound": [],
@@ -14598,6 +14607,7 @@ extension PhoneWords {
         "editorPickGone": ["name"],
         "editorPickNone": [],
         "editorPickOne": [],
+        "editorPrevious": [],
         "editorProblem": [],
         "editorProblemWhy": [],
         "editorProperties": [],
@@ -14635,6 +14645,9 @@ extension PhoneWords {
         "editorRowDown": ["name"],
         "editorRowUp": ["name"],
         "editorRowsNone": [],
+        "editorRunChanged": [],
+        "editorRunFailed": [],
+        "editorRunStarting": [],
         "editorSame": [],
         "editorSave": [],
         "editorSaveCount": ["count"],
@@ -14671,9 +14684,12 @@ extension PhoneWords {
         "editorUndo": [],
         "editorUnreadable": [],
         "editorUnsaved": ["count"],
+        "editorUnsavedMark": [],
         "editorView": [],
-        "editorViewCards": [],
+        "editorViewGame": [],
+        "editorViewPicture": [],
         "editorViewTable": [],
+        "editorWas": ["value"],
         "editorWeight": [],
         "editorWontOpen": [],
         "editorWontOpenBody": [],

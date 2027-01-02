@@ -98,6 +98,17 @@ export const total = (id) => {
         },
       ),
     ]),
+    ".heygm/editors/sheet.json": editor("All cards", { game: "cards.json" }, [
+      ...beside(
+        {
+          component: "Table",
+          items: at("/game/cards"),
+          name: "name",
+          fields: [num("damage", "Damage")],
+        },
+        { run: "cards.js", button: "Play the card", label: "Cards", pick: at("/game/cards") },
+      ),
+    ]),
     // The rule reads the game's data by itself, and gets the numbers on the screen.
     ".heygm/editors/cards.js": `import { total } from "../../rules.js";
 export const once = (_, card) => total(card) + " damage in all.";
@@ -228,11 +239,12 @@ test("a change is tried with the game's own rule before it is saved", async () =
     await expect(now).toHaveCount(0);
     await expect(before.locator("b")).toHaveText(/^8\d(\.\d)? times$/);
 
-    // Cards: the card that is open is the one that is tried, and any other can be picked.
+    // Cards: the test stands under the fields of the card that is open, and tries that one.
     await go("cards");
-    const which = box.getByRole("combobox", { name: m.editorTryWhich() });
+    await expect(box).toHaveCount(1);
+    await expect(before.locator("b")).toHaveText("4");
     await main.getByRole("button", { name: /Strike/ }).click();
-    await expect(which).toHaveValue("1");
+    await expect(before.locator("b")).toHaveText("8");
     await btn("Play the card").click();
     await expect(said).toHaveText(SAID.strike);
     await field("Damage").fill("20");
@@ -244,7 +256,7 @@ test("a change is tried with the game's own rule before it is saved", async () =
     await main.evaluate((page) => page.scrollTo(0, page.scrollHeight));
     await expect(btn("Play the card")).toBeInViewport();
     await shot(page, "cards-down");
-    await which.selectOption("Ember");
+    await main.getByRole("button", { name: /Ember/ }).click();
     await expect(now.locator("b")).toHaveText("4");
     await btn("Play the card").click();
     await expect(said).toHaveText(SAID.ember);
@@ -256,6 +268,16 @@ test("a change is tried with the game's own rule before it is saved", async () =
     await expect(before).toHaveCount(0);
     await field("Damage").fill("0");
     await expect(now.locator("b")).toHaveText(m.editorTryNever());
+
+    // A test beside a sheet asks which one.
+    await go("sheet");
+    const which = box.getByRole("combobox", { name: m.editorTryWhich() });
+    await expect(which).toHaveValue("0");
+    await btn("Play the card").click();
+    await expect(said).toHaveText(SAID.ember);
+    await which.selectOption("Strike");
+    await btn("Play the card").click();
+    await expect(said).toHaveText(SAID.strike);
 
     // Racing: a rule copied by hand says so, and a test reaches nothing outside its box.
     await go("car");

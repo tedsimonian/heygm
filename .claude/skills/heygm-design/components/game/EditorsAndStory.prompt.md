@@ -15,14 +15,19 @@ One that cannot open says "Will not open" with a `--danger` lamp; "Ask your GM f
 
 **An editor's screen** (`EditorsScreen.tsx`).
 At most 1,200 wide, its head sticks to the top on `--bg-0` over a 2px line, so Save is always in reach.
-The head has the editor's name over one line, "Same as your game" or "3 changes not in your game yet", then ghost "Ask your GM", Undo, Redo and Discard, and the one primary button, "Save 3 changes".
+The head has the editor's name over one line with a lamp, `--ok` "Same as your game" or `--warn` "3 changes not in your game yet", then ghost "Ask your GM", Undo, Redo and Discard, and the one primary button, "Save 3 changes".
 "Back to {name}" stands over the name after following a link.
 What was just done is said in a `--fg-1` pill at the foot, where it covers no button.
 A part of the editor that no longer fits the game says so in a framed box with "What went wrong" folded and "Ask your GM to fix it"; the rest still works.
 When a helper changed the same place, a `QuestionSheet` shows both values side by side at `--text-xl`.
 
+**The running game** (`RunningGame.tsx`).
+The person's own game on the stage, drawn smaller to fit, with the numbers on the screen in it.
+After a change the yellow "Play with your changes" stands in its upper corner and nothing restarts by itself.
+A game that does not start leaves the picture there with one line of words.
+
 **Try it** (`TryIt.tsx`).
-A `--bg-1` box at `--radius-l`: a pick when there is something to choose, one large secondary button that does one thing once, and what happened in `--text-lg` words with room kept for them, so nothing jumps.
+Under the fields of the thing it tries, or a `--bg-1` box at `--radius-l` where it stands alone: a pick when there is something to choose, one large secondary button that does one thing once, and what happened in `--text-lg` words with room kept for them, so nothing jumps.
 Two 20px bars compare many tries: "Before" in `--control-edge` and "With your change" in `--accent`, each with its number and unit; with no change there is one bar, "Your game now".
 From 700 wide the bars stand beside the button, and a result goes away when a number changes.
 

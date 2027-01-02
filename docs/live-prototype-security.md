@@ -16,6 +16,7 @@ the font probe in `src/main/mediaProbe.ts`),
 the windows' WebRTC setting (`web-contents-created` in `src/main/app.ts`),
 the windows' autoplay policy and the page's own press (`REQUIRED_WEB_PREFERENCES` in `src/main/security/baseline.ts`,
 `src/preload/index.ts`),
+the address a game runs at in its editor (`src/main/frames/gameRuns.ts`),
 the frames' WebRTC guard (`src/shared/plugins/frameWebRtc.ts`,
 and `src/shared/plugins/frameBodyGuard.ts` for a whole body),
 the reader of a card's libraries (`src/main/frames/cardLibraries.ts`),
@@ -775,6 +776,40 @@ its opaque origin and its policy,
 which leave it no network,
 no storage and nothing of the window.
 A PDF's embedded fonts load through `FontFace` from its own bytes, which the policy does not govern; they draw only in that frame.
+
+## A game in its editor
+
+An editor can run the person's own game on its stage (`docs/game-editors.md`, "The running game").
+That is a whole page with its own scripts, pictures and sounds, which the policy of a card or a panel would refuse, so it has a scheme of its own and nothing else is served there.
+
+- Host: each run mints `app-game://<32 hex>/` in the window's process (`GameRuns`), so each run is an origin and a site of its own.
+  At most four are kept, the oldest going first, and an address nobody minted is a 404.
+- Sandbox: `allow-scripts allow-same-origin allow-pointer-lock`.
+  `allow-same-origin` gives the page its own run's origin,
+  which a game needs to read its own files;
+  that origin is never the app's,
+  so the window's page,
+  its bridge and every other frame stay out of reach.
+  There are no popups, no top navigation, no dialogs, no forms and no downloads.
+- Policy (`GAME_CSP`): `'self'`, `data:` and `blob:` for everything, inline scripts and `eval` included, `form-action 'none'` and `frame-src 'none'`.
+  No web address is named, so a game that loads from the web does not get it here.
+  The app's own policy gained `app-game:` in `frame-src` and nothing else, so the frame cannot be sent to a web address either.
+- Focus and sound: `FRAME_ALLOW`, as every frame: no script takes focus or starts a sound before a press inside it.
+- What the host serves:
+  files beside the game's page,
+  by `GET` and `HEAD` alone,
+  read through the core with the rules of a project page (`projectFile`):
+  no hidden file,
+  no link and no path out of the folder.
+  The numbers on the screen replace the editor's data files in the answers, and nothing is written.
+- Bridge: one message from a script the host puts first in the page, "drew" or "broke" with at most 300 characters.
+  The window takes it only from that frame's own `contentWindow` and parses it (`gameRunSaysSchema`); nothing else the page posts is read, and nothing is sent to it.
+
+**Checked.**
+`gameRuns.test.ts` pins the addresses, the policy, ranges, the changed files and the cap; `gameEditors.test.ts` the files a page may have; `tests/e2e/game-editors-play.spec.ts` the real frame.
+
+**Residual.**
+A game that never stops in a loop holds its own process, and the editor's page stays usable; leaving the stage takes the frame away.
 
 ## Containment model
 
