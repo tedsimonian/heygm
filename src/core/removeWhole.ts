@@ -35,7 +35,9 @@ function unlinkInside(dir: string): void {
 /**
  * `removeTreeSync`, answering true once it is gone. A folder in it
  * that a build or a job left read-only is made writable to its owner, and the delete
- * tried once more.
+ * tried once more. Windows also refuses to delete a read-only file, as git's
+ * own objects are, and a file a program that is ending still holds, which the
+ * second delete waits for a moment.
  */
 export function removeAll(path: string): boolean {
   try {
@@ -46,7 +48,7 @@ export function removeAll(path: string): boolean {
   }
   try {
     writable(path);
-    removeTreeSync(path);
+    removeTreeSync(path, hostPlatformProfile().windows ? { maxRetries: 5 } : {});
     return true;
   } catch {
     return false;
@@ -55,7 +57,10 @@ export function removeAll(path: string): boolean {
 
 function writable(path: string): void {
   const stat = lstatSync(path);
-  if (!stat.isDirectory()) return;
+  if (!stat.isDirectory()) {
+    if (stat.isFile() && hostPlatformProfile().windows) chmodSync(path, 0o600);
+    return;
+  }
   chmodSync(path, (stat.mode & 0o7777) | 0o700);
   for (const entry of readdirSync(path)) writable(join(path, entry));
 }

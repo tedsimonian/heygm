@@ -1,4 +1,5 @@
 import {
+  chmodSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -167,11 +168,19 @@ function everyLink() {
   return { cases, wrong };
 }
 
+/** A folder holding a read-only file, as a git working copy's objects are. */
+function readOnly() {
+  const tree = project(join(root, "tree"));
+  chmodSync(join(tree, ".git", "HEAD"), 0o444);
+  return { removed: removeAll(tree), left: readdirSync(root) };
+}
+
 const answers: Record<string, () => unknown> = {
   reset,
   "personal-changes": personalChanges,
   "personal-left-overs": personalLeftOvers,
   "every-link": everyLink,
+  "read-only": readOnly,
 };
 process.stdout.write(
   JSON.stringify({ electron: process.versions.electron, answer: await answers[what]?.() }),

@@ -188,7 +188,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   expect(old.stdout.split("\n")[0]).toBe(`notice: ${RENAMED_WORDS}`);
   const oldNameLine = door.locator("[data-inbox-old-name]");
   await expect(oldNameLine).toContainText(INBOX_COMMAND);
-  await expect(oldNameLine).toContainText(scriptDir);
+  await expect(oldNameLine).toContainText(askedPath(scriptDir));
   // A run that worked raises the warning card once for its folder (INF-3904, the captain's direction A:
   // warn the people the removal would disrupt one version before it); the same folder again raises none.
   const warnings = async () =>
@@ -203,7 +203,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   expect(
     (await sh(`cd '${scriptDir}' && ${oldLine} receipts`, process.env.PATH ?? "")).exitCode,
   ).toBe(0);
-  await expect(oldNameLine).toContainText(scriptDir);
+  await expect(oldNameLine).toContainText(askedPath(scriptDir));
   expect(await warnings()).toHaveLength(1);
 
   const rules = () => page.evaluate(async () => (await window.heygm.automation.list()).rules);

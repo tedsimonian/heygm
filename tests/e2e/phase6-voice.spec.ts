@@ -9,6 +9,7 @@ import {
   voiceHintOnThisComputer,
 } from "./dictation";
 import { type LaunchedApp, launchApp } from "./launch";
+import { TASK_PROMPT_SELECTOR } from "./prompt";
 import { openSettingsPlace } from "./settingsPlaces";
 
 /**
@@ -117,6 +118,10 @@ test("the one-row off switch releases the key and mic, and saves the chosen key 
       .poll(() => page.evaluate(() => window.heygm.settings.getDictation()))
       .toEqual({ enabled: true, key: "MetaRight" });
     await page.keyboard.press("Escape");
+    await expect(page.locator(TASK_PROMPT_SELECTOR)).toHaveAttribute(
+      "placeholder",
+      voiceHintOnThisComputer("MetaRight"),
+    );
     await expect(page.getByPlaceholder(voiceHintOnThisComputer("MetaRight"))).toBeVisible();
     await page.keyboard.press(DICTATION_KEY);
     await expect(downloadOffer(page)).toHaveCount(0);

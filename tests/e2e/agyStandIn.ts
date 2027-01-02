@@ -8,6 +8,7 @@
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { AgyCommandScenario } from "../helpers/agyCommandStandIn";
+import { windowsProgram } from "../helpers/programStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 
 /**
@@ -49,6 +50,11 @@ export function agyHome(agy: { scenarioPath: string; logPath: string }) {
     const bin = join(homeDir, ".local", "bin");
     mkdirSync(bin, { recursive: true });
     const agyPath = join(bin, "agy");
+    if (process.platform === "win32") {
+      // `launch.ts` puts this folder on the started app's search path there.
+      windowsProgram(agyPath, [process.execPath, standIn, agy.scenarioPath, agy.logPath]);
+      return;
+    }
     writeFileSync(
       agyPath,
       `#!/bin/sh\nexec ${JSON.stringify(process.execPath)} ${JSON.stringify(standIn)} ${JSON.stringify(agy.scenarioPath)} ${JSON.stringify(agy.logPath)} "$@"\n`,

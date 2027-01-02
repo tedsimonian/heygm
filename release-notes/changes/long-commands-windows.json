@@ -24,6 +24,30 @@
       "provenance": {
         "origin": "change"
       }
+    },
+    {
+      "id": "projects-folder-not-linked-windows",
+      "kind": "fix",
+      "area": "other",
+      "title": "Games in your projects folder are no longer called linked",
+      "body": "On Windows, Settings called every game \"linked\", even one inside your own projects folder. Now only a game that lives somewhere else is.",
+      "noPicture": "Only one wrong word is gone from a project's row.",
+      "noDocsSite": "A repair of something that should have worked all along.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "reset-clears-read-only-windows",
+      "kind": "fix",
+      "area": "other",
+      "title": "Reset HeyGM clears old files on Windows too",
+      "body": "Windows does not delete a read-only file, or one that a closing program still holds. Reset HeyGM now handles both, so the old data is gone at the next start.",
+      "noPicture": "No screen changes.",
+      "noDocsSite": "A repair of something that should have worked all along.",
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

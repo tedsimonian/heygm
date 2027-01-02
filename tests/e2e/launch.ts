@@ -1,6 +1,6 @@
 import type { ChildProcess } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { delimiter, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   type ElectronApplication,
@@ -564,6 +564,10 @@ export function hermeticEnv(input: {
     ELECTRON_RENDERER_URL: "",
     HEYGM_USER_DATA_DIR: userDataDir,
     ...throwawayHome(homeDir),
+    // An installer on Windows names its folder on the search path instead.
+    ...(process.platform === "win32"
+      ? { PATH: [join(homeDir, ".local", "bin"), process.env.PATH].join(delimiter) }
+      : {}),
     // Chromium's own Linux temporary files belong to this app, not the
     // run root, including when a process aborts during startup.
     TMPDIR: scratchDir("heygm-app-tmp-"),

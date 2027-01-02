@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { CLAUDE_FOLDER_FILE, ownFolderFor } from "../../src/core/claude/claudeAuth";
 import { OWN_FOLDER_PREFIX } from "../../src/core/claude/claudeTranscript";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
+import { startableScript } from "../helpers/programStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 
 /**
@@ -194,9 +195,11 @@ export function writeMockClaudeClient(dir: string, options: MockClaudeClientOpti
     readsLog: options.listModelsLog ?? null,
   };
   if (!options.turns) {
-    return writeClientScript(
-      dir,
-      `const { email, plan, version, listing, hangMs, readsLog, turns } = ${JSON.stringify({ ...settings, turns: null })};`,
+    return startableScript(
+      writeClientScript(
+        dir,
+        `const { email, plan, version, listing, hangMs, readsLog, turns } = ${JSON.stringify({ ...settings, turns: null })};`,
+      ),
     );
   }
   const prepared = boxedExecutables();
@@ -451,7 +454,7 @@ catch { process.stderr.write("unconfigured HOME\\n"); process.exit(2); }
 const { email, plan, version, listing, hangMs, readsLog, turns } = settings;
 `,
   );
-  const launcher = process.platform === "win32" ? path : join(dir, "claude-stub");
+  const launcher = process.platform === "win32" ? startableScript(path) : join(dir, "claude-stub");
   if (process.platform !== "win32") {
     // Exec retains the actual client's stdin, stdout and signal/exit boundary,
     // without paying for a second Node runtime on every real turn.

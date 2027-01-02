@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { closingNoteTitle } from "../../src/core/orchestrator/settleWords";
 import { DECLINE_ACTION_ID } from "../../src/shared/cardLeave";
 import type { Card } from "../../src/shared/cards";
+import { startableScript } from "../helpers/programStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchClaudeCrew } from "./claudeCrew";
 import {
@@ -40,7 +41,7 @@ child.on("error", () => process.exit(1));
 `,
     { mode: 0o755 },
   );
-  return { client, pidFile };
+  return { client: startableScript(client), pidFile };
 }
 
 async function send(app: LaunchedApp, text: string): Promise<void> {
