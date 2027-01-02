@@ -89,7 +89,7 @@ export async function serviceCopy(
   }
   mkdirSync(dirname(clone), { recursive: true });
   await git(root, ["clone", "--quiet", "--bare", project, clone]);
-  await git(clone, ["worktree", "add", "--quiet", "-b", "inf/fix-title", copy]);
+  await git(clone, ["worktree", "add", "--quiet", "-b", "heygm/fix-title", copy]);
   return { project, copy };
 }
 

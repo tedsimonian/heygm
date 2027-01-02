@@ -27,7 +27,7 @@ it("reads nothing saved for a task whose open card cannot close it, and looks up
       status: "idle",
       repoDir: "/projects/meter",
       worktreeDir: `/worktrees/${id}`,
-      branch: `inf/${id}`,
+      branch: `heygm/${id}`,
     });
   const card = (taskId: string, title: string, actions: Card["actions"]) =>
     h.supervisor.cards.put({

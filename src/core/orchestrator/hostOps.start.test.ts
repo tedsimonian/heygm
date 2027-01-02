@@ -618,7 +618,7 @@ describe("the task graph (R1)", () => {
       });
       // The earlier part finished on its pushed branch; the captain approved its merge, which
       // waits in the batch line.
-      const branch = "inf/fix-reading-a1b2";
+      const branch = "heygm/fix-reading-a1b2";
       const head = "0f3c9a1e4b7d2c6a8e5f1b3d9c7a2e4f6b8d0c1a";
       seedTask(tasks, {
         id: "reading",

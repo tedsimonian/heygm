@@ -236,7 +236,7 @@ describe("a tmp/ branch's repeat whole Android request", () => {
 });
 
 describe("a same-head repeat of a whole phone request on any branch", () => {
-  const BRANCH = "inf/app-change-cards-read-nearly-full-screen-on-the-a072";
+  const BRANCH = "heygm/app-change-cards-read-nearly-full-screen-on-the-a072";
   // That task branch's phone requests as GitHub listed them on Dec 23: affected request 51214190918 failed at
   // 850bddfd85 after 5.7 hours, and 51268465521 repeated it at the same version, holding phone Macs for another 2.6
   // hours; 51268469547 named the failed part at that version beside it and passed.
@@ -279,7 +279,7 @@ describe("a same-head repeat of a whole phone request on any branch", () => {
       "cancelled",
     ),
   ];
-  // The inputs each run's replace-older-request job saved in its mark artifact, and the mark GitHub kept them under.
+  // The inputs each run's replace-older-request job saved in its mark artifact, and the mark each branch name and inputs make.
   const affected = {
     affected: true,
     base: "origin/main",
@@ -293,9 +293,9 @@ describe("a same-head repeat of a whole phone request on any branch", () => {
   };
   const joinRead = { ...affected, affected: false, parts: "join-read" };
   const AFFECTED_MARK =
-    "phone-request-b6017e35e0b8b9cbe1aff21223d56a01b05005ac17474d74e705ab4a84ab5dd8";
+    "phone-request-97cd57405b23d36e685048534086770541ff241329c0ed29152076d3f40748a5";
   const JOIN_READ_MARK =
-    "phone-request-0d116855731ef59224b3595a963d974d30f76c07436c9c4ea46d0df002fbf79d";
+    "phone-request-45675a1bcf73e754cc6b3bbd976d3817999719d55b077a7340cdd5b5d14cfb09";
   // GitHub's artifacts under each mark, by the run that uploaded them.
   const marks: Record<string, number[]> = {
     [AFFECTED_MARK]: [
@@ -548,7 +548,7 @@ describe("the titles and the guard step in phone.yml and android.yml", () => {
     for (const check of ["phone", "android"] as const) {
       for (const ref of [
         "refs/heads/tmp/check-phone-full-screen-cards",
-        "refs/heads/inf/app-change-cards-read-nearly-full-screen-on-the-a072",
+        "refs/heads/heygm/app-change-cards-read-nearly-full-screen-on-the-a072",
       ]) {
         expect(runsGuard(check, ref, { affected: true, parts: "" }), `${check} ${ref}`).toBe(true);
         expect(runsGuard(check, ref, { parts: "" }), `${check} ${ref}`).toBe(true);

@@ -122,9 +122,9 @@ describe("a first mate arriving over a computer's work service", () => {
       expect(await git(at.copy, ["status", "--porcelain=v1", "--untracked-files=all"])).toBe(
         status,
       );
-      expect(await git(at.project, ["rev-parse", "inf/fix-title"])).toBe(before.head);
-      expect(await git(at.project, ["config", "branch.inf/fix-title.remote"])).toBe(
-        "heygm-inf/fix-title",
+      expect(await git(at.project, ["rev-parse", "heygm/fix-title"])).toBe(before.head);
+      expect(await git(at.project, ["config", "branch.heygm/fix-title.remote"])).toBe(
+        "heygm-heygm/fix-title",
       );
       expect(await git(at.project, ["for-each-ref", "refs/heygm-hand-over"])).toBe("");
       // The service's clone went aside with the rest of its folder.

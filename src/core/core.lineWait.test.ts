@@ -132,7 +132,7 @@ it("serves one heavy-run wait and bounds the same hold from its admission once i
       title: "Run the desktop checks",
       status: "idle",
       startPolicy: "on-request",
-      branch: "inf/desktop-checks",
+      branch: "heygm/desktop-checks",
       sessionFile: join(dir, "desktop-checks.jsonl"),
     });
     // The line waits only with the System resource scheduler on, off by default (docs/heavy-runs.md).

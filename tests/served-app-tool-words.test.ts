@@ -583,7 +583,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
     name: "review brief",
     text: renderReviewBrief(intent, "direct-pr", {
       builderTitle: "Fix the pin",
-      branch: "inf/fix-pin",
+      branch: "heygm/fix-pin",
       headSha: "0123456789abcdef0123456789abcdef01234567",
       changedFiles: ["src/pin.ts"],
       builderReport: "Intent: fix pin. What changed: one line. Verified: tests. Risk: low.",
@@ -593,7 +593,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
     name: "review brief (careful, earlier records left out)",
     text: renderReviewBrief(intent, "direct-pr", {
       builderTitle: "Fix the pin",
-      branch: "inf/fix-pin",
+      branch: "heygm/fix-pin",
       headSha: "0123456789abcdef0123456789abcdef01234567",
       changedFiles: ["src/pin.ts"],
       builderReport: "Intent: fix pin. What changed: one line. Verified: tests. Risk: low.",
@@ -724,21 +724,25 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
   surfaces.push({ name: "BATCH_SENT_BACK_WORDS.outside", text: BATCH_SENT_BACK_WORDS.outside });
   const rebuildRefusals: Record<keyof typeof REBUILD_WORDS, string> = {
     beside: REBUILD_WORDS.beside(["head"]),
-    same: REBUILD_WORDS.same("inf/fix-pin"),
-    notCheckedOut: REBUILD_WORDS.notCheckedOut("inf/fix-pin-2", "inf/fix-pin"),
+    same: REBUILD_WORDS.same("heygm/fix-pin"),
+    notCheckedOut: REBUILD_WORDS.notCheckedOut("heygm/fix-pin-2", "heygm/fix-pin"),
     workGoesInto: REBUILD_WORDS.workGoesInto("main"),
-    another: REBUILD_WORDS.another("inf/other-task"),
-    selected: REBUILD_WORDS.selected("inf/fix-pin"),
-    ownRequest: REBUILD_WORDS.ownRequest("PR #12", "inf/fix-pin"),
+    another: REBUILD_WORDS.another("heygm/other-task"),
+    selected: REBUILD_WORDS.selected("heygm/fix-pin"),
+    ownRequest: REBUILD_WORDS.ownRequest("PR #12", "heygm/fix-pin"),
     changed: REBUILD_WORDS.changed(),
-    bindings: REBUILD_WORDS.bindings("inf/fix-pin-2", "the folder is locked."),
-    notRestored: REBUILD_WORDS.notRestored("inf/fix-pin", "inf/fix-pin-2", "the folder is locked."),
-    approved: REBUILD_WORDS.approved("inf/fix-pin", undefined),
-    moved: REBUILD_WORDS.moved("inf/fix-pin", "a".repeat(40), "inf/fix-pin-2"),
-    movedLocal: REBUILD_WORDS.movedLocal("inf/fix-pin", "a".repeat(40), "inf/fix-pin-2"),
+    bindings: REBUILD_WORDS.bindings("heygm/fix-pin-2", "the folder is locked."),
+    notRestored: REBUILD_WORDS.notRestored(
+      "heygm/fix-pin",
+      "heygm/fix-pin-2",
+      "the folder is locked.",
+    ),
+    approved: REBUILD_WORDS.approved("heygm/fix-pin", undefined),
+    moved: REBUILD_WORDS.moved("heygm/fix-pin", "a".repeat(40), "heygm/fix-pin-2"),
+    movedLocal: REBUILD_WORDS.movedLocal("heygm/fix-pin", "a".repeat(40), "heygm/fix-pin-2"),
     folderGone: REBUILD_WORDS.folderGone,
-    timeline: REBUILD_WORDS.timeline("inf/fix-pin", "a".repeat(40), "inf/fix-pin-2"),
-    elsewhere: REBUILD_WORDS.elsewhere("inf/fix-pin-2", "inf/fix-pin"),
+    timeline: REBUILD_WORDS.timeline("heygm/fix-pin", "a".repeat(40), "heygm/fix-pin-2"),
+    elsewhere: REBUILD_WORDS.elsewhere("heygm/fix-pin-2", "heygm/fix-pin"),
   };
   for (const [name, text] of Object.entries(rebuildRefusals)) {
     surfaces.push({ name: `REBUILD_WORDS.${name}`, text });

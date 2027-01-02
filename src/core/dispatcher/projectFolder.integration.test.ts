@@ -168,7 +168,7 @@ describe("a project whose folder moved, told where it is", () => {
       status: "idle",
       repoDir: p.repo.path,
       worktreeDir: elsewhere,
-      branch: "inf/gamma003",
+      branch: "heygm/gamma003",
       deviceId: "device-elsewhere",
     });
     const at = (await p.follow(p.move())).path;

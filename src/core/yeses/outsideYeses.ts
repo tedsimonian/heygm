@@ -9,7 +9,7 @@ import type { TaskService } from "../tasks/taskService";
 
 /**
  * The one check that decides whether an outside write goes without the
- * captain's click (primitives/cards-and-consent.md, "What a yes covers"),
+ * captain's click (docs/primitives/cards-and-consent.md, "What a yes covers"),
  * whichever tool sends it. It reads the place facts a kind declares and the
  * yeses kept in today's stores, each through its one writer, and names no
  * kind. What a yes covers is decided here alone; the integrations service

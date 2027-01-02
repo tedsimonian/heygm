@@ -19,7 +19,7 @@ import { openSize, openWindow } from "./window";
 const TITLE = "The meter test reads after the write";
 /** A pushed branch's name, its line counts and those of its generated files, as this project's own merge cards carry. */
 const LONG_REFERENCE =
-  '<span data-fact="lines"><span class="inf-foot-v">inf/keep-search-filters +1,530 -214 +6,023 -290 generated</span></span>';
+  '<span data-fact="lines"><span class="inf-foot-v">heygm/keep-search-filters +1,530 -214 +6,023 -290 generated</span></span>';
 
 const box = (selector: string) => inShown(selector).getBoundingClientRect();
 

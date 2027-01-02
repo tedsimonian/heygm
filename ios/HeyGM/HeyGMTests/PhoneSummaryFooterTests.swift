@@ -10,7 +10,7 @@ import XCTest
 /// Hosts the shipped summary for a joined computer that has not answered, so it draws the board row it was given.
 @MainActor final class PhoneSummaryFooterTests: XCTestCase {
     /// A branch name of the crew's own shape, longer than the row.
-    static let branch = "inf/continue-key-reminder-for-controls-inside-a-030e"
+    static let branch = "heygm/continue-key-reminder-for-controls-inside-a-030e"
 
     /// The task as the board row carries it: its branch, its model and its checks running for 3h 02m, or what the test
     /// puts in their place.

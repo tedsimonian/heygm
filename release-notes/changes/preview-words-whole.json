@@ -1,0 +1,16 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "preview-words-whole",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "The small preview of a job shows its words whole",
+      "body": "Point at a helper and a small preview of its job opens. Beside a long AI model name or a long branch name, the word Difficulty and the checks' time could be cut off. Now they show whole.",
+      "noDocsSite": "The published pages do not describe the preview's last row.",
+      "noPicture": "The preview looks the same; only its words have a little more room.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

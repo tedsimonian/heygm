@@ -8,7 +8,7 @@ import { UPDATE_WORDS } from "./updateWords";
 /**
  * One place in Settings a card's button, the first mate's `show-settings` or
  * a panel's `point.openSettings` can land on (docs/card-authoring.md,
- * "Actions and effects"; primitives/app-actions.md, "Pointing"): a built-in
+ * "Actions and effects"; docs/primitives/app-actions.md, "Pointing"): a built-in
  * section's id, the row's own id - the `data-setting` its `SettingRow`
  * draws, or the box that holds the setting - and the title Settings shows
  * it under, in the window's language.

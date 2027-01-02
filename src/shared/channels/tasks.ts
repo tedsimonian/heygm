@@ -68,7 +68,7 @@ export const taskChannels = {
     request: z.tuple([taskBoardReadSchema.optional()]),
     response: taskBoardSchema,
   },
-  // The first mate's show-task (primitives/app-actions.md): the captain's
+  // The first mate's show-task (docs/primitives/app-actions.md): the captain's
   // window opens the task's record, as a panel's point.openTask does, and
   // nothing is stored. It answers the task it named.
   "inf:tasks:show": {

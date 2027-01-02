@@ -39,10 +39,10 @@ async function stackedChange() {
     await git(repoDir, ["commit", "-m", title]);
     return git(repoDir, ["rev-parse", "HEAD"]);
   };
-  await git(repoDir, ["switch", "-c", "inf/exports"]);
+  await git(repoDir, ["switch", "-c", "heygm/exports"]);
   const clicked = await commit("feat(export): add the exports", "exports.csv", 400);
   const repaired = await commit("feat(export): keep the exports' order", "order.csv", 60);
-  await git(repoDir, ["switch", "-c", "inf/totals"]);
+  await git(repoDir, ["switch", "-c", "heygm/totals"]);
   const offered = await commit("feat(export): add the totals", "totals.csv", 7);
 
   const db = freshDatabase();
@@ -59,8 +59,8 @@ async function stackedChange() {
     mkdirSync(worktreeDir);
     seedTask(tasks, { id, title, status: "idle", repoId: "meter", repoDir, branch, worktreeDir });
   };
-  seedChange("exports", "Add the exports", "inf/exports");
-  seedChange("totals", "Add the totals", "inf/totals");
+  seedChange("exports", "Add the exports", "heygm/exports");
+  seedChange("totals", "Add the totals", "heygm/totals");
   const approval = mergeApproval("meter", [clicked, repaired]);
   seedDelivery(tasks, "exports", {
     mode: "queue-pr",
@@ -102,7 +102,7 @@ it("a merge card shows only a change's own lines once main holds the work under 
   const landed = await git(repoDir, ["rev-parse", "HEAD"]);
   await git(repoDir, ["rm", "--quiet", "order.csv"]);
   await git(repoDir, ["commit", "-m", "fix(export): drop the exports' order"]);
-  await git(repoDir, ["switch", "inf/totals"]);
+  await git(repoDir, ["switch", "heygm/totals"]);
   await git(repoDir, ["merge", "--no-commit", "main"]);
   await git(repoDir, ["rm", "--quiet", "--force", "order.csv"]);
   await git(repoDir, ["commit", "-m", "chore: take in main"]);

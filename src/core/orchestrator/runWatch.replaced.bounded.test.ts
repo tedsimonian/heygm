@@ -114,7 +114,7 @@ class Waiting {
         id,
         name: "ci",
         headSha: String(id).repeat(40),
-        branch: "inf/state-four-limits",
+        branch: "heygm/state-four-limits",
         attempt: 1,
         status: ended ? "completed" : "in_progress",
         conclusion: ended ? CONCLUSIONS[life.end] : null,

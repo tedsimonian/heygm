@@ -1609,7 +1609,7 @@ describe("the core, driven with no Electron in the process", () => {
         line: [
           {
             taskId: task.id,
-            branch: "inf/export-csv",
+            branch: "heygm/export-csv",
             head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
             title: "feat(export): add a CSV export",
             body: "- A report exports as CSV.",

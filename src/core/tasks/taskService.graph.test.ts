@@ -153,7 +153,7 @@ describe("the task graph (task-system P2)", () => {
             host: "github.com",
             owner: "example",
             name: "nimbus-api",
-            branch: "inf/first-part-a1b2",
+            branch: "heygm/first-part-a1b2",
             delivery: "direct-pr",
             method: "squash",
           },
@@ -197,7 +197,7 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.approvedBase(tasks.get("later")!)).toMatchObject({
         task: { id: "first" },
         head: APPROVED,
-        branch: "inf/first-part-a1b2",
+        branch: "heygm/first-part-a1b2",
       });
       expect(tasks.graph.waitingOn("later")).toEqual([]);
       expect(tasks.graph.waitingOn("plain").map((r) => r.id)).toEqual(["first"]);
@@ -234,7 +234,7 @@ describe("the task graph (task-system P2)", () => {
 
       tasks.placement.setBuiltOn(later.id, {
         task: first.key,
-        branch: "inf/first-part-a1b2",
+        branch: "heygm/first-part-a1b2",
         head: APPROVED,
       });
       expect(tasks.graph.blockersHoldingClose("later")).toEqual([]);

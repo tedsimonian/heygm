@@ -99,7 +99,7 @@ The sandbox tokens, every CSP directive, the bridge and `FRAME_BRIDGE_SHA256` ar
 A read's answer can still leave the frame by one path: the card's script may raise one of its declared actions that carries no effect, with a value of up to 4 KB and no click, while the card is shown (`inf.action`, source `frame` in `src/core/orchestrator/cardActions.ts`), and its author - the crewmate or the first mate - is told what the script chose.
 INF-5531's approved plan accepted that path, as a panel's own code has it: a crewmate's card is trusted like a panel a crewmate builds, the listed reads are tasks, pull requests and knowledge a crewmate mostly reads already or low-stakes facts such as allowances and computer load, and no published view carries an account id or a path.
 The first mate reads all of them already through its own tools, so its card reading them adds no reach beyond the frame's.
-Such an action runs no effect and authorizes nothing (script-triggered actions authorize nothing, `primitives/cards-and-consent.md`).
+Such an action runs no effect and authorizes nothing (script-triggered actions authorize nothing, `docs/primitives/cards-and-consent.md`).
 
 - Who may declare.
   A crewmate's `emit_card` and the first mate's offer `reads` and `sql`; the host's own cards stay static.

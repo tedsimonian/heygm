@@ -109,7 +109,7 @@ export const forgeSignInOnSchema = z.object({
 
 /**
  * The exact place in Settings a host card's button opens, beside what the
- * target already says (primitives/app-actions.md, "Hand over"): `section`
+ * target already says (docs/primitives/app-actions.md, "Hand over"): `section`
  * names the section when the target does not (Secrets, Automation,
  * Integrations), `item` what that section shows on arrival, as a panel's
  * `point.openSettings` names it (a project's id in Projects, a computer's in

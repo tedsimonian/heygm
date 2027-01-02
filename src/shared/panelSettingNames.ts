@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * The app settings a panel may read through `settings.current`
- * (primitives/live-reads.md): the action catalog's lines that carry a panel
+ * (docs/primitives/live-reads.md): the action catalog's lines that carry a panel
  * value (`PANEL_SETTINGS`, src/shared/panelSettings.ts), by their catalog
  * names. Kept in a file of its own, with nothing but zod, so the core
  * request's schema (src/shared/channels/settings.ts) can name them without

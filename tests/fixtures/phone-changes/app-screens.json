@@ -617,7 +617,7 @@
         "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/zh-Hant.lproj/Localizable.strings",
         "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/zh-Hant.lproj/Localizable.stringsdict",
         "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneWords.generated.json",
-        "primitives/app-actions.md",
+        "docs/primitives/app-actions.md",
         "release-notes/changes/kept-running.json",
         "release-notes/pictures/kept-running-dark.webp",
         "release-notes/pictures/kept-running-light.webp",

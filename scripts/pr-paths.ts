@@ -24,7 +24,6 @@ export function lightPath(path: string): boolean {
     path.startsWith("tests/") ||
     /\.(test|spec)\.tsx?$/.test(path) ||
     path.startsWith("docs/") ||
-    path.startsWith("primitives/") ||
     path.endsWith(".md") ||
     path.startsWith("release-notes/") ||
     // The desktop packages also ship the phone app’s font notice.

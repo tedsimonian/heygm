@@ -1081,7 +1081,7 @@ Bitbucket's hour and the log).
 
 ### A write that asks
 
-Whether a write is kept, and whether a named yes passes it, is the one check's answer (`primitives/cards-and-consent.md`, "What a yes covers").
+Whether a write is kept, and whether a named yes passes it, is the one check's answer (`docs/primitives/cards-and-consent.md`, "What a yes covers").
 FI3-1571 piece 4, the captain's answers: the crewmate asks, and the app adds the exact call and the button; a task that only answers asks for every write it makes but a run start or rerun on its own project (INF-729 way D), and so does a side-effect task, whose reply or close on an outside item is the captain's to send (`docs/task-graph.md`, "A side-effect task"); GitLab follows the same rule.
 `github_write` keeps, instead of sending, a write outside the task's own project, any other write of a task that only answers - cancelling a run included - and any write through the github.com sign-in.
 The merge guard runs first: a merge or default-branch move on the task's own project is refused with its pointer to the merge card, asked or not, and so is deleting a GitLab project or a GraphQL call.
@@ -1391,7 +1391,13 @@ A batch saved before the app kept its push time (`OpenBatch.pushed`) keeps the t
 The merge card is the one way to ask to merge a pull request (FI3-1543, INF-2744; the captain: "a request is just like calling a tool").
 Its `merge` effect says what follows the merge, `after: close` or `after: continue`, and names a stored review with `review` for any pull request but the task's current change.
 `check_change` with `pull` stores a review of that number in the task's project and returns its id.
-Any open pull request there may be named, whoever opened it: naming it makes it one of the task's changes (INF-2490, [changes](../primitives/changes.md)), never one of its own pull requests, so it never holds the task's close as done (docs/task-record.md, "One close as done").
+Any open pull request there may be named,
+whoever opened it:
+naming it makes it one of the task's changes (INF-2490,
+[changes](primitives/changes.md)),
+never one of its own pull requests,
+so it never holds the task's close as done (docs/task-record.md,
+"One close as done").
 Preparing the review grants no approval and merges nothing.
 The review keeps who opened the pull request,
 by the host's permanent number and handle,

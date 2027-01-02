@@ -186,7 +186,7 @@ The setup card's Start / Add project and Not now carry the host ops `add-project
 A setting's card carries `change-setting`,
 whose argument names the card,
 the catalog action,
-its value and a digest of what the card says (`primitives/app-actions.md`,
+its value and a digest of what the card says (`docs/primitives/app-actions.md`,
 "A card whose press changes the setting").
 
 Host operations include confirming and deferring a required action, and task operations include `show-card` (`docs/required-actions.md`).
