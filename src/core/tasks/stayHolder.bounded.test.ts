@@ -54,7 +54,7 @@ function* sequences(length: number): Generator<Step[]> {
   for (const head of sequences(length - 1)) for (const step of STEPS) yield [...head, step];
 }
 
-const WORKSPACE = { repoDir: "/work/gauge", worktreeDir: "", branch: "inf/gauge-scale" };
+const WORKSPACE = { repoDir: "/work/gauge", worktreeDir: "", branch: "heygm/gauge-scale" };
 
 function start(tasks: TaskService, id: string): void {
   tasks.starts.dispatch(id, { workspace: WORKSPACE, accountId: null, assignee: "crewmate" });

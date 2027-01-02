@@ -158,7 +158,7 @@ export function waitingWorld(options: {
           // i18n-exempt: a test task's title
           title: `Build ${row.taskId}`,
           status: "running",
-          branch: `inf/${row.taskId}`,
+          branch: `heygm/${row.taskId}`,
           sessionFile: `/sessions/${row.taskId}.jsonl`,
           ...(on ? { deviceId: on } : {}),
         });
@@ -175,7 +175,7 @@ export function waitingWorld(options: {
         deviceId: landing.to === RUNS_ON_THIS_MAC ? null : landing.to,
         repoDir: "",
         worktreeDir: "",
-        branch: `inf/${taskId}`,
+        branch: `heygm/${taskId}`,
         move: { ...landing, phase: "retiring" },
         actor: "host",
         // i18n-exempt: a test move's stand-in line, never shown to a person

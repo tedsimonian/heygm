@@ -45,7 +45,7 @@ describe("a conflict repair's focused tests", () => {
     const { shell } = await computerLine();
     const { root, git, own, practice } = batchedProject();
     git("fetch", "-q", "origin", "refs/heygm/practice/p1");
-    git("checkout", "-q", "-b", "inf/rebuilt", "FETCH_HEAD");
+    git("checkout", "-q", "-b", "heygm/rebuilt", "FETCH_HEAD");
     own("src/core/own.ts");
     const run = focusedTest(shell("rebuild"), join(root, "work"));
     try {
@@ -60,7 +60,7 @@ describe("a conflict repair's focused tests", () => {
   it("wait in the line like any other run on a branch that left main", async () => {
     const { shell, runs } = await computerLine();
     const { root, git, own } = batchedProject();
-    git("checkout", "-q", "-b", "inf/own", "origin/main");
+    git("checkout", "-q", "-b", "heygm/own", "origin/main");
     own("src/core/own.ts");
     const run = focusedTest(shell("own-change"), join(root, "work"));
     try {

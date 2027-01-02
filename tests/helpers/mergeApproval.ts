@@ -22,7 +22,7 @@ export function mergeApproval(
       host: "github.com",
       owner: "acme",
       name: "totals",
-      branch: "inf/totals",
+      branch: "heygm/totals",
       delivery: "direct-pr",
       method: "squash",
     },

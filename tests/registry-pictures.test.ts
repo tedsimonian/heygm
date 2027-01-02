@@ -40,7 +40,7 @@ describe("a picture in a listing", () => {
   });
 
   it("is read from the pictures this repository ships", () => {
-    const folder = join(__dirname, "..", "docs-site", "public", "pictures");
+    const folder = join(__dirname, "fixtures", "pictures");
     const shipped = [
       join(__dirname, "..", "packaging", "build", "icon.png"),
       ...readdirSync(folder)

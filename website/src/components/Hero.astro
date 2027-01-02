@@ -42,7 +42,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="when-moving" d="M6 4h4v16H6zM14 4h4v16h-4z" /><path class="when-paused" d="M7 4v16l13-8z" /></svg>
 	</button>
 
-	<header class="top">
+	<header class="top" data-part="top">
 		<h1 id="_top" data-page-title>{sentences.map((s) => <><span>{s}</span>{' '}</>)}</h1>
 		<div>
 			<p>{t('home.text')}</p>
@@ -61,7 +61,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		</ul>
 	</header>
 
-	<section class="show">
+	<section class="show" data-part="ask">
 		<div class="words">
 			<p class="kicker">{t('ask1.kicker')}</p>
 			<h2>{t('ask1.title')}</h2>
@@ -73,7 +73,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		]} />
 	</section>
 
-	<section class="show wide">
+	<section class="show wide" data-part="studio">
 		<div class="words">
 			<p class="kicker">{t('studio.kicker')}</p>
 			<h2>{t('studio.title')}</h2>
@@ -85,7 +85,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		<Screens name="studio" side="left" turn={0.2} show={[{ screen: 'studio', label: '', alt: t('studio.alt') }]} />
 	</section>
 
-	<section class="show flip">
+	<section class="show flip" data-part="plays">
 		<div class="words">
 			<p class="kicker">{t('plays.kicker')}</p>
 			<h2>{t('plays.title')}</h2>
@@ -95,7 +95,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		<Screens name="plays" side="left" turn={0.18} show={[{ screen: 'runs', label: '', alt: t('plays.alt') }]} />
 	</section>
 
-	<section class="talk">
+	<section class="talk" data-part="talk">
 		<div>
 			<p class="kicker">{t('talk.kicker')}</p>
 			<h2>{t('talk.title')}</h2>
@@ -126,7 +126,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		</fieldset>
 	</section>
 
-	<section class="show flip">
+	<section class="show flip" data-part="judge">
 		<div class="words">
 			<p class="kicker">{t('judge.kicker')}</p>
 			<h2>{t('judge.title')}</h2>
@@ -136,7 +136,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		<Screens name="judge" side="left" turn={0.18} show={[{ screen: 'judge', label: '', alt: t('judge.alt') }]} />
 	</section>
 
-	<section class="show">
+	<section class="show" data-part="notes">
 		<div class="words">
 			<p class="kicker">{t('notes.kicker')}</p>
 			<h2>{t('notes.title')}</h2>
@@ -148,7 +148,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		]} />
 	</section>
 
-	<section class="show flip">
+	<section class="show flip" data-part="story">
 		<div class="words">
 			<p class="kicker">{t('story.kicker')}</p>
 			<h2>{t('story.title')}</h2>
@@ -158,7 +158,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		<Screens name="story" side="left" turn={0.18} show={[{ screen: 'story', label: '', alt: t('story.alt') }]} />
 	</section>
 
-	<section class="show">
+	<section class="show" data-part="edit">
 		<div class="words">
 			<p class="kicker">{t('edit.kicker')}</p>
 			<h2>{t('edit.title')}</h2>
@@ -170,7 +170,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		<Screens name="edit" side="right" turn={-0.18} show={[{ screen: 'editor', label: '', alt: t('edit.alt') }]} />
 	</section>
 
-	<section class="talk toy">
+	<section class="talk toy" data-part="toy">
 		<div>
 			<p class="kicker">{t('toy.kicker')}</p>
 			<h2>{t('toy.title')}</h2>
@@ -192,7 +192,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		</fieldset>
 	</section>
 
-	<section class="map">
+	<section class="map" data-part="map">
 		<div class="hold">
 		<div>
 			<div class="place small" data-console="0.3"></div>
@@ -225,7 +225,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		</div>
 	</section>
 
-	<section class="show flip">
+	<section class="show flip" data-part="keep">
 		<div class="words">
 			<p class="kicker">{t('keep.kicker')}</p>
 			<h2>{t('keep.title')}</h2>
@@ -238,7 +238,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		]} />
 	</section>
 
-	<section class="kit">
+	<section class="kit" data-part="kit">
 		<h2>{t('kit.title')}</h2>
 		<ul>
 			{kit.map(({ key, page, rows }) => (
@@ -253,7 +253,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		</ul>
 	</section>
 
-	<section class="split tools">
+	<section class="split tools" data-part="tools">
 		<div>
 			<p class="kicker">{t('tools.kicker')}</p>
 			<h2>{t('tools.title')}</h2>
@@ -267,7 +267,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		</div>
 	</section>
 
-	<section class="learn">
+	<section class="learn" data-part="learn">
 		<div class="words">
 			<p class="kicker">{t('learn.kicker')}</p>
 			<h2>{t('learn.title')}</h2>
@@ -283,7 +283,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		</div>
 	</section>
 
-	<section class="split">
+	<section class="split" data-part="launch">
 		<div>
 			<p class="kicker">{t('launch.kicker')}</p>
 			<h2>{t('launch.title')}</h2>
@@ -297,7 +297,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		</dl>
 	</section>
 
-	<section class="show flip">
+	<section class="show flip" data-part="players">
 		<div class="words">
 			<p class="kicker">{t('players.kicker')}</p>
 			<h2>{t('players.title')}</h2>
@@ -312,7 +312,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		]} />
 	</section>
 
-	<section class="pay">
+	<section class="pay" data-part="you">
 		<div>
 		<p class="kicker">{t('you.kicker')}</p>
 		<h2>{t('you.title')}</h2>
@@ -328,7 +328,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		<div class="place" data-console="-0.3"></div>
 	</section>
 
-	<section class="split">
+	<section class="split" data-part="who">
 		<div>
 			<h2>{t('who.title')}</h2>
 			<a class="more" href={to('features/roadmap/#as-much-help-as-you-want')}>{t('who.more')}</a>
@@ -341,14 +341,14 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		</dl>
 	</section>
 
-	<section class="split">
+	<section class="split" data-part="questions">
 		<div>
 			<h2>{t('ask.title')}</h2>
 			<div class="place small" data-console="0.34"></div>
 		</div>
 		<div class="questions">
 			{questions.map((q) => (
-				<details>
+				<details data-question={q}>
 					<summary>{t(`ask.${q}.q`)}</summary>
 					<p>{t(`ask.${q}.a`)}</p>
 				</details>
@@ -356,7 +356,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		</div>
 	</section>
 
-	<section class="end">
+	<section class="end" data-part="end">
 		<div>
 			<h2>{t('end.title')}</h2>
 			<div class="actions">
@@ -369,7 +369,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		</div>
 	</section>
 
-	<footer>
+	<footer data-part="footer">
 		<a class="brand" href={to('')}><Logo /><span translate="no">{name}</span></a>
 		<nav aria-label={t('foot.learn')}>
 			<h2>{t('foot.learn')}</h2>
@@ -702,6 +702,10 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 	}
 
 	/* Sections */
+	section > *,
+	.hold > * {
+		min-width: 0;
+	}
 	section {
 		margin: 0;
 		padding: var(--space) var(--side) 0;
@@ -1019,6 +1023,11 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+	.map li {
+		min-width: 0;
+		overflow-wrap: break-word;
+		hyphens: auto;
 	}
 	.map li a {
 		display: block;

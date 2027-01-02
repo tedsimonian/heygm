@@ -321,7 +321,7 @@ export type CoreServices = {
   projectSetups: ProjectSetups;
   projectContributions: ProjectContributions;
   projectChanges: ProjectChanges;
-  /** The cards whose press changes a setting (primitives/app-actions.md). */
+  /** The cards whose press changes a setting (docs/primitives/app-actions.md). */
   settingPress: SettingPressCards;
   /** The one look, per project, for files of the team queue the app once shipped. */
   teamQueueLeft: TeamQueueLeft;

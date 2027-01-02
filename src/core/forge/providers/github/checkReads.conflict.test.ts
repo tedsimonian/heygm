@@ -33,7 +33,7 @@ import { GitHubForge } from "./githubForge";
 
 const PROJECT = "/repos/tedsimonian/heygm";
 const HEAD = "8dfa51b3d36a02be894955b0a33b802474155655";
-const BRANCH = "inf/lab-change-544";
+const BRANCH = "heygm/lab-change-544";
 const NUMBER = 1825;
 
 /** One pull_request_target workflow of #1825 and the job it ran, both passed. */

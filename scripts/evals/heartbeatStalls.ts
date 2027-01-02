@@ -142,7 +142,7 @@ async function serveStall(
           formed,
           line: event.batch.map((alias) => ({
             taskId: ids[alias]!,
-            branch: `inf/${alias.toLowerCase()}`,
+            branch: `heygm/${alias.toLowerCase()}`,
             head: createHash("sha1").update(alias).digest("hex"),
             title: stall.tasks[alias]!.title,
             body: "",

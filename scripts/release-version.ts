@@ -12,8 +12,8 @@
  *     Writes that version into package.json, adds its section on top of
  *     CHANGELOG.md and prints the version.
  *   node scripts/release-version.ts body --version <v> --out <file> [--no-installers]
- *     The words of the GitHub release: what to download, or that there is no
- *     download yet, then that version's section of CHANGELOG.md.
+ *     The words of the GitHub release: what to download, when there is
+ *     something to, then that version's section of CHANGELOG.md.
  *
  * `--repo <dir>` points at another checkout. Nothing here commits, tags or
  * publishes. Plain Node 24 type stripping, so it runs before any install.
@@ -33,19 +33,11 @@ import {
 import { compareSemver, isEarlyVersion, isStableVersion, parseSemver } from "../src/shared/semver.ts";
 
 const CHANGES = "release-notes/changes";
-const PRE = "release-notes/pre.json";
 const CHANGELOG = "CHANGELOG.md";
 const CHANGELOG_TOP = `# What's new in HeyGM
 
 Every version of HeyGM, newest first.
 `;
-
-/** While this file exists every release is an early one, such as 0.2.0-beta.1. */
-export type Pre = {
-  tag: "beta";
-  /** The version the first early release counts up from. */
-  initialVersion: string;
-};
 
 const SIZES: readonly Bump[] = ["patch", "minor", "major"];
 
@@ -62,31 +54,28 @@ function raised(version: string, bump: Bump): string {
     number,
     number,
   ];
-  if (bump === "major") return `${major + 1}.0.0`;
-  return bump === "minor" ? `${major}.${minor + 1}.0` : `${major}.${minor}.${patch + 1}`;
+  if (bump === "patch") return `${major}.${minor}.${patch + 1}`;
+  // Everything below 1.0 is a beta, and only the owner ends that.
+  return bump === "minor" || major === 0 ? `${major}.${minor + 1}.0` : `${major + 1}.0.0`;
 }
 
 /**
- * The next version: the last official one raised by the biggest change since
- * it, with the early tag and its next number while `pre` stands.
+ * The next version: the last one raised by the biggest change since it. After
+ * versions that all carried a tag, such as 0.2.0-beta.22, it is the version
+ * they led to.
  */
 export function nextVersion(input: {
   /** Every version released so far. */
   released: readonly string[];
-  /** The size of each change since the last official version. */
+  /** The size of each change since the last version without a tag. */
   bumps: readonly Bump[];
   current: string;
-  pre: Pre | null;
 }): string {
-  const { released, pre } = input;
-  const official = newest(released.filter(isStableVersion));
+  const last = newest(input.released.filter(isStableVersion));
+  const tagged = newest(input.released);
+  if (!last && tagged) return coreOf(tagged);
   const biggest = SIZES[Math.max(0, ...input.bumps.map((bump) => SIZES.indexOf(bump)))] as Bump;
-  const core = raised(official ?? pre?.initialVersion ?? coreOf(input.current), biggest);
-  if (!pre) return official ? core : coreOf(newest(released) ?? core);
-  const numbers = released
-    .filter((version) => version.startsWith(`${core}-${pre.tag}.`))
-    .map((version) => Number(version.split(".").at(-1)));
-  return `${core}-${pre.tag}.${Math.max(0, ...numbers) + 1}`;
+  return raised(last ?? coreOf(input.current), biggest);
 }
 
 const isReleased = (version: string): boolean => isStableVersion(version) || isEarlyVersion(version);
@@ -131,7 +120,7 @@ export function sectionOf(changelog: string, version: string): string {
 
 /**
  * The GitHub release's own page: what to download and how to open it, then what
- * is new. With no `installers` it says there is no download yet.
+ * is new. With no `installers` it is only what is new.
  */
 export function releaseBody(input: {
   version: string;
@@ -141,21 +130,9 @@ export function releaseBody(input: {
 }): string {
   const { version } = input;
   const file = (name: string, words: string) => `[${words}](${input.downloadBase}v${version}/${name})`;
-  const early = isEarlyVersion(version)
-    ? "This is a beta: an early version. Things can still break or change.\n\n"
-    : "";
-  if (!input.installers)
-    return `${early}## No download yet
-
-HeyGM isn't ready to download. This page only shows what changed. The download will come with a later version.
-
-GitHub adds two "Source code" files below by itself. They are for programmers and don't install HeyGM.
-
-## What's new
-
-${input.section}
-`;
-  return `${early}## Download
+  const news = `## What's new\n\n${input.section}\n`;
+  if (!input.installers) return news;
+  return `## Download
 
 | Your computer | Get this |
 | --- | --- |
@@ -171,10 +148,7 @@ Already have HeyGM on Windows or Linux? You don't need this page. HeyGM shows an
 
 They say this because HeyGM is free and has no paid certificate from Microsoft or Apple yet.
 
-## What's new
-
-${input.section}
-`;
+${news}`;
 }
 
 class Checkout {
@@ -194,13 +168,6 @@ class Checkout {
       .split("\n")
       .map((tag) => tag.slice(1))
       .filter(isReleased);
-  }
-  pre(): Pre | null {
-    if (!existsSync(join(this.root, PRE))) return null;
-    const pre = JSON.parse(this.read(PRE)) as Pre;
-    if (pre.tag !== "beta" || !isStableVersion(pre.initialVersion))
-      throw new Error(`${PRE} needs "tag": "beta" and an "initialVersion" such as "0.1.30"`);
-    return pre;
   }
   /** The change files here that `since` did not carry, all of them with no `since`. */
   changes(since: string | null): NoteFile[] {
@@ -227,7 +194,6 @@ class Checkout {
       released,
       bumps: this.changes(newest(released.filter(isStableVersion))).map(bumpOf),
       current: (JSON.parse(this.read("package.json")) as { version: string }).version,
-      pre: this.pre(),
     });
     return { version, entries: this.changes(last).flatMap((file) => file.entries) };
   }

@@ -47,7 +47,7 @@ const PHYSICAL: Record<string, string> = {
   [studio.id]: "c".repeat(64),
 };
 const APPROVED = "0f3c9a1e4b7d2c6a8e5f1b3d9c7a2e4f6b8d0c1a";
-const BASE_BRANCH = "inf/ledger-export-a1b2";
+const BASE_BRANCH = "heygm/ledger-export-a1b2";
 
 type Case = {
   /** The computer holding the earlier part's working copy. */

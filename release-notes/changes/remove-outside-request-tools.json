@@ -1,0 +1,9 @@
+{
+  "bump": "patch",
+  "exclusions": [
+    {
+      "id": "remove-outside-request-tools",
+      "reason": "Removes the original project's tools for answering strangers' issues and pull requests, with their jobs, tests and pages; nothing in the app used them."
+    }
+  ]
+}

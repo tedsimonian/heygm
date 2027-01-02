@@ -30,7 +30,7 @@ function wearing(look: Appearance, id: string, base: Appearance["theme"]): Appea
   return { ...look, theme: base, colorTheme: id };
 }
 
-/** Settings → Appearance's Theme row as the first mate's line (primitives/app-actions.md). */
+/** Settings → Appearance's Theme row as the first mate's line (docs/primitives/app-actions.md). */
 export const themeLines = {
   theme: {
     fields: ["theme", "colorTheme"],

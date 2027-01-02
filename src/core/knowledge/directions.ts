@@ -27,7 +27,7 @@ import { pageOf } from "./browse";
 import type { KnowledgeHandle } from "./knowledgeService";
 
 /**
- * Standing directions (primitives/standing-directions.md): the captain's
+ * Standing directions (docs/primitives/standing-directions.md): the captain's
  * instructions and the crew's advice, kept in their own tables beside the
  * knowledge collection and never a search candidate. Every turn receives
  * the complete set that applies to it; the captain's window and the first

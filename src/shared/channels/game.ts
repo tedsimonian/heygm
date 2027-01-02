@@ -26,6 +26,7 @@ import {
   playerMailSetupSchema,
   playerMailViewSchema,
 } from "../game/playerPlaces";
+import { gameRoundsSchema } from "../game/rounds";
 import type { ChannelDeclaration } from "./common";
 
 const repoId = z.string().min(1).max(64);
@@ -108,6 +109,22 @@ export const gameChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([repoId, z.string().min(1).max(40)]),
+    response: gameViewSchema,
+  },
+  // How each round of building went (docs/game-path.md, "How a round went").
+  "inf:game:rounds": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.array(gameRoundsSchema),
+  },
+  "inf:game:round-answer": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    /** The game, the round its card is about, and whether a helper adds the check. */
+    request: z.tuple([repoId, z.number().int().positive(), z.boolean()]),
     response: gameViewSchema,
   },
   // What players said, gathered on the first mate's computer from the places the person chose.

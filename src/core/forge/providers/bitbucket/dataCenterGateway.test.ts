@@ -59,7 +59,7 @@ function pullRequest(id: number) {
     version: 0,
     title: `fix(notes): keep field note ${id} beside its photo`,
     state: "OPEN",
-    fromRef: { id: `refs/heads/inf/note-${id}`, latestCommit: "a1b2c3d4e5f6" },
+    fromRef: { id: `refs/heads/heygm/note-${id}`, latestCommit: "a1b2c3d4e5f6" },
     toRef: { id: "refs/heads/main", latestCommit: "0f9e8d7c6b5a" },
   };
 }
@@ -137,7 +137,7 @@ async function fixture() {
     status: "idle",
     repoId: "repo-1",
     worktreeDir: dir,
-    branch: "inf/fix-notes",
+    branch: "heygm/fix-notes",
   });
   const service = new GithubGatewayService({
     tasks,
@@ -232,8 +232,8 @@ describe("the gateway on a Bitbucket Data Center repository, through crewmate to
       "/rest/sync/latest/projects/PRJ/repos/app/synchronize",
       '{"refId":"refs/heads/main","action":"MERGE"}',
     ],
-    ["PUT", OWN, '{"defaultBranch":"inf/fix-notes"}'],
-    ["PUT", `${OWN}/default-branch`, '{"id":"refs/heads/inf/fix-notes"}'],
+    ["PUT", OWN, '{"defaultBranch":"heygm/fix-notes"}'],
+    ["PUT", `${OWN}/default-branch`, '{"id":"refs/heads/heygm/fix-notes"}'],
     [
       "DELETE",
       "/rest/branch-utils/latest/projects/PRJ/repos/app/branches",
@@ -249,7 +249,7 @@ describe("the gateway on a Bitbucket Data Center repository, through crewmate to
 
   it.each([
     ["PUT", "pull-requests/36", '{"description":"Raw replacement","version":2}'],
-    ["POST", "pull-requests", '{"title":"fix","fromRef":{"id":"refs/heads/inf/fix-notes"}}'],
+    ["POST", "pull-requests", '{"title":"fix","fromRef":{"id":"refs/heads/heygm/fix-notes"}}'],
   ] as const)(
     "refuses the task's own pull request story through %s %s",
     async (method, rest, body) => {

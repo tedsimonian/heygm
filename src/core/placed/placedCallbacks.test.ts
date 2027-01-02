@@ -1098,7 +1098,7 @@ describe("a task that runs on a computer that runs work", () => {
       title: "Describe the footer",
       status: "completed",
       repoId: repo.id,
-      branch: "inf/footer",
+      branch: "heygm/footer",
       worktreeDir: scratchDir("heygm-placed-footer-"),
     });
     seedDelivery(home.tasks, "t-footer", {

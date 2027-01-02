@@ -94,9 +94,8 @@ A revision keeps a new write; an earlier one stays unsent and drops when the tas
 
 ## Triage
 
-`.github/upstream-workflows/feedback-labels.yml` labels a new issue whose body carries the mark "from-app", its kind, "bug" or "idea", and "needs triage", so it waits for a maintainer's answer as an issue from a form does (`docs/public-ci.md`, "Intake").
-It reads only the issue's body from the event, checks out nothing and holds only a token that may label issues.
-Anyone can type the mark, so the labels sort issues and grant nothing.
+An issue sent from the app carries the mark "from-app" and its kind, "bug" or "idea", in its body, for a maintainer to sort by.
+Anyone can type the mark, so it sorts issues and grants nothing.
 
 ## Tests
 

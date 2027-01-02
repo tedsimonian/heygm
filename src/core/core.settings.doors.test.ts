@@ -238,7 +238,7 @@ describe("the doors that bring a card or a release note forward, driven through 
       // nothing was new, still open.
       supervisor.cards.hostCards.addSystemNoteCard(
         "card-note-listed",
-        "What’s new in stable 0.0.2",
+        "What’s new in 0.0.2",
         "Changes.",
       );
       supervisor.pressNote("card-note-listed");

@@ -387,8 +387,8 @@ async function project({ make, clash }: (typeof HISTORIES)[string]) {
   await git(dir, ["fetch", "--quiet", "origin"]);
   /** Pushes a head of the change, as its own computer does, and answers the branch. */
   const push = async (head: string) => {
-    await git(dir, ["push", "--quiet", "--force", "origin", `${head}:refs/heads/inf/own`]);
-    return "inf/own";
+    await git(dir, ["push", "--quiet", "--force", "origin", `${head}:refs/heads/heygm/own`]);
+    return "heygm/own";
   };
   return { origin, dir, history, push };
 }
@@ -422,7 +422,7 @@ function recorded(
     status: "idle",
     repoId,
     repoDir: dir,
-    branch: "inf/own",
+    branch: "heygm/own",
     worktreeDir: join(dir, change),
   });
   const own: string[] = [];
@@ -437,7 +437,7 @@ function recorded(
       title: `Add the ${part} totals`,
       status: "idle",
       repoId: project,
-      branch: `inf/${part}`,
+      branch: `heygm/${part}`,
       worktreeDir: join(dir, id),
     });
     const kept: Record<State, MergeAuthorization | undefined> = {
@@ -474,7 +474,7 @@ function recorded(
     if (state === "approved and merged")
       tasks.close(id, { status: "done", reason: "merged", actor: "host" });
     if (state === "not approved, named by the change's record as where it started")
-      builtOn = { task: id, branch: `inf/${part}`, head: version };
+      builtOn = { task: id, branch: `heygm/${part}`, head: version };
     if (state === "approved as an earlier version of the change itself") own.push(version);
   }
   if (builtOn) tasks.placement.setBuiltOn(change, builtOn);

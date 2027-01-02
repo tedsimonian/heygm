@@ -4,7 +4,7 @@ import { showCard, shownCard } from "./stack";
 
 /**
  * The first mate's hand-over cards as the journeys read them
- * (primitives/app-actions.md, "Hand over"): the card a line offers, worded by
+ * (docs/primitives/app-actions.md, "Hand over"): the card a line offers, worded by
  * the host's own offer from the value and what the window reads, the card
  * once it shows its one dismissal, and the way back from Settings.
  * The hand-over journeys import it: settings-handover-cards, device-sign-ins,

@@ -116,7 +116,7 @@ describe("the task graph (R1)", () => {
       id: "inf44910",
       title: "Run the merge batch check's test groups on the Windows PC",
       status: "idle",
-      branch: "inf/batch-tests-on-pc",
+      branch: "heygm/batch-tests-on-pc",
     });
     const head = "4f1c0d2b9e8a7c6d5e4f3a2b1c0d9e8f7a6b5c4d";
     const story = changePresentationSchema.parse({

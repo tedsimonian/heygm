@@ -143,7 +143,10 @@ No-ops and refusals add no success trail.
 Shared appearance/layout channels enforce the named action's field boundary; panel arrangement resolves defaults, preserves collapse, refuses unknown surfaces and a full target rail, and stores only placement deviations.
 Sign-in refusals' "Keep it on this computer" way now points at `app_change project-settings` too.
 
-The Settings parity piece (INF-5354) gives the first mate what a person can do in Settings, through the same requests, wherever no ground keeps it the captain's (primitives/app-actions.md, "What stays outside the catalog").
+The Settings parity piece (INF-5354) gives the first mate what a person can do in Settings,
+through the same requests,
+wherever no ground keeps it the captain's (docs/primitives/app-actions.md,
+"What stays outside the catalog").
 `ambient-music` pauses and plays again (`on` true takes a pause away, as the Settings switch does); `ambient-away` is Pause when you're away; `card-size`, `language` and `usage-unit` claim their appearance fields; `dictation` is `own-words`; `panel` takes `pick` (a full rail's More pick) and `reset` alone; `model-pins` takes `restore`.
 New acts run Settings' own buttons when asked: `update-channel`, `update-check`, `inbox-link`, `panel-ask-again`, `decision-use-off` (off only), `device-keep`, `home-move-cancel`, `copy-stop` (stop only), `device-fix-work`, `device-try-again`, `device-restart` and `kept-job-check`; `panel-retry`, `private-site-remove` and `secret-end-read` (ending a read only) take the captain's typed words.
 Every changing request, the window's own included, is a line or an excuse with a ground from a closed set, and every field of a claimed request is claimed or excused.
@@ -413,7 +416,7 @@ Each input the first mate is served opens with one context, and a context carrie
   After a crewmate's conversation folds, its next turn's input says so ahead of the words that came after the fold, and tells it to read its brief, the captain's replies under its cards and its open cards from its task record with `tasks` before going on, naming where its whole conversation is saved (`crewFolds.ts`, `CrewSessions.foldToTell`).
   A task with a saved Progress list hears that list whole on the same line, since a summary may not keep it (`docs/task-record.md`, "The plan a crewmate reports").
   A fold the host heard also serves the task's Already allowed list as it stands now, or that nothing is allowed now, after the line (`docs/delivery-rigor.md`, "What the captain already allowed").
-  The line stays on each turn until one carrying it is read, as the directions a fold drops do (`primitives/standing-directions.md`).
+  The line stays on each turn until one carrying it is read, as the directions a fold drops do (`docs/primitives/standing-directions.md`).
   A fold during a turn that goes on, or one whose backend cannot say, is steered into that running turn at once, ahead of the steers still queued, as the first mate's recovery is (`CrewSteer.steerFold`); a backend that takes guidance only between turns, a review, or a turn held for its computer hears it on the next turn instead.
   A fold Pi makes to send a refused request again (`context_compacted`'s `retry`) is steered once until the crewmate's next tool call:
   Pi retries once per input it reads,

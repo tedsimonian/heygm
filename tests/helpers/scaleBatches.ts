@@ -74,7 +74,7 @@ function project(changes: number) {
       ...files.map(([path, text]) => `M 100644 inline ${path}\n${data(text)}`),
       "\n",
     ].join("");
-  const branch = (i: number) => `inf/change-${i}`;
+  const branch = (i: number) => `heygm/change-${i}`;
   // Held changes are 0 to HELD - 1; each clashing change, first in the waiting line, edits one's file.
   const fileOf = (i: number) => (i >= HELD && i - HELD < CLASHING ? i - HELD : i);
   const stream = [

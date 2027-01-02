@@ -87,7 +87,13 @@ Nothing before the quit deletes the folder, which this start still holds.
 ### Your projects
 
 A project that lives in the data folder, one the app cloned, goes with the folder.
-One that lives outside it - adopted from the person's own folder, even when a link inside the folder names it - keeps every branch, commit and file, and each task's saved work under `refs/heygm/kept/` and `refs/heygm/away-copy/` (`undoProjectSettings`, `src/core/reset/projectGit.ts`).
+One that lives outside it - adopted from the person's own folder,
+even when a link inside the folder names it - keeps every branch,
+commit and file (`removeTreeSync`,
+`src/core/removeWhole.ts`,
+deletes a link and never what it leads to),
+and each task's saved work under `refs/heygm/kept/` and `refs/heygm/away-copy/` (`undoProjectSettings`,
+`src/core/reset/projectGit.ts`).
 Discarding each open task already released its own remote and deleted its branch, saving its unmerged commits first; the reset itself removes only the push address HeyGM set on origin and the links to working copies inside the data folder.
 It reads those links only once the pool has finished putting each discarded task's copy away, because the pool's last rename of a copy rewrites the project's link to it, and a link read mid-write names no folder, so it would stay.
 It never touches another task's remote or branch mark, so another run of the app on the same project, such as a development build, keeps its tasks.

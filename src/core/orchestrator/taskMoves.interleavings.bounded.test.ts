@@ -33,7 +33,7 @@ fakeCrewTimersEachTest();
 const SOURCE = "source-mac";
 const DESTINATION = "destination-mac";
 const TASK = "meter-units";
-const BRANCH = "inf/meter-units";
+const BRANCH = "heygm/meter-units";
 const HEAD = "383bd2ef035efca835177f7e0a3863aeec7643aa";
 const MODEL = { provider: "fm-mock", id: "mock-1" };
 const NEXT_MODEL = { ...MODEL, id: "mock-2" };

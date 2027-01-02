@@ -289,6 +289,21 @@ It shows whether tasks in a project take more work than before, as complexity or
 - The medians are `costSeries` in `src/shared/usage.ts`, pure math over the read; Values gives each local day's window, today ending now.
 - It sends no alert and changes nothing on the phone's Usage page.
 
+## How well the work went
+
+Under **All the numbers**,
+one table for each game lists its rounds of building,
+newest first (`UsageGameRounds.tsx`,
+`inf:game:rounds`):
+the finished parts,
+how many passed the first time,
+the versions sent back by HeyGM's check,
+by the judge and by the person,
+and what a part cost.
+The numbers are the ones a round's card showed (`docs/game-path.md`, "How a round went"), counted when the round ended, so the tab's period and unit do not change them.
+A cost reads "no price" when some of the round's work had none.
+The table is left out until a round has ended, and on a view of an older home.
+
 ## Tools and skills
 
 `toolSpends(usage, { period, scope, project?, task? }, now)` answers each tool and each opened skill used in a period: its calls, how many failed, and about how many tokens and dollars they came to.

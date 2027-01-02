@@ -1,14 +1,14 @@
 /**
  * The fences of the registry's workflows (docs/public-ci.md, "The registry"). The intent is the
- * approved registry plan's repo part (INF-17153, filed as INF-17176): one workflow from main on
+ * approved registry plan's repo part: one workflow from main on
  * pull_request_target "for the registry base alone", which "never checks out or runs submitted
- * files"; a check "with no secret"; a review "in the intake-agents environment with the intake
- * shadow's no-tools reader", "Claude Opus 5.5, no fallback"; all on GitHub's hosted runners.
+ * files"; a check "with no secret"; a review in its own environment with a reader that has no
+ * tools, "Claude Opus 5.5, no fallback"; all on GitHub's hosted runners.
  */
 
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { claudeArgs, settingsFor } from "../scripts/intake/shadow/agent.mjs";
+import { claudeArgs, settingsFor } from "../scripts/registry/agent.mjs";
 import { PICTURES_MEASURED_WITH } from "../scripts/registry/pictures.mjs";
 import { REVIEWER } from "../scripts/registry/review.mjs";
 import { loadYamlFile, read, workflowValue } from "./helpers/releaseWorkflows";
@@ -65,11 +65,11 @@ describe("the registry's workflows", () => {
     }
   });
 
-  it("give the sign-in to the review step alone, in a job of the intake environment that writes nothing", () => {
+  it("give the sign-in to the review step alone, in a job of the review environment that writes nothing", () => {
     const named = jobs.filter(([, job]) => JSON.stringify(job).includes("secrets."));
     expect(named.map(([name]) => name)).toEqual(["review"]);
     const reviewJob = listing.jobs.review as Job;
-    expect(reviewJob.environment).toBe("intake-agents");
+    expect(reviewJob.environment).toBe("registry-review");
     expect(writes(reviewJob)).toEqual([]);
     const steps = reviewJob.steps.filter((step) => JSON.stringify(step).includes("secrets."));
     expect(steps.map((step) => step.run?.split(" ").slice(0, 2))).toEqual([
@@ -93,8 +93,7 @@ describe("the registry's workflows", () => {
     ).toBe(PICTURES_MEASURED_WITH);
   });
 
-  it("review with the intake shadow's Claude Code, on Claude Opus 5.5 with no tool and no other model", () => {
-    expect(listing.env?.CLAUDE_CODE_VERSION).toBe(load("intake-shadow").env?.CLAUDE_CODE_VERSION);
+  it("review with Claude Code, on Claude Opus 5.5 with no tool and no other model", () => {
     const args = claudeArgs(REVIEWER, { settingsFile: "s.json", promptFile: "p.md" });
     expect(args.slice(args.indexOf("--model"), args.indexOf("--model") + 4)).toEqual([
       "--model",
@@ -129,7 +128,7 @@ describe("the registry's workflows", () => {
   // A job that checks out `scripts` alone installs nothing, so every module its scripts load must be there.
   it("give each job that checks out part of the project all its scripts load", () => {
     let walked = 0;
-    for (const [name, job] of [...jobs, ...Object.entries(load("intake-shadow").jobs)]) {
+    for (const [name, job] of jobs) {
       const sparse = job.steps.find((step) => step.with?.["sparse-checkout"])?.with?.[
         "sparse-checkout"
       ];

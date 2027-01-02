@@ -64,7 +64,7 @@ it("puts every crew row on one line or in one count", () => {
         key: `INF-${index}`,
         title: `Open the menu at the pointer in ${status} case ${index}, with a title longer than a line needs`,
         status,
-        branch: "inf/menu",
+        branch: "heygm/menu",
         lastReport: REPORT,
         ...fact,
       } as CrewStatusEntry,

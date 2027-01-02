@@ -14,7 +14,7 @@ Your brief names the project and the window. Read it whole, read-only:
 
 - The project's tasks of the window with what each spent, with `{{tool:tasks}}` over the window, and the changes that landed on its main branch, through git and the commands your shell has for where the project lives.
 - Its open and queued tasks, which are tasks a change could still save.
-- What HeyGM offers, from the app's own user guide: the pages under `docs-site/src/content/docs/` in the HeyGM source your instructions name.
+- What HeyGM offers, from the app's own user guide: the pages under `website/src/content/docs/` in the HeyGM source your instructions name.
 - Your automation notes, when your brief hands you them: the predictions earlier runs made for each area.
 
 ## What you weigh

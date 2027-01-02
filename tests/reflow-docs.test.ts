@@ -11,7 +11,7 @@ describe("one sentence per line", () => {
   it("holds the docs, the primitives and the design skill to it", () => {
     const files = sentenceLineFiles(REPO_ROOT);
     expect(files).toContain("docs/testing.md");
-    expect(files).toContain("primitives/README.md");
+    expect(files).toContain("docs/primitives/README.md");
     expect(files).toContain(".claude/skills/heygm-design/readme.md");
     expect(files.some((file) => file.includes("/vendor/"))).toBe(false);
     const unfinished = files.filter((file) => {
@@ -76,7 +76,7 @@ describe("one sentence per line", () => {
   });
 });
 
-// INF-17330: a line a change adds or edits under docs/ or primitives/ that is over 200 characters "is broken at its
+// INF-17330: a line a change adds or edits under docs/ that is over 200 characters "is broken at its
 // punctuation into lines that render exactly as before. It never asks for lines the change did not touch, and a merge
 // batch is not checked." Tables, code, headings and links stay as written.
 describe("a changed line over 200 characters", () => {
@@ -130,7 +130,7 @@ describe("a changed line over 200 characters", () => {
 
   const pages = () =>
     sentenceLineFiles(REPO_ROOT)
-      .filter((file) => file.startsWith("docs/") || file.startsWith("primitives/"))
+      .filter((file) => file.startsWith("docs/"))
       .map((file) => readFileSync(join(REPO_ROOT, file), "utf8"));
 
   /** What must hold of one page and the lines a change touched in it. */
@@ -155,7 +155,7 @@ describe("a changed line over 200 characters", () => {
     return out;
   }
 
-  it("renders every page of docs/ and primitives/ as before, whichever of its lines changed", () => {
+  it("renders every page of docs/ as before, whichever of its lines changed", () => {
     const next = seededRandom(17330);
     let broke = 0;
     for (const text of pages()) {

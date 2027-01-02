@@ -467,7 +467,7 @@ export class ChangeContext {
 
   /**
    * Make the named pull request the task's current change (INF-2490,
-   * `primitives/changes.md`): the slot's readings then follow it. The task's
+   * `docs/primitives/changes.md`): the slot's readings then follow it. The task's
    * own branch needs no selection; any other branch is selected by the
    * review that named it. The review is kept either way.
    */
@@ -676,6 +676,25 @@ export class ChangeContext {
         ? await checkoutOf(task.worktreeDir)
         : null;
     return at?.branch === task.branch && at.dirty === false ? at.head : undefined;
+  }
+
+  /**
+   * Where `commit` leaves the branch `into`, read from that branch's tip where
+   * the project lives now: `commit` itself when the branch holds it, undefined
+   * when they share no history. Throws when that cannot be read.
+   */
+  async forkPoint(
+    dir: string,
+    task: TaskRecord | undefined,
+    forge: Forge,
+    into: string,
+    commit: string,
+  ): Promise<string | undefined> {
+    return this.defaultRangeBase(dir, task, forge, commit, into).catch((caught: unknown) => {
+      // `git merge-base` ends with 1 for a commit that shares no history with the branch.
+      if ((caught as { code?: unknown }).code === 1) return undefined;
+      throw caught;
+    });
   }
 
   /**

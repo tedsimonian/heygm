@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * The settings whose card changes them on the captain's press
- * (primitives/app-actions.md, "A card whose press changes the setting"):
+ * (docs/primitives/app-actions.md, "A card whose press changes the setting"):
  * the first mate asks for the card, the home writes it from its own facts,
  * and only the captain's press on it runs the change.
  */

@@ -58,7 +58,7 @@ const SIGN_IN = "gho_made_up_sign_in_for_the_endpoint_test";
 const HELPER = join(__dirname, "../../../../resources/git-credential-heygm");
 const BASIC = `Basic ${Buffer.from(`${PERSON}:${SIGN_IN}`).toString("base64")}`;
 const TASK = "task-1";
-const OWNED = "inf/task-branch";
+const OWNED = "heygm/task-branch";
 /** The host's number for an account a project records and no sign-in holds. */
 const SIGNED_OUT = "7310442";
 
@@ -548,7 +548,7 @@ describe("crew fetches through the endpoint", () => {
 });
 
 const PUSHES: { name: string; args: string[] }[] = [
-  { name: "push a new branch", args: ["push", "origin", `${OWNED}:refs/heads/inf/task-new`] },
+  { name: "push a new branch", args: ["push", "origin", `${OWNED}:refs/heads/heygm/task-new`] },
   { name: "push an update to its own branch", args: ["push", "origin", OWNED] },
   {
     name: "force with lease",
@@ -583,13 +583,13 @@ describe("crew pushes of its own branches through the endpoint", () => {
   it("lets a task update a branch it created through the endpoint, and no other task", async () => {
     const run = prepare("created here", "endpoint");
     owned = [];
-    const made = await inClient(run, ["push", "origin", `${OWNED}:refs/heads/inf/made-here`]);
+    const made = await inClient(run, ["push", "origin", `${OWNED}:refs/heads/heygm/made-here`]);
     expect(made.code).toBe(0);
     await git(["commit", "-q", "--allow-empty", "-m", "more"], run.client, run.env);
-    const again = await inClient(run, ["push", "origin", `HEAD:refs/heads/inf/made-here`]);
+    const again = await inClient(run, ["push", "origin", `HEAD:refs/heads/heygm/made-here`]);
     expect(again.code).toBe(0);
     const other = await git(
-      ["push", "origin", "HEAD~1:refs/heads/inf/made-here", "--force"],
+      ["push", "origin", "HEAD~1:refs/heads/heygm/made-here", "--force"],
       run.client,
       {
         ...run.env,
@@ -597,7 +597,7 @@ describe("crew pushes of its own branches through the endpoint", () => {
       },
     );
     expect(other.stderr).toContain(
-      "[remote rejected] HEAD~1 -> inf/made-here (refused: this task did not create or declare inf/made-here",
+      "[remote rejected] HEAD~1 -> heygm/made-here (refused: this task did not create or declare heygm/made-here",
     );
   });
 });

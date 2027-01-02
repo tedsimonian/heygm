@@ -92,6 +92,23 @@ const DELIVERED_NOTE = [
   "<p>Want me to file that as a follow-up, or is FI3-62 the right place?</p>",
 ].join("");
 
+// #3161: the first mate's cards meet the same refusal a crewmate's do.
+it("refuses the first mate a discard marked as the way to say no", () => {
+  const card = decision({
+    taskId: "chart",
+    actions: [
+      { id: "go", label: "Finish the chart", default: true },
+      {
+        id: "no",
+        label: "Not now",
+        declines: true,
+        effect: { kind: "settle", mode: "discard" },
+      },
+    ],
+  });
+  expect(lintFirstmateCard(card, context())).toContain('"no" is marked declines');
+});
+
 describe("figure text at the emit boundary", () => {
   const figure = (width: number, size: number) =>
     note({
@@ -1515,11 +1532,11 @@ describe("recommendedAnswers", () => {
 <label><input type="radio" name="store" value="sqlite" data-inf-recommended> SQLite file</label></fieldset>
 <label for="when">When</label><select id="when" name="when"><option value="">Choose</option>
 <option value="now">Now</option><option value="later" data-inf-recommended>Later</option></select>
-<label>Branch name <input type="text" name="branch" value="inf/store-readings"></label>`;
+<label>Branch name <input type="text" name="branch" value="heygm/store-readings"></label>`;
     expect(recommendedAnswers(body)).toEqual([
       { name: "store", values: ["sqlite"], labels: ["SQLite file"], changed: false },
       { name: "when", values: ["later"], labels: ["Later"], changed: false },
-      { name: "branch", values: ["inf/store-readings"], changed: false },
+      { name: "branch", values: ["heygm/store-readings"], changed: false },
     ]);
   });
 

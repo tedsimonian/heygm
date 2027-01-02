@@ -97,7 +97,7 @@ function authorization(approvedHead: string): MergeAuthorization {
       host: "github.com",
       owner: "example",
       name: "meter",
-      branch: "inf/own",
+      branch: "heygm/own",
       delivery: "direct-pr",
       method: "squash",
     },

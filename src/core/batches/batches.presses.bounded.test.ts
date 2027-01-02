@@ -17,7 +17,7 @@ import { type PushCut, REPO, setup } from "../../../tests/helpers/batchesHarness
 
 const LEGEND: BatchChange = {
   taskId: "t-legend",
-  branch: "inf/chart-legend",
+  branch: "heygm/chart-legend",
   head: "0f9e8d7c6b5a49382716f5e4d3c2b1a009182736",
   title: "fix(chart): keep the legend inside the chart",
   body: "- The legend no longer overlaps the bars.",
@@ -25,7 +25,7 @@ const LEGEND: BatchChange = {
 };
 const EXPORT: BatchChange = {
   taskId: "t-export",
-  branch: "inf/export-csv",
+  branch: "heygm/export-csv",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "feat(export): add a CSV export",
   body: "- A report exports as CSV.",

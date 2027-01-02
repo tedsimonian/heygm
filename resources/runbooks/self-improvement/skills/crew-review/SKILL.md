@@ -15,7 +15,7 @@ Your brief names the window. Read it whole, read-only:
 - Their side of the conversation with the GM: messages, words under cards and button presses, with `{{tool:conversation}}` over the window.
 - The tasks of the window with their decisions, how each closed and what it spent, with `{{tool:tasks}}` over the window: which were redone, failed, dropped or sent back, and which cards got the same answer every time.
 - The standing directions, project instructions, automations and runbooks in force, so a proposal never repeats one and can retire one that no longer earns its place.
-- What HeyGM offers, from the app's own user guide: the pages under `docs-site/src/content/docs/` in the HeyGM source your instructions name, such as what-you-can-ask-for, automation, runbooks, panels, project-files and settings. Learn what exists there before you propose; never invent a feature.
+- What HeyGM offers, from the app's own user guide: the pages under `website/src/content/docs/` in the HeyGM source your instructions name, such as start/first-game, features/studio, features/editors, setup/ai and setup/plugins. Learn what exists there before you propose; never invent a feature.
 - Your automation notes, when your brief hands you them: what earlier runs proposed, what the person picked or declined, and what each pick was expected to change.
 
 ## What you propose

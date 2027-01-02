@@ -16,7 +16,7 @@ import { batchesView } from "./view";
 
 const PARSER: BatchChange = {
   taskId: "t-parser",
-  branch: "inf/parser-dates",
+  branch: "heygm/parser-dates",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "- Dates with a time zone are read as written.",
@@ -24,7 +24,7 @@ const PARSER: BatchChange = {
 };
 const LEGEND: BatchChange = {
   taskId: "t-legend",
-  branch: "inf/chart-legend",
+  branch: "heygm/chart-legend",
   head: "0f9e8d7c6b5a49382716f5e4d3c2b1a009182736",
   title: "fix(chart): keep the legend inside the chart",
   body: "- The legend no longer overlaps the bars.",

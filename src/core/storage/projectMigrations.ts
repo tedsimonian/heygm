@@ -76,7 +76,7 @@ export const REPO_CONTRIBUTION: Migration = `ALTER TABLE repos ADD COLUMN contri
 // published view reads it. Dropping the column reverses it.
 export const REPO_BATCH: Migration = `ALTER TABLE repos ADD COLUMN batch_json TEXT;`;
 
-// INF-4220 piece 1 (primitives/projects-and-working-copies.md): each
+// INF-4220 piece 1 (docs/primitives/projects-and-working-copies.md): each
 // repository names the one project it belongs to, so a project can hold
 // several. Filled from the project each repository was made with
 // (`projects.repo_id`), which stays as that first repository and is no

@@ -540,6 +540,17 @@ export async function fixNote(noteId: string): Promise<void> {
   if (next && read().game?.repoId === next.repoId) set({ game: next });
 }
 
+/** Answers the card about the last round; `addCheck` starts the helper that adds its check. */
+export async function answerRound(round: number, addCheck: boolean): Promise<boolean> {
+  const { game, busy } = read();
+  if (!game || busy || (addCheck && connectsFirst())) return false;
+  const next = await run(m.gameStartFailed(), () =>
+    window.heygm.game.answerRound(game.repoId, round, addCheck),
+  );
+  if (next && read().game?.repoId === next.repoId) set({ game: next });
+  return next !== undefined && next !== null;
+}
+
 /** Something put into a message to the GM, on lines of its own with a mark before each, so it never runs into the sentences around it. */
 export const ownLines = (text: string): string =>
   `\n\n${text
