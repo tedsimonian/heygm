@@ -2,6 +2,12 @@
 
 Every version of HeyGM, newest first.
 
+## 0.5.3 (2027-01-02)
+
+### Better
+
+- **The cost you see first now comes from real bills**: Before a first version starts, HeyGM shows what your own last first versions cost, and what a small 2D and a rich 3D game cost in our tests. Before the next part of a game, it shows what that game's last parts cost. The extra check HeyGM may start is counted.
+
 ## 0.5.2 (2027-01-02)
 
 ### Fixed
