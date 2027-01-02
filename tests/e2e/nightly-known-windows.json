@@ -87,6 +87,7 @@
     "the GM's screen shows it thinking while it shortens its conversation"
   ],
   "tests/e2e/check-refresh.spec.ts": [
+    "empty check facts and their hold stay truthful without a separate studio verdict (HGM-1555 F12/F14)",
     "unreadable check facts and their hold stay truthful without a separate studio verdict (HGM-1555 F12/F14)"
   ],
   "tests/e2e/claude-folder-move.spec.ts": [
