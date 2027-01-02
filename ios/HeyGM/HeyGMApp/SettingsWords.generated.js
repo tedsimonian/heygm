@@ -33648,8 +33648,10 @@ ${events}` : prompt;
     }
   };
   function inProjectsFolder(path, folder) {
-    const root2 = folder.replace(/\/+$/, "");
-    return path === root2 || path.startsWith(`${root2}/`);
+    const windows = /^(?:[A-Za-z]:[\\/]|\\\\)/.test(folder);
+    const written = (at) => windows ? at.replaceAll("\\", "/") : at;
+    const root2 = written(folder).replace(/\/+$/, "");
+    return written(path) === root2 || written(path).startsWith(`${root2}/`);
   }
   function projectRowWords(repo, folder, runsWhere) {
     if (repo.kind === "personal") return [PROJECT_ROW_WORDS.personal];
