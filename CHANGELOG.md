@@ -2,6 +2,12 @@
 
 Every version of HeyGM, newest first.
 
+## 0.5.2 (2027-01-02)
+
+### Fixed
+
+- **A small job can open the guide for careful work**: When you pressed Review first on a small job, its helper could not find the guide for careful work and spent about two minutes looking for it. The guide is now there from the start.
+
 ## 0.5.1 (2027-01-02)
 
 ### Fixed
