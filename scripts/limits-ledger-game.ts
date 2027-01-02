@@ -24,6 +24,18 @@ export const GAME_LIMITS: Record<string, Record<string, LimitEntry>> = {
       "past 20,000 files one scan would run out of the command's time; it refuses, saying so, and the helper scans one folder inside at a time",
     ),
   },
+  // The review trial's old save test (docs/review-trial.md), which only takes notes.
+  "src/core/factory/oldSave.ts": {
+    MAX_BYTES: physical(
+      "each test writes two whole copies of the game to the disk; past 200 MB a version is not copied, and the note says the old save could not be told",
+    ),
+    MAX_MS: physical(
+      "the test holds the one hidden page for at most 3 minutes; it stops then, and the note says the old save could not be told",
+    ),
+    MAX_PLAN_MS: physical(
+      "three visits must fit in those 3 minutes; a play plan longer than 30 seconds is not played, and the game is only watched",
+    ),
+  },
   // The game's saved answers and pictures (docs/game-path.md); the answers cross
   // to the window whole on every read.
   "src/core/game/gameNotebook.ts": {

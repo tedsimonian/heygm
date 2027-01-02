@@ -132,7 +132,9 @@ export type ChangeDeliveryOptions = {
    */
   steer?: (taskId: string, wake: TypedWake) => void;
   /** The playtester HeyGM's checks of a game run through (docs/game-map.md). */
-  playtests?: Pick<Playtests, "run" | "watch"> | undefined;
+  playtests?: Pick<Playtests, "run" | "watch" | "visitSaves"> | undefined;
+  /** Where the silent trial of the review rule keeps its notes (docs/review-trial.md); absent, it is off. */
+  reviewTrialFile?: string | undefined;
   /** What the checks of a game know of the project and its helpers. */
   games?: Pick<GameChecksHost, "isGame" | "teachesMaps">;
   /** Who judges a version of a game against the person's vision; read late, since the models come after. */

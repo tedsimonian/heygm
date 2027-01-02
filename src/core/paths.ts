@@ -56,6 +56,8 @@ export type AppPaths = {
   privateSitesFile: string;
   /** What the person allowed the playtester here (docs/playtest.md); it stays with this computer. */
   playtestFile: string;
+  /** The silent trial of a stricter review rule: one JSON line per merge card (docs/review-trial.md). */
+  reviewTrialFile: string;
   /** What the person asked to remember for their next games (docs/game-path.md). */
   gameMemoryFile: string;
   /** The games whose plan parts follow each other, on the person's own press (docs/game-path.md). */
@@ -240,6 +242,7 @@ export function appPathsFor(userData: string): AppPaths {
     webSignInsDir: join(userData, "web-sign-ins"),
     privateSitesFile: join(userData, "private-sites.json"),
     playtestFile: join(userData, "playtest.json"),
+    reviewTrialFile: join(userData, "logs", "review-trial.jsonl"),
     gameMemoryFile: join(userData, "game-memory.json"),
     keepBuildingFile: join(userData, "keep-building.json"),
     gameRoundsFile: join(userData, "game-rounds.json"),

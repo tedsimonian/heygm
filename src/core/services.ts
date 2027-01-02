@@ -657,6 +657,7 @@ async function buildServices(
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
     playtests,
+    triesReviewRule: !host.app.packaged,
     isGame: (repoId) => gameNotebook.lookAt(repoId),
     judge: () => games.judgeAsker,
     holdUpdates: () => holdUpdates(),
@@ -1642,8 +1643,7 @@ async function buildServices(
     step,
     jobs,
     stopGameChecks: () => {
-      changeDelivery.games.dispose();
-      changeDelivery.judge.dispose();
+      changeDelivery.dispose();
       gameDiaries.dispose();
     },
     shellGroups,

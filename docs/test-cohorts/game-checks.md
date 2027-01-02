@@ -10,3 +10,8 @@ It runs real Git and the system's shell over a small game's own checks, one of t
 
 `src/core/factory/gameJudge.integration.test.ts` keeps vitest's 5 s default.
 It runs real Git over a small game with a vision page, with a stand-in for the model (`docs/game-judge.md`).
+
+`src/core/factory/reviewTrial.integration.test.ts` keeps vitest's 5 s default, except two that skip without Chrome:
+one opens old saves in three changed versions of a small game and has 150 s,
+and one stops such a visit for a test someone waits for and has 60 s.
+It runs real Git over the race's Lamp Hopper (`docs/review-trial.md`).

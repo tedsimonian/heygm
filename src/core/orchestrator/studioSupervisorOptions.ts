@@ -774,6 +774,8 @@ export type StudioSupervisorOptions = {
   reviewGate?: (taskId: string, reviewId: string) => Promise<string | undefined>;
   /** HeyGM's own checks of a game (docs/game-map.md), which a merge card waits for. */
   gameChecks?: Pick<import("../factory/gameChecks").GameChecks, "applies">;
+  /** Notes what a stricter review rule would say of each merge card, and changes nothing (docs/review-trial.md). */
+  reviewTrial?: Pick<import("../factory/reviewTrial").ReviewTrial, "cardUp"> | undefined;
   /**
    * The person's click on a `request_write` card: send
    * the kept write once, through the gateway. Absent where nothing can be

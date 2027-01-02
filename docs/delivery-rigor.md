@@ -318,6 +318,8 @@ the first version of a game (`isFirstVersion`), which has no older game to break
 a pass already recorded on the change,
 whose later versions follow Careful,
 and a care below Careful set on the task while it runs, which is the person's answer to that review.
+
+A stricter rule takes silent notes beside this one and changes nothing (`docs/review-trial.md`).
 A project's care and the care a task was filed with do not, since nobody knew the risk then.
 The helper rates its own work, and one with a real model rated a job that deleted old saves low on all seven.
 Two things answer that:
