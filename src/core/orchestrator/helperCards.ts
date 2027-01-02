@@ -25,7 +25,6 @@ import { allowanceOfferOf } from "@shared/personAllowances";
 import { hostedPresentation } from "@shared/presentationDestination";
 import { opensPullRequest, type RepoDelivery } from "@shared/repos";
 import type { RiskAssessment, RiskDeclaration, RiskDimension } from "@shared/risk";
-import { mergeQuestionDecides, startSetDirection } from "@shared/taskPolicies";
 import {
   failedChecksMergeWords,
   MERGE_NOT_NOW_WORDS,
@@ -76,6 +75,7 @@ import type { CardCaller } from "./cardThreads";
 import { allowsStop, standingAction, standingRefusal, standingStrip, yesStrip } from "./cardYeses";
 import { currentHandoff, mergeHandoff } from "./draftHandoff";
 import { type CardChecksDeps, pendingCiGate } from "./helperCardChecks";
+import { HelperCardMerges, mergeOf } from "./helperCardMerges";
 import {
   type CoveredFailure,
   coveredNextStep,
@@ -118,15 +118,6 @@ const STEP_MOMENT = contractChange("step-moment");
  */
 export const COMPLETION_REVISED_WHILE_RUNNING =
   "The card is shown; its merge waits on the checks. Do not emit it again just for that. Read missing results and fix failures as usual.";
-
-/** The one merge a card's actions declare, if any. */
-function mergeOf(actions: readonly { effect?: unknown }[] | undefined): MergeEffect | undefined {
-  for (const action of actions ?? []) {
-    const merge = mergeEffectOf(action as Parameters<typeof mergeEffectOf>[0]);
-    if (merge) return merge;
-  }
-  return undefined;
-}
 
 /** Whether a card merges the task's own current change. */
 function mergesOwn(actions: readonly { effect?: unknown }[] | undefined): boolean {
@@ -196,12 +187,16 @@ export class HelperCards {
 
   /** The supervisor's options and card host the checks gate reads (`helperCardChecks.ts`). */
   private readonly checksDeps: CardChecksDeps;
+  private readonly merges: HelperCardMerges;
 
   constructor(
     private readonly options: StudioSupervisorOptions,
     private readonly host: HelperCardsHost,
   ) {
     this.checksDeps = { options, host };
+    this.merges = new HelperCardMerges(options, host, (taskId, reviewId) =>
+      this.mergeReviewOf(taskId, reviewId),
+    );
     this.browser = new CardBrowserActions(options, (id) => this.host.cards.get(id));
   }
 
@@ -1073,7 +1068,7 @@ export class HelperCards {
       const appMerges =
         !!declaredMerge &&
         !unanswered &&
-        this.appMergesFromCard(
+        this.merges.appMergesFromCard(
           task.id,
           declaredMerge,
           // A start-set task merges on its setting, never on a grant of the answer's.
@@ -1206,10 +1201,11 @@ export class HelperCards {
         if (
           appMerges &&
           shownCard &&
-          this.mergeFromCard(task.id, id, declaredMerge, grant, decision?.head)
+          this.merges.mergeFromCard(task.id, id, declaredMerge, grant, decision?.head)
         ) {
-          this.showMerging(task.id, shownCard, grant);
+          this.merges.showMerging(task.id, shownCard, grant);
         }
+        if (!appMerges) this.merges.mergeOnceHeard(task.id, declaredMerge);
       } else
         stepsWords = stepsAnswerWords(
           card.requiredActions ?? [],
@@ -1263,10 +1259,7 @@ export class HelperCards {
         !current ||
         !declaredMerge ||
         !owner ||
-        !(
-          mergeQuestionDecides(this.options.tasks.policiesOf(current), owner.enabled()) ||
-          startSetDirection(this.options.tasks.policiesOf(current), owner.enabled())
-        ) ||
+        !owner.decides(current) ||
         declaredMerge.asksFirst ||
         (!declaredMerge.review && mergeHandoff(current.delivery)) ||
         mergeHold(current.delivery) ||
@@ -1281,11 +1274,8 @@ export class HelperCards {
         })
         .then((receipt) => {
           decision = receipt;
-          const policies = this.options.tasks.policiesOf(this.options.tasks.get(task.id));
-          unanswered =
-            !receipt &&
-            (mergeQuestionDecides(policies, owner.enabled()) ||
-              startSetDirection(policies, owner.enabled()) !== undefined);
+          const after = this.options.tasks.get(task.id);
+          unanswered = !receipt && after !== undefined && owner.decides(after);
           return publish(checked, risk);
         });
     };
@@ -1301,143 +1291,9 @@ export class HelperCards {
     return typeof result === "string" ? answer(result) : result.then(answer);
   }
 
-  /**
-   * Whether the app merges from this merge card itself: the one
-   * merge gate lets the app through - autonomy on, no hold on the task, and
-   * no asks-first declaration on the card. A review the app cannot keep -
-   * one that merges past the branch rules - stays the person's click.
-   */
-  private appMergesFromCard(taskId: string, merge: MergeEffect, decision?: number | null): boolean {
-    const record = this.options.tasks.get(taskId);
-    if (!record) return false;
-    const target = merge.review
-      ? this.mergeReviewOf(taskId, merge.review)
-      : record.delivery?.checkTarget;
-    if (target && (target.skips || isForkReview(target))) return false;
-    const mode = merge.review ? "merge-pr" : this.host.mergeModeFor(taskId);
-    return (
-      this.host.settling.settle.mergeRefusal(record, mode, "app", merge.asksFirst, {
-        review: merge.review,
-        decision,
-      }) === undefined
-    );
-  }
-
-  /**
-   * The person set a task to merge on its own while its merge cards are up:
-   * the app merges from each, as it does from a card that goes
-   * up under autonomy, and the GM is not woken. A card the app
-   * cannot take - asks first, a hold, a merge past the branch rules - stays
-   * the person's. Returns the cards it took.
-   */
-  mergeOpenCards(taskId: string): string[] {
-    const taken: string[] = [];
-    // Each card's approval stands on its own: one for another pull request
-    // waits beside an approval that already stands.
-    for (const card of this.host.cards.values()) {
-      if (card.taskId !== taskId || card.author !== "helper") continue;
-      const merge = mergeOf(card.actions);
-      if (!merge || !this.appMergesFromCard(taskId, merge)) continue;
-      if (!this.mergeFromCard(taskId, card.id, merge)) continue;
-      this.showMerging(taskId, card);
-      taken.push(card.id);
-    }
-    // The helper may already be idle, so no turn's end runs the approval.
-    if (taken.length > 0)
-      void this.host.settling.kept.runMergeAuthorization(taskId).catch((caught: unknown) => {
-        console.warn("[studio] kept merge could not run:", caught);
-      });
-    return taken;
-  }
-
-  private showMerging(taskId: string, card: Card, direction?: MergeReceipt["direction"]): void {
-    const autonomy = this.options.tasks.policiesOf(this.options.tasks.get(taskId))?.autonomy;
-    this.host.cards.put({
-      ...card,
-      actions: [],
-      body: `${pendingMergeLine(autonomy?.source ?? "project", direction, autonomy?.source === "task" ? autonomy.direction : undefined)}${card.body}`,
-    });
-  }
-
-  /**
-   * The app approves the merge on the card that just went up, as the
-   * person's click would: a pull request's merge keeps an
-   * approval the host runs once its helper is idle and the checks pass;
-   * a local merge waits for the helper's turn to end and merges. The
-   * GM is not woken for it. Returns whether the app took it.
-   */
-  private mergeFromCard(
-    taskId: string,
-    cardId: string,
-    merge: MergeEffect,
-    direction?: import("../storage/taskRecords").MergeAuthorization["direction"],
-    questionHead?: string,
-  ): boolean {
-    const shown = this.host.cards.get(cardId);
-    if (!shown) return false;
-    // A merge the app sends now gives the card back its buttons when it is
-    // refused, so the merge is never left with no one.
-    const mergeNow = (mode: "land" | "merge-pr") => {
-      void this.host.settling.settle
-        .reportCardSettle(
-          taskId,
-          mode,
-          undefined,
-          merge.proceedWithOpen,
-          merge.after,
-          "app",
-          direction,
-          questionHead,
-        )
-        .then((result) => {
-          if (!result.ok && !result.localConflict) this.restoreButtons(taskId, shown);
-        });
-      return true;
-    };
-    if (!merge.review && this.host.mergeModeFor(taskId) === "land") return mergeNow("land");
-    const kept = this.host.settling.approvals.authorizeMerge(
-      taskId,
-      {
-        cardId,
-        ...(shown.lifecycleId ? { lifecycleId: shown.lifecycleId } : {}),
-        ...(shown.offerId ? { offerId: shown.offerId } : {}),
-        actionId: "merge",
-      },
-      merge.proceedWithOpen ?? false,
-      merge.review,
-      { after: merge.after, issuer: direction ? "direction" : "autonomy", direction, questionHead },
-    );
-    if (kept || merge.review) return kept !== undefined;
-    // A change the app keeps no approval for - no project's host with
-    // checks, such as a plain Git host - merges now, through the same
-    // gates as the person's click.
-    return mergeNow("merge-pr");
-  }
-
-  /**
-   * The app's merge from a card was refused: the card it took is put back
-   * as it went up, with the person's buttons, while the task is open and
-   * the card still shows only the merging line. With its helper idle no
-   * close-out is coming to release it, so it reaches the stage now. The put
-   * gives it a new offer, so the offer kept when it went up moves to that
-   * one, or the person's press on the returned card would name no kept
-   * offer and be refused (#1135).
-   */
-  private restoreButtons(taskId: string, shown: Card): void {
-    const record = this.options.tasks.get(taskId);
-    const current = this.host.cards.get(shown.id);
-    if (!record || TaskService.isClosed(record) || !current || current.actions.length > 0) return;
-    if (current.lifecycleId !== shown.lifecycleId) return;
-    this.host.cards.put(shown);
-    if (!this.host.settling.locks.working(taskId)) this.host.cards.releaseHeld(shown.id);
-    const offerId = this.host.cards.get(shown.id)?.offerId;
-    const offers = this.options.tasks.get(taskId)?.delivery?.completionOffers ?? [];
-    const kept = (offer: CompletionOffer) =>
-      offer.cardId === shown.id && offer.offerId === shown.offerId;
-    if (!offerId || offerId === shown.offerId || !offers.some(kept)) return;
-    this.options.tasks.delivery.recordPermissionRecords(taskId, {
-      completionOffers: offers.map((offer) => (kept(offer) ? { ...offer, offerId } : offer)),
-    });
+  /** The cards the app merges from itself once a task merges on its own (`HelperCardMerges`). */
+  mergeOpenCards(taskId: string): void {
+    this.merges.mergeOpenCards(taskId);
   }
 
   /**

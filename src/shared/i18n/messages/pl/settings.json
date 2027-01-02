@@ -486,7 +486,7 @@
   "settingsDecisionUseKindReads": "Każde nowe zadanie działa na modelu dopasowanym do pracy, więc łatwe zadania zużywają mniej limitu twojego planu. Odczytuje tytuł i cel zadania, twoje słowa, jego projekt i powiązaną pracę.",
   "settingsDecisionUseMergeDoes": "Sprawdza scalenie pod kątem twoich wytycznych",
   "settingsDecisionUseMergeName": "Scalanie według twoich wytycznych",
-  "settingsDecisionUseMergeReads": "Gdy pojawia się prośba o scalenie, porównuje kartę, nazwy zmienionych plików i liczby zmienionych wierszy, pochodzenie zadania, recenzję i twoje słowa z twoimi stałymi wytycznymi. Treść zmian nie jest wysyłana.",
+  "settingsDecisionUseMergeReads": "Gdy pojawia się prośba o scalenie, porównuje kartę, nazwy zmienionych plików i liczby zmienionych wierszy, pochodzenie zadania, recenzję, konto, które by scalało, i twoje słowa z twoimi stałymi wytycznymi. Treść zmian nie jest wysyłana.",
   "settingsDecisionUseReplyChecksDoes": "Proponuje zapamiętać, jak lubisz pracować",
   "settingsDecisionUseReplyChecksName": "Proponowanie stałych wytycznych",
   "settingsDecisionUseReplyChecksReads": "Gdy mówisz GM, jak lubisz, żeby coś było robione, proponuje zachowanie tego jako stałej wytycznej dla projektu, żeby nie trzeba było tego powtarzać. Odczytuje twoje nowe odpowiedzi, rozmowę wokół nich i kartę, na którą odpowiadasz.",

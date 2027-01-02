@@ -728,6 +728,8 @@ export function setup(helper: FakeHelper, extras: SetupExtras = {}) {
           modelLabel: (ref: { provider: string; id: string }) => ref.id,
         }
       : undefined);
+  // No folder is read for the branch its project merges into.
+  const projectBranch = async () => "main";
   const supervisor: StudioSupervisor = new StudioSupervisor({
     ...clock,
     jobEnds: studioJobEnds(db, extras.now, () => supervisor),
@@ -798,6 +800,7 @@ export function setup(helper: FakeHelper, extras: SetupExtras = {}) {
     ...(extras.mergeReview ? { mergeReview: extras.mergeReview } : {}),
     ...(extras.mergeDecision ? { mergeDecision: extras.mergeDecision(db) } : {}),
     ...(extras.copiesOf ? { copiesOf: extras.copiesOf } : {}),
+    projectBranch,
     ...(extras.reviewGate ? { reviewGate: extras.reviewGate } : {}),
     ...(extras.gameChecks ? { gameChecks: extras.gameChecks } : {}),
     ...(extras.closePullRequest ? { closePullRequest: extras.closePullRequest } : {}),
@@ -876,6 +879,7 @@ export function setup(helper: FakeHelper, extras: SetupExtras = {}) {
   supervisor.setGmHooks(hooks);
   return {
     supervisor,
+    projectBranch,
     events,
     ops,
     opWakes,
