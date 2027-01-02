@@ -3,7 +3,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { type ElectronApplication, expect, type Locator, type Page, test } from "@playwright/test";
+import { CLAUDE_MODELS } from "../../src/core/claude/claudeModels";
 import { openDatabase } from "../../src/core/storage/db";
+import { UsageStore } from "../../src/core/storage/usageStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { STORES } from "../../src/shared/game/answers";
@@ -1042,6 +1044,20 @@ test("an approved plan is built one round at a time, each on the person's own ye
     tasks.close("plan", { status: "done", reason: "answered", actor: "host" });
     const part = { repoId, parentId: "plan" };
     seedTask(tasks, { ...part, id: "one", title: "The night street", status: "completed" });
+    seedTask(tasks, { id: "look", title: "Review", status: "completed", repoId, parentId: "one" });
+    tasks.close("look", { status: "done", reason: "answered", actor: "host" });
+    tasks.delivery.recordChangeEvidence("one", { gameVersions: [{ head: "a", at: 1 }] });
+    const usage = new UsageStore(db);
+    for (const [taskId, cost] of [
+      ["one", 2.5],
+      ["look", 1.25],
+    ] as const)
+      usage.record({
+        taskId,
+        model: { provider: "anthropic", id: CLAUDE_MODELS[0]?.id ?? "" },
+        usage: { input: 9_000, output: 300, cost },
+        at: Date.now(),
+      });
     tasks.close("one", { status: "done", reason: "merged", actor: "host" });
     const [lamp, storm] = ["The lamp shop", "The storm"];
     const later = { ...part, status: "queued", startPolicy: "on-request" } as const;
@@ -1069,6 +1085,8 @@ test("an approved plan is built one round at a time, each on the person's own ye
     await page.locator('[data-game-settle="gamePart"]').click();
     await at(page, "demo");
     await expect(next).toHaveCount(0);
+    // The finished round's card stands alone until it is answered.
+    await page.locator('[data-game-round="no"]').click();
     await page.evaluate((id) => window.heygm.game.change(id, { again: true }), repoId);
     await page
       .locator("[data-topbar-nav]")
@@ -1077,6 +1095,11 @@ test("an approved plan is built one round at a time, each on the person's own ye
     await page.locator("[data-open-game-path]").click();
     await at(page, "build");
     await expect(page.locator('[data-game-cost="next"]')).toContainText(m.gameCostUses());
+    // What the last part really cost, its review included.
+    await expect(page.locator('[data-game-cost="next"]')).toContainText(
+      m.gameCostParts({ count: 1, low: "$3.75", high: "$3.75" }),
+    );
+    await picture(page, "24b-next-round-cost");
     await choiceInSight(relaunched.app, page);
     await page.locator("[data-game-next-round]").click();
     await expect(next).toHaveText([/The storm/]);
@@ -1560,7 +1583,7 @@ test("the start says what it costs, and nothing runs before the yes", async () =
     await start.click();
     await expect(yes).toBeFocused();
     await expect(cost).toContainText(m.gameCostUses());
-    await expect(cost).toContainText(m.gameCostFirst({ low: "$3", high: "$5" }));
+    await expect(cost).toContainText(m.gameCostFirst({ low: "$3", high: "$6", deep: "$16" }));
     await expect(cost).toContainText(m.gameCostLimit({ limit: "$50" }));
     await picture(page, "61-cost");
     // The longest idea leaves the cost and the yes in sight in the smallest window.

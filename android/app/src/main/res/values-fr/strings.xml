@@ -3273,9 +3273,20 @@
     <string name="gameConsoleNote">Un fabricant de consoles, comme Nintendo, Sony ou Microsoft, doit d’abord vous accepter. Faites d’abord la version ordinateur, pour jouer et tester en attendant.</string>
     <string name="gameContinue">Continuer</string>
     <string name="gameCostChange">Changer ce montant</string>
-    <string name="gameCostFirst">Dans nos tests, une petite première version a coûté environ %2$s à %1$s. Un jeu plus grand coûte plus.</string>
+    <string name="gameCostFirst">Dans nos tests, un petit jeu 2D a coûté environ %3$s à %2$s. Un jeu 3D riche a coûté environ %1$s, avec la vérification en plus lancée par HeyGM. Le vôtre peut coûter plus.</string>
     <string name="gameCostLimit">Je m’arrête et je te demande à environ %1$s.</string>
     <string name="gameCostNoLimit">La limite de coût est désactivée : je ne m’arrête pas pour demander.</string>
+    <string name="gameCostOnlyFirst">La première version de ce jeu a coûté environ %1$s. Aucune autre partie n’est encore mesurée.</string>
+    <plurals name="gameCostOwnFirst">
+        <item quantity="one">Votre dernière première version a coûté environ %2$s.</item>
+        <item quantity="many">Vos %1$s dernières premières versions ont coûté environ %3$s à %2$s.</item>
+        <item quantity="other">Vos %1$s dernières premières versions ont coûté environ %3$s à %2$s.</item>
+    </plurals>
+    <plurals name="gameCostParts">
+        <item quantity="one">La dernière partie finie de ce jeu a coûté environ %2$s.</item>
+        <item quantity="many">Les %1$s dernières parties finies de ce jeu ont coûté environ %3$s à %2$s chacune.</item>
+        <item quantity="other">Les %1$s dernières parties finies de ce jeu ont coûté environ %3$s à %2$s chacune.</item>
+    </plurals>
     <string name="gameCostUses">Cela utilise le compte d’IA que tu as connecté.</string>
     <string name="gameCutEpic">Rien sur le premier million de dollars de chaque année, puis 12 %%.</string>
     <string name="gameCutGooglePlay">Dans beaucoup de pays, 10 %% du premier million de dollars de chaque année, plus au-delà, et 5 %% de plus quand le paiement passe par Google. Vérifiez pour les pays de vos joueurs.</string>

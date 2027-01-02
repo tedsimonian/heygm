@@ -3379,9 +3379,22 @@
     <string name="gameConsoleNote">Producent konsoli, na przykład Nintendo, Sony lub Microsoft, musi cię najpierw przyjąć. Zrób najpierw wersję na komputer, żeby grać i testować w czasie czekania.</string>
     <string name="gameContinue">Dalej</string>
     <string name="gameCostChange">Zmień tę kwotę</string>
-    <string name="gameCostFirst">W naszych testach mała pierwsza wersja zużyła około %2$s do %1$s. Większa gra zużywa więcej.</string>
+    <string name="gameCostFirst">W naszych testach mała gra 2D zużyła około %3$s do %2$s. Bogata gra 3D zużyła około %1$s, razem z dodatkowym sprawdzeniem, które uruchomił HeyGM. Twoja może zużyć więcej.</string>
     <string name="gameCostLimit">Przy około %1$s zatrzymam się i zapytam cię.</string>
     <string name="gameCostNoLimit">Limit kosztów jest wyłączony, więc nie zatrzymam się, żeby zapytać.</string>
+    <string name="gameCostOnlyFirst">Pierwsza wersja tej gry zużyła około %1$s. Innych części jeszcze nie zmierzono.</string>
+    <plurals name="gameCostOwnFirst">
+        <item quantity="one">Twoja ostatnia pierwsza wersja zużyła około %2$s.</item>
+        <item quantity="few">Twoje ostatnie %1$s pierwsze wersje zużyły około %3$s do %2$s.</item>
+        <item quantity="many">Twoje ostatnie %1$s pierwszych wersji zużyło około %3$s do %2$s.</item>
+        <item quantity="other">Twoje ostatnie %1$s pierwszej wersji zużyło około %3$s do %2$s.</item>
+    </plurals>
+    <plurals name="gameCostParts">
+        <item quantity="one">Ostatnia gotowa część tej gry zużyła około %2$s.</item>
+        <item quantity="few">Ostatnie %1$s gotowe części tej gry zużyły około %3$s do %2$s każda.</item>
+        <item quantity="many">Ostatnie %1$s gotowych części tej gry zużyło około %3$s do %2$s każda.</item>
+        <item quantity="other">Ostatnie %1$s gotowej części tej gry zużyło około %3$s do %2$s każda.</item>
+    </plurals>
     <string name="gameCostUses">To korzysta z podłączonego przez ciebie konta AI.</string>
     <string name="gameCutEpic">Nic z pierwszego miliona dolarów w roku, potem 12%%.</string>
     <string name="gameCutGooglePlay">W wielu krajach 10%% pierwszego miliona dolarów w roku, potem więcej, i 5%% więcej, gdy płatność idzie przez Google. Sprawdź kraje swoich graczy.</string>

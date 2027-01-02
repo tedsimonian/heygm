@@ -3167,9 +3167,18 @@
     <string name="gameConsoleNote">Ein Konsolenhersteller wie Nintendo, Sony oder Microsoft muss dich zuerst zulassen. Mach zuerst die Computerversion, dann kannst du spielen und testen, während du wartest.</string>
     <string name="gameContinue">Weiter</string>
     <string name="gameCostChange">Betrag ändern</string>
-    <string name="gameCostFirst">In unseren Tests hat eine kleine erste Version etwa %2$s bis %1$s verbraucht. Ein größeres Spiel braucht mehr.</string>
+    <string name="gameCostFirst">In unseren Tests hat ein kleines 2D-Spiel etwa %3$s bis %2$s verbraucht. Ein aufwendiges 3D-Spiel hat etwa %1$s verbraucht, mit der zusätzlichen Prüfung, die HeyGM gestartet hat. Deins kann mehr brauchen.</string>
     <string name="gameCostLimit">Bei etwa %1$s halte ich an und frage dich.</string>
     <string name="gameCostNoLimit">Die Kostengrenze ist aus. Ich halte also nicht an, um zu fragen.</string>
+    <string name="gameCostOnlyFirst">Die erste Version dieses Spiels hat etwa %1$s verbraucht. Andere Teile sind noch nicht gemessen.</string>
+    <plurals name="gameCostOwnFirst">
+        <item quantity="one">Deine letzte erste Version hat etwa %2$s verbraucht.</item>
+        <item quantity="other">Deine letzten %1$s ersten Versionen haben etwa %3$s bis %2$s verbraucht.</item>
+    </plurals>
+    <plurals name="gameCostParts">
+        <item quantity="one">Der letzte fertige Teil dieses Spiels hat etwa %2$s verbraucht.</item>
+        <item quantity="other">Die letzten %1$s fertigen Teile dieses Spiels haben je etwa %3$s bis %2$s verbraucht.</item>
+    </plurals>
     <string name="gameCostUses">Das nutzt das KI-Konto, das du verbunden hast.</string>
     <string name="gameCutEpic">Nichts von der ersten Million Dollar im Jahr, danach 12 %%.</string>
     <string name="gameCutGooglePlay">In vielen Ländern 10 %% der ersten Million Dollar im Jahr, danach mehr, und 5 %% mehr, wenn über Google bezahlt wird. Sieh nach, was in den Ländern deiner Spieler gilt.</string>
