@@ -119,8 +119,8 @@ export type ResponseCardProps = {
    */
   aside?: { node: React.ReactNode; width: number; ref?: React.Ref<HTMLDivElement> };
   /**
-   * What a risky change could cost, over the title so it is read first
-   * (`cards/RiskBand`). It scrolls with the title.
+   * What a risky change could cost (`cards/RiskBand`), at the top of the
+   * body so it is read first. It scrolls with the body.
    */
   warning?: React.ReactNode;
   /**
@@ -263,12 +263,20 @@ export const CARD_MAX_HEIGHT =
  */
 export const cardFloor = (px: number) => `var(--card-floor, min(${px}px, ${CARD_MAX_HEIGHT}))`;
 
+/** Two lines of the body's words: with less in sight there is nothing to read, and no place for the wheel. */
+const BODY_FLOOR = "2lh";
 /**
- * The room the middle keeps beside the card's field: a line of the title and
- * a few of the body, so the body stays in sight (a frame out of sight never
- * draws) while the field is what a short card cuts.
+ * The room a card's reading space always keeps, which the body's floor fills
+ * once the title has scrolled up. Under it the card scrolls as a whole, so
+ * many answers or fields under the body never leave its words out of reach.
+ * A notice under the input passes, so it takes this room while it stands
+ * rather than pushing the card's buttons out of sight.
  */
-const COMMENT_BODY_FLOOR = "var(--space-4)";
+const MIDDLE_FLOOR = "max(var(--space-4), calc(64px - var(--prompt-notices, 0px)))";
+/** A helper beside the bubble stands this tall with its name, and the bubble keeps its own air around the middle. */
+const TOLD_FLOOR = 152;
+/** One line of the card's field. A longer reply gives way down to this, and a passing notice takes it too. */
+const FIELD_FLOOR = "max(0px, calc(44px - var(--prompt-notices, 0px)))";
 
 /** The room between the head's parts: its chips, its meta line, its corner. */
 const HEAD_GAP = 10;
@@ -331,7 +339,7 @@ export function ResponseCard({
   useScrolledUnder(middleRef);
   const told = (middle: React.ReactElement) =>
     teller && !bare && !chrome ? (
-      <div data-card-told="" style={{ display: "flex", flex: 1, minHeight: 0 }}>
+      <div data-card-told="" style={{ display: "flex", flex: 1, minHeight: TOLD_FLOOR }}>
         {teller}
         {middle}
       </div>
@@ -543,9 +551,7 @@ export function ResponseCard({
           ref={middleRef}
           style={{
             flex: 1,
-            // Beside the card's field the middle keeps a floor, so in a short
-            // card the field gives way before the body (see the comment row).
-            minHeight: comment && !bare ? COMMENT_BODY_FLOOR : 0,
+            minHeight: bare ? 0 : MIDDLE_FLOOR,
             display: "flex",
             flexDirection: "column-reverse",
             overflowY: "auto",
@@ -554,11 +560,6 @@ export function ResponseCard({
             scrollbarWidth: "none",
           }}
         >
-          {!bare && !chrome && warning && (
-            <div style={{ order: 5, padding: "var(--space-3) 20px 0", flexShrink: 0 }}>
-              {warning}
-            </div>
-          )}
           {!bare && !chrome && title && (
             <div
               data-card-title=""
@@ -644,7 +645,7 @@ export function ResponseCard({
             }
             style={{
               flex: 1,
-              minHeight: 0,
+              minHeight: bare ? 0 : BODY_FLOOR,
               // The air above the body sits outside its scroller, so a scrolled
               // line stops under the line above it instead of flush against it.
               marginTop: 12,
@@ -660,6 +661,13 @@ export function ResponseCard({
               ...bodyStyle,
             }}
           >
+            {/* Scrolls with the words: held above them, a tall warning leaves
+                the body a strip too thin to read or to find the wheel in. */}
+            {!bare && !chrome && warning && (
+              <div data-card-warning="" style={{ marginBottom: "var(--space-3)" }}>
+                {warning}
+              </div>
+            )}
             {children}
           </div>
         </div>,
@@ -699,7 +707,7 @@ export function ResponseCard({
               // The one row below the middle that gives way: once the middle is
               // at its floor, a shorter card shrinks this row and it scrolls.
               flexShrink: 1,
-              minHeight: 0,
+              minHeight: footRow ? 0 : FIELD_FLOOR,
               overflowY: footRow ? "visible" : "auto",
               ...(footRow
                 ? { flexGrow: 1, flexBasis: 0, minWidth: 0 }

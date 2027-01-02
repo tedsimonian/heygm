@@ -47,6 +47,7 @@ While the panel is open on a job, the page also shows the tabs to its Timeline, 
 `riskReading` (`src/renderer/src/cards/RiskBand.tsx`) reads the change's seven ratings ([Card body authoring contract](card-authoring.md), "The risk chart").
 One high rating makes the warning red with stripes; a medium rating makes it yellow where the change is hard to undo or touches saved data.
 A small change that nobody rated gets no warning.
+The warning stands at the top of the card's body and scrolls with it, so it never leaves the words a strip too thin to read.
 The warning has a sign, a word, a meter and at most two reasons, so it never leans on its color alone, and it says that a second look can help while the card has a `Review first` button.
 `Add it to the game` on such a card asks once more before it acts, with the safe choice beside it.
 

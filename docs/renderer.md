@@ -813,7 +813,13 @@ The body yields first, as before; when the middle cannot hold the title and the 
 The middle is a reversed column, so it starts scrolled to its end with the body in sight, and `order` keeps the title on top and the reading order as written.
 That matters beyond looks: Chromium does not render a sandboxed frame that is out of sight, so a body clipped out of view never reported its drawing, and the stage held the previous card for the full hold limit before showing this one undrawn.
 The middle's own scrollbar is hidden so it takes no width from the frame; the body's bar shows there is more.
-A card too short even for its head and the rows under it scrolls as a whole rather than cutting them off: at 150% in the smallest window, while a notice takes room or under several rows of chrome.
+The body keeps two lines of its words (`BODY_FLOOR`, in a middle of at least `MIDDLE_FLOOR`), and the card's field keeps one line.
+A notice under the input takes that room while it stands, so the card's buttons stay in sight.
+A card too short for those,
+its head and the rows under it scrolls as a whole rather than cutting them off,
+so many long answers or several fields never leave the words out of reach:
+at 150% in the smallest window,
+while a notice takes room or under several rows of chrome.
 `cardPresentation` counts the head, the title, the revised line and the rows as chrome and observes them, never the middle itself.
 `window-size.spec.ts` ("a card in a short window keeps its reading room and every control") checks that a card first shown at 150% in the smallest window draws with its controls whole, that a 1280 × 720 window gives the card the room it has at 1280 × 864, that at 1280 × 650 and at 150% in a 1200 × 800 window the card gives way only as much as the page with its title and controls whole, and that a notice under the input stays on screen.
 
