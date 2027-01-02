@@ -1,0 +1,36 @@
+name: Icon probe
+on:
+  push:
+    branches: [claude/project-thread-o9beg2]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+      - shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+          New-Item -ItemType Directory pics | Out-Null
+          foreach ($way in 'aumid', 'none', 'details', 'relaunch') {
+            $p = Start-Process node_modules\electron\dist\electron.exe -ArgumentList 'scripts\icon-probe.cjs', "--user-data-dir=$env:RUNNER_TEMP\$way", $way -PassThru
+            Start-Sleep 12
+            $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $s = [Drawing.Bitmap]::new($b.Width, 60)
+            [Drawing.Graphics]::FromImage($s).CopyFromScreen(0, $b.Height - 60, 0, 0, $s.Size)
+            $s.Save("$pwd\pics\$way.png")
+            Get-Process electron -ErrorAction SilentlyContinue | Stop-Process -Force
+            Start-Sleep 4
+          }
+          Compress-Archive pics\* pics.zip
+          'PICTURES BEGIN'; [Convert]::ToBase64String([IO.File]::ReadAllBytes("$pwd\pics.zip")) -split '(.{8000})' | Where-Object { $_ }; 'PICTURES END'
