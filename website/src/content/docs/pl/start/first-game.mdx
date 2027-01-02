@@ -1,0 +1,46 @@
+---
+title: Zrób pierwszą grę
+description: Od jednej linijki do czegoś, w co można zagrać.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Potrzebujesz jednego zdania. Bez dokumentu projektowego, bez silnika, bez tabletu graficznego. Oto cała droga na przykładzie gry o nazwie Moon Hop.
+
+<Look
+	alt="Pięć okien HeyGM, od pierwszego pytania do działającej gry."
+	stops={[
+		{ screen: 'start', area: '20 46 60 34', name: 'Powiedz', text: 'Wpisz, co masz, od jednej linijki do pół strony. Możesz też dodać szkice i zrzuty ekranu.' },
+		{ screen: 'cost', area: '16 22 68 60', name: 'Zacznij', text: 'Jedna karta pokazuje twój pomysł, ile zwykle kosztuje pierwsza wersja na twoim koncie AI i gdzie wydawanie się kończy.' },
+		{ screen: 'question', area: '18 30 63 30', name: 'Wybierz', text: 'HeyGM zadaje kilka krótkich pytań o tę właśnie grę i rysuje odpowiedzi. Wskaż tę, o którą ci chodziło.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Patrz', text: 'Specy biorą się za pierwszą wersję. Zostań i patrz albo odejdź. GM zawoła, gdy będzie cię potrzebować.' },
+		{ screen: 'runs', area: '19 8 63 62', name: 'Graj', text: 'Gdy tylko jest co oglądać, naciśnij <b>Zagraj teraz</b> i sprawdź.' },
+	]}
+/>
+
+:::tip[Nie masz jeszcze pomysłu?]
+Naciśnij **Pomóż mi znaleźć pomysł**. HeyGM pokaże trzy małe gry z obrazkami i nie przestanie, aż któraś cię złapie.
+:::
+
+## Czy było fajnie?
+
+Pierwsza wersja to serce gry i nic więcej: proste kształty i jedna pętla. Gdy w nią zagrasz, HeyGM zadaje jedyne pytanie, które teraz się liczy.
+
+<Pick
+	title="Czy było fajnie?"
+	answers={[
+		{ pick: 'Tak, jeszcze raz!', name: 'To zrób ją większą', text: 'Czas zaplanować resztę gry. <a href="../../features/roadmap/#3-plan">Przejdź do kroku Plan</a>' },
+		{ pick: 'Prawie', name: 'Powiedz, co ma się zmienić', text: '„Skok jest zbyt pływający” w zupełności wystarczy. Wraca nowa wersja i grasz jeszcze raz.' },
+		{ pick: 'Nuda', name: 'Dobrze, że wiesz o tym wcześnie', text: 'Powiedz, co się stało, a GM poszuka powodu, zanim ktokolwiek narysuje choć jedno drzewo. <a href="../../guides/not-fun/">Napraw grę, która nie bawi</a>' },
+	]}
+/>
+
+:::tip[Zacznij mało, i to celowo]
+Do zagrania w minutę, do wyjaśnienia w jednym zdaniu. Pięć minut z brzydkim prototypem uczy więcej niż miesiąc planowania.
+:::
+
+## Następne kroki
+
+- [Idź za mapą drogi](../../features/roadmap/) od prototypu do wydania
+- [Wybierz silnik](../../guides/engines/), jeśli twoja gra go potrzebuje
+- [Znajdź filary gry](../../learn/pillars/), zanim zacznie rosnąć

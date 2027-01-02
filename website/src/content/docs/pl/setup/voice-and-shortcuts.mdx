@@ -1,0 +1,47 @@
+---
+title: Głos, skróty i harmonogramy
+description: Rozmawiaj ze studiem, śmigaj po nim albo niech pracuje, gdy cię nie ma.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Niektóre uwagi łatwiej dawać z padem w rękach.
+
+<Try scene="voice" alt="Głos zamienia się w linijki tekstu, a tekst w zadanie dla jednego ze speców." />
+
+## Powiedz to na głos
+
+Naciśnij klawisz dyktowania, po prawej stronie klawiatury, i mów. HeyGM zamienia słowa w tekst na twoim własnym komputerze, więc nic z tego, co mówisz, nie musi go opuszczać. Działa to w polu wiadomości, w odpowiedziach i na całej mapie drogi, na komputerze z kartą graficzną, która ma około 2,5 GB wolnej pamięci.
+
+## Zadzwoń do GM
+
+Zadzwoń do GM tak, jak do kogoś z pracy. Omów projekt, przejdź przez wyniki, które na ciebie czekają, i odpowiedz na nie na głos. Głos wybierzesz w **Ustawienia > AI i wydatki > Głos na żywo**. Rozmowy działają na modelu głosowym z twojego własnego konta.
+
+## Wszystko w zasięgu klawiatury
+
+Naciśnij `Ctrl+K`, a na Macu `⌘K`, żeby przeszukać każde polecenie, kartę i ustawienie. Wpisz, czego chcesz, i naciśnij Enter. Każde polecenie może mieć własny klawisz: **Ustawienia > Klawiatura i głos > Skróty klawiszowe**.
+
+## Niech działa, gdy śpisz
+
+Chcesz, żeby gra rosła przez noc? Włącz [Buduj dalej](../../features/keep-building/). O wszystko inne, co ma się dziać samo, poproś GM.
+
+<Pick
+	title="Co chcesz zobaczyć po przebudzeniu?"
+	answers={[
+		{ pick: 'Raport o błędach', name: '„Co noc przejrzyj najnowszą wersję i powiedz, co się zepsuło”.', text: 'Wiesz o tym, zanim dowiedzą się gracze.' },
+		{ pick: 'Devlog', name: '„W piątki pisz krótki devlog o tym, co zmieniło się w tym tygodniu”.', text: 'Gotowy do poprawienia i opublikowania, póki duma jeszcze trwa.' },
+		{ pick: 'Uporządkowaną skrzynkę', name: '„Gdy ktoś otworzy zgłoszenie na GitHubie, sprawdź, czy już je widzieliśmy”.', text: 'Zadania mogą ruszać o danej godzinie albo gdy coś się wydarzy.' },
+	]}
+/>
+
+To są zadania automatyczne. Zostaw HeyGM otwarty, a komputer włączony. Pominięte zadanie uruchomi się raz po twoim powrocie. Każde przeczytasz, zmienisz, wstrzymasz lub usuniesz w **Ustawienia > GM i pomocnicy > Zadania automatyczne**.
+
+## Urządź je po swojemu
+
+Wybierz motyw albo zaprojektuj własny, dobierz muzykę, którą studio gra przy pracy, i przełącz HeyGM na swój język.
+
+## Następne kroki
+
+- [Zbuduj własny panel](../plugins/#build-your-own-panel)
+- [Poznaj studio](../../features/studio/)
+- [Ustaw swoje limity](../costs/), zanim zostawisz je na noc

@@ -1,0 +1,83 @@
+---
+title: Playtesty
+description: HeyGM otwiera każdą wersję, gra w nią i ocenia ją, zanim do ciebie trafi.
+---
+import Look from '../../../../components/Look.astro';
+import Shot from '../../../../components/Shot.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+AI, która mówi „gotowe”, niewiele ci powiedziała. Czy gra się otwiera? Czy skok nadal działa? HeyGM sprawdza to, grając.
+
+<Try
+	scene="playtest"
+	title="Czy ta wersja nadaje się do wysłania?"
+	alt="Nagranie testu przykładowej gry. Bez stopnia w przerwie bohater spada. Ze stopniem dociera do flagi."
+	pick={{ key: 'step', options: ['Pierwsza wersja', 'Po poprawce'] }}
+/>
+
+## Każda wersja jest sprawdzana
+
+Niczego nie trzeba ustawiać. Od pierwszej wersji, zanim cokolwiek do ciebie dotrze, dzieje się to:
+
+1. **HeyGM otwiera grę** i wypatruje awarii, zawieszenia, pustego ekranu lub błędu. To sprawdzenie nie kosztuje nic z AI.
+2. **Gra według zasad twojej własnej gry.** Większe zadania mają własne sprawdzenia, na przykład „bohater może przejść przez rzekę”. HeyGM naciska klawisze, żeby się przekonać, i pilnuje wolnych klatek oraz pamięci, która wciąż rośnie.
+3. **Wersja, która nie przejdzie, wraca** do speca, który ją zrobił, razem z obrazkami.
+4. **Sędzia czyta każdą wersję, która przejdzie,** i porównuje ją z twoją wizją.
+
+## Sędzia
+
+Prosisz o straszniejsze upadki. Dostajesz je, a teraz każdy upadek cofa gracza na start. Nic się nie zawiesiło, ale pierwszego dnia w wizji stanęło „Upadek nigdy nie cofa cię daleko”.
+
+**Sędzia** pamięta tę linijkę. To druga AI, która nie budowała tej wersji, i czyta każdą obok [twojej wizji](../one-record/). Gdy jakaś linijka zostaje złamana, spec ma jedną szansę, żeby ją naprawić. To, co zostanie, pojawia się na twojej karcie, obok twoich własnych słów.
+
+<Look
+	alt="Karta gotowej wersji przykładowej gry. Mówi, co się zmieniło, że gra się otwiera i działa, i że sędzia ma jedną linijkę do sprawdzenia."
+	stops={[
+		{ screen: 'judge-card', area: '18 11 64 67', name: 'Karta', text: 'Tak trafia do ciebie każda gotowa wersja: po co powstała, co się zmieniło i co znalazły sprawdzenia.' },
+		{ screen: 'judge-card', area: '19 54 62 12', name: 'Sędzia', text: 'Wskazuje linijkę z twojej wizji i to, co się z nią kłóci: „Teraz po upadku cały poziom zaczyna się od nowa”.' },
+		{ screen: 'judge-failed', area: '19 54 62 12', name: 'Nieudane sprawdzenie', text: 'Jeśli coś nadal nie przechodzi, karta mówi co. Nic nie chowa się za zielonym światłem.' },
+		{ screen: 'judge-card', area: '35 62 47 14', name: 'Ty decydujesz', text: 'Naciśnij <b>Zagraj</b> i zobacz na własne oczy. Potem dodaj wersję do gry, poproś o przegląd albo ją wyrzuć.' },
+	]}
+/>
+
+Sędzia tylko doradza. Może nowy upadek jest lepszy i to stara linijka musi odejść, ale o tym mówisz ty. Wolisz oceniać bez niego? Jest na to przełącznik.
+
+<Shot screen="judge-switch" alt="Strona ustawień GM i pomocnicy z przełącznikiem o nazwie Oceniaj każdą wersję według mojej wizji." caption="Ustawienia > GM i pomocnicy" />
+
+## W jakie gry potrafi grać
+
+Gry w przeglądarce są sprawdzane od samej pierwszej wersji. Przy innych poproś GM, żeby ustawił sprawdzenia, gdy tylko gra się otworzy.
+
+<Pick
+	title="Co robisz?"
+	answers={[
+		{ pick: 'Przeglądarka', name: 'Gra w przeglądarce', text: 'Test działa w ukrytej stronie, gdy ty pracujesz dalej, na dowolnym komputerze. Powiedz „tak” raz dla całego projektu.' },
+		{ pick: 'Windows', name: 'Gra na Windows', text: 'Test działa we własnym oknie na komputerze z Windows. Na chwilę pożycza ekran, klawiaturę i mysz, więc HeyGM pyta za każdym razem.' },
+		{ pick: 'Linux', name: 'Gra na Linux', text: 'Test działa na własnym ukrytym ekranie, na komputerze z Linuxem. Powiedz „tak” raz dla całego projektu.' },
+		{ pick: 'Android', name: 'Gra na Androida', text: 'Test działa na jednorazowej kopii twojego emulatora Androida, na Windows lub Linux. Powiedz „tak” raz dla całego projektu.' },
+	]}
+/>
+
+O tym, czego nie dało się otworzyć lub sprawdzić, mówi na karcie, razem z powodem.
+
+## Druga para oczu
+
+Trudno dostrzec własne błędy i z AI jest tak samo. Ryzykowna zmiana idzie do speca, który jej nie robił, na modelu innej firmy, jeśli masz taki podłączony.
+
+## Nadal tylko ty wiesz, czy to bawi
+
+Maszyny znajdują awarie. Ludzie znajdują nudę. Gdy wersja przejdzie, zagraj w nią, a potem pokaż ją [trzem do pięciu osobom](https://unity.com/blog/how-to-playtest-your-first-video-game), które nigdy jej nie widziały.
+
+- **Przed:** powiedz im, jaki jest cel, i nic więcej.
+- **W trakcie:** patrz po cichu, nawet gdy boli. Valve nie dało testerom Half-Life 2 [ani wskazówek, ani odpowiedzi](https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf). Zapisuj, gdzie się zatrzymują, wzdychają albo śmieją.
+- **Po:** zapytaj, co próbowali zrobić.
+
+Wklej do HeyGM to, co powiedzieli, a każda uwaga stanie się poprawką, planem na następną rundę albo czymś, co świadomie zostawiasz w spokoju.
+
+## Następne kroki
+
+- [Niech studio buduje dalej](../keep-building/), skoro każda wersja jest sprawdzana
+- [Słuchaj graczy](../../learn/feedback/) i rozumiej, co mają na myśli
+- [Napraw grę, która nie bawi](../../guides/not-fun/)
+- [Wygładź grę, która się zacina](../../learn/stutter/)

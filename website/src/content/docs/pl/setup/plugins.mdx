@@ -1,0 +1,33 @@
+---
+title: Wtyczki i umiejętności
+description: Naucz studio nowych sztuczek i zbuduj panele, których ci brakuje.
+---
+import Pick from '../../../../components/Pick.astro';
+
+HeyGM od początku sporo wie o robieniu gier. Możesz nauczyć go jeszcze więcej.
+
+<Pick
+	title="Co chcesz dodać?"
+	answers={[
+		{ pick: 'Nową umiejętność', name: 'Dodaj umiejętność lub wtyczkę', text: 'Te zrobione dla innych narzędzi AI też tu działają. Wklej adres strony, repozytorium na GitHubie albo folder, a HeyGM pokaże, co jest w środku. Nic nie trafi do studia bez twojej zgody.' },
+		{ pick: 'Kolejne narzędzie', name: 'Podłącz je przez MCP', text: 'Otwórz <b>Ustawienia > Gry i narzędzia > Inne połączenia</b>, wklej adres lub polecenie i wybierz, co specom wolno robić samodzielnie. <a href="../../features/game-tools/">Podłącz narzędzia do gier</a>' },
+		{ pick: 'Mój własny sposób pracy', name: 'Zmień poradnik', text: 'Poproś GM o kopię dowolnego poradnika i edytuj ją, aż pasuje do tego, jak pracujesz.' },
+		{ pick: 'Panel', name: 'Opisz go GM', text: 'Statystyki wszystkich wrogów na jednej ścianie. Odliczanie do twojego dema. Dziesięć poziomów, które wciąż czekają na muzykę. Panel siedzi obok studia i wygląda, jakby był tam od zawsze.' },
+	]}
+/>
+
+## Wbudowane poradniki
+
+Studio korzysta z zestawu poradników, a każdy dotyczy jednego rzemiosła: balans, gra online, zapisywanie, budowa poziomów, szczęście, wrogowie, czysty kod, języki, konsole, grafika i dźwięk. Każdy ma linki do źródeł, z których powstał. [Zobacz, skąd są nasze rady](../../about/sources/)
+
+Są w dwóch zestawach: **Tworzenie gier** oraz **Grafika i dźwięk gry**. Każdy włączysz lub wyłączysz w **Ustawienia > GM i pomocnicy > Poradniki**.
+
+## Zbuduj własny panel
+
+Powiedz, co chcesz widzieć, a GM to zbuduje. Panel możesz udostępnić innym jako wtyczkę, a jeden przełącznik usuwa wszystkie z widoku.
+
+## Następne kroki
+
+- [Zrób edytory dla swojej gry](../../features/editors/)
+- [Uruchamiaj zadania według harmonogramu](../voice-and-shortcuts/#let-it-run-while-you-sleep)
+- [Dołóż coś od siebie do HeyGM](../../about/help-out/)
