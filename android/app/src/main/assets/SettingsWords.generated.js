@@ -6713,41 +6713,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Claude models your plan offers start in Not in use, so helpers spend your plan's Claude allowance only after you place one in a level in Settings.`;
   }
-  function accountsAntigravityWarningStudioOnly() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `يعمل على Antigravity المساعدين فقط، ويُسلَّم كل منهم مهمة كاملة، كما يسمح ردّ Google على متتبّع المشكلات الخاص به. يعمل GM على اشتراك آخر.`;
-      case "cs":
-        return `V Antigravity běží jen pomocníci a každý dostane celý úkol, jak to dovoluje odpověď společnosti Google v jejím systému pro hlášení problémů. Váš GM běží na jiném předplatném.`;
-      case "de":
-        return `Auf Antigravity laufen nur Helfer, jeder mit einer ganzen Aufgabe, wie es Googles Antwort in seinem Issue-Tracker erlaubt. Dein GM läuft auf einem anderen Abo.`;
-      case "es":
-        return `En Antigravity solo trabajan los ayudantes, cada uno con una tarea completa, como permite la respuesta de Google en su gestor de incidencias. Tu GM trabaja en otra suscripción.`;
-      case "fr":
-        return `Seuls les assistants tournent sur Antigravity, chacun avec une tâche entière, comme le permet la réponse de Google dans son suivi des tickets. Votre GM tourne sur un autre abonnement.`;
-      case "ja":
-        return `Antigravity で動くのはヘルパーだけで、それぞれにタスク全体を渡します。これは Google が課題トラッカーでの返答で認めている使い方です。GMは別のサブスクリプションで動きます。`;
-      case "ko":
-        return `Antigravity에서는 도우미만 실행되고, 각 도우미에게 작업 전체를 맡겨요. Google이 이슈 트래커 답변에서 허용한 방식이에요. GM은 다른 구독에서 실행돼요.`;
-      case "pl":
-        return `Na Antigravity działają tylko pomocnicy, z których każdy dostaje całe zadanie, na co pozwala odpowiedź Google w jego rejestrze zgłoszeń. Twój GM działa na innej subskrypcji.`;
-      case "pt-BR":
-        return `Só os ajudantes rodam no Antigravity, cada um com uma tarefa inteira, como a resposta do Google no rastreador de problemas dele permite. Seu GM roda em outra assinatura.`;
-      case "ru":
-        return `На Antigravity работают только помощники, каждый получает задачу целиком, как разрешает ответ Google в его трекере задач. GM работает на другой подписке.`;
-      case "vi":
-        return `Chỉ các trợ thủ chạy trên Antigravity, mỗi người nhận trọn một nhiệm vụ, đúng như câu trả lời của Google trên trình theo dõi vấn đề của họ cho phép. GM của bạn chạy trên một gói đăng ký khác.`;
-      case "zh-Hans":
-        return `Antigravity 上只运行助手，每位助手接手一整项任务，这是 Google 在其问题跟踪器中的回复所允许的。你的 GM 在另一个订阅上运行。`;
-      case "zh-Hant":
-        return `Antigravity 上只執行助手，每位助手接手一整項任務，這是 Google 在其問題追蹤器中的回覆所允許的。你的 GM 在另一個訂閱方案上執行。`;
-      case "en-XA":
-        return `[Öñļý ĥéļþéŕš ŕûñ öñ Åñţîĝŕáṽîţý, éáçĥ ĥáñðéð á ŵĥöļé ţášķ, áš Ĝööĝļé'š ŕéþļý öñ îţš îššûé ţŕáçķéŕ áļļöŵš. Ýöûŕ ĜṀ ŕûñš öñ áñöţĥéŕ šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Only helpers run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.‬`;
-    }
-    return `Only helpers run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.`;
-  }
   function accountsAntigravityWarningFaq() {
     switch (currentLanguage()) {
       case "ar":
@@ -6853,6 +6818,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮HeyGM uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.‬`;
     }
     return `HeyGM uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.`;
+  }
+  function accountsAntigravityWarningStudioOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل على Antigravity المساعدين فقط، ويُسلَّم كل منهم مهمة كاملة، كما يسمح ردّ Google على متتبّع المشكلات الخاص به. يعمل GM على اشتراك آخر.`;
+      case "cs":
+        return `V Antigravity běží jen pomocníci a každý dostane celý úkol, jak to dovoluje odpověď společnosti Google v jejím systému pro hlášení problémů. Váš GM běží na jiném předplatném.`;
+      case "de":
+        return `Auf Antigravity laufen nur Helfer, jeder mit einer ganzen Aufgabe, wie es Googles Antwort in seinem Issue-Tracker erlaubt. Dein GM läuft auf einem anderen Abo.`;
+      case "es":
+        return `En Antigravity solo trabajan los ayudantes, cada uno con una tarea completa, como permite la respuesta de Google en su gestor de incidencias. Tu GM trabaja en otra suscripción.`;
+      case "fr":
+        return `Seuls les assistants tournent sur Antigravity, chacun avec une tâche entière, comme le permet la réponse de Google dans son suivi des tickets. Votre GM tourne sur un autre abonnement.`;
+      case "ja":
+        return `Antigravity で動くのはヘルパーだけで、それぞれにタスク全体を渡します。これは Google が課題トラッカーでの返答で認めている使い方です。GMは別のサブスクリプションで動きます。`;
+      case "ko":
+        return `Antigravity에서는 도우미만 실행되고, 각 도우미에게 작업 전체를 맡겨요. Google이 이슈 트래커 답변에서 허용한 방식이에요. GM은 다른 구독에서 실행돼요.`;
+      case "pl":
+        return `Na Antigravity działają tylko pomocnicy, z których każdy dostaje całe zadanie, na co pozwala odpowiedź Google w jego rejestrze zgłoszeń. Twój GM działa na innej subskrypcji.`;
+      case "pt-BR":
+        return `Só os ajudantes rodam no Antigravity, cada um com uma tarefa inteira, como a resposta do Google no rastreador de problemas dele permite. Seu GM roda em outra assinatura.`;
+      case "ru":
+        return `На Antigravity работают только помощники, каждый получает задачу целиком, как разрешает ответ Google в его трекере задач. GM работает на другой подписке.`;
+      case "vi":
+        return `Chỉ các trợ thủ chạy trên Antigravity, mỗi người nhận trọn một nhiệm vụ, đúng như câu trả lời của Google trên trình theo dõi vấn đề của họ cho phép. GM của bạn chạy trên một gói đăng ký khác.`;
+      case "zh-Hans":
+        return `Antigravity 上只运行助手，每位助手接手一整项任务，这是 Google 在其问题跟踪器中的回复所允许的。你的 GM 在另一个订阅上运行。`;
+      case "zh-Hant":
+        return `Antigravity 上只執行助手，每位助手接手一整項任務，這是 Google 在其問題追蹤器中的回覆所允許的。你的 GM 在另一個訂閱方案上執行。`;
+      case "en-XA":
+        return `[Öñļý ĥéļþéŕš ŕûñ öñ Åñţîĝŕáṽîţý, éáçĥ ĥáñðéð á ŵĥöļé ţášķ, áš Ĝööĝļé'š ŕéþļý öñ îţš îššûé ţŕáçķéŕ áļļöŵš. Ýöûŕ ĜṀ ŕûñš öñ áñöţĥéŕ šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only helpers run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.‬`;
+    }
+    return `Only helpers run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.`;
   }
   function accountsAntigravityWarningSuspend() {
     switch (currentLanguage()) {
@@ -10279,41 +10279,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `- (a summary of each event that arrived)`;
   }
-  function settingsAutomationGmGets() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `ما يتلقاه GM`;
-      case "cs":
-        return `Váš GM dostane`;
-      case "de":
-        return `Dein GM bekommt`;
-      case "es":
-        return `Tu GM recibe`;
-      case "fr":
-        return `Votre GM reçoit`;
-      case "ja":
-        return `GMが受け取る内容`;
-      case "ko":
-        return `GM이 받는 것`;
-      case "pl":
-        return `Twój GM dostaje`;
-      case "pt-BR":
-        return `Seu GM recebe`;
-      case "ru":
-        return `Ваш GM получит`;
-      case "vi":
-        return `GM của bạn sẽ nhận`;
-      case "zh-Hans":
-        return `你的 GM 会收到`;
-      case "zh-Hant":
-        return `你的 GM 會收到`;
-      case "en-XA":
-        return `[Ýöûŕ ĜṀ ĝéţš ~~~~]`;
-      case "ar-XB":
-        return `‮Your GM gets‬`;
-    }
-    return `Your GM gets`;
-  }
   function settingsAutomationFri() {
     switch (currentLanguage()) {
       case "ar":
@@ -10348,6 +10313,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Fri‬`;
     }
     return `Fri`;
+  }
+  function settingsAutomationGmGets() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يتلقاه GM`;
+      case "cs":
+        return `Váš GM dostane`;
+      case "de":
+        return `Dein GM bekommt`;
+      case "es":
+        return `Tu GM recibe`;
+      case "fr":
+        return `Votre GM reçoit`;
+      case "ja":
+        return `GMが受け取る内容`;
+      case "ko":
+        return `GM이 받는 것`;
+      case "pl":
+        return `Twój GM dostaje`;
+      case "pt-BR":
+        return `Seu GM recebe`;
+      case "ru":
+        return `Ваш GM получит`;
+      case "vi":
+        return `GM của bạn sẽ nhận`;
+      case "zh-Hans":
+        return `你的 GM 会收到`;
+      case "zh-Hant":
+        return `你的 GM 會收到`;
+      case "en-XA":
+        return `[Ýöûŕ ĜṀ ĝéţš ~~~~]`;
+      case "ar-XB":
+        return `‮Your GM gets‬`;
+    }
+    return `Your GM gets`;
   }
   function settingsAutomationHistory() {
     switch (currentLanguage()) {
@@ -20227,41 +20227,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `change it on ${site}`;
   }
-  function settingsSubscriptionsStudioPreferredMarkTitle() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `يفضّل عمل المساعدين هذا الحساب`;
-      case "cs":
-        return `Práce pomocníků dává přednost tomuto účtu`;
-      case "de":
-        return `Helfer-Arbeit bevorzugt dieses Konto`;
-      case "es":
-        return `El trabajo de los ayudantes prefiere esta cuenta`;
-      case "fr":
-        return `Le travail des assistants privilégie ce compte`;
-      case "ja":
-        return `ヘルパーの作業はこのアカウントを優先します`;
-      case "ko":
-        return `도우미들의 작업은 이 계정을 우선해요`;
-      case "pl":
-        return `Praca pomocników preferuje to konto`;
-      case "pt-BR":
-        return `O trabalho dos ajudantes prefere esta conta`;
-      case "ru":
-        return `Помощники предпочитают этот аккаунт`;
-      case "vi":
-        return `Công việc của các trợ thủ ưu tiên tài khoản này`;
-      case "zh-Hans":
-        return `助手工作优先使用这个账户`;
-      case "zh-Hant":
-        return `助手工作優先使用這個帳號`;
-      case "en-XA":
-        return `[Ĥéļþéŕ ŵöŕķ þŕéƒéŕš ţĥîš áççöûñţ ~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Helper work prefers this account‬`;
-    }
-    return `Helper work prefers this account`;
-  }
   function settingsSubscriptionsDotNoReading(input) {
     const signedIn = input.signedIn;
     switch (currentLanguage()) {
@@ -21628,6 +21593,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${account}‮, not active‬`;
     }
     return `${account}, not active`;
+  }
+  function settingsSubscriptionsStudioPreferredMarkTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يفضّل عمل المساعدين هذا الحساب`;
+      case "cs":
+        return `Práce pomocníků dává přednost tomuto účtu`;
+      case "de":
+        return `Helfer-Arbeit bevorzugt dieses Konto`;
+      case "es":
+        return `El trabajo de los ayudantes prefiere esta cuenta`;
+      case "fr":
+        return `Le travail des assistants privilégie ce compte`;
+      case "ja":
+        return `ヘルパーの作業はこのアカウントを優先します`;
+      case "ko":
+        return `도우미들의 작업은 이 계정을 우선해요`;
+      case "pl":
+        return `Praca pomocników preferuje to konto`;
+      case "pt-BR":
+        return `O trabalho dos ajudantes prefere esta conta`;
+      case "ru":
+        return `Помощники предпочитают этот аккаунт`;
+      case "vi":
+        return `Công việc của các trợ thủ ưu tiên tài khoản này`;
+      case "zh-Hans":
+        return `助手工作优先使用这个账户`;
+      case "zh-Hant":
+        return `助手工作優先使用這個帳號`;
+      case "en-XA":
+        return `[Ĥéļþéŕ ŵöŕķ þŕéƒéŕš ţĥîš áççöûñţ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Helper work prefers this account‬`;
+    }
+    return `Helper work prefers this account`;
   }
   function settingsSubscriptionsUseOnCount(input) {
     const count = formatNumber(input.count);
@@ -25004,7 +25004,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }).optional(),
     /**
      * A change to that file the person did not merge, which runs only after
-     * their Apply (`inf:automation:apply` with its commit): the file's new
+     * their Apply (`gm:automation:apply` with its commit): the file's new
      * name, schedule and prompt, or `removed` when the change removed the files.
      */
     pending: union([
@@ -25329,14 +25329,6 @@ ${events}` : prompt;
     name: string().min(1)
   });
   object({ panel: literal(true) });
-  const studioSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
-  object({
-    requested: studioSpeedSchema,
-    sent: studioSpeedSchema,
-    /** Only a provider reply can confirm service. */
-    confirmed: string().optional(),
-    reason: string().optional()
-  });
   const HERE = {
     this: "this computer"
   };
@@ -25472,6 +25464,14 @@ ${events}` : prompt;
       return ANTIGRAVITY_SIGN_IN_WORDS.notNow;
     }
   };
+  const studioSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
+  object({
+    requested: studioSpeedSchema,
+    sent: studioSpeedSchema,
+    /** Only a provider reply can confirm service. */
+    confirmed: string().optional(),
+    reason: string().optional()
+  });
   const unavailableSchema = object({
     note: string(),
     detail: string(),
@@ -25568,7 +25568,7 @@ ${events}` : prompt;
       roles: ["gm", "helper"],
       accountMode: "spread",
       // The app's own tool on the Codex backend's search (`createWebSearchTool`,
-      // src/core/pi/codexSearch.ts; INF-10079's plan, part 2).
+      // src/core/pi/codexSearch.ts; a plan, part 2).
       studioSearch: { tool: "web_search" },
       // i18n-exempt: a tool's own name
       speedOffer: {
@@ -25593,8 +25593,8 @@ ${events}` : prompt;
       roles: ["gm", "helper"],
       accountMode: "spread",
       studioSearch: null,
-      // xAI priority processing on the same model (INF-13274's plan; measured
-      // on a Grok subscription in INF-13278): every listed model served it,
+      // xAI priority processing on the same model (a plan; measured
+      // on a Grok subscription in an earlier task): every listed model served it,
       // the model list names no tiers, and each reply names the tier served.
       speedOffer: {
         speeds: ["fast"],
@@ -25623,7 +25623,7 @@ ${events}` : prompt;
     },
     {
       // Pi offers a device code or a pasted Kimi Code key; the chip starts
-      // the code (INF-838).
+      // the code.
       id: "kimi-coding",
       name: "Kimi Code",
       tier: "subscription",
@@ -25637,9 +25637,9 @@ ${events}` : prompt;
       // Pi's Copilot sign-in presents itself to GitHub as VS Code's Copilot
       // Chat: the client id and editor headers are fixed inside Pi's provider,
       // outside its login options. The person chose to proceed through Pi
-      // knowing this (INF-560, 2026-10-19), and later chose a chip with no
+      // knowing this (2026-10-19), and later chose a chip with no
       // note and a code step that says GitHub asks to approve a Copilot app
-      // (INF-838, 2026-10-22).
+      // (2026-10-22).
       id: "github-copilot",
       name: "Copilot",
       tier: "subscription",
@@ -25650,7 +25650,7 @@ ${events}` : prompt;
       studioSearch: null
     },
     {
-      // Pi's own provider: a pasted OpenCode key, the only way in (INF-6873).
+      // Pi's own provider: a pasted OpenCode key, the only way in.
       id: OPENCODE_GO_PROVIDER_ID,
       name: "OpenCode Go",
       // i18n-exempt: a product's own name
@@ -25664,7 +25664,7 @@ ${events}` : prompt;
     },
     {
       // Google's own installed Antigravity program, in its mode for other
-      // apps, on the person's own sign-in (INF-3776): helpers only, each
+      // apps, on the person's own sign-in: helpers only, each
       // handed a whole task on the program as Google ships it, the use Google's
       // terms and its reply on agy issue #2065 allow. The GM never
       // runs on it: as the orchestrator it would be the external agent loop
@@ -25677,7 +25677,7 @@ ${events}` : prompt;
       roles: ["helper"],
       accountMode: "one_active",
       signInWarning: ANTIGRAVITY_SIGN_IN_WARNING,
-      // The program's own search tool (INF-10079).
+      // The program's own search tool.
       studioSearch: { tool: "search_web" }
       // i18n-exempt: a tool's own name
     },
@@ -26017,7 +26017,7 @@ ${events}` : prompt;
     spendPriority: number().optional(),
     /**
      * Whether every window bounding this scope is projected, at its observed
-     * burn, to last until its reset (INF-898): true lasts, false runs out
+     * burn, to last until its reset: true lasts, false runs out
      * first (or is spent). Absent means the runway is unknown.
      */
     lastsThroughReset: boolean().optional(),
@@ -26263,7 +26263,7 @@ ${events}` : prompt;
      * as the token command it needs. Changing it checks no model.
      */
     allowanceReader: allowanceReaderCommandSchema.optional(),
-    /** Absent in connections saved before FI3-974. */
+    /** Absent in connections saved before an earlier task. */
     headers: array(customHeaderInputSchema).max(CUSTOM_API_MAX_HEADERS).default([]),
     approvedDestination: string().max(4096),
     // Legacy field name retained for saved-data compatibility; approves HTTP in any mode.
@@ -26300,7 +26300,7 @@ ${events}` : prompt;
   });
   const customApiConnectInputSchema = customApiInputSchema.omit({ mode: true }).extend({
     /**
-     * On a computer that runs work, Use or Approve again from one of the 
+     * On a computer that runs work, Use or Approve again from one of the
      * GM's computer's connections: each model line whose check counts there,
      * as that computer holds it, with what its check found. Never a key, a
      * secret or a fingerprint. Once the first of them passes its own check
@@ -26461,7 +26461,7 @@ ${events}` : prompt;
     exceptionOffered: boolean().optional()
   });
   function isCustomApiProvider(provider) {
-    return /^fm-custom-[a-f0-9]{16}$/.test(provider);
+    return /^gm-custom-[a-f0-9]{16}$/.test(provider);
   }
   const DECISION_CARDS = ["ask", "recommend", "choose"];
   const decisionCardsSchema = _enum(DECISION_CARDS);
@@ -27513,7 +27513,7 @@ ${events}` : prompt;
     power: awakePowerSchema,
     can: boolean()
   });
-  const AWAKE_ORDER = "inf:computer:awake";
+  const AWAKE_ORDER = "gm:computer:awake";
   ({
     [AWAKE_ORDER]: {
       request: tuple([awakeRuleSchema])
@@ -27621,13 +27621,13 @@ ${events}` : prompt;
     privateNetwork: literal(true).optional()
   });
   ({
-    "inf:tailscale:status": {
+    "gm:tailscale:status": {
       request: tuple([])
     },
-    "inf:tailscale:set": {
+    "gm:tailscale:set": {
       request: tuple([strictObject({ enabled: boolean() })])
     },
-    "inf:tailscale:logout": {
+    "gm:tailscale:logout": {
       request: tuple([])
     }
   });
@@ -28037,21 +28037,21 @@ ${events}` : prompt;
       messagesWhileReading: literal(true).optional(),
       /**
        * The GM there answers its own update's requests
-       * (`inf:home-update:*`, the `home-update` contract change), so Settings
-       * → General offers its Update row (docs/view.md, "Updating the 
+       * (`gm:home-update:*`, the `home-update` contract change), so Settings
+       * → General offers its Update row (docs/view.md, "Updating the
        * GM's computer").
        */
       homeUpdates: literal(true).optional(),
       /**
        * The GM there also checks for updates and changes its update
-       * channel when this Mac asks (`inf:home-update:check` and `:channel`,
+       * channel when this Mac asks (`gm:home-update:check` and `:channel`,
        * the `home-update-check` contract change), so its update row offers
        * Check for updates and the Update channel row sets that computer's channel.
        */
       homeUpdateChecks: literal(true).optional(),
       /**
        * The GM's computer resets itself when this Mac's Reset
-       * HeyGM row asks (`inf:home-reset:start`, the `home-reset` contract
+       * HeyGM row asks (`gm:home-reset:start`, the `home-reset` contract
        * change), so Settings → General offers that row (docs/reset.md).
        */
       homeResets: literal(true).optional(),
@@ -28182,7 +28182,7 @@ ${events}` : prompt;
        * This computer dials the GM at addresses it keeps, rather than
        * only through that computer's own SSH, so while it is out of reach
        * Settings -> Devices offers Reach it at another address (docs/view.md,
-       * "Out of reach: another address"). Absent when Can control your 
+       * "Out of reach: another address"). Absent when Can control your
        * GM is off: the home refuses this window's hello at every address.
        */
       reachesAnother: literal(true).optional(),
@@ -28200,7 +28200,7 @@ ${events}` : prompt;
        */
       takeOver: takeOverOfferSchema.optional(),
       /**
-       * This Mac's own work half is not running, or has not reached the 
+       * This Mac's own work half is not running, or has not reached the
        * GM's computer, and why (docs/view.md, "A Mac that runs work"): the
        * window's notice says so with Try again. Absent while it runs and is
        * in reach, or is still being set up.
@@ -28396,8 +28396,8 @@ ${events}` : prompt;
      */
     homeWork: literal(true).optional(),
     /**
-     * This computer's own work service, whose work could not join the 
-     * GM at its start and was put back: it runs as before, and the 
+     * This computer's own work service, whose work could not join the
+     * GM at its start and was put back: it runs as before, and the
      * GM tries again after its next update. A view that does not list
      * `work-joins-home` is sent the list without it.
      */
@@ -28570,7 +28570,7 @@ ${events}` : prompt;
     earlier: array(string().min(1).max(64)).max(16).optional(),
     /**
      * Out of reach with started tasks that can move: how many the home can
-     * carry on to another computer (`inf:devices:carry-on`). An independent
+     * carry on to another computer (`gm:devices:carry-on`). An independent
      * review follows its builder, so it is not counted; Remove now stops it.
      * Absent from a home without that change.
      */
@@ -28868,7 +28868,7 @@ ${events}` : prompt;
      */
     stay: staySchema.optional()
   });
-  const LOAD_ORDER = "inf:computer:load";
+  const LOAD_ORDER = "gm:computer:load";
   ({
     [LOAD_ORDER]: {
       request: tuple([
@@ -29014,7 +29014,7 @@ ${events}` : prompt;
     closedAt: number(),
     bytes: number().nonnegative()
   });
-  const KEPT_FILES_ORDER = "inf:computer:kept-files";
+  const KEPT_FILES_ORDER = "gm:computer:kept-files";
   ({
     [KEPT_FILES_ORDER]: {
       request: tuple([
@@ -29164,7 +29164,7 @@ ${events}` : prompt;
     ),
     kept: array(taskIdSchema)
   });
-  const LEFT_BEHIND_ORDER = "inf:computer:left-behind";
+  const LEFT_BEHIND_ORDER = "gm:computer:left-behind";
   ({
     [LEFT_BEHIND_ORDER]: {
       request: tuple([])
@@ -29210,7 +29210,7 @@ ${events}` : prompt;
     removed: boolean(),
     job: keptJobViewSchema.optional()
   });
-  const KEPT_JOB_ORDER = "inf:computer:kept-job";
+  const KEPT_JOB_ORDER = "gm:computer:kept-job";
   ({
     [KEPT_JOB_ORDER]: {
       request: tuple([
@@ -29230,8 +29230,8 @@ ${events}` : prompt;
   const RESOURCE_SAMPLE_MS = 250;
   const RESOURCE_MAX_SAMPLE_MS = 5e3;
   const RESOURCE_MAX_AGE_MS = 1e4;
-  const DISK_ORDER = "inf:computer:disk";
-  const RESOURCE_ORDER = "inf:computer:resources";
+  const DISK_ORDER = "gm:computer:disk";
+  const RESOURCE_ORDER = "gm:computer:resources";
   const bytes = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
   const macMemoryPressureSchema = _enum(["normal", "warning", "critical"]);
   const resourceMemorySchema = object({
@@ -29281,12 +29281,12 @@ ${events}` : prompt;
     cpuPercent: number().nonnegative(),
     automatic: fseventsdAutomaticSchema.optional()
   });
-  const FSEVENTSD_RESTART_ORDER = "inf:computer:fseventsd-restart";
+  const FSEVENTSD_RESTART_ORDER = "gm:computer:fseventsd-restart";
   union([
     object({ status: literal("requested"), footprintBytes: bytes }),
     _enum(["changed", "cancelled", "failed", "unknown"])
   ]);
-  const FSEVENTSD_AUTO_OFF_ORDER = "inf:computer:fseventsd-auto-off";
+  const FSEVENTSD_AUTO_OFF_ORDER = "gm:computer:fseventsd-auto-off";
   _enum(["off", "cancelled", "failed"]);
   const heldBytesSchema = bytes.optional();
   const processShareSchema = object({
@@ -29932,15 +29932,15 @@ ${events}` : prompt;
     ),
     /**
      * The kinds of server it signs in to by an address there, with a key or,
-     * for GitLab, a browser code (`inf:sign-ins:forge-key`,
-     * `inf:sign-ins:forge-browser`): GitHub Enterprise and GitLab. Absent from
+     * for GitLab, a browser code (`gm:sign-ins:forge-key`,
+     * `gm:sign-ins:forge-browser`): GitHub Enterprise and GitLab. Absent from
      * a computer without `computer-forge-servers`, which signs in to
      * github.com alone.
      */
     servers: array(forgeServerViewSchema).optional(),
     /**
      * GitHub CLI is installed there, so its GitHub row offers "Use GitHub CLI"
-     * (`inf:sign-ins:forge-cli`). An older computer that leaves it out
+     * (`gm:sign-ins:forge-cli`). An older computer that leaves it out
      * offers the code alone; major 15 includes this capability.
      */
     githubCli: boolean().optional()
@@ -30053,7 +30053,7 @@ ${events}` : prompt;
       accountId: string().optional(),
       /**
        * What using one of the account's saved Codex resets came to
-       * (`inf:sign-ins:use-saved-reset`), on a use that ended with a clear
+       * (`gm:sign-ins:use-saved-reset`), on a use that ended with a clear
        * answer; its outcome is then `signed-in`, which an older view reads as
        * a flow that ended as asked.
        */
@@ -30063,22 +30063,22 @@ ${events}` : prompt;
     })
   ]);
   ({
-    "inf:sign-ins:missing-clients": {
+    "gm:sign-ins:missing-clients": {
       request: tuple([])
     },
-    "inf:sign-ins:install-client": {
+    "gm:sign-ins:install-client": {
       request: tuple([setupClient])
     },
-    "inf:sign-ins:list": {
+    "gm:sign-ins:list": {
       request: tuple([])
     },
     /**
      * Starts a sign-in there: a new account, or `accountId` again, with
      * `another` with another account of its provider's
      * (`computer-sign-in-another.md`). It answers
-     * once it has started; its steps and its end come as `inf:work:sign-in`.
+     * once it has started; its steps and its end come as `gm:work:sign-in`.
      */
-    "inf:sign-ins:start": {
+    "gm:sign-ins:start": {
       request: tuple([
         object({
           signInId: signInIdSchema,
@@ -30091,7 +30091,7 @@ ${events}` : prompt;
       ])
     },
     /** What the person typed or chose for one prompt, sent once; `null` stops the sign-in. */
-    "inf:sign-ins:answer": {
+    "gm:sign-ins:answer": {
       request: tuple([
         object({
           signInId: signInIdSchema,
@@ -30100,7 +30100,7 @@ ${events}` : prompt;
         })
       ])
     },
-    "inf:sign-ins:cancel": {
+    "gm:sign-ins:cancel": {
       request: tuple([object({ signInId: signInIdSchema })])
     },
     /**
@@ -30110,7 +30110,7 @@ ${events}` : prompt;
      * pasted code, kept when it did not. A computer older than this answers
      * without it.
      */
-    "inf:sign-ins:remove": {
+    "gm:sign-ins:remove": {
       request: tuple([object({ accountId: string().min(1).max(256) })]),
       response: okSchema.extend({ login: machineLoginOutcomeSchema.optional() })
     },
@@ -30118,9 +30118,9 @@ ${events}` : prompt;
      * Starts the computer's own sign-in where projects live (GitHub's device
      * flow), there, from `FORGE_SIGN_INS_SINCE`. Its code to read comes as a
      * `notice` step and its end as `ended`; nothing is typed, and
-     * `inf:sign-ins:cancel` stops it.
+     * `gm:sign-ins:cancel` stops it.
      */
-    "inf:sign-ins:forge": {
+    "gm:sign-ins:forge": {
       request: tuple([object({ signInId: signInIdSchema, host: forgeSignInTargetSchema })])
     },
     /**
@@ -30130,7 +30130,7 @@ ${events}` : prompt;
      * program's path. No token crosses; the answer says only whether it was
      * kept. Offered where its forges say `githubCli`.
      */
-    "inf:sign-ins:forge-cli": {
+    "gm:sign-ins:forge-cli": {
       request: tuple([object({ host: forgeHostSchema })])
     },
     /**
@@ -30140,19 +30140,19 @@ ${events}` : prompt;
      * in that computer's store; the answer says whether the host answered for
      * it, never the key.
      */
-    "inf:sign-ins:forge-key": {
+    "gm:sign-ins:forge-key": {
       request: tuple([forgeKeySignInSchema])
     },
     /**
      * Starts GitLab's browser code sign-in there with a public application the
      * person registered on that host, from `computer-forge-servers`. Its code
      * to read comes as a `notice` step and its end as `ended`, as
-     * `inf:sign-ins:forge`'s do.
+     * `gm:sign-ins:forge`'s do.
      */
-    "inf:sign-ins:forge-browser": {
+    "gm:sign-ins:forge-browser": {
       request: tuple([forgeBrowserSignInSchema.extend({ signInId: signInIdSchema })])
     },
-    "inf:sign-ins:commit-identity": {
+    "gm:sign-ins:commit-identity": {
       request: tuple([
         forgeSignInTargetSchema,
         commitIdentitySchema.nullable(),
@@ -30160,7 +30160,7 @@ ${events}` : prompt;
       ])
     },
     /** Signs that computer out where a project lives: its sign-in there is deleted. */
-    "inf:sign-ins:forge-out": {
+    "gm:sign-ins:forge-out": {
       request: tuple([object({ host: forgeSignInTargetSchema })])
     },
     /**
@@ -30168,37 +30168,37 @@ ${events}` : prompt;
      * from `CUSTOM_API_SIGN_INS_SINCE`. The address is read here, so localhost
      * is this computer. The key and headers ride once inside `custom-connect`
      * and are kept only in this computer's store. Disconnect reuses
-     * `inf:sign-ins:remove`.
+     * `gm:sign-ins:remove`.
      */
-    "inf:sign-ins:custom-address": {
+    "gm:sign-ins:custom-address": {
       request: tuple([string().max(4096)])
     },
-    "inf:sign-ins:custom-profiles": {
+    "gm:sign-ins:custom-profiles": {
       request: tuple([])
     },
-    "inf:sign-ins:custom-review": {
+    "gm:sign-ins:custom-review": {
       request: tuple([
         string().max(4096),
         customNetworkModeSchema,
         string().max(65536).optional()
       ])
     },
-    "inf:sign-ins:custom-connect": {
+    "gm:sign-ins:custom-connect": {
       request: tuple([customApiConnectInputSchema])
     },
-    "inf:sign-ins:custom-check": {
+    "gm:sign-ins:custom-check": {
       request: tuple([string().min(1).max(128), string().min(1).max(256)])
     },
-    "inf:sign-ins:custom-discover": {
+    "gm:sign-ins:custom-discover": {
       request: tuple([string().min(1).max(128)])
     },
-    "inf:sign-ins:custom-cancel": {
+    "gm:sign-ins:custom-cancel": {
       request: tuple([string().min(1).max(128)])
     },
-    "inf:sign-ins:custom-save": {
+    "gm:sign-ins:custom-save": {
       request: tuple([string().min(1).max(128), boolean()])
     },
-    "inf:sign-ins:custom-recheck": {
+    "gm:sign-ins:custom-recheck": {
       request: tuple([string().min(1).max(256)])
     },
     /**
@@ -30207,7 +30207,7 @@ ${events}` : prompt;
      * `custom-connection-from-home`: whole each time, so one left out is gone
      * from the home. No key or secret header value crosses.
      */
-    "inf:sign-ins:custom-definitions": {
+    "gm:sign-ins:custom-definitions": {
       request: tuple([array(customHomeDefinitionSchema).max(32)])
     },
     /**
@@ -30216,7 +30216,7 @@ ${events}` : prompt;
      * `computer-keep-going`. Only the account id and the switch cross; its
      * rows reach the home as that computer's sign-ins, whole.
      */
-    "inf:sign-ins:keep-going": {
+    "gm:sign-ins:keep-going": {
       request: tuple([object({ accountId: string().min(1).max(256), on: boolean() })])
     },
     /**
@@ -30226,7 +30226,7 @@ ${events}` : prompt;
      * the person's Save, and its rows reach the home as that computer's
      * sign-ins, whole.
      */
-    "inf:sign-ins:allowance-reader": {
+    "gm:sign-ins:allowance-reader": {
       request: tuple([
         object({
           accountId: string().min(1).max(256),
@@ -30241,7 +30241,7 @@ ${events}` : prompt;
      * projects. Its rows reach the home as that computer's sign-ins, whole,
      * and the home's routing reads the limit from them.
      */
-    "inf:sign-ins:use-on": {
+    "gm:sign-ins:use-on": {
       request: tuple([
         object({ accountId: string().min(1).max(256), projects: useOnSchema.nullable() })
       ])
@@ -30253,11 +30253,11 @@ ${events}` : prompt;
      * helper's report as its provider's refusal. Its rows reach the home as
      * that computer's sign-ins, whole, so the home routes no studio work there.
      */
-    "inf:sign-ins:hold-refused": {
+    "gm:sign-ins:hold-refused": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
     },
     /** Ends a refusal on one of that computer's own accounts on the person's word (`AccountVault.tryAgain`). */
-    "inf:sign-ins:try-again": {
+    "gm:sign-ins:try-again": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
     },
     /**
@@ -30265,7 +30265,7 @@ ${events}` : prompt;
      * own accounts: runs the command once there and answers what it read,
      * saving nothing (the contract change `allowance-reader`).
      */
-    "inf:sign-ins:allowance-reader-check": {
+    "gm:sign-ins:allowance-reader-check": {
       request: tuple([object({ command: allowanceReaderCommandSchema })])
     },
     /**
@@ -30276,11 +30276,11 @@ ${events}` : prompt;
      * `model-check-on-computers`. That computer keeps no Models board, so the
      * home adds the models its board marks new.
      */
-    "inf:sign-ins:model-check": {
+    "gm:sign-ins:model-check": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
     },
     /** Extends a limited account’s list on its own computer (`project-setup-account-choices`). */
-    "inf:sign-ins:allow-new-project": {
+    "gm:sign-ins:allow-new-project": {
       request: tuple([
         strictObject({
           accountId: string().min(1).max(256),
@@ -30294,7 +30294,7 @@ ${events}` : prompt;
      * `computer-account-settings`. Its rows reach the home as that computer's
      * sign-ins, whole, so its routing there reads the same switch and pin.
      */
-    "inf:sign-ins:rename": {
+    "gm:sign-ins:rename": {
       request: tuple([
         object({
           accountId: string().min(1).max(256),
@@ -30302,11 +30302,11 @@ ${events}` : prompt;
         })
       ])
     },
-    "inf:sign-ins:set-enabled": {
+    "gm:sign-ins:set-enabled": {
       request: tuple([object({ accountId: string().min(1).max(256), enabled: boolean() })])
     },
     /** One account per provider studio work prefers there; null clears it. */
-    "inf:sign-ins:pin": {
+    "gm:sign-ins:pin": {
       request: tuple([
         object({
           providerId: string().min(1).max(256),
@@ -30318,10 +30318,10 @@ ${events}` : prompt;
      * Uses one of that computer's own Codex accounts' saved resets there
      * (docs/codex-client.md), from the contract change `use-saved-reset`. It
      * answers once it has started; with `signIn`, Codex may sign in to the
-     * account, its link and paste-back prompt coming as `inf:work:sign-in`
+     * account, its link and paste-back prompt coming as `gm:work:sign-in`
      * steps, and the end is a `signed-in` step carrying `savedReset`.
      */
-    "inf:sign-ins:use-saved-reset": {
+    "gm:sign-ins:use-saved-reset": {
       request: tuple([
         object({
           signInId: signInIdSchema,
@@ -30335,10 +30335,10 @@ ${events}` : prompt;
      * on or off there (docs/quota.md, "Saved resets on their own"), from the
      * contract change `auto-saved-resets`. It answers once it has started;
      * turning it on with `signIn` lets Codex sign in to the account first, its
-     * link and paste-back prompt coming as `inf:work:sign-in` steps, and the
+     * link and paste-back prompt coming as `gm:work:sign-in` steps, and the
      * end is a `signed-in` step once the switch is saved.
      */
-    "inf:sign-ins:use-saved-resets": {
+    "gm:sign-ins:use-saved-resets": {
       request: tuple([
         object({
           signInId: signInIdSchema,
@@ -30353,15 +30353,15 @@ ${events}` : prompt;
      * tick (`computer-account-settings`); the reading reaches the home as
      * that computer's sign-ins, whole, and this answers once it is read.
      */
-    "inf:sign-ins:read-allowance": {
+    "gm:sign-ins:read-allowance": {
       request: tuple([])
     }
   });
   ({
-    "inf:work:sign-in": {
+    "gm:work:sign-in": {
       request: tuple([object({ signInId: signInIdSchema, step: signInStepSchema })])
     },
-    "inf:work:sign-ins": {
+    "gm:work:sign-ins": {
       request: tuple([computerSignInsSchema])
     }
   });
@@ -31863,7 +31863,7 @@ ${events}` : prompt;
       name: string(),
       path: string(),
       kind: repoSetupKindSchema,
-      /** The project it joined, by name, when that project holds another repository (INF-4220). */
+      /** The project it joined, by name, when that project holds another repository. */
       project: string().optional()
     }),
     object({
@@ -32211,25 +32211,25 @@ ${events}` : prompt;
       run: feedRunSchema.optional()
     }),
     /**
-     * A closed card was brought forward as a read-only past card (FI3-579
-     * piece 4, `inf:cards:show-past`). The shell opens its held entry; nothing
+     * A closed card was brought forward as a read-only past card (an earlier task
+     * piece 4, `gm:cards:show-past`). The shell opens its held entry; nothing
      * is stored and no card is raised.
      */
     object({ type: literal("past_card_shown"), cardId: string() }),
     /**
      * A card still on the stack was brought to its front (What's new,
-     * `inf:release-notes:show`). The shell shows it; nothing is stored.
+     * `gm:release-notes:show`). The shell shows it; nothing is stored.
      */
     object({ type: literal("open_card_shown"), cardId: string() }),
     /**
      * The GM opened a task's record in the person's window
-     * (`show-task`, `inf:tasks:show`). The shell opens it; nothing is stored.
+     * (`show-task`, `gm:tasks:show`). The shell opens it; nothing is stored.
      * A window from before ignores a type it does not know.
      */
     object({ type: literal("task_record_shown"), taskId: string() }),
     /**
      * The GM opened Settings in the person's window on a section and
-     * what it shows (`show-settings`, `inf:settings:show`), as a panel's
+     * what it shows (`show-settings`, `gm:settings:show`), as a panel's
      * `point.openSettings` does. Nothing is stored.
      */
     object({
@@ -32309,8 +32309,8 @@ ${events}` : prompt;
     /**
      * A task record changed (task-system P3): per-task invalidation for
      * `tasks.detail`. `seq` is the board sequence the change committed
-     * under, the same one the next board push carries (`inf:tasks` first and
-     * after rows vanish, `inf:tasks:delta` otherwise). Emitted after
+     * under, the same one the next board push carries (`gm:tasks` first and
+     * after rows vanish, `gm:tasks:delta` otherwise). Emitted after
      * the commit, never from memory.
      */
     object({
@@ -32374,7 +32374,7 @@ ${events}` : prompt;
       feed: boolean(),
       /**
        * Something sent reached the helper: words entered its turn, its turn
-       * was stopped, its task closed under it or was edited (INF-759). The
+       * was stopped, its task closed under it or was edited. The
        * center draws one spark out to it then. An announcement of its own,
        * never on a recorded event: `kind` is `reached`, `text` is empty and
        * `feed` false. Absent on every timeline event.

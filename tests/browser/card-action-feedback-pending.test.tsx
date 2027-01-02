@@ -28,7 +28,7 @@ const ACTIONS: CardAction[] = [
   { id: "choose", label: CHOOSE },
   { id: "wait", label: WAIT },
 ];
-const HOOK = "data-gm-action"; // GM 3000's hook, as a card saved before the rename writes it.
+const HOOK = "data-inf-action"; // HeyGM's hook, as a card saved before the rename writes it.
 const BODY = `<p>Choose what happens next.</p><button ${HOOK}="choose">${CHOOSE}</button>`;
 
 const REQUEST_REASON = "The request could not be completed.";

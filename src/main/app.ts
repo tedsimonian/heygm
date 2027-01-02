@@ -1,6 +1,5 @@
 import { randomBytes } from "node:crypto";
 import { existsSync, writeFileSync } from "node:fs";
-import { rm } from "node:fs/promises";
 import { homedir, tmpdir, userInfo } from "node:os";
 import { basename, join } from "node:path";
 import { changesWithout } from "@core/connection/contractChanges";
@@ -8,7 +7,6 @@ import { shellSignIn } from "@core/devices/addressSignIn";
 import { ownComputerName } from "@core/devices/computerName";
 import { homeFinder } from "@core/devices/findHome";
 import { JoinedHome } from "@core/devices/joinedHome";
-import { dueMove, type FolderMove } from "@core/folderMove/due";
 import { JoinHeldError } from "@core/homeMove/joinHeld";
 import { hostEnv, hostPath } from "@core/hostEnv";
 import type { Core } from "@core/index";
@@ -39,7 +37,7 @@ import {
   startInBackground,
 } from "@core/workMode/background";
 import { grantFollowed } from "@core/workMode/fromWindow";
-import { APP_IDENTITIES, OWN_IDENTITY, readSpellings } from "@shared/codeNames";
+import { APP_IDENTITY, readSpellings } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
 import { computerLanguagesArgument } from "@shared/fonts";
 import { setComputerLocale } from "@shared/i18n/current";
@@ -92,14 +90,7 @@ import { handleFrameProtocol } from "./frames/frameProtocol";
 import { GameRuns, handleGameProtocol } from "./frames/gameRuns";
 import { armFreezeRecorder } from "./freezeArming";
 import { NO_GIT_SETUP_SCREEN, openGitSetupWindow } from "./gitSetupWindow";
-import { handOverProfileDir, runHandOver } from "./handOver";
-import { handOverNames, handOverReach } from "./handOverReach";
-import {
-  createElectronHost,
-  type ElectronHostOptions,
-  forgetAutostart,
-  startAtLoginFor,
-} from "./host/electronHost";
+import { createElectronHost, type ElectronHostOptions } from "./host/electronHost";
 import { createElectronKeychainFile } from "./host/electronKeychain";
 import {
   approverCustodyForMoves,
@@ -142,7 +133,6 @@ import {
   stopRunningCommand,
   windowProfileDir,
 } from "./runCommand";
-import { handOverInRun, type RunHandOver } from "./runHandOver";
 import { endRun, RunLife } from "./runLife";
 import { bundleOf, openNewCopy, openWindowOnReopen } from "./runReopen";
 import { readRunStatus } from "./runStatus";
@@ -156,7 +146,6 @@ import { ownStartEntry } from "./startAtBootContext";
 import { showTrayIcon } from "./trayIcon";
 import {
   chooseUserDataDir,
-  folderSpellingFor,
   packagedFlavor,
   readPackageJsonAt,
   windowStaysHidden,
@@ -209,18 +198,6 @@ const isRelease = !isDev && packagedFlavor(readPackageJsonAt(app.getAppPath())) 
 // Windows files the app's windows and notifications under the identity its
 // Start menu entry carries (./windowsStartup.ts).
 if (hostPlatform() === "win32") app.setAppUserModelId(windowsAppUserModelId(isRelease));
-
-/**
- * Turns start at login on for this app once the work is in, as the older
- * app had it, and forgets the older app's own entry, which would start the
- * same program again. A development run's rehearsal leaves this computer's
- * login items alone.
- */
-function carryStartAtLogin(move: FolderMove): void {
-  if (isDev) return;
-  startAtLoginFor(basename(move.to)).set(true);
-  forgetAutostart(basename(move.from));
-}
 
 // This desktop's conventions (design skill readme, "Linux desktop
 // conventions"): a Mac keeps its inset window buttons, menu and Dock.
@@ -339,54 +316,14 @@ export async function startApp(
   // data; the local dev bundle opens <appData>/heygm-dev. In dev, an
   // isolated dir can be requested via HEYGM_USER_DATA_DIR so e2e runs
   // get fresh state without touching real data; packaged builds ignore it.
-  const folderSpelling = folderSpellingFor({ packaged: app.isPackaged, env: process.env });
   const userDataChoice = chooseUserDataDir({
     packaged: app.isPackaged,
     env: process.env,
     hasUserDataDirSwitch: app.commandLine.hasSwitch("user-data-dir"),
     appData: app.getPath("appData"),
     readAppPackageJson: readPackageJsonAt(app.getAppPath()),
-    spelling: folderSpelling,
   });
-  // The one-time move (src/core/folderMove/move.ts): an app with a new
-  // identity that finds an older app's folder of its flavor brings that work
-  // into its own before anything opens either: this build is HeyGM, so
-  // it moves GM 3000's folder of its flavor. An isolated or switched
-  // folder never moves. While a move is due, Chromium runs on a
-  // throwaway profile beside the folders (./handOver.ts).
-  let move =
-    userDataChoice.kind === "flavor"
-      ? dueMove({
-          appData: app.getPath("appData"),
-          spelling: folderSpelling,
-          flavor: userDataChoice.flavor,
-        })
-      : null;
-  // A run hands over in its terminal before Chromium opens either folder,
-  // taking over from an older copy with no window that still holds the
-  // older one, and then goes on from its own (./runHandOver.ts).
-  if (move && windowless) {
-    const moving = move;
-    let handed: RunHandOver;
-    try {
-      handed = await handOverInRun(moving, workContext(), () => carryStartAtLogin(moving));
-    } catch (error) {
-      endRun(1, RUN_WORDS.couldNotStart(error instanceof Error ? error.message : String(error)));
-      return;
-    }
-    if (handed.kind === "ended") {
-      const { end } = handed;
-      // A stop ends cleanly, as a run's stop does; anything else ends as a start that failed.
-      if (end.reason === "signal")
-        process.stdout.write(`${end.lines.join("\n")}\n`, () => app.exit(end.exitCode));
-      else endRun(end.exitCode, end.lines);
-      return;
-    }
-    move = null;
-  }
-  if (move) {
-    app.setPath("userData", handOverProfileDir(move.to));
-  } else if (userDataChoice.kind !== "switch") {
+  if (userDataChoice.kind !== "switch") {
     app.setPath("userData", userDataChoice.dir);
   }
   const isolatedUserDataDir = userDataChoice.kind === "isolated" ? userDataChoice.dir : undefined;
@@ -475,14 +412,12 @@ export async function startApp(
   // anything writes it, or is refused as an unsafe place; a system temporary
   // folder another account can read gives way to one inside it
   // (src/core/storage/ownerOnly.ts, docs/windows-private-files.md).
-  const privacy = move
-    ? null
-    : await keepDataFolderPrivate({
-        platform: hostPlatform(),
-        dataDir,
-        env: process.env,
-        tempDir: tmpdir(),
-      });
+  const privacy = await keepDataFolderPrivate({
+    platform: hostPlatform(),
+    dataDir,
+    env: process.env,
+    tempDir: tmpdir(),
+  });
   if (privacy?.refused) {
     const { why, detail } = privacy.refused;
     console.warn(`[data folder] not kept private (${why})${detail ? `: ${detail}` : ""}`);
@@ -547,7 +482,6 @@ export async function startApp(
   const unknownHolder = holding.running && !holding.known;
   const starter =
     windowless ||
-    move ||
     (startsHere && holding.owned === null && !unknownHolder) ||
     ownStartEntry(dataDir) === "mac-daemon" ||
     dataFolderRefusal(dataDir, privacy) ||
@@ -597,9 +531,8 @@ export async function startApp(
   // A window launch on the folder's own lock that opens beside no run asks a window that holds the
   // lock to answer, which a run never does (`lockHolderKind`), so a refused launch knows a window is
   // there before it quits: a run may hold the lock before it notes itself, or with a note this
-  // launch cannot tell, and ignores a second launch. Never during a folder move, whose lock is a
-  // throwaway profile's.
-  const answerAsk = !windowless && !move && !besideRun ? randomBytes(8).toString("hex") : null;
+  // launch cannot tell, and ignores a second launch.
+  const answerAsk = !windowless && !besideRun ? randomBytes(8).toString("hex") : null;
   const lockAsk = answerAsk ? { windowAnswers: answerAsk, asker: process.pid } : undefined;
   /** The live program the folder's lock names, by its link: null for none, undefined unnamed. */
   const lockHolderNow = () => {
@@ -652,13 +585,12 @@ export async function startApp(
     }
   } else {
     watchThroughShippedProgram();
-    // A folder move's profile is thrown away, its crash files with it.
-    if (!move) keepCrashFile();
+    keepCrashFile();
     // On a Windows PC, whose lock names no holder, a command holds a pipe of its own from once it
     // holds the lock until it ends, so a window launch refused the lock tells it from a window
     // (`commandPipe`); a command refused the lock holds none, so it is never taken for the holder.
-    // Never during a folder move, nor on a folder it would refuse.
-    if (windowless && !move && onWindows && !dataFolderRefusal(dataDir, privacy))
+    // Never on a folder it would refuse.
+    if (windowless && onWindows && !dataFolderRefusal(dataDir, privacy))
       holdCommandPipe(commandPipe(dataDir));
     // The launch that holds the folder clears what earlier ones left in its
     // own temporary folder; a window beside a run leaves it to the run, and
@@ -667,7 +599,7 @@ export async function startApp(
     if (privacy?.temp && !besideRun && !windowless) await clearPrivateTemp(privacy.temp);
     const resets = resetsFor({
       ...{ dataDir, choice: userDataChoice, starter, work, isolated: Boolean(isolatedUserDataDir) },
-      countsStarts: !windowless && !move && !besideRun && app.getPath("userData") === dataDir,
+      countsStarts: !windowless && !besideRun && app.getPath("userData") === dataDir,
       relaunch: (args) => relaunchWith(args, besideRun ? process.env.APPIMAGE : undefined),
       quit: () => app.quit(),
       ...(windowless ? { endRun: () => life.endForGood(RUN_WORDS.reset()) } : {}),
@@ -680,9 +612,8 @@ export async function startApp(
     // the same reason a quit from here on waits for the read to settle.
     void trustComputerRootsInBackground();
     deferCoreDisposal(app, () => computerTrustSettled().then(() => {}));
-    // The folder's own start, never a window beside a run, which holds it, or a folder move's
-    // throwaway profile.
-    if (!besideRun && !move) void removeOldCompileCache(dataDir);
+    // The folder's own start, never a window beside a run, which holds it.
+    if (!besideRun) void removeOldCompileCache(dataDir);
     // What a launch on an accepted folder recovers once it is known to open its own GM there
     // (`recover`, below).
     const recoveries: (() => void)[] = [];
@@ -702,7 +633,6 @@ export async function startApp(
       startsHere &&
       process.argv.includes(LET_GO_JOB_ARG) &&
       !besideRun &&
-      !move &&
       app.getPath("userData") === dataDir
     )
       recoveries.push(() =>
@@ -780,7 +710,7 @@ export async function startApp(
       if (hostPlatform() === "darwin")
         nameAppMenu({
           electron: app.name,
-          app: APP_IDENTITIES[OWN_IDENTITY].app[isRelease ? "release" : "dev"],
+          app: APP_IDENTITY.app[isRelease ? "release" : "dev"],
         });
       // An installed Linux app with no git, or with its sandbox off (an
       // AppImage promises neither), asks before it opens (./linuxStartup.ts).
@@ -855,33 +785,13 @@ export async function startApp(
         address: {
           folder: join(dataDir, POLICY_ADDRESS_FOLDER),
           userAgent: policyUserAgent(app.getVersion()),
-          loadOnly: besideRun || move !== null,
+          loadOnly: besideRun,
         },
       });
       app.once("will-quit", () => policy.stop());
       // This app as a view of another GM is a window on another computer.
       const remoteAccessDisabled = () =>
         !remoteAllowed(policy.current().effective, "computer-windows");
-      if (move) {
-        await runHandOver(move, {
-          names: handOverNames(move),
-          hidden: hideWindow,
-          ...handOverReach(move, work),
-          startAtLogin: () => carryStartAtLogin(move),
-          relaunch: () => {
-            app.relaunch();
-            app.quit();
-          },
-          quit: () => app.quit(),
-        });
-        return;
-      }
-      // A hand-over that finished left its throwaway profile behind.
-      if (userDataChoice.kind === "flavor")
-        void rm(handOverProfileDir(userDataChoice.dir), {
-          recursive: true,
-          force: true,
-        });
       // A desktop with no menu bar has no app menu either: the window takes
       // the menu's keys itself (./keyboard.ts) and Settings is the top bar's
       // gear, so no window carries Electron's default menu or its keys.
@@ -1065,7 +975,6 @@ export async function startApp(
         const background = {
           flavor: work.place.flavor,
           dataDir: work.place.dataDir,
-          spelling: work.place.folderSpelling,
           homeDir: homedir(),
           uid: process.getuid?.() ?? userInfo().uid,
           ...serviceManager,
@@ -1161,7 +1070,6 @@ export async function startApp(
                     {
                       flavor: work.place.flavor,
                       dataDir: work.place.dataDir,
-                      spelling: work.place.folderSpelling,
                       homeDir: homedir(),
                       uid: process.getuid?.() ?? userInfo().uid,
                       ...serviceManager,
@@ -1372,7 +1280,7 @@ export async function startApp(
       const startOver = resets.withoutGm(secrets?.authentication);
       const refusal = dataFolderRefusal(dataDir, privacy);
       if (refusal) {
-        if (windowless) endRun(refusal.forGood ? RUN_REFUSED_EXIT : 1, RUN_WORDS.refusal(refusal));
+        if (windowless) endRun(1, RUN_WORDS.refusal(refusal));
         else await showDataRefusal(hideWindow, refusal, startOver);
         return;
       }
@@ -1383,6 +1291,16 @@ export async function startApp(
       // another computer reads none, and ends below. Once a stop was asked, the stop alone ends
       // the run, with its own reason, after that disposal.
       if (windowless) deferCoreDisposal(app, () => shell.dispose());
+      // Saved work from before today's names takes them before anything here reads it; beside a
+      // command, the command's GM did. Work it cannot bring over is refused as the core opens it.
+      if (!besideRun) {
+        try {
+          const { bringOlderNames } = await import("@core/folderMove/olderNames");
+          bringOlderNames(dataDir);
+        } catch (error) {
+          console.error("The saved work's older names stay:", error);
+        }
+      }
       // Before a run from source first opens the person's own record, and
       // before any run whose build would migrate it past what the installed
       // app opens, it keeps a copy to go back to

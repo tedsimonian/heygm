@@ -1,6 +1,5 @@
 import type { DeviceChip, DeviceSystem, DeviceView } from "@shared/devices";
-import { type BuildFlavor, userDataFoldersNewestFirst } from "@shared/userDataFolders";
-import { RETIRED_PROFILE_MARKER } from "../storage/retiredProfile";
+import { type BuildFlavor, userDataFolderFor } from "@shared/userDataFolders";
 import { UPDATE_STARTING, VERIFY_MAC_APP } from "./remoteDownload";
 import { UBUNTU_KEPT_LINES, UBUNTU_PROBE_LINES } from "./ubuntuPackage";
 
@@ -83,16 +82,10 @@ export type FarSystem = {
 };
 
 /**
- * The data folders' names a script takes as `$1`, newest spelling first,
- * each ended by `/`, which no folder's name holds, and the flavor as `$2`.
+ * The data folder's name a script takes as `$1`, ended by `/`, and the flavor as `$2`.
  */
 export function farFolderArgs(flavor: BuildFlavor): [string, string] {
-  return [
-    userDataFoldersNewestFirst(flavor)
-      .map((name) => `${name}/`)
-      .join(""),
-    flavor,
-  ];
+  return [`${userDataFolderFor(flavor)}/`, flavor];
 }
 
 /**
@@ -111,20 +104,19 @@ export function onHomeMacWord(device: Pick<DeviceView, "onThisMac">): "true" | "
 export const REMOTE_PATH = /^\/[A-Za-z0-9._/-]{1,1000}$/;
 
 /**
- * A development stand-in's value under either of its names, HeyGM's
- * winning when it is set, as `@shared/envSettings` reads them.
+ * A development stand-in's value, as `@shared/envSettings` reads it.
  */
 function standIn(name: string): string {
-  return `\${HEYGM_${name}-$FM3000_${name}}`;
+  return `$HEYGM_${name}`;
 }
 
-/** Whether a development stand-in names the work folder (`HEYGM_WORK_MODE_DATA_DIR`, or the older `FM3000_HELPER_DATA_DIR`). */
+/** Whether a development stand-in names the work folder (`HEYGM_WORK_MODE_DATA_DIR`). */
 const DEV_FOLDER = `[ "$2" = dev ] && [ -n "${standIn("WORK_MODE_DATA_DIR")}" ]`;
 
 /**
  * Runs `body` once for each work folder there, in `D`: the one a development
- * stand-in names, or each data folder named in `$1` under `A` in turn, but
- * one that moved (its retired marker), until `body` sets `WS`.
+ * stand-in names, or each data folder named in `$1` under `A` in turn,
+ * until `body` sets `WS`.
  */
 function eachWorkFolder(body: readonly string[]): string[] {
   return [
@@ -136,7 +128,7 @@ function eachWorkFolder(body: readonly string[]): string[] {
     '  WL="$1"',
     '  while [ -z "$WS" ] && [ -n "$WL" ]; do',
     `    case "$WL" in */*) WN="\${WL%%/*}"; WL="\${WL#*/}" ;; *) WN="$WL"; WL="" ;; esac`,
-    `    [ -n "$WN" ] && [ ! -e "$A/$WN/${RETIRED_PROFILE_MARKER}" ] || continue`,
+    `    [ -n "$WN" ] || continue`,
     '    D="$A/$WN/work"',
     ...body.map((line) => `    ${line}`),
     "  done",

@@ -1,6 +1,6 @@
 # Times of day are said in the person's local time
 
-The person's words: "we should make an improvement to fm3000's instructions that whenever gm or helper mentions time, by default it should use the user's local time. UTC is very difficult to understand".
+The person's words: "we should make an improvement to heygm's instructions that whenever gm or helper mentions time, by default it should use the user's local time. UTC is very difficult to understand".
 A GM note had said an incident started "about 19:11 UTC" while the card's own stamp read 01:48 PM in his time zone, and neither persona was told the person's time zone.
 `CARD_AUTHORING`, which every persona reads once, gains one sentence: every time of day written for the person, on a card, in a reply or in a report, is in his local time zone, which the context names, such as 9:05 AM, unless he asks for another; a time a source gives in UTC is converted, and UTC is never written alone.
 The GM's per-turn context block gains `person_time_zone`, this Mac's zone with its offset from UTC on the host's clock, such as `America/Los_Angeles (UTC-07:00)` (`src/core/prompts/timeZone.ts`).

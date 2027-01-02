@@ -98,13 +98,11 @@ describe("seeding the workspace skills", () => {
     expect(readdirSync(skillPath(dir, "github-prs"))).toEqual(["SKILL.md"]);
   });
 
-  // The HeyGM rename (step 9) moved the design skill's folder: a
-  // workspace seeded before it keeps one design skill, the new one.
-  it("takes away the design skill's copy under its name before the rename", async () => {
+  it("takes away a skill the app no longer ships", async () => {
     const dir = workspace();
     const [retired] = RETIRED_SKILL_IDS;
     mkdirSync(skillPath(dir, retired, "tokens"), { recursive: true });
-    writeFileSync(skillPath(dir, retired, "readme.md"), "GM 3000 — Design System\n");
+    writeFileSync(skillPath(dir, retired, "readme.md"), "HeyGM — Design System\n");
 
     const result = await seedWorkspaceSkills({ sourceDir: REPO_ROOT, workspaceDir: dir });
     expect(result.healed).toContain(join(WORKSPACE_SKILLS_DIR, retired));

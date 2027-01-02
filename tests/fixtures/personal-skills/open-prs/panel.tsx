@@ -1,5 +1,5 @@
-import type { PanelForgeChange, PanelForgeChanges, PanelProps } from "@gm/contracts";
-import { Empty, Row } from "@gm/ui";
+import type { PanelForgeChange, PanelForgeChanges, PanelProps } from "@heygm/contracts";
+import { Empty, Row } from "@heygm/ui";
 import { useEffect, useState } from "react";
 
 /**

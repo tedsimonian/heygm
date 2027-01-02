@@ -50,7 +50,7 @@ import { MERGE_DECISION_DEADLINE_MS } from "./mergeQuestion";
 
 /**
  * The decision-model class (S7a, person-approved design
- * `fm3000-decision-models-s7-design-s1/report.md`, sections 2 and 8.1).
+ * `decision-models-s7-design-s1/report.md`, sections 2 and 8.1).
  *
  * Three things live here, and the split is the whole point:
  *

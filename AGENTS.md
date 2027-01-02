@@ -8,7 +8,7 @@ HeyGM helps anyone make a game; `FORK.md` lists what changed from the original a
 Where the rules below differ from these lines, these lines win:
 
 - The maintainer decided that a step-by-step game wizard guides people, so rules here and in `docs/first-launch.md` that forbid a tour or modes do not apply to it.
-- People talk to one agent, the GM (game master), and the agents that work for it are helpers; code names and the pages in `docs/` also say GM, helper and person for the GM, a helper and the person.
+- People talk to one agent, the GM (game master), and the agents that work for it are helpers (`docs/voice/app.md`); `pnpm check` refuses the original app's words for them (`scripts/old-names.ts`).
 - Windows and Linux come first; iPhone and iPad work is out of this release, so a change need not edit the phone apps.
 - The original GitHub jobs are in `.github/upstream-workflows/` and do not run, so there are no batches; `.github/workflows/checks.yml` checks each pull request (`docs/contributions.md`), and before pushing you run `pnpm check:quick` and the tests near your change and say what you ran.
 - Before calling anything a person sees done, press every choice on it in the real window and check that it does what its words promise (`docs/testing/before-done.md`).

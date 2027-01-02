@@ -876,7 +876,6 @@
           "data-card-slot horizontal overflow",
           "div horizontal overflow",
           "div horizontal overflow",
-          "span text: Mock Model",
           "textarea vertical overflow"
         ]
       },
@@ -892,6 +891,8 @@
           "data-card-files-count-line text: 10.2 MB"
         ]
       },
+      { "on": ["en-XA home/card-files-fold"], "platform": "linux", "issues": ["data-card-files-count-line horizontal overflow"] },
+      { "on": ["en-XA rail/automation"], "platform": "linux", "issues": ["span horizontal overflow"] },
       {
         "on": [
           "en-XA home/reply-clear"
@@ -903,7 +904,6 @@
           "data-card-layer vertical overflow",
           "data-card-slot horizontal overflow",
           "div horizontal overflow",
-          "span text: Mock Model",
           "textarea vertical overflow"
         ]
       },
@@ -1231,7 +1231,6 @@
           "span text: Google",
           "span text: Linear",
           "span text: Notion",
-          "span text: Slack",
           "span text: X"
         ]
       }

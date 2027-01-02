@@ -1,11 +1,22 @@
 # Card evidence: what a card offered and what the person did with it
 
-The local record of every card decision, kept so a later reader can tell exactly what the person was shown, what the person chose from it, what each question asked, and what the task looked like when the person chose.
+The local record of every card decision,
+kept so a later reader can tell exactly what the person was shown,
+what the person chose from it,
+what each question asked,
+and what the task looked like when the person chose.
 It is part of the card's own persistence: no switch, no collector, no network and no new question for the person.
 Nothing leaves the Mac.
-Its readers are the opt-in export below; since an earlier task's change marks, the stage's revised line, which reads the `seen` and `offer` observations back ("What the person saw"); and how a message ends (`CardStore.seenCards`), which reads a task's `seen` and `exit` observations to count an answer the person saw, only when the sighting is of the card's current version and its own author did not withdraw it (`docs/task-capture.md`, "How a message ends").
+Its readers are the opt-in export below;
+since an earlier task's change marks,
+the stage's revised line,
+which reads the `seen` and `offer` observations back ("What the person saw");
+and how a message ends (`CardStore.seenCards`),
+which reads a task's `seen` and `exit` observations to count an answer the person saw,
+only when the sighting is of the card's current version and its own author did not withdraw it (`docs/task-capture.md`,
+"How a message ends").
 
-Design record: `gm-homes/mini-default/data/fm3000-decision-dataset-s1/report.md` (P1-P9, person authorization 2026-09-29: "alright - pass back to gm and authorize an opus helper to implement").
+Design record: `gm-homes/mini-default/data/decision-dataset-s1/report.md` (P1-P9, person authorization 2026-09-29: "alright - pass back to gm and authorize an opus helper to implement").
 This is its first release, D0-D3.
 D4 (direct effect outcomes, richer author context) and D5 (a real local qualification run) are not built.
 
@@ -23,7 +34,28 @@ The evidence table below is what keeps those apart.
 Its one writer is `CardStore.observe`, called only by the card stack's evidence owner `CardEvidence` (`src/core/orchestrator/cardEvidence.ts`) inside the same SQLite transaction as the card or thread write it describes, so a failed write leaves neither the row nor its evidence, and the in-memory stack moves only after the commit.
 Every payload is checked against its kind's schema in `src/shared/cards.ts` (`cardObservationPayloadSchemas`) before it is written.
 
-Each row carries the card id, its lifecycle id, the task id if any, the kind, the actor (`person`, `gm`, `helper`, `host`, `frame`), the source (`chrome`, `frame`, `close-control`, `thread`, `tool`, `host`, `restore`, `stage`), the offer it is about, the capture version (`CARD_CAPTURE_VERSION`, 1), the app build, and the payload.
+Each row carries the card id,
+its lifecycle id,
+the task id if any,
+the kind,
+the actor (`person`,
+`gm`,
+`helper`,
+`host`,
+`frame`),
+the source (`chrome`,
+`frame`,
+`close-control`,
+`thread`,
+`tool`,
+`host`,
+`restore`,
+`stage`),
+the offer it is about,
+the capture version (`CARD_CAPTURE_VERSION`,
+1),
+the app build,
+and the payload.
 `card_capture_epochs` records when each capture version first ran and one random namespace for this installation.
 
 Original person captions stay in the private `card_messages.person_text` column, not in factual observation payloads.
@@ -54,7 +86,10 @@ Each read replaces what its task kept, so a row gone since is let go, and `delet
 Payloads a read returns are shared with later reads, so a reader reads them and never changes them.
 
 A task's record reads the task's evidence once (`TaskProtocolOptions.cards.observationsForTask`) and gives the same rows to its time, its unified timeline (`docs/task-record.md`) and its Cards row.
-A closed card in the Cards row reads its past card from those rows when every row of its own is filed under the task; a card with rows elsewhere, such as a GM decision filed under no task, reads its own.
+A closed card in the Cards row reads its past card from those rows when every row of its own is filed under the task;
+a card with rows elsewhere,
+such as a GM decision filed under no task,
+reads its own.
 
 ### Lifecycles and offers
 
@@ -81,18 +116,39 @@ The export reads past it: the episode schema does not carry it.
 
 ### The past card
 
-`CardStore.past` reads a closed card back for the stage (`gm:cards:past`): the newest `seen` offer on the card's lifecycle, else the offer its closing interaction chose from, else the newest offer, else the row itself; how it ended from the closing `action` or `exit` observation; the answers from that action (the row's `answers_json` as a fallback); and the thread.
+`CardStore.past` reads a closed card back for the stage (`gm:cards:past`):
+the newest `seen` offer on the card's lifecycle,
+else the offer its closing interaction chose from,
+else the newest offer,
+else the row itself;
+how it ended from the closing `action` or `exit` observation;
+the answers from that action (the row's `answers_json` as a fallback);
+and the thread.
 Its ending's `by` is that observation's actor, so a choice the body's own script made stays `frame`.
-`pastCardEndingWords` and its fact, `pastCardEndingSaid` (`src/shared/pastCard.ts`), credit such a choice to the card's author by `scriptChooser`, the rule its resolution follows, so the past card, the record's Cards row and the GM's turn never say the person chose it.
+`pastCardEndingWords` and its fact,
+`pastCardEndingSaid` (`src/shared/pastCard.ts`),
+credit such a choice to the card's author by `scriptChooser`,
+the rule its resolution follows,
+so the past card,
+the record's Cards row and the GM's turn never say the person chose it.
 Its actions travel without their `effect`.
 It is a pure read: it records no observation, takes no turn and never reopens the card.
 
-Bringing one forward is `gm:cards:show`, the single door behind the `show-card` catalog action: it brings an open card back to the stack, a helper's new card still waiting for its close-out and a helper's held edit of a card already up included (`docs/card-threads.md`, "When a card reaches the stage"), refuses an unknown card in words, and for a closed card broadcasts `past_card_shown` and returns the same read (`gm:cards:show-past` is the closed-card half alone).
+Bringing one forward is `gm:cards:show`,
+the single door behind the `show-card` catalog action:
+it brings an open card back to the stack,
+a helper's new card still waiting for its close-out and a helper's held edit of a card already up included (`docs/card-threads.md`,
+"When a card reaches the stage"),
+refuses an unknown card in words,
+and for a closed card broadcasts `past_card_shown` and returns the same read (`gm:cards:show-past` is the closed-card half alone).
 It stores nothing, emits no card and runs no effect.
 The GM's call leaves one feed line and operation record; the person's own gesture leaves none.
 What's new brings a closed release note forward the same way, broadcasting `past_card_shown` from `gm:release-notes:show` (`docs/release-notes.md` "Reading a note again").
 
-The record's Cards row lists a task's cards through `TaskDetail.cards`: `CardStore.forTask` reads the rows filed under the task plus the card ids its timeline names (`card_raised` / `card_resolved` refs, which reach a GM decision's card that carries no task id), newest first.
+The record's Cards row lists a task's cards through `TaskDetail.cards`:
+`CardStore.forTask` reads the rows filed under the task plus the card ids its timeline names (`card_raised` / `card_resolved` refs,
+which reach a GM decision's card that carries no task id),
+newest first.
 A closed card reads as the version last seen, with how it ended as its past card's line says it: the home serves the fact (`endingSaid`, from `pastCardEndingSaid`) beside its English, its chosen label the fact the card's body saved it from, and the window and the phone word that fact in their own language; an open one reads "On the stage".
 A purged card is absent.
 The row's link goes through the one door above for a closed card (`window.heygm.cards.showPast`) and `focusCard` for an open one.
@@ -102,13 +158,25 @@ The shared minus puts a card aside or reads a note without writing a closing fee
 ### The stage
 
 `availability` facts are deduplicated against the log itself (`lastAvailabilityOf`), never a cache, so a restart or a repeated write never doubles one and a rolled-back write leaves nothing stale.
-A revision on a shown helper card records the shown offer as still `available` and the new head as `waiting` on `close-out`; the close-out records the head `available` with `replaces` naming the offer it took over from.
+A revision on a shown helper card records the shown offer as still `available` and the new head as `waiting` on `close-out`;
+the close-out records the head `available` with `replaces` naming the offer it took over from.
 
 ## What a click carries
 
 The shell stamps each gesture (`src/renderer/src/app/cardActions.ts`): a random 32-hex interaction id, the lifecycle and offer ids of the card it mounted, and for a footer click with a form, whether the reading was `fresh`, a `fallback` to the last draft, or `none`, whether the card was remounted with another offer while it waited, and the question definitions.
 It rides `gm:cards:act`, `gm:cards:close` and `gm:cards:reply` as one optional trailing argument (protocol 1.37.0).
-A button's press also says what pressed it, as `input` (`src/renderer/src/app/pressInput.ts`): a pointer and which (`mouse`, `pen` or `touch`), the focused button's own `Enter` or `Space`, or a window command that presses it - by its key (`key`, with the `command` and the `keys` it had installed then, such as ⌘1) or chosen in command search (`command-search`, with the `command`) - or a call's voice pressing it on the card in front (`voice`, set by `voiceCardAct`; `docs/live-voice.md`, "Answering the card in front").
+A button's press also says what pressed it,
+as `input` (`src/renderer/src/app/pressInput.ts`):
+a pointer and which (`mouse`,
+`pen` or `touch`),
+the focused button's own `Enter` or `Space`,
+or a window command that presses it - by its key (`key`,
+with the `command` and the `keys` it had installed then,
+such as ⌘1) or chosen in command search (`command-search`,
+with the `command`) - or a call's voice pressing it on the card in front (`voice`,
+set by `voiceCardAct`;
+`docs/live-voice.md`,
+"Answering the card in front").
 A footer choice and a note's own button send it on `gm:cards:act` and `gm:cards:note-done`; the action observation keeps it beside the press.
 The shell sends none when it cannot tell, such as a click a script made, so a missing input is unknown, never guessed; the core leaves out an input it cannot read and records the rest of the press.
 What pressed a button never changes what the press does.
@@ -117,7 +185,11 @@ A view leaves `input` out for a home that does not list `card-press-input` (`src
 The core normally reads that metadata leniently: a missing or malformed submission does not refuse a choice.
 For a durable required action's confirmation, a merge with declared requirements or a live validation decision, submitted metadata must name the current offer and lifecycle and must not say it remounted (`docs/required-actions.md`).
 The host refuses stale or unreadable submitted metadata before it records completion or authorizes merging; a legacy caller that submits no metadata remains supported.
-A yes on the app's approval card of a helper's held calls is the exception: it must submit metadata naming the current offer, and one with none is refused, while Not now needs none (`docs/integrations.md`, "The rules").
+A yes on the app's approval card of a helper's held calls is the exception:
+it must submit metadata naming the current offer,
+and one with none is refused,
+while Not now needs none (`docs/integrations.md`,
+"The rules").
 Those checks read only the offer, lifecycle and remount: what pressed the button (`input`, above) is never part of them, so an input the host cannot read never refuses a press (`src/core/orchestrator/cardActions.ts`).
 Otherwise it only decides the recorded **display fidelity**:
 
@@ -148,7 +220,11 @@ None of these blocks the choice, and the definitions never reach the author's wa
 A skipped question is worded from its answer's own `skipped` mark, never from them (`docs/card-authoring.md`, "Questions in the body").
 
 Definitions ride only the reading a footer click asked for.
-The draft of picks, words and notes the person has not sent is never recorded as evidence: it is kept apart in `card_drafts` on the GM's computer and shown in every window ("Unsent picks follow you" in `docs/card-authoring.md`), it survives a restart until the card closes, and closing the card deletes it and sends nothing.
+The draft of picks,
+words and notes the person has not sent is never recorded as evidence:
+it is kept apart in `card_drafts` on the GM's computer and shown in every window ("Unsent picks follow you" in `docs/card-authoring.md`),
+it survives a restart until the card closes,
+and closing the card deletes it and sends nothing.
 Only a press or a reply submits answers, and only then do they reach this record.
 
 ### The task slice
@@ -193,7 +269,10 @@ Contribution, upload, training and any external use are separate future decision
 ## Retention, purge and rollback
 
 Completion deletes none of this: evidence outlives the task's close and the event log's compaction.
-The one purge owner removes it - `CardStore` deletes a task's cards with their revisions, threads and observations (`deleteForTask`), and `StudioSupervisor.purgeAllTasks` also purges the evidence of task-less cards linked through a decision or operation row (`CardService.purgeEvidence`, which never touches a card still open).
+The one purge owner removes it - `CardStore` deletes a task's cards with their revisions,
+threads and observations (`deleteForTask`),
+and `StudioSupervisor.purgeAllTasks` also purges the evidence of task-less cards linked through a decision or operation row (`CardService.purgeEvidence`,
+which never touches a card still open).
 An exported pack is a separate local copy: an app purge does not reach it.
 
 Migration 57 is additive.

@@ -8,7 +8,7 @@ import * as m from "./i18n/messages.generated.ts";
 import { catalogEntry } from "./providers";
 
 /**
- * Decision models (S7, person-approved design `fm3000-decision-models-s7-
+ * Decision models (S7, person-approved design `decision-models-s7-
  * design-s1/report.md`, sections 2 and 5).
  *
  * A DECISION MODEL answers one typed, bounded question about a piece of

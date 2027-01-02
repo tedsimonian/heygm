@@ -42,8 +42,7 @@ import { join } from "node:path";
  *   `commandMode` (`task-notification`) on that message, because nobody
  *   served it: the turn carried on by itself;
  * - an `assistant` line's `tool_use` blocks are `toolCall`s, their names
- *   without the app tool server's `mcp__heygm__` prefix (or the older
- *   `mcp__gm__`), and the client's
+ *   without the app tool server's `mcp__heygm__` prefix, and the client's
  *   several lines of one message are one message;
  * - a `tool_result` block inside a `user` line is a `toolResult` message;
  * - the model rides each assistant message (the client writes no model
@@ -84,16 +83,10 @@ export const CLAUDE_SEAT_TOOL_SERVER = "heygm";
 
 export const CLAUDE_SEAT_TOOL_PREFIX = `mcp__${CLAUDE_SEAT_TOOL_SERVER}__`;
 
-/**
- * Every prefix a Claude transcript names the app's tools by: HeyGM's,
- * and `mcp__gm__`, the server's name before the HeyGM rename,
- * which a conversation recorded or resumed from then still carries.
- */
-const CLAUDE_SEAT_TOOL_PREFIXES = [CLAUDE_SEAT_TOOL_PREFIX, "mcp__gm__"] as const;
-
 export function bareToolName(name: string): string {
-  const prefix = CLAUDE_SEAT_TOOL_PREFIXES.find((candidate) => name.startsWith(candidate));
-  return prefix ? name.slice(prefix.length) : name;
+  return name.startsWith(CLAUDE_SEAT_TOOL_PREFIX)
+    ? name.slice(CLAUDE_SEAT_TOOL_PREFIX.length)
+    : name;
 }
 
 /**

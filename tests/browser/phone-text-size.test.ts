@@ -71,23 +71,23 @@ function mount(style: string): HTMLIFrameElement {
 }
 
 test("a phone card's words follow the device's Text Size while its drawing's labels keep the Mac's sizes", async () => {
-  // iOS's body at its default Text Size, over the Mac's 14.
-  const frame = mount(`${cardStylesheet()}${phoneTextRule(17 / 14)}`);
+  // iOS's body at its default Text Size, over the Mac's body.
+  const frame = mount(`${cardStylesheet()}${phoneTextRule(17 / mac("--text-base"))}`);
   await expect.poll(async () => (await sizes()).body).toBe(17);
   const atDefault = await sizes();
-  expect(atDefault.key).toBeCloseTo((mac("--text-sm") * 17) / 14, 2);
-  expect(atDefault.caption).toBeCloseTo((mac("--text-sm") * 17) / 14, 2);
+  expect(atDefault.key).toBeCloseTo((mac("--text-sm") * 17) / mac("--text-base"), 2);
+  expect(atDefault.caption).toBeCloseTo((mac("--text-sm") * 17) / mac("--text-base"), 2);
   expect(atDefault.label).toBe(mac("--text-sm"));
   expect(atDefault.micro).toBe(mac("--text-xs"));
 
   // The device moves to iOS's largest standard size while the card shows: it redraws in place.
   frame.contentWindow?.postMessage(
-    { gm: FRAME_BRIDGE_VERSION, type: "text-scale", scale: 23 / 14 },
+    { gm: FRAME_BRIDGE_VERSION, type: "text-scale", scale: 23 / mac("--text-base") },
     "*",
   );
   await expect.poll(async () => (await sizes()).body).toBe(23);
   const atLargest = await sizes();
-  expect(atLargest.key).toBeCloseTo((mac("--text-sm") * 23) / 14, 2);
+  expect(atLargest.key).toBeCloseTo((mac("--text-sm") * 23) / mac("--text-base"), 2);
   expect(atLargest.label).toBe(mac("--text-sm"));
   expect(atLargest.micro).toBe(mac("--text-xs"));
 });
@@ -96,7 +96,7 @@ test("the Mac's card stylesheet alone draws at the Mac's sizes and ignores a tex
   const frame = mount(cardStylesheet());
   await expect.poll(async () => (await sizes()).body).toBe(mac("--text-base"));
   frame.contentWindow?.postMessage(
-    { gm: FRAME_BRIDGE_VERSION, type: "text-scale", scale: 23 / 14 },
+    { gm: FRAME_BRIDGE_VERSION, type: "text-scale", scale: 23 / mac("--text-base") },
     "*",
   );
   // One trip into the frame after the message gives it time to land.

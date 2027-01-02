@@ -37,7 +37,7 @@ import { runFromSearch } from "./windowKeys";
  * (Phase A item 4) draws it in a sandboxed frame, reading the one view it
  * was consented through the host.
  */
-type Snapshot = Awaited<ReturnType<Window["gm"]["plugins"]["personal"]["list"]>>;
+type Snapshot = Awaited<ReturnType<Window["heygm"]["plugins"]["personal"]["list"]>>;
 
 const PANEL_TITLE = "Token meter";
 const MAKER = "Acme";

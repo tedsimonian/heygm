@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync } from "node:fs";
 import type { ServerResponse } from "node:http";
 import { join } from "node:path";
 import { crc32, deflateSync } from "node:zlib";
@@ -40,7 +40,6 @@ import { piStubRuntime } from "./piStubRuntime";
 import { scratchDir } from "./scratchDirs";
 import { scriptedClaudeCleanup } from "./scriptedClaudeContract";
 import type { ContractWorld } from "./sessionContract";
-import { moveWorkFolder, olderWorkFolder } from "./workFolderMove";
 
 /**
  * The world of a helper's conversation held on a computer that runs work
@@ -315,8 +314,6 @@ export async function placed(
     personal?: boolean;
     /** Claude's factory on the scripted client, for a conversation the home binds to Claude. */
     claude?: ContractWorld;
-    /** Its work starts in GM 3000's folder, before its first update to HeyGM (`moveComputer`). */
-    inOlderFolder?: boolean;
     retryMs?: readonly number[];
     /** How long the computer's stop waits for what it holds to let go (`WORK_MODE_LET_GO_MS`). */
     letGoMs?: number;
@@ -369,9 +366,7 @@ export async function placed(
   let connection = listen();
   const { link } = pairing.invite({ kind: "work", at: `127.0.0.1:${port}` });
   await connection.settled();
-  const appData = options.inOlderFolder ? scratchDir("heygm-placed-app-data-") : undefined;
-  let dataDir = appData ? olderWorkFolder(appData) : scratchDir("heygm-placed-");
-  if (appData) mkdirSync(dataDir, { recursive: true, mode: 0o700 });
+  const dataDir = scratchDir("heygm-placed-");
   const joined = await joinHome({
     text: link,
     dataDir,
@@ -568,15 +563,6 @@ export async function placed(
     restartComputer: async () => {
       await run.stop();
       host = undefined;
-      run = start();
-      await inReach();
-    },
-    /** Its first update to HeyGM: its work stops, the one-time move runs, and its work starts from the new folder. */
-    moveComputer: async () => {
-      if (!appData) throw new Error("This computer's work is in no older folder.");
-      await run.stop();
-      host = undefined;
-      dataDir = await moveWorkFolder(appData, "linux");
       run = start();
       await inReach();
     },

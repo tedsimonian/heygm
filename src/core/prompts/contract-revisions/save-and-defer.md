@@ -1,6 +1,6 @@
 # A plan can be saved for later
 
-A plan, the person's Approve and build: "for fm3000's plan cards, i think we should instruct the agent to have a "save and defer" button in case the user doesn't want to build it right now", with the closing "Do not build" renamed Abandon on his reply.
+A plan, the person's Approve and build: "for heygm's plan cards, i think we should instruct the agent to have a "save and defer" button in case the user doesn't want to build it right now", with the closing "Do not build" renamed Abandon on his reply.
 `HANDOFF` now has a ready plan offer Approve and build beside Save and defer and Abandon, and a prototype offer Build it beside the same two; `CARD_AUTHORING`'s prototype paragraph names the same three, and Save and defer submits the preview's settings as Build it does.
 On Save and defer the GM starts nothing and shows no card or reminder: in that turn it reuses the plan's planned successor, or files one with `create_task` on request, titled "Build the saved plan: …", with the plan as basis, the implement constraint and the plan's original user words, never a second.
 Abandon files nothing.

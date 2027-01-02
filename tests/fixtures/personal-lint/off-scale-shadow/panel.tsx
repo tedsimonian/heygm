@@ -1,4 +1,4 @@
-import { Empty } from "@gm/ui";
+import { Empty } from "@heygm/ui";
 
 export default function Panel({ store }: { store: { note?: string } }) {
   if (!store.note) return <Empty>Nothing noted</Empty>;

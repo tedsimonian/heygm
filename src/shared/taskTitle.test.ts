@@ -17,8 +17,8 @@ import {
   taskTitleRefusal,
 } from "./taskTitle";
 
-// The words an earlier task was filed with; the record saved their first 64, "...on a vi".
-const FILED = "Name the GM's computer in its timeline and cards on a view";
+// The words an earlier task was filed with, past the 64 a record keeps.
+const FILED = "Name the GM's computer in its timeline and its cards on a narrow view";
 
 describe("a task's title", () => {
   it("refuses an author's title past the room, naming the room and its length", () => {
@@ -32,7 +32,7 @@ describe("a task's title", () => {
 
   it("ends a host title on its last whole word, marked, and leaves one that fits as it is", () => {
     const short = shortTaskTitle(FILED);
-    expect(short).toBe("Name the GM's computer in its timeline and cards on a…");
+    expect(short).toBe("Name the GM's computer in its timeline and its cards on a…");
     expect(short.length).toBeLessThanOrEqual(TASK_TITLE_MAX);
     // What it keeps is FILED up to a space: no word is cut.
     const kept = short.slice(0, -1);
@@ -68,7 +68,7 @@ describe("a task's short title", () => {
 
   it("refuses one past its room naming the room and its length", () => {
     expect(shortTitleRefusal("Studio label setting choice")).toBe(
-      "The short title is 4 words and 25 characters, and a short title holds at most 3 words and 24 characters: say it shorter and call again.",
+      "The short title is 4 words and 27 characters, and a short title holds at most 3 words and 24 characters: say it shorter and call again.",
     );
     expect(shortTitleRefusal("Studio labels")).toBeUndefined();
     expect(shortTitleRefusal("  Studio   labels  ")).toBeUndefined();

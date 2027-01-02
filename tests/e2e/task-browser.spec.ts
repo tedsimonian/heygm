@@ -94,7 +94,7 @@ const READING_PAGE = `<!doctype html>
   <head><title>Releases</title><style>pre { white-space: pre-wrap; word-break: break-all; }</style></head>
   <body>
     <h1 id="title">Releases</h1>
-    <a id="rel" href="/reading/one">GM 3000 0.2.1-alpha.52 (private alpha, alpha channel)</a>
+    <a id="rel" href="/reading/one">HeyGM 0.2.1-alpha.52 (private alpha, alpha channel)</a>
     <p id="when"><time datetime="2026-10-08T21:52:52Z" title="Oct 8, 2026, 2:52 PM PDT">2 hours ago</time></p>
     <pre id="notes"></pre>
     <div id="pad" style="height: 2000px"></div>
@@ -109,8 +109,8 @@ const READING_PAGE = `<!doctype html>
           back.href = "/reading";
           back.textContent = "Back to releases";
           document.body.prepend(back);
-          document.title = "GM 3000 0.2.1-alpha.52";
-          document.getElementById("title").textContent = "GM 3000 0.2.1-alpha.52";
+          document.title = "HeyGM 0.2.1-alpha.52";
+          document.getElementById("title").textContent = "HeyGM 0.2.1-alpha.52";
           document.getElementById("notes").textContent = "${"a".repeat(2100)} ${READING_NOTES_TAIL}";
         }, 700);
       });

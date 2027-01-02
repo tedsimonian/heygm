@@ -9,7 +9,7 @@ import { answerStack, cardLeave, SHOWN_ENTRY, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * The multi-line composer at the smallest window (fm3000-multiline-input-s1,
+ * The multi-line composer at the smallest window (multiline-input-s1,
  * PR 2; docs/composer.md, "Growth and reflow"): a tall draft leaves the card
  * above it usable - layout asserted as order between measured boxes, never
  * as pixel numbers - and the card still closes with the draft up.

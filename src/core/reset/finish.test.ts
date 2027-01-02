@@ -49,7 +49,7 @@ describe("finishing a reset at the next start", () => {
 
   it("deletes the folder, its older copies and the mark, and clears each outside kind", async () => {
     const { parent, dataDir } = place();
-    const older = join(parent, "GM 3000");
+    const older = join(parent, "HeyGM older");
     mkdirSync(older);
     writeResetMark(dataDir, askedResetMark(["password-store", "app-files"]));
     const cleared: ResetOutsideKind[] = [];

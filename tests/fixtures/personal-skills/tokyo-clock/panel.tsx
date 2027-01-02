@@ -1,5 +1,5 @@
-import type { PanelProps } from "@gm/contracts";
-import { MicroLabel } from "@gm/ui";
+import type { PanelProps } from "@heygm/contracts";
+import { MicroLabel } from "@heygm/ui";
 import { useEffect, useState } from "react";
 
 /**

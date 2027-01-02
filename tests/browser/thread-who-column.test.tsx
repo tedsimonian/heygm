@@ -43,7 +43,7 @@ test("a Spanish thread's author labels stay clear of their words", async () => {
   await expect.poll(() => rows().length).toBe(4);
   await document.fonts.ready;
 
-  const helper = inLanguage(LANGUAGE, () => m.cardThreadWhoHelper());
+  const helper = inLanguage(LANGUAGE, () => m.helperNameRandom());
   const gm = inLanguage(LANGUAGE, () => m.cardThreadWhoGm());
   const measured = rows().map((row) => {
     const label = row.querySelector<HTMLElement>("[data-thread-who]");

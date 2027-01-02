@@ -362,7 +362,7 @@ export class AccountVault {
     } catch (caught) {
       // Sweep now, and again once the backend's in-flight work settles: an aborted login rejects
       // while its runtime creation is still running, and that work re-creates the store dir after a
-      // lone immediate sweep - the orphan-store leak (fm3000-devmode-auth-message-s1).
+      // lone immediate sweep - the orphan-store leak (devmode-auth-message-s1).
       if (backend && id) {
         const accountId = id;
         const owner = backend;

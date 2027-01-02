@@ -400,7 +400,6 @@ function lineAnswers(command: string, env: NodeJS.ProcessEnv): Promise<boolean> 
       env: {
         ...env,
         HEYGM_SHELL_CAP_MS: "",
-        FM3000_SHELL_CAP_MS: "", // the older name still reads as this limit
         HEYGM_SHELL_ID: "",
       },
       stdio: "ignore",

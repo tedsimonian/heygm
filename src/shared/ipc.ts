@@ -83,7 +83,7 @@ import { voiceDownloadProgressSchema } from "./voice";
  * GmEvent union first (docs/architecture.md section 4).
  *
  * Each channel also declares the SURFACE it belongs to (daemon study D0,
- * data/fm3000-daemon-process-study-s1 section 4.5):
+ * data/daemon-process-study-s1 section 4.5):
  *
  * - "core" channels are served by the application core, which knows nothing
  *   about the desktop shell. They are the protocol proper.

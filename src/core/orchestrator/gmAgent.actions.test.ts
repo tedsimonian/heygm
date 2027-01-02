@@ -56,7 +56,6 @@ describe("GmAgent", () => {
       "close_card",
       "correction_case",
       "create_task",
-      "studio_status",
       "emit_card",
       "flag_duplicate",
       "interrupt_helper",
@@ -75,6 +74,7 @@ describe("GmAgent", () => {
       "settle_task",
       "spawn_helper",
       "steer_helper",
+      "studio_status",
       "tasks",
       "update_task",
     ]);

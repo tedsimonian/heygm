@@ -997,8 +997,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): GmApi {
     },
     auth: {
       providers: () => invoke("gm:auth:providers"),
-      missingClients: (deviceId) =>
-        deviceId ? invoke("gm:auth:missing-clients", deviceId) : invoke("gm:auth:missing-clients"),
+      missingClients: (on) =>
+        on ? invoke("gm:auth:missing-clients", on) : invoke("gm:auth:missing-clients"),
       hasWsl: (deviceId) => invoke("gm:auth:has-wsl", { deviceId }),
       clientSetups: (deviceId) => invoke("gm:auth:client-setups", { deviceId }),
       installClient: (client, deviceId) =>

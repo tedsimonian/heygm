@@ -1,7 +1,9 @@
 # Completed-operation repetition
 
 Repetition observation counts exact completed operations, not whether work is useful.
-For calls that failed, an earlier task's accepted three-total choice holds: the original result plus two unchanged repeats sends one possible-repetition wake directly to the GM through the lifecycle router and durable inbox.
+For calls that failed,
+an earlier task's accepted three-total choice holds:
+the original result plus two unchanged repeats sends one possible-repetition wake directly to the GM through the lifecycle router and durable inbox.
 For calls that worked, the wake waits for ten identical completions: three identical working reads or polls are usually ordinary work, and alerts at three woke the GM for nothing.
 A work computer that does not say whether its calls failed keeps the count of three.
 `REPETITION_WAKE_AT` in `TaskRepetitionStore` holds these counts.
@@ -53,7 +55,9 @@ A crash therefore retries the same notice identity without incrementing counts o
 This is logical notice deduplication through the existing inbox, not an exactly-once promise about model execution.
 
 A work computer retains observations in the existing numbered outbox before acknowledging its local source.
-It writes a turn's end after a follower pass begun at that end has handed on what it found (`caughtUp`), so the home hears a turn's completed operations before its end, unless something else of the task comes first (`docs/work-mode.md`).
+It writes a turn's end after a follower pass begun at that end has handed on what it found (`caughtUp`),
+so the home hears a turn's completed operations before its end,
+unless something else of the task comes first (`docs/work-mode.md`).
 `PlacedRequests` already waits at event gaps and rejects duplicate delivery before the home consumes observations.
 The work computer always sends these observations, since it takes work only from a home on its own contract major.
 The home never fingerprints its copied transcript again.

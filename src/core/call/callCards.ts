@@ -13,7 +13,7 @@ export type CallCard = {
   title: string;
   /** Its task's title. */
   task?: string;
-  /** Its task's key, such as an earlier task. */
+  /** Its task's key, such as HGM-12. */
   key?: string;
   place: CardPlace;
 };

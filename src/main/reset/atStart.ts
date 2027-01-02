@@ -1,15 +1,12 @@
 import { readdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join } from "node:path";
-import { stagedFolders } from "@core/folderMove/due";
 import { hostPlatform } from "@core/platform";
 import { finishReset, RESET_FINISH_SEAMS, type ResetFinish } from "@core/reset/finish";
 import type { ResetOutsideKind } from "@core/reset/mark";
 import { MOVE_LOCK_SUFFIX } from "@core/storage/moveLock";
-import { OWN_IDENTITY } from "@shared/codeNames";
-import { type BuildFlavor, olderUserDataFolders } from "@shared/userDataFolders";
+import type { BuildFlavor } from "@shared/userDataFolders";
 import { app } from "electron";
-import { handOverProfileDir } from "../handOver";
 import { answerBootCommand } from "../startAtBootContext";
 import type { UserDataChoice } from "../userDataDir";
 import {
@@ -46,19 +43,17 @@ export async function finishResetAtStart(input: {
   const flavor = choice.flavor;
   return finishReset(dataDir, {
     ...RESET_FINISH_SEAMS,
-    olderCopies: () => [startAttemptsPath(dataDir), ...olderCopies(dataDir, flavor)],
+    olderCopies: () => [startAttemptsPath(dataDir), ...olderCopies(dataDir)],
     clearOutside: (kind) => clearAtStart(kind, { platform, flavor, dataDir }),
   });
 }
 
 /**
- * What else of this flavor's saved work sits beside the folder: an older
- * name's folder (GM 3000's), a folder a move set aside or was still
- * building, the hand-over's throwaway profile and the move's lock files.
+ * What else of this flavor's saved work sits beside the folder: a folder set
+ * aside and the move lock.
  */
-export function olderCopies(dataDir: string, flavor: BuildFlavor): string[] {
+export function olderCopies(dataDir: string): string[] {
   const parent = dirname(dataDir);
-  const older = olderUserDataFolders(OWN_IDENTITY, flavor).map((name) => join(parent, name));
   const setAside = `${basename(dataDir)}-set-aside-`;
   let beside: string[] = [];
   try {
@@ -68,14 +63,7 @@ export function olderCopies(dataDir: string, flavor: BuildFlavor): string[] {
   } catch {
     beside = [];
   }
-  return [
-    ...older,
-    ...older.map((folder) => `${folder}${MOVE_LOCK_SUFFIX}`),
-    ...beside,
-    ...stagedFolders(dataDir),
-    handOverProfileDir(dataDir),
-    `${dataDir}${MOVE_LOCK_SUFFIX}`,
-  ];
+  return [...beside, `${dataDir}${MOVE_LOCK_SUFFIX}`];
 }
 
 /**

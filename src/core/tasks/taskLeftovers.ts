@@ -4,12 +4,7 @@ import { fileSizeWords } from "@shared/attachments";
 import { type Said, said } from "@shared/i18n/said";
 import { PERSON_WORDS_FILE, PERSON_WORDS_NEXT_FILE } from "../paths";
 import { lstat, mkdir, readdir, rename, rm } from "../plainFs";
-import {
-  OLDER_TEMP_MARKER_NAME,
-  ownedTempUnsafe,
-  TEMP_DIR_NAME,
-  TEMP_MARKER_NAME,
-} from "./taskTemp";
+import { ownedTempUnsafe, TEMP_DIR_NAME, TEMP_MARKER_NAME } from "./taskTemp";
 
 /**
  * What the app keeps in a task's folder for itself, never removed here:
@@ -63,9 +58,7 @@ export async function leftoverNames(
   if (names.length === 0) return [];
   const tempUnsafe = names.includes(TEMP_DIR_NAME) && (await ownedTempUnsafe(folder));
   return names.filter(
-    (name) =>
-      !tempUnsafe ||
-      (name !== TEMP_DIR_NAME && name !== TEMP_MARKER_NAME && name !== OLDER_TEMP_MARKER_NAME),
+    (name) => !tempUnsafe || (name !== TEMP_DIR_NAME && name !== TEMP_MARKER_NAME),
   );
 }
 

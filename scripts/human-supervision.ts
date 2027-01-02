@@ -36,7 +36,7 @@ import {
 } from "../src/shared/cards.ts";
 
 /** The episode record's schema: a reader treats another version by its own rules. */
-export const HUMAN_SUPERVISION_SCHEMA = "fm3000.human-supervision.episode/1";
+export const HUMAN_SUPERVISION_SCHEMA = "heygm.human-supervision.episode/1";
 export const HUMAN_SUPERVISION_NORMALIZER = 1;
 
 export const HUMAN_SUPERVISION_FILE = "human-supervision.jsonl";

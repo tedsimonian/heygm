@@ -1,17 +1,14 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { chmodSync, createWriteStream, mkdtempSync, readdirSync, rmSync } from "node:fs";
-import { hostname } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { createInterface } from "node:readline";
 import type { Writable } from "node:stream";
-import { type Spelling, spellingOfMacApp, workLabelOf } from "@shared/codeNames";
+import { macAppOf, workLabelOf } from "@shared/codeNames";
 import { FETCH_APP_TYPES } from "@shared/connection";
 import { readsFetchAppSystem } from "@shared/contractFeatures";
 import { COMPUTER } from "@shared/deviceNames";
 import type { DeviceGrant } from "@shared/devices";
-import { spellingOfUserDataFolder, userDataFolderOf } from "@shared/userDataFolders";
 import type { UpdateDownload, UpdateProgress, WorkUpdateAnswer } from "@shared/workUpdate";
-import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { type DialOptions, fetchGm } from "../devices/dial";
 import { LINUX_APP_FILE } from "../devices/farSystems";
 import {
@@ -20,7 +17,6 @@ import {
   MAC_DOWNLOAD,
   readDownloadCount,
 } from "../devices/remoteDownload";
-import type { MoveDeps } from "../folderMove/move";
 import { hostEnv } from "../hostEnv";
 import { hostPlatform, thisDeviceSystem } from "../platform";
 import { downloadChecked, UpdateChecksumProblem } from "../update/updateDownload";
@@ -28,13 +24,10 @@ import { atUtilityQos } from "../utilityQos";
 import {
   type BackgroundContext,
   backgroundState,
-  moveInBackground,
   readInstalled,
   reloadInBackground,
   rewriteInBackground,
   separateMac,
-  serviceFiles,
-  writeInstalled,
 } from "./background";
 import { fetchedLauncher, keepApp } from "./join";
 import { canKeepPackageCopy, keepPackageCopy } from "./packageCopy";
@@ -79,20 +72,6 @@ import { createTask, RUN_STOP_FILE } from "./windowsTask";
  * launchctl can be asked from outside the run, the update is on trial
  * (docs/work-mode.md, "A copy that does not start"): the agent's file and the
  * record are put back should the copy not reach the home in time.
- *
- * A home on the other side of the HeyGM rename sends that app, under
- * its own name: `HeyGM.app` to a computer that keeps
- * `GM 3000.app`, or back. It is kept beside the one here, and the
- * background moves to it, under that app's own label, before the run ends;
- * the old copy and agent go once the run let the folder go (`afterRun`),
- * kept aside on trial while the new agent runs, and put back with the old
- * agent should the new copy not reach the home in time.
- * An app that keeps its work in another folder - HeyGM's - takes the
- * work there first: once the run let the folder go, the whole data folder
- * moves into that app's own with the one-time move (src/core/folderMove/),
- * and only then does the background move to the copy, in the new folder.
- * A move that cannot be made changes nothing: the copy kept goes, and the
- * background starts this app's run again as it was.
  */
 
 export type UpdateHereOptions = {
@@ -116,8 +95,6 @@ export type UpdateHereOptions = {
    * started by hand.
    */
   background?: { context: BackgroundContext; env: Readonly<Record<string, string>> } | null;
-  /** How the one-time move runs here (`MoveDeps`); this computer's own unless a test stands in its own. */
-  moveDeps?: MoveDeps;
   /** Where notes about the update go: the folder's own log. */
   log?: (line: string) => void;
   /** Lets the copy go part way, as when the run stops (`fetchGm`). */
@@ -280,8 +257,10 @@ function keepFirst(
   options: Pick<UpdateHereOptions, "log" | "trialSeconds"> = {},
 ): () => Promise<void> {
   const { context, service, dataDir } = first;
-  const spelling = spellingOfMacApp(basename(bundle), context.flavor);
-  if (!spelling || workLabelOf(spelling, context.flavor) !== service.label)
+  if (
+    basename(bundle) !== macAppOf(context.flavor) ||
+    workLabelOf(context.flavor) !== service.label
+  )
     throw new Error("The home sent another app than the one that runs here, so nothing changed.");
   const watch = trialWatchOf(context, service);
   const previous = setAsidePath(dataDir);
@@ -355,8 +334,6 @@ async function keepHere(
 ): Promise<(() => Promise<void>) | undefined> {
   const kept = installed.app as string;
   if (basename(bundle) === basename(kept)) return await keepOnTrial(options, installed, bundle);
-  if (otherSpelling(basename(kept), basename(bundle)))
-    return keepRenamed(options, installed, bundle);
   throw new Error("The home sent another app than the one kept here, so nothing changed.");
 }
 
@@ -507,159 +484,6 @@ function runDownload(
       resolve(options.signal.aborted ? null : code);
     });
   });
-}
-
-/** Whether two Mac apps are this app in two spellings, of the same flavor. */
-function otherSpelling(kept: string, sent: string): boolean {
-  return (["release", "dev"] as const).some(
-    (flavor) => spellingOfMacApp(kept, flavor) && spellingOfMacApp(sent, flavor),
-  );
-}
-
-/**
- * Keeps another spelling's app beside the one here and moves the
- * background to it, under that app's own label. A move the service manager
- * refuses takes the new copy away again, so nothing here changed. Answers
- * what follows once the run let the folder go.
- */
-async function keepRenamed(
-  options: UpdateHereOptions,
-  installed: ReturnType<typeof readInstalled>,
-  bundle: string,
-): Promise<() => Promise<void>> {
-  const { dataDir, background } = options;
-  const old = installed.app as string;
-  if (installed.service && !background)
-    throw new Error("This run cannot move its background to the home's copy, so nothing changed.");
-  const kept = keepApp(bundle, dataDir);
-  if (!installed.service || !background) {
-    // Nothing starts it in the background: the next run started here is the new copy.
-    writeInstalled(dataDir, { service: null, app: kept });
-    return async () => rmSync(old, { recursive: true, force: true });
-  }
-  const { context, env } = background;
-  const launcher = fetchedLauncher(kept);
-  const spelling = spellingOfMacApp(basename(kept), context.flavor);
-  // Work in one of the app's own data folders whose app keeps it in another:
-  // the folder moves there before the background does. A folder a test or a
-  // development run named stays where it is.
-  const from = dirname(dataDir);
-  const theirs = spelling && userDataFolderOf(spelling, context.flavor);
-  if (theirs && spellingOfUserDataFolder(basename(from)) && theirs !== basename(from)) {
-    const to = join(dirname(from), theirs);
-    return async () =>
-      moveThenHandOver({ ...options, background }, { from, to, old, kept, spelling });
-  }
-  // On trial where the agent can be asked from outside the run: the record
-  // is set aside before the move rewrites it, and the old copy and agent file
-  // once the run let the folder go, so a copy that does not reach the home
-  // in time is taken away with its agent, and the old one starts again.
-  const watch = trialWatchOf(context, installed.service);
-  const previous = setAsidePath(dataDir);
-  const record = watch ? setAside(previous, [{ path: join(dataDir, "installed.json") }]) : [];
-  let moved: Awaited<ReturnType<typeof moveInBackground>>;
-  try {
-    if (!spelling || !launcher) throw new Error("Not an app of this flavor.");
-    moved = await moveInBackground(context, {
-      label: workLabelOf(spelling, context.flavor),
-      launcher,
-      env,
-      app: kept,
-    });
-    if (moved.state !== "running" && moved.state !== "at-login")
-      throw new Error("The background refused it.");
-  } catch (error) {
-    rmSync(kept, { recursive: true, force: true });
-    rmSync(previous, { recursive: true, force: true });
-    throw new Error(
-      `HeyGM could not start in the background from the home's copy, so nothing changed: ${(error as Error).message}`,
-    );
-  }
-  const before = installed.service;
-  const now = readInstalled(dataDir).service;
-  // A new agent that starts only at the next login could not reach the home
-  // within the trial's wait: it is kept with no trial.
-  if (
-    !watch ||
-    !now ||
-    moved.state !== "running" ||
-    !openTrial(dataDir, kept, previous, options.log)
-  )
-    return async () => {
-      rmSync(previous, { recursive: true, force: true });
-      rmSync(old, { recursive: true, force: true });
-      await moved.retire();
-    };
-  return async () => {
-    // The old copy and agent file wait inside the trial's previous, which
-    // ending the trial takes away; its agent is let go last, which ends this run.
-    const restore = {
-      restore: [
-        ...record,
-        ...setAside(previous, [
-          { path: old, move: true },
-          { path: before.file, move: true },
-        ]),
-      ],
-      remove: [kept, ...serviceFiles(now)],
-      commands: [watch.unload(now.label), ...watch.reload(before)],
-    };
-    await watchTrial(dataDir, watch, { seconds: options.trialSeconds, restore });
-    await moved.retire();
-  };
-}
-
-/**
- * After the run let the folder go: moves the whole data folder into the
- * kept app's own, then has the background start that copy there, under its
- * label, and the agent before it goes last, which ends this run's process.
- * Anything short of a move leaves both folders as they were and takes the
- * kept copy away, so the background starts this app's run again.
- */
-async function moveThenHandOver(
-  options: UpdateHereOptions & {
-    background: { context: BackgroundContext; env: Readonly<Record<string, string>> };
-  },
-  at: { from: string; to: string; old: string; kept: string; spelling: Spelling },
-): Promise<void> {
-  const { context, env } = options.background;
-  const log = options.log ?? (() => {});
-  const { runMove } = await import("../folderMove/move");
-  const outcome = await runMove(
-    { from: at.from, to: at.to },
-    options.moveDeps ?? {
-      platform: hostPlatform(),
-      claudeConfigDir: defaultClaudeConfigDir(),
-      hostname: hostname(),
-    },
-  );
-  if (outcome.kind !== "moved") {
-    log(
-      `could not move the work into ${at.to}, so nothing changed: ${outcome.kind === "refused" ? outcome.refusal.reason : outcome.kind}`,
-    );
-    rmSync(at.kept, { recursive: true, force: true });
-    return;
-  }
-  const work = join(at.to, basename(options.dataDir));
-  const app = join(work, "app", basename(at.kept));
-  const launcher = fetchedLauncher(app);
-  const moved = launcher
-    ? await moveInBackground(
-        { ...context, dataDir: work, spelling: at.spelling },
-        { label: workLabelOf(at.spelling, context.flavor), launcher, env, app },
-      ).catch(() => null)
-    : null;
-  if (!moved || moved.state === "failed") {
-    // The agent before it names the folder that moved: from its next load
-    // it starts the kept copy here, whose run hands it to that app's label.
-    const before = readInstalled(work).service;
-    if (before && launcher)
-      rewriteInBackground({ ...context, dataDir: work }, before, { launcher, env, app });
-    log(`moved the work into ${at.to}, but could not start it in the background there`);
-    return;
-  }
-  rmSync(join(work, "app", basename(at.old)), { recursive: true, force: true });
-  await moved.retire();
 }
 
 /**

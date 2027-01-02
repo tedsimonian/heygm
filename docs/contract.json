@@ -237169,11 +237169,11 @@
                 },
                 "from": {
                   "type": "string",
-                  "pattern": "^refs\\/(heads|heygm\\/kept|fm3000\\/kept)\\/[A-Za-z0-9_/-]+$"
+                  "pattern": "^refs\\/(heads|heygm\\/kept)\\/[A-Za-z0-9_/-]+$"
                 },
                 "to": {
                   "type": "string",
-                  "pattern": "^refs\\/(heygm|fm3000)\\/sources\\/[A-Za-z0-9_-]+$"
+                  "pattern": "^refs\\/heygm\\/sources\\/[A-Za-z0-9_-]+$"
                 },
                 "sha": {
                   "type": "string",
