@@ -2,6 +2,78 @@
 
 Every version of HeyGM, newest first.
 
+## 0.5.0 (2027-01-02)
+
+### New
+
+- **See what you are changing, big**: Editors put the thing you picked on a big stage, in your game's own art, with the rest in a row under it and its numbers beside it. When your game opens as a page, the running game takes the picture's place. Change a number, press Play with your changes, and feel it before you save.
+
+### Fixed
+
+- **Sliders fill the right way in right-to-left languages**: In Arabic and other languages read from right to left, a slider's color now ends at its handle.
+
+## 0.4.1 (2027-01-02)
+
+### Better
+
+- **Your own checks can ask for HeyGM's Careful record**: On GitHub, a check in your project can name heygm-careful-record. HeyGM then ends a reviewed pull request's description with a hidden line: the version, and that review, testing and documents were completed there. Without such a check, nothing is added. HeyGM no longer writes the lines of another tool, no-mistakes.
+
+### Fixed
+
+- **Warns before a Linux computer runs out of memory**: When a Linux computer has little memory left, your GM now hears about it and can steer the work, as on a Mac, and Activity says so. With System resource scheduler on, new heavy runs on that computer wait until memory is free again. Before, HeyGM said nothing on Linux, and the first heavy run in line started however little memory was left.
+- **A task that could not start keeps its cards**: When your GM had put a card on a task before it started, and that start failed or went back in line, the card, your replies on it and your answer were deleted. They now stay with the task.
+- **Letters beyond English stay whole on Windows**: A command a helper runs on Windows, such as a progress note, now keeps Polish, Cyrillic and Chinese letters. Before, those letters lost their marks or turned into a replacement sign before the task saved them.
+- **Cleaning up a project’s Git folder keeps the last copy of your work**: After a fetch, HeyGM packs a project’s loose Git files together so the folder stays small. When another Git cleanup in the same project stopped or failed meanwhile, commits that were not packed yet could be lost. HeyGM now removes a file only once a finished pack it wrote and read back holds it, and packs nothing while it sees another cleanup there. Starting and closing tasks in a large project no longer waits for that cleanup.
+
+## 0.4.0 (2027-01-02)
+
+### New
+
+- **See how to send an update to each store**: Once your game is out, New Game+ on the Roadmap shows the steps for each of your stores: try the update yourself, send it to players, post the patch notes, and go back if it breaks something. A button opens the store's own page for most steps. You send every update yourself.
+
+## 0.3.4 (2027-01-02)
+
+### Better
+
+- **Branches for new jobs start with heygm/**: When a helper starts a job, HeyGM makes a branch for it in your game's repository. Its name now starts with heygm/, such as heygm/add-loot-drops. Jobs that already have a branch keep their name.
+
+### Fixed
+
+- **The small preview of a job shows its words whole**: Point at a helper and a small preview of its job opens. Beside a long AI model name or a long branch name, the word Difficulty and the checks' time could be cut off. Now they show whole.
+
+## 0.3.3 (2027-01-02)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.3.2 (2027-01-02)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.3.1 (2027-01-02)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.3.0 (2027-01-01)
+
+### New
+
+- **See how well each round of building went**: When a round of building ends, a card on the Roadmap shows how many parts passed the first time, what the judge sent back and what a finished part cost, beside the round before. It also names one thing to fix. Press Add the check, and a helper adds a check that catches the same mistake by itself next time. The numbers of every round are in Settings, AI and spending, under All the numbers.
+
+### Fixed
+
+- **Reset on Windows leaves your own project folders alone**: On a Windows PC, Reset HeyGM now keeps every file of a project you added from your own folder. Before, finishing the reset could empty that folder, even work you had not saved anywhere else.
+- **A Windows PC that runs work keeps up with your instructions, skills and hooks**: When you change your own instructions, skills or hooks, a Windows PC that runs work for your GM now takes the change, also when files of its saved copy went missing. A PC in that state puts itself right the next time it connects.
+- **Secrets after a space are hidden in what a helper shows**: A password, token or key that a command takes as a separate word, such as the value after --api-key, is now hidden on the task, as it already was after an equals sign. So are the next entry of a quoted list and the password inside a connection address. A helper’s report is kept with its secrets hidden too. The saved conversation file still holds what a command printed, so replace a secret that was printed.
+- **Keys from your other tools no longer add AI models**: When your computer has a key such as OPENAI_API_KEY or GEMINI_API_KEY set for another tool, your accounts and your GM now use only the providers you signed in to or defined in models.json. Before, your GM could pick one of those models by itself and run on that key. A GM already on such a model moves to one of your own at its next start.
+- **Every card button that discards a task asks first**: A button that would end a task without merging now reads Discard and asks you to confirm before anything happens, on every card. A card can no longer send your answers, or your Not now, into a discard.
+- **Your yes for one change no longer brings in another**: When a helper moved a change you had approved onto another task’s work, your yes could move with it, even if you had never approved that other work. Both could then merge. Your yes now moves only onto work already approved for the same branch.
+
+## 0.2.0 (2027-01-01)
+
+### Better
+
+- **Version numbers are short and plain**: A version is now three numbers, such as 0.2.0, with nothing after them. Everything below 1.0 is a beta. The page of each version on GitHub starts with what is new.
+
 ## 0.2.0-beta.22 (2026-12-29)
 
 ### Fixed
