@@ -1,10 +1,19 @@
-import { cpSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
 import { expectClearOf, within } from "./layout";
+import { encodePng } from "./pictureFixtures";
 import { heldHelper } from "./scenarios/heldHelper";
 import { setThemeViaSettings } from "./theme";
 import { pressKey } from "./windowKeys";
@@ -23,6 +32,7 @@ import { pressKey } from "./windowKeys";
  * - Shared resources: none; its own userData and HOME.
  */
 const web = resolve(import.meta.dirname, "../fixtures/playtest/web");
+const godotGame = resolve(import.meta.dirname, "../fixtures/playtest/godot");
 const shots = process.env.HEYGM_GAME_DIARY_SHOTS;
 /** Other games to show, for pictures a person looks at: folders, by commas. */
 const [first = web, second = web] = process.env.HEYGM_GAME_DIARY_GAMES?.split(",") ?? [];
@@ -157,3 +167,85 @@ test("the studio shows a game while it is built, and it can be played early", as
     await launched.close();
   }
 });
+
+/**
+ * - Promised result: a game made with an engine gets its pictures too, from
+ *   the engine itself, and the helper's files stay as they are.
+ * - Data: a small Godot game. A stand-in for Godot draws the pictures, unless
+ *   HEYGM_TRY_GODOT names the folder of a real one.
+ */
+test("a game made with Godot gets its pictures from the engine", async () => {
+  test.skip(
+    process.platform === "win32",
+    "The stand-in engine is a script only Linux and Mac run.",
+  );
+  test.setTimeout(180_000);
+  const launched = await launchApp({
+    withMockProvider: true,
+    scenarios: [heldHelper],
+    lists: "new-profile",
+  });
+  const { page, userDataDir } = launched;
+  const fact = page.locator('[data-fact="game"]');
+  const screen = page.locator('[data-studio-tray="game"] [data-game-shot]');
+  try {
+    const engine = process.env.HEYGM_TRY_GODOT ?? godotStandIn(join(userDataDir, "godot"));
+    const taskId = await page.evaluate(async (folder) => {
+      const { repo } = await window.heygm.repos.setup({ kind: "init", name: "moth-lantern" });
+      await window.heygm.playtest.place("godot", folder);
+      await window.heygm.game.start(repo.id, { name: "Moth Lantern", way: "idea" });
+      await window.heygm.game.change(repo.id, { set: { engine: { kind: "listed", id: "godot" } } });
+      await window.heygm.game.change(repo.id, { step: { id: "idea", to: "passed" } });
+      return (await window.heygm.game.firstVersion(repo.id)).taskId;
+    }, engine);
+    const copy = join(userDataDir, "worktrees", taskId);
+    await expect.poll(() => existsSync(copy), { timeout: 30_000 }).toBe(true);
+    // The line says from the start that a picture will come.
+    await expect(fact).toHaveText(m.gameDiaryBuilding());
+    await expect.poll(() => launched.mockProvider?.heldRequests()).toBe(1);
+    const asked = launched.mockProvider?.requests();
+
+    cpSync(godotGame, copy, { recursive: true });
+    const files = readdirSync(copy).sort();
+    await expect(fact).toHaveText(m.gameDiaryRuns(), { timeout: 60_000 });
+    await fact.click();
+    await expect(screen.locator("img")).toBeVisible();
+    await picture(page, "8-godot");
+    const before = await screen.getAttribute("data-game-shot");
+    const code = join(copy, "main.gd");
+    writeFileSync(code, readFileSync(code, "utf8").replace("LANTERNS := 3", "LANTERNS := 4"));
+    await expect(screen).not.toHaveAttribute("data-game-shot", before ?? "", { timeout: 90_000 });
+    await picture(page, "9-godot-newer");
+
+    expect(readdirSync(copy).sort()).toEqual(files);
+    expect(launched.mockProvider?.requests()).toBe(asked);
+  } finally {
+    await launched.close();
+  }
+});
+
+/** Answers as Godot does, with one more bright stripe for each lantern in the game's code. */
+function godotStandIn(folder: string): string {
+  const program = join(folder, "godot");
+  mkdirSync(folder, { recursive: true });
+  for (const lanterns of [3, 4])
+    writeFileSync(
+      join(folder, `${lanterns}.png`),
+      encodePng(960, 540, (x) =>
+        x % 200 < 40 && x < lanterns * 200 ? [255, 200, 100] : [20, 16, 40],
+      ),
+    );
+  writeFileSync(
+    program,
+    `#!/usr/bin/env node
+const { copyFileSync, readFileSync } = require("node:fs");
+if (process.argv.includes("--version")) console.log("4.5.stable.stand-in");
+else if (!process.argv.includes("--import")) {
+  const [, lanterns] = /LANTERNS := (\\d)/.exec(readFileSync("main.gd", "utf8"));
+  copyFileSync(\`\${__dirname}/\${lanterns}.png\`, "heygm-last.png");
+}
+`,
+  );
+  chmodSync(program, 0o755);
+  return folder;
+}

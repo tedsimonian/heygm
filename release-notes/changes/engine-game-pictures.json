@@ -1,0 +1,16 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "engine-game-pictures",
+      "kind": "feature",
+      "area": "other",
+      "title": "Watch your Godot or Unity game grow",
+      "body": "While helpers build your game, HeyGM now takes pictures of it in Godot and Unity too, not only of games that open in a browser. A script inside the engine takes them, so they use no AI and no tokens, and your files and saved games stay untouched.",
+      "noPicture": "It is the page people know from browser games, with another game in it.",
+      "noDocsSite": "The website does not say which games get pictures while they are built.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

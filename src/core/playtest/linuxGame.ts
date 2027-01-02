@@ -79,7 +79,8 @@ function ended(child: ChildProcess, ms: number): Promise<void> {
   });
 }
 
-async function openScreen(size: { width: number; height: number }) {
+/** A hidden screen of its own; end its `child` when done. */
+export async function openScreen(size: { width: number; height: number }) {
   // i18n-exempt: the report, served to the studio (docs/playtest.md)
   const program = await findProgram("Xvfb");
   if (!program)

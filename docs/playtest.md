@@ -8,6 +8,7 @@ A game with no map is only watched there (`Playtests.watch`; `docs/game-map.md`,
 ## Permission
 
 Nothing is looked for and no game is played before the person says yes.
+The picture diary also opens HeyGM's own copy of a Godot or Unity game with the engine the person let the app look for (`docs/game-path.md`, "Pictures of an engine's game").
 Two things open a web game's page without that question: the picture diary (`docs/game-path.md`, "The picture diary") and the basic check of a game with no map (`Playtests.watch`).
 Both use the hidden page, which is silent, takes no window, keyboard or mouse from the person and reaches only the game's own files, and the basic check presses no key.
 A question for each version of each small job would teach the person to press yes without reading.

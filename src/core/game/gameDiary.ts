@@ -6,6 +6,7 @@ import { changedPart, encodePng, type Picture } from "../playtest/picture";
 import { type Repeat, restClock } from "../restClock";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
+import { type EnginePictures, PICTURE_EVERY_MS } from "./enginePictures/enginePictures";
 import { pictureOf } from "./gamePicture";
 import { pageIn } from "./gamePlay";
 
@@ -22,6 +23,13 @@ const SAME = 0.005;
 const GAME_FILE =
   /\.(html?|css|m?js|json|wasm|png|jpe?g|webp|gif|svg|wav|mp3|ogg|m4a|woff2?|ttf|pck|data)$/i;
 
+/** What an engine's game is made of, its code included, since the engine reads it as it stands. */
+const ENGINE_FILE =
+  /\.(gd|cs|tscn|scn|tres|res|godot|gdshader|unity|prefab|asset|mat|shader|hlsl|inputactions|asmdef|json|txt|csv|png|jpe?g|webp|svg|tga|psd|wav|mp3|ogg|ttf|otf|glb|gltf|fbx|obj|blend)$/i;
+/** What an engine makes for itself. */
+// i18n-exempt: folder names
+const ENGINE_MADE = new Set(["Library", "Temp", "Obj", "obj", "Logs", "UserSettings", "Build"]);
+
 type Shot = { id: number; at: number; picture: Picture; png: Buffer };
 type Watched = {
   repoId: string | null;
@@ -36,10 +44,21 @@ type Watched = {
   shots: Shot[];
 };
 
+type Pictured = {
+  folder: string;
+  madeOf: RegExp;
+  /** The least time between two tries. */
+  every: number;
+  /** Not waited for, and only one at a time. */
+  slow: boolean;
+  picture: (taskId: string) => Promise<Picture | null>;
+};
+
 type DiaryOptions = {
   tasks: Pick<TaskService, "listActive" | "onChange">;
   repoPath: (repoId: string) => string | undefined;
   pages: HostPlaytestPages | undefined;
+  engines?: Pick<EnginePictures, "gameIn" | "take" | "forget" | "dispose" | "opens">;
   changed: (diaries: GameDiary[]) => void;
   now?: () => number;
   every?: Repeat;
@@ -49,14 +68,17 @@ type DiaryOptions = {
 
 /**
  * The picture diary (docs/game-path.md, "The picture diary"): while a job on
- * this computer builds a web game, a picture each time its files changed and
- * the game runs. It spends no tokens and tells no helper anything. The
- * pictures live as long as the job is open and the app runs.
+ * this computer builds a game, a picture each time its files changed and the
+ * game runs: in a hidden page, or through the engine it is made with. It
+ * spends no tokens and tells no helper anything. The pictures live as long as
+ * the job is open and the app runs.
  */
 export class GameDiaries {
   private readonly watched = new Map<string, Watched>();
   private jobs: TaskRecord[] | null = null;
   private looking = false;
+  /** The one engine at work on a picture; a second would slow the helpers down. */
+  private taking: Promise<void> | null = null;
   private lastId = 0;
   private readonly stops: (() => void)[];
 
@@ -82,27 +104,31 @@ export class GameDiaries {
     return shot ? shot.png.toString("base64") : null;
   }
 
-  /** The job makes a first version that opens in a browser, so the person may look forward to a picture. */
-  expect(taskId: string, repoId: string): void {
-    if (!this.options.pages) return;
+  /** The job makes a first version that can be pictured here, so the person may look forward to it. */
+  async expect(taskId: string, repoId: string, engine?: string): Promise<void> {
+    if (engine ? !(await this.options.engines?.opens(engine)) : !this.options.pages) return;
     this.watch(taskId, repoId).expected = true;
     this.tell();
   }
 
   dispose(): void {
     for (const stop of this.stops) stop();
+    this.options.engines?.dispose();
   }
 
   /** One look at every open job; a look that still runs is never joined by another. */
   async look(): Promise<void> {
-    if (this.looking || !this.options.pages) return;
+    if (this.looking) return;
     this.looking = true;
     try {
       this.jobs ??= this.options.tasks.listActive().filter((task) => !task.deviceId);
       const jobs = this.jobs;
       const open = new Set(jobs.map(({ id }) => id));
       const gone = [...this.watched.keys()].filter((id) => !open.has(id));
-      for (const id of gone) this.watched.delete(id);
+      for (const id of gone) {
+        this.watched.delete(id);
+        void this.options.engines?.forget(id);
+      }
       if (gone.length > 0) this.tell();
       for (const job of jobs) if (job.worktreeDir) await this.lookAt(job).catch(() => {});
     } finally {
@@ -125,24 +151,57 @@ export class GameDiaries {
     watched.running = running;
     if (stopped && watched.seen === watched.tried) return;
 
-    const page = await pageIn(job.worktreeDir);
-    if (!page) return;
-    const folder = dirname(page.path);
-    const files = await filesOf(folder);
+    const game = await this.gameIn(job.worktreeDir);
+    if (!game) return;
+    const files = await filesOf(game);
     if (watched.seen === null) {
       const home = job.repoId ? this.options.repoPath(job.repoId) : undefined;
       // A game that was there before this job is no news until the job changes it.
-      if (home && (await pageIn(home))) watched.tried = files;
+      if (home && (await this.gameIn(home))) watched.tried = files;
     }
     const settled = watched.seen === files;
     watched.seen = files;
     if (!settled || files === watched.tried) return;
-    if (watched.triedAt > 0 && this.now() - watched.triedAt < TRY_EVERY_MS) return;
+    if (watched.triedAt > 0 && this.now() - watched.triedAt < game.every) return;
+    if (game.slow && this.taking) return;
     watched.tried = files;
     watched.triedAt = this.now();
-    const pages = this.options.pages;
-    const picture = pages && (await (this.options.picture ?? pictureOf)(pages, folder));
-    if (picture && this.watched.get(job.id) === watched) this.keep(watched, picture);
+    const taken = game.picture(job.id).then((picture) => {
+      if (picture && this.watched.get(job.id) === watched) this.keep(watched, picture);
+    });
+    if (!game.slow) return taken;
+    // An engine may need minutes, and other jobs are looked at meanwhile.
+    this.taking = taken
+      .catch(() => {})
+      .then(() => {
+        watched.triedAt = this.now();
+        this.taking = null;
+      });
+  }
+
+  /** What a picture can be taken of: a page a browser opens, or else a game an engine here opens. */
+  private async gameIn(workingCopy: string): Promise<Pictured | null> {
+    const { pages, engines } = this.options;
+    const page = pages && (await pageIn(workingCopy));
+    if (page) {
+      const folder = dirname(page.path);
+      return {
+        folder,
+        madeOf: GAME_FILE,
+        every: TRY_EVERY_MS,
+        slow: false,
+        picture: () => (this.options.picture ?? pictureOf)(pages, folder),
+      };
+    }
+    const game = await engines?.gameIn(workingCopy);
+    if (!engines || !game) return null;
+    return {
+      folder: game.folder,
+      madeOf: ENGINE_FILE,
+      every: PICTURE_EVERY_MS[game.engine],
+      slow: true,
+      picture: (taskId) => engines.take(taskId, game),
+    };
   }
 
   private keep({ shots }: Watched, picture: Picture): void {
@@ -185,15 +244,16 @@ export class GameDiaries {
 }
 
 /** Every game file's place, size and time in one text, without reading the files. */
-async function filesOf(folder: string): Promise<string> {
+async function filesOf({ folder, madeOf }: Pick<Pictured, "folder" | "madeOf">): Promise<string> {
   const found: string[] = [];
   const walk = async (inside: string): Promise<void> => {
     for (const entry of await readdir(join(folder, inside), { withFileTypes: true })) {
       if (found.length >= FILES_READ) return;
       if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
+      if (madeOf === ENGINE_FILE && ENGINE_MADE.has(entry.name)) continue;
       const path = join(inside, entry.name);
       if (entry.isDirectory()) await walk(path);
-      else if (entry.isFile() && GAME_FILE.test(entry.name)) {
+      else if (entry.isFile() && madeOf.test(entry.name)) {
         const { size, mtimeMs } = await stat(join(folder, path));
         found.push(`${path} ${size} ${mtimeMs}`);
       }

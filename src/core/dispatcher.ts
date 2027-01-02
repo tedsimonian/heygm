@@ -563,9 +563,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         ...firstVersionTask({ name: journey.name, folder, genre: journey.answers.genre }),
         repoId,
       });
-      // A game made with an engine has no page to take a picture of.
-      if ((journey.answers.engine ?? { kind: "none" }).kind === "none")
-        services.gameDiaries.expect(taskId, repoId);
+      const { engine } = journey.answers;
+      await services.gameDiaries.expect(
+        taskId,
+        repoId,
+        engine?.kind === "listed" ? engine.id : engine?.kind === "other" ? engine.name : undefined,
+      );
       return { taskId };
     },
     "gm:game:small-change": async (repoId, words) => {

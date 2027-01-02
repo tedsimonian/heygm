@@ -1,3 +1,4 @@
+import type { EngineHere } from "@shared/engines";
 import { noteEnd } from "@shared/game/players";
 import { saidLine } from "@shared/i18n/said";
 import type { CoreEventSink } from "../events";
@@ -9,6 +10,7 @@ import type { HomeQuestionOptions } from "../session/homeQuestionTurns";
 import { CostLimitStore } from "../storage/costLimitStore";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
+import { EnginePictures } from "./enginePictures/enginePictures";
 import { FreshChoices } from "./freshChoices";
 import { gameBills } from "./gameBills";
 import { GameDiaries } from "./gameDiary";
@@ -34,6 +36,7 @@ export function startHomeGames({
   note,
   paths,
   judges,
+  engines,
   ...notebook
 }: {
   host: Pick<HostCapabilities, "openExternal" | "playtestPages">;
@@ -47,7 +50,12 @@ export function startHomeGames({
   note: (line: ReturnType<typeof saidLine>) => void;
   /** Whether the person lets a judge read each version. */
   judges: JudgeAsker["on"];
-  paths: Pick<AppPaths, "gameMemoryFile" | "keepBuildingFile" | "gameRoundsFile">;
+  paths: Pick<
+    AppPaths,
+    "gameMemoryFile" | "keepBuildingFile" | "gameRoundsFile" | "gamePicturesDir"
+  >;
+  /** The engines on this computer, once the person let the app look for them. */
+  engines: () => Promise<readonly EngineHere[]>;
 } & Pick<Parameters<typeof homeGameNotebook>[0], "db" | "tell" | "now">) {
   const gamePlay = new GamePlay({
     // A copy someone is still writing in is not ready to play.
@@ -73,6 +81,7 @@ export function startHomeGames({
     tasks,
     repoPath: (repoId) => repos.get(repoId)?.path,
     pages: host.playtestPages,
+    engines: new EnginePictures({ folder: paths.gamePicturesDir, engines }),
     changed: (diaries) => emit("gm:game:diaries-changed", diaries),
   });
   const gameNotebook = homeGameNotebook({ ...notebook, repos, tasks });

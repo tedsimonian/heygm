@@ -800,6 +800,10 @@ async function buildServices(
     now: ticker.now,
     tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
     judges: () => playtests.judges(),
+    engines: async () => {
+      await playtests.ready();
+      return playtests.view().engines;
+    },
     studio: () => supervisor,
     note: (line) => broadcastEvent({ type: "gm_note", ...line }),
     questions: {

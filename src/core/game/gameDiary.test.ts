@@ -30,7 +30,25 @@ const painted = (shade: number): Picture => ({
   rgb: Buffer.alloc(12, shade),
 });
 
-function diary(over: Partial<TaskRecord> = {}) {
+/** An engine that holds its picture back until the test lets it go. */
+function engineStandIn() {
+  const waits: ((picture: Picture | null) => void)[] = [];
+  const forgotten: string[] = [];
+  const engines: NonNullable<ConstructorParameters<typeof GameDiaries>[0]["engines"]> = {
+    opens: async (engine) => engine === "godot",
+    gameIn: async (folder) =>
+      folder.endsWith("copy") ? { engine: "godot", program: "godot", folder } : null,
+    take: () => new Promise((done) => waits.push(done)),
+    forget: async (id) => void forgotten.push(id),
+    dispose: () => {},
+  };
+  return { engines, waits, forgotten };
+}
+
+function diary(
+  over: Partial<TaskRecord> = {},
+  engines?: ReturnType<typeof engineStandIn>["engines"],
+) {
   const job = {
     id: "job",
     repoId: "ferry",
@@ -54,6 +72,7 @@ function diary(over: Partial<TaskRecord> = {}) {
     },
     repoPath: () => join(root, "project"),
     pages: {} as HostPlaytestPages,
+    ...(engines ? { engines } : {}),
     changed: (view) => heard.push(view),
     now: () => clock,
     every: () => () => {},
@@ -157,7 +176,7 @@ describe("the picture diary", () => {
 
   it("announces a first version before its first picture, counting from the answers", async () => {
     const { diaries, pass, set, heard } = diary({ activity: "idle" });
-    diaries.expect("job", "ferry");
+    await diaries.expect("job", "ferry");
     const asked = clock;
     expect(heard.at(-1)).toEqual([{ taskId: "job", repoId: "ferry", since: asked, shots: [] }]);
     await pass(300);
@@ -191,5 +210,35 @@ describe("the picture diary", () => {
     const { pass, photographed } = diary({ deviceId: "laptop" });
     await pass(30);
     expect(photographed).toEqual([]);
+  });
+
+  it("asks the engine for the picture of a game with no page, one at a time", async () => {
+    const { engines, waits, forgotten } = engineStandIn();
+    const { diaries, pass, set } = diary({}, engines);
+    await put("copy/project.godot");
+    await put("copy/main.gd", "one");
+    await pass(60);
+    await put("copy/main.gd", "two");
+    await pass(60);
+    expect(waits).toHaveLength(1);
+    waits[0]?.(painted(70));
+    await pass(60);
+    expect(diaries.view()[0]?.shots).toHaveLength(1);
+    // The change that came meanwhile gets its own.
+    expect(waits).toHaveLength(2);
+    set("closed");
+    await pass(5);
+    expect(forgotten).toEqual(["job"]);
+    waits[1]?.(painted(90));
+    await pass(5);
+    expect(diaries.view()).toEqual([]);
+  });
+
+  it("says a picture will come only when this computer can take one", async () => {
+    const { diaries } = diary({}, engineStandIn().engines);
+    await diaries.expect("job", "ferry", "gamemaker");
+    expect(diaries.view()).toEqual([]);
+    await diaries.expect("job", "ferry", "godot");
+    expect(diaries.view()).toHaveLength(1);
   });
 });

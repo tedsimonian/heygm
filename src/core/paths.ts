@@ -62,6 +62,8 @@ export type AppPaths = {
   keepBuildingFile: string;
   /** How each round of a game's building went, counted when it ended (docs/game-path.md). */
   gameRoundsFile: string;
+  /** HeyGM's own copies of engine games, for their pictures; emptied at each start (docs/game-path.md). */
+  gamePicturesDir: string;
   /** Where each game's player messages come from, and how far each place was read (docs/game-path.md). */
   playerMailFile: string;
   /**
@@ -243,6 +245,7 @@ export function appPathsFor(userData: string): AppPaths {
     gameMemoryFile: join(userData, "game-memory.json"),
     keepBuildingFile: join(userData, "keep-building.json"),
     gameRoundsFile: join(userData, "game-rounds.json"),
+    gamePicturesDir: join(userData, "game-pictures"),
     playerMailFile: join(userData, "player-messages.json"),
     freezeRecordPath: join(userData, "freezes.jsonl"),
     freezeTallyPath: join(userData, "freeze-tally.json"),

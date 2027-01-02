@@ -382,8 +382,25 @@ No helper is told, and the page that starts the first version says nothing about
 - A game that was there before the job is no news until the job changes it.
 - The pictures live in memory until the job closes or the app does; after a restart the next picture comes at once for a first version, and with the next change for any other job.
 
-Limits: a game made with an engine gets pictures only once a build that a browser opens stands in `dist` or `game`, because starting its program would take the person's own screen.
-A game that loads parts from the internet gets none, because the hidden page reaches only the game's own files.
+#### Pictures of an engine's game
+
+A Godot or Unity game with no page to open gets its pictures from its engine, also without a model and without a token (`src/core/game/enginePictures/`).
+The engine must be one the person let HeyGM look for (`docs/playtest.md`, "The engine check").
+
+- HeyGM copies the game's changed files to `game-pictures` in its own data and opens that copy, so a picture never holds up a helper, changes the game or touches the person's saved games.
+  The copy goes when the job closes, and at the next start of the app.
+- A script in the copy (`scripts.ts`) saves a picture of the title, presses start the way a player tries first, saves another and closes the game.
+- Godot plays the game in a window that lies outside the screen and never takes the keyboard; on Linux it gets a hidden screen of its own.
+  Tries are at least 30 seconds apart.
+- Unity plays the game in batch mode, which opens no window, and presses the highest button, since a script cannot press keys there.
+  Each picture opens the whole editor, so tries are at least two minutes apart, and the first one reads in every file of the game.
+- One engine is at work on a picture at a time.
+- A game whose code breaks gives no picture.
+
+Limits: some games get pictures only once a build that a browser opens stands in `dist` or `game`.
+They are Godot games in C# or for a version before 4.3, Unity games whose version is not installed, games over 2 GB and games of every other engine.
+A menu made with Unity's UI Toolkit is missing from its pictures.
+A web game that loads parts from the internet gets none, because the hidden page reaches only the game's own files.
 A job on another computer gets none.
 
 ## A small change
