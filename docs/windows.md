@@ -275,7 +275,10 @@ with its Git removed and no Claude Code,
 on a pull request that touches the setup screens or what they run.
 Nothing in it is pretended: the packaged app's own buttons download and run Git for Windows' and Claude Code's real installers (`tests/windows/first-setup-windows.spec.ts`).
 It reads the bar as it fills, starts the app a second time, then starts it with no way to the network, and keeps a picture of each step in the `windows-first-setup` artifact.
-Then `scripts/windows-icons.ps1` installs HeyGM and compares the icon of the installer, the installed program, the Start menu entry and the window of a run from source with `packaging/build/icon.ico`, and keeps pictures of the taskbar.
+Then `scripts/windows-icons.ps1` installs HeyGM and compares the icon of the installer,
+the installed program,
+the Start menu entry and the window of a run from source with `packaging/build/icon.ico`,
+and keeps pictures of the taskbar.
 It signs in to nothing, so a real answer from an AI is tried by hand on a PC with a subscription.
 
 ## The checks
