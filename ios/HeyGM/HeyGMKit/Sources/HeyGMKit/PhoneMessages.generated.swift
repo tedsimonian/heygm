@@ -2797,7 +2797,8 @@ public enum PhoneMessages {
     public static func `gameAfterWholeSub`() -> String { PhoneWords.format("gameAfterWholeSub", []) }
     public static func `gameAndroidNote`() -> String { PhoneWords.format("gameAndroidNote", []) }
     public static func `gameAnother`() -> String { PhoneWords.format("gameAnother", []) }
-    public static func `gameAnswersMore`(`count`: String) -> String { PhoneWords.format("gameAnswersMore", [`count`]) }
+    public static func `gameAnswersAll`() -> String { PhoneWords.format("gameAnswersAll", []) }
+    public static func `gameAnswersOpen`() -> String { PhoneWords.format("gameAnswersOpen", []) }
     public static func `gameAnswersTitle`() -> String { PhoneWords.format("gameAnswersTitle", []) }
     public static func `gameArtistFree`() -> String { PhoneWords.format("gameArtistFree", []) }
     public static func `gameArtistHave`() -> String { PhoneWords.format("gameArtistHave", []) }
@@ -3005,7 +3006,12 @@ public enum PhoneMessages {
     public static func `gameGenreStrategy3d`() -> String { PhoneWords.format("gameGenreStrategy3d", []) }
     public static func `gameGenreTitle`() -> String { PhoneWords.format("gameGenreTitle", []) }
     public static func `gameGenreWhy`() -> String { PhoneWords.format("gameGenreWhy", []) }
+    public static func `gameGoNext`(`step`: String) -> String { PhoneWords.format("gameGoNext", [`step`]) }
     public static func `gameGoOn`(`step`: String) -> String { PhoneWords.format("gameGoOn", [`step`]) }
+    public static func `gameGoOpen`() -> String { PhoneWords.format("gameGoOpen", []) }
+    public static func `gameGoSee`() -> String { PhoneWords.format("gameGoSee", []) }
+    public static func `gameGoShow`() -> String { PhoneWords.format("gameGoShow", []) }
+    public static func `gameGoTry`() -> String { PhoneWords.format("gameGoTry", []) }
     public static func `gameGuideChecked`(`date`: String) -> String { PhoneWords.format("gameGuideChecked", [`date`]) }
     public static func `gameGuideConsole`() -> String { PhoneWords.format("gameGuideConsole", []) }
     public static func `gameGuideCut`() -> String { PhoneWords.format("gameGuideCut", []) }
@@ -3356,7 +3362,6 @@ public enum PhoneMessages {
     public static func `gameReleasedSay`() -> String { PhoneWords.format("gameReleasedSay", []) }
     public static func `gameReleasedTitle`() -> String { PhoneWords.format("gameReleasedTitle", []) }
     public static func `gameReleasedWhy`() -> String { PhoneWords.format("gameReleasedWhy", []) }
-    public static func `gameResume`(`name`: String) -> String { PhoneWords.format("gameResume", [`name`]) }
     public static func `gameRetryHint`() -> String { PhoneWords.format("gameRetryHint", []) }
     public static func `gameRetryTitle`() -> String { PhoneWords.format("gameRetryTitle", []) }
     public static func `gameRetryWhy`() -> String { PhoneWords.format("gameRetryWhy", []) }
@@ -15240,7 +15245,8 @@ extension PhoneWords {
         "gameAfterWholeSub": [],
         "gameAndroidNote": [],
         "gameAnother": [],
-        "gameAnswersMore": ["count"],
+        "gameAnswersAll": [],
+        "gameAnswersOpen": [],
         "gameAnswersTitle": [],
         "gameArtistFree": [],
         "gameArtistHave": [],
@@ -15448,7 +15454,12 @@ extension PhoneWords {
         "gameGenreStrategy3d": [],
         "gameGenreTitle": [],
         "gameGenreWhy": [],
+        "gameGoNext": ["step"],
         "gameGoOn": ["step"],
+        "gameGoOpen": [],
+        "gameGoSee": [],
+        "gameGoShow": [],
+        "gameGoTry": [],
         "gameGuideChecked": ["date"],
         "gameGuideConsole": [],
         "gameGuideCut": [],
@@ -15799,7 +15810,6 @@ extension PhoneWords {
         "gameReleasedSay": [],
         "gameReleasedTitle": [],
         "gameReleasedWhy": [],
-        "gameResume": ["name"],
         "gameRetryHint": [],
         "gameRetryTitle": [],
         "gameRetryWhy": [],

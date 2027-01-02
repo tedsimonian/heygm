@@ -2791,7 +2791,8 @@ gameAfterWhole
 gameAfterWholeSub		
 gameAndroidNote		
 gameAnother		
-gameAnswersMore	count	
+gameAnswersAll		
+gameAnswersOpen		
 gameAnswersTitle		
 gameArtistFree		
 gameArtistHave		
@@ -2999,7 +3000,12 @@ gameGenreStory
 gameGenreStrategy3d		
 gameGenreTitle		
 gameGenreWhy		
+gameGoNext	step	
 gameGoOn	step	
+gameGoOpen		
+gameGoSee		
+gameGoShow		
+gameGoTry		
 gameGuideChecked	date	
 gameGuideConsole		
 gameGuideCut		
@@ -3350,7 +3356,6 @@ gameReleasedAsk
 gameReleasedSay		
 gameReleasedTitle		
 gameReleasedWhy		
-gameResume	name	
 gameRetryHint		
 gameRetryTitle		
 gameRetryWhy		

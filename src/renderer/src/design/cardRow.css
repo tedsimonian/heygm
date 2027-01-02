@@ -1,0 +1,16 @@
+/* Cards that stand side by side (the design skill's readme, "Cards in a row"):
+   one height for the whole row, titles and words at the top, and the buttons on
+   one line at the bottom, whatever each card's words need.
+   The row is `data-card-row`; each child is a card; the last part of a card,
+   its buttons, is `data-card-foot`. */
+[data-card-row] {
+  display: grid;
+  align-items: stretch;
+}
+[data-card-row] > * {
+  display: flex;
+  flex-direction: column;
+}
+[data-card-row] > * > [data-card-foot] {
+  margin-block-start: auto;
+}

@@ -2686,8 +2686,9 @@
 "gameAfterWholeSub" = "Weiter zum Feinschliff";
 "gameAndroidNote" = "Um ein Android-Spiel zu testen, brauchst du einen Android-Emulator, also ein nachgebildetes Handy auf deinem Computer. Ich kann dir später zeigen, wie du ihn einrichtest.";
 "gameAnother" = "Ein weiteres Spiel beginnen";
-"gameAnswersMore" = "Weitere Fragen beantworten (%1$@)";
-"gameAnswersTitle" = "Was du mir erzählt hast";
+"gameAnswersAll" = "Alle beantworten";
+"gameAnswersOpen" = "Noch keine Antwort, also wählt dein GM. Drück auf eine Frage, um selbst zu antworten.";
+"gameAnswersTitle" = "Deine Entscheidungen";
 "gameArtistFree" = "Kostenlose Grafikpakete";
 "gameArtistHave" = "Ich habe schon welche";
 "gameArtistHaveEmpty" = "In diesem Ordner sind keine Dateien. Wähl einen anderen.";
@@ -2892,7 +2893,12 @@
 "gameGenreStrategy3d" = "3D-Strategie oder Aufbau";
 "gameGenreTitle" = "Was für ein Spiel ist es?";
 "gameGenreWhy" = "Was am ehesten passt, reicht.";
+"gameGoNext" = "Nächster Schritt: %1$@";
 "gameGoOn" = "Weiter zu: %1$@";
+"gameGoOpen" = "Roadmap öffnen";
+"gameGoSee" = "Sieh, was gerade entsteht";
+"gameGoShow" = "Du bist dran: Zeig deine Demo";
+"gameGoTry" = "Du bist dran: Spiel den Prototyp";
 "gameGuideChecked" = "Am %1$@ auf den Seiten der Stores gelesen. Stores ändern ihre Regeln, also sieh noch einmal nach, bevor du bezahlst.";
 "gameGuideConsole" = "Jeder Konsolenhersteller zeigt seine Schritte erst, wenn er dich angenommen hat. Frag den GM, wie du dich bewirbst.";
 "gameGuideCut" = "Das behält der Store";
@@ -3242,7 +3248,6 @@
 "gameReleasedSay" = "Mein Spiel ist draußen";
 "gameReleasedTitle" = "Ist dein Spiel draußen?";
 "gameReleasedWhy" = "Die letzten Schritte im Store machst du selbst. Der GM führt dich und veröffentlicht nie für dich.";
-"gameResume" = "%1$@ fortsetzen";
 "gameRetryHint" = "Der Brief weht davon, aber im Garten brennt jetzt ein Licht weniger.";
 "gameRetryTitle" = "Was passiert, wenn man scheitert?";
 "gameRetryWhy" = "Und warum will man es noch einmal versuchen? Überspring das, wenn man in deinem Spiel nicht scheitern kann.";

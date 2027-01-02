@@ -3007,8 +3007,9 @@
     <string name="gameAfterWholeSub">繼續打磨</string>
     <string name="gameAndroidNote">要測試 Android 遊戲，你需要一個 Android 模擬器，也就是電腦上的虛擬手機。我稍後可以教你怎麼設定。</string>
     <string name="gameAnother">再開始一個遊戲</string>
-    <string name="gameAnswersMore">回答更多問題（%1$s）</string>
-    <string name="gameAnswersTitle">你告訴我的內容</string>
+    <string name="gameAnswersAll">全部回答</string>
+    <string name="gameAnswersOpen">還沒有回答，所以由你的 GM 選擇。按一個問題，就能自己回答。</string>
+    <string name="gameAnswersTitle">你的選擇</string>
     <string name="gameArtistFree">免費美術素材包</string>
     <string name="gameArtistHave">我已經有一些</string>
     <string name="gameArtistHaveEmpty">這個資料夾裡沒有檔案。請選另一個。</string>
@@ -3219,7 +3220,12 @@
     <string name="gameGenreStrategy3d">3D 策略或建造</string>
     <string name="gameGenreTitle">這是哪一類遊戲？</string>
     <string name="gameGenreWhy">選最接近的就行。</string>
+    <string name="gameGoNext">下一步：%1$s</string>
     <string name="gameGoOn">前往：%1$s</string>
+    <string name="gameGoOpen">開啟路線圖</string>
+    <string name="gameGoSee">看看正在製作什麼</string>
+    <string name="gameGoShow">輪到你了：展示試玩版</string>
+    <string name="gameGoTry">輪到你了：玩原型</string>
     <string name="gameGuideChecked">%1$s 在商店自己的頁面上讀到。商店會改規則，付款前請再看一次。</string>
     <string name="gameGuideConsole">每家主機廠商只在接受你之後才給你看步驟。問問 GM 怎麼申請。</string>
     <string name="gameGuideCut">商店留下多少</string>
@@ -3572,7 +3578,6 @@
     <string name="gameReleasedSay">我的遊戲發行了</string>
     <string name="gameReleasedTitle">你的遊戲發行了嗎？</string>
     <string name="gameReleasedWhy">商店裡的最後幾步由你自己完成。GM 會引導你，但絕不會替你發行。</string>
-    <string name="gameResume">繼續 %1$s</string>
     <string name="gameRetryHint">信被吹走了，但花園裡的燈也少了一盞。</string>
     <string name="gameRetryTitle">玩家失敗時會發生什麼？</string>
     <string name="gameRetryWhy">他們為什麼會想再試一次？如果你的遊戲不會失敗，可以跳過。</string>

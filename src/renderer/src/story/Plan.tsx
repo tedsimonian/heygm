@@ -6,7 +6,8 @@ import { type ReactNode, useState } from "react";
 import { Button } from "../design";
 import { type AskStart, type AskType, PEOPLE } from "./Ask";
 import { type StoryToolId, useDesk } from "./desk";
-import { nexts } from "./nexts";
+import { KIND_OF_ASK, KIND_OF_PART, KindMark, kindOfPage, type StoryKind } from "./Kind";
+import { type Next, nexts } from "./nexts";
 import { LineCard, PieceCard, type Tied } from "./Pieces";
 import { linesOf, pagesOf, questsOf } from "./pagesOf";
 import { partAbout, partAdd, partWord } from "./partWords";
@@ -72,6 +73,7 @@ export function Plan({ suggestions }: { suggestions: ReactNode }) {
                   size="sm"
                   variant="secondary"
                   data-story-follow=""
+                  data-story-kind="people"
                   aria-pressed={followed === id}
                   onClick={() => setFollowed(followed === id ? null : id)}
                 >
@@ -92,6 +94,7 @@ export function Plan({ suggestions }: { suggestions: ReactNode }) {
                 key={key}
                 type="button"
                 data-story-next={i === 0 ? "first" : ""}
+                data-story-kind={kindOfNext(does, held)}
                 onClick={() => {
                   if ("ask" in does) desk.ask(does.ask);
                   else if ("card" in does) desk.card(does.card);
@@ -116,9 +119,16 @@ export function Plan({ suggestions }: { suggestions: ReactNode }) {
             {cards(quests)}
           </Shelf>
         ) : quests.length > 0 ? (
-          <section data-story-shelf="loose" aria-label={m.storyScenesLoose()}>
+          <section
+            data-story-shelf="loose"
+            data-story-kind="happens"
+            aria-label={m.storyScenesLoose()}
+          >
             <header>
-              <h3>{m.storyScenesLoose()}</h3>
+              <h3>
+                <KindMark kind="happens" />
+                {m.storyScenesLoose()}
+              </h3>
               <p data-story-hint="">{m.storyScenesLooseHint()}</p>
             </header>
             {cards(quests)}
@@ -153,6 +163,12 @@ export function Plan({ suggestions }: { suggestions: ReactNode }) {
   );
 }
 
+/** What a next step is about: what it asks for, or the page it opens. */
+function kindOfNext(does: Next["does"], held: (id: string) => StoryPage | undefined) {
+  if ("ask" in does) return KIND_OF_ASK[does.ask.type];
+  return kindOfPage(held("card" in does ? does.card : does.write)?.draft.kind);
+}
+
 const ADDS: Record<Exclude<StoryPartId, "chapters" | "quests">, AskType> = {
   lore: "lore",
   lines: "line",
@@ -172,9 +188,16 @@ function Shelf({
 }) {
   const { ask } = useDesk();
   return (
-    <section data-story-shelf={part} aria-label={partWord(part)}>
+    <section
+      data-story-shelf={part}
+      data-story-kind={KIND_OF_PART[part]}
+      aria-label={partWord(part)}
+    >
       <header>
-        <h3>{partWord(part)}</h3>
+        <h3>
+          <KindMark kind={KIND_OF_PART[part]} />
+          {partWord(part)}
+        </h3>
         <p data-story-hint="">{partAbout(part)}</p>
       </header>
       {children}
@@ -183,6 +206,7 @@ function Shelf({
         data-story-plus=""
         onClick={() => ask(start ?? { type: ADDS[part as keyof typeof ADDS] })}
       >
+        <KindMark kind={KIND_OF_PART[part]} />
         {partAdd(part)}
       </button>
     </section>
@@ -213,21 +237,30 @@ let unfolded = false;
 export function MoreTools() {
   const { book, tool } = useDesk();
   const count = (test: (page: StoryPage) => boolean) => book.pages.filter(test).length;
-  const tools: { tool: StoryToolId; title: string; about: string; held: number }[] = [
+  const tools: {
+    tool: StoryToolId;
+    kind?: StoryKind;
+    title: string;
+    about: string;
+    held: number;
+  }[] = [
     {
       tool: "finds",
+      kind: "lore",
       title: m.storyToolFinds(),
       about: m.storyMoreFinds(),
       held: count(({ draft }) => draft.kind === "secret"),
     },
     {
       tool: "people",
+      kind: "people",
       title: kindWord("cast"),
       about: m.storyMorePeople(),
       held: count(({ draft }) => draft.kind === "cast"),
     },
     {
       tool: "main",
+      kind: "happens",
       title: m.storyWriteTitle(),
       about: m.storyMoreMain(),
       held: count(({ id }) => id === book.outline.main),
@@ -255,9 +288,16 @@ export function MoreTools() {
     >
       <summary>{m.storyMoreTools()}</summary>
       <div>
-        {tools.map(({ tool: one, title, about, held }) => (
-          <button key={one} type="button" data-story-tool={one} onClick={() => tool(one)}>
+        {tools.map(({ tool: one, kind, title, about, held }) => (
+          <button
+            key={one}
+            type="button"
+            data-story-tool={one}
+            data-story-kind={kind}
+            onClick={() => tool(one)}
+          >
             <b>
+              {kind ? <KindMark kind={kind} /> : null}
               {title}
               {held > 0 ? <span data-story-held="">{formatNumber(held)}</span> : null}
             </b>

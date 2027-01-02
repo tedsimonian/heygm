@@ -154,7 +154,6 @@ test("a first game goes from one box to a release, with a second round", async (
       await stepIs(page, "idea", "passed");
       await stepIs(page, "prototype", "here");
       await expect(page.locator('[data-game-work="working"]')).toContainText(m.gameFirstWait());
-      await page.locator("[data-game-answers] > summary").click();
       await expect(page.locator('[data-game-said="pitch"]')).toContainText(MOTH_IDEA);
       await picture(page, "06-prototype-working");
       await expect(page.locator("[data-game-which]")).toContainText("Moth Post");
@@ -282,11 +281,10 @@ test("a first game goes from one box to a release, with a second round", async (
     await test.step("a restart offers to go on with the game by its name", async () => {
       const again = relaunched?.page as Page;
       const row = again.locator("[data-game-go-on]");
-      await expect(row.getByRole("button", { name: /Moth Post Office/ }).first()).toBeVisible();
+      await expect(row.getByText("Moth Post Office", { exact: true })).toBeVisible();
       await expect(row.locator("[data-game-play]")).toBeVisible();
       await picture(again, "18-home-go-on");
-      const resume = row.getByRole("button", { name: m.gameResume({ name: "Moth Post Office" }) });
-      await expect(resume.locator("[data-game-step-badge]")).toHaveText("New Game+");
+      const resume = row.getByRole("button", { name: m.gameGoNext({ step: "New Game+" }) });
       await resume.click();
       await expect(again.locator('[data-game-ask="listen"]')).toBeVisible();
       await again.keyboard.press("Escape");
@@ -468,6 +466,15 @@ test("the extra questions are there for who wants them, and the first demo may e
     const concept = () => readFileSync(join(folder, "game", "concept.md"), "utf8");
     expect(concept()).not.toContain("Weakest device");
     await page.locator('[data-game-step="idea"]').click();
+    await test.step("each question without an answer stands there, and opens alone", async () => {
+      await page.locator('[data-game-decide="feelings"]').click();
+      await at(page, "idea/feelings");
+      await answer(page, "silly").check();
+      await goOn(page);
+      await at(page, "idea");
+      await expect(page.locator('[data-game-said="feelings"]')).toBeVisible();
+      await expect(page.locator('[data-game-decide="feelings"]')).toHaveCount(0);
+    });
     await page.locator("[data-game-more-questions]").click();
     const until = async (id: string) => {
       const here = page.locator(`[data-game-path$="/${id}"]`);
@@ -505,7 +512,6 @@ test("the extra questions are there for who wants them, and the first demo may e
     await expect(page.locator("[data-game-connect]")).toBeVisible();
     await picture(page, "43-plan-together");
     await choiceInSight(app, page);
-    await page.locator("[data-game-answers] > summary").click();
     await page.locator("[data-game-more-questions]").click();
     await until("artist");
     await answer(page, "have").click();
@@ -672,7 +678,6 @@ test("every question takes the person's own words, and new choices when none fit
     await test.step("none of these: new choices come into the same question", async () => {
       await page.locator('[data-game-step="plan"]').click();
       await page.locator("[data-game-open-step]").click();
-      await page.locator("[data-game-answers] > summary").click();
       await page.locator("[data-game-more-questions]").click();
       await at(page, "plan/style");
       await picture(page, "26-style");
@@ -1006,6 +1011,18 @@ test("the first version starts from its button, with nothing to send", async () 
     await at(page, "prototype");
     await expect(page.locator("[data-game-work]")).toHaveCount(1);
     await picture(page, "21-first-version-started");
+    await test.step("the studio says that helpers build it, and leads there", async () => {
+      await page.keyboard.press("Escape");
+      const onward = page.locator("[data-game-onward]");
+      await expect(onward).toHaveText(m.gameGoSee());
+      // Yellow is for what needs the person, and this needs nobody.
+      await expect(onward).toHaveAttribute("data-button", "secondary");
+      await expect(page.locator("[data-game-step-badge]")).toHaveText(m.gameStepPrototype());
+      await picture(page, "21-studio-builds");
+      await pressKey(onward, "Enter");
+      await at(page, "prototype");
+      await expect(page.locator("[data-game-work]")).toHaveCount(1);
+    });
     // With a second game, the path says which one is open and leads to the other.
     await page.keyboard.press("Escape");
     await givenGame(page, "Fog Bell");

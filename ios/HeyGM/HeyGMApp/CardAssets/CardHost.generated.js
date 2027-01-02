@@ -107345,76 +107345,110 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Start another game`;
   }
-  function gameAnswersMore(input2) {
-    const count = input2.count;
+  function gameAnswersAll() {
     switch (currentLanguage()) {
       case "ar":
-        return `أجب عن أسئلة أخرى (${count})`;
+        return `أجب عن كل الأسئلة`;
       case "cs":
-        return `Odpovědět na další otázky (${count})`;
+        return `Odpovědět na všechny`;
       case "de":
-        return `Weitere Fragen beantworten (${count})`;
+        return `Alle beantworten`;
       case "es":
-        return `Responder más preguntas (${count})`;
+        return `Responder a todas`;
       case "fr":
-        return `Répondre à d’autres questions (${count})`;
+        return `Répondre à toutes`;
       case "ja":
-        return `もっと質問に答える（${count}）`;
+        return `すべてに答える`;
       case "ko":
-        return `질문에 더 답하기(${count})`;
+        return `모두 답하기`;
       case "pl":
-        return `Odpowiedz na więcej pytań (${count})`;
+        return `Odpowiedz na wszystkie`;
       case "pt-BR":
-        return `Responder mais perguntas (${count})`;
+        return `Responder a todas`;
       case "ru":
-        return `Ответить ещё на вопросы (${count})`;
+        return `Ответить на все`;
       case "vi":
-        return `Trả lời thêm câu hỏi (${count})`;
+        return `Trả lời tất cả`;
       case "zh-Hans":
-        return `回答更多问题（${count}）`;
+        return `全部回答`;
       case "zh-Hant":
-        return `回答更多問題（${count}）`;
+        return `全部回答`;
       case "en-XA":
-        return `[Åñšŵéŕ ɱöŕé ǫûéšţîöñš (${count}) ~~~~~~~~]`;
+        return `[Åñšŵéŕ áļļ öƒ ţĥéɱ ~~~~~~]`;
       case "ar-XB":
-        return `‮Answer more questions (‬${count}‮)‬`;
+        return `‮Answer all of them‬`;
     }
-    return `Answer more questions (${count})`;
+    return `Answer all of them`;
+  }
+  function gameAnswersOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا إجابة بعد، لذلك يختار GM. اضغط على سؤال لتجيب عنه بنفسك.`;
+      case "cs":
+        return `Zatím bez odpovědi, takže vybírá váš GM. Stiskněte otázku a odpovězte sami.`;
+      case "de":
+        return `Noch keine Antwort, also wählt dein GM. Drück auf eine Frage, um selbst zu antworten.`;
+      case "es":
+        return `Aún sin respuesta, así que elige tu GM. Pulsa una pregunta para responderla tú.`;
+      case "fr":
+        return `Pas encore de réponse : votre GM choisit. Appuyez sur une question pour répondre vous-même.`;
+      case "ja":
+        return `まだ答えがないため、GMが選びます。自分で答えたい質問を押してください。`;
+      case "ko":
+        return `아직 답이 없어서 GM이 골라요. 직접 답하려면 질문을 누르세요.`;
+      case "pl":
+        return `Brak odpowiedzi, więc wybiera twój GM. Naciśnij pytanie, aby odpowiedzieć samodzielnie.`;
+      case "pt-BR":
+        return `Ainda sem resposta, então seu GM escolhe. Pressione uma pergunta para responder você mesmo.`;
+      case "ru":
+        return `Ответа пока нет, поэтому выбирает ваш GM. Нажмите на вопрос, чтобы ответить самим.`;
+      case "vi":
+        return `Chưa có câu trả lời nên GM của bạn sẽ chọn. Nhấn vào một câu để tự trả lời.`;
+      case "zh-Hans":
+        return `还没有回答，所以由你的 GM 选择。按一个问题，就能自己回答。`;
+      case "zh-Hant":
+        return `還沒有回答，所以由你的 GM 選擇。按一個問題，就能自己回答。`;
+      case "en-XA":
+        return `[Ñö áñšŵéŕ ýéţ, šö ýöûŕ ĜṀ çĥööšéš. Þŕéšš öñé ţö áñšŵéŕ îţ ýöûŕšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No answer yet, so your GM chooses. Press one to answer it yourself.‬`;
+    }
+    return `No answer yet, so your GM chooses. Press one to answer it yourself.`;
   }
   function gameAnswersTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما أخبرتني به`;
+        return `اختياراتك`;
       case "cs":
-        return `Co jste mi řekli`;
+        return `Vaše volby`;
       case "de":
-        return `Was du mir erzählt hast`;
+        return `Deine Entscheidungen`;
       case "es":
-        return `Lo que me contaste`;
+        return `Tus elecciones`;
       case "fr":
-        return `Ce que vous m’avez dit`;
+        return `Vos choix`;
       case "ja":
-        return `教えてもらったこと`;
+        return `選んだこと`;
       case "ko":
-        return `알려 주신 내용`;
+        return `내 선택`;
       case "pl":
-        return `Co już wiem od ciebie`;
+        return `Twoje wybory`;
       case "pt-BR":
-        return `O que você me contou`;
+        return `Suas escolhas`;
       case "ru":
-        return `Что вы мне рассказали`;
+        return `Ваш выбор`;
       case "vi":
-        return `Những gì bạn đã kể`;
+        return `Lựa chọn của bạn`;
       case "zh-Hans":
-        return `你告诉我的内容`;
+        return `你的选择`;
       case "zh-Hant":
-        return `你告訴我的內容`;
+        return `你的選擇`;
       case "en-XA":
-        return `[Ŵĥáţ ýöû ţöļð ɱé ~~~~~~]`;
+        return `[Ýöûŕ çĥöîçéš ~~~~]`;
       case "ar-XB":
-        return `‮What you told me‬`;
+        return `‮Your choices‬`;
     }
-    return `What you told me`;
+    return `Your choices`;
   }
   function gameArtistFree() {
     switch (currentLanguage()) {
@@ -114874,6 +114908,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The closest one is fine.`;
   }
+  function gameGoNext(input2) {
+    const step = input2.step;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة التالية: ${step}`;
+      case "cs":
+        return `Další krok: ${step}`;
+      case "de":
+        return `Nächster Schritt: ${step}`;
+      case "es":
+        return `Siguiente paso: ${step}`;
+      case "fr":
+        return `Étape suivante : ${step}`;
+      case "ja":
+        return `次のステップ：${step}`;
+      case "ko":
+        return `다음 단계: ${step}`;
+      case "pl":
+        return `Następny krok: ${step}`;
+      case "pt-BR":
+        return `Próximo passo: ${step}`;
+      case "ru":
+        return `Следующий шаг: ${step}`;
+      case "vi":
+        return `Bước tiếp theo: ${step}`;
+      case "zh-Hans":
+        return `下一步：${step}`;
+      case "zh-Hant":
+        return `下一步：${step}`;
+      case "en-XA":
+        return `[Ñéẋţ šţéþ: ${step} ~~~~]`;
+      case "ar-XB":
+        return `‮Next step: ‬${step}`;
+    }
+    return `Next step: ${step}`;
+  }
   function gameGoOn(input2) {
     const step = input2.step;
     switch (currentLanguage()) {
@@ -114909,6 +114979,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Go on to: ‬${step}`;
     }
     return `Go on to: ${step}`;
+  }
+  function gameGoOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح خارطة الطريق`;
+      case "cs":
+        return `Otevřít plán cesty`;
+      case "de":
+        return `Roadmap öffnen`;
+      case "es":
+        return `Abrir la hoja de ruta`;
+      case "fr":
+        return `Ouvrir la feuille de route`;
+      case "ja":
+        return `ロードマップを開く`;
+      case "ko":
+        return `로드맵 열기`;
+      case "pl":
+        return `Otwórz mapę drogi`;
+      case "pt-BR":
+        return `Abrir o roteiro`;
+      case "ru":
+        return `Открыть дорожную карту`;
+      case "vi":
+        return `Mở lộ trình`;
+      case "zh-Hans":
+        return `打开路线图`;
+      case "zh-Hant":
+        return `開啟路線圖`;
+      case "en-XA":
+        return `[Öþéñ ţĥé Ŕöáðɱáþ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the Roadmap‬`;
+    }
+    return `Open the Roadmap`;
+  }
+  function gameGoSee() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شاهد ما يُبنى الآن`;
+      case "cs":
+        return `Podívejte se, co vzniká`;
+      case "de":
+        return `Sieh, was gerade entsteht`;
+      case "es":
+        return `Mira lo que se está creando`;
+      case "fr":
+        return `Voir ce qui se construit`;
+      case "ja":
+        return `作っているものを見る`;
+      case "ko":
+        return `만들고 있는 것 보기`;
+      case "pl":
+        return `Zobacz, co powstaje`;
+      case "pt-BR":
+        return `Veja o que está sendo criado`;
+      case "ru":
+        return `Посмотреть, что создаётся`;
+      case "vi":
+        return `Xem những gì đang được làm`;
+      case "zh-Hans":
+        return `看看正在制作什么`;
+      case "zh-Hant":
+        return `看看正在製作什麼`;
+      case "en-XA":
+        return `[Šéé ŵĥáţ’š ƀéîñĝ ƀûîļţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮See what’s being built‬`;
+    }
+    return `See what’s being built`;
+  }
+  function gameGoShow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دورك: اعرض العرض التجريبي`;
+      case "cs":
+        return `Jste na řadě: ukažte demo`;
+      case "de":
+        return `Du bist dran: Zeig deine Demo`;
+      case "es":
+        return `Te toca: enseña tu demo`;
+      case "fr":
+        return `À vous : montrez votre démo`;
+      case "ja":
+        return `あなたの番：デモを見せる`;
+      case "ko":
+        return `내 차례: 데모 보여 주기`;
+      case "pl":
+        return `Twoja kolej: pokaż demo`;
+      case "pt-BR":
+        return `Sua vez: mostre sua demo`;
+      case "ru":
+        return `Ваш ход: покажите демо`;
+      case "vi":
+        return `Đến lượt bạn: cho xem demo`;
+      case "zh-Hans":
+        return `轮到你了：展示演示版`;
+      case "zh-Hant":
+        return `輪到你了：展示試玩版`;
+      case "en-XA":
+        return `[Ýöûŕ ţûŕñ: šĥöŵ ýöûŕ ðéɱö ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your turn: show your demo‬`;
+    }
+    return `Your turn: show your demo`;
+  }
+  function gameGoTry() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دورك: العب النموذج الأولي`;
+      case "cs":
+        return `Jste na řadě: zahrajte si prototyp`;
+      case "de":
+        return `Du bist dran: Spiel den Prototyp`;
+      case "es":
+        return `Te toca: juega el prototipo`;
+      case "fr":
+        return `À vous : jouez au prototype`;
+      case "ja":
+        return `あなたの番：プロトタイプで遊ぶ`;
+      case "ko":
+        return `내 차례: 프로토타입 플레이하기`;
+      case "pl":
+        return `Twoja kolej: zagraj w prototyp`;
+      case "pt-BR":
+        return `Sua vez: jogue o protótipo`;
+      case "ru":
+        return `Ваш ход: сыграйте в прототип`;
+      case "vi":
+        return `Đến lượt bạn: chơi bản thử`;
+      case "zh-Hans":
+        return `轮到你了：玩原型`;
+      case "zh-Hant":
+        return `輪到你了：玩原型`;
+      case "en-XA":
+        return `[Ýöûŕ ţûŕñ: þļáý ţĥé þŕöţöţýþé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your turn: play the prototype‬`;
+    }
+    return `Your turn: play the prototype`;
   }
   function gameGuideChecked(input2) {
     const date2 = input2.date;
@@ -127305,42 +127515,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Do the last steps in the store yourself. The GM guides you, and never publishes for you.‬`;
     }
     return `Do the last steps in the store yourself. The GM guides you, and never publishes for you.`;
-  }
-  function gameResume(input2) {
-    const name = input2.name;
-    switch (currentLanguage()) {
-      case "ar":
-        return `استأنف ${name}`;
-      case "cs":
-        return `Pokračovat ve hře ${name}`;
-      case "de":
-        return `${name} fortsetzen`;
-      case "es":
-        return `Reanudar ${name}`;
-      case "fr":
-        return `Reprendre ${name}`;
-      case "ja":
-        return `${name} を再開`;
-      case "ko":
-        return `${name} 이어서 하기`;
-      case "pl":
-        return `Wznów ${name}`;
-      case "pt-BR":
-        return `Retomar ${name}`;
-      case "ru":
-        return `Продолжить ${name}`;
-      case "vi":
-        return `Tiếp tục ${name}`;
-      case "zh-Hans":
-        return `继续 ${name}`;
-      case "zh-Hant":
-        return `繼續 ${name}`;
-      case "en-XA":
-        return `[Ŕéšûɱé ${name} ~~~]`;
-      case "ar-XB":
-        return `‮Resume ‬${name}`;
-    }
-    return `Resume ${name}`;
   }
   function gameRetryHint() {
     switch (currentLanguage()) {
@@ -429022,7 +429196,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameAfterWholeSub,
     gameAndroidNote,
     gameAnother,
-    gameAnswersMore,
+    gameAnswersAll,
+    gameAnswersOpen,
     gameAnswersTitle,
     gameArtistFree,
     gameArtistHave,
@@ -429230,7 +429405,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameGenreStrategy3d,
     gameGenreTitle,
     gameGenreWhy,
+    gameGoNext,
     gameGoOn,
+    gameGoOpen,
+    gameGoSee,
+    gameGoShow,
+    gameGoTry,
     gameGuideChecked,
     gameGuideConsole,
     gameGuideCut,
@@ -429581,7 +429761,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameReleasedSay,
     gameReleasedTitle,
     gameReleasedWhy,
-    gameResume,
     gameRetryHint,
     gameRetryTitle,
     gameRetryWhy,
@@ -440049,7 +440228,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameAfterWholeSub": [],
     "gameAndroidNote": [],
     "gameAnother": [],
-    "gameAnswersMore": ["count"],
+    "gameAnswersAll": [],
+    "gameAnswersOpen": [],
     "gameAnswersTitle": [],
     "gameArtistFree": [],
     "gameArtistHave": [],
@@ -440257,7 +440437,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameGenreStrategy3d": [],
     "gameGenreTitle": [],
     "gameGenreWhy": [],
+    "gameGoNext": ["step"],
     "gameGoOn": ["step"],
+    "gameGoOpen": [],
+    "gameGoSee": [],
+    "gameGoShow": [],
+    "gameGoTry": [],
     "gameGuideChecked": ["date"],
     "gameGuideConsole": [],
     "gameGuideCut": [],
@@ -440608,7 +440793,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameReleasedSay": [],
     "gameReleasedTitle": [],
     "gameReleasedWhy": [],
-    "gameResume": ["name"],
     "gameRetryHint": [],
     "gameRetryTitle": [],
     "gameRetryWhy": [],

@@ -13,7 +13,7 @@ How HeyGM sounds is the app's `docs/voice.md` and `docs/voice/app.md`, and the w
 
 ## The parts of the app
 
-- **The studio** is Home: the GM's console in the middle of a circuit board, and one row of buttons under it, Resume, Play, Talk to your GM and New Game (`docs/renderer.md`, "The studio"; `docs/studio-stage.md`).
+- **The studio** is Home: the GM's console in the middle of a circuit board, and one row under it, the game's name, a button that says what is going on, Play, Talk to your GM and New Game (`docs/renderer.md`, "The studio"; `docs/studio-stage.md`).
   It shows one thing at a time: a question or a problem as a card, else the board with one line of counts.
   Before there is a game, Home asks what game to make.
 - **The GM**, short for game master, is the one agent the person talks to: a red handheld whose pixel screen is its face (`components/gm/Gm.prompt.md`).
