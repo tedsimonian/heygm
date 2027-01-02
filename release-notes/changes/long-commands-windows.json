@@ -12,6 +12,18 @@
       "provenance": {
         "origin": "change"
       }
+    },
+    {
+      "id": "home-move-sets-record-aside-windows",
+      "kind": "fix",
+      "area": "other",
+      "title": "Moving HeyGM from a Windows PC puts the old data aside",
+      "body": "After a move to another computer, Windows could hold a file of the old data for a moment, and it stayed in place. HeyGM now waits until the file is free.",
+      "noPicture": "No screen changes.",
+      "noDocsSite": "The docs already say the old data goes aside.",
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

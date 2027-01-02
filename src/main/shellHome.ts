@@ -3,7 +3,7 @@ import { JoinedHome } from "@core/devices/joinedHome";
 import { workFromWindow } from "@core/helper/fromWindow";
 import { takeStopsLeftHere } from "@core/homeMove/leavingStops";
 import type { HomeHandOver } from "@core/homeMove/outgoing";
-import { HOME_MOVING, setAsideRecord, WAY_BACK_KEY } from "@core/homeMove/record";
+import { HOME_MOVING, setAsideRecordOnceFree, WAY_BACK_KEY } from "@core/homeMove/record";
 import { HERE } from "@shared/deviceNames";
 import { replayedPointing } from "@shared/events";
 import type { PushChannel } from "@shared/ipc";
@@ -201,7 +201,8 @@ export class ShellHome {
     const work = this.options.work;
     let aside: string | null = null;
     try {
-      if (userData) aside = setAsideRecord(userData, handOver.move, [HOME_MOVING, WAY_BACK_KEY]);
+      if (userData)
+        aside = await setAsideRecordOnceFree(userData, handOver.move, [HOME_MOVING, WAY_BACK_KEY]);
     } catch (error) {
       console.warn(`[shell] could not set the moved record aside: ${String(error)}`);
     }

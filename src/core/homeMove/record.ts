@@ -374,6 +374,41 @@ export function setAsideRecord(
   return aside;
 }
 
+/** How long a file of the record another program still holds is tried again, and how often. */
+const HELD_TRIES = 60;
+const HELD_WAIT_MS = 250;
+// What Windows answers for a file another program holds open; other systems move it all the same.
+const HELD_CODES = new Set(["EBUSY", "EPERM", "EACCES"]);
+
+/**
+ * `setAsideRecord` once every file of the record is let go: a program the
+ * first mate just stopped may still hold its database for a moment, which
+ * Windows refuses to move. What already went aside stays there, so a later
+ * try moves only the rest.
+ */
+export async function setAsideRecordOnceFree(
+  userData: string,
+  move: string,
+  also: readonly string[] = [],
+  seams: {
+    setAside: typeof setAsideRecord;
+    wait: (ms: number) => Promise<void>;
+  } = {
+    setAside: setAsideRecord,
+    wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  },
+): Promise<string> {
+  for (let tries = 1; ; tries += 1) {
+    try {
+      return seams.setAside(userData, move, also);
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code ?? "";
+      if (!HELD_CODES.has(code) || tries >= HELD_TRIES) throw error;
+      await seams.wait(HELD_WAIT_MS);
+    }
+  }
+}
+
 /** Where a restore keeps what was made again at a restored path. */
 const RECREATED_DIR = "made-since";
 
