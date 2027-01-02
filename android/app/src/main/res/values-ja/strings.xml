@@ -3404,9 +3404,12 @@
     <string name="gameMyPick">おすすめ</string>
     <string name="gameNameChange">名前を変える</string>
     <string name="gameNameDefault">マイゲーム</string>
-    <string name="gameNameHint">空欄なら、こちらで考えます</string>
+    <string name="gameNameHint">名前を入力</string>
     <string name="gameNameLabel">ゲームの名前</string>
+    <string name="gameNameNeeded">先にゲームの名前を付けてください。</string>
     <string name="gameNameSave">名前を保存</string>
+    <string name="gameNameSuggested">こちらの案です。自由に変えられます。</string>
+    <string name="gameNameThinking">名前を考えています…</string>
     <string name="gameNew">新しいゲーム</string>
     <string name="gameNewTitle">どんなゲームを作りましょうか？</string>
     <string name="gameNextPart">次の部分を作る</string>

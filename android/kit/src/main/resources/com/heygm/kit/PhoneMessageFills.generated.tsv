@@ -3184,7 +3184,10 @@ gameNameChange
 gameNameDefault		
 gameNameHint		
 gameNameLabel		
+gameNameNeeded		
 gameNameSave		
+gameNameSuggested		
+gameNameThinking		
 gameNew		
 gameNewTitle		
 gameNextPart		

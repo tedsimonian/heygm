@@ -65,7 +65,13 @@ export type GamePathState = {
 };
 
 /** What the person has written on the first screen for a game not started yet. */
-type NewGame = { idea: Idea; files: AddedFile[]; name: string };
+type NewGame = {
+  idea: Idea;
+  files: AddedFile[];
+  name: string;
+  /** The app's own name for the idea `of`: null while it is being made, and no longer shown once the person changed it. */
+  suggested?: { of: string; name: string | null };
+};
 export const NO_NEW_GAME: NewGame = { idea: { text: "" }, files: [], name: "" };
 
 /** The box a game's idea is typed in, before the game is there (../app/typedWords.ts). */
@@ -256,19 +262,29 @@ export function nameWithoutModel(idea: string): string {
   return (short && start) || m.gameNameDefault();
 }
 
-/** The name the person typed, or one the app makes for them. */
-async function nameFor(pitch: string, typed: string): Promise<string> {
-  if (typed) return typed;
-  const offered = IDEAS.find(({ words }) => words() === pitch);
-  if (offered) return offered.name();
-  if (!pitch) return m.gameNameDefault();
-  // A name is never worth a game that does not start.
-  const made = await window.heygm.game.name(pitch).catch(() => null);
-  return made ?? nameWithoutModel(pitch);
+/**
+ * Puts a name for the idea in the sheet's box before anything starts. Each idea
+ * is asked about once, and a name the person typed is never written over.
+ */
+export async function suggestName(): Promise<void> {
+  const { idea, name, suggested } = read().newGame;
+  const of = idea.text.trim();
+  // With no AI the yes leads to the page that connects one, and the idea is asked about after that.
+  if (suggested?.of === of || mainInputHeld(useShellStore.getState())) return;
+  if (name.trim() && name !== suggested?.name) return;
+  const offered = IDEAS.find(({ words }) => words() === of)?.name();
+  writeNewGame({ name: "", suggested: { of, name: null } });
+  const made =
+    offered ??
+    (of ? await window.heygm.game.name(of).catch(() => null) : null) ??
+    nameWithoutModel(of);
+  const now = read().newGame;
+  if (now.suggested?.of !== of || now.suggested.name !== null) return;
+  writeNewGame({ suggested: { of, name: made }, ...(now.name.trim() ? {} : { name: made }) });
 }
 
-// A project made for a game whose path could not start is used by the next try, under the same name.
-let madeFor: { words: string; name: string; repoId: string } | null = null;
+// A project made for a game whose path could not start is used by the next try.
+let madeFor: { name: string; repoId: string } | null = null;
 
 /**
  * With no AI that can answer, Home asks for one. What the person was about to
@@ -281,33 +297,31 @@ function connectsFirst(): boolean {
   return true;
 }
 
-/** Starts a game from the words and files of the start screen, and its first helper with it. */
+/** Starts a game from the words, files and name of the start screen, and its first helper with it. */
 export async function startFromIdea(): Promise<void> {
   if (connectsFirst()) return;
-  const { idea, files, name: typed } = read().newGame;
+  const { idea, files, name: accepted } = read().newGame;
+  const name = accepted.trim();
+  if (!name) return;
   const pitch = idea.text.trim();
-  const words = JSON.stringify([pitch, typed.trim()]);
   // An idea kept from before the window closed is its words alone.
   const genre = idea.genre ?? IDEAS.find((one) => one.words() === pitch)?.genre;
-  const spec: Omit<GameStart, "name"> = {
+  const spec: GameStart = {
+    name,
     way: pitch ? "idea" : "picture",
     ...(pitch ? { pitch } : {}),
     ...(pitch && genre ? { genre } : {}),
   };
   const game = await run(m.gameStartFailed(), async () => {
-    if (madeFor?.words !== words) {
-      const name = await nameFor(pitch, typed.trim());
+    if (madeFor?.name !== name) {
       const taken = (await window.heygm.repos.list()).map((repo) => repo.name);
       const made = await window.heygm.repos.setup({
         kind: "init",
         name: gameFolderName(name, taken),
       });
-      madeFor = { words, name, repoId: made.repo.id };
+      madeFor = { name, repoId: made.repo.id };
     }
-    const started = await window.heygm.game.start(madeFor.repoId, {
-      ...spec,
-      name: madeFor.name,
-    });
+    const started = await window.heygm.game.start(madeFor.repoId, spec);
     madeFor = null;
     return started;
   });

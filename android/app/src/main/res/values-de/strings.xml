@@ -3513,9 +3513,12 @@
     <string name="gameMyPick">Mein Tipp</string>
     <string name="gameNameChange">Namen ändern</string>
     <string name="gameNameDefault">Mein Spiel</string>
-    <string name="gameNameHint">Leer lassen, dann denke ich mir einen aus</string>
+    <string name="gameNameHint">Gib einen Namen ein</string>
     <string name="gameNameLabel">Name deines Spiels</string>
+    <string name="gameNameNeeded">Gib deinem Spiel zuerst einen Namen.</string>
     <string name="gameNameSave">Namen speichern</string>
+    <string name="gameNameSuggested">Mein Vorschlag. Du kannst ihn ändern.</string>
+    <string name="gameNameThinking">Ich überlege mir einen Namen …</string>
     <string name="gameNew">Neues Spiel</string>
     <string name="gameNewTitle">Welches Spiel wollen wir machen?</string>
     <string name="gameNextPart">Den nächsten Teil bauen</string>

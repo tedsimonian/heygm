@@ -138,6 +138,8 @@ test("a first game goes from one box to a release, with a second round", async (
       await pitch.fill(MOTH_IDEA);
       await pitch.press("Enter");
       await expect(page.locator('[data-game-sure="yes"]')).toBeFocused();
+      // The model gave no name, so the idea's own first words are the suggestion.
+      await expect(page.locator('[data-game-text="name"]')).toHaveValue("Moth Post");
       await picture(page, "04-sure");
       await page.locator('[data-game-sure="yes"]').click();
       await expect(
@@ -1577,11 +1579,12 @@ test("the next game knows what the person picked before, and asks before it reme
 
 test("the start says what it costs, and nothing runs before the yes", async () => {
   test.setTimeout(120_000);
-  const launched = await launchApp({ withMockProvider: true });
+  const launched = await launchApp({ withMockProvider: true, scenarios: [gameName] });
   try {
     const { app, page, mockProvider } = launched;
     if (!mockProvider) throw new Error("the mock provider did not start");
     const before = mockProvider.requests();
+    const suggested = () => expect(page.locator('[data-game-text="name"]')).toHaveValue(MADE_NAME);
     const games = () => page.evaluate(async () => (await window.heygm.game.list()).length);
     const cost = page.locator('[data-game-cost="first"]');
     const yes = page.locator('[data-game-sure="yes"]');
@@ -1634,14 +1637,18 @@ test("the start says what it costs, and nothing runs before the yes", async () =
     await page.evaluate(() => window.heygm.settings.setCostLimit({ none: true }));
     await start.click();
     await expect(cost).toContainText(m.gameCostNoLimit());
+    await suggested();
     await picture(page, "64-cost-no-limit");
 
-    // All of that asked no AI and made no game.
+    // All of that made no game, and asked an AI for a name alone: once each time the idea changed.
     expect(await games()).toBe(0);
-    expect(mockProvider.requests()).toBe(before);
+    expect(nameAsked).toHaveLength(3);
+    expect(mockProvider.requests()).toBe(before + nameAsked.length);
     await yes.click();
     await at(page, "prototype");
-    await expect.poll(() => mockProvider.requests(), { timeout: 30_000 }).toBeGreaterThan(before);
+    await expect
+      .poll(() => mockProvider.requests(), { timeout: 30_000 })
+      .toBeGreaterThan(before + 3);
     expect(await games()).toBe(1);
   } finally {
     await launched.close();
@@ -1668,34 +1675,46 @@ test("one of our ideas brings its own name, and its first version shows on the p
   }
 });
 
-test("a name the person types is the game's name, and no model is asked for one", async () => {
+test("nothing starts before the person accepts a name, and their own wins", async () => {
   const launched = await launchApp({ withMockProvider: true, scenarios: [gameName] });
   try {
     const { page } = launched;
+    const projects = () => page.evaluate(async () => (await window.heygm.repos.list()).length);
+    const before = await projects();
     const pitch = await openStart(page);
     await pitch.fill("I want a game where you steer a small ferry at night");
     await pitch.press("Enter");
     const yes = page.locator('[data-game-sure="yes"]');
     const name = page.locator('[data-game-text="name"]');
     await expect(yes).toBeFocused();
-    await expect(name).toHaveAttribute("placeholder", m.gameNameHint());
-    await picture(page, "65-name-empty");
+    await expect(name).toHaveValue(MADE_NAME);
+    await expect(page.getByText(m.gameNameSuggested())).toBeVisible();
+    await picture(page, "65-name-suggested");
+    // With no name the yes asks for one and starts nothing.
+    await name.fill("");
+    await expect(page.getByText(m.gameNameSuggested())).toBeHidden();
+    await yes.click();
+    await expect(name).toBeFocused();
+    await expect(page.getByText(m.gameNameNeeded())).toBeVisible();
+    await picture(page, "66-name-needed");
     await name.fill("x".repeat(81));
     await expect(yes).toBeDisabled();
     await expect(page.getByText(m.gameTooLong())).toBeVisible();
-    await picture(page, "66-name-too-long");
-    // Going back to the idea keeps the name that was typed.
+    // Going back to change the idea keeps the name that was typed, and asks for no other.
     await name.fill("Last Ferry");
     await name.press("Escape");
     await expect(pitch).toBeFocused();
+    await pitch.fill("I want a game where you steer a small ferry in a storm");
     await pitch.press("Enter");
     await expect(name).toHaveValue("Last Ferry");
+    expect(await projects()).toBe(before);
     await name.press("Enter");
     await at(page, "prototype");
     await expect(
       page.getByText(m.gameFirstVersionTask({ name: "Last Ferry" })).first(),
     ).toBeVisible({ timeout: 30_000 });
-    expect(nameAsked).toHaveLength(0);
+    expect(nameAsked).toHaveLength(1);
+    expect(await projects()).toBe(before + 1);
     await picture(page, "67-typed-name");
   } finally {
     await launched.close();

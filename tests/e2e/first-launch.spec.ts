@@ -269,7 +269,8 @@ test("fresh key setup shows the stage greeting without inference, restores it, a
     launched.page.getByPlaceholder(hintOnThisComputer(m.shellPromptVoice)),
   ).toBeVisible();
   await expect.poll(() => mockProvider.requestBodies().length).toBeGreaterThan(0);
-  expect(mockProvider.requestBodies()[0]).toContain(STAGE_GREETING_TITLE);
+  // The sheet asks for a name for the words first; the GM's own turn holds the greeting.
+  expect(mockProvider.requestBodies()[1]).toContain(STAGE_GREETING_TITLE);
   await expect(shownCard(launched.page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 30_000 });
   const cards = await launched.page.evaluate(() => window.heygm.cards.list());
   expect(cards.map((c) => c.title)).toEqual([MOCK_ANSWER_TITLE]);
@@ -298,7 +299,8 @@ test("the start works by keys: an idea to begin from, a game that exists already
 
   const box = firstGameBox(page);
   const sheet = (kind: string) => page.locator(`[data-game-start-screen="${kind}"]`);
-  const requests = mockProvider.requests();
+  // A sent idea asks an AI for one thing, a name to suggest, and nothing after that.
+  const requests = mockProvider.requests() + 1;
   const projects = () => gameProjects(page);
 
   await test.step("an idea to begin from goes into the box, after the person's own words", async () => {
@@ -318,7 +320,7 @@ test("the start works by keys: an idea to begin from, a game that exists already
     await page.keyboard.press("Escape");
     await expect(box).toBeFocused();
     expect(await projects()).toEqual([]);
-    expect(mockProvider.requests()).toBe(requests);
+    await expect.poll(() => mockProvider.requests()).toBe(requests);
   });
 
   const standInPicker = (path: string | null) =>

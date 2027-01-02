@@ -3,7 +3,7 @@ import { z } from "zod";
 import { jsonIn } from "../story/storyWriter";
 import type { GameTurns } from "./gameTurns";
 
-/** The person waits for this with their game, so a slow answer is left behind. */
+/** The person waits for this before their game, so a slow answer is left behind. */
 const NAME_TIMEOUT_MS = 10_000;
 /** The start of an idea says what the game is; the rest would only cost more. */
 const IDEA_READ_MAX = 2000;
@@ -19,7 +19,7 @@ const answerSchema = z.object({
   name: z.string().trim().min(1).max(GAME_GIVEN_NAME_MAX).regex(/^.+$/),
 });
 
-/** A short name for a game the person gave none, in one small turn of their cheapest model. */
+/** A short name to suggest before a game starts, in one small turn of the person's cheapest model. */
 export class GameNames {
   constructor(
     private readonly options: Pick<GameTurns, "recordUsage"> & {
@@ -27,7 +27,7 @@ export class GameNames {
     },
   ) {}
 
-  /** Null when no model gave a name that can stand; the game starts all the same. */
+  /** Null when no model gave a name that can stand. */
   async make(idea: string): Promise<string | null> {
     const turn = await this.options.turns.turn({
       attribution: "game-name",

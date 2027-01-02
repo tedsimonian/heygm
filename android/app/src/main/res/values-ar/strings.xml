@@ -3949,9 +3949,12 @@
     <string name="gameMyPick">اقتراحي</string>
     <string name="gameNameChange">تغيير الاسم</string>
     <string name="gameNameDefault">لعبتي</string>
-    <string name="gameNameHint">اتركه فارغًا وسأبتكر اسمًا</string>
+    <string name="gameNameHint">اكتب اسمًا</string>
     <string name="gameNameLabel">اسم لعبتك</string>
+    <string name="gameNameNeeded">أعطِ لعبتك اسمًا أولًا.</string>
     <string name="gameNameSave">احفظ الاسم</string>
+    <string name="gameNameSuggested">هذا اقتراحي. يمكنك تغييره.</string>
+    <string name="gameNameThinking">أفكر في اسم…</string>
     <string name="gameNew">لعبة جديدة</string>
     <string name="gameNewTitle">أي لعبة سنصنع؟</string>
     <string name="gameNextPart">بناء الجزء التالي</string>

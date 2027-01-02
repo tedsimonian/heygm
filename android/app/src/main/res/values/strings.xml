@@ -3513,9 +3513,12 @@
     <string name="gameMyPick">My pick</string>
     <string name="gameNameChange">Change the name</string>
     <string name="gameNameDefault">My game</string>
-    <string name="gameNameHint">Leave it empty and I’ll make one up</string>
+    <string name="gameNameHint">Type a name</string>
     <string name="gameNameLabel">Name of your game</string>
+    <string name="gameNameNeeded">Give your game a name first.</string>
     <string name="gameNameSave">Save the name</string>
+    <string name="gameNameSuggested">My idea. Change it if you like.</string>
+    <string name="gameNameThinking">Thinking of a name…</string>
     <string name="gameNew">New Game</string>
     <string name="gameNewTitle">What game shall we make?</string>
     <string name="gameNextPart">Build the next part</string>

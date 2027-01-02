@@ -198,7 +198,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "gm:game:name": [
     "not-a-setting",
-    "The app names a game the person gave no name as it starts (docs/game-path.md), not an app setting",
+    "The app suggests a name the person accepts or changes before a game starts (docs/game-path.md), not an app setting",
   ],
   "gm:game:add-picture": [
     "not-a-setting",

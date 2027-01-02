@@ -3074,9 +3074,12 @@
 "gameMyPick" = "Můj tip";
 "gameNameChange" = "Změnit název";
 "gameNameDefault" = "Moje hra";
-"gameNameHint" = "Nechte prázdné a nějaký vymyslím";
+"gameNameHint" = "Napište název";
 "gameNameLabel" = "Název vaší hry";
+"gameNameNeeded" = "Nejdřív dejte hře název.";
 "gameNameSave" = "Uložit název";
+"gameNameSuggested" = "Můj nápad. Klidně ho změňte.";
+"gameNameThinking" = "Vymýšlím název…";
 "gameNew" = "Nová hra";
 "gameNewTitle" = "Jakou hru uděláme?";
 "gameNextPart" = "Postavit další část";

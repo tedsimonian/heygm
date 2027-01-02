@@ -196,7 +196,7 @@ export const gameChannels = {
     request: z.tuple([repoId, freshAskSchema]),
     response: z.array(freshChoiceSchema),
   },
-  // Costs a few words of the person's subscription, once, as the game they said yes to starts.
+  // Costs a few words of the person's subscription, once for each idea they are about to start.
   "gm:game:name": {
     effect: "change",
     surface: "core",

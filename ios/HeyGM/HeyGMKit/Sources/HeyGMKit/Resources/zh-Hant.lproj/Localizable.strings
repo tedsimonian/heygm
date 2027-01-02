@@ -3074,9 +3074,12 @@
 "gameMyPick" = "我的推薦";
 "gameNameChange" = "修改名稱";
 "gameNameDefault" = "我的遊戲";
-"gameNameHint" = "留空的話，我來取一個";
+"gameNameHint" = "輸入名稱";
 "gameNameLabel" = "遊戲名稱";
+"gameNameNeeded" = "請先幫遊戲取個名字。";
 "gameNameSave" = "儲存名稱";
+"gameNameSuggested" = "這是我的建議，可以改。";
+"gameNameThinking" = "正在想名字…";
 "gameNew" = "新遊戲";
 "gameNewTitle" = "我們來做什麼遊戲？";
 "gameNextPart" = "做下一部分";

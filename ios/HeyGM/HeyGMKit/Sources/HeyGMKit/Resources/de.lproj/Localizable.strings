@@ -3074,9 +3074,12 @@
 "gameMyPick" = "Mein Tipp";
 "gameNameChange" = "Namen ändern";
 "gameNameDefault" = "Mein Spiel";
-"gameNameHint" = "Leer lassen, dann denke ich mir einen aus";
+"gameNameHint" = "Gib einen Namen ein";
 "gameNameLabel" = "Name deines Spiels";
+"gameNameNeeded" = "Gib deinem Spiel zuerst einen Namen.";
 "gameNameSave" = "Namen speichern";
+"gameNameSuggested" = "Mein Vorschlag. Du kannst ihn ändern.";
+"gameNameThinking" = "Ich überlege mir einen Namen …";
 "gameNew" = "Neues Spiel";
 "gameNewTitle" = "Welches Spiel wollen wir machen?";
 "gameNextPart" = "Den nächsten Teil bauen";

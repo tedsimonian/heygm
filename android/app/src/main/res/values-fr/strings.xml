@@ -3622,9 +3622,12 @@
     <string name="gameMyPick">Mon choix</string>
     <string name="gameNameChange">Changer le nom</string>
     <string name="gameNameDefault">Mon jeu</string>
-    <string name="gameNameHint">Laissez vide et j’en invente un</string>
+    <string name="gameNameHint">Écrivez un nom</string>
     <string name="gameNameLabel">Nom de votre jeu</string>
+    <string name="gameNameNeeded">Donnez d’abord un nom à votre jeu.</string>
     <string name="gameNameSave">Enregistrer le nom</string>
+    <string name="gameNameSuggested">C’est mon idée. Changez-la si vous voulez.</string>
+    <string name="gameNameThinking">Je cherche un nom…</string>
     <string name="gameNew">Nouveau jeu</string>
     <string name="gameNewTitle">Quel jeu allons-nous créer ?</string>
     <string name="gameNextPart">Construire la partie suivante</string>

@@ -22,7 +22,7 @@ It stands on Home until there is a game (`docs/first-launch.md`, "The first game
   The name changes on the Idea page.
   With an empty box it says what to do and starts nothing.
 - The button and Enter both ask first, on one sheet that shows the idea and what the start will cost.
-  It also has a box for the game's name, which can stay empty.
+  It also has a box with a suggested name for the game.
   Yes makes the game.
   **No, just talk** sends the words to the GM, with a line that says no game is wanted yet.
 - While no AI can answer, everything here that would start work opens the page to connect one (`docs/first-launch.md`), which says that the idea is kept.
@@ -33,11 +33,12 @@ It stands on Home until there is a game (`docs/first-launch.md`, "The first game
 - **Help me find an idea** shows three small ideas with a picture, and more on a press.
   A picked idea goes below the person's own words and never replaces them; the next one picked takes its place.
 
-A name the person typed is the game's name.
-One of our ideas brings its own.
-For any other idea the app asks the person's cheapest model for a short name, in one small turn without tools (`gm:game:name`, `src/core/game/gameNames.ts`).
-That turn ends after 10 seconds at most and never stops a game from starting.
-With no name from it, a few words before the idea's first stop are the name, or else "My game" (`nameWithoutModel`).
+The person accepts or changes the name before anything starts: no project, folder, task or task number exists until the yes, and an empty box asks for a name instead.
+One of our ideas brings its own name.
+For any other idea the app asks the person's cheapest model for a short one as the sheet opens, in one small turn without tools, once for each idea (`suggestName`; `gm:game:name`, `src/core/game/gameNames.ts`).
+That turn ends after 10 seconds at most.
+With no name from it, a few words before the idea's first stop are the suggestion, or else "My game" (`nameWithoutModel`).
+A name the person typed is never written over.
 
 `gm:game:start` saves the idea together with the game, so a failed save never leaves a game without it.
 The files are copied in after that, one at a time.
