@@ -3,8 +3,8 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { RISK_DIMENSIONS, type RiskDeclaration } from "@shared/risk";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { readCarefulRecord } from "../src/core/forge/carefulRecord";
 import { ForgeError } from "../src/core/forge/forge";
-import { readPipelineAttestation } from "../src/core/forge/pipelineAttestation";
 import { readOpenChanges } from "../src/core/forge/providers/github/changes";
 import { GitHubForge } from "../src/core/forge/providers/github/githubForge";
 import { requestDeviceCode } from "../src/core/forge/providers/github/oauth";
@@ -668,7 +668,7 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
       if (named)
         at.github.setCheckFiles({
           ".github/workflows/careful-review-check.yml":
-            "# reads no-mistakes-pipeline-attestation\non: pull_request\n",
+            "# reads heygm-careful-record\non: pull_request\n",
         });
       seedDelivery(at.tasks, TASK, {
         reviewVerdict: "pass",
@@ -678,7 +678,7 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
       const opened = await at.publish(at.draft, () => true);
       const received = at.github.requestText(opened.number ?? 0)?.description ?? "";
       expect(received).not.toContain("heygm-story");
-      expect(readPipelineAttestation(received)?.head).toBe(named ? HEAD : undefined);
+      expect(readCarefulRecord(received)?.head).toBe(named ? HEAD : undefined);
     },
   );
 
@@ -710,19 +710,19 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
 // The review record goes at the end of a story only where the project's checks read
 // it, which the app tells from the default branch's check files through the real forge.
 describe("whether a project's checks read the review record, through the real GitHub forge", () => {
-  /** no-mistakes' own required check, as its project keeps it. */
-  const NO_MISTAKES_REQUIRED = [
-    "name: Require no-mistakes",
-    "# Contributors must raise PRs through `git push no-mistakes`.",
+  /** A project's own required check for the record. */
+  const RECORD_REQUIRED = [
+    "name: Require the Careful record",
+    "# A pull request must carry heygm-careful-record.",
     "on:",
     "  pull_request:",
     "    types: [opened, edited, synchronize, reopened]",
     "jobs:",
-    "  require-no-mistakes:",
-    "    name: PR must be raised via no-mistakes",
+    "  careful-record:",
+    "    name: PR must carry the Careful record",
     "    runs-on: ubuntu-latest",
     "    steps:",
-    "      - uses: kunchenguid/no-mistakes/.github/actions/require-no-mistakes@f6441c96c352a18b9cadcaef6b6c7017e9ac3970 # v1.80.1",
+    "      - run: node scripts/read-careful-record.mjs",
     "",
   ].join("\n");
   const PLAIN_CI = [
@@ -737,11 +737,11 @@ describe("whether a project's checks read the review record, through the real Gi
     "",
   ].join("\n");
 
-  it("reads yes where a workflow on the default branch requires no-mistakes", async () => {
+  it("reads yes where a workflow on the default branch requires the Careful record", async () => {
     const { github, forge } = await forgeOver({});
     github.setCheckFiles({
       ".github/workflows/ci.yml": PLAIN_CI,
-      ".github/workflows/no-mistakes-required.yml": NO_MISTAKES_REQUIRED,
+      ".github/workflows/careful-record-required.yml": RECORD_REQUIRED,
     });
     expect(await forge.checksReadRecord()).toBe(true);
   });
@@ -757,7 +757,7 @@ describe("whether a project's checks read the review record, through the real Gi
     const { github, forge } = await forgeOver({});
     github.setCheckFiles({
       ".github/workflows/ci.yml": PLAIN_CI,
-      "repositories/4242/.github/workflows/no-mistakes-required.yml": NO_MISTAKES_REQUIRED,
+      "repositories/4242/.github/workflows/careful-record-required.yml": RECORD_REQUIRED,
     });
     github.setRulesets([
       {
@@ -769,7 +769,7 @@ describe("whether a project's checks read the review record, through the real Gi
             type: "workflows",
             parameters: {
               workflows: [
-                { path: ".github/workflows/no-mistakes-required.yml", repository_id: 4242 },
+                { path: ".github/workflows/careful-record-required.yml", repository_id: 4242 },
               ],
             },
           },
@@ -790,14 +790,14 @@ describe("whether a project's checks read the review record, through the real Gi
     expect(reads()).toBe(before);
     github.setCheckFiles({
       ".github/workflows/ci.yml": `${PLAIN_CI}# kept\n`,
-      ".github/workflows/no-mistakes-required.yml": NO_MISTAKES_REQUIRED,
+      ".github/workflows/careful-record-required.yml": RECORD_REQUIRED,
     });
     expect(await forge.checksReadRecord()).toBe(true);
   });
 
   it("answers no while GitHub fails to read the check files, and reads them again once it answers", async () => {
     const { github, forge } = await forgeOver({});
-    github.setCheckFiles({ ".github/workflows/no-mistakes-required.yml": NO_MISTAKES_REQUIRED });
+    github.setCheckFiles({ ".github/workflows/careful-record-required.yml": RECORD_REQUIRED });
     github.setCheckFileReadFailure(503);
     expect(await forge.checksReadRecord()).toBe(false);
     github.setCheckFileReadFailure(undefined);

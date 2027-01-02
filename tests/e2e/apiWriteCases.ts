@@ -56,7 +56,7 @@ export function mergeWriteCases(kind: "github" | "gitlab", project: string): Git
 }
 
 /** A scripted helper prepares a merge past the branch rules, then asks for it on a card. */
-export const SKIP_RULES_FAILED_CHECK = "PR must be raised via no-mistakes";
+export const SKIP_RULES_FAILED_CHECK = "PR must carry the Careful record";
 export const SKIP_RULES_MERGE_MARKER = "prepare the release merge past the rules";
 export const SKIP_RULES_CARD_TITLE = "Merge the release past its rules";
 /** The release pull request the task adopted, and the version the helper read. */

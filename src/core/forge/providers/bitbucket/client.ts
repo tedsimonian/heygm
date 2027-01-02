@@ -9,6 +9,7 @@ import {
   type ForgeApiResponse,
   fetchWithin,
   gatewayAnswerBytes,
+  isAmazonStorage,
   type ReleaseUpload,
 } from "../../api";
 import { ForgeAllowanceSpent, ForgeError, type ForgeFailure, ForgeWriteError } from "../../forge";
@@ -53,7 +54,7 @@ export function isBitbucketLogStorage(url: URL): boolean {
     host === "bitbucket.org" ||
     host.endsWith(".bitbucket.org") ||
     host.endsWith(".bitbucket-pipelines.com") ||
-    /(?:^|\.)s3(?:[.-][a-z0-9-]+)*\.amazonaws\.com$/.test(host)
+    isAmazonStorage(host)
   );
 }
 

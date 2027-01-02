@@ -2547,6 +2547,7 @@
     <string name="editorMovedTitle">Bạn muốn bản nào?</string>
     <string name="editorName">Tên</string>
     <string name="editorNew">Mới</string>
+    <string name="editorNext">Mục tiếp theo</string>
     <string name="editorNo">không</string>
     <plurals name="editorNotInGame">
         <item quantity="other">%1$s thay đổi chưa có trong trò chơi</item>
@@ -2558,6 +2559,7 @@
     <string name="editorPickGone">%1$s: không còn trong trò chơi</string>
     <string name="editorPickNone">Chưa chọn</string>
     <string name="editorPickOne">Bấm vào một mục để sửa.</string>
+    <string name="editorPrevious">Mục trước</string>
     <string name="editorProblem">Một phần của trình chỉnh sửa này không còn khớp với trò chơi của bạn.</string>
     <string name="editorProblemWhy">Điều gì đã sai</string>
     <string name="editorProperties">Thuộc tính của bạn</string>
@@ -2595,6 +2597,9 @@
     <string name="editorRowDown">Chuyển xuống: %1$s</string>
     <string name="editorRowUp">Chuyển lên: %1$s</string>
     <string name="editorRowsNone">Chưa có gì</string>
+    <string name="editorRunChanged">Chơi với thay đổi của bạn</string>
+    <string name="editorRunFailed">Trò chơi của bạn không chạy được ở đây.</string>
+    <string name="editorRunStarting">Đang mở trò chơi của bạn</string>
     <string name="editorSame">Giống trò chơi của bạn</string>
     <string name="editorSave">Lưu</string>
     <plurals name="editorSaveCount">
@@ -2637,9 +2642,12 @@
     <plurals name="editorUnsaved">
         <item quantity="other">%1$s thay đổi chưa lưu</item>
     </plurals>
+    <string name="editorUnsavedMark">chưa lưu</string>
     <string name="editorView">Kiểu xem</string>
-    <string name="editorViewCards">Thẻ</string>
+    <string name="editorViewGame">Trò chơi của bạn</string>
+    <string name="editorViewPicture">Hình</string>
     <string name="editorViewTable">Bảng</string>
+    <string name="editorWas">trước là %1$s</string>
     <string name="editorWeight">Trọng số</string>
     <string name="editorWontOpen">Không mở được</string>
     <string name="editorWontOpenBody">Thứ nó hiển thị không còn ở chỗ cũ trong trò chơi. Trò chơi của bạn vẫn ổn, và không mất gì cả.</string>

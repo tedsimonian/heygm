@@ -2268,6 +2268,7 @@
 "editorMovedTitle" = "어느 쪽으로 할까요?";
 "editorName" = "이름";
 "editorNew" = "새 항목";
+"editorNext" = "다음";
 "editorNo" = "아니요";
 "editorNothingFound" = "찾은 것이 없어요.";
 "editorNothingYet" = "아직 아무것도 없어요.";
@@ -2276,6 +2277,7 @@
 "editorPickGone" = "%1$@: 이제 게임에 없음";
 "editorPickNone" = "아직 선택 안 함";
 "editorPickOne" = "바꿀 것을 누르세요.";
+"editorPrevious" = "이전";
 "editorProblem" = "이 에디터의 일부가 더는 게임과 맞지 않아요.";
 "editorProblemWhy" = "무엇이 잘못됐나요";
 "editorProperties" = "내 속성";
@@ -2313,6 +2315,9 @@
 "editorRowDown" = "아래로 이동: %1$@";
 "editorRowUp" = "위로 이동: %1$@";
 "editorRowsNone" = "아직 없음";
+"editorRunChanged" = "바꾼 값으로 플레이";
+"editorRunFailed" = "여기서는 게임이 시작되지 않았어요.";
+"editorRunStarting" = "게임을 시작하고 있어요";
 "editorSame" = "게임과 같아요";
 "editorSave" = "저장";
 "editorSaveFailed" = "변경을 저장하지 못했어요. 다시 해 보세요.";
@@ -2346,9 +2351,12 @@
 "editorTryWrong" = "이 숫자로는 테스트할 수 없어요.";
 "editorUndo" = "실행 취소";
 "editorUnreadable" = "이 에디터의 파일을 읽지 못했어요.";
+"editorUnsavedMark" = "아직 저장 안 됨";
 "editorView" = "보기";
-"editorViewCards" = "카드";
+"editorViewGame" = "내 게임";
+"editorViewPicture" = "그림";
 "editorViewTable" = "표";
+"editorWas" = "이전 값 %1$@";
 "editorWeight" = "가중치";
 "editorWontOpen" = "열리지 않음";
 "editorWontOpenBody" = "보여 줄 것이 게임의 원래 자리에 없어요. 게임은 괜찮고, 잃은 것도 없어요.";

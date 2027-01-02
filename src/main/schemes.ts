@@ -1,5 +1,6 @@
 import { protocol } from "electron";
 import { frameScheme } from "./frames/frameScheme";
+import { gameScheme } from "./frames/gameRuns";
 import { voiceModelScheme } from "./voice/voiceProtocol";
 
 /**
@@ -15,8 +16,10 @@ import { voiceModelScheme } from "./voice/voiceProtocol";
  *   (docs/architecture.md section 8).
  * - `app-frame:` serves plugin frame documents and the design system's
  *   fonts to those frames (docs/ui-plugins.md, phase 1).
+ * - `app-game:` serves a game's own page running in its editor
+ *   (docs/game-editors.md, "The running game").
  */
-export const PRIVILEGED_SCHEMES = [voiceModelScheme, frameScheme] as const;
+export const PRIVILEGED_SCHEMES = [voiceModelScheme, frameScheme, gameScheme] as const;
 
 export function registerPrivilegedSchemes(): void {
   protocol.registerSchemesAsPrivileged([...PRIVILEGED_SCHEMES]);

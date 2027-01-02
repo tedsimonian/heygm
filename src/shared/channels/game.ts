@@ -6,6 +6,13 @@ import {
   editorSaveSchema,
   editorViewSchema,
 } from "../editors/editor";
+import {
+  GAME_RUN_ID,
+  gamePieceSchema,
+  gameRunAskSchema,
+  gameRunFilesSchema,
+  gameRunSchema,
+} from "../editors/gamePage";
 import { GAME_WAYS } from "../game/answers";
 import { gameDiarySchema } from "../game/diary";
 import { gameDecisionSchema, gameNotebookSchema } from "../game/notebook";
@@ -257,5 +264,33 @@ export const gameChannels = {
     reach: "views",
     request: z.tuple([repoId, z.string().min(1).max(300)]),
     response: z.string().nullable(),
+  },
+  // The game's own page running in its editor: the window's process opens a run
+  // and serves it, asking the game's computer for the files and the changes.
+  "gm:game:editor-run": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([gameRunAskSchema]),
+    response: gameRunSchema.nullable(),
+  },
+  "gm:game:editor-run-close": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.string().regex(GAME_RUN_ID)]),
+    response: z.object({ ok: z.literal(true) }),
+  },
+  "gm:game:editor-run-files": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([gameRunAskSchema]),
+    response: gameRunFilesSchema.nullable(),
+  },
+  "gm:game:page-file": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, z.string().min(1).max(1000), z.number().int().nonnegative()]),
+    response: gamePieceSchema.nullable(),
   },
 } as const satisfies Record<string, ChannelDeclaration>;

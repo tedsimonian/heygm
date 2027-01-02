@@ -22,7 +22,7 @@ import {
   scenario,
 } from "../../../tests/helpers/keyboardCloseValidation";
 import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
-import { pipelineAttestationSection } from "../forge/pipelineAttestation";
+import { carefulRecordSection } from "../forge/carefulRecord";
 import { presentationMarkdownText } from "../forge/presentationText";
 import { validationCard, validationMarkdown } from "../forge/presentationValidation";
 import { decideValidation, recordValidation, validationCodeClearance } from "./liveValidation";
@@ -733,7 +733,7 @@ describe("public validation table", () => {
     expect(markdown).not.toContain("builder-proof.mp4");
     expect(card).toContain("Passed live");
     expect(card).toContain("The keyboard action and focus recovery");
-    expect(pipelineAttestationSection(head, summary)).toContain(
+    expect(carefulRecordSection(head, summary)).toContain(
       '"live_validation":{"verdict":"go","live":1,"total":1}',
     );
   });
@@ -751,7 +751,7 @@ describe("public validation table", () => {
     expect(summary.label).toBe("Awaiting live validation");
     expect(summary.rows).toEqual([]);
     expect(validationMarkdown(summary)).not.toContain("| Scenario |");
-    expect(pipelineAttestationSection(head, summary)).not.toContain('"live_validation"');
+    expect(carefulRecordSection(head, summary)).not.toContain('"live_validation"');
   });
   it("does not turn an accepted gap into a pass", () => {
     const gap = askGap(run(plan(), head, true));

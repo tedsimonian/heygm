@@ -90739,6 +90739,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `New`;
   }
+  function editorNext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التالي`;
+      case "cs":
+        return `Další`;
+      case "de":
+        return `Weiter zum nächsten`;
+      case "es":
+        return `El siguiente`;
+      case "fr":
+        return `Le suivant`;
+      case "ja":
+        return `次へ`;
+      case "ko":
+        return `다음`;
+      case "pl":
+        return `Następny`;
+      case "pt-BR":
+        return `O próximo`;
+      case "ru":
+        return `Следующий`;
+      case "vi":
+        return `Mục tiếp theo`;
+      case "zh-Hans":
+        return `下一个`;
+      case "zh-Hant":
+        return `下一個`;
+      case "en-XA":
+        return `[Ţĥé ñéẋţ öñé ~~~~]`;
+      case "ar-XB":
+        return `‮The next one‬`;
+    }
+    return `The next one`;
+  }
   function editorNo() {
     switch (currentLanguage()) {
       case "ar":
@@ -91152,6 +91187,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Press one to change it.‬`;
     }
     return `Press one to change it.`;
+  }
+  function editorPrevious() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السابق`;
+      case "cs":
+        return `Předchozí`;
+      case "de":
+        return `Zurück zum vorigen`;
+      case "es":
+        return `El anterior`;
+      case "fr":
+        return `Le précédent`;
+      case "ja":
+        return `前へ`;
+      case "ko":
+        return `이전`;
+      case "pl":
+        return `Poprzedni`;
+      case "pt-BR":
+        return `O anterior`;
+      case "ru":
+        return `Предыдущий`;
+      case "vi":
+        return `Mục trước`;
+      case "zh-Hans":
+        return `上一个`;
+      case "zh-Hant":
+        return `上一個`;
+      case "en-XA":
+        return `[Ţĥé öñé ƀéƒöŕé ~~~~~]`;
+      case "ar-XB":
+        return `‮The one before‬`;
+    }
+    return `The one before`;
   }
   function editorProblem() {
     switch (currentLanguage()) {
@@ -92459,6 +92529,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮None yet‬`;
     }
     return `None yet`;
+  }
+  function editorRunChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العب بتغييراتك`;
+      case "cs":
+        return `Hrát s vašimi změnami`;
+      case "de":
+        return `Mit deinen Änderungen spielen`;
+      case "es":
+        return `Jugar con tus cambios`;
+      case "fr":
+        return `Jouer avec vos changements`;
+      case "ja":
+        return `変更した数値で遊ぶ`;
+      case "ko":
+        return `바꾼 값으로 플레이`;
+      case "pl":
+        return `Zagraj ze swoimi zmianami`;
+      case "pt-BR":
+        return `Jogar com suas mudanças`;
+      case "ru":
+        return `Играть с вашими изменениями`;
+      case "vi":
+        return `Chơi với thay đổi của bạn`;
+      case "zh-Hans":
+        return `用你的改动来玩`;
+      case "zh-Hant":
+        return `用你的改動來玩`;
+      case "en-XA":
+        return `[Þļáý ŵîţĥ ýöûŕ çĥáñĝéš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Play with your changes‬`;
+    }
+    return `Play with your changes`;
+  }
+  function editorRunFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تبدأ لعبتك هنا.`;
+      case "cs":
+        return `Vaše hra se tady nespustila.`;
+      case "de":
+        return `Dein Spiel ist hier nicht gestartet.`;
+      case "es":
+        return `Tu juego no se inició aquí.`;
+      case "fr":
+        return `Votre jeu n’a pas démarré ici.`;
+      case "ja":
+        return `ここではゲームが起動しませんでした。`;
+      case "ko":
+        return `여기서는 게임이 시작되지 않았어요.`;
+      case "pl":
+        return `Twoja gra tu się nie uruchomiła.`;
+      case "pt-BR":
+        return `Seu jogo não iniciou aqui.`;
+      case "ru":
+        return `Ваша игра здесь не запустилась.`;
+      case "vi":
+        return `Trò chơi của bạn không chạy được ở đây.`;
+      case "zh-Hans":
+        return `你的游戏没能在这里启动。`;
+      case "zh-Hant":
+        return `你的遊戲沒能在這裡啟動。`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé ðîð ñöţ šţáŕţ ĥéŕé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your game did not start here.‬`;
+    }
+    return `Your game did not start here.`;
+  }
+  function editorRunStarting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجري تشغيل لعبتك`;
+      case "cs":
+        return `Vaše hra se spouští`;
+      case "de":
+        return `Dein Spiel startet`;
+      case "es":
+        return `Tu juego se está iniciando`;
+      case "fr":
+        return `Votre jeu démarre`;
+      case "ja":
+        return `ゲームを起動しています`;
+      case "ko":
+        return `게임을 시작하고 있어요`;
+      case "pl":
+        return `Twoja gra się uruchamia`;
+      case "pt-BR":
+        return `Iniciando seu jogo`;
+      case "ru":
+        return `Ваша игра запускается`;
+      case "vi":
+        return `Đang mở trò chơi của bạn`;
+      case "zh-Hans":
+        return `正在启动你的游戏`;
+      case "zh-Hant":
+        return `正在啟動你的遊戲`;
+      case "en-XA":
+        return `[Šţáŕţîñĝ ýöûŕ ĝáɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Starting your game‬`;
+    }
+    return `Starting your game`;
   }
   function editorSame() {
     switch (currentLanguage()) {
@@ -94013,6 +94188,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} changes not saved`;
     }
   }
+  function editorUnsavedMark() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُحفظ بعد`;
+      case "cs":
+        return `zatím neuloženo`;
+      case "de":
+        return `noch nicht gespeichert`;
+      case "es":
+        return `sin guardar todavía`;
+      case "fr":
+        return `pas encore enregistré`;
+      case "ja":
+        return `まだ保存していません`;
+      case "ko":
+        return `아직 저장 안 됨`;
+      case "pl":
+        return `jeszcze niezapisane`;
+      case "pt-BR":
+        return `ainda não salvo`;
+      case "ru":
+        return `ещё не сохранено`;
+      case "vi":
+        return `chưa lưu`;
+      case "zh-Hans":
+        return `尚未保存`;
+      case "zh-Hant":
+        return `尚未儲存`;
+      case "en-XA":
+        return `[ñöţ šáṽéð ýéţ ~~~~~]`;
+      case "ar-XB":
+        return `‮not saved yet‬`;
+    }
+    return `not saved yet`;
+  }
   function editorView() {
     switch (currentLanguage()) {
       case "ar":
@@ -94048,40 +94258,75 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `View`;
   }
-  function editorViewCards() {
+  function editorViewGame() {
     switch (currentLanguage()) {
       case "ar":
-        return `بطاقات`;
+        return `لعبتك`;
       case "cs":
-        return `Karty`;
+        return `Vaše hra`;
       case "de":
-        return `Karten`;
+        return `Dein Spiel`;
       case "es":
-        return `Tarjetas`;
+        return `Tu juego`;
       case "fr":
-        return `Cartes`;
+        return `Votre jeu`;
       case "ja":
-        return `カード`;
+        return `あなたのゲーム`;
       case "ko":
-        return `카드`;
+        return `내 게임`;
       case "pl":
-        return `Karty`;
+        return `Twoja gra`;
       case "pt-BR":
-        return `Cartões`;
+        return `Seu jogo`;
       case "ru":
-        return `Карточки`;
+        return `Ваша игра`;
       case "vi":
-        return `Thẻ`;
+        return `Trò chơi của bạn`;
       case "zh-Hans":
-        return `卡片`;
+        return `你的游戏`;
       case "zh-Hant":
-        return `卡片`;
+        return `你的遊戲`;
       case "en-XA":
-        return `[Çáŕðš ~~]`;
+        return `[Ýöûŕ ĝáɱé ~~~]`;
       case "ar-XB":
-        return `‮Cards‬`;
+        return `‮Your game‬`;
     }
-    return `Cards`;
+    return `Your game`;
+  }
+  function editorViewPicture() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصورة`;
+      case "cs":
+        return `Obrázek`;
+      case "de":
+        return `Bild`;
+      case "es":
+        return `Imagen`;
+      case "fr":
+        return `Image`;
+      case "ja":
+        return `絵`;
+      case "ko":
+        return `그림`;
+      case "pl":
+        return `Obraz`;
+      case "pt-BR":
+        return `Imagem`;
+      case "ru":
+        return `Картинка`;
+      case "vi":
+        return `Hình`;
+      case "zh-Hans":
+        return `图片`;
+      case "zh-Hant":
+        return `圖片`;
+      case "en-XA":
+        return `[Þîçţûŕé ~~~]`;
+      case "ar-XB":
+        return `‮Picture‬`;
+    }
+    return `Picture`;
   }
   function editorViewTable() {
     switch (currentLanguage()) {
@@ -94117,6 +94362,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Table‬`;
     }
     return `Table`;
+  }
+  function editorWas(input2) {
+    const value = input2.value;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كان ${value}`;
+      case "cs":
+        return `dříve ${value}`;
+      case "de":
+        return `war ${value}`;
+      case "es":
+        return `antes ${value}`;
+      case "fr":
+        return `avant : ${value}`;
+      case "ja":
+        return `前は ${value}`;
+      case "ko":
+        return `이전 값 ${value}`;
+      case "pl":
+        return `było ${value}`;
+      case "pt-BR":
+        return `antes ${value}`;
+      case "ru":
+        return `было ${value}`;
+      case "vi":
+        return `trước là ${value}`;
+      case "zh-Hans":
+        return `之前是 ${value}`;
+      case "zh-Hant":
+        return `之前是 ${value}`;
+      case "en-XA":
+        return `[ŵáš ${value} ~~]`;
+      case "ar-XB":
+        return `‮was ‬${value}`;
+    }
+    return `was ${value}`;
   }
   function editorWeight() {
     switch (currentLanguage()) {
@@ -427779,6 +428060,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     editorMovedTitle,
     editorName,
     editorNew,
+    editorNext,
     editorNo,
     editorNotInGame,
     editorNothingFound,
@@ -427788,6 +428070,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     editorPickGone,
     editorPickNone,
     editorPickOne,
+    editorPrevious,
     editorProblem,
     editorProblemWhy,
     editorProperties,
@@ -427825,6 +428108,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     editorRowDown,
     editorRowUp,
     editorRowsNone,
+    editorRunChanged,
+    editorRunFailed,
+    editorRunStarting,
     editorSame,
     editorSave,
     editorSaveCount,
@@ -427861,9 +428147,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     editorUndo,
     editorUnreadable,
     editorUnsaved,
+    editorUnsavedMark,
     editorView,
-    editorViewCards,
+    editorViewGame,
+    editorViewPicture,
     editorViewTable,
+    editorWas,
     editorWeight,
     editorWontOpen,
     editorWontOpenBody,
@@ -438781,6 +439070,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "editorMovedTitle": [],
     "editorName": [],
     "editorNew": [],
+    "editorNext": [],
     "editorNo": [],
     "editorNotInGame": ["count"],
     "editorNothingFound": [],
@@ -438790,6 +439080,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "editorPickGone": ["name"],
     "editorPickNone": [],
     "editorPickOne": [],
+    "editorPrevious": [],
     "editorProblem": [],
     "editorProblemWhy": [],
     "editorProperties": [],
@@ -438827,6 +439118,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "editorRowDown": ["name"],
     "editorRowUp": ["name"],
     "editorRowsNone": [],
+    "editorRunChanged": [],
+    "editorRunFailed": [],
+    "editorRunStarting": [],
     "editorSame": [],
     "editorSave": [],
     "editorSaveCount": ["count"],
@@ -438863,9 +439157,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "editorUndo": [],
     "editorUnreadable": [],
     "editorUnsaved": ["count"],
+    "editorUnsavedMark": [],
     "editorView": [],
-    "editorViewCards": [],
+    "editorViewGame": [],
+    "editorViewPicture": [],
     "editorViewTable": [],
+    "editorWas": ["value"],
     "editorWeight": [],
     "editorWontOpen": [],
     "editorWontOpenBody": [],
@@ -461709,7 +462006,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const DISK_ORDER = "gm:computer:disk";
   const RESOURCE_ORDER = "gm:computer:resources";
   const bytes = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
-  const macMemoryPressureSchema = _enum(["normal", "warning", "critical"]);
+  const memoryPressureSchema = _enum(["normal", "warning", "critical"]);
   const resourceMemorySchema = object({
     totalBytes: bytes.positive(),
     /** Swap occupancy, not part of installed memory or the placement allowance. */
@@ -461723,8 +462020,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** macOS inactive and speculative pages. Absent on Linux, an older computer, or a failed read. */
     inactiveBytes: bytes.optional(),
     speculativeBytes: bytes.optional(),
-    /** Absent when macOS did not report a pressure level with this sample. */
-    memoryPressure: macMemoryPressureSchema.optional(),
+    /** Absent on Windows, an older computer, or when macOS did not report a level with this sample. */
+    memoryPressure: memoryPressureSchema.optional(),
     /**
      * The one WSL 2 machine on a Windows reading. Absent when the table lists
      * none or more than one, and its Linux figures are absent until this sample
@@ -463893,7 +464190,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     data: record(string(), json()),
     problems: array(string()),
     /** What each Try part runs, by the name of its file, in a sandboxed frame alone. */
-    tries: record(string(), tryScriptSchema)
+    tries: record(string(), tryScriptSchema),
+    /** The game is a page that can run in the editor with the numbers on the screen. */
+    runs: boolean().optional()
   });
   strictObject({
     repoId: string().min(1).max(64),
@@ -472610,6 +472909,10 @@ ${FRAME_KEYBOARD_SCRIPT}
   color: inherit; /* a system paints its own otherwise */
   vertical-align: middle;
   cursor: pointer;
+}
+/* Read from right to left the thumb crosses its track the other way. */
+:where(input[type="range"]:dir(rtl)) {
+  animation-direction: normal;
 }
 :where(input[type="range"]:disabled) {
   opacity: 0.45;

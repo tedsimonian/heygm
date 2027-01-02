@@ -2268,6 +2268,7 @@
 "editorMovedTitle" = "Kterou verzi chcete?";
 "editorName" = "Název";
 "editorNew" = "Nové";
+"editorNext" = "Další";
 "editorNo" = "ne";
 "editorNothingFound" = "Nic se nenašlo.";
 "editorNothingYet" = "Zatím tu nic není.";
@@ -2276,6 +2277,7 @@
 "editorPickGone" = "%1$@: už není ve tvé hře";
 "editorPickNone" = "Zatím nevybráno";
 "editorPickOne" = "Klikněte na něco a změňte to.";
+"editorPrevious" = "Předchozí";
 "editorProblem" = "Část tohoto editoru už neodpovídá vaší hře.";
 "editorProblemWhy" = "Co se pokazilo";
 "editorProperties" = "Vaše vlastnosti";
@@ -2313,6 +2315,9 @@
 "editorRowDown" = "Posunout dolů: %1$@";
 "editorRowUp" = "Posunout nahoru: %1$@";
 "editorRowsNone" = "Zatím nic";
+"editorRunChanged" = "Hrát s vašimi změnami";
+"editorRunFailed" = "Vaše hra se tady nespustila.";
+"editorRunStarting" = "Vaše hra se spouští";
 "editorSame" = "Stejné jako ve hře";
 "editorSave" = "Uložit";
 "editorSaveFailed" = "Změny se nepodařilo uložit. Zkuste to znovu.";
@@ -2346,9 +2351,12 @@
 "editorTryWrong" = "S těmito čísly test nefunguje.";
 "editorUndo" = "Zpět";
 "editorUnreadable" = "Soubor tohoto editoru se nepodařilo přečíst.";
+"editorUnsavedMark" = "zatím neuloženo";
 "editorView" = "Zobrazení";
-"editorViewCards" = "Karty";
+"editorViewGame" = "Vaše hra";
+"editorViewPicture" = "Obrázek";
 "editorViewTable" = "Tabulka";
+"editorWas" = "dříve %1$@";
 "editorWeight" = "Váha";
 "editorWontOpen" = "Nejde otevřít";
 "editorWontOpenBody" = "Něco, co ukazuje, už není ve hře na svém místě. Hra je v pořádku a nic se neztratilo.";

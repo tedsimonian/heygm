@@ -4,6 +4,7 @@ import {
   type JsonObject,
   numberOf,
   placeOf,
+  sameValue,
   textOf,
   valueAt,
   withEntry,
@@ -11,12 +12,25 @@ import {
   withValue,
 } from "@shared/editors/data";
 import * as m from "@shared/i18n/messages.generated";
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Button } from "../core/Button";
-import { Input } from "../core/Input";
-import { NumberInput } from "../core/NumberStepper";
+import { GroupedPills } from "../core/GroupedPills";
 import { blankRecord } from "./Collection";
-import { type GameEdit, heading, roundStep, row, section, small, written } from "./parts";
+import { GameField, Slide } from "./GameField";
+import {
+  column,
+  type GameEdit,
+  heading,
+  type PictureReader,
+  pictureKey,
+  roundStep,
+  row,
+  section,
+  small,
+  useRolled,
+  written,
+} from "./parts";
+import { type GameInPlace, Showcase } from "./Showcase";
 
 export type DropChancesProps = {
   value: Json | undefined;
@@ -25,12 +39,25 @@ export type DropChancesProps = {
   /** The key of its weight. */
   weight?: string;
   onEdit: GameEdit;
+  readPicture?: PictureReader | undefined;
+  /** The same as the game holds it, so what is not saved yet shows. */
+  saved?: Json | undefined;
+  /** The running game, which then stands in the big picture's place. */
+  game?: GameInPlace | undefined;
 };
 
 const DROPS = 1000;
 
-/** A drop table: how often each thing drops, by sliding or typing, its real chance, and a test of many drops. */
-export function DropChances({ value, name, weight = "weight", onEdit }: DropChancesProps) {
+/** A drop table: one thing as a big picture with its real chance, how often it drops to slide or type, and a test of many drops. */
+export function DropChances({
+  value,
+  name,
+  weight = "weight",
+  onEdit,
+  readPicture,
+  saved,
+  game,
+}: DropChancesProps) {
   const at = placeOf(weight);
   const things = entriesOf(value).map((entry) => ({
     ...entry,
@@ -39,6 +66,13 @@ export function DropChances({ value, name, weight = "weight", onEdit }: DropChan
   }));
   const all = things.reduce((sum, thing) => sum + thing.weight, 0);
   // The slider's end holds still under a drag, or the biggest one would run from the hand.
+  const [look, setLook] = useState<"game" | "picture">(game && !game.off ? "game" : "picture");
+  const view = useId();
+  const [openId, setOpenId] = useState<string | null>(null);
+  const open = things.find(({ id }) => id === openId) ?? things[0];
+  const before = new Map(entriesOf(saved).map(({ id, value: record }) => [id, record]));
+  const shareOf = (thing: { weight: number }) => (all > 0 ? (thing.weight / all) * 100 : 0);
+  const percent = (share: number) => `${written(share, share < 1 ? 3 : 1)}%`;
   const [held, setHeld] = useState<number | null>(null);
   const most = held ?? roundStep(Math.max(1, ...things.map((thing) => thing.weight)));
   const fine = roundStep(most / 200);
@@ -61,97 +95,164 @@ export function DropChances({ value, name, weight = "weight", onEdit }: DropChan
     const typical = things.length > 0 ? Math.round(all / things.length) : 1;
     record = withValue(record, at, Math.max(1, typical)) ?? record;
     setTried(null);
-    onEdit([], withEntry(value, record as JsonObject).data);
+    const next = withEntry(value, record as JsonObject);
+    onEdit([], next.data);
+    setOpenId(next.id);
   };
+  const weigh = (now: number) => {
+    setTried(null);
+    if (open) onEdit([open.key, ...at], now);
+  };
+  const share = open ? shareOf(open) : 0;
+  const often =
+    share >= 100
+      ? m.editorChanceAlways()
+      : share > 50
+        ? m.editorChanceMostly()
+        : share > 0
+          ? m.editorOneIn({ count: written(100 / share, share > 20 ? 1 : 0) })
+          : m.editorChanceNever();
+  const pictured = pictureKey(things.map((thing) => thing.value));
+  const was = open && valueAt(before.get(open.id), at);
   return (
     <section style={section}>
-      <h3 style={heading}>{m.editorChances()}</h3>
-      <p style={{ ...small, margin: 0, maxWidth: "62ch" }}>
-        {things.length === 0 ? m.editorNothingYet() : m.editorChancesHint()}
-      </p>
-      {things.map((thing) => {
-        const share = all > 0 ? (thing.weight / all) * 100 : 0;
-        const often =
-          share >= 100
-            ? m.editorChanceAlways()
-            : share > 50
-              ? m.editorChanceMostly()
-              : share > 0
-                ? m.editorOneIn({ count: written(100 / share, share > 20 ? 1 : 0) })
-                : m.editorChanceNever();
-        const weigh = (now: number) => {
-          setTried(null);
-          onEdit([thing.key, ...at], now);
-        };
-        const label = `${thing.called}, ${m.editorChance()}`;
-        return (
-          <div key={thing.id} data-drop={thing.id} style={row("var(--space-2) var(--space-3)")}>
-            <span style={{ flex: "2 1 150px" }}>
-              <Input
-                aria-label={`${thing.called}, ${m.editorName()}`}
-                value={textOf(valueAt(thing.value, placeOf(name)))}
-                onChange={({ target }) => onEdit([thing.key, ...placeOf(name)], target.value)}
-              />
-            </span>
-            <input
-              type="range"
-              aria-label={label}
-              aria-valuetext={often}
-              value={thing.weight}
-              min={0}
-              max={Math.max(most, thing.weight)}
-              step="any"
-              onPointerDown={() => setHeld(most)}
-              onPointerUp={() => setHeld(null)}
-              onPointerCancel={() => setHeld(null)}
-              onChange={({ target }) =>
-                weigh(Number((Math.round(target.valueAsNumber / fine) * fine).toPrecision(10)))
-              }
-              style={{ flex: "3 1 110px" }}
+      <div style={row("var(--space-3)")}>
+        <h3 style={heading}>{m.editorChances()}</h3>
+        {game && (
+          <GroupedPills
+            name={m.editorView()}
+            htmlName={view}
+            value={look}
+            options={[
+              { value: "game", label: m.editorViewGame() },
+              { value: "picture", label: m.editorViewPicture() },
+            ]}
+            onChange={(next) => {
+              setLook(next);
+              game.onShow(next === "game");
+            }}
+          />
+        )}
+        <span style={{ marginInlineStart: "auto" }}>
+          <Button size="sm" variant="secondary" onClick={add}>
+            {m.editorAdd()}
+          </Button>
+        </span>
+      </div>
+      <Showcase
+        items={things.map((thing) => ({
+          id: thing.id,
+          label: thing.called,
+          picture: pictured ? textOf(thing.value[pictured]) : "",
+          fact: tried
+            ? m.editorDroppedCount({ count: written(tried[thing.id] ?? 0) })
+            : percent(shareOf(thing)),
+          changed: saved !== undefined && !sameValue(thing.value, before.get(thing.id)),
+        }))}
+        openId={open?.id}
+        onPick={setOpenId}
+        readPicture={readPicture}
+        odds={open && <Odds share={share} words={percent} often={often} />}
+        place={look === "game" ? game?.view : undefined}
+        empty={m.editorNothingYet()}
+      >
+        {open && (
+          <section aria-label={open.called} style={column("var(--space-4)")}>
+            <GameField
+              field={{ label: m.editorName() }}
+              value={valueAt(open.value, placeOf(name))}
+              onChange={(now) => onEdit([open.key, ...placeOf(name)], now)}
             />
-            <span style={{ width: 84 }}>
-              <NumberInput
-                aria-label={`${thing.called}, ${m.editorWeight()}`}
+            <div style={column("var(--space-1)")}>
+              <GameField
+                field={{ label: m.editorWeight(), kind: "number", min: 0, step: fine }}
+                value={open.weight}
+                was={was}
+                onChange={(now) => weigh(numberOf(now))}
+              />
+              <Slide
+                label={m.editorChance()}
+                aria-valuetext={often}
+                value={open.weight}
                 min={0}
-                value={thing.weight}
+                max={Math.max(most, open.weight)}
+                step={fine}
+                was={typeof was === "number" && was !== open.weight ? was : undefined}
+                onPointerDown={() => setHeld(most)}
+                onPointerUp={() => setHeld(null)}
+                onPointerCancel={() => setHeld(null)}
                 onChange={weigh}
               />
-            </span>
-            <span style={{ ...small, width: 120 }}>
-              <span
-                style={{
-                  display: "block",
-                  color: "var(--fg-1)",
-                  fontSize: "var(--text-base)",
-                  fontWeight: 600,
+            </div>
+            <span style={small}>{m.editorChancesHint()}</span>
+            <div style={row("var(--space-2)")}>
+              <Button size="sm" variant="secondary" disabled={all <= 0} onClick={tryDrops}>
+                {m.editorDropTest({ count: written(DROPS) })}
+              </Button>
+              <Button
+                size="sm"
+                variant="danger"
+                aria-label={m.editorRemoveOne({ name: open.called })}
+                onClick={() => {
+                  setTried(null);
+                  const n = things.indexOf(open);
+                  setOpenId((things[n + 1] ?? things[n - 1])?.id ?? null);
+                  onEdit([], withoutEntry(value, open.key));
                 }}
               >
-                {written(share, share < 1 ? 3 : 1)}%
-              </span>
-              {tried ? m.editorDroppedCount({ count: written(tried[thing.id] ?? 0) }) : often}
-            </span>
-            <Button
-              size="sm"
-              variant="ghost"
-              aria-label={m.editorRemoveOne({ name: thing.called })}
-              onClick={() => {
-                setTried(null);
-                onEdit([], withoutEntry(value, thing.key));
-              }}
-            >
-              {m.editorRemove()}
-            </Button>
-          </div>
-        );
-      })}
-      <div style={row("var(--space-2)")}>
-        <Button size="sm" variant="secondary" onClick={add}>
-          {m.editorAdd()}
-        </Button>
-        <Button size="sm" variant="ghost" disabled={all <= 0} onClick={tryDrops}>
-          {m.editorDropTest({ count: written(DROPS) })}
-        </Button>
-      </div>
+                {m.editorRemove()}
+              </Button>
+            </div>
+          </section>
+        )}
+      </Showcase>
     </section>
+  );
+}
+
+/** Its real chance: the number, and as many of a hundred squares. */
+function Odds({
+  share,
+  words,
+  often,
+}: {
+  share: number;
+  words: (share: number) => string;
+  often: string;
+}) {
+  const drawn = useRef<HTMLDivElement>(null);
+  const rolled = useRolled(share, drawn);
+  const lit = Math.round(share);
+  return (
+    <div
+      ref={drawn}
+      data-odds=""
+      style={{ ...column("var(--space-3)"), flex: "0 1 190px", minWidth: 120 }}
+    >
+      <span>
+        <span style={{ display: "block", fontSize: "var(--text-display)", lineHeight: 1 }}>
+          {words(rolled)}
+        </span>
+        <span style={small}>{often}</span>
+      </span>
+      <span
+        aria-hidden="true"
+        style={{ display: "grid", gridTemplateColumns: "repeat(10, 1fr)", gap: 4 }}
+      >
+        {Array.from({ length: 100 }, (_, n) => (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: a square is its place among the hundred
+            key={n}
+            data-lit={n < lit || undefined}
+            style={{
+              aspectRatio: "1",
+              borderRadius: "var(--radius-xs)",
+              background: n < lit ? "var(--accent)" : "var(--bg-3)",
+              transition: "background var(--dur-med) var(--ease-out)",
+            }}
+          />
+        ))}
+      </span>
+    </div>
   );
 }

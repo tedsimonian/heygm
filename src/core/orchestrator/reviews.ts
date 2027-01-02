@@ -864,7 +864,7 @@ export class Reviews {
    * report's words. A report with no typed record, or one at another head,
    * records nothing and spends no round: a reviewer's acknowledgment is not
    * a review, and the review stays open regardless. Info findings never
-   * block (the no-mistakes rule), so they ride a clear review; the record
+   * block, so they ride a clear review; the record
    * itself refuses a contradiction, and the code judgment is the verdict
    * as typed at every care.
    * The verdict lands on the BUILDER's delivery facts as a `review`

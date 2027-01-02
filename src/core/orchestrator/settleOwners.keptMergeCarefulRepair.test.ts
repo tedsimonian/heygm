@@ -1,7 +1,7 @@
 /**
  * A Careful change the person approved for merge, repaired and declared
  * through check_change conflictRepair in a project whose check files name
- * no-mistakes' record, as this project's own Careful review check does:
+ * the Careful record, as this project's own Careful review check does:
  * the declaration holds the repair for a
  * current-version attestation only when a check asked the change's story
  * for the record, so the person's choice that approved repairs skip

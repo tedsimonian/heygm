@@ -2731,6 +2731,7 @@
     <string name="editorMovedTitle">¿Cuál quieres?</string>
     <string name="editorName">Nombre</string>
     <string name="editorNew">Nuevo</string>
+    <string name="editorNext">El siguiente</string>
     <string name="editorNo">no</string>
     <plurals name="editorNotInGame">
         <item quantity="one">%1$s cambio aún no está en tu juego</item>
@@ -2744,6 +2745,7 @@
     <string name="editorPickGone">%1$s: ya no está en tu juego</string>
     <string name="editorPickNone">Sin elegir todavía</string>
     <string name="editorPickOne">Pulsa uno para cambiarlo.</string>
+    <string name="editorPrevious">El anterior</string>
     <string name="editorProblem">Una parte de este editor ya no coincide con tu juego.</string>
     <string name="editorProblemWhy">Qué salió mal</string>
     <string name="editorProperties">Tus propiedades</string>
@@ -2781,6 +2783,9 @@
     <string name="editorRowDown">Bajar: %1$s</string>
     <string name="editorRowUp">Subir: %1$s</string>
     <string name="editorRowsNone">Nada todavía</string>
+    <string name="editorRunChanged">Jugar con tus cambios</string>
+    <string name="editorRunFailed">Tu juego no se inició aquí.</string>
+    <string name="editorRunStarting">Tu juego se está iniciando</string>
     <string name="editorSame">Igual que tu juego</string>
     <string name="editorSave">Guardar</string>
     <plurals name="editorSaveCount">
@@ -2829,9 +2834,12 @@
         <item quantity="many">%1$s de cambios sin guardar</item>
         <item quantity="other">%1$s cambios sin guardar</item>
     </plurals>
+    <string name="editorUnsavedMark">sin guardar todavía</string>
     <string name="editorView">Vista</string>
-    <string name="editorViewCards">Tarjetas</string>
+    <string name="editorViewGame">Tu juego</string>
+    <string name="editorViewPicture">Imagen</string>
     <string name="editorViewTable">Tabla</string>
+    <string name="editorWas">antes %1$s</string>
     <string name="editorWeight">Peso</string>
     <string name="editorWontOpen">No se abre</string>
     <string name="editorWontOpenBody">Algo que muestra ya no está donde estaba en tu juego. Tu juego está bien y no se ha perdido nada.</string>

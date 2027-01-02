@@ -315,7 +315,7 @@ export class ChangeContext {
   }
 
   /**
-   * Whether the task's records complete no-mistakes' steps at a version - review and
+   * Whether the task's records complete the Careful record's steps at a version - review and
    * document from an independent review that passed there (its brief also judges the documents),
    * test from live validation that review accepted. The care's name decides nothing: a review
    * happens at any care. A person's override completes none.

@@ -76,7 +76,7 @@ export function withAuthor(author: PullAuthor | undefined): { author?: PullAutho
 
 /**
  * An HeyGM Careful record read from a pull request's description on
- * github.com (`readPipelineAttestation`): the version its author's review
+ * github.com (`readCarefulRecord`): the version its author's review
  * and live proof covered, and the live validation counts it states. The
  * author's own words, which the app cannot confirm: it only shows on the
  * card (docs/delivery-rigor.md, "Someone else's pull request") and never

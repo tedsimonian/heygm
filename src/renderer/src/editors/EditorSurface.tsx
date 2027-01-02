@@ -54,6 +54,8 @@ import {
   type PropertyEdits,
   SkillTree,
 } from "../design";
+import type { GameInPlace } from "../design/game/Showcase";
+import { RunningGame } from "./RunningGame";
 import { TryIt } from "./TryIt";
 
 export type EditorSurfaceProps = {
@@ -66,6 +68,8 @@ export type EditorSurfaceProps = {
   onBroken?: ((why: string) => void) | undefined;
   /** The editor's own file, where its properties are changed. */
   file: Json | undefined;
+  /** The game and the editor by their ids, where the game can run in the picture's place. */
+  game?: { repoId: string; id: string } | undefined;
   /** An edit at a place counted from the data's own names. */
   onEdit: GameEdit;
   readPicture: PictureReader;
@@ -157,7 +161,7 @@ function propertiesOf(
 }
 
 function Drawn({ part, shown }: { part: GamePart; shown: ShownProps }) {
-  const { editor, data, onEdit, readPicture, goTo, onOpen, opened } = shown;
+  const { editor, data, onEdit, readPicture, goTo, onOpen } = shown;
   const list = listOf(part);
   const source = list && sourceOf(editor, list["@path"]);
   const opening = {
@@ -167,6 +171,13 @@ function Drawn({ part, shown }: { part: GamePart; shown: ShownProps }) {
   };
   const fields = "fields" in part ? withPicks(part.fields, data) : [];
   const of = (bound: Bound) => valueAt(data, placeOf(bound["@path"]));
+  const was = (bound: Bound) => valueAt(shown.saved, placeOf(bound["@path"]));
+  const game = shown.game && runsGame(editor, part) ? inPlace(shown.game, data) : undefined;
+  const tries = triedIn(editor, part).map((one) => (
+    <div key={one.id} data-editor-part="Try">
+      <Tried part={one} shown={shown} inside />
+    </div>
+  ));
   const editing =
     (bound: Bound): GameEdit =>
     (at, now) =>
@@ -181,6 +192,7 @@ function Drawn({ part, shown }: { part: GamePart; shown: ShownProps }) {
           max={part.max}
           step={part.step}
           unit={part.unit}
+          was={numberOf(was(part.value))}
           onChange={(now) => editing(part.value)([], now)}
         />
       );
@@ -196,6 +208,9 @@ function Drawn({ part, shown }: { part: GamePart; shown: ShownProps }) {
           onEdit={editing(part.items)}
           readPicture={readPicture}
           properties={propertiesOf(part, shown)}
+          saved={was(part.items)}
+          game={game}
+          after={tries}
         />
       );
     case "Record":
@@ -204,6 +219,7 @@ function Drawn({ part, shown }: { part: GamePart; shown: ShownProps }) {
           <GameRecord
             fields={fields}
             value={of(part.value) ?? {}}
+            saved={was(part.value)}
             name={part.id}
             onEdit={editing(part.value)}
             readPicture={readPicture}
@@ -229,6 +245,7 @@ function Drawn({ part, shown }: { part: GamePart; shown: ShownProps }) {
           {...opening}
           fields={fields}
           value={of(nodes)}
+          saved={was(nodes)}
           onEdit={editing(nodes)}
           readPicture={readPicture}
           properties={propertiesOf(part, shown)}
@@ -255,6 +272,9 @@ function Drawn({ part, shown }: { part: GamePart; shown: ShownProps }) {
           name={part.name}
           weight={part.weight}
           onEdit={editing(part.items)}
+          readPicture={readPicture}
+          saved={was(part.items)}
+          game={game}
         />
       );
     case "MapGrid":
@@ -266,21 +286,63 @@ function Drawn({ part, shown }: { part: GamePart; shown: ShownProps }) {
           readPicture={readPicture}
         />
       );
-    case "Try": {
-      const { run, id: _id, component: _component, ...rest } = part;
-      const of = part.pick && sourceOf(editor, part.pick["@path"]);
-      return (
-        <TryIt
-          {...rest}
-          script={shown.tries[run]}
-          saved={shown.saved}
-          data={data}
-          opened={opened && opened.source === of ? opened.id : undefined}
-          onBroken={(why) => shown.onBroken?.(`${run}: ${why}`)}
-        />
-      );
-    }
+    case "Try":
+      return <Tried part={part} shown={shown} />;
   }
+}
+
+/** The editors whose person went back from the running game to the picture, while the window runs. */
+const pictured = new Set<string>();
+const inPlace = (game: { repoId: string; id: string }, data: EditorData): GameInPlace => {
+  const key = `${game.repoId}/${game.id}`;
+  return {
+    view: (picture) => (
+      <RunningGame repoId={game.repoId} id={game.id} data={data} picture={picture} />
+    ),
+    off: pictured.has(key),
+    onShow: (shown) => void (shown ? pictured.delete(key) : pictured.add(key)),
+  };
+};
+/** One game at a time: it runs in the first part of each tab that has a big picture. */
+function runsGame(editor: Editor, part: GamePart): boolean {
+  const tab = (id: string) => JSON.stringify(tabsTo(editor, id));
+  const first = editor.components.find(
+    (one) =>
+      (one.component === "Collection" || one.component === "Chances") &&
+      tab(one.id) === tab(part.id),
+  );
+  return first?.id === part.id;
+}
+
+type TryPart = Extract<GamePart, { component: "Try" }>;
+function Tried({ part, shown, inside }: { part: TryPart; shown: ShownProps; inside?: boolean }) {
+  const { editor, data, saved, opened, tries, onBroken } = shown;
+  const { run, id: _id, component: _component, ...rest } = part;
+  const of = part.pick && sourceOf(editor, part.pick["@path"]);
+  return (
+    <TryIt
+      {...rest}
+      inside={inside}
+      script={tries[run]}
+      saved={saved}
+      data={data}
+      opened={opened && opened.source === of ? opened.id : undefined}
+      onBroken={(why) => onBroken?.(`${run}: ${why}`)}
+    />
+  );
+}
+
+/** The tests of the very list a part shows, standing beside it: they move under the fields of the one that is open. */
+function triedIn(editor: Editor, part: GamePart): TryPart[] {
+  if (part.component !== "Collection") return [];
+  const beside = editor.components.find((one) => childrenOf(one).includes(part.id));
+  if (!beside || beside.component === "Tabs") return [];
+  return editor.components.filter(
+    (one): one is TryPart =>
+      one.component === "Try" &&
+      one.pick?.["@path"] === part.items["@path"] &&
+      childrenOf(beside).includes(one.id),
+  );
 }
 
 // The library is typed for zod 3 and the app holds zod 4, so a part of ours
@@ -306,12 +368,20 @@ const editorCatalog = new Catalog<ComponentApi>(
 
 /** Google's library holding this editor: its components, with no data yet. */
 export function surfaceOf(editor: Editor): SurfaceModel<ComponentApi> {
+  const moved = new Set(
+    editor.components
+      .flatMap((part) => (isGamePart(part) ? triedIn(editor, part) : []))
+      .map(({ id }) => id),
+  );
+  const components = editor.components.map((part) =>
+    "children" in part ? { ...part, children: part.children.filter((id) => !moved.has(id)) } : part,
+  );
   const processor = new MessageProcessor([editorCatalog]);
   processor.processMessages([
     { version: "1.0", createSurface: { surfaceId: SURFACE, catalogId: editorCatalog.id } },
     {
       version: "1.0",
-      updateComponents: { surfaceId: SURFACE, components: editor.components },
+      updateComponents: { surfaceId: SURFACE, components },
     },
   ]);
   const surface = processor.model.getSurface(SURFACE);

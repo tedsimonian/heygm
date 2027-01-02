@@ -348,7 +348,7 @@ export const openChangeInputSchema = z.object({
   /**
    * Write the review record at the end of the story where a failed check
    * the project's own check files do not name reads it (docs/forge.md,
-   * "No-mistakes' attestation"); the records must still cover the version.
+   * "The Careful record"); the records must still cover the version.
    */
   record: z.literal(true).optional(),
 });

@@ -2639,6 +2639,7 @@
     <string name="editorMovedTitle">Which one do you want?</string>
     <string name="editorName">Name</string>
     <string name="editorNew">New</string>
+    <string name="editorNext">The next one</string>
     <string name="editorNo">no</string>
     <plurals name="editorNotInGame">
         <item quantity="one">%1$s change not in your game yet</item>
@@ -2651,6 +2652,7 @@
     <string name="editorPickGone">%1$s: no longer in your game</string>
     <string name="editorPickNone">Not picked yet</string>
     <string name="editorPickOne">Press one to change it.</string>
+    <string name="editorPrevious">The one before</string>
     <string name="editorProblem">A part of this editor does not match your game any more.</string>
     <string name="editorProblemWhy">What went wrong</string>
     <string name="editorProperties">Your properties</string>
@@ -2688,6 +2690,9 @@
     <string name="editorRowDown">Move down: %1$s</string>
     <string name="editorRowUp">Move up: %1$s</string>
     <string name="editorRowsNone">None yet</string>
+    <string name="editorRunChanged">Play with your changes</string>
+    <string name="editorRunFailed">Your game did not start here.</string>
+    <string name="editorRunStarting">Starting your game</string>
     <string name="editorSame">Same as your game</string>
     <string name="editorSave">Save</string>
     <plurals name="editorSaveCount">
@@ -2733,9 +2738,12 @@
         <item quantity="one">%1$s change not saved</item>
         <item quantity="other">%1$s changes not saved</item>
     </plurals>
+    <string name="editorUnsavedMark">not saved yet</string>
     <string name="editorView">View</string>
-    <string name="editorViewCards">Cards</string>
+    <string name="editorViewGame">Your game</string>
+    <string name="editorViewPicture">Picture</string>
     <string name="editorViewTable">Table</string>
+    <string name="editorWas">was %1$s</string>
     <string name="editorWeight">Weight</string>
     <string name="editorWontOpen">Will not open</string>
     <string name="editorWontOpenBody">Something it shows is not where it was in your game. Your game is fine, and nothing is lost.</string>
