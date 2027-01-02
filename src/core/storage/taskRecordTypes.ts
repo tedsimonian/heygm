@@ -618,9 +618,9 @@ export type TaskDelivery = {
   presentations?: import("@shared/changePresentation").ChangePresentationRecord[];
   liveValidation?: LiveValidation;
   /**
-   * The person's Review first on the merge card asked for one review and
-   * nothing more (`reviewOnlyAsked`). A review the app starts for a high risk
-   * clears it, since that change keeps its live proof.
+   * One review and nothing more (`reviewOnlyAsked`): the person pressed Review
+   * first on the merge card, or the app started the review for a high risk. The
+   * helper's own test of the offered version is the proof the review reads.
    */
   reviewOnly?: boolean;
   carefulApprovals?: CarefulApproval[];

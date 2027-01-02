@@ -313,7 +313,7 @@ function stateFlag(name: string): string {
 }
 
 function actionIndexNext(): string {
-  return `${stateFlag("area")} <area> answers an area's actions in full, ${stateFlag("action")} <name> one action; ${stateFlag("area")} reads lists the reads.`;
+  return `${stateFlag("area")} <area> answers an area's actions, ${stateFlag("action")} <name> one in full; ${stateFlag("area")} reads lists the reads.`;
 }
 
 /**
@@ -322,6 +322,22 @@ function actionIndexNext(): string {
  */
 function oneActionPointer(): string {
   return `${stateFlag("action")} <name> answers one action's value format, current value and who may act.`;
+}
+
+/** The longest value or schema an area read carries; a longer one names its own read. */
+const AREA_FIELD_MAX = 2_000;
+
+/**
+ * An area answers many actions at once, and the conversation carries the whole
+ * answer through every later request. One area once answered 200,000
+ * characters, nearly all of it the same model list again under each action, to
+ * pause two accounts. So a long value or schema is left to the one-action read.
+ */
+function areaField(name: ActionName, value: unknown): unknown {
+  const length = JSON.stringify(value)?.length ?? 0;
+  return length > AREA_FIELD_MAX
+    ? `${length} characters, left out: ${stateFlag("action")} ${name} answers it`
+    : value;
 }
 
 /**
@@ -371,7 +387,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
       name: "app_state",
       label: "App actions",
       description:
-        "App actions. Bare: each area's action names; area answers them in full: schemas, current values, who may act (personAllowed, gmAllowed); action answers one's schema, current value and who may act; asked: the user asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. area reads lists reads, among them a runbook's studio part your text leaves out.",
+        "App actions. Bare: each area's action names; area answers them: schemas, current values, who may act (personAllowed, gmAllowed), long ones left out; action answers one in full; asked: the user asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. area reads lists reads, among them a runbook's studio part your text leaves out.",
       parameters: Type.Object({
         area: Type.Optional(
           stringEnum([
@@ -449,6 +465,8 @@ export function createAppTools(delegate: AppToolsDelegate) {
                   tier: line.tier,
                   line: seatWords(line.lineOn?.(delegate.platform ?? "darwin") ?? line.line),
                   ...reading,
+                  valueSchema: areaField(name, reading.valueSchema),
+                  current: areaField(name, reading.current),
                 };
               },
             ),

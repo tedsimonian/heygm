@@ -275,6 +275,33 @@ const CASES: WordsCases<HelperJobWakeKind> = {
       words:
         'The game\'s notebook changed under "combat", which your work touches (written by MOTH-4):\n- sword-damage: The sword does 14 damage. (was: The sword does 10 damage.)\nThis is the newest word: keep your work in line with it. If nothing you do is affected, carry on.',
     },
+    {
+      name: "a page changes as the job that wrote it comes into the game",
+      wake: {
+        facts: {
+          kind: "game-notebook-changed",
+          area: "look",
+          by: "MOTH-4",
+          lines: ["dust: The dust is thin."],
+          where: "index.html (emitDust)",
+        },
+      },
+      words:
+        "The game's notebook changed under \"look\", which your work touches (written by MOTH-4):\n- dust: The dust is thin.\nMOTH-4's work is in the game now: index.html (emitDust). Your copy does not have it yet.\nThis is the newest word: keep your work in line with it. If nothing you do is affected, carry on.",
+    },
+    {
+      name: "a job's work in the game changed a file the helper changed too",
+      wake: {
+        facts: {
+          kind: "game-notebook-changed",
+          by: "MOTH-4",
+          lines: [],
+          where: "index.html (emitDust)",
+        },
+      },
+      words:
+        "MOTH-4's work is in the game now: index.html (emitDust). Your copy does not have it yet. You changed a file it changed too: keep your edits there small, and bring its version in before you finish. If nothing you do is affected, carry on.",
+    },
   ],
   // #480 (a plan, part 2): the lab VM's 2,960,756 kB of memory gives a
   // 1,421,201,408-byte ceiling (less the 1.5 GiB reserve); a 400 MiB holder was stopped.

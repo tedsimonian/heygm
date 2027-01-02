@@ -182,7 +182,7 @@ it("brings the merge card back after the one review the person asked for", async
   await lab.at.realWorkspace?.poolSettled();
 });
 
-it("still asks a high-risk change for its live proof after the pass", async () => {
+it("brings a high-risk change's merge card up after its one review, with no second proof", async () => {
   const lab = await finished(HIGH);
   const head = lab.commit("export const meter = 1;\n");
   expect(await lab.show(head)).toContain("high on Undo");
@@ -190,6 +190,41 @@ it("still asks a high-risk change for its live proof after the pass", async () =
   await tick();
   await lab.endBuilder();
   await lab.pass(head);
+  expect(await lab.show()).toContain(SHOWN);
+  expect(lab.card()?.actions.map((action) => action.id)).toContain("merge");
+});
+
+it("still asks for the proof of a scenario the helper planned on a high-risk change", async () => {
+  const lab = await finished(HIGH);
+  const head = lab.commit("export const meter = 1;\n");
+  expect(await lab.show(head)).toContain("high on Undo");
+  await vi.waitFor(() => expect(lab.at.specs).toHaveLength(2));
+  await tick();
+  await lab.endBuilder();
+  await lab.pass(head);
+  lab.at.tasks.delivery.recordLiveValidation(
+    lab.taskId,
+    {
+      kind: "plan",
+      previousRevision: 0,
+      reason: "A finding asked to see it run.",
+      scenarios: [
+        {
+          id: "reads-true",
+          importance: "required",
+          action: "Open the meter.",
+          expected: "It reads true.",
+          adverse: "It reads high.",
+          environment: "This computer",
+          source: "The review",
+          signal: "The reading shows.",
+          boundary: "The meter",
+          observedBy: "The meter test",
+        },
+      ],
+    },
+    { head },
+  );
   expect(await lab.show()).toContain("Missing (proof)");
   expect(lab.card()).toBeUndefined();
 });

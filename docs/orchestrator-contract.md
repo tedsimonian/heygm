@@ -265,6 +265,8 @@ current value,
 tier,
 and consistent static `personAllowed` / `gmAllowed` flags,
 plus `allowedNow` for the current code-stamped wake.
+An area read leaves out a schema or value longer than `AREA_FIELD_MAX` and names the one-action read that answers it,
+since a conversation carries every answer through all its later requests.
 `app_state` with `area: "reads"` lists the named reads with their args,
 and with `read` it answers one of them on demand (`APP_READS` in `src/core/pi/appReads.ts`):
 what Settings shows beyond the lines' current values - usage,

@@ -3,6 +3,7 @@ import { RISK_DIMENSIONS } from "@shared/cards";
 import type { Rigor } from "@shared/rigor";
 import { RISK_WORDS } from "@shared/risk";
 import type { EffectiveTaskPolicies } from "@shared/taskPolicies";
+import { isFirstVersion } from "../game/firstVersion";
 import type { TaskRecord } from "../storage/taskRecords";
 
 /**
@@ -12,15 +13,17 @@ import type { TaskRecord } from "../storage/taskRecords";
  * changed on the task to below Careful is the person's answer to that review,
  * so it stands; the project's setting and the care the task was filed with do
  * not, since nobody knew the risk then. After a pass, a later version follows
- * Careful.
+ * Careful. The first version of a game is held for none: there is no older game
+ * for it to break, and the person plays it next.
  */
 export function reviewFirstRisks(facts: {
   risk: RiskDeclaration | undefined;
   policies: EffectiveTaskPolicies | null;
-  record: Pick<TaskRecord, "shape" | "delivery"> | undefined;
+  record: Pick<TaskRecord, "shape" | "delivery" | "intent"> | undefined;
 }): RiskDimension[] {
   const { risk, policies, record } = facts;
   if (!risk || !policies || record?.delivery?.reviewVerdict === "pass") return [];
+  if (record && isFirstVersion(record)) return [];
   const changed = record?.shape?.policies?.rigor;
   if (changed && changed !== "reviewed") return [];
   return RISK_DIMENSIONS.filter((dimension) => risk[dimension].level === "high");
@@ -35,7 +38,7 @@ export function reviewFirstWords(
   const next =
     "review" in outcome
       ? // i18n-exempt: served to the helper, never shown to a person
-        `Review ${outcome.review} reads it now: report under the five headings without pushing, and its findings and verdict reach you.`
+        `Review ${outcome.review} reads it now: report under the five headings without pushing, and its findings and verdict reach you. Your own test of that version is its proof: plan and run no live validation unless the user or a finding asks, and after a fix test only what the fix reaches.`
       : // i18n-exempt: served to the helper, never shown to a person
         `The app could not start that review: ${outcome.undone} Report with needs_gm so the GM starts it.`;
   // i18n-exempt: a refusal served to the helper, never shown to a person

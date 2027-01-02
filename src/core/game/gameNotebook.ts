@@ -14,6 +14,7 @@ import {
 } from "@shared/game/notebook";
 import * as m from "@shared/i18n/messages.generated";
 import type { RepoView } from "@shared/repos";
+import type { TaskRecord } from "../storage/taskRecords";
 import { APP_GIT_IDENTITY, git } from "../workspace/git";
 import { readPlainFile, replaceFile } from "./gameFiles";
 import type { GameNotebookReads } from "./gameNotebookReads";
@@ -26,6 +27,7 @@ import {
   withWaiting,
 } from "./gameNotebookWaiting";
 import type { GameNotebookChangedFacts } from "./gameNotebookWakes";
+import { landedChange, whereWords } from "./newestChanges";
 
 const PAGE_MAX_BYTES = 256 * 1024;
 
@@ -40,7 +42,16 @@ Every AI helper reads it, so nobody forgets what the game is meant to be.
 - The game itself never needs this folder to run.
 `;
 
-type LiveTask = { id: string; key: string; worktreeDir?: string | null };
+type LiveTask = {
+  id: string;
+  key: string;
+  worktreeDir?: string | null;
+  activity?: TaskRecord["activity"];
+};
+
+/** A job whose work is in the game, and the versions around that work where a local merge recorded them. */
+type LandedJob = { repoId: string; key: string; from?: string; to?: string };
+type BroughtIn = { by: string; where: string; paths: string[] };
 
 /**
  * A game's notebook (docs/game-notebook.md): the one reader and writer of
@@ -63,6 +74,7 @@ export class GameNotebook {
       waiting: Pick<GameNotebookWaiting, "save" | "of" | "tasks" | "end">;
       /** Whether a job closed with its work in the game. */
       inGame: (taskId: string) => boolean;
+      landed: (taskId: string) => LandedJob | undefined;
       tell: (taskId: string, facts: GameNotebookChangedFacts) => void;
       now: () => number;
     },
@@ -148,20 +160,69 @@ export class GameNotebook {
    * stay with it in case the person opens it again.
    */
   async settle(taskIds: Iterable<string> = [...this.waitingTasks]): Promise<void> {
-    for (const taskId of taskIds) {
-      if (!this.waitingTasks.has(taskId) || !this.deps.inGame(taskId)) continue;
-      this.waitingTasks.delete(taskId);
-      for (const { projectId, area } of this.deps.waiting.of(taskId))
-        await this.inTurn(projectId, () => this.land(projectId, taskId, area)).catch((error) => {
-          // Kept for the next start.
-          console.warn(`[game] could not write ${taskId}'s words on ${area}`, error);
-        });
+    for (const taskId of taskIds)
+      if (this.waitingTasks.has(taskId) && this.deps.inGame(taskId))
+        await this.landWords(taskId, await this.broughtIn(taskId));
+  }
+
+  /**
+   * A job's work just came into the game: its words are written, and each
+   * helper at work is told once what changed and where. One the words do not
+   * reach hears of it only while it runs and its own copy changed a file that
+   * came in, since each notice costs an answer.
+   */
+  async cameIn(repoId: string, taskId: string): Promise<void> {
+    if (!this.deps.inGame(taskId)) return;
+    const brought = await this.broughtIn(taskId);
+    const told = this.waitingTasks.has(taskId) ? await this.landWords(taskId, brought) : [];
+    if (!brought || !this.isGame(repoId)) return;
+    const repo = this.project(repoId);
+    for (const task of this.deps.atWork(repoId)) {
+      if (task.id === taskId || told.includes(task.id) || task.activity !== "running") continue;
+      const own = await changedFiles(repo.path, task.worktreeDir);
+      if (!own.some((path) => brought.paths.includes(path))) continue;
+      this.deps.tell(task.id, {
+        kind: "game-notebook-changed",
+        by: brought.by,
+        lines: [],
+        where: brought.where,
+      });
     }
   }
 
-  private async land(repoId: string, taskId: string, area: string): Promise<void> {
+  /** What a landed job changed, from git; nothing when its merge named no versions. */
+  private async broughtIn(taskId: string): Promise<BroughtIn | undefined> {
+    const job = this.deps.landed(taskId);
+    const repo = job ? this.deps.repos.get(job.repoId) : undefined;
+    if (!job?.from || !job.to || !repo) return undefined;
+    const change = await landedChange(repo.path, job.from, job.to).catch(() => undefined);
+    return change?.paths.length
+      ? { by: job.key, where: whereWords(change), paths: change.paths }
+      : undefined;
+  }
+
+  /** Writes a landed job's waiting words; answers who was told. */
+  private async landWords(taskId: string, brought: BroughtIn | undefined): Promise<string[]> {
+    this.waitingTasks.delete(taskId);
+    const told: string[] = [];
+    for (const { projectId, area } of this.deps.waiting.of(taskId))
+      await this.inTurn(projectId, () => this.land(projectId, taskId, area, brought))
+        .then((ids) => told.push(...ids))
+        .catch((error) => {
+          // Kept for the next start.
+          console.warn(`[game] could not write ${taskId}'s words on ${area}`, error);
+        });
+    return told;
+  }
+
+  private async land(
+    repoId: string,
+    taskId: string,
+    area: string,
+    brought: BroughtIn | undefined,
+  ): Promise<string[]> {
     const kept = this.deps.waiting.of(taskId).find((each) => each.area === area);
-    if (!kept) return;
+    if (!kept) return [];
     const repo = this.project(repoId);
     const there = (await this.areas(repo.id)).includes(area);
     const [found] = there ? await this.pages(repo, [area]) : [];
@@ -172,6 +233,7 @@ export class GameNotebook {
       const fact = facts.find((each) => each.id === id);
       return fact ? [changedLine(id, fact.says, old)] : old ? [removedLine(old)] : [];
     });
+    let told: string[] = [];
     if (lines.length > 0 || JSON.stringify(files) !== JSON.stringify(was?.files ?? [])) {
       const page = gameNotebookPageSchema.parse({
         version: 1,
@@ -179,10 +241,11 @@ export class GameNotebook {
         files,
         facts,
       });
-      const name = kept.page.changes.find(({ fact }) => fact)?.fact?.task || taskId;
-      await this.save(repo, area, page, lines, { taskId, name });
+      const name = this.deps.landed(taskId)?.key ?? taskId;
+      told = await this.save(repo, area, page, lines, { taskId, name, where: brought?.where });
     }
     this.deps.waiting.end(taskId, area);
+    return told;
   }
 
   /** One `game_notebook` call, answered in the words the model reads. */
@@ -371,7 +434,7 @@ export class GameNotebook {
         // i18n-exempt: a tool answer served to a model
         return `Kept with your work: ${area.data} gets it when your work is in the game, and nobody does if it is discarded. The page stays at revision ${was?.revision ?? 0}.`;
       }
-      const told = await this.save(repo, area.data, next.data, lines, {
+      const { length: told } = await this.save(repo, area.data, next.data, lines, {
         taskId: writer.taskId,
         name: task?.key ?? writer.taskId,
       });
@@ -380,32 +443,37 @@ export class GameNotebook {
     });
   }
 
-  /** Writes a checked page and tells those at work on it; answers how many were told. */
+  /** Writes a checked page and tells those at work on it; answers who was told. */
   private async save(
     repo: RepoView,
     area: string,
     page: GameNotebookPage,
     lines: string[],
-    by: { taskId?: string; name: string },
-  ): Promise<number> {
+    by: { taskId?: string; name: string; where?: string },
+  ): Promise<string[]> {
     const folder = await this.folder(repo);
     await replaceFile(join(folder, `${area}.json`), `${JSON.stringify(page, null, 2)}\n`);
     await this.keep(repo);
     const note = (taskId: string) =>
       this.deps.reads.note(repo.id, area, taskId, page.revision, this.deps.now());
     if (by.taskId) note(by.taskId);
-    if (lines.length === 0) return 0;
-    const told = await this.tellThoseWorkingOn({
+    if (lines.length === 0) return [];
+    return this.tellThoseWorkingOn({
       repoId: repo.id,
       files: page.files,
       area,
       ...(by.taskId ? { exceptTaskId: by.taskId } : {}),
       tell: (taskId) => {
-        this.deps.tell(taskId, { kind: "game-notebook-changed", area, by: by.name, lines });
+        this.deps.tell(taskId, {
+          kind: "game-notebook-changed",
+          area,
+          by: by.name,
+          lines,
+          ...(by.where ? { where: by.where } : {}),
+        });
         note(taskId);
       },
     });
-    return told.length;
   }
 
   private project(repoId: string): RepoView {

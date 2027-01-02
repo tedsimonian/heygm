@@ -53,7 +53,7 @@ import {
   servedUntil,
 } from "./knowledge";
 import { liveVoiceStyleLines } from "./liveVoiceStyleActions";
-import { reasoningChoiceSchema, slotSchema } from "./modelSlots";
+import { type ModelSlotsView, reasoningChoiceSchema, slotSchema } from "./modelSlots";
 import { panelLines } from "./panelActions";
 import { phoneOffer } from "./phoneInviteOffer";
 import { AUTOMATIC_COMPUTER } from "./placement";
@@ -128,6 +128,24 @@ export function integrationSignInValue(
 export function isMultiMachineLine(line: Pick<ActionLine, "handover" | "multiMachine">): boolean {
   return line.handover === "devices" || line.multiMachine === true;
 }
+/**
+ * The model list as the GM reads it back: each model on the board or in a
+ * level, and only a count of the hundreds that run when a task names them.
+ * Whole, it was 167,000 characters under every action on levels.
+ */
+function slotsInShort(current: unknown) {
+  const { byName = [], ...view } = current as ModelSlotsView;
+  const placed = byName.filter((row) => row.slots.length > 0);
+  return {
+    slots: {
+      ...view,
+      byName: placed,
+      // i18n-exempt: served to the GM, a model, never shown
+      othersByName: `${byName.length - placed.length} more in no level; the read models.offered lists them`,
+    },
+  };
+}
+
 function cardSlug(id: string): string {
   return id
     .toLowerCase()
@@ -1192,7 +1210,7 @@ const actionLines = {
     }),
     line: "Add or remove one provider/model offering from a studio slot.",
     toRequest: (v) => [v.key, v.slot, v.on],
-    readValue: (c) => ({ slots: c }),
+    readValue: slotsInShort,
     done: (v) => `${v.key} ${v.on ? "added to" : "removed from"} ${v.slot}`,
   },
   "studio-speed": {
@@ -1203,7 +1221,7 @@ const actionLines = {
     value: z.strictObject({ key: z.string().regex(/^[^/]+\/.+$/), speed: studioSpeedSchema }),
     line: `Set one model’s helper speed across supporting accounts, for a provider that offers one. ${speedOffersLine()} Standard is the default. The GM and Decisions stay Standard.`,
     toRequest: (v) => [v.key, v.speed],
-    readValue: (c) => ({ slots: c }),
+    readValue: slotsInShort,
     done: (v) => `${v.key}: ${SPEED_NAMES[studioSpeedSchema.parse(v.speed)]}`,
   },
   "studio-reasoning": {
@@ -1218,7 +1236,7 @@ const actionLines = {
     }),
     line: "Set reasoning for one provider/model offering at one intelligence level; null uses the level default.",
     toRequest: (v) => [v.key, v.slot, v.level],
-    readValue: (c) => ({ slots: c }),
+    readValue: slotsInShort,
     done: (v) =>
       `${v.key} at ${v.slot}: ${v.level === null ? "Use level default" : reasoningWordInEnglish({ level: reasoningChoiceSchema.parse(v.level) })}`,
   },
@@ -1230,7 +1248,7 @@ const actionLines = {
     value: z.strictObject({ provider: z.string().min(1).optional() }),
     line: "Reset studio slots to starters for one provider, or all providers when omitted.",
     toRequest: (v) => (v.provider ? [v.provider] : []),
-    readValue: (c) => ({ slots: c }),
+    readValue: slotsInShort,
     done: (v) => `studio slots reset for ${v.provider ?? "all providers"}`,
   },
   "model-pins": {

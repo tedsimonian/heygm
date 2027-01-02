@@ -129,7 +129,7 @@ export function sameFilesOf(delivery: TaskDelivery | null | undefined): SameFile
 
 /**
  * Whether the task's live validation holds only what its reviews recorded, on
- * a change the person's Review first sent to one review and nothing more
+ * a change the person's Review first, or its high risk, sent to one review and nothing more
  * (docs/delivery-rigor.md, "A high-risk change is reviewed first"). Every
  * review writes that record, so on such a change it asks for no proof; a
  * planned scenario, a run or an asked permission does.

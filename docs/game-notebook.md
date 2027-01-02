@@ -48,6 +48,16 @@ A page that cannot be read is never written over.
 
 The GM holds no such tool, which keeps its fixed text short: it reads the files in the project's folder and has a helper write.
 
+## What changed and where
+
+A builder's brief also says what changed in the game last and where:
+the newest three commits of the default branch with their files and the functions each touched,
+and the other jobs at work in the same game with the files they have changed so far (`src/core/game/newestChanges.ts`).
+The app reads it from git when the brief is written, so it costs no model call, is never out of date and is kept nowhere.
+It is cut to a few lines, since a longer list would cost more than the search it saves.
+A small job with nothing added, a review and a job that only answers do not get it.
+A game git cannot read, or one on another computer, gets no such lines.
+
 ## Until the work is in the game
 
 A helper builds in a copy of its own, and the person may still say no to that work.
@@ -78,6 +88,9 @@ It names the revision the person saw: when the page moved on, nothing is written
 - its working copy changed a file the page covers.
 
 The one who wrote the change is not told.
+When a job's work comes into the game, the same notice says which files and functions it changed and that the helper's copy does not have them yet (`GameNotebook.cameIn`).
+A running helper whose copy changed one of those files hears of it even where no page changed; one that waits for the person does not, since each notice costs an answer.
+Git tells the place, so a merge on a pull request, whose versions this computer may not hold, brings the page's words alone.
 The notice is one line for each changed fact, with what it said before, and rides the durable inbox like any other wake.
 A helper that finished and waits for the person hears it too, because its work may now be wrong.
 

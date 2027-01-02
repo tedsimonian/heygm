@@ -26,8 +26,29 @@ export function homeGameNotebook({
       const task = tasks.get(taskId);
       return task?.status === "done" && !notJoined(task) && !notJoined(task, "left");
     },
+    landed: (taskId) => {
+      const task = tasks.get(taskId);
+      if (!task?.repoId) return undefined;
+      const { landedFrom: from, mergedSha: to } = task.delivery ?? {};
+      return { repoId: task.repoId, key: task.key || task.id, from, to };
+    },
   });
-  tasks.onChange(({ taskIds }) => void notebook.settle(taskIds));
+  const open = new Set(tasks.listActive().map(({ id }) => id));
+  tasks.onChange(({ taskIds }) => {
+    void notebook.settle(
+      taskIds.filter((taskId) => {
+        const task = tasks.get(taskId);
+        if (task?.status !== "done") {
+          if (task) open.add(taskId);
+          return true;
+        }
+        // Its close is heard once; a later change of a closed job brings nothing in.
+        if (!open.delete(taskId) || !task.repoId) return true;
+        void notebook.cameIn(task.repoId, taskId);
+        return false;
+      }),
+    );
+  });
   void notebook.settle(); // A job whose work came in just before the app stopped.
   return notebook;
 }

@@ -305,11 +305,16 @@ the app sets the task's care to Careful as the host,
 and it starts the review of the committed version (`MergeCardActions.reviewFirst`,
 `reviewFirstRisks` in `src/core/orchestrator/riskReview.ts`).
 The helper reads which dimensions it rated high, the review's key, and to report without pushing; the task's timeline says why the card waits.
-From there it is ordinary Careful work, so the card goes up after the pass.
+The review reads the test the helper ran on that version and is the only check:
+the app marks the change as one review and nothing more (`TaskDelivery.reviewOnly`),
+so a pass brings the card up with no second live proof, and after a fix the helper tests only what the fix reaches.
+On a real first game, the same rule with a second proof and its rounds cost half of the whole bill.
+A planned scenario, a run or an asked permission still asks for its proof.
 Two calls at once start one review, and a call while a review is open names that review.
 A review that cannot start leaves the care Careful and shows no card: the helper reports with `needs_gm`, and the GM starts it.
 
-Two things let a high-risk card up without a review:
+Three things let a high-risk card up without a review:
+the first version of a game (`isFirstVersion`), which has no older game to break and which the person plays next,
 a pass already recorded on the change,
 whose later versions follow Careful,
 and a care below Careful set on the task while it runs, which is the person's answer to that review.
@@ -627,8 +632,8 @@ The care notice carries the Careful section, which has the helper commit, report
 The press asks for one review and no more, so the notice and the careful-change skill have the helper plan and run no live proof after it, unless the person or a finding asks for one:
 with no scenarios recorded, a pass hands the change straight back to its merge card ("The review").
 The press marks the change (`TaskDelivery.reviewOnly`), so the record every review writes does not read as proof still owed there (`reviewOnlyAsked`, `src/core/orchestrator/reviewCarry.ts`);
-a planned scenario, a run or an asked permission does, and a review the app starts for a high risk clears the mark.
-A high-risk change the app holds by itself still proves itself live after its pass.
+a planned scenario, a run or an asked permission does.
+A review the app starts for a high risk carries the same mark.
 The reviewer's brief adds the merge card the person read, saved whole beside the builder's source cards (quoted in the brief when the work runs on another computer), with its risk chart as lines.
 A pass on the version already pushed brings a new merge card once its checks read passed, with no push; after fixes the helper pushes once to the same pull request after the pass.
 The new card reads Care Careful and the review's verdict, with no Review first button.
