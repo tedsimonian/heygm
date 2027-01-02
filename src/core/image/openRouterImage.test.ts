@@ -166,7 +166,7 @@ describe("a helper's picture on an OpenRouter account", () => {
       availableModels: () => [],
       catalog: () => [],
       openRouterUrl: url,
-      spendPaid: () => true,
+      paidJobs: { spendJob: () => 0.05 },
       recordUsage: (input) => booked.push(input),
     });
     const answer = await images.generate(

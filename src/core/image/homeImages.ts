@@ -13,6 +13,7 @@ import {
 import { CODEX_PROVIDER_ID } from "@shared/providers";
 import type { CatalogModelView, QuotaSnapshotView, Slot } from "@shared/quota";
 import type { AccountNow } from "../computers/computers";
+import type { PaidLimit } from "../integrations/paidLimit";
 import { orderCandidates } from "../routing/candidates";
 import type { PiModelRef } from "../routing/routingEngine";
 import { LOCAL_MACHINE_ID, type SessionBinding, type SessionFactory } from "../session/session";
@@ -23,6 +24,7 @@ import {
   IMAGE_ROW_PROVIDERS,
   type ImageCaller,
   imageAccountsOf,
+  OPENROUTER_PICTURE,
   PlanRefusals,
 } from "./imageService";
 
@@ -56,8 +58,8 @@ export type HomeImagesOptions = {
   grokUrl?: string;
   /** OpenRouter's API, or a stand-in's. */
   openRouterUrl?: string;
-  /** Counts a picture paid from a balance toward the person's limit for paid jobs; false when it would pass it. */
-  spendPaid?(taskId: string): boolean;
+  /** The person's limit for paid jobs, which a picture paid from a balance counts toward; absent, none is made. */
+  paidJobs?: Pick<PaidLimit, "spendJob">;
   recordUsage(input: {
     taskId: string;
     accountId?: string;
@@ -171,7 +173,7 @@ export class HomeImages {
 
   /** Whether one more picture paid from a balance fits the person's limit for paid jobs, counting it when it does. */
   spendPaid(taskId: string): boolean {
-    return this.options.spendPaid?.(taskId) ?? false;
+    return this.options.paidJobs?.spendJob(taskId, OPENROUTER_PICTURE) !== undefined;
   }
 
   /** A picture a computer that runs work made, booked here on the account it ran on there. */
