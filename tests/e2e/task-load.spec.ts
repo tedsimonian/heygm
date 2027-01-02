@@ -20,7 +20,7 @@ import {
 } from "./scenarios/loadRun";
 
 /**
- * INF-1621 piece 2: a task shows its declared wait separately from measured Use,
+ * A task shows its declared wait separately from measured Use,
  * then the actual wrapped program starts when fresh readings return and releases on exit.
  * Fixture: the real channel, native wrapper and a disposable Node program; the native
  * memory read deliberately fails, then the real adapter is restored (no invented reading).
@@ -130,7 +130,7 @@ test("a declared run waits visibly, starts after readings recover, and releases 
 });
 
 /**
- * The captain's pick on the Dec 17 session audit, "Hold them only under 10 GiB, the pause
+ * The person's pick on the Dec 17 session audit, "Hold them only under 10 GiB, the pause
  * floor you chose", and for a disk that stays there: "Under 10 GiB, start one heavy run at a
  * time on that disk, never none". One task's declared run starts on such a disk; a second
  * task's run there waits for disk space, and its record says so with the free space.

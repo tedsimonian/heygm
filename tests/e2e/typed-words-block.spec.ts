@@ -3,30 +3,30 @@ import { dirname, join } from "node:path";
 import { expect, type Page, type TestInfo, test } from "@playwright/test";
 import { INFO_TAB_LABEL } from "../../src/shared/taskBrowser";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
-import { crewComposer, crewmateView, RANDOM_HELPER } from "./crewmateTab";
-import { askFirstmate } from "./lastTurn";
+import { helperView, RANDOM_HELPER, studioComposer } from "./helperTab";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_MODEL_LABEL, MOCK_PROVIDER_ID } from "./mockModels";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { pressRow, recordCard, reportLine, taskKey } from "./rails";
+import { waitForGmIdle } from "./studio";
 import { showTabByKeys, taskTabs } from "./taskBrowser";
 import { focusOn, typeInto } from "./windowKeys";
 
 /**
- * INF-10069's approved plan, part harness-fit (INF-10097): the words a person
- * types reach the model as a text block of their own, for the first mate and
- * for a line typed to a crewmate, and the home's settings file sets the first
- * mate's effort for a captain turn, medium without it, an operational wake
+ * An approved plan, part harness-fit: the words a person
+ * types reach the model as a text block of their own, for the GM and
+ * for a line typed to a helper, and the home's settings file sets the
+ * GM's effort for a person turn, medium without it, an operational wake
  * staying low. Read from the request bodies the stand-in model received.
  */
 
-const FIRST_MATE_WORDS = "Paint the stern rail a darker blue";
-const CREW_TITLE = "write a short note on the stern rail";
-const CREW_LINE = "Name the paint's colour code too";
+const GM_WORDS = "Paint the stern rail a darker blue";
+const STUDIO_TITLE = "write a short note on the stern rail";
+const STUDIO_LINE = "Name the paint's colour code too";
 const WORDS_MARK = String.fromCharCode(0x2064);
-const WAKE_HEADER = `${String.fromCharCode(0x2063)}FIRSTMATE_OP: v1 wake crewmate-report: `;
+const WAKE_HEADER = `${String.fromCharCode(0x2063)}GM_OP: v1 wake helper-report: `;
 
 /** The one mock model, as a reasoning model, so Pi sends the turn's effort. */
 const reasoningModels = (port: number): string =>
@@ -87,14 +87,14 @@ async function requestWith(
   return found as Request;
 }
 
-async function crewmateTab(page: Page, key: string, id: string) {
+async function helperTab(page: Page, key: string, id: string) {
   await pressRow(page, key);
   await expect(recordCard(page)).toHaveAttribute("data-task-record", id);
   const { strip, selected } = taskTabs(page);
   await expect(selected).toHaveText(INFO_TAB_LABEL);
-  await expect(strip.locator('[data-task-tab="crewmate"]')).toHaveText(RANDOM_HELPER);
-  await showTabByKeys(page, "crewmate");
-  return crewmateView(page, id);
+  await expect(strip.locator('[data-task-tab="helper"]')).toHaveText(RANDOM_HELPER);
+  await showTabByKeys(page, "helper");
+  return helperView(page, id);
 }
 
 /** A request body in the test's evidence folder, which a passing journeys run keeps. */
@@ -110,53 +110,52 @@ test("typed words travel as their own text block, and the effort stays medium wi
   try {
     const { page } = launched;
 
-    await test.step("the first mate's typed words are the last text block, the frame before them", async () => {
-      await askFirstmate(page, FIRST_MATE_WORDS);
-      const request = await requestWith(launched, (texts) => texts.includes(FIRST_MATE_WORDS));
-      keep(testInfo, "first-mate-request.json", request);
+    await test.step("the GM's typed words are the last text block, the frame before them", async () => {
+      await askGm(page, GM_WORDS);
+      const request = await requestWith(launched, (texts) => texts.includes(GM_WORDS));
+      keep(testInfo, "gm-request.json", request);
       const texts = lastUserTexts(request);
       expect(texts.length).toBeGreaterThan(1);
-      expect(texts.at(-1)).toBe(FIRST_MATE_WORDS);
+      expect(texts.at(-1)).toBe(GM_WORDS);
       expect(texts.at(-2)?.endsWith("[user]\n")).toBe(true);
-      expect(texts.join("")).toContain(`[user]\n${FIRST_MATE_WORDS}`);
+      expect(texts.join("")).toContain(`[user]\n${GM_WORDS}`);
       expect(JSON.stringify(request)).not.toContain(WORDS_MARK);
       expect(request.reasoning_effort).toBe("medium");
     });
 
-    const key =
-      await test.step("a crewmate's report wakes the first mate at low effort", async () => {
-        const input = promptInput(page);
-        await input.click();
-        await input.fill(`${SPAWN_PROMPT_MARKER} ${CREW_TITLE}`);
-        await input.press("Enter");
-        const key = await taskKey(page, CREW_TITLE);
-        await expect(reportLine(page, key)).toBeVisible({ timeout: 30_000 });
-        await waitForFirstmateIdle(page, 30_000);
-        const wake = await requestWith(launched, (texts) =>
-          texts.some((text) => text.includes(WAKE_HEADER)),
-        );
-        keep(testInfo, "first-mate-wake-request.json", wake);
-        expect(wake.reasoning_effort).toBe("low");
-        return key;
-      });
+    const key = await test.step("a helper's report wakes the GM at low effort", async () => {
+      const input = promptInput(page);
+      await input.click();
+      await input.fill(`${SPAWN_PROMPT_MARKER} ${STUDIO_TITLE}`);
+      await input.press("Enter");
+      const key = await taskKey(page, STUDIO_TITLE);
+      await expect(reportLine(page, key)).toBeVisible({ timeout: 30_000 });
+      await waitForGmIdle(page, 30_000);
+      const wake = await requestWith(launched, (texts) =>
+        texts.some((text) => text.includes(WAKE_HEADER)),
+      );
+      keep(testInfo, "gm-wake-request.json", wake);
+      expect(wake.reasoning_effort).toBe("low");
+      return key;
+    });
 
-    await test.step("a line typed in the Crewmate tab is its own text block after the host's lead", async () => {
+    await test.step("a line typed in the Helper tab is its own text block after the host's lead", async () => {
       const id = await page.evaluate(
         async (wanted) =>
           (await window.heygm.tasks.board()).tasks.find((task) => task.key === wanted)?.id,
         key,
       );
       expect(id).toBeDefined();
-      const view = await crewmateTab(page, key, id as string);
-      const field = crewComposer(view);
+      const view = await helperTab(page, key, id as string);
+      const field = studioComposer(view);
       await focusOn(field);
-      await typeInto(field, CREW_LINE);
+      await typeInto(field, STUDIO_LINE);
       await page.keyboard.press("Enter");
       await expect(field).toHaveValue("");
-      const request = await requestWith(launched, (texts) => texts.includes(CREW_LINE));
-      keep(testInfo, "crewmate-request.json", request);
+      const request = await requestWith(launched, (texts) => texts.includes(STUDIO_LINE));
+      keep(testInfo, "helper-request.json", request);
       const texts = lastUserTexts(request);
-      const at = texts.indexOf(CREW_LINE);
+      const at = texts.indexOf(STUDIO_LINE);
       expect(at).toBeGreaterThan(0);
       expect(texts[at - 1]?.trim().length).toBeGreaterThan(0);
       expect(JSON.stringify(request)).not.toContain(WORDS_MARK);
@@ -167,21 +166,21 @@ test("typed words travel as their own text block, and the effort stays medium wi
 });
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
-test("a home whose settings file names high effort sends a captain turn at high", async ({}, testInfo) => {
+test("a home whose settings file names high effort sends a person turn at high", async ({}, testInfo) => {
   const userDataDir = scratchDir("heygm-typed-words-effort-");
   // e2e-fixture: input -- Author the home's settings file, which the person writes and the app only reads.
-  writeFileSync(join(userDataDir, "settings.json"), '{ "firstmateEffort": "high" }\n');
+  writeFileSync(join(userDataDir, "settings.json"), '{ "gmEffort": "high" }\n');
   const launched = await launchApp({
     withMockProvider: true,
     modelsJson: reasoningModels,
     userDataDir,
   });
   try {
-    await askFirstmate(launched.page, FIRST_MATE_WORDS);
-    const request = await requestWith(launched, (texts) => texts.includes(FIRST_MATE_WORDS));
-    keep(testInfo, "first-mate-high-request.json", request);
+    await askGm(launched.page, GM_WORDS);
+    const request = await requestWith(launched, (texts) => texts.includes(GM_WORDS));
+    keep(testInfo, "gm-high-request.json", request);
     expect(request.reasoning_effort).toBe("high");
-    expect(lastUserTexts(request).at(-1)).toBe(FIRST_MATE_WORDS);
+    expect(lastUserTexts(request).at(-1)).toBe(GM_WORDS);
   } finally {
     await launched.close();
   }

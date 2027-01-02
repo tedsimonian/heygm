@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// The captain's Approve and build on comfortable Apple Pencil input, with the off switch the captain chose: the switch
+/// The person's Approve and build on comfortable Apple Pencil input, with the off switch the person chose: the switch
 /// starts on and stays on this device, and the message box follows the plan's move rule.
 struct PhonePencilTests {
     @Test func switchStartsOnAndKeepsEachChoiceAndTheSeenPencilAcrossReads() {

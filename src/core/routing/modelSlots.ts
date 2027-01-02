@@ -1,5 +1,4 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import type { CrewSpeed } from "@shared/crewSpeed";
 import { isCustomApiProvider } from "@shared/customApi";
 import type { ModelCheckList } from "@shared/modelCheck";
 import { modelDisplayName } from "@shared/modelDisplayName";
@@ -26,6 +25,7 @@ import type { ModelsCatalogView } from "@shared/quota";
 import { servedModelKey } from "@shared/quota";
 import type { Reasoning } from "@shared/reasoning";
 import { levelDefaultReasoning } from "@shared/routingPolicy";
+import type { StudioSpeed } from "@shared/studioSpeed";
 import { isOfferedAntigravityModel } from "../antigravity/acpReading";
 import { openingReasoning } from "../session/session";
 import type { SettingsStore } from "../storage/settingsStore";
@@ -33,13 +33,13 @@ import type { PiModelRef, SlottedRef } from "./routingEngine";
 
 /**
  * User-assigned intelligence slots: which of a subscription's models
- * Firstmate may route work to on its own, and as what.
+ * GM may route work to on its own, and as what.
  *
  * Four behaviors carry the whole design:
  *
  * - LISTING. Only part of what a provider serves gets a row: the newest
  *   generation of each tracked family, the starter rows, and whatever the
- *   user kept - slotted, pinned, or chosen as the Firstmate model
+ *   user kept - slotted, pinned, or chosen as the GM model
  *   (`@shared/modelListing`, docs/model-lists.md). The rest stays in the
  *   pool, reachable by name only: never listed, announced or auto-picked.
  * - SEEDING. An offering this install has never seen is placed from the
@@ -92,9 +92,9 @@ export type AccountModels = {
     id: string;
     name?: string;
     reasoningCapabilities?: ReasoningCapabilities;
-    speeds?: readonly CrewSpeed[];
-    /** What its last reply to a faster crew request served, while fresh (`ServedModels.servedSpeed`). */
-    servedSpeed?: { speed: CrewSpeed; at: number };
+    speeds?: readonly StudioSpeed[];
+    /** What its last reply to a faster studio request served, while fresh (`ServedModels.servedSpeed`). */
+    servedSpeed?: { speed: StudioSpeed; at: number };
     /** Its account's list there names Persistent, while fresh (`ServedModels.persistent`). */
     persistent?: true;
   }[];
@@ -111,19 +111,19 @@ export type ModelSlotsOptions = {
    * The faster speeds each account's model offers, read once per board view:
    * it answers a lookup the view then asks for every model it lists.
    */
-  speeds?: () => (accountId: string, ref: PiModelRef) => readonly CrewSpeed[] | undefined;
-  /** What each of this computer's accounts' model last served a faster crew request, while fresh. */
+  speeds?: () => (accountId: string, ref: PiModelRef) => readonly StudioSpeed[] | undefined;
+  /** What each of this computer's accounts' model last served a faster studio request, while fresh. */
   servedSpeed?: (
     accountId: string,
     ref: PiModelRef,
-  ) => { speed: CrewSpeed; at: number } | undefined;
+  ) => { speed: StudioSpeed; at: number } | undefined;
   reasoningCapabilities?: (ref: PiModelRef) => ReasoningCapabilities | undefined;
   /** Whether each of this computer's accounts' list names Persistent for a model, while fresh. */
   persistent?: (accountId: string, ref: PiModelRef) => boolean;
   accounts: () => AccountModels[];
   quotaModels: () => ModelsCatalogView | undefined;
   /**
-   * What the user named outside the slots - routing pins and the Firstmate
+   * What the user named outside the slots - routing pins and the GM
    * model - which keeps a model listed whatever generation it is.
    */
   kept?: () => Iterable<PiModelRef>;
@@ -206,15 +206,13 @@ export class ModelSlots {
   }
 
   /**
-   * `routable`'s ladder over the providers that can answer the first mate: a
-   * provider that runs crewmates only (Antigravity) keeps its starter rows,
+   * `routable`'s ladder over the providers that can answer the GM: a
+   * provider that runs helpers only (Antigravity) keeps its starter rows,
    * and over the whole pool those rows alone would hide every other
-   * subscription from the first mate, such as an OpenRouter key with none.
+   * subscription from the GM, such as an OpenRouter key with none.
    */
-  firstmateRoutable(available: PiModelRef[]): ReturnType<ModelSlots["routable"]> {
-    return this.routable(
-      available.filter((model) => providerServesRole(model.provider, "firstmate")),
-    );
+  gmRoutable(available: PiModelRef[]): ReturnType<ModelSlots["routable"]> {
+    return this.routable(available.filter((model) => providerServesRole(model.provider, "gm")));
   }
 
   /**
@@ -222,7 +220,7 @@ export class ModelSlots {
    * slot, with the fallback ladder applied and its rung named. Each model
    * carries the slot routing will walk. `placed` is set only when the slots
    * are the person's own record, never a rung of the fallback: only models a
-   * person placed take turns (INF-3782).
+   * person placed take turns.
    */
   routable(available: PiModelRef[]): {
     models: SlottedRef[];
@@ -375,7 +373,7 @@ export class ModelSlots {
     return [...known].filter((key) => parseOfferingKey(key).id === model);
   }
 
-  /** Every slot the captain placed a named model at (`namedOfferings`); an Off offering adds none. */
+  /** Every slot the person placed a named model at (`namedOfferings`); an Off offering adds none. */
   namedSlots(model: string): Slot[] {
     const { assignments } = this.read();
     const slots = this.namedOfferings(model).flatMap((key) =>
@@ -386,7 +384,7 @@ export class ModelSlots {
 
   /**
    * The catalog's display name for one offering ("Fable 5", not
-   * "claude-fable-5"), for surfaces that name a model to the captain.
+   * "claude-fable-5"), for surfaces that name a model to the person.
    * Undefined when the quota catalog does not know the offering.
    */
   labelOf(ref: PiModelRef): string | undefined {
@@ -394,14 +392,14 @@ export class ModelSlots {
   }
 
   /**
-   * One offering by the name every surface gives it (FI3-565 piece 2): its
+   * One offering by the name every surface gives it: its
    * Settings row's label, listed or by name, through `modelDisplayName` as
    * the renderer's `modelNames` applies it to those same rows, or its bare
-   * id when no account serves it. The record, its Activity, the crew summary
+   * id when no account serves it. The record, its Activity, the studio summary
    * and the fact strip never name one model two ways.
    * It reads only the row that names the model - the first account serving
    * it, as the board's row is - never the whole board, which reads every
-   * model's speeds and reasoning (INF-2420).
+   * model's speeds and reasoning.
    */
   nameOf(ref: PiModelRef): string {
     const key = offeringKey(ref);
@@ -473,11 +471,11 @@ export class ModelSlots {
     return capabilities ? effectiveReasoning(capabilities, requested, quick) : undefined;
   }
 
-  speed(ref: PiModelRef): CrewSpeed {
+  speed(ref: PiModelRef): StudioSpeed {
     return this.read().speed?.[offeringKey(ref)] ?? "standard";
   }
 
-  setSpeed(key: string, speed: CrewSpeed): void {
+  setSpeed(key: string, speed: StudioSpeed): void {
     const model = [...this.view().models, ...this.view().byName].find(
       (row) => offeringKey(row) === key,
     );
@@ -726,7 +724,7 @@ export class ModelSlots {
     return [...ids];
   }
 
-  /** Slotted, pinned, or the Firstmate model: what keeps a model listed. */
+  /** Slotted, pinned, or the GM model: what keeps a model listed. */
   private keptKeys(state: ModelSlotsState): Set<string> {
     const kept = new Set<string>();
     for (const [key, slots] of Object.entries(state.assignments)) {

@@ -42,7 +42,7 @@ type KeyedService = {
   answer(status: number, body: string): KeyedOutcome;
 };
 
-// i18n-exempt: served to a crewmate model
+// i18n-exempt: served to a helper model
 const failed = (failure: string): KeyedOutcome => ({ searched: false, sources: [], failure });
 const LIMITED: KeyedOutcome = { searched: false, sources: [], limited: true };
 const REFUSED: KeyedOutcome = { searched: false, sources: [], refused: true };
@@ -119,10 +119,10 @@ const BRAVE: KeyedService = {
     if (status === 401 || status === 403 || status === 404 || code === "SUBSCRIPTION_TOKEN_INVALID")
       return REFUSED;
     if (status === 429 || status === 402) return LIMITED;
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     if (status !== 200) return failed(`Brave Search answered ${status}`);
     const reply = record(parsed(body));
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     if (!reply) return failed("Brave Search sent an answer that is not JSON");
     return {
       searched: true,
@@ -164,10 +164,10 @@ const EXA_KEY: KeyedService = {
   answer: (status, body) => {
     if (status === 401 || status === 403) return REFUSED;
     if (status === 429 || status === 402) return LIMITED;
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     if (status !== 200) return failed(`Exa answered ${status}`);
     const reply = record(parsed(body));
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     if (!reply) return failed("Exa sent an answer that is not JSON");
     return {
       searched: true,
@@ -238,7 +238,7 @@ export async function keyedSearch(
   } catch (caught) {
     // The error's own words can carry the address with the query; only its kind passes.
     const kind = caught instanceof Error ? caught.name : "error";
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     return failed(`the service could not be reached (${kind})`);
   }
   return definition.answer(status, body);

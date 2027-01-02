@@ -14,33 +14,33 @@ import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { asAView } from "../askedFromAView";
 import { CONTRACT_CHANGES, listsChange } from "../connection/contractChanges";
-import { SecretUsesThere } from "../helper/secretUses";
-import { usesForComputer } from "../orchestrator/crewToolHooks";
+import { usesForComputer } from "../orchestrator/studioToolHooks";
+import { SecretUsesThere } from "../workMode/secretUses";
 import { decisionMessage } from "./approvals";
 import { SecretBrings } from "./bring";
 import { SECRET_ASK_WORDS, SECRET_BRING_WORDS } from "./commandWords";
 import { ProtectedSecrets } from "./protected";
 import { SecretsSettings } from "./settings";
 
-// Intent: INF-7687's reproduction of issue #150, Secrets approvals that never
+// Intent: An earlier task's reproduction of issue #150, Secrets approvals that never
 // complete on a Linux AppImage install. Without its polkit action the system
 // answers available() false and confirm() false (checked on Ubuntu 22.04 with
 // polkit 0.105), so every Allow the use card offered came back with "No
 // confirmation was accepted" and ran nothing. A card offers no Allow its
 // computer cannot carry out, says why, and nothing asks the system to confirm.
-// INF-7715's approved plan, the captain's pick "Keep it for your sign-ins;
-// turn off the crew's part and say why": on such a computer Settings keeps no
-// new secret, the crew's check, use, ask and bring answer before any card,
+// An approved plan, the person's pick "Keep it for your sign-ins;
+// turn off the studio's part and say why": on such a computer Settings keeps no
+// new secret, the studio's check, use, ask and bring answer before any card,
 // and no phone's code card goes up; a saved Allow and a task's own allowance
 // still run, an ask or bring already waiting still waits, a computer that runs
 // work hears the same reason (or the older answer, built before it), and an
 // enrolled phone keeps every use allowable once from there.
-// INF-9917, grown from outside report #347 ("on the phone without naming which
+// Grown from outside report #347 ("on the phone without naming which
 // device"): where only an enrolled phone or Mac can allow, the card names each
 // by its label and the approvals answer lists them for the views' notes.
-// #479, after INF-11736's reproduction: on a deb, rpm or Arch install whose
+// #479, after an earlier task's reproduction: on a deb, rpm or Arch install whose
 // own desktop polkit cannot reach, Settings' notice names setting up an
-// approving device instead, so the view says why while the crew's part is off.
+// approving device instead, so the view says why while the studio's part is off.
 // Outside report #1491: a Windows PC whose account has no password has nothing
 // to confirm the person with, so the card and Settings say that and how to set
 // one, and a card no device can allow never says to allow from an unnamed one.
@@ -236,7 +236,7 @@ describe("a use card on a computer that cannot confirm the person", () => {
     const enrolling = f.confirms();
     f.cannotConfirm();
     const use = await f.deploy();
-    // A device signs Allow for this task too: here it is the one lasting allow (INF-10968's plan, part 3).
+    // A device signs Allow for this task too: here it is the one lasting allow (a plan, part 3).
     const offered = [SECRETS_WORDS.once, SECRETS_WORDS.deny, SECRETS_WORDS.task];
     expect(use.labels()).toEqual(offered);
 
@@ -307,7 +307,7 @@ describe("Secrets on a computer that cannot confirm the person and has no approv
     expect(replaced.entries[0]?.version).toBe(2);
   });
 
-  it("says why a package install's own desktop is out of reach, read only while the crew's part is off", async () => {
+  it("says why a package install's own desktop is out of reach, read only while the studio's part is off", async () => {
     let reads = 0;
     const desktop = async (): Promise<SecretsDesktop> => {
       reads += 1;
@@ -327,7 +327,7 @@ describe("Secrets on a computer that cannot confirm the person and has no approv
     expect(reads).toBe(1);
   });
 
-  it("answers the crew's check with confirmation, and its use raises no card", async () => {
+  it("answers the studio's check with confirmation, and its use raises no card", async () => {
     const f = fixture();
     await f.keepDeployment();
     f.cannotConfirm();
@@ -335,7 +335,7 @@ describe("Secrets on a computer that cannot confirm the person and has no approv
     expect(await f.command.check(run)).toEqual({ problem: "confirmation" });
     const raised = f.cards.length;
     const use = await f.deploy(run);
-    // The refusal itself says why, so the crew's command needs no second check.
+    // The refusal itself says why, so the studio's command needs no second check.
     expect(use.asked).toMatchObject({ state: "unavailable", reason: "confirmation" });
     expect(f.cards).toHaveLength(raised);
     expect(f.confirms()).toBe(0);
@@ -350,7 +350,7 @@ describe("Secrets on a computer that cannot confirm the person and has no approv
     await expect.poll(first.state).toBe("completed");
     f.cannotConfirm();
     // The pre-check answers allow for a run the allowance covers, as the run needs no card
-    // (docs/secrets.md, "The crew's pre-check").
+    // (docs/secrets.md, "The studio's pre-check").
     expect(await f.command.check(run)).toMatchObject({ decision: "allow" });
     const raised = f.cards.length;
     const again = await f.deploy(run, "deploy-again");
@@ -358,7 +358,7 @@ describe("Secrets on a computer that cannot confirm the person and has no approv
     expect(f.cards).toHaveLength(raised);
   });
 
-  // INF-15946 part 2: an allowance binds the task, the computer and each secret's record, not
+  // An allowance binds the task, the computer and each secret's record, not
   // the program, so a native program whose content changed since the allowance is still
   // covered with no card while the computer cannot confirm. Both programs are native: `true`,
   // then a copy of this Node, since macOS kills a copy of almost every other system program;
@@ -482,7 +482,7 @@ describe("Secrets on a computer that cannot confirm the person and has no approv
     expect(f.cards).toHaveLength(raised);
   });
 
-  it("answers an ask to keep a secret, the first mate's ask and a bring before any card", async () => {
+  it("answers an ask to keep a secret, the GM's ask and a bring before any card", async () => {
     const f = fixture();
     await f.keepDeployment();
     f.cannotConfirm();
@@ -494,7 +494,7 @@ describe("Secrets on a computer that cannot confirm the person and has no approv
     };
     const refused = { ask: "signing", state: "unavailable", help: SECRET_ASK_WORDS.cannotConfirm };
     expect(await f.settings.askToKeep("deploy-task", ask)).toEqual(refused);
-    expect(await f.settings.firstMateAsks().ask(ask)).toEqual(refused);
+    expect(await f.settings.gmAsks().ask(ask)).toEqual(refused);
     expect(await bringFrom(f, "vault")).toEqual({
       bring: "vault",
       state: "unavailable",
@@ -543,7 +543,7 @@ describe("Secrets on a computer that cannot confirm the person, with an approvin
     ]);
   });
 
-  // INF-9920's approved plan: "A computer approves secret uses only while it
+  // An approved plan: "A computer approves secret uses only while it
   // can control." A Mac whose Can control your GM is off keeps its key,
   // but its window is refused, so the card never sends the person there.
   it("leaves out a Mac whose control is off, and reads nowhere when it was the only one", async () => {
@@ -572,7 +572,7 @@ describe("Secrets on a computer that cannot confirm the person, with an approvin
     expect((await f.settings.approvals("unenrolled")).approvers).toEqual([]);
   });
 
-  it("reads elsewhere and keeps a new secret, the crew's check and its ask on", async () => {
+  it("reads elsewhere and keeps a new secret, the studio's check and its ask on", async () => {
     const f = fixture();
     await f.keepDeployment();
     const key = generateKeyPairSync("ec", { namedCurve: "prime256v1" })

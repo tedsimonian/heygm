@@ -16,8 +16,8 @@ import { describe, expect, it } from "vitest";
 import type { AgyScenario } from "../../../tests/helpers/agyStandIn";
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import type { FirstmateAgentOptions } from "../orchestrator/firstmateAgent";
-import { FirstmateSeat } from "../orchestrator/firstmateSeat";
+import type { GmAgentOptions } from "../orchestrator/gmAgent";
+import { GmSeat } from "../orchestrator/gmSeat";
 import { seatSessionSpec } from "../orchestrator/seat";
 import { appPathsFor } from "../paths";
 import { AntigravityAuthBackend } from "./antigravityAuth";
@@ -36,12 +36,12 @@ import { AntigravitySession } from "./antigravitySession";
 import { AntigravityAllowance } from "./antigravityUsage";
 
 /**
- * Intent: INF-9071 part 2 (approved plan, first_account=own-folder, sign_in_sharing=token-file):
- * - Crewmates on a folder account keep their own crew folder and real `antigravity-cli`
+ * Intent: An earlier task (approved plan, first_account=own-folder, sign_in_sharing=token-file):
+ * - Helpers on a folder account keep their own studio folder and real `antigravity-cli`
  *   directory, linking only `antigravity-oauth-token` to the account folder, and pass
  *   `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`.
- * - A first mate folder kept from an earlier version keeps its conversations until
- *   `FirstmateSeat.forget` removes it.
+ * - A GM folder kept from an earlier version keeps its conversations until
+ *   `GmSeat.forget` removes it.
  * - Missing token file at run start fails closed with signed_out without spawning agy.
  * - Offer check runs on the folder with the file switch and keeps the folder intact.
  */
@@ -88,7 +88,7 @@ describe("Antigravity per-account folder isolation", () => {
     });
     const cwd = scratchDir("heygm-agy-cwd-");
     const recordDir = scratchDir("heygm-agy-rec-");
-    const crewHome = join(recordDir, "antigravity");
+    const studioHome = join(recordDir, "antigravity");
     const cutOffs: [string, CutOff][] = [];
 
     const spec = codingSpec({
@@ -111,14 +111,14 @@ describe("Antigravity per-account folder isolation", () => {
 
     const started = agy.log().find((entry) => entry.started !== undefined);
     expect(started).toMatchObject({
-      started: { geminiDir: crewHome },
+      started: { geminiDir: studioHome },
       fileTokenStorage: "1",
       autoUpdate: "true",
       tokenLink: tokenFile,
     });
-    expect(lstatSync(join(crewHome, "antigravity-cli")).isDirectory()).toBe(true);
-    expect(lstatSync(join(crewHome, "antigravity-cli")).isSymbolicLink()).toBe(false);
-    expect(lstatSync(antigravityTokenFile(crewHome)).isSymbolicLink()).toBe(true);
+    expect(lstatSync(join(studioHome, "antigravity-cli")).isDirectory()).toBe(true);
+    expect(lstatSync(join(studioHome, "antigravity-cli")).isSymbolicLink()).toBe(false);
+    expect(lstatSync(antigravityTokenFile(studioHome)).isSymbolicLink()).toBe(true);
 
     // Removing the token file refuses the next run with signed_out without spawning agy.
     const countBefore = agy.log().length;
@@ -135,14 +135,14 @@ describe("Antigravity per-account folder isolation", () => {
     expect(agy.log()).toHaveLength(countBefore);
   });
 
-  it("keeps each host's conversations in place, supports Windows hard links, lets FirstmateSeat.forget remove seat conversations, and wipes Windows hard links on account removal", async () => {
+  it("keeps each host's conversations in place, supports Windows hard links, lets GmSeat.forget remove seat conversations, and wipes Windows hard links on account removal", async () => {
     const { accountDir, geminiDir, appData, tokenFile } = seedAccountFolder();
     writeFileSync(tokenFile, '{"token":"keep-me"}', { mode: 0o600 });
 
     // POSIX: pre-existing conversations stay in seatHome, not moved to account folder.
     const seatRoot = scratchDir("heygm-agy-prefolder-seat-");
     const paths = appPathsFor(seatRoot);
-    const seatHome = paths.firstmateAntigravityDir;
+    const seatHome = paths.gmAntigravityDir;
     const seatAppData = join(seatHome, "antigravity-cli");
     mkdirSync(join(seatAppData, "conversations"), { recursive: true, mode: 0o700 });
     mkdirSync(join(seatAppData, "brain", "conv-1"), { recursive: true, mode: 0o700 });
@@ -164,23 +164,23 @@ describe("Antigravity per-account folder isolation", () => {
     expect(existsSync(join(geminiDir, "antigravity-cli", "conversations"))).toBe(false);
     expect(readFileSync(tokenFile, "utf8")).toBe('{"token":"keep-me"}');
 
-    // Real FirstmateSeat.forget() clears the seat id and deletes seatHome (and its conversations)
+    // Real GmSeat.forget() clears the seat id and deletes seatHome (and its conversations)
     // while leaving the account's token file intact.
     let clearedAgySeatId = false;
-    const seat = new FirstmateSeat(
+    const seat = new GmSeat(
       {
         paths,
         settings: {
-          setFirstmateSessionFile: () => {},
-          setFirstmateClaudeSession: () => {},
-          setFirstmateAntigravitySession: (id: string | null) => {
+          setGmSessionFile: () => {},
+          setGmClaudeSession: () => {},
+          setGmAntigravitySession: (id: string | null) => {
             if (id === null) clearedAgySeatId = true;
           },
-          setFirstmateSeatDigest: () => {},
-          setFirstmateReload: () => {},
+          setGmSeatDigest: () => {},
+          setGmReload: () => {},
         },
         seats: {},
-      } as unknown as FirstmateAgentOptions,
+      } as unknown as GmAgentOptions,
       {
         running: () => false,
         tools: () => [] as never,
@@ -326,7 +326,7 @@ describe("Antigravity per-account folder isolation", () => {
   it.skipIf(process.platform === "win32")(
     "gives a Terminal sign-in's read home the person's keychains on macOS, and removes it without touching them",
     () => {
-      // INF-8119: a Terminal sign-in lives in the login keychain, which macOS
+      // A Terminal sign-in lives in the login keychain, which macOS
       // finds under the home folder, so the read in a home of the app's own
       // stays signed in only through this link.
       const person = scratchDir("heygm-agy-person-");

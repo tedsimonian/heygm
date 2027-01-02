@@ -8,12 +8,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The `cards-reads` part (scripts/android-test-plan.ts), what the iPhone's `testCardLiveReads` checks for INF-5531 piece
- * 2, the captain: "plan how we allow the same access for cards. we should not invent a new interface, but through the
- * same interface first mate, settings and custom panels already all use", and on closed cards: "Only while the card is
+ * The `cards-reads` part (scripts/android-test-plan.ts), what the iPhone's `testCardLiveReads` checks for an earlier task piece
+ * 2, the person: "plan how we allow the same access for cards. we should not invent a new interface, but through the
+ * same interface GM, settings and custom panels already all use", and on closed cards: "Only while the card is
  * open. Past cards keep what the author wrote, but a closed card stops updating."
  *
- * Data: the test home's real core (tests/helpers/phoneCardReads.ts) puts up crewmates' cards declaring the board and the
+ * Data: the test home's real core (tests/helpers/phoneCardReads.ts) puts up helpers' cards declaring the board and the
  * record's tasks view; each card's own script reads the record's task count, the board, a read it did not declare and a
  * view it did not declare, and the home adds tasks to the record. Completion: the card draws the record's count and a
  * live board, refuses the undeclared read and view, and redraws when a task is added; a card ended while its body waits
@@ -46,10 +46,10 @@ class CardsReadsJourney : CardBodyJourney() {
         line("count: $added", 30_000)
         picture("1-live-card-redrawn")
 
-        // A second crewmate's live card draws its count, then waits beside the first card with its body kept loaded.
+        // A second helper's live card draws its count, then waits beside the first card with its body kept loaded.
         val besideFixture = home("live-card-beside")
         val beside = besideFixture.getString("title")
-        // Its crewmate's task joins the record, so both cards count it.
+        // Its helper's task joins the record, so both cards count it.
         val both = besideFixture.getInt("count")
         assertEquals("The second card's task joined the record", added + 1, both)
         showCard(beside)
@@ -59,7 +59,7 @@ class CardsReadsJourney : CardBodyJourney() {
         showCard(title)
         waitForShownBodyRevealed()
         line("count: $both", 30_000)
-        // Its crewmate ends it there; the next task moves the shown card's count, so the computer's push reached the phone.
+        // Its helper ends it there; the next task moves the shown card's count, so the computer's push reached the phone.
         home("live-card-beside-end")
         val next = home("live-card-add-task").getInt("count")
         assertEquals("The home added one task", both + 1, next)
@@ -74,7 +74,7 @@ class CardsReadsJourney : CardBodyJourney() {
         showCard(title)
         waitForShownBodyRevealed()
 
-        // Ended by its crewmate while shown, the card's count read ends and the body keeps what it drew.
+        // Ended by its helper while shown, the card's count read ends and the body keeps what it drew.
         home("live-card-end")
         line("stopped: read_not_declared", 30_000)
         val laterFixture = home("live-card-add-task")

@@ -1,20 +1,20 @@
 import { readingQuestion } from "../../../src/core/decisions/mergeQuestion";
 import { completionCardBody } from "../../helpers/completionCard";
-import { MOCK_STANDARD_CARD_BODY } from "../crewCards";
 import type { Scenario } from "../mockProvider";
+import { MOCK_STANDARD_CARD_BODY } from "../studioCards";
 
 /**
  * The autonomy hold (contract v3.9). Briefed with this marker, the mock
- * crewmate emits its merge card declaring the merge and reports - the
+ * helper emits its merge card declaring the merge and reports - the
  * ordinary end of a direct-pr task. The task title carries the marker, so
  * the card's title carries it too and two tasks in one app never collide.
- * `AUTONOMY_ASK_MARKER` in the title is the captain's words on who merges,
+ * `AUTONOMY_ASK_MARKER` in the title is the person's words on who merges,
  * which the shared stand-in's spawn relays as `autonomy_ask: true`.
  */
 export const AUTONOMY_PROMPT_MARKER = "ship and wait to be merged";
 /**
- * INF-2744: a task whose crewmate cites a standing direction that leaves
- * this merge to the captain, so its merge card declares `asks_first` even
+ * A task whose helper cites a standing direction that leaves
+ * this merge to the person, so its merge card declares `asks_first` even
  * where the task merges on its own.
  */
 export const AUTONOMY_ASKS_FIRST_MARKER = "ship, a direction asks first";
@@ -31,13 +31,13 @@ export const MOCK_AUTONOMY_REPORT =
   "Intent: the meter reads on the first paint. What changed: the panel awaits the snapshot. Verified: pnpm test on the final commit; the PR is green. Risk: low. Not done: nothing.";
 
 /**
- * The autonomy-hold crewmate: an ordinary finished direct-pr task - one
- * merge card declaring the merge (INF-2744), and the report. Who may click that
+ * The autonomy-hold helper: an ordinary finished direct-pr task - one
+ * merge card declaring the merge, and the report. Who may click that
  * merge is the host's question, not its.
  */
 function meterScenario(directed: boolean): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+    ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
       if (
         directed &&
         body.includes("applicable_directions:") &&
@@ -48,7 +48,7 @@ function meterScenario(directed: boolean): Scenario {
       // The reading request for d-meter, read ahead of the offer and kept: its words name no risk radar reading.
       if (directed && body.includes(METER_READING_OPENING)) return { text: "none" };
       if (
-        isFirstmate ||
+        isGm ||
         !wantsStream ||
         !(
           latestUserTail.includes(AUTONOMY_PROMPT_MARKER) ||

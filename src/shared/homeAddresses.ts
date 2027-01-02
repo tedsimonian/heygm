@@ -164,11 +164,11 @@ export type AddedAddress = NonNullable<DeviceAddresses["added"]>[number];
 
 /**
  * What Try it found at the address typed under the Controlling row
- * (docs/view.md, "Out of reach: another address"): `reached` when the first
- * mate's computer answered there with its own key, which this computer then
+ * (docs/view.md, "Out of reach: another address"): `reached` when the
+ * GM's computer answered there with its own key, which this computer then
  * keeps and dials; `other-key` when another computer answered; `no-answer`
  * when nothing did; `not-an-address` for text that names no address; and
- * `no-route` when this computer reaches that first mate only another way,
+ * `no-route` when this computer reaches that GM only another way,
  * such as through its SSH. Only `reached` keeps anything. `at` is the
  * address dialed.
  */

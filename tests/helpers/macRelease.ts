@@ -11,7 +11,7 @@ import { buildDownloadUrl, publicTagFor } from "../../src/core/update/updateChan
 import { writeNodeStandIn } from "./nodeStandIn";
 import { scratchDir } from "./scratchDirs";
 
-/** INF-322: a real zip, SHA-256 and HTTPS release, with no public connection.
+/** A real zip, SHA-256 and HTTPS release, with no public connection.
  * The SSH fixture substitutes only the release address; curl, TLS, checksum,
  * unpacking and the old Mac's entry points remain real. `proxy` is a local
  * tunnel that answers every HTTPS address with this release, its certificate

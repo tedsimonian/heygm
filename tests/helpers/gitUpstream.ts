@@ -6,7 +6,7 @@ import { hostEnv } from "../../src/core/hostEnv";
 /**
  * A host standing in for every host the app's git endpoint reaches
  * (`HEYGM_GIT_UPSTREAM_URL`, read off a packaged app only;
- * docs/forge.md, "Crew git through the app"). It asks every request to
+ * docs/forge.md, "Studio git through the app"). It asks every request to
  * sign in, as GitHub asks of a private repository, and keeps each answer
  * as `user:secret`, as git's Basic header carries it.
  */

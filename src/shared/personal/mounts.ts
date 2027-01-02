@@ -3,11 +3,11 @@ import type { PluginSource } from "./manifest";
 
 /**
  * What the window did with each panel it knows (docs/personal-panels.md,
- * "Placed on the rail"): the one answer a crewmate's `place_panel` and the
- * Firstmate's surfaces list read, instead of guessing from the layout.
+ * "Placed on the rail"): the one answer a helper's `place_panel` and the
+ * GM's surfaces list read, instead of guessing from the layout.
  *
  * - `drawn`: on its rail, open, its body drawn;
- * - `collapsed`: on its rail, collapsed to its header, as the captain's
+ * - `collapsed`: on its rail, collapsed to its header, as the person's
  *   layout has it;
  * - `folded`: on its rail, folded to its header by the window, because the
  *   rail is too short for its body (docs/ui-plugins.md, "When a rail runs
@@ -18,8 +18,8 @@ import type { PluginSource } from "./manifest";
  * - `stopped`: on its rail, its body threw or would not import;
  * - `off`: registered, but nothing on the rail - its presence rule finds
  *   nothing, it has no compiled panel, its own code has it off, or the
- *   window is focused on a project the captain did not set it to show in;
- * - `hidden`: the captain's layout keeps it off the rails;
+ *   window is focused on a project the person did not set it to show in;
+ * - `hidden`: the person's layout keeps it off the rails;
  * - `refused`: the window would not mount it (`why` is the refusal).
  */
 export const PANEL_MOUNT_STATES = [
@@ -36,8 +36,8 @@ export const PANEL_MOUNT_STATES = [
 export type PanelMountState = (typeof PANEL_MOUNT_STATES)[number];
 
 /**
- * Whose panel it is: the app's own, the captain's own, or one he added.
- * Two panels may share an id - a panel of the captain's named after one of
+ * Whose panel it is: the app's own, the person's own, or one he added.
+ * Two panels may share an id - a panel of the person's named after one of
  * the app's - and only one of them is on a rail, so every reader matches
  * the kind as well as the id.
  */

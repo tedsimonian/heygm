@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { phoneGuestJourneyFinished, phoneGuestLaunches } from "./helpers/phoneGuestLaunches";
 
-// INF-1936, approved observer correction: real readings from run 41118788839,
+// Approved observer correction: real readings from run 41118788839,
 // artifact 13008847316. The healthy creation arrived at row 25, its request at 81;
 // the later delayed request/creation/response are rows 3276, 3283 and 3566.
 // These are minimal parser fixtures, not a simulator or sampler stand-in.
@@ -23,12 +23,12 @@ const otherResponse =
   "2026-10-30 19:59:17.050 I  runningboardd[5855:579b] [com.apple.runningboard:process] Process: [extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7021)>[uuid:997A5479-AA31-4FB0-B074-18D2FA31D4A9]:7096] with pid: 7096; launch assertion: 5855-7021-963";
 const failed = "Test Case '-[HeyGMUITests.PhoneJourney testCards]' failed (353.667 seconds).";
 const nonterminal =
-  '/Users/admin/fm-actions-runner/_work/heygm/heygm/Application Support/firstmate/ios/HeyGM/HeyGMUITests/PhoneJourney.swift:978: error: -[HeyGMUITests.PhoneJourney testCards] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - The shown card body was never revealed';
+  '/Users/admin/gm-actions-runner/_work/heygm/heygm/Application Support/gm/ios/HeyGM/HeyGMUITests/PhoneJourney.swift:978: error: -[HeyGMUITests.PhoneJourney testCards] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - The shown card body was never revealed';
 const passed = "Test Case '-[HeyGMUITests.PhoneJourney testCards]' passed (679.147 seconds).";
 
 const manager = Number(/runningboardd\[(\d+):/.exec(healthyCreation)![1]);
 
-describe("INF-1936: preserve the capture through the delayed launch response", () => {
+describe("preserve the capture through the delayed launch response", () => {
   it("remembers an early creation witness without spending capture on a healthy launch", () => {
     const reader = phoneGuestLaunches(manager);
     expect(reader.receive(healthyCreation)?.completed).toBeUndefined();
@@ -78,7 +78,7 @@ describe("INF-1936: preserve the capture through the delayed launch response", (
   });
 
   it("stops on the native cards result, not the earlier assertion output", () => {
-    // INF-2125 split testCards into short cards parts; these readings name the one the observer watches.
+    // An earlier task split testCards into short cards parts; these readings name the one the observer watches.
     const merge = (line: string) => line.replace("testCards", "testMergeCard");
     expect(phoneGuestJourneyFinished(merge(nonterminal), "cards-merge")).toBe(false);
     expect(phoneGuestJourneyFinished(merge(failed), "cards-merge")).toBe(true);

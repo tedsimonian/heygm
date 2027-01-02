@@ -211,7 +211,7 @@ async function bridge(args: string[]): Promise<number> {
   const split = args.indexOf("--");
   const head = split === -1 ? args : args.slice(0, split);
   const commandWords = split === -1 ? [] : args.slice(split + 1);
-  // A crewmate calls the bridge from its own working copy, so that is the default.
+  // A helper calls the bridge from its own working copy, so that is the default.
   const worktree = flag(head, "--worktree") ?? process.cwd();
   const timeout = flag(head, "--timeout");
   if (head[0] === "stop") {

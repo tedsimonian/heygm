@@ -7,7 +7,7 @@ import { deferred } from "../../../tests/helpers/deferred";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { renderWake } from "../orchestrator/wakes";
 import { openDatabase } from "../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { LineWait } from "./lineWait";
 import { LoadLine } from "./loadLine";
 import { processesFromPs } from "./processResources";
@@ -35,7 +35,7 @@ const reading = {
   },
 } as const;
 
-// INF-7916 part 2 / INF-7904 step 4b. The process rows use the recorded Mac
+// The process rows use the recorded Mac
 // identities from loadLine.test.ts; the real line owns their admission and ages.
 it("queues only a fresh waiting hold at thirty minutes and remembers it after restart", async () => {
   const dir = scratchDir("line-wait-");
@@ -65,8 +65,8 @@ it("queues only a fresh waiting hold at thirty minutes and remembers it after re
     load: { status: "fresh" as const, runs: [] },
   });
   const records = new Map([
-    ["479823ee", { key: "INF-7904", taskState: "open" as const }],
-    ["c0ffee01", { key: "INF-2413", taskState: "finished" as const }],
+    ["479823ee", { key: "HGM-7904", taskState: "open" as const }],
+    ["c0ffee01", { key: "HGM-2413", taskState: "finished" as const }],
   ]);
   let db = openDatabase(dir);
   let inbox = new InboxStore(db, { now });
@@ -77,11 +77,11 @@ it("queues only a fresh waiting hold at thirty minutes and remembers it after re
       snapshot: () => latest,
       task: (id) => records.get(id),
       takesWork: (id) => id !== "incompatible",
-      // INF-16603's plan, part 1, item 6: a computer outside its own work hours is no destination.
+      // A plan, part 1, item 6: a computer outside its own work hours is no destination.
       inHours: (id) => id !== "outside-hours",
       moveDestinations: async (_task, computers) =>
         computers.filter(({ computerId }) => computerId !== "no-account"),
-      notify: (wake) => attempts.push(inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, "scheduled")),
+      notify: (wake) => attempts.push(inbox.enqueueWake(GM_RECIPIENT, wake, "scheduled")),
       heard: (prefix) => inbox.wokenNames("", prefix),
       now,
     });
@@ -139,10 +139,10 @@ it("queues only a fresh waiting hold at thirty minutes and remembers it after re
     expect(attempts).toEqual([]);
     const staleAtBound = attempts.length;
     watch.observe(view(row(current)));
-    await vi.waitFor(() => expect(inbox.allFor(FIRSTMATE_RECIPIENT)).toHaveLength(1));
-    const [message] = inbox.allFor(FIRSTMATE_RECIPIENT);
+    await vi.waitFor(() => expect(inbox.allFor(GM_RECIPIENT)).toHaveLength(1));
+    const [message] = inbox.allFor(GM_RECIPIENT);
     if (!message) throw new Error("No line-wait wake reached the inbox");
-    // INF-16813 part quiet-line-wakes: one wake for the line names only what can move,
+    // An earlier task part quiet-line-wakes: one wake for the line names only what can move,
     // where to and the line's room, never the run it rode on or what runs there.
     expect(message.facts).toEqual({
       kind: "line-wait",
@@ -152,7 +152,7 @@ it("queues only a fresh waiting hold at thirty minutes and remembers it after re
       movable: [
         {
           taskId: "479823ee",
-          key: "INF-7904",
+          key: "HGM-7904",
           ageMs: 1_800_000,
           to: [{ computerId: "Work computer", label: "Work computer", moveTo: "Work computer" }],
         },
@@ -173,13 +173,13 @@ it("queues only a fresh waiting hold at thirty minutes and remembers it after re
     watcher().observe(view(row(reopened.snapshot().runs)));
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(attempts).toEqual([message.id]);
-    const afterRestart = inbox.allFor(FIRSTMATE_RECIPIENT);
+    const afterRestart = inbox.allFor(GM_RECIPIENT);
     expect(afterRestart).toEqual([]);
 
     // A line no other computer has room for offers no choice, so nobody is woken.
     watcher().observe({ computers: [{ ...row(current), computerId: "work-computer" }] });
     await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(inbox.allFor(FIRSTMATE_RECIPIENT)).toEqual([]);
+    expect(inbox.allFor(GM_RECIPIENT)).toEqual([]);
     const evidence = process.env.HEYGM_LINE_WAIT_EVIDENCE;
     if (evidence) {
       writeFileSync(
@@ -204,7 +204,7 @@ it("queues only a fresh waiting hold at thirty minutes and remembers it after re
   }
 });
 
-// INF-7916 part 2: an offer is for a run still waiting and room still available
+// An offer is for a run still waiting and room still available
 // when the move check answers, not when it began.
 it.each([
   "nothing changes",
@@ -269,8 +269,8 @@ it.each([
       await new Promise((resolve) => setTimeout(resolve, 0));
       watch.observe(latest);
       await new Promise((resolve) => setTimeout(resolve, 0));
-      // INF-16813 part quiet-line-wakes: with no run left to move, or no room left, the
-      // line offers no choice, so the first mate is not woken at all.
+      // An earlier task part quiet-line-wakes: with no run left to move, or no room left, the
+      // line offers no choice, so the GM is not woken at all.
       if (change !== "nothing changes") expect(notify).not.toHaveBeenCalled();
       else
         expect(notify).toHaveBeenCalledExactlyOnceWith({
@@ -292,7 +292,7 @@ it.each([
   },
 );
 
-// INF-11501's pick "the first mate's line-wait wake shows the line's own room": at the
+// An earlier task's pick "the GM's line-wait wake shows the line's own room": at the
 // Mac mini's jam the wake named 16.8 GB sampled free while the line had 2.5 GB for a
 // 12.6 GB ask. Here a running 12 GiB declaration leaves the line far less than the
 // 13.6 GiB the reading samples, and the wake names the line's room beside the ask.
@@ -325,7 +325,7 @@ it("names the room the line compares its first waiting run against, not the samp
       ],
     };
     new LineWait({
-      task: (id) => ({ key: id === "479823ee" ? "INF-7904" : "INF-2413", taskState: "open" }),
+      task: (id) => ({ key: id === "479823ee" ? "HGM-7904" : "HGM-2413", taskState: "open" }),
       takesWork: () => true,
       moveDestinations: async () => [builder],
       snapshot: () => view,
@@ -342,7 +342,7 @@ it("names the room the line compares its first waiting run against, not the samp
     // bytes); the running run's 12 GiB declaration less its measured 45,040 KiB is reserved.
     expect(facts.lineRoom).toEqual({
       id: waiting.id,
-      key: "INF-7904",
+      key: "HGM-7904",
       ask: ASK.demand,
       free: { cpu: 4.96, memoryBytes: 14_602_888_806 + 45_040 * 1024 - 12 * GIB },
     });
@@ -354,7 +354,7 @@ it("names the room the line compares its first waiting run against, not the samp
   }
 });
 
-// INF-10198 finding 1: seven move cards in thirteen minutes for one line, and a
+// Seven move cards in thirteen minutes for one line, and a
 // click that refused six names before "this-mac" passed. Each long wait's wake
 // offers every task waiting long in that line on one card, and names each
 // destination by the value move_task takes.
@@ -395,9 +395,9 @@ it("offers every long wait in a computer's line on one card, each destination as
       ],
     });
     const keys = new Map([
-      ["479823ee", "INF-10094"],
-      ["5eed5eed", "INF-10101"],
-      ["7a5c7a5c", "INF-10102"],
+      ["479823ee", "HGM-10094"],
+      ["5eed5eed", "HGM-10101"],
+      ["7a5c7a5c", "HGM-10102"],
     ]);
     const kept = new Set<string>();
     let thirdMoves = false;
@@ -408,7 +408,7 @@ it("offers every long wait in a computer's line on one card, each destination as
       task: (id) => ({ key: keys.get(id) ?? id, taskState: "open" }),
       takesWork: () => true,
       cardId,
-      // The third task's move checks fail at first, as while its crewmate holds a browser.
+      // The third task's move checks fail at first, as while its helper holds a browser.
       moveDestinations: async (task, computers) =>
         task !== "7a5c7a5c" || thirdMoves ? computers : [],
       kept: (taskId) => kept.has(taskId),
@@ -422,7 +422,7 @@ it("offers every long wait in a computer's line on one card, each destination as
     watch.observe(view());
     watch.observe(view());
     await vi.waitFor(() => expect(notify).toHaveBeenCalled());
-    // INF-16813 part quiet-line-wakes: two runs past the bound in one line make one wake.
+    // An earlier task part quiet-line-wakes: two runs past the bound in one line make one wake.
     const home = [{ computerId: null, label: "This computer", moveTo: "this-mac" }];
     expect(notify).toHaveBeenCalledExactlyOnceWith({
       once: `line-wait:mac-mini:line-move-mac-mini:${firstWake}:479823ee+5eed5eed`,
@@ -432,8 +432,8 @@ it("offers every long wait in a computer's line on one card, each destination as
         label: "Mac mini",
         card: "line-move-mac-mini",
         movable: [
-          { taskId: "479823ee", key: "INF-10094", ageMs: WAIT + 60_000, to: home },
-          { taskId: "5eed5eed", key: "INF-10101", ageMs: WAIT, to: home },
+          { taskId: "479823ee", key: "HGM-10094", ageMs: WAIT + 60_000, to: home },
+          { taskId: "5eed5eed", key: "HGM-10101", ageMs: WAIT, to: home },
         ],
       },
     });
@@ -454,12 +454,12 @@ it("offers every long wait in a computer's line on one card, each destination as
     watch.observe(view());
     await vi.waitFor(() => expect(notify).toHaveBeenCalledTimes(2));
     expect(notify.mock.calls[1]?.[0].facts.movable.map(({ key }: { key: string }) => key)).toEqual([
-      "INF-10094",
-      "INF-10101",
-      "INF-10102",
+      "HGM-10094",
+      "HGM-10101",
+      "HGM-10102",
     ]);
 
-    // Hours on, with nothing new, or with only a task the captain kept, the line stays quiet,
+    // Hours on, with nothing new, or with only a task the person kept, the line stays quiet,
     // and its readings, one every few seconds, read the card store once in the bound.
     now += 4 * WAIT;
     const cardReadAt = now;
@@ -474,7 +474,7 @@ it("offers every long wait in a computer's line on one card, each destination as
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(notify).toHaveBeenCalledTimes(2);
 
-    // Once the captain answered the card, the same waiting tasks come back on the next id in the
+    // Once the person answered the card, the same waiting tasks come back on the next id in the
     // series (docs/heavy-runs.md, "Capacity and pressure"), heard within a bound of the last read.
     answered = true;
     now = cardReadAt + WAIT - 1;
@@ -486,7 +486,7 @@ it("offers every long wait in a computer's line on one card, each destination as
     await vi.waitFor(() => expect(notify).toHaveBeenCalledTimes(3));
     expect(notify.mock.calls[2]?.[0].facts).toMatchObject({
       card: "line-move-mac-mini-2",
-      movable: [{ key: "INF-10094" }, { key: "INF-10102" }],
+      movable: [{ key: "HGM-10094" }, { key: "HGM-10102" }],
     });
     expect(notify.mock.calls[2]?.[0].facts.movable).toHaveLength(2);
   } finally {
@@ -494,8 +494,8 @@ it("offers every long wait in a computer's line on one card, each destination as
   }
 });
 
-// INF-16813 part quiet-line-wakes: 1,670 of the measured day's 2,077 wakes named only tasks the
-// captain kept on that computer. A line whose every movable task is kept wakes nobody.
+// An earlier task part quiet-line-wakes: 1,670 of the measured day's 2,077 wakes named only tasks the
+// person kept on that computer. A line whose every movable task is kept wakes nobody.
 it("wakes nobody for a line whose every task that could move is kept", async () => {
   const dir = scratchDir("line-wait-kept-");
   let now = Date.parse("2026-12-22T09:00:00Z");

@@ -1,10 +1,10 @@
 /**
- * The rule the app's own git cleanup keeps (INF-14073: "one at a time per
+ * The rule the app's own git cleanup keeps ("one at a time per
  * project with no such limit, and waits longer after one fails"): in any
  * order of fetches, cleanups that end well or fail, and time passing, in two
  * projects at once, a fetch starts a cleanup of its project unless that
  * project's last one still runs or failed too short a time ago, or the
- * cleanups are held (INF-13489: a launch holds them while it names saved work
+ * cleanups are held (a launch holds them while it names saved work
  * again, which a cleanup would delete). A bounded check run on the real
  * `GitCleanups`.
  */

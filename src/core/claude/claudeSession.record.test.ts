@@ -12,7 +12,7 @@ import {
   opens,
   result,
   says,
-} from "../../../tests/helpers/claudeCrewmateScript";
+} from "../../../tests/helpers/claudeHelperScript";
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
@@ -21,7 +21,7 @@ import {
   scriptedRecordsFlushed,
   scriptedRecordsLanded,
 } from "../../../tests/helpers/scriptedClaudeQuery";
-import { crewmateContractStamp } from "../orchestrator/crewSession";
+import { helperContractStamp } from "../orchestrator/studioSession";
 import { followCompletions } from "../session/followCompletions";
 import type { SessionEvent } from "../session/session";
 import type { BoundTool } from "../session/tools";
@@ -31,9 +31,9 @@ import { encodeClaudeProjectDir } from "./claudeTranscript";
 import { createClaudeSessionFactory } from "./session";
 
 /**
- * The crewmate's record, its contract across an upgrade and the session's own
+ * The helper's record, its contract across an upgrade and the session's own
  * guardrails on the Claude client, split from `claudeSession.test.ts` along
- * its owners; the scripted client's helpers are `tests/helpers/claudeCrewmateScript.ts`.
+ * its owners; the scripted client's helpers are `tests/helpers/claudeHelperScript.ts`.
  */
 
 beforeEach(() => {
@@ -42,8 +42,8 @@ beforeEach(() => {
 
 afterEach(scriptedRecordsFlushed);
 
-describe("the crewmate's record (the session contract's step 6)", () => {
-  it("INF-2248: follows a starting task without blocking discovery and keeps its late transcript completions", async () => {
+describe("the helper's record (the session contract's step 6)", () => {
+  it("follows a starting task without blocking discovery and keeps its late transcript completions", async () => {
     const configDir = scratchDir("heygm-claude-start-lookup-");
     const recordDir = scratchDir("heygm-claude-start-copy-");
     for (let i = 0; i < 64; i++) {
@@ -146,7 +146,7 @@ describe("the crewmate's record (the session contract's step 6)", () => {
     }
   });
 
-  // INF-40 / review G2: a renewed session may still have its previous client attached.
+  // An earlier task / review G2: a renewed session may still have its previous client attached.
   it("refreshes the attached client's late tail after its next session ID is renewed", async () => {
     const configDir = scratchDir("heygm-claude-renewed-client-");
     const recordDir = scratchDir("heygm-claude-renewed-record-");
@@ -167,7 +167,7 @@ describe("the crewmate's record (the session contract's step 6)", () => {
         cwd: baseSpec.cwd,
         recordDir,
         instructions,
-        stamp: crewmateContractStamp(instructions, []),
+        stamp: helperContractStamp(instructions, []),
       }),
     );
     const attached = session.sessionId;
@@ -190,7 +190,7 @@ describe("the crewmate's record (the session contract's step 6)", () => {
       await session.closed();
     }
   });
-  // INF-2392: the app kept every Claude session's parsed transcript for as
+  // The app kept every Claude session's parsed transcript for as
   // long as it ran; a renewal and an ended session let go of theirs.
   it("lets go of a session's parsed transcript when it renews and when it ends", async () => {
     const configDir = scratchDir("heygm-claude-release-client-");
@@ -219,7 +219,7 @@ describe("the crewmate's record (the session contract's step 6)", () => {
         cwd: baseSpec.cwd,
         recordDir,
         instructions,
-        stamp: crewmateContractStamp(instructions, []),
+        stamp: helperContractStamp(instructions, []),
       }),
     );
     const first = session.sessionId;
@@ -306,7 +306,7 @@ describe("the crewmate's record (the session contract's step 6)", () => {
     await session.closed();
   });
 
-  it("keeps its copy when the client's transcript no longer extends it, and says so once (INF-2625's guardrail)", async () => {
+  it("keeps its copy when the client's transcript no longer extends it, and says so once (HGM-2625's guardrail)", async () => {
     const configDir = scratchDir("heygm-claude-diverged-client-");
     const recordDir = scratchDir("heygm-claude-diverged-copy-");
     const notes: string[] = [];
@@ -367,7 +367,7 @@ describe("the crewmate's record (the session contract's step 6)", () => {
   });
 });
 
-describe("the crewmate's contract across an upgrade", () => {
+describe("the helper's contract across an upgrade", () => {
   const tool = (name: string, description: string): BoundTool => ({
     name,
     label: name,
@@ -406,7 +406,7 @@ describe("the crewmate's contract across an upgrade", () => {
             tools,
             ...(options.stamped === false
               ? {}
-              : { stamp: crewmateContractStamp(instructions, tools, options.build) }),
+              : { stamp: helperContractStamp(instructions, tools, options.build) }),
             ...(options.resume
               ? { resume: { backend: "claude", sessionId: options.resume } as const }
               : {}),
@@ -439,7 +439,7 @@ describe("the crewmate's contract across an upgrade", () => {
     expect(same).toMatchObject({ id: started.id, renewal: undefined, resumed: started.id });
     // A tool the task gains or loses: the client would serve the list it
     // recorded at the start, without the new one and with the lost one
-    // (INF-750, measured on 2.1.306).
+    // (measured on 2.1.306).
     const gained = await c.open("Helper prompt v1.", [...tools, tool("open_change", "PR.")], {
       resume: started.id,
     });
@@ -486,7 +486,7 @@ describe("the crewmate's contract across an upgrade", () => {
     });
   });
 
-  // INF-13309's finding 6: 61 crew conversations restarted on Dec 13 told
+  // 61 Studio conversations restarted on Dec 13 told
   // "the app was updated" when it was not. A renewal names an update only
   // when the builds it started and resumes under are both known and differ.
   it("says whether the app was updated only from the builds it started and resumes under", async () => {
@@ -521,7 +521,7 @@ describe("the crewmate's contract across an upgrade", () => {
     });
   });
 
-  it("starts over from a conversation recorded with no contract, from before crewmates were stamped", async () => {
+  it("starts over from a conversation recorded with no contract, from before helpers were stamped", async () => {
     const c = conversations();
     const tools = [tool("report", "Report v1.")];
     const legacy = await c.open("Helper prompt v1.", tools, { stamped: false });
@@ -535,7 +535,7 @@ describe("the crewmate's contract across an upgrade", () => {
 });
 
 describe("the session's own guardrails", () => {
-  it("refuses a session on another computer, and a rolling one without the host's clock (INF-2625's guardrail)", async () => {
+  it("refuses a session on another computer, and a rolling one without the host's clock (HGM-2625's guardrail)", async () => {
     const { factory } = scriptedQuery({ onInput: () => {} });
     const spec = codingSpec({
       binding: { backend: "claude", accountId: "acct_claude" },
@@ -556,7 +556,7 @@ describe("the session's own guardrails", () => {
     ).rejects.toThrow("A rolling Claude session needs the host's clock.");
   });
 
-  it("fails a prompt its client crashed under with the client's error, and attaches a new client for the next (INF-2625's guardrail)", async () => {
+  it("fails a prompt its client crashed under with the client's error, and attaches a new client for the next (HGM-2625's guardrail)", async () => {
     const notes: string[] = [];
     let crashes = true;
     const { factory, harness, attachments } = scriptedQuery({
@@ -582,7 +582,7 @@ describe("the session's own guardrails", () => {
     await session.closed();
   });
 
-  it("settles a turn the provider already failed quietly when its client then crashes (INF-2625's guardrail)", async () => {
+  it("settles a turn the provider already failed quietly when its client then crashes (HGM-2625's guardrail)", async () => {
     const { factory, harness } = scriptedQuery({
       onInput: (message, emit) => {
         opens(emit, message);
@@ -608,7 +608,7 @@ describe("the session's own guardrails", () => {
     await session.closed();
   });
 
-  it("stops safely once the calls its client began end, never waiting on a subagent's, and refuses calls meanwhile (INF-2625's guardrail)", async () => {
+  it("stops safely once the calls its client began end, never waiting on a subagent's, and refuses calls meanwhile (HGM-2625's guardrail)", async () => {
     const { factory, harness } = scriptedQuery({
       onInput: (message, emit) => {
         opens(emit, message);
@@ -667,7 +667,7 @@ describe("the session's own guardrails", () => {
     await session.closed();
   });
 
-  it("withdraws a safe stop whose signal was already aborted, and cuts nothing (INF-2625's guardrail)", async () => {
+  it("withdraws a safe stop whose signal was already aborted, and cuts nothing (HGM-2625's guardrail)", async () => {
     const { factory, harness } = scriptedQuery({
       onInput: (message, emit) => opens(emit, message),
       onInterrupt: interruptedBy(interruptedResult),

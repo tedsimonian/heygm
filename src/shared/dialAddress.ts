@@ -25,7 +25,7 @@ export function splitDialAddress(text: string): { host: string; port: number } |
 }
 
 /**
- * The address a person typed to reach their first mate at another address
+ * The address a person typed to reach their GM at another address
  * (docs/view.md, "Out of reach: another address"), as a dial address: `host`
  * alone takes `port`, `host:port` and a bracketed IPv6 `[host]:port` stand
  * as typed, and a bare IPv6 address takes `port` in brackets. Null for text

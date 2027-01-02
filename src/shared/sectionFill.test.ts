@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { checkPartials, fillSectionTemplate, parseSectionTemplate } from "./sectionFill";
 
 /**
- * INF-8259's approved plan: a runbook's card section templates are filled by
+ * An approved plan: a runbook's card section templates are filled by
  * a small logic-less fill, so a runbook any person writes shapes the merge
  * card without code, and a template the fill cannot read makes the runbook
  * invalid when it is read, naming the tag.

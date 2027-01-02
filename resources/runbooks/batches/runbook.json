@@ -2,7 +2,7 @@
   "id": "batches",
   "name": "Batched pull requests",
   "description": "Merge your approved changes together as one batch pull request, so their checks run once. Turn it on to choose it for a project.",
-  "crew": [
+  "studio": [
     {
       "file": "careful.md",
       "when": { "care": ["reviewed"], "delivery": ["queue-pr"] }

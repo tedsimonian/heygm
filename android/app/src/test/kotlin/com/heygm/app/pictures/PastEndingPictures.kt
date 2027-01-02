@@ -17,8 +17,8 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
 
 /**
- * A past card's ending line (docs/android.md, "Home"): the captain's own choice, then a decision its crewmate and one its
- * first mate marked settled by the captain's reply, each ending as the computer saves it (`CardThreads.settle` saves the
+ * A past card's ending line (docs/android.md, "Home"): the person's own choice, then a decision its helper and one its
+ * GM marked settled by the person's reply, each ending as the computer saves it (`CardThreads.settle` saves the
  * settled action, its author and the settled words as its label).
  */
 @Composable
@@ -27,9 +27,9 @@ fun PastEndingPicture() = PhoneLook {
         Modifier.fillMaxSize().background(LocalPalette.current.background).padding(vertical = PhoneTheme.space5),
         verticalArrangement = Arrangement.spacedBy(PhoneTheme.space4),
     ) {
-        PastEnding(past("crewmate", "captain", "kwh", "Read kWh"))
-        PastEnding(past("crewmate", "crewmate", "settled-by-reply", "Settled by your reply"))
-        PastEnding(past("firstmate", "firstmate", "settled-by-reply", "Settled by your reply"))
+        PastEnding(past("helper", "person", "kwh", "Read kWh"))
+        PastEnding(past("helper", "helper", "settled-by-reply", "Settled by your reply"))
+        PastEnding(past("gm", "gm", "settled-by-reply", "Settled by your reply"))
     }
 }
 

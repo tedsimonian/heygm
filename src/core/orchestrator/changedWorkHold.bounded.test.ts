@@ -14,20 +14,20 @@ import {
 } from "./mergeAuthorization";
 
 /**
- * The rule (INF-9847, the captain's ask that a held batch's fix not wait
- * for their click; INF-15301, the captain's "don't i have standing direction
+ * The rule (the person's ask that a held batch's fix not wait
+ * for their click; an earlier task, the person's "don't i have standing direction
  * to auto merge all batch repairs like this?"; docs/delivery-rigor.md,
  * "Ends"): when a kept merge approval ends because a repair changed the
- * approved work - declared by its crewmate, or found, unshown or unfinished
+ * approved work - declared by its helper, or found, unshown or unfinished
  * by the independent assessment - the end holds the task's merge for the
- * captain exactly when the task neither merges on its own at that moment
+ * person exactly when the task neither merges on its own at that moment
  * nor has its merges decided by the merge question (its project's setting
  * asks before merging and the merge question is on), whoever approved the
- * earlier version; an end from the captain's own newer guidance holds
+ * earlier version; an end from the person's own newer guidance holds
  * whatever the task's autonomy. The task's note names who decides the new
- * card: the captain, the app on its own, or the captain's standing directions.
+ * card: the person, the app on its own, or the person's standing directions.
  *
- * A bounded check: every approver (the captain's click, the app's own
+ * A bounded check: every approver (the person's click, the app's own
  * approval) by every autonomy (on or off, set by the task or by its project)
  * by the merge question (on, off) by every such end runs the host's own
  * end - `declareMergeRepair`, `decideMergeRepair` or `declareMergeGuidance` -
@@ -36,7 +36,7 @@ import {
  * inputs, never from the code's reading.
  */
 
-const ISSUERS = ["captain", "autonomy"] as const;
+const ISSUERS = ["person", "autonomy"] as const;
 const AUTONOMY = [
   { merges: true, setBy: "task" },
   { merges: false, setBy: "task" },
@@ -122,7 +122,7 @@ function endApproval(tasks: TaskService, taskId: string, end: End, question: boo
 }
 
 describe("a changed-work end of a kept merge approval", () => {
-  it("holds the merge exactly when the captain decides the new card or their guidance changed the work, in every bounded case", () => {
+  it("holds the merge exactly when the person decides the new card or their guidance changed the work, in every bounded case", () => {
     const wrong: string[] = [];
     let cases = 0;
     let unheld = 0;

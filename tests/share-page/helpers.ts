@@ -193,9 +193,9 @@ export async function body(page: Page): Promise<void> {
  * page has its questions: a press before then picks nothing on the page.
  */
 export async function option(frame: FrameLocator, name: string, value: string): Promise<Locator> {
-  await expect(frame.locator("[data-inf-vote-under]").first()).toBeVisible();
+  await expect(frame.locator("[data-gm-vote-under]").first()).toBeVisible();
   const control = `input[name="${name}"][value="${value}"]`;
-  const mark = frame.locator(`fieldset:has(${control}) [data-inf-tradeoff-pick="${value}"]`);
+  const mark = frame.locator(`fieldset:has(${control}) [data-gm-tradeoff-pick="${value}"]`);
   return (await mark.count()) ? mark : frame.locator("label", { has: frame.locator(control) });
 }
 

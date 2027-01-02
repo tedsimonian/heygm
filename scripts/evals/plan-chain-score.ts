@@ -9,13 +9,13 @@ if (!values.out || !values.responses) throw new Error("Name out and the recorded
 const responses = JSON.parse(readFileSync(values.responses, "utf8")) as Record<string, EvalRun>;
 const runner = await openModuleRunner();
 try {
-  const firstmate = await runner.import<typeof import("./planSteps.ts")>("scripts/evals/planSteps.ts");
+  const gm = await runner.import<typeof import("./planSteps.ts")>("scripts/evals/planSteps.ts");
   const planner = await runner.import<typeof import("./planStepsPlanner.ts")>(
     "scripts/evals/planStepsPlanner.ts",
   );
   // One responses file may hold either half's runs; a case scores only when its run was recorded.
   const scores = [
-    ...firstmate.approvedCases.map((test) => ({ test, score: firstmate.scoreApprovedRun })),
+    ...gm.approvedCases.map((test) => ({ test, score: gm.scoreApprovedRun })),
     ...planner.plannerCases.map((test) => ({ test, score: planner.scorePlannerRun })),
   ]
     .filter(({ test }) => responses[test.id])

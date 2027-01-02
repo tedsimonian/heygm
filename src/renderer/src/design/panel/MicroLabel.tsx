@@ -9,7 +9,7 @@ export type MicroLabelProps = {
 
 /**
  * The uppercase tracked micro label (design skill, CONTENT FUNDAMENTALS:
- * `CREW`, `QUOTA`, `ON PACE`), as the now panel's group headers paint it:
+ * `STUDIO`, `QUOTA`, `ON PACE`), as the now panel's group headers paint it:
  * 11px, weight 500, +0.09em, tertiary. It is how a panel names a region
  * without giving it a heading.
  */

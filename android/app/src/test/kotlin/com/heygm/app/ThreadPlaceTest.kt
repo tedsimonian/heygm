@@ -3,7 +3,7 @@ package com.heygm.app
 import org.junit.Test
 
 /**
- * The card back's thread keeps the reader's place: INF-3124, the captain: "interacting with a thread on a card: currently,
+ * The card back's thread keeps the reader's place: The person: "interacting with a thread on a card: currently,
  * it auto scroll down to the latest message update at the bottom. That disrupts my flow", with direction B, the rule
  * docs/card-threads.md, "Keeping your place", gives the Mac and the phones.
  *
@@ -13,7 +13,7 @@ import org.junit.Test
  * line and lifting later, so lines arrive while it holds) runs through [ThreadPlace] with a stand-in for the scroll that
  * clamps the view as Compose's does. The scroller may read its own moves as one jump or as a scroll under way, and may hear
  * a lifted finger before or after the scroll comes to rest, so every sequence runs all four ways. After each event the
- * rule's facts are checked against what the reader would see. INF-13097 adds the held finger, from the ask to count the
+ * rule's facts are checked against what the reader would see. An earlier task adds the held finger, from the ask to count the
  * lines that arrive while a finger is still dragging up from the foot: the reader's own scroll up has ended following.
  */
 class ThreadPlaceTest {

@@ -91,7 +91,7 @@ describe("the prompt's insert chips", () => {
     expect(labels("en")).toEqual(["Scheduled time", "Time zone", "Missed runs", "Events"]);
   });
 
-  it("are labelled in every other catalog language while the tokens stay as the first mate reads them", () => {
+  it("are labelled in every other catalog language while the tokens stay as the GM reads them", () => {
     const english = labels("en");
     for (const tag of TRANSLATED) {
       for (const [at, label] of labels(tag).entries()) expect(label, tag).not.toBe(english[at]);

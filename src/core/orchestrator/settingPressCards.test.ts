@@ -122,7 +122,7 @@ function desk(first: State) {
     facts: factsOf(() => state),
     raise: (card) => void cards.set(card.id, card),
   });
-  press.attachFirstmate((facts) => told.push(facts));
+  press.attachGm((facts) => told.push(facts));
   press.bindDispatch(
     (async (channel: string, args: readonly unknown[], actor: { stillStands?: () => void }) => {
       // The change waited in line behind another, which moved the facts.
@@ -150,7 +150,7 @@ function desk(first: State) {
     fail: (error: Error) => {
       fails = error;
     },
-    /** The captain's press on the button as it was shown. */
+    /** The person's press on the button as it was shown. */
     async click(id: string, button = buttonOf(id)) {
       if (button?.effect?.kind !== "host") throw new Error("The card has no button to press.");
       press.check(button.effect.arg, id);
@@ -217,13 +217,13 @@ const CASES: Case[] = [
           hasPart(s, ability) &&
           s[ability] !== on &&
           (on || isOn(s, other) || s.copy),
-        // A Mac that controls the first mate approves uses of secrets; one on Linux cannot.
+        // A Mac that controls the GM approves uses of secrets; one on Linux cannot.
         said: (s) => [
           s.name,
           !on && ability === "work" ? s.runs : [],
           !on && ability === "control" && s.system === "macos",
         ],
-        change: () => ({ channel: "inf:devices:set-ability", args: ["mini-7Q", ability, on] }),
+        change: () => ({ channel: "gm:devices:set-ability", args: ["mini-7Q", ability, on] }),
       };
     }),
   ),
@@ -244,7 +244,7 @@ const CASES: Case[] = [
       settable: (s) => s.listed && s.readable && s.parts !== "controls" && s.scheduler !== on,
       said: (s) => [s.name, !on && s.waiting > 0],
       change: (asked) => ({
-        channel: "inf:devices:set-scheduler",
+        channel: "gm:devices:set-scheduler",
         args: ["mini-7Q", on, !on && asked.waiting > 0],
       }),
     }),
@@ -264,7 +264,7 @@ const CASES: Case[] = [
     settable: (s) =>
       s.listed && s.copiesOpen && s.parts !== "controls" && !s.copy && !s.removing && !s.left,
     said: (s) => s.name,
-    change: () => ({ channel: "inf:standby:name", args: ["mini-7Q", true] }),
+    change: () => ({ channel: "gm:standby:name", args: ["mini-7Q", true] }),
   },
   {
     action: "kept-job-forget",
@@ -276,7 +276,7 @@ const CASES: Case[] = [
     }),
     settable: (s) => s.listed && s.removeFailed,
     said: (s) => s.name,
-    change: () => ({ channel: "inf:automation:kept-forget", args: ["task-9-s1"] }),
+    change: () => ({ channel: "gm:automation:kept-forget", args: ["task-9-s1"] }),
   },
 ];
 
@@ -346,11 +346,11 @@ describe("a card whose press changes a setting", () => {
     expect(at.buttonOf(cardId)?.id).not.toBe(shown?.id);
     await at.click(cardId);
     expect(at.changes).toEqual([
-      { channel: "inf:devices:set-scheduler", args: ["mini-7Q", false, true] },
+      { channel: "gm:devices:set-scheduler", args: ["mini-7Q", false, true] },
     ]);
   });
 
-  it("keeps the question up and tells the first mate when the change could not be saved", async () => {
+  it("keeps the question up and tells the GM when the change could not be saved", async () => {
     const at = desk({ ...USUAL });
     const { cardId } = at.press.propose("standby-keep", { deviceId: "mini-7Q" });
     at.fail(new Error("ENOSPC: no space left on device, write"));

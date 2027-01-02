@@ -89,7 +89,7 @@ function fakeHome() {
   };
 }
 
-// INF-17793; docs/connection.md, "Pacing and liveness", and docs/view.md, "A drop".
+// An earlier task; docs/connection.md, "Pacing and liveness", and docs/view.md, "A drop".
 it("never goes back to an older policy, and holds the newest once a return's read answers", async () => {
   let cases = 0;
   for (let length = 0; length <= LONGEST; length += 1)
@@ -117,7 +117,7 @@ it("never goes back to an older policy, and holds the newest once a return's rea
   expect(cases).toBe(CASES);
 });
 
-// INF-17793; docs/managed-policy.md, "In Settings": a second read for the policy a row was drawn
+// An earlier task; docs/managed-policy.md, "In Settings": a second read for the policy a row was drawn
 // with would replace what a press answered meanwhile.
 it("reads a row again for every change, pushed or missed, and never for the policy it was drawn with", async () => {
   let cases = 0;

@@ -1,6 +1,6 @@
 /**
  * The registry from a listing pull request to the index (docs/public-ci.md, "The registry"). The
- * intent is the approved registry plan's repo part (INF-17153, filed as INF-17176): "Done when
+ * intent is the approved registry plan's repo part (filed as an earlier task): "Done when
  * sample listings merge with no person, each refusal case is refused and index.json needs no
  * sign-in", and "a report form's issue reruns the review with the report as data; only a harmful
  * verdict withdraws". The files are the project's own sample panels, judged by the app's own listing

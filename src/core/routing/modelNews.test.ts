@@ -33,7 +33,7 @@ describe("model news", () => {
   });
 });
 
-// INF-11366's plan, part 2 (gap 11): a model leaving an account on a
+// A plan, part 2 (gap 11): a model leaving an account on a
 // computer that runs work is said as one leaving the home's own, from a
 // list that computer marks read, and never from one it does not. A Claude
 // account's read list is the case a real computer sends: a Codex or Grok

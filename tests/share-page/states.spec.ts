@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { decide, end, envelope, open, option, pause, reports, share, update } from "./helpers";
 import { SHARE_TEST } from "./server";
 
-/** Every state a link's page can be in besides open: as the plan's preview drew them on INF-14427. */
+/** Every state a link's page can be in besides open: as the plan's preview drew them on an earlier task. */
 
 test("a link without its key is incomplete", async ({ page }) => {
   const shared = await share(envelope(1));
@@ -18,7 +18,7 @@ test("a key that does not open the card says so", async ({ page }) => {
 });
 
 /**
- * The captain's pick on INF-14511's question: no engine keeps a framed card's scripts from reaching another computer,
+ * The person's pick on an earlier task's question: no engine keeps a framed card's scripts from reaching another computer,
  * so a card carrying any shows the warning page, never the card. The saved plan card carries its playable preview.
  */
 test("a card with scripts of its own shows the warning page instead of the card", async ({
@@ -77,7 +77,7 @@ test("a decided card closes voting and shows what was decided", async ({ page })
   );
   await expect(page.getByRole("button", { name: /Approve and build/ })).toBeDisabled();
   await (await option(frame, "pace", "monthly")).click();
-  await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(0);
+  await expect(frame.locator("[data-gm-vote-mine]")).toHaveCount(0);
 });
 
 test("Report sends the link's key and reason after the check", async ({ page }) => {

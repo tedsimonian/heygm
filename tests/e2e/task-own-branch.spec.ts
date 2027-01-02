@@ -2,9 +2,9 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
-import { NOTHING_SPAWNED } from "../../src/core/pi/crewTools";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
+import { NOTHING_SPAWNED } from "../../src/core/pi/studioTools";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -13,7 +13,6 @@ import { type Card, SETTLE_FACTS_OPEN } from "../../src/shared/cards";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedDelivery } from "../helpers/taskDelivery";
-import { waitForFirstmateIdle } from "./crew";
 import { cardBody } from "./frames";
 import { seedRepo } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -23,11 +22,12 @@ import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
 import { expandDock, nowFrame, nowRow, openRecordMore, recordCard, recordFact } from "./rails";
 import { factsStrip, showCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
- * A task's own branch (docs/forge.md, "A task's own branch"): the first
- * mate's create_task, spawn_crewmate and update_task keep `into` naming a
+ * A task's own branch (docs/forge.md, "A task's own branch"): the
+ * GM's create_task, spawn_helper and update_task keep `into` naming a
  * branch where the project lives, refuse a missing one, one under
  * heygm-batch/ and the task's own branch with nothing filed or changed,
  * and the task's details name the branch while it is not the project's own.
@@ -59,9 +59,9 @@ function projectWithBranches(): string {
 
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
   if (!app.mockProvider) throw new Error("Asking the GM needs the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);
@@ -103,7 +103,7 @@ async function openDetails(page: Page, key: string, id: string): Promise<void> {
   await openRecordMore(page);
 }
 
-test("the first mate keeps a task's own branch, refuses one it cannot use, and the details name it", async () => {
+test("the GM keeps a task's own branch, refuses one it cannot use, and the details name it", async () => {
   test.setTimeout(180_000);
   process.env.PI_OFFLINE = "1";
   const app = await launchApp({ withMockProvider: true });
@@ -121,11 +121,11 @@ test("the first mate keeps a task's own branch, refuses one it cannot use, and t
     filing("Fix the meter on release", repo.id, "release"),
     filing("Fix the meter on the batch", repo.id, "heygm-batch/x"),
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Fix the meter on its own branch",
         goal: "The meter reads right.",
-        user_words: "fix it on fm/own",
+        user_words: "fix it on heygm/own",
         repo_id: repo.id,
         branch: "hotfix",
         into: "hotfix",
@@ -176,8 +176,8 @@ function mergeCard(taskId: string, title: string): Card {
   return {
     id: `card-${taskId}`,
     taskId,
-    author: "crewmate",
-    meta: "crewmate",
+    author: "helper",
+    meta: "helper",
     priority: 30,
     title,
     // The host writes its fact strip where its marker stands.

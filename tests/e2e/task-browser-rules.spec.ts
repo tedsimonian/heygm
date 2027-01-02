@@ -10,9 +10,9 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { closeSite } from "./taskBrowser";
 
-// An organization's rules for the crew's browser (docs/task-browser.md, "An
+// An organization's rules for the studio's browser (docs/task-browser.md, "An
 // organization's rules"; the approved plan's part "browser-native rules" and
-// the captain's answer "pages-only") through the built-in engine: the real
+// the person's answer "pages-only") through the built-in engine: the real
 // task browsers on the real Electron host, in the hermetic launcher, with
 // their rules read by the real policy reader from a stand-in policy folder.
 // A blocked path is refused as an open, a page's own move and a frame, while
@@ -29,7 +29,7 @@ const LETTER = "%PDF-1.7\n% Statement\n";
 type Seen = { path: string; host: string; headers: IncomingHttpHeaders };
 type Probe = { browsers: TaskBrowsers; reread: () => Promise<void> };
 
-test("the organization's rules keep the crew's built-in browser from blocked pages, add its headers and save no download", async ({
+test("the organization's rules keep the studio's built-in browser from blocked pages, add its headers and save no download", async ({
   browserName,
 }, info) => {
   void browserName;
@@ -232,7 +232,7 @@ test("the organization's rules keep the crew's built-in browser from blocked pag
       expect(other?.headers[HEADER.toLowerCase()]).toBeUndefined();
     });
 
-    await test.step("with downloads off, a file is not saved and the crewmate is told why", async () => {
+    await test.step("with downloads off, a file is not saved and the helper is told why", async () => {
       const opened = await open(`${site}/letter.pdf`);
       await expect.poll(() => asked("/letter.pdf").length).toBeGreaterThan(0);
       await told(opened, "your organization turned off downloads in this browser");

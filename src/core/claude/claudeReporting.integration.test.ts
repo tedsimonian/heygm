@@ -28,9 +28,9 @@ import {
   writeAnthropicText,
 } from "../../../tests/helpers/anthropicDialect";
 import { type CollectorTls, collectorTlsFixture } from "../../../tests/helpers/collectorTlsFixture";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
@@ -283,7 +283,7 @@ async function clientTap(kept: { signal: string; body: string }[]) {
 }
 
 /**
- * A crewmate in a throwaway HOME whose settings file holds `env` and, when
+ * A helper in a throwaway HOME whose settings file holds `env` and, when
  * given, a header command; the session reads that file with the client
  * library's own settings reader, as production does.
  */
@@ -340,10 +340,10 @@ async function turnWithSettings(
         ),
     },
   });
-  const spec = crewmateSessionSpec(
+  const spec = helperSessionSpec(
     appPathsFor(scratchDir("heygm-claude-reporting-app-")),
     {
-      ...crewmateToolDelegate(),
+      ...helperToolDelegate(),
       machineId: LOCAL_MACHINE_ID,
       cwd: home,
       model: { provider: CLAUDE_MODEL_PROVIDER, id: MODEL },
@@ -636,7 +636,7 @@ describe("a company collector over gRPC", () => {
     });
   });
 
-  // INF-10595's plan: a header gRPC cannot carry is left out with one log
+  // A plan: a header gRPC cannot carry is left out with one log
   // line naming it, never its value, and the batch still goes.
   it("leaves out a header gRPC cannot carry, naming it once and never its value", async () => {
     const collector = await grpcCollector();

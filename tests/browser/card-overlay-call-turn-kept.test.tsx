@@ -25,15 +25,15 @@ const byVoice = press("o:0000000000000000002", 6, "Ship it", true);
 test("a call's turn stays on the overlay past a card answered by hand, with the button its voice pressed under it", async () => {
   const bridge = await openOverlay(TITLES, null);
   let rounds = [byHand];
-  bridge.answer("inf:call:shown", { shown: true });
-  bridge.answer("inf:conversation:thread", () => ({ rounds, more: false }));
-  await expect.poll(() => bridge.requests("inf:overlay:ready").length).toBe(1);
-  const reads = () => bridge.requests("inf:conversation:thread").length;
+  bridge.answer("gm:call:shown", { shown: true });
+  bridge.answer("gm:conversation:thread", () => ({ rounds, more: false }));
+  await expect.poll(() => bridge.requests("gm:overlay:ready").length).toBe(1);
+  const reads = () => bridge.requests("gm:conversation:thread").length;
   const before = reads();
 
   // Section: the record is read as the call starts, before any press.
   const turn = turnOf({ words: [words("Ship it, please.")] });
-  bridge.push("inf:call:shared", sharedTurns(drawnTurn(turn, "", 1)));
+  bridge.push("gm:call:shared", sharedTurns(drawnTurn(turn, "", 1)));
   await expect.poll(reads).toBeGreaterThan(before);
   const bubble = () =>
     find('[data-overlay-turn] [data-last-turn-bubble="you"] [data-last-turn-words]')?.textContent;
@@ -45,7 +45,7 @@ test("a call's turn stays on the overlay past a card answered by hand, with the 
     words: [words("Ship it, please.", { sent: true })],
     presses: [{ id: "p1", move: "card.press" }],
   });
-  bridge.push("inf:call:shared", sharedTurns(drawnTurn(pressing, "", 1)));
+  bridge.push("gm:call:shared", sharedTurns(drawnTurn(pressing, "", 1)));
   await expect
     .poll(() => find("[data-overlay-turn] [data-last-turn-press]")?.textContent)
     .toContain("Ship it");

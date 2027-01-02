@@ -68,7 +68,7 @@ export function moveOwnBranch(writer: TaskWriter, id: string, move: OwnBranchMov
     writer.addEvent({
       taskId: id,
       at,
-      actor: "crewmate",
+      actor: "helper",
       kind: "note",
       text: line.text,
       data: {

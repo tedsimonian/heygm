@@ -51,7 +51,7 @@ function runner(repos: Map<string, string>, command: (args: string[]) => Promise
   });
 }
 
-// Captain's flake-root-cause direction: the failed freeze journey's nine
+// Person's flake-root-cause direction: the failed freeze journey's nine
 // concurrent starts hit another add's empty commondir. No retries may hide it.
 it("orders worktree commands across checkout aliases until the first process exits", async () => {
   const repo = repository();

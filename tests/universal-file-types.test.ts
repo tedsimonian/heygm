@@ -1,6 +1,6 @@
 /**
  * The universal merge's file listing, as `patches/@electron__universal@2.0.3.patch`
- * leaves it (INF-1418, the captain's "Approve and build" on "Cut repeated file
+ * leaves it (the person's "Approve and build" on "Cut repeated file
  * inspection from universal packaging"): it asks `file` only for a file whose
  * first four bytes could start a Mach-O or cannot be read, and gives every
  * file the type the unpatched listing gives it, which spawns `file` for every

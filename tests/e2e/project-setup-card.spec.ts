@@ -3,9 +3,9 @@ import { rmSync, writeFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { basename, join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
 import { renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
+import { joinHome } from "../../src/core/workMode/join";
 import { setupRowToken } from "../../src/core/workspace/projectSetups";
 import { PROJECT_ROW_WORDS } from "../../src/renderer/src/settings/projectsWords";
 import {
@@ -18,7 +18,7 @@ import { devicePlace } from "../../src/shared/signIns";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type MockProviderServer, SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { addedProjects, projectLine } from "./projects";
@@ -38,12 +38,12 @@ import { showCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
- * The setup card (docs/fleet.md, "Asking the first mate to add a project"; the
- * captain's direction A on FI3-1531): a crewmate reports that its work needs
- * a project that is not on the list, and Firstmate proposes it from that
+ * The setup card (docs/fleet.md, "Asking the GM to add a project"; the
+ * person's direction A on an earlier task): a helper reports that its work needs
+ * a project that is not on the list, and GM proposes it from that
  * report. The app checks the folder, changes nothing and puts up its own
- * card; the captain picks the Mac mini and Careful care there and clicks Add
- * project. The project is added with those choices before Firstmate hears,
+ * card; the person picks the Mac mini and Careful care there and clicks Add
+ * project. The project is added with those choices before GM hears,
  * once, that it may start the work the card named, and its row in Settings
  * shows the choices - after a restart too.
  *
@@ -56,7 +56,7 @@ const MINI = {
   user: { name: "sam", uid: (process.getuid?.() ?? userInfo().uid) + 1000 },
 };
 
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 const apps: LaunchedApp[] = [];
 let mock: MockProviderServer | undefined;
 test.afterEach(async () => {
@@ -81,7 +81,7 @@ function folderWithRemote(name = "dotfiles-private"): string {
   return folder;
 }
 
-test("Firstmate proposes a project with work, and opening Suggested settings changes a setting before Start", async () => {
+test("GM proposes a project with work, and opening Suggested settings changes a setting before Start", async () => {
   mock = await startMockProvider({ scenarios: [projectProposal] });
   const env = { HEYGM_JOINS_FROM_ANOTHER_MAC: "1" };
   const app = await launchApp({ reuseMockProvider: mock, env });
@@ -102,7 +102,7 @@ test("Firstmate proposes a project with work, and opening Suggested settings cha
       timeoutMs: 5_000,
     });
     if (!joined.ok) throw new Error(joined.reason);
-    const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
+    const started = startWorkMode({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
     if (!started.ok) throw new Error(started.reason);
     runs.push(started.run);
     await expect
@@ -111,7 +111,7 @@ test("Firstmate proposes a project with work, and opening Suggested settings cha
     return joined.grant.deviceId;
   });
 
-  await test.step("a crewmate's report makes Firstmate propose the project with work, and nothing is added", async () => {
+  await test.step("a helper's report makes GM propose the project with work, and nothing is added", async () => {
     const input = promptInput(page);
     await input.click();
     await input.fill(`${SPAWN_PROMPT_MARKER} ${PROPOSE_PROJECT_PROMPT_MARKER}${folder}`);
@@ -133,7 +133,7 @@ test("Firstmate proposes a project with work, and opening Suggested settings cha
     expect(card?.author).toBe("host");
   });
 
-  await test.step("the captain opens Suggested settings, picks the Mac mini and Careful care, and clicks Start", async () => {
+  await test.step("the person opens Suggested settings, picks the Mac mini and Careful care, and clicks Start", async () => {
     const frame = cardBody(page, title);
     const fold = frame.locator("details[data-setup-settings]");
     await expect(fold).not.toHaveAttribute("open", "");
@@ -165,7 +165,7 @@ test("Firstmate proposes a project with work, and opening Suggested settings cha
   });
 
   const repo =
-    await test.step("the project is added with those choices, and Firstmate hears once", async () => {
+    await test.step("the project is added with those choices, and GM hears once", async () => {
       await expect
         .poll(async () => (await addedProjects(page))[0], {
           timeout: 30_000,
@@ -309,7 +309,7 @@ test("work-first setup card Start adds with suggested settings without opening t
     .toBe(true);
 });
 
-test("batch project-setup card adds ticked rows with chosen settings, skips unticked, continues past failure, and wakes Firstmate once", async () => {
+test("batch project-setup card adds ticked rows with chosen settings, skips unticked, continues past failure, and wakes GM once", async () => {
   mock = await startMockProvider({ scenarios: [projectProposal] });
   const app = await launchApp({ reuseMockProvider: mock });
   apps.push(app);
@@ -347,7 +347,7 @@ test("batch project-setup card adds ticked rows with chosen settings, skips unti
     const betaToken = setupRowToken({ kind: "adopt", path: beta });
     const gammaToken = setupRowToken({ kind: "adopt", path: gamma });
 
-    await expect(frame.getByText("Suggested Careful from kunchenguid/firstmate")).toBeVisible();
+    await expect(frame.getByText("Suggested Careful from kunchenguid/gm")).toBeVisible();
     for (const token of [alphaToken, betaToken, gammaToken]) {
       await expect(
         frame.locator(`input[name="${SETUP_CARD_FIELDS.include}"][value="${token}"]`),
@@ -394,7 +394,7 @@ test("batch project-setup card adds ticked rows with chosen settings, skips unti
     await expect(shownCard(page, title)).toHaveCount(0, { timeout: 10_000 });
   });
 
-  await test.step("only the succeeded ticked row is added and Firstmate hears every row once", async () => {
+  await test.step("only the succeeded ticked row is added and GM hears every row once", async () => {
     await expect.poll(async () => (await addedProjects(page)).length, { timeout: 30_000 }).toBe(1);
     const repos = await addedProjects(page);
     expect(repos).toHaveLength(1);
@@ -411,7 +411,7 @@ test("batch project-setup card adds ticked rows with chosen settings, skips unti
           .filter(
             (message) =>
               message.role === "user" &&
-              message.text.includes("[fm-op] the user answered the batch setup card:"),
+              message.text.includes("[gm-op] the user answered the batch setup card:"),
           )
           .map((message) => message.text),
       ) ?? [];

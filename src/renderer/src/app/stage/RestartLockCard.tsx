@@ -24,7 +24,7 @@ export function RestartLockCard({ lock, onDrawn }: { lock: RestartLock; onDrawn:
       minHeight={0}
     >
       <div
-        className="fm-secrets"
+        className="gm-secrets"
         style={
           {
             "--secret-label-gap": LABEL_GAP,

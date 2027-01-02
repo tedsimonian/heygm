@@ -46,7 +46,7 @@ function harbour() {
   state().focusCard(tide);
 }
 
-// INF-7928: New follows the held drawing and keeps its repeat order.
+// New follows the held drawing and keeps its repeat order.
 it("jumps to the pending unread booking before moving on to the fees", () => {
   harbour();
   state().nextCard();
@@ -57,7 +57,7 @@ it("jumps to the pending unread booking before moving on to the fees", () => {
   expect(shownEntry(state())?.id).toBe(fees);
 });
 
-// INF-8150: the pending destination is still other until it is visible.
+// The pending destination is still other until it is visible.
 it("admits the New shortcut with only the pending booking unread", () => {
   harbour();
   state().nextCard();
@@ -78,7 +78,7 @@ it("admits the New shortcut with only the pending booking unread", () => {
   }
 });
 
-// INF-8159: keep the last arrow's slide, but only for the destination it selected.
+// Keep the last arrow's slide, but only for the destination it selected.
 it("slides to the arrow destination and crossfades to the superseding task", () => {
   harbour();
   state().openRecord(chart);
@@ -91,7 +91,7 @@ it("slides to the arrow destination and crossfades to the superseding task", () 
   expect(pagerStageMove(tide, shown, record.id, arrow, false)).toEqual({ kind: "swap" });
 });
 
-// INF-7928 option 2: a task record previews at 40% just as a live note does.
+// A task record previews at 40% just as a live note does.
 it("renders the record's destination numeral dim until its held predecessor gives way", () => {
   harbour();
   state().openRecord(chart);

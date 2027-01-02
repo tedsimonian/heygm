@@ -16,7 +16,7 @@ import { MIGRATED_DATABASE_FILE } from "./helpers/migratedDatabaseFile";
 import { root } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-2987, the captain: "Group journeys by measured time, add Linux groups
+// The person: "Group journeys by measured time, add Linux groups
 // and even out the three Mac jobs". The fixture is the committed record of
 // measured times the groups are balanced by and trimmed results from a passing full check.
 const timings = readJourneyTimings();
@@ -39,8 +39,8 @@ const splits: {
   { platform: "mac", lane: "parallel", count: 2, jobs: ["parallel", "mac"] },
   // The desktop lane in two jobs, each alone on its own Mac.
   { platform: "mac", lane: "desktop", count: 2 },
-  // On GitHub's Macs (INF-6330's plan; the captain's pick on
-  // INF-9932; widened in INF-10880): the parallel lanes between the parallel
+  // On GitHub's Macs (a plan; the person's pick on
+  // an earlier task; widened in an earlier task): the parallel lanes between the parallel
   // groups and the mac job, and the desktop lane in its groups, the last on
   // the project's Mac.
   {
@@ -106,7 +106,7 @@ describe("journeyGroup", () => {
     ).toThrow("unknown");
   });
 
-  // The captain's pick on INF-9932 moved the batch's desktop lane to GitHub's
+  // The person's pick on an earlier task moved the batch's desktop lane to GitHub's
   // Macs, which had never run it, so the record held no GitHub time for its
   // files: its groups there balance by the project Mac's times rather than
   // weigh every file the same.
@@ -180,7 +180,7 @@ describe("journeyGroup", () => {
 describe("fileArgument", () => {
   // devices.spec.ts ends installed-devices.spec.ts's name: a group holding the
   // one must not run the other.
-  // INF-18205: the listing failed when this file ran before another had built the run's database image,
+  // The listing failed when this file ran before another had built the run's database image,
   // since journeys load tests/helpers/database.ts outside Vitest. So the image it names is always missing.
   it("selects exactly its own file in Playwright's own listing", () => {
     const image = join(scratchDir("heygm-journey-listing-"), "image.db");
@@ -266,8 +266,8 @@ describe("timingsFromJourneyReports", () => {
     "tests/renderer/detailsReveal.spec.ts": 1.2,
   };
   // The native job's 408 seconds outside its journeys less its unit files'
-  // step, 18:19:57 to 18:22:56: those files left it for a job of their own
-  // (INF-10880), so the replay and package job's own work is the rest.
+  // step, 18:19:57 to 18:22:56: those files left it for a job of their own,
+  // so the replay and package job's own work is the rest.
   const macJobs = { mac: 408 - 179, parallel: 87 };
 
   it("reads each platform's file times and each Mac job's own work from the run", () => {
@@ -298,7 +298,7 @@ describe("timingsFromJourneyReports", () => {
     expect(timingsFromJourneyReports([linux], [], kept).linux).toBe(kept.linux);
   });
 
-  // INF-6330's plan: a run on GitHub's Macs writes their own times, whose
+  // A plan: a run on GitHub's Macs writes their own times, whose
   // parallel journeys ran in four groups, and keeps the project's Macs' times;
   // the mac job is read by its name since the unit files left it too.
   it("writes a GitHub Mac run's times as GitHub's, each parallel group a parallel job", () => {

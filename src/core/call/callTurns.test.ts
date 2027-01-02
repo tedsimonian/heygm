@@ -11,7 +11,7 @@ import {
 import { SAME_TURN_MS } from "./heardTurns";
 
 /**
- * Part call-turns-core of INF-15922's approved plan: core turns a call's
+ * Part call-turns-core of an approved plan: core turns a call's
  * typed events into open turns by the plan's ten rules ("What a builder
  * builds"). Each test names the rule it holds. The first two replay the
  * timings of two recorded call-start traces from Dec 19 (detector, provider
@@ -41,7 +41,7 @@ describe("a call's turns on recorded call starts", () => {
     { at: 9_234, kind: "reply-start", reply: "r1" },
     { at: 9_235, kind: "said", text: "Three cards are waiting. The first is the release plan." },
     ...speech(9_549, 9_804),
-    // The provider sent no cut: once the captain has been quiet that long,
+    // The provider sent no cut: once the person has been quiet that long,
     // the voice's reply answers the turn.
     { at: 9_804 + CUT_WAIT_MS, kind: "tick" },
   ];
@@ -90,8 +90,8 @@ describe("a call's turns on recorded call starts", () => {
 });
 
 describe("a call's turns", () => {
-  it("settles the words still being written out when the call ends (INF-16755's review)", () => {
-    // Part call-interim-words of INF-15922's approved plan: "The call ends
+  it("settles the words still being written out when the call ends (HGM-16755's review)", () => {
+    // Part call-interim-words of an approved plan: "The call ends
     // mid-turn: The turn settles", and its last snapshot stays on screen.
     const turns = play([
       ...speech(1_000),
@@ -156,7 +156,7 @@ describe("a call's turns", () => {
     ]);
   });
 
-  it("leaves only the whole request, in the bubble holding its newest words, when it replaces the first part (rule 5, INF-15560)", () => {
+  it("leaves only the whole request, in the bubble holding its newest words, when it replaces the first part (rule 5, HGM-15560)", () => {
     const turns = play([
       { at: 0, kind: "heard", item: "i1", text: "Show me the next" },
       { at: 100, kind: "request", id: "w1", text: "Show me the next" },
@@ -255,7 +255,7 @@ describe("a call's turns", () => {
     ]);
   });
 
-  it("keeps a voice answer from closing its turn before its first second, and withdraws it once the captain went on inside that second (rule 7)", () => {
+  it("keeps a voice answer from closing its turn before its first second, and withdraws it once the person went on inside that second (rule 7)", () => {
     // The plan's figure: "The voice began to answer less than 1 s before you
     // spoke: its words are withdrawn; the bubble stays open".
     const lateCut = play([
@@ -303,7 +303,7 @@ describe("a call's turns", () => {
     expect(quiet.map((turn) => [turn.voice?.text, turn.closed])).toEqual([["Mm.", "answered"]]);
   });
 
-  it("holds a reply the captain spoke over through their pauses and after it played out, until the provider's late cut withdraws it (rule 7)", () => {
+  it("holds a reply the person spoke over through their pauses and after it played out, until the provider's late cut withdraws it (rule 7)", () => {
     const withdrawn = (events: CallTurnEvent[]) => {
       const turns = play([
         { at: 0, kind: "heard", text: "Show me" },
@@ -330,7 +330,7 @@ describe("a call's turns", () => {
         { at: 2_600, kind: "reply-cut", reply: "r1" },
       ]),
     ).toEqual(open);
-    // A reply begun while the captain is still speaking is held the same way.
+    // A reply begun while the person is still speaking is held the same way.
     expect(
       withdrawn([
         ...speech(100),
@@ -341,7 +341,7 @@ describe("a call's turns", () => {
     ).toEqual(open);
   });
 
-  it("lets a reply answer once the captain has been quiet long enough with no cut, as when the detector heard the voice's own sound", () => {
+  it("lets a reply answer once the person has been quiet long enough with no cut, as when the detector heard the voice's own sound", () => {
     const turns = play([
       { at: 0, kind: "heard", text: "What is waiting" },
       { at: 500, kind: "reply-start", reply: "r1" },
@@ -362,8 +362,8 @@ describe("a call's turns", () => {
     ]);
   });
 
-  it("gives a quick answer to a short held reply its own bubble once the captain starts again after a longer pause than between words (rule 7)", () => {
-    // The captain's choice on the review of this rule: end the hold when they
+  it("gives a quick answer to a short held reply its own bubble once the person starts again after a longer pause than between words (rule 7)", () => {
+    // The person's choice on the review of this rule: end the hold when they
     // start again after a 0.8 s pause.
     const asked: CallTurnEvent[] = [
       { at: 0, kind: "heard", text: "What is waiting" },
@@ -398,7 +398,7 @@ describe("a call's turns", () => {
     ).toEqual([[["What is waiting now"], undefined, undefined]]);
   });
 
-  it("joins the captain's pieces as the provider spaced them and the voice's words as they arrive", () => {
+  it("joins the person's pieces as the provider spaced them and the voice's words as they arrive", () => {
     const turns = play([
       { at: 0, kind: "heard", text: "Show me the bo" },
       { at: 100, kind: "heard", text: "ard" },
@@ -414,7 +414,7 @@ describe("a call's turns", () => {
     expect(turns[0]?.voice?.text).toBe("Here's the board.");
   });
 
-  it("moves words left unsent in a turn the voice opened and the first mate answered into a new one (rule 5)", () => {
+  it("moves words left unsent in a turn the voice opened and the GM answered into a new one (rule 5)", () => {
     const turns = play([
       { at: 0, kind: "reply-start", reply: "r1" },
       { at: 300, kind: "heard", text: "Show me the next" },
@@ -444,7 +444,7 @@ describe("a call's turns", () => {
     ]);
   });
 
-  it("opens a turn hearing the captain at once when the turn they were speaking in closes (rule 2)", () => {
+  it("opens a turn hearing the person at once when the turn they were speaking in closes (rule 2)", () => {
     const turns = play([
       ...speech(0),
       { at: 100, kind: "heard", text: "Show me the next" },
@@ -484,10 +484,10 @@ describe("a call's turns", () => {
     ]);
   });
 
-  it("puts the voice's next reply in the turn the captain spoke in after an answer it was handed, once it already said that answer (rules 6, 7)", () => {
+  it("puts the voice's next reply in the turn the person spoke in after an answer it was handed, once it already said that answer (rules 6, 7)", () => {
     // The live call replay of Dec 20, GPT-Realtime, its sixth call: the voice
-    // read the first mate's answer inside the reply already playing, then
-    // answered the captain's next words in a new reply.
+    // read the GM's answer inside the reply already playing, then
+    // answered the person's next words in a new reply.
     const turns = play([
       ...speech(0, 2_800),
       { at: 3_380, kind: "taken", item: "i1" },
@@ -535,9 +535,9 @@ describe("a call's turns", () => {
     ]);
   });
 
-  // Gemini Live, GPT-Live and Nova Sonic send the captain's words as pieces
+  // Gemini Live, GPT-Live and Nova Sonic send the person's words as pieces
   // with no item and no taken, so on them only the detector or a piece tells
-  // that the captain went on before the voice's next reply.
+  // that the person went on before the voice's next reply.
   const handed: CallTurnEvent[] = [
     { at: 0, kind: "heard", text: "What is waiting on me?" },
     { at: 200, kind: "request", id: "w1", text: "What is waiting on me?" },
@@ -571,7 +571,7 @@ describe("a call's turns", () => {
     ]);
   });
 
-  it("cuts a first mate's answer longer than a push carries, so the turn still reaches the device", () => {
+  it("cuts a GM's answer longer than a push carries, so the turn still reaches the device", () => {
     const turns = play([
       { at: 0, kind: "heard", text: "Summarize every open task" },
       { at: 100, kind: "request", id: "w1", text: "Summarize every open task" },
@@ -593,10 +593,10 @@ describe("a call's turns", () => {
     });
   });
 
-  it("puts the voice's reply after a handed answer in the turn the captain already speaks in, with the press it made there (rules 6, 9)", () => {
+  it("puts the voice's reply after a handed answer in the turn the person already speaks in, with the press it made there (rules 6, 9)", () => {
     // The live call replay of Dec 20, GPT-Realtime, its third call: the
-    // voice's first reply answered the captain's question before the request
-    // for it came; the captain asked for the flaky sign-in card while that
+    // voice's first reply answered the person's question before the request
+    // for it came; the person asked for the flaky sign-in card while that
     // request worked, and the voice's next reply, after the answer came,
     // brought the card up and said the answer too.
     const turns = play([
@@ -639,9 +639,9 @@ describe("a call's turns", () => {
     ]);
   });
 
-  it("puts the voice's reply after a handed answer in the turn the detector hears the captain in, before any words (rules 2, 6)", () => {
+  it("puts the voice's reply after a handed answer in the turn the detector hears the person in, before any words (rules 2, 6)", () => {
     // GPT-Realtime's third call of the Dec 20 replay, with the answer landing
-    // in the 2.2 s between the detector hearing the captain in a newer turn
+    // in the 2.2 s between the detector hearing the person in a newer turn
     // and the provider taking their words.
     const turns = play([
       { at: 0, kind: "taken", item: "i1" },

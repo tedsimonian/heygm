@@ -1,7 +1,7 @@
 /**
- * A crewmate on a computer that runs work, reached over a link that frames each order as the
+ * A helper on a computer that runs work, reached over a link that frames each order as the
  * connection does, for the tests of how much one delivery from its lane carries and of the rows
- * its link refused (`crewSteer.delivery.test.ts`, `crewSteer.frameRefusal.test.ts`).
+ * its link refused (`studioSteer.delivery.test.ts`, `studioSteer.frameRefusal.test.ts`).
  */
 
 import { createHash } from "node:crypto";
@@ -15,19 +15,19 @@ import {
   frameRoom,
   OrderTooLongError,
 } from "../../src/core/connection/orderFrame";
-import { crewmateComputersNote } from "../../src/core/pi/piResources";
+import { helperComputersNote } from "../../src/core/pi/piResources";
 import { PlacedSession, type PlacedSessionLink } from "../../src/core/placed/placedSession";
 import { SESSION_COMPACTION } from "../../src/core/session/compaction";
 import type { SessionCompaction } from "../../src/core/session/session";
 import {
-  type FakeCrewmate,
-  fakeCrewmate,
+  type FakeHelper,
+  fakeHelper,
   intentOf,
   type SetupExtras,
   setup,
   tick,
   workComputer,
-} from "./crewHarness";
+} from "./studioHarness";
 
 /** One order a placed session sent, as the connection frames it. */
 export type Frame = {
@@ -45,7 +45,7 @@ export type Frame = {
  * `refuseSteers` steers are refused once framed, as a turn that did not take them, and its first
  * `refusePrompts` prompts as the connection refuses an order past its frame; the rest are
  * delivered, and each prompt starts a turn there, answered once `answer` resolves. Each prompt
- * carries the summary rule `compaction` answers, the crew's own unless a test changes it, as the
+ * carries the summary rule `compaction` answers, the studio's own unless a test changes it, as the
  * placed sessions' link does (`PlacedSessions`). It numbers its orders from `home`'s count, which
  * the home's one connection keeps for every work computer's link (`startConnection`), so a link
  * made again under the same `home` goes on from where the last one left it, and spells their
@@ -99,11 +99,11 @@ export function framedPlaced(
         orderId: order.orderId,
       });
       if (bytes > CONNECTION_MAX_FRAME_BYTES) throw new OrderTooLongError(bytes);
-      if (channel === "inf:session:prompt" && refusingPrompts > 0) {
+      if (channel === "gm:session:prompt" && refusingPrompts > 0) {
         refusingPrompts -= 1;
         throw new OrderTooLongError(bytes);
       }
-      if (channel === "inf:session:prompt") {
+      if (channel === "gm:session:prompt") {
         turn += 1;
         await answer();
         return { turn } as never;
@@ -145,38 +145,38 @@ export function homeCount(next = FIRST_REQUEST_ID): HomeCount {
 }
 
 const framings = new WeakMap<PlacedSession, (channel: string) => { id: number; spelled: string }>();
-const links = new WeakMap<FakeCrewmate, PlacedSession>();
-const ownPrompts = new WeakMap<FakeCrewmate, FakeCrewmate["prompt"]>();
+const links = new WeakMap<FakeHelper, PlacedSession>();
+const ownPrompts = new WeakMap<FakeHelper, FakeHelper["prompt"]>();
 
 /**
- * The computer's answer to how its link would frame an order now (`CrewMachines.frameRoom`), read
- * from the link `through` last gave `crewmate`, whether or not a conversation is open on it.
+ * The computer's answer to how its link would frame an order now (`StudioMachines.frameRoom`), read
+ * from the link `through` last gave `helper`, whether or not a conversation is open on it.
  */
-export function linkRoom(crewmate: FakeCrewmate) {
+export function linkRoom(helper: FakeHelper) {
   return (_machine: string, channel: string) => {
-    const placed = links.get(crewmate);
+    const placed = links.get(helper);
     const framing = placed && framings.get(placed)?.(channel);
     return framing ? frameRoom(channel, framing) : undefined;
   };
 }
 
 /**
- * Sends the fake crewmate's steers and prompts through `placed`, which also sizes each prompt,
- * and makes its link the one `linkRoom(crewmate)` reads, and passes on what its computer says: a prompt the link
+ * Sends the fake helper's steers and prompts through `placed`, which also sizes each prompt,
+ * and makes its link the one `linkRoom(helper)` reads, and passes on what its computer says: a prompt the link
  * refuses, or one stopped there before its model, fails the turn as the placed session's would.
  * Called again, it replaces the earlier link, as the computer reconnecting does.
  */
-export function through(crewmate: FakeCrewmate, placed: PlacedSession) {
-  crewmate.steer.mockReset();
-  crewmate.steer.mockImplementation((text, images, order) => placed.steer(text, images, order));
-  const prompt = ownPrompts.get(crewmate) ?? crewmate.prompt;
-  ownPrompts.set(crewmate, prompt);
-  links.set(crewmate, placed);
-  Object.assign(crewmate, { answersPrompts: true });
-  crewmate.prompt = (text, images, order) =>
+export function through(helper: FakeHelper, placed: PlacedSession) {
+  helper.steer.mockReset();
+  helper.steer.mockImplementation((text, images, order) => placed.steer(text, images, order));
+  const prompt = ownPrompts.get(helper) ?? helper.prompt;
+  ownPrompts.set(helper, prompt);
+  links.set(helper, placed);
+  Object.assign(helper, { answersPrompts: true });
+  helper.prompt = (text, images, order) =>
     Promise.race([placed.prompt(text, images, order), prompt(text, images, order)]);
-  crewmate.promptOverflow = (text, images, order) => placed.promptOverflow(text, images, order);
-  placed.subscribe((event) => crewmate.emit(event));
+  helper.promptOverflow = (text, images, order) => placed.promptOverflow(text, images, order);
+  placed.subscribe((event) => helper.emit(event));
 }
 
 /**
@@ -186,7 +186,7 @@ export function through(crewmate: FakeCrewmate, placed: PlacedSession) {
 export async function readFrame(
   h: Pick<ReturnType<typeof setup>, "tasks">,
   taskId: string,
-  crewmate: FakeCrewmate,
+  helper: FakeHelper,
   frame: Frame | undefined,
   row: number,
   entry: string,
@@ -199,7 +199,7 @@ export async function readFrame(
       | string[]
       | undefined) ?? [];
   expect(notes().some((note) => note.endsWith(`@${entry}`))).toBe(false);
-  crewmate.emit({
+  helper.emit({
     type: "input_read",
     textSha256: sha256(frame.text),
     entry,
@@ -214,33 +214,33 @@ const MINI_NAME = "Studio Mac mini";
 /** As long as the name it takes, so a frame measured under either name holds for both. */
 const MINI_FIRST_NAME = "Office Mac mini";
 
-/** The bytes the paragraph naming the captain's computers adds to a prompt of a crewmate on `MINI`. */
+/** The bytes the paragraph naming the person's computers adds to a prompt of a helper on `MINI`. */
 export const COMPUTERS_BYTES =
   Buffer.byteLength(
     JSON.stringify(
-      `\n\n${crewmateComputersNote({ here: MINI_NAME, workers: [{ name: MINI_NAME }], cardFiles: false })}`,
+      `\n\n${helperComputersNote({ here: MINI_NAME, workers: [{ name: MINI_NAME }], cardFiles: false })}`,
     ),
   ) - 2;
 
 /**
- * A crewmate in its first turn, on a supervisor whose computer that runs work answers `fields`. The
+ * A helper in its first turn, on a supervisor whose computer that runs work answers `fields`. The
  * computer tells the app each time a conversation folds, as a current one does, so an order carries
- * no fold line until a fold is heard (`crewFolds.ts`). The first prompt there carries the paragraph
- * naming the captain's computers (`computersNoteFor`), which a read of it lets later prompts leave
+ * no fold line until a fold is heard (`studioFolds.ts`). The first prompt there carries the paragraph
+ * naming the person's computers (`computersNoteFor`), which a read of it lets later prompts leave
  * out; after `rename` every prompt carries it again, in as many bytes, until one is read.
  */
 export async function running(
   fields: Parameters<typeof workComputer>[2] = {},
-  crewmate = fakeCrewmate(),
+  helper = fakeHelper(),
   extras: SetupExtras = {},
 ) {
   let name = MINI_FIRST_NAME;
-  const h = setup(crewmate, {
+  const h = setup(helper, {
     ...extras,
     machines: workComputer(MINI, MINI_NAME, {
       nameOf: () => name,
       placeOf: () => signInPlace({ name, onThisMac: false }),
-      frameRoom: linkRoom(crewmate),
+      frameRoom: linkRoom(helper),
       reportsFolds: () => true,
       ...fields,
     }),
@@ -253,7 +253,7 @@ export async function running(
   const rename = () => {
     name = MINI_NAME;
   };
-  return { ...h, crewmate, taskId, rename };
+  return { ...h, helper, taskId, rename };
 }
 
 export function sha256(text: string): string {

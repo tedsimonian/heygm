@@ -4,8 +4,8 @@ import { loadDarwinKeychainApi } from "../../../src/main/host/darwinKeychain";
 import { serveKeychainRequest } from "../../../src/main/host/keychainProcessRuntime";
 import { fixtureUnlockReader } from "./unlock";
 
-declare const __INF_SECRET_FIXTURE_ROOT__: string;
-const root = __INF_SECRET_FIXTURE_ROOT__;
+declare const __HEYGM_SECRET_FIXTURE_ROOT__: string;
+const root = __HEYGM_SECRET_FIXTURE_ROOT__;
 const home = join(root, "home");
 if (
   process.platform !== "darwin" ||

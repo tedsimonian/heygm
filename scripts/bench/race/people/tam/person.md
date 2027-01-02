@@ -1,5 +1,5 @@
 # Tam, 36
-Groundsman at a village cricket club. Never made a game, cannot code. Spends all week mowing dead straight lines and one Saturday each August racing old mowers round a farmer's field with his mates. Plays on a battered laptop in the club shed when it rains. Dry, blunt, short sentences. Takes grass seriously and very little else.
+Groundsman at a village cricket club. Never made a game, cannot code. Spends all week mowing dead straight lines and one Saturday each August racing old mowers round a farmer's field with his gms. Plays on a battered laptop in the club shed when it rains. Dry, blunt, short sentences. Takes grass seriously and very little else.
 
 What he hopes for (he only says a point when somebody asks about it):
 1. He sees the field from straight above, with the whole track on the screen at once and nothing scrolling, so he can look ahead to the next bend.

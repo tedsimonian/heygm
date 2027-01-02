@@ -22,7 +22,7 @@ import { PLATFORM_ATTRIBUTE } from "../../../shared/platform";
 import { catalogEntry } from "../../../shared/providers";
 import { type RemoteLoginCopy, remoteLoginWords } from "../../../shared/remoteLogin";
 import { type DeviceSignIns, signInPlace, wordedPlace } from "../../../shared/signIns";
-import { runsForAnotherFirstmate, sshConnectionWords } from "../../../shared/sshConnection";
+import { runsForAnotherGm, sshConnectionWords } from "../../../shared/sshConnection";
 import { sinceWhen } from "../devices/viewWords";
 
 /**
@@ -186,7 +186,7 @@ export const SEEN_WORDS = {
 };
 
 export const DEVICE_ROW_WORDS = {
-  /** What a Mac's summary leads with while Firstmate is open on it, controlling this one. */
+  /** What a Mac's summary leads with while GM is open on it, controlling this one. */
   get controllingNow() {
     return m.settingsDevicesControllingNow();
   },
@@ -207,10 +207,10 @@ export function removeLines(device: DeviceView): [string, ...string[]] {
     return [m.settingsDevicesRemoveCutOff({ device: label }), m.settingsDevicesRemoveNewLink()];
   const runs = device.runs ?? [];
   const projects = runs.length > 0 ? namesInWords(runs) : null;
-  // Its Firstmate runs work for another one now, so its work never comes here.
-  if (runsForAnotherFirstmate(device.ssh))
+  // Its GM runs work for another one now, so its work never comes here.
+  if (runsForAnotherGm(device.ssh))
     return [
-      m.settingsDevicesRemoveOtherFirstmate({ device: label }),
+      m.settingsDevicesRemoveOtherGm({ device: label }),
       projects
         ? m.settingsDevicesRemoveStaysThereOn({ projects })
         : m.settingsDevicesRemoveStaysThere(),
@@ -273,7 +273,7 @@ function seenWords(device: DeviceView, now: number): string {
 }
 
 /**
- * What a device is, with a computer's chip as it said at pairing (INF-1456):
+ * What a device is, with a computer's chip as it said at pairing:
  * "a computer · Intel", so a person can see why Automatic leaves it out of a
  * project held to this computer's chip.
  */
@@ -353,7 +353,7 @@ export function deviceStatus(
   const reach = reachFrom(device);
   if (reach === "connecting" || reach === "reconnecting" || deviceConnecting(device)) return state;
   // Its SSH connection, where it says more than out of reach: starts at next login, could not
-  // start. A setup that starts no work at login never promises one (INF-1617).
+  // start. A setup that starts no work at login never promises one.
   const startup = automaticStartupOf(device);
   if (
     device.ssh &&
@@ -379,8 +379,8 @@ function signedInNames(signIns: DeviceSignIns | undefined): string[] | null {
 /**
  * What a computer that runs work runs and is signed in to, or where its
  * removal stands: "Runs website and api · Signed in to Codex and GitHub".
- * A Mac that controls this Firstmate leads with "Controlling your Firstmate
- * now" while Firstmate is open on it; one that only controls says nothing
+ * A Mac that controls this GM leads with "Controlling your GM
+ * now" while GM is open on it; one that only controls says nothing
  * else (design skill `components/devices/DevicesTab`).
  */
 export function deviceSummary(device: DeviceView, signIns: DeviceSignIns | undefined): string {
@@ -413,7 +413,7 @@ export function deviceSummary(device: DeviceView, signIns: DeviceSignIns | undef
 }
 
 /**
- * What a computer's crew's work is doing around its update (docs/devices.md,
+ * What a computer's studio's work is doing around its update (docs/devices.md,
  * "Saving work before an update"): being saved, naming the tasks it waits
  * for, or resuming once the update is over; null while it does neither.
  */
@@ -548,10 +548,10 @@ export function sshStoppedLine(device: DeviceView): string | null {
 /**
  * A Mac this Mac is adding by its address: checking the key it answers
  * with, from the press on; reaching it - or, on the call
- * that carries the password typed once, letting Firstmate's own key in -
+ * that carries the password typed once, letting GM's own key in -
  * then setting it up once it said its name, or, for a computer already on
  * the list (`deviceId`), telling it where this Mac is now; `copy` is how far
- * the copy of Firstmate has gone there since.
+ * the copy of GM has gone there since.
  */
 export type AddingMac = {
   address: string;

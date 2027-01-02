@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { changedPaths } from "./affected-probes.ts";
 import { type JourneyLane, laneFiles } from "./journey-groups.ts";
 
-/** INF-2259: ordinary proof once; directly edited selected files twice more.
+/** Ordinary proof once; directly edited selected files twice more.
  * Each round is fresh, without retries. A failure or interruption stops later rounds.
  * Selection is supplied by the existing chooser, never inferred from timing data.
  */
@@ -15,7 +15,7 @@ export function journeyRounds(files: readonly string[], changed: readonly string
   return selected.length === 0 ? [] : [selected, ...(edited.length ? [edited, edited] : [])];
 }
 
-/** INF-4500's weekly audit, addition 3 (the captain's choice: "One Mac round
+/** An earlier task's weekly audit, addition 3 (the person's choice: "One Mac round
  * for each edited journey"): after the rounds of a file's tests that need a
  * Mac, each directly edited selected file runs once more on the Mac, every
  * test but those carrying `tag`, which the rounds already ran. A file with
@@ -31,7 +31,7 @@ export function editedOnceArguments(
   return journeyArguments(edited, ["--grep-invert", tag, "--pass-with-no-tests"]);
 }
 
-/** INF-4891: a round's Playwright runs, one per lane, as a run of every lane
+/** A round's Playwright runs, one per lane, as a run of every lane
  * orders them (tests/e2e/lanes.ts, docs/testing.md "E2E scheduling"): the
  * parallel lanes' selected files together, then the serial desktop lane's in
  * a run of their own. Under --no-deps one run starts both lanes side by side,
@@ -52,7 +52,7 @@ export function journeyArguments(files: readonly string[], extra: readonly strin
   return ["exec", "playwright", "test", "--no-deps", "--retries", "0", "--max-failures", "1", ...extra, ...files];
 }
 
-/** INF-2340 (captain's route "alone-at-author"): the run-alone pass belongs to
+/** An earlier task (person's route "alone-at-author"): the run-alone pass belongs to
  * the proof of edited journeys, not to main's full check. After every round
  * passes, the directly edited selected files' later tests each run by
  * themselves (scripts/e2e-alone.ts, docs/testing.md "Each test owns its
@@ -77,7 +77,7 @@ export function aloneArguments(
  * The ref the edited files are read against: the requested base when this
  * checkout holds it, or else the branch of that name where the project
  * lives. A checkout fetches branches only as `origin/<name>`, so a request
- * naming `main` failed every job before it ran a journey (INF-6259's weekly
+ * naming `main` failed every job before it ran a journey (an earlier task's weekly
  * audit). A base neither names is refused with words rather than read as
  * no edits.
  */

@@ -7,8 +7,8 @@ import { INTEGRATIONS_COMMAND } from "./commandWords";
 import { type AskedCall, askOf } from "./keptAsks";
 
 /**
- * Asking once for a job (INF-7339 piece 3, docs/integrations.md "Asking
- * ahead"): a crewmate names the calls its job needs before it makes them,
+ * Asking once for a job (docs/integrations.md "Asking
+ * ahead"): a helper names the calls its job needs before it makes them,
  * each an example input in the action's own shape with its reason. Nothing
  * runs. Each row is checked as its call would be; one an existing yes covers
  * is answered at once, and the rest wait as asks marked ahead on one card per
@@ -24,10 +24,10 @@ const aheadRowSchema = z.object({
 });
 const aheadRowsSchema = z.array(aheadRowSchema).min(1).max(WRITE_ASK_CAP);
 
-/** One row as the crewmate gave it. */
+/** One row as the helper gave it. */
 export type AheadRow = z.infer<typeof aheadRowSchema>;
 
-/** What a crewmate hears of its ask ahead: a row for each it named, or why none was kept. */
+/** What a helper hears of its ask ahead: a row for each it named, or why none was kept. */
 export type AheadAnswer = {
   text: string;
   data?: Record<string, unknown>;
@@ -41,24 +41,24 @@ export type AheadChecked =
   | { covered: string }
   | { call: Omit<AskedCall, "reason"> };
 
-/** Why the captain's click on a row asked ahead kept no yes. */
+/** Why the person's click on a row asked ahead kept no yes. */
 export const AHEAD_WORDS = {
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   onlyTask:
     "This row was asked ahead, so only Allow for this task keeps it; nothing runs from it. Nothing ran.",
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   scopeChanged:
     "What this row would allow changed since it was asked, so no yes was kept. Ask ahead again. Nothing ran.",
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   notKept: "The app cannot keep a yes for this task here, so no yes was kept. Nothing ran.",
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   askFirst:
     "Helper actions is Ask first, so no yes for this task lets this change or send go: make the call when it is needed, and it asks the user once then. Nothing was kept.",
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   paid: "This action can cost the user money, so it takes no yes ahead: make the call when it is needed, with its likely cost in the reason. Nothing was kept.",
 } as const;
 
-// i18n-exempt: words served to the crew, which stay English
+// i18n-exempt: words served to the studio, which stay English
 const READER_REFUSAL =
   "Refused: this task reads words strangers can write, so it cannot ask ahead. Call each action when it is needed; each call waits for the user on its own. Nothing was kept.";
 
@@ -80,14 +80,14 @@ export async function askAhead(
   const asks = options.asks;
   if (!asks?.allow)
     return {
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       text: "Refused: the app cannot keep a yes for this task here, so it cannot ask ahead. Call each action when it is needed.",
       refused: "refused",
     };
   const parsed = aheadRowsSchema.safeParse(rows);
   if (!parsed.success)
     return {
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       text: `Not kept: ask ahead with a JSON list of 1 to ${WRITE_ASK_CAP} rows, each {"name", "action", "input", "reason"} with a reason: ${zodRefusal(parsed.error, { input: rows, prefix: "list" })}`,
       refused: "invalid",
     };
@@ -109,7 +109,7 @@ export async function askAhead(
     const { call } = checked;
     const scope = call.scope;
     if (!scope) {
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       answered.push({ ...line, state: "refused", why: "This call names no scope to allow." });
       continue;
     }
@@ -126,7 +126,7 @@ export async function askAhead(
     } = askOf({ ...call, reason: row.reason });
     // A card lists its asks by `at`, and rows kept in one request share the
     // clock's millisecond, so each row is kept a millisecond after the last
-    // to keep the crewmate's order.
+    // to keep the helper's order.
     const at = Math.max(asked.at, last + 1);
     last = at;
     request ??= at;
@@ -138,7 +138,7 @@ export async function askAhead(
       answered.push({
         ...line,
         state: "refused",
-        // i18n-exempt: words served to the crew, which stay English
+        // i18n-exempt: words served to the studio, which stay English
         why: `The app could not keep this row: ${error instanceof Error ? error.message : String(error)}`,
       });
       continue;
@@ -147,7 +147,7 @@ export async function askAhead(
     answered.push({ ...line, state: "asking", ask: ask.id, covers: scope.words });
   }
   const asking = answered.filter((one) => one.state === "asking").length;
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   const text =
     asking > 0
       ? `Nothing ran. The app put ${asking} ${asking === 1 ? "row" : "rows"} on its approval card for this task; rows past eight on that card wait on the next one, which comes up once the user answers it. Do not emit another card. Each card the user answers sends one write-answered naming each of its rows allowed or refused, and any waiting call of yours that a new allowance ran. Make only the calls inside a row named allowed, with \`${INTEGRATIONS_COMMAND} call\`; never ask again for a refused row; treat a row no write-answered has named yet as still waiting.`

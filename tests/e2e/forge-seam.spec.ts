@@ -25,10 +25,10 @@ import { factsStrip, shownCard } from "./stack";
  * The forge seam (git integration PR 1.1, `docs/forge.md`), the way a
  * person meets it. A project lives on a plain Git host - not GitHub - so
  * what the app says and does comes from the seam rather than from GitHub's
- * tool: a crewmate saves its work and sends its working copy up, the host
+ * tool: a helper saves its work and sends its working copy up, the host
  * finds that copy where the project lives and reads it green with no
  * checks, the completion card names the change by its working copy and
- * shows the task's care, and the captain's click fast-forwards the
+ * shows the task's care, and the person's click fast-forwards the
  * host's default branch onto exactly that version. GitHub's tool is never
  * asked anything: a stand-in that logs every call is first on the app's
  * path, and its log stays empty.
@@ -78,7 +78,7 @@ test.beforeAll(async () => {
   git("init", "--bare", "--initial-branch=main", bare);
   const plain = join(userDataDir, "plainhost");
   initFolder(plain, { url: ORIGIN, bare });
-  // INF-1099: the host takes a second longer than the crewmate's shell
+  // The host takes a second longer than the helper's shell
   // waits, as a busy Mac does, so the push always finishes as a background
   // job and the card goes up from that job's exit.
   const hook = join(bare, "hooks", "pre-receive");
@@ -112,7 +112,7 @@ test.beforeAll(async () => {
     delivery: "direct-pr",
     addedAt: 2,
   });
-  // On GitHub, but the captain keeps its changes on this Mac.
+  // On GitHub, but the person keeps its changes on this Mac.
   seedProject(db, {
     id: "repo-local",
     path: keptLocal,
@@ -155,7 +155,7 @@ test("a project on a plain Git host: the work is sent up, the card names it ther
   await input.press("Enter");
 
   // The seam found the sent-up working copy with no checks, and the scripted
-  // crew explicitly declared it ready before offering the completion card.
+  // studio explicitly declared it ready before offering the completion card.
   await expect(shownCard(page, MOCK_SENT_UP_CARD_TITLE)).toBeVisible({ timeout: 45_000 });
   const board = await page.evaluate(() => window.heygm.tasks.board());
   const task = board.tasks.find((row) => row.title === title);
@@ -174,9 +174,9 @@ test("a project on a plain Git host: the work is sent up, the card names it ther
   await expect(facts.change).toHaveText(branch);
   await expect(facts.change.locator("a")).toHaveCount(0);
   await expect(facts.checks).toHaveText(CHECKS_ABSENT_WORDS);
-  expect(await factsStrip(frame).facts()).not.toContain("crew-verdict");
+  expect(await factsStrip(frame).facts()).not.toContain("studio-verdict");
   // The lines the sent-up change adds and deletes, as git counts them where
-  // the project lives (INF-820).
+  // the project lives.
   let added = 0;
   let deleted = 0;
   for (const line of git("-C", bare, "diff", "--numstat", `main...${branch}`).split("\n")) {
@@ -185,13 +185,13 @@ test("a project on a plain Git host: the work is sent up, the card names it ther
     deleted += Number(minus) || 0;
   }
   expect(added).toBeGreaterThan(0);
-  // The signed counts in the open, the words on rest (INF-3709's plan).
+  // The signed counts in the open, the words on rest (a plan).
   await expect(facts.lines).toHaveText(changeLinesShortWords(added, deleted));
   await expect(facts.cell("lines")).toHaveAttribute("title", changeLinesWords(added, deleted));
   await expect(facts.strip).not.toContainText("GitHub");
   await page.screenshot({ path: test.info().outputPath("forge-seam-plain-host-card.png") });
 
-  // The captain puts it in: the task's own put-in line, and the host's
+  // The person puts it in: the task's own put-in line, and the host's
   // default branch moves onto exactly the version that was checked. The
   // receipt's words, naming where it went in, are changeMerge.test.ts's.
   await page.getByRole("button", { name: MERGE_WORDS["merge-pr"], exact: true }).click();
@@ -201,12 +201,12 @@ test("a project on a plain Git host: the work is sent up, the card names it ther
     .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), task?.id as string))
     .toMatchObject({ status: "done", closedReason: "merged" });
   const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), task?.id as string);
-  // INF-1555 F1, the captain's split choice: no hosted checks is a fact, not an invented passing result.
+  // An earlier task F1, the person's split choice: no hosted checks is a fact, not an invented passing result.
   expect(detail?.delivery).toMatchObject({
     changeLabel: branch,
     checks: { headSha: sentUp, items: [], absenceDeclared: true },
   });
-  expect(detail?.delivery).not.toHaveProperty("crewVerdict");
+  expect(detail?.delivery).not.toHaveProperty("studioVerdict");
   expect(detail?.delivery?.ci).toBeUndefined();
   expect(detail?.delivery?.prNumber).toBeUndefined();
   const feed = (await page.evaluate(() => window.heygm.feed.recent()))

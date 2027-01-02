@@ -4,10 +4,10 @@ import { type PushRights, pushVerdicts, type RepositoryFacts } from "./refRule";
 
 /**
  * A bounded check of the push rule the approved plan gives the app's git
- * endpoint (`docs/forge.md`, "Crew git through the app"), every push of up
+ * endpoint (`docs/forge.md`, "Studio git through the app"), every push of up
  * to three ref commands over a small world, written from these sentences:
  *
- * 1. A crewmate's push may create, update, force or delete only branches its
+ * 1. A helper's push may create, update, force or delete only branches its
  *    task recorded, declared through the app or created through the
  *    endpoint, and may create a branch that does not exist yet.
  * 2. It never moves the default branch, a working branch, a tag or a ref

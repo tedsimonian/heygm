@@ -6,13 +6,13 @@ import { bodyDrawn, inCardBody, inShown, stageAtRest } from "./stack";
 import { APP_WINDOW, openWindow } from "./window";
 
 /**
- * FI3-234: the real card at 1200 × 800 in the regular column, with a fluid
+ * The real card at 1200 × 800 in the regular column, with a fluid
  * SVG and the reply row below it. A classic scrollbar used to narrow the
  * frame, shrinking the SVG and its height report until overflow
  * disappeared; removing the scrollbar widened it again. That threshold moves
  * whenever the card's cap or chrome does, so the test reads the cap and
  * gives the drawing the proportions that put it there, never a tuned
- * fixture (FI3-529). Observe work across paints, not a millisecond budget,
+ * fixture. Observe work across paints, not a millisecond budget,
  * through the production bridge and height setter.
  */
 
@@ -27,7 +27,7 @@ const SETTLED_PAINTS = 120;
 /**
  * The paints sampled after the drawing changes: as many again before the
  * settled run. A card without the loop stops changing by the first paint
- * after the change, and FI3-234's loop changes it on every paint. The
+ * after the change, and an earlier task's loop changes it on every paint. The
  * journey sampled 600, ten seconds of real paints in a page whose test
  * time limit is fifteen.
  */
@@ -51,7 +51,7 @@ async function settled<T>(read: () => Promise<T> | T): Promise<T> {
 
 test("an unchanged card settles at the outer scrollbar threshold and still resizes and scrolls", async () => {
   const bridge = fakeBridge(await seededHome({ title: TITLE, body: BODY }));
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await page.viewport(APP_WINDOW.width, APP_WINDOW.height);
   // Exercise width-consuming scrollbars even where native scrollbars overlay
   // content. This is the reproduction's 15px gutter; overflow, gutter

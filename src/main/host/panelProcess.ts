@@ -6,7 +6,7 @@ import { stopsWithoutWaiting } from "./stopWithoutWaiting";
 type OutputListener = Parameters<NonNullable<HostChildProcess["onOutput"]>>[0];
 
 /**
- * The process that runs one panel's background module (INF-2205 piece B,
+ * The process that runs one panel's background module (an earlier task,
  * docs/personal-panels.md "Background work runs apart"), as a utility
  * process: a panel whose code holds its loop is stopped by killing it, and
  * the packaged app's run-as-node fuse is off, so Node's own `fork` would

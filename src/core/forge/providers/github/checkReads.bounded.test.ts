@@ -3,7 +3,7 @@ import { checkSnapshotSummary } from "../../../../shared/checkSnapshot";
 import { GitHubChecks } from "./checkReads";
 
 // Bounded check of when an earlier workflow run, or its check, stops holding
-// a version (INF-12323, after captain F26 and INF-4584; INF-16066). The rule,
+// a version (after person F26 and an earlier task). The rule,
 // written from the approved plan and the task's goal before the code: for runs
 // of one workflow started by one event at one version, a version reads green
 // only when every run finished or a later run passed, no check is still

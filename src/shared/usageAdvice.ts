@@ -10,7 +10,7 @@ import { usageValue } from "./usage";
 export type UsageAdvice =
   | { kind: "model"; share: number; model: UsageModel }
   | { kind: "task"; share: number; task: UsageTask["task"] }
-  | { kind: "firstmate"; share: number }
+  | { kind: "gm"; share: number }
   | { kind: "tool"; share: number; tool: string }
   | { kind: "failing"; share: number; tool: string; failed: number; calls: number };
 
@@ -23,7 +23,7 @@ const MIN_CALLS = 20;
 /** Where each thing starts to stand out. */
 const MODEL_SHARE = 0.6;
 const TASK_SHARE = 0.25;
-const FIRSTMATE_SHARE = 0.4;
+const GM_SHARE = 0.4;
 const TOOL_SHARE = 0.2;
 const FAILING_SHARE = 0.2;
 
@@ -45,9 +45,8 @@ export function usageAdvice(
     if (dearest && shareOf(dearest.amount) >= TASK_SHARE)
       advice.push({ kind: "task", share: shareOf(dearest.amount), task: dearest.task });
     // With only the conversation selected, all of it is the conversation's.
-    const own = shareOf(summary.where.firstmate);
-    if (summary.query.scope === "all" && own >= FIRSTMATE_SHARE)
-      advice.push({ kind: "firstmate", share: own });
+    const own = shareOf(summary.where.gm);
+    if (summary.query.scope === "all" && own >= GM_SHARE) advice.push({ kind: "gm", share: own });
   }
   if (tools && tools.calls >= MIN_CALLS) {
     const top = tools.tools[0];

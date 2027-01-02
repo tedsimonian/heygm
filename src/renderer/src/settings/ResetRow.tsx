@@ -11,9 +11,9 @@ import { SettingRow } from "./settingRows";
  * Windows Hello) follows; once given, the app quits, and its next start
  * wipes this computer's HeyGM and opens on the welcome screen.
  *
- * On a computer that controls another's first mate, `home` names that
+ * On a computer that controls another's GM, `home` names that
  * computer: the row resets it first, then this one (docs/reset.md, "From a
- * computer that controls the first mate").
+ * computer that controls the GM").
  */
 export function ResetRow({ home }: { home?: string } = {}) {
   const [asking, setAsking] = useState(false);
@@ -73,7 +73,7 @@ export function ResetRow({ home }: { home?: string } = {}) {
       ({ outcome }) => {
         if (outcome === "restarting") return;
         setResetting(false);
-        // The system's own confirmation was not given, or the first mate's
+        // The system's own confirmation was not given, or the GM's
         // computer did not answer: nothing changed.
         if (outcome === "unreached" && home) {
           refocus.current = true;

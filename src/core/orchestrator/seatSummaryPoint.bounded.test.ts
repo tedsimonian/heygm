@@ -4,7 +4,7 @@ import { SettingsStore } from "../storage/settingsStore";
 import { SeatSummaryPoint } from "./seatSummaryPoint";
 
 /**
- * INF-17701's approved plan, the rule to check in every order of events: "The
+ * An approved plan, the rule to check in every order of events: "The
  * point is set again after each summary and never makes an open conversation
  * summarize sooner", and "no reload can cause summary after summary".
  *
@@ -16,7 +16,7 @@ const BOUND = 4;
 const FLOOR = { maxContextTokens: 300_000, belowPriceStep: true } as const;
 const CEILING = 500_000;
 const ROOM = 250_000;
-/** A small crew, the captain's crew on Dec 24, and one past the ceiling's full room. */
+/** A small studio, the person's studio on Dec 24, and one past the ceiling's full room. */
 const RELOADS = [35_000, 158_000, 320_000] as const;
 
 const EVENTS = [
@@ -46,7 +46,7 @@ it("sets the point again after each summary and lowers it on no open conversatio
   for (const order of orders(BOUND)) {
     cases += 1;
     let conversations = 1;
-    settings.setFirstmateReload(null);
+    settings.setGmReload(null);
     let point = new SeatSummaryPoint(settings);
     const conversation = () => `claude:session-${conversations}`;
     const prompt = () => point.rule(FLOOR).maxContextTokens ?? 0;
@@ -114,7 +114,7 @@ it("sets the point again after each summary and lowers it on no open conversatio
   expect(cases).toBe(EVENTS.length ** BOUND);
 });
 
-// "A crew change never makes an open conversation summarize sooner": one long
+// "A studio change never makes an open conversation summarize sooner": one long
 // turn after the summary passes the lower point before any prompt could take it.
 it("holds the earlier point for a conversation already past the lower one", () => {
   const settings = new SettingsStore(freshDatabase());
@@ -148,7 +148,7 @@ it.each([
   expect(point.moved()).toBe(false);
 });
 
-// A changed first mate prompt starts a fresh conversation for the same crew,
+// A changed GM prompt starts a fresh conversation for the same studio,
 // whose first turn would otherwise run, and could summarize, at the floor.
 it("starts a fresh conversation at the last reload, and lets its own whole context lower it", () => {
   const point = new SeatSummaryPoint(new SettingsStore(freshDatabase()));

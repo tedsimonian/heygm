@@ -98,7 +98,7 @@ abstract class TalkJourney : Journey() {
     /**
      * The iPhone's terminate and launch: the app's window closed, as a person swipes it away from Recents, then the app
      * started from the launcher and back in reach. The window closes before the new one starts: a new window started over
-     * a live one is INF-11187's case, where the old window's stop lands after the new one's start and leaves it out of reach.
+     * a live one is an earlier task's case, where the old window's stop lands after the new one's start and leaves it out of reach.
      */
     protected fun relaunch() {
         instrumentation.runOnMainSync {
@@ -169,8 +169,8 @@ abstract class TalkJourney : Journey() {
     }
 
     protected fun requireCharacter(state: String, timeout: Long = WAIT_MS) {
-        requireVisible(By.res("phone-character"), "the first mate's character", timeout)
-        requireSoon("The first mate reads ${stateOf("phone-character")}, not $state", timeout) { stateOf("phone-character") == state }
+        requireVisible(By.res("phone-character"), "the GM's character", timeout)
+        requireSoon("The GM reads ${stateOf("phone-character")}, not $state", timeout) { stateOf("phone-character") == state }
     }
 
     /** A node's words: its own text, or else its descendants' joined, since a Compose control keeps its label in a child. */

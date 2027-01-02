@@ -36,8 +36,8 @@ export type HomeRouting = {
   slots: ModelSlots;
   /** The routing boundary: the sign-in gate, then the slot record. */
   routableModels: () => ReturnType<ModelSlots["routable"]>["models"];
-  /** The routing boundary over the providers that can answer the first mate. */
-  firstmateRoutableModels: () => ReturnType<ModelSlots["routable"]>["models"];
+  /** The routing boundary over the providers that can answer the GM. */
+  gmRoutableModels: () => ReturnType<ModelSlots["routable"]>["models"];
   /** The decision-model pool (W1 S10). */
   decisionServedModels: () => ReturnType<ModelSlots["routable"]>["models"];
   /** What a named decision offering may bind. */
@@ -73,9 +73,9 @@ export function startHomeRouting(options: {
    */
   readFacts?: AccountSelectorOptions["readFacts"];
   ticker: Ticker;
-  /** A committed crew decision dropped a level or waits on these providers' spent allowance. */
+  /** A committed studio decision dropped a level or waits on these providers' spent allowance. */
   onSpentAt?: (piProviders: string[], deviceId?: string) => void;
-  /** A committed crew decision chose an account that keeps going on credits (`RoutePreview.creditsAt`). */
+  /** A committed studio decision chose an account that keeps going on credits (`RoutePreview.creditsAt`). */
   onCreditsAt?: (piProviders: string[], deviceId?: string) => void;
 }): HomeRouting {
   const { servedStarters, settings, vault, served, auth, quota, placedWork, ledger, ticker } =
@@ -101,7 +101,7 @@ export function startHomeRouting(options: {
     ...vault.piModelRuntimes(),
     auth.modelRuntime,
   ]);
-  // The slot record: which of the user's models Firstmate may spend on its
+  // The slot record: which of the user's models GM may spend on its
   // own, and as what. Seeded from the starter map per offering; live-catalog
   // newcomers arrive off unless the map names them.
   // Filled once device sign-ins exist. The board reads it when it draws, not now.
@@ -171,14 +171,14 @@ export function startHomeRouting(options: {
       return [...home, ...computerBoardModels(computerSignIns.view?.() ?? [], home)];
     },
     quotaModels: () => quota.latestModels(),
-    // Pins and the Firstmate model keep a model listed like a slot does.
+    // Pins and the GM model keep a model listed like a slot does.
     kept: () => {
       const refs = settings.getRoutingSettings().pins.map((pin) => ({
         provider: servedProviderOf(pin.provider),
         id: pin.id,
       }));
-      const firstmateModel = settings.getFirstmateModel();
-      return firstmateModel ? [...refs, firstmateModel] : refs;
+      const gmModel = settings.getGmModel();
+      return gmModel ? [...refs, gmModel] : refs;
     },
     // A client-served account announces arrivals only from a successful
     // read; a Pi account's catalog is always Pi's own answer.
@@ -201,7 +201,7 @@ export function startHomeRouting(options: {
    * gate, and a picker reads its listed part (`slots.listedOf`).
    */
   const routableModels = () => slots.routable(availableModels()).models;
-  const firstmateRoutableModels = () => slots.firstmateRoutable(availableModels()).models;
+  const gmRoutableModels = () => slots.gmRoutable(availableModels()).models;
   /**
    * The decision-model pool (W1 S10): every routable model a classifier
    * session can be created on - Pi-served in process, Claude-served on the
@@ -233,7 +233,7 @@ export function startHomeRouting(options: {
     decisions: ledger,
     marks: new SelectionMarks(ticker.now, (key) => ledger.lastAccountPick(key)),
     placedWork,
-    flagshipAccountId: () => settings.getFirstmateAccount(),
+    flagshipAccountId: () => settings.getGmAccount(),
     now: ticker.now,
     ...(options.readFacts ? { readFacts: options.readFacts } : {}),
   });
@@ -252,8 +252,8 @@ export function startHomeRouting(options: {
       withheldModelsOf(homeFacts, ticker.now(), (account) => vault.listedModels(account)),
     servesProject: (provider, taskId, modelId, evaluation) =>
       accounts.servesProject(provider, taskId, modelId, evaluation),
-    crewAccount: (provider, model, evaluation, taskId) =>
-      accounts.crewAccount(provider, model, evaluation, taskId),
+    studioAccount: (provider, model, evaluation, taskId) =>
+      accounts.studioAccount(provider, model, evaluation, taskId),
     ...(options.onSpentAt ? { onSpentAt: options.onSpentAt } : {}),
     ...(options.onCreditsAt ? { onCreditsAt: options.onCreditsAt } : {}),
   });
@@ -262,7 +262,7 @@ export function startHomeRouting(options: {
     capabilityFor,
     slots,
     routableModels,
-    firstmateRoutableModels,
+    gmRoutableModels,
     decisionServedModels,
     decisionNamedModels,
     accounts,

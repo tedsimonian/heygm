@@ -25,9 +25,9 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // the slowest test's measured run (1.7 s), rounded up (docs/test-cohorts.md).
 vi.setConfig({ testTimeout: 10_000 });
 
-// INF-13037's approved plan, part move-start-steps: while the destination
-// starts the first mate, the start's row counts "files checked, the record
-// put in place, project i of n cloned, then the first mate starting", and
+// An approved plan, part move-start-steps: while the destination
+// starts the GM, the start's row counts "files checked, the record
+// put in place, project i of n cloned, then the GM starting", and
 // "a computer that does not answer the order leaves the segment showing
 // time so far".
 describe("the start on the destination, counted", () => {
@@ -109,11 +109,11 @@ describe("the start on the destination, counted", () => {
       expect(answer).toEqual({ phase: "clone", done: 1, total: 1 });
   });
 
-  it("counts the start by what the destination says while it starts the first mate, short of the whole until it runs there", async () => {
+  it("counts the start by what the destination says while it starts the GM, short of the whole until it runs there", async () => {
     const old = oldHome();
     const seen: HomeMoveProgress[] = [];
     const to = destination(async () => {
-      // The first mate starts there only once the start's row said so.
+      // The GM starts there only once the start's row said so.
       await vi.waitFor(() =>
         expect(seen.some((each) => each.move?.steps.at(-1)?.phase === "starting")).toBe(true),
       );

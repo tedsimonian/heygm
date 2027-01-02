@@ -12,7 +12,7 @@ export const AUDIT_COMMAND_MAX = 8_192;
 
 /**
  * One audit event as the computer it happened on heard it
- * (docs/audit-stream.md): a top-level page the crew's browser opened or was
+ * (docs/audit-stream.md): a top-level page the studio's browser opened or was
  * refused, a download's start or end, or an integration call. It holds the
  * whole address and input; the sender decides what of them leaves, by the
  * managed setup's tool-details switch, so a work computer can cross the
@@ -25,7 +25,7 @@ const auditBaseSchema = z.object({
   at: z.number().int().nonnegative(),
   /** The task's id, and its key where the sending computer has it (docs/audit-stream.md). */
   task: z.object({ id: z.string().min(1).max(256), key: z.string().min(1).max(64).optional() }),
-  role: z.enum(["firstmate", "crewmate", "other"]),
+  role: z.enum(["gm", "helper", "other"]),
   /** The session's harness (`SessionFactory.backend`) where the sender knows it. */
   harness: z.enum(["pi", "claude", "antigravity"]).optional(),
 });
@@ -60,7 +60,7 @@ export const auditBodySchema = z.discriminatedUnion("name", [
     connection: z.string().max(256),
     action: z.string().max(256),
     effect: z.string().max(32),
-    caller: z.enum(["firstmate", "task", "panel"]),
+    caller: z.enum(["gm", "task", "panel"]),
     /** What let it run, or `none` where nothing did. */
     approval: z.enum([
       "always",
@@ -70,9 +70,9 @@ export const auditBodySchema = z.discriminatedUnion("name", [
       "task",
       "job",
       "reader",
-      "captain-once",
-      "captain-task",
-      "captain-always",
+      "person-once",
+      "person-task",
+      "person-always",
       "words",
       "none",
     ]),

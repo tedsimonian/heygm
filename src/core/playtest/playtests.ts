@@ -70,7 +70,7 @@ const WATCH_MS = 5_000;
 /** Its picture may stand still, as a title does, so only a page that stops answering counts as frozen. */
 function watchPlan({ folder, page }: WatchedPage): PlaytestPlan {
   return {
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     name: "Opens and runs",
     target: "web",
     start: { folder, page },
@@ -303,7 +303,7 @@ export class Playtests {
       report.reason =
         error instanceof NotTested
           ? error.message
-          : // i18n-exempt: the report, served to the crew (docs/playtest.md)
+          : // i18n-exempt: the report, served to the studio (docs/playtest.md)
             `The test could not run: ${error instanceof Error ? error.message : String(error)}`;
     }
     this.playing = null;
@@ -328,22 +328,22 @@ export class Playtests {
     if (own) return own;
     if (target === "web") {
       if (this.options.pages) return webGames(this.options.pages);
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       throw new NotTested("This copy of the app has no page to play a web game in.");
     }
     if (target === "linux" && this.platform === "linux") return startLinuxGame;
     if (target === "windows" && this.platform === "win32") {
       if (this.options.desktop) return windowsGames(this.options.desktop);
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       throw new NotTested("This copy of the app cannot play a Windows program.");
     }
     if (target === "android") {
       if (this.system()) return startAndroidGame;
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       throw new NotTested("An Android game is tested on a Windows or Linux computer.");
     }
     throw new NotTested(
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       `A ${target === "linux" ? "Linux" : "Windows"} game is tested on a ${target === "linux" ? "Linux" : "Windows"} computer.`,
     );
   }
@@ -380,7 +380,7 @@ export class Playtests {
     // It takes the person's own screen, keys and mouse, so an earlier yes is no yes for now.
     const holdsMs = target === "windows" ? longestPlay(plan) : null;
     if (holdsMs === null && this.kept.games.some((each) => each.id === game.id)) return;
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     if (signal.aborted) throw new NotTested("The test was stopped before it began.");
     const answer = await new Promise<PlaytestAnswer | "unanswered" | "stopped">((resolve) => {
       const done = (value: PlaytestAnswer | "unanswered" | "stopped") => {
@@ -408,12 +408,12 @@ export class Playtests {
     if (answer === "always" && holdsMs === null)
       await this.keep({ games: [...this.kept.games, game] });
     this.tell();
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     if (answer === "no") throw new NotTested("The person said no to playing the game here.");
     if (answer === "unanswered")
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       throw new NotTested("Nobody answered whether the game may be played here.");
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     if (answer === "stopped") throw new NotTested("The test was stopped before it began.");
   }
 
@@ -461,9 +461,9 @@ export class Playtests {
 
 /** The one sentence a person reads first: the first thing that failed, or the first doubt. */
 function reasonOf({ result, checks }: Pick<PlaytestReport, "result" | "checks">): string {
-  // i18n-exempt: the report, served to the crew (docs/playtest.md)
+  // i18n-exempt: the report, served to the studio (docs/playtest.md)
   if (result === "passed") return `All ${checks.length} checks passed.`;
   const first = checks.find((check) => check.result === result) ?? checks[0];
-  // i18n-exempt: the report, served to the crew (docs/playtest.md)
+  // i18n-exempt: the report, served to the studio (docs/playtest.md)
   return first?.detail ?? "Nothing was checked.";
 }

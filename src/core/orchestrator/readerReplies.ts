@@ -11,7 +11,7 @@ import {
 } from "./readerData";
 
 /**
- * A captain's reply under a card as every agent reads it (docs/agents-reach.md,
+ * A person's reply under a card as every agent reads it (docs/agents-reach.md,
  * "An unsafe data reader"): their words, the Pointed at block for their notes,
  * then the settings the card sent. A reply under a card whose words a reader
  * wrote (`readerWroteReplyCard`) carries those words beside theirs, so each
@@ -81,9 +81,9 @@ function markedReply(reply: CardReply, mark: (words: string) => string): string 
 }
 
 /**
- * A saved message typed under a card, as the first mate first received it
+ * A saved message typed under a card, as the GM first received it
  * (`cardReplyText`), served with the card's words marked when a reader's words
- * reach that card: written again from the card's thread line, the captain's
+ * reach that card: written again from the card's thread line, the person's
  * words as written and the reminder after it. A message that no longer reads
  * as written from that line, or whose card or line the record no longer
  * holds, is marked whole: the card's words in it can no longer be told from
@@ -119,7 +119,7 @@ export function servedReplyStart(
 
 /**
  * The saved message with the card's words marked, or undefined when it does
- * not read as `cardReplyText` writes it from its thread line. The captain's
+ * not read as `cardReplyText` writes it from its thread line. The person's
  * part is what stands before the notes and settings that line names.
  */
 function writtenAgain(

@@ -14,7 +14,7 @@ import { IntegrationSettingsStore } from "./store";
 
 /**
  * Yeses saved before place facts were any kind's (the plan for one consent
- * model, part 1, carrying out the captain's INF-8231 gap 4 pick): a place in
+ * model, part 1, carrying out the person's an earlier task pick): a place in
  * place-approvals.json, a task's integrationAllowances and its writeAsks keep
  * the field `forge` with its four sizes. Each record below is in the shape
  * a build before the change wrote, and reads as it did then; a yes this
@@ -43,7 +43,7 @@ const SAVED_REMOVALS: IntegrationAllowance = {
   forge: { size: "removals", project: "octo/meterlab", path: "contents/a.csv", removes: true },
 };
 
-/** A crewmate's kept ask to change a repository's own settings, as its task's writeAsks saved it. */
+/** A helper's kept ask to change a repository's own settings, as its task's writeAsks saved it. */
 const SAVED_PROJECT_ASK: IntegrationAsk = {
   id: "2",
   kind: "integration",
@@ -81,12 +81,12 @@ describe("yeses saved with forge place facts read as before", () => {
   it("draws a saved ask to change the repository itself as a change to the project's own settings", () => {
     const card = integrationApprovalCard(SAVED_PROJECT_ASK, TASK);
     expect(card.title).toBe("Allow a change on GitHub?");
-    expect(card.body).toContain('<span class="inf-mono">octo/meterlab</span>');
+    expect(card.body).toContain('<span class="gm-mono">octo/meterlab</span>');
     expect(card.body).toContain("Change the project’s own settings");
     expect(card.body).toContain("The same kind of request to the project itself");
     expect(card.actions?.map((action) => action.id)).toEqual(["deny", "once", "task"]);
     expect(integrationAheadCard([SAVED_PROJECT_ASK], TASK).body).toContain(
-      'Change the project’s own settings <span class="inf-mono">octo/meterlab</span>',
+      'Change the project’s own settings <span class="gm-mono">octo/meterlab</span>',
     );
   });
 

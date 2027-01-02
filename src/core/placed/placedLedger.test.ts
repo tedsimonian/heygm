@@ -84,12 +84,12 @@ function orders<Ask extends string>(
 /**
  * The answers the home keeps for a task on a computer that runs work
  * (`calls.jsonl`): only a missing file holds none. One that cannot be read
- * fails whatever reads it, rather than reading as no answer yet (INF-6032).
+ * fails whatever reads it, rather than reading as no answer yet.
  */
 
 const answered: CallLine = {
   callId: "progress-kept",
-  channel: "inf:work:progress",
+  channel: "gm:work:progress",
   after: 3,
   answer: { ok: true },
 };
@@ -100,11 +100,11 @@ const refused: CallLine = {
   error: "Refused.",
 };
 
-/** A folder listing's answer, the size of a long one a crewmate's command reads. */
+/** A folder listing's answer, the size of a long one a helper's command reads. */
 function listing(callId: string, after = 1): CallLine {
   return {
     callId,
-    channel: "inf:work:files",
+    channel: "gm:work:files",
     after,
     answer: { entries: `${callId} `.repeat(16 * 1024) },
   };
@@ -128,17 +128,17 @@ async function answerWeakly(ledger: PlacedLedger, callId: string): Promise<WeakR
 
 const READ_AT = Date.UTC(2026, 11, 20, 9, 30);
 const GONE = "[Google content deleted]";
-/** The captain's delete of Google's words, asked an hour after they were read. */
+/** The person's delete of Google's words, asked an hour after they were read. */
 const GOOGLE_DUE = dueRule([{ label: "google-data", until: READ_AT + 60 * 60 * 1000, note: GONE }]);
 
-/** The answer to a crewmate's read of a mail message, whose words from outside a delete clears. */
+/** The answer to a helper's read of a mail message, whose words from outside a delete clears. */
 function mailRead(callId: string): CallLine {
   const words = fenced("Ça va, Ada? 請求書 2214 is attached.\n\nLena", {
     label: "google-data",
     value: "6b1f0c9e2a4d7385",
     at: READ_AT,
   });
-  return { callId, channel: "inf:work:use-integration", after: 1, answer: { text: words } };
+  return { callId, channel: "gm:work:use-integration", after: 1, answer: { text: words } };
 }
 
 /** Every write to an open file from here on, spied on, beside the real one. */
@@ -185,7 +185,7 @@ describe("a placed task's kept answers", () => {
     expect(await ledger.answered(answered.callId)).toEqual(answered);
   });
 
-  // Rule (docs/helper.md, "Work requests"; AppendLog; `lines`): the file holds
+  // Rule (docs/work-mode.md, "Work requests"; AppendLog; `lines`): the file holds
   // every kept answer whole, in the order it was kept, and the ledger answers
   // and lists one only once its sync to disk is done, in that same order.
   // Bounded check: every order of up to five steps, each step keeping an
@@ -220,7 +220,7 @@ describe("a placed task's kept answers", () => {
           if (step === "keep") {
             const line: CallLine = {
               callId: `progress-${index}`,
-              channel: "inf:work:progress",
+              channel: "gm:work:progress",
               after: index,
               answer: { ok: true },
             };
@@ -243,9 +243,9 @@ describe("a placed task's kept answers", () => {
     }
   });
 
-  // INF-18706: answers left the main thread, on which nothing came between a
+  // Answers left the main thread, on which nothing came between a
   // rewrite's last look at the file and its rename.
-  // Rule (docs/helper/kept-answers-off-the-main-thread.md;
+  // Rule (docs/work-mode/kept-answers-off-the-main-thread.md;
   // docs/task-retention.md, "Words from outside"): every answer kept is in the
   // file of the conversation it was kept under, once and in keep order, and
   // answered from there, and a rewrite clears every answer kept before it.
@@ -312,7 +312,7 @@ describe("a placed task's kept answers", () => {
     }
   }, 60_000);
 
-  // INF-18706: a write can wait seconds for the disk with its file already
+  // A write can wait seconds for the disk with its file already
   // open, and a rewrite's rename meanwhile left it writing to the file the
   // rename replaced.
   it("loses no answer whose write waits for the disk while words from outside are cleared", async () => {
@@ -343,7 +343,7 @@ describe("a placed task's kept answers", () => {
     expect(lines.map((line) => line.answer)).toEqual([{ text: GONE }, { text: GONE }]);
   });
 
-  // INF-18706: a write that failed partway, as on a full disk, left part of a
+  // A write that failed partway, as on a full disk, left part of a
   // line, and the next answer glued onto it was lost with it at the next read.
   it("keeps an answer after one whose write was cut short", async () => {
     const dir = join(scratchDir("placed-ledger-"), "placed");
@@ -361,7 +361,7 @@ describe("a placed task's kept answers", () => {
     expect(await new PlacedLedger(dir).lines()).toEqual([answered, listing("listing-after")]);
   });
 
-  // The quit waits for this (`startCore`): an answer a crewmate's change got
+  // The quit waits for this (`startCore`): an answer a helper's change got
   // is on file for the next start, which would otherwise say the change may
   // already be done.
   it("has every answer asked to be kept in its file once written, synced or not", async () => {
@@ -476,7 +476,7 @@ describe("a placed task's kept answers", () => {
     const ledger = new PlacedLedger(dir);
     const report = (callId: string, after: number): CallLine => ({
       callId,
-      channel: "inf:work:report",
+      channel: "gm:work:report",
       after,
       answer: { text: "Reported." },
       report: { text: `Report ${callId}.` },
@@ -494,10 +494,10 @@ describe("a placed task's kept answers", () => {
 });
 
 describe("a placed task's begun changes", () => {
-  // Rule (docs/helper/kept-answers-off-the-main-thread.md): a change starts only once its mark
+  // Rule (docs/work-mode/kept-answers-off-the-main-thread.md): a change starts only once its mark
   // is synced, so a crash or power loss never leaves an effect without one,
   // and every request starts in the order it was asked, as each did when the
-  // mark was synced on the main thread (INF-18706). Bounded check: every order
+  // mark was synced on the main thread. Bounded check: every order
   // of up to five steps, each asking for a change, a read or a change already
   // begun, or finishing any one sync still held.
   it("starts each request once its mark is synced and those asked before it started, in every order up to five steps", async () => {
@@ -505,7 +505,7 @@ describe("a placed task's begun changes", () => {
     syncs.none = true;
     for (const order of orders(5, ["change", "read", "begun"], (ask) => ask === "change")) {
       const ledger = new PlacedLedger(join(scratchDir("placed-ledger-"), "placed"));
-      await ledger.begin("inf:work:report", report("report-begun"));
+      await ledger.begin("gm:work:report", report("report-begun"));
       syncs.held = true;
       try {
         const asked: { callId: string; synced: boolean }[] = [];
@@ -515,18 +515,18 @@ describe("a placed task's begun changes", () => {
           const callId = `${step}-${index}`;
           if (step === "change") {
             const { finish } = await heldSync(() => {
-              void ledger.begin("inf:work:report", report(callId)).then(() => started.push(callId));
+              void ledger.begin("gm:work:report", report(callId)).then(() => started.push(callId));
             });
             const of = { callId, synced: false };
             asked.push(of);
             held.push({ finish, of });
           } else if (step === "read") {
             void ledger
-              .begin("inf:work:tasks", { task: "t-1", callId, input: {} })
+              .begin("gm:work:tasks", { task: "t-1", callId, input: {} })
               .then(() => started.push(callId));
             asked.push({ callId, synced: true });
           } else if (step === "begun")
-            await expect(ledger.begin("inf:work:report", report("report-begun"))).rejects.toThrow(
+            await expect(ledger.begin("gm:work:report", report("report-begun"))).rejects.toThrow(
               "the report may already be recorded",
             );
           else

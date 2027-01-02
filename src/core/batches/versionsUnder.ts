@@ -63,7 +63,7 @@ export async function readFrom(
 
 /**
  * The recorded version whose work a difference read from `start` would bring
- * back, as where a crewmate merged one batch version into a branch built on
+ * back, as where a helper merged one batch version into a branch built on
  * another: one the branch holds and `start` does not, that carried another
  * change which neither stands nor is among `members`, those `start` holds, at
  * that version, or whose changes the record cannot say. An earlier version of

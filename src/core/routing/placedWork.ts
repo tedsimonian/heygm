@@ -33,8 +33,8 @@ export type ChargeFact = {
   }[];
 };
 /**
- * A catalog model ranked for crew routing, with the account whose reading
- * ranked it: `band` from that unadjusted reading (INF-1714), `rawSpendPriority`
+ * A catalog model ranked for studio routing, with the account whose reading
+ * ranked it: `band` from that unadjusted reading, `rawSpendPriority`
  * the score before placed work, and when and until when the reading holds.
  */
 export type RankedModel = CatalogModelView & {
@@ -66,7 +66,7 @@ type Sample = { provider: string; model: string; level: string; cost: number };
 /**
  * The placed and finished work one routing evaluation scores every account
  * against, read once: the finished read is the slow one, and reading it
- * again per account of every model froze the main process (INF-2056).
+ * again per account of every model froze the main process.
  */
 export type PlacedWorkData = {
   work: Work[];
@@ -112,7 +112,7 @@ type Evaluation = {
   expected: Map<string, number | undefined>;
 };
 
-/** INF-443: prices are learned locally; only ranking, never the meter, is adjusted. */
+/** Prices are learned locally; only ranking, never the meter, is adjusted. */
 export class PlacedWorkScores {
   private readonly readings = new Map<string, Reading>();
   private readonly cycles = new Map<string, Cycle>();
@@ -189,7 +189,7 @@ export class PlacedWorkScores {
       const key = this.priceKey(cycle.row, cycle.windowId);
       const total = totals.get(key) ?? { drop: 0, dollars: 0 };
       total.drop += Math.max(0, cycle.initial - remaining);
-      // Includes the first mate's own calls, but only this sign-in's same-time usage.
+      // Includes the GM's own calls, but only this sign-in's same-time usage.
       const costs = prepared(
         this.db,
         "SELECT model, SUM(cost) AS cost FROM usage_events WHERE account_id = ? AND at > ? AND at <= ? AND cost > 0 GROUP BY model",
@@ -341,7 +341,7 @@ export class PlacedWorkScores {
     band: SpendBand;
   } {
     const original = effectiveFromProvider(row, now, model);
-    // The band is the unadjusted reading's: a charge never moves it (INF-1714).
+    // The band is the unadjusted reading's: a charge never moves it.
     const band = spendBand(original);
     if (!routingRow(row, now) || !row.accountId) return { ...original, band };
     const charge = this.charge(row, data, source);
@@ -376,7 +376,7 @@ export class PlacedWorkScores {
   /**
    * Placed work charges a reading's windows, not the model being ranked.
    * Catalog ranking and account binding share that charge and each task's
-   * usage totals within their one evaluation (INF-2255). Model-specific
+   * usage totals within their one evaluation. Model-specific
    * allowance and time-to-reset calculations still run in score.
    */
   /**
@@ -492,10 +492,10 @@ export class PlacedWorkScores {
   }
 
   /**
-   * Each model's crew ranking facts from one account's reading: the account
+   * Each model's studio ranking facts from one account's reading: the account
    * `bound` names for it - the one that will serve it, so the model is
    * ranked by the account it runs on, and left unranked when that account
-   * has no reading - else, when it names none, the best account by the crew
+   * has no reading - else, when it names none, the best account by the studio
    * bands. `bound` is handed the work read for
    * this evaluation, so naming the account reads it no second time.
    */

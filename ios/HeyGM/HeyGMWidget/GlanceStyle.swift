@@ -54,9 +54,9 @@ struct GlanceURL: ViewModifier {
     }
 }
 
-/// The first mate as Home draws it at rest, a tesseract in its settled pose, still: a widget plays no motion. Each
-/// working task stands beside it as one ember dot, at most six, as the crew stands around the first mate on Home.
-struct GlanceFirstMate: View {
+/// The GM as Home draws it at rest, a tesseract in its settled pose, still: a widget plays no motion. Each
+/// working task stands beside it as one ember dot, at most six, as the studio stands around the GM on Home.
+struct GlanceGm: View {
     let working: Int
     @Environment(\.glanceColors) private var colors
 
@@ -73,14 +73,14 @@ struct GlanceFirstMate: View {
             } }
             context.stroke(far, with: .color(colors.wireDim), lineWidth: 0.8)
             context.stroke(near, with: .color(colors.wire), lineWidth: 1)
-            let crew = min(working, 6)
-            for n in 0..<crew {
+            let studio = min(working, 6)
+            for n in 0..<studio {
                 let angle = -Double.pi / 2 + Double(n) * 2 * .pi / 6 + .pi / 6
                 let dot = CGPoint(x: center.x + cos(angle) * side * 0.46, y: center.y + sin(angle) * side * 0.42)
                 context.fill(Path(ellipseIn: CGRect(x: dot.x - 2.5, y: dot.y - 2.5, width: 5, height: 5)), with: .color(colors.hot))
             }
         }
-        .accessibilityLabel(PhoneMessages.phoneCharacterFirstMate())
+        .accessibilityLabel(PhoneMessages.phoneCharacterGm())
     }
 
     /// The sixteen corners of the unit tesseract, each coordinate ±1; bit k of the index sets axis k (x, y, z, w).

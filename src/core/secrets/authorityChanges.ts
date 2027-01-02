@@ -76,7 +76,7 @@ export class SecretAuthorityChanges {
   }
 
   /**
-   * Sets one of the captain's own secrets to Always allowed (docs/secrets.md,
+   * Sets one of the person's own secrets to Always allowed (docs/secrets.md,
    * "Always allowed") under this computer's fresh confirmation: its Ask rules
    * go, since the setting outranks them, and its Never rules stay and still
    * refuse. The caller has checked the window, the policy and the secret.

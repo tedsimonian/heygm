@@ -6,9 +6,9 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { PanelAsks } from "./panelAsks";
 
 /**
- * INF-2334 piece 1, the captain's "one ask per panel and action at a time":
+ * The person's "one ask per panel and action at a time":
  * a panel's background code may call on a timer, so its open or turned-down
- * ask is held until the captain answers or the panel's line asks again, and
+ * ask is held until the person answers or the panel's line asks again, and
  * what is held outlives a restart.
  */
 

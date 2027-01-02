@@ -6,7 +6,7 @@ import type {
 } from "./panelProtocol";
 
 /**
- * One panel's background process (INF-2205 piece B, docs/personal-panels.md
+ * One panel's background process (docs/personal-panels.md
  * "Background work runs apart"): the only place a panel's background module
  * is imported, its actions are called and its background tasks run. One
  * process per running panel version, live or draft, started by the core's

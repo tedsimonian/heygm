@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
-// The captain picked offline-image for the Linux package checks (INF-16590): a daily fill keeps each system's image,
+// The person picked offline-image for the Linux package checks: a daily fill keeps each system's image,
 // with every package its check installs, in the Actions cache, and the checks restore it instead of pulling an image
 // and reading mirrors (docs/linux-packages.md, "The images").
 

@@ -12,7 +12,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { processRoots } from "../placed/processRoots";
 import { startCaptureWatch } from "./captureWatch";
 
-// INF-17679: real programs, as a crewmate and the app start them, with only
+// Real programs, as a helper and the app start them, with only
 // macOS's log made up, since a real request needs a real microphone.
 
 /** A program that writes one byte every 20 ms, as a recorder writes sound; `$1` is its file. */
@@ -26,9 +26,9 @@ it.skipIf(process.platform === "win32")(
   "ends a task's recorder and names its task, while the app's own helper records on",
   async () => {
     const dir = scratchDir("capture-watch-");
-    const recorded = join(dir, "crew");
+    const recorded = join(dir, "studio");
     const dictated = join(dir, "own");
-    // A crewmate's shell the app started, which starts the recorder and prints its number.
+    // A helper's shell the app started, which starts the recorder and prints its number.
     const shell = spawn(
       "/bin/sh",
       ["-c", `/bin/sh -c '${RECORDER}' recorder "$1" & echo $!; wait`, "sh", recorded],

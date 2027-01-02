@@ -1,12 +1,12 @@
 import HeyGMKit
 import SwiftUI
 
-// A call with the first mate as the phone draws it (docs/live-voice.md, "From a phone"; the Mac's CallControls.tsx): the
+// A call with the GM as the phone draws it (docs/live-voice.md, "From a phone"; the Mac's CallControls.tsx): the
 // Call button at the message box's end, the row the box grows by, the chip over every other place, and the line that
-// says why a call ended. The accent means the call, ember only that the first mate works, and red only End.
+// says why a call ended. The accent means the call, ember only that the GM works, and red only End.
 
 extension PhoneCall {
-    /// Calls the first mate with the phone's own sound.
+    /// Calls the GM with the phone's own sound.
     func dial(card: String?) {
         if audio == nil {
             #if targetEnvironment(simulator)
@@ -19,7 +19,7 @@ extension PhoneCall {
     }
 }
 
-/// Calls the first mate, where Send stands once there is something to send.
+/// Calls the GM, where Send stands once there is something to send.
 struct PhoneCallButton: View {
     let press: () -> Void
     var body: some View {
@@ -62,7 +62,7 @@ private struct PhoneCallMute: View {
     }
 }
 
-/// Option-Command-C calls the first mate and ends the call, as `call.toggle` does on the Mac. Option-Command-U mutes it
+/// Option-Command-C calls the GM and ends the call, as `call.toggle` does on the Mac. Option-Command-U mutes it
 /// and is the phones' own key: the Mac mutes with its dictation key, and `call.mute` has none there. A SwiftUI shortcut on the message box's own buttons reaches the keyboard only while the
 /// box holds focus, and repeats while held, which would hang up the call it just started; so these are UIKit key
 /// commands on the window's root view controller that never repeat (iOS 26 and later), as the pager's are
@@ -71,7 +71,7 @@ private struct PhoneCallMute: View {
 /// stay unknown to the keyboard for the whole call.
 struct PhoneCallKeys: UIViewRepresentable {
     let call: PhoneCall
-    /// Calls the first mate; nil while the message box offers no call or is out of sight.
+    /// Calls the GM; nil while the message box offers no call or is out of sight.
     let start: (() -> Void)?
 
     func makeUIView(context: Context) -> Anchor { Anchor() }
@@ -128,7 +128,7 @@ extension UIApplication {
 /// What a call needs of the whole workspace: its keys, the card in front, and a screen that stays on.
 struct PhoneCallInWorkspace: ViewModifier {
     let call: PhoneCall
-    /// The card the captain looks at now.
+    /// The card the person looks at now.
     let card: String?
     /// The message box offers a call and is in sight.
     let offered: Bool
@@ -163,15 +163,15 @@ private struct PhoneCallTimer: View {
 
 /// The levels as drawn: up fast, down slowly, kept across frames.
 @MainActor private final class PhoneCallLevels {
-    private var captain = 0.0, mate = 0.0
-    func step(_ call: PhoneCall) -> (captain: Double, mate: Double) {
-        captain = Self.ease(captain, call.captainLevel); mate = Self.ease(mate, call.mateLevel)
-        return (captain, mate)
+    private var person = 0.0, gm = 0.0
+    func step(_ call: PhoneCall) -> (person: Double, gm: Double) {
+        person = Self.ease(person, call.personLevel); gm = Self.ease(gm, call.gmLevel)
+        return (person, gm)
     }
     private static func ease(_ from: Double, _ to: Double) -> Double { from + (to - from) * (to > from ? 0.35 : 0.1) }
 }
 
-/// Who speaks now: the first mate's smooth line, the captain's bars, or the flat ember line of work under way. Under
+/// Who speaks now: the GM's smooth line, the person's bars, or the flat ember line of work under way. Under
 /// reduced motion nothing moves: level bars, and the work line's dot rests at its middle.
 private struct PhoneCallWave: View {
     let call: PhoneCall
@@ -187,9 +187,9 @@ private struct PhoneCallWave: View {
             let level = levels.step(call)
             let speaking = call.speaking && !still
             Canvas { context, size in
-                if speaking { Self.voice(context, size, now, level.mate) }
-                else if working && (still || level.captain < Self.heard) { Self.work(context, size, now, still) }
-                else { Self.bars(context, size, now, still ? 0 : level.captain) }
+                if speaking { Self.voice(context, size, now, level.gm) }
+                else if working && (still || level.person < Self.heard) { Self.work(context, size, now, still) }
+                else { Self.bars(context, size, now, still ? 0 : level.person) }
             }
         }
         .frame(height: 24)
@@ -287,14 +287,14 @@ struct PhoneCallChip: View {
             HStack(spacing: 2) {
                 ForEach(Self.weights, id: \.self) { weight in
                     Capsule().fill(PhoneTheme.accent)
-                        .frame(width: 2, height: still ? 3 : 3 + 10 * min(1, max(level.captain, level.mate) * weight * 1.6))
+                        .frame(width: 2, height: still ? 3 : 3 + 10 * min(1, max(level.person, level.gm) * weight * 1.6))
                 }
             }.frame(height: 14)
         }.accessibilityHidden(true)
     }
 }
 
-/// The voice mark before words the captain said on a call.
+/// The voice mark before words the person said on a call.
 struct PhoneSpokenMark: View {
     var body: some View {
         Image(systemName: "waveform").font(.system(size: 11, weight: .medium)).foregroundStyle(PhoneTheme.muted)
@@ -302,7 +302,7 @@ struct PhoneSpokenMark: View {
     }
 }
 
-/// The line under the message box after a call that ended without the captain, or could not start, with the one thing to
+/// The line under the message box after a call that ended without the person, or could not start, with the one thing to
 /// do about it. It stays until they dismiss it, call again or send a message.
 struct PhoneCallNotice: View {
     let problem: PhoneCall.Problem

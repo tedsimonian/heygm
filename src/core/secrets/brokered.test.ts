@@ -13,7 +13,7 @@ import { SHORT_READ_SECONDS, SHORT_READ_USES } from "./readAccess";
 import { SECRET_REQUEST_LIFETIME_MS, SecretRequests } from "./requests";
 import { SecretVault } from "./vault";
 
-// Intent: INF-1109 and INF-785's handoff: approved brokered bearer/OAuth/MCP
+// Intent: Earlier tasks' handoff: approved brokered bearer/OAuth/MCP
 // delivery and 600-second/20-use read permission, with the existing renewer
 // retaining its protocol and no values or raw responses returned to agents.
 const ACCESS = ["ya29", "invented-calendar-access"].join(".");
@@ -293,7 +293,7 @@ describe("protected brokered delivery", () => {
     },
   );
 
-  // INF-1254's review of INF-1109: revoke after the final metadata snapshot,
+  // A review of an earlier task: revoke after the final metadata snapshot,
   // not only while opening a value. The held reading is an actual sealed entry.
   it.each(["end", "expire", "replace", "never"] as const)(
     "stops an unsent read after %s during the last metadata await",
@@ -355,7 +355,7 @@ describe("protected brokered delivery", () => {
     },
   );
 
-  // INF-16725's approved fix 1: a prepared service use ends when one of its
+  // A prepared service use ends when one of its
   // own secrets is written, and another secret's write leaves it
   // (docs/secrets.md, "The vault").
   it.each([
@@ -453,7 +453,7 @@ describe("protected brokered delivery", () => {
     },
   );
 
-  // INF-16725's approved fix 1 keeps a recovery's ending in the owner itself,
+  // An earlier task keeps a recovery's ending in the owner itself,
   // beside the requests' own pause: a restore that began and failed leaves
   // this owner open with every secret as it was.
   it("ends a prepared renewal when a restore began and could not finish", async () => {
@@ -506,7 +506,7 @@ describe("protected brokered delivery", () => {
   it.each(["before approval", "during opening"] as const)(
     "refuses a different authentic record at the same version substituted %s",
     async (when) => {
-      // INF-1109 binds approval to the exact credential, not a reusable display version.
+      // An earlier task binds approval to the exact credential, not a reusable display version.
       // Replay a real earlier sealed file; no forged MAC or fabricated read is involved.
       const f = await fixture();
       const folder = join(f.dir, "values");
@@ -593,10 +593,10 @@ describe("protected brokered delivery", () => {
     expect(f.received).toHaveLength(1);
   });
 
-  // INF-4096: signing in in the app is the consent ("when the user sign-in to google in
+  // Signing in in the app is the consent ("when the user sign-in to google in
   // heygm, that sign-in is already the consent"), only for an adapter that declares
-  // the app's own sign-in and only for entries the app keeps hidden from the crew.
-  it("runs an app sign-in's own use without asking, and still asks for an undeclared adapter, a crew-visible secret and a crewmate's run", async () => {
+  // the app's own sign-in and only for entries the app keeps hidden from the studio.
+  it("runs an app sign-in's own use without asking, and still asks for an undeclared adapter, a studio-visible secret and a helper's run", async () => {
     const f = await fixture();
     f.backend.registerBroker(
       httpSecretBroker({
@@ -623,9 +623,14 @@ describe("protected brokered delivery", () => {
         send: (url, init) => fetch(url, init),
       }),
     );
-    await f.backend.putSecret("crew-refresh", "Crew refresh", Buffer.from("crew-refresh-value"), {
-      discoverable: true,
-    });
+    await f.backend.putSecret(
+      "studio-refresh",
+      "Studio refresh",
+      Buffer.from("studio-refresh-value"),
+      {
+        discoverable: true,
+      },
+    );
     const renew = (id: string, ref: string): BrokeredUse => ({
       id,
       reason: "Renew the app's sign-in",
@@ -638,14 +643,16 @@ describe("protected brokered delivery", () => {
     expect(new URLSearchParams(f.received[0]?.form).get("refresh_token")).toBe(REFRESH);
     expect(f.backend.history()[0]).toMatchObject({ state: "completed", signIn: true });
 
-    expect((await f.requests.broker(renew("renew-crew", "crew-refresh"))).state).toBe("waiting");
+    expect((await f.requests.broker(renew("renew-studio", "studio-refresh"))).state).toBe(
+      "waiting",
+    );
     expect((await f.requests.broker(f.request("undeclared", "/token"))).state).toBe("waiting");
     const cwd = scratchDir("secrets-broker-project-");
     await writeFile(join(cwd, "run.sh"), "exit 0\n");
     const run = await f.requests.inject({
-      id: "crew-run",
+      id: "studio-run",
       reason: "Run the reviewed script",
-      env: { CREW_REFRESH: "crew-refresh" },
+      env: { STUDIO_REFRESH: "studio-refresh" },
       argv: ["/bin/sh", "run.sh"],
       cwd,
     });
@@ -653,7 +660,7 @@ describe("protected brokered delivery", () => {
     expect(f.received).toHaveLength(1);
   });
 
-  // INF-3984, the captain: "when a user puts a value into the mcp server config, that's
+  // The person: "when a user puts a value into the mcp server config, that's
   // their consent for it to be used whenever the mcp server is needed" - only for keys
   // kept for a program, started by an adapter that starts one.
   it("starts a program with the keys given with it without asking, and still asks for any other secret or adapter", async () => {
@@ -720,7 +727,7 @@ describe("protected brokered delivery", () => {
       discoverable: false,
       forProgram: true,
     });
-    await f.backend.putSecret("crew-key", "Crew key", Buffer.from("crew-key-value"), {
+    await f.backend.putSecret("studio-key", "Studio key", Buffer.from("studio-key-value"), {
       discoverable: true,
     });
     const use = (broker: string, id: string, ref: string): BrokeredUse => ({
@@ -737,8 +744,8 @@ describe("protected brokered delivery", () => {
     expect(record).toMatchObject({ state: "completed", given: true });
     expect(record).not.toHaveProperty("approval");
 
-    // A crew-visible secret, or the app's own sign-in, named for a program asks.
-    for (const ref of ["crew-key", "google-refresh"])
+    // A studio-visible secret, or the app's own sign-in, named for a program asks.
+    for (const ref of ["studio-key", "google-refresh"])
       expect((await f.requests.broker(use("notes-server", `start-${ref}`, ref))).state).toBe(
         "waiting",
       );

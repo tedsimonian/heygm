@@ -10,7 +10,7 @@ import {
   readClaudeStore,
 } from "./claudeQuota";
 
-// INF-2318, approved slim step 2: one present/absent/unreadable reading,
+// Approved slim step 2: one present/absent/unreadable reading,
 // current identity and modification-date caching, not a saved-expiry verdict.
 beforeEach(() => {
   clearClaudeCredentialCache();
@@ -121,7 +121,7 @@ it("distinguishes an empty store from malformed files and failed or declined Key
   });
 });
 
-// The captain kept real-refusal records: their existing file-first date must not change
+// The person kept real-refusal records: their existing file-first date must not change
 // just because the consolidated reader selects a working Keychain credential.
 it("keeps the refusal record's file date when a malformed sidecar accompanies a readable Keychain", async () => {
   const { dir, env } = store();

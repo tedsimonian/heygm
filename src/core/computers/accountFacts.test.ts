@@ -21,7 +21,7 @@ function claudeRow(accountId: string, measuredAt?: number) {
   };
 }
 
-// INF-11370 (INF-11366's plan, part 1): a computer's report is read by the
+// An earlier task (a plan, part 1): a computer's report is read by the
 // same staleness rule as the home's own reading, 30 minutes on every computer.
 describe("a reading as the account rules read it", () => {
   it("reads a row measured more than 30 minutes ago as stale, with when it was measured, on every computer", () => {

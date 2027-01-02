@@ -4,7 +4,7 @@ import { ForgeError } from "./forge";
 
 /**
  * How many calls each sign-in has left where projects live, as the host's
- * own answers count them, and how the tasks calling share them (INF-18529,
+ * own answers count them, and how the tasks calling share them (an earlier task,
  * `docs/forge.md`, "Sharing the calls that are left"). The one owner of
  * that count: every request a home forge sends is heard here (`hearing`),
  * and the gateway asks here before a call (`HostCallShare.admit`).
@@ -404,14 +404,14 @@ function shareOf(window: Window, now: number): number {
 
 /** Why a call was not sent, and when calls return. */
 function refusal(window: Window, place: string): string {
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   const back = `Calls return at ${new Date(window.resetAt).toISOString()}`;
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   const used = `Not sent: ${servedNumber(window.used)} of the ${servedNumber(window.limit)} calls ${place} allows this sign-in are used`;
   return ceilingOf(window) - window.used - window.going < 1
-    ? // i18n-exempt: served to the crewmate as a tool answer
+    ? // i18n-exempt: served to the helper as a tool answer
       `${used}, and the last tenth is kept for starting the project's checks, merges and what the user clicks. ${back}.`
-    : // i18n-exempt: served to the crewmate as a tool answer
+    : // i18n-exempt: served to the helper as a tool answer
       `${used}, and at this pace they run out. The tasks calling share what is left evenly, and you have had your share. ${back}, or sooner if the others call less. Starting the project's checks still works.`;
 }
 

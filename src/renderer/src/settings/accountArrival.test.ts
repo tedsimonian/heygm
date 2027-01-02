@@ -7,7 +7,7 @@ import {
   HOME_GROUP,
 } from "./accountArrival";
 
-// INF-8749: a sign-in a card asked for, kept while its computer is reconnecting,
+// A sign-in a card asked for, kept while its computer is reconnecting,
 // out of reach or older, "starts once when the computer is back, while Settings
 // stays open". The rule: a kept request starts at most once, only while its
 // computer is in reach, and does start on the first reading in reach unless the

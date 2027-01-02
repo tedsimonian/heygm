@@ -11,7 +11,7 @@ import { focusWithRing } from "../design/focus";
 import { PolicyLockedLine, PolicyLockedValue, useManagedPolicy } from "./policyLock";
 import { SettingError, SettingRow } from "./settingRows";
 import "./usageConnection.css";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 
 const PROBLEM_WORDS: Record<UsageConnectionProblem, () => string> = {
   address: m.settingsUsageConnectionProblemAddress,
@@ -56,7 +56,7 @@ export function useFocusAfter(
 /**
  * The reporting connection a person adds (docs/usage-report.md, "The
  * person's reporting connection"): one row in Settings → Intelligence
- * beside the cost limit, saying where the crew's usage goes, with a form
+ * beside the cost limit, saying where the studio's usage goes, with a form
  * to add, edit or remove it. Save is the consent to send there, and to
  * send prompts and replies too only when its switch is on; a kept header's
  * value never comes back to the window. While the administrator's policy
@@ -66,7 +66,7 @@ export function useFocusAfter(
 export function UsageConnectionRow() {
   const [view, setView] = useState<UsageConnectionView | undefined>();
   const policy = useManagedPolicy();
-  // The connection is the first mate's computer's, so another computer's window names it.
+  // The connection is the GM's computer's, so another computer's window names it.
   const here = useHereAs();
   const locked = policy?.effective.disableUsageConnection === true;
   const [editingAsked, setEditing] = useState(false);
@@ -135,9 +135,9 @@ export function UsageConnectionRow() {
             }}
           />
         ) : armed ? (
-          <div className="fm-usage-conn-remove">
+          <div className="gm-usage-conn-remove">
             <p>{m.settingsUsageConnectionRemoveWarning()}</p>
-            <div className="fm-usage-conn-acts">
+            <div className="gm-usage-conn-acts">
               <Button
                 variant="secondary"
                 size="sm"
@@ -174,12 +174,12 @@ export function UsageConnectionRow() {
       }
       control={
         editing || armed ? null : locked ? (
-          <div className="fm-usage-conn-acts">
+          <div className="gm-usage-conn-acts">
             <PolicyLockedValue>{m.settingsPolicyOff()}</PolicyLockedValue>
             {view ? removeButton : null}
           </div>
         ) : view ? (
-          <div className="fm-usage-conn-acts">
+          <div className="gm-usage-conn-acts">
             <Button
               variant="ghost"
               size="sm"
@@ -259,14 +259,14 @@ function UsageConnectionForm({
   return (
     <form
       ref={formRef}
-      className="fm-usage-conn-form"
+      className="gm-usage-conn-form"
       data-usage-connection-form=""
       onSubmit={(event) => {
         event.preventDefault();
         save();
       }}
     >
-      <div className="fm-usage-conn-field">
+      <div className="gm-usage-conn-field">
         <label htmlFor={`${id}-endpoint`}>{m.settingsUsageConnectionAddress()}</label>
         <Input
           id={`${id}-endpoint`}
@@ -277,13 +277,13 @@ function UsageConnectionForm({
           placeholder="https://"
           onChange={(event) => setEndpoint(event.target.value)}
         />
-        <span className="fm-usage-conn-hint">
+        <span className="gm-usage-conn-hint">
           {protocol === "grpc"
             ? m.settingsUsageConnectionAddressHintGrpc()
             : m.settingsUsageConnectionAddressHint()}
         </span>
       </div>
-      <div className="fm-usage-conn-field" data-usage-connection-protocol="">
+      <div className="gm-usage-conn-field" data-usage-connection-protocol="">
         <label htmlFor={`${id}-protocol`}>{m.settingsUsageConnectionProtocol()}</label>
         <select
           id={`${id}-protocol`}
@@ -296,7 +296,7 @@ function UsageConnectionForm({
           <option value="grpc">OTLP/gRPC</option>
         </select>
       </div>
-      <div className="fm-usage-conn-field">
+      <div className="gm-usage-conn-field">
         <label htmlFor={`${id}-format`}>{m.settingsUsageConnectionReads()}</label>
         <select
           id={`${id}-format`}
@@ -307,16 +307,16 @@ function UsageConnectionForm({
           <option value="claude-code">{m.settingsUsageConnectionReadsClaudeCode()}</option>
         </select>
       </div>
-      <div className="fm-usage-conn-field fm-usage-conn-words" data-usage-connection-words="">
+      <div className="gm-usage-conn-field gm-usage-conn-words" data-usage-connection-words="">
         <Switch checked={words} onChange={setWords} label={m.settingsUsageConnectionWords()} />
-        <span className="fm-usage-conn-hint">{m.settingsUsageConnectionWordsHint()}</span>
+        <span className="gm-usage-conn-hint">{m.settingsUsageConnectionWordsHint()}</span>
       </div>
-      <fieldset className="fm-usage-conn-headers">
+      <fieldset className="gm-usage-conn-headers">
         <legend>{m.settingsUsageConnectionHeaders()}</legend>
-        <span className="fm-usage-conn-hint">{m.settingsUsageConnectionHeadersHint()}</span>
+        <span className="gm-usage-conn-hint">{m.settingsUsageConnectionHeadersHint()}</span>
         {headers.map((header) => (
           <div
-            className="fm-usage-conn-header"
+            className="gm-usage-conn-header"
             key={header.key}
             data-usage-connection-header={header.key}
           >
@@ -372,10 +372,10 @@ function UsageConnectionForm({
           </Button>
         </div>
       </fieldset>
-      <span className="fm-usage-conn-hint">{m.settingsUsageConnectionSaveLine()}</span>
-      <span className="fm-usage-conn-hint">{here(m.settingsUsageConnectionEmailLine())}</span>
+      <span className="gm-usage-conn-hint">{m.settingsUsageConnectionSaveLine()}</span>
+      <span className="gm-usage-conn-hint">{here(m.settingsUsageConnectionEmailLine())}</span>
       <SettingError error={problem} surface="usage-connection" />
-      <div className="fm-usage-conn-acts">
+      <div className="gm-usage-conn-acts">
         <Button type="submit" variant="primary" size="sm" disabled={saving || !endpoint.trim()}>
           {m.settingsUsageConnectionSave()}
         </Button>

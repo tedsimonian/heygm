@@ -115,7 +115,7 @@ export class TaskTagStore {
   /**
    * A task's words changed: every row the decision model set loses the
    * description revision it was judged at, so automatic tagging asks it
-   * again; a person's or the first mate's row is theirs and is left alone.
+   * again; a person's or the GM's row is theirs and is left alone.
    */
   forgetJudgments(taskId: string): void {
     if (!this.exists()) return;

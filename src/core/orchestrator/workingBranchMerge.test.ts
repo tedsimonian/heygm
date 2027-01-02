@@ -29,7 +29,7 @@ describe("a batch join measured from the working branch", () => {
       delivery: "queue-pr",
     });
     if (input.workingBranch) repos.configure("repo-meter", { workingBranch: input.workingBranch });
-    insertTask(tasks, { id: "task01", repoId: "repo-meter", branch: "fm/task-task01" });
+    insertTask(tasks, { id: "task01", repoId: "repo-meter", branch: "heygm/task-task01" });
     const enqueued: { base?: string }[] = [];
     const forge = {
       host: "github.com",
@@ -54,7 +54,7 @@ describe("a batch join measured from the working branch", () => {
       validateRange: async () => {},
     } as unknown as ChangeDeliveryOptions);
     const change = {
-      branch: "fm/task-task01",
+      branch: "heygm/task-task01",
       headSha: HEAD,
       number: 7,
       title: "fix: ship it",

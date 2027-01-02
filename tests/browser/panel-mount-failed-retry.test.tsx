@@ -5,12 +5,12 @@ import { openSize, openWindow } from "./window";
 
 /**
  * A panel mount that fails for no reason the host typed shows one plain line
- * and Retry, never the rejection's own text (INF-7113's approved plan,
+ * and Retry, never the rejection's own text (an approved plan,
  * Part 1). The text below is what Electron handed the preload for a refused
- * panel before the reason was typed (INF-7112's reproduction).
+ * panel before the reason was typed (an earlier task's reproduction).
  */
 const ELECTRON_REJECTION =
-  "Error invoking remote method 'inf:frames:mount': PanelMountError: This panel shows once HeyGM here and on the computer where your GM lives are on the same version.";
+  "Error invoking remote method 'gm:frames:mount': PanelMountError: This panel shows once HeyGM here and on the computer where your GM lives are on the same version.";
 
 test("a mount that fails for no typed reason shows one plain line, and Retry asks again", async () => {
   // The window may mount a panel more than once as it settles; each fails until Retry.

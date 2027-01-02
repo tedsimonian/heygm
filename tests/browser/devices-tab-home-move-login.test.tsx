@@ -1,5 +1,5 @@
 import { type DeviceView, deviceLabel } from "@shared/devices";
-import { KEEP_BOTH } from "@shared/firstMateRoles";
+import { KEEP_BOTH } from "@shared/gmRoles";
 import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
@@ -18,7 +18,7 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * The Ready list's one choice (the captain's answer to INF-13729's finding
+ * The Ready list's one choice (the person's answer to an earlier task's finding
  * 2: "one choice: Start the GM when Kun's Mac mini signs in, on by
  * default"; docs/devices.md, "The Ready list"): ticked, changed by Space,
  * sent with Move now, and left out for a computer that cannot set it.
@@ -39,14 +39,14 @@ const MINI: DeviceView = {
 
 test("Start the GM when that computer signs in is ticked, and the pick goes with Move now", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:list", [AIR, MINI]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("gm:devices:list", [AIR, MINI]);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", { state: "off", user: null, macs: [] });
   const label = deviceLabel(MINI);
   const ready = { deviceId: "mini", name: label, gaps: [] };
-  bridge.answer("inf:home-move:ready", { ...ready, canStartAtLogin: true });
-  bridge.answer("inf:home-move:start", { ok: true, text: "Moving." });
+  bridge.answer("gm:home-move:ready", { ...ready, canStartAtLogin: true });
+  bridge.answer("gm:home-move:start", { ok: true, text: "Moving." });
   await openSize();
   await openWindow(bridge);
   await openDevices();
@@ -70,7 +70,7 @@ test("Start the GM when that computer signs in is ticked, and the pick goes with
   );
   await userEvent.click(button(aside, m.settingsDevicesMoveNow()));
   await expect
-    .poll(() => bridge.requests("inf:home-move:start"))
+    .poll(() => bridge.requests("gm:home-move:start"))
     .toEqual([["mini", KEEP_BOTH, null, true]]);
 
   // Section: Space on the choice, the stop before Move now, clears it.
@@ -81,17 +81,15 @@ test("Start the GM when that computer signs in is ticked, and the pick goes with
   expect(choice.checked).toBe(false);
   await userEvent.click(button(aside, m.settingsDevicesMoveNow()));
   await expect
-    .poll(() => bridge.requests("inf:home-move:start").at(1))
+    .poll(() => bridge.requests("gm:home-move:start").at(1))
     .toEqual(["mini", KEEP_BOTH, null, false]);
 
   // Section: a computer that cannot set it is offered no choice, and the move carries none.
   await userEvent.click(button(aside, m.settingsDevicesMoveNotNow()));
   await gone('[data-home-move="mini"]');
-  bridge.answer("inf:home-move:ready", ready);
+  bridge.answer("gm:home-move:ready", ready);
   const without = await openList();
   expect(without.querySelector('input[type="checkbox"]')).toBeNull();
   await userEvent.click(button(without, m.settingsDevicesMoveNow()));
-  await expect
-    .poll(() => bridge.requests("inf:home-move:start").at(2))
-    .toEqual(["mini", KEEP_BOTH]);
+  await expect.poll(() => bridge.requests("gm:home-move:start").at(2)).toEqual(["mini", KEEP_BOTH]);
 });

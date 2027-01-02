@@ -29,16 +29,16 @@ const newFeatureRule = [
   "-once,",
   "+once**; a setup stays out only",
   "  for ",
-  "-every computer** (`docs/helper.md`,",
-  "+a named reason (`docs/principles.md`, `docs/helper.md`,",
+  "-every computer** (`docs/work-mode.md`,",
+  "+a named reason (`docs/principles.md`, `docs/work-mode.md`,",
   '  "A new feature").',
   "~",
   "",
 ].join("\n");
 const newFeatureBefore =
-  '- **A rule about what every computer keeps is written once, for every computer** (`docs/helper.md`, "A new feature").';
+  '- **A rule about what every computer keeps is written once, for every computer** (`docs/work-mode.md`, "A new feature").';
 const newFeatureAfter =
-  '- **A new feature works in every setup, and what every computer keeps is written once**; a setup stays out only for a named reason (`docs/principles.md`, `docs/helper.md`, "A new feature").';
+  '- **A new feature works in every setup, and what every computer keeps is written once**; a setup stays out only for a named reason (`docs/principles.md`, `docs/work-mode.md`, "A new feature").';
 // The same diff without --word-diff, which holds each side's lines exactly.
 const newFeatureLines = [
   ...newFeatureRule.split("\n").slice(0, 5),
@@ -55,7 +55,7 @@ const restoredRules = [
   "--- a/AGENTS.md",
   "+++ b/AGENTS.md",
   "@@ -35,0 +36,2 @@ Product vision and interaction model: `.claude/skills/heygm-design/readme.m",
-  "+- **Saved sessions and failures.** Nothing prunes a session (`docs/task-retention.md`). A provider-failed turn stays a `turn_failed` event, and `src/shared/authFailure.ts` alone classifies sign-in failures (`docs/firstmate-runaway-hardening.md`).",
+  "+- **Saved sessions and failures.** Nothing prunes a session (`docs/task-retention.md`). A provider-failed turn stays a `turn_failed` event, and `src/shared/authFailure.ts` alone classifies sign-in failures (`docs/gm-runaway-hardening.md`).",
   "~",
   "+- **Test rows.** Seed task rows through `seedTask`, never raw SQL (`docs/e2e-contracts.md`); a migration test that reverses a column a published view reads drops the views first (`docs/ui-plugins.md`).",
   "~",
@@ -171,13 +171,13 @@ describe("parsePorcelain", () => {
     expect(passage?.before.map(text)).toEqual([newFeatureBefore]);
     expect(passage?.after.map(text)).toEqual([newFeatureAfter]);
     expect(passage?.before.map(changed)).toEqual([
-      ["rule about", "once,", "every computer** (`docs/helper.md`,"],
+      ["rule about", "once,", "every computer** (`docs/work-mode.md`,"],
     ]);
     expect(passage?.after.map(changed)).toEqual([
       [
         "new feature works in every setup, and",
         "once**; a setup stays out only",
-        "a named reason (`docs/principles.md`, `docs/helper.md`,",
+        "a named reason (`docs/principles.md`, `docs/work-mode.md`,",
       ],
     ]);
   });

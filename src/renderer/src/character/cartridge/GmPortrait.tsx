@@ -14,7 +14,7 @@ export function GmPortrait({
   lit?: number;
 }) {
   return (
-    <div className="fm-gm-portrait" aria-hidden="true" style={{ width }}>
+    <div className="gm-gm-portrait" aria-hidden="true" style={{ width }}>
       <img src={art} width={width} height={Math.round(width / CONSOLE_SHAPE)} alt="" />
       <svg
         aria-hidden="true"

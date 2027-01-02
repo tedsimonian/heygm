@@ -83,18 +83,18 @@ export function singleCommandWords(line: string): string[] | undefined {
 /**
  * Whether a command line is exactly one of the app's task commands that
  * serve its own tools, or the integrations command, named bare: a path
- * could name a program the crewmate wrote under the same name. The
+ * could name a program the helper wrote under the same name. The
  * integrations command passes because the one consent check applies the
- * crew's mode to each outside write it asks (docs/action-gate.md, step 3).
- * `shell` is false for a line a crewmate's command tool carries, which runs
- * no program (`crewCommandTool.ts`).
+ * studio's mode to each outside write it asks (docs/action-gate.md, step 3).
+ * `shell` is false for a line a helper's command tool carries, which runs
+ * no program (`studioCommandTool.ts`).
  */
 export function runsAppCommand(line: string, shell = true): boolean {
   const words = singleCommandWords(line.trim());
   const program = words?.[0];
   if (!words || !program || /[\\/]/.test(program)) return false;
   if (ownTaskCommand(program) === INTEGRATIONS_COMMAND) return true;
-  // No shell holds the reader's command: there the name could only be a program the crewmate wrote.
+  // No shell holds the reader's command: there the name could only be a program the helper wrote.
   if (shell && ownTaskCommand(program) === APP_AXI_COMMAND) return false;
   return bridgedToolFromShellCommand(words.join(" ")) !== undefined;
 }
@@ -123,7 +123,7 @@ const CLAUDE_EDITS: Record<string, string> = {
 const CLAUDE_APP_PREFIX = `mcp__${CLAUDE_SEAT_TOOL_SERVER}__`;
 
 /**
- * A crewmate's command tool (`crewCommandTool.ts`): it carries a shell line,
+ * A helper's command tool (`studioCommandTool.ts`): it carries a shell line,
  * which passes as that line would in the shell.
  */
 const CLAUDE_APP_COMMAND = `${CLAUDE_APP_PREFIX}${APP_COMMAND_TOOL_NAME}`;
@@ -253,7 +253,7 @@ function cutInput(whole: string): string {
 /**
  * The input a call's key is made from: Claude's shell call less its
  * `description`, the model's own words for the command, so the same command
- * said another way is still the call the captain said yes to.
+ * said another way is still the call the person said yes to.
  */
 function keyedInput(runtime: GateRuntime, tool: string, input: unknown): unknown {
   if (runtime !== "claude" || tool !== "Bash" || typeof input !== "object" || input === null)

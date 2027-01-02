@@ -7,8 +7,8 @@ import {
   askedWords,
 } from "./askedWords";
 
-// INF-1610 and the captain's "the UI showing the captain's ask should be
-// thoughtful about long messages": the line shows the message without added quotation marks (INF-1958), runs a long
+// An earlier task and the person's "the UI showing the person's ask should be
+// thoughtful about long messages": the line shows the message without added quotation marks, runs a long
 // one's paragraphs together while folded and keeps them when opened.
 const message =
   "did something change about how we order the cards in the stack?\n\nif it is a regression, please fix it,\nbut keep the minimize behavior as it is.";
@@ -16,11 +16,11 @@ const at = new Date(2026, 9, 1, 13, 3).getTime();
 const time = new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 
 describe("askedWords", () => {
-  it("labels the line with when the captain sent the message", () => {
+  it("labels the line with when the person sent the message", () => {
     expect(askedLabel({ at }, at + 60 * 60_000)).toBe(`You asked · ${time}`);
   });
 
-  // INF-2326: the line says where the work came from - the captain's message,
+  // The line says where the work came from - the person's message,
   // a message aimed at that work alone, their click, or an automation named
   // without a bubble - and how many tasks away, or the nearest task by key.
   it("labels each kind of origin, with the tasks it sits behind", () => {
@@ -30,7 +30,7 @@ describe("askedWords", () => {
       `You said · ${time} · through 1 task`,
     );
     expect(askedLabel({ at, kind: "chose" }, later)).toBe(`You chose · ${time}`);
-    // INF-2744: a click names the card it was on.
+    // A click names the card it was on.
     expect(askedLabel({ at, kind: "chose", card: "Merge the meter fix" }, later)).toBe(
       `You chose on “Merge the meter fix” · ${time}`,
     );
@@ -40,10 +40,10 @@ describe("askedWords", () => {
       `You replied on “Release notes draft is ready” · ${time}`,
     );
     expect(askedLabel({ at, kind: "automation" }, later)).toBe(`Run by an automation · ${time}`);
-    expect(askedLabel({ at, kind: "from", key: "INF-2081" }, later)).toBe("From INF-2081");
+    expect(askedLabel({ at, kind: "from", key: "HGM-2081" }, later)).toBe("From HGM-2081");
   });
 
-  it("keeps only the captain's own words in the bubble, a click's button words first", () => {
+  it("keeps only the person's own words in the bubble, a click's button words first", () => {
     expect(askedInBubble({ kind: "automation" })).toBe(false);
     expect(askedInBubble({ kind: "from" })).toBe(false);
     expect(askedInBubble({ kind: "chose" })).toBe(true);

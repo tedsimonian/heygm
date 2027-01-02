@@ -43,8 +43,8 @@ export const COLOR_TOKENS: readonly ColorToken[] = [
   { name: "--warn-dim", dark: "rgba(255, 200, 61, 0.14)", light: "rgba(138, 90, 0, 0.12)" },
   { name: "--danger", dark: "#ffb0a3", light: "#b3261a" },
   { name: "--danger-dim", dark: "rgba(255, 176, 163, 0.14)", light: "rgba(179, 38, 26, 0.1)" },
-  { name: "--captain", dark: "#e0b8f0", light: "#7a3f96" },
-  { name: "--captain-dim", dark: "rgba(224, 184, 240, 0.14)", light: "rgba(122, 63, 150, 0.1)" },
+  { name: "--person", dark: "#e0b8f0", light: "#7a3f96" },
+  { name: "--person-dim", dark: "rgba(224, 184, 240, 0.14)", light: "rgba(122, 63, 150, 0.1)" },
   { name: "--idle", dark: "#8d8494", light: "#8f8492" },
   { name: "--slot-premium", dark: "#ff9dab", light: "#b83a56" },
   { name: "--slot-high", dark: "#ffc83d", light: "#9a6500" },
@@ -107,15 +107,15 @@ export const ACCENT_TOKENS: readonly string[] = [
   "--hot",
   "--hot-dim",
   "--hot-glow",
-  "--captain",
-  "--captain-dim",
+  "--person",
+  "--person-dim",
 ];
 
 /** The accent family a token belongs to, for the one-accent count. */
 export function accentFamilyOf(token: string): string | undefined {
   if (token.startsWith("--accent")) return "accent";
   if (token.startsWith("--hot")) return "hot";
-  if (token.startsWith("--captain")) return "captain";
+  if (token.startsWith("--person")) return "person";
   return undefined;
 }
 

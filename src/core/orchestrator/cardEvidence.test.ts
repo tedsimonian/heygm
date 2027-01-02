@@ -30,12 +30,12 @@ const decision = {
  * observation beside it, read back through the store's typed reader.
  */
 describe("CardService evidence", () => {
-  // INF-1879: only the question's explicit way out ends it, never its presentation-only corner.
-  // INF-3108: that way out is the app's Decline, kept as the captain's answer through the choice path.
-  it("records the question's Decline, not its presentation-only corner, as the captain's answer", () => {
+  // Only the question's explicit way out ends it, never its presentation-only corner.
+  // That way out is the app's Decline, kept as the person's answer through the choice path.
+  it("records the question's Decline, not its presentation-only corner, as the person's answer", () => {
     const { tasks, cardStore, make } = setup();
     const cards = make();
-    const id = cards.addFirstmateCard({ ...decision, id: "card-fm-launch-review" });
+    const id = cards.addGmCard({ ...decision, id: "card-gm-launch-review" });
     const question = tasks.capture.fileDecision({
       id: "launch-review",
       title: decision.title,
@@ -52,7 +52,7 @@ describe("CardService evidence", () => {
       expect(tasks.get(question.id)).toMatchObject({ status: "done", closedReason: "answered" });
       expect(only(cardStore, id, "action")).toEqual([
         expect.objectContaining({
-          actor: "captain",
+          actor: "person",
           payload: expect.objectContaining({
             actionId: DECLINE_ACTION_ID,
             recognized: true,
@@ -90,25 +90,25 @@ describe("CardService evidence", () => {
     const { tasks, cardStore, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const id = cards.emitCrewmateCard("t1", decision, "m");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    const id = cards.emitHelperCard("t1", decision, "m");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     const first = cards.shown(id) as Card;
 
     // The author revises while its old version is still on the stage.
-    cards.emitCrewmateCard("t1", { ...decision, id, title: "Which way now?" }, "m");
+    cards.emitHelperCard("t1", { ...decision, id, title: "Which way now?" }, "m");
     const head = cards.get(id) as Card;
     expect(head.offerId).not.toBe(first.offerId);
     expect(head.lifecycleId).toBe(first.lifecycleId);
     expect(cards.shown(id)?.offerId).toBe(first.offerId);
 
-    // The captain chooses from what he sees.
-    cards.resolve(first, "right", "right", undefined, "captain", {
+    // The person chooses from what he sees.
+    cards.resolve(first, "right", "right", undefined, "person", {
       source: "chrome",
       submission: { id: "gesture-0001", offerId: first.offerId, lifecycleId: first.lifecycleId },
     });
     const [action] = only(cardStore, id, "action");
     expect(action).toMatchObject({
-      actor: "captain",
+      actor: "person",
       source: "chrome",
       offerId: first.offerId,
       interactionId: "gesture-0001",
@@ -147,11 +147,11 @@ describe("CardService evidence", () => {
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
     const ids = ["a", "b", "c", "d"].map((suffix) =>
-      cards.addFirstmateCard({ ...decision, id: `fm-${suffix}`, taskId: "t1" }),
+      cards.addGmCard({ ...decision, id: `gm-${suffix}`, taskId: "t1" }),
     );
     const [mismatched, legacy, malformed, blank] = ids as [string, string, string, string];
     const resolve = (id: string, submission?: unknown) =>
-      cards.resolve(cards.shown(id) as Card, "left", "left", undefined, "captain", {
+      cards.resolve(cards.shown(id) as Card, "left", "left", undefined, "person", {
         source: "chrome",
         ...(submission !== undefined ? { submission } : {}),
       });
@@ -171,7 +171,7 @@ describe("CardService evidence", () => {
     expect(only(cardStore, legacy, "action")[0]?.payload.interactionSource).toBe("host");
   });
 
-  // INF-4175: a choice's record could not tell a click from a key, so how an
+  // A choice's record could not tell a click from a key, so how an
   // unclicked Start was pressed stayed unknown. The press keeps what the
   // shell said pressed it; an input it cannot read is left out, never a
   // reason to doubt the rest of the press.
@@ -180,11 +180,11 @@ describe("CardService evidence", () => {
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
     const [keyed, unreadable, unsaid] = ["key", "odd", "none"].map((suffix) =>
-      cards.addFirstmateCard({ ...decision, id: `fm-input-${suffix}`, taskId: "t1" }),
+      cards.addGmCard({ ...decision, id: `gm-input-${suffix}`, taskId: "t1" }),
     ) as [string, string, string];
     const press = (id: string, input?: unknown) => {
       const shown = cards.shown(id) as Card;
-      cards.resolve(shown, "right", "right", undefined, "captain", {
+      cards.resolve(shown, "right", "right", undefined, "person", {
         source: "chrome",
         submission: {
           id: `gesture-${id}`,
@@ -220,12 +220,12 @@ describe("CardService evidence", () => {
       cards = make();
     };
     const emit = (title: string, actions = decision.actions) =>
-      cards.emitCrewmateCard("t1", { ...decision, id: "preview", title, actions }, "Build it");
+      cards.emitHelperCard("t1", { ...decision, id: "preview", title, actions }, "Build it");
     const turn = () => {
       const facts: ReportSortFacts = {
         threadAwaitingAuthor: cards.threadAwaitingAuthor("t1"),
         decisionCardOpen: false,
-        captainGateOwed: false,
+        personGateOwed: false,
         filedFollowups: false,
         jobsRunning: false,
         deliverable: false,
@@ -239,10 +239,10 @@ describe("CardService evidence", () => {
       return { report: sortReport(facts), idle: idleTurn(facts) };
     };
     const id = emit("Preview");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
-    cards.addMessage(id, "captain", "build it");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
+    cards.addMessage(id, "person", "build it");
     expect(cards.threadAwaitingAuthor("t1")).toBe(true);
-    cards.close(id, { kind: "crewmate", taskId: "t1" }, "recover settings");
+    cards.close(id, { kind: "helper", taskId: "t1" }, "recover settings");
     expect(cardStore.awaitingAuthor(id)).toBe(false);
     emit("Recovered settings");
     expect(cards.threadAwaitingAuthor("t1")).toBe(false);
@@ -250,9 +250,9 @@ describe("CardService evidence", () => {
     expect(cards.threadAwaitingAuthor("t1")).toBe(false);
     const shown = cards.shown(id) as Card;
     const answers = [{ name: "capacity", values: ["8/12/20"], changed: true }];
-    cards.resolve(shown, "right", "right", answers, "captain", { source: "chrome" });
+    cards.resolve(shown, "right", "right", answers, "person", { source: "chrome" });
     emit("Captured", []);
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     restart();
     expect(cards.threadAwaitingAuthor("t1")).toBe(false);
     expect(turn()).toMatchObject({ report: { rule: "stopped", wake: true }, idle: "nobody" });
@@ -260,13 +260,13 @@ describe("CardService evidence", () => {
     expect(only(cardStore, id, "action")[0]?.payload).toMatchObject({ answers });
 
     // A genuine new reply survives restart. An unrelated note is no answer.
-    const change = cards.addMessage(id, "captain", "change the capacity");
-    cards.emitCrewmateCard(
+    const change = cards.addMessage(id, "person", "change the capacity");
+    cards.emitHelperCard(
       "t1",
       { title: "Other note", body: "Unrelated.", actions: [] },
       "Build it",
     );
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     restart();
     expect(cards.get(id)?.awaiting).toBe("answer");
     expect(cards.threadAwaitingAuthor("t1")).toBe(true);
@@ -274,36 +274,36 @@ describe("CardService evidence", () => {
       report: { rule: "thread-unanswered", wake: false },
       idle: "thread",
     });
-    cards.replyFromCrewmate("t1", {
+    cards.replyFromHelper("t1", {
       cardId: id,
       text: "Capacity corrected.",
       answersMessage: change.id,
     });
     expect(cards.get(id)?.awaiting).toBe("close-out");
     expect(cards.threadAwaitingAuthor("t1")).toBe(false);
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(cards.shown(id)?.awaiting).toBeUndefined();
     db.close();
   });
 
-  it("does not manufacture a Firstmate thread answer for a reopened lifecycle", () => {
+  it("does not manufacture a GM thread answer for a reopened lifecycle", () => {
     const { make, cardStore } = setup();
     const cards = make();
-    const id = cards.addFirstmateCard({ ...decision, id: "fm-preview" });
-    cards.addMessage(id, "captain", "build it");
-    cards.close(id, { kind: "firstmate" }, "withdraw");
-    cards.addFirstmateCard({ ...decision, id: "fm-preview" });
+    const id = cards.addGmCard({ ...decision, id: "gm-preview" });
+    cards.addMessage(id, "person", "build it");
+    cards.close(id, { kind: "gm" }, "withdraw");
+    cards.addGmCard({ ...decision, id: "gm-preview" });
     // Nothing was written, so it reports none (answer delivery reads this).
-    expect(cards.recordFirstmateThreadAnswer(id, "Unrelated close-out.")).toBe(false);
+    expect(cards.recordGmThreadAnswer(id, "Unrelated close-out.")).toBe(false);
     expect(cardStore.messages(id).map((message) => message.text)).toEqual(["build it"]);
-    cards.addMessage(id, "captain", "new question");
-    expect(cards.recordFirstmateThreadAnswer(id, "Current line.")).toBe(true);
+    cards.addMessage(id, "person", "new question");
+    expect(cards.recordGmThreadAnswer(id, "Current line.")).toBe(true);
     expect(cardStore.messages(id).at(-1)?.text).toBe("Current line.");
     // The closing words name no message, so the question still waits.
     expect(cardStore.awaitingAuthor(id)).toBe(true);
   });
 
-  it("says who owes each thread an answer from the current lifecycle, across reopen, close and restart (FI3-359)", () => {
+  it("says who owes each thread an answer from the current lifecycle, across reopen, close and restart", () => {
     const directory = scratchDir("heygm-thread-owed-");
     let { db, tasks, make } = setup(openDatabase(directory));
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
@@ -318,54 +318,54 @@ describe("CardService evidence", () => {
       Object.fromEntries(
         cards.threadActivitySince(0).map((entry) => [entry.card.id, [entry.last.who, entry.owed]]),
       );
-    const preview = cards.emitCrewmateCard("t1", { ...decision, id: "preview" }, "Build it");
-    cards.addMessage(preview, "captain", "build it");
-    expect(owed()).toEqual({ [preview]: ["captain", "author"] });
-    // Withdrawn and raised again under its id: the captain still wrote last,
+    const preview = cards.emitHelperCard("t1", { ...decision, id: "preview" }, "Build it");
+    cards.addMessage(preview, "person", "build it");
+    expect(owed()).toEqual({ [preview]: ["person", "author"] });
+    // Withdrawn and raised again under its id: the person still wrote last,
     // and the new lifecycle owes him nothing, before a restart and after it.
-    cards.close(preview, { kind: "crewmate", taskId: "t1" }, "recover settings");
-    expect(owed()).toEqual({ [preview]: ["captain", "closed"] });
-    cards.emitCrewmateCard("t1", { ...decision, id: "preview", title: "Kept" }, "Build it");
-    expect(owed()).toEqual({ [preview]: ["captain", "none"] });
+    cards.close(preview, { kind: "helper", taskId: "t1" }, "recover settings");
+    expect(owed()).toEqual({ [preview]: ["person", "closed"] });
+    cards.emitHelperCard("t1", { ...decision, id: "preview", title: "Kept" }, "Build it");
+    expect(owed()).toEqual({ [preview]: ["person", "none"] });
     restart();
-    expect(owed()).toEqual({ [preview]: ["captain", "none"] });
+    expect(owed()).toEqual({ [preview]: ["person", "none"] });
 
     // A genuine reply is owed across a restart, until the author answers.
-    const question = cards.emitCrewmateCard(
+    const question = cards.emitHelperCard(
       "t1",
       { title: "Which retry?", body: "<p>Keep it?</p>", actions: [] },
       "Build it",
     );
-    const keep = cards.addMessage(question, "captain", "keep it?");
+    const keep = cards.addMessage(question, "person", "keep it?");
     restart();
-    expect(owed()[question]).toEqual(["captain", "author"]);
-    cards.replyFromCrewmate("t1", { cardId: question, text: "Kept it.", answersMessage: keep.id });
-    expect(owed()[question]).toEqual(["crewmate", "none"]);
+    expect(owed()[question]).toEqual(["person", "author"]);
+    cards.replyFromHelper("t1", { cardId: question, text: "Kept it.", answersMessage: keep.id });
+    expect(owed()[question]).toEqual(["helper", "none"]);
 
-    // The Firstmate answers its own card, and a note its done task kept.
-    const note = cards.emitCrewmateCard(
+    // The GM answers its own card, and a note its done task kept.
+    const note = cards.emitHelperCard(
       "t2",
       { title: "Shipped", body: "<p>It is out.</p>", actions: [] },
       "Ship it",
     );
     tasks.close("t2", { status: "done", reason: "merged", actor: "host" });
-    cards.addMessage(note, "captain", "which version?");
-    const own = cards.addFirstmateCard({ ...decision, id: "fm-pick" });
-    cards.addMessage(own, "captain", "why right?");
+    cards.addMessage(note, "person", "which version?");
+    const own = cards.addGmCard({ ...decision, id: "gm-pick" });
+    cards.addMessage(own, "person", "why right?");
     expect(owed()).toMatchObject({
-      [note]: ["captain", "firstmate"],
-      [own]: ["captain", "firstmate"],
+      [note]: ["person", "gm"],
+      [own]: ["person", "gm"],
     });
-    cards.resolve(cards.shown(own) as Card, "right", "right", undefined, "captain", {
+    cards.resolve(cards.shown(own) as Card, "right", "right", undefined, "person", {
       source: "chrome",
     });
-    expect(owed()[own]).toEqual(["captain", "closed"]);
+    expect(owed()[own]).toEqual(["person", "closed"]);
     restart();
     expect(owed()).toEqual({
-      [preview]: ["captain", "none"],
-      [question]: ["crewmate", "none"],
-      [note]: ["captain", "firstmate"],
-      [own]: ["captain", "closed"],
+      [preview]: ["person", "none"],
+      [question]: ["helper", "none"],
+      [note]: ["person", "gm"],
+      [own]: ["person", "closed"],
     });
     db.close();
   });
@@ -374,17 +374,17 @@ describe("CardService evidence", () => {
     const { tasks, cardStore, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     let cards = make();
-    const id = cards.addFirstmateCard({ ...decision, id: "fm-pick", taskId: "t1" });
+    const id = cards.addGmCard({ ...decision, id: "gm-pick", taskId: "t1" });
     const answers = [{ name: "scope", values: ["all"], changed: true }];
     const first = cards.shown(id) as Card;
-    cards.resolve(first, "right", "right", answers, "captain", {
+    cards.resolve(first, "right", "right", answers, "person", {
       source: "chrome",
       submission: { id: "gesture-0006", offerId: first.offerId },
     });
 
-    // The same id comes back, as a note after the choice (INF-1389
+    // The same id comes back, as a note after the choice (an earlier task
     // friction 1): a new lifecycle linked to the one before.
-    cards.addFirstmateCard({ ...decision, actions: [], id: "fm-pick", taskId: "t1" });
+    cards.addGmCard({ ...decision, actions: [], id: "gm-pick", taskId: "t1" });
     const second = cards.shown(id) as Card;
     expect(second.lifecycleId).not.toBe(first.lifecycleId);
     const opened = only(cardStore, id, "availability").find(
@@ -412,25 +412,25 @@ describe("CardService evidence", () => {
     });
   });
 
-  // INF-2794: a note leaves on the captain's Got it, a recorded choice, never an exit.
+  // A note leaves on the person's Got it, a recorded choice, never an exit.
   it("tells a Got it, a withdrawal, a take-down, a retirement and a duplicate apart", () => {
     const { tasks, cardStore, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     seedTask(tasks, { id: "t2", title: "Other", status: "idle" });
     const cards = make();
-    const dismissed = cards.addFirstmateCard({
+    const dismissed = cards.addGmCard({
       ...decision,
       actions: [],
-      id: "fm-d",
+      id: "gm-d",
       taskId: "t1",
     });
-    const withdrawn = cards.addFirstmateCard({ ...decision, id: "fm-w", taskId: "t1" });
-    const duplicate = cards.addFirstmateCard({ ...decision, id: "fm-dup", taskId: "t1" });
+    const withdrawn = cards.addGmCard({ ...decision, id: "gm-w", taskId: "t1" });
+    const duplicate = cards.addGmCard({ ...decision, id: "gm-dup", taskId: "t1" });
     cards.hostCards.addAuthDecisionCard("card-auth-x", "Codex", "Sign in again.");
-    const retired = cards.emitCrewmateCard("t2", decision, "m");
+    const retired = cards.emitHelperCard("t2", decision, "m");
 
     cards.pressNote(cards.shown(dismissed) as Card, { id: "gesture-0007" });
-    cards.close(withdrawn, { kind: "firstmate" }, "obsolete now");
+    cards.close(withdrawn, { kind: "gm" }, "obsolete now");
     cards.hostCards.clearAuthDecisionCard("card-auth-x");
     cards.flagDuplicate({ cardId: duplicate, duplicateOf: dismissed, note: "same ask" });
     cards.retireTaskCards("t2", "merged");
@@ -441,14 +441,14 @@ describe("CardService evidence", () => {
     };
     expect(only(cardStore, dismissed, "exit")).toEqual([]);
     expect(only(cardStore, dismissed, "action")[0]).toMatchObject({
-      actor: "captain",
+      actor: "person",
       source: "chrome",
       interactionId: "gesture-0007",
       payload: { actionId: NOTE_DONE_ACTION_ID, label: NOTE_GOT_IT_LABEL, closes: true },
     });
-    expect(exit(withdrawn)).toEqual(["firstmate", "tool", "author-withdrawal", "obsolete now"]);
+    expect(exit(withdrawn)).toEqual(["gm", "tool", "author-withdrawal", "obsolete now"]);
     expect(exit("card-auth-x")).toEqual(["host", "host", "host-withdrawal", "recovered"]);
-    expect(exit(duplicate)).toEqual(["firstmate", "tool", "duplicate", "same ask"]);
+    expect(exit(duplicate)).toEqual(["gm", "tool", "duplicate", "same ask"]);
     expect(exit(retired)).toEqual(["host", "host", "task-retired", "merged"]);
     for (const id of [withdrawn, "card-auth-x", duplicate, retired]) {
       expect(kinds(cardStore, id)).not.toContain("action");
@@ -460,25 +460,25 @@ describe("CardService evidence", () => {
     const { tasks, cardStore, make } = setup(undefined, () => clock);
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const chosen = cards.addFirstmateCard({ ...decision, id: "fm-c", taskId: "t1" });
+    const chosen = cards.addGmCard({ ...decision, id: "gm-c", taskId: "t1" });
     clock += 10;
-    const dismissed = cards.addFirstmateCard({
+    const dismissed = cards.addGmCard({
       ...decision,
       actions: [],
-      id: "fm-d",
+      id: "gm-d",
       taskId: "t1",
     });
     clock += 10;
-    const withdrawn = cards.addFirstmateCard({ ...decision, id: "fm-w", taskId: "t1" });
+    const withdrawn = cards.addGmCard({ ...decision, id: "gm-w", taskId: "t1" });
     clock += 10;
-    const open = cards.addFirstmateCard({ ...decision, id: "fm-o", taskId: "t1" });
+    const open = cards.addGmCard({ ...decision, id: "gm-o", taskId: "t1" });
     clock += 10;
-    // INF-500: what CardActions.act hands over when the body's own script chose.
-    const scripted = cards.addFirstmateCard({ ...decision, id: "fm-s", taskId: "t1" });
+    // What CardActions.act hands over when the body's own script chose.
+    const scripted = cards.addGmCard({ ...decision, id: "gm-s", taskId: "t1" });
     cards.resolve(cards.shown(chosen) as Card, "right", "right");
     cards.pressNote(cards.shown(dismissed) as Card);
-    cards.close(withdrawn, { kind: "firstmate" }, "obsolete now");
-    cards.resolve(cards.shown(scripted) as Card, "left", "left", undefined, "firstmate", {
+    cards.close(withdrawn, { kind: "gm" }, "obsolete now");
+    cards.resolve(cards.shown(scripted) as Card, "left", "left", undefined, "gm", {
       source: "frame",
     });
 
@@ -499,7 +499,7 @@ describe("CardService evidence", () => {
     const { tasks, cardStore, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const id = cards.addFirstmateCard({ ...decision, id: "fm-x" });
+    const id = cards.addGmCard({ ...decision, id: "gm-x" });
     expect(cardStore.forTask("t1")).toEqual([]);
     expect(cardStore.forTask("t1", [id, "purged-card"]).map((row) => row.id)).toEqual([id]);
   });
@@ -507,17 +507,17 @@ describe("CardService evidence", () => {
   it("mints a new offer only when what a card shows changes", () => {
     const { cardStore, make } = setup();
     const cards = make();
-    const quiet = (body: string) => cards.hostCards.addFirstmateQuietCard(body);
+    const quiet = (body: string) => cards.hostCards.addGmQuietCard(body);
     quiet("<p>Nothing for a while.</p>");
     quiet("<p>Nothing for a while.</p>");
     quiet("<p>Still nothing.</p>");
-    const offers = only(cardStore, "card-fm-quiet", "offer");
+    const offers = only(cardStore, "card-gm-quiet", "offer");
     expect(offers.map((offer) => [offer.payload.basis, offer.payload.body])).toEqual([
       ["put", "<p>Nothing for a while.</p>"],
       ["put", "<p>Still nothing.</p>"],
     ]);
     // One lifecycle throughout: a re-raise over an open card revises it.
-    expect(new Set(cardStore.observations("card-fm-quiet").map((o) => o.lifecycleId)).size).toBe(1);
+    expect(new Set(cardStore.observations("card-gm-quiet").map((o) => o.lifecycleId)).size).toBe(1);
   });
 
   it("reopens the row of a host card raised again, so the stack and the row agree", () => {
@@ -536,19 +536,19 @@ describe("CardService evidence", () => {
     const { tasks, cardStore, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const id = cards.addFirstmateCard({ ...decision, taskId: "t1" });
+    const id = cards.addGmCard({ ...decision, taskId: "t1" });
     const shown = cards.shown(id) as Card;
-    const message = cards.addMessage(id, "captain", "Why left?", {
+    const message = cards.addMessage(id, "person", "Why left?", {
       id: "gesture-0008",
       offerId: shown.offerId,
     });
     const [ref] = only(cardStore, id, "message_ref");
     expect(ref).toMatchObject({
-      actor: "captain",
+      actor: "person",
       source: "thread",
       offerId: shown.offerId,
       messageId: message.id,
-      payload: { messageId: message.id, who: "captain", display: { fidelity: "matched" } },
+      payload: { messageId: message.id, who: "person", display: { fidelity: "matched" } },
     });
     // The words stay in the thread, never copied into the evidence.
     expect(JSON.stringify(ref)).not.toContain("Why left?");
@@ -562,12 +562,12 @@ describe("CardService evidence", () => {
   it("commits nothing and moves nothing when the record cannot be written", () => {
     const { cardStore, make } = setup();
     const cards = make();
-    const id = cards.addFirstmateCard(decision);
+    const id = cards.addGmCard(decision);
     const spy = vi.spyOn(cardStore, "observe").mockImplementation(() => {
       throw new Error("disk full");
     });
     expect(() =>
-      cards.resolve(cards.shown(id) as Card, "left", "left", undefined, "captain"),
+      cards.resolve(cards.shown(id) as Card, "left", "left", undefined, "person"),
     ).toThrow("disk full");
     spy.mockRestore();
     // No phantom resolution: the card is still up, and its row still open.
@@ -579,41 +579,41 @@ describe("CardService evidence", () => {
   it("seeds a card written before the capture as a snapshot whose start is unknown", () => {
     const { cardStore, make } = setup();
     cardStore.upsert({
-      id: "card-fm-old",
-      author: "firstmate",
+      id: "card-gm-old",
+      author: "gm",
       priority: 30,
       title: "From before",
-      meta: "firstmate",
+      meta: "gm",
       body: "<p>Old.</p>",
       actions: [{ id: "go", label: "Go", default: true }],
       status: "ready",
       createdAt: 1,
     });
     make();
-    const [offer] = only(cardStore, "card-fm-old", "offer");
+    const [offer] = only(cardStore, "card-gm-old", "offer");
     expect(offer).toMatchObject({ actor: "host", source: "restore" });
     expect(offer?.payload.basis).toBe("legacy-initial-snapshot");
-    expect(only(cardStore, "card-fm-old", "availability")[0]?.payload).toMatchObject({
+    expect(only(cardStore, "card-gm-old", "availability")[0]?.payload).toMatchObject({
       state: "available",
       cause: "restore",
       lifecycle: "legacy-initial-snapshot",
     });
     // A second boot resumes it.
     make();
-    expect(cardStore.observations("card-fm-old")).toHaveLength(2);
+    expect(cardStore.observations("card-gm-old")).toHaveLength(2);
   });
 
   it("keeps the evidence when a task completes and removes it only with an explicit purge", () => {
     const { tasks, cardStore, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const id = cards.emitCrewmateCard("t1", decision, "m");
+    const id = cards.emitHelperCard("t1", decision, "m");
     cards.retireTaskCards("t1", "merged");
     expect(cardStore.observations(id).length).toBeGreaterThan(0);
 
-    const taskless = cards.addFirstmateCard({ ...decision, actions: [], id: "fm-free" });
+    const taskless = cards.addGmCard({ ...decision, actions: [], id: "gm-free" });
     cards.pressNote(cards.shown(taskless) as Card);
-    const open = cards.addFirstmateCard({ ...decision, id: "fm-open" });
+    const open = cards.addGmCard({ ...decision, id: "gm-open" });
     cards.purgeTask("t1");
     cards.purgeEvidence([taskless, open]);
     expect(cardStore.observations(id)).toEqual([]);
@@ -623,7 +623,7 @@ describe("CardService evidence", () => {
   });
 });
 
-describe("CardService what changed since the captain looked", () => {
+describe("CardService what changed since the person looked", () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
@@ -647,22 +647,22 @@ describe("CardService what changed since the captain looked", () => {
     let clock = 1000;
     const { cardStore, make } = setup(openInMemoryDatabase(), () => clock);
     const cards = make();
-    const id = cards.addFirstmateCard(note(v1));
-    // Never seen: a card revised before the captain saw it is simply new.
+    const id = cards.addGmCard(note(v1));
+    // Never seen: a card revised before the person saw it is simply new.
     clock = 2000;
-    cards.addFirstmateCard(note(v2));
+    cards.addGmCard(note(v2));
     expect(shown(cards, id).changes).toBeUndefined();
 
     cards.seen(id, shown(cards, id).offerId as string);
     clock = 3000;
-    cards.addFirstmateCard(note(v3));
+    cards.addGmCard(note(v3));
     expect(shown(cards, id).changes).toMatchObject({ at: 3000, added: 1, removed: 0 });
 
-    // A second revision while the captain is away is marked from the same
+    // A second revision while the person is away is marked from the same
     // version: both changes, one line.
     clock = 4000;
     const v4 = v3.replace("Await the queue", "Await the job queue");
-    cards.addFirstmateCard(note(v4));
+    cards.addGmCard(note(v4));
     const accumulated = shown(cards, id);
     expect(accumulated.changes).toMatchObject({ at: 4000, added: 2, removed: 1 });
     expect(
@@ -675,77 +675,77 @@ describe("CardService what changed since the captain looked", () => {
     expect(cardStore.observations(id).filter((o) => o.kind === "seen")).toHaveLength(2);
     // ...which is compared with what was seen last.
     clock = 5000;
-    cards.addFirstmateCard(note(v4.replace("<p>Mocking the clock also fixes the retry.</p>", "")));
+    cards.addGmCard(note(v4.replace("<p>Mocking the clock also fixes the retry.</p>", "")));
     expect(shown(cards, id).changes).toMatchObject({ at: 5000, added: 0, removed: 1, marks: [] });
   });
 
   it("records a look once per version and ignores one about a version no longer shown", () => {
     const { cardStore, make } = setup();
     const cards = make();
-    const id = cards.addFirstmateCard(note(v1));
+    const id = cards.addGmCard(note(v1));
     const first = shown(cards, id).offerId as string;
     cards.seen(id, first);
     cards.seen(id, first);
-    cards.addFirstmateCard(note(v2));
+    cards.addGmCard(note(v2));
     // A late report about the replaced version is stale.
     cards.seen(id, first);
     cards.seen("card-gone", first);
     const looks = cardStore.observations(id).filter((o) => o.kind === "seen");
     expect(looks.map((look) => [look.offerId, look.actor, look.source])).toEqual([
-      [first, "captain", "stage"],
+      [first, "person", "stage"],
     ]);
     expect(shown(cards, id).changes).toMatchObject({ added: 1, removed: 1 });
   });
 
-  it("marks a crewmate's revision only when it reaches the stage at the close-out", () => {
+  it("marks a helper's revision only when it reaches the stage at the close-out", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const id = cards.emitCrewmateCard("t1", { ...note(v1), id: undefined }, "m");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    const id = cards.emitHelperCard("t1", { ...note(v1), id: undefined }, "m");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     cards.seen(id, shown(cards, id).offerId as string);
-    cards.emitCrewmateCard("t1", { ...note(v3), id }, "m");
+    cards.emitHelperCard("t1", { ...note(v3), id }, "m");
     // The stage still shows the version seen: nothing has changed on it.
     expect(shown(cards, id).body).toBe(v1);
     expect(shown(cards, id).changes).toBeUndefined();
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(shown(cards, id).changes).toMatchObject({ added: 2, removed: 1, rewritten: false });
   });
 
-  it("tells a crewmate author what its revision did, the same count the stage later shows", () => {
+  it("tells a helper author what its revision did, the same count the stage later shows", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const id = cards.emitCrewmateCard("t1", { ...note(v1), id: undefined }, "m");
+    const id = cards.emitHelperCard("t1", { ...note(v1), id: undefined }, "m");
     // Never seen: nothing to compare with.
     expect(cards.revisionChanges(id)).toBeUndefined();
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     cards.seen(id, shown(cards, id).offerId as string);
 
-    cards.emitCrewmateCard("t1", { ...note(v3), id }, "m");
+    cards.emitHelperCard("t1", { ...note(v3), id }, "m");
     const told = cards.revisionChanges(id);
     expect(told).toMatchObject({ added: 2, removed: 1, rewritten: false, preview: false });
     expect(revisionNotice(told)).toContain("2 parts new and 1 removed");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(shown(cards, id).changes).toMatchObject({ added: told?.added, removed: told?.removed });
 
     // A rewrite is accepted, and named as one.
     cards.seen(id, shown(cards, id).offerId as string);
-    cards.emitCrewmateCard("t1", { ...note("<p>One.</p><p>Two.</p><p>Three.</p>"), id }, "m");
+    cards.emitHelperCard("t1", { ...note("<p>One.</p><p>Two.</p><p>Three.</p>"), id }, "m");
     expect(revisionNotice(cards.revisionChanges(id))).toContain('"Rewritten" with no change bars');
   });
 
-  // INF-16969, the captain's pick on INF-16680's review: a card with its own
+  // The person's pick on a review: a card with its own
   // style sheet gets change bars, so its author is told they will show.
-  it("tells a crewmate author its styled card's new parts get change bars", () => {
+  it("tells a helper author its styled card's new parts get change bars", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
     const sheet = "<style>ul{columns:2}</style>";
-    const id = cards.emitCrewmateCard("t1", { ...note(sheet + v1), id: undefined }, "m");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    const id = cards.emitHelperCard("t1", { ...note(sheet + v1), id: undefined }, "m");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     cards.seen(id, shown(cards, id).offerId as string);
-    cards.emitCrewmateCard("t1", { ...note(sheet + v3), id }, "m");
+    cards.emitHelperCard("t1", { ...note(sheet + v3), id }, "m");
     const told = cards.revisionChanges(id);
     expect(told).toMatchObject({ added: 2, removed: 1, rewritten: false, preview: false });
     expect(revisionNotice(told)).toContain("The user will see a change bar beside each new part.");
@@ -755,24 +755,24 @@ describe("CardService what changed since the captain looked", () => {
     const db = openInMemoryDatabase();
     const { make } = setup(db);
     const cards = make();
-    const id = cards.addFirstmateCard(note(v1));
+    const id = cards.addGmCard(note(v1));
     cards.seen(id, shown(cards, id).offerId as string);
-    cards.addFirstmateCard(note(v2));
+    cards.addGmCard(note(v2));
     const changes = shown(cards, id).changes;
     expect(changes).toBeDefined();
     expect(shown(make(), id).changes).toEqual(changes);
 
-    // Its author withdraws it: a note the captain closed never comes back
-    // under its id (INF-2718), one its author closed may.
-    cards.close(id, { kind: "firstmate" });
+    // Its author withdraws it: a note the person closed never comes back
+    // under its id, one its author closed may.
+    cards.close(id, { kind: "gm" });
     // The same id up again is a new card: nothing seen on it yet.
-    const again = cards.addFirstmateCard(note(v3));
+    const again = cards.addGmCard(note(v3));
     expect(again).toBe(id);
     expect(shown(cards, id).changes).toBeUndefined();
   });
 });
 
-// INF-2022: the owner persists exact released-update sightings, independently of historical offers.
+// The owner persists exact released-update sightings, independently of historical offers.
 describe("CardService current-update sightings", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
@@ -780,7 +780,7 @@ describe("CardService current-update sightings", () => {
     const { make, tasks, cardStore, pushes } = setup();
     seedTask(tasks, { id: "findings", title: "Check latency", status: "idle" });
     let cards = make();
-    const id = cards.emitCrewmateCard(
+    const id = cards.emitHelperCard(
       "findings",
       { title: "Latency findings", body: "<p>The sampler has finished.</p>", actions: [] },
       "m",
@@ -788,7 +788,7 @@ describe("CardService current-update sightings", () => {
     const head = () => cards.snapshot().find((card) => card.id === id)!;
     const see = (card: Card) => cards.seenUpdate(id, card.lifecycleId!, card.currentUpdateId!);
     expect(head().currentUpdateId).toBeUndefined(); // Never publish unfinished cards.
-    cards.closeOut({ kind: "crewmate", taskId: "findings" }, "report");
+    cards.closeOut({ kind: "helper", taskId: "findings" }, "report");
     const first = head();
     expect(first.currentUpdateSeen).toBe(false);
     cards.seen(id, first.offerId!); // The unchanged legacy request still records offer history.
@@ -804,10 +804,10 @@ describe("CardService current-update sightings", () => {
     ).toHaveLength(1);
     vi.runOnlyPendingTimers();
     expect(pushes.at(-1)?.find((card) => card.id === id)?.currentUpdateSeen).toBe(true);
-    const confirm = cards.addMessage(id, "captain", "Can you confirm the findings?");
+    const confirm = cards.addMessage(id, "person", "Can you confirm the findings?");
     cards.addMessage(
       id,
-      "crewmate",
+      "helper",
       "The findings are unchanged.",
       undefined,
       undefined,
@@ -815,7 +815,7 @@ describe("CardService current-update sightings", () => {
       false,
       { answersMessage: confirm.id },
     );
-    cards.closeOut({ kind: "crewmate", taskId: "findings" }, "idle");
+    cards.closeOut({ kind: "helper", taskId: "findings" }, "idle");
     const answer = head();
     expect(answer.offerId).toBe(first.offerId);
     expect(answer.body).toBe(first.body);
@@ -827,7 +827,7 @@ describe("CardService current-update sightings", () => {
     expect(head().currentUpdateSeen).toBe(false);
     see(answer);
     const answerId = answer.currentUpdateId;
-    cards.closeOut({ kind: "crewmate", taskId: "findings" }, "idle");
+    cards.closeOut({ kind: "helper", taskId: "findings" }, "idle");
     expect(head().currentUpdateId).toBe(answerId);
     expect(head().currentUpdateSeen).toBe(true);
     cards.dispose();
@@ -838,13 +838,13 @@ describe("CardService current-update sightings", () => {
     expect(head().minimized).toBe(true);
     cards.setMinimized(id, false);
     expect(head().currentUpdateSeen).toBe(true);
-    cards.emitCrewmateCard(
+    cards.emitHelperCard(
       "findings",
       { id, title: first.title, body: "<p>The findings now include the queue.</p>", actions: [] },
       "m",
     );
     expect(head().currentUpdateId).toBe(answerId);
-    cards.closeOut({ kind: "crewmate", taskId: "findings" }, "idle");
+    cards.closeOut({ kind: "helper", taskId: "findings" }, "idle");
     expect(head().currentUpdateId).not.toBe(answerId);
     expect(head().currentUpdateSeen).toBe(false);
     cards.dismiss(cards.shown(id)!);
@@ -854,7 +854,7 @@ describe("CardService current-update sightings", () => {
   it("releases a final author answer without an outstanding reply, not interim lines or repeated close-outs", () => {
     const { make } = setup();
     const cards = make();
-    const id = cards.addFirstmateCard({
+    const id = cards.addGmCard({
       id: "findings",
       title: "Latency findings",
       body: "<p>The sampler has finished.</p>",
@@ -862,25 +862,17 @@ describe("CardService current-update sightings", () => {
     });
     const initial = cards.snapshot()[0]!;
     cards.seenUpdate(id, initial.lifecycleId!, initial.currentUpdateId!);
-    cards.addMessage(id, "firstmate", "The same findings also apply on iPad.");
+    cards.addMessage(id, "gm", "The same findings also apply on iPad.");
     expect(cards.snapshot()[0]!.currentUpdateId).toBe(initial.currentUpdateId);
-    cards.closeOut({ kind: "firstmate" }, "turn-end");
+    cards.closeOut({ kind: "gm" }, "turn-end");
     const answer = cards.snapshot()[0]!;
     expect(answer.currentUpdateId).not.toBe(initial.currentUpdateId);
     expect(answer.currentUpdateSeen).toBe(false);
-    cards.closeOut({ kind: "firstmate" }, "turn-end");
+    cards.closeOut({ kind: "gm" }, "turn-end");
     expect(cards.snapshot()[0]!.currentUpdateId).toBe(answer.currentUpdateId);
-    cards.addMessage(id, "captain", "Please check the remaining samples.");
-    cards.addMessage(
-      id,
-      "firstmate",
-      "I am checking the samples.",
-      undefined,
-      undefined,
-      undefined,
-      true,
-    );
-    cards.closeOut({ kind: "firstmate" }, "turn-end");
+    cards.addMessage(id, "person", "Please check the remaining samples.");
+    cards.addMessage(id, "gm", "I am checking the samples.", undefined, undefined, undefined, true);
+    cards.closeOut({ kind: "gm" }, "turn-end");
     expect(cards.snapshot()[0]!.awaiting).toBe("answer");
     expect(cards.snapshot()[0]!.currentUpdateId).toBe(answer.currentUpdateId);
     cards.dispose();
@@ -888,13 +880,13 @@ describe("CardService current-update sightings", () => {
 });
 
 /**
- * A revision that leaves what a decision asks alone (INF-11335, the captain's
+ * A revision that leaves what a decision asks alone (the person's
  * "why this card keeps getting advised? bug?"): a reviewer's recheck at each
  * new version rewrote only its Checked section, and each one brought the card
  * back and counted it as new.
  */
 describe("CardService quiet revisions", () => {
-  const question = `<fieldset><legend>What should happen with the finding?</legend><label><input type="radio" name="finding" value="fix" data-inf-recommended> Fix it before merging</label><label><input type="radio" name="finding" value="later"> File it for later</label></fieldset>`;
+  const question = `<fieldset><legend>What should happen with the finding?</legend><label><input type="radio" name="finding" value="fix" data-gm-recommended> Fix it before merging</label><label><input type="radio" name="finding" value="later"> File it for later</label></fieldset>`;
   const review = (checked: string, findings = "The export skips empty rows.") =>
     `<h2>Findings</h2><p>${findings}</p><h2>Checked</h2><p>${checked}</p>${question}`;
   const actions = [
@@ -907,13 +899,13 @@ describe("CardService quiet revisions", () => {
     const { make, cardStore } = setup();
     const cards = make();
     const write = (body: string, more: { actions?: typeof actions } = {}) =>
-      cards.addFirstmateCard({ id: "review", title, body, actions, ...more });
+      cards.addGmCard({ id: "review", title, body, actions, ...more });
     const id = write(review("Reviewed at 3d60118."));
     const head = () => cards.snapshot().find((card) => card.id === id)!;
     const first = head();
     expect(first.currentUpdateSeen).toBe(false);
     write(review("Reviewed again at 96c7082."));
-    // Nothing the captain read yet: a quiet update carries no sighting it lacks.
+    // Nothing the person read yet: a quiet update carries no sighting it lacks.
     expect(head().currentUpdateSeen).toBe(false);
     const recheck = head();
     cards.seenUpdate(id, recheck.lifecycleId!, recheck.currentUpdateId!);
@@ -935,39 +927,39 @@ describe("CardService quiet revisions", () => {
     cards.dispose();
   });
 
-  it("reads a recheck as new when the captain or its author wrote in the thread since", () => {
+  it("reads a recheck as new when the person or its author wrote in the thread since", () => {
     const { make } = setup();
     const cards = make();
     const write = (body: string, more: { reply?: string; answersMessage?: number } = {}) =>
-      cards.addFirstmateCard({ id: "review", title, body, actions, ...more });
+      cards.addGmCard({ id: "review", title, body, actions, ...more });
     const id = write(review("Reviewed at 3d60118."));
     const head = () => cards.snapshot().find((card) => card.id === id)!;
     const see = () => cards.seenUpdate(id, head().lifecycleId!, head().currentUpdateId!);
     see();
 
-    cards.addMessage(id, "firstmate", "I am rechecking the newest version.");
+    cards.addMessage(id, "gm", "I am rechecking the newest version.");
     write(review("Reviewed again at 96c7082."));
     expect(head().currentUpdateSeen).toBe(false);
-    cards.closeOut({ kind: "firstmate" }, "turn-end");
+    cards.closeOut({ kind: "gm" }, "turn-end");
     see();
 
-    const asked = cards.addMessage(id, "captain", "Is the header row fixed too?");
+    const asked = cards.addMessage(id, "person", "Is the header row fixed too?");
     write(review("Reviewed again at 4be21f9."), {
       reply: "The header row is fixed; the empty rows are still skipped.",
       answersMessage: asked.id,
     });
-    cards.closeOut({ kind: "firstmate" }, "turn-end");
+    cards.closeOut({ kind: "gm" }, "turn-end");
     expect(head().currentUpdateSeen).toBe(false);
     cards.dispose();
   });
 
-  it("keeps a crewmate's card the captain put aside where it was, and counts their sighting through a recheck", () => {
+  it("keeps a helper's card the person put aside where it was, and counts their sighting through a recheck", () => {
     const { make, tasks, cardStore } = setup();
     seedTask(tasks, { id: "reviewer", title: "Review the export fix", status: "idle" });
     const cards = make();
     const emit = (body: string, more: { actions?: typeof actions } = {}) =>
-      cards.emitCrewmateCard("reviewer", { id: "review", title, body, actions, ...more }, "m");
-    const end = () => cards.closeOut({ kind: "crewmate", taskId: "reviewer" }, "turn-end");
+      cards.emitHelperCard("reviewer", { id: "review", title, body, actions, ...more }, "m");
+    const end = () => cards.closeOut({ kind: "helper", taskId: "reviewer" }, "turn-end");
     const id = emit(review("Reviewed at 3d60118."));
     end();
     const head = () => cards.snapshot().find((card) => card.id === id)!;
@@ -994,18 +986,18 @@ describe("CardService quiet revisions", () => {
     cards.dispose();
   });
 
-  it("keeps the first mate's card the captain put aside where it was through a recheck, and brings it back for new choices", () => {
+  it("keeps the GM's card the person put aside where it was through a recheck, and brings it back for new choices", () => {
     const { make } = setup();
     const cards = make();
     const write = (body: string, more: { actions?: typeof actions } = {}) =>
-      cards.addFirstmateCard({ id: "review", title, body, actions, ...more });
+      cards.addGmCard({ id: "review", title, body, actions, ...more });
     const id = write(review("Reviewed at 3d60118."));
     const head = () => cards.snapshot().find((card) => card.id === id)!;
     cards.setMinimized(id, true);
 
     write(review("Reviewed again at 96c7082."));
     expect(head().minimized).toBe(true);
-    cards.closeOut({ kind: "firstmate" }, "turn-end");
+    cards.closeOut({ kind: "gm" }, "turn-end");
     expect(head().minimized).toBe(true);
 
     write(review("Reviewed again at 96c7082."), {
@@ -1041,42 +1033,42 @@ describe("CardService past cards", () => {
   };
   const answers = [{ name: "q1", values: ["a"], labels: ["A"], changed: true }];
 
-  it("reads the version the captain last saw, what he chose, his answers and the thread", () => {
+  it("reads the version the person last saw, what he chose, his answers and the thread", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const id = cards.emitCrewmateCard("t1", plan, "m");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    const id = cards.emitHelperCard("t1", plan, "m");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     const first = cards.shown(id) as Card;
     cards.seen(id, first.offerId as string);
-    // The author revises while the captain still has the first version up.
-    cards.emitCrewmateCard("t1", { ...plan, id, title: "A newer title" }, "m");
-    cards.addMessage(id, "captain", "yes, build it");
-    cards.resolve(first, "build", "build", answers, "captain");
+    // The author revises while the person still has the first version up.
+    cards.emitHelperCard("t1", { ...plan, id, title: "A newer title" }, "m");
+    cards.addMessage(id, "person", "yes, build it");
+    cards.resolve(first, "build", "build", answers, "person");
 
     const past = cards.past(id);
     expect(past).toMatchObject({
       id,
       taskId: "t1",
-      // INF-7602: the PAST strip's key rides the card, so a joined window
+      // The PAST strip's key rides the card, so a joined window
       // never reads the task's whole detail for it.
       taskKey: tasks.get("t1")?.key,
       title: "How to bring cards back",
       body: `${questions}${withMergeClosesLine(undefined, plan.actions)}`,
-      ending: { how: "chose", actionId: "build", label: "Approve and build", by: "captain" },
+      ending: { how: "chose", actionId: "build", label: "Approve and build", by: "person" },
       answers,
     });
     expect(past?.messages.map((message) => [message.who, message.text])).toEqual([
-      ["captain", "yes, build it"],
+      ["person", "yes, build it"],
     ]);
     // Nothing a past card offers can run: the effect is gone from the wire.
     expect(past?.actions.map((action) => action.id)).toEqual(["not-now", "build"]);
     expect(past?.actions.some((action) => "effect" in action)).toBe(false);
-    // The row keeps the newer head the captain never saw.
+    // The row keeps the newer head the person never saw.
     expect(cards.stored(id)?.title).toBe("A newer title");
   });
 
-  it("keeps a merge card's risk with the version the captain saw, and a revision replaces it (FI3-1128)", () => {
+  it("keeps a merge card's risk with the version the person saw, and a revision replaces it", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
@@ -1091,24 +1083,24 @@ describe("CardService past cards", () => {
       deps: rating,
     };
     const first = { declared };
-    const id = cards.emitCrewmateCard("t1", { ...plan, risk: first }, "m");
+    const id = cards.emitHelperCard("t1", { ...plan, risk: first }, "m");
     expect(cards.stored(id)?.risk).toEqual(first);
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     const shownCard = cards.shown(id) as Card;
     cards.seen(id, shownCard.offerId as string);
     // A revision with a new assessment is a change the card shows, so it
-    // takes the place of the first on the row; the captain saw the first.
+    // takes the place of the first on the row; the person saw the first.
     const second = {
       declared: { ...declared, deps: { level: "high" as const, why: "Adds a parser" } },
     };
-    expect(cards.emitCrewmateCard("t1", { ...plan, id, risk: second }, "m")).toBe(id);
+    expect(cards.emitHelperCard("t1", { ...plan, id, risk: second }, "m")).toBe(id);
     expect(cards.stored(id)?.risk).toEqual(second);
-    cards.resolve(shownCard, "build", "build", answers, "captain");
+    cards.resolve(shownCard, "build", "build", answers, "person");
     expect(cards.past(id)?.risk).toEqual(first);
   });
 
-  // INF-9315 part 1: a past card carries files from the card's latest version,
-  // matching what `inf:cards:file` (`CardFileReads`) serves.
+  // A past card carries files from the card's latest version,
+  // matching what `gm:cards:file` (`CardFileReads`) serves.
   it("carries files from the card's latest version, even when an earlier offer was seen", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Draft the letter", status: "idle" });
@@ -1127,12 +1119,12 @@ describe("CardService past cards", () => {
       sha256: "2".repeat(64),
       path: "/cards/t1-22222222222222222222222222222222.file",
     };
-    const id = cards.emitCrewmateCard("t1", { ...plan, files: [first] }, "m");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    const id = cards.emitHelperCard("t1", { ...plan, files: [first] }, "m");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     const shownCard = cards.shown(id) as Card;
     cards.seen(id, shownCard.offerId as string);
-    cards.emitCrewmateCard("t1", { ...plan, id, files: [latest] }, "m");
-    cards.resolve(shownCard, "build", "build", answers, "captain");
+    cards.emitHelperCard("t1", { ...plan, id, files: [latest] }, "m");
+    cards.resolve(shownCard, "build", "build", answers, "person");
     expect(cards.past(id)?.files).toEqual([latest]);
   });
 
@@ -1141,30 +1133,30 @@ describe("CardService past cards", () => {
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
     const emit = (title: string) => {
-      const id = cards.emitCrewmateCard("t1", { ...decision, title }, "m");
-      cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+      const id = cards.emitHelperCard("t1", { ...decision, title }, "m");
+      cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
       return id;
     };
 
-    const dismissed = cards.emitCrewmateCard(
+    const dismissed = cards.emitHelperCard(
       "t1",
       { ...decision, actions: [], title: "Read note" },
       "m",
     );
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(cards.past(dismissed)).toBeUndefined();
     cards.pressNote(cards.shown(dismissed) as Card);
     expect(cards.past(dismissed)?.ending).toMatchObject({
       how: "chose",
       label: NOTE_GOT_IT_LABEL,
-      by: "captain",
+      by: "person",
     });
 
     const withdrawn = emit("withdrawn");
-    cards.close(withdrawn, { kind: "crewmate", taskId: "t1" }, "superseded");
+    cards.close(withdrawn, { kind: "helper", taskId: "t1" }, "superseded");
     expect(cards.past(withdrawn)?.ending).toMatchObject({
       how: "author-withdrawal",
-      by: "crewmate",
+      by: "helper",
     });
 
     const retired = emit("retired");
@@ -1178,9 +1170,9 @@ describe("CardService past cards", () => {
     const { tasks, cardStore, pushes, threads, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const id = cards.emitCrewmateCard("t1", plan, "m");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
-    cards.resolve(cards.shown(id) as Card, "build", "build", answers, "captain");
+    const id = cards.emitHelperCard("t1", plan, "m");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
+    cards.resolve(cards.shown(id) as Card, "build", "build", answers, "person");
 
     const before = JSON.stringify([
       cardStore.get(id),

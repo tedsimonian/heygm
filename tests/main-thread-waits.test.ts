@@ -11,7 +11,7 @@ import {
 } from "../scripts/main-thread-waits";
 
 /**
- * The wait check (INF-2061's approved plan: "It refuses execSync,
+ * The wait check (an approved plan: "It refuses execSync,
  * execFileSync and spawnSync in the app's main process, except listed
  * ones"). `pnpm check` runs it over the tree; here, what it refuses. The
  * listed case is the code's own file; the refused ones are the shapes a
@@ -92,7 +92,7 @@ describe("the wait check", () => {
 
 // docs/freeze-recorder.md: the wait rule also covers disk waits and blocking utility stops.
 describe("main-thread file and utility waits", () => {
-  const path = "src/core/helper/serviceLifecycle.ts";
+  const path = "src/core/workMode/serviceLifecycle.ts";
 
   it("reads callback values and template expressions after a quote in a regex, not worker text or types", () => {
     const source = [
@@ -115,12 +115,12 @@ describe("main-thread file and utility waits", () => {
     ]);
   });
 
-  // INF-16581: a split that moves references into another file adds none, so
-  // the rise is the change's total, counted in its base's code. INF-16913: no
+  // A split that moves references into another file adds none, so
+  // the rise is the change's total, counted in its base's code. No
   // per-file list is kept, since one goes out of step when a batch combines a
   // change with main's split of the file it counted.
   it("accepts any file counts whose total does not grow against the base's code", () => {
-    const moves = "src/core/helper/serviceMoves.ts";
+    const moves = "src/core/workMode/serviceMoves.ts";
     const references = new Map<string, Wait[]>();
     const refs = (file: string, count: number) => {
       const key = `${file}:${count}`;

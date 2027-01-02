@@ -5,7 +5,7 @@ import { type MachineHolding, machineOwners, tiedMachines } from "./machineTies"
 import { machineHoldings } from "./machineTrees";
 import { type ProcessReading, processResources } from "./processResources";
 
-// INF-13309 finding 2, the captain's "Start" pick: a task's simulator counts
+// The person's "Start" pick: a task's simulator counts
 // as that task's memory. A booted simulator's memory sits in the programs its
 // launchd_sim starts, so the tie on launchd_sim reaches them too.
 const rows: ProcessReading[] = (simulator.rows as [number, number, number][]).map(
@@ -26,7 +26,7 @@ const udid = "72C3D9BB-44D8-4C57-9B7F-82E4E3994DFF";
 const tiedTo = (...taskIds: string[]): MachineHolding[] => [
   { pid: simulator.launcher, kind: "ios-simulator", name: udid, taskIds },
 ];
-const crewShell: ProcessReading = {
+const studioShell: ProcessReading = {
   pid: 51234,
   parent: 1,
   group: 51234,
@@ -37,15 +37,15 @@ const crewShell: ProcessReading = {
 
 describe("a tied machine's programs count as its task's", () => {
   it("counts every program a tied simulator's launchd_sim started as the task's memory", () => {
-    const owners = new Map([[crewShell.pid, "ac297dc0"]]);
-    const { owners: widened } = machineHoldings([...rows, crewShell], owners, tiedTo("ac297dc0"));
-    const resources = processResources(rows, [...rows, crewShell], widened, 1000);
+    const owners = new Map([[studioShell.pid, "ac297dc0"]]);
+    const { owners: widened } = machineHoldings([...rows, studioShell], owners, tiedTo("ac297dc0"));
+    const resources = processResources(rows, [...rows, studioShell], widened, 1000);
     if (resources.status !== "sampled") throw new Error("not sampled");
     expect(resources.tasks).toEqual([
       expect.objectContaining({
         taskId: "ac297dc0",
         processCount: rows.length + 1,
-        residentBytes: simulatorKb * 1024 + crewShell.residentBytes,
+        residentBytes: simulatorKb * 1024 + studioShell.residentBytes,
       }),
     ]);
     expect(resources.other.processCount).toBe(0);
@@ -67,7 +67,7 @@ describe("a tied machine's programs count as its task's", () => {
   });
 });
 
-// The same pick: an iPhone or iPad simulator or an Android emulator a crew
+// The same pick: an iPhone or iPad simulator or an Android emulator a studio
 // task started counts as that task's memory, known by its registered stop or
 // by a name holding the task's code.
 describe("a task's simulators and emulators", () => {
@@ -75,7 +75,7 @@ describe("a task's simulators and emulators", () => {
     expect(isMachineProgram("launchd_sim")).toBe(true);
     const tasks = [
       { taskId: "ac297dc0", prefixes: [], stops: [simulator.stop] },
-      { taskId: "f170631d", key: "INF-14673", prefixes: [], stops: [] },
+      { taskId: "f170631d", key: "HGM-14673", prefixes: [], stops: [] },
     ];
     const tied = tiedMachines(new Map([[simulator.launcher, simulator.launcherFiles]]), tasks);
     expect(tied).toEqual(tiedTo("ac297dc0"));
@@ -83,7 +83,7 @@ describe("a task's simulators and emulators", () => {
     expect(new Set(rows.map((row) => widened.get(row.pid)))).toEqual(new Set(["ac297dc0"]));
   });
 
-  // The captain's pick on INF-14917: the warning names each task's machines
+  // The person's pick on an earlier task: the warning names each task's machines
   // by kind and size, and a machine several tasks tie as shared.
   it("lists a tied simulator by kind, device and size, and a shared one with every task, counted as no task's", () => {
     const own = machineHoldings(rows, new Map(), tiedTo("ac297dc0"));
@@ -115,7 +115,7 @@ describe("a task's simulators and emulators", () => {
   });
 
   it("leaves a simulator no open task's stop names unclaimed", () => {
-    const tasks = [{ taskId: "f170631d", key: "INF-14673", prefixes: [], stops: [] }];
+    const tasks = [{ taskId: "f170631d", key: "HGM-14673", prefixes: [], stops: [] }];
     const tied = machineOwners(new Map([[simulator.launcher, simulator.launcherFiles]]), tasks);
     expect(tied.size).toBe(0);
   });
@@ -127,7 +127,7 @@ describe("a task's simulators and emulators", () => {
     expect(isMachineProgram("qemu-system-aarch64-headless")).toBe(true);
     const files = ["/Users/builder/.android/avd/f170631d-pixel.avd/userdata-qemu.img.qcow2"];
     const tasks = [
-      { taskId: "f170631d", key: "INF-14673", prefixes: [], stops: [] },
+      { taskId: "f170631d", key: "HGM-14673", prefixes: [], stops: [] },
       { taskId: "ac297dc0", prefixes: [], stops: [simulator.stop] },
     ];
     expect([...machineOwners(new Map([[4242, files]]), tasks)]).toEqual([[4242, "f170631d"]]);
@@ -136,7 +136,7 @@ describe("a task's simulators and emulators", () => {
     ]);
   });
 
-  // INF-14917: an emulator a crewmate starts from its shell stays in its
+  // An emulator a helper starts from its shell stays in its
   // task's tree, so it counts already; the warning must still name it.
   it("lists an emulator its own task's tree holds by kind, name and size, and leaves its owners alone", () => {
     const shell = 60411;

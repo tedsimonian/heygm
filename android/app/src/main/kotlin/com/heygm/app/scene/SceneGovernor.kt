@@ -2,7 +2,7 @@ package com.heygm.app.scene
 
 /**
  * How finely the scene draws, from finest to plainest. A level changes only softness and smoothness - the frame rate
- * it asks for and how its glow is blurred - never where the crew sits, the paths they take or their state colours.
+ * it asks for and how its glow is blurred - never where the studio sits, the paths they take or their state colours.
  */
 enum class SceneLevel(val wire: String, val glow: GlowQuality) {
     /** Up to the display's top rate, at most 120 Hz, with the glow blurred at full size. */
@@ -14,7 +14,7 @@ enum class SceneLevel(val wire: String, val glow: GlowQuality) {
     /** One settled frame and no clock. */
     STILL("still", GlowQuality.LEAN);
 
-    /** Whether floating surfaces are frosted at this level; Lean draws the solid panel (the captain's glass answer). */
+    /** Whether floating surfaces are frosted at this level; Lean draws the solid panel (the person's glass answer). */
     val frosts: Boolean get() = this == FULL || this == LIGHT
 
     /** The frame rate this level asks the display for, given the display's top rate; 0 asks for none. */

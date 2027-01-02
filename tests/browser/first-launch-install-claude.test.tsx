@@ -38,17 +38,17 @@ test("With WSL, the welcome screen says why Windows needs its own Claude Code, i
   };
   const bridge = fakeBridge({
     ...freshHome(),
-    "inf:auth:providers": () => [state?.step === "ready" ? CLAUDE : WITHOUT_CLIENT],
-    "inf:auth:missing-clients": () => (state?.step === "ready" ? [] : ["claude"]),
-    "inf:auth:has-wsl": true,
-    "inf:auth:client-setups": () => (state ? [state] : []),
-    "inf:auth:install-client": () => {
+    "gm:auth:providers": () => [state?.step === "ready" ? CLAUDE : WITHOUT_CLIENT],
+    "gm:auth:missing-clients": () => (state?.step === "ready" ? [] : ["claude"]),
+    "gm:auth:has-wsl": true,
+    "gm:auth:client-setups": () => (state ? [state] : []),
+    "gm:auth:install-client": () => {
       at("downloading");
       return new Promise((resolve) => {
         finish = resolve;
       });
     },
-    "inf:accounts:add": () => new Promise(() => {}),
+    "gm:accounts:add": () => new Promise(() => {}),
   });
   await openSize();
   await openWindow(bridge);
@@ -92,6 +92,6 @@ test("With WSL, the welcome screen says why Windows needs its own Claude Code, i
   expect((await shown("[data-gate-title]")).textContent).toBe(m.accountsSetupReady({ client }));
   await userEvent.click(await shown('[data-gate-main="sign-in"]'));
   await expect
-    .poll(() => bridge.requests("inf:accounts:add").map(([provider]) => provider))
+    .poll(() => bridge.requests("gm:accounts:add").map(([provider]) => provider))
     .toEqual([CLAUDE_PROVIDER_ID]);
 });

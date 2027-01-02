@@ -3,9 +3,9 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// The supernova fidget plays on the phone as on the Mac (the captain's ask: "one more fidget animation added to the
-/// pool for the first mate character that's somewhat like a supernova explosion", approved reaching through the crew):
-/// its curves, eyes, vertices and crew kick replay the desktop's own readings, only the crew circling the first mate
+/// The supernova fidget plays on the phone as on the Mac (the person's ask: "one more fidget animation added to the
+/// pool for the GM character that's somewhat like a supernova explosion", approved reaching through the studio):
+/// its curves, eyes, vertices and studio kick replay the desktop's own readings, only the studio circling the GM
 /// are kicked, and every one of them ends on its own seat.
 @MainActor final class PhoneSupernovaTests: XCTestCase {
     private struct Reading: Decodable {
@@ -69,7 +69,7 @@ import XCTest
     }
 
     /// Plays one supernova to `endAt` seconds, or the whole of it, and then a second more, beside a scene with none.
-    /// Returns how far the home crew were kicked and how far each lit up, and checks other computers' crew stay put.
+    /// Returns how far the home studio were kicked and how far each lit up, and checks other computers' studio stay put.
     private func play(_ roster: PhoneSceneRoster, endAt: Double? = nil) throws -> (moved: Double, lit: Double, last: PhoneSceneMotion.Frame, motion: PhoneSceneMotion) {
         let bursting = PhoneSceneMotion(), still = PhoneSceneMotion()
         let seconds = CharacterCatalog.shared.fidgets["supernova"]! / 1000, end = endAt ?? seconds
@@ -100,7 +100,7 @@ import XCTest
     private func assertSeated(_ frame: PhoneSceneMotion.Frame, _ roster: PhoneSceneRoster, _ label: String) throws {
         let home = try XCTUnwrap(roster.computers.first { $0.id == "home" })
         for glyph in frame.glyphs where glyph.task.id.hasPrefix("home") {
-            let seat = try XCTUnwrap(home.book.crew[glyph.task.id]), orbit = try XCTUnwrap(glyph.orbit)
+            let seat = try XCTUnwrap(home.book.studio[glyph.task.id]), orbit = try XCTUnwrap(glyph.orbit)
             XCTAssertEqual(Int(orbit.plane.rounded()), seat.plane, "\(label) \(glyph.task.id)'s orbit")
             let drawn = PhoneSceneRoster.projected(orbit)
             XCTAssertEqual(glyph.point.x, glyph.center.x + drawn.point.x, accuracy: 0.5, "\(label) \(glyph.task.id)")
@@ -109,21 +109,21 @@ import XCTest
         }
     }
 
-    func testTheBlastKicksOnlyTheHomeCrewAndEachEndsOnItsSeat() throws {
+    func testTheBlastKicksOnlyTheHomeStudioAndEachEndsOnItsSeat() throws {
         let roster = try roster(home: 8, remote: 3)
         let played = try play(roster)
-        XCTAssertGreaterThan(played.moved, 10, "the front kicks the home crew outward")
-        XCTAssertGreaterThan(played.lit, 0.5, "the flash lights the home crew")
+        XCTAssertGreaterThan(played.moved, 10, "the front kicks the home studio outward")
+        XCTAssertGreaterThan(played.lit, 0.5, "the flash lights the home studio")
         XCTAssertNil(played.motion.supernova, "the supernova has ended")
         try assertSeated(played.last, roster, "played whole")
     }
 
-    func testASupernovaCutShortLetsTheCrewGoHome() throws {
+    func testASupernovaCutShortLetsTheStudioGoHome() throws {
         let roster = try roster(home: 8, remote: 3)
         let seconds = CharacterCatalog.shared.fidgets["supernova"]! / 1000
-        // Cut while the front is still passing the crew.
+        // Cut while the front is still passing the studio.
         let played = try play(roster, endAt: seconds * 0.3)
-        XCTAssertGreaterThan(played.moved, 5, "the front reached the crew before the cut")
+        XCTAssertGreaterThan(played.moved, 5, "the front reached the studio before the cut")
         XCTAssertNil(played.motion.supernova, "the release has ended")
         try assertSeated(played.last, roster, "cut short")
     }

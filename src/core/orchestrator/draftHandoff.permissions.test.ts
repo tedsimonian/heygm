@@ -9,7 +9,7 @@ import { approvableOffer } from "./mergeAuthorization";
 import { settleCardFacts } from "./settleCardFacts";
 import { renderWake } from "./wakes";
 
-// A send-only offer is never approval. Only the captain's later merge click may approve this version.
+// A send-only offer is never approval. Only the person's later merge click may approve this version.
 function handoff(
   { draft = false, send = false, fresh = true, pushed = false } = {},
   options: Parameters<typeof settleWorld>[0] = {},
@@ -56,7 +56,7 @@ describe("separate merge consent after a review-only handoff", () => {
       title: "Meter change",
       body: "<p>Meter change</p>",
       meta: "",
-      author: "crewmate",
+      author: "helper",
       status: "ready",
       priority: 30,
       createdAt: 100,
@@ -74,7 +74,7 @@ describe("separate merge consent after a review-only handoff", () => {
     const words = renderWake({
       facts: {
         kind: "card-choice",
-        to: "crewmate",
+        to: "helper",
         source: "chrome",
         card: { title: "Meter change" },
         choice: { id: "send", label: "Send for review only", draftOnly: true },
@@ -84,8 +84,8 @@ describe("separate merge consent after a review-only handoff", () => {
     expect(words).toContain("Merging needs a separate decision.");
   });
   it.each([
-    ["firstmate", true],
-    ["firstmate", false],
+    ["gm", true],
+    ["gm", false],
     ["app", true],
     ["app", false],
   ] as const)(
@@ -100,12 +100,12 @@ describe("separate merge consent after a review-only handoff", () => {
       );
     },
   );
-  it("points the first mate to the current merge click, not the earlier offer after a push", () => {
+  it("points the GM to the current merge click, not the earlier offer after a push", () => {
     const { w, record, click } = handoff();
     w.cards.put({
       id: click.cardId,
       taskId: TASK,
-      author: "crewmate",
+      author: "helper",
       title: "Merge the meter fix",
       body: "<p>The meter reads on time.</p>",
       meta: "",
@@ -123,7 +123,7 @@ describe("separate merge consent after a review-only handoff", () => {
     const current = w.cards.get(click.cardId)!;
     const [offered] = record.delivery!.completionOffers!;
     seedDelivery(w.tasks, TASK, { completionOffers: [{ ...offered!, offerId: current.offerId! }] });
-    const ways = () => w.settle.mergeRefusal(w.tasks.get(TASK)!, "merge-pr", "firstmate")?.ways;
+    const ways = () => w.settle.mergeRefusal(w.tasks.get(TASK)!, "merge-pr", "gm")?.ways;
     expect(ways()).toEqual([
       { label: "Merge the pull request", card: { id: current.id, action: click.actionId } },
     ]);
@@ -131,7 +131,7 @@ describe("separate merge consent after a review-only handoff", () => {
     expect(ways()).toEqual([]);
   });
   // A push after a review-only send leaves this request waiting for a separate merge click.
-  it.each(["firstmate", "app"] as const)("still refuses %s after a push", (actor) => {
+  it.each(["gm", "app"] as const)("still refuses %s after a push", (actor) => {
     const { w, record } = handoff({ pushed: true });
     expect(w.settle.mergeRefusal(record, "merge-pr", actor)?.refused).toBe("autonomy-off");
   });
@@ -160,7 +160,7 @@ describe("separate merge consent after a review-only handoff", () => {
       if (source === "fresh click")
         expect(approval).toMatchObject({
           approvedHead: "b".repeat(40),
-          issuer: "captain",
+          issuer: "person",
           afterDraft: "draft-1",
         });
       else expect(approval).toBeUndefined();
@@ -218,7 +218,7 @@ describe("separate merge consent after a review-only handoff", () => {
       if (source === "fresh click")
         expect(approval).toMatchObject({
           status: "standing",
-          issuer: "captain",
+          issuer: "person",
           afterDraft: "draft-1",
         });
       else expect(approval).toBeUndefined();

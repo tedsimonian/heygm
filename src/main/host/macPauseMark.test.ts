@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { withdrawPausePermission } from "./macPauseMark";
 
-// INF-17278's approved plan, piece 1: "Read the mark back … and write the
+// An approved plan, piece 1: "Read the mark back … and write the
 // result to run.log. A failed call changes nothing else." 0x400 is the mark
 // the running server and the project's Electron carried there.
 describe("withdrawing macOS's permission to pause the server", () => {

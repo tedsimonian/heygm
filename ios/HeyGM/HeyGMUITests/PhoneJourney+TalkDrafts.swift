@@ -2,7 +2,7 @@ import XCTest
 
 /// The talk-drafts part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-2125 direction C, the third talk test: a draft kept out of reach, a lost reply, homes of other versions,
+    /// The third talk test: a draft kept out of reach, a lost reply, homes of other versions,
     /// paging keys after a relaunch and Command-Return.
     func testDraftsAcrossHomes() async throws {
         let fixture = try await launchWithLastTurn()
@@ -11,10 +11,10 @@ extension PhoneJourney {
 
     private func draftsAcrossHomes(_ words: String) async throws {
         let input = app.textFields["message-box"]
-        // The talk part's writes before its draft: every write is the captain's, as the steered task's were.
+        // The talk part's writes before its draft: every write is the person's, as the steered task's were.
         let talkState = try await home("talk-state", method: "GET")
         let allWrites = try XCTUnwrap(talkState["writes"] as? [[String: Any]])
-        for write in allWrites { XCTAssertEqual((write["actor"] as? [String: Any])?["kind"] as? String, "captain") }
+        for write in allWrites { XCTAssertEqual((write["actor"] as? [String: Any])?["kind"] as? String, "person") }
         focusForPhoneTyping(input, in: app); input.typeText("Keep this unsent draft")
         _ = try await home("offline")
         outOfReach()
@@ -26,7 +26,7 @@ extension PhoneJourney {
         let after = try await home("talk-state", method: "GET")
         XCTAssertEqual((after["writes"] as? [Any])?.count, allWrites.count, "Reconnecting never sends the retained draft")
         XCTAssertEqual(input.value as? String, "Keep this unsent draft")
-        // INF-2553 (the captain: "the box clears and the message shows as the last turn marked sending", and a lost
+        // An earlier task (the person: "the box clears and the message shows as the last turn marked sending", and a lost
         // answer stays shown "until the next snapshot after reconnecting says otherwise"): the connection drops
         // before the computer takes this message, so it stays marked sending while out of reach, and the first last
         // turn read after reconnecting takes it back with the unconfirmed words and the draft.
@@ -77,32 +77,32 @@ extension PhoneJourney {
         // 42180903041 read it once, mid-redial, and found no line).
         let refusal = app.staticTexts["connection-refusal"]
         XCTAssertTrue(refusal.waitForPresence(timeout: 20), "A home past the phone's floor refuses its changes")
-        // INF-4012 piece 2: the home still hears plain words, so the box stays on and photos stay off.
+        // The home still hears plain words, so the box stays on and photos stay off.
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: app.buttons["send-message"], timeout: 20),
-                       .completed, "A version-mismatched view still messages its first mate")
+                       .completed, "A version-mismatched view still messages its GM")
         XCTAssertFalse(app.buttons["add-photos"].isEnabled, "Reading only, a message carries words alone")
-        // INF-1649: the line names the side to update; a home past the phone's floor means this phone.
+        // The line names the side to update; a home past the phone's floor means this phone.
         XCTAssertEqual(refusal.label,
-                       "Your first mate still hears your messages. Buttons come back once HeyGM on this phone is updated.")
+                       "Your GM still hears your messages. Buttons come back once HeyGM on this phone is updated.")
         verifyPhoneComposerBounds(app: app)
         picture("read-only-draft")
-        // INF-1649, the captain's direction A: a newer home whose major kept views answers this phone in full.
+        // The person's direction A: a newer home whose major kept views answers this phone in full.
         _ = try await home("within-floor")
         reach("Live", timeout: 20)
         XCTAssertTrue(app.staticTexts["connection-refusal"].waitForAbsence(timeout: 20), "Within the floor nothing refuses a change")
-        // INF-2755: while the phone redials, its words still say In reach and the refusal line is already gone (INF-2668),
+        // While the phone redials, its words still say In reach and the refusal line is already gone,
         // but changes wait for contact with full access, so the send button is waited for rather than read once.
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: app.buttons["send-message"], timeout: 20),
                        .completed, "A view within the home's floor can act")
         XCTAssertEqual(input.value as? String, "Keep this unsent draft")
         picture("within-floor-draft")
-        // INF-1649 review R8: a change across majors reaches the newer home: the kept draft sends once.
+        // An earlier task review R8: a change across majors reaches the newer home: the kept draft sends once.
         tapOnPhone(app.buttons["send-message"])
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value != %@", "Keep this unsent draft"), object: input, timeout: 20), .completed)
         let olderView = try await home("talk-state", method: "GET")
         let olderViewWrites = try XCTUnwrap(olderView["writes"] as? [[String: Any]])
         XCTAssertEqual(olderViewWrites.count, try XCTUnwrap(once["writes"] as? [Any]).count + 1, "A view within the floor changes things on a newer home")
-        XCTAssertEqual(olderViewWrites.last?["channel"] as? String, "inf:converse")
+        XCTAssertEqual(olderViewWrites.last?["channel"] as? String, "gm:converse")
         XCTAssertEqual((olderViewWrites.last?["args"] as? [[String: Any]])?.first?["text"] as? String, "Keep this unsent draft")
         // A home older than this phone's floor: the line names the computer, and the draft waits.
         focusForPhoneTyping(input, in: app); input.typeText("Sent to an older computer")
@@ -110,21 +110,21 @@ extension PhoneJourney {
         reach("Live", timeout: 20)
         XCTAssertTrue(app.staticTexts["connection-refusal"].waitForPresence(timeout: 20))
         XCTAssertEqual(app.staticTexts["connection-refusal"].label,
-                       "Your first mate still hears your messages. Buttons come back once HeyGM on Test Mac mini is updated.")
+                       "Your GM still hears your messages. Buttons come back once HeyGM on Test Mac mini is updated.")
         XCTAssertFalse(app.buttons["add-photos"].isEnabled, "Reading only, a message carries words alone")
         picture("older-home-draft")
-        // INF-4012 piece 2: a phone newer than the home's reach still sends its words, as one plain string.
+        // A phone newer than the home's reach still sends its words, as one plain string.
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: app.buttons["send-message"], timeout: 20),
-                       .completed, "A view newer than the home's reach still messages its first mate")
+                       .completed, "A view newer than the home's reach still messages its GM")
         tapOnPhone(app.buttons["send-message"])
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value != %@", "Sent to an older computer"), object: input, timeout: 20), .completed)
         let readingView = try await home("talk-state", method: "GET")
         let readingWrites = try XCTUnwrap(readingView["writes"] as? [[String: Any]])
         XCTAssertEqual(readingWrites.count, olderViewWrites.count + 1, "The older home takes the plain message")
-        XCTAssertEqual(readingWrites.last?["channel"] as? String, "inf:converse")
+        XCTAssertEqual(readingWrites.last?["channel"] as? String, "gm:converse")
         XCTAssertEqual((readingWrites.last?["args"] as? [Any])?.first as? String, "Sent to an older computer")
         XCTAssertFalse(app.buttons["change-notice"].exists, "The home took the message, so nothing is taken back")
-        // INF-4012's direction 1: reading only, the phone still brings the older computer up to date. The test home
+        // Reading only, the phone still brings the older computer up to date. The test home
         // stands in for an updater with a newer version out, and Update asks first, naming the running work.
         _ = try await home("home-update", body: #"{"version":"0.7.2-alpha.585","channel":"alpha","offered":"0.7.2-alpha.590","step":"offered","waitingFor":[],"stops":{"tasks":["Check the phone connection"],"jobs":0},"problem":null}"#)
         let updateLine = app.staticTexts["home-update-line"]
@@ -156,9 +156,9 @@ extension PhoneJourney {
         XCTAssertTrue(update.waitForPresence(timeout: 20), "Update later keeps the version, and Update is offered again")
         let updateState = try await home("home-update-state", method: "GET")
         let updateAsks = try XCTUnwrap(updateState["asks"] as? [String])
-        XCTAssertEqual(updateAsks.filter { $0 != "inf:home-update:status" },
-                       ["inf:home-update:check", "inf:home-update:install", "inf:home-update:later"],
-                       "Update checked the older home's release source first (INF-14651's plan, part 2), then the home took Update, then Update later")
+        XCTAssertEqual(updateAsks.filter { $0 != "gm:home-update:status" },
+                       ["gm:home-update:check", "gm:home-update:install", "gm:home-update:later"],
+                       "Update checked the older home's release source first (HGM-14651's plan, part 2), then the home took Update, then Update later")
         _ = try await home("home-update", body: "")
         // Back on the computer's own updater, nothing is offered from afar: the line says the copy is updated at the
         // computer itself, and Update leaves. The phone reads this on its next poll, a few seconds later, and the row's
@@ -172,7 +172,7 @@ extension PhoneJourney {
         _ = try await home("older-home-within")
         reach("Live", timeout: 20)
         XCTAssertTrue(app.staticTexts["connection-refusal"].waitForAbsence(timeout: 20), "On a home its floor reaches nothing refuses a change")
-        // INF-2755: the same redial as within the floor, so the send button is waited for before the tap.
+        // The same redial as within the floor, so the send button is waited for before the tap.
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: app.buttons["send-message"], timeout: 20),
                        .completed, "A view its home's floor reaches can act")
         XCTAssertEqual(input.value as? String, "Sent to an older computer")
@@ -183,7 +183,7 @@ extension PhoneJourney {
         XCTAssertEqual(newerViewWrites.count, readingWrites.count + 1, "A newer view changes things on an older home its floor reaches")
         XCTAssertEqual((newerViewWrites.last?["args"] as? [[String: Any]])?.first?["text"] as? String, "Sent to an older computer")
 
-        // INF-355: exercise first-after-relaunch paging and Send after the original journey.
+        // Exercise first-after-relaunch paging and Send after the original journey.
         // Earlier relaunches here would erase that journey's in-session past-card prerequisite.
         // Keep all original button-based Send, photo, card and refusal checks unchanged.
         app.terminate()
@@ -202,12 +202,12 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(choice).waitForPresence(timeout: 10), "A sheet keeps its pager shortcut from the stage behind it")
         try await pressPhoneKey("]", modifiers: [.command, .shift], in: app)
         XCTAssertTrue(cardHeading(chart).waitForPresence(timeout: 10))
-        // INF-4241: the first chord after a launch is read once, above; the chords themselves are PhonePagerKeysTests'.
+        // The first chord after a launch is read once, above; the chords themselves are PhonePagerKeysTests'.
         XCTAssertTrue(app.buttons["previous-card"].isEnabled)
         try await pressPhoneKey("[", modifiers: [.command, .shift], in: app)
         XCTAssertTrue(cardHeading(choice).waitForPresence(timeout: 10))
 
-        // INF-82: Command-Return sends the complete multiline ask once, not merely hides a keyboard.
+        // Command-Return sends the complete multiline ask once, not merely hides a keyboard.
         XCTAssertTrue(input.waitForPresence(timeout: 10))
         // A multiline field exposes its empty value differently from placeholderValue.
         // Read that state before typing, then require Send to restore it.
@@ -222,8 +222,8 @@ extension PhoneJourney {
         let keyWrites = try XCTUnwrap(keySent["writes"] as? [[String: Any]])
         XCTAssertEqual(keyWrites.count, newerViewWrites.count + 1)
         let keyMessage = try XCTUnwrap(keyWrites.last)
-        XCTAssertEqual(keyMessage["channel"] as? String, "inf:converse")
-        XCTAssertEqual((keyMessage["actor"] as? [String: Any])?["kind"] as? String, "captain")
+        XCTAssertEqual(keyMessage["channel"] as? String, "gm:converse")
+        XCTAssertEqual((keyMessage["actor"] as? [String: Any])?["kind"] as? String, "person")
         let keyPayload = try XCTUnwrap((keyMessage["args"] as? [[String: Any]])?.first)
         XCTAssertEqual(keyPayload["text"] as? String, keyboardWords)
         XCTAssertEqual((keyPayload["images"] as? [Any])?.count, 0)

@@ -1,14 +1,14 @@
 import { HELD_BACK, STARTER_SLOTS, starterMap, TRACKED_FAMILIES } from "./modelSlots";
 
 /**
- * The lean-list rule (captain, 2026-09-23; docs/model-lists.md): which of a
+ * The lean-list rule (person, 2026-09-23; docs/model-lists.md): which of a
  * provider's served models get a row. Pure - the core's slot record and the
  * live catalog checks both read it, so the app and its checks cannot
  * disagree about what "the newest generation" is.
  *
  * Listed = the newest served generation of each tracked family
  *        ∪ the starter rows ∪ what the user kept (slotted, pinned, or
- *        chosen as the Firstmate model).
+ *        chosen as the GM model).
  * Everything else served stays reachable by name only.
  */
 

@@ -30,7 +30,7 @@ const MODELS_URL = "https://api.x.ai/v1/models";
 
 /**
  * The consumer credits meter behind the grok.com usage page, read with the
- * account's own OAuth access token - one read-only request (captain
+ * account's own OAuth access token - one read-only request (person
  * direction, 2026-09-05). This is an undocumented consumer endpoint that can
  * change without notice; when it does, the reader refuses the shape it no
  * longer recognizes (`schema_unrecognized`) and never invents a window.

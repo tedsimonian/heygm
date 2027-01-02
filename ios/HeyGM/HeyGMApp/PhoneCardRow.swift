@@ -4,9 +4,9 @@ import UIKit
 import UIKit.UIGestureRecognizerSubclass
 @preconcurrency import WebKit
 
-/// INF-3110, the captain's "Row with a lean": the cards sit side by side, the next and previous cards' edges show at
+/// The person's "Row with a lean": the cards sit side by side, the next and previous cards' edges show at
 /// the shown card's sides, and a sideways swipe anywhere on the card, outside the body's own controls, moves the row.
-/// The numbers are the ones the captain submitted with the plan.
+/// The numbers are the ones the person submitted with the plan.
 enum PhoneCardRowMotion {
     /// The room between two cards, and so how much of a neighbour's edge shows in the stage's side margin.
     static let gap = PhoneTheme.space2
@@ -23,10 +23,10 @@ enum PhoneCardRowMotion {
     /// The lean at the slide-on point, in degrees, which keeps growing a little past it.
     static let lean = 3.0
     static let leanReach: CGFloat = 1.4
-    /// INF-3460, the captain's "dragged 3°, incoming 2°": the share of the row's lean every card but the one the finger
+    /// The person's "dragged 3°, incoming 2°": the share of the row's lean every card but the one the finger
     /// took takes, so the dragged card leans as before and the one coming in leans two thirds as far.
     static let besideLean = 2.0 / 3.0
-    /// INF-3460, the captain's pick: a released row settles over the page time (`--dur-page`).
+    /// The person's pick: a released row settles over the page time (`--dur-page`).
     static let settle = PhoneTheme.pageSeconds
     /// With no card that way the row moves this share of the finger's travel, then glides back.
     static let endGives: CGFloat = 0.3
@@ -64,7 +64,7 @@ enum PhoneCardRowMotion {
     func settle() { offset = 0; lean = 0; dim = 0; hint = 0; fade = 1 }
 }
 
-/// INF-3460: the row's release, a spring with no bounce that starts at the finger's speed and settles over
+/// The row's release, a spring with no bounce that starts at the finger's speed and settles over
 /// `PhoneCardRowMotion.settle`. The row's lean returns upright on the same spring from rest. The start is held to the
 /// spring's own rate, the fastest that never passes the target, so a hard flick carries on quickly but never overshoots.
 struct PhoneCardRowGlide {
@@ -99,7 +99,7 @@ struct PhoneCardRowGlide {
     }
 }
 
-/// INF-3460: moves the row through its release frame by frame, as the finger moves it during the drag, rather than
+/// Moves the row through its release frame by frame, as the finger moves it during the drag, rather than
 /// handing it to an animation, which stood still for its first frames after the lift. Its clock counts drawn frames:
 /// each one moves the glide on by one frame's time, so a late frame slows the glide for that frame and never makes it jump.
 @MainActor final class PhoneCardRowDriver: NSObject {
@@ -127,7 +127,7 @@ struct PhoneCardRowGlide {
     }
 }
 
-/// INF-4541: Home's row is a ring, as the Mac's pager goes round: past the last card comes the first, and before the first
+/// Home's row is a ring, as the Mac's pager goes round: past the last card comes the first, and before the first
 /// the last.
 enum PhoneCardRing {
     static func index(_ place: Int, count: Int) -> Int {
@@ -161,15 +161,15 @@ struct PhoneCardRowSlot: Identifiable {
     /// The card's place in the row: 0 is shown, -1 before it, 1 after it.
     let slot: Int
     /// A card beside the shown one is built only while the row moves; while it is still, its edge is a plain surface with
-    /// its body loading behind it (INF-3460).
+    /// its body loading behind it.
     var built = true
-    /// A revision builds the card's pane again to draw its new body (INF-2565), so its offer is part of who it is.
+    /// A revision builds the card's pane again to draw its new body, so its offer is part of who it is.
     var id: String { "\(built ? "" : "edge:")\(card.id):\(card.offerID ?? card.body):\(card.isPast)" }
 }
 
 /// The edge of a card beside the shown one while the row is still: only its surface, which is all its 8 points show.
 /// Accessibility searches see through a hidden view, so a card is built beside the shown one only while the row moves;
-/// its body loads behind this surface as one closed element with no name (INF-3460, `PhoneCardRowLoading`).
+/// its body loads behind this surface as one closed element with no name (`PhoneCardRowLoading`).
 struct PhoneCardRowEdge: View {
     let row: PhoneCardRow
 
@@ -198,7 +198,7 @@ struct PhoneCardRowPlace: ViewModifier {
 }
 
 /// Every card leans about its own foot: the one the finger took by the row's angle, every other by its share of it.
-/// INF-3704: on iOS 27 a leaning card's scrollers count the tilted top as under the top bar and draw the bar's edge
+/// On iOS 27 a leaning card's scrollers count the tilted top as under the top bar and draw the bar's edge
 /// band across it, a strip ending in a bright line, so a leaning card's scrollers draw no top band. An upright card
 /// keeps it for the times its scroller does run under the bar, as when the card lifts for typing.
 struct PhoneCardRowLean: ViewModifier {
@@ -321,7 +321,7 @@ struct PhoneCardSwipe: UIGestureRecognizerRepresentable {
 }
 
 /// The row's pan, which reads how long the finger rested and how far it went from every sample of its touch
-/// (`PhoneTouchTrail`, INF-5408). A busy moment, such as a card body drawing, hands the app a whole swipe in one event,
+/// (`PhoneTouchTrail`). A busy moment, such as a card body drawing, hands the app a whole swipe in one event,
 /// whose own time would count as a rest. UIKit's translation counts from where its pan began, which the system handing
 /// the touch over late puts where the finger already stopped, so it can read a whole swipe as no travel.
 final class PhoneCardPan: UIPanGestureRecognizer {
@@ -374,11 +374,11 @@ final class PhoneCardPan: UIPanGestureRecognizer {
     }
 }
 
-/// INF-3110: the body tells the app where its own sideways controls sit - a slider, a canvas or anything a script drags,
+/// The body tells the app where its own sideways controls sit - a slider, a canvas or anything a script drags,
 /// and anything that scrolls sideways - so a swipe starting there stays the body's. The script runs in every frame of the
 /// card's page in a world of its own, which the body's scripts cannot see, and it reports only rectangles. Only the body's
 /// own frame reports: the reader keeps the latest report whole, and a frame nested inside the body measures in its own
-/// points, so its report, often empty, would replace the body's claims (INF-14701), as Android's `CLAIMS` already rules.
+/// points, so its report, often empty, would replace the body's claims, as Android's `CLAIMS` already rules.
 @MainActor enum CardClaims {
     static let world = WKContentWorld.world(name: "card-claims")
     static let handler = "cardClaims"

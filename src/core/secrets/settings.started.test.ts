@@ -10,10 +10,10 @@ import type { SecretUseConsent } from "./requesters";
 import type { EndedUseReceipt } from "./requests";
 import { SecretsSettings } from "./settings";
 
-// Intent: INF-7106 (INF-7080's session audit, finding 1). A crewmate told its
-// secret run waits on the captain kept waiting until the program ended, or
-// until something else woke it after a restart, so the first mate heard the
-// task waited on the captain with no card up. It now hears once when the
+// Intent: An earlier task (an earlier task's session audit, finding 1). A helper told its
+// secret run waits on the person kept waiting until the program ended, or
+// until something else woke it after a restart, so the GM heard the
+// task waited on the person with no card up. It now hears once when the
 // approval starts the program, and once, as Secrets opens again, how a run a
 // restart stopped ended. Custody and confirmation are disposable stand-ins;
 // each program is a real one this computer runs.
@@ -96,7 +96,7 @@ function fixture() {
   return { settings, make, dir, told, consents, cards, click, deploy, custody };
 }
 
-describe("a waiting crewmate hears its secret run start", () => {
+describe("a waiting helper hears its secret run start", () => {
   it("Allow once tells the waiting task once when its program starts, then how it ended", async () => {
     const f = fixture();
     const { run, release } = await f.deploy();
@@ -226,16 +226,16 @@ describe("a waiting crewmate hears its secret run start", () => {
 
   // Native custody (docs/secrets.md): the store can open elsewhere between
   // the window's silent status probe and the next use.
-  it("reads an external unlock after a window checked the crew status while locked", async () => {
+  it("reads an external unlock after a window checked the studio status while locked", async () => {
     const f = fixture();
     const { run } = await f.deploy(true);
     const waiting = await run("deploy-waiting");
-    const crashed = scratchDir("secrets-started-crew-off-");
+    const crashed = scratchDir("secrets-started-studio-off-");
     await cp(f.dir, crashed, { recursive: true });
 
     f.custody.state = "locked";
     const later = f.make(crashed);
-    expect((await later.windowStatus()).crewOff).toBe(false);
+    expect((await later.windowStatus()).studioOff).toBe(false);
     expect(f.told).toEqual([]);
 
     f.custody.state = "open";
@@ -246,15 +246,15 @@ describe("a waiting crewmate hears its secret run start", () => {
   });
 });
 
-// Intent: INF-13309's session audit, finding 1, which the captain chose to
+// Intent: An earlier task's session audit, finding 1, which the person chose to
 // build: a check that needs a kept secret asks once, on the Secrets card, and
 // one Allow there gives the key's permission and the check's consent, each
 // recorded apart. Rule: every answer on a task's use card that starts its
-// program hands the task that card and the crewmate's reason as the check's
+// program hands the task that card and the helper's reason as the check's
 // consent, and nothing else does - Not now, or a run a saved decision or the
 // task's allowance starts with no card. Bounded check: every answer the
 // one-use card offers here, each followed by the next run of the same program.
-describe("the Allow that starts a crew run is the check's consent too", () => {
+describe("the Allow that starts a studio run is the check's consent too", () => {
   const REASON =
     "Check the staging sign-in with the deploy token: no cost beyond the key; this yes lasts for the rest of this task";
   const answers = [

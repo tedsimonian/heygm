@@ -77,8 +77,8 @@ describe("ClaudeAuthBackend", () => {
     expect(status.identity).toEqual({ label: "kun@example.com", plan: "Max" });
   });
 
-  it("signs in without asking macOS for the saved sign-in itself (INF-2317)", async () => {
-    // The captain's Sign in raised a password prompt for the saved sign-in
+  it("signs in without asking macOS for the saved sign-in itself", async () => {
+    // The person's Sign in raised a password prompt for the saved sign-in
     // and changed nothing. The sign-in is Claude's own; the read after it is
     // the allowance read, never part of the sign-in.
     const store = accountDir("no-ask");
@@ -119,7 +119,7 @@ describe("ClaudeAuthBackend", () => {
     expect(reads.filter((read) => read.interactive === true)).toEqual([]);
   });
 
-  // The captain's answer: a computer that runs work holds its Claude
+  // The person's answer: a computer that runs work holds its Claude
   // accounts the same way as this computer, each in a folder of its own.
   it("connects a second Claude account on a computer that runs work, each in a folder of its own", async () => {
     const client = fakeClient();
@@ -453,7 +453,7 @@ describe("ClaudeAuthBackend", () => {
     await expect(login).rejects.toThrow(claudeLoginUnfinishedText());
   });
 
-  // INF-13579: a Windows welcome screen stayed on "Connecting Claude" for
+  // A Windows welcome screen stayed on "Connecting Claude" for
   // hours with no step, no Cancel and no words.
   it("sends its first step before the client check, so a slow check is never a silent wait", async () => {
     let checked: () => void = () => {};
@@ -716,7 +716,7 @@ describe("ClaudeAuthBackend", () => {
       state: "unsigned",
       claudeLogin: "terminal",
     });
-    // INF-2317: missing client cannot make a saved refresh date a sign-out.
+    // Missing client cannot make a saved refresh date a sign-out.
     writeFileSync(
       join(store, ".credentials.json"),
       JSON.stringify({ claudeAiOauth: { accessToken: "saved", refreshTokenExpiresAt: 1 } }),
@@ -769,7 +769,7 @@ describe("ClaudeAuthBackend", () => {
   });
 
   /**
-   * The captain's packaged dogfood build (2026-09-01): the vendored client
+   * The person's packaged dogfood build (2026-09-01): the vendored client
    * resolved to a path inside app.asar, where `spawn` cannot reach it, so
    * every status read threw. A fully signed-in Max account - one whose quota
    * windows were being read from that very store, live, at the same moment -
@@ -818,7 +818,7 @@ describe("ClaudeAuthBackend", () => {
     });
   });
 
-  // INF-2318: the current config, not a stale client answer or a separate peek, owns identity.
+  // The current config, not a stale client answer or a separate peek, owns identity.
   it("reads identity, expiry and the refusal stamp from one store result", async () => {
     const dir = accountDir("one-read");
     writeFileSync(
@@ -882,7 +882,7 @@ describe("ClaudeAuthBackend", () => {
       available: () => true,
       readStore: async () => ({ state: "absent" }),
     });
-    // INF-2317: a saved credential with an old date remains connected.
+    // A saved credential with an old date remains connected.
     const store = accountDir("saved-expired-date");
     writeFileSync(
       join(store, ".credentials.json"),
@@ -920,8 +920,8 @@ describe("ClaudeAuthBackend", () => {
 });
 
 /**
- * The row's Sign in on an account that already exists (INF-2319, the plan
- * the captain accepted in INF-2308: "The button signs in."). It shows only
+ * The row's Sign in on an account that already exists (the plan
+ * the person accepted in an earlier task: "The button signs in."). It shows only
  * after Anthropic refused the saved sign-in, so using that sign-in again
  * changes nothing: Claude's own login runs over it, and only a new login
  * counts.
@@ -1069,7 +1069,7 @@ describe("ClaudeAuthBackend: the row's Sign in runs Claude's own login", () => {
 
 /**
  * A computer that runs work signs Claude in with a code pasted back at its
- * home (docs/helper.md, "Its own sign-ins"), against a stand-in client that
+ * home (docs/work-mode.md, "Its own sign-ins"), against a stand-in client that
  * prints what Claude Code 2.1.288 prints with no terminal: the loopback link
  * goes to the browser opener `BROWSER` names, the link whose page shows a
  * code is printed, and the client waits for that code on stdin.
@@ -1099,7 +1099,7 @@ describe("ClaudeAuthBackend health/renew", () => {
       },
     });
 
-  it("INF-2320: keeps a saved token healthy inside the former proactive lead window", async () => {
+  it("keeps a saved token healthy inside the former proactive lead window", async () => {
     const now = 1_000_000;
     const store = accountDir("expiring");
     writeFileSync(join(store, "credential"), "opaque");
@@ -1183,7 +1183,7 @@ describe("ClaudeAuthBackend health/renew", () => {
   });
 });
 
-// INF-2320: preserve honest outcomes from the retired ladder at the backend owner.
+// Preserve honest outcomes from the retired ladder at the backend owner.
 describe("the one idle client request", () => {
   beforeEach(() => {
     resetStoreLeasesForTest();
@@ -1344,8 +1344,8 @@ describe("parseStatus", () => {
 
 /**
  * Claude access an organization or the person set up for Claude Code: a
- * token command the client runs (INF-3449, the captain's "Approve and
- * build" on INF-3435's plan: Connect "with no browser sign-in", and of the
+ * token command the client runs (the person's "Approve and
+ * build" on HGM-3435's plan: Connect "with no browser sign-in", and of the
  * person's own settings, "Yes. Take the gateway address and token command
  * from the person's own Claude settings too"). The access is read by the
  * client library's own reader over a scratch Claude folder holding the

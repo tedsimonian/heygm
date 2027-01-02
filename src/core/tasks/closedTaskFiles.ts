@@ -7,15 +7,15 @@ import { APP_KEPT_PARTS, leftoverNames, removedSaid, removeTaskLeftovers } from 
 
 export { APP_KEPT_PARTS } from "./taskLeftovers";
 
-import { type AppPaths, crewmateSessionsDir } from "../paths";
+import { type AppPaths, helperSessionsDir } from "../paths";
 import type { TaskRetentionFields } from "../storage/taskRecords";
 import { TaskService } from "./taskService";
 
 /**
  * A closed task's leftover files (docs/task-retention.md, "A closed task's
- * leftover files"; the captain's FI3-1199 answer): a week after a task
- * closes, its evidence folder and everything else its crewmate left in
- * `crewmates/<taskId>/` go, unless a live task still builds on it, was
+ * leftover files"; the person's an earlier task answer): a week after a task
+ * closes, its evidence folder and everything else its helper left in
+ * `helpers/<taskId>/` go, unless a live task still builds on it, was
  * filed from it, waits on it, carries its work on or retries it on a
  * stronger model, directly or through earlier tasks. The parts the app
  * keeps for itself stay, but for its sessions' staged skills, which go then
@@ -36,7 +36,7 @@ type TasksReader = Pick<
 >;
 
 export type ClosedTaskFilesOptions = {
-  paths: Pick<AppPaths, "crewmatesDir" | "worktreeTrashDir">;
+  paths: Pick<AppPaths, "helpersDir" | "worktreeTrashDir">;
   tasks: TasksReader;
   /** Deletes a folder already moved into the trash, below the UI (`WorkspaceService`). */
   deleteInBackground: (dir: string) => void;
@@ -99,7 +99,7 @@ export class ClosedTaskFiles {
   /**
    * Due tasks whose computer was out of reach, by computer: neither asked
    * nor read again until a pass finds that computer in reach, such as the
-   * pass its contact starts (INF-4685).
+   * pass its contact starts.
    */
   private readonly waiting = new Map<string, Set<string>>();
   /**
@@ -198,7 +198,7 @@ export class ClosedTaskFiles {
    * waiting for a computer in reach now. A task comes due only by its close
    * aging or its holder letting go, so that is every task that can have
    * come due, read without the whole record; a task still held is never
-   * due, so it is not read again (INF-15578 measured 3,202 such reads on
+   * due, so it is not read again (an earlier task measured 3,202 such reads on
    * each close).
    */
   private async pass(): Promise<void> {
@@ -263,15 +263,15 @@ export class ClosedTaskFiles {
       if (this.cleared.has(key)) continue;
       // Not working files: they go whatever the Keep working files choice,
       // and while the computer that ran the task is out of reach (#1997).
-      await removeStaging(crewmateSessionsDir(this.options.paths, record.id));
+      await removeStaging(helperSessionsDir(this.options.paths, record.id));
       const placed = this.options.placed;
       if (record.deviceId && placed && !placed.inReach(record.deviceId)) {
         this.wait(record.deviceId, record.id);
         continue;
       }
       // A computer that cannot keep the files there gets no order before the
-      // chosen time ends, so they wait in place (the captain's choice on
-      // INF-8666's review); one that can is sent the keep now.
+      // chosen time ends, so they wait in place (the person's choice on
+      // a review); one that can is sent the keep now.
       const keepsThere = !!record.deviceId && !!placed?.keepsThere?.(record.deviceId);
       if (
         record.deviceId &&
@@ -329,7 +329,7 @@ export class ClosedTaskFiles {
    * parts move apart into the Kept working files folder instead.
    */
   private async remove(record: TaskRetentionFields): Promise<void> {
-    const folder = join(this.options.paths.crewmatesDir, record.id);
+    const folder = join(this.options.paths.helpersDir, record.id);
     const until =
       record.closedAt === null ? null : (this.options.keep?.keptUntil(record.closedAt) ?? null);
     if (until === null || record.closedAt === null || !this.options.keep) {

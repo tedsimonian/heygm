@@ -2,12 +2,12 @@ import { englishOf, said } from "@shared/i18n/said";
 import type { ComputerMove, MoveCancel } from "@shared/placement";
 import type { MoveEnding } from "@shared/workStay";
 import type { TaskRecord } from "../storage/taskRecords";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
 type ConfirmationsHost = {
   /** What waited on the task's lane, once its line confirmed the cancel. */
   deliverLane(taskId: string): void;
-  broadcastCrewCounts(): void;
+  broadcastStudioCounts(): void;
   now(): number;
 };
 
@@ -29,7 +29,7 @@ export class SourceConfirmations {
   private readonly confirmedCancels = new Set<string>();
 
   constructor(
-    private readonly options: Pick<CrewSupervisorOptions, "tasks" | "moveChangedLine">,
+    private readonly options: Pick<StudioSupervisorOptions, "tasks" | "moveChangedLine">,
     private readonly host: ConfirmationsHost,
     /** The move's look for its safe pause, once its line confirmed it. */
     private readonly look: (taskId: string) => void,
@@ -67,7 +67,7 @@ export class SourceConfirmations {
     taskId: string,
     handle: string,
     move: ComputerMove,
-    by: "captain" | "firstmate",
+    by: "person" | "gm",
   ): Promise<string> {
     const [fromName, toName] = [
       this.names.computerName(move.from),
@@ -78,7 +78,7 @@ export class SourceConfirmations {
       (move.away && !move.listed) || !this.options.moveChangedLine
         ? undefined
         : { from: move.from, to: move.to, at: this.host.now() };
-    const fact = said(cancel ? "crewmateMoveCancelAsked" : "crewmateMoveCancelled", {
+    const fact = said(cancel ? "helperMoveCancelAsked" : "helperMoveCancelled", {
       to: toName,
       from: fromName,
     });
@@ -93,7 +93,7 @@ export class SourceConfirmations {
         to: move.to,
         by: move.by,
       });
-    this.host.broadcastCrewCounts();
+    this.host.broadcastStudioCounts();
     return SourceConfirmations.cancelAnswer(handle, fromName, await this.cancel(taskId, cancel));
   }
 
@@ -140,7 +140,7 @@ export class SourceConfirmations {
   /** Whether the move `at` names is still the task's and was this call's to confirm; it then looks. */
   private confirmMove(taskId: string, at: number): boolean {
     if (!this.options.tasks.placement.confirmComputerMove(taskId, at)) return false;
-    this.host.broadcastCrewCounts();
+    this.host.broadcastStudioCounts();
     this.look(taskId);
     return true;
   }
@@ -153,7 +153,7 @@ export class SourceConfirmations {
   }
 
   private endCancel(taskId: string, cancel: MoveCancel): void {
-    const fact = said("crewmateMoveCancelConfirmed", {
+    const fact = said("helperMoveCancelConfirmed", {
       computer: this.names.computerName(cancel.from),
     });
     if (!this.options.tasks.placement.endMoveCancel(taskId, cancel.at, fact)) return;
@@ -164,7 +164,7 @@ export class SourceConfirmations {
       from: cancel.from,
       to: cancel.to,
     });
-    this.host.broadcastCrewCounts();
+    this.host.broadcastStudioCounts();
     this.host.deliverLane(taskId);
   }
 
@@ -180,20 +180,20 @@ export class SourceConfirmations {
     return Boolean(waits) || record?.shape?.move_cancel?.from === from;
   }
 
-  /** The answer to a move asked of a computer whose line has not confirmed it yet; served to the first mate. */
+  /** The answer to a move asked of a computer whose line has not confirmed it yet; served to the GM. */
   static unconfirmedMove(handle: string, toName: string, fromName: string): string {
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     return `Asked to move ${handle} to ${toName}; ${fromName} has not confirmed it yet, so it has not moved and its heavy runs there keep their places until ${fromName} answers.`;
   }
 
-  /** The answer to a cancel, by where it stands (`cancel`); served to the first mate. */
+  /** The answer to a cancel, by where it stands (`cancel`); served to the GM. */
   private static cancelAnswer(handle: string, fromName: string, state: CancelState): string {
-    // i18n-exempt: tool answers served to the first mate
+    // i18n-exempt: tool answers served to the GM
     if (state === "confirmed") return `${handle} stays on ${fromName}.`;
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     if (state === "superseded")
       return `${handle}'s move was asked for again before ${fromName} confirmed the cancel, so that move stands.`;
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     return `Asked to cancel ${handle}'s move; ${fromName} has not confirmed the cancel yet, so its heavy runs there are refused and messages to it wait until ${fromName} answers.`;
   }
 }

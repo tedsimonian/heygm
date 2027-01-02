@@ -2,12 +2,12 @@
  * C5 - the dispatch extractor (PoC-2 capture; design record
  * `fm3000-poc1-finetune-pivot-board-s1/report.md` §A.1.3).
  *
- * Reconstructs the Firstmate's own six-way classify-first orchestrator turns
+ * Reconstructs the GM's own six-way classify-first orchestrator turns
  * - the G3 (dispatch class) / G4 (restraint) / G5 (output contract) dataset -
  * from the session JSONL the app already writes, joined to the `tasks`,
  * `repos` and `cards` tables. PoC-1 had to hand-build a 40-record synthetic
- * dispatch corpus; the captain's ordinary usage produces this one for free.
- * A session served by either seat is read through the one Firstmate session
+ * dispatch corpus; the person's ordinary usage produces this one for free.
+ * A session served by either seat is read through the one GM session
  * reader (`src/core/storage/sessionReader.ts`), which hands a
  * Claude-served session over in the Pi dialect, so everything below reads
  * Pi entries.
@@ -25,7 +25,7 @@
  *   pnpm extract:dispatch --out corpus.jsonl
  *   pnpm extract:dispatch --user-data /path/to/exported/userData --out corpus.jsonl
  *
- * The live transcripts and firstmate.db live on whichever machine the captain
+ * The live transcripts and gm.db live on whichever machine the person
  * dogfoods on, so every input is a parameter with a sensible default: point
  * `--user-data` at an exported copy and the same run works anywhere.
  */
@@ -86,7 +86,7 @@ export type TaskJoin = {
   /**
    * The routing shape and its outcome (intelligence-bucket routing S2).
    * `shape` is what the host took the work to BE - the kind a classifier
-   * established, the basis it verified, the captain's premium ask or model
+   * established, the basis it verified, the person's premium ask or model
    * override - and `rule` the row of the policy table that read it
    * (`src/shared/routingPolicy.ts`). `tier` is the slot asked for. Together
    * they are the label this corpus lacked: the input beside the decision.
@@ -97,12 +97,12 @@ export type TaskJoin = {
   /**
    * The delivery rigor the host stamped on the shape (delivery rigor phase
    * 2). A row without one - dispatched before the tier existed - is `quick`:
-   * nothing derived a rigor and the crewmate was told no procedure, so that
+   * nothing derived a rigor and the helper was told no procedure, so that
    * is what it shipped at, never an unknown.
    */
   rigor?: string;
   /**
-   * What the task DELIVERS (crew-posture rationalization Task B): `answer`
+   * What the task DELIVERS (studio-posture rationalization Task B): `answer`
    * for work that finds something out and lands one card, `change` for work
    * that ships one. A row shaped before the axis existed reads `change`,
    * which is what it shipped - never an unknown.
@@ -151,14 +151,14 @@ export type CardJoin = {
    * What the chosen action DECLARED (P1's one semantics). Read off the
    * card's own actions, never guessed from the id - a settle is a host
    * teardown, an open is a shell navigation, and only an action with no
-   * effect on a crewmate's card ever reached the crewmate as a steer.
+   * effect on a helper's card ever reached the helper as a steer.
    */
   chosen_effect?: JsonRecord | null;
   /** `declared` when the row carried the effect; `legacy-id` when it was
    * derived from a pre-P1 reserved id, which is recorded, never rewritten. */
   effect_source?: "declared" | "legacy-id" | null;
-  /** What the captain's click actually did, from the effect above. */
-  captain_contact?: "steer" | "settle" | "open" | "dismissed" | "withdrawn" | "none";
+  /** What the person's click actually did, from the effect above. */
+  person_contact?: "steer" | "settle" | "open" | "dismissed" | "withdrawn" | "none";
   /** How the row says it ended (`cardRowEnding.ts`); null on a profile or row saved before that column. */
   resolved_how?: string | null;
   /**
@@ -172,13 +172,13 @@ export type CardJoin = {
   actions_version?: "current" | "revision" | "unknown";
   /**
    * open    still on the stack
-   * acted   the captain chose one of the card's own declared actions
-   * dismissed the captain dismissed it without choosing
-   * retired the host or the emitter withdrew it - not a captain answer at all
+   * acted   the person chose one of the card's own declared actions
+   * dismissed the person dismissed it without choosing
+   * retired the host or the emitter withdrew it - not a person answer at all
    * unknown no persisted version covers the emit turn
    */
   resolution?: "open" | "acted" | "dismissed" | "retired" | "unknown";
-  /** The captain-confirmed duplicate label (WI-14), when stamped. */
+  /** The person-confirmed duplicate label (WI-14), when stamped. */
   duplicate_of?: string | null;
   duplicate_note?: string | null;
   duplicate_at?: number | null;
@@ -199,7 +199,7 @@ export type DispatchRecord = DispatchTurn & {
   outcome: { tasks: TaskJoin[]; cards: CardJoin[] };
   label: {
     /**
-     * The class the Firstmate actually took. Weak by construction, and
+     * The class the GM actually took. Weak by construction, and
      * NULL when nothing but a card's shape was available to read it from.
      */
     gold_class: DispatchClass | null;
@@ -214,8 +214,8 @@ export type DispatchRecord = DispatchTurn & {
 };
 
 /**
- * `Commissioned crewmate 1 on task ab12.` / `Queued task ab12; …` /
- * `Planned FI3-310 "<title>" (task_id ab12) - starts on request.` → `ab12`.
+ * `Commissioned helper 1 on task ab12.` / `Queued task ab12; …` /
+ * `Planned PI3-310 "<title>" (task_id ab12) - starts on request.` → `ab12`.
  * The id a planned task's result names wins over the words of its title.
  */
 export function taskIdFromSpawnResult(text: string): string | null {
@@ -262,7 +262,7 @@ function rigorOf(shape: JsonRecord | null): string {
 
 /**
  * The review facts (phase 3): the builder a review task reads - its PARENT,
- * the one stored join since the `review_of` fold (captain-approved
+ * the one stored join since the `review_of` fold (person-approved
  * 2026-09-19) - and the verdict and risk recorded on a builder's delivery
  * facts. Null wherever the record carries none - never a guessed verdict.
  */
@@ -431,13 +431,13 @@ export function buildRecord(
     if (card.resolution === "acted") {
       if (confidence !== "contradicted") confidence = "corroborated";
       evidence.push(
-        `decision card ${card.card_id} answered with "${card.chosen_action}" (${card.captain_contact})`,
+        `decision card ${card.card_id} answered with "${card.chosen_action}" (${card.person_contact})`,
       );
     } else if (card.resolution === "dismissed") {
       confidence = "contradicted";
       evidence.push(`decision card ${card.card_id} was dismissed without an action`);
     } else if (card.resolution === "retired") {
-      // Withdrawn by the host or its emitter: the captain never answered it,
+      // Withdrawn by the host or its emitter: the person never answered it,
       // so it neither corroborates nor contradicts anything.
       evidence.push(
         `decision card ${card.card_id} was withdrawn ("${card.chosen_action}"), not answered`,
@@ -461,7 +461,7 @@ export function buildRecord(
     label.unknown = true;
     label.evidence.push(
       turn.kind_basis === "ambiguous-framing"
-        ? "turn framing is ambiguous: no captain boundary was established"
+        ? "turn framing is ambiguous: no person boundary was established"
         : "a joined card has no persisted version covering this turn",
     );
   }
@@ -488,7 +488,7 @@ export function buildRecord(
  * The honest label. A class the turn's own tools exercised is a (weak)
  * gold target; a class read off the SHAPE of a card it emitted is not - a
  * card with actions reads as a decision, which says how the host dresses
- * it, not what the Firstmate set out to do. Such a turn now exports with no
+ * it, not what the GM set out to do. Such a turn now exports with no
  * gold class and `unknown: true` rather than a guess a trainer would read
  * as ground truth.
  */
@@ -516,7 +516,7 @@ function goldLabel(
 
 export type ExtractOptions = SessionSources & {
   dbPath?: string;
-  /** Keep `[fm-op]` operational wakes (default true - they are dispatch too). */
+  /** Keep `[gm-op]` operational wakes (default true - they are dispatch too). */
   includeOps?: boolean;
 };
 
@@ -620,9 +620,9 @@ export function parseArgs(argv: string[]): CliArgs {
   }
   return {
     userData,
-    sessionsDir: sessionsDir ?? join(userData, "firstmate", "sessions"),
-    claudeSessionsDir: claudeSessionsDir ?? join(userData, "firstmate", "claude"),
-    dbPath: dbPath ?? join(userData, "firstmate.db"),
+    sessionsDir: sessionsDir ?? join(userData, "gm", "sessions"),
+    claudeSessionsDir: claudeSessionsDir ?? join(userData, "gm", "claude"),
+    dbPath: dbPath ?? join(userData, "gm.db"),
     sessionFiles,
     out,
     includeOps,
@@ -630,19 +630,19 @@ export function parseArgs(argv: string[]): CliArgs {
   };
 }
 
-const USAGE = `Extract the HeyGM dispatch corpus (PoC-2 C5) from the Firstmate's sessions + firstmate.db.
+const USAGE = `Extract the HeyGM dispatch corpus (PoC-2 C5) from the GM's sessions + gm.db.
 
   pnpm extract:dispatch [options]      (or: node scripts/extract-dispatch-corpus.ts)
 
   --user-data <dir>     app userData dir (default: the platform userData path,
                         or HEYGM_USER_DATA_DIR); an exported copy works too
-  --sessions <dir>      transcripts dir (default: <user-data>/firstmate/sessions)
+  --sessions <dir>      transcripts dir (default: <user-data>/gm/sessions)
   --claude-sessions <dir>
-                        Claude-served transcripts (default: <user-data>/firstmate/claude)
-  --db <path>           firstmate.db (default: <user-data>/firstmate.db)
+                        Claude-served transcripts (default: <user-data>/gm/claude)
+  --db <path>           gm.db (default: <user-data>/gm.db)
   --session-file <path> one transcript; repeatable, overrides --sessions
   --out, -o <path>      write JSONL here (default: stdout)
-  --user-turns-only     drop [fm-op] operational wakes
+  --user-turns-only     drop [gm-op] operational wakes
   --help, -h
 
 Everything stays on this machine: it reads, it never writes to the app.`;

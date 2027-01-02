@@ -31,7 +31,7 @@ export type NextWork = { id: string; inherit: boolean }[];
 
 /**
  * The attachments that keep a message's thread whole across the update to
- * one thread per message: the one-time step marks them so (INF-6115).
+ * one thread per message: the one-time step marks them so.
  */
 export const CARRIED_VIA = "host:carried";
 
@@ -71,9 +71,9 @@ function nextWork(after: {
 }
 
 /**
- * Which work belongs to which captain's message (INF-6115,
+ * Which work belongs to which person's message (an earlier task,
  * docs/task-capture.md "How a message ends"). This module owns the walk:
- * the thread a message ends on, the messages above a task, the first mate's
+ * the thread a message ends on, the messages above a task, the GM's
  * open list, the notices and where a closed task's outcome goes all read it,
  * and the You asked line reads the same origin (`threadOrigin`).
  *
@@ -91,7 +91,7 @@ export class AskThreads {
   ) {}
 
   /**
-   * The work a captain's messages cover: the tasks they attached to, those
+   * The work a person's messages cover: the tasks they attached to, those
    * tasks' parts, the work built on them, and the work handed over from them
    * - a replacement, a stronger model, a retry or a branch taken from one -
    * and the tasks a merge filed or set to start for the rest of the work,
@@ -100,8 +100,8 @@ export class AskThreads {
    * is left out, apart from a task a message attached to itself: work linked
    * after a message was answered belongs to the newer message. `joined`
    * gives the time a merge linked each task it filed or started, which
-   * stands in for when that task was filed (INF-3846 piece 4). `acted` is
-   * the part of that work the first mate's own tools attached these
+   * stands in for when that task was filed. `acted` is
+   * the part of that work the GM's own tools attached these
    * messages to, the work the update carried for them, and the feedback
    * task the app started for one (`FEEDBACK_FROM_APP_VIA`) - never the
    * host's fallback to the task a message pointed at. `origins` false walks
@@ -213,12 +213,12 @@ export class AskThreads {
   }
 
   /**
-   * The captain's messages whose thread includes this task, newest first:
+   * The person's messages whose thread includes this task, newest first:
    * those attached to it, or to the work it came from when the walk from
    * them reaches it (`coverage`). A message answered before the task was
    * filed is left out unless it attached to the task itself. Reached
    * through a merge that started it, the task counts as filed when that
-   * merge linked it (INF-3846 piece 4). A message only tied to a task is
+   * merge linked it. A message only tied to a task is
    * above that task alone, never the work after it, and with `ties` false
    * not even that.
    */

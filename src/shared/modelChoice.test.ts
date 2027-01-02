@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { type ModelChoice, modelChoiceLine } from "./modelChoice";
 
-// INF-9161: a review's Why this model names the model the reviewer
+// A review's Why this model names the model the reviewer
 // placement passed over, and never calls its pick the only model while that
-// one was eligible. The readings are INF-9161's recorded case: Claude Opus
+// one was eligible. The readings are an earlier task's recorded case: Claude Opus
 // 5.5 at 80% and GPT-6.1 Sol at 4%, both at the high level.
 const NAMES: Record<string, string> = {
   "anthropic-claude/claude-opus-5-5": "Claude Opus 5.5",
@@ -23,7 +23,7 @@ const sol = {
   spendPriority: -3.3,
 } as const;
 
-describe("modelChoiceLine - a review's provider (INF-9161)", () => {
+describe("modelChoiceLine - a review's provider", () => {
   it("names the other provider's model at the floor when the review stayed on the builder's", () => {
     const choice: ModelChoice = {
       decidedBy: "only-candidate",

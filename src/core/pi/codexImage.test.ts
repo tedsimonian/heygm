@@ -6,11 +6,11 @@ import {
   type CodexRequest,
   codexImageBackend,
 } from "../../../tests/helpers/codexImageBackend";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { generateImage } from "../image/imageService";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
-import { appPathsFor, crewmateEvidenceDir } from "../paths";
+import { helperSessionSpec } from "../orchestrator/studioSession";
+import { appPathsFor, helperEvidenceDir } from "../paths";
 import { LOCAL_MACHINE_ID, type SessionEvent } from "../session/session";
 import { IMAGE_INSTRUCTION, imagePayload, runCodexImage } from "./codexImage";
 import { catalogRefreshesSettled } from "./modelRuntime";
@@ -18,7 +18,7 @@ import { createPiSessionFactory } from "./session";
 import type { ModelRuntime } from "./types";
 
 /**
- * INF-11689's approved plan, part 1: a crewmate's `generate_image` makes one
+ * An approved plan, part 1: a helper's `generate_image` makes one
  * picture in a short Pi session of its own on a Codex account, whose request
  * carries the Codex backend's hosted image tool, and writes it as a new PNG.
  * Each test talks to a local stand-in for the Codex backend's Responses
@@ -58,23 +58,23 @@ const CODEX = { provider: "openai-codex", id: "gpt-6.1-sol" };
 type Booked = { taskId: string; accountId: string; usage: unknown };
 
 /**
- * A crewmate's real Pi session with `generate_image` bound as the crew binds
+ * A helper's real Pi session with `generate_image` bound as the studio binds
  * it here: every call makes its picture on the given accounts, the first
- * the crewmate's own.
+ * the helper's own.
  */
-async function crewmate(runtime: ModelRuntime, accounts = ["acct-codex"]) {
-  const root = scratchDir("codex-image-crewmate-");
+async function helper(runtime: ModelRuntime, accounts = ["acct-codex"]) {
+  const root = scratchDir("codex-image-helper-");
   const paths = appPathsFor(root);
   const cwd = join(root, "worktrees", "task-1");
   mkdirSync(cwd, { recursive: true });
   const factory = createPiSessionFactory({ agentDir: join(root, "pi") });
   const booked: Booked[] = [];
   const bound: string[] = [];
-  const evidenceDir = crewmateEvidenceDir(paths, "task-1");
-  const spec = crewmateSessionSpec(
+  const evidenceDir = helperEvidenceDir(paths, "task-1");
+  const spec = helperSessionSpec(
     paths,
     {
-      ...crewmateToolDelegate(),
+      ...helperToolDelegate(),
       machineId: LOCAL_MACHINE_ID,
       taskId: "task-1",
       cwd,
@@ -125,7 +125,7 @@ async function crewmate(runtime: ModelRuntime, accounts = ["acct-codex"]) {
   return { spec, session, events, cwd, booked, bound };
 }
 
-/** What the crewmate's request after the call read back, as text and pictures. */
+/** What the helper's request after the call read back, as text and pictures. */
 function answerOf(requests: Request[]) {
   const last = requests.at(-1) as Request;
   const output = (last.input as { type: string; output?: unknown }[]).find(
@@ -134,8 +134,8 @@ function answerOf(requests: Request[]) {
   return { text: textOf(output?.output), images: textOf(last.input) };
 }
 
-describe("a crewmate's generate_image on a Codex plan", () => {
-  // INF-12002's approved plan: the tool asks each service for the path's
+describe("a helper's generate_image on a Codex plan", () => {
+  // An approved plan: the tool asks each service for the path's
   // format, so a .jpg path asks OpenAI's image tool for "jpeg".
   it("asks the image tool for a JPEG on a .jpg path and a PNG on a .png path", () => {
     const asked = (format: "png" | "jpg") =>
@@ -162,7 +162,7 @@ describe("a crewmate's generate_image on a Codex plan", () => {
           ? { kind: "call", args }
           : { kind: "done" },
     );
-    const { spec, session, events, cwd, booked } = await crewmate(runtime);
+    const { spec, session, events, cwd, booked } = await helper(runtime);
     expect(spec.instructions.base).toContain(
       "You can make pictures with your `generate_image` tool",
     );
@@ -192,7 +192,7 @@ describe("a crewmate's generate_image on a Codex plan", () => {
     expect(textOf(picture)).not.toContain(cwd);
     expect(textOf(picture)).not.toContain("Draw the fox sprite for the game");
 
-    // The file is the picture, byte for byte, and the crewmate reads its facts and sees it.
+    // The file is the picture, byte for byte, and the helper reads its facts and sees it.
     expect(readFileSync(join(cwd, "art/fox.png")).equals(SPRITE)).toBe(true);
     const answered = answerOf(requests);
     expect(answered.text).toContain(
@@ -222,7 +222,7 @@ describe("a crewmate's generate_image on a Codex plan", () => {
           ? { kind: "call", args }
           : { kind: "done" },
     );
-    const { session, cwd } = await crewmate(runtime);
+    const { session, cwd } = await helper(runtime);
     writeFileSync(join(cwd, "day.png"), SCENE);
 
     await session.prompt("Make the night version of the scene.");
@@ -238,7 +238,7 @@ describe("a crewmate's generate_image on a Codex plan", () => {
     const { requests, runtime } = await codexBackend((_request, n) =>
       n === 1 ? { kind: "call", args: { prompt: "A fox", path: "fox.png" } } : { kind: "done" },
     );
-    const { session, cwd, bound } = await crewmate(runtime);
+    const { session, cwd, bound } = await helper(runtime);
     writeFileSync(join(cwd, "fox.png"), "kept");
 
     await session.prompt("Draw a fox.");
@@ -256,7 +256,7 @@ describe("a crewmate's generate_image on a Codex plan", () => {
     const { requests, runtime } = await codexBackend((_request, n) =>
       n === 1 ? { kind: "call", args: { prompt: "A fox", path: outside } } : { kind: "done" },
     );
-    const { session } = await crewmate(runtime);
+    const { session } = await helper(runtime);
 
     await session.prompt("Draw a fox.");
 
@@ -273,7 +273,7 @@ describe("a crewmate's generate_image on a Codex plan", () => {
           ? { kind: "call", args: { prompt: "A fox", path: "fox.png" } }
           : { kind: "done" },
     );
-    const { session, cwd, bound } = await crewmate(runtime, ["acct-a", "acct-b"]);
+    const { session, cwd, bound } = await helper(runtime, ["acct-a", "acct-b"]);
 
     await session.prompt("Draw a fox.");
 
@@ -299,7 +299,7 @@ describe("a crewmate's generate_image on a Codex plan", () => {
         ? { kind: "call", args: { prompt: "A fox", path: "fox.png" } }
         : { kind: "done" };
     });
-    const { session, cwd, bound } = await crewmate(runtime, ["acct-a", "acct-b"]);
+    const { session, cwd, bound } = await helper(runtime, ["acct-a", "acct-b"]);
 
     await session.prompt("Draw a fox.");
 
@@ -310,7 +310,7 @@ describe("a crewmate's generate_image on a Codex plan", () => {
 });
 
 describe("what a picture is booked as costing", () => {
-  // The captain's answer on this change's review: a picture's tokens are
+  // The person's answer on this change's review: a picture's tokens are
   // priced at the picture model's listed rates, so the Usage tab and a task's
   // cost limit see what it cost.
   it("prices the image tool's tokens at gpt-image-2's listed rates, and at nothing when no listing is found", async () => {

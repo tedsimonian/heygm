@@ -75,7 +75,7 @@
   "mergeRuleWorkflows": "wymagane workflow",
   "mergeSentForReview": "Wysłano {change} do recenzji; {place} poprosił o nią: {who}.",
   "mergeSentForReviewUnnamed": "Wysłano {change} do recenzji – {place}.",
-  "mergeSetByFirstMate": "Ustawione przez twojego GM dla tego zadania.",
+  "mergeSetByGm": "Ustawione przez twojego GM dla tego zadania.",
   "mergeSetInProject": "Ustawione w ustawieniach tego projektu.",
   "mergeStartHoldChanged": "Twoja wytyczna {id} zmieniła się lub została wycofana po starcie tego zadania, więc to scalenie pyta ciebie.",
   "mergeStartHoldRisk": "Oceny ryzyka tej zmiany nie spełniają reguły ryzyka z twojej wytycznej {id}, więc to scalenie pyta ciebie.",

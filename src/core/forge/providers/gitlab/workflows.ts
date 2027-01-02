@@ -16,7 +16,7 @@ import {
 import type { GitLabClient } from "./client";
 
 /**
- * GitLab's pipelines as the crewmate's evidence tools read them
+ * GitLab's pipelines as the helper's evidence tools read them
  * (`docs/forge.md`, "Workflow logs and artifacts"): a run is a pipeline, by
  * its id; a job is one of its jobs, by the job's id; and an artifact is a
  * job's artifacts archive, named by that job's id. Every read goes through

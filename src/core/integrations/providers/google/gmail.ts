@@ -22,7 +22,7 @@ import type { GoogleTool } from "./mcp";
  *
  * Each action declares what it does to the world: a search and a read
  * change nothing; a label and a draft change the mailbox; a send reaches
- * other people. Every action follows its saved approval state (INF-950),
+ * other people. Every action follows its saved approval state,
  * which the integrations service holds for every
  * kind.
  */
@@ -67,7 +67,7 @@ export function searchWordsProblem(words: string): string | undefined {
     else if ((char === ")" || char === "}") && open.pop() !== char) fits = false;
   }
   if (fits && !quoted && open.length === 0) return undefined;
-  // i18n-exempt: a save refusal served to the first mate's schedule tool, as the scheduler's others are
+  // i18n-exempt: a save refusal served to the GM's schedule tool, as the scheduler's others are
   return "Gmail search words for a rule are one line, with every quote, parenthesis and brace closed in order.";
 }
 
@@ -83,7 +83,7 @@ const addressSchema = lineSchema.min(1);
 
 /**
  * A reply names its subject: reading the mail it answers for one is a Gmail
- * read Google asks the person about, a second question for one send (INF-9048).
+ * read Google asks the person about, a second question for one send.
  */
 const outgoingSchema = z
   .strictObject({
@@ -97,7 +97,7 @@ const outgoingSchema = z
   })
   .refine((value) => value.reply_to === undefined || value.subject !== undefined, {
     path: ["subject"],
-    // i18n-exempt: words served to the crew, which stay English
+    // i18n-exempt: words served to the studio, which stay English
     message:
       "a reply names its subject: Re: and the subject search_mail or read_message lists for the message it answers. The app reads no mail to make one",
   });
@@ -428,7 +428,7 @@ export async function runGmailAction(
         .map((message) => ({ message, at: receivedAt(message) ?? 0 }))
         .sort((a, b) => b.at - a.at)
         .map(({ message }) => message);
-      // The newest in the inbox is the mail the event named; a reply the captain sent is not.
+      // The newest in the inbox is the mail the event named; a reply the person sent is not.
       const newest =
         newestFirst.find((message) => message.labelIds?.includes("INBOX")) ?? newestFirst[0];
       if (!newest)
@@ -449,7 +449,7 @@ export async function runGmailAction(
       const { id, part: partId } = input as { id: string; part: string };
       if (files.now() >= GMAIL_FILES_END)
         return {
-          // i18n-exempt: words served to the crew, which stay English
+          // i18n-exempt: words served to the studio, which stay English
           text: "Since February 1, 2027 Google hands an AI agent no attached file, so nothing was saved. Ask the user to save it from Gmail.",
           refused: "refused",
         };
@@ -523,7 +523,7 @@ export async function runGmailAction(
           draft: draft.id,
           id: draft.messageId,
           thread: draft.threadId,
-          // i18n-exempt: words served to the crew, which stay English
+          // i18n-exempt: words served to the studio, which stay English
           note: "Gmail's server offers no sending to this account, so the message is a draft in the user's Gmail and nothing was sent. The user sends it from Gmail.",
         });
       }
@@ -580,10 +580,10 @@ function mailCursor(text: string, account: string): MailCursor | undefined {
  * Look for new mail from a cursor (`IntegrationBinding.look`): each
  * conversation in the inbox with mail Gmail received between the cursor and
  * a minute ago, to the second, is one item, its summary naming the
- * conversation's id. Google asks the captain before anything reads a sender
+ * conversation's id. Google asks the person before anything reads a sender
  * or subject from someone else, and a look runs with nobody to ask, so it
  * asks Gmail for conversation ids alone (`THREAD_VIEW_IDS_ONLY`), which
- * Google answers without asking; the crewmate reads the conversation by its
+ * Google answers without asking; the helper reads the conversation by its
  * id (read_message's thread). A rule's search words join that search in
  * parentheses, so Google matches them and the look still asks for ids alone.
  * Consecutive looks search windows that meet and

@@ -2,13 +2,13 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-2566, the captain's approved direction B: "board decoding off the main thread". The phone session hands each
+/// The person's approved direction B: "board decoding off the main thread". The phone session hands each
 /// frame from the computer to `PhoneFrame.decode` from the main actor; the parsing and decoding run elsewhere, and
 /// the session reads the decoded values in arrival order.
 struct PhoneFrameTests {
     private func row(_ index: Int) -> [String: Any] {
         [
-            "id": "t-\(index)", "key": "INF-\(index)", "projectId": "proj-harbour", "parentId": NSNull(), "kind": "work",
+            "id": "t-\(index)", "key": "HGM-\(index)", "projectId": "proj-harbour", "parentId": NSNull(), "kind": "work",
             "title": "Chart the northern entrance, leg \(index)", "status": index % 3 == 0 ? "open" : "active",
             "activity": "running", "createdAt": 1_793_000_000_000 + index, "startPolicy": "when-ready", "blockedBy": [],
             "waitingCardId": NSNull(),
@@ -20,7 +20,7 @@ struct PhoneFrameTests {
     }
 
     private func boardPush(seq: Int = 7) throws -> String {
-        try text(["t": "push", "seq": seq, "channel": "inf:tasks",
+        try text(["t": "push", "seq": seq, "channel": "gm:tasks",
                   "payload": ["seq": 41, "tasks": (1...200).map(row), "projects": [["id": "proj-harbour", "name": "Harbour"]]]])
     }
 
@@ -30,11 +30,11 @@ struct PhoneFrameTests {
         #expect(!frame.onMain)
         let board = try frame.board()
         #expect(board.tasks.count == 200)
-        #expect(board.tasks.first?.key == "INF-1")
+        #expect(board.tasks.first?.key == "HGM-1")
         #expect(frame.frame["seq"] as? Int == 7)
     }
 
-    /// INF-8811, the captain: "the ios app i’m running right now jitters slightly almost every couple of seconds". The
+    /// The person: "the ios app i’m running right now jitters slightly almost every couple of seconds". The
     /// computer's panels hear the board too, and reading it again for them on the main thread at every task write stalled
     /// the screens, so while they hear the board is read for them here as well, and only then.
     @MainActor @Test func aPushThePanelsHearIsReadForThemOffTheMainThread() async throws {
@@ -42,7 +42,7 @@ struct PhoneFrameTests {
         #expect(!heard.onMain)
         let tasks = try #require(heard.panelPayload)["tasks"].list
         #expect(tasks.count == 200)
-        #expect(tasks.first?["key"].text == "INF-1")
+        #expect(tasks.first?["key"].text == "HGM-1")
         #expect(try heard.board().tasks.count == 200)
         let unheard = try await PhoneFrame.decode([try boardPush()], reads: [:])
         #expect(unheard.panelPayload == nil)
@@ -53,7 +53,7 @@ struct PhoneFrameTests {
         let result = try text(["t": "result", "id": 12, "ok": true, "value": value])
         let waited = try await PhoneFrame.decode([result], reads: [12: PhoneRequest.board.rawValue])
         #expect(!waited.onMain)
-        #expect(try waited.board().tasks.map(\.key) == ["INF-1"])
+        #expect(try waited.board().tasks.map(\.key) == ["HGM-1"])
         // A call's answer, which no read waited for, keeps its bytes for the caller and decodes nothing.
         let called = try await PhoneFrame.decode([result], reads: [:])
         #expect(called.payload.map { _ in true } == nil)
@@ -64,13 +64,13 @@ struct PhoneFrameTests {
     /// The session ignores a presence push from a home without scene observations, so a payload it cannot decode
     /// fails only when the session reads it, as the decoding in place did.
     @MainActor @Test func aPayloadThatCannotDecodeFailsOnlyWhenRead() async throws {
-        let frame = try await PhoneFrame.decode([try text(["t": "push", "seq": 3, "channel": "inf:computers:presence", "payload": ["not": "a list"]])], reads: [:])
-        #expect(frame.frame["channel"] as? String == "inf:computers:presence")
+        let frame = try await PhoneFrame.decode([try text(["t": "push", "seq": 3, "channel": "gm:computers:presence", "payload": ["not": "a list"]])], reads: [:])
+        #expect(frame.frame["channel"] as? String == "gm:computers:presence")
         #expect(throws: PhoneError.self) { try frame.computers() }
         await #expect(throws: (any Error).self) { try await PhoneFrame.decode(["not json"], reads: [:]) }
     }
 
-    /// INF-2832 (`frame-parts`): the computer sends a long frame as a `parts` message and pieces of its text, cut
+    /// An earlier task (`frame-parts`): the computer sends a long frame as a `parts` message and pieces of its text, cut
     /// between characters; the phone reads the frame once the last piece has arrived, and a short frame as it came.
     @Test func aFrameInPartsIsReadOnceWhole() throws {
         let frame = try boardPush()
@@ -91,7 +91,7 @@ struct PhoneFrameTests {
         #expect(try parts.read(short) == [short])
     }
 
-    /// INF-17557: a call's voice waited behind a long board. Its frame now comes between the board's parts.
+    /// A call's voice waited behind a long board. Its frame now comes between the board's parts.
     @Test func aCallsFrameBetweenPartsIsReadAtOnceAndTheLongFrameWhole() throws {
         let board = try boardPush()
         let half = board.index(board.startIndex, offsetBy: board.count / 2)
@@ -114,10 +114,10 @@ struct PhoneFrameTests {
         #expect(throws: PhoneError.self) { try parts.read(#"{"t":"parts"}"#) }
     }
 
-    /// INF-17652's approved plan, from the captain's "the UI thread needs to stay focused on user interactions": a frame's
+    /// An approved plan, from the person's "the UI thread needs to stay focused on user interactions": a frame's
     /// parts are joined where it is decoded, whatever characters the cuts fall between, never on the session's thread.
     @MainActor @Test func aFramesPartsAreJoinedOffTheMainThread() async throws {
-        let whole = try text(["t": "push", "seq": 9, "channel": "inf:note", "payload": "Boje é😀 zurück"])
+        let whole = try text(["t": "push", "seq": 9, "channel": "gm:note", "payload": "Boje é😀 zurück"])
         let characters = whole.unicodeScalars.map { String($0) }
         let frame = try await PhoneFrame.decode(characters, reads: [:])
         #expect(!frame.onMain)
@@ -127,10 +127,10 @@ struct PhoneFrameTests {
     private func cardsPush(_ titles: [String: String]) throws -> [String] {
         let facts = #"[{"text":"Apply","said":{"m":"projectsMoveApply"}}]"#.replacingOccurrences(of: "\"", with: "&quot;")
         let cards: [[String: Any]] = titles.sorted { $0.key < $1.key }.map { id, title in
-            ["id": id, "title": title, "author": "firstmate", "actions": [["id": "apply", "label": "Apply"]],
+            ["id": id, "title": title, "author": "gm", "actions": [["id": "apply", "label": "Apply"]],
              "body": "<template \(PhoneContract.cardWordsMark)=\"\(facts)\"></template>" + String(repeating: "<p>shop-kit moves.</p>", count: 400)]
         }
-        return [try text(["t": "push", "seq": 4, "channel": "inf:cards", "payload": cards])]
+        return [try text(["t": "push", "seq": 4, "channel": "gm:cards", "payload": cards])]
     }
 
     /// The plan: "work out card titles, buttons and endings once per card value and language". Every open card's title is

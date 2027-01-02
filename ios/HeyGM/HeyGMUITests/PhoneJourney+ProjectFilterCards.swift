@@ -2,7 +2,7 @@ import XCTest
 
 /// The project-filter-cards part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-2820 piece 3, the captain's answer "Held back until you pick their project or All projects, as on your Mac":
+    /// The person's answer "Held back until you pick their project or All projects, as on your Mac":
     /// while the phone is focused on a project, Home holds back the cards about other projects' tasks; picking All
     /// projects brings them back in their place, the one that arrived while held still new; a notification's tap shows a
     /// held card without moving the focus, until the focus changes.

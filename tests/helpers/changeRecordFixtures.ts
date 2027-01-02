@@ -61,7 +61,7 @@ export const KEPT: MergeAuthorization = {
   version: 1,
   id: "approval-1",
   generation: 3,
-  issuer: "captain",
+  issuer: "person",
   at: 4_000,
   card: { id: "card-done", offerId: "offer-2", actionId: "merge", interactionId: "click-1" },
   target: {
@@ -70,7 +70,7 @@ export const KEPT: MergeAuthorization = {
     owner: "octo",
     name: "chart",
     prNumber: 88,
-    branch: "fm/task-kept",
+    branch: "heygm/task-kept",
     delivery: "direct-pr",
     method: "squash",
   },
@@ -103,7 +103,7 @@ export const KEPT_REVIEW: MergeReview = {
   number: 88,
   headSha: APPROVED,
   base: "main",
-  branch: "fm/task-kept",
+  branch: "heygm/task-kept",
   method: "squash",
   title: "feat(chart): color the chart",
   at: 3_800,
@@ -161,7 +161,7 @@ export const KEPT_DELIVERY: Partial<TaskDelivery> = {
 };
 
 const OPEN_DELIVERY = {
-  branch: "fm/task-open-sample",
+  branch: "heygm/task-open-sample",
   repoId: "sample-chart",
   delivery: {
     mode: "direct-pr",
@@ -175,7 +175,7 @@ const OPEN_DELIVERY = {
 
 /**
  * A profile as the release before this migration saved it: on GitHub, a kept
- * merge approval at its repaired version, a crewmate that has only started,
+ * merge approval at its repaired version, a helper that has only started,
  * and an older profile's open pull request; on GitLab, a merge request with
  * no version read yet; on a plain Git host, a branch with its checks; and
  * the tasks that carry no change - one not started, an answer, a review
@@ -195,7 +195,7 @@ export function olderProfile() {
     title: "Color the chart",
     status: "idle",
     repoId: "chart",
-    branch: "fm/task-kept",
+    branch: "heygm/task-kept",
   });
   seedDelivery(tasks, "kept", KEPT_DELIVERY);
   seedTask(tasks, {
@@ -203,7 +203,7 @@ export function olderProfile() {
     title: "Label the axis",
     status: "running",
     repoId: "chart",
-    branch: "fm/task-fresh",
+    branch: "heygm/task-fresh",
   });
   const open = OPEN_DELIVERY;
   addProject(at, open.repoId, "github");
@@ -220,7 +220,7 @@ export function olderProfile() {
     title: "Explain the legend",
     status: "idle",
     repoId: "wiki",
-    branch: "fm/task-opened",
+    branch: "heygm/task-opened",
   });
   seedDelivery(tasks, "opened", {
     mode: "direct-pr",
@@ -234,7 +234,7 @@ export function olderProfile() {
     title: "Tidy the notes",
     status: "idle",
     repoId: "notes",
-    branch: "fm/task-plain",
+    branch: "heygm/task-plain",
   });
   seedDelivery(tasks, "plain", { mode: "direct-pr", headSha: PLAIN, ci: "no-pr", ciAt: 6_000 });
   seedTask(tasks, { id: "queued", title: "Not started", status: "queued", repoId: "chart" });
@@ -244,14 +244,14 @@ export function olderProfile() {
     status: "idle",
     kind: "question",
     repoId: "chart",
-    branch: "fm/task-answer",
+    branch: "heygm/task-answer",
   });
   seedTask(tasks, {
     id: "review",
     title: "Review the chart's pull request",
     status: "idle",
     repoId: "chart",
-    branch: "fm/task-review",
+    branch: "heygm/task-review",
     parentId: "kept",
     shape: { kind: "review", kind_source: "host:review" } as unknown as WorkShape,
   });
@@ -268,7 +268,7 @@ export function olderProfile() {
     title: "Fix the axis",
     status: "idle",
     repoId: "chart",
-    branch: "fm/task-merged",
+    branch: "heygm/task-merged",
   });
   seedDelivery(tasks, "merged", {
     mode: "direct-pr",
@@ -278,13 +278,13 @@ export function olderProfile() {
     mergedSha: BASE,
     ci: "merged",
   });
-  tasks.close("merged", { status: "done", reason: "merged", actor: "captain" });
+  tasks.close("merged", { status: "done", reason: "merged", actor: "person" });
   seedTask(tasks, {
     id: "dropped",
     title: "Try a gradient",
     status: "cancelled",
     repoId: "chart",
-    branch: "fm/task-dropped",
+    branch: "heygm/task-dropped",
   });
   at.close();
   return { dir, open };
@@ -295,7 +295,7 @@ export function readDelivery(tasks: TaskService) {
   return Object.fromEntries(tasks.list().map((record) => [record.id, record.delivery]));
 }
 
-/** Each task's own change, the one on its own branch, by task id: a pull request it names is a change of its own (INF-2490). */
+/** Each task's own change, the one on its own branch, by task id: a pull request it names is a change of its own. */
 export function byTask(store: TaskStore): Record<string, ChangeRecord> {
   const ids = new Set(store.changes.list().map((change) => change.taskId ?? ""));
   return Object.fromEntries(

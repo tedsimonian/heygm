@@ -10,7 +10,6 @@ import { requestDeadlinesOnLoadClock, unitLoadClock } from "../../../../../tests
 import { expectBytesEqual } from "../../../../../tests/helpers/expectBytes";
 import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../../../tests/helpers/taskDelivery";
-import { PlacedTasks } from "../../../helper/placedTasks";
 import { GithubGatewayService } from "../../../orchestrator/githubGateway";
 import { WorkflowEvidenceService } from "../../../orchestrator/workflowEvidence";
 import {
@@ -24,6 +23,7 @@ import { bindTool } from "../../../session/tools";
 import { openInMemoryDatabase } from "../../../storage/db";
 import { seedTask } from "../../../tasks/seedTask";
 import { TaskService } from "../../../tasks/taskService";
+import { PlacedTasks } from "../../../workMode/placedTasks";
 import { RepoRegistry } from "../../../workspace/repoRegistry";
 import { seedProject } from "../../../workspace/seedProject";
 import { createForgeResolver } from "../..";
@@ -35,7 +35,7 @@ const RUN = {
   id: 10,
   name: "Test-speed experiment",
   head_sha: HEAD,
-  head_branch: "fm/task-1",
+  head_branch: "heygm/task-1",
   run_attempt: 2,
   status: "completed",
   conclusion: "failure",
@@ -208,7 +208,7 @@ async function fixture(
         options.signInStamp ? { signInStamp: () => options.signInStamp } : {},
       ),
   });
-  const cwd = scratchDir("fm-workflow-evidence-");
+  const cwd = scratchDir("gm-workflow-evidence-");
   const db = openInMemoryDatabase();
   cleanup.push(() => {
     db.close();
@@ -241,7 +241,7 @@ async function fixture(
     });
   }
   const forge = forgeFor(repos.get("repo-1")) as GitHubForge;
-  const evidence = scratchDir("fm-workflow-files-");
+  const evidence = scratchDir("gm-workflow-files-");
   const service = new WorkflowEvidenceService({
     tasks,
     repos,
@@ -269,7 +269,7 @@ async function fixture(
   return { forge, list, read, download, service, tasks, cwd, evidence, seen, served, rejected };
 }
 
-describe("workflow evidence through crewmate tools and the app's sign-in", () => {
+describe("workflow evidence through helper tools and the app's sign-in", () => {
   // A contribution task's hosted workflow is in its prepared fork, not the current project's fork.
   it("reads a known fork run, its job log and watch, and every artifact form through the project sign-in", async () => {
     const { list, read, download, service, seen, cwd } = await fixture({
@@ -560,7 +560,7 @@ describe("workflow evidence through crewmate tools and the app's sign-in", () =>
     await download.run({ runId: 10, artifactId: 30 });
     expect((await download.run({ runId: 10, artifactId: 30 })).text).toContain("not overwritten");
     const other = await fixture();
-    const outside = scratchDir("fm-workflow-outside-");
+    const outside = scratchDir("gm-workflow-outside-");
     symlinkSync(outside, join(other.cwd, ".heygm-artifacts"));
     expect((await other.download.run({ runId: 10, artifactId: 30 })).text).toContain("not a link");
     expect(readFileSync(join(cwd, ".heygm-artifacts/run-10/artifact-30.zip"))).toEqual(ZIP);
@@ -672,7 +672,7 @@ describe("workflow evidence through crewmate tools and the app's sign-in", () =>
 /**
  * The phone-logs sample with a 65 MiB screen recording stored after its
  * files: an archive past the download limit, as phone-results is
- * (INF-1932: its artifacts were 94 MB, 122 MB and 345 MB).
+ * (its artifacts were 94 MB, 122 MB and 345 MB).
  */
 function withRecording(sample: Buffer): Buffer {
   const at = sample.length - 22;
@@ -737,7 +737,7 @@ function unzipped(zip: Buffer): Map<string, Buffer> {
   return files;
 }
 
-describe("an artifact read in parts through the crewmate tool (INF-1932)", () => {
+describe("an artifact read in parts through the helper tool", () => {
   it("lists an archive past the download limit and saves only the named folder and file, reading only their parts", async () => {
     const archive = withRecording(SAMPLE);
     const { download, cwd, seen, served } = await fixture({ archive });
@@ -942,7 +942,7 @@ describe("an artifact read in parts through the crewmate tool (INF-1932)", () =>
   });
 });
 
-// INF-2330: a single recording beyond the buffered ZIP bound must reach task evidence.
+// A single recording beyond the buffered ZIP bound must reach task evidence.
 describe("one workflow file streamed into task evidence", () => {
   it("retrieves a member beyond 64 MiB with bounded ranges and no credentials in storage or its receipt", async () => {
     const { download, evidence, cwd, seen } = await fixture({ archive: withRecording(SAMPLE) });
@@ -1064,7 +1064,7 @@ describe("one workflow file streamed into task evidence", () => {
 
   it("sends the verified file through the existing piece transport to remote task evidence, then removes home staging", async () => {
     const { forge, tasks, evidence } = await fixture({ archive: SAMPLE });
-    const remote = new PlacedTasks(scratchDir("fm-evidence-receiver-"));
+    const remote = new PlacedTasks(scratchDir("gm-evidence-receiver-"));
     const devices = {
       ask: async (
         _machine: string,
@@ -1106,7 +1106,7 @@ describe("one workflow file streamed into task evidence", () => {
 });
 
 /**
- * INF-18500's approved plan, part logs-once: "fetch each finished job log
+ * An approved plan, part logs-once: "fetch each finished job log
  * once, keep it for later pages and other tasks, and add an option to the
  * existing command that saves the whole log". The log is a real one, as
  * xcodebuild wrote it.
@@ -1226,7 +1226,7 @@ describe("a finished job's log downloaded once", () => {
 
   it("saves the log on the computer the task runs on, or asks GitHub nothing when that computer cannot take it", async () => {
     const { forge, tasks, evidence, seen } = await logged();
-    const remote = new PlacedTasks(scratchDir("fm-log-receiver-"));
+    const remote = new PlacedTasks(scratchDir("gm-log-receiver-"));
     const devices = {
       ask: async (
         _machine: string,

@@ -22,7 +22,7 @@ import { PERSONAL_SET_BUDGET_BYTES, readPluginFile, withinListing } from "./pers
 import { ownFile, stagePluginTrees } from "./stagedPlugins";
 
 /**
- * A plugin as a crewmate reads it: a copy of its own files alone, staged
+ * A plugin as a helper reads it: a copy of its own files alone, staged
  * for one session (docs/personal-resources.md). The review of the plugin
  * skills change asked that the copy hold nothing a link leads to outside the
  * plugin even while the plugin changes, share no file with it, and cost only

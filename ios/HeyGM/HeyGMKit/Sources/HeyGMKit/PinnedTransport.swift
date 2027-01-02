@@ -34,7 +34,7 @@ public final class PinnedTransport: NSObject, URLSessionDelegate, URLSessionTask
         } else {
             config.connectionProxyDictionary = [:]
         }
-        // A one-use pairing POST is bounded; a socket lives across many heartbeats. INF-2668: on a socket this timer
+        // A one-use pairing POST is bounded; a socket lives across many heartbeats. On a socket this timer
         // also cut a message still arriving after 60 s, as a slow link's catch-up does, so the session's own silence
         // watch (ReadOnlySession) and its dial limit own a connection's deadlines instead.
         config.timeoutIntervalForRequest = purpose == .pairing ? 10 : 7 * 24 * 60 * 60
@@ -45,7 +45,7 @@ public final class PinnedTransport: NSObject, URLSessionDelegate, URLSessionTask
 
     public func close() { session.invalidateAndCancel(); settle(opened: false) }
 
-    /// INF-2157: returns once this transport's socket is a WebSocket: the pinned TLS, the phone's key and the upgrade
+    /// Returns once this transport's socket is a WebSocket: the pinned TLS, the phone's key and the upgrade
     /// all passed. Throws once it failed or was closed first; cancelling the wait closes the transport.
     public func opened() async throws {
         try await withTaskCancellationHandler {
@@ -103,7 +103,7 @@ public final class PinnedTransport: NSObject, URLSessionDelegate, URLSessionTask
         throw PhoneError.unavailable
     }
 
-    /// INF-5265: whether the computer answers at one of its addresses, by the pinned, non-mutating check a join sends
+    /// Whether the computer answers at one of its addresses, by the pinned, non-mutating check a join sends
     /// first (`GET /connection` answering 426). It opens no session and sends no hello, so the phone can look at a kept
     /// computer it does not show. Every address is tried at once, each through this transport's pin check and within
     /// its pairing timeout, so a route that times out or answers with another key does not hide one that answers.

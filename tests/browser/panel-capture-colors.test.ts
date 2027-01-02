@@ -9,7 +9,7 @@ import {
 import colors from "../../src/renderer/src/design/tokens/colors.css?raw";
 
 /**
- * The color themes plan (INF-6888, part 1): Dark and Light stay as they are,
+ * The color themes plan: Dark and Light stay as they are,
  * and so does a picture the app takes of either; a chosen theme shows only
  * on its own base. `capture_panel` copies the window's CSS, with its color
  * theme sheet, and each panel frame's CSS, with the rule it was born with,
@@ -30,7 +30,7 @@ const TERMINAL: SavedOwnTheme = {
     accent: "#8dff9c",
     hot: "#ffd23d",
     danger: "#ff5a4d",
-    captain: "#b99aff",
+    person: "#b99aff",
   },
 };
 const TERMINAL_ACCENT = "#8dff9c";

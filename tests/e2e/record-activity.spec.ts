@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { renderWake, replyWordsSpan, type TypedWake } from "../../src/core/orchestrator/wakes";
-import { appPathsFor, crewmateCardPicturesDir } from "../../src/core/paths";
+import { appPathsFor, helperCardPicturesDir } from "../../src/core/paths";
 import { keepValidationEvidence } from "../../src/core/pi/validationEvidence";
 import { openDatabase } from "../../src/core/storage/db";
 import { ACTIVITY_PLACES } from "../../src/core/tasks/recordActivity";
@@ -22,19 +22,19 @@ import {
   recordFrame,
   recordTab,
 } from "./rails";
-import { seedCrewTranscript } from "./transcriptFixtures";
+import { seedStudioTranscript } from "./transcriptFixtures";
 import { pressKey, runFromSearch, untilFocused } from "./windowKeys";
 
 /**
- * A task's Activity leaves nothing out (FI3-1189's rule 2, "fold instead of
+ * A task's Activity leaves nothing out (an earlier task's rule 2, "fold instead of
  * hiding"; docs/task-record.md, "What Activity holds"). The record is one
  * the app boots into, written through the one writer as the app writes it:
- * the app's own bookkeeping and news, a crewmate's update and the report
- * that restates it, a reply the captain typed under a card, repeated check
- * readings and a close. The captain reads every event but the evidence as a
+ * the app's own bookkeeping and news, a helper's update and the report
+ * that restates it, a reply the person typed under a card, repeated check
+ * readings and a close. The person reads every event but the evidence as a
  * row or under the row it led to, opened from the keyboard. What the
- * crewmate did reads from the session the app kept for it (rule 3,
- * "A crewmate's actions"), folded the same way.
+ * helper did reads from the session the app kept for it (rule 3,
+ * "A helper's actions"), folded the same way.
  */
 
 const ID = "activity-folds";
@@ -67,7 +67,7 @@ async function seeded(): Promise<{ userDataDir: string; transcript: string }> {
   const words = replyWordsSpan(reply);
   tasks.turns.recordSteer(ID, {
     text: renderWake(reply),
-    actor: "captain",
+    actor: "person",
     outcome: "mid-turn",
     via: "thread",
     decision: null,
@@ -79,7 +79,7 @@ async function seeded(): Promise<{ userDataDir: string; transcript: string }> {
     seedDelivery(tasks, ID, { ci, prNumber: 977 }, { kind: "ci", text: `CI ${ci}` });
   }
   tasks.note(ID, "The user approved merging #977.", { news: true });
-  // INF-125: a historical fixture's unavailable live boundary remains explicit, not a pass.
+  // A historical fixture's unavailable live boundary remains explicit, not a pass.
   const head = "a".repeat(40);
   tasks.delivery.recordLiveValidation(
     ID,
@@ -103,7 +103,7 @@ async function seeded(): Promise<{ userDataDir: string; transcript: string }> {
     },
     { head },
   );
-  // INF-203 F4: show the actual stored readings after bytes leave the delivery row.
+  // An earlier task F4: show the actual stored readings after bytes leave the delivery row.
   const transcript = JSON.stringify(tasks.timeline(ID).filter((event) => event.kind === "ci"));
   // e2e-fixture: input -- supply authored proof for the real evidence keeper to retain
   writeFileSync(join(userDataDir, "proof-readings.json"), transcript);
@@ -160,7 +160,7 @@ async function seeded(): Promise<{ userDataDir: string; transcript: string }> {
       {
         taskId: ID,
         worktree: userDataDir,
-        dir: crewmateCardPicturesDir(appPathsFor(userDataDir), ID),
+        dir: helperCardPicturesDir(appPathsFor(userDataDir), ID),
       },
     ),
     { head },
@@ -188,7 +188,7 @@ test("a record's Activity folds minor events under the row they led to, opened b
         .filter((event) => ACTIVITY_PLACES[event.kind] !== "evidence")
         .map((event) => event.id),
     );
-    // The app's news is a row; the captain's reply reads as the captain's own words.
+    // The app's news is a row; the person's reply reads as the person's own words.
     const news = detail.events.find((event) => event.data?.news === true);
     expect(detail.activityLog.map((row) => row.id)).toContain(news?.id);
     const steer = detail.activityLog.find((row) => row.kind === "steered");
@@ -215,13 +215,13 @@ test("a record's Activity folds minor events under the row they led to, opened b
     await page.keyboard.press("Enter");
     await expect(folded.first()).toBeHidden();
 
-    // INF-100 captain reply: proof is supporting history under Details;
+    // An earlier task person reply: proof is supporting history under Details;
     // the merge completion card, not this record, presents the result first.
     const details = body.locator('[data-record-section="details"] > summary');
     const proof = body.locator('[data-validation-scenario="mac-workflow"]');
     const proofSummary = proof.locator(":scope > summary");
     await expect(proof).toBeHidden();
-    // The More row ends the Info tab (INF-2261).
+    // The More row ends the Info tab.
     await pressKey(recordTab(page, "info"), "Enter");
     await runFromSearch(app.app, page, "focus.card-body");
     await pressKey(details, "Enter");
@@ -236,7 +236,7 @@ test("a record's Activity folds minor events under the row they led to, opened b
       detail.liveValidation?.rows[0]?.reason ?? "missing proof reason",
     );
     await expect(proof.locator("pre")).toHaveText(transcript);
-    // INF-125: retained pictures and recordings use the existing keyboard viewer,
+    // Retained pictures and recordings use the existing keyboard viewer,
     // not a native player inside the opaque record frame (its URL cannot play there).
     await runFromSearch(app.app, page, "focus.card-body");
     await pressKey(proof.locator("figure img").first(), "Enter");
@@ -245,7 +245,7 @@ test("a record's Activity folds minor events under the row they led to, opened b
     await expect(viewer.getByText(detail.title, { exact: true })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(viewer).toBeHidden();
-    await pressKey(proof.locator("[data-inf-demo-play]"), "Enter");
+    await pressKey(proof.locator("[data-gm-demo-play]"), "Enter");
     await expect(viewer.locator("[data-demo-animation]")).toBeVisible();
     await pressKey(viewer.locator("[data-demo-player] button"), "Enter");
     await expect(viewer.locator("[data-demo-animation]")).toHaveCount(0);
@@ -278,7 +278,7 @@ test("a record's Activity folds minor events under the row they led to, opened b
 const ACTED = "actions-fold";
 const SESSION = "5a1d2c3e-0f00-4bcd-8e11-2a6f0c9d7b10";
 
-/** A record whose crewmate's session the app kept, as the Claude client writes one. */
+/** A record whose helper's session the app kept, as the Claude client writes one. */
 function seededWithSession(): { userDataDir: string; described: string[] } {
   const userDataDir = scratchDir("heygm-record-actions-");
   const db = openDatabase(userDataDir);
@@ -335,17 +335,17 @@ function seededWithSession(): { userDataDir: string; described: string[] } {
   call(8.9, "mcp__heygm__report", { text: "The journey waits for its data now." });
   call(10, "Bash", { command: "git push", description: described[3] });
 
-  seedCrewTranscript(userDataDir, ACTED, `${SESSION}.jsonl`, lines);
+  seedStudioTranscript(userDataDir, ACTED, `${SESSION}.jsonl`, lines);
   return { userDataDir, described };
 }
 
-test("a record's Activity folds what the crewmate did under the row it led to, read from its session", async () => {
+test("a record's Activity folds what the helper did under the row it led to, read from its session", async () => {
   const { userDataDir, described } = seededWithSession();
   const app = await launchApp({ userDataDir });
   try {
     const { page } = app;
     const detail: TaskDetail = await page.evaluate((id) => window.heygm.tasks.detail(id), ACTED);
-    // Each call but those to the app's own tools, in the line the crewmate wrote, under the
+    // Each call but those to the app's own tools, in the line the helper wrote, under the
     // row it led to: the update, the report (with the update it restates), and the close.
     const under = (kind: string) =>
       detail.activityLog.find((row) => row.kind === kind)?.actions?.map((action) => action.text);

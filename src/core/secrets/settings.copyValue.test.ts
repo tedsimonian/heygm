@@ -7,9 +7,9 @@ import { OwnWindow } from "../ownWindow";
 import type { SecretClipboard } from "./clipboard";
 import type { SecretsSettings } from "./settings";
 
-// Intent: INF-6315's approved plan - Copy value on a secret's row puts its
+// Intent: An approved plan - Copy value on a secret's row puts its
 // value on this computer's clipboard after the owner's confirmation, and
-// takes it off after 90 seconds (the captain's choice) or on Clear now; the
+// takes it off after 90 seconds (the person's choice) or on Clear now; the
 // view names the copy and never the value (docs/secrets.md, "Copying a value").
 describe("Copy value in Settings", () => {
   /** A stand-in for the host's clipboard writer: what it holds now, never the person's clipboard. */
@@ -97,7 +97,7 @@ describe("Copy value in Settings", () => {
     expect((await f.settings.view()).copy).toBeUndefined();
   });
 
-  // Outside issue #873, reproduced in INF-12339: beside a command on Linux, Copy value went
+  // Outside issue #873, reproduced in an earlier task: beside a command on Linux, Copy value went
   // to the command's hidden display, which no desktop app reads. The window opened beside
   // it writes the value with its own writer; the 90 seconds and Clear now reach it too.
   it("beside a command, the window's own writer takes the copy and its clears", async () => {

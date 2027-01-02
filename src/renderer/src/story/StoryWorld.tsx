@@ -52,12 +52,12 @@ export function StoryWorld({
                 <div key={page.id}>
                   <button
                     type="button"
-                    className="fm-work-row"
+                    className="gm-work-row"
                     data-story-item={page.id}
                     aria-expanded={on}
                     onClick={() => setDug(on ? null : page.id)}
                   >
-                    <i className="fm-lamp" data-tone={pageLamp(page, asked.has(page.id))} />
+                    <i className="gm-lamp" data-tone={pageLamp(page, asked.has(page.id))} />
                     <b>{page.draft.title}</b>
                     <time>{on ? m.storyRowClose() : m.storyRowOpen()}</time>
                   </button>

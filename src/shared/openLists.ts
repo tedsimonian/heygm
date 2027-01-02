@@ -6,8 +6,8 @@ import { usageReportingRefusalReasonSchema, usageWorkKindSchema } from "./usage"
 import { workSetupReasonSchema } from "./workSetup";
 
 /**
- * The open lists (docs/contract.md, "The version rule"; INF-1649, the
- * captain's "Yes, for what phones and views read"): closed sets a view
+ * The open lists (docs/contract.md, "The version rule"; an earlier task, the
+ * person's "Yes, for what phones and views read"): closed sets a view
  * reads, each with what it shows for a member it does not know. A newer
  * home may add a member to one of these without breaking views, so its
  * major's file can say `Views: keep.`; a new member of any other closed

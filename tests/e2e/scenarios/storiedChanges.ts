@@ -1,18 +1,18 @@
 import type { ScriptedArgs } from "../../helpers/scriptedCalls";
 import type { Scenario } from "../mockProvider";
-import { findCrewTaskId, sinceLastUser } from "../providerRequest";
+import { findStudioTaskId, sinceLastUser } from "../providerRequest";
 import { MOCK_GITHUB_STORY, preparedRevision, prepareMockStory } from "./changeStory";
 
 /**
- * INF-2546 (R2, R9), under the captain's "a new list of every pull request
- * on the task": a crewmate opens its own pull request with its saved story,
+ * An earlier task (R2, R9), under the person's "a new list of every pull request
+ * on the task": a helper opens its own pull request with its saved story,
  * then checks out an existing branch, opens it as a second pull request with
- * a story of its own (INF-2184) and offers it as a continuing merge. A
+ * a story of its own and offers it as a continuing merge. A
  * public edit needs a new squash reading at each head. Only an actual Git
  * conflict needs a code repair; neither needs a second merge approval.
  */
 export const STORIED_CHANGES_MARKER = "publish both stories and merge the second one";
-/** The existing branch the crewmate opens as its second pull request. */
+/** The existing branch the helper opens as its second pull request. */
 export const STORIED_BRANCH = "reading-fix";
 export const STORIED_CARD_TITLE = "Merge the second reading";
 export const OWN_STORY = { ...MOCK_GITHUB_STORY, whatChanged: ["The meter reads on time."] };
@@ -33,23 +33,23 @@ export function storiedChanges(
   repair: () => NonNullable<ScriptedArgs<"check_change">["conflictRepair"]>,
 ): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream }) => {
+    ({ body, isGm, wantsStream }) => {
       if (!wantsStream) return undefined;
       const { user, results } = sinceLastUser(body);
       const reconciliation =
         /presentation (\d+) and recovery\.squash \{reading: "([0-9a-f]{64})"/.exec(user);
-      if (isFirstmate) {
-        // The click reports to the crewmate. A later unattended attempt reports
-        // its new reading to the first mate, who hands it back to that task.
+      if (isGm) {
+        // The click reports to the helper. A later unattended attempt reports
+        // its new reading to the GM, who hands it back to that task.
         if (!reconciliation || !user.includes("merge-pr (kept)")) return undefined;
-        const taskId = findCrewTaskId(body, STORIED_CHANGES_MARKER);
+        const taskId = findStudioTaskId(body, STORIED_CHANGES_MARKER);
         if (!taskId) return undefined;
         return results.length
           ? { text: "The helper has the repaired request’s reading." }
           : {
               calls: [
                 {
-                  name: "steer_crewmate",
+                  name: "steer_helper",
                   args: {
                     task_id: taskId,
                     message: `Reconcile the squash with ${reconciliation[0]}, subject, body}.`,

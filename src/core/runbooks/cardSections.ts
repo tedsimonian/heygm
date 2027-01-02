@@ -268,7 +268,7 @@ export function sectionDataRefusal(
 ): string | undefined {
   const read = definition.schema.safeParse(data);
   if (read.success) return undefined;
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   return `the ${definition.declaration.title} section's data does not match ${definition.schemaFile}: ${zodRefusal(read.error, { input: data, root: "the data" })}`;
 }
 

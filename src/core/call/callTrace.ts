@@ -9,8 +9,8 @@ import { VOICE_INPUT_RATE, type VoiceClosedDetail } from "./voiceSession";
 /**
  * The call trace (docs/live-voice.md, "The call trace"): for the first
  * `TRACE_MS` of each call, and of each session a quiet call opens again, one
- * JSON line per event in a file of its own under the logs folder on the first
- * mate's computer, and one line for each error the provider sends and for
+ * JSON line per event in a file of its own under the logs folder on the
+ * GM's computer, and one line for each error the provider sends and for
  * the call's end whenever they come. It keeps how loud each piece of the
  * person's audio was, what the speech detector read, the provider's events by
  * type and time, how many words were heard, written out while heard, and
@@ -83,12 +83,12 @@ export type ProviderEvent = {
  */
 export type CallTrace = {
   voice(model: { provider: string; id: string }): void;
-  /** The first mate's computer told the window the call is live. */
+  /** The GM's computer told the window the call is live. */
   live(): void;
   card(note: { chars: number; sent: number }): void;
   /** Where the phone that started the call plays the voice, as it said at the start and on each change. */
   output(kind: CallOutput): void;
-  /** A piece of the person's audio as it reached the first mate's computer. */
+  /** A piece of the person's audio as it reached the GM's computer. */
   piece(pcm: Buffer): void;
   /** The speech detector's highest score in the next piece it read. */
   score(score: number): void;

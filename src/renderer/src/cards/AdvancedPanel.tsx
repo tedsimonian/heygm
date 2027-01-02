@@ -30,7 +30,7 @@ function RiskRows({ risk }: { risk: RiskAssessment }) {
         return (
           <li key={dimension} data-risk-dot={dimension} data-risk-level={level}>
             <b>{words.label}</b>
-            <span className="fm-risk-steps" aria-hidden="true">
+            <span className="gm-risk-steps" aria-hidden="true">
               {[1, 2, 3].map((step) => (
                 <i key={step} data-on={step <= riskStep(level) ? "" : undefined} />
               ))}
@@ -92,7 +92,7 @@ function Did({ detail }: { detail: TaskDetail }) {
       {detail.startedAt !== null && (
         <Button
           variant="secondary"
-          onClick={() => useShellStore.getState().openCrewmateView(detail.id)}
+          onClick={() => useShellStore.getState().openHelperView(detail.id)}
         >
           {helper ? m.cardAdvancedThinkingOf({ helper }) : m.cardAdvancedThinking()}
         </Button>
@@ -164,7 +164,7 @@ export function AdvancedPanel({
   const openLink = (url: string) => void window.heygm.app.openExternal(url).catch(() => {});
   return (
     <aside
-      className="fm-advanced"
+      className="gm-advanced"
       data-advanced-panel=""
       aria-label={m.cardAdvanced()}
       style={style}

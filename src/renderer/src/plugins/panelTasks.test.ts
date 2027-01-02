@@ -8,7 +8,7 @@ import {
 } from "./panelTasks";
 
 /**
- * Moving the captain's tasks from a panel (docs/ui-plugins.md, "A panel's
+ * Moving the person's tasks from a panel (docs/ui-plugins.md, "A panel's
  * cards", piece 4): one of the six moves, through the task record's own
  * path, only from his click or key, naming the panel on the task's record.
  */
@@ -16,7 +16,7 @@ import {
 const desk = { id: "task-desk", title: "Task desk" };
 
 describe("tasks.run", () => {
-  it("runs a move through the record's own path, naming the panel, only from the captain's click or key", async () => {
+  it("runs a move through the record's own path, naming the panel, only from the person's click or key", async () => {
     const run = vi.fn<TaskRunner>(async () => ({ ok: true }));
     await expect(panelTasks(desk, async () => false, run).run("t1", "queue-task")).resolves.toEqual(
       { ok: false, text: MOVE_NOT_ASKED },
@@ -74,9 +74,9 @@ describe("tasks.run", () => {
   });
 });
 
-// The captain's reach for the pin (INF-3127): a panel pins a task as it moves one, only from his click or key.
+// The person's reach for the pin: a panel pins a task as it moves one, only from his click or key.
 describe("tasks.pin", () => {
-  it("pins through the task's own path, naming the panel, only from the captain's click or key", async () => {
+  it("pins through the task's own path, naming the panel, only from the person's click or key", async () => {
     const run = vi.fn<TaskRunner>(async () => ({ ok: true }));
     const pin = vi.fn<TaskPinner>(async () => ({ ok: true }));
     const unasked = panelTasks(desk, async () => false, run, pin);

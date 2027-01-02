@@ -38,7 +38,7 @@ export function startHomeTailscale({
   });
   devices.offerTailscale(() => tailscale.targets(devices.port));
   tailscale.subscribe((status) => {
-    emit("inf:devices:tailscale", status);
+    emit("gm:devices:tailscale", status);
     devices.notifyAddressesChanged();
   });
   void tailscale.start();

@@ -1,12 +1,12 @@
 # One list of own styles and themes
 
-INF-9312's approved plan, part 2, the captain's pick of one shared list: the person's own ambient styles and own color themes become one list the first mate's computer keeps and every window shows, while each computer keeps only what it plays and wears.
+An approved plan, part 2, the person's pick of one shared list: the person's own ambient styles and own color themes become one list the GM's computer keeps and every window shows, while each computer keeps only what it plays and wears.
 
-- **The `ambient-own-style` and `own-theme` lines** are now the first mate's own settings and save or remove only.
-  Each line says the list is on every computer's window, that removing takes one off every computer and that a window playing or wearing it falls back, and that saving does not play or wear it: the first mate plays a saved style with `ambient-music` and wears a saved theme with `theme`, at the window the person asked from.
+- **The `ambient-own-style` and `own-theme` lines** are now the GM's own settings and save or remove only.
+  Each line says the list is on every computer's window, that removing takes one off every computer and that a window playing or wearing it falls back, and that saving does not play or wear it: the GM plays a saved style with `ambient-music` and wears a saved theme with `theme`, at the window the person asked from.
   Their `save` parameters no longer say "and play" or "and wear".
   These lines are the one home of that rule.
-- **The `ambient.own-style` and `theme.own-theme` reads** answer the one list and no longer take `computer`; their descriptions drop the sentence saying they did, and `app_state` refuses a read that names a computer, in words saying reads answer the first mate's computer.
+- **The `ambient.own-style` and `theme.own-theme` reads** answer the one list and no longer take `computer`; their descriptions drop the sentence saying they did, and `app_state` refuses a read that names a computer, in words saying reads answer the GM's computer.
 - The words add about 90 tokens where action lines are served and remove about 40 from the reads.
 
 ## Served sentences removed or altered

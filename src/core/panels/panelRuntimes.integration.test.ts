@@ -24,7 +24,7 @@ import {
 } from "./panelStops";
 
 /**
- * The real panel process under the real runtime owner (INF-2205 piece B,
+ * The real panel process under the real runtime owner (an earlier task,
  * the approved plan's acceptance: "Integration checks cover
  * import/action/timer hangs, native waits, child exit and confirmed
  * termination, store acknowledgements, ... late replies and cleanup", and
@@ -295,7 +295,7 @@ describe("a panel's process slow to start", () => {
   });
 });
 
-// INF-2334 piece 1, the captain's consent A ("one rule for every caller"):
+// The person's consent A ("one rule for every caller"):
 // a panel's background code reaches GitHub through `context.integrations`,
 // the same service and binding the agents use, here over a stand-in gateway
 // that answers in GitHub's shape. A call its manifest does not name is
@@ -338,7 +338,7 @@ describe("a panel's background work reaches its integrations", () => {
       ],
       store: new IntegrationSettingsStore(join(scratchDir("panel-integrations-"), "integrations")),
     });
-    // The captain's rule in Settings: GitHub's read is always allowed.
+    // The person's rule in Settings: GitHub's read is always allowed.
     integrations.setRule("github", "read", true);
     const reach = integrations.forPanel({
       key: "yours:pr-checks",

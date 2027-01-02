@@ -2,44 +2,44 @@ import type { Card } from "@shared/cards";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
-import { characters, firstmateIdle, nearCrew } from "./crew";
 import { seededHome, subscribed } from "./freshHome";
 import { answerStack, shownEntry, stageAtRest } from "./stack";
+import { characters, gmIdle, nearStudio } from "./studio";
 import { openSize, openWindow } from "./window";
 
 /**
- * The first mate and the crew draw 60 frames a second while they can be
+ * The GM and the studio draw 60 frames a second while they can be
  * seen and do no frame work while they cannot (docs/renderer.md, "When the
- * figures can be seen"). The captain: "keep 60fps but when window is not
+ * figures can be seen"). The person: "keep 60fps but when window is not
  * visible then we should pause the work". Chromium marks the page hidden
  * for a minimized, hidden or covered window or one on another Space; the
  * main process reports a locked screen, a sleeping display or a screen
  * saver as nobody present; and the figures stop once they have faded
- * behind the card stack, where their state name still follows the first
- * mate. While the page is hidden or the figures are behind the stack each
+ * behind the card stack, where their state name still follows the
+ * GM. While the page is hidden or the figures are behind the stack each
  * canvas gives back its pixels and draws again in the first frame it is seen
- * (INF-15579's approved plan, part hidden-figures); while nobody is present
+ * (an approved plan, part hidden-figures); while nobody is present
  * alone the pictures stay, as the page is still drawn on screen.
  */
 
 const TITLE = "Nightly backup";
 
 /** Every animation frame the page runs, and those in which each figure drew on its canvas. */
-const frames = { count: 0, firstmate: 0, crew: 0 };
-const drew = new Set<"firstmate" | "crew">();
+const frames = { count: 0, gm: 0, studio: 0 };
+const drew = new Set<"gm" | "studio">();
 /** Every drawing each figure starts, inside an animation frame or not. */
-const drawings = { firstmate: 0, crew: 0 };
+const drawings = { gm: 0, studio: 0 };
 const context = CanvasRenderingContext2D.prototype;
 const setTransform = context.setTransform;
 // Both figures set their canvas's transform before each frame's drawing.
 context.setTransform = function (this: CanvasRenderingContext2D, ...args: unknown[]) {
   const canvas = this.canvas as HTMLCanvasElement;
-  if (canvas.hasAttribute("data-crew-layer")) {
-    drew.add("crew");
-    drawings.crew += 1;
+  if (canvas.hasAttribute("data-studio-layer")) {
+    drew.add("studio");
+    drawings.studio += 1;
   } else if (canvas.getAttribute("aria-label")?.startsWith("GM - ")) {
-    drew.add("firstmate");
-    drawings.firstmate += 1;
+    drew.add("gm");
+    drawings.gm += 1;
   }
   return Reflect.apply(setTransform, this, args);
 } as typeof setTransform;
@@ -49,8 +49,8 @@ window.requestAnimationFrame = (callback) =>
     drew.clear();
     frames.count += 1;
     callback(time);
-    if (drew.has("firstmate")) frames.firstmate += 1;
-    if (drew.has("crew")) frames.crew += 1;
+    if (drew.has("gm")) frames.gm += 1;
+    if (drew.has("studio")) frames.studio += 1;
   });
 
 /** Resolves once the page has run `count` more animation frames, counted outside the figures' tally. */
@@ -70,8 +70,8 @@ function pageFrames(count: number): Promise<void> {
 async function bothDraw(when: string): Promise<void> {
   const from = { ...frames };
   await pageFrames(30);
-  expect(frames.firstmate - from.firstmate, `GM's frames ${when}`).toBeGreaterThan(15);
-  expect(frames.crew - from.crew, `crew's frames ${when}`).toBeGreaterThan(15);
+  expect(frames.gm - from.gm, `GM's frames ${when}`).toBeGreaterThan(15);
+  expect(frames.studio - from.studio, `studio's frames ${when}`).toBeGreaterThan(15);
 }
 
 /** The page ran no animation frames at all over half a second, after a moment for a frame already asked for to run. */
@@ -82,7 +82,7 @@ async function noFrames(when: string): Promise<void> {
   expect(frames.count - from, `frames ${when}`).toBe(0);
 }
 
-/** Resolves once the first mate's fade has ended and the frame its end asks for has run. */
+/** Resolves once the GM's fade has ended and the frame its end asks for has run. */
 async function fadedIn(): Promise<void> {
   const frame = document.querySelector("[data-character-frame]");
   if (!frame) throw new Error("The home drew no GM");
@@ -99,11 +99,11 @@ function pageHidden(hidden: boolean): void {
 
 const label = () => characters()[0]?.getAttribute("aria-label");
 
-/** The three figure canvases: the first mate's and the crew's far and near layers. */
+/** The three figure canvases: the GM's and the studio's far and near layers. */
 function figureCanvases(): HTMLCanvasElement[] {
-  const far = document.querySelector<HTMLCanvasElement>('canvas[data-crew-layer="far"]');
-  if (!far) throw new Error("The stage drew no far crew layer");
-  return [...characters(), far, nearCrew()];
+  const far = document.querySelector<HTMLCanvasElement>('canvas[data-studio-layer="far"]');
+  if (!far) throw new Error("The stage drew no far studio layer");
+  return [...characters(), far, nearStudio()];
 }
 
 /** Each figure canvas's backing size, as `width x height`. */
@@ -129,8 +129,8 @@ function picturesGivenBack(when: string): void {
 
 /**
  * Each figure canvas holds a whole picture: a backing of its CSS size at the
- * page's pixel ratio, the first mate's with ink. This home runs no crewmate,
- * so the crew's layers are sized but hold no ink.
+ * page's pixel ratio, the GM's with ink. This home runs no helper,
+ * so the studio's layers are sized but hold no ink.
  */
 function picturesDrawn(when: string): void {
   const ratio = window.devicePixelRatio || 1;
@@ -138,21 +138,21 @@ function picturesDrawn(when: string): void {
     expect(canvas.width, `backing width ${when}`).toBe(Math.round(canvas.clientWidth * ratio));
     expect(canvas.height, `backing height ${when}`).toBe(Math.round(canvas.clientHeight * ratio));
   }
-  const [firstmate] = figureCanvases();
-  expect(firstmate && inked(firstmate), `the GM's picture ${when}`).toBe(true);
+  const [gm] = figureCanvases();
+  expect(gm && inked(gm), `the GM's picture ${when}`).toBe(true);
 }
 
 test("the figures draw while they can be seen and run no frames while the page is hidden, nobody is present or a card covers them", async () => {
   const home = await seededHome({ title: TITLE });
-  const saved = home["inf:cards:list"] as Card[];
-  const bridge = fakeBridge(subscribed({ ...home, "inf:cards:list": [] }));
-  answerStack(bridge, { ...home, "inf:cards:list": saved });
+  const saved = home["gm:cards:list"] as Card[];
+  const bridge = fakeBridge(subscribed({ ...home, "gm:cards:list": [] }));
+  answerStack(bridge, { ...home, "gm:cards:list": saved });
   // A computer that tells presence is asked how long nobody has touched it.
-  bridge.answer("inf:window:idle", { seconds: 0 });
+  bridge.answer("gm:window:idle", { seconds: 0 });
   await openSize();
   await openWindow(bridge);
-  await firstmateIdle();
-  nearCrew();
+  await gmIdle();
+  nearStudio();
 
   // Section: shown, both loops draw on the frames the window gives them.
   await bothDraw("while shown");
@@ -170,7 +170,7 @@ test("the figures draw while they can be seen and run no frames while the page i
   await bothDraw("once the page shows again");
 
   // Section: nobody present, as main reports a locked screen or a sleeping display.
-  bridge.push("inf:window:presence", { away: true, watched: true });
+  bridge.push("gm:window:presence", { away: true, watched: true });
   await noFrames("while nobody is present");
   // The page is still drawn on screen while nobody is present, and the
   // presence reading can reach it after someone is back, so the pictures stay.
@@ -188,23 +188,23 @@ test("the figures draw while they can be seen and run no frames while the page i
     .not.toContain("0x0");
   picturesDrawn("once the page shows while nobody is present");
   await noFrames("once the page shows while nobody is present");
-  bridge.push("inf:window:presence", { away: false, watched: true });
+  bridge.push("gm:window:presence", { away: false, watched: true });
   await bothDraw("once someone is back");
 
   // Section: a card on the stack; once the figures have faded behind it, no frames.
-  bridge.push("inf:cards", saved);
+  bridge.push("gm:cards", saved);
   await expect.poll(() => shownEntry()).not.toBeNull();
   await stageAtRest();
   await noFrames("behind the card stack");
   picturesGivenBack("behind the card stack");
 
-  // Behind the stack the state name still follows the first mate's turn.
-  bridge.push("inf:events", [{ type: "firstmate_state", busy: true }]);
+  // Behind the stack the state name still follows the GM's turn.
+  bridge.push("gm:events", [{ type: "gm_state", busy: true }]);
   await expect.poll(label, { message: "a turn starts behind the stack" }).toBe("GM - working");
-  bridge.push("inf:events", [{ type: "firstmate_state", busy: false }]);
+  bridge.push("gm:events", [{ type: "gm_state", busy: false }]);
   await expect.poll(label, { message: "the turn ends behind the stack" }).toBe("GM - idle");
   // An emote plays out on its own clock: its name shows, then idle once its time is up.
-  bridge.push("inf:events", [{ type: "firstmate_emote", emote: "celebrate" }]);
+  bridge.push("gm:events", [{ type: "gm_emote", emote: "celebrate" }]);
   await expect.poll(label, { message: "an emote starts behind the stack" }).toBe("GM - celebrate");
   await expect
     .poll(label, { message: "the emote ends behind the stack", timeout: 10_000 })
@@ -220,13 +220,13 @@ test("the figures draw while they can be seen and run no frames while the page i
   await userEvent.click(page.getByRole("button", { name: "Back", exact: true }));
   await expect.poll(() => characters().length, { message: "the home is back" }).toBe(1);
   await expect.poll(() => shownEntry()).not.toBeNull();
-  await firstmateIdle(5_000);
+  await gmIdle(5_000);
   await noFrames("behind the stack after coming back from Settings");
   expect(drawings, "nothing drew behind the stack after coming back from Settings").toEqual(before);
   picturesGivenBack("behind the stack after coming back from Settings");
 
   // Section: the card leaves and both figures draw again.
-  bridge.push("inf:cards", []);
+  bridge.push("gm:cards", []);
   await expect.poll(() => shownEntry()).toBeNull();
   await expect
     .poll(backings, { message: "the figures size their canvases again" })
@@ -237,23 +237,23 @@ test("the figures draw while they can be seen and run no frames while the page i
   // Section: a card answered elsewhere, such as from a phone, while nobody is
   // present at this computer. The figures were given back behind the stack,
   // so they draw once as the card leaves and run no frames.
-  bridge.push("inf:cards", saved);
+  bridge.push("gm:cards", saved);
   await expect.poll(() => shownEntry()).not.toBeNull();
   await stageAtRest();
   await noFrames("behind the card stack again");
   picturesGivenBack("behind the card stack again");
-  bridge.push("inf:window:presence", { away: true, watched: true });
-  bridge.push("inf:cards", []);
+  bridge.push("gm:window:presence", { away: true, watched: true });
+  bridge.push("gm:cards", []);
   await expect.poll(() => shownEntry()).toBeNull();
   await expect
     .poll(backings, { message: "the figures draw once as the card leaves while nobody is present" })
     .not.toContain("0x0");
   picturesDrawn("once the card leaves while nobody is present");
-  // The first mate fades back in as the card leaves; the fade's end asks the
+  // The GM fades back in as the card leaves; the fade's end asks the
   // window's focus guard for a frame of its own, so the count starts after it.
   await fadedIn();
   await noFrames("once the card leaves while nobody is present");
-  bridge.push("inf:window:presence", { away: false, watched: true });
+  bridge.push("gm:window:presence", { away: false, watched: true });
   await bothDraw("once someone is back after the card left");
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 }, 60_000);

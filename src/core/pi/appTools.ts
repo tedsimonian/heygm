@@ -31,7 +31,7 @@ import { seatTool, seatWords } from "../axi/appToolWords";
 import { LOCAL_CLIENT } from "../connection/connection";
 import type { CoreDispatch } from "../dispatcher";
 import { renderSignInRefusal, SignInRequiredError } from "../forge";
-import { DIRECTION_HEARD_FIELD_REFUSAL } from "../orchestrator/captainOverrides";
+import { DIRECTION_HEARD_FIELD_REFUSAL } from "../orchestrator/personOverrides";
 import { boundTool, stringEnum } from "../session/tools";
 import {
   APP_READ_NAMES,
@@ -45,25 +45,25 @@ import { listSurfaces } from "./personalizeTool";
 
 export type AppToolsDelegate = {
   dispatch: CoreDispatch;
-  /** Files the hands line's card for the captain; answers what the Firstmate is told. */
+  /** Files the hands line's card for the person; answers what the GM is told. */
   handover?: (target: NonNullable<ActionLine["handover"]>, offer: HandoverOffer) => string;
   /**
    * Puts up the host's own card for a line that proposes (`ActionLine.proposes`),
-   * at any wake; answers what the Firstmate is told, or throws a refusal.
+   * at any wake; answers what the GM is told, or throws a refusal.
    */
   propose?: (action: ActionName, value: unknown) => Promise<string>;
   changeProject?: (action: ActionName, value: unknown, actor: ActionActor) => Promise<string>;
-  actor: () => Extract<ActionActor, { kind: "firstmate" }>;
+  actor: () => Extract<ActionActor, { kind: "gm" }>;
   /**
-   * Checks the captain's words a `direction` change cites (`from`, and
-   * `task` for a task's Crewmate tab or standing reply) and answers where
+   * Checks the person's words a `direction` change cites (`from`, and
+   * `task` for a task's Helper tab or standing reply) and answers where
    * they were heard, nothing when it cites none, or the refusal.
    */
   heard?: (
     change: DirectionCitation & { op: string; id?: string; text?: string; scope?: string },
   ) => { ok: true; heard?: KnowledgeDirectionHeard } | { ok: false; text: string };
   /**
-   * For a direction change that cites no words of the captain's, read before
+   * For a direction change that cites no words of the person's, read before
    * it saves: the words its answer opens with once saved, when the turn
    * carries words or a click it could have cited (`unheardDirectionNotice`).
    */
@@ -74,7 +74,7 @@ export type AppToolsDelegate = {
   platform?: string;
   /** The window's installed keys, which `keyboard.keys` reads; null or absent with no window open, which reads the saved keys. */
   installedKeys?: () => KeymapSnapshot | null;
-  /** The runbooks, which `runbooks.crew` and a runbook's `firstmate.guide` read; absent reads that none are connected. */
+  /** The runbooks, which `runbooks.studio` and a runbook's `gm.guide` read; absent reads that none are connected. */
   runbooks?: ReadHost["runbooks"];
 };
 
@@ -90,7 +90,7 @@ function heardChange(
   };
 }
 
-/** Where the captain's words a direction change cites were heard, as the delegate checks them. */
+/** Where the person's words a direction change cites were heard, as the delegate checks them. */
 function heardOf(
   delegate: AppToolsDelegate,
   value: unknown,
@@ -106,7 +106,7 @@ function heardOf(
 
 /**
  * The card a hands line offers: the line's own when it has one, built from
- * the value the Firstmate passed and the line's current value, or a plain
+ * the value the GM passed and the line's current value, or a plain
  * Open Settings card that says the line.
  */
 export async function handoverOffer(
@@ -126,7 +126,7 @@ export async function handoverOffer(
       "device-sign-in",
     ].includes(action)
   ) {
-    const policy = await dispatch("inf:policy:get", []);
+    const policy = await dispatch("gm:policy:get", []);
     // Every kind closed; a kind closed alone is refused where its path is.
     if (!someRemoteAllowed(policy.effective)) throw new Error(REMOTE_ACCESS_DISABLED);
   }
@@ -150,7 +150,7 @@ export async function handoverOffer(
 }
 
 /**
- * The window a line's own requests go to (docs/view.md, "What the first mate
+ * The window a line's own requests go to (docs/view.md, "What the GM
  * asks of a window"): the named Mac's that controls this one, for a window's
  * own request, or this computer's window for a key reminder, which only a
  * window keeps. Undefined means the core answers itself.
@@ -190,11 +190,11 @@ export async function actionRequest(
     ? await dispatch(line.current as CoreInvokeChannel, [])
     : null;
   if (action === "panel") {
-    const personal = await dispatch("inf:plugins:personal:list", []);
-    const { held: knowledge } = await dispatch("inf:knowledge:enabled", []);
-    const rules = await dispatch("inf:automation:list", []);
+    const personal = await dispatch("gm:plugins:personal:list", []);
+    const { held: knowledge } = await dispatch("gm:knowledge:enabled", []);
+    const rules = await dispatch("gm:automation:list", []);
     const automation = rules.state === "ready" && rules.rules.length > 0;
-    const runbooks = await dispatch("inf:settings:runbooks:get", []);
+    const runbooks = await dispatch("gm:settings:runbooks:get", []);
     const surfaces = listSurfaces(current as Layout, personal, {
       knowledge,
       automation,
@@ -227,7 +227,7 @@ export async function actionRequest(
                 ? null
                 : panelProjectIds(
                     value.projects as string[],
-                    await dispatch("inf:projects:list", []),
+                    await dispatch("gm:projects:list", []),
                   ),
           }
         : {}),
@@ -305,7 +305,7 @@ async function stateOf(
 }
 
 /**
- * How to read on from the index, in the reader's flags: a first mate served
+ * How to read on from the index, in the reader's flags: a GM served
  * commands passes `--area`, where the tool takes `area`.
  */
 function stateFlag(name: string): string {
@@ -317,7 +317,7 @@ function actionIndexNext(): string {
 }
 
 /**
- * Said beside a refused area or read: a first mate that guessed a name for
+ * Said beside a refused area or read: a GM that guessed a name for
  * one setting read whole areas of about 60,000 characters instead.
  */
 function oneActionPointer(): string {
@@ -326,8 +326,8 @@ function oneActionPointer(): string {
 
 /**
  * A bare app_state read: the areas and their action names, never a value or
- * schema. The full list ran to about 400,000 characters, more than a first
- * mate conversation holds, and folded one mid-call.
+ * schema. The full list ran to about 400,000 characters, more than a
+ * GM conversation holds, and folded one mid-call.
  */
 function actionIndex(): { areas: { area: string; actions: ActionName[] }[]; next: string } {
   const areas = new Map<string, ActionName[]>();
@@ -371,7 +371,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
       name: "app_state",
       label: "App actions",
       description:
-        "App actions. Bare: each area's action names; area answers them in full: schemas, current values, who may act (captainAllowed, firstmateAllowed); action answers one's schema, current value and who may act; asked: the user asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. area reads lists reads, among them a runbook's crew part your text leaves out.",
+        "App actions. Bare: each area's action names; area answers them in full: schemas, current values, who may act (personAllowed, gmAllowed); action answers one's schema, current value and who may act; asked: the user asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. area reads lists reads, among them a runbook's studio part your text leaves out.",
       parameters: Type.Object({
         area: Type.Optional(
           stringEnum([
@@ -472,7 +472,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
           Type.String({
             minLength: 1,
             description:
-              "As app_state's computer, for the window the user means, usually the one captain_at names.",
+              "As app_state's computer, for the window the user means, usually the one person_at names.",
           }),
         ),
       }),
@@ -480,9 +480,9 @@ export function createAppTools(delegate: AppToolsDelegate) {
         try {
           const action = params.action as ActionName;
           if (!ACTION_NAMES.includes(action)) return { text: "No such app action." };
-          // A proposal changes nothing: only the captain's click on the host's
+          // A proposal changes nothing: only the person's click on the host's
           // card runs the change. One that asks consent to a setting still
-          // waits for the captain's ask (`when-asked`).
+          // waits for the person's ask (`when-asked`).
           const { proposes } = ACTIONS[action];
           if (proposes === true || (proposes && delegate.actor().wake !== "other"))
             return {

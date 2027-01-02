@@ -1,11 +1,5 @@
 import { z } from "zod";
-import {
-  crewLiveSchema,
-  crewPictureSchema,
-  crewResultTextSchema,
-  crewTranscriptReadSchema,
-} from "../crewTranscript";
-import { crewCountsSchema } from "../events";
+import { studioCountsSchema } from "../events";
 import { feedLineSchema } from "../feed";
 import { panelReadSchema } from "../panelSignIns";
 import {
@@ -13,6 +7,12 @@ import {
   privateSiteSchema,
   privateSitesViewSchema,
 } from "../privateSites";
+import {
+  studioLiveSchema,
+  studioPictureSchema,
+  studioResultTextSchema,
+  studioTranscriptReadSchema,
+} from "../studioTranscript";
 import { taskAsksSchema } from "../taskAsks";
 import {
   savedSignInsViewSchema,
@@ -35,43 +35,43 @@ import {
 } from "../tasks";
 import { type ChannelDeclaration, okSchema } from "./common";
 
-/** The feed, the crew's counts, the task board and records, and a task's browser. */
+/** The feed, the studio's counts, the task board and records, and a task's browser. */
 export const taskChannels = {
   // `{ panel: true }` reads it as a panel or a card is handed it, each
   // Claude sign-in email written as its account's name (`panel-read-names.md`).
-  "inf:feed:recent": {
+  "gm:feed:recent": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([panelReadSchema.optional()]),
     response: z.array(feedLineSchema),
   },
-  "inf:crew:counts": {
+  "gm:studio:counts": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
-    response: crewCountsSchema,
+    response: studioCountsSchema,
   },
   // The task protocol (task-system P3, design section 9): the board a
-  // late-attaching client resyncs from (live pushes ride inf:tasks), one
+  // late-attaching client resyncs from (live pushes ride gm:tasks), one
   // record in full, and the project index. Reads, plus opening a filing,
   // which clears its new mark. The record's lifecycle toggles ride
-  // `inf:task:run`; every other write to a task happens by talking to the
-  // Firstmate.
+  // `gm:task:run`; every other write to a task happens by talking to the
+  // GM.
   // `{ closed: false }` reads it without the closed rows, the first read a
   // view makes when it comes back (`boardWithoutClosed`).
-  "inf:tasks:board": {
+  "gm:tasks:board": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([taskBoardReadSchema.optional()]),
     response: taskBoardSchema,
   },
-  // The first mate's show-task (docs/primitives/app-actions.md): the captain's
+  // The GM's show-task (docs/primitives/app-actions.md): the person's
   // window opens the task's record, as a panel's point.openTask does, and
   // nothing is stored. It answers the task it named.
-  "inf:tasks:show": {
+  "gm:tasks:show": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -79,63 +79,63 @@ export const taskChannels = {
     response: z.object({ id: z.string(), key: z.string(), title: z.string() }),
   },
   // `{ panel: true }` reads the record as a panel or a card is handed it, as
-  // `inf:feed:recent` does.
-  "inf:tasks:detail": {
+  // `gm:feed:recent` does.
+  "gm:tasks:detail": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), panelReadSchema.optional()]),
     response: taskDetailSchema,
   },
-  // The task card's Crewmate tab (docs/task-card-tabs.md, "The Crewmate
-  // tab"): the crewmate's sessions read as a transcript, its running turn's
+  // The task card's Helper tab (docs/task-card-tabs.md, "The Helper
+  // tab"): the helper's sessions read as a transcript, its running turn's
   // words that its session does not hold yet, and one call's whole result
   // or one picture it holds, read when the tab opens or shows it.
   // The second argument is the revision the reader holds, as long as its
   // sessions make it; when the transcript has not moved since, the answer
-  // carries no lines (`crewmate-transcript-held.md`).
-  "inf:tasks:crewmate": {
+  // carries no lines (`helper-transcript-held.md`).
+  "gm:tasks:helper": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), z.string().optional()]),
-    response: crewTranscriptReadSchema,
+    response: studioTranscriptReadSchema,
   },
-  "inf:tasks:crewmate:live": {
+  "gm:tasks:helper:live": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64)]),
-    response: crewLiveSchema,
+    response: studioLiveSchema,
   },
-  "inf:tasks:crewmate:result": {
+  "gm:tasks:helper:result": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), z.string().min(1).max(512)]),
-    response: crewResultTextSchema.nullable(),
+    response: studioResultTextSchema.nullable(),
   },
-  "inf:tasks:crewmate:picture": {
+  "gm:tasks:helper:picture": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), z.string().min(1).max(512)]),
-    response: crewPictureSchema.nullable(),
+    response: studioPictureSchema.nullable(),
   },
-  // Closed work the board no longer lists, found by typed text (FI3-579
+  // Closed work the board no longer lists, found by typed text (an earlier task
   // piece 3): the Tasks filter's "earlier" group. Empty text finds nothing.
   // `{ board: true }` lists the board's rows whose goal holds it first.
-  "inf:tasks:search": {
+  "gm:tasks:search": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().max(200), taskSearchReadSchema.optional()]),
     response: z.array(taskViewSchema),
   },
-  // The recorded tasks with exactly these keys, live or closed at any age
-  // (INF-3896): the window looks up every task key it draws that the board
+  // The recorded tasks with exactly these keys, live or closed at any age:
+  // the window looks up every task key it draws that the board
   // does not list in one request. A key that names no task is left out.
-  "inf:tasks:keys": {
+  "gm:tasks:keys": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -143,10 +143,10 @@ export const taskChannels = {
     response: z.array(taskViewSchema),
   },
   // Your asks (docs/task-board.md, "Your asks"): each followed message of the
-  // captain's whose own work holds a task the board lists, newest first, with
+  // person's whose own work holds a task the board lists, newest first, with
   // its work's ids and each merged task's release fact. `task_asks` says it
   // moved when no board push does, as a release fact coming in.
-  "inf:tasks:asks": {
+  "gm:tasks:asks": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -154,26 +154,26 @@ export const taskChannels = {
     response: taskAsksSchema,
   },
   // Opening a filing clears its new mark (quiet ledger). Not a verdict.
-  "inf:tasks:opened": {
+  "gm:tasks:opened": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64)]),
     response: z.object({ opened: z.boolean() }),
   },
-  // The captain's view watches a task's browser (docs/task-browser.md, "The
+  // The person's view watches a task's browser (docs/task-browser.md, "The
   // view"): pictures of its page go to whoever asked - a window, or a
-  // computer that controls the first mate over the connection - on
-  // `inf:browser:frame`, until it unwatches, its window reloads or closes, or
+  // computer that controls the GM over the connection - on
+  // `gm:browser:frame`, until it unwatches, its window reloads or closes, or
   // its connection goes. False when there is no browser to watch.
-  "inf:browser:watch": {
+  "gm:browser:watch": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64)]),
     response: z.object({ watching: z.boolean() }),
   },
-  "inf:browser:unwatch": {
+  "gm:browser:unwatch": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -183,7 +183,7 @@ export const taskChannels = {
   // The room the asker's maximized view gives the task's page, or none once
   // it is restored (docs/task-browser.md, "The view"): the page lays out at
   // it while that asker watches. Asked of a watch the asker holds.
-  "inf:browser:size": {
+  "gm:browser:size": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -192,11 +192,11 @@ export const taskChannels = {
   },
   // A window in a program of its own says when it comes to the front and
   // when it leaves it (docs/phone-push.md, "When the computer sends"): the
-  // window opened beside a first mate a command started, or a view on
-  // another Mac. The first mate keeps each connection's latest word until
+  // window opened beside a GM a command started, or a view on
+  // another Mac. The GM keeps each connection's latest word until
   // that connection drops, and pushes no card to a phone while one says it
   // is in front.
-  "inf:window:front": {
+  "gm:window:front": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -206,21 +206,21 @@ export const taskChannels = {
   // A window in a program of its own says whether someone is at its
   // computer (docs/phone-push.md, "When the computer sends"), from its own
   // program's reading of the lock, the display, the screen saver, the
-  // keyboard and mouse, and the captain acting on a phone. The first mate
+  // keyboard and mouse, and the person acting on a phone. The GM
   // keeps each connection's latest word until that connection drops, and
   // holds a card's push to a phone while one says someone is there.
-  "inf:window:someone-here": {
+  "gm:window:someone-here": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.boolean()]),
     response: okSchema,
   },
-  // The captain's own input to a task's page while he has control
+  // The person's own input to a task's page while he has control
   // (docs/task-browser.md, "Taking control"): the pointer and keys of the
   // window he sits at, on whichever computer; the core refuses it unless he
   // holds the browser, and nothing records it.
-  "inf:browser:input": {
+  "gm:browser:input": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -229,43 +229,43 @@ export const taskChannels = {
   },
   // What the outline of a task's page names on screen now, each by role, name and
   // box (docs/task-browser.md, "Pointing at a page"; `card-note-places.md`): read once
-  // when the captain's Point at holds the page's picture, from any view. Names only.
-  "inf:browser:places": {
+  // when the person's Point at holds the page's picture, from any view. Names only.
+  "gm:browser:places": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64)]),
     response: taskBrowserPlacesSchema,
   },
-  // A task's own browser, from the captain's view of it (docs/task-browser.md,
+  // A task's own browser, from the person's view of it (docs/task-browser.md,
   // "The view"): Stop browser, and Open again on a stopped one, from any
   // view; refused in words when it cannot.
-  "inf:browser:stop": {
+  "gm:browser:stop": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64)]),
     response: taskBrowserCommandResultSchema,
   },
-  "inf:browser:reopen": {
+  "gm:browser:reopen": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64)]),
     response: taskBrowserCommandResultSchema,
   },
-  // The captain's Take control and Return control (docs/task-browser.md,
+  // The person's Take control and Return control (docs/task-browser.md,
   // "Taking control"), naming the browser his view shows, from any view.
-  "inf:browser:take": {
+  "gm:browser:take": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), taskBrowserHandleSchema]),
     response: taskBrowserCommandResultSchema,
   },
-  // The captain's answer to what a task's page asks (docs/task-browser.md,
-  // "A site's asks"), naming the browser and the ask the captain's view shows.
-  "inf:browser:ask": {
+  // The person's answer to what a task's page asks (docs/task-browser.md,
+  // "A site's asks"), naming the browser and the ask the person's view shows.
+  "gm:browser:ask": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -277,7 +277,7 @@ export const taskChannels = {
     ]),
     response: taskBrowserCommandResultSchema,
   },
-  "inf:browser:return": {
+  "gm:browser:return": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -289,16 +289,16 @@ export const taskChannels = {
     response: taskBrowserCommandResultSchema,
   },
   // The website sign-ins saved on this Mac for task browsers, and the
-  // captain's Remove in Settings (docs/task-browser.md, "Signed-in sites").
+  // person's Remove in Settings (docs/task-browser.md, "Signed-in sites").
   // They are this Mac's own, so no paired device asks.
-  "inf:browser:sign-ins": {
+  "gm:browser:sign-ins": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: savedSignInsViewSchema,
   },
-  "inf:browser:sign-ins:automatic": {
+  "gm:browser:sign-ins:automatic": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -311,38 +311,38 @@ export const taskChannels = {
     ]),
     response: taskBrowserCommandResultSchema,
   },
-  "inf:browser:sign-ins:remove": {
+  "gm:browser:sign-ins:remove": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(260), z.string().min(1).max(64).optional()]),
     response: taskBrowserCommandResultSchema,
   },
-  "inf:browser:sign-ins:remove-all": {
+  "gm:browser:sign-ins:remove-all": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64).optional()]),
     response: taskBrowserCommandResultSchema,
   },
-  // The captain's private sites list for task browsers on every computer
+  // The person's private sites list for task browsers on every computer
   // (docs/task-browser.md, "Private sites"): kept at the home, so a
   // computer that only runs work never holds it.
-  "inf:browser:private-sites": {
+  "gm:browser:private-sites": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: privateSitesViewSchema,
   },
-  "inf:browser:private-sites:add": {
+  "gm:browser:private-sites:add": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(2_048)]),
     response: privateSiteChangeSchema,
   },
-  "inf:browser:private-sites:remove": {
+  "gm:browser:private-sites:remove": {
     effect: "change",
     surface: "core",
     reach: "views",

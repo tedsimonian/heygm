@@ -36,7 +36,7 @@ export function deferCoreDisposal(
     disposalScheduled = true;
     schedule(() => {
       // A throw inside dispose rejects this promise; the core's own bound
-      // keeps the wait for its crewmates to settle short.
+      // keeps the wait for its helpers to settle short.
       void new Promise<void>((resolve) => resolve(dispose()))
         .catch((error: unknown) =>
           (options.log ?? defaultDisposeLog)("core disposal failed", error),

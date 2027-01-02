@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { EventSeam } from "../eventSeam";
 import type { PassSteps, StepRunner } from "../freeze/passSteps";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
@@ -25,7 +25,7 @@ export function startHomeWorkPresentation({
 }: {
   tasks: TaskService;
   taskProtocol: TaskProtocol;
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   measurePass: (name: string, durationMs: number) => void;
   step: StepRunner;
   passSteps: Pick<PassSteps, "current">;
@@ -56,17 +56,17 @@ export function startHomeWorkPresentation({
   };
   eventSeam.attachPresentation((event) => workPresentation.heard(event));
   const scheduleWorkPresentation = (trigger?: string) => workPresentation.schedule(trigger);
-  const crewCountsPass = () => workPresentation.crewChanged();
+  const studioCountsPass = () => workPresentation.studioChanged();
   inbox.onChange(() => scheduleWorkPresentation("inbox"));
   // Holds may change without a task write. Reconcile on the existing host clock too.
   ticker.register("work-presentation", TICK_PERIOD_MS, () => scheduleWorkPresentation("tick"));
   // The pass and the board push the start asks for wait for the start to
-  // end, so neither runs in the start's own stretches of the main thread
-  // (INF-15995): the pass's wait runs from an ask the start makes before the
+  // end, so neither runs in the start's own stretches of the main thread:
+  // the pass's wait runs from an ask the start makes before the
   // freeze recorder's first beat, and on a slow processor the start outlasts
   // it; and a push builds the board from nothing a page per turn, so one
   // page shared the turn of boot recovery's idle sweep.
   const startEnded = holdUpdates();
   scheduleWorkPresentation("boot");
-  return { workPresentation, holdUpdates, scheduleWorkPresentation, crewCountsPass, startEnded };
+  return { workPresentation, holdUpdates, scheduleWorkPresentation, studioCountsPass, startEnded };
 }

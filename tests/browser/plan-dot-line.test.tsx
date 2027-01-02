@@ -4,14 +4,14 @@ import type { TaskDetail } from "@shared/tasks";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { expect, onTestFinished, test } from "vitest";
-import { CREW_HOVER } from "../../src/renderer/src/character/crew/hoverMeasures";
+import { STUDIO_HOVER } from "../../src/renderer/src/character/studio/hoverMeasures";
 import { TaskFactRows } from "../../src/renderer/src/design/core/TaskFacts";
 import { speak } from "./languageSweep";
 import "../../src/renderer/src/design/styles.css";
-import "../../src/renderer/src/character/crew/summary.css";
+import "../../src/renderer/src/character/studio/summary.css";
 
 /**
- * INF-17889: "On the desktop, the line of a crewmate summary's plan stops at
+ * "On the desktop, the line of a helper summary's plan stops at
  * each dot's edge and never shows inside a dot, as on Android and the iPhone."
  * Each segment ran from the previous dot's center, and only the mark painted
  * after it covered its own end, so a stub showed inside every open ring and
@@ -73,8 +73,8 @@ function lineFaults(items: PlanItem[]): string[] {
     plan: { at, items: items.map((item) => ({ ...item, since: at })) },
   } as unknown as TaskDetail;
   const host = document.createElement("div");
-  host.className = "fm-crew-summary";
-  host.style.setProperty("--crew-summary-max", `${CREW_HOVER.maxWidthPx}px`);
+  host.className = "gm-studio-summary";
+  host.style.setProperty("--studio-summary-max", `${STUDIO_HOVER.maxWidthPx}px`);
   document.body.append(host);
   const root = createRoot(host);
   try {

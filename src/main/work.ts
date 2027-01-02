@@ -2,10 +2,6 @@ import { appendFileSync } from "node:fs";
 import { homedir, hostname, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { inspect } from "node:util";
-import { runCli } from "@core/helper/cli";
-import { buildIdentityOf } from "@core/helper/sourceBuild";
-import { watchRunStop } from "@core/helper/windowsTask";
-import { helperWords } from "@core/helper/words";
 import type { HostKeychain } from "@core/host";
 import { hostEnv } from "@core/hostEnv";
 import { fseventsdHelperPath } from "@core/placed/fseventsdAutoRestart";
@@ -13,6 +9,10 @@ import { silenceGuardHost } from "@core/silence/serverSide";
 import { dataFolderRefusal } from "@core/storage/dataFolderRefusal";
 import { keepDataFolderPrivate } from "@core/storage/ownerOnly";
 import { configureWindowsGit, findWindowsGit } from "@core/windowsGit";
+import { runCli } from "@core/workMode/cli";
+import { buildIdentityOf } from "@core/workMode/sourceBuild";
+import { watchRunStop } from "@core/workMode/windowsTask";
+import { workModeWords } from "@core/workMode/words";
 import { settingFrom } from "@shared/envSettings";
 import { app, powerMonitor, powerSaveBlocker } from "electron";
 import { hostPlatform } from "../core/platform";
@@ -50,11 +50,11 @@ import { workContext } from "./workContext";
 registerFrameScheme();
 
 /**
- * The app started as `<app> work <command> ...` (docs/helper.md): it runs
- * work for another Mac's Firstmate, or for this Mac's as another macOS
- * user, with no window. Only Firstmate's own code runs - the archive the
+ * The app started as `<app> work <command> ...` (docs/work-mode.md): it runs
+ * work for another Mac's GM, or for this Mac's as another macOS
+ * user, with no window. Only GM's own code runs - the archive the
  * fuses already pin - and the core's windowless composition
- * (src/core/helper/) does the work; this file only gives it the app's
+ * (src/core/workMode/) does the work; this file only gives it the app's
  * version, where its data lives and the Terminal it was started from.
  *
  * Nothing of the app itself starts: the main entry (./index.ts) loads this
@@ -91,7 +91,7 @@ function noteToLog(dataDir: () => string): void {
  * This Mac's saved passwords, where Claude Code keeps its login, read the way
  * the app reads its own (./host/keychainProcess.ts) and loaded with the first
  * read, so a computer that never signs in to Claude never loads it. It
- * offers no unlock: nothing here ever lets macOS ask (docs/helper.md, "Its
+ * offers no unlock: nothing here ever lets macOS ask (docs/work-mode.md, "Its
  * own sign-ins").
  */
 function savedPasswords(mainDir: string): HostKeychain {
@@ -131,13 +131,13 @@ export async function prepareWorkMode(args: readonly string[]): Promise<boolean>
   });
   if (own.kind === "started") return true;
   if (process.env.DISPLAY || process.env.WAYLAND_DISPLAY) return true;
-  const words = own.kind === "xvfb-failed" ? xvfbFailedWords(own) : helperWords.needsDisplay;
+  const words = own.kind === "xvfb-failed" ? xvfbFailedWords(own) : workModeWords.needsDisplay;
   process.stdout.write(`${words.join("\n")}\n`, () => app.exit(1));
   return false;
 }
 
 /**
- * On Windows, before anything writes the work folder (docs/helper.md, "On
+ * On Windows, before anything writes the work folder (docs/work-mode.md, "On
  * Windows"): the folder takes an owner-only access list, as the app's own
  * data folder does (docs/windows-private-files.md), or the work mode says
  * why it cannot and ends; and the Git for Windows the window found or
@@ -230,13 +230,14 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
   onStopSignals(() => stop());
   // On Windows another program ends this one at once rather than signal it,
   // so its Task Scheduler entry's removal and pause ask through the folder
-  // instead (`requestRunStop`, @core/helper/windowsTask), as `<app> run` is asked.
+  // instead (`requestRunStop`, @core/workMode/windowsTask), as `<app> run` is asked.
   if (hostPlatform() === "win32" && args[0] === "run")
     watchRunStop(place.dataDir, new Date(), () => stop());
 
   if (args[0] === "run") keepServerUnpaused(app.whenReady());
 
-  const isolated = !app.isPackaged && Boolean(settingFrom(process.env, "HELPER_DATA_DIR")?.trim());
+  const isolated =
+    !app.isPackaged && Boolean(settingFrom(process.env, "WORK_MODE_DATA_DIR")?.trim());
   // A run a test isolated reads nobody's presence, as an isolated app does.
   choosePresenceReading(isolated);
   const standbyLock = isolated
@@ -316,7 +317,7 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
     // (docs/devices.md, "Secrets on a computer that keeps a copy"), never in
     // a run a test isolated, which keeps no Secrets of the person's.
     ...(standbyLock ? { standbyLock } : {}),
-    // Its own turns keep it awake as the home's rule says (docs/helper.md, "Staying awake while it works").
+    // Its own turns keep it awake as the home's rule says (docs/work-mode.md, "Staying awake while it works").
     awake: electronAwakePort({
       electron: { powerSaveBlocker, powerMonitor },
       platform: hostPlatform(),
@@ -330,7 +331,7 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
     // before the card goes to the home, as they are on the home.
     ...hostProbes(),
     // Each task's own browser runs here, in hidden windows of its own, and
-    // its crewmate reaches it through this computer's own task channel
+    // its helper reaches it through this computer's own task channel
     // (docs/task-browser.md, "On another computer").
     browser: {
       host: createTaskBrowserHost(),

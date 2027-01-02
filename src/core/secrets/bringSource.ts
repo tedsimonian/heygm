@@ -31,7 +31,7 @@ export type BoundSource =
   | { kind: "file"; file: BoundFile };
 
 /**
- * A key the asking task's own browser shows and hides from its crewmate,
+ * A key the asking task's own browser shows and hides from its helper,
  * as the card names it (docs/secrets.md, "Bringing a key a website shows"):
  * the site, the frame's own site when the key sits in another site's frame,
  * the page's title and the words beside the key, with the key itself hidden.
@@ -50,7 +50,7 @@ export type BoundPage = {
 /** What a bring's card shows and its press reads. */
 export type BoundBring = BoundSource | BoundPage;
 
-/** One task's page keys: `ref` is the ref its crewmate's answers gave the hidden key. */
+/** One task's page keys: `ref` is the ref its helper's answers gave the hidden key. */
 export type TaskPageKeys = {
   /** Names the place for the card, or says in words why nothing there can be moved. */
   bind: (ref: string) => Promise<BoundPage | { refused: string }>;

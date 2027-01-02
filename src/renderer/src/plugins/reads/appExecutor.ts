@@ -38,114 +38,113 @@ export const resourcePushes = sharedSubscription(
 
 /**
  * The app's one read executor, over the frozen `window.heygm` API.
- * Every push other than `inf:event` is mapped here, so a catalog entry
+ * Every push other than `gm:event` is mapped here, so a catalog entry
  * naming a push channel the API does not expose is a type error, which
  * is the point.
  */
-const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> = {
-  "inf:voice:progress": (_channel, listener) => window.heygm.voice.onProgress(listener),
+const PUSHES: Record<Exclude<CorePushChannel, "gm:event">, ReadApi["onPush"]> = {
+  "gm:voice:progress": (_channel, listener) => window.heygm.voice.onProgress(listener),
   // Settings -> Devices subscribes directly while a move runs.
-  "inf:home-move:progress": (_channel, listener) =>
+  "gm:home-move:progress": (_channel, listener) =>
     window.heygm.devices.homeMove.onProgress(listener),
   // Settings -> Devices subscribes directly to where each copy stands.
-  "inf:standby:views": (_channel, listener) => window.heygm.devices.standby.onViews(listener),
-  "inf:quota": (_channel, listener) => window.heygm.quota.onSnapshot(listener),
+  "gm:standby:views": (_channel, listener) => window.heygm.devices.standby.onViews(listener),
+  "gm:quota": (_channel, listener) => window.heygm.quota.onSnapshot(listener),
   // Settings -> General subscribes directly to the administrator policy.
-  "inf:policy": (_channel, listener) => window.heygm.policy.onChange(listener),
-  "inf:policy:worker": (_channel, listener) => window.heygm.policy.onWorkerChange(listener),
-  "inf:models:changed": (_channel, listener) =>
+  "gm:policy": (_channel, listener) => window.heygm.policy.onChange(listener),
+  "gm:policy:worker": (_channel, listener) => window.heygm.policy.onWorkerChange(listener),
+  "gm:models:changed": (_channel, listener) =>
     window.heygm.models.onChanged(() => listener({ ok: true })),
-  "inf:cards": (_channel, listener) => window.heygm.cards.onCards(listener),
+  "gm:cards": (_channel, listener) => window.heygm.cards.onCards(listener),
   // One card's thread (cards-as-threads phase 1): no read names it - the
   // card layer subscribes directly, because a thread belongs to the card
   // on screen rather than to a panel.
-  "inf:cards:thread": (_channel, listener) => window.heygm.cards.onThread(listener),
+  "gm:cards:thread": (_channel, listener) => window.heygm.cards.onThread(listener),
   // Each open card's unsent draft (docs/card-authoring.md, "Unsent picks
   // follow you"): no read names it - the card drafts follower subscribes
   // directly; an older preload without it hears nothing.
-  "inf:cards:draft": (_channel, listener) => window.heygm.cards.onDraft?.(listener) ?? (() => {}),
+  "gm:cards:draft": (_channel, listener) => window.heygm.cards.onDraft?.(listener) ?? (() => {}),
   // The payload rides along: `tasks.board` takes the pushed board as its
   // value (the preload validated it like any invoke response). Every task
   // change pushes it, so it crosses the bridge once as text and is parsed
   // once for every subscriber (./sharedPush.ts).
-  "inf:tasks": (_channel, listener) => boardPushes(listener),
-  "inf:tasks:delta": (_channel, listener) => boardDeltaPushes(listener),
-  // The first mate sends it to each computer that controls it, whose main
+  "gm:tasks": (_channel, listener) => boardPushes(listener),
+  "gm:tasks:delta": (_channel, listener) => boardDeltaPushes(listener),
+  // The GM sends it to each computer that controls it, whose main
   // process opens the page (docs/view.md): no window hears it.
-  "inf:app:open-page": () => () => {},
+  "gm:app:open-page": () => () => {},
   // A task's browser pictures go to the one view that watches it
   // (docs/task-browser.md, "The view"): no read names it; the browser view
   // subscribes directly.
-  "inf:browser:frame": (_channel, listener) => window.heygm.browser.onFrame(listener),
+  "gm:browser:frame": (_channel, listener) => window.heygm.browser.onFrame(listener),
   // A call's speech goes to the window that started it (docs/live-voice.md): no read names it.
-  "inf:call:live": (_channel, listener) => window.heygm.voice.onCall(listener),
+  "gm:call:live": (_channel, listener) => window.heygm.voice.onCall(listener),
   // The app's own panels a phone draws (docs/view.md, "The app's own panels
   // on the phone"): a window draws them from its own build, so none hears it.
-  "inf:plugins:app-panels": () => () => {},
-  "inf:app:sign-in-page": () => () => {},
-  "inf:app:sign-in-ended": () => () => {},
-  // What a first mate a command started asks of this computer's window, and
+  "gm:plugins:app-panels": () => () => {},
+  "gm:app:sign-in-page": () => () => {},
+  "gm:app:sign-in-ended": () => () => {},
+  // What a GM a command started asks of this computer's window, and
   // Show in Dock as it keeps it: the window's main process answers and
   // applies them (docs/run.md, "The window opened beside it"); no page hears.
-  "inf:own-window:ask": () => () => {},
-  "inf:presence:dock": () => () => {},
-  // The captain acted on a phone: the window's main process reads whether
+  "gm:own-window:ask": () => () => {},
+  "gm:presence:dock": () => () => {},
+  // The person acted on a phone: the window's main process reads whether
   // this computer was touched just before (src/main/attendance.ts); no page hears.
-  "inf:window:captain-on-phone": () => () => {},
+  "gm:window:person-on-phone": () => () => {},
   // A paired view started this computer's update: the update notice subscribes directly.
-  "inf:update:asked": (_channel, listener) => window.heygm.update.onAsked(listener),
+  "gm:update:asked": (_channel, listener) => window.heygm.update.onAsked(listener),
   // The yes at this computer: its sheet subscribes directly.
-  "inf:local-yes": (_channel, listener) => window.heygm.localYes.onChange(listener),
+  "gm:local-yes": (_channel, listener) => window.heygm.localYes.onChange(listener),
   // The playtester: its question and its Settings section subscribe directly.
-  "inf:playtest:changed": (_channel, listener) => window.heygm.playtest.onChanged(listener),
+  "gm:playtest:changed": (_channel, listener) => window.heygm.playtest.onChanged(listener),
   // A game's player messages: its New Game+ page subscribes directly.
-  "inf:game:building-changed": (_channel, listener) => window.heygm.game.onBuilding(listener),
-  "inf:game:mail-changed": (_channel, listener) => window.heygm.game.onMail(listener),
+  "gm:game:building-changed": (_channel, listener) => window.heygm.game.onBuilding(listener),
+  "gm:game:mail-changed": (_channel, listener) => window.heygm.game.onMail(listener),
   // The pictures of a game being built: the Studio's facts line subscribes directly.
-  "inf:game:diaries-changed": (_channel, listener) => window.heygm.game.onDiaries(listener),
-  "inf:auth:prompt": (_channel, listener) => window.heygm.auth.onPrompt(listener),
-  "inf:auth:notice": (_channel, listener) => window.heygm.auth.onNotice(listener),
+  "gm:game:diaries-changed": (_channel, listener) => window.heygm.game.onDiaries(listener),
+  "gm:auth:prompt": (_channel, listener) => window.heygm.auth.onPrompt(listener),
+  "gm:auth:notice": (_channel, listener) => window.heygm.auth.onNotice(listener),
   // Personal extensions (talk-to-personalize Step 2): no read names these
   // yet; the reconciler and a panel's bound store subscribe directly.
-  "inf:plugins:personal": (_channel, listener) =>
-    window.heygm.plugins.personal.onSnapshot(listener),
-  "inf:plugins:db": (_channel, listener) => window.heygm.plugins.db.onChange(listener),
-  // The captain's preferences ride along whole: `shell.preferences` takes
+  "gm:plugins:personal": (_channel, listener) => window.heygm.plugins.personal.onSnapshot(listener),
+  "gm:plugins:db": (_channel, listener) => window.heygm.plugins.db.onChange(listener),
+  // The person's preferences ride along whole: `shell.preferences` takes
   // the pushed value as its own (talk-to-personalize Step 1).
-  "inf:shell:preferences": (_channel, listener) => window.heygm.settings.onPreferences(listener),
+  "gm:shell:preferences": (_channel, listener) => window.heygm.settings.onPreferences(listener),
   // The two switches (roadmap 1.4): no read names this; the Settings
   // section subscribes directly.
-  "inf:settings:dictation": (_channel, listener) => window.heygm.settings.onDictation(listener),
-  "inf:sharing": (_channel, listener) => window.heygm.settings.onSharing(listener),
+  "gm:settings:dictation": (_channel, listener) => window.heygm.settings.onDictation(listener),
+  "gm:sharing": (_channel, listener) => window.heygm.settings.onSharing(listener),
   // Cards shared as links: no read names it; Settings and the Share panel subscribe directly.
-  "inf:card-links": (_channel, listener) => window.heygm.cardLinks.onChange(listener),
+  "gm:card-links": (_channel, listener) => window.heygm.cardLinks.onChange(listener),
   // Counts of votes and notes from cards' links: no read names it; the card corner subscribes directly.
-  "inf:card-link-input": (_channel, listener) => window.heygm.cardLinks.onInput(listener),
+  "gm:card-link-input": (_channel, listener) => window.heygm.cardLinks.onInput(listener),
   // The release notes the app showed: no read names it; the shell store subscribes directly.
-  "inf:release-notes": (_channel, listener) => window.heygm.releaseNotes.onChange(listener),
+  "gm:release-notes": (_channel, listener) => window.heygm.releaseNotes.onChange(listener),
   // The sign-ins where projects live (git integration PR 1.2): the Projects
   // section subscribes directly; `forge.changes` re-reads when one changes.
-  "inf:forges": (_channel, listener) => window.heygm.forges.onChange(listener),
+  "gm:forges": (_channel, listener) => window.heygm.forges.onChange(listener),
   // Integrations (docs/integrations.md): no read names it; Settings ->
   // Integrations subscribes directly.
-  "inf:integrations": (_channel, listener) => window.heygm.integrations.onChange(listener),
+  "gm:integrations": (_channel, listener) => window.heygm.integrations.onChange(listener),
   // The Story screen subscribes directly; no read names it.
-  "inf:story:changed": (_channel, listener) => window.heygm.story.onChange(() => listener({})),
-  "inf:secrets:changed": (_channel, listener) => window.heygm.secrets.onChange(() => listener({})),
-  // A computer's own sign-ins (docs/helper.md, "Its own sign-ins"): no read
+  "gm:story:changed": (_channel, listener) => window.heygm.story.onChange(() => listener({})),
+  "gm:secrets:changed": (_channel, listener) => window.heygm.secrets.onChange(() => listener({})),
+  // A computer's own sign-ins (docs/work-mode.md, "Its own sign-ins"): no read
   // names these; Settings -> Intelligence subscribes directly.
-  "inf:devices:sign-ins": (_channel, listener) => window.heygm.devices.onSignIns(listener),
+  "gm:devices:sign-ins": (_channel, listener) => window.heygm.devices.onSignIns(listener),
   // Your devices (docs/devices.md): no read names it; Settings -> Devices subscribes directly.
-  "inf:devices": (_channel, listener) => window.heygm.devices.onDevices(listener),
-  "inf:computers:resources": (_channel, listener) => resourcePushes(listener),
-  "inf:computers:presence": (_channel, listener) =>
+  "gm:devices": (_channel, listener) => window.heygm.devices.onDevices(listener),
+  "gm:computers:resources": (_channel, listener) => resourcePushes(listener),
+  "gm:computers:presence": (_channel, listener) =>
     window.heygm.devices.onDevices((list) => listener(computerPresenceOf(list))),
-  "inf:devices:addresses": (_channel, listener) => window.heygm.devices.onAddresses(listener),
-  "inf:devices:tailscale": (_channel, listener) => window.heygm.devices.onTailscale(listener),
-  "inf:devices:tailscale:devices": (_channel, listener) =>
+  "gm:devices:addresses": (_channel, listener) => window.heygm.devices.onAddresses(listener),
+  "gm:devices:tailscale": (_channel, listener) => window.heygm.devices.onTailscale(listener),
+  "gm:devices:tailscale:devices": (_channel, listener) =>
     window.heygm.devices.onTailscaleDevices(listener),
-  "inf:devices:nearby": (_channel, listener) => window.heygm.devices.onNearby(listener),
-  "inf:devices:sign-in": (_channel, listener) => window.heygm.devices.onSignIn(listener),
+  "gm:devices:nearby": (_channel, listener) => window.heygm.devices.onNearby(listener),
+  "gm:devices:sign-in": (_channel, listener) => window.heygm.devices.onSignIn(listener),
 };
 
 /**
@@ -201,14 +200,14 @@ function rememberFound(tasks: readonly TaskView[]): void {
  * argument, and is asked for the whole board instead.
  */
 export function readBoardWithoutClosed(round = new ReadRound()): Promise<TaskBoard> {
-  return round.ask("inf:tasks:board", [{ closed: false }], () =>
+  return round.ask("gm:tasks:board", [{ closed: false }], () =>
     window.heygm.tasks
       .board({ closed: false })
-      .catch(() => round.ask("inf:tasks:board", [], () => window.heygm.tasks.board())),
+      .catch(() => round.ask("gm:tasks:board", [], () => window.heygm.tasks.board())),
   );
 }
 
-export function firstmateReadApi(): ReadApi {
+export function gmReadApi(): ReadApi {
   let board: TaskBoard | undefined;
   const rememberBoard = (next: TaskBoard) => {
     // A newer board, or as new a board with its closed rows where one without them is held.
@@ -312,6 +311,6 @@ export function firstmateReadApi(): ReadApi {
 let executor: ReadExecutor | undefined;
 
 export function appReadExecutor(): ReadExecutor {
-  executor ??= new ReadExecutor(firstmateReadApi());
+  executor ??= new ReadExecutor(gmReadApi());
   return executor;
 }

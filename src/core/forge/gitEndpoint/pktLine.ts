@@ -1,5 +1,5 @@
 /**
- * The parts of git's wire format the endpoint reads (`docs/forge.md`, "Crew
+ * The parts of git's wire format the endpoint reads (`docs/forge.md`, "Studio
  * git through the app"): pkt-lines, the push's ref commands, the push
  * features a host offers and the report a push answers with. Git's own
  * documents are `gitprotocol-common`, `gitprotocol-pack` and

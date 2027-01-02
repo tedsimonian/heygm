@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { drawSmokeTasks, type SweepTable } from "../scripts/bench/smoke.ts";
 
 /**
- * The whole-app smoke's tasks: "8 fixed-seed DeepSWE tasks across languages" (INF-9707's Layer 4),
- * drawn by a committed command so every smoke round runs the same eight (INF-13665). The draw reads
+ * The whole-app smoke's tasks: "8 fixed-seed DeepSWE tasks across languages" (an earlier task's Layer 4),
+ * drawn by a committed command so every smoke round runs the same eight. The draw reads
  * the committed empty-patch sweep of the pinned pool.
  */
 

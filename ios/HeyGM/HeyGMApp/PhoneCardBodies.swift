@@ -2,7 +2,7 @@ import HeyGMKit
 import Observation
 import SwiftUI
 
-/// INF-3460, the captain's "Keep the neighbours' bodies loaded behind their outlines": the bodies of the shown card and
+/// The person's "Keep the neighbours' bodies loaded behind their outlines": the bodies of the shown card and
 /// the cards beside it in the row, kept loaded while the row is still, so the card a swipe brings in arrives drawn at its
 /// own height and nothing in it moves once the row rests. A merge card's fact strip is kept with its body.
 /// Each body has one host and one view, which moves from the edge it loads behind into the card that shows it.
@@ -53,7 +53,7 @@ import SwiftUI
         return host
     }
 
-    /// INF-5531 piece 2: every kept body's live reads follow its card, the shown one's and its neighbours' alike, so a
+    /// Every kept body's live reads follow its card, the shown one's and its neighbours' alike, so a
     /// card its author ended stops updating at once wherever its body is loaded (docs/live-prototype-security.md).
     func declare(_ cards: [PhoneCard]) {
         for card in cards { bodies[Self.key(card)]?.declare(card) }
@@ -79,7 +79,7 @@ import SwiftUI
 }
 
 extension PhoneCard {
-    /// INF-1524: the card's fact strip as a card of its own that draws only the facts and takes no answers.
+    /// The card's fact strip as a card of its own that draws only the facts and takes no answers.
     func factsStrip(_ facts: String) -> PhoneCard? {
         guard case .object(var value) = value else { return nil }
         value["body"] = .string(facts); value["actions"] = .array([]); value["changes"] = .null
@@ -106,7 +106,7 @@ struct PhoneCardRowLoading: View {
     }
 }
 
-/// INF-3460: the isolated phone gate's reading of the row, for the cards journey. Whether the bodies beside the shown card
+/// The isolated phone gate's reading of the row, for the cards journey. Whether the bodies beside the shown card
 /// have drawn; whether the card the last move brought had drawn its body before that move began; and how many times the
 /// shown card's body has reported its height since the row came to rest, which a body that was ready never does; and
 /// beside it, the height the plain edges beside the shown card stand at. Simulator builds with the gate's switch only.

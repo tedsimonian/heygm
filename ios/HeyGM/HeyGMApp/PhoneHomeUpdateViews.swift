@@ -1,10 +1,10 @@
 import HeyGMKit
 import SwiftUI
 
-/// INF-4012's direction 1: the computer's own update, seen and started from the phone (docs/ios.md, "Updating the
+/// The computer's own update, seen and started from the phone (docs/ios.md, "Updating the
 /// computer"). The line under the message box shows while the versions differ or an update is under way; the
 /// computer's page in Settings always shows the row, with Check for updates beside Update where the computer answers a
-/// check (INF-14651's plan, part 2). Update asks first, in a sheet whose open lines say only how much finishes, stops
+/// check (a plan, part 2). Update asks first, in a sheet whose open lines say only how much finishes, stops
 /// and follows, with the names in a closed list under them.
 struct PhoneHomeUpdateControls: View {
     let session: ReadOnlySession
@@ -133,7 +133,7 @@ struct PhoneHomeUpdateControls: View {
     }
 }
 
-/// The confirmation Update asks (the captain: "this gigantic text blob is bad UX that needs improvement"): the question,
+/// The confirmation Update asks (the person: "this gigantic text blob is bad UX that needs improvement"): the question,
 /// then open lines that say only how many tasks finish first, how many background jobs stop, the computers that follow
 /// and that nothing undoes it from afar; the names wait closed under What stops, in a box of capped height, so the two
 /// buttons always sit right under the question. Return confirms and Escape is Not now.
@@ -180,7 +180,7 @@ private struct PhoneHomeUpdateConfirm: View {
     }
 }
 
-/// Task names and whose background jobs stop, closed under a toggle that counts them (the captain: "this gigantic text
+/// Task names and whose background jobs stop, closed under a toggle that counts them (the person: "this gigantic text
 /// blob is bad UX that needs improvement"): open, one row per name in a box of capped height, so what follows stays in
 /// reach. The confirmation lists what stops under What stops, and the computer's row what a save waits on.
 struct PhoneHomeUpdateNames: View {

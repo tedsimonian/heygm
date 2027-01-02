@@ -7,7 +7,7 @@ import { rebaseRecheck, recordProof, workingTree } from "../scripts/rebase-reche
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * INF-8949 fix 1, the captain's pick "Start the checked fixes": after a rebase
+ * The person's pick "Start the checked fixes": after a rebase
  * brings in only others' changes, `pnpm check:changed` re-runs only the checks
  * for files whose content or imports it changed, and that counts as the push's
  * proof. Each case drives real git in a scratch repository shaped like this
@@ -47,7 +47,7 @@ function repository() {
   );
   write("src/core/batches/line.test.ts", 'import { rebuildLimit } from "./line";\n');
   commit("fix(batches): allow one more rebuild");
-  // The pass a crewmate's check:changed keeps before the batch merges.
+  // The pass a helper's check:changed keeps before the batch merges.
   recordProof(start, workingTree(dir), dir);
   return { dir, git, write, commit, start };
 }

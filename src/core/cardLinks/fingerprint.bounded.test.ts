@@ -8,10 +8,10 @@ import { CardLinkStore } from "./cardLinkStore";
 import { shareFingerprint } from "./fingerprint";
 
 /**
- * The plan's machine-checked rule (INF-14427, part 3): losing either the identity key or the saved fingerprint alone
- * never changes the first mate's share fingerprint. Bounded check: every sequence of up to five steps of share, lose
+ * The plan's machine-checked rule: losing either the identity key or the saved fingerprint alone
+ * never changes the GM's share fingerprint. Bounded check: every sequence of up to five steps of share, lose
  * the key, lose the saved fingerprint and restart, on a real data folder, a real `devices/home-key.pem` and a real
- * `firstmate.db`, leaving out only the sequences where both are gone at once - the rule speaks of either alone.
+ * `gm.db`, leaving out only the sequences where both are gone at once - the rule speaks of either alone.
  */
 
 type Step = "share" | "lose-key" | "lose-saved" | "restart";
@@ -47,7 +47,7 @@ let template: string;
 let cases = 0;
 // One migrated data folder, copied for each sequence: migrating a new database for every case would take minutes.
 beforeAll(() => {
-  root = mkdtempSync(join(tmpdir(), "inf-fingerprint-"));
+  root = mkdtempSync(join(tmpdir(), "gm-fingerprint-"));
   template = join(root, "template");
   openDatabase(template).close();
 });
@@ -81,7 +81,7 @@ function run(steps: readonly Step[]): string[] {
   return seen;
 }
 
-describe("the first mate's share fingerprint", () => {
+describe("the GM's share fingerprint", () => {
   it("stays the same across every sequence of up to five steps that loses the key or the saved one alone", () => {
     let checked = 0;
     for (let length = 1; length <= LONGEST; length++) {

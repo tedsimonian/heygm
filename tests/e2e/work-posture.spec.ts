@@ -1,7 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { crewLooks, waitForFirstmateIdle } from "./crew";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -12,8 +11,9 @@ import {
   WORK_POSTURE_MARKER,
   WORK_POSTURE_QUIET_MARKER,
 } from "./scenarios/backgroundPosture";
+import { studioLooks, waitForGmIdle } from "./studio";
 
-test("a background job keeps both indicators active alongside a question; its exit and restart become captain-held idle", async () => {
+test("a background job keeps both indicators active alongside a question; its exit and restart become person-held idle", async () => {
   let app = await launchApp({ scenarios: [backgroundPosture], withMockProvider: true });
   try {
     const { page } = app;
@@ -31,7 +31,7 @@ test("a background job keeps both indicators active alongside a question; its ex
       .poll(async () => (await posture())?.workPosture)
       .toEqual({ state: "active", reason: "job" });
     await expectTaskMark(page, key);
-    await expect(page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
+    await expect(page.locator('canvas[data-studio-layer="near"]')).toHaveAttribute(
       "aria-label",
       /1 working.*0 idle/,
     );
@@ -53,25 +53,25 @@ test("a background job keeps both indicators active alongside a question; its ex
     writeFileSync(join(worktreeDir, ".posture-release"), "done");
     await expect
       .poll(async () => (await posture())?.workPosture)
-      .toEqual({ state: "idle", reason: "captain" });
+      .toEqual({ state: "idle", reason: "person" });
     await expectTaskMark(page, key);
-    await expect(page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
+    await expect(page.locator('canvas[data-studio-layer="near"]')).toHaveAttribute(
       "aria-label",
       /0 working.*1 idle/,
     );
-    await page.screenshot({ path: test.info().outputPath("work-posture-captain.png") });
+    await page.screenshot({ path: test.info().outputPath("work-posture-person.png") });
     const userDataDir = app.userDataDir;
     await app.close();
     app = await launchApp({ scenarios: [backgroundPosture], userDataDir, withMockProvider: true });
     await expectTaskMark(app.page, key);
-    await expect(app.page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
+    await expect(app.page.locator('canvas[data-studio-layer="near"]')).toHaveAttribute(
       "aria-label",
       /0 working.*1 idle/,
     );
     expect(
       (await app.page.evaluate(() => window.heygm.tasks.board())).tasks.find((t) => t.key === key)
         ?.workPosture,
-    ).toEqual({ state: "idle", reason: "captain" });
+    ).toEqual({ state: "idle", reason: "person" });
   } finally {
     await app.close();
   }
@@ -95,7 +95,7 @@ test("both visible indicators stay hot for a background job and cool when no wor
       .poll(async () => (await task())?.workPosture)
       .toEqual({ state: "active", reason: "job" });
     await expectTaskMark(page, key);
-    await expect(page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
+    await expect(page.locator('canvas[data-studio-layer="near"]')).toHaveAttribute(
       "aria-label",
       /1 working.*0 idle/,
     );
@@ -104,10 +104,10 @@ test("both visible indicators stay hot for a background job and cool when no wor
       "job",
     );
     await expandDock(page, "activity");
-    await waitForFirstmateIdle(page, 5_000);
-    // A crewmate waiting for a background command still works: its cartridge
+    await waitForGmIdle(page, 5_000);
+    // A helper waiting for a background command still works: its cartridge
     // stays lit in its slot, and its row is an ember dot in the dashed ring.
-    const look = async () => Object.values(await crewLooks(page));
+    const look = async () => Object.values(await studioLooks(page));
     await expect.poll(look).toEqual(["working"]);
     await page.screenshot({ path: test.info().outputPath("work-posture-active-table.png") });
     const row = await task();
@@ -126,11 +126,11 @@ test("both visible indicators stay hot for a background job and cool when no wor
       .poll(async () => (await task())?.workPosture)
       .toEqual({ state: "idle", reason: "inactive" });
     await expectTaskMark(page, key);
-    await expect(page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
+    await expect(page.locator('canvas[data-studio-layer="near"]')).toHaveAttribute(
       "aria-label",
       /0 working.*1 idle/,
     );
-    await waitForFirstmateIdle(page, 5_000);
+    await waitForGmIdle(page, 5_000);
     // No work continues: its cartridge rests in the case.
     await expect.poll(look).toEqual(["resting"]);
     // A collapsed dock's frame never paints, so the frame wait below needs Tasks shown.

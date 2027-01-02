@@ -12,7 +12,7 @@ import { directionsThatFit, NO_DIRECTION } from "../placed/computerChoice";
 import type { PreferenceMissKind } from "../routing/routingEngine";
 
 /**
- * The reviewer question (INF-5021; docs/delivery-rigor.md, "Which model
+ * The reviewer question (docs/delivery-rigor.md, "Which model
  * reviews"): before an independent review starts with no model named for
  * it, the decision model reads the person's standing directions beside the
  * builder's task and answers usual, or a model a direction calls for. The
@@ -33,7 +33,7 @@ export type ReviewerChoiceModel = {
   miss?: string;
 };
 
-export type ReviewStart = "first-mate" | "click" | "risk" | "repair" | "critique";
+export type ReviewStart = "gm" | "click" | "risk" | "repair" | "critique";
 
 export type ReviewerChoiceInput = {
   builder: {
@@ -73,7 +73,7 @@ const UNSURE = "unsure";
 const IF_NOT_NOW = { wait: "wait" } as const;
 
 const STARTED: Record<ReviewStart, string> = {
-  "first-mate": "the GM started it; nobody pressed the Review first button",
+  gm: "the GM started it; nobody pressed the Review first button",
   click: "the person pressed the Review first button on the task's merge card",
   // i18n-exempt: served to the model that answers the reviewer question
   risk: "the app started it on its own, because the change was rated high risk; nobody pressed the Review first button",

@@ -3,7 +3,7 @@ import type { AddressInfo } from "node:net";
 import { expect, test } from "@playwright/test";
 import type { TaskDetail } from "@shared/tasks";
 import { RETURNED_NOTICE } from "../../src/core/browser/browserControl";
-import { BROWSER_RETURNED_OPENING } from "../../src/core/orchestrator/captainWakes";
+import { BROWSER_RETURNED_OPENING } from "../../src/core/orchestrator/personWakes";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { browserShellMessages } from "./browserScript";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -20,7 +20,7 @@ import {
 import { closeSite, browserView as view } from "./taskBrowser";
 
 // Outside issue #743: after Return control the view said control was back,
-// while the crewmate's first browser command still refused that the captain
+// while the helper's first browser command still refused that the person
 // held it. The refusal was a command's answer kept past the shell's limit
 // while Take control reopened a slow sign-in page.
 
@@ -37,7 +37,7 @@ test.afterAll(async () => {
   await launched.close();
 });
 
-test("a command kept while the captain took control looks afresh once he returns it", async () => {
+test("a command kept while the person took control looks afresh once he returns it", async () => {
   test.setTimeout(180_000);
   const { page } = launched;
   const mock = launched.mockProvider;
@@ -75,7 +75,7 @@ test("a command kept while the captain took control looks afresh once he returns
   try {
     await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
     await promptInput(page).press("Enter");
-    // The crewmate asked for the sign-in, and its snapshot waits for the spec.
+    // The helper asked for the sign-in, and its snapshot waits for the spec.
     await expect.poll(() => mock.heldThreadAnswers(), { timeout: 90_000 }).toBeGreaterThan(0);
     const task = (await detail()) as TaskDetail;
     await expandDock(page, "now");
@@ -93,7 +93,7 @@ test("a command kept while the captain took control looks afresh once he returns
       .getByRole("button", { name: m.cardPageTake() })
       .click();
     mock.releaseThreadAnswer();
-    await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain", {
+    await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person", {
       timeout: 60_000,
     });
     await expect

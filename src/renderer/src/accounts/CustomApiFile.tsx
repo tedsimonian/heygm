@@ -29,7 +29,7 @@ const REFUSAL_WORDS: Record<
  * The Connection file row (Settings → Intelligence): which file this computer
  * reads custom connections from, how its newest read went, and Choose file.
  * A view window takes the path typed, since a picker here shows only this
- * computer's files, not those where the first mate lives.
+ * computer's files, not those where the GM lives.
  */
 export function CustomApiFileRow({
   file,
@@ -75,12 +75,12 @@ export function CustomApiFileRow({
   // A refused entry is listed with why, but is not a connection read.
   const count = file?.connections.filter((connection) => !connection.refused).length ?? 0;
   return (
-    <div className="fm-custom-file" data-setting="custom-connection-file">
-      <div className="fm-custom-file-line">
-        <span className="fm-custom-file-title">{m.accountsCustomApiFileTitle()}</span>
+    <div className="gm-custom-file" data-setting="custom-connection-file">
+      <div className="gm-custom-file-line">
+        <span className="gm-custom-file-title">{m.accountsCustomApiFileTitle()}</span>
         {there && typed !== null ? (
           <form
-            className="fm-custom-file-typed"
+            className="gm-custom-file-typed"
             onSubmit={(event) => {
               event.preventDefault();
               if (typed.trim()) void set(typed.trim());
@@ -105,16 +105,16 @@ export function CustomApiFileRow({
           <>
             {file?.path ? (
               <span
-                className="fm-custom-mono fm-custom-file-path"
+                className="gm-custom-mono gm-custom-file-path"
                 data-custom-file-path
                 {...pathCut}
               >
                 {file.path}
               </span>
             ) : (
-              <span className="fm-custom-hint">{m.accountsCustomApiFileNone()}</span>
+              <span className="gm-custom-hint">{m.accountsCustomApiFileNone()}</span>
             )}
-            <span className="fm-custom-acts">
+            <span className="gm-custom-acts">
               <Button
                 variant="ghost"
                 size="sm"
@@ -135,13 +135,13 @@ export function CustomApiFileRow({
         )}
       </div>
       {file?.path && (
-        <p className="fm-custom-hint" data-custom-file-status>
+        <p className="gm-custom-hint" data-custom-file-status>
           {file.failure ? FAILURE_WORDS[file.failure]() : m.accountsCustomApiFileRead({ count })}
         </p>
       )}
-      {!file?.path && <p className="fm-custom-hint">{m.accountsCustomApiFileHint()}</p>}
+      {!file?.path && <p className="gm-custom-hint">{m.accountsCustomApiFileHint()}</p>}
       {error && (
-        <p role="alert" className="fm-custom-field-error">
+        <p role="alert" className="gm-custom-field-error">
           {error}
         </p>
       )}
@@ -166,14 +166,14 @@ export function FileWarnings({
   if (!keyed && !unused.length && !tight.length) return null;
   return (
     <div data-custom-file-warnings>
-      {keyed && <p className="fm-custom-hint">{m.accountsCustomApiFileKey()}</p>}
+      {keyed && <p className="gm-custom-hint">{m.accountsCustomApiFileKey()}</p>}
       {unused.length > 0 && (
-        <p className="fm-custom-hint">
+        <p className="gm-custom-hint">
           {m.accountsCustomApiFileUnused({ keys: [...new Set(unused)].join(", ") })}
         </p>
       )}
       {tight.map((warning) => (
-        <p className="fm-custom-hint" key={warning.model ?? ""}>
+        <p className="gm-custom-hint" key={warning.model ?? ""}>
           {m.accountsCustomApiFileCompaction({ model: warning.model ?? "" })}
         </p>
       ))}
@@ -196,17 +196,17 @@ export function FileConnectionRow({
   const [approving, setApproving] = useState(false);
   const definition = connection.definition;
   return (
-    <section className="fm-custom-conn" data-custom-file-connection={connection.name}>
-      <div className="fm-custom-conn-head">
+    <section className="gm-custom-conn" data-custom-file-connection={connection.name}>
+      <div className="gm-custom-conn-head">
         <h3>{definition?.label ?? connection.name}</h3>
         {definition && (
-          <span className="fm-custom-mono fm-custom-address">{definition.baseUrl}</span>
+          <span className="gm-custom-mono gm-custom-address">{definition.baseUrl}</span>
         )}
-        <span className="fm-custom-tag" data-tone={connection.refused ? "danger" : "idle"}>
+        <span className="gm-custom-tag" data-tone={connection.refused ? "danger" : "idle"}>
           {connection.refused ? m.accountsCustomApiFileNotRead() : m.accountsCustomApiFileNew()}
         </span>
         {definition && !connection.refused && (
-          <span className="fm-custom-acts">
+          <span className="gm-custom-acts">
             <Button variant="secondary" size="sm" onClick={() => setApproving(true)}>
               {m.accountsCustomApiFileApprove()}
             </Button>
@@ -214,11 +214,11 @@ export function FileConnectionRow({
         )}
       </div>
       {connection.refused ? (
-        <p className="fm-custom-hint">{REFUSAL_WORDS[connection.refused](connection.name)}</p>
+        <p className="gm-custom-hint">{REFUSAL_WORDS[connection.refused](connection.name)}</p>
       ) : (
         <>
           {definition && (
-            <p className="fm-custom-hint fm-custom-mono">
+            <p className="gm-custom-hint gm-custom-mono">
               {definition.models.map((model) => model.id).join(", ")}
             </p>
           )}

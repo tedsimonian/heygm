@@ -48,7 +48,7 @@ const EDITS = ["none", "staged, unstaged, new and ignored"] as const;
 
 type Links = (typeof LINKS)[number];
 
-const as = ["-c", "user.name=Crew", "-c", "user.email=crew@localhost"];
+const as = ["-c", "user.name=Studio", "-c", "user.email=studio@localhost"];
 
 async function commit(dir: string, file: string, text: string): Promise<void> {
   writeFileSync(join(dir, file), text);

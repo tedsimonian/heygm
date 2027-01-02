@@ -90,7 +90,7 @@ describe("the Antigravity chip while Antigravity is off", () => {
     expect(html).not.toContain("Antigravity CLI");
   });
 
-  // Its catalog roles are crewmates only now, so the greyed chip keeps that group.
+  // Its catalog roles are helpers only now, so the greyed chip keeps that group.
   it("stays in its catalog group, under helpers only, while greyed out", () => {
     const html = renderToStaticMarkup(
       <ProviderChips
@@ -101,9 +101,9 @@ describe("the Antigravity chip while Antigravity is off", () => {
         variant="foot"
       />,
     );
-    const crew = html.indexOf('data-connect-group="crew"');
-    expect(crew).toBeGreaterThan(-1);
-    expect(html.indexOf('data-connect-provider="google-antigravity"')).toBeGreaterThan(crew);
-    expect(html.indexOf('data-connect-provider="anthropic-claude"')).toBeLessThan(crew);
+    const studio = html.indexOf('data-connect-group="studio"');
+    expect(studio).toBeGreaterThan(-1);
+    expect(html.indexOf('data-connect-provider="google-antigravity"')).toBeGreaterThan(studio);
+    expect(html.indexOf('data-connect-provider="anthropic-claude"')).toBeLessThan(studio);
   });
 });

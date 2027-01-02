@@ -1,10 +1,10 @@
 /**
- * The one patch both halves agree on: what a crewmate's worktree holds
+ * The one patch both halves agree on: what a helper's worktree holds
  * against the task's base commit, as a binary git diff that `git apply`
  * replays on the task image's `/app` (which sits at that base commit).
  *
  * The bridge and the verifier runner take the same patch, so what a
- * crewmate tests in the container is exactly what the verifier grades.
+ * helper tests in the container is exactly what the verifier grades.
  */
 
 import { spawnSync } from "node:child_process";

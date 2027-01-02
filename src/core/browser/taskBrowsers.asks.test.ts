@@ -4,13 +4,13 @@ import type { HostAskKind } from "../host";
 
 /**
  * What a task's page asks for that needs a yes (docs/task-browser.md, "A
- * site's asks"), against the stand-in host: INF-4585's plan has a site's
- * permission asks reach the captain as Allow once or Not now on both
+ * site's asks"), against the stand-in host: A plan has a site's
+ * permission asks reach the person as Allow once or Not now on both
  * engines, and a passkey wait for Use passkey or Not now only where the
- * captain sits at the computer Chrome runs on, Chrome's window going back to
- * the Dock when it ends (INF-5199's plan: "Ask first, then put the window
+ * person sits at the computer Chrome runs on, Chrome's window going back to
+ * the Dock when it ends (a plan: "Ask first, then put the window
  * away"); anywhere else, or on the
- * built-in engine, the passkey request ends as not allowed and the captain
+ * built-in engine, the passkey request ends as not allowed and the person
  * is told ("Tell the site no passkey is available, so it offers a password
  * or a code, and tell me"). The host's real guard and grants are driven end
  * to end by tests/e2e/task-browser-asks.spec.ts.
@@ -19,7 +19,7 @@ import type { HostAskKind } from "../host";
 const SITE = "meet.example";
 const URL = `https://${SITE}`;
 
-/** A browser on the site, held by the captain, from the computer it runs on unless `here` is false. */
+/** A browser on the site, held by the person, from the computer it runs on unless `here` is false. */
 async function held(options: { chrome?: boolean; here?: boolean } = {}) {
   const h = harness();
   const browser = h.browsers.forTask("t1");
@@ -32,7 +32,7 @@ async function held(options: { chrome?: boolean; here?: boolean } = {}) {
     };
   }
   const handle = { session: h.browsers.session, generation: 1 };
-  h.browsers.captainAt("t1", options.here !== false);
+  h.browsers.personAt("t1", options.here !== false);
   expect(await h.browsers.takeControl("t1", handle)).toEqual({ ok: true });
   return { ...h, browser, page, handle, shown };
 }
@@ -46,8 +46,8 @@ function asks(page: FakePage, kind: HostAskKind) {
   return { answer: page.opened.onAsk({ kind, url: URL, ended }), end };
 }
 
-describe("a site's asks while the crewmate drives (docs/task-browser.md, \"A site's asks\")", () => {
-  it("refuses every ask, and tells the crewmate a passkey was asked for", async () => {
+describe("a site's asks while the helper drives (docs/task-browser.md, \"A site's asks\")", () => {
+  it("refuses every ask, and tells the helper a passkey was asked for", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: `${URL}/` });
@@ -64,7 +64,7 @@ describe("a site's asks while the crewmate drives (docs/task-browser.md, \"A sit
   });
 });
 
-describe("a permission the captain is asked", () => {
+describe("a permission the person is asked", () => {
   it("waits for Allow once, then for Not now, one ask at a time", async () => {
     const { browsers, page, handle } = await held();
     const camera = asks(page, "camera-microphone");
@@ -109,8 +109,8 @@ describe("a permission the captain is asked", () => {
   });
 });
 
-describe("a passkey the captain's site asks for", () => {
-  it("is told no on the built-in engine, and the captain is told why", async () => {
+describe("a passkey the person's site asks for", () => {
+  it("is told no on the built-in engine, and the person is told why", async () => {
     const { browsers, page, handle } = await held();
     expect(await asks(page, "platform").answer).toBe(false);
     expect(await asks(page, "passkey").answer).toBe(false);
@@ -122,7 +122,7 @@ describe("a passkey the captain's site asks for", () => {
     expect(browsers.fact("t1")).not.toHaveProperty("told");
   });
 
-  it("is told no in Chrome when the captain is away from its computer", async () => {
+  it("is told no in Chrome when the person is away from its computer", async () => {
     const { browsers, page, shown } = await held({ chrome: true, here: false });
     expect(await asks(page, "platform").answer).toBe(false);
     expect(await asks(page, "passkey").answer).toBe(false);
@@ -139,7 +139,7 @@ describe("a passkey the captain's site asks for", () => {
       answered = allow;
     });
     await flush();
-    // Chrome gets nothing, and its window stays in the Dock, until the captain says so.
+    // Chrome gets nothing, and its window stays in the Dock, until the person says so.
     expect(answered).toBeUndefined();
     expect(shown).toEqual([]);
     expect(browsers.fact("t1")).toMatchObject({ ask: { id: 1, kind: "passkey", site: SITE } });
@@ -149,7 +149,7 @@ describe("a passkey the captain's site asks for", () => {
     expect(await passkey.answer).toBe(true);
     expect(shown).toEqual([true]);
     expect(browsers.fact("t1")).toMatchObject({ ask: { id: 1, kind: "passkey", allowed: true } });
-    // Once let run, Not now is no longer the captain's: Chrome's own prompt answers it.
+    // Once let run, Not now is no longer the person's: Chrome's own prompt answers it.
     expect(await browsers.answerAsk("t1", handle, 1, "not-now")).toMatchObject({ ok: false });
     expect(await browsers.answerAsk("t1", handle, 1, "show")).toEqual({ ok: true });
     expect(shown).toEqual([true, true]);
@@ -184,9 +184,9 @@ describe("a passkey the captain's site asks for", () => {
     expect(shown).toEqual([false, false]);
   });
 
-  it("follows the captain: one who moves away from Chrome's computer is told no", async () => {
+  it("follows the person: one who moves away from Chrome's computer is told no", async () => {
     const { browsers, page } = await held({ chrome: true });
-    browsers.captainAt("t1", false);
+    browsers.personAt("t1", false);
     expect(await asks(page, "passkey").answer).toBe(false);
     expect(browsers.fact("t1")).toMatchObject({ told: { where: "away" } });
   });

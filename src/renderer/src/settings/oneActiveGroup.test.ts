@@ -3,7 +3,7 @@ import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { describe, expect, it } from "vitest";
 import { oneActiveCaption, oneActiveSeats, saysNotActive } from "./oneActiveGroup";
 
-// Intent: INF-9589's approved plan, from the captain's ask to make clear that "active" holds within
+// Intent: An approved plan, from the person's ask to make clear that "active" holds within
 // one provider: a one-at-a-time provider with two or more accounts on a computer reads as one group,
 // each account with its place and whether it is in use; a lone account and a spread provider's
 // accounts draw no group; with none in use the caption says so; a paused or signed-out row keeps

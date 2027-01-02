@@ -7,7 +7,7 @@ import {
   READ_TOUCH_EVERY_MS,
 } from "./presenceWatch";
 
-// INF-5528's answer: the music resumes once someone is back, which on a
+// An answer: the music resumes once someone is back, which on a
 // computer that asks for a password is the unlock, not the screen waking.
 describe("PresenceWatch", () => {
   it("stays away while any reason lasts and tells only when that changes", () => {
@@ -25,7 +25,7 @@ describe("PresenceWatch", () => {
     ]);
   });
 
-  // INF-7038's approved plan, Part 1, item 5: the music pause never reads the idle time.
+  // An approved plan, Part 1, item 5: the music pause never reads the idle time.
   it("reads a long idle time for the seen report and never as away", () => {
     const watch = new PresenceWatch(true, () => 3_600);
     expect(watch.presence()).toEqual({ away: false, watched: true });
@@ -63,7 +63,7 @@ function touchable() {
   return { watch, readAt, reading: () => read !== null };
 }
 
-// INF-13038: a screen saver's stop or a screen's wake that never arrived kept
+// A screen saver's stop or a screen's wake that never arrived kept
 // the computer away for good, so no card counted as seen and the music and
 // the figures stayed paused while the person was there.
 describe("PresenceWatch's touches", () => {

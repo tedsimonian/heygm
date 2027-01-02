@@ -46,10 +46,10 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { UNCONFIRMED_START_RETURNED } from "../tasks/taskStarts";
 import type { CardService } from "./cardService";
-import type { PlacementRecord, TaskRuntime } from "./crewRuntime";
-import type { CrewmateComputers } from "./crewSession";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { decideHeld } from "./spentStarts";
+import type { PlacementRecord, TaskRuntime } from "./studioRuntime";
+import type { HelperComputers } from "./studioSession";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
 /** A computer that builds an unsafe data reader's fence (`fenced-reader.md`). */
 const FENCED_READER = contractChange("fenced-reader");
@@ -70,7 +70,7 @@ export type PlacedWaitFor =
 
 /**
  * The feed's one line when a computer's only sign-in is cut off
- * (docs/helper.md, "Runs on"). A spent allowance is named as that
+ * (docs/work-mode.md, "Runs on"). A spent allowance is named as that
  * allowance, never as a sign-in.
  */
 export function placedCutOffWaitLine(
@@ -106,7 +106,7 @@ export function placedCutOffStartRefusal(
 type WaitSubject = {
   key: string;
   name: string;
-  /** The line saying how to run it on the first mate's computer instead, as a fact. */
+  /** The line saying how to run it on the GM's computer instead, as a fact. */
   runHere: Said;
   /** The project's name, for the GitHub card a wait for its computer's sign-in raises. */
   project: string;
@@ -119,7 +119,7 @@ export type TaskPlacementHost = {
   now(): number;
   /** The card stack, for the GitHub card a computer's own sign-in raises. */
   readonly cards: CardService;
-  /** A task's crewmate here, while it has one. */
+  /** A task's helper here, while it has one. */
   runtime(taskId: string): TaskRuntime | undefined;
   /** Whether a task's computer is out of reach, or back and not yet caught up. */
   outOfReach(taskId: string): boolean;
@@ -129,23 +129,23 @@ export type TaskPlacementHost = {
   dispatchQueuedTask(taskId: string): Promise<void>;
   /** The app is quitting: nothing more starts. */
   disposed(): boolean;
-  /** The captain's model for a computer and level a spent allowance stopped, while it holds (`SpentStarts.held`). */
+  /** The person's model for a computer and level a spent allowance stopped, while it holds (`SpentStarts.held`). */
   heldModel(deviceId: string, bucket: Slot): string | undefined;
-  /** The task's computer refused an order for it until it is updated (`CrewUpdates.waitsForUpdateThere`). */
+  /** The task's computer refused an order for it until it is updated (`StudioUpdates.waitsForUpdateThere`). */
   waitsForUpdate(taskId: string): boolean;
 };
 
 /**
- * Where a task runs (docs/helper.md, "Runs on" and "A task's own Runs on"):
+ * Where a task runs (docs/work-mode.md, "Runs on" and "A task's own Runs on"):
  * the computer it starts on, the words the feed, the Tasks row and Details
  * say of it, the waits for a computer and its sign-ins, and the routing and
- * binding of a task there. The crew supervisor composes it and its callers
- * reach it as `CrewSupervisor.placement`.
+ * binding of a task there. The studio supervisor composes it and its callers
+ * reach it as `StudioSupervisor.placement`.
  */
 export class TaskPlacement {
   /**
    * A project's next task waiting for the computer it runs on, by project and
-   * computer (docs/helper.md, "Runs on"): what it waits for - that computer
+   * computer (docs/work-mode.md, "Runs on"): what it waits for - that computer
    * in reach, or its own sign-in a cut-off withholds - when the wait began
    * and whether the day's line was said, so each line is said once per
    * wait. Kept in memory: after a restart here a wait still standing is
@@ -167,7 +167,7 @@ export class TaskPlacement {
   private readonly placeFact = Symbol("task place");
 
   constructor(
-    private readonly options: CrewSupervisorOptions,
+    private readonly options: StudioSupervisorOptions,
     private readonly host: TaskPlacementHost,
   ) {}
 
@@ -210,9 +210,9 @@ export class TaskPlacement {
    * The routing decision for a task where it runs: among this Mac's
    * subscriptions, or for a task on a computer that runs work, among the
    * ones that computer is signed in to, with its own reading of the
-   * allowance (docs/helper.md, "Its own sign-ins"). Never this Mac's for a
+   * allowance (docs/work-mode.md, "Its own sign-ins"). Never this Mac's for a
    * task there. `route` carries a reviewer's provider to prefer away from
-   * and whether the captain's pictures ride its first turn.
+   * and whether the person's pictures ride its first turn.
    */
   async routeTask(
     taskId: string,
@@ -275,7 +275,7 @@ export class TaskPlacement {
   }
 
   /**
-   * The reviewer question's models where a review would run (INF-5021): the
+   * The reviewer question's models where a review would run: the
    * usual pick, a dry run of `routeTask` that records nothing, and each
    * model a person placed that the computer's sign-ins serve, with why it
    * cannot take the review now. Undefined with no routing or an unread
@@ -342,7 +342,7 @@ export class TaskPlacement {
   }
 
   /**
-   * A placed task's binding (docs/helper.md, "Its own sign-ins"): its
+   * A placed task's binding (docs/work-mode.md, "Its own sign-ins"): its
    * model's own backend, naming that computer's own account that serves the
    * model, else one for the provider, which it binds there. This Mac's
    * accounts never serve it, so the runtime is this Mac's account-less one,
@@ -396,7 +396,7 @@ export class TaskPlacement {
   }
 
   /**
-   * Where a task runs (docs/helper.md, "Runs on"): the computer its record
+   * Where a task runs (docs/work-mode.md, "Runs on"): the computer its record
    * names - where it started, or where it waits to start, which follows its
    * Runs on while it has not started (`repoint`) - else where it would
    * start now (`runsOnFor`). Null is this Mac.
@@ -409,7 +409,7 @@ export class TaskPlacement {
   }
 
   /**
-   * Where a start that has not claimed its task goes (INF-409): Automatic,
+   * Where a start that has not claimed its task goes: Automatic,
    * which compares the computers - a computer it chose, or the home it
    * settled on, is still Automatic's - else the computer `placementOf`
    * names, null for this Mac.
@@ -432,7 +432,7 @@ export class TaskPlacement {
    * Whether a started task's place still follows Automatic: no computer
    * named for it, its parent or its project, and nothing that keeps it on
    * this Mac. The end of a computer's own work hours moves only such a task
-   * (docs/helper/computer-work-hours.md).
+   * (docs/work-mode/computer-work-hours.md).
    */
   followsAutomatic(record: PlacementRecord): boolean {
     return Boolean(
@@ -452,13 +452,13 @@ export class TaskPlacement {
     const before = this.options.tasks.get(record.id)?.shape?.placement_wait;
     this.options.tasks.placement.setPlacementWait(record.id, wait);
     if (before?.kind === wait.kind) return;
-    // A wait for the captain's model names it, even on the computer it chose.
+    // A wait for the person's model names it, even on the computer it chose.
     const fact =
       record.placement && wait.kind !== "model"
         ? said("placeTaskChosenComputerWait", { title: record.title })
         : wait.said && said("placeTaskWait", { title: record.title, wait: wait.said });
     this.options.broadcastEvent({
-      type: "firstmate_note",
+      type: "gm_note",
       taskId: record.id,
       ...(fact ? saidLine(fact) : { text: `"${record.title}": ${wait.words}` }),
     });
@@ -496,11 +496,11 @@ export class TaskPlacement {
    * Whether a task only ever runs on this Mac: a repair assessment, an
    * unsafe data reader with no project, and one whose project can run only
    * here (`runsHereOnly`), or any task where no computer can run work. Any
-   * other task with no project runs where the captain asks, and here
+   * other task with no project runs where the person asks, and here
    * without a word.
    */
   private runsOnlyHere(record: PlacementRecord): boolean {
-    // A folder repair runs where the folder is (INF-549).
+    // A folder repair runs where the folder is.
     if (!this.options.machines || isRepairAssessment(record.shape) || record.shape?.in_place)
       return true;
     // A reader with no project reads an empty folder here; another computer
@@ -517,8 +517,8 @@ export class TaskPlacement {
   }
 
   /**
-   * A task's own Runs on (docs/helper.md, "A task's own Runs on"): the
-   * captain's word on the task, else on its nearest parent that has one,
+   * A task's own Runs on (docs/work-mode.md, "A task's own Runs on"): the
+   * person's word on the task, else on its nearest parent that has one,
    * with where it came from. Undefined where none does, so it follows its
    * project, and for a task that only ever runs on this Mac. Null is this Mac.
    */
@@ -543,7 +543,7 @@ export class TaskPlacement {
     return undefined;
   }
 
-  /** A task has started: it has a branch, a conversation, or a crewmate now. */
+  /** A task has started: it has a branch, a conversation, or a helper now. */
   private started(record: TaskRecord): boolean {
     return Boolean(
       record.branch || record.sessionFile || this.host.runtime(record.id) !== undefined,
@@ -570,8 +570,8 @@ export class TaskPlacement {
 
   /**
    * A project's Runs on changed: each of its tasks that has not started
-   * goes where its next task starts now, unless the captain chose where it
-   * runs, and one already started stays where it started (docs/helper.md,
+   * goes where its next task starts now, unless the person chose where it
+   * runs, and one already started stays where it started (docs/work-mode.md,
    * "Runs on").
    */
   projectMoved(repo: RepoView): void {
@@ -580,8 +580,8 @@ export class TaskPlacement {
   }
 
   /**
-   * The captain's word on where a task runs changed, or the task moved
-   * under another parent (docs/helper.md, "A task's own Runs on"): it and
+   * The person's word on where a task runs changed, or the task moved
+   * under another parent (docs/work-mode.md, "A task's own Runs on"): it and
    * each of its parts that has not started go where they would start now.
    */
   runsOnChanged(taskId: string): void {
@@ -592,8 +592,8 @@ export class TaskPlacement {
   }
 
   /**
-   * Why the captain's word on where a task runs cannot be kept, in plain
-   * words, or undefined when it can (docs/helper.md, "A task's own Runs
+   * Why the person's word on where a task runs cannot be kept, in plain
+   * words, or undefined when it can (docs/work-mode.md, "A task's own Runs
    * on"). `ask` is a device id, `this-mac`, or null to follow its parent's
    * or project's Runs on again.
    */
@@ -609,7 +609,7 @@ export class TaskPlacement {
         : `on ${HERE.this}`;
       return record.status !== "open" || this.started(record)
         ? `${handle} has started, so it finishes where it started, ${where}.`
-        : // i18n-exempt: part of runsOnRefusal, served only to the first mate's update_task
+        : // i18n-exempt: part of runsOnRefusal, served only to the GM's update_task
           `${handle} keeps the computer its last start chose, so it starts ${where}.`;
     }
     return ask === null ? undefined : this.placeRefusal(handle, record, ask);
@@ -618,7 +618,7 @@ export class TaskPlacement {
   /**
    * Where a review of `builder` runs, in words: the builder's computer
    * ("on Mac mini"), wherever Automatic starts the builder, or this one
-   * (INF-3718: the refusal of a review's runs_on_ask names it).
+   * (the refusal of a review's runs_on_ask names it).
    */
   reviewPlaceWords(builder: PlacementRecord): string {
     if (this.automaticFor(builder)) return "wherever its builder starts";
@@ -628,7 +628,7 @@ export class TaskPlacement {
       : `on ${HERE.this}`;
   }
 
-  /** Resolve the first mate's placement name before any task record is written. */
+  /** Resolve the GM's placement name before any task record is written. */
   resolveRunsOn(ask: string): string {
     const machines = this.options.machines;
     const resolved = resolveWorkComputer(
@@ -668,7 +668,7 @@ export class TaskPlacement {
   }
 
   /**
-   * Where a task runs, as its record's Details reads it (docs/helper.md,
+   * Where a task runs, as its record's Details reads it (docs/work-mode.md,
    * "A task's own Runs on"): where it started, or where it would start
    * now, and where that came from. Absent until a computer that runs work
    * is on the list, for a task that only ever runs on this Mac, and for a
@@ -685,7 +685,7 @@ export class TaskPlacement {
     )
       return undefined;
     // A task with no project has no project setting to follow: it says where
-    // it runs only once the captain, or its parent, chose.
+    // it runs only once the person, or its parent, chose.
     if (!record.deviceId && !record.repoId && !this.ownRunsOn(record)) return undefined;
     const settled = TaskService.isClosed(record) || this.placeSettled(record);
     const device = settled ? (record.deviceId ?? null) : this.placementOf(record);
@@ -715,7 +715,7 @@ export class TaskPlacement {
 
   /**
    * Where a task runs in words, as its Tasks row, its summary and its status
-   * read it (docs/helper.md, "Runs on"): the computer it started on, or the
+   * read it (docs/work-mode.md, "Runs on"): the computer it started on, or the
    * one it would start on now, and whether open or underway work's computer
    * is out of reach, or connected and still catching up. Absent for a task
    * this Mac runs.
@@ -735,13 +735,13 @@ export class TaskPlacement {
     const { label, where, said } = machines.placeOf(device);
     const live = record.status === "open" || record.status === "active";
     const behind = live && machines.ready(device, record.id) !== true;
-    // Connected but not yet caught up is in reach, with since when (INF-1810 finding 7).
+    // Connected but not yet caught up is in reach, with since when.
     const catchingUpSince = behind ? machines.catchingUpSince?.(device, record.id) : undefined;
     const away = behind && catchingUpSince === undefined;
     // One that has not started waits for a computer that takes no new work, even in reach.
     const older =
       (away || (live && !settled)) && this.options.takesNoWorkUntilUpdated?.(device) === true;
-    // Its computer's update, followed from its crew's pause to its end, reads updating whatever its reach.
+    // Its computer's update, followed from its studio's pause to its end, reads updating whatever its reach.
     const updating = live && this.options.updatingOf?.(device) === true;
     const restarting = updating && this.options.restartingOf?.(device) === true;
     return {
@@ -762,21 +762,21 @@ export class TaskPlacement {
     };
   }
 
-  /** Whether a computer that runs work is listed, so the captain has more than one (INF-992). */
+  /** Whether a computer that runs work is listed, so the person has more than one. */
   computersListed(): boolean {
     return (this.options.machines?.computers().length ?? 0) > 0;
   }
 
   /**
-   * The captain's computers as a crewmate's prompt names them (INF-992):
-   * every computer that runs work, the one this crewmate runs on, and, for a
-   * crewmate on this computer, which of them it reaches over SSH.
+   * The person's computers as a helper's prompt names them:
+   * every computer that runs work, the one this helper runs on, and, for a
+   * helper on this computer, which of them it reaches over SSH.
    * Nothing while none is listed, when there is no other computer to know.
    */
-  computersFor(machineId: string): { computers?: CrewmateComputers } {
+  computersFor(machineId: string): { computers?: HelperComputers } {
     const machines = this.options.machines;
     if (!machines || machines.computers().length === 0) return {};
-    // Only a crewmate on this computer reaches another over its SSH.
+    // Only a helper on this computer reaches another over its SSH.
     const home = machineId === LOCAL_MACHINE_ID;
     const workers = machines.computers().map((device) => {
       const place = machines.placeOf(device);
@@ -792,7 +792,7 @@ export class TaskPlacement {
       : machines.placeOf(machineId).where.startsWith("as ")
         ? machines.placeOf(machineId).who
         : machines.nameOf(machineId);
-    // An older computer's emit_card has no files, so its crewmate is not told to use them.
+    // An older computer's emit_card has no files, so its helper is not told to use them.
     const cardFiles = home || machines.takesCardFiles?.(machineId) === true;
     return {
       computers: { workers, ...(here ? { here } : {}), ...(cardFiles ? {} : { cardFiles: false }) },
@@ -800,8 +800,8 @@ export class TaskPlacement {
   }
 
   /**
-   * Whether every computer that runs work puts files on its crewmates'
-   * cards, so the first mate may send a file for the captain back to its
+   * Whether every computer that runs work puts files on its helpers'
+   * cards, so the GM may send a file for the person back to its
    * card (`COMPUTERS_RULE`).
    */
   everyComputerTakesCardFiles(): boolean {
@@ -813,7 +813,7 @@ export class TaskPlacement {
 
   /**
    * Where a project's folder is and where its new tasks start, for the
-   * first mate's context (INF-567): the folder is always on this computer,
+   * GM's context: the folder is always on this computer,
    * which keeps the record, while its tasks follow the project's Runs on.
    * Absent while no other computer runs work, when the two cannot differ.
    */
@@ -860,7 +860,7 @@ export class TaskPlacement {
     if (target && !record.deviceId) this.options.tasks.placement.setDevice(taskId, target);
     if (!(target ? this.waitsForComputer(taskId, target) : this.host.outOfReach(taskId)))
       return false;
-    // A wait for its computer's update said so once, as it began (`CrewUpdates.waitForUpdate`).
+    // A wait for its computer's update said so once, as it began (`StudioUpdates.waitForUpdate`).
     if (target && !this.host.waitsForUpdate(taskId))
       this.sayPlacedWait(this.waitSubject(record), target);
     return true;
@@ -885,7 +885,7 @@ export class TaskPlacement {
   /**
    * A task for a computer that serves nothing now but a sign-in a cut-off
    * withholds there, as that computer last said, waits for that sign-in, as
-   * a lane on a cut-off account here waits (docs/helper.md, "Its own
+   * a lane on a cut-off account here waits (docs/work-mode.md, "Its own
    * sign-ins"): it takes its place, tries nothing there, and starts once
    * that sign-in serves again. Says whether it waits.
    */
@@ -921,8 +921,8 @@ export class TaskPlacement {
 
   /**
    * What a task for a computer waits for before anything is tried there,
-   * from what that computer said of its own sign-ins (docs/helper.md, "Its
-   * own sign-ins"; the captain's pick on FI3-1350): no sign-in at all, so
+   * from what that computer said of its own sign-ins (docs/work-mode.md, "Its
+   * own sign-ins"; the person's pick on an earlier task): no sign-in at all, so
    * it waits as queued work and starts by itself once the computer reports
    * one; or, for a project that lives on GitHub, no GitHub sign-in of its
    * own there, so it waits behind a gate that computer's sign-in lifts.
@@ -934,7 +934,7 @@ export class TaskPlacement {
     repoId: string | null,
   ): Promise<Extract<PlacedWaitFor, { kind: "no-sign-ins" | "update" | "forge" }> | undefined> {
     // A task with no project starts from this Mac's default workspace sent
-    // first, which a computer on an older Firstmate cannot take.
+    // first, which a computer on an older GM cannot take.
     if (!repoId && this.options.machines?.takesRepoless?.(target) === false)
       return { kind: "update" };
     const signIns = await this.options.machines?.signInsOf(target);
@@ -976,7 +976,7 @@ export class TaskPlacement {
     const who = this.options.machines?.placeOf(deviceId).who ?? "the computer it runs on";
     const name = computerForgeName(host);
     const gate = {
-      kind: "captain" as const,
+      kind: "person" as const,
       ref: deviceForgeGateRef(host, deviceId),
       reason: deviceForgeGateReason(who, name),
     };
@@ -987,8 +987,8 @@ export class TaskPlacement {
   }
 
   /**
-   * Where a crewmate card's task runs, for a task on a computer that runs
-   * work ("on Mac mini", "as Builder"; docs/helper.md, "A card from
+   * Where a helper card's task runs, for a task on a computer that runs
+   * work ("on Mac mini", "as Builder"; docs/work-mode.md, "A card from
    * there"). It rides beside the meta line, never inside it, so a long
    * task title gives way and the place never does.
    */
@@ -1004,7 +1004,7 @@ export class TaskPlacement {
   /**
    * Who the feed says waits for a computer (design skill
    * `components/devices/RunsOn`): the task, by its title, where the
-   * captain chose where it runs; else its project's next task. A wait is
+   * person chose where it runs; else its project's next task. A wait is
    * said once per subject and computer.
    */
   waitSubject(record: PlacementRecord & { id: string; title: string }): WaitSubject {
@@ -1082,7 +1082,7 @@ export class TaskPlacement {
       // The wait begins: the Update card returns, even after Not now.
       if (older) this.options.recallUpdateCard?.(device);
       this.options.broadcastEvent({
-        type: "firstmate_note",
+        type: "gm_note",
         text: !waitFor
           ? older
             ? noNewWorkWaitLine(subject.name, place.who)
@@ -1104,13 +1104,13 @@ export class TaskPlacement {
       return;
     wait.dayTold = true;
     this.options.broadcastEvent({
-      type: "firstmate_note",
+      type: "gm_note",
       text:
         on === "no-new-work"
           ? noNewWorkDayLine(place.label, subject.name)
           : `${place.label} has been out of reach for a day. ${subject.name} still waits.`,
     });
-    this.options.broadcastEvent({ type: "firstmate_note", ...saidLine(subject.runHere) });
+    this.options.broadcastEvent({ type: "gm_note", ...saidLine(subject.runHere) });
   }
 
   /** A task started on the computer it waited for: the wait's last line. */
@@ -1133,7 +1133,7 @@ export class TaskPlacement {
     const place = this.options.machines?.placeOf(device);
     if (!place) return;
     this.options.broadcastEvent({
-      type: "firstmate_note",
+      type: "gm_note",
       text: `${subject.name} started ${place.where}.`,
     });
   }
@@ -1189,7 +1189,7 @@ export class TaskPlacement {
     if (!this.deviceForgeSaid.has(said)) {
       this.deviceForgeSaid.add(said);
       this.options.broadcastEvent({
-        type: "firstmate_note",
+        type: "gm_note",
         text: deviceForgeWaitLine(subject.name, place.who, name),
       });
     }
@@ -1225,7 +1225,7 @@ export class TaskPlacement {
     for (const record of this.options.tasks.graph.listReady()) {
       if (record.kind !== "work" || record.deviceId !== deviceId) continue;
       void this.host.dispatchQueuedTask(record.id).catch((caught: unknown) => {
-        console.warn("[crew] a placed task's start after a sign-in failed:", caught);
+        console.warn("[studio] a placed task's start after a sign-in failed:", caught);
       });
     }
   }
@@ -1260,7 +1260,7 @@ function waitWords(wait: PlacementWait): string {
   return (wait.said && wordSaid(wait.said)) || wait.words;
 }
 
-/** An unsafe data reader: the first mate's mark on its shape (docs/agents-reach.md). */
+/** An unsafe data reader: the GM's mark on its shape (docs/agents-reach.md). */
 function isUnsafeDataReader(record: PlacementRecord): boolean {
   return record.shape?.unsafe_data_reader === true;
 }

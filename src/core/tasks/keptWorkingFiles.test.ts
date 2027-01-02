@@ -16,7 +16,7 @@ import { TaskService } from "./taskService";
 import { provisionTaskTemp, TaskTempFiles, TEMP_DIR_NAME } from "./taskTemp";
 
 /**
- * Keep a closed task's working files (INF-8658's approved plan;
+ * Keep a closed task's working files (an approved plan;
  * docs/task-retention.md, "Keeping working files longer"): longer than a
  * week, the moments that delete a closed task's files today move them
  * apart instead, the timeline says until when, and they go when that time
@@ -86,7 +86,7 @@ function setup(start: KeptFilesLength = "30-days") {
 }
 
 function plantFolder(paths: AppPaths, id: string): void {
-  const folder = join(paths.crewmatesDir, id);
+  const folder = join(paths.helpersDir, id);
   for (const part of KEPT) {
     mkdirSync(join(folder, part), { recursive: true });
     writeFileSync(join(folder, part, "kept.txt"), part);
@@ -98,7 +98,7 @@ function plantFolder(paths: AppPaths, id: string): void {
   writeFileSync(join(folder, "browser.json"), "{}");
 }
 
-const entries = (paths: AppPaths, id: string) => readdirSync(join(paths.crewmatesDir, id)).sort();
+const entries = (paths: AppPaths, id: string) => readdirSync(join(paths.helpersDir, id)).sort();
 const keptDir = (paths: AppPaths, key: string) => join(paths.keptFilesDir, key);
 const notesWith = (tasks: TaskService, id: string, field: string) =>
   tasks.timeline(id).filter((event) => event.data?.[field] !== undefined);
@@ -172,7 +172,7 @@ describe("a closed task's working files kept longer", () => {
   it("move the temporary folder apart at the close, without what came from outside", async () => {
     const { paths, tasks, reads, temps, now } = setup("90-days");
     seedTask(tasks, { id: "temp-a", title: "temp-a", status: "idle" });
-    const folder = join(paths.crewmatesDir, "temp-a");
+    const folder = join(paths.helpersDir, "temp-a");
     provisionTaskTemp(folder);
     const temp = join(folder, TEMP_DIR_NAME);
     writeFileSync(join(temp, "download.zip"), "d".repeat(2000));
@@ -182,7 +182,7 @@ describe("a closed task's working files kept longer", () => {
     reads.saved("temp-a", "sheet.csv", "Google Sheets", now());
     mkdirSync(join(temp, "answers"), { recursive: true });
     writeFileSync(join(temp, "answers", "long.txt"), "a long tool answer");
-    tasks.close("temp-a", { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close("temp-a", { status: "dropped", reason: "cancelled", actor: "person" });
     const key = (tasks.get("temp-a") as { key: string }).key;
     await temps.sweep();
 
@@ -270,7 +270,7 @@ describe("a closed task's working files kept longer", () => {
     expect(readdirSync(paths.worktreeTrashDir)).toEqual([]);
   });
 
-  // The captain's purge answer on INF-8658: Remove deletes kept files, including those an earlier
+  // The person's purge answer on an earlier task: Remove deletes kept files, including those an earlier
   // release kept on this computer, whose entries carry no keptAt.
   it("go on Remove when an earlier release kept them without saying when", async () => {
     const { paths, kept, workspace } = setup("forever");
@@ -289,7 +289,7 @@ describe("a closed task's working files kept longer", () => {
     expect(kept.view()).toMatchObject({ tasks: 0, bytes: 0 });
   });
 
-  // The captain's choice on the review: a work computer's temporary folder still goes at the close
+  // The person's choice on the review: a work computer's temporary folder still goes at the close
   // ("Delete it at the close as today, until part 2"); only its other working files wait.
   it("send a work computer clean-temp at the close and hold clean-files until the chosen time ends", async () => {
     const { paths, tasks, kept, now, pass, choose } = setup("30-days");
@@ -345,7 +345,7 @@ describe("a closed task's working files kept longer", () => {
     expect(orders.slice(3)).toEqual(["files later"]);
   });
 
-  // INF-8658's plan, part 2: a computer that lists kept-files-there is sent each order at the usual
+  // A plan, part 2: a computer that lists kept-files-there is sent each order at the usual
   // moment with what to keep there; one without it is held as above until it gains the change.
   it("send a computer that keeps files there each order at its usual moment with the keep", async () => {
     const { paths, tasks, reads, kept, now, pass } = setup("30-days");

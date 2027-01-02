@@ -1,15 +1,15 @@
-import { MOCK_FM_DONE_TEXT, type Scenario } from "../mockProvider";
+import { MOCK_GM_DONE_TEXT, type Scenario } from "../mockProvider";
 
 /**
- * The mock Firstmate retires every `c-` or `f-` id the turn names as
+ * The mock GM retires every `c-` or `f-` id the turn names as
  * `id@revision`, then closes. The collapsed-panel refresh journey uses it.
  */
 export const KNOWLEDGE_RETIRE_PROMPT_MARKER = "retire these knowledge entries";
 
 export const knowledgeRetire: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream) return undefined;
     if (latestUserTail.includes(KNOWLEDGE_RETIRE_PROMPT_MARKER)) {
       if (!hasToolResults) {
         const named = [...latestUserTail.matchAll(/\b([cf]-[a-z0-9]{6})@(\d+)/g)];
@@ -26,7 +26,7 @@ export const knowledgeRetire: Scenario =
           })),
         };
       } else {
-        return { text: MOCK_FM_DONE_TEXT };
+        return { text: MOCK_GM_DONE_TEXT };
       }
     }
     return undefined;

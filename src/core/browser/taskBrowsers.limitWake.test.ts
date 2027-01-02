@@ -3,9 +3,9 @@ import { harness } from "../../../tests/helpers/taskBrowserStandIn";
 import { TASK_BROWSER_IDLE_MS } from "./taskBrowsers";
 
 /**
- * A crewmate's open refused at the four-browser limit is told it "opens once
- * one of them closes" (INF-7971's report): whichever way a browser on that
- * computer stops, the refused task's crewmate is woken once to open it again.
+ * A helper's open refused at the four-browser limit is told it "opens once
+ * one of them closes" (a report): whichever way a browser on that
+ * computer stops, the refused task's helper is woken once to open it again.
  */
 
 const REFUSAL =
@@ -26,7 +26,7 @@ async function fillAndRefuseFifth() {
 
 async function free(h: ReturnType<typeof harness>, way: Free): Promise<void> {
   if (way === "helper stops it") await h.browsers.forTask("t1").close();
-  if (way === "user presses Stop browser") h.browsers.stopByCaptain("t1");
+  if (way === "user presses Stop browser") h.browsers.stopByPerson("t1");
   if (way === "its task closes") h.browsers.closeTask("t1");
   if (way === "idle 30 minutes") h.fire(TASK_BROWSER_IDLE_MS);
 }
@@ -44,7 +44,7 @@ describe("a browser open refused at the four-browser limit", () => {
     "its task closes",
     "idle 30 minutes",
   ] as const) {
-    it(`wakes its crewmate once a slot frees, and its open then works: ${way}`, async () => {
+    it(`wakes its helper once a slot frees, and its open then works: ${way}`, async () => {
       const { h } = await fillAndRefuseFifth();
       await free(h, way);
       // Named for the stop: t1's first browser in this run.
@@ -56,16 +56,16 @@ describe("a browser open refused at the four-browser limit", () => {
     });
   }
 
-  it("wakes a crewmate refused again at the next stop, not before", async () => {
+  it("wakes a helper refused again at the next stop, not before", async () => {
     const { h } = await fillAndRefuseFifth();
     await h.browsers.forTask("t6").navigate(PAGE);
-    h.browsers.stopByCaptain("t1");
+    h.browsers.stopByPerson("t1");
     // t5 takes the room first, so t6, woken by the same stop, is refused again.
     await h.browsers.forTask("t5").navigate(PAGE);
     const refusedAgain = await h.browsers.forTask("t6").navigate(PAGE);
     expect(refusedAgain.text).toBe(REFUSAL);
     expect(h.slotFree.map((wake) => wake.taskId)).toEqual(["t5", "t6"]);
-    h.browsers.stopByCaptain("t2");
+    h.browsers.stopByPerson("t2");
     expect(h.slotFree).toEqual([
       { taskId: "t5", free: { once: "browser-slot-free:run-1:t1:1" } },
       { taskId: "t6", free: { once: "browser-slot-free:run-1:t1:1" } },
@@ -73,10 +73,10 @@ describe("a browser open refused at the four-browser limit", () => {
     ]);
   });
 
-  it("lets only one of two woken crewmates opening at once take the room", async () => {
+  it("lets only one of two woken helpers opening at once take the room", async () => {
     const { h } = await fillAndRefuseFifth();
     await h.browsers.forTask("t6").navigate(PAGE);
-    h.browsers.stopByCaptain("t1");
+    h.browsers.stopByPerson("t1");
     expect(h.slotFree.map((wake) => wake.taskId)).toEqual(["t5", "t6"]);
     const [fifth, sixth] = await Promise.all([
       h.browsers.forTask("t5").navigate(PAGE),
@@ -91,7 +91,7 @@ describe("a browser open refused at the four-browser limit", () => {
     ]);
   });
 
-  it("wakes a crewmate refused while the last room was claimed by a start that then failed", async () => {
+  it("wakes a helper refused while the last room was claimed by a start that then failed", async () => {
     let refuse = false;
     const h = harness({ session: "run-1", refuseOpen: () => refuse });
     for (const task of ["t1", "t2", "t3"]) await h.browsers.forTask(task).navigate(PAGE);
@@ -108,7 +108,7 @@ describe("a browser open refused at the four-browser limit", () => {
     expect(again.text).toContain("Opened");
   });
 
-  it("wakes a crewmate when a browser stops the moment another's start becomes open", async () => {
+  it("wakes a helper when a browser stops the moment another's start becomes open", async () => {
     let stopped = false;
     const h: ReturnType<typeof harness> = harness({
       session: "run-1",
@@ -116,7 +116,7 @@ describe("a browser open refused at the four-browser limit", () => {
       onChange: (task) => {
         if (task !== "t4" || stopped || !h.browsers.isOpen("t4")) return;
         stopped = true;
-        h.browsers.stopByCaptain("t1");
+        h.browsers.stopByPerson("t1");
       },
     });
     for (const task of ["t1", "t2", "t3"]) await h.browsers.forTask(task).navigate(PAGE);
@@ -152,7 +152,7 @@ describe("a browser open refused at the four-browser limit", () => {
   it("wakes nobody for a refused task that closed before the slot freed", async () => {
     const { h } = await fillAndRefuseFifth();
     h.browsers.closeTask("t5");
-    h.browsers.stopByCaptain("t1");
+    h.browsers.stopByPerson("t1");
     expect(h.slotFree).toEqual([]);
   });
 });

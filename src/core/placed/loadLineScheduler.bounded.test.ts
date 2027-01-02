@@ -6,7 +6,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { LoadLine } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// The captain's ask (INF-16387's approved plan, part scheduler-switch): the heavy-run line is a
+// The person's ask (an approved plan, part scheduler-switch): the heavy-run line is a
 // per-computer switch, System resource scheduler, off by default. The plan's rule: with the
 // scheduler off no run waits past its next claim, and turning it on or off never stops, pauses
 // or re-queues a running run.
@@ -37,7 +37,7 @@ const critical: typeof reading = {
   ...reading,
   memory: { ...reading.memory, memoryPressure: "critical" },
 };
-// Recorded Mac rows: a crewmate's wrapper (parent 4210) leading each run's group.
+// Recorded Mac rows: a helper's wrapper (parent 4210) leading each run's group.
 const leader = (pid: number): ProcessReading[] =>
   processesFromPs(`  ${pid - 1}  4210  4210 0:00.02  2800 Tue Nov  3 21:25:10 2026
 ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026

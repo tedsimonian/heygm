@@ -8,14 +8,14 @@ import {
 } from "../../shared/secrets";
 import { runWords, type SecretAsk, secretApprovalBody } from "./approvalCard";
 
-// Intent: INF-1690's accepted plan (the captain's direction B), piece 2: the
+// Intent: An accepted plan (the person's direction B), piece 2: the
 // approval card "names the key and the task, says who asks, what runs and
-// why", with everything checked one click deeper. INF-1109's revision still
+// why", with everything checked one click deeper. An earlier task's revision still
 // holds: two secrets of one name stay apart, and checked facts stay reachable.
-// INF-4087's accepted plan (the captain's answers): labelled rows, the task's
+// An accepted plan (the person's answers): labelled rows, the task's
 // name in quotes, the command in single quotes, "Not checked" still folded,
-// and one line per allow button saying what it covers. INF-7339's approved
-// plan, piece 4, with the captain's answer-in-footer layout: the lines sit just
+// and one line per allow button saying what it covers. An earlier task's approved
+// plan, piece 4, with the person's answer-in-footer layout: the lines sit just
 // above the footer, Allow for this task's names the program that runs, and the
 // sentence on separate actions folds under "Everything that was checked".
 const request: SecretsView["uses"][number] = {
@@ -82,7 +82,7 @@ function outsideDetails(body: string): string {
 }
 
 describe("the approval card that asks the person's question", () => {
-  it("says which secrets go in as what, what runs and the crewmate's reason, one row each", () => {
+  it("says which secrets go in as what, what runs and the helper's reason, one row each", () => {
     const body = secretApprovalBody(request, ask, request.secrets);
     const words = SECRET_APPROVAL_CARD_WORDS;
     const open = rows(body, SECRET_APPROVAL_CARD_WORDS.listRequest);
@@ -96,10 +96,10 @@ describe("the approval card that asks the person's question", () => {
       `Website deployment (Staging) ${words.goesIn} STAGING_TOKEN`,
       `Website deployment (Production) ${words.goesIn} PRODUCTION_TOKEN`,
     ]);
-    // The captain's review answer: "The program's checked location, so a
+    // The person's review answer: "The program's checked location, so a
     // look-alike script is visible", never the requester's own word for it.
     expect(open[1]?.[1]).toBe("/workspace/website/sh check-website.sh --both");
-    // INF-7339's approved card: the folder sits in the fold, and no line explains who wrote the reason.
+    // An earlier task's approved card: the folder sits in the fold, and no line explains who wrote the reason.
     expect(open[2]?.[1]).toBe(`“${request.reason}”`);
     // The title names the task, so the open body does not repeat it.
     expect(outsideDetails(body)).not.toContain("Deploy the site");
@@ -114,7 +114,7 @@ describe("the approval card that asks the person's question", () => {
   it("shows a command the way a shell reads it, in single quotes without backslashes", () => {
     const run = (argv: string[]) =>
       runWords({ kind: "program", program: "/bin/sh", argv: ["sh", ...argv], cwd: "/workspace" });
-    // The command in the captain's screenshot.
+    // The command in the person's screenshot.
     expect(run(["-c", 'test -n "$TEST_KEY" && echo set'])).toBe(
       `/bin/sh -c 'test -n "$TEST_KEY" && echo set'`,
     );
@@ -136,7 +136,7 @@ describe("the approval card that asks the person's question", () => {
       expect(deeper).toContain(`${secret.ref} · version ${secret.version}`);
     }
     for (const fact of request.facts) expect(deeper).toContain(fact.value);
-    // The captain's answer 4: what was not checked stays in the folded list.
+    // The person's answer 4: what was not checked stays in the folded list.
     expect(open).not.toContain(SECRET_CHECKED_WORDS.limitValue);
   });
 

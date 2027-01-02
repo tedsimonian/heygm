@@ -1,32 +1,32 @@
 /**
- * The decision on a part the captain stopped that is left as its parent's
- * last open part (INF-6663; docs/report-sort.md, "The last part the captain
- * stopped"). INF-6057 sat stopped for three days while its 15 siblings
- * closed, and nothing asked the captain about it once its parent waited on
+ * The decision on a part the person stopped that is left as its parent's
+ * last open part (docs/report-sort.md, "The last part the person
+ * stopped"). An earlier task sat stopped for three days while its 15 siblings
+ * closed, and nothing asked the person about it once its parent waited on
  * it alone.
- * Each case drives a real CrewSupervisor through the crew harness on seeded
- * tasks and reads the cards, the sort ledger and the first mate's wakes.
+ * Each case drives a real StudioSupervisor through the studio harness on seeded
+ * tasks and reads the cards, the sort ledger and the GM's wakes.
  */
 
 import { describe, expect, it } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import {
   idleLadderHarness,
   minutes,
   settle,
   wakesThroughInbox,
 } from "../../../tests/helpers/idleLadderHarness";
+import { fakeHelper, fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import { seedTask } from "../tasks/seedTask";
 import { STALL_WAKE_MS } from "./idleLadder";
 import { lastPartCardId } from "./lastPartCard";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-describe("the card on a stopped part left last under its parent (INF-6663)", () => {
+describe("the card on a stopped part left last under its parent", () => {
   const { clock, clockedSetup } = idleLadderHarness();
 
   function harness() {
-    const h = wakesThroughInbox(clockedSetup(fakeCrewmate()));
+    const h = wakesThroughInbox(clockedSetup(fakeHelper()));
     const start = clock.now;
     const at = async (ms: number) => {
       clock.now = start + ms;
@@ -40,8 +40,8 @@ describe("the card on a stopped part left last under its parent (INF-6663)", () 
   }
 
   /**
-   * INF-6052's shape: a parent filed on request, two parts that started,
-   * and a third the captain stopped at filing.
+   * An earlier task's shape: a parent filed on request, two parts that started,
+   * and a third the person stopped at filing.
    */
   function workstream(h: ReturnType<typeof harness>) {
     const parent = seedTask(h.tasks, {
@@ -65,7 +65,7 @@ describe("the card on a stopped part left last under its parent (INF-6663)", () 
       startPolicy: "on-request",
       createdAt: h.start,
     });
-    expect(h.tasks.starts.declareCaptainStop(part.id, "firstmate")).toEqual({
+    expect(h.tasks.starts.declarePersonStop(part.id, "gm")).toEqual({
       ok: true,
       changed: true,
     });
@@ -75,7 +75,7 @@ describe("the card on a stopped part left last under its parent (INF-6663)", () 
   const finish = (h: ReturnType<typeof harness>, id: string) =>
     h.tasks.close(id, { status: "done", reason: "finished", actor: "host" });
 
-  it("asks the captain once, after the settle time, when the last other part closes", async () => {
+  it("asks the person once, after the settle time, when the last other part closes", async () => {
     const h = harness();
     const { part } = workstream(h);
     await h.at(minutes(30));
@@ -87,7 +87,7 @@ describe("the card on a stopped part left last under its parent (INF-6663)", () 
     expect(h.card(part.id)).toBeUndefined();
     await h.at(minutes(60) + STALL_WAKE_MS);
     const card = h.card(part.id);
-    // The captain's words on the merge card: one title for every such card, and a figure of the tasks.
+    // The person's words on the merge card: one title for every such card, and a figure of the tasks.
     expect(card?.title).toBe("A task is waiting on a part in your backlog");
     expect(card?.author).toBe("host");
     expect(card?.taskId).toBe(part.id);
@@ -101,7 +101,7 @@ describe("the card on a stopped part left last under its parent (INF-6663)", () 
       },
       { id: "keep", label: "Keep it waiting", variant: "secondary" },
     ]);
-    expect(card?.answeredBy).toBe("firstmate");
+    expect(card?.answeredBy).toBe("gm");
     expect(card?.body).toContain(
       "Write the triage plan is the only part of Answer outside issues and pull requests still open.",
     );
@@ -120,7 +120,7 @@ describe("the card on a stopped part left last under its parent (INF-6663)", () 
     for (const later of [120, 600, 6000]) await h.at(minutes(later));
     expect(h.raised(part.id)).toHaveLength(1);
     expect(h.cards().filter((shown) => shown.id === lastPartCardId(part.id))).toHaveLength(1);
-    // The captain's stop still keeps the first mate's wake and the next-move card away.
+    // The person's stop still keeps the GM's wake and the next-move card away.
     expect(h.ops.filter((line) => line.includes("is begun work"))).toEqual([]);
   });
 
@@ -190,7 +190,7 @@ describe("the card on a stopped part left last under its parent (INF-6663)", () 
     finish(h, "labels");
     await h.at(minutes(5) + STALL_WAKE_MS);
     expect(h.card(part.id)).toBeDefined();
-    h.tasks.updateFields(part.id, { startPolicy: "when-ready" }, "captain");
+    h.tasks.updateFields(part.id, { startPolicy: "when-ready" }, "person");
     await h.at(minutes(6) + STALL_WAKE_MS);
     expect(h.card(part.id)).toBeUndefined();
   });
@@ -205,7 +205,7 @@ describe("the card on a stopped part left last under its parent (INF-6663)", () 
     expect(h.raised(part.id)).toEqual([]);
   });
 
-  it("says nothing when the captain stopped the part after the other parts had closed", async () => {
+  it("says nothing when the person stopped the part after the other parts had closed", async () => {
     const h = harness();
     const parent = seedTask(h.tasks, {
       id: "triage",
@@ -232,15 +232,15 @@ describe("the card on a stopped part left last under its parent (INF-6663)", () 
     await h.at(minutes(5));
     finish(h, "forms");
     await h.at(minutes(6));
-    h.tasks.starts.declareCaptainStop(part.id, "firstmate");
+    h.tasks.starts.declarePersonStop(part.id, "gm");
     for (const later of [60, 600]) await h.at(minutes(later));
     expect(h.card(part.id)).toBeUndefined();
   });
 
-  it("says nothing when the captain stopped the parent, or the parent delivers an answer", async () => {
+  it("says nothing when the person stopped the parent, or the parent delivers an answer", async () => {
     const stoppedParent = harness();
     const first = workstream(stoppedParent);
-    stoppedParent.tasks.starts.declareCaptainStop(first.parent.id, "firstmate");
+    stoppedParent.tasks.starts.declarePersonStop(first.parent.id, "gm");
     await stoppedParent.at(minutes(5));
     finish(stoppedParent, "forms");
     finish(stoppedParent, "labels");
@@ -270,14 +270,14 @@ describe("the card on a stopped part left last under its parent (INF-6663)", () 
       startPolicy: "on-request",
       createdAt: plan.start,
     });
-    plan.tasks.starts.declareCaptainStop("idea", "firstmate");
+    plan.tasks.starts.declarePersonStop("idea", "gm");
     await plan.at(minutes(5));
     finish(plan, "forms");
     for (const later of [60, 600]) await plan.at(minutes(later));
     expect(plan.card("idea")).toBeUndefined();
   });
 
-  it("asks the captain about started work they moved to the backlog, left last under its parent", async () => {
+  it("asks the person about started work they moved to the backlog, left last under its parent", async () => {
     const h = harness();
     const parent = seedTask(h.tasks, {
       id: "triage",
@@ -300,7 +300,7 @@ describe("the card on a stopped part left last under its parent (INF-6663)", () 
       status: "idle",
       createdAt: h.start,
     });
-    h.supervisor.hostOps.moveToBacklog("plan", { actor: "captain", via: "tool", decision: null });
+    h.supervisor.hostOps.moveToBacklog("plan", { actor: "person", via: "tool", decision: null });
     await settle();
     await h.at(minutes(5));
     finish(h, "forms");

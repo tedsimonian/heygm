@@ -1,6 +1,6 @@
 /**
  * The card service wired as the app wires it, for CardService's tests
- * (INF-2625's plan): a task service and card store over one database, with
+ * (a plan): a task service and card store over one database, with
  * every host hook recording what it heard. `make` builds a service over the
  * same record, so a second call is a restart.
  */
@@ -27,7 +27,7 @@ export function setup(
   threads: CardThread[];
   make: (
     settleFacts?: (taskId: string) => string | undefined,
-    captainResponded?: CardServiceHost["captainResponded"],
+    personResponded?: CardServiceHost["personResponded"],
     extra?: Partial<CardServiceHost>,
   ) => CardService;
 } {
@@ -38,19 +38,19 @@ export function setup(
   const threads: CardThread[] = [];
   const make = (
     settleFacts: (taskId: string) => string | undefined = () => undefined,
-    captainResponded?: CardServiceHost["captainResponded"],
+    personResponded?: CardServiceHost["personResponded"],
     extra: Partial<CardServiceHost> = {},
   ) => {
     const service = new CardService({
       now,
       tasks,
       cardStore,
-      syncCaptainGate: (taskId) => gates.push(taskId),
+      syncPersonGate: (taskId) => gates.push(taskId),
       closeAnsweredTask: () => false,
-      captainResponded,
+      personResponded,
       settleFacts,
       followupNotice: () => undefined,
-      broadcastCrewCounts: () => {},
+      broadcastStudioCounts: () => {},
       broadcastEvent: () => {},
       broadcastCards: (cards) => pushes.push(cards),
       broadcastThread: (thread) => threads.push(thread),
@@ -73,7 +73,7 @@ export function closesAnswerTask(tasks: TaskService): CardServiceHost["closeAnsw
   return (card, resolved, by) => {
     const record = card.taskId ? tasks.get(card.taskId) : undefined;
     if (!card.taskId || !taskResultResponse(card, record, resolved, by)) return false;
-    tasks.close(card.taskId, { status: "done", reason: "answered", actor: "captain" });
+    tasks.close(card.taskId, { status: "done", reason: "answered", actor: "person" });
     return true;
   };
 }

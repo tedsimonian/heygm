@@ -19,7 +19,7 @@ import type { PreparedRouteOptions, RouteResult, Router } from "../routing/route
 import type { SpentAllowance } from "../routing/spentAllowance";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { closedIn } from "../tasks/taskCloses";
-import type { CrewCore } from "./crewCore";
+import type { StudioCore } from "./studioCore";
 import type { WakeKeyedTask } from "./wakes";
 
 /** The host operation of the card's buttons: `<device>|<level>|<model>`, an empty model for Wait. */
@@ -56,24 +56,24 @@ function providerNames(spent: SpentAllowance): string {
     .join(" and ");
 }
 
-/** A start's failure, served to the first mate's model as every refusal `CrewStarts.startTask` throws is. */
+/** A start's failure, served to the GM's model as every refusal `StudioStarts.startTask` throws is. */
 function spentStartWords(facts: SpentStartFacts): string {
   const { spent } = facts;
   const resets =
     spent.resetsAt === undefined ? "" : `; it ${formatResetText(spent.resetsAt, Date.now())}`;
-  // i18n-exempt: served to the first mate's model
+  // i18n-exempt: served to the GM's model
   const room =
     spent.room.length > 0
       ? `Signed in there with room: ${spent.room.map((model) => model.label).join(", ")}.`
       : "No other model signed in there has room.";
-  // i18n-exempt: served to the first mate's model
+  // i18n-exempt: served to the GM's model
   const budgets = Object.entries(spent.budgets ?? {})
     .map(
       ([provider, budget]) =>
         ` ${catalogEntry(provider)?.name ?? spent.names?.[provider] ?? provider}'s allowance is its spending budget of ${budget.usd} US dollars a ${budget.period}, spent until the ${budget.period} ends.`,
     )
     .join("");
-  // i18n-exempt: served to the first mate's model
+  // i18n-exempt: served to the GM's model
   return `${facts.who}'s ${providerNames(spent)} allowance for ${levelName(facts.bucket)} tasks is spent${resets}.${budgets} ${room}`;
 }
 
@@ -105,12 +105,12 @@ export class NoModel extends Error {
 
 /**
  * Why a start on this Mac found no model: a spent allowance names itself
- * (`SpentStart`); otherwise the captain checks the accounts.
+ * (`SpentStart`); otherwise the person checks the accounts.
  */
 export function noModelHere(routed: RouteResult): Error {
   return (
     spentStartError(routed, LOCAL_MACHINE_ID, HERE.This, m.cardSpentStartHere()) ??
-    // i18n-exempt: a start's failure, served to the first mate's model and kept as the reason
+    // i18n-exempt: a start's failure, served to the GM's model and kept as the reason
     new NoModel(
       "No signed-in model can take this task now. Check your accounts and their allowance in Settings → AI and spending.",
       LOCAL_MACHINE_ID,
@@ -121,13 +121,13 @@ export function noModelHere(routed: RouteResult): Error {
 /**
  * Why a start on a computer that runs work found no model among its own
  * sign-ins: a spent allowance names itself; otherwise that computer holds no
- * sign-in that can take it, and the captain signs one in there.
+ * sign-in that can take it, and the person signs one in there.
  */
 // i18n-exempt: the fallback name for a computer that starts.ts gives its other start failures
 export function noModelThere(routed: RouteResult, deviceId: string, who = "That computer"): Error {
   return (
     spentStartError(routed, deviceId, who, who) ??
-    // i18n-exempt: a start's failure, served to the first mate's model and kept as the reason
+    // i18n-exempt: a start's failure, served to the GM's model and kept as the reason
     new NoModel(
       `${who} has no subscription of its own that can take this task now. Sign it in to one in Settings → AI and spending.`,
       deviceId,
@@ -166,16 +166,16 @@ export function spentStartOf(caught: unknown): SpentStartFacts | undefined {
 }
 
 /**
- * The routing decision for a start, holding the captain's answer on the
+ * The routing decision for a start, holding the person's answer on the
  * spent-start card (docs/routing.md, "A start a spent allowance stops"):
  * when the level found nothing because an allowance there is spent and the
- * captain chose a model for that computer and level, the start takes that
+ * person chose a model for that computer and level, the start takes that
  * model if it is served with room, so no start fails first. One decision
  * is recorded, the one the start runs on. A premium ask or an escalation
  * keeps its own route: it waits for its level's reset (`reasoning-wait`)
- * and never starts at a lower level the captain chose for other work. So
+ * and never starts at a lower level the person chose for other work. So
  * does work that names a model: it waits for that model, and a pin to the
- * captain's model would read as the named one served (`RouteResult.named`).
+ * person's model would read as the named one served (`RouteResult.named`).
  */
 export function decideHeld(
   router: Router,
@@ -231,10 +231,10 @@ type Group = {
    * of them out for another listed task (docs/subscriptions-tab.md, "Use on").
    */
   rooms: Map<string, Set<string>>;
-  /** The captain's model for this group's work until the reset, by its Pi key; model selection reads it (`held`). */
+  /** The person's model for this group's work until the reset, by its Pi key; model selection reads it (`held`). */
   model?: string;
   /**
-   * The captain chose Wait: each later start is told on its own, naming
+   * The person chose Wait: each later start is told on its own, naming
    * that choice, and joins the tasks the reset wake lists.
    */
   left?: true;
@@ -251,12 +251,12 @@ type Group = {
    */
   noted?: true;
   timer?: ReturnType<typeof setTimeout>;
-  /** The first mate's one wake, sent once the starts that failed together have joined. */
+  /** The GM's one wake, sent once the starts that failed together have joined. */
   gather?: ReturnType<typeof setTimeout>;
 };
 
 /**
- * How long the first mate's wake waits after a group's first stopped start:
+ * How long the GM's wake waits after a group's first stopped start:
  * the queue starts its work one after another, so starts that fail together
  * arrive over a few seconds and the one wake lists them all.
  */
@@ -267,9 +267,9 @@ const LONGEST_TIMER_MS = 2 ** 31 - 1;
 
 /**
  * Starts a spent allowance stopped, grouped by computer and level
- * (docs/routing.md, "A start a spent allowance stops"): the first mate hears
+ * (docs/routing.md, "A start a spent allowance stops"): the GM hears
  * once per group, listing its tasks, one card of the app's own asks the
- * captain, and the captain's answer there holds for every later start that
+ * person, and the person's answer there holds for every later start that
  * joins the group until the allowance resets. Kept in memory: a restart
  * forgets the group and the answer, withdraws the card it left
  * (`withdrawLeftovers`), and the next stopped start asks again.
@@ -281,7 +281,7 @@ export class SpentStarts {
   /** Groups a reading is being weighed for (`allowanceRead`). */
   private readonly weighing = new Set<Group>();
 
-  constructor(private readonly core: CrewCore) {
+  constructor(private readonly core: StudioCore) {
     // A listed task that closed or was dropped waits no more. The redraw
     // writes a card, so it runs after the task change's notification.
     core.options.tasks.onChange((change) => {
@@ -293,7 +293,7 @@ export class SpentStarts {
   /**
    * A start that failed. True when a spent allowance stopped it and this
    * group owns what follows - the card, the one wake, or a start on the
-   * captain's model - so the caller tells nothing more about it.
+   * person's model - so the caller tells nothing more about it.
    */
   failed(taskId: string, caught: unknown): boolean {
     const facts = spentStartOf(caught);
@@ -313,7 +313,7 @@ export class SpentStarts {
       this.tellLeft(group, taskId);
       return true;
     }
-    // Routing already tried the captain's model (`decideHeld`): it found nothing either, so the start is told as before.
+    // Routing already tried the person's model (`decideHeld`): it found nothing either, so the start is told as before.
     if (group?.model) return false;
     if (!group) {
       const at = this.core.now();
@@ -348,7 +348,7 @@ export class SpentStarts {
 
   /**
    * A listed task started, by any path: the start's success calls this
-   * (`CrewStarts.startTask`), as a close or drop does through the task
+   * (`StudioStarts.startTask`), as a close or drop does through the task
    * change it writes.
    */
   started(taskId: string): void {
@@ -359,7 +359,7 @@ export class SpentStarts {
    * An allowance reading for a computer (docs/routing.md, "A start a spent
    * allowance stops"): where a start at a group's level would now route on
    * its usual ladder there, the allowance is back before its predicted
-   * reset, so the group ends as it does at the reset and the first mate
+   * reset, so the group ends as it does at the reset and the GM
    * hears which tasks still wait. A reading already being weighed for a
    * group is not weighed again beside it.
    */
@@ -373,7 +373,7 @@ export class SpentStarts {
         if (back && this.groups.get(key) === group && !this.core.disposed())
           this.end(key, group, m.cardSpentStartBack(), true);
       } catch (caught) {
-        console.warn("[crew] reading a spent allowance again failed:", caught);
+        console.warn("[studio] reading a spent allowance again failed:", caught);
       } finally {
         this.weighing.delete(group);
       }
@@ -381,8 +381,8 @@ export class SpentStarts {
   }
 
   /**
-   * The spent-start cards that are up, for the first mate's answer from the
-   * captain's words (`answerFromWords`).
+   * The spent-start cards that are up, for the GM's answer from the
+   * person's words (`answerFromWords`).
    */
   cardsUp(): SpentStartView[] {
     return [...this.groups.values()].flatMap((group) => {
@@ -402,7 +402,7 @@ export class SpentStarts {
   }
 
   /**
-   * The captain's answer in words, through the first mate (`app_change
+   * The person's answer in words, through the GM (`app_change
    * spent-start`): the card's own answer, a model with room there or
    * `SPENT_START_WAIT`, then the card comes down as answered. Throws the
    * refusal when no card is up there or the model has no room there.
@@ -410,7 +410,7 @@ export class SpentStarts {
   answerFromWords(deviceId: string, bucket: Slot, choice: string): void {
     const group = this.groups.get(`${deviceId}|${bucket}`);
     const cardId = spentStartCardId(deviceId, bucket);
-    // i18n-exempt: a refusal served to the first mate's model
+    // i18n-exempt: a refusal served to the GM's model
     if (!group || !this.core.cards.get(cardId))
       throw new Error(
         `No spent-start card is up for ${levelName(bucket)} tasks on that computer; ${seatTool("app_state")} spent-start lists the cards that are up.`,
@@ -418,7 +418,7 @@ export class SpentStarts {
     const model = choice.trim();
     if (model !== SPENT_START_WAIT && !group.facts.spent.withRoom.some((key) => key === model)) {
       const room = group.facts.spent.room.map((offered) => offered.model).join(", ");
-      // i18n-exempt: a refusal served to the first mate's model
+      // i18n-exempt: a refusal served to the GM's model
       throw new Error(
         `${model} has no room there. Choose one of ${room || "no model"}, or "${SPENT_START_WAIT}".`,
       );
@@ -428,10 +428,10 @@ export class SpentStarts {
   }
 
   /**
-   * The captain's answer on the card: run the group's work on `model` until
+   * The person's answer on the card: run the group's work on `model` until
    * the reset, starting on it now each listed task whose own stop found room
    * there, or, with no model, leave them as they are. A listed task whose
-   * stop did not stays on its usual route, and the first mate hears which.
+   * stop did not stays on its usual route, and the GM hears which.
    */
   answer(deviceId: string, bucket: Slot, model: string): void {
     const key = `${deviceId}|${bucket}`;
@@ -450,7 +450,7 @@ export class SpentStarts {
   }
 
   /**
-   * The captain's model for starts a spent allowance stops on this computer
+   * The person's model for starts a spent allowance stops on this computer
    * and level, while their answer holds: after the click, before the reset,
    * and only where a reading names that reset.
    */
@@ -462,7 +462,7 @@ export class SpentStarts {
   }
 
   /**
-   * Whether the captain chose Wait on the card for this computer and level
+   * Whether the person chose Wait on the card for this computer and level
    * while this provider's allowance is what is spent there, and that answer
    * still holds.
    */
@@ -514,7 +514,7 @@ export class SpentStarts {
   /**
    * The allowance reset, or a reading shows it back (`back`): the card goes,
    * and the tasks still waiting are told once, after Wait too, whose words
-   * promised the first mate starts them then.
+   * promised the GM starts them then.
    */
   private end(key: string, group: Group, reason = m.cardSpentStartReset(), back = false): void {
     this.forget(key, group);
@@ -522,7 +522,7 @@ export class SpentStarts {
       spentStartCardId(group.facts.deviceId, group.facts.bucket),
       reason,
     );
-    // After Run on, only the listed tasks the captain's model did not fit are still the group's.
+    // After Run on, only the listed tasks the person's model did not fit are still the group's.
     this.tell(group, true, back);
   }
 
@@ -537,7 +537,7 @@ export class SpentStarts {
     for (const [key, group] of [...this.groups]) {
       if (!group.tasks.some((taskId) => taskIds.includes(taskId))) continue;
       const answered = group.model !== undefined || group.left === true;
-      // A press the card cannot list still waits on the captain's choice there.
+      // A press the card cannot list still waits on the person's choice there.
       if (this.waiting(group).length > 0 || (group.unlisted && !answered)) {
         if (!answered) this.raise(group);
         continue;
@@ -620,9 +620,9 @@ export class SpentStarts {
   }
 
   /**
-   * A start stopped after the captain chose Wait, told on its own as every
+   * A start stopped after the person chose Wait, told on its own as every
    * failed start is, so none waits silently, and naming that choice so the
-   * first mate neither asks the captain again nor retries it before the
+   * GM neither asks the person again nor retries it before the
    * reset wake, which lists it.
    */
   private tellLeft(group: Group, taskId: string): void {
@@ -644,7 +644,7 @@ export class SpentStarts {
     );
   }
 
-  /** Listed tasks the captain's model did not fit, which stay on their usual route. */
+  /** Listed tasks the person's model did not fit, which stay on their usual route. */
   private tellNotOn(group: Group, model: string): void {
     const tasks = this.waiting(group);
     const first = tasks[0];
@@ -659,15 +659,15 @@ export class SpentStarts {
       );
   }
 
-  /** One task on the captain's model: named on its record as the captain's, then started as the captain's own Start. */
+  /** One task on the person's model: named on its record as the person's, then started as the person's own Start. */
   private async startOn(taskId: string, model: string): Promise<void> {
     const record = this.core.options.tasks.get(taskId);
     if (record?.status !== "open" || this.core.tasks.has(taskId)) return;
     try {
-      this.core.options.tasks.updateFields(taskId, { model }, "captain");
-      await this.core.starts.startQueuedNow(taskId, { audience: "captain", direct: true });
+      this.core.options.tasks.updateFields(taskId, { model }, "person");
+      await this.core.starts.startQueuedNow(taskId, { audience: "person", direct: true });
     } catch (caught) {
-      console.warn("[crew] a start on the captain's model for a spent allowance failed:", caught);
+      console.warn("[studio] a start on the person's model for a spent allowance failed:", caught);
     }
   }
 }
@@ -687,7 +687,7 @@ export function spentStartCard(
   tasks: readonly string[],
   now: number,
   unlisted = false,
-): Parameters<CrewCore["cards"]["hostCards"]["raiseHostCard"]>[0] {
+): Parameters<StudioCore["cards"]["hostCards"]["raiseHostCard"]>[0] {
   const { spent } = facts;
   const provider = providerNames(spent);
   const { where } = facts;

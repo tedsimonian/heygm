@@ -1,19 +1,19 @@
 /**
- * A yes the captain gave on a plan reaches the parts its approval filed
- * (INF-15656's finding 2, the captain's pick "Also the parts its approved
- * plan files"; docs/delivery-rigor.md, "What the captain already allowed").
- * On INF-15578 the captain allowed a lab copy on the plan's own consent
+ * A yes the person gave on a plan reaches the parts its approval filed
+ * (the person's pick "Also the parts its approved
+ * plan files"; docs/delivery-rigor.md, "What the person already allowed").
+ * On an earlier task the person allowed a lab copy on the plan's own consent
  * card, and the two parts its approval filed asked again for the same copy.
  * Each case approves a plan through its card and start_plan, the door the
- * first mate uses, and reads what a part is served and may name.
+ * GM uses, and reads what a part is served and may name.
  */
-import { alreadyAllowedWords } from "@shared/captainAllowances";
+import { alreadyAllowedWords } from "@shared/personAllowances";
 import { describe, expect, it } from "vitest";
-import { fakeCrewTimersEachTest, intentOf, tick } from "../../../tests/helpers/crewHarness";
 import { GUARD, PRIVACY, plannerWithPlanCard } from "../../../tests/helpers/planCards";
+import { fakeStudioTimersEachTest, intentOf, tick } from "../../../tests/helpers/studioHarness";
 import { alreadyAllowed, keptYeses } from "../tasks/alreadyAllowed";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const CARD = "card-3085235b-lab-copy-consent";
 const WORDS = 'Allow the lab copy on "Copy your record for a lab run"';
@@ -22,7 +22,7 @@ const TWO_PARTS = { parts: [PRIVACY, GUARD], required_actions: [] };
 
 type Harness = Awaited<ReturnType<typeof plannerWithPlanCard>>;
 
-/** The yes as the captain's click records it on the plan task. */
+/** The yes as the person's click records it on the plan task. */
 function allowOnPlan(h: Harness) {
   h.tasks.delivery.recordAllowance(h.taskId, { words: WORDS, covers: COVERS, card: CARD, at: 1 });
 }
@@ -57,7 +57,7 @@ describe("a yes on a plan", () => {
       const record = h.tasks.get(id);
       if (!record) throw new Error(`no part ${id}`);
       expect(
-        alreadyAllowedWords(alreadyAllowed(h.tasks, record), "crewmate", "github_write"),
+        alreadyAllowedWords(alreadyAllowed(h.tasks, record), "helper", "github_write"),
       ).toContain(
         `- The user's yes on ${planKey} "Plan the Gemini sign-in", whose approved plan filed this task (${CARD}): "${WORDS}". What it covers, as its card said it: "${COVERS}".`,
       );
@@ -65,13 +65,13 @@ describe("a yes on a plan", () => {
     }
   });
 
-  it("stops serving every part once the captain takes it back through either part", async () => {
+  it("stops serving every part once the person takes it back through either part", async () => {
     const h = await plannerWithPlanCard(TWO_PARTS);
     allowOnPlan(h);
     const [first, second] = await approveAndFile(h);
     if (!first || !second) throw new Error("the plan filed fewer than two parts");
     expect(h.supervisor.overrides.withdrawAllowance(first, CARD)).toMatchObject({ ok: true });
-    expect(h.tasks.get(h.taskId)?.delivery?.captainAllowances).toBeUndefined();
+    expect(h.tasks.get(h.taskId)?.delivery?.personAllowances).toBeUndefined();
     expect(served(h, first)).toEqual([]);
     expect(served(h, second)).toEqual([]);
   });
@@ -95,7 +95,7 @@ describe("a yes on a plan", () => {
       title: "Tidy the privacy page's wording",
       intent: intentOf("tidy the privacy page's wording"),
     });
-    h.tasks.graph.link(followUp.id, part, "discovered-from", "crewmate");
+    h.tasks.graph.link(followUp.id, part, "discovered-from", "helper");
     expect(served(h, followUp.id)).toEqual([]);
   });
 

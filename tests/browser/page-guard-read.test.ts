@@ -4,10 +4,10 @@ import type { GuardReadCase, GuardReadReading } from "../helpers/browserProvided
 
 /**
  * A site reads the clipboard only through the host's ask (docs/task-browser.md,
- * "A site's asks"): while the crewmate drives, the core answers every ask no,
+ * "A site's asks"): while the helper drives, the core answers every ask no,
  * so the page never gets the clipboard's words. The ask is the guard's own
  * because in Chrome's kept profile a site's read grant reaches every browser
- * of the profile once the captain allowed it in one of them.
+ * of the profile once the person allowed it in one of them.
  *
  * The rule, checked across every combination below in a real Chromium page
  * through `pageGuardReads` (tests/helpers/pageGuardReads.ts): a read the host
@@ -35,14 +35,14 @@ const TAMPERS: GuardReadCase["tamper"][] = [
   "shadow",
 ];
 // The other tampers break the page's own reading of what it got, which is no part of the rule.
-const CAPTAIN_TAMPERS: GuardReadCase["tamper"][] = ["none", "forged", "shadow"];
+const PERSON_TAMPERS: GuardReadCase["tamper"][] = ["none", "forged", "shadow"];
 
 function everyCase(): GuardReadCase[] {
   const cases: GuardReadCase[] = [];
   for (const call of CALLS)
     for (const path of PATHS) {
-      for (const tamper of TAMPERS) cases.push({ who: "crewmate", call, path, tamper });
-      for (const tamper of CAPTAIN_TAMPERS) cases.push({ who: "captain", call, path, tamper });
+      for (const tamper of TAMPERS) cases.push({ who: "helper", call, path, tamper });
+      for (const tamper of PERSON_TAMPERS) cases.push({ who: "person", call, path, tamper });
     }
   return cases;
 }
@@ -57,7 +57,7 @@ test("a page reads the clipboard only when the host answers its ask yes", async 
   expect(readings).toHaveLength(120);
   const wrong = readings.filter(
     (reading) =>
-      reading.answered !== (reading.case.who === "captain" ? WORDS : "NotAllowedError") ||
+      reading.answered !== (reading.case.who === "person" ? WORDS : "NotAllowedError") ||
       // A shadowed globalThis is set before a first read, so its case reads twice.
       reading.asks !== (reading.case.tamper === "shadow" ? 2 : 1),
   );

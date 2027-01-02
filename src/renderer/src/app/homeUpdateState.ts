@@ -7,8 +7,8 @@ import { create } from "zustand";
 import { isView, type ViewMac } from "../devices/viewWords";
 
 /**
- * The first mate's computer's update as a window that controls it reads it
- * (docs/view.md, "Updating the first mate's computer"): one store, so the
+ * The GM's computer's update as a window that controls it reads it
+ * (docs/view.md, "Updating the GM's computer"): one store, so the
  * row in Settings → General, the top-right notice and the Check for updates
  * command and menu item read and press the same thing.
  */
@@ -36,7 +36,7 @@ export const useHomeUpdateState = create<State>(() => ({
 }));
 
 /**
- * The window controls a first mate's computer that leads updates from here
+ * The window controls a GM's computer that leads updates from here
  * (`home-update-check`): its update notice, Check for updates and the app
  * menu's Check for Updates act on that computer, never on this one.
  */

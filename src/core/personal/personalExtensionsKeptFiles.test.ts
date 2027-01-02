@@ -46,7 +46,7 @@ describe("PersonalExtensions and a panel's kept files", () => {
   const held = (root: string, folder: string) =>
     existsSync(join(root, folder)) ? readdirSync(join(root, folder)).sort() : [];
 
-  it("reads a kept file only through the captain's own panel that kept it, and the purge lets every copy go", async () => {
+  it("reads a kept file only through the person's own panel that kept it, and the purge lets every copy go", async () => {
     const h = await harness();
     const root = keptRoot(h);
     const kept = keptFiles(root);

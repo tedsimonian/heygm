@@ -5,10 +5,10 @@ import { TaskService } from "../../../src/core/tasks/taskService";
 type Input = { ask: string; reply: string };
 
 /**
- * A profile past its first launch: it was welcomed, the captain's first turn
- * was taken, and their last message sits above the input with the first
- * mate's reply line beside it, as a finished turn keeps it. No account is
- * left that can answer the first mate, so its core reads the gate open.
+ * A profile past its first launch: it was welcomed, the person's first turn
+ * was taken, and their last message sits above the input with the
+ * GM's reply line beside it, as a finished turn keeps it. No account is
+ * left that can answer the GM, so its core reads the gate open.
  */
 export default function seed(userDataDir: string, { ask, reply }: Input): void {
   const db = openDatabase(userDataDir);

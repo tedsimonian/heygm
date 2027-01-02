@@ -10,11 +10,11 @@ import {
 } from "../workspace/projectReads";
 
 /**
- * The first mate's reads of a project's folder (docs/axi-commands.md, "The
- * first mate's commands"). They are served only as verbs of its command
- * tool, never as typed tools: a first mate whose commands are off hands a
- * read to a crewmate as before. When to read rather than hand the ask on is
- * the first mate's judgment, said once, in the read's own description.
+ * The GM's reads of a project's folder (docs/axi-commands.md, "The
+ * GM's commands"). They are served only as verbs of its command
+ * tool, never as typed tools: a GM whose commands are off hands a
+ * read to a helper as before. When to read rather than hand the ask on is
+ * the GM's judgment, said once, in the read's own description.
  */
 
 export const READ_PROJECT_FILE_TOOL = "read_project_file";
@@ -40,7 +40,7 @@ const PROJECT_PARAM = Type.String({
   description: "The project's repo id from the context block, or its name",
 });
 
-// i18n-exempt: tool answers served to the first mate
+// i18n-exempt: tool answers served to the GM
 function folderOf(lookup: ProjectFolderOf, project: string): { name: string; path: string } {
   const found = lookup(project);
   if (!found)
@@ -54,7 +54,7 @@ export function createProjectReadTools(lookup: ProjectFolderOf) {
   const read = boundTool({
     name: READ_PROJECT_FILE_TOOL,
     label: "Read a project file",
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     description: [
       "Read a text file in a project's folder yourself.",
       "When the ask names its files, or a few reads settle it, read them and answer it on your own card; a wider survey, anything that changes a file and anything that needs a program run go to a helper as before.",
@@ -86,7 +86,7 @@ export function createProjectReadTools(lookup: ProjectFolderOf) {
           ? `none from ${got.from}`
           : `${got.from}-${got.to}${got.total !== undefined ? ` of ${got.total}` : ""}`;
       const head = encode({ project: folder.name, path: got.path, lines: span });
-      // i18n-exempt: served to the first mate in English
+      // i18n-exempt: served to the GM in English
       const next =
         got.total === undefined
           ? [
@@ -99,7 +99,7 @@ export function createProjectReadTools(lookup: ProjectFolderOf) {
   const search = boundTool({
     name: SEARCH_PROJECT_TOOL,
     label: "Search a project",
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     description: [
       "Search a project's folder for the few files an ask turns on: file names by a glob pattern, file text by a regular expression, or both, for text in the files whose names match.",
       `It only reads, never follows a link, skips ${SEARCH_SKIPPED_FOLDERS.join(" and ")} and lists at most ${SEARCH_MAX_RESULTS} results; give under to search one folder.`,
@@ -134,13 +134,13 @@ export function createProjectReadTools(lookup: ProjectFolderOf) {
       const body = text
         ? found.matches.length > 0
           ? encode({ matches: found.matches })
-          : // i18n-exempt: served to the first mate in English
+          : // i18n-exempt: served to the GM in English
             "0 matching lines"
         : found.files.length > 0
           ? encode({ files: found.files })
-          : // i18n-exempt: served to the first mate in English
+          : // i18n-exempt: served to the GM in English
             "0 files";
-      // i18n-exempt: served to the first mate in English
+      // i18n-exempt: served to the GM in English
       const notes = [
         ...(found.stopped === "results"
           ? [`help: stopped at ${SEARCH_MAX_RESULTS} results; narrow the pattern or give under`]

@@ -9,7 +9,7 @@ import type { Migration } from "./migration";
  */
 
 // 9: persistent cron prompts (R3) - schedules whose fires wake the
-// Firstmate agent with a prompt through the durable inbox. Rows survive
+// GM agent with a prompt through the durable inbox. Rows survive
 // restarts; fires missed while the app was closed run once, flagged.
 export const SCHEDULES_TABLE: Migration = `
   CREATE TABLE schedules (
@@ -25,10 +25,10 @@ export const SCHEDULES_TABLE: Migration = `
   );
   `;
 
-// 60: only captain-requested schedules may authorize asked app actions.
+// 60: only person-requested schedules may authorize asked app actions.
 // Legacy schedules have no proof of who requested them; default closed.
-export const addScheduleCaptainRequested: Migration = (db) =>
-  addColumn(db, "schedules", "captain_requested", "INTEGER NOT NULL DEFAULT 0");
+export const addSchedulePersonRequested: Migration = (db) =>
+  addColumn(db, "schedules", "person_requested", "INTEGER NOT NULL DEFAULT 0");
 
 // 78: Automation (docs/automation.md) - a schedule becomes a rule with a
 // name, a state, a revision and a history of fires. Existing rows keep
@@ -59,7 +59,7 @@ export const addScheduleRules: Migration = (db) => {
 // rule's weekdays, a daily or weekly rule's IANA time zone, and the
 // project a rule's prompt is about. Existing rows get none of them, so a
 // daily rule made before keeps following this computer's clock until
-// the captain picks a zone. No published view reads them; dropping the
+// the person picks a zone. No published view reads them; dropping the
 // columns reverses it.
 export const addScheduleCalendars: Migration = (db) => {
   addColumn(db, "schedules", "days", "TEXT");
@@ -93,16 +93,16 @@ export const addScheduleEvents: Migration = (db) => {
   addColumn(db, "schedule_runs", "events", "TEXT");
 };
 
-// INF-786: declared event filters survive a restart; null keeps older rules unchanged.
+// Declared event filters survive a restart; null keeps older rules unchanged.
 export const addScheduleEventFilter: Migration = (db) =>
   addColumn(db, "schedules", "event_filter", "TEXT");
 
-// INF-947: which connection an event rule's integration id stood for. Null
+// Which connection an event rule's integration id stood for. Null
 // is a rule saved before, which waits until its integration is picked again.
 export const addScheduleEventConnection: Migration = (db) =>
   addColumn(db, "schedules", "event_connection", "TEXT");
 
-// What an automation's run found: the closing words of the first mate's
+// What an automation's run found: the closing words of the GM's
 // turn that handled it (docs/automation.md, "History and retention").
 // Null is a run handled before runs kept them, or one not handled.
 export const addScheduleRunFound: Migration = (db) =>
@@ -116,8 +116,8 @@ export const addScheduleEventWaitsFor: Migration = (db) =>
   addColumn(db, "schedules", "event_waits_for", "TEXT");
 
 // A rule's notes (docs/automation.md, "A rule's notes"): one page per
-// automation rule, every version kept, written by the crewmates its runs
-// start and by the captain in Settings. Empty on every existing install.
+// automation rule, every version kept, written by the helpers its runs
+// start and by the person in Settings. Empty on every existing install.
 // `ScheduleStore` is the only writer, for `Scheduler`; no published view
 // reads it. Dropping the table reverses it.
 export const SCHEDULE_NOTES_TABLE: Migration = `
@@ -133,7 +133,7 @@ export const SCHEDULE_NOTES_TABLE: Migration = `
   );
   `;
 
-// INF-5145 part 2 (docs/automation.md, "A rule that ends a hold"): the
+// An earlier task (docs/automation.md, "A rule that ends a hold"): the
 // started task whose hold a one-run event rule ends, in
 // `schedules.task_id`, mirroring `card_id`. Null on every existing rule,
 // which runs as before. A partial index finds a task's rules without
@@ -162,7 +162,7 @@ export const addScheduleStandingStarts: Migration = (db) =>
 
 // The read a watch's rule was turned on for in Settings (docs/automation.md,
 // "Watches"), as a hash of its filter: null on every existing rule, so a
-// watch the first mate saved looks only while its read goes without asking.
+// watch the GM saved looks only while its read goes without asking.
 // `ScheduleStore` is the only writer; no published view reads it. Dropping
 // the column reverses it.
 export const addScheduleEventReadYes: Migration = (db) =>

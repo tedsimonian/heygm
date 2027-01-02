@@ -35,7 +35,7 @@ import { commandSearch, pressWindowKey } from "./windowKeys";
  * approves nothing and starts a critic, whose typed verdict reaches the
  * planner once; the planner revises the same card, and its Critique line
  * says the critique read an earlier version and offers Critique again.
- * INF-16580's part critique-sends-card-away, the captain's words: "dismiss
+ * An earlier task's part critique-sends-card-away, the person's words: "dismiss
  * the plan card and let it come back when critique is done" - the press
  * takes the card off the stack at once, its thread says the critique
  * started with the words sent, and the card comes back revised, its
@@ -142,7 +142,7 @@ test("Critique on a ready plan card sends it away, starts a critique, closes not
       cardBody(page, PLAN_CRITIQUE_CARD_TITLE).getByText(PLAN_CRITIQUE_FOLD),
     ).toBeVisible({ timeout: 60_000 });
     // The Critique line is the body's last part, just above the reply field and buttons, behind its dot.
-    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-inf-plan-critique]");
+    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-gm-plan-critique]");
     await expect(line).toContainText(
       (m.cardPlanCritiqueEarlier({ model: "" }).split(",")[1] ?? "").trim(),
     );
@@ -207,7 +207,7 @@ async function critiqueHeld(launched: Awaited<ReturnType<typeof launchApp>>): Pr
 
 /** The away card's Critique line says the critique runs. */
 async function expectRunningLine(page: Page): Promise<void> {
-  const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-inf-plan-critique]");
+  const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-gm-plan-critique]");
   await expect(line).toContainText(m.cardPlanCritiqueRunning({ model: "" }).split(" on ")[0] ?? "");
   await expect(line).toHaveAttribute("data-state", "running");
 }
@@ -257,7 +257,7 @@ test("A plan card away for its running critique leaves Waiting on you, opens ear
     await expect(search.dialog).toHaveCount(0);
     await expect(card).toBeVisible();
     await expectRunningLine(page);
-    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-inf-plan-critique]");
+    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-gm-plan-critique]");
     if (SHOTS) {
       // The line sits last in a body taller than the card, so the picture scrolls to it.
       await line.scrollIntoViewIfNeeded();
@@ -319,7 +319,7 @@ test("A plan card whose critique did not run comes back at once with Critique an
     await cardReply(page).field.fill(PLAN_CRITIQUE_BLOCK_WORDS);
     await pressWindowKey(app, "2", ["meta"]);
     const card = shownCard(page, PLAN_CRITIQUE_CARD_TITLE);
-    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-inf-plan-critique]");
+    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-gm-plan-critique]");
     await expect(line).toContainText(PLAN_CRITIQUE_BLOCKED_REASON, {
       timeout: 60_000,
     });

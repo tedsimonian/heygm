@@ -15,7 +15,7 @@ import { seedProtectedProfile } from "./savedDataFixtures";
 
 for (const reason of ["database", "persisted-format"] as const) {
   test(`${reason} incompatibility visibly protects saved work`, async () => {
-    const userDataDir = scratchDir("fm-refusal-journey-");
+    const userDataDir = scratchDir("gm-refusal-journey-");
     const db = openDatabase(userDataDir);
     seedTask(new TaskService({ db }), {
       id: "protected-task",
@@ -27,13 +27,13 @@ for (const reason of ["database", "persisted-format"] as const) {
     db.close();
     seedProtectedProfile(userDataDir, reason === "persisted-format");
     const protectedFiles = [
-      "firstmate.db",
+      "gm.db",
       "saved-data-format.json",
       "accounts/sentinel.json",
-      "firstmate/conversation.jsonl",
+      "gm/conversation.jsonl",
     ];
     const before = protectedFiles.map((file) => readFileSync(join(userDataDir, file)));
-    const homeDir = scratchDir("fm-refusal-home-");
+    const homeDir = scratchDir("gm-refusal-home-");
     const launched = await launchApp({
       userDataDir,
       homeDir,
@@ -59,9 +59,9 @@ for (const reason of ["database", "persisted-format"] as const) {
 
 for (const throughVersion of [1, undefined]) {
   test(`supported ${throughVersion === 1 ? "older" : "current"} saved data opens normally`, async () => {
-    const userDataDir = scratchDir("fm-supported-journey-");
+    const userDataDir = scratchDir("gm-supported-journey-");
     openDatabase(userDataDir, throughVersion).close();
-    const homeDir = scratchDir("fm-supported-home-");
+    const homeDir = scratchDir("gm-supported-home-");
     const launched = await launchApp({
       userDataDir,
       homeDir,

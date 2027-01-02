@@ -6,7 +6,7 @@ import { WebSignIns } from "./webSignIns";
 
 /**
  * A saved sign-in click uses the kept sign-in its button named, or none
- * (docs/task-browser.md, "Signed-in sites": the captain's click lets the
+ * (docs/task-browser.md, "Signed-in sites": the person's click lets the
  * browser use that one site). #1695: the click looked the sign-in up again,
  * so a page that moved or a sign-in kept in between gave the task one the
  * button never named, and the timeline named that other site.

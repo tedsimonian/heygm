@@ -12,7 +12,7 @@ import {
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
-import { useFirstMateName, useFirstMatePlace, useHereAs } from "../devices/useFirstMatePlace";
+import { useGmName, useGmPlace, useHereAs } from "../devices/useGmPlace";
 import "./secrets.css";
 import { ROW_GAP, SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
 
@@ -20,7 +20,7 @@ import { ROW_GAP, SECTION_GAP, SectionLabel, SettingError } from "./settingRows"
  * The signed-in sites each computer keeps for task browsers
  * (docs/task-browser.md, "Signed-in sites"; the design skill's
  * `components/cards/TaskBrowser`, "Signed-in sites"): one row per site, with
- * when the captain signed in, the rule for later tasks and Remove, this
+ * when the person signed in, the rule for later tasks and Remove, this
  * Mac's first, then one list per computer that runs work. Shown only where
  * this Mac keeps task browsers, so a host with no browser engine draws
  * nothing here.
@@ -29,7 +29,7 @@ import { ROW_GAP, SECTION_GAP, SectionLabel, SettingError } from "./settingRows"
  * (`secretsTabOf`).
  */
 
-/** "signed in today", "signed in yesterday" or "signed in Oct 1": when the captain signed in. */
+/** "signed in today", "signed in yesterday" or "signed in Oct 1": when the person signed in. */
 export function savedWhen(at: number, now: number): string {
   const date = new Date(at);
   const day = new Date(now);
@@ -68,7 +68,7 @@ function SignInList({
   onAutomatic?: (signIn: SavedSignIn, automatic: boolean) => void;
 }) {
   return (
-    <ul aria-label={label} className="fm-settings-list fm-site-list">
+    <ul aria-label={label} className="gm-settings-list gm-site-list">
       {signIns.length === 0 ? (
         <li
           data-website-sign-ins-empty=""
@@ -82,9 +82,9 @@ function SignInList({
         </li>
       ) : (
         signIns.map((signIn) => {
-          const name = <span className="fm-site-name">{signIn.site}</span>;
+          const name = <span className="gm-site-name">{signIn.site}</span>;
           const saved = (
-            <span className="fm-site-saved" data-website-sign-in-saved="">
+            <span className="gm-site-saved" data-website-sign-in-saved="">
               {savedWhen(signIn.savedAt, now)}
             </span>
           );
@@ -93,7 +93,7 @@ function SignInList({
             <>
               {onAutomatic && (
                 <label
-                  className="fm-site-select"
+                  className="gm-site-select"
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -127,14 +127,14 @@ function SignInList({
           return (
             <li key={signIn.site} data-website-sign-in={signIn.site}>
               <details>
-                <summary className="fm-settings-list-line">
-                  <span className="fm-site-identity">
+                <summary className="gm-settings-list-line">
+                  <span className="gm-site-identity">
                     {name}
                     {saved}
                   </span>
-                  <span className="fm-site-rule">{rule}</span>
+                  <span className="gm-site-rule">{rule}</span>
                 </summary>
-                <div className="fm-site-controls fm-settings-list-body">{controls}</div>
+                <div className="gm-site-controls gm-settings-list-body">{controls}</div>
               </details>
             </li>
           );
@@ -240,8 +240,8 @@ export function WebsiteSignInsSectionView({
   onRemoveAll?: (place: SignInPlace) => void;
 }) {
   const here = useHereAs();
-  const firstMateName = useFirstMateName();
-  const thisComputer = firstMateName ?? m.placeThisComputer();
+  const gmName = useGmName();
+  const thisComputer = gmName ?? m.placeThisComputer();
   if (!view?.available) return null;
   const computers = view.computers ?? [];
   const busy =
@@ -334,7 +334,7 @@ export function WebsiteSignInsSectionView({
 }
 
 export function WebsiteSignInsSection() {
-  const place = useFirstMatePlace();
+  const place = useGmPlace();
   const disabled = useShellStore((s) => s.browserDisabled);
   const [view, setView] = useState<SavedSignInsView | null>(null);
   const [removing, setRemoving] = useState<(SignInPlace & { site: string }) | null>(null);

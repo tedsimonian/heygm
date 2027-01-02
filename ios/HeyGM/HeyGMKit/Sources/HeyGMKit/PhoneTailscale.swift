@@ -38,7 +38,7 @@ public protocol PhoneTailscaleBackend: Sendable {
     func loopbackProxy() async throws -> PhoneTailscaleProxy
 }
 
-/// Persisted settings, state directory, and device naming for Tailscale in this app (INF-9620 part 2).
+/// Persisted settings, state directory, and device naming for Tailscale in this app.
 /// Off by default; state lives in Application Support excluded from backups, with log upload off.
 public enum PhoneTailscaleStore {
     static let enabledKey = "phone-tailscale-enabled"
@@ -102,8 +102,8 @@ public enum PhoneTailscaleStore {
 
 /// Pure, deterministic routing policy for direct vs embedded Tailscale attempts.
 public enum PhoneTailscaleRoutePolicy {
-    /// Delay after direct attempts begin before embedded Tailscale attempts start in the same round (INF-9678 f1,
-    /// captain's short-lead pick): direct links answering within 1.5 s win, while away-from-home and Shortcut dials
+    /// Delay after direct attempts begin before embedded Tailscale attempts start in the same round (an earlier task f1,
+    /// person's short-lead pick): direct links answering within 1.5 s win, while away-from-home and Shortcut dials
     /// reach Tailscale well inside Check's 8 s and Send's 15 s limits.
     public static let tailscaleLead: Duration = .milliseconds(1500)
 

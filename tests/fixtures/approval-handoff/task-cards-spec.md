@@ -1,10 +1,10 @@
 # Task-card specification used in the isolated evaluation
 
-Source: FI3-309's recorded proposal/card. Its latest report is an evidence correction, not a replacement for the whole proposal. This fixture preserves the proposal's complete behavioral scope, assumptions, exclusions and shipping pieces. q2_count=many is the recorded regression selection. The isolated evaluation explicitly stipulates acceptance of the other displayed defaults; those stipulations are fictional test facts, not retroactive authorization for FI3-310 or any backlog task. Autonomy is off and no merge permission is supplied.
+Source: PI3-309's recorded proposal/card. Its latest report is an evidence correction, not a replacement for the whole proposal. This fixture preserves the proposal's complete behavioral scope, assumptions, exclusions and shipping pieces. q2_count=many is the recorded regression selection. The isolated evaluation explicitly stipulates acceptance of the other displayed defaults; those stipulations are fictional test facts, not retroactive authorization for PI3-310 or any backlog task. Autonomy is off and no merge permission is supplied.
 
 ## Requested change and proposed specification
 
-Make task popovers normal cards; make card surfaces solid; hide Firstmate and crew animations while cards are visible, without stopping their work.
+Make task popovers normal cards; make card surfaces solid; hide GM and studio animations while cards are visible, without stopping their work.
 
 The task record returns to the main card stack as its front entry, shown immediately on a Tasks-row click and paged with ordinary cards. The row remains selected while its record is open. In the proposal default, only one record is open at a time, so another row swaps that entry; the actual q2_count=many answer supersedes this default: one record per task, each its own entry, closed one by one.
 
@@ -16,7 +16,7 @@ A record counts as a card for the stage: when open it makes the character hidden
 
 Five surfaces consume the same four acrylic tokens: card, stack peeks, card-and-thread pair, record pane and notch. Redefine --acrylic-bg to var(--bg-2), --acrylic-blur to none, --acrylic-border to var(--line-1), and leave --acrylic-shadow unchanged, in both app and design-skill token homes. --bg-2 is the existing raised card surface, white in the light theme. Sandboxed body frames remain transparent and unchanged. The picture viewer keeps its own modal blur. Update the skill readme and documents that still describe cards as acrylic. There is no new setting.
 
-The one frame holding Firstmate, crew orbit and first-turn label fades to hidden over --dur-slow (700 ms), then returns by the same fade when the last stack entry closes. Reduced motion snaps instantly. Only pixels hide: animation loops, character state machine, orbit model, emote/flicker channels and every agent turn continue. The character comes back mid-motion without queued work. Thinking and the coming crewmate model labels hide with the frame; model labels mount inside that same frame. The notice pulse loses its surface while cards are up; the existing pager dot/count supplies that notice. The pulse still plays with an empty stack.
+The one frame holding GM, studio orbit and first-turn label fades to hidden over --dur-slow (700 ms), then returns by the same fade when the last stack entry closes. Reduced motion snaps instantly. Only pixels hide: animation loops, character state machine, orbit model, emote/flicker channels and every agent turn continue. The character comes back mid-motion without queued work. Thinking and the coming helper model labels hide with the frame; model labels mount inside that same frame. The notice pulse loses its surface while cards are up; the existing pager dot/count supplies that notice. The pulse still plays with an empty stack.
 
 ## Offered choices and actual fixture selections
 
@@ -34,7 +34,7 @@ The proposed next-round questions apply only to alternatives NOT selected here: 
 
 ## Boundaries and order
 
-Keep the card wire/refusals, cards-as-threads and close-out rule, whose-turn and idle ladder, Tasks gestures/selection push, lifecycle operations and Drop task, character machine/orbit/emotes/flicker, Firstmate context/hint resolution, window material/wash slider unchanged. Out of scope: the model-label build itself, Thinking timing, pausing agents, Settings view (already unmounts the character), a new backdrop, or general card/core redesign. The core card stack primitives stay untouched; this is the shell's record view.
+Keep the card wire/refusals, cards-as-threads and close-out rule, whose-turn and idle ladder, Tasks gestures/selection push, lifecycle operations and Drop task, character machine/orbit/emotes/flicker, GM context/hint resolution, window material/wash slider unchanged. Out of scope: the model-label build itself, Thinking timing, pausing agents, Settings view (already unmounts the character), a new backdrop, or general card/core redesign. The core card stack primitives stay untouched; this is the shell's record view.
 
 Three separately shippable pieces, each retaining this full scope and its accepted choices:
 1. Solid surfaces: four token definitions in both homes; stale acrylic documentation; end-to-end computed no-blur and opaque-fill checks in both themes.

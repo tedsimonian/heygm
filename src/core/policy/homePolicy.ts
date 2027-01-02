@@ -38,7 +38,7 @@ export async function startHomePolicy({
         userAgent: policyUserAgent(host.app.version),
       },
     }));
-  const stopPolicyPush = policy.subscribe((current) => emit("inf:policy", current));
+  const stopPolicyPush = policy.subscribe((current) => emit("gm:policy", current));
   const saidPolicies = new SaidPolicies();
   const devicePolicy = policyOnComputer(policy, saidPolicies);
   return { policy, stopPolicyPush, saidPolicies, devicePolicy };

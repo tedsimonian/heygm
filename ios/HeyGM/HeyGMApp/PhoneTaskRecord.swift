@@ -1,30 +1,30 @@
 import HeyGMKit
 import SwiftUI
 
-/// INF-2935 (INF-2928 piece 2, the captain's direction A): the task record as the Mac's record card draws it
-/// (src/renderer/src/cards/RecordCard.tsx, RecordPaneChrome.tsx, RecordHead.tsx and CrewmateView.tsx). The status pill,
+/// An earlier task (the person's direction A): the task record as the Mac's record card draws it
+/// (src/renderer/src/cards/RecordCard.tsx, RecordPaneChrome.tsx, RecordHead.tsx and HelperView.tsx). The status pill,
 /// its reason and the key share the top row over the title; the tabs follow the Mac's (Info, Timeline, Cards and Files
-/// with their counts, Activity, Crewmate), and a task with only Info has none. Info, Cards and Activity end with the Mac's record bar; the
-/// Crewmate tab ends with its status line and Stop, then the message box, which a closed task does not have.
+/// with their counts, Activity, Helper), and a task with only Info has none. Info, Cards and Activity end with the Mac's record bar; the
+/// Helper tab ends with its status line and Stop, then the message box, which a closed task does not have.
 /// What the record says and offers is `PhoneRecord`'s, replayed against the Mac's own readings.
 struct PhoneTaskRecord: View {
     let session: ReadOnlySession
     let initial: PhoneTask
-    /// Leaves the record, its sheet or the panel's place: Show the card and a card's row take the captain to Home.
+    /// Leaves the record, its sheet or the panel's place: Show the card and a card's row take the person to Home.
     let leave: () -> Void
-    /// INF-1208's direction C: a record in the panel's place opens a related task's record in that place too, where no
+    /// A record in the panel's place opens a related task's record in that place too, where no
     /// stack of its own can push one; a sheet pushes it.
     var open: ((PhoneTask) -> Void)? = nil
     @Environment(PhoneMessageContext.self) private var messageContext
     @State private var detail: PhoneTask?
-    @State private var crew: PhoneCrew?
-    @State private var crewUnreadable = false
-    @State private var live: PhoneCrewLive?
+    @State private var studio: PhoneStudio?
+    @State private var studioUnreadable = false
+    @State private var live: PhoneStudioLive?
     @State private var tab = "info"
     /// The Files tab's thumbnails by served name, kept here so a return to the tab draws them without reading again.
     @State private var fileThumbnails: [String: UIImage] = [:]
     @State private var draft = ""
-    /// The photos waiting in the steer box, sent with its line to a home that takes a Crewmate tab line's pictures.
+    /// The photos waiting in the steer box, sent with its line to a home that takes a Helper tab line's pictures.
     @State private var steerPhotos: [PhonePhoto] = []
     @State private var steerSelection: [NSItemProvider] = []
     @State private var steerLibraryOpen = false
@@ -44,27 +44,27 @@ struct PhoneTaskRecord: View {
     @State private var moreOpen = false
     @State private var position = ScrollPosition(edge: .top)
     @State private var atEnd = true
-    /// The Mac's Crewmate tab follows its end while the captain reads there and stays where they scrolled otherwise;
+    /// The Mac's Helper tab follows its end while the person reads there and stays where they scrolled otherwise;
     /// its newest line stays in sight as the keyboard shortens it.
     @State private var following = true
     @State private var activityEarlier = false
     @State private var planEarlier = false
-    /// INF-2553: the record as the home last read it, with the captain's pending start, finish, interrupt or steer
+    /// The record as the home last read it, with the person's pending start, finish, interrupt or steer
     /// drawn over it.
     private var task: PhoneTask { session.shown(detail ?? initial) }
-    private var transcript: PhoneCrew? { crew.map(session.shown) }
+    private var transcript: PhoneStudio? { studio.map(session.shown) }
 
     var body: some View {
         let tabs = PhoneRecord.tabs(task)
         let shown = tabs.contains { $0.id == tab } ? tab : "info"
         VStack(spacing: 0) {
             ScrollView {
-                // INF-1351: the lazy stack is the scroll view's own content. Nested in a plain stack, its placement and
+                // The lazy stack is the scroll view's own content. Nested in a plain stack, its placement and
                 // prefetch never settled after a steer, and the main thread stayed busy until the app was stopped.
                 LazyVStack(alignment: .leading, spacing: PhoneTheme.space4) {
                     TimelineView(.periodic(from: .now, by: 60)) { clock in head(now: clock.date.timeIntervalSince1970 * 1000) }
                     if !tabs.isEmpty { tabStrip(tabs, shown: shown) }
-                    // INF-589 item 11: the reach line says out of reach; this one says only that changes are off.
+                    // The reach line says out of reach; this one says only that changes are off.
                     if let words = session.changesOffLine { Text(words).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary) }
                     if let readProblem { Text(readProblem).foregroundStyle(PhoneTheme.warning) }
                     switch shown {
@@ -74,7 +74,7 @@ struct PhoneTaskRecord: View {
                         if let card = task.cards?.first(where: { $0.id == id }) { show(card) }
                     }
                     case "activity": activityContent
-                    case "crewmate": crewContent
+                    case "helper": studioContent
                     default: TimelineView(.periodic(from: .now, by: 60)) { clock in infoContent(now: clock.date.timeIntervalSince1970 * 1000) }
                     }
                 }.padding().frame(maxWidth: PhoneColumn.width).frame(maxWidth: .infinity)
@@ -83,17 +83,17 @@ struct PhoneTaskRecord: View {
             .onScrollGeometryChange(for: Bool.self) { geometry in
                 geometry.visibleRect.maxY >= geometry.contentSize.height + geometry.contentInsets.bottom - PhoneTheme.space2
             } action: { _, end in atEnd = end }
-            // Only the captain's own scroll, once it rests, stops or resumes following.
-            .onScrollPhaseChange { _, phase in if phase == .idle && shown == "crewmate" { following = atEnd } }
+            // Only the person's own scroll, once it rests, stops or resumes following.
+            .onScrollPhaseChange { _, phase in if phase == .idle && shown == "helper" { following = atEnd } }
             .onScrollGeometryChange(for: CGFloat.self) { $0.containerSize.height } action: { _, _ in followEnd(shown) }
-            .onChange(of: crewNewest) { followEnd(shown) }
-            // The Crewmate tab opens at its end; the other tabs open at their top.
-            .onChange(of: shown) { _, now in following = true; position.scrollTo(edge: now == "crewmate" ? .bottom : .top) }
-            foot(crewmate: shown == "crewmate")
+            .onChange(of: studioNewest) { followEnd(shown) }
+            // The Helper tab opens at its end; the other tabs open at their top.
+            .onChange(of: shown) { _, now in following = true; position.scrollTo(edge: now == "helper" ? .bottom : .top) }
+            foot(helper: shown == "helper")
         }.background(PhoneTheme.background).navigationBarTitleDisplayMode(.inline)
-            // INF-1208's direction C: each record page asks for the one-row bar, a related task's pushed page included.
+            // Each record page asks for the one-row bar, a related task's pushed page included.
             .phoneOneRowBar()
-            // INF-589 item 12: a soft tap once the computer accepts a change from the record.
+            // A soft tap once the computer accepts a change from the record.
             .sensoryFeedback(.phone, trigger: sent)
             .onAppear { messageContext.taskID = initial.id }
             // A call's voice opens a tab of the record in front, as the Mac's record tab keys do.
@@ -105,7 +105,7 @@ struct PhoneTaskRecord: View {
                       initial: true) { _, record in messageContext.recordShown = record }
             .onDisappear { if messageContext.recordShown?.task == task.id { messageContext.recordShown = nil } }
             .task(id: shown) {
-                await session.follow(poll: .seconds(1)) { await refresh(crewmate: shown == "crewmate") }
+                await session.follow(poll: .seconds(1)) { await refresh(helper: shown == "helper") }
             }
     }
 
@@ -174,14 +174,14 @@ struct PhoneTaskRecord: View {
 
     @ViewBuilder private func infoContent(now: Double) -> some View {
         let attention = PhoneRecord.attention(task, now: now)
-        let facts = PhoneTaskFacts(task, modelName: { model in task.modelLabel ?? PhoneCrewSummary.modelTail(model) })
+        let facts = PhoneTaskFacts(task, modelName: { model in task.modelLabel ?? PhoneStudioSummary.modelTail(model) })
         VStack(alignment: .leading, spacing: PhoneTheme.space4) {
             if let attention, attention.urgent { attentionBox(attention) }
             if let filing = task.filing, task.status == "open" {
                 VStack(alignment: .leading, spacing: 4) {
                     PhoneFactLabel(text: PhoneMessages.phoneRecordWhy())
                     Text(filing.why.isEmpty ? PhoneMessages.phoneRecordNoReason() : filing.why).foregroundStyle(PhoneTheme.text)
-                    Text(filing.verdict.map { PhoneMessages.phoneRecordFirstMateVerdict(verdict: $0) } ?? PhoneMessages.phoneRecordFirstMatePending()).foregroundStyle(PhoneTheme.muted)
+                    Text(filing.verdict.map { PhoneMessages.phoneRecordGmVerdict(verdict: $0) } ?? PhoneMessages.phoneRecordGmPending()).foregroundStyle(PhoneTheme.muted)
                 }.accessibilityElement(children: .combine).accessibilityIdentifier("task-record-why")
             }
             if let attention, !attention.urgent { attentionBox(attention) }
@@ -259,7 +259,7 @@ struct PhoneTaskRecord: View {
         }
     }
 
-    /// The goal, with the captain's words folded under it beside why it was filed and why there was no plan.
+    /// The goal, with the person's words folded under it beside why it was filed and why there was no plan.
     @ViewBuilder private func goal(now: Double) -> some View {
         let fold = PhoneRecord.wordsFoldName(task)
         if task.goal != nil || fold != nil {
@@ -285,7 +285,7 @@ struct PhoneTaskRecord: View {
                 VStack(alignment: .leading, spacing: 4) {
                     PhoneFactLabel(text: PhoneMessages.phoneRecordWhyFiled())
                     Text(filing.why.isEmpty ? PhoneMessages.phoneRecordNoReason() : filing.why)
-                    if !closed { Text(filing.verdict.map { PhoneMessages.phoneRecordFirstMateVerdict(verdict: $0) } ?? PhoneMessages.phoneRecordFirstMatePending()).foregroundStyle(PhoneTheme.muted) }
+                    if !closed { Text(filing.verdict.map { PhoneMessages.phoneRecordGmVerdict(verdict: $0) } ?? PhoneMessages.phoneRecordGmPending()).foregroundStyle(PhoneTheme.muted) }
                 }
             }
             if let skipped = task.skippedPlanBecause, !skipped.isEmpty {
@@ -554,70 +554,70 @@ struct PhoneTaskRecord: View {
 
     private static let activityTail = 8
 
-    // MARK: Crewmate (CrewmateView)
+    // MARK: Helper (HelperView)
 
-    /// What changes when a line arrives, a sent line is answered or the crewmate writes more.
-    private var crewNewest: String {
+    /// What changes when a line arrives, a sent line is answered or the helper writes more.
+    private var studioNewest: String {
         let last = transcript?.lines.last
         return "\(transcript?.lines.count ?? 0)|\(last?.id ?? "")|\(last?.sending == true)|\(live?.text.count ?? 0)"
     }
 
     private func followEnd(_ shown: String) {
-        if shown == "crewmate" && following { position.scrollTo(edge: .bottom) }
+        if shown == "helper" && following { position.scrollTo(edge: .bottom) }
     }
 
     /// The transcript's rows sit straight in the record's lazy stack, so only the lines on screen are laid out.
-    @ViewBuilder private var crewContent: some View {
-        if let crew = transcript {
-            if crew.earlier > 0 { Text(PhoneMessages.phoneRecordCrewEarlier(count: crew.earlier)).font(PhoneFont.caption) }
-            if crew.lines.isEmpty { Text(PhoneRecordWords.crewEmpty).foregroundStyle(PhoneTheme.secondary) }
-            ForEach(crew.lines) { line in
+    @ViewBuilder private var studioContent: some View {
+        if let studio = transcript {
+            if studio.earlier > 0 { Text(PhoneMessages.phoneRecordStudioEarlier(count: studio.earlier)).font(PhoneFont.caption) }
+            if studio.lines.isEmpty { Text(PhoneRecordWords.studioEmpty).foregroundStyle(PhoneTheme.secondary) }
+            ForEach(studio.lines) { line in
                 VStack(alignment: .leading, spacing: PhoneTheme.space2) {
-                    if line.kind == "sent" && line.from != "captain" {
-                        Text(line.from == "firstmate" ? PhoneRecordWords.crewFirstmate : PhoneRecordWords.crewApp).font(PhoneFont.caption)
+                    if line.kind == "sent" && line.from != "person" {
+                        Text(line.from == "gm" ? PhoneRecordWords.studioGm : PhoneRecordWords.studioApp).font(PhoneFont.caption)
                     }
-                    if line.sending { Text(PhoneMessages.phoneCommonSendingEllipsis()).font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("crew-sending") }
+                    if line.sending { Text(PhoneMessages.phoneCommonSendingEllipsis()).font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("studio-sending") }
                     if let name = line.name { Text("\(name) · \(line.target ?? "")").font(PhoneFont.mono) }
                     if line.kind == "brief" || line.kind == "report" {
-                        DisclosureGroup(line.summary ?? (line.kind == "brief" ? PhoneRecordWords.crewBrief : PhoneMessages.phoneRecordReport())) { Text(line.words).textSelection(.enabled) }
+                        DisclosureGroup(line.summary ?? (line.kind == "brief" ? PhoneRecordWords.studioBrief : PhoneMessages.phoneRecordReport())) { Text(line.words).textSelection(.enabled) }
                     } else {
                         Text(line.words).textSelection(.enabled)
-                            .foregroundStyle(line.kind == "sent" && line.from == "captain" ? PhoneTheme.captain : PhoneTheme.text)
+                            .foregroundStyle(line.kind == "sent" && line.from == "person" ? PhoneTheme.person : PhoneTheme.text)
                     }
-                    if line.kind == "sent" && line.from == "captain" {
+                    if line.kind == "sent" && line.from == "person" {
                         PhoneSentRows(sent: line.sentPictures, files: line.files ?? [])
                     }
-                    if let result = line.result { CrewResult(session: session, taskID: task.id, result: result) }
+                    if let result = line.result { StudioResult(session: session, taskID: task.id, result: result) }
                 // A container keeps its rows' own names; an identifier on a bare stack is handed to every row inside it.
-                }.accessibilityElement(children: .contain).accessibilityIdentifier("crew-line-\(line.kind)")
+                }.accessibilityElement(children: .contain).accessibilityIdentifier("studio-line-\(line.kind)")
             }
-        } else if crewUnreadable {
-            Text(PhoneRecordWords.crewUnreadable).foregroundStyle(PhoneTheme.warning)
+        } else if studioUnreadable {
+            Text(PhoneRecordWords.studioUnreadable).foregroundStyle(PhoneTheme.warning)
         }
-        if let text = live?.text, !text.isEmpty { Text(text).accessibilityIdentifier("crew-live") }
+        if let text = live?.text, !text.isEmpty { Text(text).accessibilityIdentifier("studio-live") }
     }
 
     /// Working with how long its turn has run and Stop, Paused, Waiting on you or Idle; nothing once the task closed.
-    @ViewBuilder private var crewStatus: some View {
-        let state = PhoneRecord.crewState(task, live: live)
-        if let words = PhoneRecord.crewWords(state) {
+    @ViewBuilder private var studioStatus: some View {
+        let state = PhoneRecord.studioState(task, live: live)
+        if let words = PhoneRecord.studioWords(state) {
             HStack(spacing: PhoneTheme.space2) {
                 Circle().fill(state == .working || state == .paused ? PhoneTheme.accent : state == .waiting ? PhoneTheme.warning : PhoneTheme.idle)
                     .frame(width: 7, height: 7).accessibilityHidden(true)
-                Text(words).accessibilityIdentifier("crew-status")
+                Text(words).accessibilityIdentifier("studio-status")
                 if state == .working {
                     if let since = live?.since {
                         TimelineView(.periodic(from: .now, by: 1)) { clock in
                             Text(PhoneRecord.elapsed(clock.date.timeIntervalSince1970 * 1000 - since)).font(PhoneFont.mono)
-                                .foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("crew-elapsed")
+                                .foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("studio-elapsed")
                         }
                     }
                     Spacer(minLength: PhoneTheme.space2)
                     let stopping = task.activity == "stopping"
-                    Button(stopping ? PhoneRecordWords.crewStopping : PhoneRecordWords.crewStop) {
-                        change(.interrupt(task: task.id), .interrupt, args: [task.id], from: "crew-stop")
+                    Button(stopping ? PhoneRecordWords.studioStopping : PhoneRecordWords.studioStop) {
+                        change(.interrupt(task: task.id), .interrupt, args: [task.id], from: "studio-stop")
                     }.buttonStyle(PhoneChoiceStyle(.secondary)).disabled(stopping || busy || !session.canChange)
-                        .keyboardShortcut("c", modifiers: .control).accessibilityIdentifier("crew-stop")
+                        .keyboardShortcut("c", modifiers: .control).accessibilityIdentifier("studio-stop")
                 } else { Spacer(minLength: 0) }
             }.font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).frame(minHeight: 44)
         }
@@ -625,22 +625,22 @@ struct PhoneTaskRecord: View {
 
     // MARK: The foot
 
-    /// INF-589 item 10: the record's foot reads as a card's footer, on the panel color under a hairline. Info, Cards and
-    /// Activity end with the record bar; the Crewmate tab ends with its status line and the message box.
-    @ViewBuilder private func foot(crewmate: Bool) -> some View {
+    /// The record's foot reads as a card's footer, on the panel color under a hairline. Info, Cards and
+    /// Activity end with the record bar; the Helper tab ends with its status line and the message box.
+    @ViewBuilder private func foot(helper: Bool) -> some View {
         let bar = PhoneRecord.bar(task)
-        let closed = PhoneRecord.crewState(task, live: live) == .closed
-        let showsBar = !crewmate && bar.map { $0.end != nil || $0.next != nil } == true
-        if crewmate || showsBar || problem != nil || session.changeNotice != nil {
+        let closed = PhoneRecord.studioState(task, live: live) == .closed
+        let showsBar = !helper && bar.map { $0.end != nil || $0.next != nil } == true
+        if helper || showsBar || problem != nil || session.changeNotice != nil {
             VStack(alignment: .leading, spacing: PhoneTheme.space3) {
                 if let problem { Text(problem).font(PhoneFont.callout).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("task-problem") }
-                // INF-2553: why a change shown at the tap was taken back, said where the captain is.
+                // Why a change shown at the tap was taken back, said where the person is.
                 if let notice = session.changeNotice {
                     Text(notice.words).font(PhoneFont.callout).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("task-change-notice")
                 }
-                if crewmate {
-                    crewStatus
-                    if closed { Text(PhoneRecordWords.crewClosed).font(PhoneFont.callout).foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("crew-closed") }
+                if helper {
+                    studioStatus
+                    if closed { Text(PhoneRecordWords.studioClosed).font(PhoneFont.callout).foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("studio-closed") }
                     else { steerBox }
                 } else if let bar, showsBar { recordBar(bar) }
             }.padding(PhoneTheme.space4).frame(maxWidth: PhoneColumn.width).frame(maxWidth: .infinity)
@@ -712,11 +712,11 @@ struct PhoneTaskRecord: View {
         }.buttonStyle(PhoneChoiceStyle(kind)).disabled(busy || !session.canChange).accessibilityIdentifier(id)
     }
 
-    /// The Mac's Crewmate tab box: words, and with a home that lists `crewmate-tab-files` photos from the library, which
+    /// The Mac's Helper tab box: words, and with a home that lists `helper-tab-files` photos from the library, which
     /// may go with no words, as the message box's do (docs/task-card-tabs.md, "Typing").
     private var steerBox: some View {
-        let working = PhoneRecord.crewState(task, live: live) == .working
-        let photosOffered = session.homeTakesCrewmateFiles
+        let working = PhoneRecord.studioState(task, live: live) == .working
+        let photosOffered = session.homeTakesHelperFiles
         let sizes = steerPhotos.map(\.data.count)
         let sendable = !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || (photosOffered && !steerPhotos.isEmpty)
         return VStack(alignment: .leading, spacing: PhoneTheme.space2) {
@@ -732,10 +732,10 @@ struct PhoneTaskRecord: View {
                                || !PhonePictureBudget.hasRoom(held: sizes, sets: session.homeTakesPictureSets))
                         .accessibilityIdentifier("steer-photos")
                 }
-                // INF-2553: the steer shows in the transcript at the tap, so the box stays open for the next one.
-                TextField(working ? PhoneRecordWords.crewPlaceholderWorking : PhoneRecordWords.crewPlaceholderIdle, text: $draft, axis: .vertical)
-                    .lineLimit(1...4).accessibilityLabel(PhoneRecordWords.crewField).accessibilityIdentifier("steer-box")
-                    // The captain: steering from a record in the panel's place brings the panel above the fold.
+                // The steer shows in the transcript at the tap, so the box stays open for the next one.
+                TextField(working ? PhoneRecordWords.studioPlaceholderWorking : PhoneRecordWords.studioPlaceholderIdle, text: $draft, axis: .vertical)
+                    .lineLimit(1...4).accessibilityLabel(PhoneRecordWords.studioField).accessibilityIdentifier("steer-box")
+                    // The person: steering from a record in the panel's place brings the panel above the fold.
                     .focused($steerFocused).phonePanelField(steerFocused)
                     // A copied picture goes in as the Photos button's do, only where that button shows and works.
                     .pastesPhotos(when: photosOffered && !steerLoading && !busy && session.canChange) { pictures in
@@ -763,12 +763,12 @@ struct PhoneTaskRecord: View {
         .waitingPhotoViewer($steerPhotos, $steerLook, session: session) { steerFocused = true }
     }
 
-    /// The line goes with the box's photos beside its words, as the Mac's box sends them (`inf:task:steer`'s third value).
+    /// The line goes with the box's photos beside its words, as the Mac's box sends them (`gm:task:steer`'s third value).
     private func steer(photosOffered: Bool) {
         let pictures = photosOffered ? steerPhotos : []
         var args: [Any] = [task.id, draft]
         if !pictures.isEmpty { args.append(["images": pictures.map(\.wire)]) }
-        change(.steer(task: task.id, text: draft, before: PhoneIntentLedger.captainSteers(transcript)), .steer,
+        change(.steer(task: task.id, text: draft, before: PhoneIntentLedger.personSteers(transcript)), .steer,
                args: args, clearDraft: true, photos: pictures, from: "steer-task")
     }
 
@@ -788,20 +788,20 @@ struct PhoneTaskRecord: View {
 
     // MARK: Reading and changing
 
-    private func refresh(crewmate: Bool) async {
+    private func refresh(helper: Bool) async {
         do {
             let next = try await session.readDetail(initial.id)
             guard !Task.isCancelled else { return }
             detail = next; readProblem = nil
-            if crewmate && next.startedAt != nil {
+            if helper && next.startedAt != nil {
                 do {
                     // Each second's read names the transcript the record draws, so an unmoved one comes back without lines.
-                    let read = try await session.readCrew(initial.id, holding: crew)
-                    let running: PhoneCrewLive = try await session.request(.live, args: [initial.id])
+                    let read = try await session.readStudio(initial.id, holding: studio)
+                    let running: PhoneStudioLive = try await session.request(.live, args: [initial.id])
                     guard !Task.isCancelled else { return }
-                    if let read { crew = read }
-                    live = running; crewUnreadable = false
-                } catch { if !Task.isCancelled && crew == nil { crewUnreadable = true } }
+                    if let read { studio = read }
+                    live = running; studioUnreadable = false
+                } catch { if !Task.isCancelled && studio == nil { studioUnreadable = true } }
             }
         } catch { if !Task.isCancelled { readProblem = error.localizedDescription } }
     }
@@ -813,7 +813,7 @@ struct PhoneTaskRecord: View {
         dropping = problem == nil
     }
 
-    /// The Mac's own drop, with what the captain was told: the parts, the tasks waiting and the ones working.
+    /// The Mac's own drop, with what the person was told: the parts, the tasks waiting and the ones working.
     private func drop(_ end: PhoneRecord.End) {
         var args: [Any] = [task.id, end.rawValue]
         if end == .dropTask, let effects = task.dropEffects {
@@ -833,7 +833,7 @@ struct PhoneTaskRecord: View {
                 let answer: PhoneAnswer = try await session.request(.run, args: args ?? [task.id, op])
                 if answer.ok { sent += 1; dropping = false } else { problem = answer.text ?? PhoneMessages.phoneTaskChangeRefused(computer: session.mac.name) }
             } catch { problem = error.localizedDescription }
-            await refresh(crewmate: false)
+            await refresh(helper: false)
         }
     }
 
@@ -854,7 +854,7 @@ struct PhoneTaskRecord: View {
         }
     }
 
-    /// INF-2553: the record shows the change at the tap and a steer's draft clears; the session takes a refused change
+    /// The record shows the change at the tap and a steer's draft clears; the session takes a refused change
     /// back, says why in the foot and puts the draft back.
     private func change(_ kind: PhoneIntent.Kind, _ channel: PhoneRequest, args: [Any], clearDraft: Bool = false,
                         photos: [PhonePhoto] = [], from control: String) {
@@ -877,7 +877,7 @@ struct PhoneTaskRecord: View {
             do {
                 try await session.change(kind, channel, args: args, restore: restore)
                 sent += 1
-                await refresh(crewmate: kind.isSteer)
+                await refresh(helper: kind.isSteer)
             } catch {}
         }
     }
@@ -887,10 +887,10 @@ private extension PhoneIntent.Kind {
     var isSteer: Bool { if case .steer = self { true } else { false } }
 }
 
-private struct CrewResult: View {
+private struct StudioResult: View {
     let session: ReadOnlySession
     let taskID: String
-    let result: PhoneCrew.Line.Result
+    let result: PhoneStudio.Line.Result
     @State private var open = false
     @State private var text: String?
     var body: some View {

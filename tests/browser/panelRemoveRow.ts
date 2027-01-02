@@ -7,7 +7,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
- * Formal verification, rule 2 on a Settings → Panels row (the captain's
+ * Formal verification, rule 2 on a Settings → Panels row (the person's
  * report that a panel could not be removed by hand, and the approved plan's
  * question before every removal): a panel is removed only after Remove is
  * pressed in its question. Bounded: every sequence of up to three of the
@@ -68,7 +68,7 @@ export async function rowRemovals(
 ): Promise<{ checked: number; sent: unknown[][] }> {
   expectSlicesCover(INPUTS, SLICES);
   const bridge = notesWindow(() => ({ refused: "other-version" }));
-  bridge.answer("inf:plugins:remove", () => ({ removed: false, why: "unknown" }));
+  bridge.answer("gm:plugins:remove", () => ({ removed: false, why: "unknown" }));
   await openSize();
   await openWindow(bridge);
   // Escape on the list closes Settings, so each sequence starts from the list again.
@@ -111,7 +111,7 @@ export async function rowRemovals(
     await settle();
   };
 
-  const sent = () => bridge.requests("inf:plugins:remove") as unknown[][];
+  const sent = () => bridge.requests("gm:plugins:remove") as unknown[][];
   let checked = 0;
   const run = async (sequence: readonly Input[]) => {
     await reset();

@@ -1,8 +1,8 @@
 import { type Card, onStage } from "./cards";
 
 /**
- * INF-2553, the captain's direction B: one intent layer between a view and the
- * home. Every change the captain makes is an intent, drawn at once over the
+ * The person's direction B: one intent layer between a view and the
+ * home. Every change the person makes is an intent, drawn at once over the
  * home's last snapshot, which is never edited, and kept until the home's own
  * evidence settles it, so taking a prediction back is dropping its intent.
  * The phone's session is the first view built on it
@@ -13,7 +13,7 @@ import { type Card, onStage } from "./cards";
  *
  * How an intent settles, whatever its kind: a snapshot that holds the change
  * retires it with nothing moving; a refusing result takes it back with the
- * home's words where the captain is; an accepted one waits for the snapshot
+ * home's words where the person is; an accepted one waits for the snapshot
  * that shows it, and goes quietly after the serve watchdog's 15 seconds; a
  * lost result keeps it shown until the first snapshot read after reconnecting,
  * which retires it or takes it back with the unconfirmed words (a push the
@@ -93,7 +93,7 @@ export type CardIntent =
     }
   | { kind: "bringBack"; card: string }
   /**
-   * INF-4541: the captain saw this update of the card, so "N new" and the
+   * The person saw this update of the card, so "N new" and the
    * arrows' dots skip it before the home's own seen mark comes back.
    */
   | { kind: "seen"; card: string; lifecycle?: string | undefined; update: string };

@@ -7,13 +7,13 @@ import { createEmitCardTool, type ReplyAlone } from "./cardTool";
 import { piToolOf } from "./toolSpec";
 
 /**
- * The rule, from INF-15553's evaluation follow-up: a first mate's reply alone on a card (id,
+ * The rule, from an earlier task's evaluation follow-up: a GM's reply alone on a card (id,
  * reply, answers_message, signs_off or settles, no body) runs without a title on commands and
- * typed tools, and a card with a body still needs one. In INF-15553's Pi evaluation every cut
+ * typed tools, and a card with a body still needs one. In an earlier task's Pi evaluation every cut
  * sign-off run opened with a reply alone the command refused for its missing --title.
  *
- * A bounded check: every combination of the fields a first mate's emit_card call may give or
- * leave out below, sent through each door a first mate calls it by - the shared argument check
+ * A bounded check: every combination of the fields a GM's emit_card call may give or
+ * leave out below, sent through each door a GM calls it by - the shared argument check
  * Claude, Antigravity and commands run, Pi's own, and a command line - on the real tool, with
  * the expected outcome worked out from the case's fields:
  * - a reply alone (no body, with id and reply) writes its line, title or not, and shows no card;
@@ -36,7 +36,7 @@ type Case = {
 const TITLE = "The panels plan is already in your project";
 const BODY = "<p>Both panels pieces you asked about are planned and building now.</p>";
 const REPLY = "Closing it now; both pieces are building.";
-const CARD_ID = "card-fm-panels-plan";
+const CARD_ID = "card-gm-panels-plan";
 const ASKED = 5897;
 const SETTLED = "Build both panels pieces";
 
@@ -78,12 +78,12 @@ function lineOf(c: Case): string {
   ].join(" ");
 }
 
-/** The first mate's real emit_card over a host that records what it was asked to show or write. */
-function firstmateEmitCard() {
-  const onCard = vi.fn(() => "card-fm-panels-plan");
+/** The GM's real emit_card over a host that records what it was asked to show or write. */
+function gmEmitCard() {
+  const onCard = vi.fn(() => "card-gm-panels-plan");
   const onReplyAlone = vi.fn((_reply: ReplyAlone) => "Wrote your line.");
   const tool = createEmitCardTool(onCard, undefined, {
-    role: "firstmate",
+    role: "gm",
     onReplyAlone,
   }) as unknown as BoundTool;
   return { tool, onCard, onReplyAlone };
@@ -117,7 +117,7 @@ const DOORS: Record<string, Door> = {
 };
 
 async function outcome(door: Door, c: Case) {
-  const { tool, onCard, onReplyAlone } = firstmateEmitCard();
+  const { tool, onCard, onReplyAlone } = gmEmitCard();
   let answer = "";
   let refused = "";
   try {
@@ -128,7 +128,7 @@ async function outcome(door: Door, c: Case) {
   return { answer, refused, shown: onCard.mock.calls, written: onReplyAlone.mock.calls };
 }
 
-describe("the first mate's emit_card title", () => {
+describe("the GM's emit_card title", () => {
   for (const [name, door] of Object.entries(DOORS)) {
     it(`needs no title on a reply alone and one on every card with a body, through ${name}`, async () => {
       const all = cases();

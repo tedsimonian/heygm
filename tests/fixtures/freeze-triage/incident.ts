@@ -1,6 +1,6 @@
 import type { FreezeLine } from "../../../src/core/freeze/freezeRecorder";
 
-/** INF-2262's approved reports-and-triage option. Retained incident facts,
+/** HGM-2262's approved reports-and-triage option. Retained incident facts,
  * not a reconstruction: the raw line and original offer body are unavailable.
  * Later timings are a different process/snapshot, not a causal profile.
  */

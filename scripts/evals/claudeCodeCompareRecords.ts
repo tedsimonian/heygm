@@ -47,7 +47,7 @@ function toolsByRequest(frames: Frame[]) {
   return { spans, complete: starts.size === 0 };
 }
 
-function phase(reading: CaseReading, gate: GateReading, receipts: ComparisonReceipt[], appCalls: EvalCall[], firstmate: boolean) {
+function phase(reading: CaseReading, gate: GateReading, receipts: ComparisonReceipt[], appCalls: EvalCall[], gm: boolean) {
   const requests = gate.requests.filter(({ kind }) => kind === "metered");
   const requestByMessage = new Map(requests.filter(({ messageId }) => messageId).map((request) => [request.messageId, request]));
   const knownMessages = [...new Set(receipts.flatMap(({ messageId }) => messageId ? [messageId] : []))];
@@ -70,7 +70,7 @@ function phase(reading: CaseReading, gate: GateReading, receipts: ComparisonRece
     if (start !== undefined && end !== undefined) modelIntervals.push([start, end]);
     const next = requests.find(({ startedAt }) => startedAt !== undefined && startedAt > (start ?? Infinity))?.startedAt ?? Infinity;
     return {
-      seat: firstmate ? "firstmate" : "builder",
+      seat: gm ? "gm" : "builder",
       model: request.meter?.model ?? request.model ?? "unknown",
       startedAt: start ?? 0, endedAt: end ?? null,
       toolMs: !tools.complete || (ids && ownTools.length < ids.size) ? null : unionMs(ownTools.map(({ interval }) => interval)),
@@ -116,7 +116,7 @@ export function readComparisonTrialFiles(folder: string) {
       let modelMs: number | null = 0;
       let toolMs: number | null = 0;
       let waitMs = 0;
-      let firstmateMs = 0;
+      let gmMs = 0;
       let countedInput = 0;
       let notStarted = false;
       const commands: ComparisonCall["commands"] = [];
@@ -128,7 +128,7 @@ export function readComparisonTrialFiles(folder: string) {
         const phaseCalls = responses[seat.id]?.calls ?? [];
         const phaseCommands = phaseCalls.map(({ name, result }) => ({ name, refused: result !== "success" }));
         commands.push(...phaseCommands);
-        if (seat.seat !== "firstmate") builderCommands.push(...phaseCommands);
+        if (seat.seat !== "gm") builderCommands.push(...phaseCommands);
         if (info?.reason && bounded.has(info.reason)) ending = "capped";
         else if (ending === "complete" && (info?.ending !== "normal" || (seat.seat !== "plain" && !info.endedAtStory))) ending = "unfinished";
         if (!info || !gate) {
@@ -137,13 +137,13 @@ export function readComparisonTrialFiles(folder: string) {
           continue;
         }
         notStarted ||= Boolean(info.reason && (interrupted.has(info.reason) || info.reason.startsWith("input gate refusal")));
-        const firstmate = seat.seat === "firstmate";
-        const reading = phase(info, gate, receipts, phaseCalls, firstmate);
+        const gm = seat.seat === "gm";
+        const reading = phase(info, gate, receipts, phaseCalls, gm);
         calls.push(...reading.calls);
         usageComplete &&= reading.complete;
         countedInput += reading.counted;
         wallMs += info.wallMs;
-        if (firstmate) firstmateMs += info.wallMs;
+        if (gm) gmMs += info.wallMs;
         else {
           modelMs = reading.modelMs;
           toolMs = reading.toolMs;
@@ -152,7 +152,7 @@ export function readComparisonTrialFiles(folder: string) {
         }
       }
       if (countedInput >= COMPARE_LIMITS.inputTokens || wallMs >= COMPARE_LIMITS.caseMs) ending = "capped";
-      return { task, repeat: Number(repeat), side, ending, acceptance, usageComplete, calls, wallMs, modelMs, toolMs, waitMs, firstmateMs, countedInput, notStarted, commands, builderCommands };
+      return { task, repeat: Number(repeat), side, ending, acceptance, usageComplete, calls, wallMs, modelMs, toolMs, waitMs, gmMs, countedInput, notStarted, commands, builderCommands };
     });
   return { trials, version: sheet.version, clientVersion: sheet.comparison.clientVersion,
     design: sheet.comparison.design, expectedPairs: sheet.comparison.expectedPairs,

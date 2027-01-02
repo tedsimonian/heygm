@@ -21,7 +21,7 @@ import type { GiveFacts } from "./brokers";
 
 type Use = SecretsView["uses"][number];
 
-/** What an approving device reads of a give, as plain rows; the first mate's card draws the same facts. */
+/** What an approving device reads of a give, as plain rows; the GM's card draws the same facts. */
 export function giveCheckedFacts(give: GiveFacts): { name: string; value: string }[] {
   const words = SECRET_GIVE_WORDS;
   return [
@@ -89,7 +89,7 @@ export function secretGiveBody(
     ${
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(card.cannotConfirm(noPassword))}</p>`
-        : `<p class="inf-muted">${text(`${words.keep} ${card.keep(false)}`)} ${
+        : `<p class="gm-muted">${text(`${words.keep} ${card.keep(false)}`)} ${
             confirms === "here"
               ? `${SECRET_GIVE_ASKS_SHOWN}${text(words.asksHere)}</span>`
               : text(card.confirmElsewhere(approvers))

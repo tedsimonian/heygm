@@ -9,20 +9,20 @@ import {
   preparedPublicationRemote,
   waitingForMaintainers,
 } from "@shared/contributions";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { englishOf } from "@shared/i18n/said";
 import { PULL_REQUEST_COMMENTS_WAKE } from "@shared/pullComments";
 import type { RepoView } from "@shared/repos";
 import { MERGE_WORDS } from "@shared/vocabulary";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   completionBody,
-  fakeCrewmate,
+  fakeHelper,
   intentOf,
   SETTLE_MERGE,
   setup,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import {
   createForgeResolver,
   type Forge,
@@ -32,7 +32,6 @@ import {
   ForgeWriteError,
 } from "../forge";
 import type { ForgeContributions } from "../forge/contributions";
-import { WorkingCopies } from "../helper/workingCopies";
 import { ChangeContext } from "../orchestrator/changeContext";
 import { createChangeDelivery } from "../orchestrator/changeDelivery";
 import { contributionStatusLine } from "../orchestrator/settleWords";
@@ -41,6 +40,7 @@ import { appPathsFor } from "../paths";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { WorkingCopies } from "../workMode/workingCopies";
 import { git, preserveWorktreeRemotes, taskRemoteName } from "./git";
 import * as gitProcesses from "./gitProcess";
 import { ProjectContributions } from "./projectContributions";
@@ -139,7 +139,7 @@ async function fixture(imported = true, host = "github.com") {
   const cards: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
   const notes: string[] = [];
   const withdrawn: string[] = [];
-  const events: FmEvent[] = [];
+  const events: GmEvent[] = [];
   const branchReader = vi.fn(async () => "main");
   const make = (hasWorkingCopy?: (repoId: string) => boolean, tasks?: TaskService) =>
     new ProjectContributions({
@@ -229,8 +229,8 @@ describe("approved once-per-project contribution consent", () => {
 
   it("keeps the ordinary local merge card on a contributing project", async () => {
     const world = await fixture(false);
-    const crewmate = fakeCrewmate();
-    const harness = setup(crewmate);
+    const helper = fakeHelper();
+    const harness = setup(helper);
     const { repo } = await harness.repos.setup({ kind: "adopt", path: world.folder });
     harness.repos.configure(repo.id, { autonomy: false });
     harness.repos.setContribution(repo.id, {
@@ -252,7 +252,7 @@ describe("approved once-per-project contribution consent", () => {
         body: completionBody("<p>The local example is updated and checked.</p>"),
         actions: [{ id: "merge", default: true, effect: SETTLE_MERGE }],
       });
-      crewmate.finishPrompt();
+      helper.finishPrompt();
       await vi.waitFor(() => {
         const card = harness
           .cards()
@@ -768,7 +768,7 @@ describe("approved once-per-project contribution consent", () => {
     expect(home.repos.get(home.repo.id)?.contribution?.fork).toEqual(home.fork);
   });
 
-  // INF-5186 piece 5: Bitbucket reads a workspace and repository name without
+  // Bitbucket reads a workspace and repository name without
   // regard to case, as GitHub does.
   it("accepts Bitbucket's spelling of an imported fork in another case without losing its route", async () => {
     const home = await fixture(true, "bitbucket.org");
@@ -841,7 +841,7 @@ describe("approved once-per-project contribution consent", () => {
     expect(await world.make().prepareTask(task.id, tasks, false)).toBeUndefined();
     expect(inspect).not.toHaveBeenCalled();
   });
-  // INF-9146: a task that started before its project's fork route was first read must
+  // A task that started before its project's fork route was first read must
   // publish through the fork, not ask for write access to the original.
   it("routes a task started before its project's fork route was read through the fork", async () => {
     const world = await fixture(false);
@@ -876,7 +876,7 @@ describe("approved once-per-project contribution consent", () => {
     ).rejects.toThrow();
   });
 
-  // INF-9146: tasks already saved with the original's address and no contribution recover.
+  // Tasks already saved with the original's address and no contribution recover.
   it("repairs a live task saved with the original's address and no contribution", async () => {
     const world = await fixture(false);
     vi.spyOn(world.operations, "findFork").mockResolvedValue(world.fork);
@@ -997,7 +997,7 @@ describe("approved once-per-project contribution consent", () => {
       putIn,
     } as unknown as Forge;
     const steer = vi.fn();
-    // Review INF-4479's N1: with Pull request comments on, a crewmate whose
+    // Review an earlier task's N1: with Pull request comments on, a helper whose
     // conversation opened without its guidance still hears maintainer activity,
     // and one told of it hears comments through the comment wake instead.
     const delivery = createChangeDelivery({
@@ -1193,7 +1193,7 @@ describe("approved once-per-project contribution consent", () => {
     expect(world.create).not.toHaveBeenCalled();
   });
 
-  // The captain chose Build locally for the fork card's Not now.
+  // The person chose Build locally for the fork card's Not now.
   it("builds the fork card's held tasks locally after Not now, and asks again for a later task", async () => {
     const world = await fixture(false);
     const tasks = new TaskService({ db: world.db, strict: true, repos: world.repos });

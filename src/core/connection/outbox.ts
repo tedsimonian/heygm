@@ -6,7 +6,7 @@ import { replacedFrame, WHOLE_LISTS } from "./journal";
 
 /**
  * What the home writes to one device, paced by the device's own answers
- * (docs/connection.md, "Pacing and liveness"; INF-2669). Every frame is
+ * (docs/connection.md, "Pacing and liveness"). Every frame is
  * written in pieces, each followed by a ping that names it, and the device's
  * pong for that ping says the piece arrived. Only so much goes ahead of the
  * newest answer - a window that follows the rate the device's answers

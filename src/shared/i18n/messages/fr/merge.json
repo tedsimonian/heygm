@@ -75,7 +75,7 @@
   "mergeRuleWorkflows": "workflows requis",
   "mergeSentForReview": "{change} envoyée en revue ; {place} a demandé une revue à {who}.",
   "mergeSentForReviewUnnamed": "{change} envoyée en revue sur {place}.",
-  "mergeSetByFirstMate": "Défini par votre GM pour cette tâche.",
+  "mergeSetByGm": "Défini par votre GM pour cette tâche.",
   "mergeSetInProject": "Défini dans les réglages de ce projet.",
   "mergeStartHoldChanged": "Votre directive {id} a été modifiée ou retirée après le démarrage de cette tâche : cette fusion vous est donc demandée.",
   "mergeStartHoldRisk": "Les notes de risque de ce changement ne respectent pas la règle de risque de votre directive {id} : cette fusion vous est donc demandée.",

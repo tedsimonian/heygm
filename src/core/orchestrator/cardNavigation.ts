@@ -148,7 +148,7 @@ export function revisionLinks(previous: Card, next: Card): CardRevisionLinks | u
 }
 
 /**
- * How many new parts are reworded old ones (INF-1623, the captain's
+ * How many new parts are reworded old ones (the person's
  * direction C): a part gone and a part new under the same heading pair
  * up, one for one, and count as edited, so a card whose lines were
  * reworded names its sections rather than Whole card, and its line counts

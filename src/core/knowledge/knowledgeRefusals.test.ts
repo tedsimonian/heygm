@@ -12,20 +12,20 @@ import type { RecordInput } from "./writes";
  * What the knowledge owner refuses, in the words the model reads
  * (docs/knowledge.md, "Who may write" and "Evidence"): a refusal is the
  * answer, never a failed turn, it commits nothing, and the collection reads
- * byte for byte as it did. Each row is a write a crewmate or the first mate
+ * byte for byte as it did. Each row is a write a helper or the GM
  * can send through `record_knowledge`.
  */
 
 const ALPHA = { id: "repo-alpha", name: "alpha" };
-const CAPTAIN: KnowledgeActor = { kind: "firstmate", origin: "captain-turn", canCreate: true };
-const crew = (taskId = "task-a"): KnowledgeActor => ({
-  kind: "crewmate",
+const PERSON: KnowledgeActor = { kind: "gm", origin: "person-turn", canCreate: true };
+const studio = (taskId = "task-a"): KnowledgeActor => ({
+  kind: "helper",
   taskId,
   repoId: ALPHA.id,
 });
 
 async function fixture() {
-  const root = scratchDir("fm-knowledge-refusals-");
+  const root = scratchDir("gm-knowledge-refusals-");
   const dir = join(root, "knowledge");
   const reports = new Map([
     // A report whose own words carry a key: kept whole, it would carry the key into knowledge.
@@ -70,17 +70,17 @@ async function fixture() {
       explanation: `${title}, as the helpers use it.`,
       ...extra,
     });
-  const personal = await concept(CAPTAIN, "Morning reviews");
-  const inbox = await concept(crew(), "Inbox delivery");
-  const failure = await concept(crew(), "Provider failure");
-  const retired = await concept(crew(), "Old queue");
-  await kept(CAPTAIN, {
+  const personal = await concept(PERSON, "Morning reviews");
+  const inbox = await concept(studio(), "Inbox delivery");
+  const failure = await concept(studio(), "Provider failure");
+  const retired = await concept(studio(), "Old queue");
+  await kept(PERSON, {
     action: "retire",
     id: retired,
     expectedRevision: 1,
     reason: "The user asked.",
   });
-  const finding = await kept(crew(), {
+  const finding = await kept(studio(), {
     action: "publish",
     kind: "finding",
     statement: "A failed turn is retried from the inbox.",
@@ -88,7 +88,7 @@ async function fixture() {
     about: [inbox, failure],
     conditions: "On main.",
   });
-  const withdrawn = await kept(crew(), {
+  const withdrawn = await kept(studio(), {
     action: "publish",
     kind: "finding",
     statement: "A failed turn is dropped.",
@@ -96,7 +96,7 @@ async function fixture() {
     about: [inbox],
     conditions: "On an older build.",
   });
-  await kept(CAPTAIN, {
+  await kept(PERSON, {
     action: "retire",
     id: withdrawn,
     expectedRevision: 1,
@@ -148,19 +148,19 @@ describe("a refused write", () => {
     const rows: [string, KnowledgeActor, Omit<RecordInput, "requestId">, string][] = [
       [
         "a field that carries a key",
-        crew(),
+        studio(),
         { action: "publish", kind: "concept", title: "Keys", explanation: "password: hunter2" },
         "Refused: explanation matches a credential pattern. Knowledge is not a place for credentials, instruction overrides or exfiltration links.",
       ],
       [
         "the GM saving a reference",
-        CAPTAIN,
+        PERSON,
         { action: "publish", kind: "concept", lane: "reference", title: "Scion", explanation: "x" },
         "An import or reconciliation is a helper's write.",
       ],
       [
         "the GM importing an article",
-        CAPTAIN,
+        PERSON,
         {
           action: "publish",
           kind: "concept",
@@ -172,7 +172,7 @@ describe("a refused write", () => {
       ],
       [
         "an article kept as personal context",
-        crew(),
+        studio(),
         {
           action: "publish",
           kind: "concept",
@@ -185,13 +185,13 @@ describe("a refused write", () => {
       ],
       [
         "a publish with no kind",
-        crew(),
+        studio(),
         { action: "publish", title: "Scion", explanation: "x" },
         "publish needs kind: concept or finding.",
       ],
       [
         "a concept with too many aliases",
-        crew(),
+        studio(),
         {
           action: "publish",
           kind: "concept",
@@ -203,7 +203,7 @@ describe("a refused write", () => {
       ],
       [
         "a link to a retired concept",
-        crew(),
+        studio(),
         {
           action: "publish",
           kind: "concept",
@@ -215,13 +215,13 @@ describe("a refused write", () => {
       ],
       [
         "a title another concept has",
-        crew(),
+        studio(),
         { action: "publish", kind: "concept", title: "INBOX DELIVERY", explanation: "x" },
         `A concept titled "Inbox delivery" already exists as ${inbox}; revise or link it instead.`,
       ],
       [
         "applies to too many projects",
-        crew(),
+        studio(),
         {
           action: "publish",
           kind: "concept",
@@ -233,7 +233,7 @@ describe("a refused write", () => {
       ],
       [
         "applies to a project the app does not know",
-        crew(),
+        studio(),
         {
           action: "publish",
           kind: "concept",
@@ -245,43 +245,43 @@ describe("a refused write", () => {
       ],
       [
         "a finding about a finding",
-        crew(),
+        studio(),
         publishFinding({ about: [finding] }),
         `about ${finding} is not an active concept in this collection; publish the concept first.`,
       ],
       [
         "a relationship from a concept to itself",
-        crew(),
+        studio(),
         publishFinding({ relationship: { from: inbox, predicate: "feeds", to: inbox } }),
         "A relationship joins two different concepts.",
       ],
       [
         "a finding about nothing",
-        crew(),
+        studio(),
         publishFinding({}),
         "Say which concepts a finding is about (about: concept ids); publish a concept first if none fits.",
       ],
       [
         "a report that carries a key",
-        crew(),
+        studio(),
         publishFinding({ about: [inbox], sources: [{ kind: "report", task: "AL-7" }] }),
         "Refused: a cited source matches a credential pattern; cite text without it.",
       ],
       [
         "a report of a task the app does not know",
-        crew(),
+        studio(),
         publishFinding({ about: [inbox], sources: [{ kind: "report", task: "AL-0" }] }),
         'No task "AL-0" to cite.',
       ],
       [
         "a report not written yet",
-        crew(),
+        studio(),
         publishFinding({ about: [inbox], sources: [{ kind: "report", task: "AL-8" }] }),
         "AL-8 has no report to cite yet.",
       ],
       [
         "a source of no kind the app keeps",
-        crew(),
+        studio(),
         publishFinding({
           about: [inbox],
           sources: [{ kind: "video", url: "https://example.com" } as unknown as SourceInput],
@@ -290,31 +290,31 @@ describe("a refused write", () => {
       ],
       [
         "an id that is not an entry's",
-        crew(),
+        studio(),
         { action: "revise", id: "inbox", expectedRevision: 1, title: "x" },
         'Give an entry id such as c-1a2b3c or f-1a2b3c; got "inbox".',
       ],
       [
         "revising a retired entry",
-        crew(),
+        studio(),
         { action: "revise", id: retired, expectedRevision: 2, title: "Newer queue" },
         `${retired} is retired; publish a new entry instead.`,
       ],
       [
         "the GM reconciling a saved reference",
-        CAPTAIN,
+        PERSON,
         { action: "revise", id: inbox, expectedRevision: 1, title: "Inbox" },
         "A saved reference is the importing helper's to reconcile. The GM records personal statements and corrections, and retires an entry only on the user's word.",
       ],
       [
         "the GM citing an article on personal context",
-        CAPTAIN,
+        PERSON,
         { action: "revise", id: personal, expectedRevision: 1, sources: [article] },
         "An article import is a helper's write, on the user's request.",
       ],
       [
         "an assessment of a revision that does not exist",
-        crew("task-b"),
+        studio("task-b"),
         {
           action: "assess",
           id: finding,
@@ -327,49 +327,49 @@ describe("a refused write", () => {
       ],
       [
         "an assessment with no verdict",
-        crew("task-b"),
+        studio("task-b"),
         { action: "assess", id: finding, method: "Read it.", conditions: "On main." },
         "assess needs verdict: supports, contradicts or inconclusive.",
       ],
       [
         "read-together links between findings",
-        crew(),
+        studio(),
         { action: "relate", from: finding, to: inbox, type: "related", reason: "x" },
         "related links two concepts; between findings use contradicts, supersedes or duplicates.",
       ],
       [
         "read-together links to a retired concept",
-        crew(),
+        studio(),
         { action: "relate", from: inbox, to: retired, type: "related", reason: "x" },
         "Both concepts must be active.",
       ],
       [
         "a relation of no type",
-        crew(),
+        studio(),
         { action: "relate", from: inbox, to: failure, reason: "x" },
         "relate needs type: related (concepts), or contradicts, supersedes or duplicates (findings).",
       ],
       [
         "a use of a revision that does not exist",
-        crew("task-b"),
+        studio("task-b"),
         { action: "use", id: finding, revision: 9, purpose: "Sized the retry." },
         `${finding} has no revision 9.`,
       ],
       [
         "an action the owner does not take",
-        crew(),
+        studio(),
         { action: "delete" as RecordInput["action"], id: inbox },
         "action must be publish, revise, assess, relate, retire, retire_many or use.",
       ],
       [
         "an observation with no evidence",
-        crew(),
+        studio(),
         publishFinding({ basis: "observation", about: [inbox] }),
         "An observation cites its evidence: pass sources (a task's report, a quotation, or a short article excerpt).",
       ],
       [
         "more sources than one write keeps",
-        crew(),
+        studio(),
         publishFinding({
           about: [inbox],
           sources: Array.from({ length: 7 }, (_, index) => ({
@@ -382,7 +382,7 @@ describe("a refused write", () => {
       ],
       [
         "an article that is not a web link",
-        crew(),
+        studio(),
         {
           action: "publish",
           kind: "concept",
@@ -394,7 +394,7 @@ describe("a refused write", () => {
       ],
       [
         "a concept linking to itself",
-        crew(),
+        studio(),
         {
           action: "revise",
           id: inbox,
@@ -405,31 +405,31 @@ describe("a refused write", () => {
       ],
       [
         "an assessment of a concept",
-        crew("task-b"),
+        studio("task-b"),
         { action: "assess", id: inbox, verdict: "supports", method: "m", conditions: "c" },
         "assess takes a finding; revise a concept instead.",
       ],
       [
         "an assessment of a retired finding",
-        crew("task-b"),
+        studio("task-b"),
         { action: "assess", id: withdrawn, verdict: "supports", method: "m", conditions: "c" },
         `${withdrawn} is retired.`,
       ],
       [
         "an entry related to itself",
-        crew(),
+        studio(),
         { action: "relate", from: finding, to: finding, type: "duplicates", reason: "x" },
         "An entry cannot relate to itself.",
       ],
       [
         "a retired finding contradicting another",
-        crew(),
+        studio(),
         { action: "relate", from: withdrawn, to: finding, type: "contradicts", reason: "x" },
         `${withdrawn} is retired.`,
       ],
       [
         "retiring an entry twice",
-        CAPTAIN,
+        PERSON,
         { action: "retire", id: retired, expectedRevision: 2, reason: "Asked." },
         `${retired} is already retired.`,
       ],
@@ -452,8 +452,13 @@ describe("a refused write", () => {
     const f = await fixture();
     const { inbox, failure } = f.ids;
     const [first, second] = await Promise.all([
-      f.record(crew(), { action: "revise", id: inbox, expectedRevision: 1, explanation: "First." }),
-      f.record(crew(), {
+      f.record(studio(), {
+        action: "revise",
+        id: inbox,
+        expectedRevision: 1,
+        explanation: "First.",
+      }),
+      f.record(studio(), {
         action: "revise",
         id: inbox,
         expectedRevision: 1,
@@ -467,13 +472,13 @@ describe("a refused write", () => {
       ids: [],
     });
     const [revised, retired] = await Promise.all([
-      f.record(crew(), {
+      f.record(studio(), {
         action: "revise",
         id: failure,
         expectedRevision: 1,
         explanation: "Newer.",
       }),
-      f.record(CAPTAIN, { action: "retire", id: failure, expectedRevision: 1, reason: "Asked." }),
+      f.record(PERSON, { action: "retire", id: failure, expectedRevision: 1, reason: "Asked." }),
     ]);
     expect(revised.committed).toBe(true);
     expect(retired).toEqual({
@@ -481,26 +486,26 @@ describe("a refused write", () => {
       committed: false,
       ids: [],
     });
-    expect(f.service.get(CAPTAIN, failure).summary).toMatchObject({ revision: 2, retired: false });
+    expect(f.service.get(PERSON, failure).summary).toMatchObject({ revision: 2, retired: false });
   });
 
   it("refuses a read of a scope the reader does not read, in words for who asks", async () => {
     const f = await fixture();
-    expect(() => f.service.search(crew(), { query: "inbox", scope: ALPHA.id })).toThrow(
+    expect(() => f.service.search(studio(), { query: "inbox", scope: ALPHA.id })).toThrow(
       new KnowledgeRefusal("You read the user's factual knowledge. Leave scope out."),
     );
-    expect(() => f.service.search(CAPTAIN, { query: "inbox", scope: "repo-x" })).toThrow(
+    expect(() => f.service.search(PERSON, { query: "inbox", scope: "repo-x" })).toThrow(
       new KnowledgeRefusal(
-        'Unknown scope "repo-x". Use captain or a repo_id from the context block.',
+        'Unknown scope "repo-x". Use person or a repo_id from the context block.',
       ),
     );
-    expect(() => f.service.search(crew(), { query: "  " })).toThrow(
+    expect(() => f.service.search(studio(), { query: "  " })).toThrow(
       new KnowledgeRefusal(
         "Give a few words to search for: a name, an alias, or what the entry says.",
       ),
     );
     expect(
-      f.service.search(crew(), { query: "inbox", scope: " captain " }).hits.map((hit) => hit.id),
+      f.service.search(studio(), { query: "inbox", scope: " person " }).hits.map((hit) => hit.id),
     ).toEqual([f.ids.inbox]);
   });
 });

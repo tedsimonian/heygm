@@ -1,6 +1,6 @@
 # A task's machines count in the memory-pressure wake
 
-INF-14672, from finding 2 of the nightly session audit, which the captain chose to start: a Linux container or virtual machine a task started now counts as that task's memory in the resource-pressure facts, when that task's folder, registered stop or name ties it (docs/helper.md, "A task's machines").
+From finding 2 of the nightly session audit, which the person chose to start: a Linux container or virtual machine a task started now counts as that task's memory in the resource-pressure facts, when that task's folder, registered stop or name ties it (docs/work-mode.md, "A task's machines").
 Its one home is the resource-pressure wake, whose sentence on attribution said task use came only from known process trees, which was no longer true.
 
 Altered served sentence, in the resource-pressure wake (renderWake), which the prompt-budget readings do not include:

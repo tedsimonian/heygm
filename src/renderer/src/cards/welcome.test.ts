@@ -37,13 +37,13 @@ function drawn(element: Element): boolean {
   return true;
 }
 
-/** Independent oracle for the approved copy (FI3-1164), read off the real card document. */
+/** Independent oracle for the approved copy, read off the real card document. */
 describe("approved welcome document", () => {
   it.each(["dark", "light"] as const)(
     "pins its title, words, labels and starters in %s",
     (theme) => {
       const document = welcome(theme, { script: true });
-      // Captain, INF-417: the first screen already welcomes, so this card is titled How we work.
+      // Person, an earlier task: the first screen already welcomes, so this card is titled How we work.
       expect(WELCOME_TITLE).toBe("How we work");
       expect(WELCOME_WORDS).toEqual({
         box: "Type what you want done in the message box under this card.",
@@ -60,10 +60,10 @@ describe("approved welcome document", () => {
       expect(WELCOME_STARTERS_LEAD).toBe("To begin, press one and finish the sentence:");
       // Each starter is a button whose press carries its words to the message box.
       const starters = DomUtils.findAll(
-        (node) => node.name === "button" && node.attribs["data-inf-draft"] !== undefined,
+        (node) => node.name === "button" && node.attribs["data-gm-draft"] !== undefined,
         document.children,
       );
-      expect(starters.map((button) => [words(button), button.attribs["data-inf-draft"]])).toEqual([
+      expect(starters.map((button) => [words(button), button.attribs["data-gm-draft"]])).toEqual([
         ["Clone a project", "Clone the project at "],
         ["Start a new project", "Start a new project called "],
         ["Work in a folder on my computer", "Work in the folder "],
@@ -105,9 +105,9 @@ describe("approved welcome document", () => {
       document.children,
     );
     const shown = parts.filter(drawn).map((node) => node.attribs["data-part"]);
-    // The card covers the Firstmate, as the window shows it: every other part
-    // is drawn, the live crewmate beside the card's corner too (INF-5609).
-    expect(shown).toEqual(["box", "words", "card", "activity", "tasks", "crewmate"]);
+    // The card covers the GM, as the window shows it: every other part
+    // is drawn, the live helper beside the card's corner too.
+    expect(shown).toEqual(["box", "words", "card", "activity", "tasks", "helper"]);
     const text = parts.filter(drawn).map(words).join(" ");
     for (const said of [
       WELCOME_WORDS.box,
@@ -125,7 +125,7 @@ describe("approved welcome document", () => {
     expect(steps.some(drawn)).toBe(false);
     // The starters are the frame bridge's, not the script's: they stay.
     const starters = DomUtils.findAll(
-      (node) => node.attribs["data-inf-draft"] !== undefined,
+      (node) => node.attribs["data-gm-draft"] !== undefined,
       document.children,
     );
     expect(starters.filter(drawn)).toHaveLength(3);
@@ -133,7 +133,7 @@ describe("approved welcome document", () => {
 
   it("keeps the legacy welcome note shape for saved welcome card tests, without a dead answer field", () => {
     expect(WELCOME_NOTE.title).toBe("How we work");
-    expect(WELCOME_NOTE.body).toContain('data-inf-app-body="welcome"');
+    expect(WELCOME_NOTE.body).toContain('data-gm-app-body="welcome"');
     expect("answer" in WELCOME_NOTE).toBe(false);
   });
 
@@ -144,7 +144,7 @@ describe("approved welcome document", () => {
   });
 });
 
-// The approved plan (INF-3674, piece 3): the welcome the record keeps in
+// The approved plan: the welcome the record keeps in
 // English is drawn again in the window's language, its title too.
 describe("the welcome in another language", () => {
   afterEach(() => setCurrentLanguage("en"));
@@ -168,7 +168,7 @@ describe("the welcome in another language", () => {
 });
 
 // Source: the start screen the person approved in place of the four starters (docs/first-launch.md, "The first game").
-describe("the first game's start, as the first mate is told of it", () => {
+describe("the first game's start, as the GM is told of it", () => {
   it("holds the heading, each way to start, and what sending words asks", () => {
     expect(STAGE_GREETING_TITLE).toBe("What game shall we make?");
     for (const words of [
@@ -182,7 +182,7 @@ describe("the first game's start, as the first mate is told of it", () => {
     expect(STAGE_GREETING_ANSWER).not.toMatch(/<(svg|script|button)/);
   });
 
-  it("stays English for the first mate in a window that speaks another language", () => {
+  it("stays English for the GM in a window that speaks another language", () => {
     setCurrentLanguage("de");
     expect(STAGE_GREETING_TITLE).not.toBe(m.gameNewTitle());
     setCurrentLanguage("en");

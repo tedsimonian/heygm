@@ -36,7 +36,7 @@ import {
 import { MOVED_AWAY_DIR } from "./record";
 
 /**
- * INF-13043 (INF-13035's approved plan, part 2): a first mate a move put
+ * An earlier task (an approved plan, part 2): a GM a move put
  * beside its own computer's work service, before moves took that work
  * over, takes it over at its start, before its record opens. Real folders,
  * real git and a real record database; the service manager is stood in, and
@@ -116,7 +116,7 @@ function filesOf(root: string): string[] {
   return listing(root).filter((line) => !line.includes(JOIN_FAILED_FILE));
 }
 
-describe("a first mate joining the work service beside it at its start", () => {
+describe("a GM joining the work service beside it at its start", () => {
   it(
     "stops the service, takes its sign-ins and tasks over and sets its start aside",
     async () => {
@@ -132,7 +132,7 @@ describe("a first mate joining the work service beside it at its start", () => {
       expect(record?.deviceId ?? null).toBeNull();
       expect(record?.worktreeDir).toBe(at.copy);
       expect(record?.sessionFile).toBe(
-        join(at.homeData, "crewmates", "t1", "sessions", "conv-1.jsonl"),
+        join(at.homeData, "helpers", "t1", "sessions", "conv-1.jsonl"),
       );
       expect(record?.accountId).toBe("own-claude");
       expect(await reading(at.copy)).toEqual(before);
@@ -154,13 +154,13 @@ describe("a first mate joining the work service beside it at its start", () => {
     TIMEOUT_MS,
   );
 
-  // Outside report #2391: after an update joined the service beside the first mate, the jobs its
+  // Outside report #2391: after an update joined the service beside the GM, the jobs its
   // person had asked to keep failed, and Settings could neither check nor remove them.
   it(
     "keeps each job the service was asked to keep in its folder, checked and removed on this computer",
     async () => {
       const at = await world();
-      const jobs = keptJobsAt(join(at.homeData, "crewmates"));
+      const jobs = keptJobsAt(join(at.homeData, "helpers"));
       const folders = ["t8", "t9"].map((task) => {
         const folder = join(at.workDir, "kept", `${task}-s1`);
         mkdirSync(folder, { recursive: true });
@@ -178,7 +178,7 @@ describe("a first mate joining the work service beside it at its start", () => {
       expect(await join_(at)).toBe("joined");
 
       expect(folders.map((folder) => existsSync(join(folder, "job.sh")))).toEqual([true, true]);
-      const after = keptJobsAt(join(at.homeData, "crewmates"));
+      const after = keptJobsAt(join(at.homeData, "helpers"));
       const kept = new KeptRunning({
         jobs: after,
         work: {
@@ -254,7 +254,7 @@ describe("a first mate joining the work service beside it at its start", () => {
             chmodSync(databaseCopy, 0o000);
             throw new Error("cut here");
           }
-          if (step.kind === "kept" && step.path.endsWith("firstmate.db")) databaseCopy = step.copy;
+          if (step.kind === "kept" && step.path.endsWith("gm.db")) databaseCopy = step.copy;
         },
       });
 
@@ -460,7 +460,7 @@ describe("a first mate joining the work service beside it at its start", () => {
 /**
  * Formal verification, bounded check. Rule: a join cut short at any step,
  * by a failure or by the app ending there and starting again, and taken
- * back leaves every file of the first mate's data folder and the service's
+ * back leaves every file of the GM's data folder and the service's
  * work folder as it was, the record's database and device list included,
  * and starts the service again.
  */

@@ -11,10 +11,10 @@ import { z } from "zod";
  * holds no window state, so the phone's page bundles it alone.
  */
 
-/** The id a panel's frame changes a setting through (`inf.action`). */
+/** The id a panel's frame changes a setting through (`gm.action`). */
 export const PANEL_SETTINGS_ACTION = "settings.change";
 
-/** What `inf:plugins:settings:change` needs from the page's host. */
+/** What `gm:plugins:settings:change` needs from the page's host. */
 export type SettingChanger = (
   extensionId: string,
   action: string,
@@ -27,7 +27,7 @@ const changeSchema = z.strictObject({
 });
 
 /**
- * `PanelProps.settings` for one page of `panel`. `gate` says the captain's
+ * `PanelProps.settings` for one page of `panel`. `gate` says the person's
  * own click, key or tap is on this page now; without it the change writes
  * nothing and `change` is never called.
  */

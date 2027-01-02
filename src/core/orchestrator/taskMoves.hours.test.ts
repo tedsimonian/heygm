@@ -1,7 +1,7 @@
 import { HERE } from "@shared/deviceNames";
 import { describe, expect, it, vi } from "vitest";
 import { computerMoveHome, MINI, REAL_GIT_WAIT } from "../../../tests/helpers/computerMoveHome";
-import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
+import { fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -9,14 +9,14 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// INF-14681, the captain's answer 3 on INF-14670's plan ("Move at its
+// The person's answer 3 on a plan ("Move at its
 // turn's end; pause if no computer may take it"), read from a computer's own
-// work hours since INF-16603's plan: a move the app asks for the hours says
+// work hours since a plan: a move the app asks for the hours says
 // so in Activity and keeps its quarter hour where it lands; a move the
-// captain asks names the computer, so the hours stop.
-describe("a move a computer's work hours ask (INF-14681, real git)", {
+// person asks names the computer, so the hours stop.
+describe("a move a computer's work hours ask (HGM-14681, real git)", {
   timeout: 10_000,
 }, () => {
   const { startedHere } = computerMoveHome();
@@ -30,14 +30,14 @@ describe("a move a computer's work hours ask (INF-14681, real git)", {
     const asked = await h.supervisor.moves.requestComputerMove(
       h.taskId,
       MINI,
-      "firstmate",
+      "gm",
       [],
       false,
       undefined,
       { workHours: true },
     );
     expect(asked.ok).toBe(true);
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(() => {
       expect(h.tasks.get(h.taskId)?.deviceId).toBe(MINI);
       expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined();
@@ -57,22 +57,22 @@ describe("a move a computer's work hours ask (INF-14681, real git)", {
     await h.supervisor.disposeAll();
   });
 
-  // The captain's answer on the review of INF-14681: "Cancel keeps it
+  // The person's answer on the review of an earlier task: "Cancel keeps it
   // there; the hours never move or pause it again".
-  it("keeps a task whose hours move the captain cancels where it is until it closes", async () => {
+  it("keeps a task whose hours move the person cancels where it is until it closes", async () => {
     const h = await startedHere();
     h.tasks.placement.setHoursWatch(h.taskId, { moved: 1 });
     const asked = await h.supervisor.moves.requestComputerMove(
       h.taskId,
       MINI,
-      "firstmate",
+      "gm",
       [],
       false,
       undefined,
       { workHours: true },
     );
     expect(asked.ok).toBe(true);
-    expect((await h.supervisor.moves.cancelComputerMove(h.taskId, "captain")).ok).toBe(true);
+    expect((await h.supervisor.moves.cancelComputerMove(h.taskId, "person")).ok).toBe(true);
     const record = h.tasks.get(h.taskId);
     expect(record?.shape?.computer_move).toBeUndefined();
     // As Start now does, so the next look at the closed hours leaves it.
@@ -83,11 +83,11 @@ describe("a move a computer's work hours ask (INF-14681, real git)", {
     await h.supervisor.disposeAll();
   });
 
-  it("drops what the hours kept of a task the captain moves", async () => {
+  it("drops what the hours kept of a task the person moves", async () => {
     const h = await startedHere();
     h.tasks.placement.setHoursWatch(h.taskId, { moved: 1 });
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
-    h.crewmate.finishPrompt();
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
+    h.helper.finishPrompt();
     await vi.waitFor(() => {
       expect(h.tasks.get(h.taskId)?.deviceId).toBe(MINI);
       expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined();

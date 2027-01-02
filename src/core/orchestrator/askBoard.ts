@@ -19,7 +19,7 @@ import type { AskEnding } from "./askEnding";
 
 /**
  * The least time between two builds of the answer: the board moves many
- * times a second while the crew works, and every board push re-reads Your
+ * times a second while the studio works, and every board push re-reads Your
  * asks. A read inside it gets the last answer, and one build after it
  * catches up, announced with `task_asks` when it says something new.
  */
@@ -71,7 +71,7 @@ const isMerge = (record: Pick<TaskRecord, "closedReason">) =>
 
 /**
  * Your asks (docs/task-board.md, "Your asks"): each followed message of the
- * captain's, newest first, whose own work - the open work list's rule
+ * person's, newest first, whose own work - the open work list's rule
  * (`AskEnding.ownWork`), tied tasks left out - holds a task the board
  * lists, at most `ASKS_LISTED`. A message stays until `ASK_KEEP_MS` after
  * all of that work is closed and in effect, so merged work whose change is

@@ -3,7 +3,7 @@ package com.heygm.kit
 import kotlin.math.max
 
 /**
- * INF-2928 piece 3: the Mac's moves on one task, as its task board offers them on a tile's menu and its Tasks panel on a
+ * The Mac's moves on one task, as its task board offers them on a tile's menu and its Tasks panel on a
  * row at rest - `boardMenuOf`, `boardMoveOf`, `dropAskOf` (src/panels/now/boardMoves.ts), `rowStartOf` and
  * `rowControlsOf` (src/panels/now/rows.ts) - and the long press that offers both. Every move is one the record's own rule
  * allows (the row's `moves`), the host checks it again when it runs, and an entry that cannot run keeps the Mac's reason.
@@ -75,12 +75,12 @@ object PhoneRowMoves {
     private fun cardOnly(task: PhoneTask): Boolean = task.key.isEmpty() && task.minimizedCardId != null
     private val openEntry: Entry get() = Entry(Entry.ID.open, openLabel, null, false, false, null)
 
-    /** INF-3127: Pin keeps the task at the top of Tasks, whatever its state; Unpin lists it under its state again. */
+    /** Pin keeps the task at the top of Tasks, whatever its state; Unpin lists it under its state again. */
     private fun pinEntry(pinned: Boolean): Entry =
         if (pinned) Entry(Entry.ID.pin, PhoneRowMoveWords.unpin, PhoneRowMoveWords.unpinDetail, false, false, null)
         else Entry(Entry.ID.pin, PhoneRowMoveWords.pin, PhoneRowMoveWords.pinDetail, false, false, null)
 
-    /** "INF-3", "INF-3 and INF-4", "INF-3, INF-4 and INF-5". */
+    /** "HGM-3", "HGM-3 and HGM-4", "HGM-3, HGM-4 and HGM-5". */
     internal fun keyList(keys: List<String>): String {
         if (keys.size <= 1) return keys.firstOrNull() ?: PhoneMessages.phoneRowMoveAnotherTask()
         return PhoneMessages.phoneRowMoveKeyList(last = keys.last(), rest = keys.dropLast(1).joinToString(", "))
@@ -229,7 +229,7 @@ object PhoneRowMoves {
             items += Item.entry(Entry(Entry.ID.start, PhoneRowMoveWords.startNow, refusal(start) ?: PhoneMessages.phoneRowMoveStartDetail(),
                 refusal(start) != null, false, Target.working))
         }
-        // INF-3127: after the moves, as on the Mac, so a move stays where it was in the menu.
+        // After the moves, as on the Mac, so a move stays where it was in the menu.
         items += Item.entry(pinEntry(task.pinnedAt != null))
         val drop = move(task, lane, Target.drop)
         items += Item.separator

@@ -1,7 +1,7 @@
 import HeyGMKit
 import SwiftUI
 
-/// Settings → Runbooks on the phone: the crew's guidance, built in, the person's own and each project's own, each with
+/// Settings → Runbooks on the phone: the studio's guidance, built in, the person's own and each project's own, each with
 /// the computer's own switch, and Apply beside a project runbook's waiting change. Writing a runbook and opening its
 /// folder need the computer and stay there.
 struct PhoneRunbooksView: View {

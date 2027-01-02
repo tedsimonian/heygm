@@ -15,7 +15,7 @@ const TOKEN = {
 const DB = { name: "DB_PASSWORD", value: "av_invented_phone_bring_database" };
 const KEPT_BEFORE = "av_invented_phone_bring_kept_before";
 const READ = { name: "API_KEY", value: "env_invented_phone_bring_read" };
-/** What the stand-in vault prints once it gets the kept unlock key (INF-7282's plan, part 2). */
+/** What the stand-in vault prints once it gets the kept unlock key (a plan, part 2). */
 const LOGIN = { name: "login", as: "Vault login", value: "vault_invented_phone_bring_login" };
 const MARKERS = [TOKEN.value, DB.value, KEPT_BEFORE, READ.value, LOGIN.value].flatMap((value) => [
   value,
@@ -23,7 +23,7 @@ const MARKERS = [TOKEN.value, DB.value, KEPT_BEFORE, READ.value, LOGIN.value].fl
 ]);
 
 /**
- * INF-7282's approved plan, part 1 (the captain: "let's plan how to allow phone to approve this"): the computer's side
+ * An approved plan, part 1 (the person: "let's plan how to allow phone to approve this"): the computer's side
  * of the phone's bring part (ios/HeyGM/HeyGMUITests/PhoneJourney+CardsSecretBring.swift). The home's task
  * asks the real SecretBrings to bring two names from a stand-in tool that prints invented values as `/usr/bin/env -0`
  * does, the second already kept so its row arrives unticked, and to read a .env file that names nothing until Read it.
@@ -65,7 +65,7 @@ function phoneSecretBringControls(core: Core, task: string, root: string) {
   const folder = join(root, "bring-project");
   const brings = () => core.services.secretBrings.commandFor(task);
   const cards = async () =>
-    (await core.dispatch("inf:cards:list", [])).filter((card) =>
+    (await core.dispatch("gm:cards:list", [])).filter((card) =>
       card.id.startsWith(bringCardId(task, "")),
     );
   /** The ids of the buttons the phone names its choices by: Bring into Secrets or Read it, and Don't bring. */
@@ -87,7 +87,7 @@ function phoneSecretBringControls(core: Core, task: string, root: string) {
         `#!/bin/sh\nprintf 'PATH=/usr/bin\\0${TOKEN.name}=${TOKEN.value}\\0${DB.name}=${DB.value}\\0'\n`,
       );
       chmodSync(tool, 0o755);
-      // As the captain kept it in Settings → Secrets earlier.
+      // As the person kept it in Settings → Secrets earlier.
       await core.services.secrets.put({
         label: DB.name,
         environment: "",
@@ -135,7 +135,7 @@ function phoneSecretBringControls(core: Core, task: string, root: string) {
       };
     },
     /**
-     * INF-7282's plan, part 2: a bring whose stand-in vault needs the kept calendar token (`phoneHome`'s
+     * A plan, part 2: a bring whose stand-in vault needs the kept calendar token (`phoneHome`'s
      * secrets-setup) as its unlock key before it prints the login, so its Bring is approved where it is pressed.
      * Each call is a new bring; the vault notes each run beside itself.
      */

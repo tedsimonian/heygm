@@ -2,7 +2,7 @@ import type { CatalogModelView } from "@shared/quota";
 import { describe, expect, it } from "vitest";
 import { route, type SlottedRef } from "./routingEngine";
 
-// INF-9161, the captain's near-floor answer: a review leaves every other
+// The person's near-floor answer: a review leaves every other
 // provider's model at 10% or less, or on credits, when a model of its
 // builder's provider at the same level is above 10%. Otherwise the reviewer
 // still goes to another provider, as before.
@@ -53,7 +53,7 @@ function review(models: [typeof CLAUDE, ReadingName][]) {
   });
 }
 
-describe("route - a review leaves a nearly spent provider (INF-9161)", () => {
+describe("route - a review leaves a nearly spent provider", () => {
   it("keeps the recorded review on Claude at 80% over Sol at 4%, and says so", () => {
     const decision = review([
       [CLAUDE, "room"],
@@ -108,7 +108,7 @@ describe("route - a review leaves a nearly spent provider (INF-9161)", () => {
 /**
  * Bounded check (docs/routing.md, "Choosing a model"): every reading of one
  * or two builder-provider models and one or two other providers' models at a
- * level, run on route() itself. The rules, from INF-9161's approved plan:
+ * level, run on route() itself. The rules, from an approved plan:
  * 1. a review never starts on another provider's model at or below the
  *    floor (or on credits) while a builder-provider model at that level is
  *    above it;

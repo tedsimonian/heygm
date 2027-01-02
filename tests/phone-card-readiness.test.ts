@@ -2,7 +2,7 @@ import { expect, test, vi } from "vitest";
 import { startPhoneHome } from "./helpers/phoneHome";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-7136: the phone check's cards-merge part (PhoneJourney+CardsMerge.swift, verifyCardReadiness) waits for the
+// The phone check's cards-merge part (PhoneJourney+CardsMerge.swift, verifyCardReadiness) waits for the
 // card the test home holds to reach the phone's stage each time the home releases it. A host revision keeps an open
 // card's hold (`CardService.put`), so the home lifts the hold as the app does; this reads that release over the
 // published contract on every change, where the part itself runs only on a phone Mac.
@@ -31,12 +31,12 @@ test("the stand-in Mac's held card reaches the phone's stage each time the home 
         minimized?: boolean;
       };
       const cards = async () => {
-        const answer = await ask("inf:cards:list", []);
+        const answer = await ask("gm:cards:list", []);
         expect(answer.ok, JSON.stringify(answer)).toBe(true);
         return answer.value as WireCard[];
       };
       // The phone's stage, as `ReadOnlySession.stack` reads the list: a card waiting on its author stays off it unless
-      // the captain's reply holds it, and a card put aside stays off it.
+      // the person's reply holds it, and a card put aside stays off it.
       const stage = async () =>
         (await cards()).filter(
           (card) =>
@@ -44,7 +44,7 @@ test("the stand-in Mac's held card reaches the phone's stage each time the home 
         );
       expect((await stage()).map((card) => card.title)).toEqual([ready]);
       const witness = (await cards()).find((card) => card.title === ready);
-      expect(await ask("inf:cards:minimize", [witness?.id, true])).toMatchObject({ ok: true });
+      expect(await ask("gm:cards:minimize", [witness?.id, true])).toMatchObject({ ok: true });
       expect(await stage()).toEqual([]);
 
       await post("release-held-card");

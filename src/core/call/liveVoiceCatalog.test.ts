@@ -19,7 +19,7 @@ import type { LiveVoiceKeys } from "./liveVoiceKeys";
 import { LiveVoiceModels, type VoiceAccount } from "./liveVoiceModels";
 
 /**
- * INF-16350, from the captain's words: "the selection UX doesn't even tell
+ * From the person's words: "the selection UX doesn't even tell
  * them what providers we can work with, so it's a dead end." Live voice lists
  * every provider, and one that offers nothing says why from the sign-ins and
  * keys this computer keeps, as AccountVault lists them, saved Amazon Bedrock
@@ -508,12 +508,12 @@ describe("every combination of sign-ins", () => {
                 );
                 const view = home.view();
                 expect(
-                  olderView.safeParse(liveVoiceCatalogFor("inf:settings:live-voice", view, BEFORE))
+                  olderView.safeParse(liveVoiceCatalogFor("gm:settings:live-voice", view, BEFORE))
                     .success,
                   named,
                 ).toBe(true);
                 expect(
-                  liveVoiceCatalogFor("inf:settings:live-voice", view, [
+                  liveVoiceCatalogFor("gm:settings:live-voice", view, [
                     ...BEFORE,
                     "live-voice-catalog",
                   ]),

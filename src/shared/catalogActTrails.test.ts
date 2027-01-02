@@ -54,7 +54,7 @@ function tagCheck(running: boolean): TagCheckView {
   };
 }
 
-// #1325 and the four leads INF-13119's sweep found: each of these lines once read keys the
+// #1325 and the four leads an earlier task's sweep found: each of these lines once read keys the
 // generic trail tail never gave it, so its Activity line said undefined or the wrong act.
 describe("the Activity line a catalog act leaves", () => {
   it("names the integration a check changed, and writes none when the check changed nothing", () => {
@@ -64,7 +64,7 @@ describe("the Activity line a catalog act leaves", () => {
     expect(lineOf("integration-check", ["mcp-notes"], notesView("ok"), notesView("ok"))).toBeNull();
   });
 
-  it("says which switch the captain turned, and writes none for a refused or unchanged one", () => {
+  it("says which switch the person turned, and writes none for a refused or unchanged one", () => {
     expect(
       lineOf("device-ability", ["dev-linux", "work", false], { ok: true }, linuxPc(true)),
     ).toBe("turned off Can take work");
@@ -105,7 +105,7 @@ describe("the Activity line a catalog act leaves", () => {
     ).toBe("Started checking a project's tasks for tags");
   });
 
-  it("names the account and state of an allowance reader offer the first mate kept", () => {
+  it("names the account and state of an allowance reader offer the GM kept", () => {
     expect(lineOf("allowance-reader-offer", ["claude/work", "declined"], { ok: true }, {})).toBe(
       "kept the allowance reader offer for claude/work as declined",
     );

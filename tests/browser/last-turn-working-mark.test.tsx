@@ -8,10 +8,10 @@ import { freshHome, subscribed } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * Intent: the captain's report on the strip above the message box, "lack of
- * spacing to the right of the first mate mark is a UI bug" (docs/composer.md,
- * "The last turn", "Working"). Fixture: a line typed under a crewmate's card,
- * as long as the one in the captain's picture, while the first mate works on
+ * Intent: the person's report on the strip above the message box, "lack of
+ * spacing to the right of the GM mark is a UI bug" (docs/composer.md,
+ * "The last turn", "Working"). Fixture: a line typed under a helper's card,
+ * as long as the one in the person's picture, while the GM works on
  * it. Failure: the card's icon against the spinning mark once the card's name
  * and the words fill the row, in either reading direction.
  */
@@ -29,7 +29,7 @@ const ROUND: ConversationRound = {
     id: "card-backup-report",
     title: TITLE,
     presentation: "decision",
-    taskKey: "INF-12",
+    taskKey: "HGM-12",
   },
   you: "did we know how long last week's backup took without our new cache folder, and was the disk already this full?",
   answer: null,
@@ -54,9 +54,9 @@ function markRoom(): number {
 
 test("the working mark stands clear of the card's icon from a wide window to the smallest, in both reading directions", async () => {
   const home = subscribed(freshHome());
-  const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = home["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const bridge = fakeBridge(home);
-  bridge.answer("inf:conversation:thread", (request?: ConversationPageRequest) => ({
+  bridge.answer("gm:conversation:thread", (request?: ConversationPageRequest) => ({
     rounds: [ROUND].slice(0, request?.limit),
     more: false,
   }));
@@ -64,13 +64,13 @@ test("the working mark stands clear of the card's icon from a wide window to the
   await openWindow(bridge);
   // The window hears events only once it has drawn, so the row comes first.
   await expect.poll(() => document.querySelector("[data-last-turn-card]")?.textContent).toBe(TITLE);
-  bridge.push("inf:event", { type: "firstmate_state", busy: true });
+  bridge.push("gm:event", { type: "gm_state", busy: true });
 
   for (const [language, direction] of [
     ["en", "ltr"],
     ["ar", "rtl"],
   ] as const) {
-    bridge.push("inf:shell:preferences", {
+    bridge.push("gm:shell:preferences", {
       ...prefs,
       appearance: { ...prefs.appearance, language },
     });

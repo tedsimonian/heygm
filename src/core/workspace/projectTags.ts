@@ -156,7 +156,7 @@ export async function holds(
  * Which of `tips` hold `commit` in their history, a tip holding itself, from
  * one `git rev-list --ancestry-path` over them all instead of a
  * `merge-base --is-ancestor` for each: a look that met a new merge or tag
- * asked git once per tag, thousands of processes at a start (INF-15439).
+ * asked git once per tag, thousands of processes at a start.
  * Undefined when the folder's history is not complete, where a missing
  * parent hides a path, or when git fails: then only `holds` answers. Every
  * commit must be one the folder holds.

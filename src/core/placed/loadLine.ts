@@ -82,7 +82,7 @@ export { KEPT_PLACE_MS, MOVED_PLACE_MS } from "./loadPlaces";
  * Admission saves `running` before any wrapper hears it, and a wrapper that
  * never asks again, such as one behind a command channel that stopped
  * answering, would otherwise reserve its declaration for as long as its group
- * lives (INF-9225: four processors for 55 minutes). A working wrapper collects
+ * lives (four processors for 55 minutes). A working wrapper collects
  * within one claim: it asks every two seconds, and a claim ends within the
  * channel's one-minute bound. In memory only.
  */
@@ -259,7 +259,7 @@ export class LoadLine {
    * When each hold's wrapper last asked, on this host lifetime's clock. Its group was alive
    * then, so a process table whose reading began earlier proves nothing about its end: the
    * sampler hands the line a table only after reading folders and memory, so a wrapper can
-   * start, ask and be admitted between that table's read and its arrival (INF-12524).
+   * start, ask and be admitted between that table's read and its arrival.
    */
   private readonly asked = new Map<string, number>();
   private blocked: string | undefined;
@@ -329,7 +329,7 @@ export class LoadLine {
        * home finds it with one read however many tasks wait: a line whose place
        * moves has every held claim ask again in one turn, and asking for each
        * waiting task on each of them held the main thread for up to 618 ms
-       * with a hundred claims held (INF-17248).
+       * with a hundred claims held.
        */
       moving?: () => ReadonlySet<string>;
       /**
@@ -356,17 +356,17 @@ export class LoadLine {
       /** Sends a cancelled run's whole group a signal (`stopLoadGroup`). */
       stopGroup?: (group: number, signal: "SIGTERM" | "SIGKILL") => void;
       /**
-       * Where task programs run under the crew's memory ceiling, in groups on
-       * Linux or the crew job on Windows, that ceiling (`startCrewWatch`): the
+       * Where task programs run under the studio's memory ceiling, in groups on
+       * Linux or the studio job on Windows, that ceiling (`startStudioWatch`): the
        * system holds every task program under it, so without a recorded
        * override the line never reserves past it.
        */
-      crewCeiling?: () => number | undefined;
+      studioCeiling?: () => number | undefined;
       /**
        * What the system did to task programs at the ceiling, which the line's
-       * answers carry (`CrewMemory.reading`, `WindowsCrew.reading`).
+       * answers carry (`StudioMemory.reading`, `WindowsStudio.reading`).
        */
-      crew?: () => LoadSnapshot["crew"];
+      studio?: () => LoadSnapshot["studio"];
       /** The programs a Mac's app stopped for opening a device (`CaptureWatch.reading`), which its answers carry. */
       captureStops?: () => LoadSnapshot["captureStops"];
     },
@@ -574,7 +574,7 @@ export class LoadLine {
             return !leader || leader.group !== held.pid || leader.started === held.started;
           }),
         );
-        // A waiter whose caller ended would start a run nobody reads (INF-2570).
+        // A waiter whose caller ended would start a run nobody reads.
         const orphaned = this.held.filter((held) => callerGone(held, byPid));
         for (const held of orphaned) this.left.set(`${held.pid}:${held.started}`, CALLER_GONE);
         if (orphaned.length)
@@ -787,15 +787,15 @@ export class LoadLine {
           ...age(held),
         };
       }),
-      ...this.crewReading(),
+      ...this.studioReading(),
       ...(this.scheduled() ? {} : { scheduler: "off" as const }),
     };
   }
 
-  private crewReading(): Pick<LoadSnapshot, "crew" | "captureStops"> {
-    const crew = this.options.crew?.();
+  private studioReading(): Pick<LoadSnapshot, "studio" | "captureStops"> {
+    const studio = this.options.studio?.();
     const captureStops = this.options.captureStops?.();
-    return { ...(crew ? { crew } : {}), ...(captureStops?.length ? { captureStops } : {}) };
+    return { ...(studio ? { studio } : {}), ...(captureStops?.length ? { captureStops } : {}) };
   }
 
   /** Stop observing only. Existing groups and their saved holds are untouched. */
@@ -812,7 +812,7 @@ export class LoadLine {
    * Every held claim told in one round reads one snapshot, made at the first read:
    * telling a claim changes nothing in the line, and each making its own read
    * re-read every task's priority once per claim, tens of milliseconds a pass
-   * with a hundred claims held (INF-16412).
+   * with a hundred claims held.
    */
   private notify(): void {
     if (this.listeners.size === 0) return;
@@ -904,11 +904,11 @@ export class LoadLine {
 
   /**
    * The most memory one run can ever get here: installed less the margin, from a
-   * fresh reading, and never past the crew's ceiling where there is one.
+   * fresh reading, and never past the studio's ceiling where there is one.
    */
   private most(): number | undefined {
     const installed = this.empty()?.memoryBytes;
-    const ceiling = this.options.crewCeiling?.();
+    const ceiling = this.options.studioCeiling?.();
     return installed === undefined || ceiling === undefined
       ? installed
       : Math.min(installed, ceiling);
@@ -999,7 +999,7 @@ export class LoadLine {
         // covered by a complete post-verification interval retain a CPU charge.
         if (!this.covered.has(held.id)) remaining.cpu -= held.demand.cpu;
         // The memory reading already lacks a running group's resident memory: add
-        // it back, then reserve the larger of declared and resident once (INF-2165).
+        // it back, then reserve the larger of declared and resident once.
         // An unmeasured group reserves its declaration with nothing added back.
         const resident = this.measuredMemory.get(held.id)?.residentBytes ?? 0;
         remaining.memoryBytes += resident - Math.max(held.demand.memoryBytes, resident);
@@ -1008,7 +1008,7 @@ export class LoadLine {
       }
       // Memory a run uses outside its group, such as a model server's or GPU-only buffers,
       // is in the reading but not in its resident memory, so the line above charged it
-      // once as used and again inside the declaration (INF-7518). Growth in that outside
+      // once as used and again inside the declaration. Growth in that outside
       // memory since a run's admission is credited back up to its unused declaration,
       // newest run first, so no growth is credited twice and none from before its start.
       if (outside !== undefined) {
@@ -1019,13 +1019,13 @@ export class LoadLine {
         }
         remaining.memoryBytes += credited;
       }
-      // Every run's programs are the crew's, so together they never pass its ceiling.
-      const ceiling = this.options.crewCeiling?.();
+      // Every run's programs are the studio's, so together they never pass its ceiling.
+      const ceiling = this.options.studioCeiling?.();
       if (ceiling !== undefined)
         remaining.memoryBytes = Math.min(remaining.memoryBytes, ceiling - reserved);
     }
     // With nothing running, the front run's memory ask is judged against installed
-    // memory less the same margin, not today's free reading (INF-2165 direction A).
+    // memory less the same margin, not today's free reading.
     // Pressure and a fresh reading still gate it through capacity().
     const installed = most ?? 0;
     let front: string | undefined;
@@ -1516,8 +1516,8 @@ function oncePerTask<T>(read: (taskId: string) => T): (taskId: string) => T {
 
 /**
  * The line of a computer that runs work, which keeps the overrides, moving
- * tasks and task priorities its home sent in the last `inf:computer:load` order and answers that
- * order with its line facts (src/core/helper/run.ts).
+ * tasks and task priorities its home sent in the last `gm:computer:load` order and answers that
+ * order with its line facts (src/core/workMode/run.ts).
  */
 export function workLoadLine(
   options: Omit<

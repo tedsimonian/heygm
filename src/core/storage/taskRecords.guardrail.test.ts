@@ -4,8 +4,8 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { TaskStore } from "./taskRecords";
 
-// INF-3291: preserve task completion counts while splitting task storage.
-it("counts only finished work started by a crewmate, and excludes host operations", () => {
+// Preserve task completion counts while splitting task storage.
+it("counts only finished work started by a helper, and excludes host operations", () => {
   const db = freshDatabase();
   const tasks = new TaskService({ db });
   try {
@@ -17,27 +17,27 @@ it("counts only finished work started by a crewmate, and excludes host operation
     });
     tasks.close("operation", { status: "done", reason: "settled", actor: "host" });
     expect(tasks.hasFinishedTask()).toBe(false);
-    expect(tasks.finishedCrewmates(10)).toBe(0);
+    expect(tasks.finishedHelpers(10)).toBe(0);
 
     seedTask(tasks, { id: "unstarted", title: "Review a plan", status: "queued" });
     tasks.close("unstarted", { status: "done", reason: "settled", actor: "host" });
     expect(tasks.hasFinishedTask()).toBe(true);
-    expect(tasks.finishedCrewmates(10)).toBe(0);
+    expect(tasks.finishedHelpers(10)).toBe(0);
 
     for (const id of ["first", "second"]) {
       seedTask(tasks, { id, title: "Review a change", status: "running" });
       tasks.close(id, { status: "done", reason: "settled", actor: "host" });
     }
     seedTask(tasks, { id: "dropped", title: "Stop a change", status: "failed" });
-    expect(tasks.finishedCrewmates(10)).toBe(2);
-    expect(tasks.finishedCrewmates(1)).toBe(1);
-    expect(tasks.finishedCrewmates(0)).toBe(0);
+    expect(tasks.finishedHelpers(10)).toBe(2);
+    expect(tasks.finishedHelpers(1)).toBe(1);
+    expect(tasks.finishedHelpers(0)).toBe(0);
   } finally {
     db.close();
   }
 });
 
-// INF-3291: preserve task selection and projection behavior while splitting storage.
+// Preserve task selection and projection behavior while splitting storage.
 it("keeps active computer counts and cached child reads consistent with persisted tasks", () => {
   const db = freshDatabase();
   const tasks = new TaskService({ db });

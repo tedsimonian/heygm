@@ -10,7 +10,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
-/** The kit's live effect as the crew scene hears it. */
+/** The kit's live effect as the studio scene hears it. */
 fun PhoneSceneSignal.sceneSignal(): SceneSignal = SceneSignal(
     when (kind) {
         PhoneSceneSignal.Kind.Report -> SceneSignal.Kind.REPORT
@@ -28,7 +28,7 @@ fun PhoneSceneSignal.sceneSignal(): SceneSignal = SceneSignal(
  * `uptime` is the clock a drawn frame is stamped with, which [frame] at a touch's time reads: seconds on the clock the
  * phone stamps its touches with (`SystemClock.uptimeMillis() / 1000.0` for a `MotionEvent.eventTime`).
  */
-class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 1e9 }) : SceneCrew {
+class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 1e9 }) : SceneStudio {
     private val lock = Any()
 
     private class Packet(val taskId: String, val report: Boolean, val started: Double)
@@ -41,7 +41,7 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
         val rings: List<List<RingPoint>>,
         /** How much of the gem is wired, and its turn. */
         val gem: Double, val spin: Double,
-        /** How far its formation has come into the crew web, whose spokes join the mark to its running parts. */
+        /** How far its formation has come into the studio web, whose spokes join the mark to its running parts. */
         val web: Double = 0.0,
     ) {
         val id get() = computerID + ":" + task.id
@@ -51,21 +51,21 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
     data class Link(val from: Pt, val to: Pt, val review: Boolean)
 
     class Frame(
-        /** Every crewmate drawn, far first; the frame's own copies, which nothing changes after it is made. */
+        /** Every helper drawn, far first; the frame's own copies, which nothing changes after it is made. */
         val glyphs: List<SceneGlyph>,
         val marks: List<Mark>,
         val packets: List<Flight>,
         val links: List<Link>,
-        /** The hairline joining neighbouring fixed stars within one corner of the sky, by task id, drawn under the crew. */
+        /** The hairline joining neighbouring fixed stars within one corner of the sky, by task id, drawn under the studio. */
         val starJoins: List<Pair<String, String>> = emptyList(),
         /** The large fleet's star dust along each galaxy's arms, drawn under everything else. */
         val dust: List<PhoneLargeFleet.Dust> = emptyList(),
-        /** Each formation in the massive fleet's crew web: its links and the pulses running along them, by task id. */
+        /** Each formation in the massive fleet's studio web: its links and the pulses running along them, by task id. */
         val webs: List<WebFrame> = emptyList(),
     )
 
-    /** One formation's crew web as a frame draws it: how far it has come, its links and their pulses. */
-    data class WebFrame(val group: String, val blend: Double, val links: List<PhoneCrewWeb.LinkFrame>, val pulses: List<PhoneCrewWeb.Pulse>)
+    /** One formation's studio web as a frame draws it: how far it has come, its links and their pulses. */
+    data class WebFrame(val group: String, val blend: Double, val links: List<PhoneStudioWeb.LinkFrame>, val pulses: List<PhoneStudioWeb.Pulse>)
 
     private class Base(val blocker: String, val origin: Pt, val slot: Pt)
 
@@ -99,30 +99,30 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
     private val computerTime = HashMap<String, Double>()
     private val packets = ArrayList<Packet>()
 
-    /** Each program ring's place on its computer's first orbit, gliding as the crew's do. */
+    /** Each program ring's place on its computer's first orbit, gliding as the studio's do. */
     private var markOrbits = HashMap<String, MarkPlace>()
     private var home: Pt? = null
     private val drawingBooks = HashMap<String, SeatBook>()
 
-    /** Each formation's switch into the large fleet's galaxy and its crew's places along the arms. */
+    /** Each formation's switch into the large fleet's galaxy and its studio's places along the arms. */
     private val fleets = HashMap<String, PhoneLargeFleet.Switch>()
     private val arms = HashMap<String, PhoneLargeFleet.Arms>()
 
-    /** Each formation's crew web past the massive fleet's threshold (PhoneCrewWeb), on its own count. */
-    private val webs = HashMap<String, PhoneCrewWeb.Web>()
+    /** Each formation's studio web past the massive fleet's threshold (PhoneStudioWeb), on its own count. */
+    private val webs = HashMap<String, PhoneStudioWeb.Web>()
     private var ride = CharacterWarp.Ride()
 
-    /** The warp the crew ride this frame and how many ride it, for the backdrop under them. */
+    /** The warp the studio ride this frame and how many ride it, for the backdrop under them. */
     private var playing: CharacterWarp.Frame? = null
     private var riding = 0
     private var blast = CharacterSupernova.Ride()
 
-    /** The supernova the home crew are kicked by this frame, for the blast under them. */
+    /** The supernova the home studio are kicked by this frame, for the blast under them. */
     private var exploding: CharacterSupernova.Frame? = null
     val supernova: CharacterSupernova.Frame? get() = synchronized(lock) { exploding }
     private var sky = CharacterMeteors.Ride()
 
-    /** The meteor fidget lighting the home crew this frame, for the sky round them. */
+    /** The meteor fidget lighting the home studio this frame, for the sky round them. */
     private var falling: CharacterMeteors.Frame? = null
     val meteors: CharacterMeteors.Frame? get() = synchronized(lock) { falling }
     private var latest = Frame(emptyList(), emptyList(), emptyList(), emptyList())
@@ -175,7 +175,7 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
     }
 
     /**
-     * `warp` is the warp the first mate plays (CharacterWarp.frame), `supernova` its supernova (CharacterSupernova.frame)
+     * `warp` is the warp the GM plays (CharacterWarp.frame), `supernova` its supernova (CharacterSupernova.frame)
      * and `meteors` its meteor fidget (CharacterMeteors.frame), each null when none. `now` is seconds on the scene's clock.
      */
     fun frame(
@@ -201,9 +201,9 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
             members.clear(); packets.clear(); computerTime.clear(); drawingBooks.clear(); fleets.clear(); arms.clear(); webs.clear()
             generation = roster.generation; home = null
         }
-        val firstmate = Pt(roster.homeX, roster.height / 2)
+        val gm = Pt(roster.homeX, roster.height / 2)
         home?.let { home ->
-            val shift = firstmate - home
+            val shift = gm - home
             if (shift.x != 0.0 || shift.y != 0.0) {
                 for (member in members.values) {
                     member.glyph.point = member.glyph.point + shift
@@ -212,7 +212,7 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
                 }
             }
         }
-        home = firstmate
+        home = gm
         if (roster.sequence >= 0 && roster.inReach) rosterReady = true
         val target = LinkedHashMap<String, SceneGlyph>(); val marks = ArrayList<Mark>()
         val parts = roster.computers.flatMap { it.programParts }.toSet()
@@ -220,7 +220,7 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
         val circles = HashMap<String, Circle>()
         // Each computer hangs its own constellation over its own orbits: places from its center, and the joins.
         val starPlaces = HashMap<String, Pt>(); val starJoins = ArrayList<Pair<String, String>>()
-        // Re-spacing and a resized orbit glide each crewmate around its orbit, never straight across it.
+        // Re-spacing and a resized orbit glide each helper around its orbit, never straight across it.
         val eased = if (initial || settled) 1.0 else min(1.0, dt * 6)
         val markPlaces = HashMap<String, MarkPlace>()
         val dust = ArrayList<PhoneLargeFleet.Dust>()
@@ -232,18 +232,18 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
         webs.keys.retainAll(groups)
         for (computer in roster.computers) {
             val turning = computer.reachable && !settled
-            // A warp lends the home crew its lead, which stays where the warp leaves it; other computers keep their pace.
-            val travel = if (computer.id == "home") warp?.let { CharacterWarp.crewTravel(it.variant, it.sp) } ?: 1.0 else 1.0
+            // A warp lends the home studio its lead, which stays where the warp leaves it; other computers keep their pace.
+            val travel = if (computer.id == "home") warp?.let { CharacterWarp.studioTravel(it.variant, it.sp) } ?: 1.0 else 1.0
             if (turning) computerTime[computer.id] = (computerTime[computer.id] ?: 0.0) + dt * travel
             val localTime = computerTime[computer.id] ?: 0.0; val center = Pt(computer.x, roster.height / 2)
             val counts = computer.book.counts
-            // Past 48 crew this formation takes the large fleet's galaxy on its own count (PhoneLargeFleet).
+            // Past 48 studio this formation takes the large fleet's galaxy on its own count (PhoneLargeFleet).
             val firstFrame = fleets[computer.id] == null
             val fleet = fleets[computer.id] ?: PhoneLargeFleet.Switch(); val arm = arms[computer.id] ?: PhoneLargeFleet.Arms()
             val spiral = PhoneLargeFleet.phase(localTime); val reach = PhoneSceneRoster.ringScale * computer.share
-            // Past 96 crew the crew web takes over from the galaxy, on the same count (PhoneCrewWeb).
+            // Past 96 studio the studio web takes over from the galaxy, on the same count (PhoneStudioWeb).
             val webFirst = webs[computer.id] == null
-            val web = webs[computer.id] ?: PhoneCrewWeb.Web()
+            val web = webs[computer.id] ?: PhoneStudioWeb.Web()
             webs[computer.id] = web
             fun orbit(plane: Int, slot: Double, key: String): SceneOrbit {
                 val rate = CharacterCatalog.shared.planes[plane].speedDegPerSec * PI / 180
@@ -266,7 +266,7 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
                 cue.circles && id in ids && cue.blocker in ids && id !in stars && cue.blocker !in stars &&
                     (initial || settled || (members[id]?.glyph?.unfold == 1.0 && members[cue.blocker]?.glyph?.unfold == 1.0))
             }
-            // A fixed star gives up its seat, so the crew left on its orbit close the gap; it keeps its orbit membership.
+            // A fixed star gives up its seat, so the studio left on its orbit close the gap; it keeps its orbit membership.
             val excluded = HashSet<String>().apply { addAll(computer.programParts); addAll(eligible.keys); addAll(stars) }
             // No bound holds a circle in: only a blocker without a seat leaves its group on the main orbit for this
             // frame. Each pass removes a group, so resolution always terminates.
@@ -276,7 +276,7 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
                 book.show(excluded.toSet())
                 val rejected = HashSet<String>()
                 for ((blocker, group) in eligible.entries.filter { it.key in excluded }.groupBy { it.value.blocker }) {
-                    if (book.crew[blocker] == null) rejected.addAll(group.map { it.key })
+                    if (book.studio[blocker] == null) rejected.addAll(group.map { it.key })
                 }
                 if (rejected.isEmpty()) break
                 excluded.removeAll(rejected)
@@ -293,7 +293,7 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
                 if (computer.reachable || firstFrame) {
                     arm.seat(
                         CharacterCatalog.shared.planes.indices.map { plane ->
-                            book.crew.filter { it.value.plane == plane && it.key !in excluded }.map { it.key to it.value.slot } +
+                            book.studio.filter { it.value.plane == plane && it.key !in excluded }.map { it.key to it.value.slot } +
                                 if (plane == 0) book.marks.map { "mark:" + it.key to it.value } else emptyList()
                         },
                         eased,
@@ -302,15 +302,15 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
                 arms[computer.id] = arm
             } else arms.remove(computer.id)
             fleets[computer.id] = fleet
-            // The web's members: every crewmate not leaving and each program mark; one circling another, a program's part
+            // The web's members: every helper not leaving and each program mark; one circling another, a program's part
             // or a fixed star takes no links of its own.
             val webMembers = computer.tasks.map { task ->
                 val unknown = PhoneSceneRoster.unknown(task, computer)
-                PhoneCrewWeb.Member(
+                PhoneStudioWeb.Member(
                     task.id, task.projectId, task.id !in excluded,
                     !unknown && PhoneSceneRoster.wait(task) == null && PhoneSceneRoster.working(task),
                 )
-            } + computer.programs.map { PhoneCrewWeb.Member("mark:" + it.id, it.task.projectId, false) }
+            } + computer.programs.map { PhoneStudioWeb.Member("mark:" + it.id, it.task.projectId, false) }
             var newest: String? = null; var newestAt = Double.NEGATIVE_INFINITY
             for (task in computer.tasks) {
                 val arrived = members[task.id]?.arrived ?: now
@@ -331,7 +331,7 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
             if (CharacterCatalog.shared.fixedStars.joined) {
                 starJoins += sky.joins.map { computer.pinned[it.first] to computer.pinned[it.second] }
             }
-            // In the galaxy a circle round a crewmate, and a program's rings, shrink with the arm's glyphs (the captain's choice).
+            // In the galaxy a circle round a helper, and a program's rings, shrink with the arm's glyphs (the person's choice).
             val glyphPx = SceneGlyph.px(computer.id, computer.tasks.size, false)
             fun circleScale(plane: Int) = PhoneLargeFleet.glyphShare(arm.seats(plane), computer.share, glyphPx, fleet.blend)
             // In the web, waiters and reviewers close to the web's own circle, and program parts ride its ring.
@@ -343,10 +343,10 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
             val galaxyMoon = circleScale(0)
             val moon = galaxyMoon + (massive.motion.programRingPx / CharacterCatalog.shared.program["ringPx"]!! - galaxyMoon) * web.blend
             for ((id, cue) in eligible) if (id in excluded) {
-                circles[id] = Circle(cue, computer.share, localTime, circleShare(book.crew[cue.blocker]?.plane ?: 0))
+                circles[id] = Circle(cue, computer.share, localTime, circleShare(book.studio[cue.blocker]?.plane ?: 0))
             }
             val positions = HashMap<String, Position>()
-            for ((id, seat) in book.crew) {
+            for ((id, seat) in book.studio) {
                 val at = orbit(seat.plane, seat.slot, id); val (point, depth) = place(at, center)
                 positions[id] = Position(point, depth, at)
             }
@@ -392,18 +392,18 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
                     it.unknown = unknown; it.programPart = programPart
                     it.wait = if (wait == null) 0.0 else 1.0; it.job = if (wait == "job") 1.0 else 0.0
                     it.batch = wait == "batch" || wait == "batch-running"; it.batchRunning = wait == "batch-running"
-                    it.captain = if (task.group == PhoneTaskGroup.`waiting`) 1.0 else 0.0; it.captainSince = now
-                    // In the galaxy a crewmate shrinks only once its arm fills, as on the desktop; the glide's shimmer lights it.
+                    it.person = if (task.group == PhoneTaskGroup.`waiting`) 1.0 else 0.0; it.personSince = now
+                    // In the galaxy a helper shrinks only once its arm fills, as on the desktop; the glide's shimmer lights it.
                     it.flash = fleet.shimmer
                     // The web draws its lights at the orbits' glyph size, whose solid opens at it under a touch.
-                    val share = PhoneLargeFleet.glyphShare(arm.seats(book.crew[task.id]?.plane ?: 0), computer.share, taskPx, fleet.blend)
+                    val share = PhoneLargeFleet.glyphShare(arm.seats(book.studio[task.id]?.plane ?: 0), computer.share, taskPx, fleet.blend)
                     it.px = taskPx * (share + (1 - share) * web.blend)
                     if (web.blend > 0) { it.web = web.blend; it.webFlash = web.flash(task.id) }
                 }
             }
             if (web.blend > 0) {
                 val links = web.links()
-                // A finished request runs along an orbiting crewmate's links; a computer out of reach sends none.
+                // A finished request runs along an orbiting helper's links; a computer out of reach sends none.
                 val pulses = if (!computer.reachable) emptyList() else computer.tasks.flatMap { task ->
                     val member = members[task.id]
                     if (member == null || member.left != null || now - member.arrived < member.spawnDuration) emptyList()
@@ -418,7 +418,7 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
             val member = members.getOrPut(id) {
                 Member(
                     glyph.copy(), if (initial || settled || glyph.unknown) Double.NEGATIVE_INFINITY else now,
-                    duration(orbit["spawnMs"]!!, glyph, firstmate),
+                    duration(orbit["spawnMs"]!!, glyph, gm),
                 )
             }
             member.left = null; member.leaveFrom = null
@@ -438,13 +438,13 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
             // The wires' color only moves while it waits, so a wait ending keeps its hue as the ring fades.
             next.job = if (glyph.wait > 0) had.job + (glyph.job - had.job) * eased else had.job
             // The beacon eases in with the heat; its breath starts from the faintest light when the wait begins.
-            val captain = had.captain + (glyph.captain - had.captain) * eased
-            next.captainSince = if (glyph.captain > 0 && had.captain < 0.001) now else had.captainSince
-            next.captain = captain
+            val person = had.person + (glyph.person - had.person) * eased
+            next.personSince = if (glyph.person > 0 && had.person < 0.001) now else had.personSince
+            next.person = person
             val arrive = if (settled || glyph.unknown) 1.0 else clamp01((now - member.arrived) / member.spawnDuration)
             next.unfold = if (glyph.unknown) had.unfold else if (arrive >= 1) 1.0 else clamp01((arrive - 0.55) / 0.45)
             if (arrive < 1) {
-                next.point = travel(firstmate, glyph.point, easeInOut(arrive)); next.alpha = min(1.0, arrive * 4)
+                next.point = travel(gm, glyph.point, easeInOut(arrive)); next.alpha = min(1.0, arrive * 4)
             } else if (!initial && !settled && !glyph.unknown) {
                 val from = had.orbit; val goal = glyph.orbit
                 if (from != null && goal != null) {
@@ -473,16 +473,16 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
                 member.left = now; member.leaveFrom = member.drawn ?: member.glyph.point
                 member.dropped = roster.allTasks.firstOrNull { it.id == id }?.status == "dropped"
             }
-            val duration = if (member.dropped) orbit["awayMs"]!! / 1000 else duration(orbit["homeMs"]!!, member.glyph, firstmate, member.leaveFrom)
+            val duration = if (member.dropped) orbit["awayMs"]!! / 1000 else duration(orbit["homeMs"]!!, member.glyph, gm, member.leaveFrom)
             val progress = clamp01((now - member.left!!) / duration)
             if (progress >= 1) { leaving.remove(); continue }
             member.glyph.alpha = 1 - progress; member.glyph.unfold = 1 - progress
             val from = member.leaveFrom ?: member.glyph.point
-            val destination = if (member.dropped) Pt(from.x, from.y - 30) else firstmate
+            val destination = if (member.dropped) Pt(from.x, from.y - 30) else gm
             member.glyph.point = travel(from, destination, easeInOut(progress))
         }
         // Keep base-orbit easing and companion easing independent. Unknown computers keep their already-painted frame,
-        // and a returning crewmate glides back, never jumps.
+        // and a returning helper glides back, never jumps.
         val bases = HashMap<String, Snapshot>(members.size)
         for ((id, member) in members) bases[id] = Snapshot(member.glyph.point, member.glyph.depth, member.glyph.orbit)
         for ((id, member) in members) {
@@ -515,18 +515,18 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
             member.glyph.depth += member.companionDepth
         }
         if (settled) discardLocked()
-        // A new scene hangs its stars at once, as it seats its crew; a settled frame holds them steady.
+        // A new scene hangs its stars at once, as it seats its studio; a settled frame holds them steady.
         val shown = applyStars(starPlaces, now, settled || initial, settled, dt)
         for ((id, member) in members) member.drawn = shown[id]?.point
         val glyphs = members.values.mapTo(ArrayList(members.size)) { shown[it.glyph.taskId] ?: it.glyph.copy() }
         riding = 0
-        if (warp != null) riding = ride(glyphs, warp, roster, firstmate, members.mapValues { it.value.companion })
+        if (warp != null) riding = ride(glyphs, warp, roster, gm, members.mapValues { it.value.companion })
         if (supernova != null) {
-            for (glyph in glyphs) if (rides(glyph)) CharacterSupernova.kick(glyph, firstmate, supernova, PhoneSceneRoster.ringScale)
+            for (glyph in glyphs) if (rides(glyph)) CharacterSupernova.kick(glyph, gm, supernova, PhoneSceneRoster.ringScale)
         }
         if (meteors != null) {
-            val lights = CharacterMeteors.crewLights(meteors, PhoneSceneRoster.ringScale)
-            for (glyph in glyphs) if (rides(glyph)) CharacterMeteors.light(glyph, firstmate, meteors, lights, PhoneSceneRoster.ringScale)
+            val lights = CharacterMeteors.studioLights(meteors, PhoneSceneRoster.ringScale)
+            for (glyph in glyphs) if (rides(glyph)) CharacterMeteors.light(glyph, gm, meteors, lights, PhoneSceneRoster.ringScale)
         }
         glyphs.sortBy { it.depth }
         val byId = HashMap<String, SceneGlyph>(); for (glyph in glyphs) byId[glyph.taskId] = glyph
@@ -541,14 +541,14 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
         }
         packets.removeAll { packet ->
             val glyph = byId[packet.taskId] ?: return@removeAll true
-            now - packet.started >= duration(orbit["packetMs"]!!, glyph, firstmate)
+            now - packet.started >= duration(orbit["packetMs"]!!, glyph, gm)
         }
         val flying = packets.mapNotNull { packet ->
             val glyph = byId[packet.taskId] ?: return@mapNotNull null
             if (glyph.unknown) return@mapNotNull null
-            val progress = clamp01((now - packet.started) / duration(orbit["packetMs"]!!, glyph, firstmate))
+            val progress = clamp01((now - packet.started) / duration(orbit["packetMs"]!!, glyph, gm))
             // A part's report goes to its program's ring, which carries the program's word home.
-            val toward = marks.firstOrNull { it.computerID == glyph.group && packet.taskId in it.parts }?.point ?: firstmate
+            val toward = marks.firstOrNull { it.computerID == glyph.group && packet.taskId in it.parts }?.point ?: gm
             Flight(
                 travel(if (packet.report) glyph.point else toward, if (packet.report) toward else glyph.point, easeInOut(progress)),
                 sin(progress * PI),
@@ -564,7 +564,7 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
     }
 
     /**
-     * Ease each pinned crewmate to its place in the sky and back, as the desktop's applyStars: it rises once it has
+     * Ease each pinned helper to its place in the sky and back, as the desktop's applyStars: it rises once it has
      * arrived, a little nearer than the orbit's middle; one leaving keeps its glint fading where it hangs. Returns a copy
      * of every drawn glyph the stars move, keyed by task id; the members keep their orbit places, so a star returning to
      * a seat glides back from the orbit it never left.
@@ -602,7 +602,7 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
 
     companion object {
         /**
-         * The warp's riders, on the drawn frame only: every home crewmate on its orbit, opened face-on and drawn in as the
+         * The warp's riders, on the drawn frame only: every home helper on its orbit, opened face-on and drawn in as the
          * tunnel and sphere do, then moved by CharacterWarp.ride. Returns how many ride.
          */
         private fun ride(glyphs: List<SceneGlyph>, warp: CharacterWarp.Frame, roster: PhoneSceneRoster, home: Pt, offsets: Map<String, Pt>): Int {
@@ -623,7 +623,7 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
             return riders.size
         }
 
-        /** A home crewmate on its orbit, which a warp or a supernova takes along; a fixed star holds its place. */
+        /** A home helper on its orbit, which a warp or a supernova takes along; a fixed star holds its place. */
         private fun rides(g: SceneGlyph): Boolean =
             !g.unknown && !g.programPart && g.star < 0.5 && g.unfold >= 1 && g.alpha >= 1 && g.orbit != null && g.group == "home"
 
@@ -640,7 +640,7 @@ class PhoneSceneMotion(private val uptime: () -> Double = { System.nanoTime() / 
             place.web = goal.web; place.webPlace = goal.webPlace; place.webTurn = goal.webTurn
         }
 
-        private fun tuning() = PhoneCrewWeb.tuning
+        private fun tuning() = PhoneStudioWeb.tuning
 
         private fun duration(base: Double, glyph: SceneGlyph, home: Pt, from: Pt? = null): Double {
             if (glyph.group == "home") return base / 1000

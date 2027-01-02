@@ -15,17 +15,17 @@ describe("panelNamer", () => {
     expect(namer("Your GM is answering again on sam@example.com.")).toBe(
       "Your GM is answering again on Account 1.",
     );
-    expect(namer("Captain: forward it to Sam@Example.com, then sam@work.example.org")).toBe(
-      "Captain: forward it to Account 1, then Account 2",
+    expect(namer("Person: forward it to Sam@Example.com, then sam@work.example.org")).toBe(
+      "Person: forward it to Account 1, then Account 2",
     );
   });
 
   it("leaves an address that only holds a sign-in as written", () => {
     for (const line of [
-      "Captain: send it to jsam@example.com",
-      "Captain: send it to sam@example.com.au",
-      "Captain: send it to sam@example.community",
-      "Captain: send it to team.sam@example.com",
+      "Person: send it to jsam@example.com",
+      "Person: send it to sam@example.com.au",
+      "Person: send it to sam@example.community",
+      "Person: send it to team.sam@example.com",
     ])
       expect(namer(line)).toBe(line);
   });
@@ -50,7 +50,7 @@ describe("panelNamed", () => {
       "Account 1 ran out of allowance, so this task moved by itself to the Claude account Account 2",
     ],
     ["SAM@EXAMPLE.COM", "Account 1"],
-    ["Captain: send it to jsam@example.com", "Captain: send it to jsam@example.com"],
+    ["Person: send it to jsam@example.com", "Person: send it to jsam@example.com"],
     ["Started", "Started"],
     [1_795_000_000_000, 1_795_000_000_000],
     [null, null],

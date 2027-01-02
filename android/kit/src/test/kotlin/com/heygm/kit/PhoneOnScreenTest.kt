@@ -14,9 +14,9 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * A short trip away from the app keeps its connection, as on the iPhone (INF-1528, the captain: "the moment i minimize
+ * A short trip away from the app keeps its connection, as on the iPhone (the person: "the moment i minimize
  * the ios app, it seems it immediately disconnects. reopening the app even only after a short while needs to wait for
- * reconnection"), and Android's emulator journey found the Android app closing it at once (INF-11681). Against a
+ * reconnection"), and Android's emulator journey found the Android app closing it at once. Against a
  * stand-in computer on virtual time that answers each ping, as a computer in reach does.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -76,7 +76,7 @@ class PhoneOnScreenTest {
         phone.screen.stopped()
         phone.pass(2_000)
         val first = phone.computers.single()
-        first.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(StandInComputer.home.list.filter { it["id"].text != "c-chart" }))
+        first.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(StandInComputer.home.list.filter { it["id"].text != "c-chart" }))
         phone.pass(3_000)
         assertEquals("Away a few seconds, the words still say in reach", PhoneReach.InReach, phone.session.reach.value)
 
@@ -138,7 +138,7 @@ class PhoneOnScreenTest {
     }
 
     /**
-     * INF-12007's review: a sign-in whose end never reaches the phone, as across the computer's restart, holds the
+     * A review: a sign-in whose end never reaches the phone, as across the computer's restart, holds the
      * connection only while the computer still waits for the browser, 15 minutes (`SIGN_IN_WAIT_MS`); then the row
      * stops waiting and the usual keep runs out.
      */
@@ -167,7 +167,7 @@ class PhoneOnScreenTest {
     private enum class Step { Start, Stop, FewSeconds, Keep }
 
     /**
-     * The rule, from INF-1528 and INF-11681: whatever order the app's windows start and stop in, the connection is open
+     * The rule, from earlier tasks: whatever order the app's windows start and stop in, the connection is open
      * while any window is started, and closes only once no window has been started for the whole keep. A window made
      * again, such as a relaunch over the shown one, can start before the old one stops. Every order of up to six steps,
      * each a window starting, a window stopping, five seconds passing or the keep passing, is run on the real session;

@@ -27,12 +27,12 @@ const note = (from: string, to: string, extra: { delivered?: string[]; catalog?:
 
 const text = (html: string) => html.replace(/<[^>]+>/g, "").trim();
 
-/** The closing line the captain chose on INF-7353: a note that lists changes ends by pointing at the project's account on X, once `X_PAGE_URL` names one. */
+/** The closing line the person chose on an earlier task: a note that lists changes ends by pointing at the project's account on X, once `X_PAGE_URL` names one. */
 describe("the line about the account on X", () => {
   it("links only the account's handle, the words around it in the reader's language", () => {
     const { body } = note("0.1.25", "0.1.27");
     const line =
-      /<p>(<span data-inf-said[^>]*>[^<]*<\/span>)<a href="([^"]*)">([^<]*)<\/a>(<span data-inf-said[^>]*>[^<]*<\/span>)<\/p>$/.exec(
+      /<p>(<span data-gm-said[^>]*>[^<]*<\/span>)<a href="([^"]*)">([^<]*)<\/a>(<span data-gm-said[^>]*>[^<]*<\/span>)<\/p>$/.exec(
         body,
       );
     expect(line?.[2]).toBe("https://heygm.invalid/news");

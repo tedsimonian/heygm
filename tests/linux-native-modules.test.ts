@@ -81,7 +81,7 @@ describe("the Linux packages' native modules", () => {
     },
   );
 
-  // INF-9050 (arm64-build-check): one chip-aware electron-builder.linux.yml
+  // An earlier task (arm64-build-check): one chip-aware electron-builder.linux.yml
   // keeps only the target chip's Linux glibc native files for both x64 and arm64.
   it.each(LINUX_CHIPS)(
     "keeps only Linux %s glibc native files in electron-builder.linux.yml",

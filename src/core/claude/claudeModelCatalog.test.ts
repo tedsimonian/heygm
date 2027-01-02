@@ -150,8 +150,8 @@ describe("the Claude catalog check (docs/model-lists.md)", () => {
     expect(result.digest).toContain("8 more by name only");
   });
 
-  // INF-16633: Claude Code 2.1.356 serves Opus 5.6 and Sonnet 5.6; moving the
-  // high and medium starters to them is a captain call (docs/model-lists.md).
+  // Claude Code 2.1.356 serves Opus 5.6 and Sonnet 5.6; moving the
+  // high and medium starters to them is a person call (docs/model-lists.md).
   it("holds back only the Opus 5.5 and Sonnet 5.5 starters behind the client's 5.6 rows", () => {
     const held = HELD_BACK["anthropic-claude"] ?? {};
     expect(held["claude-opus-5-5"]).toBeTruthy();
@@ -173,7 +173,7 @@ describe("the Claude catalog check (docs/model-lists.md)", () => {
     expect(result.failures.join("\n")).toContain("claude-opus-5-5");
   });
 
-  it("fails on a brand-new family nobody names - FI3-74's shape", () => {
+  it("fails on a brand-new family nobody names - PI3-74's shape", () => {
     const served = canonicalClaudeModelIds([
       ...RELISTED_ROWS,
       { value: "claude-lyric-1", resolvedModel: "claude-lyric-1" },
@@ -280,7 +280,7 @@ describe("reading the catalog from the client", () => {
     expect(env.ANTHROPIC_AUTH_TOKEN).toBeUndefined();
     expect(env.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
     expect(env.ANTHROPIC_BASE_URL).toBeUndefined();
-    // The user's own Claude settings are theirs; a crewmate run reads none
+    // The user's own Claude settings are theirs; a helper run reads none
     // of them, so neither does the catalog this is checked against.
     expect(seen.options?.settingSources).toEqual([]);
     expect(seen.options?.strictMcpConfig).toBe(true);
@@ -312,7 +312,7 @@ describe("reading the catalog from the client", () => {
     expect(seen.closed).toBe(1);
   });
 
-  // INF-16348's approved plan, part 1: a sign-in that starts during a list
+  // An approved plan, part 1: a sign-in that starts during a list
   // read ends that read and waits for its client to exit before it starts.
   it("stopped, ends the read and settles only once its client process has exited", async () => {
     let child: ChildProcess | undefined;
@@ -346,7 +346,7 @@ describe("reading the catalog from the client", () => {
     expect(child?.exitCode).toBe(0);
   });
 
-  // INF-16348's approved plan, part 1: a read a sign-in stopped before its
+  // An approved plan, part 1: a read a sign-in stopped before its
   // client spawned starts none while that sign-in waits for it.
   it("stopped before it starts, starts no client", async () => {
     let started = 0;

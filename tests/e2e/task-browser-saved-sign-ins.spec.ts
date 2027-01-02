@@ -53,8 +53,8 @@ import { runFromSearch } from "./windowKeys";
 
 /**
  * Signed-in sites in a task's own browser (docs/task-browser.md, "Signed-in
- * sites"), INF-4585's plan: a sign-in request opens its site in this
- * computer's kept profile, the captain picks the site's rule while
+ * sites"), a plan: a sign-in request opens its site in this
+ * computer's kept profile, the person picks the site's rule while
  * returning control, a later task's request offers it on one click and is
  * signed in with nothing copied, a task without it is signed out, Settings'
  * Remove signs the site out, and a site that turned it away leads the next
@@ -62,7 +62,7 @@ import { runFromSearch } from "./windowKeys";
  * cookie or in its page storage. Each journey serves its own club page on
  * this Mac.
  *
- * The crewmate is the mock provider's script (`taskBrowserJourneys`): it
+ * The helper is the mock provider's script (`taskBrowserJourneys`): it
  * acts only on refs the real outline gave it and reports what the real page
  * said, so the report is the page's own words passed through the product.
  */
@@ -121,13 +121,13 @@ async function pressSavedSignIn(site: string): Promise<void> {
   await button.click({ position: { x: box.width * 0.75, y: box.height / 2 } });
 }
 
-function crewmateCalls(title: string): string[] {
+function helperCalls(title: string): string[] {
   return (launched.mockProvider?.requestBodies() ?? []).filter((body) =>
     isTaskRequest(body, title),
   );
 }
 
-/** Ask for a club page task, and wait for its crewmate to ask the captain to sign in. */
+/** Ask for a club page task, and wait for its helper to ask the person to sign in. */
 async function askToSignIn(title: string): Promise<TaskDetail> {
   const { page } = launched;
   await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
@@ -140,8 +140,8 @@ async function askToSignIn(title: string): Promise<TaskDetail> {
 
 /**
  * Signed-in sites, last in Settings -> Secrets: a journey's home keeps no
- * protected storage, so the tab holds them alone (INF-15602's plan, the
- * captain's pick "A Secrets tab holding only Signed-in sites").
+ * protected storage, so the tab holds them alone (a plan, the
+ * person's pick "A Secrets tab holding only Signed-in sites").
  */
 async function openSignedInSites(): Promise<Locator> {
   const { page } = launched;
@@ -195,10 +195,10 @@ const clubPage = (who: string | undefined): string => `<!doctype html>
   </body>
 </html>`;
 
-test("a sign-in kept in this computer's profile signs in a later task on the captain's click with nothing copied, leaves one without it signed out, and Remove signs it out", async () => {
-  // One journey: a sign-in request opens the kept profile, the captain signs
+test("a sign-in kept in this computer's profile signs in a later task on the person's click with nothing copied, leaves one without it signed out, and Remove signs it out", async () => {
+  // One journey: a sign-in request opens the kept profile, the person signs
   // in and picks Ask me each time, a second task waits signed out until the
-  // captain's click, and Remove signs it out while that task uses it.
+  // person's click, and Remove signs it out while that task uses it.
   test.setTimeout(240_000);
   const { page, app } = launched;
   const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
@@ -243,12 +243,12 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
     const second = titled("the second task");
 
     const a =
-      await test.step("with nothing kept, the request offers only the captain's own sign-in, which opens the kept profile", async () => {
+      await test.step("with nothing kept, the request offers only the person's own sign-in, which opens the kept profile", async () => {
         const task = await askToSignIn(first);
         expect((await savedCardOf(task.id))?.actions.map((action) => action.label)).toEqual([
           MOCK_LEAVE_WAITING,
           MOCK_SAVED_ACTION,
-          NEW_CHOICES_LABEL, // The app's own way out beside the crewmate's choices (INF-3108).
+          NEW_CHOICES_LABEL, // The app's own way out beside the helper's choices.
         ]);
         expect(await page.evaluate(() => window.heygm.browser.signIns())).toEqual({
           available: true,
@@ -256,7 +256,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
         });
         await showCard(page, MOCK_SAVED_CARD_TITLE);
         await savedCardRegion().getByRole("button", { name: MOCK_SAVED_ACTION }).click();
-        await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain");
+        await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person");
         await expect
           .poll(async () => (await detailTitled(first))?.browser)
           .toMatchObject({
@@ -266,7 +266,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
         return task;
       });
 
-    await test.step("the captain signs in and picks the site's rule on Return control; the list keeps no cookie", async () => {
+    await test.step("the person signs in and picks the site's rule on Return control; the list keeps no cookie", async () => {
       await typeOnPage(app, page, a.id, clubUrl, "email", "sam@example.com");
       await typeOnPage(app, page, a.id, clubUrl, "password", PASSWORD);
       await clickOnPage(app, page, a.id, clubUrl, "sign-in");
@@ -277,7 +277,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
       const rule = question.getByRole("group", { name: signInRuleLegend(site) });
       const ask = rule.getByRole("radio", { name: ASK_EACH_TIME_LABEL });
       const automatic = rule.getByRole("radio", { name: USE_WITHOUT_ASKING_LABEL });
-      // A site not yet listed starts at Use it without asking, the captain's chosen default.
+      // A site not yet listed starts at Use it without asking, the person's chosen default.
       await expect(automatic).toBeChecked();
       await expect(ask).not.toBeChecked();
       if (evidence) {
@@ -310,7 +310,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
       await expect(view(page, a.id).locator("[data-browser-sign-ins]")).toHaveText(
         `· ${savedCaption([site])}`,
       );
-      // The list names the site and its rule, never its cookies or what the captain typed.
+      // The list names the site and its rule, never its cookies or what the person typed.
       expect(savedSignInFiles()).toEqual([
         { version: 2, site, savedAt: expect.any(Number), id: expect.any(String) },
       ]);
@@ -338,7 +338,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
     });
 
     const b =
-      await test.step("a later task without the captain's allowance is signed out, and its request offers the kept sign-in as its default", async () => {
+      await test.step("a later task without the person's allowance is signed out, and its request offers the kept sign-in as its default", async () => {
         const task = await askToSignIn(second);
         const card = await savedCardOf(task.id);
         expect(
@@ -351,7 +351,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
           { label: MOCK_LEAVE_WAITING, default: false, savedSignIn: false },
           { label: SIGN_IN_MYSELF_LABEL, default: false, savedSignIn: false },
           { label: savedSignInLabel(site), default: true, savedSignIn: true },
-          { label: NEW_CHOICES_LABEL, default: false, savedSignIn: false }, // The app's own way out (INF-3108).
+          { label: NEW_CHOICES_LABEL, default: false, savedSignIn: false }, // The app's own way out.
         ]);
         // Its browser opened in an empty context of its own: the page is not signed in.
         expect(await pageSays(app, clubUrl, "state")).toBe("Not signed in");
@@ -362,7 +362,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
         return task;
       });
 
-    await test.step("one click opens its page in the kept profile, signed in with nothing copied, and the crewmate carries on", async () => {
+    await test.step("one click opens its page in the kept profile, signed in with nothing copied, and the helper carries on", async () => {
       await pressSavedSignIn(site);
       await expect(view(page, b.id)).toBeVisible();
       await expect
@@ -376,14 +376,14 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
       expect(current.browser).not.toHaveProperty("control");
       const lines = current.events.map((event) => event.text);
       expect(lines).toContain(`you let it use your sign-in at ${site}`);
-      // The captain never took the page: the grant is the one line beside the handoffs.
+      // The person never took the page: the grant is the one line beside the handoffs.
       expect(lines).not.toContain("you took control of its browser");
       await expect(view(page, b.id).locator("[data-browser-sign-ins]")).toHaveText(
         `· ${savedCaption([site])}`,
       );
       await expect.poll(async () => (await canvasReading(page)).frames).toBeGreaterThan(0);
       await shoot(view(page, b.id), "view-kept-granted-dark.png");
-      expect(crewmateCalls(second).some((body) => body.includes(PASSWORD))).toBe(false);
+      expect(helperCalls(second).some((body) => body.includes(PASSWORD))).toBe(false);
       expect(await pageCookies()).toEqual(expect.arrayContaining(["who"]));
       expect(savedSignInFiles()).toEqual([
         expect.not.objectContaining({ cookies: expect.anything() }),
@@ -480,12 +480,12 @@ test("a site that keeps its sign-in in its own page storage stays signed in for 
     const second = titled("stored task two");
 
     const a =
-      await test.step("the captain signs in and picks Use it without asking; the page's storage stays in the kept profile", async () => {
+      await test.step("the person signs in and picks Use it without asking; the page's storage stays in the kept profile", async () => {
         const task = await askToSignIn(first);
         await showCard(page, MOCK_SAVED_CARD_TITLE);
         await savedCardRegion().getByRole("button", { name: MOCK_SAVED_ACTION }).click();
-        await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain");
-        // The page the captain signs in on is the one moved into the kept profile,
+        await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person");
+        // The page the person signs in on is the one moved into the kept profile,
         // never the empty context's it replaces, which Chrome may still be closing.
         await expect
           .poll(async () => (await detailTitled(first))?.browser)
@@ -531,7 +531,7 @@ test("a site that keeps its sign-in in its own page storage stays signed in for 
         });
         await expect.poll(async () => (await detailTitled(first))?.browser?.state).toBe("stopped");
         const task = await askToSignIn(second);
-        // The crewmate's own open used the kept sign-in, so its request offers nothing more.
+        // The helper's own open used the kept sign-in, so its request offers nothing more.
         expect(await pageSays(app, clubUrl, "state")).toBe("Signed in as sam@example.com");
         expect(await pageStorage()).toMatchObject({ session: expect.stringContaining("sam@") });
         const current = (await detailTitled(second)) as TaskDetail;
@@ -542,8 +542,8 @@ test("a site that keeps its sign-in in its own page storage stays signed in for 
         expect((await savedCardOf(task.id))?.actions.map((action) => action.label)).not.toContain(
           savedSignInLabel(site),
         );
-        expect(crewmateCalls(second).some((body) => body.includes(PASSWORD))).toBe(false);
-        // The page is signed in already: the captain declines the request, which leaves the stack.
+        expect(helperCalls(second).some((body) => body.includes(PASSWORD))).toBe(false);
+        // The page is signed in already: the person declines the request, which leaves the stack.
         await showCard(page, MOCK_SAVED_CARD_TITLE);
         await savedCardRegion().getByRole("button", { name: NEW_CHOICES_LABEL }).click();
         // It says first what happens next, then takes the same words as the yes.
@@ -572,10 +572,10 @@ test("a site that keeps its sign-in in its own page storage stays signed in for 
   }
 });
 
-test("a kept sign-in the site turned away is marked by the crewmate, and the next request leads with Sign in myself (INF-1849)", async () => {
-  // One journey, the captain's approved INF-1849 plan, piece 2: a club that
+test("a kept sign-in the site turned away is marked by the helper, and the next request leads with Sign in myself", async () => {
+  // One journey, the person's approved in an earlier task plan, piece 2: a club that
   // ends its sessions on its own schedule turns a day-old saved sign-in
-  // away; the crewmate says so on its next card, and a later task's
+  // away; the helper says so on its next card, and a later task's
   // request keeps the kept sign-in as a second choice that says it did not work.
   test.setTimeout(240_000);
   const { page, app } = launched;
@@ -623,12 +623,12 @@ test("a kept sign-in the site turned away is marked by the crewmate, and the nex
     const second = titled("strict two");
     const third = titled("strict three");
 
-    await test.step("the captain signs in and Return control keeps the club's sign-in", async () => {
+    await test.step("the person signs in and Return control keeps the club's sign-in", async () => {
       const task = await askToSignIn(first);
       await showCard(page, MOCK_SAVED_CARD_TITLE);
       await savedCardRegion().getByRole("button", { name: MOCK_SAVED_ACTION }).click();
-      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain");
-      // The page the captain signs in on is the one moved into the kept profile,
+      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person");
+      // The page the person signs in on is the one moved into the kept profile,
       // never the empty context's it replaces, which Chrome may still be closing.
       await expect
         .poll(async () => (await detailTitled(first))?.browser)
@@ -656,7 +656,7 @@ test("a kept sign-in the site turned away is marked by the crewmate, and the nex
     });
 
     const b =
-      await test.step("the club ends the session, the kept sign-in leaves the page signed out, and the crewmate marks it", async () => {
+      await test.step("the club ends the session, the kept sign-in leaves the page signed out, and the helper marks it", async () => {
         // The club's own schedule: the kept token is no longer accepted.
         sessions.clear();
         const task = await askToSignIn(second);
@@ -664,7 +664,7 @@ test("a kept sign-in the site turned away is marked by the crewmate, and the nex
           { label: MOCK_LEAVE_WAITING, default: false },
           { label: SIGN_IN_MYSELF_LABEL, default: false },
           { label: savedSignInLabel(site), default: true },
-          { label: NEW_CHOICES_LABEL, default: false }, // The app's own way out (INF-3108).
+          { label: NEW_CHOICES_LABEL, default: false }, // The app's own way out.
         ]);
         await showCard(page, MOCK_SAVED_CARD_TITLE);
         // The same crop as the request after the mark, into the evidence folder alone.
@@ -687,11 +687,11 @@ test("a kept sign-in the site turned away is marked by the crewmate, and the nex
         expect(current.events.map((event) => event.text)).toContain(
           `said your sign-in at ${site} did not sign its page in`,
         );
-        // Its browser uses the kept sign-in already, so its own card offers only the captain's sign-in.
+        // Its browser uses the kept sign-in already, so its own card offers only the person's sign-in.
         expect(await buttons(MOCK_SAVED_FAILED_CARD_TITLE, task.id)).toEqual([
           { label: MOCK_LEAVE_WAITING, default: false },
           { label: MOCK_SAVED_ACTION, default: true },
-          { label: NEW_CHOICES_LABEL, default: false }, // The app's own way out (INF-3108).
+          { label: NEW_CHOICES_LABEL, default: false }, // The app's own way out.
         ]);
         return task;
       });
@@ -702,7 +702,7 @@ test("a kept sign-in the site turned away is marked by the crewmate, and the nex
         { label: MOCK_LEAVE_WAITING, default: false },
         { label: SAVED_SIGN_IN_FAILED_LABEL, default: false },
         { label: SIGN_IN_MYSELF_LABEL, default: true },
-        { label: NEW_CHOICES_LABEL, default: false }, // The app's own way out (INF-3108).
+        { label: NEW_CHOICES_LABEL, default: false }, // The app's own way out.
       ]);
       await showCard(page, MOCK_SAVED_CARD_TITLE);
       const card = savedCardRegion();

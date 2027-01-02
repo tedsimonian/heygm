@@ -118,7 +118,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import com.heygm.app.scene.CharacterReactions
-import com.heygm.app.scene.CrewSceneHost
+import com.heygm.app.scene.StudioSceneHost
 import com.heygm.app.scene.SceneRenderer
 import com.heygm.app.scene.SceneSurface
 import dev.chrisbanes.haze.HazeState
@@ -171,7 +171,7 @@ fun PhoneWorkspace(
     home: PhoneHome,
     session: PhoneSession,
     appearance: PhoneAppearance?,
-    scene: CrewSceneHost = LocalContext.current.let { context -> remember(session) { CrewSceneHost(context, session) } },
+    scene: StudioSceneHost = LocalContext.current.let { context -> remember(session) { StudioSceneHost(context, session) } },
 ) {
     val palette = LocalPalette.current
     val drawn = LocalDrawn.current
@@ -184,13 +184,13 @@ fun PhoneWorkspace(
     // The reach line's and the focus row's height under the bar, which the new card's notice sits below.
     var underBar by remember { mutableStateOf(0.dp) }
     val haze = remember { HazeState() }
-    // The captain's full-screen cards: the bottom row and what reading steps aside (`HomeChrome`).
+    // The person's full-screen cards: the bottom row and what reading steps aside (`HomeChrome`).
     val chrome = remember { HomeChrome() }
-    // A card's sound clip pauses when the captain leaves the app, as on the iPhone; their next press plays it on.
+    // A card's sound clip pauses when the person leaves the app, as on the iPhone; their next press plays it on.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { CardSound.pause() }
     val call by session.call.shown.collectAsState()
     val window = LocalActivity.current
-    // Android keeps the microphone from an app out of sight, so a call ends as the captain leaves; a window made again
+    // Android keeps the microphone from an app out of sight, so a call ends as the person leaves; a window made again
     // for a new appearance or language is no leaving.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (window?.isChangingConfigurations != true) session.call.left() }
     // Another computer's workspace takes this one's place while this computer's session lives on: no call stays behind unseen.
@@ -208,7 +208,7 @@ fun PhoneWorkspace(
     var tab by rememberSaveable { mutableStateOf(PhoneTab.Home) }
     var rail by rememberSaveable { mutableStateOf(PhoneTab.Tasks) }
     var record by rememberSaveable { mutableStateOf<String?>(null) }
-    // A record a crewmate's summary opened on a compact window's Home: it covers the window, as the iPhone's sheet over
+    // A record a helper's summary opened on a compact window's Home: it covers the window, as the iPhone's sheet over
     // the scene does, and closing it goes back to the scene. A wide window opens it in the sidebar instead.
     var sceneRecord by rememberSaveable { mutableStateOf<String?>(null) }
     // The task whose record is on screen, which a related key may have moved from `record`; null while no record shows.
@@ -286,10 +286,10 @@ fun PhoneWorkspace(
                 .onSuccess { appearance.heard(PhoneOwnThemes.answer(it), mac.pin) }
         }
     }
-    // INF-14053: a phone that has not chosen its own crew grouping starts from the computer's, once.
-    val heardGrouping by session.crewGrouping.collectAsState()
-    LaunchedEffect(heardGrouping) { appearance?.heardCrewGrouping(heardGrouping) }
-    val phoneGrouping = appearance?.crewGrouping?.collectAsState()?.value
+    // A phone that has not chosen its own studio grouping starts from the computer's, once.
+    val heardGrouping by session.studioGrouping.collectAsState()
+    LaunchedEffect(heardGrouping) { appearance?.heardStudioGrouping(heardGrouping) }
+    val phoneGrouping = appearance?.studioGrouping?.collectAsState()?.value
     val context = LocalContext.current
     val panels = remember(session) { PanelsModel(session, context) }
     DisposableEffect(panels) { onDispose { panels.release() } }
@@ -297,7 +297,7 @@ fun PhoneWorkspace(
         panels.active = true
         onPauseOrDispose { panels.active = false }
     }
-    // The captain's glass answer: frost while the scene keeps Full or Light, the solid panel at Lean.
+    // The person's glass answer: frost while the scene keeps Full or Light, the solid panel at Lean.
     val frosted = rememberFrost() && PhoneGpu.bodiesFit(bodies.values + panels.pageHeights.map { (it * density.density).toInt() }, largest) && scene.kept.value.frosts
     val servesPanels by session.servesPanels.collectAsState()
     LaunchedEffect(panels, servesPanels) { panels.run() }
@@ -308,7 +308,7 @@ fun PhoneWorkspace(
     SideEffect { keeper.onStage(stage) }
     val lastStage = remember(session) { arrayOf(stageIds) }
     LaunchedEffect(stageIds) {
-        // The last-card fidget: a stage this phone's own presses emptied has the crew scene it uncovers fidget once.
+        // The last-card fidget: a stage this phone's own presses emptied has the studio scene it uncovers fidget once.
         if (stageIds.isEmpty() && CharacterReactions.clearedByPress(lastStage[0])) CharacterReactions.fidgetOnNextSight()
         lastStage[0] = stageIds
     }
@@ -354,7 +354,7 @@ fun PhoneWorkspace(
         session.call.mover = mover
         onDispose { if (session.call.mover === mover) session.call.mover = null }
     }
-    // A panel's pointing, from the captain's own tap in its page (docs/android.md, "Panels").
+    // A panel's pointing, from the person's own tap in its page (docs/android.md, "Panels").
     panels.onDraft = { words ->
         draft.put(words)
         record = null
@@ -434,14 +434,14 @@ fun PhoneWorkspace(
                     sceneRecord = null
                     true
                 }
-                // Ctrl+Shift+C browses the crew while the stage shows it, as Shift-Command-C does on the iPhone.
-                PhoneKeyCommand.BrowseCrew -> sceneRecord == null && scene.browse()
+                // Ctrl+Shift+C browses the studio while the stage shows it, as Shift-Command-C does on the iPhone.
+                PhoneKeyCommand.BrowseStudio -> sceneRecord == null && scene.browse()
                 PhoneKeyCommand.FindTask -> { find(); true }
                 PhoneKeyCommand.FocusProject -> focus.offered.also { if (it) openFilter(fromKeys = true) }
                 // Show all projects has no key on the Mac or the iPhone, where a menu lists it; Android has no menu bar,
                 // so its shortcut list gives it the Focus chord with Alt, as the next new card's chord adds Alt to Next.
                 PhoneKeyCommand.ShowAllProjects -> (focus.focus != null).also { if (it) focus.choose(null) }
-                // Calls the first mate while the message box shows, and ends the call from anywhere, as ⌥⌘C does on the
+                // Calls the GM while the message box shows, and ends the call from anywhere, as ⌥⌘C does on the
                 // desktop and the iPad.
                 PhoneKeyCommand.Call -> event.nativeKeyEvent.repeatCount == 0 && when {
                     call.on -> { session.call.hangUp(); true }
@@ -528,7 +528,7 @@ fun PhoneWorkspace(
             && pages !is PhonePages.Pages.PanelTyping
         val shown = if (wide) PhoneTab.Home else tab
         val onHome = shown == PhoneTab.Home
-        // The captain's full-screen cards: one compact column showing a card on Home, upright or on its side, takes the
+        // The person's full-screen cards: one compact column showing a card on Home, upright or on its side, takes the
         // bottom row, and its reading steps the chrome aside. A wide window, the stylus's box at the top and a
         // maximized card keep their own layouts. Panels' own column steps the top bar aside as it is read.
         // As on the iPhone, only a compact width or a phone on its side takes it; an upright tablet keeps its layout.
@@ -604,7 +604,7 @@ fun PhoneWorkspace(
         }
         val overScene = sceneRecord?.takeIf { !wide && shown == PhoneTab.Home }
         val recordShown = record != null && (wide || tab != PhoneTab.Home) || overScene != null
-        // An empty stage on a shown Home draws the crew scene under the whole window, as on the iPhone; a card on stage,
+        // An empty stage on a shown Home draws the studio scene under the whole window, as on the iPhone; a card on stage,
         // or another tab on a compact window, takes its place. A wide window's sidebar keeps its own panel over it.
         val sceneShown = homeStage.isEmpty() && shown == PhoneTab.Home && overScene == null
         fun over(key: String, radius: androidx.compose.ui.unit.Dp) = if (sceneShown) OverScene(scene, key, radius) else null
@@ -613,7 +613,7 @@ fun PhoneWorkspace(
         PanelsOutOfSight(panels)
         LaunchedEffect(tab, record, recordShown) { if (!recordShown) runCatching { keys.requestFocus() } }
         LaunchedEffect(holdsFocus, recordShown) { if (!holdsFocus && !recordShown) runCatching { keys.requestFocus() } }
-        // Open task in a crewmate's summary: the sidebar's record on a wide window, else the record over Home.
+        // Open task in a helper's summary: the sidebar's record on a wide window, else the record over Home.
         // A card's task key opens its record where Home opens one from the scene; an asked line's card comes forward on Home.
         // A record in the panel's place restores a maximized card, so the record shows beside it.
         fun openFromScene(id: String) { if (wide) { rail = PhoneTab.Tasks; record = id; if (maximizedChoice) foldPrefs.maximize(false) } else sceneRecord = id }
@@ -663,7 +663,7 @@ fun PhoneWorkspace(
             val panelShown = if (wide) !folded && !maximized else shown != PhoneTab.Home
             val sizeControl = if (wide && homeStage.isNotEmpty()) CardSizeControl(maximized) { foldPrefs.maximize(!maximized) } else null
             SideEffect { voiceMover.sizeOffered = sizeControl != null }
-            CompositionLocalProvider(LocalStylus provides stylus, LocalCrewGrouping provides phoneGrouping, LocalHomeChrome provides chrome) {
+            CompositionLocalProvider(LocalStylus provides stylus, LocalStudioGrouping provides phoneGrouping, LocalHomeChrome provides chrome) {
             PhonePagesBox(room, choices, pages, keyboard, Modifier.weight(1f).fillMaxWidth(), stageOverRow = if (chrome.overRow) chrome.bottomSafe else null) {
                 if (panelShown) {
                     DisposableEffect(Unit) { onDispose { panelFocused = false } }
@@ -799,7 +799,7 @@ fun PhoneWorkspace(
                 Text(change.words, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.text)
             }
         }
-        // As on the iPhone, the change notice comes first, since it is about what the captain just did. Home counts a new
+        // As on the iPhone, the change notice comes first, since it is about what the person just did. Home counts a new
         // card beside its pager instead, so a new card's pill shows only over Tasks and Activity on a compact window, at
         // the top of the list under the reach line and the focus row, which it would otherwise cover. A record in the
         // list's place has its back chevron in that band, so that pill waits for the record to close, as the iPhone's

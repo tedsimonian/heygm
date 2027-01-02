@@ -10,12 +10,12 @@ import { checkPluginTree } from "../plugins/installTree";
 /*
  * The panels the panel service serves as added panels are
  * (`PersonalExtensions`, docs/ui-plugins.md "One plugin vehicle"): the
- * plugins the captain added, and the panels of the runbooks that are on
+ * plugins the person added, and the panels of the runbooks that are on
  * (docs/runbooks.md, "Panels"). Nothing of them runs in the core: each tree
  * is checked the way the installer checks one and compiled for the frame
  * realm.
  */
-/** One plugin the captain added, as its record says: its name and what he agreed to. */
+/** One plugin the person added, as its record says: its name and what he agreed to. */
 export type InstalledPluginEntry = {
   id: string;
   name: string;
@@ -79,7 +79,7 @@ export function runbookRefusal(panel: RunbookPanelEntry, why: string) {
 }
 
 /**
- * What the captain agreed to for one folder of an added runbook, from its
+ * What the person agreed to for one folder of an added runbook, from its
  * record's own entries only, so a folder named like an object's built-in
  * member reads as not agreed rather than as a grant.
  */
@@ -102,9 +102,9 @@ export type FramedCheck = {
 /**
  * One panel served as an added one: the tree is checked the way the
  * installer checked it - a manifest, a panel whose imports the compiler
- * admits, no server code - and must ask for exactly what the captain agreed
+ * admits, no server code - and must ask for exactly what the person agreed
  * to, or it mounts nothing with the reason named. `own` serves what its
- * manifest asks, as a runbook of the captain's own does; `within` serves
+ * manifest asks, as a runbook of the person's own does; `within` serves
  * what it asks when that is within what was agreed; `unasked` mounts
  * nothing.
  */
@@ -153,7 +153,7 @@ export async function checkFramed(
     !isWithin(grants) &&
     canonicalCapabilities(checked.capabilities) !== canonicalCapabilities(grants)
   ) {
-    // The files on disk changed after the captain agreed: he is asked
+    // The files on disk changed after the person agreed: he is asked
     // again by adding it again, never by the host reading the new ask.
     result.manifest = { title: checked.manifest.title ?? panel.id };
     result.error = {

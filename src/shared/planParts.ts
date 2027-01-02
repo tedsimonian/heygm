@@ -7,7 +7,7 @@ import { savedWorkAreaSchema } from "./workAreas";
 /**
  * A plan's parts and what each needs (docs/task-graph.md, "An approved
  * plan's chain"): what a plan card declares beside its steps for the
- * captain, so the first mate's one start_plan call files the whole chain.
+ * person, so the GM's one start_plan call files the whole chain.
  * The planner judges each need; the host keeps, checks and files them.
  */
 const planRefSchema = z
@@ -103,7 +103,7 @@ export const planPartSchema = z.object({
   /** The area of a game's work the part belongs to (`./workAreas.ts`). */
   area: savedWorkAreaSchema.optional(),
   /**
-   * Filed only when the captain's answer to this question holds one of these
+   * Filed only when the person's answer to this question holds one of these
    * values. `careful` is what cards saved before careful review moved to each
    * part's row (`review`) declared; nothing reads it, since those cards took
    * the tick reading once (`stampPlanChainTicks`), and emit_card refuses it
@@ -135,20 +135,20 @@ export type PlanPart = z.infer<typeof planPartSchema>;
 
 /**
  * No fact bounds how many parts a plan files: its planner judges the plan's
- * size and the captain approves it on the plan card (docs/agents-reach.md,
+ * size and the person approves it on the plan card (docs/agents-reach.md,
  * "The limits ledger").
  */
 export const planPartsSchema = z.array(planPartSchema);
 
 /**
- * The first mate's reading of words sent with the approval, applied to the
+ * The GM's reading of words sent with the approval, applied to the
  * declaration in the same write: drop or include a part or step, replace a part's
  * needs or outside event, or change its title, goal, project or kind.
  */
 export const planChangeSchema = z.object({
   id: planRefSchema,
   drop: z.literal(true).optional(),
-  /** Files a part or step whose `when` the captain's answers did not meet. */
+  /** Files a part or step whose `when` the person's answers did not meet. */
   include: z.literal(true).optional(),
   title: z.string().trim().min(1).max(TASK_TITLE_MAX).optional(),
   short_title: shortTitleSchema.optional(),
@@ -169,7 +169,7 @@ export type PlanChain = {
   stepNeeds: Record<string, string[]>;
   /**
    * The app drew a careful review tick on each part's row of the card that
-   * kept this chain (INF-7994), or `stampPlanChainTicks` carried a chain saved
+   * kept this chain, or `stampPlanChainTicks` carried a chain saved
    * before them into their answer, so start_plan reads careful review from
    * that answer alone. A chain without ticks reads no careful part.
    */
@@ -181,6 +181,6 @@ export type PlanChain = {
     changes: PlanChange[];
     parts: PlanPart[];
   };
-  /** The first mate heard once that the approved plan is not filed. */
+  /** The GM heard once that the approved plan is not filed. */
   remindedAt?: number;
 };

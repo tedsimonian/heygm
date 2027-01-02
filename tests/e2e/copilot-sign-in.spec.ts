@@ -12,7 +12,7 @@ import { CODE_STEP_WORDS, COPILOT_PROVIDER_ID } from "../../src/shared/providers
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { startStubCopilot } from "./copilotAllowance";
-import { chooseWhereFirstMateLives } from "./firstLaunch";
+import { chooseWhereGmLives } from "./firstLaunch";
 import { type LaunchedApp, launchApp } from "./launch";
 import { minimumWindowSize, resizeWindow } from "./layout";
 import { windowShot } from "./pictures";
@@ -20,8 +20,8 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, typeInto } from "./windowKeys";
 
 /**
- * The Copilot sign-in, step by step (INF-842, the captain's answers on
- * INF-838): the chip goes straight to the code, github.com is assumed with a
+ * The Copilot sign-in, step by step (the person's answers on
+ * an earlier task): the chip goes straight to the code, github.com is assumed with a
  * GitHub Enterprise row, one press copies the code and opens GitHub, Cancel
  * ends the wait quietly, an expired code offers a new one, and signing in
  * again asks nothing the account already knows. A new account is named by
@@ -131,7 +131,7 @@ test("the first screen's Copilot chip goes straight to the code, by keys, throug
 
     // The chip asks no browser-or-key question: the code is the first thing shown.
     // The start names one AI; the list behind it holds Copilot.
-    await chooseWhereFirstMateLives(page, "here");
+    await chooseWhereGmLives(page, "here");
     await pressKey(chip, "Enter");
     await expect(step.locator("[data-code-step-code]")).toHaveText(USER_CODE);
     await expect(gate.locator("[data-connect-method]")).toHaveCount(0);

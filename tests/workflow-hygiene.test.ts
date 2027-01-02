@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
 
-// INF-2539 (the captain: audit the workflows for "messy archiecture,
+// An earlier task (the person: audit the workflows for "messy archiecture,
 // inefficiencies, inconsistencies, or code smell in general" and fix them):
 // rules every workflow keeps, read from the files themselves.
 
@@ -64,7 +64,7 @@ function level(permissions: Permissions | undefined, scope: string): number {
 
 /**
  * Each scope a called workflow's job asks its token for beyond the caller's
- * grant. GitHub refuses the whole run at startup for any of them (INF-2548:
+ * grant. GitHub refuses the whole run at startup for any of them (an earlier task:
  * ios-release.yml's run 41761851122 started no job), whatever the job's `if:`.
  * A called job with no `permissions` of its own reads its workflow's top-level
  * block, and with neither it takes the caller's token and asks for nothing.
@@ -180,7 +180,7 @@ describe("every workflow", () => {
   it("refuses a caller that grants a called job less than it asks for", () => {
     const phone = load("phone.yml");
     // ios-release.yml's call as run 41761851122 read it. The request job asks actions: read too, for the chooser's
-    // read of the batch workflow's runs (INF-7643), and the job replacing an older request, which a call skips,
+    // read of the batch workflow's runs, and the job replacing an older request, which a call skips,
     // asks to cancel runs.
     expect(permissionGaps({ contents: "read" }, phone)).toEqual([
       "replace-older-request asks actions: write, granted none",
@@ -206,7 +206,7 @@ describe("every workflow", () => {
     expect(permissionGaps({}, { jobs: { inherits: {} } })).toEqual([]);
   });
 
-  // Main's check run 42287797114 failed at its install, which the captain's
+  // Main's check run 42287797114 failed at its install, which the person's
   // watch on main check failures sent to be fixed at its cause: Electron's
   // own installer took a 504 from GitHub's release server, the one download
   // an install still made after setup-node restored its packages. A phone

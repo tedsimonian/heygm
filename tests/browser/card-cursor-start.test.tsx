@@ -9,7 +9,7 @@ import { bodyDrawn, inCardBody, inShown, openReadMore, stageAtRest } from "./sta
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-9744: on a card body written one block per line, as crewmates write
+ * On a card body written one block per line, as helpers write
  * it, the first move key under Vim keys showed the cursor several blocks
  * down, and v at rest started its selection there. Both start from the
  * first character in view, the top of the body on a card never scrolled.
@@ -21,10 +21,8 @@ const TITLE = "Nightly export per project";
 async function vimCard() {
   const bridge = fakeBridge(await seededHome());
   const vim = { saved: presetKeymap("vim"), unreadable: false };
-  bridge.answer("inf:keyboard:keymap", keymapSnapshot(vim, 1));
-  bridge.answer("inf:keyboard:panels", (panels) =>
-    keymapSnapshot(vim, 1, panels as PanelCommand[]),
-  );
+  bridge.answer("gm:keyboard:keymap", keymapSnapshot(vim, 1));
+  bridge.answer("gm:keyboard:panels", (panels) => keymapSnapshot(vim, 1, panels as PanelCommand[]));
   await openSize();
   await openWindow(bridge);
   const frame = await bodyDrawn(TITLE);
@@ -41,7 +39,7 @@ const cursorAgainstView = async (frame: HTMLIFrameElement) => {
   const scroller = inShown("[data-card-body]") as HTMLElement;
   const viewTop = scroller.getBoundingClientRect().top - frame.getBoundingClientRect().top;
   const cursor = await inCardBody(TITLE, () => {
-    const el = document.querySelector<HTMLElement>("[data-inf-cursor]");
+    const el = document.querySelector<HTMLElement>("[data-gm-cursor]");
     return el
       ? { top: Number.parseFloat(el.style.top), height: Number.parseFloat(el.style.height) }
       : null;
@@ -58,7 +56,7 @@ test("the first w and v at rest start at the top of a body written one block per
   expect(await cursorChar(TITLE)).toBe("e");
   expect(
     await inCardBody(TITLE, () => {
-      const el = document.querySelector<HTMLElement>("[data-inf-cursor]");
+      const el = document.querySelector<HTMLElement>("[data-gm-cursor]");
       if (!el) return null;
       el.style.visibility = "hidden";
       const under = document.elementFromPoint(

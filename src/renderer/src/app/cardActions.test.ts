@@ -63,9 +63,9 @@ const OPENED = {
   browser: { taskId: "t1", session: "run-1", generation: 2, cardId: "choice" },
 } as const;
 
-/** What the captain does on a card (./cardActions.ts): a choice's receipt and its effects. */
+/** What the person does on a card (./cardActions.ts): a choice's receipt and its effects. */
 
-// INF-6860: a reply under a first mate card tells it the window's project filter,
+// A reply under a GM card tells it the window's project filter,
 // so the filter is not forgotten until the next main-box message.
 describe("a reply's project filter", () => {
   beforeEach(() => projectFocus.subscribe(() => {}));
@@ -77,7 +77,7 @@ describe("a reply's project filter", () => {
   });
 
   it("carries the project picked on the pill with the reply's words", async () => {
-    const reply = vi.fn(async () => ({ cardId: "fm-plan", messages: [] }));
+    const reply = vi.fn(async () => ({ cardId: "gm-plan", messages: [] }));
     vi.stubGlobal("window", {
       heygm: { cards: { reply }, settings: { setLayout: async () => ({}) } },
     });
@@ -87,13 +87,13 @@ describe("a reply's project filter", () => {
     ]);
     railStore.focusProject("project-app");
     useShellStore.setState({
-      cards: [card({ id: "fm-plan", status: "ready", body: "Pick one." })],
+      cards: [card({ id: "gm-plan", status: "ready", body: "Pick one." })],
       cardIndex: 0,
     });
-    useShellStore.getState().setReplyDraft("fm-plan", "start the second one");
-    await useShellStore.getState().sendReply("fm-plan");
+    useShellStore.getState().setReplyDraft("gm-plan", "start the second one");
+    await useShellStore.getState().sendReply("gm-plan");
     expect(reply).toHaveBeenCalledWith(
-      "fm-plan",
+      "gm-plan",
       expect.objectContaining({ text: "start the second one", focusedProjectId: "project-app" }),
       gesture(),
     );
@@ -128,7 +128,7 @@ describe("card action receipts", () => {
     resetShell();
   });
 
-  // The captain's Approve and build on INF-924: one field under the card;
+  // The person's Approve and build on an earlier task: one field under the card;
   // Enter or Chat sends its words as a reply, any other button sends them
   // with the choice, as the answer the agents already read.
   it("sends the field's words with a clicked choice and empties the field once accepted", async () => {
@@ -224,7 +224,7 @@ describe("card action receipts", () => {
     expect(useShellStore.getState().cardActionErrors).toEqual({});
   });
 
-  // INF-1007 direction A: every forge host sign-in lives in Integrations;
+  // Every forge host sign-in lives in Integrations;
   // older cards still naming Projects retain the host to start on arrival.
   it("routes every forge host sign-in card into Integrations and starts that host's sign-in", async () => {
     for (const host of [
@@ -247,9 +247,9 @@ describe("card action receipts", () => {
     }
   });
 
-  // docs/fleet.md, "A folder that is not there": the first mate's Choose
-  // folder button adds the folder picked before its click goes, so the first
-  // mate hears the click once the project is on the list.
+  // docs/fleet.md, "A folder that is not there": the GM's Choose
+  // folder button adds the folder picked before its click goes, so the
+  // GM hears the click once the project is on the list.
   it("adds the folder a Choose folder button picks before sending its click", async () => {
     const choose = card({
       id: "which-folder",
@@ -345,7 +345,7 @@ describe("card action receipts", () => {
     }
   });
 
-  // INF-3116, answer A, moved by INF-4150's plan: the Allow card lands on
+  // Answer A, moved by a plan: the Allow card lands on
   // Settings' Private sites page, which adds its site.
   it("routes a private site's Allow card onto Private sites with the site to add on arrival", async () => {
     const ipc = request();
@@ -360,9 +360,9 @@ describe("card action receipts", () => {
     useShellStore.setState({ pendingPrivateSite: null, settingsSection: null, view: "home" });
   });
 
-  it("on a computer controlling another, opens Devices here, and asks for an update first when the first mate there is too old (docs/view.md)", async () => {
+  it("on a computer controlling another, opens Devices here, and asks for an update first when the GM there is too old (docs/view.md)", async () => {
     const ipc = request();
-    // The pause card, as the host builds it: move Firstmate, or sign in again.
+    // The pause card, as the host builds it: move GM, or sign in again.
     const paused = card({
       id: "paused",
       author: "host",
@@ -405,7 +405,7 @@ describe("card action receipts", () => {
       heardAt: 0,
       caughtUp: 0,
     } as const;
-    // INF-1352's plan, piece 2: a first mate too old to answer a view's devices is not asked.
+    // A plan, piece 2: a GM too old to answer a view's devices is not asked.
     useShellStore.setState({
       cards: [paused, link],
       thisMac: { ...view, devicesNeedUpdateThere: true },
@@ -429,7 +429,7 @@ describe("card action receipts", () => {
     ipc.resolve();
     await moved;
     expect(useShellStore.getState().cards).toEqual([link]);
-    // On a current one, and on the Mac where Firstmate lives, the same click is sent and opens Settings.
+    // On a current one, and on the Mac where GM lives, the same click is sent and opens Settings.
     useShellStore.setState({ thisMac: view, cardActionErrors: {} });
     const here = useShellStore.getState().actOnCard("link", "open");
     expect(ipc.act).toHaveBeenLastCalledWith("link", "open", "chrome", undefined, gesture());
@@ -458,11 +458,11 @@ describe("card action receipts", () => {
     });
   });
 
-  // INF-1352's plan, piece 3: any view shows a task's browser; only a first mate too old to
+  // A plan, piece 3: any view shows a task's browser; only a GM too old to
   // send its pictures keeps the take-over there, and says to update it (docs/view.md).
-  it("on a Mac controlling an older first mate, sends no take-over of a task's browser and says to update it, while a saved sign-in is sent and opens the page here (docs/view.md)", async () => {
+  it("on a Mac controlling an older GM, sends no take-over of a task's browser and says to update it, while a saved sign-in is sent and opens the page here (docs/view.md)", async () => {
     const ipc = request();
-    // A crewmate's request, as the host offers it once a sign-in is saved for its site.
+    // A helper's request, as the host offers it once a sign-in is saved for its site.
     const asked = card({
       id: "asked",
       taskId: "t1",
@@ -525,7 +525,7 @@ describe("card action receipts", () => {
     useShellStore.setState({ records: [] });
   });
 
-  it("on a Mac controlling a current first mate, sends the take-over and opens the task's browser here (docs/view.md)", async () => {
+  it("on a Mac controlling a current GM, sends the take-over and opens the task's browser here (docs/view.md)", async () => {
     const ipc = request();
     useShellStore.setState({
       thisMac: {
@@ -579,7 +579,7 @@ describe("card action receipts", () => {
     useShellStore.setState({ records: [] });
   });
 
-  // INF-4578: the open-browser click leaves the request docked beside the
+  // The open-browser click leaves the request docked beside the
   // page, so the words in its field wait there to go with Return control.
   it("keeps the field's words in the docked request when its open-browser click answers nothing", async () => {
     const ipc = request();
@@ -601,7 +601,7 @@ describe("card action receipts", () => {
     useShellStore.setState({ records: [], replyDrafts: {} });
   });
 
-  // INF-5608's review: a request's open-browser press carries the field like any button. A card
+  // A review: a request's open-browser press carries the field like any button. A card
   // that docks beside the page answered nothing, so its field gets back what it held; a card
   // whose browser was gone is answered, and what went went with that answer.
   it("carries the field with a request's open-browser press, and gives it back only when the card docks", async () => {
@@ -632,7 +632,7 @@ describe("card action receipts", () => {
     useShellStore.setState({ records: [] });
   });
 
-  // INF-8051's review of the change that takes whole sets of pictures: a marked picture weighs
+  // A review of the change that takes whole sets of pictures: a marked picture weighs
   // what it is drawn to, so a press whose drawn marks take its pictures past 25 MB is refused
   // in the shared words before it goes (docs/composer.md, "Paste and limits").
   it("refuses a choice and a note's press whose drawn marks take the pictures past 25 MB, keeping the field", async () => {
@@ -673,7 +673,7 @@ describe("card action receipts", () => {
     }
   });
 
-  // INF-8051's review: the home can change while a press's marks draw, so the send is checked
+  // A review: the home can change while a press's marks draw, so the send is checked
   // again by the rule the home takes when it goes, here a count of four.
   it("keeps a reply, a choice and a note's press whose home became older while drawing", async () => {
     const ipc = request();
@@ -997,7 +997,7 @@ describe("card action receipts", () => {
     expect(useShellStore.getState().cards).toEqual([]);
   });
 
-  // Captain's INF-1160 revision: the ordinary failure choice reoffers the
+  // Person's an earlier task revision: the ordinary failure choice reoffers the
   // outstanding action; its closing receipt must not remove that new offer.
   it("keeps a new offer pushed under the same card id before the old action's receipt", async () => {
     const ipc = request();
@@ -1022,7 +1022,7 @@ describe("card action receipts", () => {
   });
 });
 
-// INF-4439's review, from the captain's report that typed words must go
+// A review, from the person's report that typed words must go
 // through: an ended card's corner minus is Close, as its button is, so the
 // words in its field go with it through the note's press rather than be lost.
 describe("an ended card's corner", () => {
@@ -1032,7 +1032,7 @@ describe("an ended card's corner", () => {
     body: "Ended.",
     noteDone: endedCloseOf(),
     corner: endedCornerOf(),
-    ended: { by: "crewmate", at: 1, ...endedLineOf("crewmate") },
+    ended: { by: "helper", at: 1, ...endedLineOf("helper") },
   });
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -1066,7 +1066,7 @@ describe("an ended card's corner", () => {
     expect(noteDone).toHaveBeenCalledTimes(1);
   });
 
-  // INF-5608's review: an older home reads a press's value strictly and refuses notes, files or
+  // A review: an older home reads a press's value strictly and refuses notes, files or
   // pictures in it, so a view of one sends only the words and closes as before.
   it("against an older home, closes plainly and sends only the words, keeping the field's note", async () => {
     const noteDone = vi.fn(async () => undefined);

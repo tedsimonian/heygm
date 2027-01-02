@@ -2,7 +2,7 @@ package com.heygm.kit
 
 /**
  * Where a card's scroller comes to rest while a text box in it holds the keyboard, as the iPhone's `PhoneTyping` keeps it:
- * the whole box in the room the card shows, with a margin under it (INF-3468, the captain: "have a little margin between
+ * the whole box in the room the card shows, with a margin under it (the person: "have a little margin between
  * the focused textbox and the bottom edge of the card"). Every length is in one unit, measured down the card's content
  * from its top.
  */

@@ -2,18 +2,18 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { CARD_PRESENTATIONS } from "@shared/cards";
-import { fmEventSchema } from "@shared/events";
+import { gmEventSchema } from "@shared/events";
 import { invokeContract, pushContract } from "@shared/ipc";
 import { afterEach, describe, expect, it } from "vitest";
 import { panelMessagesPath, RUNBOOK_PANEL_DIRS } from "../scripts/generate-messages";
-import { claudeCrewmateTools, claudeToolsOf } from "../src/core/claude/claudeTaskTools";
-import { createCrewmateTools } from "../src/core/pi/crewmateTools";
-import { buildCrewmateSystemPrompt, buildFirstmateSystemPrompt } from "../src/core/pi/piResources";
+import { claudeHelperTools, claudeToolsOf } from "../src/core/claude/claudeTaskTools";
+import { createHelperTools } from "../src/core/pi/helperTools";
+import { buildGmSystemPrompt, buildHelperSystemPrompt } from "../src/core/pi/piResources";
 import { piToolsOf } from "../src/core/pi/toolSpec";
 import { SOURCE_INDEX_COMPARING_BUILDS } from "../src/core/selfSource/resolve";
-import { FIRSTMATE_TOOLS } from "../src/core/session/tools";
-import { crewmateToolDelegate } from "./helpers/crewmateToolDelegate";
-import { firstmateTools } from "./helpers/firstmateTools";
+import { GM_TOOLS } from "../src/core/session/tools";
+import { gmTools } from "./helpers/gmTools";
+import { helperToolDelegate } from "./helpers/helperToolDelegate";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
@@ -42,7 +42,7 @@ describe("generate-self-source", () => {
     // The archive is temporary. Only the installer resources remain.
     expect(readdirSync(outDir).sort()).toEqual(["self-map.json", "self-source"]);
     const selfSource = join(outDir, "self-source");
-    // INF-17887's approved plan, part 1: the packaged source loses these files
+    // An approved plan, part 1: the packaged source loses these files
     // and no other, so runbooks, skills, design assets and samples all stay.
     const leftOut = [
       /^tests\/fixtures\//,
@@ -70,7 +70,7 @@ describe("generate-self-source", () => {
     expect(existsSync(join(selfSource, "AGENTS.md"))).toBe(true);
     expect(existsSync(join(selfSource, "package.json"))).toBe(true);
     expect(existsSync(join(selfSource, "src/main/index.ts"))).toBe(true);
-    expect(existsSync(join(selfSource, "src/core/orchestrator/firstmateAgent.ts"))).toBe(true);
+    expect(existsSync(join(selfSource, "src/core/orchestrator/gmAgent.ts"))).toBe(true);
     expect(existsSync(join(selfSource, "docs/architecture.md"))).toBe(true);
     expect(existsSync(join(selfSource, "tests/release-contract.test.ts"))).toBe(true);
     expect(existsSync(join(selfSource, "electron-builder.yml"))).toBe(true);
@@ -91,7 +91,7 @@ describe("generate-self-source", () => {
       modules: Record<string, string | string[]>;
       ipc: { invoke: string[]; push: string[] };
       tools: { name: string; module: string }[];
-      crewmateTools: { name: string; module: string }[];
+      helperTools: { name: string; module: string }[];
       prompts: Record<string, { builder: string; module: string }>;
       cardPresentations: string[];
       events: string[];
@@ -99,7 +99,7 @@ describe("generate-self-source", () => {
     expect(readFileSync(join(selfSource, "self-map.json"), "utf8")).toBe(
       readFileSync(join(outDir, "self-map.json"), "utf8"),
     );
-    // INF-9559 piece E (captain approved): build-comparison steps live at the top of self-map.json.
+    // An earlier task (person approved): build-comparison steps live at the top of self-map.json.
     expect(Object.keys(map)[0]).toBe("comparingBuilds");
     expect(map.comparingBuilds).toBe(SOURCE_INDEX_COMPARING_BUILDS);
 
@@ -116,45 +116,45 @@ describe("generate-self-source", () => {
     expect(map.ipc.push).toEqual(Object.keys(pushContract));
     expect(map.cardPresentations).toEqual([...CARD_PRESENTATIONS]);
     expect(map.events).toEqual(
-      fmEventSchema.def.options.map((schema) => {
+      gmEventSchema.def.options.map((schema) => {
         const type = (schema as { shape: { type: { value: string } } }).shape.type.value;
         return type;
       }),
     );
 
-    // The Firstmate's tools, read off the live agent (the one spec list
+    // The GM's tools, read off the live agent (the one spec list
     // both seats serve). The map indexes every one; the canonical
     // inventory owns the count.
-    const bound = await firstmateTools();
-    const firstmate = bound.map((tool) => tool.name);
-    expect(map.tools).toHaveLength(FIRSTMATE_TOOLS.length);
-    expect(map.tools.map((tool) => tool.name)).toEqual(firstmate);
+    const bound = await gmTools();
+    const gm = bound.map((tool) => tool.name);
+    expect(map.tools).toHaveLength(GM_TOOLS.length);
+    expect(map.tools.map((tool) => tool.name)).toEqual(gm);
     // Both runtimes generate that same set, in order, on the Pi seat and
     // the Claude seat alike.
-    expect(piToolsOf(bound).map((tool) => tool.name)).toEqual(firstmate);
-    expect(claudeToolsOf(bound).map((tool) => tool.name)).toEqual(firstmate);
+    expect(piToolsOf(bound).map((tool) => tool.name)).toEqual(gm);
+    expect(claudeToolsOf(bound).map((tool) => tool.name)).toEqual(gm);
     for (const tool of map.tools) {
       expect(existsSync(join(repoRoot, tool.module)), tool.module).toBe(true);
     }
 
-    // The crewmate tool set is the spec both runtimes generate from (P7):
-    // the map lists what a crewmate with every callback is served, on Pi
+    // The helper tool set is the spec both runtimes generate from (P7):
+    // the map lists what a helper with every callback is served, on Pi
     // and on Claude alike.
-    const everyCallback = crewmateToolDelegate();
-    const crewmateNames = map.crewmateTools.map((tool) => tool.name);
-    expect(crewmateNames).toEqual(createCrewmateTools(everyCallback).map((tool) => tool.name));
-    expect(crewmateNames).toEqual(claudeCrewmateTools(everyCallback).map((tool) => tool.name));
-    for (const tool of map.crewmateTools) {
+    const everyCallback = helperToolDelegate();
+    const helperNames = map.helperTools.map((tool) => tool.name);
+    expect(helperNames).toEqual(createHelperTools(everyCallback).map((tool) => tool.name));
+    expect(helperNames).toEqual(claudeHelperTools(everyCallback).map((tool) => tool.name));
+    for (const tool of map.helperTools) {
       expect(existsSync(join(repoRoot, tool.module)), tool.module).toBe(true);
     }
 
-    expect(map.prompts.firstmate?.builder).toBe("buildFirstmateSystemPrompt");
-    expect(map.prompts.crewmate?.builder).toBe("buildCrewmateSystemPrompt");
+    expect(map.prompts.gm?.builder).toBe("buildGmSystemPrompt");
+    expect(map.prompts.helper?.builder).toBe("buildHelperSystemPrompt");
     expect(map.prompts.runbooks?.builder).toBe("Runbooks");
     expect(existsSync(join(repoRoot, map.prompts.runbooks?.module as string))).toBe(true);
-    expect(typeof buildFirstmateSystemPrompt()).toBe("string");
-    expect(typeof buildCrewmateSystemPrompt()).toBe("string");
-    expect(existsSync(join(repoRoot, map.prompts.firstmate?.module as string))).toBe(true);
+    expect(typeof buildGmSystemPrompt()).toBe("string");
+    expect(typeof buildHelperSystemPrompt()).toBe("string");
+    expect(existsSync(join(repoRoot, map.prompts.gm?.module as string))).toBe(true);
     // The real script archives the source tree and can exceed the default timeout.
   }, 60_000);
 

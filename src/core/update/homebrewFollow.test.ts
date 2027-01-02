@@ -11,8 +11,8 @@ import type { MacUpdateDriver } from "./macUpdates";
 import { buildUpdateTarget, HEYGM_TAP, targetsUrlOf } from "./updateChannels";
 import { createInstalledUpdateChecker, runCaskUpgrade } from "./updateChecker";
 
-// INF-12006's approved plan, part B: a Homebrew copy open on another
-// computer follows the first mate's version by running its cask's upgrade
+// An approved plan, part B: a Homebrew copy open on another
+// computer follows the GM's version by running its cask's upgrade
 // while the cask offers that version (docs/view.md, "Following the home's
 // version"); never a newer one, since only the home's own update, which a
 // person clicks, moves the version every copy follows. The upgrade runs a
@@ -32,7 +32,7 @@ const HOME_VERSION = "0.8.19-alpha.3";
  * output and marks the file `moved`, as moving the new app into place.
  */
 function standInBrew(how: { upgradeFails?: boolean; quits?: string; moved?: string } = {}) {
-  const dir = scratchDir("inf-brew-stand-in-");
+  const dir = scratchDir("gm-brew-stand-in-");
   const calls = join(dir, "calls.txt");
   const brew = join(dir, "brew");
   writeFileSync(
@@ -93,7 +93,7 @@ function homebrewCopy(
   });
   const relaunch = vi.fn();
   const updates = createInstalledUpdateChecker({
-    app: { version: "0.8.18", packaged: true, userDataDir: scratchDir("inf-brew-data-") },
+    app: { version: "0.8.18", packaged: true, userDataDir: scratchDir("gm-brew-data-") },
     openExternal: () => {},
     env: {},
     macDriver: driver,
@@ -200,7 +200,7 @@ describe("a cask upgrade that quits the app", () => {
   // ends it, closing the pipe the shell answers on, and then goes on
   // writing its output and moving the new app into place.
   it("finishes the upgrade after the app that started it ended", async () => {
-    const dir = scratchDir("inf-cask-app-");
+    const dir = scratchDir("gm-cask-app-");
     const pidFile = join(dir, "app.pid");
     const moved = join(dir, "moved");
     const brew = standInBrew({ quits: pidFile, moved });

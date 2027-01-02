@@ -11,7 +11,7 @@ export type OfferAnswersStore = Pick<SettingsStore, "getOfferDeclines" | "setOff
 
 /**
  * One home record of declined app-raised offers, written only through
- * `SettingsStore` (INF-9313 part 2): a no lasts across restarts for the same
+ * `SettingsStore`: a no lasts across restarts for the same
  * subject and choices; a new subject or a new choice asks again.
  */
 export class OfferAnswers {

@@ -17,9 +17,9 @@ import { DecisionStore } from "../storage/decisionStore";
 import { homeUsage, usageReads } from "../storage/homeUsage";
 import { SettingsStore } from "../storage/settingsStore";
 import { TaskEventStore } from "../storage/taskEventStore";
-import { FIRSTMATE_USAGE_TASK_ID, UsageStore } from "../storage/usageStore";
-import { TRANSCRIPT_EVENT_KINDS } from "../tasks/crewTranscript";
+import { GM_USAGE_TASK_ID, UsageStore } from "../storage/usageStore";
 import { seedTask } from "../tasks/seedTask";
+import { TRANSCRIPT_EVENT_KINDS } from "../tasks/studioTranscript";
 import { STARTED_RUN_KEY } from "../tasks/taskOrigin";
 import { queryTasksAsync } from "../tasks/taskQuery";
 import { TaskService } from "../tasks/taskService";
@@ -41,7 +41,7 @@ describe("finding A: the actual background record reader", () => {
   it("answers placement and the agents' and window's searches on a long record while the parent's event loop continues", async () => {
     const dir = scratchDir("heygm-record-reader-");
     const db = openDatabase(dir);
-    const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+    const reader = new RecordReader(forkChildProcess(entry), join(dir, "gm.db"));
     let progress: ReturnType<typeof setImmediate> | undefined;
     try {
       const tasks = new TaskService({ db, now: () => AT });
@@ -163,14 +163,14 @@ describe("finding A: the actual background record reader", () => {
     }
   });
 
-  // INF-17247's goal: "a task read over a past window (since and until) holds the main thread
+  // An earlier task's goal: "a task read over a past window (since and until) holds the main thread
   // under 50 ms per stretch". Milliseconds depend on the computer, so this counts what makes a
   // stretch long: the statements the core's busiest turn runs and the rows they answer.
   it("reads a review window with no turn of the core that grows with its page or its window", async () => {
     const busiestTurn = async (count: number, limit: number) => {
       const dir = scratchDir("heygm-window-read-");
       const db = openDatabase(dir);
-      const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+      const reader = new RecordReader(forkChildProcess(entry), join(dir, "gm.db"));
       const tasks = new TaskService({ db, now: () => AT });
       const usage = new UsageStore(db);
       outsideCensus(() =>
@@ -224,10 +224,10 @@ describe("finding A: the actual background record reader", () => {
 
   // Folding every card's title waits seconds for the disk on a long record,
   // so none of the search may run on the core's thread.
-  it("answers the first mate's card search slice by slice in the record process, as the core's own thread reads it", async () => {
+  it("answers the GM's card search slice by slice in the record process, as the core's own thread reads it", async () => {
     const dir = scratchDir("heygm-record-cards-");
     const db = openDatabase(dir);
-    const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+    const reader = new RecordReader(forkChildProcess(entry), join(dir, "gm.db"));
     let progress: ReturnType<typeof setImmediate> | undefined;
     try {
       const tasks = new TaskService({ db, now: () => AT });
@@ -241,7 +241,7 @@ describe("finding A: the actual background record reader", () => {
             store.upsert({
               id: `card-${index}`,
               ...(index % 90 === 0 ? { taskId: "reach" } : {}),
-              author: "crewmate",
+              author: "helper",
               priority: 30,
               title: index % 70 === 0 ? `Allow reach audit ${index}?` : `Review report ${index}`,
               meta: "helper 1",
@@ -298,13 +298,13 @@ describe("finding A: the actual background record reader", () => {
     }
   });
 
-  // INF-6716: while Settings → Usage is open its reads run again after
+  // While Settings → Usage is open its reads run again after
   // every board update and model reply; on the core's thread each held the
   // window for 15 to 200 ms on a long record.
   it("answers Settings → AI and spending's reads in the record process, with usage the core recorded since the last read", async () => {
     const dir = scratchDir("heygm-record-usage-");
     const db = openDatabase(dir);
-    const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+    const reader = new RecordReader(forkChildProcess(entry), join(dir, "gm.db"));
     const now = vi.spyOn(Date, "now").mockReturnValue(AT);
     const slots = { view: () => ({ models: [], byName: [] }) };
     try {
@@ -362,7 +362,7 @@ describe("finding A: the actual background record reader", () => {
       expect(summary).toEqual(await here.summary(summaryQuery));
       expect(recent).toEqual(await here.tasks({ period: "30d", scope: "all", limit: 10 }));
       expect(costs).toEqual(await here.taskCosts({ period: "30d" }));
-      // Wrapped agrees with the summary it stands beside (INF-8916's plan).
+      // Wrapped agrees with the summary it stands beside (a plan).
       expect(wrapped.finished).toBe(summary.finished);
       expect(wrapped.cost).toBe(summary.total.cost);
       expect(wrapped).toEqual(await here.wrapped({ period: "30d" }));
@@ -374,12 +374,12 @@ describe("finding A: the actual background record reader", () => {
     }
   });
 
-  // INF-17161: after a restart of the computer, the merge question's first pass over the approved
+  // After a restart of the computer, the merge question's first pass over the approved
   // changes held the core's thread for each one's rows read from disk.
   it("reads what the merge question reads of each approved change in the record process", async () => {
     const dir = scratchDir("heygm-record-merge-");
     const db = openDatabase(dir);
-    const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+    const reader = new RecordReader(forkChildProcess(entry), join(dir, "gm.db"));
     try {
       const tasks = new TaskService({ db, now: () => AT });
       for (const id of ["swept", "steered", "plain"])
@@ -397,9 +397,9 @@ describe("finding A: the actual background record reader", () => {
       for (const inboxId of [1, 2])
         tasks.turns.recordSteer("steered", {
           text: "Keep the export's columns",
-          actor: "captain",
+          actor: "person",
           outcome: "mid-turn",
-          via: "crewmate-tab",
+          via: "helper-tab",
           decision: null,
           cardId: null,
           inboxId,
@@ -432,7 +432,7 @@ describe("finding A: the actual background record reader", () => {
   it("orders Recent tasks by cost before the limit in the record process", async () => {
     const dir = scratchDir("heygm-record-usage-sort-");
     const db = openDatabase(dir);
-    const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+    const reader = new RecordReader(forkChildProcess(entry), join(dir, "gm.db"));
     const now = vi.spyOn(Date, "now").mockReturnValue(AT);
     try {
       let created = AT - 7_200_000;
@@ -484,7 +484,7 @@ describe("finding A: the actual background record reader", () => {
     /**
      * A plan with a piece and the piece's review ($54.35), a task alone
      * ($45.80 and an unpriced response), a program's two parts ($52.90), a
-     * task 40 days back and the first mate's own conversation, which is no
+     * task 40 days back and the GM's own conversation, which is no
      * task family: at $50, two of the three recent families would have asked.
      */
     function costLedger(dir: string) {
@@ -521,14 +521,14 @@ describe("finding A: the actual background record reader", () => {
       spend("part-one", 29.22, AT - 10 * DAY);
       spend("part-two", 23.68, AT - 9 * DAY);
       spend("old", 126.02, AT - 40 * DAY);
-      spend(FIRSTMATE_USAGE_TASK_ID, 100.63, AT - DAY);
+      spend(GM_USAGE_TASK_ID, 100.63, AT - DAY);
       return { db, spend };
     }
 
     it("counts them in the record process, with usage the core recorded since the last read", async () => {
       const dir = scratchDir("heygm-record-cost-limit-");
       const { db, spend } = costLedger(dir);
-      const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+      const reader = new RecordReader(forkChildProcess(entry), join(dir, "gm.db"));
       const now = vi.spyOn(Date, "now").mockReturnValue(AT);
       try {
         const background = homeUsage(db, { ...facts, records: reader });
@@ -593,13 +593,13 @@ describe("finding A: the actual background record reader", () => {
     });
   });
 
-  // INF-14715's plan, part record-reads-lighter: the process goes when idle,
+  // A plan, part record-reads-lighter: the process goes when idle,
   // and allowance readings come five minutes apart, so each would otherwise
   // reach a fresh process that starts the cycle again and never learns a price.
   it("learns an allowance price across a reading that reaches a process started again after the idle spell", async () => {
     const dir = scratchDir("heygm-record-idle-");
     const db = openDatabase(dir);
-    const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"), {
+    const reader = new RecordReader(forkChildProcess(entry), join(dir, "gm.db"), {
       ...RECORD_READER_TIMEOUTS,
       idleMs: 50,
     });
@@ -621,7 +621,7 @@ describe("finding A: the actual background record reader", () => {
       await expect.poll(() => reader.pid === undefined && gone(first)).toBe(true);
 
       new UsageStore(db).record({
-        taskId: FIRSTMATE_USAGE_TASK_ID,
+        taskId: GM_USAGE_TASK_ID,
         accountId: "mini-grok",
         model: GROK,
         usage: { cost: 60, costSource: "listed-prices" },
@@ -639,12 +639,12 @@ describe("finding A: the actual background record reader", () => {
     }
   });
 
-  // INF-17246: an agent's by-key task read parsed the crewmate's sessions on
-  // the core's thread; on the captain's record those run to hundreds of MB.
+  // An agent's by-key task read parsed the helper's sessions on
+  // the core's thread; on the person's record those run to hundreds of MB.
   it("answers a long session's turns in the record process, a step at a time, while the parent's event loop continues", async () => {
     const dir = scratchDir("heygm-record-turns-");
     const db = openDatabase(dir);
-    const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+    const reader = new RecordReader(forkChildProcess(entry), join(dir, "gm.db"));
     let progress: ReturnType<typeof setImmediate> | undefined;
     try {
       const path = join(dir, "harbour.jsonl");
@@ -696,7 +696,7 @@ describe("finding A: the actual background record reader", () => {
   it("rejects pending reads on shutdown instead of running them on the parent's thread", async () => {
     const dir = scratchDir("heygm-record-shutdown-");
     const db = openDatabase(dir);
-    const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+    const reader = new RecordReader(forkChildProcess(entry), join(dir, "gm.db"));
     const read = reader.tasks({ limit: 1, skip: 0 });
     const pid = reader.pid;
     reader.dispose();

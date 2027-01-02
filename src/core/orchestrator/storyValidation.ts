@@ -120,10 +120,10 @@ export class StoryValidation {
     if (!current?.verdict && !this.repairValidationRequired(taskId, story.head)) {
       // A story saved while the check's own record still read as awaited proof.
       if (reviewOnlyAsked(delivery)) return undefined;
-      // INF-3883: the captain's recorded override passes the proof hold at
+      // The person's recorded override passes the proof hold at
       // this version, so the card shows the story's table as it reads now.
       if (overridePasses(this.get(taskId)?.delivery, "proof", story.head)) return current;
-      // INF-3717 piece 1: the refusal names which part of acceptance is
+      // The refusal names which part of acceptance is
       // missing and who supplies it; a new story changes none of them.
       const acceptance = acceptedValidationOf(delivery, story.head);
       throw new Error(

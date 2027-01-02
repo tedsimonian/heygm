@@ -34,11 +34,11 @@ import {
 } from "./windowKeys";
 
 /**
- * INF-3818's accepted plan, "Where focus lands" (docs/keyboard.md): a
+ * An accepted plan, "Where focus lands" (docs/keyboard.md): a
  * shortcut never changes whether the person is typing while a card is left,
  * so a key that pages, answers or puts a card aside can be pressed again at
- * once in every preset; the captain's later ask puts the caret in the main
- * message once a key closes the last card. Data: four ordinary first mate
+ * once in every preset; the person's later ask puts the caret in the main
+ * message once a key closes the last card. Data: four ordinary GM
  * cards in a private home, two questions and two notes, one long enough to
  * scroll. Signal: the pager's position, the focused element and its ring,
  * and the main message's words. Hidden Electron with the mock provider; no
@@ -64,12 +64,12 @@ const CARDS = [
   },
   { id: "tides", title: LONG_NOTE, body: lines, actions: [] },
   {
-    id: "crew",
+    id: "studio",
     title: "Choose the helpers",
-    body: "<p>Both crews can sail on Friday.</p>",
+    body: "<p>Both studios can sail on Friday.</p>",
     actions: [
-      { id: "blue", label: "Blue crew", default: true },
-      { id: "green", label: "Green crew" },
+      { id: "blue", label: "Blue studio", default: true },
+      { id: "green", label: "Green studio" },
     ],
   },
   { id: "weather", title: "Weather looks calm", body: "<p>Light winds all week.</p>", actions: [] },
@@ -82,9 +82,9 @@ async function launchWithCards(keys: PresetId, cards: readonly (typeof CARDS)[nu
   for (const [index, card] of cards.entries()) {
     store.upsert({
       ...card,
-      author: "firstmate",
+      author: "gm",
       priority: 25,
-      meta: "firstmate",
+      meta: "gm",
       status: "ready",
       createdAt: 1000 + index,
     });
@@ -169,7 +169,7 @@ test("Vim: paging, putting aside and answering chain from the shown card, with n
       }
     });
 
-    // The captain's ask: a key that closes the last card drops focus into the
+    // The person's ask: a key that closes the last card drops focus into the
     // main message, where Vim's plain keys type words instead of running.
     await test.step("answering two cards in a row lands on the next card, then in the main message", async () => {
       await stageAtRest(page);
@@ -180,8 +180,8 @@ test("Vim: paging, putting aside and answering chain from the shown card, with n
       await pressWindowKey(app, "1", ["meta"]);
       await expect(page.locator(SHOWN_ENTRY)).toHaveCount(0);
       await expect(prompt).toBeFocused();
-      await typeInto(prompt, "go with the blue crew");
-      await expect(prompt).toHaveValue("go with the blue crew");
+      await typeInto(prompt, "go with the blue studio");
+      await expect(prompt).toHaveValue("go with the blue studio");
     });
   } finally {
     await close();
@@ -201,7 +201,7 @@ const BUTTON_CARDS = [FIRST_BUTTON_CARD, "Pick a pilot", "Pick a tug", "Pick a m
   }),
 );
 
-// The captain's report: with focus on something inside the card, Shift+L
+// The person's report: with focus on something inside the card, Shift+L
 // paged once and dropped focus in the main message, where the next Shift+L
 // typed instead of paging. Both pages here go one after the other with no
 // Escape between, from a button in the body and from a button a pointer focused.

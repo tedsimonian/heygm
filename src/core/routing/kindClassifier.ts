@@ -2,7 +2,7 @@ import { CLASSIFIABLE_KINDS, type Deliverable, type WorkKind } from "@shared/rou
 
 /**
  * The seam between "what is this work" and the deterministic tier table
- * (captain-approved design 2026-09-18, report section 3.5). One interface
+ * (person-approved design 2026-09-18, report section 3.5). One interface
  * so the S3 implementation - one bounded call on the user's cheapest
  * slotted model - and any later one are interchangeable, and so the
  * choice of implementation is a `services.ts` wiring decision rather than
@@ -19,9 +19,9 @@ export type KindInput = {
   goal: string;
   userWords: string;
   /**
-   * What the work delivers, as the host derived it from the Firstmate's
+   * What the work delivers, as the host derived it from the GM's
    * declaration (`deliverableFor`): the classifier is offered only that
-   * branch's kinds (INF-1430 piece 1). Absent on a crewmate's follow-up,
+   * branch's kinds. Absent on a helper's follow-up,
    * which declares nothing and whose kind decides its deliverable, so every
    * kind is offered.
    */
@@ -46,7 +46,7 @@ export type KindVerdict = {
    * no extra reason line.
    *
    * There is deliberately no `confidence` here. The adapter path cannot
-   * supply one honestly (the captain's call, S7 design section 10), and a
+   * supply one honestly (the person's call, S7 design section 10), and a
    * field one implementation fakes and the other fills is exactly the kind
    * later code learns to trust. A native model's certainty decides, inside
    * that implementation, whether the answer becomes the abstention - which
@@ -73,7 +73,7 @@ export const noneKindClassifier: KindClassifier = {
  * live beside the seam rather than in whichever module writes them.
  */
 export const KIND_SOURCE = {
-  declared: "firstmate:",
+  declared: "gm:",
   classified: "classifier:",
   abstained: "classifier-abstained:",
   failed: "classifier-failed:",
@@ -98,7 +98,7 @@ export function kindEstablished(kindSource: string | undefined): boolean {
  * question's abstention, and a native model that measures its certainty
  * answers the abstention below its own floor. There is no second guess
  * here - a floor at this layer could only re-judge a number the interface
- * deliberately does not carry (S7b, the captain's call).
+ * deliberately does not carry (S7b, the person's call).
  */
 export function resolveKind(verdict: KindVerdict): WorkKind {
   if (verdict.kind === "unclear") return "unclear";

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { compareBuilds } from "./buildIdentity";
 
-// INF-5635's plan, piece 3: computers compare build identity, by commit when the home runs
+// A plan, piece 3: computers compare build identity, by commit when the home runs
 // source, and one Match brings each to the home's build.
 
 const A = "a".repeat(40);

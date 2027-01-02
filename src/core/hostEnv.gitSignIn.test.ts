@@ -20,7 +20,7 @@ import { resolveBundledGit } from "./workspace/bundledGit";
 /**
  * Git that never prompts, and reaches a host the app signs in to only
  * through the app's git endpoint, which adds the app's own sign-in in the
- * app's process (docs/forge.md, "Crew git through the app"), proven with
+ * app's process (docs/forge.md, "Studio git through the app"), proven with
  * real git against a local HTTPS host that asks for a sign-in the way
  * GitHub does: a 401 with a Basic challenge. The host is 127.0.0.1 on a
  * random port, standing where github.com stands in the app.
@@ -152,7 +152,7 @@ function lsRemote(
 
 /**
  * The same answers from the git on the search path and, where `pnpm
- * install` vendored it (a Mac), from the app's own git, which a crewmate's
+ * install` vendored it (a Mac), from the app's own git, which a helper's
  * shell finds first (git integration phase 2).
  */
 const appGit = resolveBundledGit(
@@ -218,8 +218,8 @@ describe.each(gits)("$name under the app", ({ bundled }) => {
   });
 });
 
-// INF-16298: the evaluation runner's `git ls-remote origin`, started from a
-// crewmate's shell, failed for want of a user name under `hostEnv`, which
+// The evaluation runner's `git ls-remote origin`, started from a
+// helper's shell, failed for want of a user name under `hostEnv`, which
 // keeps the shell's route settings and drops its key.
 describe("a developer script started from a task's shell", () => {
   afterEach(() => vi.unstubAllEnvs());

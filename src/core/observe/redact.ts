@@ -7,10 +7,10 @@ const SYSTEM_PROMPT_MARKERS = [
   // i18n-exempt: matched in a model's prompt, never shown to a person
   "You are a helper: a background worker aboard HeyGM",
   // Sessions saved under the older words.
-  "You are the first mate aboard HeyGM, the user's calm desktop first officer",
-  "You are a crewmate: a background worker aboard HeyGM",
-  "You are Firstmate 3000, the user's calm desktop first officer",
-  "You are a crewmate: a background worker aboard Firstmate 3000",
+  "You are the GM aboard HeyGM, the user's calm desktop first officer",
+  "You are a helper: a background worker aboard HeyGM",
+  "You are GM 3000, the user's calm desktop first officer",
+  "You are a helper: a background worker aboard GM 3000",
 ];
 
 // Explicit best-effort enumeration, not a completeness claim. Values under

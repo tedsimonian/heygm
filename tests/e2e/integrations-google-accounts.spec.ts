@@ -17,7 +17,7 @@ import { settingsSection } from "./settings";
 import { focusOn, pressKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
- * INF-14501's approved plan, part 2 ("google-accounts"): "two Google rows
+ * An approved plan, part 2 ("google-accounts"): "two Google rows
  * read and send as their own accounts; signing one out leaves the other
  * working", each account set up through its own client, and "Signing in
  * again as a different account never swaps the row; the app offers to add

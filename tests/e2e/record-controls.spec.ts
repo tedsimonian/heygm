@@ -24,7 +24,6 @@ import {
 import type { TaskBoard } from "../../src/shared/tasks";
 import { recordAttentionWaits, taskWaitText } from "../../src/shared/taskWaits";
 import { scratchDir } from "../helpers/scratchDirs";
-import { nextFrame } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import { atRest, minimumWindowSize, resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -54,11 +53,12 @@ import {
   taskLine,
 } from "./rails";
 import { cardSurface, showCard, shownCard, shownEntry } from "./stack";
+import { nextFrame } from "./studio";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * The task record's action bar and the model chip (the captain's picks on
- * the task popup board, 2026-09-28: 4A and 1C; one bar, FI3-565 piece 4),
+ * The task record's action bar and the model chip (the person's picks on
+ * the task popup board, 2026-09-28: 4A and 1C; one bar),
  * against the built app.
  *
  * The bar is the host's own row, read off typed state through the shared
@@ -68,17 +68,17 @@ import { focusOn, pressKey } from "./windowKeys";
  * it, which the body's attention box names), Continue on interrupted work,
  * Show the card while a decision card waits, nothing otherwise. Tab reaches
  * them in the order shown. Closed work has no bar. A press on the bar lands
- * on its control even when the record grows under it (INF-204).
- * The model is a fact in a record's readout (FI3-565 piece 2) and an outline
+ * on its control even when the record grows under it.
+ * The model is a fact in a record's readout and an outline
  * chip beside the meta line on a card's head, never truncated and never
  * pushed out, even at the narrowest window. On the record it sits in the row
- * of facts that scrolls with the Info body (INF-2261), so it reads whole once
+ * of facts that scrolls with the Info body, so it reads whole once
  * the body is scrolled to it.
  *
  * The fixture is a record the app boots into: backlog rows on request (one
- * behind a blocker, one a crewmate filed), and an idle crewmate with a
- * decision card waiting and a note beside it on the stack. Interrupted work is made the way the captain
- * meets it: a real crewmate's turn, and an app that quit while it was still
+ * behind a blocker, one a helper filed), and an idle helper with a
+ * decision card waiting and a note beside it on the stack. Interrupted work is made the way the person
+ * meets it: a real helper's turn, and an app that quit while it was still
  * running - the next boot reads the row as interrupted.
  */
 
@@ -92,7 +92,7 @@ function seeded(): string {
   const db = openDatabase(userDataDir);
   // A wait's time names its day only when that day is not today, and the app reads today from a
   // minute clock (useMinute) that can trail this test's by up to a minute, so around midnight the
-  // two could disagree on today (INF-4246). These tasks were written yesterday, a second apart, so
+  // two could disagree on today. These tasks were written yesterday, a second apart, so
   // every wait recorded here is off today on both clocks.
   const yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
@@ -179,7 +179,7 @@ function seeded(): string {
     gate: { kind: "at-time", until: Date.now() + 86_400_000 },
     createdAt: next(),
   });
-  const decisionDir = join(userDataDir, "crew", "rc-decision");
+  const decisionDir = join(userDataDir, "studio", "rc-decision");
   mkdirSync(decisionDir, { recursive: true });
   seedTask(tasks, {
     id: "rc-decision",
@@ -187,11 +187,11 @@ function seeded(): string {
     intent: intent("Pick a channel."),
     status: "idle",
     worktreeDir: decisionDir,
-    model: { provider: "fm-mock", id: LONG_MODEL },
+    model: { provider: "gm-mock", id: LONG_MODEL },
     outcome: "Two channels look deep enough.",
     createdAt: next(),
   });
-  // A follow-up its crewmate filed, as file_followup does: its record leads
+  // A follow-up its helper filed, as file_followup does: its record leads
   // with why it was filed, so its body draws taller than the card's floor.
   // The reason is one line, so its body frame still starts in the card's
   // sight: a record whose facts push that frame below the card's scroller
@@ -208,7 +208,7 @@ function seeded(): string {
   });
   const cards = new CardStore(db);
   const card = (fields: Partial<Card> & Pick<Card, "id" | "title">): Card => ({
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     meta: "",
     body: "<p>Fixture card.</p>",
@@ -230,9 +230,7 @@ function seeded(): string {
       ],
     }),
   );
-  cards.upsert(
-    card({ id: "card-rc-note", author: "firstmate", title: NOTE_TITLE, meta: "firstmate" }),
-  );
+  cards.upsert(card({ id: "card-rc-note", author: "gm", title: NOTE_TITLE, meta: "gm" }));
   db.close();
   return userDataDir;
 }
@@ -248,7 +246,7 @@ let interruptedId: string;
 
 test.beforeAll(async () => {
   userDataDir = seeded();
-  // A real crewmate, with its session: commission it and let it report.
+  // A real helper, with its session: commission it and let it report.
   const first = await launchApp({ userDataDir, withMockProvider: true });
   const input = promptInput(first.page);
   await input.click();
@@ -260,7 +258,7 @@ test.beforeAll(async () => {
   const spawned: TaskBoard = await first.page.evaluate(() => window.heygm.tasks.board());
   interruptedId = spawned.tasks.find((task) => task.title === INTERRUPTED_TITLE)?.id as string;
   await first.close();
-  // The app quit while that crewmate's turn was still running.
+  // The app quit while that helper's turn was still running.
   const db = openDatabase(userDataDir);
   new TaskService({ db, strict: true }).turns.setActivity(interruptedId, "running");
   db.close();
@@ -270,7 +268,7 @@ test.beforeAll(async () => {
   keys = Object.fromEntries(board.tasks.map((task) => [task.id, task.key]));
   await expandDock(launched.page, "now");
   // Queued work starts by itself and always shows, like Working; the backlog
-  // waits for the captain's word and sits behind its collapsed header.
+  // waits for the person's word and sits behind its collapsed header.
   await expect(nowFrame(launched.page).locator('[data-now-group-header="queued"]')).toBeAttached({
     timeout: 30_000,
   });
@@ -338,7 +336,7 @@ test("Start starts a planned task on request and dismisses its record; Drop task
   const { page } = launched;
   await openRecord(page, "rc-start");
   await expectRecordTaskStatus(page);
-  // INF-2362: Backlog's wait moved from the mark to the attention box,
+  // Backlog's wait moved from the mark to the attention box,
   // not out of the record. Keep the full words check at that owner.
   const planned = await page.evaluate(() => window.heygm.tasks.detail("rc-start"));
   const waits = recordAttentionWaits(planned);
@@ -428,9 +426,9 @@ test("interrupted work reads in danger and offers Continue beside Drop task; Con
   await page.screenshot({ path: test.info().outputPath("record-interrupted.png") });
   await next(page).click();
 
-  // INF-2314: queued guidance hides Continue before the saved conversation
+  // Queued guidance hides Continue before the saved conversation
   // reopens. Await the actual continuation, not just the changed footer:
-  // the captain's word reached the crewmate, and it is no longer interrupted.
+  // the person's word reached the helper, and it is no longer interrupted.
   await expect(footer(page)).toHaveAttribute("data-record-next", "none", { timeout: 30_000 });
   await expectRecordBar(page);
   const observations: unknown[] = [];
@@ -444,7 +442,7 @@ test("interrupted work reads in danger and offers Continue beside Drop task; Con
       },
       { timeout: 30_000 },
     )
-    .toEqual({ interrupted: false, actor: "captain" });
+    .toEqual({ interrupted: false, actor: "person" });
   await test.info().attach("continued-task", {
     body: JSON.stringify(observations, null, 2),
     contentType: "application/json",
@@ -466,8 +464,8 @@ async function openRecordFromPanel(page: Page, taskId: string): Promise<void> {
     .evaluate(
       (_body, id) =>
         (
-          window as unknown as { inf: { action: (id: string, value: unknown) => Promise<unknown> } }
-        ).inf.action("point.openRecord", { taskId: id }),
+          window as unknown as { gm: { action: (id: string, value: unknown) => Promise<unknown> } }
+        ).gm.action("point.openRecord", { taskId: id }),
       taskId,
     );
   await expect(pane(page)).toHaveAttribute("data-task-record", taskId);
@@ -507,7 +505,7 @@ test("while a decision card waits the bar keeps Drop task, and Show the card bri
   // focus (`focusCard`); until then the record it replaces stays in sight.
   // The test ends once it has appeared: a card still to appear would take
   // the focus the next test's row press gives the Tasks panel before its
-  // click counts, and no record would open (INF-697, as INF-532).
+  // click counts, and no record would open (as an earlier task).
   await expect(shownEntry(page)).toHaveCSS("opacity", "1", { timeout: HOLD_WINDOW_MS });
   // It pages and writes nothing: the record remains open but is not shown.
   await expect(pane(page)).toHaveCount(0);
@@ -522,16 +520,16 @@ test("while a decision card waits the bar keeps Drop task, and Show the card bri
 });
 
 /**
- * Holds every mount of a record's body frame (`inf:frames:mount`) until the
+ * Holds every mount of a record's body frame (`gm:frames:mount`) until the
  * returned release, which serves them and puts the app's own handler back:
- * the record waits for its body to draw (INF-510) and, when its hold ends
- * with the body still unable to load, appears as it is (FI3-948), so a press
+ * the record waits for its body to draw and, when its hold ends
+ * with the body still unable to load, appears as it is, so a press
  * goes down before that frame draws and grows the card, in order, never by
  * timing it. Every other frame mounts as usual.
  */
 async function holdRecordBodies(app: ElectronApplication): Promise<() => Promise<void>> {
   await app.evaluate(({ ipcMain }) => {
-    const channel = "inf:frames:mount";
+    const channel = "gm:frames:mount";
     const handlers = (
       ipcMain as typeof ipcMain & {
         _invokeHandlers: Map<string, Parameters<typeof ipcMain.handle>[1]>;
@@ -564,7 +562,7 @@ async function holdRecordBodies(app: ElectronApplication): Promise<() => Promise
 }
 
 test("a press on the bar that goes down before the record's body draws lands on its control", async () => {
-  // INF-204: a record whose body frame has not drawn when its hold ends
+  // A record whose body frame has not drawn when its hold ends
   // appears without it, and that frame then grows the card at once, with no
   // easing. The card holds still under the press, as it does while it eases,
   // so the release lands where the press went down; then the card settles at
@@ -670,7 +668,7 @@ test("Drop task asks once, then hides the record, keeps the task on it and leave
   const dropped = await page.evaluate(() => window.heygm.tasks.detail("rc-drop"));
   expect(dropped).toMatchObject({ status: "dropped", closedReason: "cancelled" });
   expect(dropped.events.filter((event) => event.kind === "status")).toHaveLength(1);
-  expect(dropped.events.at(-1)?.actor).toBe("captain");
+  expect(dropped.events.at(-1)?.actor).toBe("person");
   const after = await page.evaluate(() =>
     Promise.all([window.heygm.tasks.detail("rc-waiter"), window.heygm.tasks.board()]).then(
       ([waiter, board]) => ({
@@ -705,7 +703,7 @@ test("a blocked backlog task can be dropped, and so can a parent, whose open par
   await openRecord(page, "rc-parent");
   expect(await expectRecordBar(page)).toMatchObject({ end: "drop-task", next: null });
   await end(page).click();
-  // INF-3169's one drop: the question names the part that stays planned,
+  // An earlier task's one drop: the question names the part that stays planned,
   // and the drop goes through.
   const partKey = keys["rc-part"] as string;
   await expect(footer(page)).toHaveAttribute("data-record-footer", "confirm");
@@ -744,7 +742,7 @@ test("at the narrowest window the model a task ran on reads whole, on its record
   const { page, app } = launched;
   // The record opens before the window narrows: at the narrowest window the
   // rails fold and hide the Tasks panel, whose page then loses the keys
-  // Open record answers to (INF-647).
+  // Open record answers to.
   await openRecordFromPanel(page, "rc-decision");
   const before = await resizeWindow(app, page, await minimumWindowSize(app));
   await expect(pane(page)).toHaveAttribute("data-task-record", "rc-decision");
@@ -778,7 +776,7 @@ test("at the narrowest window Drop task still asks once and drops the task", asy
   await resizeWindow(app, page, before);
 });
 
-test("a Start that fails after it was accepted hides its record at once, and the failure still reaches the captain", async () => {
+test("a Start that fails after it was accepted hides its record at once, and the failure still reaches the person", async () => {
   const { page } = launched;
   const key = keys["rc-fail"] as string;
   // A repository on another branch stands where the task's working copy
@@ -794,7 +792,7 @@ test("a Start that fails after it was accepted hides its record at once, and the
   await next(page).click();
 
   // The record leaves on acceptance: it does not wait for an outcome, and
-  // this start never has a crewmate begin.
+  // this start never has a helper begin.
   await expect(recordDrawings(page, "rc-fail")).toHaveCount(0, { timeout: 15_000 });
   await expect
     .poll(
@@ -809,7 +807,7 @@ test("a Start that fails after it was accepted hides its record at once, and the
     )
     .toEqual({ status: "open", starting: false });
 
-  // The failure still reaches the captain: the task's own line in the feed,
+  // The failure still reaches the person: the task's own line in the feed,
   // its row back in the backlog, and its record, opened again, offers the
   // start once more.
   await expect(taskLine(page, key, "note")).toHaveCount(1, { timeout: 15_000 });

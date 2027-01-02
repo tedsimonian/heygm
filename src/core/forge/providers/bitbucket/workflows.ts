@@ -15,7 +15,7 @@ import { plainLog } from "../gitlab/workflows";
 import type { BitbucketClient } from "./client";
 
 /**
- * Bitbucket Pipelines as the crewmate's evidence tools read them
+ * Bitbucket Pipelines as the helper's evidence tools read them
  * (`docs/forge.md`, "Workflow logs and artifacts"): a run is a pipeline, by
  * its build number, the number Bitbucket shows on its page; a job is one of
  * its steps, by the step's place in the pipeline, counting from 1, since
@@ -108,7 +108,7 @@ export class BitbucketWorkflows implements ForgeWorkflows {
     const state = stateOf(pipeline.state);
     return {
       id,
-      // i18n-exempt: served to the crewmate in read_workflow's answer
+      // i18n-exempt: served to the helper in read_workflow's answer
       name: pipeline.target?.selector?.pattern
         ? `pipeline #${id} (${pipeline.target.selector.pattern})`
         : `pipeline #${id}`,
@@ -172,7 +172,7 @@ export class BitbucketWorkflows implements ForgeWorkflows {
     const bytes = await this.client.download(
       `${this.pipelinePath(pipeline)}/steps/${encodeURIComponent(step.uuid)}/log`,
       WORKFLOW_LOG_MAX_BYTES,
-      // i18n-exempt: served to the crewmate in read_workflow's answer
+      // i18n-exempt: served to the helper in read_workflow's answer
       "step log",
     );
     const state = stateOf(step.state);
@@ -182,7 +182,7 @@ export class BitbucketWorkflows implements ForgeWorkflows {
         runId,
         headSha: pipeline.target?.commit?.hash ?? "",
         attempt: 1,
-        // i18n-exempt: served to the crewmate in read_workflow's answer
+        // i18n-exempt: served to the helper in read_workflow's answer
         name: step.name || `step ${jobId}`,
         status: state.status,
         conclusion: state.conclusion,
@@ -204,7 +204,7 @@ export class BitbucketWorkflows implements ForgeWorkflows {
       `${this.repositoryPath()}/pipelines/${id}`,
     );
     if (!pipeline || pipeline.build_number !== id || typeof pipeline.uuid !== "string") {
-      // i18n-exempt: served to the crewmate in read_workflow's answer
+      // i18n-exempt: served to the helper in read_workflow's answer
       throw unreadable(this.client.place, `pipeline #${id}`);
     }
     return pipeline;
@@ -224,7 +224,7 @@ export class BitbucketWorkflows implements ForgeWorkflows {
     for (let page = 0; link && page < WORKFLOW_JOB_PAGES; page++) {
       const read: { values?: StepJson[]; next?: string } | null = await this.client.get(link);
       if (!Array.isArray(read?.values)) {
-        // i18n-exempt: served to the crewmate in read_workflow's answer
+        // i18n-exempt: served to the helper in read_workflow's answer
         throw unreadable(this.client.place, `pipeline #${runId}'s steps`);
       }
       steps.push(...read.values);
@@ -265,7 +265,7 @@ function lineOf(step: StepJson, id: number): WorkflowJobLine {
   const state = stateOf(step.state);
   return {
     id,
-    // i18n-exempt: served to the crewmate in read_workflow's answer
+    // i18n-exempt: served to the helper in read_workflow's answer
     name: step.name || `step ${id}`,
     status: state.status,
     conclusion: state.conclusion,

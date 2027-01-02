@@ -47,7 +47,7 @@ import {
 import { ROW_GAP, SECTION_GAP } from "./settingRows";
 
 /**
- * Settings → Panels (INF-2344; design skill
+ * Settings → Panels (design skill
  * `components/core/PanelsSettings.prompt.md`): the saved arrangement as a
  * list, each rail's top and bottom groups in order, every panel in them,
  * hidden ones included, and the app's own panels still waiting on their
@@ -55,7 +55,7 @@ import { ROW_GAP, SECTION_GAP } from "./settingRows";
  * hides it, Enter opens or collapses it, P or a row's Projects button opens
  * the projects picker under it (./ProjectsPicker.tsx); Reset to defaults puts every panel
  * back where it asks to be; ⌫ or a row's Remove button asks to remove one
- * of the captain's own or added panels in the row. Every change is the rails' own (`railStore`), so
+ * of the person's own or added panels in the row. Every change is the rails' own (`railStore`), so
  * the rails and this list never disagree.
  */
 
@@ -219,7 +219,7 @@ export function PanelsTab() {
     removeFlow.dispatch({ kind: "ask", panel: removable });
   };
 
-  /** Switched off: in the side place every panel is there until the captain says otherwise. */
+  /** Switched off: in the side place every panel is there until the person says otherwise. */
   const offNow = (id: string) => (quiet ? isPanelOff(layout, id) : isPanelHidden(layout, id));
   const titleOf = (id: string) => byId.get(id)?.title ?? appPanelTitleWords(id)?.() ?? id;
   const stateOf = (id: string) => {

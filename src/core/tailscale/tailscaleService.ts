@@ -236,7 +236,7 @@ function readHeaderLine(socket: Socket, timeoutMs = HEADER_TIMEOUT_MS): Promise<
  * Owns this computer's built-in Tailscale device (`heygm-tailscale` on tsnet).
  *
  * - Off by default; starts only when enabled in Settings -> Devices or via the
- *   first mate's consent card.
+ *   GM's consent card.
  * - Spawns the helper via `hostEnv()` with private state in `userData/tailscale`
  *   (mode 0700) and log upload compiled out.
  * - Incoming Tailscale streams arrive over a token-authenticated loopback channel
@@ -522,7 +522,7 @@ export class TailscaleService {
       state: this.options.binaryPath ? "starting" : "error",
       error: undefined,
     });
-    await this.startHelper();
+    await this.startWorkMode();
   }
 
   /** Turns built-in Tailscale on or off and persists the setting. */
@@ -549,7 +549,7 @@ export class TailscaleService {
       state: "starting",
       error: undefined,
     });
-    await this.startHelper();
+    await this.startWorkMode();
     return this.current;
   }
 
@@ -568,7 +568,7 @@ export class TailscaleService {
 
   /**
    * Fetches the PEM-encoded HTTPS certificate and private key for this device's
-   * MagicDNS name (used by INF-9492's browser door when HTTPS certificates are on).
+   * MagicDNS name (used by an earlier task's browser door when HTTPS certificates are on).
    */
   async getCertificate(domain?: string): Promise<TailscaleCertPair> {
     if (!this.child?.stdin?.writable || this.current.state !== "running") {
@@ -633,7 +633,7 @@ export class TailscaleService {
     await this.stopHelper(immediately);
   }
 
-  private async startHelper(): Promise<void> {
+  private async startWorkMode(): Promise<void> {
     if (this.starting) return this.starting;
     this.starting = this.doStartHelper().finally(() => {
       this.starting = null;

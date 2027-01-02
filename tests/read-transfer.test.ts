@@ -14,7 +14,7 @@ import {
 import type { TaskBoard, TaskView } from "../src/shared/tasks";
 import { presentBoard } from "../src/shared/taskWaiting";
 
-// INF-2221: a task change must not clone the unchanged history into every
+// A task change must not clone the unchanged history into every
 // panel. Exercise the exact frame decoder with readings from the real board
 // owner, across structured clone (the browser message boundary), not source
 // text or a second implementation of the decoder.
@@ -48,7 +48,7 @@ function fixture() {
   };
 }
 
-describe("read values across the frame boundary (INF-2221)", () => {
+describe("read values across the frame boundary", () => {
   it("delivers every board field but transfers only changed rows after the first snapshot", () => {
     const f = fixture();
     try {
@@ -84,7 +84,7 @@ describe("read values across the frame boundary (INF-2221)", () => {
     }
   });
 
-  // INF-12275: a dismissal must not resend a translated bystander to a panel;
+  // A dismissal must not resend a translated bystander to a panel;
   // a move, language switch or change to the task's own waiting card must still reach it.
   it("reuses a placed row across card changes, but never a stale location or waiting card", () => {
     const f = fixture();
@@ -101,8 +101,8 @@ describe("read values across the frame boundary (INF-2221)", () => {
         taskId: "writing",
         title: "Choose the launch day",
         body: "<p>Launch on Friday?</p>",
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         status: "ready",
         priority: 20,
         createdAt: 1000,

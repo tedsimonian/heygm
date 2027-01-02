@@ -3,9 +3,8 @@ import { expect, test } from "@playwright/test";
 import { ACTIONS } from "@shared/actions";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
-import { waitForFirstmateIdle } from "./crew";
 import { catalogProjectsHome } from "./homeFixtures";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { APP_CATALOG_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -22,9 +21,10 @@ import {
 import { boxLoginItems, settingRow } from "./settings";
 import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { showCard, shownEntry } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { pressKey } from "./windowKeys";
 
-test("captain clicks and Firstmate catalog changes share persisted settings and trails without cards", async () => {
+test("person clicks and GM catalog changes share persisted settings and trails without cards", async () => {
   const app = await launchApp({
     withMockProvider: true,
     prepareHome: catalogProjectsHome,
@@ -45,35 +45,35 @@ test("captain clicks and Firstmate catalog changes share persisted settings and 
       .toBe(false);
     await page.keyboard.press("Escape");
     await expect(feedLine(page, ACTIONS.notifications.done({ enabled: false }))).toBeVisible();
-    await page.screenshot({ path: test.info().outputPath("after-captain-click.png") });
+    await page.screenshot({ path: test.info().outputPath("after-person-click.png") });
     await ask("notifications", { enabled: true });
     await expect(feedLine(page, ACTIONS.notifications.done({ enabled: true }))).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await ask("window-wash", { strength: 42 });
     await expect
       .poll(() =>
         page.evaluate(async () => (await window.heygm.settings.getAppearance()).washStrength),
       )
       .toBe(42);
-    await waitForFirstmateIdle(page);
-    await ask("crew-labels", { label: "key" });
+    await waitForGmIdle(page);
+    await ask("studio-labels", { label: "key" });
     await expect
       .poll(() =>
-        page.evaluate(async () => (await window.heygm.settings.getAppearance()).crewLabels),
+        page.evaluate(async () => (await window.heygm.settings.getAppearance()).studioLabels),
       )
       .toBe("key");
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await ask("projects-folder", { path: "~/catalog-projects" });
     await expect
       .poll(() => page.evaluate(async () => (await window.heygm.repos.folder()).path))
       .toContain("catalog-projects");
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await expect(page.locator("[data-card-layer]")).toHaveCount(0);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await expect(notifications).toHaveAttribute("aria-checked", "true");
     await openSettingsPlace(page, "look");
     await expect(
-      settingRow(page, "crew-labels").getByRole("radio", { name: "Task key", exact: true }),
+      settingRow(page, "studio-labels").getByRole("radio", { name: "Task key", exact: true }),
     ).toBeChecked();
     await page.screenshot({
       path: test.info().outputPath("after-settings.png"),
@@ -93,7 +93,7 @@ test("captain clicks and Firstmate catalog changes share persisted settings and 
         ),
       )
       .toBe(true);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await page.screenshot({ path: test.info().outputPath("after-collapse.png") });
     await ask("panel-collapse", { surface: "activity", collapsed: false });
     await expect
@@ -103,7 +103,7 @@ test("captain clicks and Firstmate catalog changes share persisted settings and 
         ),
       )
       .toBe(false);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     const board = await page.evaluate(() => window.heygm.tasks.board());
     await test.info().attach("persisted-records", {
       body: JSON.stringify(board, null, 2),
@@ -161,10 +161,10 @@ test("Intelligence requests persist and show the same account and routing contro
   try {
     const { page } = app;
     // The seeded account is for Settings, not a real answering session.
-    await page.evaluate(
-      ({ provider, id }) => window.heygm.settings.setFirstmateModel({ provider, id }),
-      { provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID },
-    );
+    await page.evaluate(({ provider, id }) => window.heygm.settings.setGmModel({ provider, id }), {
+      provider: MOCK_PROVIDER_ID,
+      id: MOCK_MODEL_ID,
+    });
     const ask = async (action: string, value: unknown) => {
       await promptInput(page).fill(APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
       await promptInput(page).press("Enter");
@@ -178,45 +178,45 @@ test("Intelligence requests persist and show the same account and routing contro
     await expect(
       feedLine(page, ACTIONS["account-rename"].done({ accountId: firstLabel, label: nextLabel })),
     ).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await ask("account-prefer", { provider: "xai", accountId });
     await expect(
       feedLine(page, ACTIONS["account-prefer"].done({ provider: "xai", accountId: nextLabel })),
     ).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await ask("model-pins", { pins: [{ provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID }] });
     await expect
       .poll(() => page.evaluate(async () => (await window.heygm.settings.getRouting()).pins))
       .toEqual([{ provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID }]);
-    await waitForFirstmateIdle(page);
-    await ask("firstmate-model", { model: { provider: MOCK_PROVIDER_ID, id: nextModel } });
+    await waitForGmIdle(page);
+    await ask("gm-model", { model: { provider: MOCK_PROVIDER_ID, id: nextModel } });
     await expect
-      .poll(() => page.evaluate(() => window.heygm.settings.getFirstmateModel()))
+      .poll(() => page.evaluate(() => window.heygm.settings.getGmModel()))
       .toEqual({ provider: MOCK_PROVIDER_ID, id: nextModel });
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     // The next request runs after the model change, proving the seat survives its own change.
     await ask("model-pins", { pins: [] });
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     const pool = await page.evaluate(() => window.heygm.models.slots());
     const offering = [...pool.models, ...pool.byName].find((model) => model.provider === "xai");
     if (!offering) throw new Error("Disposable account has no offered model");
     const key = `${offering.provider}/${offering.id}`;
     const on = !offering.slots.includes("high");
-    await ask("crew-slots", { key, slot: "high", on });
+    await ask("studio-slots", { key, slot: "high", on });
     await expect(
-      feedLine(page, ACTIONS["crew-slots"].done({ key, slot: "high", on })),
+      feedLine(page, ACTIONS["studio-slots"].done({ key, slot: "high", on })),
     ).toBeVisible();
-    await waitForFirstmateIdle(page);
-    await ask("crew-slots-reset", { provider: "xai" });
+    await waitForGmIdle(page);
+    await ask("studio-slots-reset", { provider: "xai" });
     await expect(
-      feedLine(page, ACTIONS["crew-slots-reset"].done({ provider: "xai" })),
+      feedLine(page, ACTIONS["studio-slots-reset"].done({ provider: "xai" })),
     ).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await ask("account-pause", { accountId, paused: true });
     await expect(
       feedLine(page, ACTIONS["account-pause"].done({ accountId: nextLabel, paused: true })),
     ).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await ask("decision-model", {
       answerer: { kind: "adapted", offering: `${MOCK_PROVIDER_ID}/${MOCK_MODEL_ID}` },
     });
@@ -225,10 +225,10 @@ test("Intelligence requests persist and show the same account and routing contro
         page.evaluate(async () => (await window.heygm.models.decisions()).settings.answerer),
       )
       .toEqual({ kind: "adapted", offering: `${MOCK_PROVIDER_ID}/${MOCK_MODEL_ID}` });
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await ask("refresh-usage", {});
     await expect(feedLine(page, ACTIONS["refresh-usage"].done({}))).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await openSettingsPlace(page, "accounts");
     await expect(page.locator(`[data-account-row="${accountId}"]`)).toContainText(nextLabel);
@@ -239,7 +239,7 @@ test("Intelligence requests persist and show the same account and routing contro
     await expect(
       feedLine(page, ACTIONS["account-disconnect"].done({ accountId: nextLabel })),
     ).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await expect.poll(() => page.evaluate(() => window.heygm.accounts.list())).toEqual([]);
     await expect(page.locator("[data-card-layer]")).toHaveCount(0);
     await test.info().attach("intelligence-record", {
@@ -257,10 +257,10 @@ test("presence requests reach Settings while sharing and purge stay yours and a 
   await boxLoginItems(app.app);
   try {
     const { page } = app;
-    // Each ask ends on the first mate's answer, never on the character looking idle,
+    // Each ask ends on the GM's answer, never on the character looking idle,
     // which it does before the turn starts: the board read after purge needs the turn done.
     const ask = (action: string, value: unknown) =>
-      askFirstmate(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
+      askGm(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
     await ask("start-at-login", { enabled: true });
     await expect
       .poll(() => page.evaluate(() => window.heygm.presence.get()))
@@ -315,23 +315,23 @@ test("presence requests reach Settings while sharing and purge stay yours and a 
 });
 
 /**
- * INF-751, on the captain's ask to fix the rigidness: a setting he chose on
- * a crewmate's card reaches the first mate in that crewmate's report, and
- * the first mate applies it with his choice as its evidence. He presses the
- * card's default by key and types nothing. Completion is the first mate's
+ * On the person's ask to fix the rigidness: a setting he chose on
+ * a helper's card reaches the GM in that helper's report, and
+ * the GM applies it with his choice as its evidence. He presses the
+ * card's default by key and types nothing. Completion is the GM's
  * own tool result; the saved theme, the window and one Activity line are
  * what he sees.
  */
-test("a setting the captain chose on a crewmate's card applies without him typing it", async () => {
+test("a setting the person chose on a helper's card applies without him typing it", async () => {
   const seen: RelayedSettingSeen = { results: [] };
   const app = await launchApp({ withMockProvider: true, scenarios: [relayedSetting(seen)] });
   try {
     const { page } = app;
     const theme = () =>
       page.evaluate(async () => (await window.heygm.settings.getAppearance()).theme);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     expect(await theme()).toBe("dark");
-    await askFirstmate(page, `${SPAWN_PROMPT_MARKER} ${RELAYED_SETTING_MARKER}`);
+    await askGm(page, `${SPAWN_PROMPT_MARKER} ${RELAYED_SETTING_MARKER}`);
     await expect
       .poll(
         async () =>
@@ -347,9 +347,9 @@ test("a setting the captain chose on a crewmate's card applies without him typin
       shownEntry(page).getByRole("button", { name: RELAYED_SETTING_CHOICE.label, exact: true }),
       "Enter",
     );
-    // The crewmate relays the choice and the first mate acts on its report.
+    // The helper relays the choice and the GM acts on its report.
     await expect.poll(() => seen.results.length, { timeout: 45_000 }).toBeGreaterThan(0);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     writeFileSync(
       test.info().outputPath("relayed-setting-result.txt"),
       `${seen.results.join("\n")}\n`,
@@ -357,12 +357,12 @@ test("a setting the captain chose on a crewmate's card applies without him typin
     await windowShot(page, test.info().outputPath("relayed-setting-window.png"));
     expect(await theme()).toBe("light");
     await expect.poll(() => page.evaluate(() => document.body.dataset.theme ?? "")).toBe("light");
-    // One Activity line, the trail every catalog change writes, as the first mate's.
+    // One Activity line, the trail every catalog change writes, as the GM's.
     await expect(
       feedLineOf(page, {
         type: "personalized",
         text: ACTIONS.theme.done({ theme: "light" }),
-        actor: "firstmate",
+        actor: "gm",
       }),
     ).toHaveCount(1);
   } finally {
@@ -370,10 +370,10 @@ test("a setting the captain chose on a crewmate's card applies without him typin
   }
 });
 
-// INF-2373: source validation may outlive an idle model change. Hold only
+// Source validation may outlive an idle model change. Hold only
 // that filesystem completion; the composer, settings, Pi sessions and action
 // executor remain real. No timer or retry decides when the request resumes.
-test("a captain request survives a conversation replacement during source validation", async () => {
+test("a person request survives a conversation replacement during source validation", async () => {
   const nextModel = "mock-next";
   const app = await launchApp({
     withMockProvider: true,
@@ -389,7 +389,7 @@ test("a captain request survives a conversation replacement during source valida
   });
   try {
     const { page } = app;
-    await askFirstmate(
+    await askGm(
       page,
       APP_CATALOG_PROMPT_MARKER +
         JSON.stringify({
@@ -398,7 +398,7 @@ test("a captain request survives a conversation replacement during source valida
         }),
     );
     await expect(feedLine(page, ACTIONS.notifications.done({ enabled: false }))).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await app.app.evaluate(() => {
       const fs = process.getBuiltinModule("node:fs/promises");
       const original = fs.readFile;
@@ -435,10 +435,10 @@ test("a captain request survives a conversation replacement during source valida
         ),
       )
       .toBe(true);
-    await page.evaluate(
-      ({ provider, id }) => window.heygm.settings.setFirstmateModel({ provider, id }),
-      { provider: MOCK_PROVIDER_ID, id: nextModel },
-    );
+    await page.evaluate(({ provider, id }) => window.heygm.settings.setGmModel({ provider, id }), {
+      provider: MOCK_PROVIDER_ID,
+      id: nextModel,
+    });
     await app.app.evaluate(() =>
       (
         globalThis as unknown as { conversationSourceRead: { release(): void } }
@@ -450,7 +450,7 @@ test("a captain request survives a conversation replacement during source valida
         ACTIONS["model-pins"].done({ pins: [{ provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID }] }),
       ),
     ).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await expect
       .poll(() => page.evaluate(() => window.heygm.settings.getRouting()))
       .toMatchObject({ pins: [{ provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID }] });

@@ -1,12 +1,12 @@
-.fm-topology {
+.gm-topology {
   --topology-node: 124px;
   background: var(--bg-1);
   border: 1px solid var(--line-1);
   border-radius: var(--radius-m);
   margin-block-end: 12px;
 }
-.fm-topology-bar,
-.fm-topology-foot {
+.gm-topology-bar,
+.gm-topology-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -14,34 +14,34 @@
   gap: 8px 16px;
   padding: 10px 14px;
 }
-.fm-topology-bar {
+.gm-topology-bar {
   border-block-end: 1px solid var(--line-1);
 }
-.fm-topology-foot {
+.gm-topology-foot {
   border-block-start: 1px solid var(--line-1);
 }
-.fm-topology-count,
-.fm-topology-state,
-.fm-topology-pager,
-.fm-topology-legend {
+.gm-topology-count,
+.gm-topology-state,
+.gm-topology-pager,
+.gm-topology-legend {
   color: var(--fg-2);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
 }
-.fm-topology-switch,
-.fm-topology-pager,
-.fm-topology-legend,
-.fm-topology-legend span {
+.gm-topology-switch,
+.gm-topology-pager,
+.gm-topology-legend,
+.gm-topology-legend span {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
 }
-.fm-topology-legend {
+.gm-topology-legend {
   column-gap: 14px;
 }
-.fm-topology-switch button,
-.fm-topology-pager button {
+.gm-topology-switch button,
+.gm-topology-pager button {
   appearance: none;
   background: var(--bg-2);
   border: 1px solid var(--line-1);
@@ -51,21 +51,21 @@
   font: inherit;
   padding: 4px 8px;
 }
-.fm-topology button[aria-disabled="true"],
-.fm-topology button:disabled {
+.gm-topology button[aria-disabled="true"],
+.gm-topology button:disabled {
   opacity: 0.48;
   cursor: default;
 }
-.fm-topology button[aria-pressed="true"] {
+.gm-topology button[aria-pressed="true"] {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 10%, var(--bg-1));
 }
-.fm-topology button:focus-visible {
+.gm-topology button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   z-index: 1;
 }
-.fm-topology-stage[data-layout="map"] {
+.gm-topology-stage[data-layout="map"] {
   position: relative;
   block-size: 480px;
   background: radial-gradient(
@@ -74,36 +74,36 @@
     var(--bg-0) 76%
   );
 }
-.fm-topology-edges {
+.gm-topology-edges {
   position: absolute;
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
   pointer-events: none;
 }
-.fm-topology-edge {
+.gm-topology-edge {
   stroke: var(--fg-3);
   stroke-width: 1.25;
   fill: none;
 }
-.fm-topology-edge[data-contact="live"] {
+.gm-topology-edge[data-contact="live"] {
   stroke: var(--accent);
   stroke-width: 1.5;
 }
-.fm-topology-edge[data-tone="warn"] {
+.gm-topology-edge[data-tone="warn"] {
   stroke: var(--warn);
   stroke-width: 1.75;
 }
-.fm-topology-edge[data-contact="trying"] {
+.gm-topology-edge[data-contact="trying"] {
   stroke-dasharray: 1 5;
   stroke-linecap: round;
   stroke-width: 2;
 }
-.fm-topology-count [data-tone="warn"] {
+.gm-topology-count [data-tone="warn"] {
   color: var(--warn);
 }
 /* A line's words: a small box on the line, between its two tiles. */
-.fm-topology-line {
+.gm-topology-line {
   position: absolute;
   /* physical: placed in the unmirrored SVG coordinates */
   transform: translate(-50%, -50%);
@@ -121,22 +121,22 @@
   white-space: nowrap;
   pointer-events: none;
 }
-.fm-topology-line[data-tone="warn"] {
+.gm-topology-line[data-tone="warn"] {
   border-color: color-mix(in srgb, var(--warn) 50%, transparent);
 }
-.fm-topology-line [data-tone="live"] {
+.gm-topology-line [data-tone="live"] {
   color: var(--accent);
 }
-.fm-topology-line [data-tone="warn"],
-.fm-topology-mark[data-tone="warn"] {
+.gm-topology-line [data-tone="warn"],
+.gm-topology-mark[data-tone="warn"] {
   color: var(--warn);
 }
-.fm-topology-mark {
+.gm-topology-mark {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   line-height: 1.35;
 }
-.fm-topology-hidden {
+.gm-topology-hidden {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -144,11 +144,11 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.fm-topology-legend svg {
+.gm-topology-legend svg {
   inline-size: 22px;
   block-size: 8px;
 }
-.fm-topology-node {
+.gm-topology-node {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -161,11 +161,11 @@
   cursor: pointer;
   font: inherit;
 }
-.fm-topology-node:hover {
+.gm-topology-node:hover {
   background: var(--bg-2);
   border-color: var(--line-2);
 }
-.fm-topology-stage[data-layout="map"] .fm-topology-node {
+.gm-topology-stage[data-layout="map"] .gm-topology-node {
   position: absolute;
   /* physical: matches the unmirrored SVG coordinates */
   left: var(--node-x);
@@ -177,11 +177,11 @@
   /* Leave room between wrapped statuses and their keyboard outlines. */
   padding-block: 2px;
 }
-.fm-topology-name {
+.gm-topology-name {
   min-inline-size: 0;
   font-size: var(--text-sm);
 }
-.fm-topology-stage[data-layout="map"] .fm-topology-name {
+.gm-topology-stage[data-layout="map"] .gm-topology-name {
   max-inline-size: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -190,30 +190,30 @@
 /* This computer in the reader's language is never cut, unlike a computer's own name: it may run
    5px into the tile's 8px padding on each side, which Spanish and Russian need, then wrap.
    Without its own width it would wrap at the text column and never use that room. */
-.fm-topology-stage[data-layout="map"] [data-says-this-computer] .fm-topology-name {
+.gm-topology-stage[data-layout="map"] [data-says-this-computer] .gm-topology-name {
   inline-size: max-content;
   max-inline-size: calc(100% + 10px);
   text-align: center;
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.fm-topology-state {
+.gm-topology-state {
   text-align: center;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
-.fm-topology-progress {
+.gm-topology-progress {
   display: block;
   margin-block-start: 3px;
   color: var(--fg-2);
 }
-.fm-topology-state[data-contact="live"] {
+.gm-topology-state[data-contact="live"] {
   color: var(--accent);
 }
-.fm-topology-state[data-contact="away"] {
+.gm-topology-state[data-contact="away"] {
   color: var(--warn);
 }
-.fm-topology-glyph {
+.gm-topology-glyph {
   inline-size: 32px;
   block-size: 24px;
   flex: none;
@@ -221,73 +221,73 @@
   stroke: var(--fg-2);
   stroke-width: 1.15;
 }
-.fm-topology-home {
+.gm-topology-home {
   inline-size: 48px;
   block-size: 48px;
   flex: none;
   fill: var(--accent);
 }
-.fm-topology-stage[data-layout="list"] {
+.gm-topology-stage[data-layout="list"] {
   display: grid;
   gap: 4px;
   padding: 8px;
 }
-.fm-topology-stage[data-layout="list"] .fm-topology-node {
+.gm-topology-stage[data-layout="list"] .gm-topology-node {
   position: relative;
   text-align: start;
   padding-inline: 10px;
   gap: 10px;
 }
-.fm-topology-stage[data-layout="list"] .fm-topology-name {
+.gm-topology-stage[data-layout="list"] .gm-topology-name {
   flex: 1;
   /* A long status, its Tailscale words included, wraps before the name breaks inside a word. */
   min-inline-size: auto;
   overflow-wrap: break-word;
 }
-.fm-topology-stage[data-layout="list"] .fm-topology-state {
+.gm-topology-stage[data-layout="list"] .gm-topology-state {
   min-inline-size: 0;
 }
-.fm-topology-stage[data-layout="list"] .fm-topology-home {
+.gm-topology-stage[data-layout="list"] .gm-topology-home {
   inline-size: 32px;
   block-size: 24px;
 }
-.fm-devices-local-users,
-.fm-device-address-details,
-.fm-device-progress-link {
+.gm-devices-local-users,
+.gm-device-address-details,
+.gm-device-progress-link {
   border-block-start: 1px solid var(--line-1);
   padding: 10px 18px;
   color: var(--fg-2);
   font-size: var(--text-sm);
 }
-.fm-device-address-details dd {
+.gm-device-address-details dd {
   margin: 0;
   font-family: var(--font-mono);
   overflow-wrap: anywhere;
   user-select: text;
 }
-.fm-device-address-details dl {
+.gm-device-address-details dl {
   margin-block: 6px 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
 }
-.fm-device-progress-link {
+.gm-device-progress-link {
   display: block;
   background: transparent;
   border-inline: 0;
   border-block-end: 0;
   cursor: pointer;
 }
-[data-device-inspector] .fm-devices-row {
+[data-device-inspector] .gm-devices-row {
   flex-wrap: wrap;
 }
-[data-device-inspector] .fm-devices-text {
+[data-device-inspector] .gm-devices-text {
   flex-basis: 185px;
 }
-[data-device-inspector] .fm-devices-detail {
+[data-device-inspector] .gm-devices-detail {
   user-select: text;
 }
-.fm-topology-switch {
+.gm-topology-switch {
   border: 0;
   padding: 0;
   margin: 0;

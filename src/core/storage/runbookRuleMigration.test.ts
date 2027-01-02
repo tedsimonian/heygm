@@ -24,7 +24,7 @@ const HEARTBEAT_LINE = readFileSync(
 const RUNBOOK_RULES_VERSION = MIGRATIONS.indexOf(addRunbookRuleColumns) + 1;
 
 /**
- * INF-16678's approved plan, part runbook-rules: Heartbeat moves onto the
+ * An approved plan, part runbook-rules: Heartbeat moves onto the
  * path runbooks bring rules by and keeps its id, history and pause state. The
  * saved row is what the build before this step kept for a person who paused
  * Heartbeat after one beat: the rule under its reserved id, paused, with its
@@ -41,7 +41,7 @@ describe("Heartbeat's saved rule as the Heartbeat runbook's own", () => {
       prompt: HEARTBEAT_LINE,
       nextFire: T0 + 55 * MINUTE,
       createdAt: T0 - 60 * MINUTE,
-      captainRequested: true,
+      personRequested: true,
       name: "Heartbeat",
       state: "enabled",
       revision: 1,
@@ -71,7 +71,7 @@ describe("Heartbeat's saved rule as the Heartbeat runbook's own", () => {
       RUNBOOKS,
       settings,
       () => [],
-      join(scratchDir("inf-runbook-rule-migration-"), "runbooks"),
+      join(scratchDir("gm-runbook-rule-migration-"), "runbooks"),
       () => [],
       () => true,
       () => ({}),

@@ -19,7 +19,7 @@ import { z } from "zod";
 import { writePrivate } from "../devices/identity";
 
 /**
- * The first mate's secrets as each computer that keeps a copy holds them
+ * The GM's secrets as each computer that keeps a copy holds them
  * (docs/devices.md, "Secrets on a computer that keeps a copy"): one sealed
  * archive of the values (`sealRecovery`, under a fresh random key each time),
  * and that key sealed again to each such computer's own lock, an X25519 key
@@ -40,7 +40,7 @@ import { writePrivate } from "../devices/identity";
  * the stream watches from the start, so each write reaches the copies at once.
  */
 export const SEALED_SECRETS_FILE = "devices/standby-secrets.json";
-/** Each computer's lock the captain confirmed there, by its id: part of the record, so a move or a takeover keeps them. */
+/** Each computer's lock the person confirmed there, by its id: part of the record, so a move or a takeover keeps them. */
 export const STANDBY_LOCKS_FILE = "devices/standby-locks.json";
 
 const INFO = "heygm-standby-secrets/1";
@@ -91,7 +91,7 @@ export const sealedSecretsSchema = z.object({
   /**
    * A move's approving devices, sealed beside the archive for the move's
    * lock alone (`sealApprovers`, docs/devices.md, "Approving devices in a
-   * move"); a version from before ignores it, and its first mate starts with
+   * move"); a version from before ignores it, and its GM starts with
    * none.
    */
   approvers: base64.optional(),
@@ -126,7 +126,7 @@ const heldHalfSchema = z.object({
 export type HeldHalf = z.infer<typeof heldHalfSchema>;
 
 /**
- * A new lock, made on the computer that keeps it: for a copy once the captain
+ * A new lock, made on the computer that keeps it: for a copy once the person
  * confirmed there, for a move once the destination is asked its lock
  * (docs/devices.md, "Secrets in a move").
  */
@@ -400,7 +400,7 @@ export function writeSealedSecrets(record: string, sealed: SealedSecrets | null)
 }
 
 /**
- * The exact sealed file this computer's first mate took the values from,
+ * The exact sealed file this computer's GM took the values from,
  * kept beside the record and never in it: a copy that still holds that very
  * file after the values were taken - the app stopped before sealing again -
  * is known as taken, not as values of this computer's own. A later file from

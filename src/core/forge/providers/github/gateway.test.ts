@@ -34,10 +34,10 @@ afterEach(async () => {
   for (const close of cleanup.splice(0)) await close();
 });
 
-describe("the GitHub gateway through crewmate tools and the app's sign-in", () => {
-  // INF-1965: Enterprise text descriptions have the same owner as native-media stories.
+describe("the GitHub gateway through helper tools and the app's sign-in", () => {
+  // Enterprise text descriptions have the same owner as native-media stories.
   describe.each(["github.com", "github.example.com"])("saved descriptions on %s", (host) => {
-    // INF-285 F2: equivalent GitHub paths cannot bypass the saved-story barrier.
+    // An earlier task F2: equivalent GitHub paths cannot bypass the saved-story barrier.
     it.each([
       ["POST", "pulls/"],
       ["POST", "%70ulls"],
@@ -45,7 +45,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
       ["PATCH", "pulls/%33%36"],
       ["PATCH", "issues/36/"],
       ["PATCH", "issues/%33%36/"],
-      // INF-285 G1: GitHub reads pulls/036 as pull request 36.
+      // An earlier task G1: GitHub reads pulls/036 as pull request 36.
       ["PATCH", "pulls/036"],
       ["PATCH", "issues/036"],
     ] as const)("refuses a raw description write through %s %s", async (method, rest) => {
@@ -57,7 +57,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
         path: `/repos/octo/meter/${rest}`,
         body: JSON.stringify({
           title: "fix: meter",
-          head: "fm/task-1",
+          head: "heygm/task-1",
           base: "main",
           body: "Raw replacement",
         }),
@@ -69,14 +69,14 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     });
   });
 
-  it("cannot bypass the saved-story publication barrier, while legacy descriptions remain writable (INF-92)", async () => {
+  it("cannot bypass the saved-story publication barrier, while legacy descriptions remain writable", async () => {
     const f = await fixture();
     const opened = await f.write.run({
       method: "POST",
       path: "/repos/octo/meter/pulls",
       body: JSON.stringify({
         title: "fix: meter",
-        head: "fm/task-1",
+        head: "heygm/task-1",
         base: "main",
         body: "No evidence yet",
       }),
@@ -98,7 +98,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     });
     expect(changed.text).toContain("saved story with open_change");
     expect(f.seen).toHaveLength(1);
-    // INF-169 F9: GitHub accepts the issues alias for a pull request body too.
+    // An earlier task F9: GitHub accepts the issues alias for a pull request body too.
     const alias = await f.write.run({
       method: "PATCH",
       path: "/repos/octo/meter/issues/1",
@@ -108,10 +108,10 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(f.seen).toHaveLength(1);
   });
 
-  // INF-2546, under the captain's "several changes per task, one per PR":
+  // Under the person's "several changes per task, one per PR":
   // each change keeps its own story, so a raw write cannot replace either
   // one's description, whichever change is current.
-  it("refuses a raw description write to every change's published story, not only the current one's (INF-2546)", async () => {
+  it("refuses a raw description write to every change's published story, not only the current one's", async () => {
     const f = await fixture();
     const published = (number: number) => ({
       revision: 1,
@@ -166,7 +166,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(f.seen).toEqual([]);
   });
 
-  it("INF-125: checks the exact declared validation write at execution, including a kept write", async () => {
+  it("checks the exact declared validation write at execution, including a kept write", async () => {
     const guard = vi.fn(
       async (_task: string, _request: string, _write: ValidationForgeWrite) => {},
     );
@@ -219,7 +219,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(JSON.stringify(answer)).not.toContain("gho_");
   });
 
-  // INF-15661: crew reads were refused 47 times in 807 for a path given
+  // Studio reads were refused 47 times in 807 for a path given
   // without its leading slash.
   it("reads a path given without its leading slash at the same place on GitHub", async () => {
     const { read, seen } = await fixture();
@@ -228,7 +228,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(seen.map((request) => request.path)).toEqual(["/repos/octo/meter/pulls?per_page=1"]);
   });
 
-  it("reads another repository, the repo list and search, and keeps a write there for the captain", async () => {
+  it("reads another repository, the repo list and search, and keeps a write there for the person", async () => {
     const { read, write, seen } = await fixture();
     const other = JSON.parse((await read.run({ path: "/repos/acme/site/issues" })).text);
     expect(other).toMatchObject({ status: 200, body: [{ number: 5 }] });
@@ -247,7 +247,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(seen).toHaveLength(before);
   });
 
-  it("gives a task with no project the reads through the github.com sign-in, and keeps its writes for the captain", async () => {
+  it("gives a task with no project the reads through the github.com sign-in, and keeps its writes for the person", async () => {
     const { readWithoutProject, writeWithoutProject, seen } = await fixture();
     const answer = JSON.parse((await readWithoutProject.run({ path: "/user/repos" })).text);
     expect(answer).toMatchObject({ status: 200, body: { items: [{ full_name: "acme/site" }] } });
@@ -264,9 +264,9 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(seen).toHaveLength(1);
   });
 
-  it("INF-1007: an unrelated project's crew and first mate reach Enterprise through its own row", async () => {
+  it("an unrelated project's studio and GM reach Enterprise through its own row", async () => {
     const { service, seen, tasks } = await fixture();
-    const firstmateAsks: IntegrationAsk[] = [];
+    const gmAsks: IntegrationAsk[] = [];
     const host = "github.example.com";
     const integrations = new IntegrationsService({
       bindings: [
@@ -303,12 +303,12 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
         }),
       ],
       store: new IntegrationSettingsStore(
-        join(scratchDir("fm-enterprise-integrations-"), "settings"),
+        join(scratchDir("gm-enterprise-integrations-"), "settings"),
       ),
       asks: {
         keep: (taskId, ask) => tasks.delivery.keepWriteAsk(taskId, ask),
-        keepForFirstmate: (ask) => {
-          firstmateAsks.push(ask);
+        keepForGm: (ask) => {
+          gmAsks.push(ask);
           return `integration-ask-${ask.id}`;
         },
         take: (taskId, askId) => tasks.delivery.takeWriteAsk(taskId, askId),
@@ -320,11 +320,11 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     if (!row) throw new Error("Enterprise row missing");
     expect(row).toMatchObject({ host, kind: "github-enterprise", name: host });
     allowIntegrationReads(integrations);
-    const crew = integrations.forTask("task-1");
+    const studio = integrations.forTask("task-1");
     expect(
       JSON.parse(
         (
-          await crew.call(
+          await studio.call(
             row.id,
             "read",
             { path: "/user/repos" },
@@ -341,7 +341,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     };
     const before = seen.length;
     expect(
-      await crew.call(
+      await studio.call(
         row.id,
         "write",
         change,
@@ -357,7 +357,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
       JSON.parse(
         (
           await integrations.call(
-            { kind: "firstmate" },
+            { kind: "gm" },
             row.id,
             "read",
             { path: "/user/repos" },
@@ -366,12 +366,12 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
         ).text,
       ),
     ).toMatchObject({ status: 200 });
-    // INF-1108: the first mate's change waits for the captain's click, then
+    // The GM's change waits for the person's click, then
     // goes through the Enterprise sign-in as the seat's own call.
     let count = seen.length;
     expect(
       await integrations.call(
-        { kind: "firstmate" },
+        { kind: "gm" },
         row.id,
         "write",
         change,
@@ -381,19 +381,18 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
       refused: "refused",
     });
     expect(seen).toHaveLength(count);
-    expect(firstmateAsks).toEqual([
-      expect.objectContaining({ by: "firstmate", integration: row.id }),
-    ]);
-    expect(
-      await integrations.sendTaken("host-row", { ask: firstmateAsks[0]! }, "once"),
-    ).toMatchObject({ ok: true, outcome: { kind: "ran" } });
+    expect(gmAsks).toEqual([expect.objectContaining({ by: "gm", integration: row.id })]);
+    expect(await integrations.sendTaken("host-row", { ask: gmAsks[0]! }, "once")).toMatchObject({
+      ok: true,
+      outcome: { kind: "ran" },
+    });
     expect(seen.slice(count)).toEqual([
       expect.objectContaining({ method: "POST", path: change.path }),
     ]);
     count = seen.length;
     integrations.configure(row.id, { paused: true });
     expect(
-      await crew.call(
+      await studio.call(
         row.id,
         "read",
         { path: "/user/repos" },
@@ -406,13 +405,13 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(seen).toHaveLength(count);
   });
 
-  // INF-775 piece 1: GitHub as an integration, every caller through the github.com sign-in;
-  // a read runs and a change asks the captain (the captain's q5). INF-17599: a change
-  // github_write sends at once asks nothing and is answered with that call. INF-1108: the
-  // first mate's change waits for the same click, then goes as its own call.
-  it("reaches GitHub through the integration: reads run, a crewmate's own-project change is answered with github_write's call, and any other change waits for the captain's click", async () => {
+  // GitHub as an integration, every caller through the github.com sign-in;
+  // a read runs and a change asks the person (the person's q5). A change
+  // github_write sends at once asks nothing and is answered with that call. The
+  // GM's change waits for the same click, then goes as its own call.
+  it("reaches GitHub through the integration: reads run, a helper's own-project change is answered with github_write's call, and any other change waits for the person's click", async () => {
     const { service, seen, tasks } = await fixture();
-    const firstmateAsks: IntegrationAsk[] = [];
+    const gmAsks: IntegrationAsk[] = [];
     const integrations = new IntegrationsService({
       bindings: [
         githubIntegration({
@@ -431,11 +430,11 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
           },
         }),
       ],
-      store: new IntegrationSettingsStore(join(scratchDir("fm-integrations-"), "integrations")),
+      store: new IntegrationSettingsStore(join(scratchDir("gm-integrations-"), "integrations")),
       asks: {
         keep: (taskId, ask) => tasks.delivery.keepWriteAsk(taskId, ask),
-        keepForFirstmate: (ask) => {
-          firstmateAsks.push(ask);
+        keepForGm: (ask) => {
+          gmAsks.push(ask);
           return `integration-ask-${ask.id}`;
         },
         take: (taskId, askId) => tasks.delivery.takeWriteAsk(taskId, askId),
@@ -444,8 +443,8 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
       },
     });
     allowIntegrationReads(integrations);
-    const crewmate = integrations.forTask("task-1");
-    const other = await crewmate.call(
+    const helper = integrations.forTask("task-1");
+    const other = await helper.call(
       "GitHub",
       "read",
       { path: "/repos/acme/site/issues" },
@@ -460,7 +459,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
       path: "/repos/octo/meter/issues/1/comments",
       body: JSON.stringify({ body: "Thanks" }),
     };
-    const own = await crewmate.call(
+    const own = await helper.call(
       "github",
       "write",
       comment,
@@ -476,7 +475,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
       path: "/repos/acme/site/issues",
       body: JSON.stringify({ title: "meter" }),
     };
-    const kept = await crewmate.call(
+    const kept = await helper.call(
       "github",
       "write",
       issue,
@@ -484,7 +483,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
       "To perform the task’s requested action.",
     );
     expect(kept.text).toContain("The app raised its approval card");
-    // Kept is not sent, so it answers as a refusal (the captain's INF-824 choice).
+    // Kept is not sent, so it answers as a refusal (the person's an earlier task choice).
     expect(kept.refused).toBe("refused");
     expect(seen.filter((request) => request.method === "POST")).toEqual([]);
     const ask = tasks.get("task-1")?.delivery?.writeAsks?.at(-1);
@@ -504,11 +503,11 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
       },
     ]);
 
-    // The first mate reads as its seat; its change is held for the host's
+    // The GM reads as its seat; its change is held for the host's
     // card, then sent through the same sign-in as the seat's own call.
-    const firstmate = { kind: "firstmate" } as const;
+    const gm = { kind: "gm" } as const;
     const repos = await integrations.call(
-      firstmate,
+      gm,
       "github",
       "read",
       { path: "/user/repos" },
@@ -517,7 +516,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(JSON.parse(repos.text)).toMatchObject({ status: 200 });
     let before = seen.length;
     const held = await integrations.call(
-      firstmate,
+      gm,
       "github",
       "write",
       comment,
@@ -526,12 +525,13 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(held).toMatchObject({ refused: "refused" });
     expect(held.text).toContain("The app raised its approval card");
     expect(seen).toHaveLength(before);
-    expect(firstmateAsks).toEqual([
-      expect.objectContaining({ by: "firstmate", action: "write", input: JSON.stringify(comment) }),
+    expect(gmAsks).toEqual([
+      expect.objectContaining({ by: "gm", action: "write", input: JSON.stringify(comment) }),
     ]);
-    expect(
-      await integrations.sendTaken("host-row", { ask: firstmateAsks[0]! }, "once"),
-    ).toMatchObject({ ok: true, outcome: { kind: "ran" } });
+    expect(await integrations.sendTaken("host-row", { ask: gmAsks[0]! }, "once")).toMatchObject({
+      ok: true,
+      outcome: { kind: "ran" },
+    });
     expect(seen.slice(before)).toEqual([
       {
         method: "POST",
@@ -542,16 +542,17 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     ]);
     // GitHub's refusal comes back as refused, never as sent.
     const rejected = { ...comment, path: "/repos/octo/meter/issues/2/comments" };
-    await integrations.call(firstmate, "github", "write", rejected, "Thank the other reporter.");
-    expect(
-      await integrations.sendTaken("host-row", { ask: firstmateAsks[1]! }, "once"),
-    ).toMatchObject({ ok: false, outcome: { kind: "refused" } });
+    await integrations.call(gm, "github", "write", rejected, "Thank the other reporter.");
+    expect(await integrations.sendTaken("host-row", { ask: gmAsks[1]! }, "once")).toMatchObject({
+      ok: false,
+      outcome: { kind: "refused" },
+    });
     before = seen.length;
 
     // An action turned off in Settings reaches nobody.
     integrations.configure("github", { actions: { read: false } });
     expect(
-      await crewmate.call(
+      await helper.call(
         "github",
         "read",
         { path: "/user/repos" },
@@ -665,7 +666,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
       await write.run({
         method: "POST",
         path: "/repos/octo/meter/actions/workflows/verify.yml/dispatches",
-        body: '{"ref":"fm/task-1"}',
+        body: '{"ref":"heygm/task-1"}',
       })
     ).text;
     expect(answer).toContain("sign-in");
@@ -680,7 +681,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
         await write.run({
           method: "POST",
           path: "/repos/octo/meter/actions/workflows/verify.yml/dispatches",
-          body: '{"ref":"fm/task-1"}',
+          body: '{"ref":"heygm/task-1"}',
         })
       ).text;
       expect(answer).not.toContain("accepted");
@@ -715,10 +716,10 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     });
   });
 
-  // Intent: INF-4445's approved plan - the crewmate's replies appear under the same sign-in as
-  // the captain's own comments, so the task keeps their ids and the comment reading never wakes it
+  // Intent: An approved plan - the helper's replies appear under the same sign-in as
+  // the person's own comments, so the task keeps their ids and the comment reading never wakes it
   // about its own words.
-  it("keeps the id of a comment the crewmate sent, on any project, and none for one GitHub refused", async () => {
+  it("keeps the id of a comment the helper sent, on any project, and none for one GitHub refused", async () => {
     const { write, writeWithoutProject, service, tasks } = await fixture();
     await write.run({
       method: "POST",
@@ -728,7 +729,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     await write.run({ method: "POST", path: "/repos/octo/meter/issues/2/comments", body: "{}" });
     expect(tasks.get("task-1")?.delivery?.sentComments).toEqual([7]);
     // A reply on a project that is not the task's own, such as a fork's pull request, is its
-    // crewmate's words too once the captain's click sends it.
+    // helper's words too once the person's click sends it.
     await writeWithoutProject.run({
       method: "POST",
       path: "/repos/octo/meter/issues/1/comments",
@@ -740,8 +741,8 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
   });
 
   it("reads a private file without saving GitHub's temporary download token", async () => {
-    // Intent: a crewmate's read of a private GitHub file no longer saves the
-    // download token (INF-206). Tokens already saved are left alone.
+    // Intent: a helper's read of a private GitHub file no longer saves the
+    // download token. Tokens already saved are left alone.
     const { read } = await fixture();
     const answer = JSON.parse(
       (await read.run({ path: "/repos/octo/meter/contents/README.md" })).text,
@@ -780,7 +781,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
 
   it("reads a private repository without its temporary clone token", async () => {
     // Intent: a GitHub read leaves out the private repository's clone
-    // credential before a crewmate or a saved transcript sees it (INF-652).
+    // credential before a helper or a saved transcript sees it.
     const { read } = await fixture();
     const answer = JSON.parse((await read.run({ path: "/repos/octo/meter" })).text);
     const { temp_clone_token: _token, ...rest } = repository("meter", "private");
@@ -802,7 +803,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(redirected).not.toContain("gho_");
   });
 
-  // INF-733 (INF-721 friction 7): 30 oversized reads were refused in a day, each sending the crewmate to guess a smaller page.
+  // 30 Oversized reads were refused in a day, each sending the helper to guess a smaller page.
   it("reads a run listing over 256 KiB again at the largest page that fits, and its nextPath goes on from there", async () => {
     const { read, seen } = await fixture();
     const answer = JSON.parse(
@@ -840,7 +841,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     const served = answer.body.workflow_runs.length;
     expect(served).toBeGreaterThan(0);
     expect(ids(answer.body.workflow_runs)).toEqual(ids(RUNS.slice(50, 50 + served)));
-    // INF-16134: the smaller page asks for as many runs from the 51st on as fit.
+    // The smaller page asks for as many runs from the 51st on as fit.
     const bytes = (count: number) =>
       Buffer.byteLength(JSON.stringify(RUN_LISTING(RUNS.slice(50, 50 + count))));
     const asked = Number(
@@ -853,7 +854,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(ids(next.body.workflow_runs)).toEqual(ids(RUNS.slice(50 + served, 50 + served + asked)));
   });
 
-  // INF-16134, from INF-16131's live read: each smaller page's size had to
+  // From an earlier task's live read: each smaller page's size had to
   // divide the issues before it, so after a page of 47 the list went on one
   // issue a call, and 50 reads got 96 of the project's 1,224 open issues.
   it.each([
@@ -932,7 +933,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
   });
 
   // Outside request #1748's plan: checks that only run on past the two-hour notice start no watch,
-  // but the rerun of a stuck one is a new run whose end the crewmate waits for.
+  // but the rerun of a stuck one is a new run whose end the helper waits for.
   it("lets an accepted rerun be watched again after the notice that its checks still ran", async () => {
     const { write, tasks } = await fixture();
     seedDelivery(tasks, "task-1", {
@@ -1005,8 +1006,8 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(late).toContain("did not read as running yet");
   });
 
-  // INF-1428's own part (INF-1670 piece 2, the captain's Approve and build): a
-  // check run a crewmate starts is watched even when its start returned no
+  // An earlier task's own part (the person's Approve and build): a
+  // check run a helper starts is watched even when its start returned no
   // run number - a dispatch without "return_run_details", as older GitHub
   // Enterprise servers answer every dispatch.
   it("watches the run a dispatch started when no run number came back, and never guesses between two new runs", async () => {
@@ -1015,7 +1016,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     const dispatch = {
       method: "POST" as const,
       path: "/repos/octo/meter/actions/workflows/verify.yml/dispatches",
-      body: JSON.stringify({ ref: "fm/task-1", inputs: { profile: "alpha" } }),
+      body: JSON.stringify({ ref: "heygm/task-1", inputs: { profile: "alpha" } }),
     };
     const earlier = workflowRun(7).id;
     const answer = (await write.run(dispatch)).text;
@@ -1035,7 +1036,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     seen.length = 0;
     await write.run({
       ...dispatch,
-      body: JSON.stringify({ ref: "fm/task-1", return_run_details: true }),
+      body: JSON.stringify({ ref: "heygm/task-1", return_run_details: true }),
     });
     expect(watchRun).toHaveBeenLastCalledWith("task-1", 39631227000);
     expect(seen.map(({ method, path }) => `${method} ${path}`)).toEqual([`POST ${dispatch.path}`]);
@@ -1050,7 +1051,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     );
   });
 
-  // INF-729 way D, the captain's choice: a nightly check task only answers, and its
+  // An earlier task way D, the person's choice: a nightly check task only answers, and its
   // run request waited on his click from 4:01 AM to 9:03 AM.
   it("sends a task that only answers' run start and rerun on its own project at once and watches the run, while every other write still asks", async () => {
     const watchRun = vi.fn((_taskId: string, runId: number) => `The app watches run ${runId}.`);
@@ -1108,7 +1109,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
       ).text,
     ).toContain("Not sent: this task only answers");
 
-    // Through the captain's github.com sign-in, a run start still asks.
+    // Through the person's github.com sign-in, a run start still asks.
     expect(
       (
         await writeAs("task-4").run({
@@ -1121,9 +1122,9 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(seen).toHaveLength(2);
   });
 
-  // INF-6845's approved plan, piece 1: "Nothing reaches the tracker without your click,
+  // An approved plan, piece 1: "Nothing reaches the tracker without your click,
   // unless you set that action to Always allow", whatever constraint the waiting task carries.
-  it("keeps a side-effect task's reply and close on its own project for the captain, and sends its run start", async () => {
+  it("keeps a side-effect task's reply and close on its own project for the person, and sends its run start", async () => {
     const { writeAs, seen } = await fixture();
     const tell = writeAs("task-side-effect");
     for (const ask of [
@@ -1152,7 +1153,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     ]);
   });
 
-  // INF-18500's approved plan, part 3: the fixed 200 calls a task are gone.
+  // An approved plan, part 3: the fixed 200 calls a task are gone.
   it("stops a task at the hour's last tenth, whatever number of calls it made", async () => {
     const { read, seen } = await fixture({ count: { used: 4250, limit: 5000 } });
     for (let call = 0; call < 250; call++) await read.run({ path: "/repos/octo/meter/pulls" });
@@ -1163,7 +1164,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(seen).toHaveLength(250);
   });
 
-  // INF-2334 piece 1: a panel is no task and no seat, so its reads through
+  // A panel is no task and no seat, so its reads through
   // the integration take no share; the action's rule bounds them.
   it("reads as a panel while a task's own reads wait for the hour, through the integration", async () => {
     const { service, seen, read } = await fixture({ count: { used: 4600, limit: 5000 } });
@@ -1186,7 +1187,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
           },
         }),
       ],
-      store: new IntegrationSettingsStore(join(scratchDir("fm-panel-reads-"), "integrations")),
+      store: new IntegrationSettingsStore(join(scratchDir("gm-panel-reads-"), "integrations")),
     });
     allowIntegrationReads(integrations);
     const panel = integrations.forPanel({
@@ -1202,7 +1203,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(seen).toHaveLength(4);
   });
 
-  it("INF-125: refuses to substitute release-file bytes for an approved JSON validation write", async () => {
+  it("refuses to substitute release-file bytes for an approved JSON validation write", async () => {
     const guard = vi.fn(async () => {});
     const { write, seen, dir, tasks } = await fixture({ beforeValidationWrite: guard });
     writeFileSync(join(dir, "app.dmg"), "release-bytes");
@@ -1218,7 +1219,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(tasks.get("task-1")?.delivery?.writeAsks ?? []).toEqual([]);
   });
 
-  it("streams a release file to GitHub's upload address and keeps another project's file for the captain", async () => {
+  it("streams a release file to GitHub's upload address and keeps another project's file for the person", async () => {
     const { write, writeWithoutProject, seen, types, dir, service, tasks } = await fixture();
     writeFileSync(join(dir, "app.dmg"), "release-bytes");
     const before = seen.length;
@@ -1318,8 +1319,8 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
   });
 });
 
-// INF-1430 piece 2: named operational writes in its own project do not ask;
-// writes elsewhere keep the same captain-only boundary as code changes.
+// Named operational writes in its own project do not ask;
+// writes elsewhere keep the same person-only boundary as code changes.
 it("sends an operation's own-project write but holds an outside write", async () => {
   const { writeAs, seen } = await fixture();
   const operation = writeAs("task-operation");
@@ -1345,7 +1346,7 @@ it("sends an operation's own-project write but holds an outside write", async ()
 });
 
 // Several accounts on one host (docs/forge.md, "Several accounts on one host"): a write kept for
-// the captain's click goes through the account it was asked through, or is not sent.
+// the person's click goes through the account it was asked through, or is not sent.
 describe("a kept write through a host's sign-in", () => {
   it("is refused when the sign-in holds another account by the click", async () => {
     let holds = "5821403";

@@ -4,7 +4,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-3851 piece 2, the captain's "Our own graphics-chip pen": the scene's render thread draws through the graphics
+/// The person's "Our own graphics-chip pen": the scene's render thread draws through the graphics
 /// chip's batch instead of Core Graphics, so the phone stops painting every pixel on the processor, and the picture
 /// must not change. Each frame here is drawn by the production painters through both pens and compared pixel by
 /// pixel: at least 99.5% of pixels agree within 4/255 on every channel (the plan's done spec, item 4).
@@ -23,15 +23,15 @@ import XCTest
         queue = try XCTUnwrap(device.makeCommandQueue())
     }
 
-    /// Dark, Light and each built-in color theme on its base (INF-6888's part 3: the scene tests that draw Dark and
+    /// Dark, Light and each built-in color theme on its base (the scene tests that draw Dark and
     /// Light also draw each built-in theme).
     private static let themes: [(ColorScheme, PhoneColorTheme?)] = [(.dark, nil), (.light, nil)]
         + PhoneColorTheme.allCases.map { ($0.isDark ? .dark : .light, $0) }
 
-    /// The first mate in each of its three states, every reaction and every fidget, warps included, and the busy
-    /// first mate whose halo is a blurred layer, in Dark and Light. Each built-in color theme draws the resting and the
-    /// busy first mate only: every other form takes its colors from the same palette.
-    func testTheFirstMateDrawsTheSameThroughBothPens() throws {
+    /// The GM in each of its three states, every reaction and every fidget, warps included, and the busy
+    /// GM whose halo is a blurred layer, in Dark and Light. Each built-in color theme draws the resting and the
+    /// busy GM only: every other form takes its colors from the same palette.
+    func testTheGmDrawsTheSameThroughBothPens() throws {
         let modes = CharacterMachine.Mode.allCases.filter { $0 != .fidget }
         let forms: [(CharacterMachine.Mode, CharacterMachine.Fidget?)] = modes.map { ($0, nil) }
             + CharacterMachine.Fidget.allCases.map { (.fidget, $0) }
@@ -52,9 +52,9 @@ import XCTest
         }
     }
 
-    /// The whole window as the render thread draws it: about twenty crewmates on two computers around the first mate,
+    /// The whole window as the render thread draws it: about twenty helpers on two computers around the GM,
     /// resting and busy, with keyboard browsing's outline and a summary's brackets, each warp under way, a supernova's
-    /// blast with its sparks, shards and pulsar reaching through the crew, and each meteor fidget's sky. Each built-in
+    /// blast with its sparks, shards and pulsar reaching through the studio, and each meteor fidget's sky. Each built-in
     /// color theme draws the resting crowd once more.
     func testTheCrowdedSceneDrawsTheSameThroughBothPens() throws {
         let roster = try Self.roster(home: 12, remote: 8)
@@ -103,7 +103,7 @@ import XCTest
         }
     }
 
-    /// The storm's points where a first mate at rest draws them, near enough for the falling ones to cross the crew.
+    /// The storm's points where a GM at rest draws them, near enough for the falling ones to cross the studio.
     private static let stormHome: [Double] = (0..<32).map { k in
         let angle = Double(k / 2) / 16 * 2 * Double.pi
         return (k % 2 == 0 ? cos(angle) : sin(angle)) * 50
@@ -124,14 +124,14 @@ import XCTest
         if let meteors = motion.meteors {
             CharacterMeteors.drawSky(meteors, at: CGPoint(x: roster.homeX, y: roster.height / 2), scale: PhoneSceneRoster.ringScale, palette: palette, near: false, in: &pen)
         }
-        PhoneCrewPainter.draw(frame, roster: roster, now: now, still: false, in: &pen, palette: palette)
-        var firstmate = pen
-        firstmate.translateBy(x: roster.homeX - 140, y: roster.height / 2 - 140)
-        CharacterPainter.draw(pose, in: &firstmate, size: CGSize(width: 280, height: 280), cache: CharacterPainter.Cache(), palette: palette, source: "")
+        PhoneStudioPainter.draw(frame, roster: roster, now: now, still: false, in: &pen, palette: palette)
+        var gm = pen
+        gm.translateBy(x: roster.homeX - 140, y: roster.height / 2 - 140)
+        CharacterPainter.draw(pose, in: &gm, size: CGSize(width: 280, height: 280), cache: CharacterPainter.Cache(), palette: palette, source: "")
         if let meteors = motion.meteors {
             CharacterMeteors.drawSky(meteors, at: CGPoint(x: roster.homeX, y: roster.height / 2), scale: PhoneSceneRoster.ringScale, palette: palette, near: true, in: &pen)
         }
-        PhoneCrewPainter.drawMarks(frame, selection: selection, bracketed: bracketed, in: &pen, palette: palette)
+        PhoneStudioPainter.drawMarks(frame, selection: selection, bracketed: bracketed, in: &pen, palette: palette)
     }
 
     /// Draws `body` through the Core Graphics pen, as the render thread did, and through the graphics chip's batch, as
@@ -188,7 +188,7 @@ import XCTest
         return UIImage(cgImage: cg)
     }
 
-    /// A board of `home` crewmates on the joined computer and `remote` on another, as INF-3842's crowded test home.
+    /// A board of `home` helpers on the joined computer and `remote` on another, as an earlier task's crowded test home.
     private static func roster(home: Int, remote: Int) throws -> PhoneSceneRoster {
         func task(_ id: String, device: String?, tier: String, activity: String) -> [String: Any] {
             var task: [String: Any] = ["id": id, "key": id, "projectId": "p", "kind": "work", "title": id, "status": "active",

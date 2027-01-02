@@ -2,7 +2,7 @@ import XCTest
 
 /// The push part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-4794, the phone's half of card pushes (INF-4774's approved plan; docs/ios.md, "Card pushes"). Intent: the phone
+    /// The phone's half of card pushes (an approved plan; docs/ios.md, "Card pushes"). Intent: the phone
     /// asks once after joining, hands its computer a registration, and a new card on the computer reaches the phone as a
     /// notification whose tap opens HeyGM. Data: the test home's real phone sender and real cards; a stand-in relay
     /// (tests/helpers/phonePushRelay.ts) stands in for HeyGM's, and the simulator delivers what it pushes as Apple
@@ -10,7 +10,7 @@ extension PhoneJourney {
     /// words; `PhonePushTests` owns opening the sealed card, its title and the card it names. Completion: the home keeps
     /// the phone's registration, the notification arrives with the relay's words, its tap brings HeyGM back, and after
     /// a reconnect the welcome hands the held grant again with no new relay ask and no second question. With the grant the
-    /// phone leaves the computer a letter in its box at the stand-in relay (INF-5275); `PhonePushTests` owns what it says.
+    /// phone leaves the computer a letter in its box at the stand-in relay; `PhonePushTests` owns what it says.
     func testCardPushes() async throws {
         let standIn = try await home("push-state", method: "GET")
         let relay = try XCTUnwrap(standIn["relay"] as? String)
@@ -36,13 +36,13 @@ extension PhoneJourney {
         let registered = try await home("push-registered", budget: 90)
         XCTAssertEqual(registered["registered"] as? Bool, true, "\(registered)")
         XCTAssertEqual(registered["asks"] as? Int, 1, "One ask of the relay for one push address")
-        // INF-5275: with the grant it left its computer a sealed letter, in the box only that computer's key names.
+        // With the grant it left its computer a sealed letter, in the box only that computer's key names.
         let lettered = try await home("push-lettered", budget: 60)
         XCTAssertEqual(lettered["lettered"] as? Bool, true, "\(lettered)")
         XCTAssertEqual(lettered["letters"] as? Int, 1, "One letter for one computer: \(lettered)")
 
         tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
-        // INF-14041: Notifications is its own row under This phone, whose line says On once this phone gets them.
+        // Notifications is its own row under This phone, whose line says On once this phone gets them.
         showThisPhoneSide()
         let notifications = app.buttons["phone-settings-notifications"]
         XCTAssertTrue(notifications.waitForPresence(timeout: 20), app.debugDescription)

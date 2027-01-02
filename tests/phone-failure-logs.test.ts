@@ -18,7 +18,7 @@ import { logTime } from "./helpers/phonePhotos";
 import { phoneWebContentStartup } from "./helpers/phoneWebContent";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-1885: a failed phone part exceeded V8's string ceiling while collecting its
+// A failed phone part exceeded V8's string ceiling while collecting its
 // simulator log. Exercise actual child pipes and saved files, not source matching.
 const emitter = resolve("tests/fixtures/phone-failure-logs/emitter.mjs");
 const cwd = resolve(".");
@@ -71,7 +71,7 @@ const digest = async (path: string) => {
   return hash.digest("hex");
 };
 
-describe("failed phone parts keep logs without whole-output strings (INF-1885)", () => {
+describe("failed phone parts keep logs without whole-output strings", () => {
   it("selects the native gate when its failure-log collector changes", () => {
     expect(phoneDecision(["scripts/phone-failure-logs.ts"]).run).toBe(true);
   });
@@ -96,7 +96,7 @@ describe("failed phone parts keep logs without whole-output strings (INF-1885)",
 
   it("joins an interrupted collector and rejects instead of reporting a saved log", async () => {
     const { evidence, children, run } = fixture();
-    // INF-4028: a collector that ends by itself could finish before a held-up test
+    // A collector that ends by itself could finish before a held-up test
     // sends the signal, so this one runs until it is interrupted.
     const collecting = run(join(evidence, "interrupted.log"), "endless");
     const rejected = expect(collecting).rejects.toThrow("failed (null)");
@@ -178,7 +178,7 @@ describe("failed phone parts keep logs without whole-output strings (INF-1885)",
     expect(reports.at(-1)).toMatch(/^WebContent startup evidence could not be kept:/);
   });
 
-  // INF-1936 / INF-2185: the collector, not its caller's wrapper, owns independent diagnostic cleanup.
+  // The collector, not its caller's wrapper, owns independent diagnostic cleanup.
   it("keeps the startup snapshot after live-reader failure without replacing the native failure", async () => {
     const { evidence, options, reports, run } = fixture();
     const closeTarget = join(evidence, "live-reader.log");

@@ -35,13 +35,13 @@ export function helperNamePart(kind: HelperKind): SaidPart {
 }
 
 /** Who wrote a card line, in the words the agents read: the stored names are older than the product's. */
-export function writerWord(who: "captain" | "crewmate" | "firstmate" | "host"): string {
+export function writerWord(who: "person" | "helper" | "gm" | "host"): string {
   switch (who) {
-    case "captain":
+    case "person":
       return "user";
-    case "crewmate":
+    case "helper":
       return "helper";
-    case "firstmate":
+    case "gm":
       return "GM";
     case "host":
       return "host";

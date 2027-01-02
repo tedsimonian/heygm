@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.IntSize
  * progress it consumes the next press before its children see it, so the press stops the scroll and never reaches the
  * control. A vertical swipe on a card that moves nothing leaves such a scroll behind: the card's own fling at its edge,
  * then the card row's pager, which flings the swipe's leftover velocity across its own axis, each for a frame or two with
- * nothing on screen moving, and a tap in those frames was lost (INF-11922).
+ * nothing on screen moving, and a tap in those frames was lost.
  *
  * Only a press a scroller already took counts here, so the control's own press is never heard twice; it counts when the
  * finger lifts within touch slop of where it pressed, measured in the control's own space.

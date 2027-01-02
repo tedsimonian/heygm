@@ -1,8 +1,8 @@
 import AVFoundation
 import HeyGMKit
 
-/// The phone's microphone and loudspeaker for a call with the first mate (docs/live-voice.md, "From a phone"), through
-/// the phone's own voice processing, so the first mate's voice on the loudspeaker is not heard as the captain's.
+/// The phone's microphone and loudspeaker for a call with the GM (docs/live-voice.md, "From a phone"), through
+/// the phone's own voice processing, so the GM's voice on the loudspeaker is not heard as the person's.
 @MainActor final class PhoneCallSound: PhoneCallAudio {
     // i18n-exempt: a queue's name in crash reports, not shown
     private let keeper = PhoneCallSoundKeeper(label: "call sound", changes: .AVAudioEngineConfigurationChange,
@@ -55,7 +55,7 @@ import HeyGMKit
     var level: Double { meter.level }
 }
 
-/// How loud the first mate's voice plays now, set from the player's tap and read on each drawn frame.
+/// How loud the GM's voice plays now, set from the player's tap and read on each drawn frame.
 private final class CallMeter: @unchecked Sendable {
     private let lock = NSLock()
     private var loudness = 0.0
@@ -190,7 +190,7 @@ private final class CallEngine: PhoneCallSoundEngine {
 
 #if targetEnvironment(simulator)
 /// The isolated phone gate's sound: a simulator has no voice processing, and its microphone is the computer's own. The
-/// captain speaks one steady tone, or, given a folder, the speech files put there (16 kHz 16-bit mono, `say-1.pcm` and
+/// person speaks one steady tone, or, given a folder, the speech files put there (16 kHz 16-bit mono, `say-1.pcm` and
 /// on), each once; the folder's `played` keeps how much speech the phone was given to play.
 @MainActor final class PhoneCallStandInSound: PhoneCallAudio {
     private let folder: URL?

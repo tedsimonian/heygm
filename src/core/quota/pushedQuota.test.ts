@@ -262,7 +262,7 @@ describe("withRejectedReadings", () => {
   });
 });
 
-describe("extra usage a session pushed (INF-4104 piece 1)", () => {
+describe("extra usage a session pushed", () => {
   const onExtra = {
     windowId: "five_hour",
     status: "rejected" as const,

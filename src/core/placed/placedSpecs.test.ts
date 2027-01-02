@@ -22,7 +22,7 @@ const asked = {
   instructions: "Fix the footer.",
 } as unknown as PlacedSpec;
 
-// INF-5438 round 10 finding 8: an older computer believed to hold the task's
+// An earlier task round 10 finding 8: an older computer believed to hold the task's
 // conversation may open anew instead of reattaching, so what it answers is
 // marked refused before it is asked and checked as opened anew: when the
 // starter left every level while that open was asked, it takes no words.
@@ -54,8 +54,8 @@ it("checks what an older computer holding the conversation answers as opened ane
   expect(letGo).toHaveBeenCalledOnce();
 });
 
-// INF-7694: a part whose named model sits at premium without its program's
-// premium ask routes to "wait" (`CrewSupervisor.reopenModel`). A computer that
+// A part whose named model sits at premium without its program's
+// premium ask routes to "wait" (`StudioSupervisor.reopenModel`). A computer that
 // keeps only what it holds still reattaches to it; one that holds nothing is
 // asked for no new conversation, and the task's next turn holds it instead.
 it("reattaches to what a computer holds while its task waits for a model, and opens nothing new", async () => {
@@ -98,7 +98,7 @@ it("reattaches to what a computer holds while its task waits for a model, and op
   expect(letGo).toHaveBeenCalledOnce();
 });
 
-// INF-5438 round 11 finding 7: an open's answer is read as exactly one
+// An earlier task round 11 finding 7: an open's answer is read as exactly one
 // outcome; an empty answer, or one the home did not ask for, says nothing
 // sure about what opened there and is never leave to open anew.
 it("reads an open's answer only as its state, an asked-for needsOpen or an asked-for notOpened", () => {
@@ -114,7 +114,7 @@ it("reads an open's answer only as its state, an asked-for needsOpen or an asked
   expect(() => openOutcome({ state, needsOpen: true }, { reattach: true })).toThrow("nothing sure");
 });
 
-// INF-7003's fix: Max is a reasoning level above Extra high, and a computer
+// A fix: Max is a reasoning level above Extra high, and a computer
 // that runs work on an older build refuses a spec naming a level it has no
 // word for, so only one listing `reasoning-max` is asked for Max.
 it("asks a computer for Max only when it lists the change, and Extra high otherwise", () => {
@@ -149,7 +149,7 @@ it("asks a computer for Max only when it lists the change, and Extra high otherw
   expect(askedSpec("pi", held, there([])).thinking).toEqual({ level: "xhigh" });
 });
 
-// The captain's account Use on ask (docs/subscriptions-tab.md, "Use on"): a computer that runs
+// The person's account Use on ask (docs/subscriptions-tab.md, "Use on"): a computer that runs
 // work binds no account of its own whose Use on leaves out the task's project, so the spec the
 // home asks it to open names that project, and a spec routed again onto another model keeps it.
 it("names the task's project on the spec a computer opens, and keeps it when the spec is routed again", () => {
@@ -190,7 +190,7 @@ it("names the task's project on the spec a computer opens, and keeps it when the
   expect(routed.binding).toEqual({ backend: "pi", provider: "zai", project: "proj-acme" });
 });
 
-// The captain's answer on the audit stream's review: a computer that runs
+// The person's answer on the audit stream's review: a computer that runs
 // work gets each task's key with its open, so its own audit records and
 // errors carry it (docs/audit-stream.md).
 it("names the task's key on the spec a computer opens, and none for a task without one", () => {
@@ -225,10 +225,10 @@ it("names the task's key on the spec a computer opens, and none for a task witho
   expect(askedSpec("pi", held, there)).not.toHaveProperty("taskKey");
 });
 
-// INF-9584's approved plan, part 6 (`switch`): a crewmate served commands is
+// An approved plan, part 6 (`switch`): a helper served commands is
 // opened on a computer that runs work with every tool it binds there named,
 // and the ask for commands that keeps the bridged ones in its shell alone.
-it("asks a computer to bind a crewmate's commands for its shell alone when it is served commands", () => {
+it("asks a computer to bind a helper's commands for its shell alone when it is served commands", () => {
   const held = {
     binding: { backend: "pi", runtime: {} },
     model: STARTER,

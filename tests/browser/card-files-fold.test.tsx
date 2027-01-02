@@ -16,14 +16,14 @@ import { answerStack, SHOWN_ENTRY, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-4427, the captain under a note whose sixteen file rows squeezed its
+ * The person under a note whose sixteen file rows squeezed its
  * words to two lines: "we need to cap how many rows these saved files can
- * have... this looks broken", built as direction A with the captain's
+ * have... this looks broken", built as direction A with the person's
  * picks: three rows, then one row for the rest, and Save all into one new
  * Downloads folder named for the task. Data: that note's sixteen files by
- * their names and sizes in the captain's picture.
+ * their names and sizes in the person's picture.
  *
- * Issue #627, built as INF-9659's plan with the captain's pick "Fold two or
+ * Issue #627, built as a plan with the person's pick "Fold two or
  * more files to one named row, only when the body scrolls": the three rows
  * and the counting row stay for a body that fits beside them, and a body
  * that would scroll beside them gets the counting row alone, naming every
@@ -76,11 +76,11 @@ test("a note's sixteen files fold to three rows and a counting row; Show all, Sh
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   let saved: SavedCardFiles = { files: [], batch: null };
-  bridge.answer("inf:cards:saved-files", (_cardId, ids) => ({
+  bridge.answer("gm:cards:saved-files", (_cardId, ids) => ({
     files: saved.files.filter((file) => ids.includes(file.id)),
     batch: saved.files.length === ids.length ? saved.batch : null,
   }));
-  bridge.answer("inf:cards:save-files", (_cardId, ids, name) => {
+  bridge.answer("gm:cards:save-files", (_cardId, ids, name) => {
     const batch = { savedAs: name, saved: ids.length, failed: [] };
     saved = {
       files: ids.map((id, index) => ({ id, savedAs: FILES[index]?.name ?? id, folder: name })),
@@ -88,13 +88,13 @@ test("a note's sixteen files fold to three rows and a counting row; Show all, Sh
     };
     return { ...batch, path: `/Downloads/${name}` };
   });
-  bridge.answer("inf:cards:open-saved-file", "opened");
+  bridge.answer("gm:cards:open-saved-file", "opened");
   await openSize();
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
   await stageAtRest();
 
-  // Section: folded, the first three files in the crewmate's order, then one counting row for the other thirteen.
+  // Section: folded, the first three files in the helper's order, then one counting row for the other thirteen.
   await expect.poll(() => rows().length).toBe(3);
   expect(rows().map((row) => row.textContent)).toEqual(
     FILES.slice(0, 3).map((file) => expect.stringContaining(file.name)),
@@ -142,8 +142,8 @@ test("a note's sixteen files fold to three rows and a counting row; Show all, Sh
   expect(document.activeElement).toBe(saveAll);
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => count().getAttribute("data-card-files-save-state")).toBe("saved");
-  const [request] = bridge.requests("inf:cards:save-files");
-  const card = (home["inf:cards:list"] as Card[]).find((each) => each.title === TITLE) as Card;
+  const [request] = bridge.requests("gm:cards:save-files");
+  const card = (home["gm:cards:list"] as Card[]).find((each) => each.title === TITLE) as Card;
   expect(request).toEqual([card.id, card.files?.map((file) => file.id), TASK_TITLE]);
   expect(count().textContent).toContain(cardFilesSavedAllWords(TASK_TITLE));
   expect(document.activeElement).toBe(saveAll);
@@ -157,17 +157,17 @@ test("a note's sixteen files fold to three rows and a counting row; Show all, Sh
     );
   }
   await userEvent.keyboard("{Enter}");
-  expect(bridge.requests("inf:cards:open-saved-file")).toEqual([[card.id, null]]);
+  expect(bridge.requests("gm:cards:open-saved-file")).toEqual([[card.id, null]]);
 
   // Section: a revision's new list of five folds again from its own count.
   const revised = { ...card, files: card.files?.slice(0, 5) };
-  bridge.push("inf:cards", [revised]);
+  bridge.push("gm:cards", [revised]);
   await expect.poll(() => count().textContent).toContain(cardFilesMoreWords(2));
   expect(rows()).toHaveLength(3);
   expect(count().getAttribute("data-card-files-save-state")).toBe("idle");
 
   // Section: a revision whose body would scroll beside those rows folds its files to the counting row alone, naming them all.
-  bridge.push("inf:cards", [{ ...revised, body: `<p>${PARAGRAPH.repeat(8)}</p>` }]);
+  bridge.push("gm:cards", [{ ...revised, body: `<p>${PARAGRAPH.repeat(8)}</p>` }]);
   await expect
     .poll(() => shown("[data-card-files]")?.getAttribute("data-card-files"))
     .toBe("named");

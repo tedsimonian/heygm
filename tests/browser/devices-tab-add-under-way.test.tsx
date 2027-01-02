@@ -24,8 +24,8 @@ import { APP_WINDOW, openSize, openWindow } from "./window";
  * An add by its address while it is under way in Settings -> Devices
  * (docs/devices.md, "Adding, step by step"): what the page says from the
  * press on, a second press for the same add, and where its answer lands.
- * The intent is INF-6043's change 3, from a person on a Windows PC whose
- * add from the first mate's card showed nothing for fifteen seconds, whose
+ * The intent is an earlier task's change 3, from a person on a Windows PC whose
+ * add from the GM's card showed nothing for fifteen seconds, whose
  * own second press answered "is being set up already", and whose result
  * was dropped once he opened + A computer.
  */
@@ -35,18 +35,18 @@ const ADDRESS = "you@100.94.48.29";
 /** The two lines the home rejects an add with when nothing answered there. */
 const UNREACHABLE = remoteLoginWords.refused("unreachable", { address: ADDRESS });
 
-type AddAnswer = InvokeResponse<"inf:devices:add">;
+type AddAnswer = InvokeResponse<"gm:devices:add">;
 
 /** A Devices tab whose every add the test answers, with the adds it was asked. */
 async function devicesWithHeldAdds() {
   const home = freshHome();
   const bridge = fakeBridge(home);
-  bridge.answer("inf:devices:list", []);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("gm:devices:list", []);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", { state: "off", user: null, macs: [] });
   const adds: ReturnType<typeof held<AddAnswer>>[] = [];
-  bridge.answer("inf:devices:add", () => {
+  bridge.answer("gm:devices:add", () => {
     const add = held<AddAnswer>();
     adds.push(add);
     return add.promise;
@@ -54,7 +54,7 @@ async function devicesWithHeldAdds() {
   await openSize();
   await openWindow(bridge);
   const devices = await openDevices();
-  return { bridge, adds, devices, asked: () => bridge.requests("inf:devices:add") };
+  return { bridge, adds, devices, asked: () => bridge.requests("gm:devices:add") };
 }
 
 const field = () => document.querySelector<HTMLInputElement>("#device-remote-login");
@@ -81,7 +81,7 @@ test("an add under way says Checking from the press on, a second press waits for
   const { bridge, adds, devices, asked } = await devicesWithHeldAdds();
   const checking = m.settingsDevicesCheckingRow({ address: ADDRESS });
   const refuse = (index: number) =>
-    adds[index]?.reject(refusedAs("inf:devices:add", UNREACHABLE.join("\n")));
+    adds[index]?.reject(refusedAs("gm:devices:add", UNREACHABLE.join("\n")));
   const cancelAside = async () => {
     const aside = await shown("[data-device-address-question]");
     await userEvent.click(button(aside, m.settingsDevicesCancel()));
@@ -152,7 +152,7 @@ test("an add under way says Checking from the press on, a second press waits for
   window.dispatchEvent(new WheelEvent("wheel", { deltaY: -1000 }));
   scroller.scrollTop = 0;
   await expect.poll(() => inView(row)).toBe(false);
-  bridge.push("inf:event", {
+  bridge.push("gm:event", {
     type: "device_setup",
     address: ADDRESS,
     doing: "add",

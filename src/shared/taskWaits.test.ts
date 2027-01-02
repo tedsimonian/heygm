@@ -8,7 +8,7 @@ import {
   taskWaitText,
 } from "./taskWaits";
 
-// INF-2197 item 3 / approved INF-2215: grouped kanban names, every wait in full detail,
+// An earlier task / approved in an earlier task: grouped kanban names, every wait in full detail,
 // no list changes, no duplicate facts and no invented end times.
 const now = Date.parse("2026-11-01T08:00:00Z");
 const watches = [
@@ -164,14 +164,14 @@ it("keeps each decision wait in its current owner without losing its recorded ti
   const paused = {
     ...task,
     waitingCardId: null,
-    workPosture: { state: "idle" as const, reason: "captain" as const },
+    workPosture: { state: "idle" as const, reason: "person" as const },
     waits: [decision],
   };
   expect(recordAttentionWaits(paused)).toEqual([decision]);
   expect(taskWaitStatus(paused, taskStatusOf(paused), now).reason).toBe("");
 });
 
-// INF-13309's finding 3: a failed start's notice owns its Waiting for Start, so the status
+// A failed start's notice owns its Waiting for Start, so the status
 // beside the pill does not say it either, while a Backlog task with no notice still does.
 it("leaves a failed start's Waiting for Start to its notice in the record's status too", () => {
   const backlog: TaskWait = {

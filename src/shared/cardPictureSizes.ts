@@ -15,7 +15,7 @@ type Node = {
 
 /**
  * A body whose verified pictures each declare the size the host read from
- * the file (INF-7602). The frame then keeps each picture's box from its
+ * the file. The frame then keeps each picture's box from its
  * first drawing, so a picture that arrives late over a joined window's
  * connection fills its box instead of growing the body. An `<img>` the
  * author already sized keeps the author's size. Only attributes are added:

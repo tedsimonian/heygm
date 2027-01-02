@@ -25,27 +25,27 @@ import {
 export const TAB_STRIP_HEIGHT = 32;
 
 /**
- * The tab strip under a task card's title (docs/task-card-tabs.md; INF-2261):
+ * The tab strip under a task card's title (docs/task-card-tabs.md):
  * Info, Cards with how many once the task showed one, Files with how many
  * once a card held a file, picture, recording or sound clip, Activity once
- * it has a line, Crewmate once a crewmate has run the task, then a Browser
+ * it has a line, Helper once a helper has run the task, then a Browser
  * tab for each page the task's browser holds. One tablist and one Tab stop; the
  * arrows move focus between tabs and Enter or Space picks the focused one. A
  * task with nothing but Info draws nothing.
  *
- * Info, Timeline, Cards, Files and Activity are the record's five views; Crewmate shows the
- * crewmate's session and Browser the browser view, which replace each other
+ * Info, Timeline, Cards, Files and Activity are the record's five views; Helper shows the
+ * helper's session and Browser the browser view, which replace each other
  * on the stage as one entry per task. Another page than the browser's current one is the
- * controller's to pick, as navigation is: it does nothing while the captain
- * only watches, and is marked off with the reason while changes on the first
- * mate's computer are off (docs/view.md).
+ * controller's to pick, as navigation is: it does nothing while the person
+ * only watches, and is marked off with the reason while changes on the
+ * GM's computer are off (docs/view.md).
  */
 export function TaskTabStrip({
   taskId,
   shown,
   browser,
   facts,
-  captain,
+  person,
   pagesOff = null,
   quiet = false,
 }: {
@@ -54,24 +54,24 @@ export function TaskTabStrip({
   browser: TaskBrowserFact | undefined;
   /** What decides the task's other tabs (`taskTabFactsOf`). */
   facts: TaskTabFacts;
-  /** The captain holds the browser: they may pick another page. */
-  captain: boolean;
-  /** Why the captain cannot pick another page right now: changes there are off. */
+  /** The person holds the browser: they may pick another page. */
+  person: boolean;
+  /** Why the person cannot pick another page right now: changes there are off. */
   pagesOff?: string | null;
   /** Draws nothing, while its keys and command search still reach every tab. */
   quiet?: boolean;
 }) {
   const role = useStageRole();
-  const helper = titled(useHelperOf(taskId));
-  const { crewmate, cards, files, activity, timeline } = facts;
+  const named = titled(useHelperOf(taskId));
+  const { helper, cards, files, activity, timeline } = facts;
   const tabs = useMemo(
-    () => taskTabsOf(browser, { crewmate, cards, files, activity, timeline }),
-    [browser, crewmate, cards, files, activity, timeline],
+    () => taskTabsOf(browser, { helper, cards, files, activity, timeline }),
+    [browser, helper, cards, files, activity, timeline],
   );
   const selected = shownTabIndex(tabs, shown, browser);
   const current = browser?.state === "open" ? (browser.page ?? 1) : 1;
   const enabled = (tab: TaskTab) =>
-    tab.kind !== "browser" || tab.page === current || (captain && pagesOff === null);
+    tab.kind !== "browser" || tab.page === current || (person && pagesOff === null);
   const enabledRef = useRef(enabled);
   enabledRef.current = enabled;
   const list = useRef<HTMLDivElement>(null);
@@ -164,15 +164,15 @@ export function TaskTabStrip({
     >
       {tabs.map((tab, index) => {
         const isSelected = index === selected;
-        // Another page the captain could pick but for changes being off:
+        // Another page the person could pick but for changes being off:
         // marked off with the reason, still reached by the arrows.
-        const off = captain && pagesOff !== null && !enabled(tab) ? pagesOff : null;
+        const off = person && pagesOff !== null && !enabled(tab) ? pagesOff : null;
         const disabled = !enabled(tab) && off === null;
         return (
           <StripTab
             key={tab.kind === "browser" ? `browser-${tab.page}` : tab.kind}
             tab={tab}
-            label={tab.kind === "crewmate" ? helper : tab.label}
+            label={tab.kind === "helper" ? named : tab.label}
             command={
               tab.kind === "browser" && tabs.findIndex((t) => t.kind === "browser") !== index
                 ? null
@@ -198,7 +198,7 @@ const TAB_SHOW_COMMANDS: Record<TaskTab["kind"], TabCommand> = {
   cards: "cards.show-cards",
   files: "cards.show-files",
   activity: "cards.show-activity",
-  crewmate: "cards.show-crewmate",
+  helper: "cards.show-helper",
   browser: "cards.show-browser",
 };
 

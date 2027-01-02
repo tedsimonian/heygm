@@ -1,13 +1,13 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { computerPortOf } from "../computers/computers";
 import { computerReported } from "../devices/computerReported";
 import type { DeviceSetup } from "../devices/deviceSetup";
 import type { HomeDevices } from "../devices/homeDevices";
 import type { StepRunner } from "../freeze/passSteps";
 import { CATALOG_REFRESH_EVERY_MS } from "../models/accountStore";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
-import type { FirstmateAgent } from "../orchestrator/firstmateAgent";
 import type { Flagship } from "../orchestrator/flagship";
+import type { GmAgent } from "../orchestrator/gmAgent";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { Ticker } from "../orchestrator/ticker";
 import { accountKey } from "../placed/placedAccounts";
 import type { startHomeCredits } from "../quota/homeCredits";
@@ -41,7 +41,7 @@ export function startHomeAccountUpkeep({
   claudeCards,
   ticker,
   quota,
-  firstmate,
+  gm,
   reconcileFirstRun,
   step,
 }: {
@@ -50,19 +50,19 @@ export function startHomeAccountUpkeep({
   computerPort: ReturnType<typeof computerPortOf>;
   slots: HomeRouting["slots"];
   flagship: Pick<Flagship, "providerNameOf">;
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   homeDevices: Pick<HomeDevices, "attachSignIns">;
   placedWork: Pick<PlacedWorkScores, "observe">;
   onDeviceCredits: (deviceId: string) => void;
   scheduleWorkPresentation: (trigger?: string) => void;
-  supervisor: Pick<CrewSupervisor, "reconcileCutOffs" | "placement" | "starts" | "watch">;
+  supervisor: Pick<StudioSupervisor, "reconcileCutOffs" | "placement" | "starts" | "watch">;
   deviceSetup: Pick<DeviceSetup, "signInsChanged">;
   syncClaudeCards: () => void;
   syncSignInAgain: () => void;
   claudeCards: { signInEnded: (accountId: string) => void };
   ticker: Pick<Ticker, "now">;
   quota: Pick<QuotaService, "latest" | "recatalog">;
-  firstmate: Pick<FirstmateAgent, "onQuotaRefreshed">;
+  gm: Pick<GmAgent, "onQuotaRefreshed">;
   reconcileFirstRun: () => void;
   step: StepRunner;
 }) {
@@ -78,7 +78,7 @@ export function startHomeAccountUpkeep({
       ),
       slots,
       providerName: (providerId) => flagship.providerNameOf(providerId),
-      note: (text) => broadcastEvent({ type: "firstmate_note", text }),
+      note: (text) => broadcastEvent({ type: "gm_note", text }),
     });
   homeDevices.attachSignIns(
     computerReported({
@@ -120,7 +120,7 @@ export function startHomeAccountUpkeep({
         creditsCards.readHere(snapshot);
         autoSavedResets.read();
         syncClaudeCards();
-        firstmate.onQuotaRefreshed();
+        gm.onQuotaRefreshed();
         // A start that found no room here, or that this Mac's spent allowance stopped, may route again.
         void supervisor.starts.allowanceRead(LOCAL_MACHINE_ID);
         // A refresh may clear a quota-reset gate (R1).

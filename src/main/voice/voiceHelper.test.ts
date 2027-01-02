@@ -296,10 +296,10 @@ describe("the voice helper and Dictation off", () => {
   it("ends the helper when a broadcast turns Dictation off, and leaves it for Dictation on", () => {
     const release = vi.fn();
     const follow = endsOnDictationOff({ release });
-    follow("inf:settings:dictation", { enabled: true, key: "ControlRight" });
-    follow("inf:voice:progress", { fraction: 1 });
+    follow("gm:settings:dictation", { enabled: true, key: "ControlRight" });
+    follow("gm:voice:progress", { fraction: 1 });
     expect(release).not.toHaveBeenCalled();
-    follow("inf:settings:dictation", { enabled: false, key: "ControlRight" });
+    follow("gm:settings:dictation", { enabled: false, key: "ControlRight" });
     expect(release).toHaveBeenCalledOnce();
   });
 });

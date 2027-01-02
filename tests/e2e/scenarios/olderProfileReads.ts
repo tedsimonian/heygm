@@ -3,7 +3,7 @@ import { CardService } from "../../../src/core/orchestrator/cardService";
 import { CardStore } from "../../../src/core/storage/cardStore";
 import { openDatabase } from "../../../src/core/storage/db";
 import { TaskService } from "../../../src/core/tasks/taskService";
-import { askFirstmate } from "../lastTurn";
+import { askGm } from "../lastTurn";
 import type { LaunchedApp } from "../launch";
 import { sinceLastUser } from "../providerRequest";
 import { relationshipsAsk } from "./upgradedRelationshipsRead";
@@ -26,11 +26,11 @@ export function taskWriters(
     now,
     tasks,
     cardStore,
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     broadcastThread: () => {},
@@ -38,14 +38,14 @@ export function taskWriters(
   return { db, tasks, cardStore, cards };
 }
 
-/** The first mate's `tasks` reads of one task's fields, by key, as the tool returned them. */
-export async function firstmateFields(
+/** The GM's `tasks` reads of one task's fields, by key, as the tool returned them. */
+export async function gmFields(
   app: LaunchedApp,
   key: string,
   fields: readonly string[],
 ): Promise<Record<string, unknown>> {
   const prompt = relationshipsAsk(key, fields);
-  await askFirstmate(app.page, prompt);
+  await askGm(app.page, prompt);
   const read = (app.mockProvider?.requestBodies() ?? [])
     .map(sinceLastUser)
     .filter((turn) => turn.user.includes(prompt))

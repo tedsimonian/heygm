@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { runIdentity } from "@core/helper/runAgent";
+import { runIdentity } from "@core/workMode/runAgent";
 import type { z } from "zod";
 import {
   lockHolder,

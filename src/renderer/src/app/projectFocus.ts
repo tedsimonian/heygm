@@ -16,13 +16,13 @@ import { namesOf } from "../settings/projectGroups";
  * The window's project focus (docs/project-focus.md), as every surface
  * reads it: the top bar's pill, the Tasks panel and the board through
  * `PanelProps.view`, the stage's dimming, and the project filter each
- * message to the first mate carries. The saved
+ * message to the GM carries. The saved
  * choice is the layout's (`railStore.focusProject`); what holds is that
  * choice while its project still has a pill (`heldFocus`).
  *
  * Two facts are the window's own and never saved: whether the pill's row
  * is open, and the project a pointer or the keyboard rests on in it, which
- * lights that project's crew on the stage.
+ * lights that project's studio on the stage.
  */
 
 export type ProjectFocusState = {
@@ -35,7 +35,7 @@ export type ProjectFocusState = {
   focus: string | null;
   /** Whether the pill shows: two projects or more. */
   shown: boolean;
-  /** Tasks waiting on the captain in other projects than the focused one. */
+  /** Tasks waiting on the person in other projects than the focused one. */
   elsewhere: number;
   open: boolean;
   /** How many times a command asked the row to open with focus in it. */
@@ -154,7 +154,7 @@ export function heldProjectFocus(): string | null {
 }
 
 /**
- * The project the conversation's reads ask for (`inf:conversation:thread`,
+ * The project the conversation's reads ask for (`gm:conversation:thread`,
  * docs/project-focus.md): the focus that holds, once the board is read.
  * Before then the saved focus may name a project that lost its pill, and
  * as the stack holds nothing back until the board is read, the
@@ -165,8 +165,8 @@ export function conversationFocus(state: ProjectFocusState = snapshot): string |
 }
 
 /**
- * The project filter a message to the first mate carries
- * (docs/project-focus.md, "The first mate"): the focused project, or All
+ * The project filter a message to the GM carries
+ * (docs/project-focus.md, "The GM"): the focused project, or All
  * projects while the pill shows; nothing while there is no choice to make.
  */
 export function messageProjectFilter(): { focusedProjectId?: string; allProjects?: true } {

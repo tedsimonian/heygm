@@ -4,7 +4,7 @@ import {
   VALIDATION_GAPS_FIELD,
   type ValidationPermission,
 } from "@shared/liveValidation";
-import { resolveFirstmateCardId } from "../pi/cardTool";
+import { resolveGmCardId } from "../pi/cardTool";
 import type { EmittedCardInput } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecords";
 import { recordValidation as checkValidationTransition } from "../tasks/liveValidation";
@@ -52,7 +52,7 @@ export function validationPermissionsOf(
  * The shape a validation question keeps, whoever shows it: it never also
  * merges, settles or sends a write, its approval is an ordinary action, and
  * a checklist names distinct gaps with no author script or field beside
- * the captain's ticks (INF-1824).
+ * the person's ticks.
  */
 export function refuseValidationBinding(
   card: { actions: readonly Pick<Card["actions"][number], "id" | "effect">[]; body: string },
@@ -104,7 +104,7 @@ export function refuseValidationBinding(
     );
 }
 
-/** What a validation question's approval covers, drawn by the host from the task's record after the lint (FI3-1571). */
+/** What a validation question's approval covers, drawn by the host from the task's record after the lint. */
 export function validationRequestStrip(
   permissions: readonly ValidationPermission[],
   approvalLabel: string,
@@ -119,7 +119,7 @@ export function validationRequestStrip(
       `<ul>${items.map((item) => `<li>${escapeCardText(item)}</li>`).join("")}</ul>`;
     return [
       "<details><summary>The recorded gap</summary><dl>",
-      `<dt>Version</dt><dd class="inf-mono">${escapeCardText(gap.request.head.slice(0, 7))}</dd>`,
+      `<dt>Version</dt><dd class="gm-mono">${escapeCardText(gap.request.head.slice(0, 7))}</dd>`,
       `<dt>Missing</dt><dd>${escapeCardText(gap.request.missingCapability)}</dd>`,
       `<dt>Why it cannot run</dt><dd>${escapeCardText(gap.request.reason)}</dd>`,
       `<dt>Tried instead</dt><dd>${list(gap.request.alternatives.map((item) => `${item.attempted}: ${item.result}`))}</dd>`,
@@ -128,44 +128,44 @@ export function validationRequestStrip(
     ].join("");
   };
   if (permissions.length > 1) {
-    // INF-1824: one checklist for a version's gaps. Rows start unticked;
+    // One checklist for a version's gaps. Rows start unticked;
     // the click accepts exactly the ticked rows and keeps the rest held.
-    // Its rows are one required question (INF-4497 finding 3), so the
+    // Its rows are one required question, so the
     // card holds its main button until a row is ticked. The frame bridge
     // runs Check all: a script here would make the card a playable
     // preview, whose questions no key steps through.
     return [
-      '<section class="inf-call inf-call-gap" data-inf-call="gap">',
-      `<fieldset data-inf-options-only><legend>${escapeCardText(approvalLabel)} lets the ticked checks go ahead without live proof and keeps the rest held</legend>`,
-      '<label><input type="checkbox" data-inf-check-all> Check all</label>',
+      '<section class="gm-call gm-call-gap" data-gm-call="gap">',
+      `<fieldset data-gm-options-only><legend>${escapeCardText(approvalLabel)} lets the ticked checks go ahead without live proof and keeps the rest held</legend>`,
+      '<label><input type="checkbox" data-gm-check-all> Check all</label>',
       ...permissions.map(
         (gap) =>
           `<div><label><input type="checkbox" name="${VALIDATION_GAPS_FIELD}" value="${escapeCardText(gap.request.id)}" required> ${escapeCardText(gap.scenario.action)}</label>${gapDetails(gap)}</div>`,
       ),
       "</fieldset>",
-      `<p class="inf-muted">${lasting}</p>`,
+      `<p class="gm-muted">${lasting}</p>`,
       "</section>",
     ].join("");
   }
   if (request.kind === "gap") {
     return [
-      '<section class="inf-call inf-call-gap" data-inf-call="gap">',
-      `<div class="inf-call-k">${escapeCardText(approvalLabel)} lets this go ahead without live proof of</div>`,
-      `<div class="inf-call-line" data-inf-call-line>${escapeCardText(permission.scenario.action)}</div>`,
-      `<p class="inf-muted">${lasting}</p>`,
+      '<section class="gm-call gm-call-gap" data-gm-call="gap">',
+      `<div class="gm-call-k">${escapeCardText(approvalLabel)} lets this go ahead without live proof of</div>`,
+      `<div class="gm-call-line" data-gm-call-line>${escapeCardText(permission.scenario.action)}</div>`,
+      `<p class="gm-muted">${lasting}</p>`,
       gapDetails(permission),
       "</section>",
     ].join("");
   }
   if (request.kind === "check") {
-    // INF-1824: the approval is kept on the check by its id, for the
+    // The approval is kept on the check by its id, for the
     // resources and cost per run the check declares.
     const entries: [string, string][] = [
       ["Check", permission.scenario.action],
       ["What it uses", permission.scenario.resources ?? ""],
       ["Cost of one run", permission.scenario.cost ?? ""],
     ];
-    return `<section class="inf-panel"><h3>Check approval</h3><dl>${entries.map(([name, value]) => `<dt>${escapeCardText(name)}</dt><dd>${escapeCardText(value)}</dd>`).join("")}</dl><p>${escapeCardText(approvalLabel)} covers every later run of this check in this task, after fixes and on later versions, while each run uses only these and costs no more than this. It grants no merge permission.</p></section>`;
+    return `<section class="gm-panel"><h3>Check approval</h3><dl>${entries.map(([name, value]) => `<dt>${escapeCardText(name)}</dt><dd>${escapeCardText(value)}</dd>`).join("")}</dl><p>${escapeCardText(approvalLabel)} covers every later run of this check in this task, after fixes and on later versions, while each run uses only these and costs no more than this. It grants no merge permission.</p></section>`;
   }
   const entries: [string, string][] = [
     ["Version", request.head.slice(0, 7)],
@@ -183,19 +183,19 @@ export function validationRequestStrip(
   const exact = request.forgeWrite
     ? `<details><summary>Exact request</summary><pre>${escapeCardText(`${request.forgeWrite.host} ${request.forgeWrite.method} ${request.forgeWrite.path}\nBody SHA-256: ${request.forgeWrite.bodyDigest ?? "No body"}`)}</pre></details>`
     : "";
-  return `<section class="inf-panel"><h3>Validation action</h3><dl>${entries.map(([name, value]) => `<dt>${escapeCardText(name)}</dt><dd>${escapeCardText(value)}</dd>`).join("")}</dl>${exact}<p>This choice grants no merge permission and covers only this action.</p></section>`;
+  return `<section class="gm-panel"><h3>Validation action</h3><dl>${entries.map(([name, value]) => `<dt>${escapeCardText(name)}</dt><dd>${escapeCardText(value)}</dd>`).join("")}</dl>${exact}<p>This choice grants no merge permission and covers only this action.</p></section>`;
 }
 
 /**
- * INF-11899 part G: a first mate card bound to one task's recorded gap
+ * A GM card bound to one task's recorded gap
  * requests (`emit_card.validation_request` beside `task_id`). It keeps the
  * builder's gap card's shape and checks, and the host draws the same
- * checklist, so the captain's click records the exceptions on that task as
+ * checklist, so the person's click records the exceptions on that task as
  * the builder's own card does (`CardActions`). A check approval or an
  * effect stays on its builder's card: its consent rests on facts only the
  * builder's turn holds.
  */
-export function firstmateGapQuestion(
+export function gmGapQuestion(
   tasks: Pick<TaskService, "get" | "delivery">,
   card: EmittedCardInput,
   now: number,
@@ -211,7 +211,7 @@ export function firstmateGapQuestion(
   const task = tasks.get(taskId);
   if (!task || TaskService.isClosed(task))
     throw new Error("Card refused: that task is closed, so no gap of its waits on the user.");
-  const cardId = card.id ? resolveFirstmateCardId(card.id) : undefined;
+  const cardId = card.id ? resolveGmCardId(card.id) : undefined;
   let head = task.delivery?.validationHead ?? "";
   let permissions: ValidationPermission[];
   try {
@@ -223,7 +223,7 @@ export function firstmateGapQuestion(
     refuseValidationBinding(card, binding, permissions, {
       id: cardId,
       asks,
-      owns: (other) => other.startsWith("card-fm-"),
+      owns: (other) => other.startsWith("card-gm-"),
     });
     head ||= permissions[0]?.request.head ?? "";
     // Refused here, before the card goes up, as the builder's card is.
@@ -245,7 +245,7 @@ export function firstmateGapQuestion(
         },
       );
   } catch (error) {
-    // The builder-voiced refusals name the first mate's own way forward.
+    // The builder-voiced refusals name the GM's own way forward.
     throw new Error(`${(error as Error).message}${gapRoute(task, asks)}`);
   }
   const label = card.actions.find((action) => action.id === binding.action)?.label;
@@ -275,7 +275,7 @@ export function firstmateGapQuestion(
 }
 
 /**
- * INF-11899 part G: an override's proof hold records no live-validation
+ * An override's proof hold records no live-validation
  * gap, and words on a card bound to nothing accept none, so an override
  * naming the proof hold names the one route that does.
  */
@@ -283,7 +283,7 @@ export function gapAcceptanceRoute(
   task: Pick<TaskRecord, "id" | "key" | "delivery">,
   asks: ShownQuestion["asks"],
 ): string {
-  // i18n-exempt: served only to the first mate in update_task's answer
+  // i18n-exempt: served only to the GM in update_task's answer
   return ` An override records no live-validation gap.${gapRoute(task, asks)}`;
 }
 
@@ -315,6 +315,6 @@ function gapRoute(
   const versions = [...byVersion].map(
     ([head, ids]) => `${ids.join(", ")} (version ${head.slice(0, 7)})`,
   );
-  // i18n-exempt: served only to the first mate's model
+  // i18n-exempt: served only to the GM's model
   return ` To accept ${handle}'s proof gaps, show your card with task_id ${task.id} and validation_request naming its recorded gap requests of one version (one as request, the rest in gaps); the user's click there records the ticked exceptions, as its builder's gap card does.${versions.length ? ` Gap requests a card can ask now: ${versions.join("; ")}.` : onOpenCards.length ? "" : " No gap request can be asked now: its builder records a run leaving the check untested and a gap request first."}${onOpenCards.length ? ` Already asked on a card still up, where the user answers: ${onOpenCards.join(", ")}.` : ""}`;
 }

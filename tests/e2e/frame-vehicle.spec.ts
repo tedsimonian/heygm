@@ -52,10 +52,10 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
   await expect(iframe).toHaveAttribute("src", /^app-frame:\/\/mount\/[0-9a-f-]+$/);
   const frame = observeBody(page);
   // The template script ran: it painted the list from the pushed read.
-  await expect(frame.locator('[data-observe-session="firstmate"]')).toBeVisible();
+  await expect(frame.locator('[data-observe-session="gm"]')).toBeVisible();
 
   const probe = await frame.locator("body").evaluate(async (): Promise<BridgeProbe> => {
-    const inf = (window as unknown as { inf: import("@shared/plugins/bridge").FrameBridgeApi }).inf;
+    const gm = (window as unknown as { gm: import("@shared/plugins/bridge").FrameBridgeApi }).gm;
     const codeOf = async (run: () => Promise<unknown>) => {
       try {
         await run();
@@ -87,7 +87,7 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
     });
     // Only the bridge and this mount's own template script are hash-pinned:
     // a script the page injects at run time never executes.
-    const marker = "__fm_frame_csp_probe__";
+    const marker = "__gm_frame_csp_probe__";
     const injected = document.createElement("script");
     injected.textContent = `window["${marker}"] = true;`;
     document.body.appendChild(injected);
@@ -97,14 +97,14 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
     const loaded = (family: string) =>
       [...document.fonts].some((face) => face.family.includes(family) && face.status === "loaded");
     const sessions = await new Promise<string[]>((resolve, reject) => {
-      const sub = inf.subscribe<{ id: string }[]>("observe.sessions", {}, (value) => {
+      const sub = gm.subscribe<{ id: string }[]>("observe.sessions", {}, (value) => {
         void sub.unsubscribe();
         resolve(value.map((session) => session.id));
       });
       sub.ready.catch(reject);
     });
     return {
-      version: inf.version,
+      version: gm.version,
       parentDomBlocked,
       fetchBlocked,
       imgBlocked,
@@ -114,13 +114,13 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
       href: location.href,
       sessions,
       // A catalog read the built-in plugin does not declare (its frames read
-      // Observe, the feed, and the crew; quota is nobody's yet).
-      undeclaredRead: await codeOf(() => inf.subscribe("quota.snapshot", {}, () => {}).ready),
-      unknownRead: await codeOf(() => inf.subscribe("cards.list", {}, () => {}).ready),
-      badArgs: await codeOf(() => inf.subscribe("observe.session", { id: 42 }, () => {}).ready),
-      undeclaredAction: await codeOf(() => inf.action("land")),
-      fetchRefusal: await codeOf(() => inf.fetch("jira", { path: "/rest/api/3/myself" })),
-      theme: inf.theme,
+      // Observe, the feed, and the studio; quota is nobody's yet).
+      undeclaredRead: await codeOf(() => gm.subscribe("quota.snapshot", {}, () => {}).ready),
+      unknownRead: await codeOf(() => gm.subscribe("cards.list", {}, () => {}).ready),
+      badArgs: await codeOf(() => gm.subscribe("observe.session", { id: 42 }, () => {}).ready),
+      undeclaredAction: await codeOf(() => gm.action("land")),
+      fetchRefusal: await codeOf(() => gm.fetch("jira", { path: "/rest/api/3/myself" })),
+      theme: gm.theme,
     };
   });
 
@@ -140,7 +140,7 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
     theme: "dark",
   });
   expect(probe.href).toMatch(/^app-frame:\/\/mount\//);
-  expect(probe.sessions).toContain("firstmate");
+  expect(probe.sessions).toContain("gm");
   // S7c retired the supervision session, so a fresh install lists no such
   // row: the read serves what exists, never a placeholder.
   expect(probe.sessions).not.toContain("supervision");
@@ -148,5 +148,5 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
   await openSettingsPlace(page, "basics");
   await expect(iframe).toHaveCount(0);
   await openSettingsPlace(page, "observe");
-  await expect(frame.locator('[data-observe-session="firstmate"]')).toBeVisible();
+  await expect(frame.locator('[data-observe-session="gm"]')).toBeVisible();
 });

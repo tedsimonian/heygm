@@ -1,6 +1,6 @@
 #!/bin/bash
-# INF-80: ordinary Xcode automatic signing, only in the merged workflow.
-# No security/keychain commands or upload retry. INF-259 cleanup is list-only pending review.
+# an earlier task: ordinary Xcode automatic signing, only in the merged workflow.
+# No security/keychain commands or upload retry. An earlier task cleanup is list-only pending review.
 set -euo pipefail
 
 if [[ "${GITHUB_ACTIONS:-}" != true || "${GITHUB_REF:-}" != refs/heads/main || "${GITHUB_EVENT_NAME:-}" != workflow_dispatch ]]; then
@@ -30,7 +30,7 @@ key_path="$(node scripts/phone-release.ts prepare-key "$work/private-keys")"
 archive="$work/HeyGM.xcarchive"
 export_path="$work/export"
 
-# Build embedded libtailscale (BSD-3-Clause) for iOS with Tailscale log upload compiled out (INF-9620 part 2).
+# Build embedded libtailscale (BSD-3-Clause) for iOS with Tailscale log upload compiled out.
 bash scripts/build-phone-tailscale.sh --out "$work/libtailscale" --target ios
 tailscale_args=(
   "LIBRARY_SEARCH_PATHS=\$(inherited) \"$work/libtailscale\""
@@ -77,8 +77,8 @@ if set(info.get('UISupportedInterfaceOrientations~ipad', [])) != ipad_orientatio
     raise SystemExit('Archive must support all four iPad orientations')
 if info.get('ITSAppUsesNonExemptEncryption') is not False:
     raise SystemExit('Archive is missing its authentication/TLS encryption declaration')
-# Each part the app embeds, with its own identifier and the app's version and build: INF-4794's notification part that
-# opens card pushes, and INF-7417's widget part that draws the Home Screen widget.
+# Each part the app embeds, with its own identifier and the app's version and build: An earlier task's notification part that
+# opens card pushes, and an earlier task's widget part that draws the Home Screen widget.
 for folder, identifier, label in [('HeyGMNotifications', 'com.heygm.app.notifications', 'Notification'),
                                   ('HeyGMWidget', 'com.heygm.app.widget', 'Widget')]:
     with open(sys.argv[1].replace('/Info.plist', '/PlugIns/' + folder + '.appex/Info.plist'), 'rb') as source:

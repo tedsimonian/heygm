@@ -14,8 +14,8 @@ import { LOCAL_OUTPUT_TOKENS, ollamaStream } from "../pi/ollamaStream";
 import type { ModelRuntime } from "../pi/types";
 
 /**
- * The dev-only local-model orchestrator (roadmap 1.7, captain decisions
- * 2026-09-21): an UNPACKAGED dev checkout may point the Firstmate seat - and
+ * The dev-only local-model orchestrator (roadmap 1.7, person decisions
+ * 2026-09-21): an UNPACKAGED dev checkout may point the GM seat - and
  * only that seat - at a local OpenAI-compatible endpoint (Ollama or its
  * equivalent), so a local model can be felt in the orchestrator's chair
  * before any collected label is evaluated. It sits beside the Claude-client
@@ -35,8 +35,8 @@ import type { ModelRuntime } from "../pi/types";
  * The seat is its own `ModelRuntime` over a models.json the core writes
  * under `userData/dev/local-orchestrator/` - the same custom-provider shape
  * the e2e mock provider uses - never the person's app-scoped models.json.
- * Crewmates never see the model: it is outside the routing pool, the slot
- * record and the quota catalog, and the Firstmate's persisted model pin is
+ * Helpers never see the model: it is outside the routing pool, the slot
+ * record and the quota catalog, and the GM's persisted model pin is
  * untouched, so turning the seat off restores exactly what was there.
  */
 
@@ -187,7 +187,7 @@ export function localOrchestratorDir(userData: string): string {
 
 /**
  * The seat: a runtime of its own over the written models.json, so the
- * Firstmate binds to it the way it binds to the base runtime for any custom
+ * GM binds to it the way it binds to the base runtime for any custom
  * provider, and nothing else in the app reads the file.
  */
 export async function createLocalOrchestratorSeat(
@@ -240,7 +240,7 @@ export async function createLocalOrchestratorSeat(
   };
 }
 
-/** The one feed line when the seat lands: where it is, and that crew are unaffected. */
+/** The one feed line when the seat lands: where it is, and that studio are unaffected. */
 export function localOrchestratorLine(seat: {
   model: Pick<LocalOrchestratorSeat["model"], "id">;
   host: string;
@@ -256,14 +256,14 @@ export type LocalOrchestratorServiceOptions = {
     getLocalOrchestrator(): LocalOrchestratorSetting;
     setLocalOrchestrator(setting: LocalOrchestratorSetting): void;
   };
-  broadcastEvent: (event: { type: "firstmate_note"; text: string }) => void;
-  /** Hand the Firstmate its new seat, or none; it moves at an idle boundary. */
+  broadcastEvent: (event: { type: "gm_note"; text: string }) => void;
+  /** Hand the GM its new seat, or none; it moves at an idle boundary. */
   onSeat: (seat: LocalOrchestratorSeat | undefined) => void | Promise<void>;
 };
 
 /**
  * The one owner of the seat at runtime: it reads the row and the
- * environment, builds the seat, hands it to the Firstmate, and is what
+ * environment, builds the seat, hands it to the GM, and is what
  * Settings reads and writes through. On a packaged build it holds nothing,
  * reads no row, and refuses every write - the section is absent because
  * `view().available` is false, not because the window chose to hide it.
@@ -282,7 +282,7 @@ export class LocalOrchestratorService {
     this.current = await createLocalOrchestratorSeat(spec, this.options.paths);
     this.key = specKey(spec);
     this.options.broadcastEvent({
-      type: "firstmate_note",
+      type: "gm_note",
       text: localOrchestratorLine(this.current),
     });
     return this.current;
@@ -314,12 +314,12 @@ export class LocalOrchestratorService {
 
   /**
    * The Settings write: persist the row, rebuild the seat when what it
-   * resolves to changed, and hand the Firstmate the result. One feed line
+   * resolves to changed, and hand the GM the result. One feed line
    * per change, the same line the boot writes.
    */
   set(setting: LocalOrchestratorSetting): Promise<LocalOrchestratorView> {
     // A runtime build yields. Serialize writes so an older build cannot
-    // reseat Firstmate after a later switch-off or different model choice.
+    // reseat GM after a later switch-off or different model choice.
     const write = this.writes.then(() => this.apply(setting));
     this.writes = write.then(
       () => undefined,
@@ -344,7 +344,7 @@ export class LocalOrchestratorService {
       this.current = seat;
       this.key = key;
       this.options.broadcastEvent({
-        type: "firstmate_note",
+        type: "gm_note",
         text: this.current ? localOrchestratorLine(this.current) : LOCAL_ORCHESTRATOR_OFF_LINE,
       });
     }

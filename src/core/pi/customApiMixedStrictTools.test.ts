@@ -18,9 +18,9 @@ import type { CustomApiProtocol } from "./customApiProtocol";
 import { createPiSessionFactory } from "./session";
 
 /**
- * Outside issue #2077, reproduced by INF-15459's lab: a custom Chat connection
+ * Outside issue #2077, reproduced by an earlier task's lab: a custom Chat connection
  * to a router that is not OpenRouter, saved with the OpenRouter profile Save
- * picks for deepseek/deepseek-v4.1-flash, passed Save's check, then every crew
+ * picks for deepseek/deepseek-v4.1-flash, passed Save's check, then every studio
  * turn failed with 400 "Cannot use strict tool with non-strict tool in the same
  * request". The profile's strict-tool flag reached the router, and Pi marks
  * only read, edit and write strict.
@@ -63,11 +63,11 @@ async function mixRefusingRouter(protocol: "openai-completions" | "openai-respon
     const call = chat ? customChatCall : customResponsesCall;
     if (check && transcript.includes("data:image/png;base64,"))
       return sendCustomStream(res, text("unknown"));
-    if (answered) return sendCustomStream(res, text(check ? "FIRSTMATE_CUSTOM_API_OK" : "Done."));
+    if (answered) return sendCustomStream(res, text(check ? "GM_CUSTOM_API_OK" : "Done."));
     sendCustomStream(
       res,
       check
-        ? call("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}')
+        ? call("gm_echo", '{"text":"GM_CUSTOM_API_OK"}')
         : call("session_echo", '{"text":"session-value"}', "work_call"),
     );
   });
@@ -84,8 +84,8 @@ async function mixRefusingRouter(protocol: "openai-completions" | "openai-respon
   };
 }
 
-/** Saves the connection through Save's own check, then runs one crew-shaped turn on it. */
-async function saveThenCrewTurn(
+/** Saves the connection through Save's own check, then runs one studio-shaped turn on it. */
+async function saveThenStudioTurn(
   protocol: "openai-completions" | "openai-responses",
   profile: string,
 ) {
@@ -101,13 +101,13 @@ async function saveThenCrewTurn(
     const runtime = await world.vault.runtimeFor(account.id);
     const factory = createPiSessionFactory({
       agentDir: join(world.paths.userData, "agent"),
-      // The crew's own bash shadows Pi's, as homeSessionFactories wires it.
+      // The studio's own bash shadows Pi's, as homeSessionFactories wires it.
       runBash: async () => ({ kind: "done", exitCode: 0, output: "" }) as never,
     });
     const before = router.seen.length;
     const session = await factory.open({
       machine: "local",
-      owner: "mixed-strict-crew",
+      owner: "mixed-strict-studio",
       cwd: world.paths.userData,
       binding: { backend: "pi", accountId: account.id, runtime },
       model: { provider: account.providerId, id: MODEL },
@@ -139,17 +139,17 @@ async function saveThenCrewTurn(
 }
 
 describe("#2077: a profile's strict tools never reach a custom address", () => {
-  it("finishes a crew turn on Chat with the OpenRouter profile Save picks", async () => {
+  it("finishes a studio turn on Chat with the OpenRouter profile Save picks", async () => {
     const profile = customExactProfile(customCapabilityProfiles(), "openai-completions", MODEL);
     expect(profile).toBe("openrouter/deepseek/deepseek-v4.1-flash");
-    const { failed, turn } = await saveThenCrewTurn("openai-completions", profile ?? "");
+    const { failed, turn } = await saveThenStudioTurn("openai-completions", profile ?? "");
     expect(failed).toEqual([]);
     const tools = turn.flatMap((request) => request.tools);
     expect(tools.map(({ name }) => name)).toEqual(expect.arrayContaining(["read", "edit", "grep"]));
     expect(tools.filter(({ strict }) => strict !== "absent")).toEqual([]);
   }, 60_000);
 
-  it("finishes a crew turn on Responses with a profile that states strict mode", async () => {
+  it("finishes a studio turn on Responses with a profile that states strict mode", async () => {
     const profile = customCapabilityProfiles().find(
       ({ id, protocol }) =>
         protocol === "openai-responses" &&
@@ -160,7 +160,7 @@ describe("#2077: a profile's strict tools never reach a custom address", () => {
       profile,
       "the bundled catalog has a Responses profile stating strict mode",
     ).toBeDefined();
-    const { failed, turn } = await saveThenCrewTurn("openai-responses", profile ?? "");
+    const { failed, turn } = await saveThenStudioTurn("openai-responses", profile ?? "");
     expect(failed).toEqual([]);
     const tools = turn.flatMap((request) => request.tools);
     expect(tools.map(({ name }) => name)).toEqual(expect.arrayContaining(["read", "edit", "grep"]));

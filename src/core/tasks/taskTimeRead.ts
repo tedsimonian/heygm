@@ -15,7 +15,7 @@ import { keptLoadRunInEvent } from "./keptLoadRuns";
 /**
  * Everything a task's time is read from (docs/task-record.md, "Where a
  * task's time went"), each from its own owner at the read: the record, its
- * timeline, the tasks under it, its cards' evidence, its crewmate's turns
+ * timeline, the tasks under it, its cards' evidence, its helper's turns
  * in the kept sessions, the heavy runs its computer's line holds now, and
  * the heavy runs that ended, kept on its timeline (`keptLoadRuns.ts`).
  */
@@ -27,7 +27,7 @@ export type TaskTimeSources = {
   turns: readonly TaskTimeSpan[];
   /** The task's runs in its computer's line from a fresh reading, while the task is open. */
   runs: readonly LoadRun[];
-  /** When the crewmate's running turn began, by the supervisor's turn clock; null with none held. */
+  /** When the helper's running turn began, by the supervisor's turn clock; null with none held. */
   runningTurnFrom: number | null;
   now: number;
 };
@@ -74,7 +74,7 @@ function checkSpans(events: readonly TimeEvent[]): TimeRecordSpan[] {
   return spans;
 }
 
-/** A card with choices waits on the captain from the offer that gave it choices to its closing choice or exit. */
+/** A card with choices waits on the person from the offer that gave it choices to its closing choice or exit. */
 function cardSpans(observations: readonly CardObservation[]): TimeRecordSpan[] {
   const open = new Map<string, number>();
   const spans: TimeRecordSpan[] = [];
@@ -100,7 +100,7 @@ function cardSpans(observations: readonly CardObservation[]): TimeRecordSpan[] {
 
 /**
  * A turn a plan's limit stopped waits until the reset it was given, or until
- * the crewmate's next turn starts, as on another account, when that comes
+ * the helper's next turn starts, as on another account, when that comes
  * first; one given no reset records none.
  */
 function planLimitSpans(
@@ -195,7 +195,7 @@ function keptRunSpans(events: readonly TimeEvent[]): TimeRecordSpan[] {
 }
 
 /**
- * The crewmate's turns as its sessions recorded them. While the open task's
+ * The helper's turns as its sessions recorded them. While the open task's
  * record says a turn runs (`activity` running), that turn also runs from its
  * own start on the supervisor's turn clock to now, as other running records
  * do: a turn between session lines, such as one waiting on a long command,
@@ -204,12 +204,12 @@ function keptRunSpans(events: readonly TimeEvent[]): TimeRecordSpan[] {
  */
 function turnSpans(sources: TaskTimeSources): TimeRecordSpan[] {
   const recorded = sources.turns.map(
-    (turn): TimeRecordSpan => ({ record: "crew-turn", from: turn.from, to: turn.to }),
+    (turn): TimeRecordSpan => ({ record: "studio-turn", from: turn.from, to: turn.to }),
   );
   const from = sources.runningTurnFrom;
   const running = sources.record.closedAt === null && sources.record.activity === "running";
   return running && from !== null
-    ? [...recorded, { record: "crew-turn", from, to: null }]
+    ? [...recorded, { record: "studio-turn", from, to: null }]
     : recorded;
 }
 

@@ -9,7 +9,7 @@ import type { ScenarioAnswer } from "../mockProvider";
 import { MCP_NOTES_PROMPT_MARKER, MCP_NOTES_REPORT_PREFIX, mcpNotes } from "./mcpNotes";
 
 /**
- * INF-1124: replay the two real slow replies from the failed main/alpha runs
+ * Replay the two real slow replies from the failed main/alpha runs
  * at the stand-in's own boundary, without starting Electron or waiting on a
  * clock. The existing journey still owns the actual Notes interaction.
  */
@@ -25,7 +25,7 @@ for (const slow of ["shell job", "kept integration answer"] as const) {
       const body = JSON.stringify({ messages });
       last = answerer({
         body,
-        isFirstmate: false,
+        isGm: false,
         wantsStream: true,
         latestUserTail: body,
         hasToolResults: messages.length > 1,
@@ -75,7 +75,7 @@ for (const slow of ["shell job", "kept integration answer"] as const) {
       renderWake({
         facts: {
           kind: "job-exit",
-          to: "crewmate",
+          to: "helper",
           jobId: "d869b7d0",
           command: commands.at(-1) ?? "",
           exitCode: 0,

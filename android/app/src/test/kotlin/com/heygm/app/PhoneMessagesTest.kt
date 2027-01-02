@@ -30,7 +30,7 @@ import java.io.File
 import java.util.Locale
 
 /**
- * The approved Android plan (INF-10335, part 3): the Android app says what the desktop says, in every language the
+ * The approved Android plan: the Android app says what the desktop says, in every language the
  * catalog has. scripts/generate-messages.ts writes each language's strings.xml; these read them through Android's own
  * resources, compiled by Android's resource compiler, and word them as the desktop and the catalog do.
  */
@@ -71,7 +71,7 @@ class PhoneMessagesTest {
     /**
      * Every message in every catalog language, each blank filled apart and each plural at counts that pick each of the
      * language's forms, worded from that language's resources exactly as its catalog file writes it. A right-to-left
-     * language sets the words in a blank between U+2068 and U+2069, as the iPhone does (INF-17452), and a count bare, and
+     * language sets the words in a blank between U+2068 and U+2069, as the iPhone does, and a count bare, and
      * leads its own sentence that opens with a Latin name with U+200F.
      */
     @Test
@@ -100,7 +100,7 @@ class PhoneMessagesTest {
     }
 
     /**
-     * INF-16315's goal: the checks tallies read on the phone as on a task's Activity, each count agreeing with its word,
+     * An earlier task's goal: the checks tallies read on the phone as on a task's Activity, each count agreeing with its word,
      * with the phone's and the task record's words one wording. In every catalog language the phone words a reading's
      * counts with the task record's own counted messages, each at a count that picks a different Polish or Russian form,
      * and a reading of one check with that state's own message.
@@ -154,7 +154,7 @@ class PhoneMessagesTest {
     }
 
     /**
-     * INF-16578's goal: on the phones the one-word state of a task's checks, of a run of them started by hand, which
+     * An earlier task's goal: on the phones the one-word state of a task's checks, of a run of them started by hand, which
      * shows under the same Checks label, and of a review's verdict agrees with what it describes in French and
      * Portuguese (Brazil): the checks in the feminine plural (les vérifications, as verificações) and a review in the
      * feminine singular (la revue, a revisão), as each language's glossary words them. The tasks are the desktop's own
@@ -184,7 +184,7 @@ class PhoneMessagesTest {
     }
 
     /**
-     * INF-17037's goal: on the phones the one-word state of a task's checks, and of a run of them started by hand under
+     * An earlier task's goal: on the phones the one-word state of a task's checks, and of a run of them started by hand under
      * the same Checks label, agrees with the word for the checks in Arabic and Russian, as each language's glossary
      * words them: الفحوصات, a plural of things, in the feminine singular, and проверки in the plural. The tasks are the
      * desktop's own recorded readings.
@@ -209,7 +209,7 @@ class PhoneMessagesTest {
     }
 
     /**
-     * INF-17306's goal: the counted labels at the ends of a long plan's line in a crew summary, such as 7 done and 7
+     * An earlier task's goal: the counted labels at the ends of a long plan's line in a studio summary, such as 7 done and 7
      * more, read in the phone's language in every catalog language, as the desktop's own messages word them. The plan is
      * the desktop's own recorded one, whose line folds seven finished items and seven later ones.
      */
@@ -232,7 +232,7 @@ class PhoneMessagesTest {
     }
 
     /**
-     * INF-11906: the debug build these tests read carries Android's pseudo-language en-XA, so the languages journey
+     * The debug build these tests read carries Android's pseudo-language en-XA, so the languages journey
      * finds a word that skipped the catalog by its missing brackets. Every catalog message, each blank filled apart and
      * a plural at each of English's forms, reads bracketed.
      */
@@ -251,7 +251,7 @@ class PhoneMessagesTest {
     }
 
     /**
-     * INF-17452: an Arabic line that takes its direction from its own letters, as a refusal does beside words the crew
+     * An Arabic line that takes its direction from its own letters, as a refusal does beside words the studio
      * wrote, still reads right to left when it opens with a computer's English name or HeyGM's own, and when its
      * message only joins other Arabic words, as a discarded task's record does.
      */

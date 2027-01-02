@@ -28,10 +28,10 @@ import type { SessionSpec } from "../session/session";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";
 
 /**
- * INF-11292's approved plan, part personal-hooks, its tests: "a real exit-2
+ * An approved plan, part personal-hooks, its tests: "a real exit-2
  * script on the boxed Claude client". The SDK's own client runs boxed on the
  * seat's harness against a local stub API (`claudeSeatBox`), in permission
- * bypass as a crewmate under Full access does, so only the app's own
+ * bypass as a helper under Full access does, so only the app's own
  * `PreToolUse` and `PostToolUse` hooks stand between the model and the
  * command. Each hook is a real shell command reading Claude Code's input.
  */
@@ -40,7 +40,7 @@ vi.setConfig({ testTimeout: 15_000 });
 
 const ACCOUNT = "acct_claude";
 const MODEL = "claude-opus-5-5";
-const CREW_INSTRUCTION = "You are a helper whose user turned their own hooks on.";
+const STUDIO_INSTRUCTION = "You are a helper whose user turned their own hooks on.";
 
 /** Refuses a `touch`, read from Claude Code's input. */
 const GUARD: HookRun = {
@@ -87,7 +87,7 @@ let api: StubApi;
 
 beforeAll(async () => {
   api = await startStubApi((body) =>
-    (body.system ?? []).some((block) => block.text?.includes(CREW_INSTRUCTION)),
+    (body.system ?? []).some((block) => block.text?.includes(STUDIO_INSTRUCTION)),
   );
   return () => api.close();
 });
@@ -97,8 +97,8 @@ afterEach(async () => {
   resetStoreLeasesForTest();
 });
 
-/** A crewmate's turn whose one call is the shell `command`: whether it ran, and what the model read after it. */
-async function crewRuns(b: ClaudeSeatBox, command: string, runs: HookRun[]) {
+/** A helper's turn whose one call is the shell `command`: whether it ran, and what the model read after it. */
+async function studioRuns(b: ClaudeSeatBox, command: string, runs: HookRun[]) {
   const marker = join(b.cwd, "ran.txt");
   let result = "";
   api.answer((request, res) => {
@@ -124,8 +124,8 @@ async function crewRuns(b: ClaudeSeatBox, command: string, runs: HookRun[]) {
       binding: { backend: "claude", accountId: ACCOUNT },
       cwd: b.cwd,
       model: { provider: "anthropic-claude", id: MODEL },
-      instructions: CREW_INSTRUCTION,
-      recordDir: appPathsFor(b.home).firstmateClaudeDir,
+      instructions: STUDIO_INSTRUCTION,
+      recordDir: appPathsFor(b.home).gmClaudeDir,
     }),
     approval: () => ({ mode: "full" }),
     actionGate: gate.ask,
@@ -137,19 +137,19 @@ async function crewRuns(b: ClaudeSeatBox, command: string, runs: HookRun[]) {
 
 describe("a person's hooks on the boxed Claude client", () => {
   it("stops a command an exit-2 hook denies, and the model reads the hook's words", async () => {
-    const run = await crewRuns(claudeSeatBox(api), "touch MARKER", [GUARD]);
+    const run = await studioRuns(claudeSeatBox(api), "touch MARKER", [GUARD]);
     expect(run.ran).toBe(false);
     expect(run.result).toContain("no new files from the shell");
     expect(run.asked.map((action) => action.hook?.answer)).toEqual(["deny"]);
   });
 
   it("lets a command the hook allows run", async () => {
-    const run = await crewRuns(claudeSeatBox(api), "echo ok > MARKER", [GUARD]);
+    const run = await studioRuns(claudeSeatBox(api), "echo ok > MARKER", [GUARD]);
     expect(run.ran).toBe(true);
   });
 
   it("gives the model an after-call hook's words with the command's result", async () => {
-    const run = await crewRuns(claudeSeatBox(api), "echo ok > MARKER", [CHECK]);
+    const run = await studioRuns(claudeSeatBox(api), "echo ok > MARKER", [CHECK]);
     expect(run.ran).toBe(true);
     expect(run.result).toContain("type check failed: 3 errors");
     expect(run.asked.map((action) => action.hook?.answer)).toContain("fail-result");
@@ -175,7 +175,7 @@ const tier = (command: string) => ({
 });
 
 /**
- * INF-11292's approved plan, part organization-hooks: "where [Claude's
+ * An approved plan, part organization-hooks: "where [Claude's
  * client] does [run a company's managed hooks], do not run the same command
  * twice there (no double gates)". Measured on the SDK's client: the managed
  * tier's command hooks run in every session, so the app leaves out an
@@ -198,7 +198,7 @@ describe("an organization's hook on the boxed Claude client", () => {
 
   it("runs the hook once at the app's gate when the client's managed tier lacks it", async () => {
     const hook = counter();
-    const run = await crewRuns(
+    const run = await studioRuns(
       claudeSeatBox(api),
       "echo ok > MARKER",
       organizationRuns(tier(hook.command).hooks),
@@ -209,7 +209,7 @@ describe("an organization's hook on the boxed Claude client", () => {
 
   it("leaves the hook to the client when its managed tier runs it, so it runs once", async () => {
     const hook = counter();
-    const run = await crewRuns(
+    const run = await studioRuns(
       claudeSeatBox(api, clientRunning(tier(hook.command)), tier(hook.command)),
       "echo ok > MARKER",
       organizationRuns(tier(hook.command).hooks),
@@ -226,7 +226,7 @@ describe("an organization's hook on the boxed Claude client", () => {
  * names in `HEYGM_CLAUDE_MANAGED_TIER_FILE`. The client reads it for itself and
  * the app's own settings reader reads it as the computer's, so this checks
  * the premise the skip rests on: the client runs its tier's hooks in a
- * crewmate's session, so an organization's hook it holds runs once, and its
+ * helper's session, so an organization's hook it holds runs once, and its
  * stop holds there.
  */
 const TIER_FILE = process.env.HEYGM_CLAUDE_MANAGED_TIER_FILE;
@@ -237,7 +237,7 @@ describe.runIf(TIER_FILE)("an organization's hook in the client's real managed t
   it("runs once, by the client, when the tier holds it too", async () => {
     const hook = counter();
     writeFileSync(TIER_FILE ?? "", JSON.stringify(tier(hook.command)));
-    const run = await crewRuns(
+    const run = await studioRuns(
       claudeSeatBox(api, sdkBundledClaudeClient()),
       "echo ok > MARKER",
       organizationRuns(tier(hook.command).hooks),
@@ -246,7 +246,7 @@ describe.runIf(TIER_FILE)("an organization's hook in the client's real managed t
     expect(hook.runs()).toBe(1);
   });
 
-  it("stops a crewmate's command when the tier's hook denies it", async () => {
+  it("stops a helper's command when the tier's hook denies it", async () => {
     const deny = join(scratchDir("heygm-tier-deny-"), "deny.sh");
     writeFileSync(
       deny,
@@ -254,7 +254,7 @@ describe.runIf(TIER_FILE)("an organization's hook in the client's real managed t
     );
     chmodSync(deny, 0o755);
     writeFileSync(TIER_FILE ?? "", JSON.stringify(tier(deny)));
-    const run = await crewRuns(
+    const run = await studioRuns(
       claudeSeatBox(api, sdkBundledClaudeClient()),
       "touch MARKER",
       organizationRuns(tier(deny).hooks),

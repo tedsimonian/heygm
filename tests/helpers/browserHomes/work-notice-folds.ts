@@ -7,10 +7,10 @@ const CARD_ID = "work-notice-note";
 type Input = { title: string };
 
 /** The card's thread, read when it shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 /**
- * One of the first mate's notes, as its turn writes it: the captain
+ * One of the GM's notes, as its turn writes it: the person
  * maximizes it while the work notice stands under the main message.
  */
 export default function seed(userDataDir: string, { title }: Input): void {
@@ -18,8 +18,8 @@ export default function seed(userDataDir: string, { title }: Input): void {
   try {
     new CardStore(db).upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 30,
       title,
       body: "<p>I merged the footer fix; the release notes carry it.</p>",

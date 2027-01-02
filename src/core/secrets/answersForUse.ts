@@ -224,7 +224,7 @@ export function answersForUse(context: {
     ];
   const lasting = offersLasting(where);
   // The footer draws the default last, so this reads Not now, the lasting
-  // allow, Allow for this task, then Only this time (INF-7339's plan).
+  // allow, Allow for this task, then Only this time (a plan).
   return [
     ...(where === "nowhere"
       ? []

@@ -1,4 +1,4 @@
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { isReplyCheck } from "../../tests/e2e/mockProvider";
 
 /**
@@ -10,7 +10,7 @@ import { isReplyCheck } from "../../tests/e2e/mockProvider";
  * is counted as the JSON text it travelled as.
  */
 export type RequestReading = {
-  kind: "first mate" | "crewmate" | "reply check" | "other";
+  kind: "GM" | "helper" | "reply check" | "other";
   model: string;
   tools: number;
   characters: { system: number; tools: number; messages: number; total: number };
@@ -26,7 +26,7 @@ type Body = {
 };
 
 const SYSTEM_ROLES = new Set(["system", "developer"]);
-const CREWMATE_PERSONA = "You are a crewmate:";
+const HELPER_PERSONA = "You are a helper:";
 
 const length = (value: unknown) => (value === undefined ? 0 : JSON.stringify(value).length);
 
@@ -41,10 +41,10 @@ export function requestReading(raw: string): RequestReading {
   return {
     kind: isReplyCheck(raw)
       ? "reply check"
-      : raw.includes(FIRSTMATE_PERSONA)
-        ? "first mate"
-        : raw.includes(CREWMATE_PERSONA)
-          ? "crewmate"
+      : raw.includes(GM_PERSONA)
+        ? "GM"
+        : raw.includes(HELPER_PERSONA)
+          ? "helper"
           : "other",
     model: typeof body.model === "string" ? body.model : "",
     tools: Array.isArray(body.tools) ? body.tools.length : 0,

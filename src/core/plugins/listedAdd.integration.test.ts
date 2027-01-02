@@ -43,7 +43,7 @@ describe("adding by a listing", () => {
       expect(panel?.meta).toBe("ana-r 1.0.0");
       expect(panel?.body).toContain(
         // GitHub shows a folder only under a version's own page.
-        `<b>ana-r</b> <code class="inf-grants-source"><a href="${DESK}/tree/${clock}/tokyo-clock">${DESK}/tokyo-clock</a></code>`,
+        `<b>ana-r</b> <code class="gm-grants-source"><a href="${DESK}/tree/${clock}/tokyo-clock">${DESK}/tokyo-clock</a></code>`,
       );
       expect(panel?.body).toContain("Listed in Community as tokyo-clock, version 1.0.0");
       expect(panel?.body).not.toContain("will follow its guidance");

@@ -1,18 +1,18 @@
 import type { AppDatabase } from "../storage/db";
 
 /**
- * The panels the host stopped (INF-2205 piece B, docs/personal-panels.md
+ * The panels the host stopped (docs/personal-panels.md
  * "A stopped panel"): one owner for every source, kept in the home's
  * record so a reload, a restart, a reconnect or a closed notice cannot
- * quietly start a stopped panel again. Only the captain's Retry, or the
+ * quietly start a stopped panel again. Only the person's Retry, or the
  * panel's removal, clears a stop; one whose process ended on its own holds
  * only for its launch (the constructor).
  *
  * A stop is keyed by where the panel came from, its id, which runtime -
- * the one on the rail (`live`) or the one a crewmate is building apart
+ * the one on the rail (`live`) or the one a helper is building apart
  * (`draft`) - and the code version that was stopped. A live panel stays
  * stopped whatever version it reaches next: a fix does not start itself on
- * the rail, it is tried apart as a draft and the captain's Retry starts it.
+ * the rail, it is tried apart as a draft and the person's Retry starts it.
  * A draft is stopped only at the version that stopped, so the next save is
  * tried.
  *
@@ -138,7 +138,7 @@ export class PanelStops {
       );
   }
 
-  /** The captain's Retry, or the panel's removal: every stop of this runtime, at any version. */
+  /** The person's Retry, or the panel's removal: every stop of this runtime, at any version. */
   clear(identity: Omit<PanelRuntimeIdentity, "version">): boolean {
     const result = this.db
       .prepare("DELETE FROM panel_stops WHERE source = ? AND panel_id = ? AND runtime = ?")

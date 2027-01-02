@@ -23,8 +23,8 @@ import { cardReply, shownCard, shownEntry } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * A Waiting on you row for a required action the captain put off with Not
- * now (INF-358; the captain's "clicking on a task row in the 'waiting on
+ * A Waiting on you row for a required action the person put off with Not
+ * now (the person's "clicking on a task row in the 'waiting on
  * you' section of the tasks panel ... should directly open the decision card
  * that's waiting on the user, not the task card"): the row has no open card,
  * and its click shows the required action card again, as the record's Show
@@ -62,11 +62,11 @@ function seed(userDataDir: string): { key: string; id: string } {
       },
       true,
     );
-    const row = tasks.listOpen().find((record) => record.delivery?.captainAction);
+    const row = tasks.listOpen().find((record) => record.delivery?.personAction);
     if (!row) throw new Error("The required action filed no row");
     // Presented once, as the card was, then Not now: the card is gone, the row stays.
-    tasks.delivery.presentCaptainAction(row.id);
-    tasks.delivery.deferCaptainAction(row.id);
+    tasks.delivery.presentPersonAction(row.id);
+    tasks.delivery.deferPersonAction(row.id);
     return { key: row.key, id: row.id };
   } finally {
     db.close();
@@ -107,10 +107,10 @@ test("a Waiting on you row for a deferred required action shows its card again, 
   }
 });
 
-// INF-1137 friction 2: required-action failure output belongs on its own card.
-// Real saved action, isolated app + scripted first mate, completed by a visible
+// Required-action failure output belongs on its own card.
+// Real saved action, isolated app + scripted GM, completed by a visible
 // thread answer; no sign-in or shared device is touched (desktop lane).
-test("a failed required action sends its output to the first mate on the same card", async () => {
+test("a failed required action sends its output to the GM on the same card", async () => {
   const userDataDir = scratchDir("heygm-required-failure-");
   const row = seed(userDataDir);
   const launched = await launchApp({
@@ -126,13 +126,13 @@ test("a failed required action sends its output to the first mate on the same ca
     await pressRow(page, row.key);
     const card = shownCard(page, ACTION_TITLE);
     await expect(card).toBeVisible();
-    // Captain's revision: It failed is a normal footer choice, not a body starter.
+    // Person's revision: It failed is a normal footer choice, not a body starter.
     const failure = card.getByRole("button", { name: /^It failed/ });
     const reply = cardReply(page);
     await reply.field.fill(FAILED_ACTION_OUTPUT);
     await focusOn(failure);
     await pressKey(failure, "Enter");
-    await expect(page.locator('[data-thread-message="firstmate"]').last()).toContainText(
+    await expect(page.locator('[data-thread-message="gm"]').last()).toContainText(
       ACTION_REPAIR_REPLY,
     );
     // With the thread open, the card's choices sit under its reply box, outside the card's own surface.

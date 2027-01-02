@@ -28,7 +28,7 @@ import { focusOn, pressKey, runFromSearch, untilFocused } from "./windowKeys";
 
 const STABLE_TARGET = "0.5.0";
 
-// INF-640: keyboard channel selection, persisted membership and consent/progress/error UI.
+// Keyboard channel selection, persisted membership and consent/progress/error UI.
 // Fixture: real source app/controller, isolated HOME/userData and native effects stood in.
 // Completion: persisted channel after restart, cancellation before replacement, and visible failure recovery.
 // No signing, installed-app replacement, shared account, native focus or real download is exercised here.
@@ -124,7 +124,7 @@ test("a Mac copy with no certificate leads to the new version's page and install
   }
 });
 
-// INF-2670, the captain's answer: a failure the app cannot fix here withdraws Update and
+// The person's answer: a failure the app cannot fix here withdraws Update and
 // restart, and Open the releases page becomes the next step.
 test("update consent exposes progress, and an installation error offers the releases page", async () => {
   const demo = await startDemo({ withMockProvider: true, size: { width: 1280, height: 800 } });
@@ -281,7 +281,7 @@ test("a staged update offers a keyboard restart retry and locks channel changes"
     const choice = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
     for (const name of ["Stable", "Beta"])
       await expect(choice.getByRole("radio", { name, exact: true })).toBeDisabled();
-    // INF-2670: the Version row offers the same Restart; the channel row keeps only its own problem.
+    // The Version row offers the same Restart; the channel row keeps only its own problem.
     const version = page.locator('[data-setting="version"]');
     await expect(version.locator("[data-update-line]")).toHaveText(UPDATE_PROBLEMS.staged);
     await expect(
@@ -308,12 +308,12 @@ test("a staged update offers a keyboard restart retry and locks channel changes"
   }
 });
 
-// INF-2245 (INF-2223's approved stop-and-resume update): before the copy is
-// replaced, the update saves the crew's work and names whose running work it
+// An earlier task (an earlier task's approved stop-and-resume update): before the copy is
+// replaced, the update saves the studio's work and names whose running work it
 // waits for; Update later, by Tab or by command search, lets it go with
 // nothing installed, and a saved update goes on to Updating.
 // Fixture: the real update controller, IPC, panel and Version row, with the
-// crew's work and native replacement stood in (tests/fixtures/mac-updates).
+// studio's work and native replacement stood in (tests/fixtures/mac-updates).
 // Completion: the stand-in's saves and installations, and the panel's words.
 test("an update saves running work first, and Update later installs nothing, by keys", async () => {
   const launched = await launchApp({ withMockProvider: true });
@@ -400,9 +400,9 @@ test("an update saves running work first, and Update later installs nothing, by 
   }
 });
 
-// Captain's revised INF-643: Homebrew remains supported and must never use native replacement.
+// Person's revised an earlier task: Homebrew remains supported and must never use native replacement.
 // The real controller/IPC/rendered notice choose from a cask-produced receipt; effects are stood in.
-// INF-2670, the captain's answer: the command shows in the Version row and the notice, with Copy
+// The person's answer: the command shows in the Version row and the notice, with Copy
 // command, which hands the page's clipboard the command (stood in, never the Mac's own clipboard).
 test("a Homebrew installation keeps its upgrade command and never offers native update consent", async () => {
   const launched = await launchApp({ withMockProvider: true });
@@ -467,7 +467,7 @@ test("unknown installation ownership explains the refusal without offering repla
     await expect(page.getByRole("radiogroup", { name: UPDATE_WORDS.channel })).toHaveCount(0);
     expect((await page.evaluate(() => window.heygm.update.install())).ok).toBe(false);
     expect(await app.evaluate(() => globalThis.__macUpdateFixture.installations)).toBe(0);
-    // INF-2670: the explanation sits beside the button that opens the releases page.
+    // The explanation sits beside the button that opens the releases page.
     await pressKey(
       page
         .locator('[data-setting="version"]')
@@ -490,11 +490,11 @@ test("unknown installation ownership explains the refusal without offering repla
   }
 });
 
-// INF-2073, the captain's direction A: Check for updates in Settings → General and command search,
+// The person's direction A: Check for updates in Settings → General and command search,
 // reading the feed past the 4-hour saved answer. The feed and native effects are stood in.
-// INF-2670, the captain's direction A: the row's button is always the next step, the up-to-date
+// The person's direction A: the row's button is always the next step, the up-to-date
 // line says when it checked, and a failed check offers Try again and the releases page.
-// INF-3405, the captain's words: "we still need to provide the "check for update" button because
+// The person's words: "we still need to provide the "check for update" button because
 // it could be that there's an even newer version". Direction B: Check for updates stays beside
 // Update and restart, the version opens its release page, and a failed check keeps the update.
 // Completion: the line's words and the update notice, with nothing downloaded.

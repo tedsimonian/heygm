@@ -9,7 +9,7 @@ import { partsBarOf, partsCountOf } from "./rows";
 
 function task(overrides: Partial<PanelTaskRow> & Pick<PanelTaskRow, "id">): PanelTaskRow {
   return {
-    key: "FI3-1",
+    key: "PI3-1",
     projectId: "proj-r1",
     parentId: null,
     kind: "work",
@@ -40,16 +40,16 @@ function board(tasks: PanelTaskRow[]): PanelTaskBoard {
   return { seq: 1, at: 1, projects: [], tasks };
 }
 /**
- * A collapsed task's count and bar read its whole tree (INF-13436's plan,
- * the captain's choice "Count and bar read the whole tree"), on a board
+ * A collapsed task's count and bar read its whole tree (a plan,
+ * the person's choice "Count and bar read the whole tree"), on a board
  * shaped like the one that plan found: a plan part closed as answered with
  * its builds filed under it, one running, which the bar drew as a grey slot.
  */
-describe("a task whose parts have parts (INF-13436)", () => {
+describe("a task whose parts have parts", () => {
   const open = { status: "open", activity: "idle", startPolicy: "on-request" } as const;
   const root = task({
     id: "axi",
-    key: "FI3-20",
+    key: "PI3-20",
     title: "Agent tools to commands",
     ...open,
     children: {
@@ -61,7 +61,7 @@ describe("a task whose parts have parts (INF-13436)", () => {
   });
   const plan = task({
     id: "plan",
-    key: "FI3-21",
+    key: "PI3-21",
     parentId: "axi",
     status: "done",
     closedReason: "answered",
@@ -69,11 +69,11 @@ describe("a task whose parts have parts (INF-13436)", () => {
     createdAt: 3,
     closedAt: 4,
   });
-  const alpha = task({ id: "alpha", key: "FI3-22", parentId: "axi", ...open, createdAt: 5 });
-  const tools = task({ id: "tools", key: "FI3-23", parentId: "axi", ...open, createdAt: 6 });
+  const alpha = task({ id: "alpha", key: "PI3-22", parentId: "axi", ...open, createdAt: 5 });
+  const tools = task({ id: "tools", key: "PI3-23", parentId: "axi", ...open, createdAt: 6 });
   const deep = task({
     id: "deep",
-    key: "FI3-24",
+    key: "PI3-24",
     parentId: "alpha",
     status: "active",
     activity: "idle",
@@ -82,7 +82,7 @@ describe("a task whose parts have parts (INF-13436)", () => {
   });
   const running = task({
     id: "templates",
-    key: "FI3-25",
+    key: "PI3-25",
     parentId: "plan",
     status: "active",
     activity: "running",
@@ -90,7 +90,7 @@ describe("a task whose parts have parts (INF-13436)", () => {
   });
   const queued = task({
     id: "rerun-gate",
-    key: "FI3-26",
+    key: "PI3-26",
     parentId: "plan",
     ...open,
     createdAt: 11,

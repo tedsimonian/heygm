@@ -25,7 +25,7 @@ import { shownCard } from "./stack";
 import { pressWindowKey, untilWindowCommands } from "./windowKeys";
 
 /**
- * Git integration PR 0.2, the captain's side of the Sep 24 evening
+ * Git integration PR 0.2, the person's side of the Sep 24 evening
  * (report moment 5): a discard of a task that never opened a proposed
  * change printed "Could not close PR: spawn gh ENOENT", and a put-in the
  * project's host refused reached the feed as the tool's raw words.
@@ -41,7 +41,7 @@ import { pressWindowKey, untilWindowCommands } from "./windowKeys";
 
 const SETTLE_MERGE = { kind: "merge", after: "close" } as const;
 const SETTLE_DISCARD = { kind: "settle", mode: "discard" } as const;
-/** The task the captain discards, and the one whose put-in the host refuses. */
+/** The task the person discards, and the one whose put-in the host refuses. */
 const DISCARDED_TITLE = "Look into the meter";
 const REFUSED_TITLE = "Put in the fix";
 /** The host's one card for a sign-in GitHub refused. */
@@ -50,7 +50,7 @@ const SIGN_IN_AGAIN = forgeSignInTitle("GitHub");
 function seedRepo(userDataDir: string, taskId: string, options: { commit: boolean }) {
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = `fm/task-${taskId}`;
+  const branch = `heygm/task-${taskId}`;
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString();
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");
@@ -71,7 +71,7 @@ function seedCompletionCard(db: ReturnType<typeof openDatabase>, taskId: string,
   new CardStore(db).upsert({
     id: `card-${taskId}-1`,
     taskId,
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title,
     meta: "helper 1",
@@ -155,7 +155,7 @@ test("discarding a task that never opened a pull request asks GitHub nothing and
     await discard.click();
     await expect(cancel).toBeFocused();
     await discard.click();
-    // The feed says it is gone on the task's own close line (INF-1845), and nothing about a pull request.
+    // The feed says it is gone on the task's own close line, and nothing about a pull request.
     const key = await taskKey(page, DISCARDED_TITLE);
     await expect(statusLine(page, key).filter({ hasText: DISCARDED_LINE })).toBeVisible({
       timeout: 20_000,
@@ -171,7 +171,7 @@ test("discarding a task that never opened a pull request asks GitHub nothing and
 
     // Settings → Projects says only how the project differs from a new one:
     // its folder sits outside the projects folder, so its line calls it
-    // linked and shows where it is (INF-1495).
+    // linked and shows where it is.
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await openSettingsPlace(page, "games");
     const header = projectLine(page, "repo-hosted").getByRole("button");
@@ -196,7 +196,7 @@ test("a put-in the project's host refuses reads plainly in the feed, and the raw
   const taskId = "refusedmerge";
   const repo = seedRepo(userDataDir, taskId, { commit: true });
   const github = await startGitHubStub();
-  // The crewmate's change, at its branch's own commit.
+  // The helper's change, at its branch's own commit.
   github.servePull({ number: 71, title: "fix: the helper's fix" });
   github.headOf(() => repo.headSha);
   seedGitHubSignIn(userDataDir);

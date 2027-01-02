@@ -14,7 +14,7 @@ export function startHomeLeftovers({
   homeName,
   runs,
 }: {
-  paths: Pick<AppPaths, "crewmatesDir">;
+  paths: Pick<AppPaths, "helpersDir">;
   keptJobs: KeptJobs;
   tasks: Parameters<typeof leftoverProgramsAt>[2];
   workDevices: Parameters<typeof keptRunningAt>[1];
@@ -23,13 +23,13 @@ export function startHomeLeftovers({
   /** This computer's heavy-run line now. */
   runs: Parameters<LeftoverPrograms["leftBehind"]>[0];
 }): { keptRunning: KeptRunning; leftoverPrograms: LeftoverPrograms; leftBehind: LeftBehindHere } {
-  // The jobs the captain asked to keep, run where each runs (docs/leftover-programs.md, "Kept running").
+  // The jobs the person asked to keep, run where each runs (docs/leftover-programs.md, "Kept running").
   const keptRunning = keptRunningAt(keptJobs, workDevices, devices, homeName);
   // What a closed task left running on this Mac stops at its close, before
   // its working copy and temporary folder go (docs/leftover-programs.md);
   // a job it left running on a computer it moved off is removed there when
   // its close removes keeps.
-  const leftoverPrograms = leftoverProgramsAt(paths.crewmatesDir, keptJobs, tasks, (job, say) =>
+  const leftoverPrograms = leftoverProgramsAt(paths.helpersDir, keptJobs, tasks, (job, say) =>
     keptRunning.remove(keptJobId(job), { say }),
   );
   // Jobs a closed task left running on a computer it moved off, which a

@@ -32,7 +32,7 @@ import { fetchWithin } from "../../api";
 /**
  * The HeyGM OAuth App's client id: a public identifier. Every released
  * version sends it, so it never changes - renaming the app and moving it to
- * tedsimonian kept it (INF-875).
+ * tedsimonian kept it.
  */
 export const GITHUB_OAUTH_CLIENT_ID = "Ov23li7sdJT3pjNDf3E7";
 

@@ -6,7 +6,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { FreezeIncident, FreezeLine } from "./freezeRecorder";
 import { FreezeTally, SAMPLED_STALLS_MAX } from "./freezeTally";
 
-// INF-3044, the captain's ask: "i want the "once per version" alert to cover
+// The person's ask: "i want the "once per version" alert to cover
 // all freezses that happened from that app version". Their chosen plan: one
 // summary when the app first starts on the next version, covering every
 // stall of the old one, with every location by its count and time, most
@@ -21,7 +21,7 @@ const build = (version: string) => ({
   mutable: false,
 });
 
-/** INF-2971's audit of alpha.280: its two busiest call paths and the rest. */
+/** An earlier task's audit of alpha.280: its two busiest call paths and the rest. */
 const FEED = [
   { name: "listFeed", file: "index.js", line: 52_310, column: 11 },
   { name: "recentFeed", file: "index.js", line: 61_022, column: 7 },
@@ -132,7 +132,7 @@ describe("the per-version freeze tally", () => {
     next.stop();
   });
 
-  // INF-14038, the captain's pick: alpha.202's stalls with no JavaScript
+  // The person's pick: alpha.202's stalls with no JavaScript
   // frames held 25.5 s, and the tally could not say how much of it was
   // garbage collection. Each location sums its stalls' collection time.
   it("sums each location's garbage collection time from its stalls' collections", async () => {
@@ -197,7 +197,7 @@ describe("the per-version freeze tally", () => {
     expect(summary?.locations[0]).not.toHaveProperty("gcMs");
   });
 
-  // INF-16244: the record keeps its newest 500 lines, under two hours of the
+  // The record keeps its newest 500 lines, under two hours of the
   // alpha whose 48-second stall nobody could name, so the version's summary
   // carries each sampled stall's native stack to whoever diagnoses it.
   it("carries sampled stalls to the summary, unfinished and longest first, counting none twice", async () => {
@@ -244,7 +244,7 @@ describe("the per-version freeze tally", () => {
     ]);
   });
 
-  // INF-10149, the captain's pick: written whole on the main thread every
+  // The person's pick: written whole on the main thread every
   // minute, alpha.131's 8 MB tally held it up to 120 ms on an efficiency core.
   it("leaves the main thread out of writing the tally: its own thread writes each minute's whole file", () => {
     const path = join(scratchDir("heygm-freeze-tally-thread-"), "freeze-tally.json");
@@ -269,7 +269,7 @@ describe("the per-version freeze tally", () => {
     });
   });
 
-  // INF-16197: a merge batch's Linux run failed the alpha boot test's removal
+  // A merge batch's Linux run failed the alpha boot test's removal
   // of the app's folder with ENOTEMPTY after the core's dispose resolved, the
   // tally's thread among those that could still write there.
   it("ends its thread before its stop resolves, so none of its writes lands after", async () => {

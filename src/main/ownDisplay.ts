@@ -15,15 +15,15 @@ import { type FileHandle, link, open } from "node:fs/promises";
 import { createServer, type Socket } from "node:net";
 import { join } from "node:path";
 import { DISPLAY_KEY_BYTES, DISPLAY_KEY_FILE, displayKeyPart, xauthority } from "@core/displayKey";
-import { setWorkDisplay } from "@core/helper/workDisplay";
 import { hostEnv } from "@core/hostEnv";
 import { findOnPath } from "@core/userBin";
+import { setWorkDisplay } from "@core/workMode/workDisplay";
 import * as m from "@shared/i18n/messages.generated";
 
 export { xauthority };
 
 /**
- * A display of the work mode's own on Linux (docs/helper.md, "No screen
+ * A display of the work mode's own on Linux (docs/work-mode.md, "No screen
  * needed"). Chromium draws the work mode's hidden windows - a card's demo
  * recording played before the card goes home, a task's own browser - only
  * on a display, and Electron ends the work mode when there is none to open:
@@ -195,7 +195,7 @@ export async function startOwnDisplay(options: {
  * data folder of a run with no window - made by the first start that finds none
  * and read by every start after it. Work modes start on one folder together -
  * the run beside the controller the home's SSH connection starts, or an update
- * beside both (INF-15783). A start that removed the file and created it
+ * beside both. A start that removed the file and created it
  * exclusively would throw when another start created it in between, and the
  * work mode would then stay running with that error on stderr and nothing on
  * stdout or in its work log; a key made afresh at each start would also
@@ -257,7 +257,7 @@ export function lastWords(output: string): string | null {
 
 /**
  * What a person reads where Xvfb is on this computer but gave no display
- * (docs/helper.md, "No screen needed"): Xvfb's own last words when it ended
+ * (docs/work-mode.md, "No screen needed"): Xvfb's own last words when it ended
  * with some, since they name what a person can fix.
  */
 export function xvfbFailedWords(failed: XvfbFailed): string[] {
@@ -282,7 +282,7 @@ export function xvfbFailedWords(failed: XvfbFailed): string[] {
  * abstract name. The name is tried only under the lock: trying it binds it
  * for a moment, and a start that tried it with no lock could hold it just as
  * the Xvfb of a run that had claimed the display came to bind it, which then
- * ended (INF-17443).
+ * ended.
  */
 export async function claimFreeDisplay(): Promise<{ number: number; release: () => void } | null> {
   for (let number = 0; number <= LAST_DISPLAY; number += 1) {
@@ -307,7 +307,7 @@ export async function claimFreeDisplay(): Promise<{ number: number; release: () 
  * `/tmp/.tX<number>-lock` has the turn, and only then judges the lock, removes
  * it and links its own into place. Without the turn, two starts could both
  * find a lock abandoned, and the second would remove the one the first had
- * just made (INF-17443). A start never waits for a turn: it leaves the display
+ * just made. A start never waits for a turn: it leaves the display
  * to whoever has it. So a process killed within its turn leaves that display
  * skipped until /tmp is cleared, since a turn taken over would need a turn of
  * its own.

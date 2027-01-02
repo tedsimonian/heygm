@@ -5,7 +5,7 @@ import type { ComputerServedModel, ComputerSignIns } from "@shared/signIns";
 /**
  * What every account rule reads of one computer's own accounts, in one
  * shape on every computer, the home included (docs/quota.md, "Which
- * account serves"; docs/helper.md, "A new feature"): each account's row,
+ * account serves"; docs/work-mode.md, "A new feature"): each account's row,
  * its allowance reading and the models each account lists. A computer that
  * runs work sends it inside its sign-ins report (`signInsReport`); the home
  * builds its own with the same function (`ownAccountFacts`) and reads it in

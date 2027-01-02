@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { standingApproval } from "../../../tests/helpers/settleHarness";
+import { fakeHelper, setup } from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { MergeQuestionInput } from "../recordReads/protocol";
 import { DecisionStore } from "../storage/decisionStore";
@@ -11,7 +11,7 @@ import { TaskService } from "../tasks/taskService";
 import { seedProject } from "../workspace/seedProject";
 import { MergeQuestionReads, type MergeReadsAhead } from "./mergeQuestionReads";
 
-// INF-17161: after a restart of the computer the merge question's first pass over the approved
+// After a restart of the computer the merge question's first pass over the approved
 // changes read every one's rows and files from disk in one stretch of the main thread. A start
 // reads them ahead, off that thread, and whoever reads the question for all of them waits.
 
@@ -185,7 +185,7 @@ describe("a start's kept approvals", () => {
     const answer = deferred();
     const on = { use: false };
     const asked: { taskId: string; turn: number }[] = [];
-    const h = setup(fakeCrewmate(), {
+    const h = setup(fakeHelper(), {
       mergeDecision: (db) => {
         const ledger = new DecisionStore(db);
         const merge = ledger.merge.bind(ledger);

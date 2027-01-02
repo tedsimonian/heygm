@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { micPreflightAsked, micPreflightFailure } from "./e2e/micPreflight";
 
-// INF-391: the lane's voice journeys failed one by one after 15 s each
+// The lane's voice journeys failed one by one after 15 s each
 // because the fake microphone never opened; the run now stops first.
 describe("micPreflightFailure", () => {
   it("passes a microphone that opened", () => {
@@ -14,7 +14,7 @@ describe("micPreflightFailure", () => {
   });
 });
 
-// INF-726: tests/run-evidence-playwright.test.ts's fixture runs open no
+// Tests/run-evidence-playwright.test.ts's fixture runs open no
 // microphone, yet in a virtual Mac the check booted Electron before their
 // first spec, past that test's wait on a slow guest; they now turn it off.
 describe("micPreflightAsked", () => {

@@ -6,8 +6,8 @@ import { asKept } from "./kept";
 /**
  * The panel-files fixture (tests/e2e/panel-kept-files.spec.ts): each file
  * its server kept, with a Show that opens it in the app's viewer on the
- * captain's press. Show later asks on its own a moment after the press, when
- * the captain may be elsewhere, and says what the app answered.
+ * person's press. Show later asks on its own a moment after the press, when
+ * the person may be elsewhere, and says what the app answered.
  */
 export default function Panel({ id, store, files }: PanelProps) {
   const [kept, setKept] = useState<PanelKeptFile[]>([]);

@@ -19,13 +19,13 @@ import { queueAfter, WATCH_LIMIT_MS, watchTimedOut } from "./watchQueue";
 
 /**
  * The check watch (docs/forge.md, "The check watch"): the host reads a
- * change's checks for the crewmate with plain forge calls - no model turn -
- * and wakes it once when they finish. It replaces a crewmate re-reading
+ * change's checks for the helper with plain forge calls - no model turn -
+ * and wakes it once when they finish. It replaces a helper re-reading
  * `check_change` until its checks settle, a full-context model turn per read.
  *
  * - Armed by a reading that finds the checks running (`ChangeChecks`), on a
  *   host whose forge has checks (`Forge.hasChecks`); a host without them is
- *   never watched, and the crewmate is told so.
+ *   never watched, and the helper is told so.
  * - Durable: the watch is a delivery fact on the task (`ciWatch`), so it
  *   outlives a restart and ends with the task.
  * - Bound to the change's head: a new push the watch sees re-arms it for
@@ -42,26 +42,26 @@ import { queueAfter, WATCH_LIMIT_MS, watchTimedOut } from "./watchQueue";
  *   time its run waited in its CI's queue while another run of the same
  *   project was running (`watchQueue.ts`), and always by `WATCH_LIMIT_MS`.
  * - Finished checks on live pull requests refresh quietly every five minutes
- *   through the same reader, and on the first tick after the crewmate's
+ *   through the same reader, and on the first tick after the helper's
  *   turn ends, since that turn may have pushed a new version.
- *   Changed observations reach the crew for judgment.
+ *   Changed observations reach the studio for judgment.
  *   A refresh that finds the pull request clean at the version its kept
  *   approval waits on the host's branch rules runs that approval (#1170).
  *   A running new head arms another watch, and so do the version's own
- *   checks running at a head already recorded (INF-18094, #1748): a notice
- *   that checks still run makes the crewmate answer, and the read after that
+ *   checks running at a head already recorded (#1748): a notice
+ *   that checks still run makes the helper answer, and the read after that
  *   answer would bring the next notice.
  * - Told once at the bound: checks that only run on after it arm no watch
  *   and send nothing (`checksToldRunning.ts`). They are still read quietly, a
  *   pushed branch's too, so a new check, a changed result or their end is heard.
  *   A task idle behind another task is not refreshed while it waits.
  *
- * While a watch stands the crewmate is waiting on the host, so the idle
+ * While a watch stands the helper is waiting on the host, so the idle
  * ladder reads the task as moving (`Witnesses.checksWatched`).
  */
 
 /**
- * How long a watch reads one head before it wakes the crewmate that its
+ * How long a watch reads one head before it wakes the helper that its
  * checks are still running, not counting time its run waits in its CI's
  * queue while another run of the project runs; every watch ends by
  * `WATCH_LIMIT_MS` (`./watchQueue.ts`).
@@ -184,7 +184,7 @@ export type WatchedReading =
       signIn?: boolean;
       /**
        * The host's allowance is spent and comes back at this time (epoch
-       * ms): the watch keeps standing and reads again then (INF-2149).
+       * ms): the watch keeps standing and reads again then.
        */
       retryAt?: number;
       observationId?: string;
@@ -199,12 +199,12 @@ export type CheckWatcherHost = {
   read(taskId: string, afterTurn?: boolean): Promise<WatchedReading>;
   /**
    * The task stands idle behind another task, nothing else moving it or
-   * before the captain (`WorkPostures.workPosture`'s `dependency`): its
+   * before the person (`WorkPostures.workPosture`'s `dependency`): its
    * finished checks are not refreshed while it waits. Absent = never.
    */
   idleBehindOtherWork?(record: TaskRecord): boolean;
   /**
-   * Read new comments on the task's pull request and wake its crewmate once
+   * Read new comments on the task's pull request and wake its helper once
    * about them (docs/forge.md, "Comments on a pull request"). Absent = none.
    */
   readComments?(taskId: string): Promise<void>;
@@ -231,33 +231,33 @@ export type CheckWatcherHost = {
    */
   turns?: Pick<ReadingTurns, "after">;
   /**
-   * Run the task's kept merge approval (INF-4018): the passed checks at a
-   * version it covers send the crewmate no wake, so no turn's end runs it;
+   * Run the task's kept merge approval: the passed checks at a
+   * version it covers send the helper no wake, so no turn's end runs it;
    * nor does the host's branch rules letting go of that version (#1170).
    */
   runKept?(taskId: string): void;
   /**
    * The task's change is its own pushed branch with no pull request, in a
-   * project that merges in batches of its own (INF-6241): the watch reads it
+   * project that merges in batches of its own: the watch reads it
    * after a turn, when a run watch starts and while its merge card waits on
    * the version. Absent = no branch-only change is read.
    */
   readsBranch?(record: TaskRecord): boolean;
   /**
-   * A merge card of the task's own change waits under a captain's reply or
-   * is held for its new version's checks (INF-6241): its branch is read on
+   * A merge card of the task's own change waits under a person's reply or
+   * is held for its new version's checks: its branch is read on
    * every tick. Absent = none waits.
    */
   versionAwaited?(record: TaskRecord): boolean;
   /**
-   * The crewmate's turn or one of its background jobs runs (INF-6241): a
+   * The helper's turn or one of its background jobs runs: a
    * read taken then can miss a push that work still makes, so the read
    * after that work ends is owed again. Absent = never working.
    */
   working?(record: TaskRecord): boolean;
   /**
    * Record the commits the task's working copy holds past the version just
-   * read (INF-7438, `TaskDelivery.unpushed`): read inside the read after a
+   * read (`TaskDelivery.unpushed`): read inside the read after a
    * turn, so a merge card held for that read returns knowing them. Absent =
    * never read.
    */
@@ -266,7 +266,7 @@ export type CheckWatcherHost = {
    * The task's change is local-only and a merge card offered it (#483):
    * its version is the working copy's committed tip, nothing is read where
    * the project lives, and the watch reads that tip (`readLocalTip`) when
-   * the crewmate's work ends and while its merge card waits on the version,
+   * the helper's work ends and while its merge card waits on the version,
    * as it reads a pushed branch. Absent = no local change is read.
    */
   readsLocal?(record: TaskRecord): boolean;
@@ -293,7 +293,7 @@ export class CheckWatcher {
    */
   private readonly refreshAfter = new Map<string, number>();
   /**
-   * Tasks whose newest read started while their crewmate still worked
+   * Tasks whose newest read started while their helper still worked
    * (`working`): that read settles nothing about a push, so one is owed
    * once the work ends. In memory: a restart ends every job and turn.
    */
@@ -316,8 +316,8 @@ export class CheckWatcher {
   }
 
   /**
-   * Read the task now when the read after its crewmate's turn is still owed
-   * (`afterTurnReadOwed`): a merge card held for that read (INF-6241) then
+   * Read the task now when the read after its helper's turn is still owed
+   * (`afterTurnReadOwed`): a merge card held for that read then
    * waits for one forge read, not for the next tick. Answers whether this
    * call read: a read already out answers false at once, and the pass that
    * started it rechecks when it ends, so a caller that rechecks on true
@@ -332,8 +332,8 @@ export class CheckWatcher {
   }
 
   /**
-   * Whether the read after the crewmate's newest turn has not finished
-   * (INF-3092, INF-6241): that turn may have pushed a new version from its
+   * Whether the read after the helper's newest turn has not finished:
+   * that turn may have pushed a new version from its
    * shell, which tells the app nothing until the change is read. A read
    * that failed counts as done, so a failure holds nothing.
    */
@@ -359,7 +359,7 @@ export class CheckWatcher {
       // while its merge card waits on the version. Those moments are asked
       // first: whether the app reads the change at all reads its project and
       // its work posture, and most live tasks with a pushed branch have none
-      // of them on a given tick (INF-17121).
+      // of them on a given tick.
       const lastRead = this.lastRead(record);
       const asked =
         this.turnSince(record) ||
@@ -372,10 +372,10 @@ export class CheckWatcher {
       return asked && this.watchesChange(record) && this.refreshesChecks(record);
     }
     // A named pull request stays monitored until the task closes. Only
-    // its checks skip refresh behind another task (INF-721 friction 6);
+    // its checks skip refresh behind another task;
     // its merge can still be confirmed without starting a model turn.
-    // A crewmate's turn that ended after the last read is read on the next
-    // tick (INF-3092), so an open merge card never stands on the earlier
+    // A helper's turn that ended after the last read is read on the next
+    // tick, so an open merge card never stands on the earlier
     // version's checks until the quiet refresh comes due.
     return (
       (this.turnSince(record) || now >= this.lastRead(record) + CHECK_REFRESH_MS) &&
@@ -394,7 +394,7 @@ export class CheckWatcher {
     return Math.max(record.delivery?.ciAt ?? 0, this.refreshAfter.get(record.id) ?? 0);
   }
 
-  /** The crewmate's turn ended, or its work ended, after the newest read. */
+  /** The helper's turn ended, or its work ended, after the newest read. */
   private turnSince(record: TaskRecord): boolean {
     if (record.idleSince != null && record.idleSince > this.lastRead(record)) return true;
     return this.readWhileWorking.has(record.id) && this.host.working?.(record) !== true;
@@ -403,7 +403,7 @@ export class CheckWatcher {
   private pollGuarded(record: TaskRecord, now: number): Promise<void> {
     return this.pollRecord(record, now).catch((caught: unknown) => {
       // One task's bookkeeping failing never stops the others' reads.
-      console.warn("[crew] check watch could not read a task:", caught);
+      console.warn("[studio] check watch could not read a task:", caught);
     });
   }
 
@@ -416,7 +416,7 @@ export class CheckWatcher {
   }
 
   /**
-   * One read of a task, let go after `REQUEST_QUIET_MS` (INF-7527 part B):
+   * One read of a task, let go after `REQUEST_QUIET_MS`:
    * a read that never settles then counts as a failed read, whose mark in
    * `refreshAfter` stays, so a later pass reads the task again instead of
    * waiting for that read until a restart. Its fetches that join the
@@ -435,7 +435,7 @@ export class CheckWatcher {
       timer = setTimeout(() => {
         abort.abort();
         console.warn(
-          `[crew] check watch let go of a read of ${record.id} after ${REQUEST_QUIET_MS / 60_000} minutes without an answer`,
+          `[studio] check watch let go of a read of ${record.id} after ${REQUEST_QUIET_MS / 60_000} minutes without an answer`,
         );
         resolve();
       }, REQUEST_QUIET_MS);
@@ -451,13 +451,13 @@ export class CheckWatcher {
     }
   }
 
-  /** Merge facts outlive check watches, captain choices, dependencies and app restarts. */
+  /** Merge facts outlive check watches, person choices, dependencies and app restarts. */
   private async readRecord(record: TaskRecord, now: number, afterTurn: boolean): Promise<void> {
     if (record.delivery?.prNumber !== undefined && this.host.reconcileMerged) {
       try {
         if (await this.host.reconcileMerged(record.id)) return;
       } catch (caught) {
-        // A spent allowance: every read waits for the host's reset (INF-2149).
+        // A spent allowance: every read waits for the host's reset.
         const resetAt = allowanceResetOf(caught);
         if (resetAt === undefined) throw caught;
         this.waitForAllowance(record.id, resetAt, now);
@@ -470,19 +470,19 @@ export class CheckWatcher {
     // version is its working copy's tip, and a failed read holds nothing.
     if (after.delivery?.prNumber === undefined && this.host.readsLocal?.(after) === true) {
       await this.host.readLocalTip?.(record.id).catch((caught: unknown) => {
-        console.warn("[crew] could not read a local task's committed tip:", caught);
+        console.warn("[studio] could not read a local task's committed tip:", caught);
       });
       return;
     }
     // A comment reading that fails, a spent allowance included, waits for a later pass.
     if (after.delivery?.prNumber !== undefined)
       await this.host.readComments?.(record.id).catch((caught: unknown) => {
-        console.warn("[crew] could not read a pull request's comments:", caught);
+        console.warn("[studio] could not read a pull request's comments:", caught);
       });
     if (after.delivery?.ciWatch) await this.pollTask(record.id, now, afterTurn);
     else if (this.refreshesChecks(after)) await this.refreshTask(record.id, now);
     await this.host.readUnpushed?.(record.id).catch((caught: unknown) => {
-      console.warn("[crew] could not read a task's unpushed commits:", caught);
+      console.warn("[studio] could not read a task's unpushed commits:", caught);
     });
   }
 
@@ -504,7 +504,7 @@ export class CheckWatcher {
       told &&
       checksFollowed(after.delivery)
     ) {
-      // The crewmate waits for news the app can no longer read: told once, and
+      // The helper waits for news the app can no longer read: told once, and
       // no longer moving until a reading comes back.
       this.host.tasks.delivery.recordChangeEvidence(taskId, {
         ciToldRunning: { ...told, at: now },
@@ -531,7 +531,7 @@ export class CheckWatcher {
     if (read.kind === "pending" && read.head !== before?.headSha) {
       // A new push whose checks are running gets the existing bounded watch.
       // On a branch-only change a reading with nothing running - no check
-      // started, or each waiting for a person - arms none (INF-6241): nothing
+      // started, or each waiting for a person - arms none: nothing
       // would end it but its bound.
       arms = onPull || runningCheck(read);
     } else if (read.kind === "pending" && ownPending(read).length > 0) {
@@ -625,11 +625,11 @@ export class CheckWatcher {
   }
 
   /**
-   * A notice about a version the captain's standing approval covers
-   * (INF-4018): with every check passed nothing is left for the crewmate to
+   * A notice about a version the person's standing approval covers:
+   * with every check passed nothing is left for the helper to
    * do, so none goes out (undefined) and the caller runs the approval in its
    * place; any other notice carries the approval's line and what clears it,
-   * the words its merge card refusal gives, so the crewmate never asks for
+   * the words its merge card refusal gives, so the helper never asks for
    * a merge it already has.
    */
   private withApproval(taskId: string, facts: SettledWakeFacts): SettledWakeFacts | undefined {
@@ -637,8 +637,8 @@ export class CheckWatcher {
     const head = facts.head ?? record?.delivery?.headSha;
     const kept = coveringApproval(record, head);
     // A pull request merged outside the app leaves nothing for the approval
-    // to merge or repair (INF-4161): the notice stays as it is, and the
-    // crewmate's check_change reads the merge.
+    // to merge or repair: the notice stays as it is, and the
+    // helper's check_change reads the merge.
     if (!kept || record?.delivery?.ci === "merged") return facts;
     const passed =
       (facts.outcome === "finished" || facts.outcome === "observed") &&
@@ -697,7 +697,9 @@ export class CheckWatcher {
         if (wake.once && this.host.inbox.woken(taskId, wake.once))
           this.forwardedObservation(taskId, id);
       })
-      .catch((caught: unknown) => console.warn("[crew] check observation not forwarded:", caught));
+      .catch((caught: unknown) =>
+        console.warn("[studio] check observation not forwarded:", caught),
+      );
   }
 
   private inTurn<T>(answer: Promise<T>): Promise<T> {
@@ -871,7 +873,7 @@ export class CheckWatcher {
         });
         if (facts) await this.host.steer(taskId, { facts, once });
       } catch (caught) {
-        console.warn("[crew] check watch's early steer not delivered:", caught);
+        console.warn("[studio] check watch's early steer not delivered:", caught);
       }
     }
     const standing = this.watchOf(taskId);
@@ -912,7 +914,7 @@ export class CheckWatcher {
   /**
    * The host's allowance is spent until `resetAt`: a standing watch keeps
    * standing and its next read waits for the reset; a quiet refresh waits
-   * the same. Nothing wakes the crewmate for a wait (INF-2149).
+   * the same. Nothing wakes the helper for a wait.
    */
   private waitForAllowance(taskId: string, resetAt: number, now: number): void {
     const watch = this.watchOf(taskId);
@@ -926,7 +928,7 @@ export class CheckWatcher {
   }
 
   /**
-   * The watch is over: one steer on the crewmate's lane, named by the watch
+   * The watch is over: one steer on the helper's lane, named by the watch
    * so the inbox queues it once, then the watch clears. The wait's end
    * opens a new idle episode, as a timed wait's does.
    */
@@ -970,7 +972,7 @@ function ownPending(read: Extract<WatchedReading, { kind: "pending" }>): Watched
 }
 
 /**
- * Whether the crewmate already heard every red check of a reading that arms
+ * Whether the helper already heard every red check of a reading that arms
  * a watch, so its early failure wake would only repeat them.
  */
 function failuresHeard(

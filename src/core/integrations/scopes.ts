@@ -4,7 +4,7 @@ import { ordinaryChange, type ScreenedCall } from "./providers/forgeRoutes";
 
 /**
  * What one Allow for this task covers for each kind (docs/integrations.md,
- * "The rules"; INF-2993, and INF-7339 piece 1 for a forge's changes). An
+ * "The rules"; earlier tasks for a forge's changes). An
  * action with no scope of its own is covered whole on its connection
  * (`IntegrationActionSpec.scope`).
  */
@@ -51,8 +51,8 @@ const CHANGES = new Set(["POST", "PATCH", "PUT", "DELETE"]);
  * Center's `/projects/{KEY}/repos/{slug}` under any of its APIs, in lower
  * case) or the GitLab project (`/projects/{id}`).
  *
- * A read covers the same method anywhere in the project (INF-2993). A change
- * takes one of four places (INF-7339 piece 1, the captain's pick "Adds and
+ * A read covers the same method anywhere in the project. A change
+ * takes one of four places (the person's pick "Adds and
  * changes inside the same place; removals ask separately"): any POST, PATCH
  * or PUT inside the project; any DELETE inside it; the project's own path
  * with this method; or, for a path outside a project or with a segment that
@@ -61,7 +61,7 @@ const CHANGES = new Set(["POST", "PATCH", "PUT", "DELETE"]);
  * Its place facts name the project as the container, and an ordinary add or
  * change (`ordinaryChange`) is declared screenable by its method.
  *
- * The keys inside a project start with a word no key before INF-7339 had,
+ * The keys inside a project start with a word no key before an earlier task had,
  * so an allowance kept under an older key never covers a call it did not
  * cover then.
  */
@@ -73,16 +73,16 @@ export function forgeScope(kind: ApiDialect): (input: unknown) => IntegrationSco
     const found = unsafe ? undefined : place.of(parts);
     const removes = method === "DELETE";
     if (!CHANGES.has(method)) {
-      // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
+      // i18n-exempt: a scope's key, only compared, and its English words, served to the studio
       if (found)
         return { key: `${method} ${found.base}`, words: `${method} requests to ${found.said}` };
       const exact = bare(path);
-      // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
+      // i18n-exempt: a scope's key, only compared, and its English words, served to the studio
       return { key: `${method} ${exact}`, words: `${method} requests to ${exact}` };
     }
     if (!found) {
       const exact = bare(path);
-      // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
+      // i18n-exempt: a scope's key, only compared, and its English words, served to the studio
       return {
         key: `${method} ${exact}`,
         words: `${method} requests to ${exact}`,
@@ -96,14 +96,14 @@ export function forgeScope(kind: ApiDialect): (input: unknown) => IntegrationSco
       path: inside,
       removes,
     });
-    // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
+    // i18n-exempt: a scope's key, only compared, and its English words, served to the studio
     if (inside === "")
       return {
         key: `project ${method} ${found.base}`,
         words: `${method} requests to ${found.said} itself`,
         place: facts("container"),
       };
-    // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
+    // i18n-exempt: a scope's key, only compared, and its English words, served to the studio
     return removes
       ? {
           key: `removals ${found.base}`,
@@ -204,7 +204,7 @@ export function recipientsScope(input: unknown): IntegrationScope {
 
 /**
  * A change to one Google Doc or Sheet, by its Drive id: one allowance
- * covers one document or one spreadsheet (INF-6447, as a calendar's covers
+ * covers one document or one spreadsheet (as a calendar's covers
  * one calendar).
  */
 export function googleFileScope(
@@ -212,7 +212,7 @@ export function googleFileScope(
 ): (input: unknown) => IntegrationScope {
   return (input) => {
     const { id } = input as { id: string };
-    // i18n-exempt: a scope's English words, which the crew is told and a card's task line quotes
+    // i18n-exempt: a scope's English words, which the studio is told and a card's task line quotes
     return { key: id, words: `the ${kind} ${id}` };
   };
 }
@@ -225,7 +225,7 @@ export function newGoogleFileScope(
     const { folder } = input as { folder?: string };
     return {
       key: folder ?? "",
-      // i18n-exempt: a scope's English words, which the crew is told and a card's task line quotes
+      // i18n-exempt: a scope's English words, which the studio is told and a card's task line quotes
       words: folder ? `new ${kind}s in the Drive folder ${folder}` : `new ${kind}s in My Drive`,
     };
   };

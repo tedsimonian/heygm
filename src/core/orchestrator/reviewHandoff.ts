@@ -13,7 +13,7 @@ import { historyLines } from "./reviewHistory";
 
 /**
  * What a reviewer conversation last read of its assignment (part b of
- * INF-11899's plan): a digest of each part, the checklist, each served
+ * a plan): a digest of each part, the checklist, each served
  * validation entry and each history entry. A later handoff inside the same
  * conversation is the difference against it (`renderReviewHandoff`); a new
  * conversation, or one its session compacted, holds none and is served the
@@ -84,7 +84,7 @@ export function validationChanges(
   };
 }
 
-// i18n-exempt: served to the reviewer crewmate in its handoff, stays English
+// i18n-exempt: served to the reviewer helper in its handoff, stays English
 const LEFT_OUT_WORDS: Partial<Record<ReviewBriefPartKey, string>> = {
   words: "the user's words",
   constraints: "the constraints and delivery note this review was started with",
@@ -95,7 +95,7 @@ const LEFT_OUT_WORDS: Partial<Record<ReviewBriefPartKey, string>> = {
   validationRules: "the live-validation rules",
   pushCondition: "the push condition",
   evidence: "the builder's evidence folder",
-  captainCard: "the merge card the user read",
+  personCard: "the merge card the user read",
   steps: "the steps handed to the user",
   delivery: "the delivery",
 };
@@ -127,7 +127,7 @@ export function renderReviewHandoff(input: {
   const changedKeys = built.parts.map((entry) => entry.key).filter(changed);
   if (!moved && changedKeys.length === 0) return undefined;
   const lines: string[] = [
-    // i18n-exempt: served to the reviewer crewmate in its handoff, stays English
+    // i18n-exempt: served to the reviewer helper in its handoff, stays English
     `Your review assignment changed since you last read it in this conversation${moved ? `, at ${read.head}` : ""}. This handoff carries only what changed; every part of the assignment it does not name stands as you read it earlier in this conversation.`,
     part("goal")[0] ?? "",
     `${built.target}.`,
@@ -140,7 +140,7 @@ export function renderReviewHandoff(input: {
     lines.push(
       "",
       // Unsaid, a section a switched-off runbook served would stand by the handoff's first line.
-      // i18n-exempt: served to the reviewer crewmate in its handoff, stays English
+      // i18n-exempt: served to the reviewer helper in its handoff, stays English
       ...(read.parts.changeSections === digest("")
         ? []
         : ['What an earlier "Also check this" part asked for no longer applies.']),
@@ -149,7 +149,7 @@ export function renderReviewHandoff(input: {
   if (changed("verdict"))
     lines.push(
       "",
-      // i18n-exempt: served to the reviewer crewmate in its handoff, stays English
+      // i18n-exempt: served to the reviewer helper in its handoff, stays English
       `Your verdict is the typed review record on ${appTool("report")}.validation with kind review, head ${facts.headSha} and revision ${validationRevision(facts.validation)}, as your assignment's verdict rules say.`,
     );
   for (const key of ["honor", "allowed", "validationRules", "pushCondition"] as const)
@@ -161,12 +161,12 @@ export function renderReviewHandoff(input: {
   if (changed("report"))
     lines.push(
       "",
-      // i18n-exempt: served to the reviewer crewmate in its handoff, stays English
+      // i18n-exempt: served to the reviewer helper in its handoff, stays English
       ...(input.reportCarried
         ? ["The builder's newest report is the host handoff above."]
         : ["The builder's newest report:", facts.builderReport]),
     );
-  for (const key of ["evidence", "captainCard", "steps", "delivery", "repair"] as const)
+  for (const key of ["evidence", "personCard", "steps", "delivery", "repair"] as const)
     if (changed(key)) lines.push("", ...part(key));
   const unchanged = built.parts
     .map((entry) => entry.key)
@@ -174,7 +174,7 @@ export function renderReviewHandoff(input: {
     .map((key) => LEFT_OUT_WORDS[key] as string);
   lines.push(
     "",
-    // i18n-exempt: served to the reviewer crewmate in its handoff, stays English
+    // i18n-exempt: served to the reviewer helper in its handoff, stays English
     `Left out as unchanged since your last read: ${[...unchanged, ...(moved ? ["the whole changed-file checklist"] : [])].join(", ") || "nothing else"}. They stand as you read them earlier in this conversation. The builder's record holds all of its reports and the validation entries named before: read them with ${appTool("tasks")}, key ${input.builder} (field reports for the reports), only when a finding turns on them. A new conversation is served the whole assignment again.`,
   );
   return lines.join("\n");
@@ -193,7 +193,7 @@ function checklistLines(input: {
   const since = facts.sinceRead?.from === read.head ? facts.sinceRead : undefined;
   const lines: string[] = [];
   if (facts.headSha !== read.head) {
-    // i18n-exempt: served to the reviewer crewmate in its handoff, stays English
+    // i18n-exempt: served to the reviewer helper in its handoff, stays English
     if (!since)
       lines.push(
         `The host could not read the commits since ${read.head} here: git log --oneline ${read.head}..${head} and git diff --name-only ${read.head} ${head} list them.`,
@@ -214,7 +214,7 @@ function checklistLines(input: {
   const now = new Set(facts.changedFiles);
   const entered = facts.changedFiles.filter((path) => !before.has(path));
   const left = [...before].filter((path) => !now.has(path));
-  // i18n-exempt: served to the reviewer crewmate in its handoff, stays English
+  // i18n-exempt: served to the reviewer helper in its handoff, stays English
   lines.push(
     `The changed-file checklist at ${head} holds ${facts.changedFiles.length} committed paths against ${built.against}${built.passed ? `; compare each changed one with ${built.passed}` : ""}; git diff --name-only ${built.from}...${head} lists them all.`,
     ...(read.checklist === null
@@ -247,7 +247,7 @@ function historyChangeLines(facts: ReviewBriefFacts, read: ReviewRead, whole: st
   );
   // An entry the conversation read that changed since serves the whole history again.
   if (!kept || read.history.length === 0) return whole.filter((line) => line !== "");
-  // i18n-exempt: served to the reviewer crewmate in its handoff, stays English
+  // i18n-exempt: served to the reviewer helper in its handoff, stays English
   return [
     "Decided since your last read, oldest first, after the history you read; treat it as that history says:",
     ...historyLines(entries.slice(read.history.length)),
@@ -264,7 +264,7 @@ function validationChangeLines(
   const now = servedValidationEntries(validation);
   const { changed, removed } = validationChanges(read.validation.entries, now);
   const left = whole.slice(1);
-  // i18n-exempt: served to the reviewer crewmate in its handoff, stays English
+  // i18n-exempt: served to the reviewer helper in its handoff, stays English
   return [
     `Live-validation entries changed since state revision ${read.validation.stateRevision}, by id (the record is now at state revision ${validationStateRevision(validation)}, scenario revision ${validation.scenarioRevision}); every entry not named stands as you read it:`,
     ...changed.map(([key, entry]) => `- ${key}: ${JSON.stringify(entry)}`),

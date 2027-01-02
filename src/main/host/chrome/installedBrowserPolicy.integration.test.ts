@@ -15,8 +15,8 @@ import { readInstalledBrowserPolicy } from "./chromePolicy";
 import { findChrome } from "./findChrome";
 
 /**
- * Google Chrome's own managed policy in the crew's browser under
- * disableBuiltInBrowserEngine (INF-10824's goal; docs/task-browser.md,
+ * Google Chrome's own managed policy in the studio's browser under
+ * disableBuiltInBrowserEngine (an earlier task's goal; docs/task-browser.md,
  * "Under the organization's policy"), with a real policy file in
  * /etc/opt/chrome/policies/managed: a forced extension starts before the
  * first page, URLBlocklist refuses a page, DownloadRestrictions saves
@@ -259,7 +259,7 @@ async function openAsCore(
 
 const local = (path: string): string => `http://127.0.0.1:${site.port}${path}`;
 
-describe.skipIf(!chrome)("Google Chrome's own managed policy in the crew's browser", () => {
+describe.skipIf(!chrome)("Google Chrome's own managed policy in the studio's browser", () => {
   it("starts the extension the policy forces before the first page, and the blocklist refuses a page", async () => {
     writeChromePolicy({
       ExtensionInstallForcelist: [`${extension.id};${local("/update")}`],

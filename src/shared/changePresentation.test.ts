@@ -4,12 +4,12 @@ import {
   retainedPresentationMediaSchema,
 } from "./changePresentation";
 
-// INF-3814's direction B, which the captain chose (INF-3826): a crewmate answers,
+// Which the person chose: a helper answers,
 // for each After picture's final take, what a person using the view would call
 // wrong, and the story waits until no fault its change caused is left.
 const HEAD = "1".repeat(40);
 const BASE = "0".repeat(40);
-// The fault the captain named on a real merge card's After picture (INF-3796).
+// The fault the person named on a real merge card's After picture.
 const COVERED = "The Annotate button sits on the end of the next line of card text.";
 
 function draft(after: Record<string, unknown>) {
@@ -70,7 +70,7 @@ describe("an After picture's answer to what a person would call wrong", () => {
     ]);
   });
 
-  it("lets a fault from before the change or one the captain chose through", () => {
+  it("lets a fault from before the change or one the person chose through", () => {
     const faults = [
       { fault: "The toolbar icons sit one pixel low.", cause: "before-change" },
       { fault: "The button is narrower than the line, as the plan chose.", cause: "chosen" },
@@ -89,7 +89,7 @@ describe("an After picture's answer to what a person would call wrong", () => {
   });
 });
 
-describe("Before and After captureHead refusals print the values the app holds (INF-9094)", () => {
+describe("Before and After captureHead refusals print the values the app holds", () => {
   const OTHER = "2".repeat(40);
 
   it("prints view, picture, captureHead, base and applicability when Before captureHead differs from base", () => {

@@ -66,7 +66,7 @@ function source(path: string): string {
   );
 }
 
-// INF-10381 part 12: each one-sided native phrase must have a current, named reason in either direction.
+// Each one-sided native phrase must have a current, named reason in either direction.
 it("accounts for every generated phrase used on just one phone", () => {
   const iphone = nativeUsage(
     readFileSync(PHONE_MESSAGES_PATH, "utf8"),

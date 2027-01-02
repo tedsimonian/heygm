@@ -10,8 +10,8 @@ import { readCardSections } from "../runbooks/cardSections";
 import { filledSections, type RankedCardSection, unansweredAsk } from "./storySections";
 
 /**
- * INF-8259's approved plan: a merge card section is a title, a place and a
- * body, declared in a runbook's own files or written by the crewmate. The
+ * An approved plan: a merge card section is a title, a place and a
+ * body, declared in a runbook's own files or written by the helper. The
  * home fills a declared one once, when it saves the story. The rules, each
  * in one sentence:
  *
@@ -152,7 +152,7 @@ describe("a declared section filled when the story is saved", () => {
   });
 });
 
-describe("the crewmate's own section", () => {
+describe("the helper's own section", () => {
   it("is drawn under its title, its card kept as written and its pull request lines escaped", () => {
     const [section] = filledSections(
       [
@@ -204,10 +204,10 @@ describe("a section a runbook asks for", () => {
 });
 
 /**
- * INF-8259's approved plan, part 2: the Live validation section's data comes
- * from the host's validation record, never the crewmate. The rule, in one
+ * An approved plan, part 2: the Live validation section's data comes
+ * from the host's validation record, never the helper. The rule, in one
  * sentence: no story the home saves carries a section with the id of a host
- * record, whatever sections the crewmate gives and whichever runbook
+ * record, whatever sections the helper gives and whichever runbook
  * replaces that record's drawing. A property test over generated section
  * lists with a fixed seed, with a person's replacement of the Live
  * validation section on (tests/helpers/cardSectionRunbook.ts).
@@ -267,7 +267,7 @@ describe("a section the host draws from its record", () => {
     expect(refused).toBeLessThan(CASES);
   });
 
-  // INF-8259's approved plan, part 3: the crewmate keeps giving checked
+  // An approved plan, part 3: the helper keeps giving checked
   // facts and verification lines as the story's own fields.
   it("refuses the checked facts as a section, pointing to the story's own checked field", () => {
     expect(() => filledSections([{ id: "checked", data: { facts: [] } }], lookup)).toThrow(

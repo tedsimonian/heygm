@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicInteger
  * and the notice of a new card opens that card, where a wide window counts the card beside Home's pager instead.
  *
  * Data: the disposable test home's harbour task and the row moves fixture's tasks. Completion: each move reached the Mac
- * as the home's record of writes shows it, and the crewmate's report came back after the steer.
+ * as the home's record of writes shows it, and the helper's report came back after the steer.
  */
 @RunWith(AndroidJUnit4::class)
 class TalkTasksJourney : TalkJourney() {
@@ -80,7 +80,7 @@ class TalkTasksJourney : TalkJourney() {
         fact("Drop task sends the Mac's drop with what it asked about") {
             requireThat(dropped.any { write ->
                 val args = write.optJSONArray("args")
-                write.optString("channel") == "inf:task:run" && args != null && args.length() == 3 &&
+                write.optString("channel") == "gm:task:run" && args != null && args.length() == 3 &&
                     args.optString(0) == id && args.optString(1) == "drop-task"
             }, "No drop of $id among $dropped")
         }
@@ -89,7 +89,7 @@ class TalkTasksJourney : TalkJourney() {
         val start = requireVisible(By.res("row-start-phone-work"), "the harbour task's row Start, which can run")
         requireThat(control(start).isEnabled, "The row's Start that can run is dim")
         picture("task-row-start")
-        home("refuse-next-change", body = """{"channel":"inf:task:run","words":"$REFUSAL"}""")
+        home("refuse-next-change", body = """{"channel":"gm:task:run","words":"$REFUSAL"}""")
         tap(By.res("row-start-phone-work"))
         requireVisible(By.res("change-notice"), "the refusal's notice")
         requireVisible(By.text(REFUSAL), "the refusal's words")
@@ -99,7 +99,7 @@ class TalkTasksJourney : TalkJourney() {
         openMoves("phone-work")
         fact("The long press's Start runs where the row's does") { requireThat(moveEnabled("Start"), "The long press's Start is dim") }
         picture("task-moves-start")
-        home("refuse-next-change", body = """{"channel":"inf:task:run","words":"$REFUSAL"}""")
+        home("refuse-next-change", body = """{"channel":"gm:task:run","words":"$REFUSAL"}""")
         tap(move("Start"))
         requireVisible(By.res("change-notice"), "the refusal's notice after the long press's Start")
         fact("The long press's Start asks nothing, as the Mac's row does not") { requireAbsent(By.res("row-ask"), "The long press's Start asked") }
@@ -152,7 +152,7 @@ class TalkTasksJourney : TalkJourney() {
     }
 
     /**
-     * INF-16624: on run 51136300494 the tablet's stage drew frames of over 700 ms as a row's long press went down, the app
+     * On run 51136300494 the tablet's stage drew frames of over 700 ms as a row's long press went down, the app
      * read the press's lift before its long press timer ran and the row's moves never showed. The same order here: the
      * app's main thread is busy for STALL_MS as the down arrives, and the moves still show.
      */
@@ -308,7 +308,7 @@ class TalkTasksJourney : TalkJourney() {
         requireVisible(By.res("start-task"), "the record's Start")
         picture("task-before-start")
         // A start the computer still holds already reads Starting on the record.
-        home("hold-card-action", body = """{"channel":"inf:task:run"}""")
+        home("hold-card-action", body = """{"channel":"gm:task:run"}""")
         tap(By.res("start-task"))
         home("card-action-held")
         fact("A start shows at the tap, before the computer answers") {
@@ -321,17 +321,17 @@ class TalkTasksJourney : TalkJourney() {
         fact("The phone starts work on its Mac, never on the phone") {
             requireThat(started.has("executionDeviceId") && started.isNull("executionDeviceId"), "It ran on ${started.opt("executionDeviceId")}")
         }
-        requireThat(started.getJSONArray("cards").length() > 0, "talk-started answers once the crewmate's card is on the Mac's record")
-        requireVisible(By.res("record-tab-cards"), "the record's Cards tab, once the crewmate's card came")
-        recordTab("record-tab-crewmate", Direction.RIGHT)
-        requireVisible(By.res("crew-stop"), "Stop on the working crewmate's status line")
-        fact("The status line carries Stop, the Mac's word for Interrupt") { requireWords(By.res("crew-stop"), "Stop", "The crewmate's Stop") }
-        picture("crewmate-working")
-        tap(By.res("crew-stop"))
+        requireThat(started.getJSONArray("cards").length() > 0, "talk-started answers once the helper's card is on the Mac's record")
+        requireVisible(By.res("record-tab-cards"), "the record's Cards tab, once the helper's card came")
+        recordTab("record-tab-helper", Direction.RIGHT)
+        requireVisible(By.res("studio-stop"), "Stop on the working helper's status line")
+        fact("The status line carries Stop, the Mac's word for Interrupt") { requireWords(By.res("studio-stop"), "Stop", "The helper's Stop") }
+        picture("helper-working")
+        tap(By.res("studio-stop"))
         val interrupted = home("talk-interrupted")
-        fact("Stop interrupts the turn as the captain") {
-            requireThat(objects(interrupted.getJSONArray("events")).any { it.optString("kind") == "interrupted" && it.optString("actor") == "captain" },
-                "No interruption by the captain: $interrupted")
+        fact("Stop interrupts the turn as the person") {
+            requireThat(objects(interrupted.getJSONArray("events")).any { it.optString("kind") == "interrupted" && it.optString("actor") == "person" },
+                "No interruption by the person: $interrupted")
         }
         fact("Interrupt stops the turn and keeps it steerable") { requireThat(interrupted.optString("activity") == "idle", "Activity ${interrupted.optString("activity")}") }
         home("talk-resumable")
@@ -340,8 +340,8 @@ class TalkTasksJourney : TalkJourney() {
         requireVisible(By.res("continue-task"), "Continue in the record's bar")
         picture("task-interrupted")
         tap(By.res("continue-task"))
-        recordTab("record-tab-crewmate", Direction.RIGHT)
-        requireVisible(By.res("crew-stop"), "Stop once Continue ran the turn again", 20_000)
+        recordTab("record-tab-helper", Direction.RIGHT)
+        requireVisible(By.res("studio-stop"), "Stop once Continue ran the turn again", 20_000)
 
         val steer = fixture.getString("steer")
         choosePhoto(By.res("steer-photos"), "steer-photo-chip")
@@ -353,28 +353,28 @@ class TalkTasksJourney : TalkJourney() {
         // The fact above keeps its own failure; the steer still goes with a photo and its words, so the Mac's side is read.
         if (!exists(By.res("steer-photo-chip"))) choosePhoto(By.res("steer-photos"), "steer-photo-chip")
         if (wordsIn(device.findObject(By.res("steer-box"))) != steer) type(By.res("steer-box"), steer)
-        home("hold-card-action", body = """{"channel":"inf:task:steer"}""")
+        home("hold-card-action", body = """{"channel":"gm:task:steer"}""")
         tap(By.res("steer-task"))
         home("card-action-held")
         fact("A steer shows in the transcript at the tap, before the computer answers") {
-            requireVisible(By.res("crew-transcript").hasDescendant(By.text(steer)), "the steer's words in the transcript")
+            requireVisible(By.res("studio-transcript").hasDescendant(By.text(steer)), "the steer's words in the transcript")
         }
         fact("The steer box clears at the tap") { requireSoon("The steer box kept its words") { wordsIn(device.findObject(By.res("steer-box"))) != steer } }
         fact("The steer box lets go of its photo at the tap") { requireThat(count(By.res("steer-photo-chip")) == 0, "The steer box kept its photo") }
         picture("task-steer-at-tap")
         home("release-card-action")
         val steered = home("talk-steered")
-        fact("The crewmate's report came back after the steer") {
+        fact("The helper's report came back after the steer") {
             requireThat(steered.getJSONObject("task").optString("outcome") == fixture.getString("report"), "Outcome ${steered.getJSONObject("task").optString("outcome")}")
         }
         val all = writes(steered)
-        fact("Every move went as the captain") {
-            requireThat(all.all { it.optJSONObject("actor")?.optString("kind") == "captain" }, "A write went as someone else: $all")
+        fact("Every move went as the person") {
+            requireThat(all.all { it.optJSONObject("actor")?.optString("kind") == "person" }, "A write went as someone else: $all")
         }
         fact("Continue is the Mac's continue") {
-            requireThat(all.any { it.optString("channel") == "inf:task:run" && stringArgs(it)?.lastOrNull() == "continue-task" }, "No continue among $all")
+            requireThat(all.any { it.optString("channel") == "gm:task:run" && stringArgs(it)?.lastOrNull() == "continue-task" }, "No continue among $all")
         }
-        val steerWrite = all.lastOrNull { it.optString("channel") == "inf:task:steer" }
+        val steerWrite = all.lastOrNull { it.optString("channel") == "gm:task:steer" }
         requireThat(steerWrite != null, "No steer reached the Mac: $all")
         val args = steerWrite!!.getJSONArray("args")
         fact("The steer carries its words") { requireThat(args.optString(1) == steer, "The steer said ${args.optString(1)}") }
@@ -384,7 +384,7 @@ class TalkTasksJourney : TalkJourney() {
             requireThat(images!!.getJSONObject(0).optString("mimeType") == "image/jpeg", "The photo went as ${images.getJSONObject(0).optString("mimeType")}")
             requireThat(images.getJSONObject(0).optInt("bytes") > 0, "The photo went empty")
         }
-        picture("crewmate-steered")
+        picture("helper-steered")
         tap(By.res("record-back"))
     }
 

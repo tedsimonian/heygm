@@ -1,7 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import {
   SECRET_DEVICE_WORDS,
-  SECRETS_CREW_OFF_WORDS,
+  SECRETS_STUDIO_OFF_WORDS,
   type SecretAction,
   type SecretsView,
 } from "@shared/secrets";
@@ -13,10 +13,10 @@ import { ReadRound, windowReads } from "../plugins/reads/oneTime";
 import { SecretQuestion } from "./SecretQuestion";
 
 /**
- * Whether a paired phone approves secret uses (INF-1690 piece 4; docs/secrets.md,
+ * Whether a paired phone approves secret uses (docs/secrets.md,
  * "Remote decisions"): Settings -> Devices shows it as a switch on the phone's
  * own row. Turning it on asks the phone to offer its approval key, and the card
- * whose code the captain compares stays the one confirmation; turning it off
+ * whose code the person compares stays the one confirmation; turning it off
  * asks under the switch, the question that stops its approvals (docs/secrets.md,
  * "Asking in place"). A build without protected storage,
  * or storage that is not open, shows no switch.
@@ -55,9 +55,9 @@ function useOpenSecrets(): [SecretsView | null, (action: SecretAction) => void, 
   const [view, setView] = useState<SecretsView | null>(null);
   const read = useCallback(async (round = new ReadRound()) => {
     const secrets = window.heygm.secrets;
-    const offer = await round.ask("inf:secrets:shown", [], () => secrets.shown()).catch(() => null);
+    const offer = await round.ask("gm:secrets:shown", [], () => secrets.shown()).catch(() => null);
     if (!offer?.shown) return setView(null);
-    const next = await round.ask("inf:secrets:view", [], () => secrets.view()).catch(() => null);
+    const next = await round.ask("gm:secrets:view", [], () => secrets.view()).catch(() => null);
     setView(next?.availability === "available" ? next : null);
   }, []);
   useEffect(() => windowReads.follow(read), [read]);
@@ -132,7 +132,7 @@ export function PhoneApprovals({ paired, name }: { paired: string; name: string 
   return (
     <span
       ref={wrapper}
-      className="fm-devices-approvals"
+      className="gm-devices-approvals"
       data-phone-approvals={approval.state}
       {...(approval.state === "waiting" && approval.needs
         ? { "data-phone-approvals-needs": approval.needs }
@@ -149,7 +149,7 @@ export function PhoneApprovals({ paired, name }: { paired: string; name: string 
             ? { note: m.settingsSecretsOnlyThere({ mac: there }) }
             : confirms
               ? {}
-              : { note: SECRETS_CREW_OFF_WORDS.note })}
+              : { note: SECRETS_STUDIO_OFF_WORDS.note })}
         onChange={() =>
           act(
             approval.state === "on"
@@ -161,7 +161,7 @@ export function PhoneApprovals({ paired, name }: { paired: string; name: string 
         }
       />
       {line && (
-        <span className="fm-devices-summary" role="status">
+        <span className="gm-devices-summary" role="status">
           {line}
         </span>
       )}

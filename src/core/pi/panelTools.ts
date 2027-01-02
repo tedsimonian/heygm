@@ -2,20 +2,20 @@ import { Type } from "typebox";
 import { appTool } from "../axi/appToolWords";
 import { mountLine } from "../personal/panelMounts";
 import type { PanelCaptureResult, PanelPlaceResult } from "../personal/personalExtensions";
-import { callWithSignal, crewmateTool } from "../session/tools";
+import { callWithSignal, helperTool } from "../session/tools";
 
 /**
- * The live-build crewmate's three checks (talk-to-personalize Step 4, design
+ * The live-build helper's three checks (talk-to-personalize Step 4, design
  * section 6 layers 5 and 6; docs/personal-panels.md "Placed on the rail"):
  * `lint_panel` reads the extension's files and answers with the adherence
  * findings and the compiler's verdict; `place_panel` puts the version being
- * built on the captain's own rail and answers with what the window did
+ * built on the person's own rail and answers with what the window did
  * with it; `capture_panel` screenshots the panel in both themes at rail
  * width and hands the pictures back. All three are handed only to a
- * crewmate on the personal workspace, whichever backend runs it. Each is
- * one entry of the crewmate tool spec (`../session/tools.ts`), so the
+ * helper on the personal workspace, whichever backend runs it. Each is
+ * one entry of the helper tool spec (`../session/tools.ts`), so the
  * Claude client's tool server serves the same names and descriptions.
- * None writes anything the crewmate did not: the lint rewrites nothing, the
+ * None writes anything the helper did not: the lint rewrites nothing, the
  * placing commits nothing, the capture changes nothing but a file under
  * the task's own directory.
  */
@@ -51,7 +51,7 @@ export function renderCaptureText(result: PanelCaptureResult): string {
     result.photographed === "draft"
       ? `This is your version of "${result.id}", drawn out of sight: the user's rail does not show it yet. ${appTool("place_panel")} puts it there; capture again then to see it docked.`
       : `This is "${result.id}" docked on the user's rail, as they see it.`;
-  // A drawn panel goes unsaid, unless the captain cannot see its rail now.
+  // A drawn panel goes unsaid, unless the person cannot see its rail now.
   const window =
     result.window && (result.window.state !== "drawn" || result.window.away)
       ? [`The window says it is ${mountLine(result.window)}.`]
@@ -82,7 +82,7 @@ export function renderPlaceText(result: PanelPlaceResult): string {
     .join("\n");
 }
 
-export const LINT_PANEL_TOOL = crewmateTool({
+export const LINT_PANEL_TOOL = helperTool({
   name: LINT_PANEL_TOOL_NAME,
   label: "Lint panel",
   description: LINT_PANEL_TOOL_DESCRIPTION,
@@ -100,7 +100,7 @@ export const LINT_PANEL_TOOL = crewmateTool({
 });
 
 export function placePanelToolFor() {
-  return crewmateTool({
+  return helperTool({
     name: PLACE_PANEL_TOOL_NAME,
     label: "Place panel",
     description: PLACE_PANEL_TOOL_DESCRIPTION,
@@ -121,7 +121,7 @@ export function placePanelToolFor() {
 
 /** A capture's images ride beside its text, on either runtime. */
 export function capturePanelToolFor() {
-  return crewmateTool({
+  return helperTool({
     name: CAPTURE_PANEL_TOOL_NAME,
     label: "Capture panel",
     description: CAPTURE_PANEL_TOOL_DESCRIPTION,

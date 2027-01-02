@@ -2,7 +2,7 @@ import { COMPUTER, PLACE_SAID } from "@shared/deviceNames";
 import { said, saidPart } from "@shared/i18n/said";
 import { PERSONAL_READ_FIELD, type PersonalRead, personalReadOf } from "@shared/personalSet";
 import { LOCAL_MACHINE_ID } from "../session/session";
-import type { CrewCore } from "./crewCore";
+import type { StudioCore } from "./studioCore";
 
 /**
  * Names on the timeline the version of the home's personal instructions
@@ -12,7 +12,7 @@ import type { CrewCore } from "./crewCore";
  * skills out, so the version named is of the set the session read.
  */
 export async function notePersonalRead(
-  core: Pick<CrewCore, "options">,
+  core: Pick<StudioCore, "options">,
   taskId: string,
   machine: string,
   withPlugins: boolean,
@@ -30,9 +30,11 @@ export async function notePersonalRead(
   const read: PersonalRead = computer ? { ...version, computer } : { ...version, home: true };
   core.options.tasks.note(
     taskId,
-    said("recordNoteCrewPersonalRead", {
+    said("recordNoteStudioPersonalRead", {
       version: version.version.slice(0, 12),
-      computer: there ? (there.name ?? saidPart("recordNoteCrewAnotherComputer")) : PLACE_SAID.this,
+      computer: there
+        ? (there.name ?? saidPart("recordNoteStudioAnotherComputer"))
+        : PLACE_SAID.this,
     }),
     { news: false, data: { [PERSONAL_READ_FIELD]: read } },
   );

@@ -9,7 +9,7 @@ import {
   overlayShape,
 } from "./cardOverlay";
 
-// Intent: INF-7063's plan - "Draw just the stack: a 560-point card, 24 points
+// Intent: A plan - "Draw just the stack: a 560-point card, 24 points
 // from the trailing edge"; a summon key no game's movement or a field presses;
 // "Keep the peeks, pager, replies, fields, thread and host choices", and no key
 // that reaches past the card.
@@ -33,9 +33,9 @@ describe("overlayBounds", () => {
   const display = { x: 0, y: 25, width: 1512, height: 920 };
 
   it("takes half the screen, never less than a regular card at the Size setting, nor more than the screen", () => {
-    // INF-7215's plan, the captain's pick "Half": a 27-inch 2560-point display,
+    // A plan, the person's pick "Half": a 27-inch 2560-point display,
     // a 16-inch MacBook Pro's 1728 and a 13-inch MacBook Air's 1470, at each
-    // Size the captain may pick; 592 x zoom is a 560-point card and its air.
+    // Size the person may pick; 592 x zoom is a 560-point card and its air.
     const widths: [number, number, number][] = [
       [2560, 1, 1280],
       [2560, 1.1, 1280],
@@ -91,19 +91,19 @@ describe("overlayRunsCommand", () => {
     expect(overlayRunsCommand("commands.search")).toBe(false);
   });
 
-  // Intent: the captain on the floating card window's view switch - "over there it should be
+  // Intent: the person on the floating card window's view switch - "over there it should be
   // always the card stack view, with no alternatives".
   it("runs no key that turns the stack to the list", () => {
     expect(overlayRunsCommand("cards.view")).toBe(false);
   });
 
-  // Intent: INF-7222's plan, piece 2 - "⌘L, the window's Go to the main message, goes to the box".
+  // Intent: A plan, piece 2 - "⌘L, the window's Go to the main message, goes to the box".
   it("runs Go to the main message, which reaches the overlay's message box", () => {
     expect(overlayRunsCommand("focus.main-message")).toBe(true);
   });
 });
 
-// Intent: INF-7335's approved plan, change 1 - on Windows "the panel takes clicks only on
+// Intent: An approved plan, change 1 - on Windows "the panel takes clicks only on
 // rectangles the page reports (setShape)", so a click beside the card reaches the game.
 describe("overlayShape", () => {
   const panel = { width: 960, height: 1040 };

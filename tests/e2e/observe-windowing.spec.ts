@@ -23,7 +23,7 @@ function transcript(count: number) {
     .join("\n");
 }
 
-test("Observe reaches every row of a long history and crew, and never lists the retired session, even with its file kept", async () => {
+test("Observe reaches every row of a long history and studio, and never lists the retired session, even with its file kept", async () => {
   const userDataDir = scratchDir("heygm-observe-scale-");
   const file = join(userDataDir, "main.jsonl");
   const retired = join(userDataDir, "supervision.jsonl");
@@ -33,12 +33,12 @@ test("Observe reaches every row of a long history and crew, and never lists the 
   seedTranscript(retired, observeTranscriptEntries(1), false);
   const db = openDatabase(userDataDir);
   const settings = new SettingsStore(db);
-  settings.setFirstmateSessionFile(file);
+  settings.setGmSessionFile(file);
   settings.setSupervisionSessionFile(retired);
   const tasks = new TaskService({ db, strict: true });
   for (let i = 0; i < 280; i++) {
     seedTask(tasks, {
-      id: `crew-${i}`,
+      id: `studio-${i}`,
       title: `Helper record ${i}`,
       status: "cancelled",
       createdAt: 1_790_000_000_000 + i,
@@ -86,11 +86,11 @@ test("Observe reaches every row of a long history and crew, and never lists the 
     });
     await expect(scroller.getByText(observeTranscriptRow(rows - 1))).toBeInViewport();
 
-    // The last crew row remains reachable and selectable.
+    // The last studio row remains reachable and selectable.
     await list.evaluate((el) => {
       el.scrollTop = el.scrollHeight;
     });
-    const oldest = frame.locator('[data-observe-session="crew-0"]');
+    const oldest = frame.locator('[data-observe-session="studio-0"]');
     await expect(oldest).toBeVisible();
     await oldest.dispatchEvent("click");
     await expect(frame.locator("[data-observe-detail-header]")).toContainText("Helper record 0");

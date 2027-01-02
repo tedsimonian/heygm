@@ -1,14 +1,14 @@
 import { type Scenario, settleNeedle } from "../mockProvider";
-import { findCrewTaskId } from "../providerRequest";
+import { findStudioTaskId } from "../providerRequest";
 
 /**
  * Escalation (intelligence-bucket routing S4). "not good enough, escalate
- * the task <title>" is the captain turn Q2 requires: the mock Firstmate
+ * the task <title>" is the person turn Q2 requires: the mock GM
  * spawns again with `escalate_from` naming that task. The blocked-report
- * pair is the other half - a crewmate briefed with "report that you are
+ * pair is the other half - a helper briefed with "report that you are
  * blocked" ends its turn with a report that says so, and the whose-turn
- * rule hands it to the Firstmate as an [fm-op] because the crewmate has
- * stopped; the mock Firstmate then tries the same `escalate_from` off that
+ * rule hands it to the GM as an [gm-op] because the helper has
+ * stopped; the mock GM then tries the same `escalate_from` off that
  * wake, which the tool boundary must refuse.
  */
 export const ESCALATE_PROMPT_MARKER = "not good enough, escalate the task ";
@@ -22,18 +22,18 @@ const BLOCKED_REPORT_NEEDLE = "I cannot get the meter to reset";
 
 export const routingEscalation: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (isFirstmate && wantsStream) {
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (isGm && wantsStream) {
       if (!hasToolResults && latestUserTail.includes(ESCALATE_PROMPT_MARKER)) {
-        // The captain rejected a result in words: a regular spawn with
-        // escalate_from, never a new tool (the captain's second-pass call).
+        // The person rejected a result in words: a regular spawn with
+        // escalate_from, never a new tool (the person's second-pass call).
         const needle = settleNeedle(latestUserTail, ESCALATE_PROMPT_MARKER);
         const taskId =
-          findCrewTaskId(latestUserTail, needle) ?? findCrewTaskId(body, needle) ?? "missing";
+          findStudioTaskId(latestUserTail, needle) ?? findStudioTaskId(body, needle) ?? "missing";
         return {
           calls: [
             {
-              name: "spawn_crewmate",
+              name: "spawn_helper",
               args: {
                 title: needle,
                 goal: `Complete the task "${needle}" properly this time.`,
@@ -45,20 +45,20 @@ export const routingEscalation: Scenario =
         };
       }
     }
-    if (isFirstmate && wantsStream) {
+    if (isGm && wantsStream) {
       if (!hasToolResults && latestUserTail.includes(BLOCKED_REPORT_NEEDLE)) {
-        // The wrong trigger on purpose: a crewmate's own "I am blocked",
-        // reaching the Firstmate as an [fm-op] because the whose-turn
+        // The wrong trigger on purpose: a helper's own "I am blocked",
+        // reaching the GM as an [gm-op] because the whose-turn
         // rule found it stopped. The tool boundary refuses it.
         const taskId =
-          findCrewTaskId(body, BLOCKED_REPORT_PROMPT_MARKER) ??
+          findStudioTaskId(body, BLOCKED_REPORT_PROMPT_MARKER) ??
           latestUserTail.match(/reported on task ([\w-]+)/)?.[1] ??
           latestUserTail.match(/\(task ([\w-]+)\)/)?.[1] ??
           "missing";
         return {
           calls: [
             {
-              name: "spawn_crewmate",
+              name: "spawn_helper",
               args: {
                 title: "Stronger meter attempt",
                 goal: "The meter resets.",
@@ -70,11 +70,11 @@ export const routingEscalation: Scenario =
         };
       }
     }
-    // A crewmate that reports it is blocked (S4, O2): its own account of
+    // A helper that reports it is blocked (S4, O2): its own account of
     // itself is never an escalation trigger, so the report carries the
-    // triage marker and reaches the Firstmate as an [fm-op].
+    // triage marker and reaches the GM as an [gm-op].
     if (
-      !isFirstmate &&
+      !isGm &&
       latestUserTail.includes(BLOCKED_REPORT_PROMPT_MARKER) &&
       !hasToolResults &&
       wantsStream

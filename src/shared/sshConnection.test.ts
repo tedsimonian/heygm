@@ -4,7 +4,7 @@ import { sshConnectionWords } from "./sshConnection";
 /**
  * After the five-minute fallback Devices says out of reach on the right, and
  * a computer that never connected keeps "connecting using SSH…" on its line
- * while the retries slow (INF-49); one that connected before says reconnecting.
+ * while the retries slow; one that connected before says reconnecting.
  */
 describe("a computer's SSH line after connecting timed out", () => {
   const mini = { name: "Mac mini", user: "sam", onThisMac: false };

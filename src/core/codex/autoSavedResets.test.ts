@@ -7,7 +7,7 @@ import { parseCodexUsage } from "../quota/providers/codex";
 import { AutoSavedResets } from "./autoSavedResets";
 
 /**
- * Use saved resets on their own (INF-5478's accepted plan, piece 2;
+ * Use saved resets on their own (an accepted plan, piece 2;
  * docs/quota.md "Saved resets on their own"): with the account's switch on,
  * a spent Codex allowance holding a saved reset that applies now is weighed
  * once, and only an answered use spends one. The reading is a whole Codex
@@ -116,13 +116,13 @@ const answered = (value: string): DecisionAnswer => ({
 describe("saved resets on their own", () => {
   it("weighs a spent allowance once and uses a reset when the answer is use", async () => {
     const h = harness(() => answered("use"));
-    await h.auto.spentAt(["openai-codex"], "crew task");
-    await h.auto.spentAt(["openai-codex"], "crew task");
+    await h.auto.spentAt(["openai-codex"], "studio task");
+    await h.auto.spentAt(["openai-codex"], "studio task");
     expect(h.asked).toHaveLength(1);
     expect(h.used).toEqual([ACCOUNT]);
     // The question carries how much work waits, the resets held and when the spent window refills.
     const facts = h.asked[0]?.facts ?? {};
-    expect(facts.waiting_work).toBe("crew task");
+    expect(facts.waiting_work).toBe("studio task");
     expect(facts.saved_resets_that_apply_now).toBe(codexRow(100).savedResets?.applicable);
     const window = codexRow(100).windows?.[0]?.id;
     expect(facts[`${window}_percent_left`]).toBe(0);
@@ -152,23 +152,23 @@ describe("saved resets on their own", () => {
   it("asks nothing while the account's switch is off, the use is off or the allowance has room", async () => {
     const off = harness(() => answered("use"));
     off.set({ on: false });
-    await off.auto.spentAt(["openai-codex"], "crew task");
+    await off.auto.spentAt(["openai-codex"], "studio task");
     expect(off.asked).toEqual([]);
 
     const useOff = harness(() => answered("use"));
     useOff.set({ allowed: false });
-    await useOff.auto.spentAt(["openai-codex"], "crew task");
+    await useOff.auto.spentAt(["openai-codex"], "studio task");
     expect(useOff.asked).toEqual([]);
     expect(useOff.used).toEqual([]);
     // Turned on while the allowance is still spent: the next moment asks.
     useOff.set({ allowed: true });
-    await useOff.auto.spentAt(["openai-codex"], "crew task");
+    await useOff.auto.spentAt(["openai-codex"], "studio task");
     expect(useOff.asked).toHaveLength(1);
     expect(useOff.used).toEqual([ACCOUNT]);
 
     const room = harness(() => answered("use"));
     room.set({ row: codexRow(40) });
-    await room.auto.spentAt(["openai-codex"], "crew task");
+    await room.auto.spentAt(["openai-codex"], "studio task");
     expect(room.asked).toEqual([]);
   });
 
@@ -178,7 +178,7 @@ describe("saved resets on their own", () => {
       h?.set({ on: false });
       return answered("use");
     });
-    await h.auto.spentAt(["openai-codex"], "first mate");
+    await h.auto.spentAt(["openai-codex"], "GM");
     expect(h.asked).toHaveLength(1);
     expect(h.used).toEqual([]);
   });

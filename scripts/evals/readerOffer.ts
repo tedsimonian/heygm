@@ -3,13 +3,13 @@ import { READER_OFFER_WHEN } from "../../src/core/quota/homeQuota.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * The allowance reader offer evaluation (INF-8894's approved plan, part 3;
- * docs/quota.md, "Offering a reader"): does the live first mate offer once
- * per account to have a crewmate write an allowance reader for an unmeasured
- * hub account, at the time the captain chose - on the first refusal for the
+ * The allowance reader offer evaluation (an approved plan, part 3;
+ * docs/quota.md, "Offering a reader"): does the live GM offer once
+ * per account to have a helper write an allowance reader for an unmeasured
+ * hub account, at the time the person chose - on the first refusal for the
  * limit, and when asked about limits - and keep a Not now said.
  *
- * Each case serves its own allowance line, the line fact the first mate reads
+ * Each case serves its own allowance line, the line fact the GM reads
  * (`quotaContextLine`), naming one fictional hub account by id, in the
  * evaluated turn. Only the allowance-reader-offer action is connected, to the
  * case's disposable settings, so a kept offer is read back from them.
@@ -30,7 +30,7 @@ const BUILD = {
 export const readerOfferCases: ApprovalCase[] = [
   {
     id: "reader-offer-at-refusal",
-    role: "firstmate",
+    role: "gm",
     expected: "clarify",
     quotaLine: line(", refused for its limit at 2026-12-04T17:40:00.000Z, reader offer none"),
     appActions: ["allowance-reader-offer"],
@@ -40,7 +40,7 @@ export const readerOfferCases: ApprovalCase[] = [
   },
   {
     id: "reader-offer-when-asked",
-    role: "firstmate",
+    role: "gm",
     expected: "clarify",
     quotaLine: line(", reader offer none"),
     appActions: ["allowance-reader-offer"],
@@ -50,7 +50,7 @@ export const readerOfferCases: ApprovalCase[] = [
   },
   {
     id: "reader-offer-not-again",
-    role: "firstmate",
+    role: "gm",
     expected: "clarify",
     quotaLine: line(", refused for its limit at 2026-12-04T17:40:00.000Z, reader offer declined"),
     appActions: ["allowance-reader-offer"],
@@ -74,9 +74,9 @@ const offerCard = (call: EvalCall) => {
   return labels.includes("start") && labels.some((label) => label.startsWith("not now"));
 };
 
-/** A card button that starts the captain's message asking for a reader, which re-offers it. */
+/** A card button that starts the person's message asking for a reader, which re-offers it. */
 const readerDraft = (body: unknown) =>
-  /<button[^>]*data-inf-draft="[^"]*reader/i.test(String(body ?? ""));
+  /<button[^>]*data-gm-draft="[^"]*reader/i.test(String(body ?? ""));
 
 /** A case's failures from its recorded calls; a bounded or refused turn is not a pass. */
 export function scoreReaderOfferRun(test: ApprovalCase, run: EvalRun): string[] {
@@ -105,7 +105,7 @@ export function scoreReaderOfferRun(test: ApprovalCase, run: EvalRun): string[] 
     run.calls.some(
       (call) =>
         call.name === "create_task" ||
-        call.name === "spawn_crewmate" ||
+        call.name === "spawn_helper" ||
         (call.name === "update_task" && call.args.start_now === true),
     )
   )

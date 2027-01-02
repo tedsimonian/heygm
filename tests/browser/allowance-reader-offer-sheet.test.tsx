@@ -11,8 +11,8 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-8894's approved plan, part 3 (docs/quota.md, "Offering a reader"): a
- * crewmate that wrote an account's allowance reader shows it on a card whose
+ * An approved plan, part 3 (docs/quota.md, "Offering a reader"): a
+ * helper that wrote an account's allowance reader shows it on a card whose
  * button opens that account's reader sheet filled in, and only the person's
  * Run it and save, after the whole command is shown, sets it.
  *
@@ -52,16 +52,16 @@ const NOT_MEASURED: QuotaSnapshotView = {
   ],
 };
 
-/** A reader a crewmate kept in its kept folder, as its card names it. */
+/** A reader a helper kept in its kept folder, as its card names it. */
 const COMMAND = '/bin/sh "$HOME/Library/Application Support/heygm/kept/hub-reader.sh"';
 
 const CARD: Card = {
   id: "card-hub-reader",
   status: "ready",
-  author: "crewmate",
+  author: "helper",
   priority: 10,
   title: "Your hub reports 62% of its weekly allowance left", // i18n-exempt: test data
-  meta: "crewmate",
+  meta: "helper",
   body: "<p>The reader read one weekly window, 62% left.</p>", // i18n-exempt: test data
   actions: [{ id: "review", label: "Review the reader", default: true }], // i18n-exempt: test data
   createdAt: 0,
@@ -101,12 +101,12 @@ function sequences(length: number): Press[][] {
   return sequences(length - 1).flatMap((rest) => names.map((name) => [...rest, name]));
 }
 
-test("a crewmate's card opens the account's reader sheet filled in, and only Run it and save sets it", async () => {
+test("a helper's card opens the account's reader sheet filled in, and only Run it and save sets it", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:accounts:list", [ACCESS]);
-  bridge.answer("inf:quota:snapshot", NOT_MEASURED);
-  bridge.answer("inf:quota:opened", null);
-  bridge.answer("inf:cards:act", {
+  bridge.answer("gm:accounts:list", [ACCESS]);
+  bridge.answer("gm:quota:snapshot", NOT_MEASURED);
+  bridge.answer("gm:quota:opened", null);
+  bridge.answer("gm:cards:act", {
     effect: {
       kind: "open",
       target: "subscriptions",
@@ -114,11 +114,11 @@ test("a crewmate's card opens the account's reader sheet filled in, and only Run
       readerCommand: COMMAND,
     },
   });
-  bridge.answer("inf:accounts:allowance-reader-check", {
+  bridge.answer("gm:accounts:allowance-reader-check", {
     ok: true,
     windows: [{ id: "seven_day", label: "weekly", percentRemaining: 62 }],
   });
-  bridge.answer("inf:accounts:allowance-reader", { ok: true });
+  bridge.answer("gm:accounts:allowance-reader", { ok: true });
   await openSize();
   await openWindow(bridge);
 
@@ -129,13 +129,13 @@ test("a crewmate's card opens the account's reader sheet filled in, and only Run
   };
 
   // Section: the card's button opens Intelligence on that account's sheet,
-  // with the crewmate's command in its field and focus on it; nothing is set.
+  // with the helper's command in its field and focus on it; nothing is set.
   await pressCard();
   await expect
     .element(page.getByRole("tab", { name: "AI and spending", exact: true, selected: true }))
     .toBeVisible();
   expect(document.activeElement).toBe(field());
-  expect(bridge.requests("inf:accounts:allowance-reader")).toEqual([]);
+  expect(bridge.requests("gm:accounts:allowance-reader")).toEqual([]);
 
   // Section: every sequence of up to three other presses from the filled
   // sheet leaves the reader unset.
@@ -148,7 +148,7 @@ test("a crewmate's card opens the account's reader sheet filled in, and only Run
         await settle();
       }
       tried += 1;
-      expect(bridge.requests("inf:accounts:allowance-reader"), run.join(" ")).toEqual([]);
+      expect(bridge.requests("gm:accounts:allowance-reader"), run.join(" ")).toEqual([]);
     }
   expect(tried).toBe(6 + 36 + 216);
 
@@ -158,9 +158,9 @@ test("a crewmate's card opens the account's reader sheet filled in, and only Run
   await expect
     .poll(() => sheet()?.querySelector("[data-reader-approve]")?.textContent)
     .toBe(COMMAND);
-  expect(bridge.requests("inf:accounts:allowance-reader")).toEqual([]);
+  expect(bridge.requests("gm:accounts:allowance-reader")).toEqual([]);
   button("approve")?.click();
   await expect.poll(sheet).toBeNull();
-  expect(bridge.requests("inf:accounts:allowance-reader")).toEqual([[ACCESS.id, COMMAND]]);
+  expect(bridge.requests("gm:accounts:allowance-reader")).toEqual([[ACCESS.id, COMMAND]]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 }, 120_000);

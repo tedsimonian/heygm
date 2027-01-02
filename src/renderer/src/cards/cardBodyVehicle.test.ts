@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { oversizedMergeCardBody } from "../../../../tests/fixtures/oversized-card/mergeCard";
 import { cardBodyMarkup, cardBodyVehicle } from "./prototypeSrcdoc";
 
-// INF-3887's plan, approved by the captain: a scripted body too large for its
+// A plan, approved by the person: a scripted body too large for its
 // mount opens with its words under one line saying its drawings are off,
 // rather than "could not be opened" with a Retry that sends it again.
 describe("cardBodyVehicle", () => {

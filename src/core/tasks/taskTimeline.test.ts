@@ -16,19 +16,19 @@ import { taskCardRowsWithHolds } from "../storage/cardHolds";
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { timelineEventIdentity } from "../storage/taskEventStore";
-import { CrewActions } from "./crewActions";
 import { seedTask } from "./seedTask";
+import { StudioActions } from "./studioActions";
 import { TaskProtocol } from "./taskProtocol";
 import { TaskService } from "./taskService";
 import { EVENT_CONTENT, OBSERVATION_CONTENT, TaskTimeline } from "./taskTimeline";
 
-// INF-1296 piece 1 (plan B, "Approve and build"): one versioned entry
+// An earlier task (plan B, "Approve and build"): one versioned entry
 // schema and one read-only reader over a task's events, card evidence and
-// threads, and its crewmate's actions - explicit aliases only, a stable
+// threads, and its helper's actions - explicit aliases only, a stable
 // order and paging, and exact expansion - so moving the records later
 // leaves what an existing user's task shows unchanged.
 
-// Counts each card body the reader turns into words (INF-3909); the words are the real ones.
+// Counts each card body the reader turns into words; the words are the real ones.
 const bodiesRead = vi.hoisted(() => ({ count: 0 }));
 vi.mock("@shared/cardWords", async (actual) => {
   const real = await actual<typeof import("@shared/cardWords")>();
@@ -68,18 +68,18 @@ function setup(clock: "ticks" | "still" = "ticks") {
     now,
     tasks,
     cardStore,
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     broadcastThread: () => {},
   });
   const root = scratchDir("heygm-task-timeline-");
   const sessionsOf = (taskId: string) => join(root, taskId, "sessions");
-  const actions = new CrewActions({
+  const actions = new StudioActions({
     recordDirOf: sessionsOf,
     appTools: new Set(["report", "note_progress", "emit_card"]),
   });
@@ -122,9 +122,9 @@ function history(world: ReturnType<typeof setup>) {
   });
   tasks.recordBrief("rerun", ["Goal: The practice release passes."]);
   tasks.noteProgress("rerun", "The rerun failed on a different journey; reading its log.");
-  const id = cards.emitCrewmateCard("rerun", decision, "Rerun", "GPT-6 Sol");
-  cards.addMessage(id, "captain", "does the flush cover windows too?");
-  cards.addMessage(id, "crewmate", "Yes: the flush runs on every platform.");
+  const id = cards.emitHelperCard("rerun", decision, "Rerun", "GPT-6 Sol");
+  cards.addMessage(id, "person", "does the flush cover windows too?");
+  cards.addMessage(id, "helper", "Yes: the flush runs on every platform.");
   cards.resolve(cards.get(id) as Card, "flush", "flush");
   tasks.turns.recordReport("rerun", {
     text: "The Mac check passes with the queue flush. I kept it and removed the retry.",
@@ -136,7 +136,7 @@ function history(world: ReturnType<typeof setup>) {
 
 const RANK = ["task-event", "card-observation", "card-message", "session-action"];
 
-describe("the unified task timeline (INF-1296 piece 1)", () => {
+describe("the unified task timeline", () => {
   it("maps every event and card observation kind to a content kind the schema knows", () => {
     for (const kind of [...Object.values(EVENT_CONTENT), ...Object.values(OBSERVATION_CONTENT)])
       expect(TIMELINE_CONTENT_KINDS).toContain(kind);
@@ -168,7 +168,7 @@ describe("the unified task timeline (INF-1296 piece 1)", () => {
     const receipt = entries.find((entry) => entry.id === `card-observation:${choice?.id}`);
     expect(receipt).toMatchObject({
       content: { kind: "card-choice" },
-      actor: { kind: "captain" },
+      actor: { kind: "person" },
       summary: '"Which fix should I keep?": Await the queue flush',
       aliases: [timelineEventIdentity(resolved!), `task-event:${resolved?.id}`],
     });
@@ -178,8 +178,8 @@ describe("the unified task timeline (INF-1296 piece 1)", () => {
     const offer = world.cardStore.observations(cardId).find((o) => o.kind === "offer");
     const lines = entries.filter((entry) => entry.content.kind === "card-message");
     expect(lines.map((entry) => [entry.actor?.kind, entry.summary])).toEqual([
-      ["captain", "does the flush cover windows too?"],
-      ["crewmate", "Yes: the flush runs on every platform."],
+      ["person", "does the flush cover windows too?"],
+      ["helper", "Yes: the flush runs on every platform."],
     ]);
     for (const line of lines) {
       expect(line.aliases).toHaveLength(1);
@@ -207,7 +207,7 @@ describe("the unified task timeline (INF-1296 piece 1)", () => {
   it("keeps a choice an older release recorded without naming its evidence visible from both owners", () => {
     const world = setup();
     const cardId = history(world);
-    // What a release before INF-1296 piece 1 wrote: no alias on the event.
+    // What a release before an earlier task wrote: no alias on the event.
     world.db
       .prepare(
         "UPDATE task_events SET data_json = json_remove(data_json, '$.observation') WHERE kind = 'card_resolved'",
@@ -231,7 +231,7 @@ describe("the unified task timeline (INF-1296 piece 1)", () => {
     const first = world.timeline.read("rerun", { limit: 4 });
     expect(first.entries).toEqual(whole.slice(0, 4));
     world.tasks.noteProgress("rerun", "Watching the next scheduled run.");
-    world.cards.addMessage(cardId, "captain", "thanks");
+    world.cards.addMessage(cardId, "person", "thanks");
     const read = [...first.entries];
     let cursor = first.cursor;
     while (cursor) {
@@ -252,9 +252,9 @@ describe("the unified task timeline (INF-1296 piece 1)", () => {
     const offerEntry = world.timeline
       .entries("rerun")
       .find((entry) => entry.content.kind === "card-offer");
-    // The crewmate revises the card afterwards, as a note since the captain
-    // chose on it (INF-1389 friction 1); the offer it showed is unchanged.
-    const revised = world.cards.emitCrewmateCard(
+    // The helper revises the card afterwards, as a note since the person
+    // chose on it; the offer it showed is unchanged.
+    const revised = world.cards.emitHelperCard(
       "rerun",
       { ...decision, actions: [], body: "<p>Revised after the windows run.</p>" },
       "Rerun",
@@ -327,7 +327,7 @@ describe("the unified task timeline (INF-1296 piece 1)", () => {
     expect(world.timeline.entries("rerun")).toEqual(entries);
   });
 
-  it("reads each card's words from its body once, however often the record is opened (INF-3909)", () => {
+  it("reads each card's words from its body once, however often the record is opened", () => {
     const world = setup();
     history(world);
     const words = (reading: { text?: string | null }) => reading.text;
@@ -347,7 +347,7 @@ describe("the unified task timeline (INF-1296 piece 1)", () => {
     expect(offers().map(words)).toEqual(first.map(words));
     expect(bodiesRead.count - before).toBe(1);
     // A new card is read once; the earlier one is not read again.
-    world.cards.emitCrewmateCard(
+    world.cards.emitHelperCard(
       "rerun",
       { ...decision, id: "which-check", title: "Which check next?", body: "<p>Linux next.</p>" },
       "Rerun",
@@ -365,8 +365,8 @@ describe("the unified task timeline (INF-1296 piece 1)", () => {
     const world = setup();
     history(world);
     seedTask(world.tasks, { id: "followup", title: "Flaky meter test", status: "queued" });
-    world.tasks.graph.link("followup", "rerun", "discovered-from", "crewmate");
-    world.tasks.close("followup", { status: "dropped", reason: "cancelled", actor: "captain" });
+    world.tasks.graph.link("followup", "rerun", "discovered-from", "helper");
+    world.tasks.close("followup", { status: "dropped", reason: "cancelled", actor: "person" });
     const concerned = world.timeline
       .entries("rerun")
       .filter((entry) => entry.links.some((link) => link.rel === "concern"));
@@ -378,7 +378,7 @@ describe("the unified task timeline (INF-1296 piece 1)", () => {
   });
 });
 
-it("keeps exact raw brief, conversation and script contents beneath the captain-approved plain reading", () => {
+it("keeps exact raw brief, conversation and script contents beneath the person-approved plain reading", () => {
   const world = setup();
   seedTask(world.tasks, {
     id: "plain",
@@ -386,7 +386,7 @@ it("keeps exact raw brief, conversation and script contents beneath the captain-
     status: "idle",
     intent: { goal: "The practice release passes.", userWords: "check the practice release" },
   });
-  world.tasks.updateFields("plain", { goal: "The Mac and Linux checks pass." }, "captain");
+  world.tasks.updateFields("plain", { goal: "The Mac and Linux checks pass." }, "person");
   const revision = world.timeline
     .sources("plain")
     .find((source) => source.record?.source === "task-event" && source.record.specification);
@@ -430,7 +430,7 @@ it("keeps exact raw brief, conversation and script contents beneath the captain-
   ]);
   expect(observed[0]?.details).toContain(facts.model);
   expect(observed[1]?.details).toContain("gpt-6");
-  const cardId = world.cards.emitCrewmateCard(
+  const cardId = world.cards.emitHelperCard(
     "plain",
     {
       id: "mode",
@@ -446,7 +446,7 @@ it("keeps exact raw brief, conversation and script contents beneath the captain-
     "script:flush",
     "flush",
     undefined,
-    "crewmate",
+    "helper",
     { source: "frame", frameValue },
   );
   const choice = world.timeline
@@ -463,7 +463,7 @@ it("keeps exact raw brief, conversation and script contents beneath the captain-
   world.db.close();
 });
 
-// Intent: INF-15163's goal - a task's Timeline entry for a card that left the
+// Intent: An earlier task's goal - a task's Timeline entry for a card that left the
 // stage says how it ended in the window's language, as the past card's line
 // does. The record serves the ending's English with the fact beside it, and
 // the window words it, keeping the author's note as written.
@@ -475,9 +475,9 @@ it("words a withdrawn card's ending in the window's language, its author's note 
     status: "idle",
     intent: { goal: "The practice release passes.", userWords: "check the practice release" },
   });
-  const cardId = world.cards.emitCrewmateCard("withdrawn", decision, "Practice", "GPT-6 Sol");
+  const cardId = world.cards.emitHelperCard("withdrawn", decision, "Practice", "GPT-6 Sol");
   const note = "The Linux check settled it: the flush passes there too.";
-  world.cards.close(cardId, { kind: "crewmate", taskId: "withdrawn" }, note);
+  world.cards.close(cardId, { kind: "helper", taskId: "withdrawn" }, note);
   const record = new TaskProtocol({
     tasks: world.tasks,
     repos: { get: () => undefined },
@@ -500,7 +500,7 @@ it("words a withdrawn card's ending in the window's language, its author's note 
   world.db.close();
 });
 
-// Intent: INF-16972's goal - a revision's thread line is saved as a fact and
+// Intent: An earlier task's goal - a revision's thread line is saved as a fact and
 // reads in the window's language when shown, so a task's Activity written
 // before a language change follows it, as the card's own thread does.
 it("words a revised card's thread line in the window's language, its English saved", () => {
@@ -511,11 +511,11 @@ it("words a revised card's thread line in the window's language, its English sav
     status: "idle",
     intent: { goal: "The practice release passes.", userWords: "check the practice release" },
   });
-  const cardId = world.cards.emitCrewmateCard("revised", decision, "Practice", "GPT-6 Sol");
+  const cardId = world.cards.emitHelperCard("revised", decision, "Practice", "GPT-6 Sol");
   // A revision writes its line only into a thread that already has one, and
-  // answers the captain's waiting line beside it.
-  const asked = world.cards.addMessage(cardId, "captain", "does the Linux run change the pick?");
-  world.cards.emitCrewmateCard(
+  // answers the person's waiting line beside it.
+  const asked = world.cards.addMessage(cardId, "person", "does the Linux run change the pick?");
+  world.cards.emitHelperCard(
     "revised",
     {
       ...decision,
@@ -554,7 +554,7 @@ it("words a revised card's thread line in the window's language, its English sav
   world.db.close();
 });
 
-/** A task's record as the home serves it to a window (`inf:tasks:detail`), its card rows as the home reads them. */
+/** A task's record as the home serves it to a window (`gm:tasks:detail`), its card rows as the home reads them. */
 function servedRecord(world: ReturnType<typeof setup>, taskId: string): TaskDetail {
   return new TaskProtocol({
     tasks: world.tasks,
@@ -593,7 +593,7 @@ const CARD_LINES = [
 /** French typography's no-break space, inside « » and before a colon. */
 const NBSP = "\u00a0";
 
-// Intent: INF-15249's goal - a task record's Activity tab shows a card's
+// Intent: An earlier task's goal - a task record's Activity tab shows a card's
 // lines (its offer, waiting, closing summary and who recorded it) in the
 // window's language, while agents' timeline reads keep English. The home
 // serves each line's English with the fact beside it on the reading; the
@@ -616,16 +616,16 @@ it("words a record's card, conversation and brief lines in the window's language
     account_id: "work-account",
     began: "start",
   });
-  world.tasks.updateFields("lines", { goal: "The Mac and Linux checks pass." }, "captain");
-  const chosen = world.cards.emitCrewmateCard("lines", decision, "Practice", "GPT-6 Sol");
+  world.tasks.updateFields("lines", { goal: "The Mac and Linux checks pass." }, "person");
+  const chosen = world.cards.emitHelperCard("lines", decision, "Practice", "GPT-6 Sol");
   world.cards.resolve(world.cards.get(chosen) as Card, "flush", "flush");
-  const withdrawn = world.cards.emitCrewmateCard(
+  const withdrawn = world.cards.emitHelperCard(
     "lines",
     { ...decision, id: "linux-next", title: "Run the Linux check next?" },
     "Practice",
   );
   const note = "The Linux check settled it: the flush passes there too.";
-  world.cards.close(withdrawn, { kind: "crewmate", taskId: "lines" }, note);
+  world.cards.close(withdrawn, { kind: "helper", taskId: "lines" }, note);
 
   // The home speaks French here; what it serves stays English.
   const record = inLanguage("fr", () => servedRecord(world, "lines"));
@@ -727,7 +727,7 @@ it("words a record's card, conversation and brief lines in the window's language
   world.db.close();
 });
 
-// Intent: INF-15249 - a card the app wrote from facts (`cardWordsMark`) reads
+// Intent: A card the app wrote from facts (`cardWordsMark`) reads
 // its title and the chosen button in the window's language on its Activity
 // lines too, as the card itself does.
 it("words an app-written card's title and chosen label on its Activity lines", () => {
@@ -740,7 +740,7 @@ it("words an app-written card's title and chosen label on its Activity lines", (
   });
   // The project move card's title and buttons (`MOVE_CARD_SAID`, projectChanges.ts).
   const title = said("projectsMoveTitleOwn", { repositories: "harbour-charts" });
-  const cardId = world.cards.emitCrewmateCard(
+  const cardId = world.cards.emitHelperCard(
     "move",
     {
       id: "move",
@@ -789,8 +789,8 @@ it("words an app-written card's title and chosen label on its Activity lines", (
   world.db.close();
 });
 
-// Intent: INF-15271's goal - a task record's Activity tab shows its own event
-// lines, such as created "..." and crewmate started., and the recommended
+// Intent: An earlier task's goal - a task record's Activity tab shows its own event
+// lines, such as created "..." and helper started., and the recommended
 // mark under a card's offer, in the window's language, while agents' reads
 // keep English.
 it("words a record's own event lines and an offer's recommended mark in the window's language while agents read English", () => {
@@ -809,12 +809,12 @@ it("words a record's own event lines and an offer's recommended mark in the wind
     model: { provider: "anthropic", id: "claude-opus-5-5" },
   });
   tasks.turns.setActivity("events", "idle");
-  const cardId = cards.emitCrewmateCard("events", decision, "Practice", "GPT-6 Sol");
+  const cardId = cards.emitHelperCard("events", decision, "Practice", "GPT-6 Sol");
   const asked = "Which one is faster?";
   const replyText = `The user replied under your card:\n\n${asked}`;
   tasks.turns.recordSteer("events", {
     text: replyText,
-    actor: "captain",
+    actor: "person",
     outcome: "delivered",
     via: "thread",
     decision: null,

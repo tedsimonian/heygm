@@ -1,7 +1,7 @@
 /**
  * Which tasks a yes reaches, checked over every way two or three tasks can
- * be related (INF-3170 piece 2's carry, and INF-15656's finding 2, the
- * captain's pick "Also the parts its approved plan files"). The rule: a yes
+ * be related (an earlier task's carry, and an earlier task, the
+ * person's pick "Also the parts its approved plan files"). The rule: a yes
  * given on one task is served on another only when the other does its work
  * again (a takeover, a retry, a stronger-model move) or is a part its
  * approved plan's filing recorded, through any chain of these; never the
@@ -14,7 +14,7 @@
  * The reader stands in for `TaskCapture.handedOver` and
  * `TaskGraph.escalatedFrom` over plain records; the real readers are
  * exercised through the app's own doors in `planPartYeses.test.ts` and
- * `captainAllowances.test.ts`.
+ * `personAllowances.test.ts`.
  */
 import { describe, expect, it } from "vitest";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -62,13 +62,13 @@ function world(hops: readonly Hop[]) {
       const tasks = filed.get(id);
       const record = {
         id,
-        key: `INF-${id}`,
+        key: `HGM-${id}`,
         title: `Task ${id}`,
         shape: basis.has(id) ? { basis: basis.get(id) } : null,
         delivery: {
           ...(id === holder
             ? {
-                captainAllowances: [
+                personAllowances: [
                   { words: "Yes", covers: "One lab copy", card: "card-yes", at: 1 },
                 ],
               }

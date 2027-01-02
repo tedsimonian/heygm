@@ -10,7 +10,7 @@ import { AskGrants, type ProtocolPage, protocolCommands, protocolState } from ".
  * only the release to the frame. The rule: a press goes out only once the
  * browser sends the pointer to the frame that is under it, and never waits
  * for a frame that is elsewhere, or behind something. It holds for the
- * captain's own press too (INF-17519): on a hosted Mac, 29 of 223 of those
+ * person's own press too: on a hosted Mac, 29 of 223 of those
  * into a frame that had just appeared were lost.
  *
  * The browser is a stand-in that sends the pointer to the page's own

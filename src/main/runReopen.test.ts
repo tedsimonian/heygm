@@ -4,7 +4,7 @@ import { holderIsWindow, lockHolderKind } from "./runCommand";
 import { endRefusedLaunch, openWindowOnReopen } from "./runReopen";
 
 /**
- * The captain's words on INF-4113: "The real fix: the background program
+ * The person's words on an earlier task: "The real fix: the background program
  * should open a window when you click the app." A click while only the run
  * runs reaches the run as macOS's reopen, which Electron calls `activate`.
  * Data: the installed app's own executable path and a development run's.
@@ -63,12 +63,12 @@ describe("the run opened from the Dock", () => {
   });
 });
 
-// The captain's choice for a launch refused the lock by a Mac window from before windows answered,
+// The person's choice for a launch refused the lock by a Mac window from before windows answered,
 // which may have closed its last window: tell the person to click it in the Dock where no window's
 // answer confirms it. macOS cannot be asked to reopen that one process without the person's consent
 // to control the app, so the launch sends it nothing.
 describe("a launch beside an older Mac window", () => {
-  // The review of INF-5409: the whole handoff to an older window that answers nothing, whose last
+  // The review of an earlier task: the whole handoff to an older window that answers nothing, whose last
   // window was closed, so the launch's ask opened nothing. The launch tells it by what it runs as,
   // sends it nothing, and ends without starting again, with the person told to click it in the
   // Dock; a holder that let the folder go before or while the word is up is read afresh.

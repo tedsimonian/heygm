@@ -34,14 +34,14 @@ export function watchReadKey(spec: ScheduleSpec): string | undefined {
     .slice(0, 32);
 }
 
-/** Who saves a watch: the captain in Settings, the first mate, or a hold or put-off it files. */
-export type WatchSaver = "captain" | "firstmate" | "linked";
+/** Who saves a watch: the person in Settings, the GM, or a hold or put-off it files. */
+export type WatchSaver = "person" | "gm" | "linked";
 
 /**
  * What a save of a watch takes from its read's rule now: refused when the
  * read is off, refused for a hold or put-off, which no Turn on reviews, when
- * the read asks, a draft when the first mate saves a read that asks, and the
- * captain's yes kept when the captain saves it.
+ * the read asks, a draft when the GM saves a read that asks, and the
+ * person's yes kept when the person saves it.
  */
 export function watchSave(
   watch: ListenedWatch | undefined,
@@ -51,11 +51,11 @@ export function watchSave(
   if (!watch || spec.kind !== "event") return {};
   const consent = watch.consent(spec.filter);
   if (typeof consent === "object") return { refused: consent.off };
-  if (saver === "captain") return { readYes: watchReadKey(spec) as string };
+  if (saver === "person") return { readYes: watchReadKey(spec) as string };
   if (consent === "allowed") return {};
   if (saver === "linked")
     return {
-      // i18n-exempt: served to the first mate in English
+      // i18n-exempt: served to the GM in English
       refused:
         "This read asks the user before it runs, so a wait cannot watch it. Save an Automation rule instead, which the user turns on in Settings, GM and helpers, or ask the user to set the read to Always allowed.",
     };
@@ -88,7 +88,7 @@ export function watchHeld(
   if (typeof consent === "object") return { failed: consent.off };
   if (consent === "asks" && record.readYes !== watchReadKey(spec))
     return {
-      // i18n-exempt: served to the first mate in English; Settings shows it as the rule's newest answer
+      // i18n-exempt: served to the GM in English; Settings shows it as the rule's newest answer
       failed:
         "This read now asks before it runs, and the rule was not turned on for it in Settings, so it did not look. Save the rule in Settings, GM and helpers to turn it on for this read.",
     };

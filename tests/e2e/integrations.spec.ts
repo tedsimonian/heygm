@@ -9,15 +9,15 @@ import { settingsSection } from "./settings";
 import { pressKey, runFromSearch, untilFocused } from "./windowKeys";
 
 /**
- * Settings -> Integrations from the keyboard (INF-775 piece 1; the
- * captain's "there should be an "integrations" tab in settings. both user
- * and first mate agent should have the same acsess to manage it"; the
+ * Settings -> Integrations from the keyboard (the
+ * person's "there should be an "integrations" tab in settings. both user
+ * and GM agent should have the same acsess to manage it"; the
  * keyboard principle, docs/keyboard.md "A new feature").
  *
  * - Promised result: command search's Open Integrations shows the tab with
  *   focus on the GitHub row, Enter opens its actions, Space on an action's
  *   switch turns it off, and the row's menu pauses GitHub, each change held
- *   by the core's own view, the one the first mate's `app_change` writes.
+ *   by the core's own view, the one the GM's `app_change` writes.
  * - Data: a github.com sign-in already on file (`seedGitHubSignIn`), which
  *   the app's real health read checks against the local GitHub stand-in.
  * - Completion signal: `window.heygm.integrations.list()` answers the
@@ -58,7 +58,7 @@ test("Open Integrations reaches the GitHub row, its actions and its menu by keys
   const toggle = row.locator('[data-integration-toggle="github"]');
   await untilFocused(toggle);
 
-  // INF-950: existing connections also start with every action asking.
+  // Existing connections also start with every action asking.
   await pressKey(toggle, "Enter");
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   const actions = tab.locator('[data-integration-actions="github"]');
@@ -92,7 +92,7 @@ test("Open Integrations reaches the GitHub row, its actions and its menu by keys
 });
 
 /**
- * INF-963: Open Integrations puts focus on the first row once the tab draws,
+ * Open Integrations puts focus on the first row once the tab draws,
  * a frame after the command, and a window that paints late - hosted Linux
  * under two workers - draws that frame after the person has pressed into the
  * tab. Its focus then took the MCP form's name field from

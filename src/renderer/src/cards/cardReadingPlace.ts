@@ -5,11 +5,11 @@ const places = new Map<string, number>();
 
 /**
  * A remounted card waits for its body to draw before restoring the saved
- * reading place. Only a `shown` copy is where the captain reads: the stage
+ * reading place. Only a `shown` copy is where the person reads: the stage
  * prepares a live card's successor unseen and bare, with less room to
  * scroll, so a prepared or leaving copy saves nothing and its restore stays
- * pending - a restore its final height cuts short is not the captain's place
- * (INF-2043). Showing the copy restores the place again.
+ * pending - a restore its final height cuts short is not the person's place.
+ * Showing the copy restores the place again.
  */
 export function useCardReadingPlace(id: string, shown = true) {
   return useCallback(
@@ -80,7 +80,7 @@ export const recordReadingPlaceId = (taskId: string) => `record:${taskId}`;
 /** A past card's reading place; the stack never retires it. */
 export const pastReadingPlaceId = (cardId: string) => `past:${cardId}`;
 
-/** The record sections the captain left open, per task, for this session only. */
+/** The record sections the person left open, per task, for this session only. */
 export const recordOpenSections = new Map<string, string[]>();
 
 /** Closing a record or past card ends its visit: reopening starts at the top and compact. */

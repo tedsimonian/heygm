@@ -27,8 +27,8 @@ export type RecordedLane = Exclude<TaskTimeLane, "nothing-recorded">;
 
 /** Each kind of record the read takes a span from, named by its typed source. */
 export const TASK_TIME_RECORDS = [
-  /** A crewmate's turn in its kept session, from the prompt to its last line. */
-  "crew-turn",
+  /** A helper's turn in its kept session, from the prompt to its last line. */
+  "studio-turn",
   /** A pull request's checks, from a pending reading to the next that is not. */
   "change-checks",
   /** A declared heavy run, from its admission while it runs and, once kept, to its end. */
@@ -37,13 +37,13 @@ export const TASK_TIME_RECORDS = [
   "review-task",
   /** A card with choices, from when it went up to the choice. */
   "card-choice",
-  /** From filing to the first crewmate start. */
+  /** From filing to the first helper start. */
   "waiting-to-start",
   /** A turn stopped by a plan's limit, until its reset. */
   "plan-limit",
   /** A declared heavy run waiting in its computer's line for room, live or kept once it ended. */
   "heavy-run-wait",
-  /** From the captain's merge approval until the change merged. */
+  /** From the person's merge approval until the change merged. */
   "merge-approval",
 ] as const;
 export type TaskTimeRecord = (typeof TASK_TIME_RECORDS)[number];
@@ -53,7 +53,7 @@ export type TaskTimeRecord = (typeof TASK_TIME_RECORDS)[number];
  * kind alone, never from words. A new kind fails the build until it has one.
  */
 export const RECORD_LANE: Readonly<Record<TaskTimeRecord, RecordedLane>> = {
-  "crew-turn": "working",
+  "studio-turn": "working",
   "change-checks": "checks",
   "heavy-run": "checks",
   "review-task": "review",

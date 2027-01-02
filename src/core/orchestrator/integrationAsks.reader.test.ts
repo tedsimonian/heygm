@@ -4,8 +4,8 @@
  * where its project lives and its kept integration call share one card with
  * only Not now and Only this time, and one click runs the ticked rows once;
  * and only a reader's session gets the typed integration tools, which reach
- * its reader rules. Each case drives a real CrewSupervisor through the crew harness.
- * INF-8889's approved plan, part 2 (runbook-offers): a pick on an offer row
+ * its reader rules. Each case drives a real StudioSupervisor through the studio harness.
+ * An approved plan, part 2 (runbook-offers): a pick on an offer row
  * sends or holds back no write, so each ticked write goes as ticked, and a
  * card closed with no pick retires only its own rows.
  */
@@ -26,25 +26,25 @@ import {
   WRITE_ASK_CAP,
 } from "@shared/writeAsk";
 import { describe, expect, it, vi } from "vitest";
+import { BUILTIN_OFFERS, builtinOfferRow } from "../../../tests/helpers/readerOffers";
 import {
   bundledRunbooks,
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reboot,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { BUILTIN_OFFERS, builtinOfferRow } from "../../../tests/helpers/readerOffers";
+} from "../../../tests/helpers/studioHarness";
 import type { IntegrationAskTaken, TaskIntegrations } from "../integrations";
 import { seedProject } from "../workspace/seedProject";
 import { CardChoiceUnavailableError } from "./cardActions";
 import { CardDrafts } from "./cardDrafts";
-import type { CrewmateSpec } from "./crewSession";
 import type { WriteAskSent } from "./githubGateway";
+import type { HelperSpec } from "./studioSession";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const comment: ForgeWriteAsk = {
   id: "comment",
@@ -102,8 +102,8 @@ describe("an unsafe data reader's one approval card", () => {
             }
           : { ok: false, call: "", place: "", outcome: { kind: "refused", why: taken.refused } },
     );
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate, { sendTakenIntegrationAsk: sent });
+    const helper = fakeHelper();
+    const h = setup(helper, { sendTakenIntegrationAsk: sent });
     const folder = join(h.paths.fleetDir, "meter");
     mkdirSync(join(folder, ".git"), { recursive: true });
     const repo = seedProject(h.db, { id: "meter", name: "meter", path: folder, setupKind: "init" });
@@ -137,8 +137,8 @@ describe("an unsafe data reader's one approval card", () => {
     ]);
     expect(card?.body).toContain("POST /repos/octo/meter/issues/12/comments");
     // Each integration row says whether it reads, changes or sends, and names
-    // its reason as the crewmate's words, since that model reads strangers'.
-    const row = (id: string) => card?.body.split(`data-inf-ask-row="${id}"`)[1]?.split("</li>")[0];
+    // its reason as the helper's words, since that model reads strangers'.
+    const row = (id: string) => card?.body.split(`data-gm-ask-row="${id}"`)[1]?.split("</li>")[0];
     expect(row("note")).toContain("Notes: Add a note");
     expect(row("note")).toContain(
       "Changes something outside your project. Adds a note to the end of the list.",
@@ -178,7 +178,7 @@ describe("an unsafe data reader's one approval card", () => {
   });
 });
 
-// INF-7712's approved plan, part 5: "Accepted when rewording #147 on an
+// An approved plan, part 5: "Accepted when rewording #147 on an
 // 8-row card keeps #152's row and removes the old #147 reply."
 describe("a reword on a reader's full approval card", () => {
   const cardId = "write-ask-offer-152";
@@ -210,7 +210,7 @@ describe("a reword on a reader's full approval card", () => {
     );
     // A row an older build kept names only how it starts, and reads as the
     // built-in offer of that id (docs/saved-data-compatibility.md, "Reader offers").
-    const h = setup(fakeCrewmate(), { sendTakenIntegrationAsk: sent, runbooks: bundledRunbooks() });
+    const h = setup(fakeHelper(), { sendTakenIntegrationAsk: sent, runbooks: bundledRunbooks() });
     const folder = join(h.paths.fleetDir, "meter");
     mkdirSync(join(folder, ".git"), { recursive: true });
     const repo = seedProject(h.db, { id: "meter", name: "meter", path: folder, setupKind: "init" });
@@ -244,7 +244,7 @@ describe("a reword on a reader's full approval card", () => {
     await tick();
     const body = () => h.supervisor.cards.get(cardId)?.body ?? "";
     const shown = () =>
-      [...body().matchAll(/data-inf-(?:ask|build)-row="([^"]+)"/g)].map((m) => m[1]);
+      [...body().matchAll(/data-gm-(?:ask|build)-row="([^"]+)"/g)].map((m) => m[1]);
     const cardOf = (id: string) =>
       h.tasks.get(taskId)?.delivery?.writeAsks?.find((ask) => ask.id === id)?.card;
     expect(shown()).toHaveLength(8);
@@ -279,11 +279,11 @@ describe("a reword on a reader's full approval card", () => {
     ]);
     expect(body()).toContain("because it duplicates #120.");
     expect(body()).not.toContain("We will add this soon.");
-    expect(body()).not.toContain("data-inf-asks-more");
+    expect(body()).not.toContain("data-gm-asks-more");
     expect(body()).not.toContain("Joined while this card waited");
   });
 
-  // A row the captain unticked stays unticked when its words change, even
+  // A row the person unticked stays unticked when its words change, even
   // on a build that names rows by id alone, and a click answers only the
   // rows its card drew, refused before the card resolves so its saved picks stay.
   it("keeps a saved untick through a reword and through a click on an offer that drew other rows", async () => {
@@ -351,8 +351,8 @@ describe("a reword on a reader's full approval card", () => {
     expect(outcome).toEqual({ kind: "refused", why: NOT_ALLOWED_WHY, declined: true });
   });
 
-  // A card shows at most 8 rows; INF-8889's approved plan: a reply to an
-  // issue whose offer row waits on a later card goes as the captain ticked it.
+  // A card shows at most 8 rows; an approved plan: a reply to an
+  // issue whose offer row waits on a later card goes as the person ticked it.
   const offerFor = (issue: number, at: number): BuildRowAsk => ({
     ...offer,
     id: `offer-${issue}`,
@@ -377,7 +377,7 @@ describe("a reword on a reader's full approval card", () => {
   };
   const rowsOn = (h: Awaited<ReturnType<typeof fullCard>>["h"], id: string) =>
     [
-      ...(h.supervisor.cards.get(id)?.body ?? "").matchAll(/data-inf-(?:ask|build)-row="([^"]+)"/g),
+      ...(h.supervisor.cards.get(id)?.body ?? "").matchAll(/data-gm-(?:ask|build)-row="([^"]+)"/g),
     ].map((m) => m[1]);
 
   it("sends a ticked reply on its own card's click, though its issue's offer row waits on a later card", async () => {
@@ -389,8 +389,8 @@ describe("a reword on a reader's full approval card", () => {
 
     expect(shown()).toContain("reply-154");
     expect(cardOf("offer-154")).toBe("write-ask-offer-154");
-    expect(body()).not.toContain("data-inf-waits-for-build");
-    expect(body()).toContain('data-inf-asks-more="2"');
+    expect(body()).not.toContain("data-gm-waits-for-build");
+    expect(body()).toContain('data-gm-asks-more="2"');
     expect(body()).toContain("They come up on a card of their own once you answer this one.");
 
     clickOnce(h, cardId, [
@@ -427,14 +427,14 @@ describe("a reword on a reader's full approval card", () => {
 
     const restarted = reboot(
       { paths: h.paths, db: h.db, workspace: h.workspace },
-      async () => fakeCrewmate(),
+      async () => fakeHelper(),
       { runbooks: bundledRunbooks() },
     );
-    restarted.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+    restarted.setGmHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
     await tick();
 
     expect(cardOf("reply-170")).toBe("write-ask-reply-170");
-    expect(restarted.cards.get(cardId)?.body).toContain('data-inf-asks-more="1"');
+    expect(restarted.cards.get(cardId)?.body).toContain('data-gm-asks-more="1"');
     await restarted.disposeAll();
   });
 
@@ -443,19 +443,19 @@ describe("a reword on a reader's full approval card", () => {
     // Named to a later card, then the app stopped before the card up was redrawn.
     h.tasks.delivery.keepWriteAsk(taskId, reply("later-152", 152, "We looked into it.", 60));
     h.tasks.delivery.listWriteAsk(taskId, "later-152", "write-ask-later-152");
-    expect(h.supervisor.cards.get(cardId)?.body).not.toContain("data-inf-asks-more");
+    expect(h.supervisor.cards.get(cardId)?.body).not.toContain("data-gm-asks-more");
     h.supervisor.cards.setMinimized(cardId, true);
 
     const restarted = reboot(
       { paths: h.paths, db: h.db, workspace: h.workspace },
-      async () => fakeCrewmate(),
+      async () => fakeHelper(),
       { runbooks: bundledRunbooks() },
     );
-    restarted.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+    restarted.setGmHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
     await tick();
 
     const body = restarted.cards.get(cardId)?.body ?? "";
-    expect(body).toContain('data-inf-asks-more="1"');
+    expect(body).toContain('data-gm-asks-more="1"');
     expect(restarted.cards.get(cardId)?.minimized).toBe(true);
     await restarted.disposeAll();
   });
@@ -467,10 +467,10 @@ describe("a reword on a reader's full approval card", () => {
 
     const restarted = reboot(
       { paths: h.paths, db: h.db, workspace: h.workspace },
-      async () => fakeCrewmate(),
+      async () => fakeHelper(),
       { runbooks: bundledRunbooks() },
     );
-    restarted.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+    restarted.setGmHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
     await tick();
 
     expect(restarted.cards.get(cardId)?.minimized).toBe(true);
@@ -486,14 +486,14 @@ describe("a reword on a reader's full approval card", () => {
 
     const restarted = reboot(
       { paths: h.paths, db: h.db, workspace: h.workspace },
-      async () => fakeCrewmate(),
+      async () => fakeHelper(),
       { runbooks: bundledRunbooks() },
     );
-    restarted.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+    restarted.setGmHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
     await tick();
 
     expect(cardOf("later-152")).toBe("write-ask-later-152");
-    expect(restarted.cards.get(cardId)?.body).toContain('data-inf-asks-more="1"');
+    expect(restarted.cards.get(cardId)?.body).toContain('data-gm-asks-more="1"');
     expect(restarted.cards.get(cardId)?.minimized).toBe(true);
     await restarted.disposeAll();
   });
@@ -583,13 +583,13 @@ describe("a reword on a reader's full approval card", () => {
     expect(sentIds(sent)).not.toContain("reply-170");
   });
 
-  it("retires the rows of a card its crewmate withdrew, so they no longer count as waiting asks kept", async () => {
+  it("retires the rows of a card its helper withdrew, so they no longer count as waiting asks kept", async () => {
     const { h, taskId, arrive, shown } = await fullCard();
     const rows = shown();
     arrive(reply("reply-170", 170, "Thanks for issue 170.", 70));
     await tick();
 
-    h.supervisor.closeCard(cardId, { kind: "crewmate", taskId });
+    h.supervisor.closeCard(cardId, { kind: "helper", taskId });
     arrive(reply("reply-171", 171, "Thanks for issue 171.", 71));
     await tick();
 
@@ -606,14 +606,14 @@ describe("a reword on a reader's full approval card", () => {
       });
   });
 
-  it("leaves the issue's reply on a later card waiting when its crewmate withdraws the card with the offer row", async () => {
+  it("leaves the issue's reply on a later card waiting when its helper withdraws the card with the offer row", async () => {
     const { h, taskId, sent, arrive, cardOf } = await fullCard();
     arrive(reply("later-152", 152, "We looked into the stuck sync.", 60));
     arrive(reply("reply-170", 170, "Thanks for issue 170.", 70));
     await tick();
     expect(cardOf("later-152")).toBe("write-ask-later-152");
 
-    const answer = h.supervisor.closeCard(cardId, { kind: "crewmate", taskId });
+    const answer = h.supervisor.closeCard(cardId, { kind: "helper", taskId });
     await tick();
 
     expect(answer).not.toContain("Also withdrawn");
@@ -633,7 +633,7 @@ describe("a reword on a reader's full approval card", () => {
     expect(h.supervisor.cards.get(cardId)).toBeDefined();
   });
 
-  it("brings up the issue's later reply on its own card after Don't file, for the captain to send or decline", async () => {
+  it("brings up the issue's later reply on its own card after Don't file, for the person to send or decline", async () => {
     const { h, taskId, sent, arrive, cardOf } = await fullCard();
     arrive(reply("later-152", 152, "We looked into the stuck sync.", 60));
     await tick();
@@ -658,10 +658,10 @@ describe("a reword on a reader's full approval card", () => {
   });
 });
 
-// The nightly product audit (INF-16337): a reader's page ask still on its
-// card after its work was done held the first mate's close as done twice,
-// since the card still asked the captain. The fix retires the pages, never
-// opened, on the reader's finished report and in the first mate's close;
+// The nightly product audit: a reader's page ask still on its
+// card after its work was done held the GM's close as done twice,
+// since the card still asked the person. The fix retires the pages, never
+// opened, on the reader's finished report and in the GM's close;
 // its writes and offer rows stay.
 describe("a reader's waiting pages once its work is done", () => {
   const page: WebReadAsk = {
@@ -690,13 +690,13 @@ describe("a reader's waiting pages once its work is done", () => {
           ? { ok: true, ask: taken.ask, call: "", place: "", outcome: { kind: "ran" } }
           : { ok: false, call: "", place: "", outcome: { kind: "refused", why: taken.refused } },
     );
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate, { sendTakenIntegrationAsk: sent, runbooks: bundledRunbooks() });
+    const helper = fakeHelper();
+    const h = setup(helper, { sendTakenIntegrationAsk: sent, runbooks: bundledRunbooks() });
     const folder = join(h.paths.fleetDir, "meter");
     mkdirSync(join(folder, ".git"), { recursive: true });
     const repo = seedProject(h.db, { id: "meter", name: "meter", path: folder, setupKind: "init" });
     h.repos.configure(repo.id, { origin: "https://github.com/octo/meter.git" });
-    // An outside intake read is a step of its round, as INF-15758 was.
+    // An outside intake read is a step of its round, as an earlier task was.
     const { taskId } = await h.supervisor.intake.commission({
       title: "Read issue 152",
       intent: {
@@ -717,7 +717,7 @@ describe("a reader's waiting pages once its work is done", () => {
     const rows = (cardId: string) =>
       [
         ...(h.supervisor.cards.get(cardId)?.body ?? "").matchAll(
-          /data-inf-(?:ask|build)-row="([^"]+)"/g,
+          /data-gm-(?:ask|build)-row="([^"]+)"/g,
         ),
       ].map((m) => m[1]);
     const report = async (text: string, finished: boolean) => {
@@ -726,7 +726,7 @@ describe("a reader's waiting pages once its work is done", () => {
         undefined,
         finished ? { finished: true } : undefined,
       );
-      await endTurn(crewmate, taskId);
+      await endTurn(helper, taskId);
       return receipt;
     };
     return { h, taskId, sent, kept, rows, report };
@@ -749,7 +749,7 @@ describe("a reader's waiting pages once its work is done", () => {
     expect(sent).not.toHaveBeenCalled();
   });
 
-  it("takes a finished reader's card of pages down, so the first mate's close passes", async () => {
+  it("takes a finished reader's card of pages down, so the GM's close passes", async () => {
     const { h, taskId, sent, kept, report } = await reader([page]);
     expect(h.supervisor.cards.get("write-ask-page-forum")).toBeDefined();
 
@@ -767,7 +767,7 @@ describe("a reader's waiting pages once its work is done", () => {
     expect(sent).not.toHaveBeenCalled();
   });
 
-  it("lets the first mate close a reader whose card asks only about a page, which retires never opened", async () => {
+  it("lets the GM close a reader whose card asks only about a page, which retires never opened", async () => {
     const { h, taskId, sent, kept, report } = await reader([page]);
     await report("Issue 152 needs nothing more; one page waits on the user.", false);
     expect(h.supervisor.cards.get("write-ask-page-forum")?.actions.length).toBeGreaterThan(0);
@@ -785,7 +785,7 @@ describe("a reader's waiting pages once its work is done", () => {
     expect(sent).not.toHaveBeenCalled();
   });
 
-  it("still holds the first mate's close on a card with a write beside the page, which keeps waiting", async () => {
+  it("still holds the GM's close on a card with a write beside the page, which keeps waiting", async () => {
     const { h, taskId, kept, rows, report } = await reader([comment, page]);
     await report("Issue 152 needs a reply; it and one page wait on the user.", false);
 
@@ -803,8 +803,8 @@ describe("a reader's waiting pages once its work is done", () => {
 
 describe("Don't file on a reader's offer row", () => {
   // Don't file on a reproduce row, and the plan offer's Welcome a pull
-  // request, which the Outside work items runbook declares as filing nothing
-  // (INF-8889): a choice the row's own offer declares reads as a pick.
+  // request, which the Outside work items runbook declares as filing nothing:
+  // a choice the row's own offer declares reads as a pick.
   it.each([
     { start: "reproduce" as const, pick: "skip" },
     { start: "plan" as const, pick: "welcome" },
@@ -823,8 +823,8 @@ describe("Don't file on a reader's offer row", () => {
               }
             : { ok: false, call: "", place: "", outcome: { kind: "refused", why: taken.refused } },
       );
-      const crewmate = fakeCrewmate();
-      const h = setup(crewmate, { sendTakenIntegrationAsk: sent, runbooks: bundledRunbooks() });
+      const helper = fakeHelper();
+      const h = setup(helper, { sendTakenIntegrationAsk: sent, runbooks: bundledRunbooks() });
       const folder = join(h.paths.fleetDir, "meter");
       mkdirSync(join(folder, ".git"), { recursive: true });
       const repo = seedProject(h.db, {
@@ -871,7 +871,7 @@ describe("Don't file on a reader's offer row", () => {
       await tick();
       const card = h.supervisor.cards.get("write-ask-comment");
       expect(card?.body).toContain("POST /repos/octo/meter/issues/13/comments");
-      expect(card?.body).toContain("data-inf-build-row");
+      expect(card?.body).toContain("data-gm-build-row");
 
       h.supervisor.cardActions.act(
         "write-ask-comment",
@@ -901,7 +901,7 @@ describe("Don't file on a reader's offer row", () => {
         why: "The user's pick files nothing. Nothing was filed.",
       });
       expect(h.tasks.list().filter((task) => task.id !== taskId)).toEqual([]);
-      const heard = [...crewmate.steer.mock.calls.map(([text]) => text), ...crewmate.promptCalls]
+      const heard = [...helper.steer.mock.calls.map(([text]) => text), ...helper.promptCalls]
         .filter((text) => text.includes("write-answered") || text.includes("ask row"))
         .join("\n");
       expect(heard).toContain(`They picked ${pick} on offer ${start}.`);
@@ -909,7 +909,7 @@ describe("Don't file on a reader's offer row", () => {
   );
 });
 
-// INF-8889's approved plan, part 2, formal verification: a pick by itself
+// An approved plan, part 2, formal verification: a pick by itself
 // sends or withholds no write. A bounded check over every built-in offer and
 // choice, with either button, each with a ticked and an unticked reply to the
 // row's own issue, through the real click path: each reply goes as its own
@@ -949,7 +949,7 @@ describe("the write rule across every built-in offer, choice and button", () => 
             }
           : { ok: false, call: "", place: "", outcome: { kind: "refused", why: taken.refused } },
     );
-    const h = setup(fakeCrewmate(), { sendTakenIntegrationAsk: sent, runbooks: bundledRunbooks() });
+    const h = setup(fakeHelper(), { sendTakenIntegrationAsk: sent, runbooks: bundledRunbooks() });
     const folder = join(h.paths.fleetDir, "meter");
     mkdirSync(join(folder, ".git"), { recursive: true });
     const repo = seedProject(h.db, { id: "meter", name: "meter", path: folder, setupKind: "init" });
@@ -992,7 +992,7 @@ describe("the write rule across every built-in offer, choice and button", () => 
     }
     await tick();
     const card = h.supervisor.cards.get("write-ask-ticked");
-    expect(card?.body).toContain("data-inf-build-row");
+    expect(card?.body).toContain("data-gm-build-row");
 
     h.supervisor.cardActions.act(
       "write-ask-ticked",
@@ -1023,7 +1023,7 @@ describe("the write rule across every built-in offer, choice and button", () => 
 });
 
 describe("an unsafe data reader's integration tools", () => {
-  it("reach the reader's rules for a reader, and are absent for any other crewmate", async () => {
+  it("reach the reader's rules for a reader, and are absent for any other helper", async () => {
     const reached: string[] = [];
     const reach = (who: string): TaskIntegrations => ({
       list: async () => [{ name: "Notes", by: who }],
@@ -1033,8 +1033,8 @@ describe("an unsafe data reader's integration tools", () => {
         return { text: `${who} answered` };
       },
     });
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate, {
+    const helper = fakeHelper();
+    const h = setup(helper, {
       integrations: { forTask: () => reach("task"), forReader: () => reach("reader") },
     });
     const folder = join(h.paths.fleetDir, "meter");
@@ -1051,7 +1051,7 @@ describe("an unsafe data reader's integration tools", () => {
       shape: { unsafe_data_reader: true },
     });
     await tick();
-    const reader = h.specs.at(-1) as CrewmateSpec;
+    const reader = h.specs.at(-1) as HelperSpec;
     expect(await reader.onIntegrations?.({})).toBe(
       JSON.stringify({ integrations: [{ name: "Notes", by: "reader" }] }),
     );
@@ -1070,7 +1070,7 @@ describe("an unsafe data reader's integration tools", () => {
       repoId: repo.id,
     });
     await tick();
-    const ordinary = h.specs.at(-1) as CrewmateSpec;
+    const ordinary = h.specs.at(-1) as HelperSpec;
     expect(ordinary).not.toBe(reader);
     expect(ordinary.onIntegrations).toBeUndefined();
     expect(ordinary.onUseIntegration).toBeUndefined();

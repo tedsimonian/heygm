@@ -13,7 +13,7 @@ import { CardCorner } from "./CardSize";
  * the wire (cards/tasks/agents P1, ruling D1 a): `decision` has actions,
  * `note` has none, `attention` is the host's own (the agent-down set);
  * `record` is a task's record; `ended` is a card its author ended while the
- * captain had it up, which stays until they close it (INF-3071).
+ * person had it up, which stays until they close it.
  */
 export type ResponseCardKind = "decision" | "note" | "attention" | "record" | "ended";
 
@@ -35,7 +35,7 @@ export type ResponseCardProps = {
   title?: string;
   /**
    * The title as drawn, when it is more than its words: the app's live card
-   * links the task keys in it (FI3-1271). `title` still names the card.
+   * links the task keys in it. `title` still names the card.
    */
   titleWords?: React.ReactNode;
   /**
@@ -48,8 +48,8 @@ export type ResponseCardProps = {
   /** Host-validated review attribution, separate from the decision kind. */
   reviewFinding?: boolean;
   /**
-   * The Quick answer mark (INF-4344): a quiet outline chip right after the
-   * kind chip on a crewmate's card from a task sorted as a quick answer
+   * The Quick answer mark: a quiet outline chip right after the
+   * kind chip on a helper's card from a task sorted as a quick answer
    * (design skill `components/cards/ResponseCard.prompt.md`, "Quick
    * answer"). Never cut short and never a control.
    */
@@ -67,7 +67,7 @@ export type ResponseCardProps = {
   /**
    * Where its task runs, for a card from a task on a computer that runs
    * work ("on Mac mini"): read right after the meta line, which gives way to
-   * it, so a long task title never hides it (docs/helper.md, "A card from
+   * it, so a long task title never hides it (docs/work-mode.md, "A card from
    * there").
    */
   place?: string;
@@ -87,7 +87,7 @@ export type ResponseCardProps = {
   attachment?: React.ReactNode;
   /**
    * Host chrome pinned between the body (and its attachment) and the action
-   * row, under a hairline: the card's one field (INF-924), whose words go as
+   * row, under a hairline: the card's one field, whose words go as
    * a reply or with the choice clicked, in view however long the body is.
    */
   comment?: React.ReactNode;
@@ -157,20 +157,20 @@ export type ResponseCardProps = {
   headExtra?: React.ReactNode;
   /**
    * The quiet revised line under the title on a card revised since the
-   * captain last saw it ("Revised 14:02 · 2 parts new · 1 removed", or
+   * person last saw it ("Revised 14:02 · 2 parts new · 1 removed", or
    * "Rewritten 14:02"; design skill `components/cards/ResponseCard.prompt.md`).
    */
   revised?: React.ReactNode;
   /**
    * The "You asked" line under the title and the revised line: when the
-   * captain sent the message the card is about and their words, the start
+   * person sent the message the card is about and their words, the start
    * of a long message with a control that opens the rest (design skill
    * `components/cards/ResponseCard.prompt.md`, "The You asked line").
    */
   asked?: React.ReactNode;
   /**
    * The unsafe data line under the title's lines: one quiet sentence on a
-   * crewmate's card from an unsafe data reader, saying a link or request on
+   * helper's card from an unsafe data reader, saying a link or request on
    * it may be a stranger's (design skill
    * `components/cards/ResponseCard.prompt.md`, "The unsafe data line").
    */
@@ -224,7 +224,7 @@ const cardKinds: Record<ResponseCardKind, { readonly label: string; tone: BadgeT
     },
     tone: "neutral",
   },
-  /** Its author ended it; nothing on it waits (INF-3071). */
+  /** Its author ended it; nothing on it waits. */
   ended: {
     get label() {
       return m.uiCardKindEnded();
@@ -825,7 +825,7 @@ function useScrolledUnder(ref: React.RefObject<HTMLDivElement | null>) {
 }
 
 /**
- * Whose pull request the card is about, when it is not the captain's own: a
+ * Whose pull request the card is about, when it is not the person's own: a
  * Tab stop of its own whose focus shows the same rest words as the pointer's
  * rest, the author and host (docs/keyboard.md, "Facts shown on rest").
  */

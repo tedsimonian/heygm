@@ -12,7 +12,7 @@ import type { Alias, AliasOptions, Plugin } from "vite";
  * while the lockfile and its config are unchanged, finding no import a newer
  * source added. A library the saved bundle lacks is then found while a test
  * runs: Vite bundles everything again and reloads the page, and a reload in
- * the middle of a test leaves it a blank page (INF-14504's first run, after a
+ * the middle of a test leaves it a blank page (an earlier task's first run, after a
  * rebase brought the window's first import of zustand/react/shallow).
  *
  * So the browser project's own Vite server names every library its page

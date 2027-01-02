@@ -18,12 +18,12 @@ export type SettingsSectionBinding = {
   /** A gate the host resolves before offering the tab (Observe: development and alpha builds). */
   enabled?: () => Promise<boolean> | boolean;
   /**
-   * Offered on an app that controls Firstmate on another Mac too
-   * (docs/view.md); every other section stays on the Mac where Firstmate lives.
+   * Offered on an app that controls GM on another Mac too
+   * (docs/view.md); every other section stays on the Mac where GM lives.
    */
   onAView?: boolean;
-  /** Works on a view whose first mate is on an older version too (docs/view.md). */
-  onAnOlderFirstMate?: boolean;
+  /** Works on a view whose GM is on an older version too (docs/view.md). */
+  onAnOlderGm?: boolean;
 } & (
   | { Component: ComponentType; frame?: undefined }
   /** Tier 2: a template mounted in the frame vehicle, fed by declared reads. */
@@ -52,7 +52,7 @@ export type PanelSource<T> = {
  * React body (Tier 1) or a template for the frame vehicle (Tier 2). A
  * Tier-2 panel's DATA reaches its frame over the bridge from the reads its
  * plugin declared; the source only decides whether there is anything to
- * show. Every panel of the one shape - the app's own, the captain's own
+ * show. Every panel of the one shape - the app's own, the person's own
  * and one added from elsewhere - binds a `Body` (its panel's page, in the
  * window or in a frame) and speaks for itself on its rail (`rail`); what
  * it may do is its API's (docs/ui-plugins.md, "A panel's cards"), never a
@@ -85,17 +85,17 @@ export type SidePanelBinding<T> = {
   /**
    * Draws one of the panel's cards on the main card stack (docs/ui-plugins.md,
    * "A panel's cards"), where its panel runs: in the app's window for the
-   * captain's own, in a frame of its own for one from elsewhere. The host
+   * person's own, in a frame of its own for one from elsewhere. The host
    * draws the card's title row and Hide around it; which views there are,
    * and the cards its header buttons and commands put up, are the panel's
    * manifest data (`cardViews`, `cards`, `header`, `commands`).
    */
   CardBody?: ComponentType<PanelCardBodyProps>;
   /**
-   * The captain may remove this panel - one built in their workspace, or
+   * The person may remove this panel - one built in their workspace, or
    * one added from elsewhere, never the app's own or a runbook's - from its
    * Settings → Panels row, the main window's remove zone or ⌫ on its
-   * chevron (`inf:plugins:remove`). `maker` names who made an added panel.
+   * chevron (`gm:plugins:remove`). `maker` names who made an added panel.
    */
   removal?: { maker: string | null; sharedData?: true };
   /** It came with a runbook, which takes it away when turned off. */
@@ -115,7 +115,7 @@ export type SidePanelContribution<T = unknown> = Contribution &
     /**
      * Host-rendered, from the manifest's plugin name - never plugin-authored.
      * `null` for the host's own UI, which the app does not attribute, and for
-     * the captain's own panels, which are theirs.
+     * the person's own panels, which are theirs.
      */
     readonly attribution: string | null;
     /** One of the app's own panels (the built-in plugin). */

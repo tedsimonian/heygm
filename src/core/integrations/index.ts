@@ -24,7 +24,7 @@ export type {
 } from "./binding";
 export { IntegrationOutcomeUnknown } from "./binding";
 export {
-  CREWMATE_INTEGRATIONS_LINE,
+  HELPER_INTEGRATIONS_LINE,
   HEYGM_COMMAND,
   INBOX_COMMAND,
   INTEGRATIONS_COMMAND,
@@ -44,7 +44,7 @@ export {
   textFilesUnder,
   writeDue as writeDueOutsideData,
 } from "./outsideDataFiles";
-export { FIRSTMATE_READER, OutsideReads, READ_HOUR_MS } from "./outsideReads";
+export { GM_READER, OutsideReads, READ_HOUR_MS } from "./outsideReads";
 export { type PanelAskLine, PanelAsks } from "./panelAsks";
 export {
   DISCORD_BROKER,

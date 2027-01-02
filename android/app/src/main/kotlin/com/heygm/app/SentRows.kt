@@ -62,7 +62,7 @@ import java.util.Base64
 import kotlin.math.max
 
 /**
- * What the captain sent beside their words, as the Mac draws it (the iPhone's `PhoneSentRows`; docs/composer.md, "Pictures
+ * What the person sent beside their words, as the Mac draws it (the iPhone's `PhoneSentRows`; docs/composer.md, "Pictures
  * you sent" and "Files you sent"): each picture small and opened large on a press, each text file by its name and size.
  */
 @Composable

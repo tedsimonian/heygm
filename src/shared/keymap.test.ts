@@ -75,7 +75,7 @@ describe("reading what is saved", () => {
     expect(readSavedKeymap(kept)).toEqual({ saved: kept, unreadable: false });
   });
 
-  it("INF-1879: drops a saved Close binding without assigning its old effect elsewhere", () => {
+  it("drops a saved Close binding without assigning its old effect elsewhere", () => {
     const before = saved({
       "cards.close": [{ key: "w", meta: true, shift: true }],
       "cards.minimize": [{ key: "m", meta: true, shift: true }],
@@ -111,14 +111,14 @@ describe("reading what is saved", () => {
     expect(keysOf(bindings, board.id)).toEqual([{ key: "k", ctrl: true, alt: true }]);
   });
 
-  it("INF-14053: carries a key saved under the retired crew grouping toggle to Group crew animation by project", () => {
-    const before = saved({ "crew-grouping.toggle": [{ key: "g", ctrl: true, alt: true }] });
+  it("carries a key saved under the retired studio grouping toggle to Group studio animation by project", () => {
+    const before = saved({ "studio-grouping.toggle": [{ key: "g", ctrl: true, alt: true }] });
     const bindings = resolveBindings(readSavedKeymap(before).saved);
-    expect(keysOf(bindings, "crew-grouping.project")).toEqual([
+    expect(keysOf(bindings, "studio-grouping.project")).toEqual([
       { key: "g", ctrl: true, alt: true },
     ]);
     expect(commandFor(press("g", { ctrl: true, alt: true }), {}, bindings)).toBe(
-      "crew-grouping.project",
+      "studio-grouping.project",
     );
   });
 
@@ -145,7 +145,7 @@ describe("the keys a command may take", () => {
       );
   });
 
-  // INF-3547's accepted plan, piece 2: "a key may hold Option", as Emacs's
+  // An accepted plan, piece 2: "a key may hold Option", as Emacs's
   // M-x does, and the recorder names the character it stops typing.
   it("takes an anywhere key held with ⌥ alone, and says what it stops typing", () => {
     expect(bindingProblem({ key: "x", alt: true }, "commands.search")).toBeNull();
@@ -169,7 +169,7 @@ describe("the keys a command may take", () => {
     expect(bindingWarning({ key: "x", meta: true }, "commands.search", [], "mac", "x")).toBeNull();
   });
 
-  // INF-3547's accepted plan, piece 2: "Ctrl+Tab may be a shortcut".
+  // An accepted plan, piece 2: "Ctrl+Tab may be a shortcut".
   it("takes Tab held with ⌃, which never moves between controls", () => {
     expect(bindingProblem({ key: "Tab", ctrl: true }, "cards.next-tab")).toBeNull();
     expect(
@@ -178,7 +178,7 @@ describe("the keys a command may take", () => {
     expect(bindingProblem({ key: "Tab", ctrl: true }, "cards.next-tab", [], "ctrl")).toBeNull();
   });
 
-  // INF-3547's accepted plan, piece 2: the Mac's text keys Ctrl+N, P, F, B
+  // An accepted plan, piece 2: the Mac's text keys Ctrl+N, P, F, B
   // and V "may be bound only to the movement command matching what the Mac
   // already does there".
   it("gives a Mac text key that moves only to the movement command that moves the same way", () => {
@@ -191,7 +191,7 @@ describe("the keys a command may take", () => {
     );
   });
 
-  // INF-3547's later piece 5, the captain's approved Emacs keys on Linux: Ctrl+X
+  // An earlier task's later piece 5, the person's approved Emacs keys on Linux: Ctrl+X
   // and Ctrl+V cut and paste only in a text field there, so outside one they
   // may be keys; Ctrl+C copies selected text anywhere and keeps that job.
   it("lets Linux's Ctrl+X and Ctrl+V work when not typing or as a second key, never anywhere", () => {
@@ -526,7 +526,7 @@ describe("changes Keyboard settings makes", () => {
 });
 
 /**
- * INF-15651: Keyboard settings' place lines and its warnings for a risky key
+ * Keyboard settings' place lines and its warnings for a risky key
  * follow the window's language. en-XA brackets each message it words, so
  * words that skipped the catalog read without the brackets.
  */
@@ -641,7 +641,7 @@ describe("a panel's commands (docs/keyboard.md, \"A panel's commands\")", () => 
   });
 });
 
-// INF-3547's accepted plan, piece 4, and the captain's pick on it: "They stay
+// An accepted plan, piece 4, and the person's pick on it: "They stay
 // on Legacy with every changed key intact"; each preset keeps its own changes
 // and Reset all keys returns to the chosen preset.
 describe("presets", () => {
@@ -709,7 +709,7 @@ describe("presets", () => {
 });
 
 /**
- * INF-3547's accepted plan, piece 6: tmux's prefix layer works anywhere,
+ * An accepted plan, piece 6: tmux's prefix layer works anywhere,
  * taking over the Mac's own ⌃B while typing as tmux does in a terminal,
  * and its prefix is one "a person changes in one place".
  */
@@ -775,7 +775,7 @@ describe("tmux's prefix", () => {
     expect(prefixProblem({ key: "1", meta: true })).toMatch(/answers a card/);
     expect(prefixProblem({ key: "b", ctrl: true }, "ctrl")).toBeNull();
     expect(prefixProblem({ key: "c", ctrl: true }, "ctrl")).toMatch(/copies/);
-    // Cut and paste while typing on a Ctrl system, which a prefix would take (INF-3833's review).
+    // Cut and paste while typing on a Ctrl system, which a prefix would take (a review).
     expect(prefixProblem({ key: "x", ctrl: true }, "ctrl")).toMatch(/cuts/);
     expect(prefixProblem({ key: "v", ctrl: true }, "ctrl")).toMatch(/pastes/);
     expect(prefixProblem(ctrlA, "ctrl")).toMatch(/selects all/);
@@ -790,7 +790,7 @@ describe("tmux's prefix", () => {
 });
 
 /**
- * INF-10586: every reason Keyboard settings gives for refusing a key comes
+ * Every reason Keyboard settings gives for refusing a key comes
  * from the catalog. en-XA brackets each message it words, so a reason that
  * skipped the catalog reads without the brackets.
  */

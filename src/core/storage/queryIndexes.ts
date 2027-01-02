@@ -21,7 +21,7 @@ import { STOP_LINE } from "./taskStopLine";
 /**
  * The tables optional query indexes span, paired with the column whose pages
  * a background pre-warm reads so a cold-disk index build does not block the
- * main thread on 4 KB page reads (INF-9443, INF-9464).
+ * main thread on 4 KB page reads.
  */
 export const WARM_TABLE_COLUMNS = {
   usage_events: "rowid",
@@ -33,7 +33,7 @@ export const WARM_TABLE_COLUMNS = {
   decisions: "rowid",
   schedule_runs: "rowid",
   task_tags: "rowid",
-  captain_asks: "rowid",
+  person_asks: "rowid",
   card_observations: "rowid",
   cards: "rowid",
   card_messages: "rowid",
@@ -62,15 +62,15 @@ const OBSOLETE_QUERY_INDEXES = ["task_contracts_issue"] as const;
 /**
  * An optional query index adds no saved-data format or migration version.
  * The task ones keep a read of the live set, or of what closed this week,
- * from scanning a long record's closed rows on every crew event. The
+ * from scanning a long record's closed rows on every studio event. The
  * event one seeks the tasks a message or a card names (`taskIdsWithRef`,
  * `latestTaskForRef`), which the open messages read before and after
- * every first mate turn, instead of walking every task event (INF-2059).
+ * every GM turn, instead of walking every task event.
  * The rest keep a read the statement check found walking a growing table
  * from doing so (docs/testing.md, "The statement check"): the deferred
  * reference from a task to its specification, checked on each
  * specification write; the answer-delivery check's messages by state, and
- * the newest message, read around each first mate turn; recently resolved
+ * the newest message, read around each GM turn; recently resolved
  * cards and recent card threads, read into each turn's context; and the
  * tasks holding a computer move, which the ready sweep seeks each minute
  * instead of reading every task (docs/testing.md, "The scale check"), and
@@ -82,23 +82,23 @@ const OBSOLETE_QUERY_INDEXES = ["task_contracts_issue"] as const;
  * never the permission-bearing history that has no override, and the
  * unresolved-send index only the approval records holding a merge whose
  * outcome was never read back, which every merge send and the minute pass
- * read, closed tasks included (INF-5193). The unfiled-chain index holds
+ * read, closed tasks included. The unfiled-chain index holds
  * only the plans whose declared chain was neither filed nor reminded,
  * which the gate sweep's reminder seeks (`listUnfiledPlans`), never every
  * finished task by status.
  * The required-action index seeks the rows holding a required-action
  * record, which a merged close matches its own requirements against
- * instead of composing every task (INF-4224).
- * Captain-click context seeks that actor's recent events, not every
- * crewmate's progress in the same time window (INF-2284).
- * The first launch's crew facts seek a task by kind and status instead of
- * composing every task at each boot and task close (INF-2338).
+ * instead of composing every task.
+ * Person-click context seeks that actor's recent events, not every
+ * helper's progress in the same time window.
+ * The first launch's studio facts seek a task by kind and status instead of
+ * composing every task at each boot and task close.
  * The roster's restart read names the restart-outcome index (INDEXED BY in
  * `latestRestartObservation`), so a database this block has not reached
- * refuses that read rather than walking every note of a running task
- * (INF-2341). The origin read names the origin index the same way, so the
+ * refuses that read rather than walking every note of a running task.
+ * The origin read names the origin index the same way, so the
  * open-message walk reads a task's asks and origin notes, never the rest
- * of its history (`listOriginEvents`, INF-6434). The escalation read names
+ * of its history (`listOriginEvents`). The escalation read names
  * the escalation index, whose rows are the stronger-model moves alone: left
  * to choose, SQLite seeks every event of the task's kinds index, and the
  * open-message walk asks it of every task it reaches (`escalationRefs`).
@@ -108,16 +108,16 @@ const OBSOLETE_QUERY_INDEXES = ["task_contracts_issue"] as const;
  * each task to test its ref (`startGoAtEach`).
  * The reference index seeks the tasks whose basis, retry or branch names
  * a task by its trimmed, upper-cased name, which the answer-delivery sweep
- * reads for every task a message covers (INF-2971).
+ * reads for every task a message covers.
  * The present-workspace index seeks the closed tasks whose working copy
  * a work computer's roster may no longer hold, read at each of its
- * contacts instead of composing every task (INF-3040).
+ * contacts instead of composing every task.
  * The routing-model index seeks each model's newest chosen routing row,
- * which a start reads for the models that take turns (INF-3782).
+ * which a start reads for the models that take turns.
  * The branch index seeks the task that saved a branch name, which a start
  * reads for each name it tries for a new task's branch.
  * The status index covers each task's close, id and status, which the
- * first mate's start reads for every task, for the task board and the
+ * GM's start reads for every task, for the task board and the
  * passes over closed tasks' files, so those reads never walk the long rows
  * of a record not yet in the system's cache; it is partial so those reads
  * alone use it (taskInvariants.ts). The
@@ -126,10 +126,10 @@ const OBSOLETE_QUERY_INDEXES = ["task_contracts_issue"] as const;
  * token use reads of each task (windowUsage.ts), both partial the same way.
  * No index held a task's update time, so a window read every task row: 82 MB
  * in 20,000 scattered pages of a real record, 3.1 to 8.1 s with none of them
- * in the system's cache, close to the record process's limit (INF-17287). The
+ * in the system's cache, close to the record process's limit. The
  * invariants index holds only the rows missing a key, project or update
  * time, which the start's record check counts without reading every row.
- * The conversation's read (conversationRead.ts) pages the captain's own
+ * The conversation's read (conversationRead.ts) pages the person's own
  * card presses by time, and seeks the message that names a line typed
  * under a card, instead of walking every observation or every message.
  * Automatic tagging seeks the tasks filed since its start mark, which it
@@ -139,14 +139,14 @@ const OBSOLETE_QUERY_INDEXES = ["task_contracts_issue"] as const;
  * The run indexes seek the tasks one automation run started by the run
  * their notes name, and a task's run notes in order, which a rule's round
  * reads for each Build row a standing answer files, instead of building
- * every task and reading every timeline (`runTaskIds`, INF-8306 part 1).
+ * every task and reading every timeline (`runTaskIds`).
  * The waiting-run index holds only the automation deliveries still
  * waiting, which the minute tick and each rule's due check read, and the
  * run-inbox index seeks the run a served inbox row carries, which each
- * first mate turn's end reads for every row it served (`noteDecision`).
+ * GM turn's end reads for every row it served (`noteDecision`).
  * Both name their index with `INDEXED BY`: without them each read walked
  * every kept run, and a run's columns sit after its long prompt, so the
- * walk read every prompt from disk (INF-11576).
+ * walk read every prompt from disk.
  * The saved-work indexes hold only the notes naming a commit a closed
  * task's work was saved as and the tasks that left a copy on another
  * computer, which each launch reads to name again a save whose ref is gone
@@ -159,7 +159,7 @@ const OBSOLETE_QUERY_INDEXES = ["task_contracts_issue"] as const;
  * `openCheckedDatabase(..., { deferQueryIndexes: true })` leaves missing or
  * changed indexes for `schedulePendingQueryIndexes` after the core runs, so
  * a first start after an update never stalls database open scanning history
- * from disk (INF-9443, INF-9464).
+ * from disk.
  */
 // i18n-exempt: SQL, never shown to a person
 export const QUERY_INDEXES: readonly QueryIndexDefinition[] = [
@@ -199,9 +199,9 @@ export const QUERY_INDEXES: readonly QueryIndexDefinition[] = [
     sql: "CREATE INDEX task_permissions_override ON task_permissions (override_json) WHERE override_json IS NOT NULL",
   },
   {
-    name: "task_permissions_captain_action",
+    name: "task_permissions_person_action",
     table: "task_permissions",
-    sql: "CREATE INDEX task_permissions_captain_action ON task_permissions (task_id) WHERE captain_action_json IS NOT NULL",
+    sql: "CREATE INDEX task_permissions_person_action ON task_permissions (task_id) WHERE person_action_json IS NOT NULL",
   },
   {
     name: "tasks_parent_status",
@@ -274,9 +274,9 @@ export const QUERY_INDEXES: readonly QueryIndexDefinition[] = [
     sql: "CREATE INDEX task_events_escalated ON task_events (task_id, at, id) WHERE kind = 'escalated'",
   },
   {
-    name: "task_events_firstmate_action",
+    name: "task_events_gm_action",
     table: "task_events",
-    sql: "CREATE INDEX task_events_firstmate_action ON task_events (task_id, at, id) WHERE actor = 'firstmate' AND kind <> 'decided'",
+    sql: "CREATE INDEX task_events_gm_action ON task_events (task_id, at, id) WHERE actor = 'gm' AND kind <> 'decided'",
   },
   {
     name: "task_events_restart_outcome",
@@ -389,44 +389,44 @@ export const QUERY_INDEXES: readonly QueryIndexDefinition[] = [
     sql: `CREATE INDEX tasks_missing_invariants ON tasks (id) WHERE ${MISSING_INVARIANTS}`,
   },
   {
-    name: "captain_asks_at",
-    table: "captain_asks",
-    sql: "CREATE INDEX captain_asks_at ON captain_asks (at)",
+    name: "person_asks_at",
+    table: "person_asks",
+    sql: "CREATE INDEX person_asks_at ON person_asks (at)",
   },
   {
-    name: "captain_asks_turn",
-    table: "captain_asks",
-    sql: "CREATE INDEX captain_asks_turn ON captain_asks (turn_state, at)",
+    name: "person_asks_turn",
+    table: "person_asks",
+    sql: "CREATE INDEX person_asks_turn ON person_asks (turn_state, at)",
   },
   {
-    name: "captain_asks_delivery",
-    table: "captain_asks",
-    sql: "CREATE INDEX captain_asks_delivery ON captain_asks (delivery, at)",
+    name: "person_asks_delivery",
+    table: "person_asks",
+    sql: "CREATE INDEX person_asks_delivery ON person_asks (delivery, at)",
   },
   {
-    name: "captain_asks_continues",
-    table: "captain_asks",
-    sql: "CREATE INDEX captain_asks_continues ON captain_asks (continues, at)",
+    name: "person_asks_continues",
+    table: "person_asks",
+    sql: "CREATE INDEX person_asks_continues ON person_asks (continues, at)",
   },
   {
-    name: "captain_asks_unanswered",
-    table: "captain_asks",
-    sql: "CREATE INDEX captain_asks_unanswered ON captain_asks (followed, answered_at, at)",
+    name: "person_asks_unanswered",
+    table: "person_asks",
+    sql: "CREATE INDEX person_asks_unanswered ON person_asks (followed, answered_at, at)",
   },
   {
-    name: "captain_asks_followed_newest",
-    table: "captain_asks",
-    sql: "CREATE INDEX captain_asks_followed_newest ON captain_asks (at, id) WHERE followed = 1 AND taken_back_at IS NULL",
+    name: "person_asks_followed_newest",
+    table: "person_asks",
+    sql: "CREATE INDEX person_asks_followed_newest ON person_asks (at, id) WHERE followed = 1 AND taken_back_at IS NULL",
   },
   {
-    name: "captain_asks_typed",
-    table: "captain_asks",
-    sql: "CREATE INDEX captain_asks_typed ON captain_asks (typed_card_id, typed_line) WHERE typed_card_id IS NOT NULL",
+    name: "person_asks_typed",
+    table: "person_asks",
+    sql: "CREATE INDEX person_asks_typed ON person_asks (typed_card_id, typed_line) WHERE typed_card_id IS NOT NULL",
   },
   {
-    name: "card_observations_captain_actions",
+    name: "card_observations_person_actions",
     table: "card_observations",
-    sql: "CREATE INDEX card_observations_captain_actions ON card_observations (recorded_at) WHERE kind = 'action' AND actor = 'captain'",
+    sql: "CREATE INDEX card_observations_person_actions ON card_observations (recorded_at) WHERE kind = 'action' AND actor = 'person'",
   },
   {
     name: "cards_resolved_at",

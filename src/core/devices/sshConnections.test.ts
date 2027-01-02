@@ -18,7 +18,7 @@ import {
   type SshServer,
   startSshServer,
 } from "../../../tests/helpers/sshServer";
-import { standInFirstmate } from "../../../tests/helpers/standInFirstmate";
+import { standInGm } from "../../../tests/helpers/standInGm";
 import { type HomeConnection, startConnection } from "../connection/connection";
 import type { CoreDispatch } from "../dispatcher";
 import { CoreEventBus } from "../events";
@@ -36,9 +36,9 @@ import { CLEANUP_HORIZON_MS, type DeviceConnectionEvent, SshConnections } from "
  * (docs/devices.md, "Through the home's SSH"), as the home keeps it: the
  * Mac's own `/usr/bin/ssh` in batch mode against a throwaway SSH server on
  * loopback (`tests/helpers/sshServer.ts`), the real pairing, connection and
- * Remote Login, and a stand-in Firstmate there whose `work connect` speaks
- * the controller's side (`tests/helpers/standInFirstmate.ts`). The real
- * controller is src/core/helper/connect.test.ts's, and the real app on both
+ * Remote Login, and a stand-in GM there whose `work connect` speaks
+ * the controller's side (`tests/helpers/standInGm.ts`). The real
+ * controller is src/core/workMode/connect.test.ts's, and the real app on both
  * sides is tests/e2e/run-work.spec.ts's.
  */
 
@@ -127,7 +127,7 @@ async function home(
   const record = join(scratchDir("heygm-ssh-record-"), "started");
   const said: DeviceConnectionEvent[] = [];
   const lines: string[] = [];
-  const controlBase = socketScratchDir("fm-c-");
+  const controlBase = socketScratchDir("gm-c-");
   let changes = 0;
   /** Every state Devices could read of each computer, at each change. */
   const seen: (DeviceSsh | undefined)[] = [];
@@ -159,7 +159,7 @@ async function home(
     ssh,
     flavor: "dev",
     appBundle: () =>
-      standInFirstmate(record, THEIR_UID, {
+      standInGm(record, THEIR_UID, {
         joined: options.joined ?? "running",
         updated: "running",
         ...(options.agent ? { agent: options.agent } : {}),
@@ -210,7 +210,7 @@ function otherUser() {
   const work = join(home, "work");
   return {
     work,
-    env: { HOME: home, HEYGM_HELPER_DATA_DIR: work, HEYGM_DEVICE_NAME: "Mac mini" },
+    env: { HOME: home, HEYGM_WORK_MODE_DATA_DIR: work, HEYGM_DEVICE_NAME: "Mac mini" },
   };
 }
 
@@ -234,7 +234,7 @@ const state = (connections: SshConnections, deviceId: string): DeviceSsh | undef
 describe.runIf(SSH_SERVER_AVAILABLE)(
   "this Mac's own SSH connection to a computer it added by its address",
   () => {
-    // INF-1617: controller startup capability survives work start/stop and a new route.
+    // Controller startup capability survives work start/stop and a new route.
     it.each(["unavailable", "unknown"] as const)(
       "keeps %s automatic startup separate from a reachable explicit worker",
       async (startup) => {
@@ -281,7 +281,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
       },
     );
 
-    // INF-1617 preserves Mac behavior: generic agent unknown is work progress, not startup proof.
+    // An earlier task preserves Mac behavior: generic agent unknown is work progress, not startup proof.
     it("keeps ordinary work progress separate from a verified startup outcome", async () => {
       const sshd = await server();
       const them = otherUser();
@@ -515,7 +515,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
       await client.close();
     });
 
-    it("stops when the other Mac's Remote Login will not carry the connection, or Firstmate is gone there", async () => {
+    it("stops when the other Mac's Remote Login will not carry the connection, or GM is gone there", async () => {
       const sshd = await server();
       const them = otherUser();
       const at = await home(sshd.ssh({ remote: them.env }));
@@ -523,7 +523,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
       const device = await addChecked(at.remote, sshd.address);
       await vi.waitFor(() => expect(at.forwards()).toBe(1), { timeout: 10_000 });
       await at.connections.hold(device.id, async () => {
-        // Firstmate there is deleted while the connection is held.
+        // GM there is deleted while the connection is held.
         execFileSync("/bin/rm", ["-rf", join(them.work, "app")]);
       });
       // Made again, it reads the check line and signs in before the controller
@@ -573,7 +573,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
     // The save, and each ask of it again while the copy moves, reaches the work
     // computer over this connection, so it must still be up then
     // (docs/devices.md, "Saving work before an update").
-    it("keeps the connection up while an update saves the crew's work there and its copy moves, and ends it before the update starts", async () => {
+    it("keeps the connection up while an update saves the studio's work there and its copy moves, and ends it before the update starts", async () => {
       const sshd = await server();
       const them = otherUser();
       const at = await home(sshd.ssh({ remote: them.env }), { stillSavingMs: 1 });
@@ -677,10 +677,10 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
       expect(at.seen.slice(from).filter((each) => each?.state === "reconnecting")).toEqual([]);
     });
 
-    it("connecting becomes reconnecting once the limit passes (INF-49)", async () => {
+    it("connecting becomes reconnecting once the limit passes", async () => {
       const sshd = await server();
       const them = otherUser();
-      // No Firstmate answers there: the connection is made, and its work never says hello.
+      // No GM answers there: the connection is made, and its work never says hello.
       // The clock is the test's own, so setup's slowness cannot move the limit.
       let clock = Date.now();
       const at = await home(sshd.ssh({ remote: them.env }), {
@@ -791,7 +791,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
         expect(sshProcesses(at.controlBase)).toEqual([]);
       });
       // Nothing was set up there in this test, so the connection made after
-      // finds no Firstmate and says so.
+      // finds no GM and says so.
       await vi.waitFor(
         () =>
           expect(state(at.connections, grant.deviceId)).toEqual({
@@ -905,7 +905,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
       expect(at.said.map((event) => event.text)).toEqual(lines);
     });
 
-    it("removing a computer in reach: its connection ends once it heard, then what Firstmate set up there is removed over SSH, checked to be this home's", async () => {
+    it("removing a computer in reach: its connection ends once it heard, then what GM set up there is removed over SSH, checked to be this home's", async () => {
       const sshd = await server();
       const them = otherUser();
       const at = await home(sshd.ssh({ remote: them.env }));
@@ -938,7 +938,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
       expect(sshProcesses(at.controlBase)).toEqual([]);
     });
 
-    it("removing a computer out of reach: what Firstmate set up there is tried again quietly while it cannot be reached, and given up after thirty days", async () => {
+    it("removing a computer out of reach: what GM set up there is tried again quietly while it cannot be reached, and given up after thirty days", async () => {
       const sshd = await server();
       const them = otherUser();
       let now = Date.now();

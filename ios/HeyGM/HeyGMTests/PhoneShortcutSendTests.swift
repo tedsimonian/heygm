@@ -2,10 +2,10 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-7418, piece 2 of INF-7404's approved plan: Message your first mate "sends over the phone's own pinned connection
+/// Piece 2 of an approved plan: Message your GM "sends over the phone's own pinned connection
 /// through the existing send path, confirms only after the computer accepts, gives up at 15 seconds saying nothing was
 /// sent, and never queues or retries". Each case sends through the action's own send, joined to the disposable real-core
-/// home, and reads what that home's first mate kept.
+/// home, and reads what that home's GM kept.
 @MainActor final class PhoneShortcutSendTests: XCTestCase {
     /// Whether this test took the home's connection away, so its end brings it back for the next test.
     private var away = false
@@ -28,7 +28,7 @@ import XCTest
         }
     }
 
-    /// How many messages the home's first mate kept with exactly these words. The home outlives one run of the tests,
+    /// How many messages the home's GM kept with exactly these words. The home outlives one run of the tests,
     /// so each case counts the copies its own send added.
     private func kept(_ words: String) async throws -> Int {
         let state = try await home("talk-state", method: "GET")

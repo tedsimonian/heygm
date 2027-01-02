@@ -5,11 +5,11 @@ import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 import { BUILD_ROW_ALWAYS_FIELD, BUILD_ROW_ALWAYS_VALUE } from "@shared/writeAsk";
 
 /**
- * Where a choice came from: the captain's own controls in a window, a phone
+ * Where a choice came from: the person's own controls in a window, a phone
  * or their command (`chrome`), a card's body script (`frame`), or a call's
- * voice pressing the card in front for the captain (`voice`,
+ * voice pressing the card in front for the person (`voice`,
  * docs/live-voice.md, "Answering the card in front"). Only the call's own
- * press passes `voice`, after its read-back and the captain's spoken yes for
+ * press passes `voice`, after its read-back and the person's spoken yes for
  * a button held for the click; no request from a window or phone can name
  * it (`cardActionSourceSchema`).
  */
@@ -17,9 +17,9 @@ export type ChoiceSource = CardActionSource | "voice";
 
 /**
  * A button a call's voice never presses, even after its read-back and the
- * captain's spoken yes (docs/live-voice.md, "Buttons held for the click";
- * the captain's click_only answer on INF-15533's plan). Each kind either
- * keeps acting after the call or needs the captain's own hand:
+ * person's spoken yes (docs/live-voice.md, "Buttons held for the click";
+ * the person's click_only answer on a plan). Each kind either
+ * keeps acting after the call or needs the person's own hand:
  *
  * - Always allow and Yes, make it standing, which outlast the call: an
  *   integration's Always allow, a Secrets use card's Always allow, a give of a
@@ -29,11 +29,11 @@ export type ChoiceSource = CardActionSource | "voice";
  *   that skip them).
  * - A setting's own card (`CHANGE_SETTING_OP`), such as what a computer may
  *   do, which outlasts the call.
- * - Run in Terminal, a step the captain runs in their own terminal.
+ * - Run in Terminal, a step the person runs in their own terminal.
  * - Keep and Bring into Secrets, whose values only the window's fields send.
  * - Every open effect but a browser hand-off's: Settings and the rest open in
  *   the window that pressed, and a voice's press has no window to open them
- *   in, an act only on the first mate's own computer (`fromHome`) included.
+ *   in, an act only on the GM's own computer (`fromHome`) included.
  *
  * Sharing a card as a link is no card button, so no press reaches it.
  */

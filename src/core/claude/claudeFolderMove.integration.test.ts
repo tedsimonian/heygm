@@ -14,13 +14,13 @@ import { locateClaudeTranscriptAsync } from "./claudeTranscript";
 import { createClaudeSessionFactory } from "./session";
 
 /**
- * Intent (INF-8535, the captain's report "claude as first mate no longer
+ * Intent (the person's report "claude as GM no longer
  * works ... retry doesn't work either"): after an existing user's update, the
  * own-folder sign-in moves their Claude account out of the Terminal's folder
- * while the first mate's session, or a crewmate's, stays open; the next turn
+ * while the GM's session, or a helper's, stays open; the next turn
  * on that session continues the conversation, and a turn whose carry failed
  * is recovered by that session's next turn, without a restart or a model
- * switch. Retry on the first mate's problem card reopens the session; the
+ * switch. Retry on the GM's problem card reopens the session; the
  * seat test and tests/e2e/claude-folder-move.spec.ts own that.
  *
  * The SDK's co-released client runs boxed (`claudeSeatBox`: a throwaway
@@ -46,9 +46,9 @@ afterEach(async () => {
   resetStoreLeasesForTest();
 });
 
-const crewStatus = boundTool({
-  name: "crew_status",
-  label: "Crew status",
+const studioStatus = boundTool({
+  name: "studio_status",
+  label: "Studio status",
   description: "What the helpers are doing.",
   parameters: Type.Object({}),
   run: () => ({ text: "all idle" }),
@@ -95,22 +95,22 @@ function movingAccount() {
 function seat(m: ReturnType<typeof movingAccount>): SessionSpec {
   return seatSpec({
     cwd: m.box.cwd,
-    sessionsDir: join(m.box.home, "firstmate", "sessions"),
-    claudeDir: appPathsFor(m.box.home).firstmateClaudeDir,
+    sessionsDir: join(m.box.home, "gm", "sessions"),
+    claudeDir: appPathsFor(m.box.home).gmClaudeDir,
     binding: { backend: "claude", accountId: "acct" },
     model: { provider: "anthropic-claude", id: "claude-opus-5-5" },
-    tools: [crewStatus],
+    tools: [studioStatus],
     instructions: { text: INSTRUCTION, sha: "sha-instructions" },
   });
 }
 
-function crewmate(m: ReturnType<typeof movingAccount>): SessionSpec {
+function helper(m: ReturnType<typeof movingAccount>): SessionSpec {
   return codingSpec({
     binding: { backend: "claude", accountId: "acct" },
     cwd: m.box.cwd,
     instructions: INSTRUCTION,
     model: { provider: "anthropic-claude", id: "claude-opus-5-5" },
-    recordDir: join(m.box.home, "crewmates", "task", "sessions"),
+    recordDir: join(m.box.home, "helpers", "task", "sessions"),
   });
 }
 
@@ -133,7 +133,7 @@ async function transcriptLanded(folder: string, cwd: string, sessionId: string):
 describe("a live Claude session whose account moves into its own folder, on the real client", () => {
   it.each([
     ["the GM's", seat],
-    ["a helper's", crewmate],
+    ["a helper's", helper],
   ])(
     "%s session continues its conversation on its next turn",
     async (_role, specOf) => {
@@ -170,7 +170,7 @@ describe("a live Claude session whose account moves into its own folder, on the 
     await transcriptLanded(m.terminal, m.box.cwd, id);
     await session.detach?.();
     m.account.folder = m.own;
-    // The new folder refuses the carry, so this turn fails as the captain saw it.
+    // The new folder refuses the carry, so this turn fails as the person saw it.
     chmodSync(m.own, 0o500);
     let stuck: string;
     try {
@@ -197,13 +197,13 @@ describe("a live Claude session whose account moves into its own folder, on the 
  * Intent (#1808): a task that works in the project's folder itself goes on in
  * the same conversation once that folder moved and the project was told where.
  */
-it("a crewmate that worked in a folder that moved goes on in its conversation from the new place", async () => {
+it("a helper that worked in a folder that moved goes on in its conversation from the new place", async () => {
   const m = movingAccount();
   const folder = join(m.box.home, "code", "meter lab");
   const moved = join(m.box.home, "Work 2027", "meter lab");
   mkdirSync(folder, { recursive: true });
   mkdirSync(join(m.box.home, "Work 2027"));
-  const before = await m.open({ ...crewmate(m), cwd: folder });
+  const before = await m.open({ ...helper(m), cwd: folder });
   const id = before.session.sessionId;
   await before.session.prompt("Remember the word cobalt.");
   await transcriptLanded(m.terminal, folder, id);
@@ -212,7 +212,7 @@ it("a crewmate that worked in a folder that moved goes on in its conversation fr
   await m.close(before.session);
   renameSync(folder, moved);
 
-  const spec = crewmate(m);
+  const spec = helper(m);
   if (spec.shape.turns !== "rolling") throw new Error("a helper's session rolls");
   const after = await m.open({
     ...spec,

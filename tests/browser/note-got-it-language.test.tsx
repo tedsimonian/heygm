@@ -8,7 +8,7 @@ import { seededHome, subscribed } from "./freshHome";
 import { answerStack, shownEntry } from "./stack";
 import { openSize, openWindow } from "./window";
 
-// INF-11056: with Arabic saved as the window's language, a note's Got it
+// With Arabic saved as the window's language, a note's Got it
 // button and the words it shows at rest read the English typed into the core.
 // The home here speaks English, as a phone or another computer's window may
 // speak a language other than the home's.
@@ -20,10 +20,10 @@ const WORDS = {
 
 test("a note's Got it button reads in the language the window speaks", async () => {
   const seeded = subscribed(await seededHome(WORDS));
-  const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = seeded["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const home = {
     ...seeded,
-    "inf:shell:preferences": { ...prefs, appearance: { ...prefs.appearance, language: LANGUAGE } },
+    "gm:shell:preferences": { ...prefs, appearance: { ...prefs.appearance, language: LANGUAGE } },
   };
   const bridge = fakeBridge(home);
   answerStack(bridge, home);

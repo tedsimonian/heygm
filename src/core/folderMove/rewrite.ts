@@ -20,14 +20,14 @@ import type { GitLink } from "./tree";
  * there: the app's own absolute paths into the older folder, which now name
  * the new one. A path is rewritten only where the whole value is one - a
  * column, a JSON string, a link's target, a git link file - so prose keeps
- * the paths it was written with, as history (FI3-1720's plan: "Do not
+ * the paths it was written with, as history (a plan: "Do not
  * rewrite prose"). Claude's transcript copies stay byte for byte, because
  * the app extends each one only while it is a prefix of the client's own
  * file (`storage/sessionRecordStore.ts`).
  */
 
 /** The app's databases, relative to the folder: the move checks each one and rewrites the first. */
-export const DATABASES = ["firstmate.db", join("knowledge", KNOWLEDGE_DB_FILE)] as const;
+export const DATABASES = ["gm.db", join("knowledge", KNOWLEDGE_DB_FILE)] as const;
 
 function tables(db: Database.Database): string[] {
   return (
@@ -78,7 +78,7 @@ export function rewriteDatabases(
     const db = new Database(path, { fileMustExist: true });
     try {
       const before = rowCounts(db);
-      if (name === "firstmate.db") {
+      if (name === "gm.db") {
         db.transaction(() => rewriteRecordPaths(db, from, to, fromSep))();
         rewritten.push(name);
       }
@@ -98,7 +98,7 @@ export function rewriteDatabases(
 /**
  * Files of the app's own that hold whole paths into its folder: what the
  * background work set up (its kept copy of the app) and what a removal could
- * not take away (docs/helper.md).
+ * not take away (docs/work-mode.md).
  */
 export const PATH_FILES = [join("work", "installed.json"), join("work", "left.json")] as const;
 

@@ -5,10 +5,10 @@ An integration is a declared connection to a service outside the person's projec
 ## Intended use
 
 Use an integration when an agent needs to read, change or send something in an outside service as the person: a mailbox, a calendar, an MCP server, GitHub's REST API.
-The captain's design is INF-775: one core primitive, a Settings tab, the same reach for the person and the first mate, and every agent reaching what is added.
-The captain's principle of 2026-11-02 makes it every surface's one way out:
-the first mate,
-a crewmate,
+The person's design is an earlier task: one core primitive, a Settings tab, the same reach for the person and the GM, and every agent reaching what is added.
+The person's principle of 2026-11-02 makes it every surface's one way out:
+the GM,
+a helper,
 Automation and every panel reach a service outside your projects through an integration,
 and no surface brings its own sign-in,
 key or approval ([`../docs/principles.md`](../principles.md)).
@@ -57,20 +57,20 @@ so no use of it asks.
   and a saved yes keeps them through one mapping ([`../src/shared/placeFacts.ts`](../../src/shared/placeFacts.ts)).
 - Data from outside: the marks a kind's fenced answers and summaries carry, and `fencedSpans`, which finds them ([`../src/shared/outsideData.ts`](../../src/shared/outsideData.ts)).
 - Kinds: [`../src/core/integrations/providers/`](../../src/core/integrations/providers/) (`github.ts`, `mcp/`, `google/`, and the unpackaged-only `standIn.ts`).
-- Wire shape Settings draws and the first mate reads:
+- Wire shape Settings draws and the GM reads:
   [`../src/shared/integrations.ts`](../../src/shared/integrations.ts);
   a kept ask is `IntegrationAsk` in [`../src/shared/writeAsk.ts`](../../src/shared/writeAsk.ts).
-- First mate: the `integrations` and `use_integration` tools ([`../src/core/pi/integrationTools.ts`](../../src/core/pi/integrationTools.ts)), and `app_change` in the area `integrations`.
-- Crewmate:
+- GM: the `integrations` and `use_integration` tools ([`../src/core/pi/integrationTools.ts`](../../src/core/pi/integrationTools.ts)), and `app_change` in the area `integrations`.
+- Helper:
   the `heygm-integrations-axi` command on its task channel,
   reached through `IntegrationsService.forTask`,
-  with one instruction line (`CREWMATE_INTEGRATIONS_LINE`,
+  with one instruction line (`HELPER_INTEGRATIONS_LINE`,
   [`../src/core/integrations/commandWords.ts`](../../src/core/integrations/commandWords.ts)).
 - Panel:
   `context.integrations` in its background code and `props.integrations` in its drawing,
   reached through `IntegrationsService.forPanel` over what its manifest names under `integrations` ([`../docs/integrations.md`](../integrations.md),
   "How a panel reaches them").
-- Captain: Settings -> Integrations ([`../src/renderer/src/settings/IntegrationsTab.tsx`](../../src/renderer/src/settings/IntegrationsTab.tsx)).
+- Person: Settings -> Integrations ([`../src/renderer/src/settings/IntegrationsTab.tsx`](../../src/renderer/src/settings/IntegrationsTab.tsx)).
 
 ## Operations and lifecycle
 
@@ -80,8 +80,8 @@ so no use of it asks.
   who it is signed in as,
   its health,
   and a stable reference (`c-` and a random id) kept in `userData/integrations/connections.json`.
-- A reference survives a rename, a renewal, a restart and a sign-in as the same account; removal, or a sign-in as another account, gives the next connection a new one (INF-947).
-- The service owns every name and id (INF-946):
+- A reference survives a rename, a renewal, a restart and a sign-in as the same account; removal, or a sign-in as another account, gives the next connection a new one.
+- The service owns every name and id:
   names compare ignoring case and spaces,
   one compared form has one holder,
   and a clash is repaired with an explanation rather than resolved by list order.
@@ -116,10 +116,10 @@ so no use of it asks.
 
 - Every connection's actions start at Asks you (`ask`),
   including existing connections,
-  until the captain chooses Always allow (`allow`) on the action or on its Reads or Changes group line,
+  until the person chooses Always allow (`allow`) on the action or on its Reads or Changes group line,
   whose standing rule an added tool takes (`docs/integrations.md`,
   "Group rules");
-  Off is `never` (INF-950).
+  Off is `never`.
 - The service keeps a reasoned call and raises its own card with caller, action, effect, description, exact checked input and the attributed agent reason.
 - Always allow runs and saves the grant its card offered:
   the whole action,
@@ -138,12 +138,12 @@ so no use of it asks.
   another account or a changed MCP description,
   read-only mark or destructive mark,
   and a place also on its Remove in Settings.
-- The captain-only `integration-action-rule` catalog line changes one action's Asks you or Always allowed,
-  and the captain-only `integration-group-rule` line sets a whole Reads,
+- The person-only `integration-action-rule` catalog line changes one action's Asks you or Always allowed,
+  and the person-only `integration-group-rule` line sets a whole Reads,
   Changes or Sends group,
   leaving tools the server marks destructive alone;
   the existing switch remains Off.
-- The first mate's held call waits on the row the host files for its approval card, and its outcome wakes it once.
+- The GM's held call waits on the row the host files for its approval card, and its outcome wakes it once.
 - A panel's held call waits the same way,
   marked `by: "panel"`,
   with its manifest's why as its reason;
@@ -156,7 +156,7 @@ so no use of it asks.
   and its calls take no task's or seat's share of the calls left.
 - Project forge delivery and event summaries stay outside this rule.
 - A paused integration answers nobody, and a call while a needed key is missing is refused.
-- Adding GitHub or Google is a sign-in, so it is the captain's own; `integration-remove` needs the captain's own words.
+- Adding GitHub or Google is a sign-in, so it is the person's own; `integration-remove` needs the person's own words.
 - Secret-use boundary:
   a kind keeps a key only in [Secrets](secrets.md),
   through `IntegrationKeys` ([`../src/core/integrations/secrets.ts`](../../src/core/integrations/secrets.ts)):
@@ -176,7 +176,7 @@ so no use of it asks.
   declares a fence label (`IntegrationBinding.fence`):
   every answer that is not a refusal,
   and every event summary,
-  reaches every agent between marks whose random value the writer could not know (INF-951).
+  reaches every agent between marks whose random value the writer could not know.
 
 ## Compositions
 
@@ -186,28 +186,28 @@ so no use of it asks.
   and its owner starts the work ([`../docs/automation.md`](../automation.md),
   "Events").
 - With [Cards and consent](cards-and-consent.md): every action at Asks you is an exact held call on a host-authored approval card.
-- With [Tasks](tasks.md): a crewmate's kept ask lives on its task, and its answer reaches the crewmate once through its durable lane.
+- With [Tasks](tasks.md): a helper's kept ask lives on its task, and its answer reaches the helper once through its durable lane.
 - With [Panels](panels.md): a panel is one more caller; it hears the events it names through its own store keys, and words of a kept kind leave its store with that kind's days.
 - With [App actions](app-actions.md):
-  the first mate changes integrations through `app_change` (`integration-add`,
+  the GM changes integrations through `app_change` (`integration-add`,
   `integration-add-mcp`,
   `integration-remove`,
   `integration-settings`,
   `integration-check`),
   the same channels the Settings tab writes.
 - Asking ahead:
-  a crewmate names the calls its job needs before making them;
+  a helper names the calls its job needs before making them;
   nothing runs,
   each row is kept as an ask marked `ahead` on one card per task and connection,
-  and the captain's Allow for this task keeps a task yes per ticked row ([`../docs/integrations.md`](../integrations.md),
+  and the person's Allow for this task keeps a task yes per ticked row ([`../docs/integrations.md`](../integrations.md),
   "Asking ahead").
 - On another computer:
-  a crewmate on a computer that runs work runs the same command there,
+  a helper on a computer that runs work runs the same command there,
   and each list,
   show,
-  call and ask ahead is asked of the home (`inf:work:integrations`,
-  `inf:work:use-integration`,
-  and `inf:work:ask-integrations-ahead` only to a home that lists the `integrations-ask-ahead` contract change),
+  call and ask ahead is asked of the home (`gm:work:integrations`,
+  `gm:work:use-integration`,
+  and `gm:work:ask-integrations-ahead` only to a home that lists the `integrations-ask-ahead` contract change),
   answered through `IntegrationsService.forTask` under the same rules;
   sign-ins and keys never leave the home.
 - The home grants that command only to a computer with a task channel that lists the `integrations-there` contract change (`PlacedSessions.takesIntegrations`;
@@ -221,10 +221,10 @@ so no use of it asks.
   a server error - is unknown,
   never refused (`IntegrationOutcomeUnknown`):
   it is never run again either way,
-  and the crewmate reads the place before going on.
+  and the helper reads the place before going on.
 - A call across computers is a change in the conversation's ledger:
   one asked again after a drop is answered from what the home kept,
-  and one begun without a kept answer is never run again ([`../docs/helper.md`](../helper.md),
+  and one begun without a kept answer is never run again ([`../docs/work-mode.md`](../work-mode.md),
   "Holding a conversation").
 - A kept ask whose connection was removed or replaced, or that was kept before references existed, is refused on the click.
 - Health reads `needs_reauth` or `unavailable` from the kind's own facts; Check now asks again, and a signed-out identity keeps its reserved names.
@@ -234,16 +234,16 @@ so no use of it asks.
 
 - Gmail and Calendar through one Google row: every action follows its saved approval state, and `message_received` and `event_changed` fire Automation rules.
 - An action may declare `delivers: "file"` (Gmail's `save_attachment`):
-  it is a crewmate's alone,
+  it is a helper's alone,
   and the service saves the file it answers into the calling task's hand-over folder,
   answering only its name,
   type,
   size and path;
   the file goes with its kind's words or the task's close.
-- MCP servers the captain adds by name and command or address: the server's own tool list becomes the actions, read-only tools read, and `resource_changed` tells resource subscriptions.
+- MCP servers the person adds by name and command or address: the server's own tool list becomes the actions, read-only tools read, and `resource_changed` tells resource subscriptions.
 - GitHub REST reads and writes through the forge's github.com sign-in for any repository, not only the task's project.
-- A crewmate on a computer that runs work reaching the home's integrations from its shell.
-- A panel showing GitHub runs or mail counts through the captain's own connections, with no key or host of its own.
+- A helper on a computer that runs work reaching the home's integrations from its shell.
+- A panel showing GitHub runs or mail counts through the person's own connections, with no key or host of its own.
 - Possible: a new outside service as a new kind that declares its actions, events and key slots, with no new rule or approval path.
 
 ## Checks
@@ -258,7 +258,7 @@ so no use of it asks.
 - [`../src/core/forge/providers/github/gateway.test.ts`](../../src/core/forge/providers/github/gateway.test.ts):
   GitHub reads run,
   writes ask,
-  the first mate's write is held and then sent through its seat.
+  the GM's write is held and then sent through its seat.
 - [`../src/core/panels/panelRuntimes.integration.test.ts`](../../src/core/panels/panelRuntimes.integration.test.ts) and the journey [`../tests/e2e/panel-integrations.spec.ts`](../../tests/e2e/panel-integrations.spec.ts):
   a real panel process reaching a stand-in GitHub,
   and a panel's ask allowed by keys.
@@ -274,7 +274,7 @@ so no use of it asks.
   its rules,
   GitHub as the first kind,
   Settings -> Integrations,
-  the first mate's tools and the crewmate's command;
+  the GM's tools and the helper's command;
   also "Which connection",
   "Names",
   "What an integration can tell",

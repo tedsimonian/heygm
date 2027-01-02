@@ -2,7 +2,7 @@ import type { AwakeLine } from "@shared/awake";
 import type { BuildIdentity } from "@shared/buildIdentity";
 import type { ComputerReach, DeviceChip, DeviceSsh, DeviceView } from "@shared/devices";
 import type { DeviceUpdateRefusalLine } from "@shared/deviceUpdateNudge";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { Said } from "@shared/i18n/said";
 import type {
   RemoteLoginConfirmQuestion,
@@ -20,17 +20,17 @@ import type { DevicePairing } from "./pairing";
 import type { BeforeUpdateSteps } from "./remoteLoginUbuntu";
 
 /** One step of an update over the connection, as the feed says it. */
-export type DeviceUpdateEvent = Extract<FmEvent, { type: "device_update" }>;
+export type DeviceUpdateEvent = Extract<GmEvent, { type: "device_update" }>;
 
 /** What the list needs; a restart's SSH route and feed lines are `RestartHost`'s. */
 export type ComputersOptions = Pick<RestartHost, "restartOverSsh" | "onNote"> & {
   pairing: DevicePairing;
-  /** This computer's own work service, whose work could not join the first mate (`joinWorkHere`); read at each list. */
+  /** This computer's own work service, whose work could not join the GM (`joinWorkHere`); read at each list. */
   joinFailedId?: (() => string | null) | undefined;
   work: WorkDevices;
   tasks: TaskService;
   repos: RepoRegistry;
-  /** Each task started on that computer stops (`CrewSessions.stopTasksOn`), resolving once each is closed. */
+  /** Each task started on that computer stops (`StudioSessions.stopTasksOn`), resolving once each is closed. */
   stopTasks: (deviceId: string) => Promise<void>;
   /** Whether a computer stays awake while it works, its row's line (`startHomeAwake`). */
   awake?: (deviceId: string) => AwakeLine | undefined;
@@ -42,7 +42,7 @@ export type ComputersOptions = Pick<RestartHost, "restartOverSsh" | "onNote"> & 
    */
   runsOnMoved?: (taskId: string) => void;
   /**
-   * The captain's move of one started task off a computer out of reach to
+   * The person's move of one started task off a computer out of reach to
    * `to`, leaving behind what only that computer holds
    * (`TaskMoves.requestComputerMove` with `leaveBehind`); a refusal is text.
    */
@@ -50,7 +50,7 @@ export type ComputersOptions = Pick<RestartHost, "restartOverSsh" | "onNote"> & 
   /** Every closed task's work there comes here (`PlacedSessions.bringHome`); rejects when some could not. */
   bringHome: (deviceId: string) => Promise<void>;
   /**
-   * The computer's crew pauses for its update (`CrewUpdates.pauseForUpdate`;
+   * The computer's studio pauses for its update (`StudioUpdates.pauseForUpdate`;
    * docs/devices.md, "Saving work before an update"), resolving `saved`
    * once each running turn there stopped and telling `waiting` meanwhile
    * which tasks' turns it waits for, or once `caughtUp` reads true; `withdrawn`
@@ -73,7 +73,7 @@ export type ComputersOptions = Pick<RestartHost, "restartOverSsh" | "onNote"> & 
   /**
    * The tasks whose turn an update stopped and which have not started
    * again, by title, under the id of the computer they run on
-   * (`CrewUpdates.resumingByComputer`), read when the inbox changed.
+   * (`StudioUpdates.resumingByComputer`), read when the inbox changed.
    */
   resumingTasks?: () => ReadonlyMap<string, readonly string[]>;
   /**
@@ -87,14 +87,14 @@ export type ComputersOptions = Pick<RestartHost, "restartOverSsh" | "onNote"> & 
    */
   updatingChanged?: () => void;
   /**
-   * Removes what Firstmate set up on a computer added by its address, over
+   * Removes what GM set up on a computer added by its address, over
    * Remote Login (`RemoteLogin.removeThere`): true once nothing is left there
    * for it to hear. Absent, a computer removed out of reach always hears it
    * the next time it dials.
    */
   removeThere?: (device: DeviceView) => Promise<boolean>;
   /**
-   * This Mac's own versions - of Firstmate, when it is known, and of the
+   * This Mac's own versions - of GM, when it is known, and of the
    * contract it speaks - which a computer's are measured against.
    */
   home?: { app?: string; contract: string; build?: BuildIdentity };
@@ -104,18 +104,18 @@ export type ComputersOptions = Pick<RestartHost, "restartOverSsh" | "onNote"> & 
    * then sends it no alpha.
    */
   keepsStable?: (deviceId: string) => boolean;
-  /** Updates Firstmate on a computer added by its address, over Remote Login (`RemoteLogin.update`). */
+  /** Updates GM on a computer added by its address, over Remote Login (`RemoteLogin.update`). */
   updateOverRemoteLogin?: (
     deviceId: string,
     options?: RemoteLoginUpdateOptions & BeforeUpdateSteps,
   ) => Promise<DeviceView | RemoteLoginPasswordQuestion | RemoteLoginConfirmQuestion>;
   /**
-   * Whether this computer has a Firstmate for that computer's system: its own,
+   * Whether this computer has a GM for that computer's system: its own,
    * or the one published for it (docs/devices.md, "HeyGM for another system").
    */
   canSend?: (device: DeviceView) => boolean;
   /**
-   * Gets and checks the Firstmate published for that computer's system before
+   * Gets and checks the GM published for that computer's system before
    * it is asked to update, so its copy starts at once; answers why it could
    * not, or null.
    */

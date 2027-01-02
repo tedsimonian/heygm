@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { litTask } from "./litTask";
 
-/** INF-237: hover a task anywhere, light it everywhere - one lit task, last rest wins. */
+/** Hover a task anywhere, light it everywhere - one lit task, last rest wins. */
 
 afterEach(() => {
   litTask.release("peek");

@@ -31,13 +31,13 @@ const CRITICAL_SUFFIX = ":critical";
 
 /**
  * How long a computer reads clear before its memory warning ends: the
- * captain's number (INF-4182's plan, "30 minutes"), never a setting.
+ * person's number (a plan, "30 minutes"), never a setting.
  */
 export const MEMORY_WARNING_CLEAR_MS = 30 * 60_000;
 
 /**
  * How long warning or critical readings hold, with no normal reading
- * between, before a memory warning opens: the captain's numbers (INF-8213's
+ * between, before a memory warning opens: the person's numbers (an earlier task's
  * plan, "2 minutes" and "After 1 minute of critical"), never settings.
  */
 export const MEMORY_WARNING_HOLD_MS = 2 * 60_000;
@@ -64,10 +64,10 @@ export function memoryWarningId(computerId: string | null, since: number): strin
 }
 
 /**
- * INF-8213: a warning opens only once its stretch has held for the hold
+ * A warning opens only once its stretch has held for the hold
  * time, or its critical readings for the critical hold; its ID and since
  * are the stretch's first high reading.
- * INF-4182: each memory warning has one ID and is told once, when it
+ * Each memory warning has one ID and is told once, when it
  * opens. While it is open, only a first turn to critical is told again;
  * it ends, told once, when the computer reads normal after the clear time
  * without warning or critical. Open warnings are read back from the
@@ -81,12 +81,12 @@ export class ResourcePressure {
   constructor(
     private readonly options: {
       taskKey: (id: string) => string;
-      /** A task's status, its crewmate's activity and its work posture, read when the warning opens. */
+      /** A task's status, its helper's activity and its work posture, read when the warning opens. */
       task?: (id: string) => PressureTaskFacts | undefined;
       leftovers?: (computerId: string | null) => PressureLeftover[];
       /** What finished tasks left on the computer now, which the notice carries when it names anything. */
       leftBehind?: (computerId: string | null) => Promise<LeftBehindFacts | undefined>;
-      /** Queues a first mate wake; answers null when nothing new was queued. */
+      /** Queues a GM wake; answers null when nothing new was queued. */
       notify: (wake: TypedWake) => unknown;
       activity: (fact: {
         computerId: string | null;
@@ -298,11 +298,11 @@ export class ResourcePressure {
 }
 
 /**
- * What a task holding memory is doing, so the first mate can offer to ask an
- * idle one to shut down what it holds until needed (INF-13309 finding 2).
+ * What a task holding memory is doing, so the GM can offer to ask an
+ * idle one to shut down what it holds until needed.
  * A heavy run waiting in the computer's line reads as waiting in line even
- * while its crewmate's turn runs, since that turn is blocked on the line.
- * Work that outlives its crewmate's turn - a background job, or a heavy run
+ * while its helper's turn runs, since that turn is blocked on the line.
+ * Work that outlives its helper's turn - a background job, or a heavy run
  * running in the line - reads as working, so a simulator a running test uses
  * is never offered for shutting down.
  */

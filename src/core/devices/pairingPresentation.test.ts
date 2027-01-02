@@ -8,7 +8,7 @@ import * as addresses from "../connection/addresses";
 import { createKeyIdentity } from "./identity";
 import { DevicePairing } from "./pairing";
 
-// INF-2186: Tasks rows repeatedly classified the same reached address,
+// Tasks rows repeatedly classified the same reached address,
 // constructing SocketAddress values in the main process for every row.
 it("classifies a device's reached network once per address, and refreshes it when the address changes", () => {
   const pairing = new DevicePairing({

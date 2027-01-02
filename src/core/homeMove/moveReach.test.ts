@@ -106,7 +106,7 @@ describe("the reach check before a move", () => {
     expect(orders).not.toContain(HOME_PACK_ORDER);
   });
 
-  // The review's question, answered by the captain: tell macOS's block on this Mac apart and say what to allow.
+  // The review's question, answered by the person: tell macOS's block on this Mac apart and say what to allow.
   it("says what to allow on this Mac when macOS kept it off the local network, and asks only when a local-network address failed", async () => {
     const old = oldHome();
     const to = destination();
@@ -186,7 +186,7 @@ describe("the reach check before a move", () => {
     expect(HOME_MOVE_WORDS.reachNoneSaid("Mac mini", tried)).toBe(
       `${m.devicesMoveReachNone({ computer: "Mac mini" })} ${m.devicesMoveReachAt({ address: "192.168.1.30:47213", why: m.devicesMoveReachNotHere({ computer: "Mac mini" }) })}`,
     );
-    // The first mate never stopped, and that computer keeps what arrived for the next move.
+    // The GM never stopped, and that computer keeps what arrived for the next move.
     expect(held).toEqual([]);
     expect(handOvers).toEqual([]);
     expect(orders).not.toContain(HOME_ABANDON_ORDER);
@@ -514,13 +514,13 @@ describe("Move now and the stop wait for an address that answered with that comp
         providers: () => [],
         stagingDir: join(userData, "home-moving"),
         ask: async (_id, channel) => {
-          if (channel === "inf:home:ready")
+          if (channel === "gm:home:ready")
             return {
               appVersion: VERSION,
               freeBytes: ROOMY,
               addresses,
               ownRecord: false,
-              firstMateRunning: false,
+              gmRunning: false,
               background: true,
             };
           if (channel === HOME_REACH_ORDER) {

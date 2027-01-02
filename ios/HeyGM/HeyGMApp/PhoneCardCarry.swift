@@ -1,7 +1,7 @@
 import HeyGMKit
 import SwiftUI
 
-/// INF-5608 piece 2 (`choice-attachments`): the photos and queued notes a press takes from a card's field - a reply's
+/// An earlier task (`choice-attachments`): the photos and queued notes a press takes from a card's field - a reply's
 /// send, a choice or a note's own button - which go in the press's value and come back to the field on a refusal.
 struct PhoneCardHeld {
     var photos: [PhonePhoto] = []

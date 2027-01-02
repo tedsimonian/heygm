@@ -7,14 +7,14 @@ import { momentsUnsaidWake } from "./startWakes";
 import type { TypedWake } from "./wakes";
 
 /**
- * What the first mate hears once after the update that asks every outside
+ * What the GM hears once after the update that asks every outside
  * action for its moment (docs/task-graph.md, "A side-effect task"): work
  * filed before it keeps its filing, so each open step and unstarted
  * side-effect task still waiting on unfinished work, or on an answer, with no
  * moment, each
  * step an open change's offer keeps for its merge with none, and each step a
  * plan kept for its approval that lists work with none, is named for
- * the first mate to set. Undefined when there is none; the wake's once-name
+ * the GM to set. Undefined when there is none; the wake's once-name
  * keeps it to one telling whatever later starts find.
  */
 export function momentsUnsaid(
@@ -28,7 +28,7 @@ export function momentsUnsaid(
     const unsaid = !task.shape?.side_effect_moment && eventStartWait(task) === undefined;
     const waitsOnWork = () =>
       tasks.graph.waitingOn(task.id).some((wait) => isWorkWait(tasks.get(wait.id)));
-    const action = task.delivery?.captainAction;
+    const action = task.delivery?.personAction;
     if (action && waitingStep(task)) {
       const declared = action.requirements.some(
         (entry) => entry.action.waits_for || entry.action.moment || entry.action.at_merge,
@@ -61,7 +61,7 @@ export function momentsUnsaid(
     const filed = new Set(
       tasks
         .listWithRequirementFrom(task.id, [])
-        .flatMap((row) => row.delivery?.captainAction?.requirements ?? [])
+        .flatMap((row) => row.delivery?.personAction?.requirements ?? [])
         .filter((entry) => entry.source === task.id && entry.offer === offer.offerId)
         .map((entry) => entry.action.id),
     );

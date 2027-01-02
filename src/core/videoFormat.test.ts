@@ -24,7 +24,7 @@ describe("readDemoVideo", () => {
   });
 
   it("reads a real recording that keeps one AAC sound track beside its pictures", () => {
-    // INF-4543's ruling: a demo keeps its sound when it is about something that needs to be heard.
+    // An earlier task's ruling: a demo keeps its sound when it is about something that needs to be heard.
     const read = readDemoVideo(readFileSync(MOVING_BOX_SOUND_MP4));
     if (!read.ok) throw new Error(read.reason);
     const { durationMs, ...rest } = read.video;

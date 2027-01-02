@@ -12,7 +12,7 @@ import { standInDnsSd } from "./dnsSdStandIn";
  * `tests/helpers/vitestGlobalSetup.ts`, `tests/e2e/globalSetup.ts` and
  * `hermeticEnv` (`tests/e2e/launch.ts`) each call `closedRunEnv` and add
  * nothing of their own, so a setting one of them forgot cannot reach a real
- * service while another closes it (INF-16544).
+ * service while another closes it.
  *
  * Two layers close it. The fence (`networkFence.cjs`, with Chromium's host
  * rules in the launcher and a dead proxy for git and curl) answers for any
@@ -63,7 +63,7 @@ const QUOTA_ENDPOINTS: Record<
   },
   grokKeyUrl: { name: "GROK_KEY_URL", path: "/v1/api-key" },
   kimiUsageUrl: { name: "KIMI_USAGE_URL", path: "/coding/v1/usages" },
-  // INF-14077: GitHub's changed answer to a made-up Enterprise sign-in failed a journey.
+  // GitHub's changed answer to a made-up Enterprise sign-in failed a journey.
   copilotUsageUrl: { name: "COPILOT_USAGE_URL", path: "/copilot_internal/user" },
   openCodeGoUsageUrl: { name: "OPENCODE_GO_USAGE_URL", path: "/inference/go/v1/usage" },
 };

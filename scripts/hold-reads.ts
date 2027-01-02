@@ -24,7 +24,7 @@ export function holdReadsIn(text: string, path = ""): { line: number; store: str
     // These fields hold timestamps, panel switches, consent keys, sign-in IDs or refusals, not task gates.
     const field = node.getText(source);
     return !(
-      (path.endsWith("/captainAllowances.ts") && field === "entry.gate") ||
+      (path.endsWith("/personAllowances.ts") && field === "entry.gate") ||
       ((path.endsWith("/surfaces.ts") || path.endsWith("/plugins/builtin/manifest.ts")) && field === "folder.gate") ||
       (path.endsWith("/queueWait.ts") && field === "stamps?.gate") ||
       (path.endsWith("/taskWaits.ts") && field === "record.shape?.start_wait_since?.gate") ||
@@ -32,7 +32,7 @@ export function holdReadsIn(text: string, path = ""): { line: number; store: str
       (path.endsWith("/forgeSignInWaits.ts") && field === "stands.gate") ||
       (path.endsWith("/outsideYeses.ts") && (field === "yes.gate" || field === "entry.gate")) ||
       (path.endsWith("/settleService.ts") && field === "looked.gate") ||
-      (path.endsWith("/firstmateContext.ts") && field === "entry?.gate") ||
+      (path.endsWith("/gmContext.ts") && field === "entry?.gate") ||
       (path.endsWith("/cardActions.ts") && field === "allowanceOffer.gate")
     );
   }

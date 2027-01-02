@@ -5,7 +5,7 @@ import { TaskProtocol } from "./taskProtocol";
 import { TaskService } from "./taskService";
 
 /**
- * INF-10149, the captain's pick: alpha.131's 26,790 board pushes set off by a
+ * The person's pick: alpha.131's 26,790 board pushes set off by a
  * presentation invalidation named no source, so the one every two seconds was
  * traced by elimination. Each invalidation names who raised it, and the board
  * push the freeze recorder times carries that name.

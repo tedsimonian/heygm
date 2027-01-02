@@ -8,7 +8,7 @@ import { freshHome, subscribed } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-17077, a defect the Linux and Mac journeys showed about one launch in
+ * A defect the Linux and Mac journeys showed about one launch in
  * ten (live-voice-call.spec.ts, "with no voice picked, Call lands on the
  * first voice to pick"): Settings drew the Live voice list on its own while
  * the model slots were still being read, Call put focus on its first voice,
@@ -52,9 +52,9 @@ const SLOTS: ModelSlotsView = {
 
 test("Call with no voice picked keeps focus on the first voice to pick once the Models board draws", async () => {
   const bridge = fakeBridge(subscribed(freshHome()));
-  bridge.answer("inf:call:shown", { shown: true });
-  bridge.answer("inf:call:start", { started: false, reason: "no-model" });
-  bridge.answer("inf:settings:live-voice", NO_PICK);
+  bridge.answer("gm:call:shown", { shown: true });
+  bridge.answer("gm:call:start", { started: false, reason: "no-model" });
+  bridge.answer("gm:settings:live-voice", NO_PICK);
   let landed: () => void = () => {};
   const firstLanding = new Promise<void>((resolve) => {
     landed = resolve;
@@ -65,8 +65,8 @@ test("Call with no voice picked keeps focus on the first voice to pick once the 
   });
   // A window that asks for the list before the slots gets them once that list
   // took Call's focus; one that asks only after them, or no list at all, gets them at once.
-  bridge.answer("inf:models:slots", async () => {
-    if (bridge.requests("inf:settings:live-voice").length > 0) await firstLanding;
+  bridge.answer("gm:models:slots", async () => {
+    if (bridge.requests("gm:settings:live-voice").length > 0) await firstLanding;
     return SLOTS;
   });
   await openSize();
@@ -84,5 +84,5 @@ test("Call with no voice picked keeps focus on the first voice to pick once the 
       exact: true,
     });
   await expect.element(choice).toHaveFocus();
-  expect(bridge.requests("inf:call:start")).toHaveLength(1);
+  expect(bridge.requests("gm:call:start")).toHaveLength(1);
 });

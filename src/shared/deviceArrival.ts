@@ -3,7 +3,7 @@ import type { DeviceAbility } from "./deviceAbilities";
 
 /**
  * What Settings -> Devices makes on arrival from a card's button
- * (docs/devices.md, "Asking the first mate"): a link, the command for another
+ * (docs/devices.md, "Asking the GM"): a link, the command for another
  * Mac, or the command for another user on this Mac.
  */
 export const deviceMakeSchema = z.enum(["link", "command", "user-command"]);
@@ -15,8 +15,8 @@ export type DeviceMake = z.infer<typeof deviceMakeSchema>;
  * panel by + A phone's rule (getting the app first when no phone is
  * listed, so nothing is made yet), remove a device,
  * add the Mac at an address over Remote Login, open + A computer's address
- * form for one the captain will name there, with only one switch on when
- * `can` says, or update Firstmate on a Mac
+ * form for one the person will name there, with only one switch on when
+ * `can` says, or update GM on a Mac
  * added that way, or open a computer's row to turn one of its switches.
  */
 export type DeviceArrival =

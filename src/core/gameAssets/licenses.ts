@@ -17,7 +17,7 @@ export type LicenseRule = {
   blocked?: string;
 };
 
-/** Every id the command names in its help, in the order a crewmate should prefer them. */
+/** Every id the command names in its help, in the order a helper should prefer them. */
 export const LICENSE_IDS = [
   "CC0-1.0",
   "public-domain",
@@ -32,7 +32,7 @@ export const LICENSE_IDS = [
   "unknown",
 ] as const;
 
-// i18n-exempt: the assets command's answers are read by a crewmate, in English
+// i18n-exempt: the assets command's answers are read by a helper, in English
 const SHARE_ALIKE = "changed versions must keep the same license, so ask the person first";
 
 export function licenseRule(license: string): LicenseRule {
@@ -40,13 +40,13 @@ export function licenseRule(license: string): LicenseRule {
   if (id === "CC0-1.0" || id === "PUBLIC-DOMAIN" || id === "OWN-WORK") return {};
   if (id === "MIT" || id === "APACHE-2.0" || id === "OFL-1.1") return { text: true };
   if (/-(NC|ND)(-|$)/.test(id))
-    // i18n-exempt: the assets command's answers are read by a crewmate, in English
+    // i18n-exempt: the assets command's answers are read by a helper, in English
     return { blocked: `${license} does not allow a game to use or change it freely` };
   if (/^CC-BY-SA-\d\.\d$/.test(id)) return { text: true, credit: true, confirm: SHARE_ALIKE };
   if (/^CC-BY-\d\.\d$/.test(id)) return { text: true, credit: true };
   if (/^(L|A)?GPL-\d\.\d(-ONLY|-OR-LATER)?$/.test(id)) return { text: true, confirm: SHARE_ALIKE };
   if (id === "TOOL-TERMS" || id === "STORE-TERMS") return {};
-  // i18n-exempt: the assets command's answers are read by a crewmate, in English
+  // i18n-exempt: the assets command's answers are read by a helper, in English
   return { blocked: `the license ${license} is not one this check knows, so it counts as none` };
 }
 
@@ -61,7 +61,7 @@ export function licenseProblems(record: AssetRecord): string[] {
     if (id === "OWN-WORK")
       problems.push("AI-made is not own-work: use tool-terms with the tool's own terms");
   }
-  // i18n-exempt: the assets command's answers are read by a crewmate, in English
+  // i18n-exempt: the assets command's answers are read by a helper, in English
   if (rule.credit && !record.credit) problems.push(`${record.license} needs a credit line`);
   if (rule.confirm && !record.person_confirmed)
     problems.push(`${record.license}: ${rule.confirm}, then set --person-confirmed`);

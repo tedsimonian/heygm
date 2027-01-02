@@ -2,7 +2,7 @@ import type { DecisionOffering } from "@shared/decisions";
 import { expect, it } from "vitest";
 import { type DecisionProviderAccount, decisionProviderReading } from "./decisionCatalog";
 
-// Intent: the captain's ask behind INF-16365 - "supported model choices don't
+// Intent: the person's ask behind an earlier task - "supported model choices don't
 // show up until the user signs in to the right providers", so the Decisions
 // list names every provider and says which can answer now. The rule: a
 // decision provider reads ready in the list exactly when a model from it can

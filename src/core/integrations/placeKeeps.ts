@@ -6,8 +6,8 @@ import type { IntegrationPlaceKeep, IntegrationSettingsStore } from "./store";
 const KEEPS_PER_CONNECTION = 32;
 
 /**
- * The Always choices the app sent to a place's question for the captain
- * (INF-9048): `IntegrationsService` is their one writer. A place such as
+ * The Always choices the app sent to a place's question for the person:
+ * `IntegrationsService` is their one writer. A place such as
  * Gmail keeps an Always choice on its own side, out of the app's reach, so
  * Settings says under the action that the place stopped asking, and the
  * record goes with the connection it was sent through.
@@ -19,7 +19,7 @@ export class IntegrationPlaceKeeps {
   ) {}
 
   /**
-   * Keep the captain's pick on `ask`'s question when it is an Always choice,
+   * Keep the person's pick on `ask`'s question when it is an Always choice,
    * as it is sent through the connection `ref`; answers whether one was kept.
    * The same choice for the same call again only moves its time.
    */

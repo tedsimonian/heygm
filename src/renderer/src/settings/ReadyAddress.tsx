@@ -1,6 +1,6 @@
 import { CONNECTION_PORT } from "@shared/connection";
 import { typedDialAddress } from "@shared/devices";
-import type { MoveLeave } from "@shared/firstMateRoles";
+import type { MoveLeave } from "@shared/gmRoles";
 import type { HomeMoveReady } from "@shared/homeMove";
 import * as m from "@shared/i18n/messages.generated";
 import { useId, useRef, useState } from "react";
@@ -54,7 +54,7 @@ export function ReadyAddress({
     }
   };
   return (
-    <div className="fm-devices-reach" data-ready-address="">
+    <div className="gm-devices-reach" data-ready-address="">
       <Button
         variant="secondary"
         size="sm"
@@ -66,16 +66,16 @@ export function ReadyAddress({
       </Button>
       {open && (
         <form
-          className="fm-devices-box fm-devices-ready-address-form"
+          className="gm-devices-box gm-devices-ready-address-form"
           onSubmit={(event) => {
             event.preventDefault();
             void check();
           }}
         >
-          <label className="fm-devices-question" htmlFor={field}>
+          <label className="gm-devices-question" htmlFor={field}>
             {m.settingsDevicesAddressTitle()}
           </label>
-          <div className="fm-devices-aside-actions">
+          <div className="gm-devices-aside-actions">
             <Input
               id={field}
               mono
@@ -102,13 +102,13 @@ export function ReadyAddress({
               type="submit"
               disabled={!draft.trim()}
               pending={checking}
-              pendingLabel={m.devicesFirstMatesChecking()}
+              pendingLabel={m.devicesGmsChecking()}
             >
               {m.devicesMoveCheckAddress()}
             </Button>
           </div>
           {problem && (
-            <div className="fm-devices-aside-say" data-tone="warn" role="alert">
+            <div className="gm-devices-aside-say" data-tone="warn" role="alert">
               {problem}
             </div>
           )}

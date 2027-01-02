@@ -10,12 +10,7 @@ import {
 import * as m from "../../src/shared/i18n/messages.generated";
 import { DIAGNOSTICS_NOTHING_WAITING, DIAGNOSTICS_NOTICE_TEXT } from "../../src/shared/sharing";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
-import {
-  chooseWhereFirstMateLives,
-  committedStageGreeting,
-  justTalkFromStart,
-} from "./firstLaunch";
+import { chooseWhereGmLives, committedStageGreeting, justTalkFromStart } from "./firstLaunch";
 import { type LaunchedApp, type LaunchOptions, launchApp } from "./launch";
 import { minimumWindowSize, resizeWindow, within } from "./layout";
 import { writeMockClaudeClient } from "./mockClaudeClient";
@@ -28,10 +23,11 @@ import {
 } from "./mockProvider";
 import { assertReadableSettingsFeedback, REFUSAL, refuseNext, releaseSave } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 
 /**
  * Diagnostics, on by default (docs/sharing.md): the allowlisted events of
- * src/shared/diagnostics.ts - the app launching, Firstmate turns ending or
+ * src/shared/diagnostics.ts - the app launching, GM turns ending or
  * failing, and the first-run funnel - each with its enum fields, the app
  * version and an anonymous random install ID, disclosed on the first
  * launch, with an opt-out that drops the ID.
@@ -41,7 +37,7 @@ import { openSettingsPlace } from "./settingsPlaces";
  * and watches the stub. The first install starts with no model that can
  * answer, so it walks the first-run funnel through the real window: the
  * gate, a key sign-in, the welcome note, the first turn and a failed
- * turn. A second install walks the crew half: a crewmate that starts,
+ * turn. A second install walks the studio half: a helper that starts,
  * reports and is closed. Every body that reaches the stub is
  * checked key by key against the allowlist, and none carries a word the
  * person typed.
@@ -149,14 +145,14 @@ function expectEveryBodyAllowlisted(stub: StubEndpoint, appVersion: string): voi
     expect(payload).toMatchObject({
       website: "e2e-site",
       hostname: "app",
-      title: "Firstmate 3000",
-      url: `app://firstmate-3000/${payload.name}`,
+      title: "GM 3000",
+      url: `app://gm-3000/${payload.name}`,
     });
     expect(payload.id).toMatch(DIAGNOSTIC_INSTALL_ID_PATTERN);
     expect(Number.isInteger(payload.timestamp)).toBe(true);
     // The request carries no cookie and names only the build.
     expect(headers.cookie).toBeUndefined();
-    expect(headers["user-agent"]).toBe(`firstmate-3000/${appVersion} telemetry`);
+    expect(headers["user-agent"]).toBe(`gm-3000/${appVersion} telemetry`);
   }
 }
 
@@ -223,14 +219,9 @@ async function sharingPreview(page: Page) {
 const TURN_MS = 45_000;
 
 /** The first install's first turn: a greeting the stand-in answers with a card. */
-const FIRST_TURN = `hello firstmate, ${ANSWER_PROMPT_MARKER}`;
+const FIRST_TURN = `hello gm, ${ANSWER_PROMPT_MARKER}`;
 /** What the person typed in this run: none of it may reach the endpoint. */
-const TYPED = [
-  "hello firstmate",
-  ANSWER_PROMPT_MARKER,
-  "write a short status note",
-  "sk-first-launch",
-];
+const TYPED = ["hello gm", ANSWER_PROMPT_MARKER, "write a short status note", "sk-first-launch"];
 
 // Each test has an endpoint of its own, so the stub holds only what that
 // test's installs sent, and each reads the app version from its own install.
@@ -260,8 +251,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
         });
         await expect(strip).toBeVisible();
         const before = (await sharingView(page)).diagnostics;
-        const channel =
-          action === "OK" ? "inf:settings:sharing:viewed" : "inf:settings:sharing:set";
+        const channel = action === "OK" ? "gm:settings:sharing:viewed" : "gm:settings:sharing:set";
         await refuseNext(app, channel, false, REFUSAL, true);
         for (
           let i = 0;
@@ -292,7 +282,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
         // An unavailable recovery read must not erase the last confirmed state
         // or the refusal, and a later write still works without leaving home.
         await refuseNext(app, channel);
-        await refuseNext(app, "inf:settings:sharing:get");
+        await refuseNext(app, "gm:settings:sharing:get");
         await choice.press("Enter");
         await assertReadableSettingsFeedback(strip.getByRole("alert"), REFUSAL);
         await expect(strip.getByRole("alert")).not.toHaveText(refusal);
@@ -315,7 +305,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
           })
           .toEqual([]);
         const gate = page.locator("[data-first-run-gate]");
-        await chooseWhereFirstMateLives(page, "here");
+        await chooseWhereGmLives(page, "here");
         await gate.locator(`[data-connect-provider="${MOCK_KEY_PROVIDER_ID}"]`).click();
         const methods = gate.locator("[data-connect-method]");
         await expect(methods).toBeVisible();
@@ -377,7 +367,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
         await expect(strip).toBeVisible();
         await refuseNext(
           app,
-          action === "OK" ? "inf:settings:sharing:viewed" : "inf:settings:sharing:set",
+          action === "OK" ? "gm:settings:sharing:viewed" : "gm:settings:sharing:set",
           true,
         );
         await strip.getByRole("button", { name: action, exact: true }).click();
@@ -413,7 +403,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
   // ID is "its own" only beside the first's. So the first-run walk is one
   // test with named sections (docs/testing.md, "Each test owns its
   // prerequisites").
-  test("the first-run walk across two installs: told first, the gate half, the viewer, a relaunch, and the crew half", async () => {
+  test("the first-run walk across two installs: told first, the gate half, the viewer, a relaunch, and the studio half", async () => {
     let first = await launchGated(stub);
     let appVersion: string;
     let installId: string;
@@ -456,7 +446,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
         const { page } = first;
         // Connect through the gate with a key: the one sign-in with no browser.
         const gate = page.locator("[data-first-run-gate]");
-        await chooseWhereFirstMateLives(page, "here");
+        await chooseWhereGmLives(page, "here");
         await gate.locator(`[data-connect-provider="${MOCK_KEY_PROVIDER_ID}"]`).click();
         await page
           .locator("[data-connect-method]")
@@ -484,7 +474,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
             timeout: TURN_MS,
           })
           .toContainEqual(
-            expect.objectContaining({ data: { trigger: "captain", version: appVersion } }),
+            expect.objectContaining({ data: { trigger: "person", version: appVersion } }),
           );
 
         // A turn the provider fails: only its kind leaves, never its message.
@@ -496,7 +486,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
           )
           .toContainEqual(
             expect.objectContaining({
-              data: { trigger: "captain", reason: "provider", version: appVersion },
+              data: { trigger: "person", reason: "provider", version: appVersion },
             }),
           );
 
@@ -583,7 +573,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
       await first.close();
     }
 
-    await test.step("a second fresh install has an install ID of its own, and walks the crew half: a crewmate started, reported and closed", async () => {
+    await test.step("a second fresh install has an install ID of its own, and walks the studio half: a helper started, reported and closed", async () => {
       const before = stub.received.length;
       const second = await launchWithStub(stub);
       try {
@@ -634,13 +624,13 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
       expect(minted).toMatch(DIAGNOSTIC_INSTALL_ID_PATTERN);
       await notice(third.page).getByRole("button", { name: "Turn off" }).click();
       await expect(notice(third.page)).toHaveCount(0);
-      await send(third.page, "hello firstmate");
+      await send(third.page, "hello gm");
       await openSettings(third.page);
       await expect(diagnosticsSwitch(third.page)).toHaveAttribute("aria-checked", "false");
       await closeSettings(third.page);
       // Off, the core records nothing: once the turn that message started has
       // ended, no event waits and none went.
-      await waitForFirstmateIdle(third.page);
+      await waitForGmIdle(third.page);
       expect((await sharingPreview(third.page)).diagnostics).toEqual({ pending: [], sent: [] });
       expect(stub.received).toEqual([]);
       const off = await sharingView(third.page);
@@ -666,7 +656,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
       expect(renewed).not.toBe(minted);
       await expect(viewer.locator("[data-sharing-install-id]")).toContainText(renewed);
       await closeSettings(third.page);
-      await send(third.page, "hello firstmate");
+      await send(third.page, "hello gm");
       await expect
         .poll(() => payloads(stub).map((payload) => [payload.name, payload.id]), {
           timeout: TURN_MS,

@@ -3,8 +3,8 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-9687's plan, part panel-files-phone, as the captain approved it: on the phone a panel's `files.show` reads the
-/// file its background work kept a piece of 1 MB at a time through `inf:plugins:kept-file`, checked against the size and
+/// A plan, part panel-files-phone, as the person approved it: on the phone a panel's `files.show` reads the
+/// file its background work kept a piece of 1 MB at a time through `gm:plugins:kept-file`, checked against the size and
 /// sha256 the computer's first piece names, and keeps the copy only while the system viewer shows it.
 struct PhonePanelKeptFileTests {
     /// A harbour report a panel's server might keep: a PDF whose one page lists a season of tide readings, long enough
@@ -26,7 +26,7 @@ struct PhonePanelKeptFileTests {
     /// `context.files.keep`'s id: the first half of the file's sha256 (src/shared/personal/keptFiles.ts).
     private static let id = String(sha256(report).prefix(32))
 
-    /// The computer's answer to `inf:plugins:kept-file` (`PanelKeptFiles.piece`): the kept file's name, size and sha256,
+    /// The computer's answer to `gm:plugins:kept-file` (`PanelKeptFiles.piece`): the kept file's name, size and sha256,
     /// the offset asked and at most 1 MB from it, base64.
     private static func piece(_ data: Data, at offset: Int, sha256: String? = nil) -> PhoneJSON {
         let end = min(data.count, offset + 1024 * 1024)
@@ -106,7 +106,7 @@ struct PhonePanelKeptFileTests {
         #expect(leftovers(store).isEmpty)
     }
 
-    /// The captain's answer to the review of this part: with the computer out of reach, the strip shows from the press
+    /// The person's answer to the review of this part: with the computer out of reach, the strip shows from the press
     /// with Cancel, and Cancel stops the wait and answers the page no.
     @Test(.timeLimit(.minutes(1))) @MainActor func aShowWhileTheComputerIsOutOfReachWaitsWithCancel() async throws {
         let store = scratchStore()

@@ -15,7 +15,7 @@ import {
 } from "./loadLine";
 import { processesFromPs } from "./processResources";
 
-// #1536, as INF-13593 reproduced it: one background pass whose save of the holds
+// #1536, as an earlier task reproduced it: one background pass whose save of the holds
 // failed, or whose listener threw after a save, refused every later heavy run
 // until a restart, under words that named no cause. Identities are recorded Mac
 // metadata from processResources.test.ts; the reading is loadLine.test.ts's.
@@ -36,7 +36,7 @@ const reading = {
     memoryPressure: "normal" as const,
   },
 };
-// The wall clock of INF-13593's lab run, so a stop's time is typed, not read back.
+// The wall clock of an earlier task's lab run, so a stop's time is typed, not read back.
 const STOPPED_AT = Date.parse("2026-12-09T18:00:00.000Z");
 const demand = { cpu: 4, memoryBytes: 1024 ** 3 };
 
@@ -131,7 +131,7 @@ describe("a heavy-run line whose holds could not be kept (#1536)", () => {
 
   it("keeps refusing an unreadable saved file, naming it, and never rewrites it", async () => {
     const stateFile = join(scratchDir("line-unreadable-"), "holds.json");
-    // A save cut off in the middle, as INF-13593 wrote by hand.
+    // A save cut off in the middle, as an earlier task wrote by hand.
     const cut = '[{"id":"run-1","taskId":"first","pid":118,"sta';
     writeFileSync(stateFile, cut);
     vi.spyOn(console, "warn").mockImplementation(() => {});

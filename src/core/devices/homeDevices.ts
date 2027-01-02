@@ -20,7 +20,7 @@ import {
   reachFrom,
   STARTUP_CONNECTING_MS,
 } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { overridePasses } from "@shared/holds";
 import { saidLine } from "@shared/i18n/said";
 import { PROTOCOL_VERSION } from "@shared/ipc";
@@ -41,21 +41,18 @@ import { listsChange } from "../connection/contractChanges";
 import type { CoreServices } from "../coreServices";
 import type { CoreEventSink } from "../events";
 import type { StepRunner } from "../freeze/passSteps";
-import { appLauncher } from "../helper/launcher";
-import { bootedAt } from "../helper/lock";
 import { joinFailedBeside } from "../homeMove/joinHere";
 import { homeSetAsideWords } from "../homeMove/outsideWordsSetAsideHome";
 import type { HostCapabilities } from "../host";
 import { hostEnv } from "../hostEnv";
 import type { SetAsideOutside } from "../integrations";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import { SettingPressCards } from "../orchestrator/settingPressCards";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import type { AppPaths } from "../paths";
 import { ComputerLoads, placedPriorities } from "../placed/computerLoads";
-import { ComputerResourceFeed, crewAtWork } from "../placed/computerResourceFeed";
+import { ComputerResourceFeed, studioAtWork } from "../placed/computerResourceFeed";
 import { ComputerResources } from "../placed/computerResources";
-import { startCrewWatch } from "../placed/crewWatch";
 import { diskPausesAt } from "../placed/diskPauses";
 import type { DiskComputerSample } from "../placed/diskWarning";
 import {
@@ -74,6 +71,7 @@ import { ResourceSampler } from "../placed/resourceSampler";
 import { SCHEDULER_FILE, SchedulerSwitches } from "../placed/schedulerSwitches";
 import type { ShellGroups } from "../placed/shellGroups";
 import { stayOn } from "../placed/stays";
+import { startStudioWatch } from "../placed/studioWatch";
 import { WorkDevices } from "../placed/workDevices";
 import { hostPlatform, thisDeviceSystem } from "../platform";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
@@ -95,6 +93,8 @@ import { TaskService } from "../tasks/taskService";
 import { TEMP_DIR_NAME } from "../tasks/taskTemp";
 import { linuxUpdateCommand, readLinuxInstallation } from "../update/linuxInstall";
 import { findOnPath } from "../userBin";
+import { appLauncher } from "../workMode/launcher";
+import { bootedAt } from "../workMode/lock";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { announcedFor, dnsSdAnnounceArgs, HomeAnnouncement } from "./announce";
 import { avahiAnnounceArgs } from "./avahi";
@@ -128,12 +128,12 @@ import { runWindowsDnsSd } from "./windowsDnsSd";
  * added by its address, Macs nearby, the Bonjour announcement and the door a
  * phone asks at, the privacy watch, and each computer's own sign-ins. Your
  * devices, Remove and Update, and each computer's setup and update cards
- * read the crew, so they are made once the supervisor holds the stack
- * (`attachCrew`).
+ * read the studio, so they are made once the supervisor holds the stack
+ * (`attachStudio`).
  */
 export type HomeDevices = {
   /**
-   * The computers that run work for this home (docs/helper.md, "Holding a
+   * The computers that run work for this home (docs/work-mode.md, "Holding a
    * conversation"): the connection reaches them once the shell attaches it,
    * and a task whose record names one opens its conversation there.
    */
@@ -141,7 +141,7 @@ export type HomeDevices = {
   loadLine: LoadLine;
   /**
    * Each computer's System resource scheduler (docs/heavy-runs.md, "When the
-   * scheduler is off"): null is this computer. `set` is the captain's click,
+   * scheduler is off"): null is this computer. `set` is the person's click,
    * refused as `waiting` while turning off finds runs waiting and
    * `startWaiting` is not given.
    */
@@ -163,8 +163,8 @@ export type HomeDevices = {
     /** How many runs wait in a computer's line now, as `set` counts them. */
     waiting: (computerId: string | null) => number;
   };
-  /** Stops the crew memory watch the line reads on Linux and Windows (`startCrewWatch`); the home calls it as it quits. */
-  stopCrewWatch: () => void;
+  /** Stops the studio memory watch the line reads on Linux and Windows (`startStudioWatch`); the home calls it as it quits. */
+  stopStudioWatch: () => void;
   computerResources: ComputerResources;
   /** The programs holding the most memory on this computer, for the freeze recorder's memory record. */
   largestPrograms: () => Promise<ProgramMemory[] | null>;
@@ -175,7 +175,7 @@ export type HomeDevices = {
   /** The app a command on another Mac gets from this one, or null when this copy cannot send itself. */
   appBundle: string | null;
   /**
-   * The Firstmate for a computer of `system` on `chip`, or the Ubuntu package
+   * The GM for a computer of `system` on `chip`, or the Ubuntu package
    * a command asks for to install there, or null when there is none to send.
    */
   farBuild: (
@@ -191,7 +191,7 @@ export type HomeDevices = {
   /** One reach value, worked out once and handed to every reader. */
   reachOf: (deviceId: string) => ComputerReach;
   remoteLogin: RemoteLogin;
-  /** The adds the first mate's card began, whose end the first mate hears once. */
+  /** The adds the GM's card began, whose end the GM hears once. */
   cardAdds: CardAdds;
   nearbyMacs: NearbyMacs;
   homeAnnouncement: HomeAnnouncement;
@@ -205,7 +205,7 @@ export type HomeDevices = {
    * the folders set aside here.
    */
   setAsideWords: (now: () => number, currentSession: () => string | null) => SetAsideOutside;
-  /** A computer connected on an older Firstmate takes no new work: answered by Your devices. */
+  /** A computer connected on an older GM takes no new work: answered by Your devices. */
   takesNoWorkUntilUpdated: (deviceId: string) => boolean;
   /** The home follows that computer's update now (`Computers.updatingOf`): it reads updating. */
   updatingOf: (deviceId: string) => boolean;
@@ -220,24 +220,24 @@ export type HomeDevices = {
   ) => void;
   /**
    * A computer's word on its sign-ins, and each sign-in of one of its
-   * accounts that ended, reach the crew from here on.
+   * accounts that ended, reach the studio from here on.
    */
   attachSignIns: (
     changed: (deviceId: string) => void,
     accountSignInEnded?: (deviceId: string, accountId: string) => void,
   ) => void;
   /** Your devices and each computer's setup and update cards, once the supervisor holds the stack. */
-  attachCrew: (crew: DevicesCrew) => {
+  attachStudio: (studio: DevicesStudio) => {
     computers: Computers;
     deviceSetup: DeviceSetup;
     settingPress: SettingPressCards;
   };
 };
 
-/** What Your devices and the devices' cards read of the crew. */
-export type DevicesCrew = {
+/** What Your devices and the devices' cards read of the studio. */
+export type DevicesStudio = {
   supervisor: Pick<
-    CrewSupervisor,
+    StudioSupervisor,
     | "sessions"
     | "updates"
     | "cards"
@@ -252,12 +252,12 @@ export type DevicesCrew = {
   repos: RepoRegistry;
   ticker: Ticker;
   /**
-   * Staying awake: each computer's row line, and where crewmates work now,
-   * turns and background work (`crewWorkDevices`), which the resource feed follows.
+   * Staying awake: each computer's row line, and where helpers work now,
+   * turns and background work (`studioWorkDevices`), which the resource feed follows.
    */
   awake?: {
     line(deviceId: string): AwakeLine | undefined;
-    crewWork(): (string | null)[];
+    studioWork(): (string | null)[];
   };
 };
 
@@ -265,10 +265,7 @@ export async function startHomeDevices(options: {
   /** This computer's own name (`ownComputerName`), which a name chosen for it in Devices replaces. */
   ownName: string;
   host: Pick<HostCapabilities, "app" | "resourceMemory" | "someoneUsing" | "diskDiscovery">;
-  paths: Pick<
-    AppPaths,
-    "userData" | "devicesDir" | "phoneDoorDir" | "crewmatesDir" | "worktreesDir"
-  >;
+  paths: Pick<AppPaths, "userData" | "devicesDir" | "phoneDoorDir" | "helpersDir" | "worktreesDir">;
   standIns: StandIns;
   /** Whether a computer's said policy keeps it on stable releases (`ComputersOptions.keepsStable`). */
   keepsStable?: (deviceId: string) => boolean;
@@ -276,15 +273,15 @@ export async function startHomeDevices(options: {
   /** Whether an enabled runbook offers the file change service watch (`FSEVENTSD_WATCH_OFFER`). */
   fseventsdWatched?: () => boolean;
   tasks: TaskService;
-  /** The crewmates' shells this Mac started, by process group (`shellGroupsOf`). */
+  /** The helpers' shells this Mac started, by process group (`shellGroupsOf`). */
   shellGroups: Pick<ShellGroups, "of">;
   emit: CoreEventSink;
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   /** The ids this Mac's rail protects for a provider: a computer's Codex and Grok lists are judged by it. */
   protectedIds: DeviceSignInsOptions["protectedIds"];
   /** What this Mac lays over what a computer said (`DeviceSignInsOptions.laid`). */
   laid?: DeviceSignInsOptions["laid"];
-  /** The board's presentation refresh, set up with the crew. */
+  /** The board's presentation refresh, set up with the studio. */
   scheduleWorkPresentation: () => void;
   /** Times the heavy-run line's and resource feed's timers for the freeze recorder (`PassSteps.run`). */
   step?: StepRunner;
@@ -300,7 +297,7 @@ export async function startHomeDevices(options: {
   const networkClosed = () => !someRemoteAllowed(options.policy.current().effective, NETWORK_KINDS);
   const workClosed = () => !remoteAllows("work-computers");
   const packaged = host.app.packaged;
-  // Every order about a task names the stay it is about (docs/helper.md, "A task's stay").
+  // Every order about a task names the stay it is about (docs/work-mode.md, "A task's stay").
   const workDevices = new WorkDevices({
     stayFor: (deviceId, task, landing) => stayOn(tasks, task, deviceId, landing),
     door: (task) => tasks.stays.door(task, "working-copy-order"),
@@ -311,11 +308,11 @@ export async function startHomeDevices(options: {
   };
   // A move waiting for its safe pause takes the task's waiting runs out of
   // the line it leaves (docs/heavy-runs.md, "A task that moves").
-  // Task programs under one memory ceiling: in groups on Linux (docs/helper.md), in
-  // one crew job on Windows (docs/windows.md).
-  const crewWatch = startCrewWatch({
+  // Task programs under one memory ceiling: in groups on Linux (docs/work-mode.md), in
+  // one studio job on Windows (docs/windows.md).
+  const studioWatch = startStudioWatch({
     isolated: standIns.isolatedResources === true,
-    crewFile: join(paths.userData, "load", "crew-jobs.json"),
+    studioFile: join(paths.userData, "load", "studio-jobs.json"),
   });
   const privacyLog = privacyLogHere(standIns.privacyLog);
   /** The live tasks this Mac runs, by working copy. */
@@ -330,7 +327,7 @@ export async function startHomeDevices(options: {
           Boolean(record.worktreeDir),
       )
       .map((record) => ({ taskId: record.id, dir: record.worktreeDir }));
-  // Bound once the feed exists: with no crewmate mid-turn and no screen reading, nothing else would tell the task.
+  // Bound once the feed exists: with no helper mid-turn and no screen reading, nothing else would tell the task.
   let tellStop = () => {};
   const captureWatch = privacyLog
     ? startCaptureWatch({
@@ -345,8 +342,8 @@ export async function startHomeDevices(options: {
   const loadLine = new LoadLine({
     stateFile: join(paths.userData, "load", "holds.json"),
     scheduler: () => schedulerSwitches?.isOn(null) ?? true,
-    crewCeiling: crewWatch.ceiling,
-    crew: crewWatch.crew,
+    studioCeiling: studioWatch.ceiling,
+    studio: studioWatch.studio,
     ...(captureWatch ? { captureStops: captureWatch.reading } : {}),
     overridden: loadOverridden,
     ...homeLineLeaves(tasks),
@@ -380,7 +377,7 @@ export async function startHomeDevices(options: {
       freeBytes: standIns.diskFreeBytes,
       roots: [
         { path: paths.userData, location: { kind: "app-data" } },
-        { path: paths.crewmatesDir, location: { kind: "task-area" } },
+        { path: paths.helpersDir, location: { kind: "task-area" } },
         { path: paths.worktreesDir, location: { kind: "work-area" } },
       ],
       tasks: () =>
@@ -388,7 +385,7 @@ export async function startHomeDevices(options: {
           .listActive()
           .filter((record) => !record.deviceId)
           .map((record) => {
-            const root = join(paths.crewmatesDir, record.id);
+            const root = join(paths.helpersDir, record.id);
             return {
               taskId: record.id,
               key: record.key,
@@ -443,7 +440,7 @@ export async function startHomeDevices(options: {
     },
   });
   computerLoads.follow(tasks);
-  // Made once the supervisor holds the stack (`attachCrew`).
+  // Made once the supervisor holds the stack (`attachStudio`).
   let computers: Computers | undefined;
   let deviceSetup: DeviceSetup | undefined;
   let updateNudge: DeviceUpdateNudge | undefined;
@@ -454,7 +451,7 @@ export async function startHomeDevices(options: {
   let devicesChanged = () => {};
   let observeDisk: (sample: DiskComputerSample) => void = () => {};
   let observePressure: (view: ComputerResourcesView) => void = () => {};
-  // A computer's word on its sign-ins reaches the crew once it exists: a
+  // A computer's word on its sign-ins reaches the studio once it exists: a
   // cut-off it names holds its tasks there, and its end lets them go on.
   let onDeviceSignIns: (deviceId: string) => void = () => {};
   let onAccountSignInEnded: (deviceId: string, accountId: string) => void = () => {};
@@ -462,7 +459,7 @@ export async function startHomeDevices(options: {
   const standInAddresses = standIns.addresses;
   const interfaces = () => (standInAddresses ? interfacesFromAddresses(standInAddresses) : {});
   // A Windows home reads its own user's identifier once, so a join as that
-  // user from this PC is refused (docs/helper.md, "Another user here").
+  // user from this PC is refused (docs/work-mode.md, "Another user here").
   let ownSid: string | null | undefined;
   if (hostPlatform() === "win32")
     void thisDeviceUser({ platform: "win32" }).then(
@@ -536,8 +533,8 @@ export async function startHomeDevices(options: {
         .map((device) => device.id),
   });
   const switches = schedulerSwitches;
-  // Turns alone until the crew is attached, which adds its background work.
-  let crewWork: () => (string | null)[] = () => tasks.workingDevices();
+  // Turns alone until the studio is attached, which adds its background work.
+  let studioWork: () => (string | null)[] = () => tasks.workingDevices();
   const computerResourceFeed = new ComputerResourceFeed({
     resources: computerResources,
     idleDisk: {
@@ -558,14 +555,14 @@ export async function startHomeDevices(options: {
     ],
     onComputers: (listener) => devices.subscribe(listener),
     onWork: (listener) => tasks.onChange(() => listener()),
-    // Asked on every resource tick and task change, so it reads where crew
+    // Asked on every resource tick and task change, so it reads where studio
     // work goes on without composing a task record.
-    working: () => crewAtWork({ workDevices: () => crewWork() }, loadLine, computerLoads),
+    working: () => studioAtWork({ workDevices: () => studioWork() }, loadLine, computerLoads),
     load: (computerId) => computerLoads.read(computerId),
     refreshLoad: (computerId) => computerLoads.refresh(computerId),
     onContact: (listener) => workDevices.onWorkDevice(listener),
     emit: (view) => {
-      emit("inf:computers:resources", view);
+      emit("gm:computers:resources", view);
       observePressure(view);
     },
     ...(options.step ? { step: options.step } : {}),
@@ -597,7 +594,7 @@ export async function startHomeDevices(options: {
         : null,
   });
   const flavor = host.app.flavor ?? (packaged ? "release" : "dev");
-  // The Firstmate a computer of another system gets from this one
+  // The GM a computer of another system gets from this one
   // (docs/devices.md, "HeyGM for another system"): this app's own when it
   // suits, else the one published for that system at this version. Only an
   // installed release reads the public tap; a development run reads a
@@ -704,7 +701,7 @@ export async function startHomeDevices(options: {
             : {}),
           ...(download ? { download: { ...download, expiresAt: invite.expiresAt } } : {}),
           version: host.app.version,
-          // The one line that updates an older Ubuntu package there, by chip (captain's pick on INF-1181).
+          // The one line that updates an older Ubuntu package there, by chip (person's pick on an earlier task).
           ...(updateX64 || updateArm64
             ? {
                 update: {
@@ -717,7 +714,7 @@ export async function startHomeDevices(options: {
       },
     };
   };
-  // The captain's own SSH, or a development run's stand-in for it, so a test
+  // The person's own SSH, or a development run's stand-in for it, so a test
   // never reaches a real Mac (docs/devices.md, "Adding a computer by its address").
   const ssh = {
     ...(standIns.ssh ? { program: standIns.ssh, args: [] } : systemSsh()),
@@ -765,7 +762,7 @@ export async function startHomeDevices(options: {
         pairedAt: devices.list().find((device) => device.id === deviceId)?.pairedAt,
       },
     );
-  // The adds the first mate's card began, whose end it hears (docs/devices.md, "Asking the first mate").
+  // The adds the GM's card began, whose end it hears (docs/devices.md, "Asking the GM").
   const cardAdds = new CardAdds();
   const remoteLogin: RemoteLogin = new RemoteLogin({
     remoteAccessDisabled: workClosed,
@@ -806,7 +803,7 @@ export async function startHomeDevices(options: {
     avahi: avahiBrowse ? runDnsSd(avahiBrowse) : null,
     ownNames: () => ownNetworkNames(),
     user: thisUser(),
-    changed: (view) => emit("inf:devices:nearby", view),
+    changed: (view) => emit("gm:devices:nearby", view),
   });
   // While a device that dials this computer at an address is on the list,
   // this computer announces itself over Bonjour so that device can find it
@@ -951,8 +948,8 @@ export async function startHomeDevices(options: {
     work: workDevices,
     loadLine,
     scheduler,
-    stopCrewWatch: () => {
-      crewWatch.stop();
+    stopStudioWatch: () => {
+      studioWatch.stop();
       captureWatch?.stop();
     },
     computerResources,
@@ -994,8 +991,8 @@ export async function startHomeDevices(options: {
       onDeviceSignIns = changed;
       if (accountSignInEnded) onAccountSignInEnded = accountSignInEnded;
     },
-    attachCrew: ({ supervisor, placed, keptRunning, repos, ticker, awake }) => {
-      if (awake) crewWork = () => awake.crewWork();
+    attachStudio: ({ supervisor, placed, keptRunning, repos, ticker, awake }) => {
+      if (awake) studioWork = () => awake.studioWork();
       // Written only at the start, before the record opens (`joinWorkHere`), so read once.
       const joinFailedId = joinFailedBeside(paths.userData, (id) => devices.keyPinOf(id)) ?? null;
       // Your devices, and Remove for a computer that runs work (docs/devices.md).
@@ -1011,17 +1008,17 @@ export async function startHomeDevices(options: {
         ...(options.step ? { step: options.step } : {}),
         runsOnMoved: (taskId) => supervisor.placement.runsOnChanged(taskId),
         bringHome: (deviceId) => placed.bringHome(deviceId),
-        // Carry its tasks on (docs/devices.md, "Joined again"): the captain's
+        // Carry its tasks on (docs/devices.md, "Joined again"): the person's
         // move off a computer out of reach, leaving behind what only it holds.
         carryTask: (taskId, to) =>
-          supervisor.moves.requestComputerMove(taskId, to, "captain", [], true),
+          supervisor.moves.requestComputerMove(taskId, to, "person", [], true),
         pauseTasks: pauseTasksFor(workDevices, supervisor.updates),
         resumeTasks: (deviceId) => supervisor.updates.resumeAfterUpdate(deviceId),
         resumingTasks: () => supervisor.updates.resumingByComputer(),
         resumingVersion: () => supervisor.updates.resumingVersion(),
         removeThere: (device) => remoteLogin.removeThere(device),
         restartOverSsh: (device) => remoteLogin.restartThere(device),
-        onNote: (line, tone) => broadcastEvent({ type: "firstmate_note", ...saidLine(line), tone }),
+        onNote: (line, tone) => broadcastEvent({ type: "gm_note", ...saidLine(line), tone }),
         // Update: a computer's version against this Mac's, over Remote Login or
         // the connection (docs/devices.md, "Updating"). A run from source on
         // the person's own data names no release, so only contracts compare.
@@ -1033,7 +1030,7 @@ export async function startHomeDevices(options: {
         },
         keepsStable: (deviceId) => options.keepsStable?.(deviceId) ?? false,
         updateOverRemoteLogin: (deviceId, update) => remoteLogin.update(deviceId, update),
-        // Whether this computer has a Firstmate for that computer's system, and
+        // Whether this computer has a GM for that computer's system, and
         // that one got and checked before it is asked to update.
         canSend: (device) => {
           if (device.system === "windows") return farBuilds.readsPublished();
@@ -1090,16 +1087,16 @@ export async function startHomeDevices(options: {
         // Task rows say updating by the same fact: they follow it at once.
         updatingChanged: () => options.scheduleWorkPresentation(),
         emit: (view) => {
-          emit("inf:devices", view);
+          emit("gm:devices", view);
           updateNudge?.appsChanged(view);
           updateNudge?.listChanged(view);
-          emit("inf:computers:presence", computerPresenceOf(view));
+          emit("gm:computers:presence", computerPresenceOf(view));
           deviceSignIns.reachChanged(view);
           deviceSetup?.reachChanged(view);
         },
         onProblem: (line) =>
           broadcastEvent({
-            type: "firstmate_note",
+            type: "gm_note",
             ...(typeof line === "string" ? { text: line } : saidLine(line)),
           }),
         now: ticker.now,
@@ -1138,7 +1135,7 @@ export async function startHomeDevices(options: {
       leaveWithWork = (device) => {
         list.remove(device.id, "when-back").catch((error: unknown) =>
           broadcastEvent({
-            type: "firstmate_note",
+            type: "gm_note",
             text: `${device.name} left, and its removal could not finish: ${error instanceof Error ? error.message : String(error)}`,
           }),
         );
@@ -1169,14 +1166,17 @@ export async function startHomeDevices(options: {
           void supervisor.placement
             .resumeDeviceForgeSignInTasks(deviceId, forgeHost)
             .catch((caught: unknown) => {
-              console.warn("[crew] a held task's start after a computer's sign-in failed:", caught);
+              console.warn(
+                "[studio] a held task's start after a computer's sign-in failed:",
+                caught,
+              );
             }),
       });
       deviceSetup = setup;
       repos.onRunsOn((repo) => setup.runsOnChanged(repo));
       workDevices.onWorkDevice((contact) => setup.contact(contact));
-      // A computer on an older Firstmate is updated by itself, and the card
-      // asks the captain only for what this Mac cannot do alone
+      // A computer on an older GM is updated by itself, and the card
+      // asks the person only for what this Mac cannot do alone
       // (docs/devices.md, "Updating by itself").
       const nudge = new DeviceUpdateNudge({
         devices: () => list.list(),
@@ -1195,10 +1195,10 @@ export async function startHomeDevices(options: {
       updateNudge = nudge;
       // Every version a computer reports reaches this listener, one the
       // connection welcomed before it attached too (`WorkDevices.attach`
-      // replays it), since the connection attaches only after the crew.
+      // replays it), since the connection attaches only after the studio.
       workDevices.onVersion((deviceId, version) => {
         if (version) supervisor.observeRequiredActionDevice(deviceId, version);
-        // A hold waiting for this computer's app update ends once it is installed (INF-5578).
+        // A hold waiting for this computer's app update ends once it is installed.
         if (version?.app) supervisor.holdRules.appRan(deviceId, version.app);
         nudge.refresh(deviceId);
       });
@@ -1207,7 +1207,7 @@ export async function startHomeDevices(options: {
         nudge.devicesChanged();
       });
       // Where devices find this Mac, whole, whenever it reads differently - the
-      // captain's choice, or this Mac's network while pairing follows it - so
+      // person's choice, or this Mac's network while pairing follows it - so
       // Settings -> Devices says where this Mac is now with the tab open.
       let addressesSaid = JSON.stringify(devices.addresses());
       let addedSaid = JSON.stringify(devices.addresses().added ?? []);
@@ -1216,7 +1216,7 @@ export async function startHomeDevices(options: {
         const said = JSON.stringify(addresses);
         if (said === addressesSaid) return;
         addressesSaid = said;
-        emit("inf:devices:addresses", addresses);
+        emit("gm:devices:addresses", addresses);
         // An address a window gave, or its Remove: every connected device
         // keeps what a welcome would offer now (docs/devices.md, "An address
         // a window gave").
@@ -1266,7 +1266,7 @@ export function homeDeviceServices(
   | "homeAnnouncement"
   | "privacyWatch"
   | "stopPhoneDoor"
-  | "stopCrewWatch"
+  | "stopStudioWatch"
 > {
   return {
     devices: home.pairing,
@@ -1288,6 +1288,6 @@ export function homeDeviceServices(
     homeAnnouncement: home.homeAnnouncement,
     privacyWatch: home.privacyWatch,
     stopPhoneDoor: home.stopPhoneDoor,
-    stopCrewWatch: home.stopCrewWatch,
+    stopStudioWatch: home.stopStudioWatch,
   };
 }

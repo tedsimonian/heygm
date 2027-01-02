@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 /**
  * The address a computer that runs work clones a project from
- * (docs/helper.md, "Its working copies"): the project's origin, never with a
+ * (docs/work-mode.md, "Its working copies"): the project's origin, never with a
  * sign-in someone wrote into it, which would cross to the other Mac.
  */
 describe("the origin a computer that runs work clones from", () => {

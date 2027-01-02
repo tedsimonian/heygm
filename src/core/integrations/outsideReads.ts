@@ -4,9 +4,9 @@ import { z } from "zod";
 import type { LeftCopy } from "./leftCopies";
 
 /**
- * Where fenced words from outside went, and when (INF-952;
+ * Where fenced words from outside went, and when (an earlier task;
  * docs/task-retention.md, "Words from outside"): for each conversation that
- * received some - a task's, or the first mate's - the hours in which it did.
+ * received some - a task's, or the GM's - the hours in which it did.
  * The pass that replaces due words reads only those conversations, once an
  * hour's words are all due, so it never walks every saved session to find
  * them. It holds no words, only who and when, the files from outside saved
@@ -16,7 +16,7 @@ import type { LeftCopy } from "./leftCopies";
  *
  * One file, `userData/integrations/outside-reads.json`, 0600 in a 0700
  * folder, written whole. An unreadable file reads as empty: what it named
- * still goes when the captain deletes everything.
+ * still goes when the person deletes everything.
  */
 
 const FILE = "outside-reads.json";
@@ -24,8 +24,8 @@ const FILE = "outside-reads.json";
 /** One hour, the grain the ledger counts in: words go at most this long after they are due. */
 export const READ_HOUR_MS = 60 * 60 * 1000;
 
-/** The first mate's conversation; every other key is a task's id. */
-export const FIRSTMATE_READER = "firstmate";
+/** The GM's conversation; every other key is a task's id. */
+export const GM_READER = "gm";
 
 const fileSchema = z.object({
   /** The last delete of every kind: everything read before it is due. */
@@ -178,7 +178,7 @@ export class OutsideReads {
     this.write();
   }
 
-  /** The moment before which a kind's words are due by a delete: the captain's, or the kind's own, whichever is later. */
+  /** The moment before which a kind's words are due by a delete: the person's, or the kind's own, whichever is later. */
   deleteBefore(label?: string): number | null {
     const own = label === undefined ? undefined : this.state.deleteBeforeOf[label];
     if (own === undefined) return this.state.deleteBefore;

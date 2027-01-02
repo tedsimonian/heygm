@@ -7,7 +7,7 @@ import { heavyRunWords, takeHeavyRunPlace, thisRun } from "./heavy-run-place.ts"
 const require = createRequire(import.meta.url);
 const native = require("tsrs/package.json") as { optionalDependencies: Record<string, string> };
 
-/** INF-641: select by published platform, never by the result of a failed check. */
+/** Select by published platform, never by the result of a failed check. */
 export function checkerPackage(platform: string = process.platform, arch: string = process.arch) {
   const prefix = `@tsrs/${platform}-${arch}`;
   return Object.keys(native.optionalDependencies).some(

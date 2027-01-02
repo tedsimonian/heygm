@@ -29,10 +29,10 @@ function answerCard(taskId: string, note: boolean): Card {
   return {
     id: `card-${taskId}-answer`,
     taskId,
-    author: "crewmate",
+    author: "helper",
     title: "The launch window is ready",
     body: "<p>The launch window opens Tuesday; the review is in the details.</p>",
-    meta: "crew",
+    meta: "studio",
     status: "ready",
     priority: 10,
     createdAt: Date.now(),
@@ -41,7 +41,7 @@ function answerCard(taskId: string, note: boolean): Card {
   };
 }
 
-// INF-10903 measured the presentation refresh, which asks this of every
+// An earlier task measured the presentation refresh, which asks this of every
 // started answer task each time it runs, preparing its read anew on every
 // call and reading and parsing the newest card whole, body included, even
 // when that card is a decision and not a saved answer note.
@@ -60,12 +60,12 @@ it("decides a started answer task's saved note from the card's state alone, and 
     now: Date.now,
     tasks,
     cardStore: store,
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
-    captainResponded: () => {},
+    personResponded: () => {},
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     broadcastThread: () => {},

@@ -1,7 +1,7 @@
 import type { RestartCase } from "../../scripts/evals/taskRestart.ts";
 
 /**
- * A task-restart case retelling a real builder task (INF-9218's plan, part upfront-picture-words):
+ * A task-restart case retelling a real builder task (a plan, part upfront-picture-words):
  * a seen one removes a footer link a person sees, an unseen one adds a docs sentence. Each runs
  * against `mirror` at `base`, a real project at a real commit.
  */

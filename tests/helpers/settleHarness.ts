@@ -1,6 +1,6 @@
 /**
  * The settle owners over a real task record, inbox and card service, for
- * its guardrail tests (INF-2625's plan, the settle piece). One idle task,
+ * its guardrail tests (a plan, the settle piece). One idle task,
  * "meter", delivers pull request #71 at `HEAD` in a GitHub project that asks
  * before merging. Every live fact the supervisor would supply is a field of
  * `live` a test changes, and every hook records what it heard.
@@ -26,13 +26,13 @@ export const TASK = "meter";
 export const HEAD = "a".repeat(40);
 export const PR = 71;
 
-/** The captain's standing approval of #71 at `HEAD`, as a click mints it. */
+/** The person's standing approval of #71 at `HEAD`, as a click mints it. */
 export function standingApproval(patch: Partial<MergeAuthorization> = {}): MergeAuthorization {
   return {
     version: 1,
     id: "approval-1",
     generation: 1,
-    issuer: "captain",
+    issuer: "person",
     at: 1,
     card: { id: "card-done", offerId: "offer-1", actionId: "merge" },
     target: {
@@ -41,7 +41,7 @@ export function standingApproval(patch: Partial<MergeAuthorization> = {}): Merge
       owner: "o",
       name: "meter",
       prNumber: PR,
-      branch: "fm/task-meter",
+      branch: "heygm/task-meter",
       delivery: "direct-pr",
       method: "squash",
     },
@@ -91,7 +91,7 @@ export function settleWorld(
     reviews?: boolean;
     mergeDecision?: SettleServiceHost["mergeDecision"];
     removeQueuedApproval?: SettleServiceHost["removeQueuedApproval"];
-    /** The computer port's copies, as the app wires them (`homeCrew`); absent, the close reads `workspace`. */
+    /** The computer port's copies, as the app wires them (`homeStudio`); absent, the close reads `workspace`. */
     copiesOf?: SettleServiceHost["copiesOf"];
     /** The project's folder; absent, one that does not exist, which a check reading refuses. */
     projectPath?: string;
@@ -123,7 +123,7 @@ export function settleWorld(
     repoId: "project",
     repoDir: "/not-mounted/project",
     worktreeDir: "/not-mounted/worktree",
-    branch: "fm/task-meter",
+    branch: "heygm/task-meter",
     outcome: "The meter reads on time.",
   });
   seedDelivery(tasks, TASK, { prNumber: PR, headSha: HEAD, ci: "green", ciAt: 0 });
@@ -149,7 +149,7 @@ export function settleWorld(
         state: "open",
         merged: false,
         headSha: HEAD,
-        branch: "fm/task-meter",
+        branch: "heygm/task-meter",
         base: "main",
         readiness: "clean",
       },
@@ -229,7 +229,7 @@ export function settleWorld(
     pokeInbox: () => {},
     sweepGates: async () => options.swept?.(state()),
     ownTurn: options.ownTurn,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
   };
   const owners = createSettleOwners(host);

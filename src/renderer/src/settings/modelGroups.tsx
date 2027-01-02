@@ -47,7 +47,7 @@ export function ModelGroups<T extends PiModelRefView>({
 export function MissingModelNote() {
   const { open } = useContext(SettingsPlaceContext);
   return (
-    <div className="fm-missing-model" data-missing-model="">
+    <div className="gm-missing-model" data-missing-model="">
       <span>{m.modelMissing()}</span>
       <Button
         variant="ghost"

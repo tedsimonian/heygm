@@ -3,10 +3,10 @@ import { writeFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
-import { NOTHING_SPAWNED } from "../../src/core/pi/crewTools";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
+import { NOTHING_SPAWNED } from "../../src/core/pi/studioTools";
+import { joinHome } from "../../src/core/workMode/join";
 import { PROJECT_ROW_WORDS } from "../../src/renderer/src/settings/projectsWords";
 import { HERE } from "../../src/shared/deviceNames";
 import { runsOnLine } from "../../src/shared/repos";
@@ -15,9 +15,8 @@ import { RUNS_ON_SOURCE_WORDS } from "../../src/shared/taskPolicies";
 import { resolveWorkComputer } from "../../src/shared/workComputer";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
-import { waitForFirstmateIdle } from "./crew";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { openProject, projectLine } from "./projects";
@@ -33,15 +32,16 @@ import {
   recordFrame,
 } from "./rails";
 import { openSettingsPlace } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 import { pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
- * A project's Runs on (docs/helper.md, "Runs on"; design skill
+ * A project's Runs on (docs/work-mode.md, "Runs on"; design skill
  * `components/devices/RunsOn`): with a computer that runs work on the list,
  * Settings -> Projects offers where each project's tasks run, its collapsed
- * row says where, the feed says what changed, and asking Firstmate sets the
+ * row says where, the feed says what changed, and asking GM sets the
  * same row. A project with no origin is offered every computer too, as
- * its history crosses there (INF-15297's approved plan, part B).
+ * its history crosses there (an approved plan, part B).
  *
  * The home is the built app in development, where the multi-machine gate is
  * open; the computer is the helper as the work mode composes it, in this
@@ -51,7 +51,7 @@ import { pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys"
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 const PLACE = signInPlace({ name: "Mac mini", user: BUILDER.name, onThisMac: true });
 
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 const apps: LaunchedApp[] = [];
 test.afterEach(async () => {
   await Promise.all(runs.splice(0).map((run) => run.stop()));
@@ -89,7 +89,7 @@ async function homeAndComputer(): Promise<{ app: LaunchedApp; page: Page; device
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
-  const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
+  const started = startWorkMode({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
   if (!started.ok) throw new Error(started.reason);
   runs.push(started.run);
   await expect
@@ -115,9 +115,9 @@ async function projectOnThisComputer(page: Page, path = projectWithOrigin()) {
 
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
   if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);
@@ -198,7 +198,7 @@ test("a project runs on a computer chosen in Settings or by asking, and one with
     await expect(feedLine(page, runsOnLine("website", PLACE.where, true))).toBeVisible();
   });
 
-  await test.step("asking Firstmate sets the same row back to this Mac", async () => {
+  await test.step("asking GM sets the same row back to this Mac", async () => {
     const input = promptInput(page);
     await input.fill(
       APP_CATALOG_PROMPT_MARKER +
@@ -217,7 +217,7 @@ test("a project runs on a computer chosen in Settings or by asking, and one with
   });
 });
 
-test("asking Firstmate sets where one filed task runs, its record says so, and its project moving leaves it", async () => {
+test("asking GM sets where one filed task runs, its record says so, and its project moving leaves it", async () => {
   const { app, page, deviceId } = await homeAndComputer();
   const { repo } = await projectOnThisComputer(page);
   const { repo: notes } = await page.evaluate(() =>
@@ -245,7 +245,7 @@ test("asking Firstmate sets where one filed task runs, its record says so, and i
     await expect(recordFact(page, "runs-on")).toContainText(RUNS_ON_SOURCE_WORDS.project);
   });
 
-  await test.step("asked, Firstmate sets the task's own Runs on, and the record says so", async () => {
+  await test.step("asked, GM sets the task's own Runs on, and the record says so", async () => {
     const [moved] = await ask(app, `Run ${footer.key} on the mini.`, [
       { name: "update_task", args: { task: footer.key, runs_on: deviceId } },
     ]);
@@ -257,7 +257,7 @@ test("asking Firstmate sets where one filed task runs, its record says so, and i
     await expect(recordFact(page, "runs-on")).toContainText(RUNS_ON_SOURCE_WORDS.task);
   });
 
-  await test.step("the project moves there and back, and the task stays where the captain put it", async () => {
+  await test.step("the project moves there and back, and the task stays where the person put it", async () => {
     for (const where of [deviceId, null])
       await page.evaluate(({ id, at }) => window.heygm.devices.runsOn(id, at), {
         id: repo.id,
@@ -279,7 +279,7 @@ test("asking Firstmate sets where one filed task runs, its record says so, and i
       .toEqual({ label: PLACE.label, source: "task" });
   });
 
-  await test.step("a task with no project runs where the captain asks, and back here when he says project", async () => {
+  await test.step("a task with no project runs where the person asks, and back here when he says project", async () => {
     const [planned] = await ask(app, "File finding the full disk.", [
       {
         name: "create_task",
@@ -326,7 +326,7 @@ function refusalOf(refuse: () => unknown): string {
   throw new Error("The owner refused nothing");
 }
 
-// INF-1582: a first mate names a work computer without a failed call and a second lookup.
+// A GM names a work computer without a failed call and a second lookup.
 test("computer names place projects, filed tasks and new work using stable device IDs", async () => {
   const { app, page, deviceId } = await homeAndComputer();
   const { repo } = await projectOnThisComputer(page);
@@ -362,7 +362,7 @@ test("computer names place projects, filed tasks and new work using stable devic
 
   const [spawned] = await ask(app, "Start the header on Mac mini after the footer.", [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Named computer header",
         goal: "Fix the header.",

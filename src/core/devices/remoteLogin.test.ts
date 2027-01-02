@@ -23,9 +23,9 @@ import { SSH_SERVER_AVAILABLE } from "../../../tests/helpers/sshServer";
 import {
   addStandInPayload,
   STAND_IN_APP,
-  standInFirstmate,
+  standInGm,
   standInRecord,
-} from "../../../tests/helpers/standInFirstmate";
+} from "../../../tests/helpers/standInGm";
 import * as appArchive from "./appArchive";
 import { checkLine } from "./hostTrust";
 import { placeLocalityChallenge } from "./locality";
@@ -36,7 +36,7 @@ import { runSsh } from "./ssh";
  * Adding a Mac by its address over Remote Login (docs/devices.md, "Adding a
  * computer by its address"), as the home does it: the Mac's own `/usr/bin/ssh` in
  * batch mode against a real SSH server (`tests/helpers/sshServer.ts`), the
- * real pairing and connection, and a stand-in Firstmate bundle the home
+ * real pairing and connection, and a stand-in GM bundle the home
  * sends. The stand-in's program does at the wire what the work mode does
  * when the home starts it - it reads the link from its input and uses it with
  * the Mac's own curl and a key of its own - and writes down how it was
@@ -59,7 +59,7 @@ vi.setConfig({ testTimeout: 15_000 });
 afterEach(closeEach);
 
 describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Login", () => {
-  // INF-1617: address-based add/update retain the join without promising a login start.
+  // Address-based add/update retain the join without promising a login start.
   for (const startup of ["unavailable", "unknown"] as const) {
     it(`keeps an address-added computer whose automatic startup is ${startup}, including after update`, async () => {
       const sshd = await server();
@@ -67,7 +67,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       const record = join(scratchDir("heygm-remote-startup-"), "started");
       const at = await home({
         ssh: sshd.ssh({ remote: them.env }),
-        bundle: standInFirstmate(record, THEIR_UID, { joined: startup, updated: startup }),
+        bundle: standInGm(record, THEIR_UID, { joined: startup, updated: startup }),
       });
       const device = await addChecked(at.remote, sshd.address);
       expect(at.pairing.list()).toEqual([
@@ -84,14 +84,14 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     });
   }
 
-  // INF-333 N1: a join that never claimed its invite is a definite Add failure.
+  // An earlier task N1: a join that never claimed its invite is a definite Add failure.
   it.each([1, 4, 255])(
     "an unclaimed Add ending with %s uses its definite refusal, never Update uncertainty",
     async (code) => {
       const sshd = await server();
       const them = otherUser();
       const record = join(scratchDir("heygm-unclaimed-add-"), "started");
-      const bundle = standInFirstmate(record, THEIR_UID, {
+      const bundle = standInGm(record, THEIR_UID, {
         joined: "at-login",
         updated: "running",
         startExit: { when: "join", code },
@@ -134,7 +134,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     const sshd = await server();
     const them = otherUser();
     const record = join(scratchDir("heygm-mount-limit-add-"), "started");
-    const bundle = standInFirstmate(record, THEIR_UID, {
+    const bundle = standInGm(record, THEIR_UID, {
       joined: "at-login",
       updated: "running",
       startExit: { when: "join", code: 127, ...JOIN_AT_LIMIT },
@@ -149,7 +149,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(at.lines().slice(-2)).toEqual([...lines]);
   });
 
-  it("reaches it with the captain's own SSH, sends this Mac's Firstmate, and that copy joins with the link from its input", async () => {
+  it("reaches it with the person's own SSH, sends this Mac's GM, and that copy joins with the link from its input", async () => {
     const sshd = await server();
     const them = otherUser();
     const record = join(scratchDir("heygm-remote-record-"), "started");
@@ -193,7 +193,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     const started = readFileSync(record, "utf8");
     expect(started).toMatch(
       new RegExp(
-        `^started: work join --fetched /.+/firstmate[.-]\\w+/${escapeRegExp(STAND_IN_APP)} --from-home$`,
+        `^started: work join --fetched /.+/gm[.-]\\w+/${escapeRegExp(STAND_IN_APP)} --from-home$`,
         "m",
       ),
     );
@@ -418,7 +418,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     }
   }, 30_000);
 
-  it("refuses a computer of a system Firstmate does not run on, or whose user already runs work, before sending anything", async () => {
+  it("refuses a computer of a system GM does not run on, or whose user already runs work, before sending anything", async () => {
     const sshd = await server();
     const record = join(scratchDir("heygm-remote-record-"), "started");
     const bundle = standInBundle(record);
@@ -435,7 +435,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       remoteLoginWords.refused("other-system", { address: sshd.address })[0],
     );
 
-    // A user that joined a Firstmate already, whose grant this Mac cannot read as its own.
+    // A user that joined a GM already, whose grant this Mac cannot read as its own.
     const joined = otherUser();
     mkdirSync(joined.work, { recursive: true });
     writeFileSync(join(joined.work, "home.json"), "{}\n");
@@ -446,7 +446,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(existsSync(record)).toBe(false);
   });
 
-  // INF-9920's spec, part 2: the add form's answer goes with the link an add by its address
+  // An earlier task's spec, part 2: the add form's answer goes with the link an add by its address
   // makes, so the computer it adds never gets a switch the form turned off.
   it.each([
     { control: true, work: false },
@@ -494,7 +494,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   });
 });
 
-// INF-320: a refused input must not leave tar blocked on its full output pipe.
+// A refused input must not leave tar blocked on its full output pipe.
 it("stops and reaps packing when the receiving input fails early", async () => {
   const record = join(scratchDir("heygm-pack-stop-"), "started");
   const bundle = standInBundle(record);
@@ -519,7 +519,7 @@ it("stops and reaps packing when the receiving input fails early", async () => {
   }
 });
 
-// INF-325 and INF-322: an inactivity stop outranks SSH's exit 255, and
+// An inactivity stop outranks SSH's exit 255, and
 // actual movement, not a heartbeat, renews the two-minute deadline.
 it("measures inactivity since real movement and preserves the stop reason despite SSH exit 255", async () => {
   const program = join(scratchDir("heygm-idle-ssh-"), "ssh");

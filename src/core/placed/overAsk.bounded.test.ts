@@ -14,8 +14,8 @@ import {
 import { OverAskNotice } from "./overAskNotice";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// INF-17878's approved plan, with the captain's answers "Twice its ask" and "Memory, graphics
-// and processors". Rule: a crewmate is told of its run exactly when the run held twice the
+// An approved plan, with the person's answers "Twice its ask" and "Memory, graphics
+// and processors". Rule: a helper is told of its run exactly when the run held twice the
 // memory it asked for, or 2, 4 or 8 times that, for a whole minute of readings, or averaged
 // that many processors over five minutes; at most once a level, across restarts, only the
 // highest of several at once, never inside twice its ask; and telling never signals, pauses
@@ -193,7 +193,7 @@ describe("a run over its memory ask", () => {
     return at.told;
   };
 
-  it("tells its crewmate exactly when the rule says, over all 46,656 orders", () => {
+  it("tells its helper exactly when the rule says, over all 46,656 orders", () => {
     const all = orders(kinds, 6);
     expect(all).toHaveLength(46_656);
     expect(differences(all, heard, rule)).toEqual([]);
@@ -287,7 +287,7 @@ describe("a run over its processor ask", () => {
     return at.told;
   };
 
-  it("tells its crewmate exactly when the rule says, over all 78,125 orders", () => {
+  it("tells its helper exactly when the rule says, over all 78,125 orders", () => {
     const all = orders(kinds, 7);
     expect(all).toHaveLength(78_125);
     expect(differences(all, heard, rule)).toEqual([]);

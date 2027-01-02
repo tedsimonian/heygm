@@ -39,7 +39,7 @@ function find(root: Node, match: (node: Node) => boolean): Node[] {
 const past: PastCard = {
   id: "plan-1",
   taskId: "t1",
-  author: "crewmate",
+  author: "helper",
   title: "How to bring cards back",
   meta: "helper 18",
   body: "<p>The plan.</p>",
@@ -53,10 +53,10 @@ const past: PastCard = {
     at: Date.UTC(2026, 9, 2, 18, 14),
     actionId: "build",
     label: "Approve and build",
-    by: "captain",
+    by: "person",
   },
   answers: [{ name: "q1", values: ["a"], changed: true }],
-  messages: [{ id: 1, cardId: "plan-1", who: "captain", text: "for 5, yes", at: 1 }],
+  messages: [{ id: 1, cardId: "plan-1", who: "person", text: "for 5, yes", at: 1 }],
 };
 
 function column(card: PastCard): Node {
@@ -66,7 +66,7 @@ function column(card: PastCard): Node {
 }
 
 describe("a past card on the stage", () => {
-  it("keeps the risk chart the merge card showed, at its title's top right (FI3-1128)", () => {
+  it("keeps the risk chart the merge card showed, at its title's top right", () => {
     const rating = { level: "medium", why: "One file" } as const;
     const risk = {
       declared: {
@@ -109,7 +109,7 @@ describe("a past card on the stage", () => {
     expect(hide).toHaveLength(1);
   });
 
-  // INF-7602: the key comes with the card, so the strip names it on the
+  // The key comes with the card, so the strip names it on the
   // first drawing instead of after a read of the task's whole detail.
   it("names the card's task key in the strip on its first drawing", () => {
     const root = column({ ...past, taskKey: "SCR-7833" });
@@ -117,7 +117,7 @@ describe("a past card on the stage", () => {
     expect(textOf(strip)).toContain("SCR-7833 · You chose Approve and build");
   });
 
-  // INF-5005's move card saves the facts its words came from: the strip names
+  // An earlier task's move card saves the facts its words came from: the strip names
   // the chosen button as the button reads, not the English the card saved.
   it("names the chosen button in the strip in the words its saved fact gives", () => {
     const facts = JSON.stringify([{ text: "Apply", said: { m: "projectsMoveApply" } }]);
@@ -128,7 +128,7 @@ describe("a past card on the stage", () => {
       at: 1,
       actionId: "apply",
       label: "Apply",
-      by: "captain",
+      by: "person",
     } as const;
     const root = column({ ...past, body, actions, ending });
     const strip = find(root, (n) => n.attribs?.["data-past-strip"] !== undefined)[0] as Node;
@@ -182,7 +182,7 @@ describe("a past card on the stage", () => {
     ).toEqual([]);
   });
 
-  // INF-9315 part 1: a past card draws its latest version's files with Save,
+  // A past card draws its latest version's files with Save,
   // folding at five files with Show all and Save all, as an open card does.
   it("draws CardFiles rows for a past card's files and folds at five", () => {
     const makeFile = (n: number) => ({

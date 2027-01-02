@@ -21,7 +21,7 @@ import {
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-657, from the captain's rapid-row-hover report and INF-656's reproduction:
+ * From the person's rapid-row-hover report and an earlier task's reproduction:
  * crossing visible Tasks rows must not measure unchanged clipped rows. Real
  * Chromium pointer routing, real task records, isolated HOME/data/provider; no
  * timing ceiling and no disabled summaries. The desktop lane owns pointer input.
@@ -137,7 +137,7 @@ test("rapid Tasks row sweeps leave unchanged offscreen geometry alone", async ()
         await slidePointer(page, from, to, sweepRows.length - 1);
       }
       // Chromium's synthetic mouse on Linux can lose the final move of a rapid
-      // gesture on its way into the panel's frame (INF-823). One resting move
+      // gesture on its way into the panel's frame. One resting move
       // inside the last row puts the pointer there; every check below stands.
       await slidePointer(page, last, { x: last.x + 3, y: last.y }, 1);
       // A real summary and the echoed highlight, not just native CSS :hover,
@@ -166,7 +166,7 @@ test("rapid Tasks row sweeps leave unchanged offscreen geometry alone", async ()
 });
 
 // The geometry cache must remain live: retaining positions must not hide edges
-// on inspection or leave old lines after the captain changes the visible list.
+// on inspection or leave old lines after the person changes the visible list.
 test("cached Tasks positions follow dependency inspection, folding and filtering", async () => {
   const userDataDir = scratchDir("heygm-now-edges-");
   const db = openDatabase(userDataDir);

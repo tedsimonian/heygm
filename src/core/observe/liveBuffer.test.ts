@@ -4,26 +4,26 @@ import { LIVE_TEXT_MAX, LIVE_TOOLS_MAX, ObserveLiveBuffer } from "./liveBuffer";
 describe("ObserveLiveBuffer", () => {
   it("accumulates a session's deltas and tool calls until its turn ends", () => {
     const live = new ObserveLiveBuffer();
-    expect(live.read("firstmate")).toEqual({ id: "firstmate", text: "", tools: [] });
-    live.apply({ type: "assistant_delta", taskId: "firstmate", text: "Hel" });
-    live.apply({ type: "assistant_delta", taskId: "firstmate", text: "lo" });
-    live.apply({ type: "tool_start", taskId: "firstmate", callId: "c1", toolName: "tasks" });
+    expect(live.read("gm")).toEqual({ id: "gm", text: "", tools: [] });
+    live.apply({ type: "assistant_delta", taskId: "gm", text: "Hel" });
+    live.apply({ type: "assistant_delta", taskId: "gm", text: "lo" });
+    live.apply({ type: "tool_start", taskId: "gm", callId: "c1", toolName: "tasks" });
     live.apply({ type: "assistant_delta", taskId: "task-2", text: "other" });
     live.apply({
       type: "tool_end",
-      taskId: "firstmate",
+      taskId: "gm",
       callId: "c1",
       toolName: "tasks",
       isError: true,
     });
-    expect(live.read("firstmate")).toEqual({
-      id: "firstmate",
+    expect(live.read("gm")).toEqual({
+      id: "gm",
       text: "Hello",
       tools: [{ callId: "c1", toolName: "tasks", isError: true }],
     });
     expect(live.read("task-2").text).toBe("other");
-    live.apply({ type: "turn_end", taskId: "firstmate" });
-    expect(live.read("firstmate")).toEqual({ id: "firstmate", text: "", tools: [] });
+    live.apply({ type: "turn_end", taskId: "gm" });
+    expect(live.read("gm")).toEqual({ id: "gm", text: "", tools: [] });
     expect(live.read("task-2").text).toBe("other");
     live.apply({ type: "turn_failed", taskId: "task-2", error: "boom" });
     expect(live.read("task-2").text).toBe("");

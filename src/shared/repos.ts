@@ -15,7 +15,7 @@ import { goesIntoOwnBranch, type WorkingBranchProject, workingBranchSchema } fro
 
 /**
  * Managed work repos (decision D-8, fleet-root revision). Every repo is set
- * up by Settings or the Firstmate agent and indexed in the app-owned fleet root
+ * up by Settings or the GM agent and indexed in the app-owned fleet root
  * (userData/fleet): `clone` and `init` create real directories in the
  * projects folder - the fleet root itself unless the person chose another
  * one (`ProjectsFolderView`), which the fleet root then links; `adopt`
@@ -29,16 +29,16 @@ export const repoSetupKindSchema = z.enum(["clone", "init", "adopt"]);
 export type RepoSetupKind = z.infer<typeof repoSetupKindSchema>;
 
 /**
- * The task key a new project's tasks are numbered with (`INF` for `INF-1`),
- * when the person or Firstmate chose one; the app otherwise derives it from
+ * The task key a new project's tasks are numbered with (`HGM` for `HGM-1`),
+ * when the person or GM chose one; the app otherwise derives it from
  * the name. The core refuses, in words, a key that is not 2-4 letters or
  * digits or that another project has (`freeProjectKey`).
  */
 export const projectKeyChoiceSchema = z.string().trim().min(1).max(16);
 
 /**
- * An existing project a new repository joins instead of getting its own
- * (INF-4220), by its task key (`EDW`); never together with `key`. Scratch,
+ * An existing project a new repository joins instead of getting its own,
+ * by its task key (`EDW`); never together with `key`. Scratch,
  * the personal workspace's project and a removed project are refused.
  */
 export const projectJoinSchema = z.string().trim().min(1).max(16);
@@ -89,9 +89,9 @@ export type RepoSetupSpec = z.infer<typeof repoSetupSpecSchema>;
 
 /**
  * What kind of workspace a registered repo is. A `project` is ordinary
- * managed work: a crewmate takes a worktree on a branch and the change
+ * managed work: a helper takes a worktree on a branch and the change
  * leaves through a gate. `personal` is the app's own personal workspace
- * (talk-to-personalize Step 4) and there is exactly one: a crewmate builds
+ * (talk-to-personalize Step 4) and there is exactly one: a helper builds
  * in place there, with no worktree, no branch and no pull request, the host
  * commits the workspace at the end of each of its turns, and a completion
  * report closes the task - nothing to merge, land, or discard. The kind is
@@ -104,8 +104,8 @@ export type RepoKind = z.infer<typeof repoKindSchema>;
 
 /**
  * How the agent ships finished work on the repo. `direct-pr` pushes a
- * branch and opens a PR; `queue-pr` is batched pull requests: the captain's
- * merge click puts the approved version in line, and the app at the captain's
+ * branch and opens a PR; `queue-pr` is batched pull requests: the person's
+ * merge click puts the approved version in line, and the app at the person's
  * home combines the line into one batch pull request it merges once every
  * check passed (docs/forge.md, "Batches of your own"; the saved value keeps
  * its first name); `local-only` lands on a local branch and never leaves the
@@ -125,7 +125,7 @@ export function opensPullRequest(
 }
 
 /**
- * The delivery a single task ships at. The captain's ask (in words, as
+ * The delivery a single task ships at. The person's ask (in words, as
  * `delivery_ask`) overrides the repository's default for that task alone;
  * omit it and the repo stands. The personal workspace's tasks carry a
  * delivery nobody reads: they build in place, which is its kind's business
@@ -187,15 +187,15 @@ export function deliveryForRecord(
 /**
 
  * Whether the fleet may land a task's own green work, or must bring it to
- * the captain (captain ruling, 2026-09-20: "this should actually be the
+ * the person (person ruling, 2026-09-20: "this should actually be the
  * same - repo default, per-task ask allowed"). Autonomy now has the shape
  * delivery and rigor have: a repository default, a per-task ask on the
- * captain's own words, and one effective value every reader takes.
+ * person's own words, and one effective value every reader takes.
  */
 export type AutonomyInput = {
   /** The repository's standing flag; undefined = no repository, so no policy. */
   repo?: boolean | undefined;
-  /** The captain said in words, for this task alone. `false` is an ask too. */
+  /** The person said in words, for this task alone. `false` is an ask too. */
   ask?: boolean | undefined;
 };
 
@@ -205,13 +205,13 @@ export type AutonomyDecision = {
 };
 
 /**
- * The derivation, in the captain's order: the ask, then the repository.
+ * The derivation, in the person's order: the ask, then the repository.
  *
  * A repo-less task - the default workspace - is not held. Autonomy is a
  * REPOSITORY's standing answer to "who merges my green work", and the hold
  * enforces that answer; where there is no repository there is no answer to
  * enforce, and nothing ships out of the app either, so holding it would be
- * the host inventing a policy the captain never set. This is the one case
+ * the host inventing a policy the person never set. This is the one case
  * the ruling did not name.
  */
 export function autonomyFor(input: AutonomyInput): AutonomyDecision {
@@ -360,8 +360,8 @@ export const repoPolicyPatchSchema = z
     autonomy: z.boolean().optional(),
     /**
      * Settings → Projects' Decision cards (docs/fleet.md, "Decision cards"):
-     * who answers a crewmate's decision card in this repository. Only
-     * Settings and the first mate on the captain's exact words write it;
+     * who answers a helper's decision card in this repository. Only
+     * Settings and the GM on the person's exact words write it;
      * a repository's own settings file never does (`PROJECT_FILE_GRANTS`).
      */
     decisionCards: decisionCardsSchema.optional(),
@@ -385,14 +385,14 @@ export const repoPolicyPatchSchema = z
     batchGap: batchGapSchema.nullable().optional(),
     /**
      * Settings → Projects' Disclose AI assistance (docs/forge.md, "Disclosing AI
-     * assistance"): the line that opens what the crew posts to an
+     * assistance"): the line that opens what the studio posts to an
      * outside contributor, an empty string to post none, or null for the
      * default line.
      */
     contributorDisclosure: contributorDisclosureSchema.nullable().optional(),
     /**
      * Settings → Projects' Merges need a review (docs/forge.md, "A project
-     * whose merges need a review"): true opens the crew's pull requests as
+     * whose merges need a review"): true opens the studio's pull requests as
      * drafts that the merge click sends for review; false opens them ready,
      * and the app records nothing more on its own.
      */
@@ -415,7 +415,7 @@ export const repoPolicyPatchSchema = z
   })
   .strict()
   .refine((patch) => Object.values(patch).some((value) => value !== undefined), {
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     message:
       "pass delivery, autonomy, decisionCards, rigor, costLimit, scope, name, path, origin, requireChecks, batchGap, contributorDisclosure, reviewGate, workingBranch, forgeAccount, or several",
   });
@@ -424,9 +424,9 @@ export type RepoPolicyPatch = z.infer<typeof repoPolicyPatchSchema>;
 /**
  * The record that a project runs no pull request checks (docs/forge.md, "A
  * project with no checks"), shown as Require pull request checks off in
- * Settings → Projects. A crewmate's declaration names its task (by key), the
- * version it read and its evidence; a change in Settings or by the first
- * mate names none.
+ * Settings → Projects. A helper's declaration names its task (by key), the
+ * version it read and its evidence; a change in Settings or by the
+ * GM names none.
  */
 export const noChecksRecordSchema = z.object({
   at: z.number(),
@@ -439,11 +439,11 @@ export type NoChecksRecord = z.infer<typeof noChecksRecordSchema>;
 /**
  * Whether a project's merges need a person's review (docs/forge.md, "A
  * project whose merges need a review"), shown as Merges need a review in
- * Settings → Projects. `on` opens the crew's pull requests there as drafts
- * that the captain's merge click sends for review. The app records `on`
+ * Settings → Projects. `on` opens the studio's pull requests there as drafts
+ * that the person's merge click sends for review. The app records `on`
  * from the default branch's rule sets (`rules`) or from a pull request its
  * host read as needing a review (`pull`, with that task's key and the pull
- * request's number); `person` is the captain's own switch. `off` from the
+ * request's number); `person` is the person's own switch. `off` from the
  * person is kept, so nothing the app reads turns it on again.
  */
 export const reviewGateRecordSchema = z.object({
@@ -455,7 +455,7 @@ export const reviewGateRecordSchema = z.object({
 });
 export type ReviewGateRecord = z.infer<typeof reviewGateRecordSchema>;
 
-/** Whether the crew opens its pull requests in this project as drafts that the merge click sends for review. */
+/** Whether the studio opens its pull requests in this project as drafts that the merge click sends for review. */
 export function reviewGateOn(repo: Pick<RepoView, "reviewGate"> | null | undefined): boolean {
   return repo?.reviewGate?.state === "on";
 }
@@ -475,7 +475,7 @@ export function noChecksSaid(name: string, change: NoChecksChange): Said {
 /**
  * What a repository's own `.heygm/settings.json` did to what applies:
  * its settings at `commit` now apply, it now sets nothing so the app's saved
- * values apply again, or a change at `commit` waits for the captain's Apply.
+ * values apply again, or a change at `commit` waits for the person's Apply.
  * `moved` is a waiting change whose settings stayed as they were while the
  * default branch moved on to `commit`: Apply takes that commit, but nothing
  * new happened to the file, so it has no Activity line.
@@ -500,7 +500,7 @@ export const repoViewSchema = z.object({
   id: z.string(),
   /** The fleet name (unique; names the fleet-root entry), shown in surfaces. */
   name: z.string(),
-  /** What work belongs here, in the captain's words; personal takes no scope. */
+  /** What work belongs here, in the person's words; personal takes no scope. */
   scope: z.string().nullable().optional(),
   /** The repo's real working directory (external for adopted repos). */
   path: z.string(),
@@ -528,7 +528,7 @@ export const repoViewSchema = z.object({
   /** On = the agent may land green finished work on this repo by itself. */
   autonomy: z.boolean(),
   /**
-   * Who answers a crewmate's decision card here (docs/fleet.md, "Decision
+   * Who answers a helper's decision card here (docs/fleet.md, "Decision
    * cards"). A home with the setting always sends it; its absence means an
    * older home, which reads `ask` and gets no Decision cards row, so no
    * window sends it a patch it would refuse.
@@ -544,7 +544,7 @@ export const repoViewSchema = z.object({
   costLimit: costLimitSchema.nullable().optional(),
   /**
    * Where the project's next task starts (multi-machine piece 11,
-   * docs/helper.md "Runs on"): the id of a paired computer that runs work,
+   * docs/work-mode.md "Runs on"): the id of a paired computer that runs work,
    * or null for this Mac.
    */
   runsOn: z.string().nullable(),
@@ -572,7 +572,7 @@ export const repoViewSchema = z.object({
    */
   batchGap: batchGapSchema.optional(),
   /**
-   * The project's own line opening what the crew posts to an outside
+   * The project's own line opening what the studio posts to an outside
    * contributor, or an empty string for none (docs/forge.md, "Disclosing AI
    * assistance"); absent, the default line.
    */
@@ -596,7 +596,7 @@ export const repoViewSchema = z.object({
   /**
    * The settings its own `.heygm/settings.json` sets, which `scope`,
    * `rigor` and `noChecks` above already read, and a change to it waiting
-   * for the captain's Apply (docs/project-files.md, "Settings"); absent
+   * for the person's Apply (docs/project-files.md, "Settings"); absent
    * while the file sets nothing and nothing waits.
    */
   fileSettings: repoFileSettingsSchema.optional(),
@@ -616,7 +616,7 @@ export function ownsBatches(delivery: RepoDelivery, repo: Pick<RepoView, "host">
  * Why a project's tasks can run only on this Mac, or null when its Runs on
  * may name another computer: the personal workspace builds in place here.
  * A project with no origin runs elsewhere too, its history sent there from
- * this Mac (docs/helper.md, "Its working copies").
+ * this Mac (docs/work-mode.md, "Its working copies").
  */
 export function runsHereOnly(repo: Pick<RepoView, "kind">): string | null {
   if (repo.kind === "personal") return `The personal workspace stays on ${HERE.this}.`;
@@ -625,7 +625,7 @@ export function runsHereOnly(repo: Pick<RepoView, "kind">): string | null {
 
 /**
  * A task's own Runs on that names this Mac (`WorkShape.runs_on_ask`,
- * docs/helper.md "A task's own Runs on"); any other value is a device id.
+ * docs/work-mode.md "A task's own Runs on"); any other value is a device id.
  */
 export const RUNS_ON_THIS_MAC = "this-mac";
 
@@ -648,7 +648,7 @@ export function runsOnLine(
 /**
  * The same line as a saved fact (docs/i18n.md, "Saved facts"), saying this
  * computer and here as places (`PLACE_SAID`), so a computer that controls
- * the first mate names the first mate's computer there.
+ * the GM names the GM's computer there.
  */
 export function runsOnSaid(
   name: string,
@@ -733,7 +733,7 @@ export type RepoSetupCheck =
     };
 
 /**
- * Where `project-move` takes repositories (INF-5005, docs/fleet.md "Moving a
+ * Where `project-move` takes repositories (docs/fleet.md "Moving a
  * repository to another project"): an existing project by its task key, or
  * a project of its own - the one the repository was made with when it was
  * removed, else a new one, with a chosen key or one derived from its name.
@@ -764,7 +764,7 @@ export const repoRemovalSchema = z.object({
 });
 export type RepoRemoval = z.infer<typeof repoRemovalSchema>;
 
-/** Settings and Firstmate say the same thing when tasks are in the way. */
+/** Settings and GM say the same thing when tasks are in the way. */
 export function repoRemovalRefusal(name: string, tasks: RepoRemoval["tasks"]): string {
   const named = tasks.map((task) => `${task.key} "${task.title}" (${task.status})`);
   const list =

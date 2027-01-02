@@ -19,7 +19,7 @@ import java.io.File
 import javax.imageio.ImageIO
 
 /**
- * The approved Android plan (INF-10335, its quality answer): every screen is pictured in light, dark, Arabic, 200%
+ * The approved Android plan (its quality answer): every screen is pictured in light, dark, Arabic, 200%
  * text and the compact, wide and folded sizes on every Android check, and the check keeps the pictures as its
  * `android-pictures` artifact. Robolectric draws each with Android's own graphics on the JVM, so no emulator runs.
  */

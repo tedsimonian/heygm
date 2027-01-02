@@ -9,12 +9,12 @@ import java.util.regex.Pattern
 import kotlin.math.abs
 
 /**
- * The `cards-edges` part (scripts/android-test-plan.ts), what the iPhone's `testCardRowEdges` checks. The captain: "why
+ * The `cards-edges` part (scripts/android-test-plan.ts), what the iPhone's `testCardRowEdges` checks. The person: "why
  * the phone renders the other cards edges short? that's a bug". While Home's row is still, the plain edges beside the
  * shown card stand at its height, after a chevron turns the page, a swipe, and a jump to a card past the row's end.
  *
- * Data: three cards that draw at different heights, two with choices and the last without: a crewmate's long decision
- * and a short first mate card (`top-bar-card`), then a first mate card with no choice (`change`). The iPhone's part
+ * Data: three cards that draw at different heights, two with choices and the last without: a helper's long decision
+ * and a short GM card (`top-bar-card`), then a GM card with no choice (`change`). The iPhone's part
  * reads the sample's three cards, which this app does not have, and jumps through the count's menu, which this pager
  * does not have, so its jumps go through the chevrons.
  */

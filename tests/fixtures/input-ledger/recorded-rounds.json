@@ -1,14 +1,14 @@
 {
   "codex": {
-    "source": "INF-12308, Codex, tools runs 2-4 and commands runs 3-5",
+    "source": "HGM-12308, Codex, tools runs 2-4 and commands runs 3-5",
     "cases": [
       {
-        "id": "beforeAfterPictures/a1-crew-instruction-1",
+        "id": "beforeAfterPictures/a1-studio-instruction-1",
         "tools": [191200, 209684, 209459],
         "commands": [245425, 226712, 253316]
       },
       {
-        "id": "beforeAfterPictures/a1-docs-crew-rule-1",
+        "id": "beforeAfterPictures/a1-docs-studio-rule-1",
         "tools": [190827, 173696, 173736],
         "commands": [199491, 184088, 198249]
       },
@@ -110,15 +110,15 @@
     ]
   },
   "claude": {
-    "source": "INF-11344, Claude, the tools run and commands runs 1-2",
+    "source": "HGM-11344, Claude, the tools run and commands runs 1-2",
     "cases": [
       {
-        "id": "beforeAfterPictures/a1-crew-instruction-1",
+        "id": "beforeAfterPictures/a1-studio-instruction-1",
         "tools": [175297],
         "commands": [191179, 191440]
       },
       {
-        "id": "beforeAfterPictures/a1-docs-crew-rule-1",
+        "id": "beforeAfterPictures/a1-docs-studio-rule-1",
         "tools": [174849],
         "commands": [174235, 174975]
       },

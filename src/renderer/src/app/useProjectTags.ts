@@ -5,7 +5,7 @@ import { appReadExecutor } from "../plugins/reads/appExecutor";
 
 /**
  * A project's tags as the project list carries them (docs/task-tags.md),
- * read again whenever they change, here or by the first mate. Empty while
+ * read again whenever they change, here or by the GM. Empty while
  * unread, for no project, and for a core too old to carry tags.
  */
 export function useProjectTags(projectId: string | null | undefined): readonly ProjectTagView[] {

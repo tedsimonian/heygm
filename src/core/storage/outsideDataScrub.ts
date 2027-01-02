@@ -3,7 +3,7 @@ import { EARLIER_DELETED_NOTES } from "@shared/savedOutsideData";
 
 /**
  * Replacing the words from outside a saved record holds, once they are due
- * to go (INF-952; docs/task-retention.md, "Words from outside"). Each span
+ * to go (docs/task-retention.md, "Words from outside"). Each span
  * the integrations fenced (`@shared/outsideData`) carries its label and when
  * it was read, so a pass finds it wherever it was saved - a model's tool
  * result, the Claude client's copy of it, a rule's prompt - and puts a short
@@ -11,8 +11,8 @@ import { EARLIER_DELETED_NOTES } from "@shared/savedOutsideData";
  * every other word stay as they were.
  *
  * Words read before the fence existed carry no mark. A conversation still
- * shows the call that fetched them - the first mate's `use_integration`,
- * or a crewmate's `heygm-integrations-axi call` - so the result of
+ * shows the call that fetched them - the GM's `use_integration`,
+ * or a helper's `heygm-integrations-axi call` - so the result of
  * such a call goes whole (`LegacyCalls`), dated by its own line. One an
  * earlier pass cleaned stays as it is (`JsonLineScrub.cleaned`).
  */
@@ -62,7 +62,7 @@ const CLOSING = /\[\[\/([a-z][a-z0-9-]*) fence=([0-9a-f]{16})\]\]/g;
  */
 const ANSWERED_CALL = /"(?:toolCallId|tool_use_id)"\s*:\s*("(?:[^"\\]|\\.)*")/g;
 
-/** The integrations command a crewmate calls an action through (`src/core/axi/integrationCommands.ts`). */
+/** The integrations command a helper calls an action through (`src/core/axi/integrationCommands.ts`). */
 const COMMAND_CALL = /heygm-integrations-axi\s+call\s+(?:'([^']*)'|"([^"]*)"|([^\s'"]+))/g;
 
 /** What one rewrite did: the text after it, and how many spans and results it replaced. */
@@ -103,10 +103,10 @@ export function scrubText(text: string, rule: ScrubRule, cutAt: number): Scrubbe
 
 /**
  * The text with every fenced span replaced, whatever its kind or age, for a
- * copy of a crewmate's steer that keeps none: its timeline line, and the
- * first mate's notice of news a parked task got, whose overflow file no
+ * copy of a helper's steer that keeps none: its timeline line, and the
+ * GM's notice of news a parked task got, whose overflow file no
  * pass visits (docs/automation.md, "A rule that ends a hold"). The words
- * stay only in the crewmate's conversation, which the pass cleans.
+ * stay only in the helper's conversation, which the pass cleans.
  */
 export function withoutOutsideWords(text: string, at: number): string {
   return scrubText(

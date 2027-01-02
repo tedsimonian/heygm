@@ -24,7 +24,7 @@ import { isArtifactStorage } from "./client";
 import { GitLabForge } from "./gitlabForge";
 
 /**
- * A GitLab project's pipeline evidence through the crewmate's own tools
+ * A GitLab project's pipeline evidence through the helper's own tools
  * (`docs/forge.md`, "Workflow logs and artifacts"): github_read lists a
  * version's pipelines and their jobs, read_workflow pages a job's log by
  * pipeline and job id, and download_artifact saves a job's artifacts
@@ -40,7 +40,7 @@ const PIPELINE = {
   id: 10,
   iid: 3,
   sha: HEAD,
-  ref: "fm/task-1",
+  ref: "heygm/task-1",
   status: "failed",
   source: "push",
   web_url: `https://gitlab.com/${PROJECT}/-/pipelines/10`,
@@ -51,7 +51,7 @@ const JOB = {
   name: "measure",
   stage: "test",
   status: "failed",
-  pipeline: { id: 10, sha: HEAD, ref: "fm/task-1", status: "failed" },
+  pipeline: { id: 10, sha: HEAD, ref: "heygm/task-1", status: "failed" },
   commit: { id: HEAD },
   artifacts_file: { filename: "measurements.zip", size: ZIP.length },
   artifacts: [
@@ -175,7 +175,7 @@ async function fixture(
     { kind: "gitlab", host, owner: "group", name: "field-notes", dir: "/unused" },
     bindings,
   );
-  const cwd = scratchDir("fm-gitlab-evidence-");
+  const cwd = scratchDir("gm-gitlab-evidence-");
   const db = openInMemoryDatabase();
   cleanup.push(() => {
     db.close();
@@ -232,7 +232,7 @@ async function fixture(
 
 const project = `/projects/${encodeURIComponent(PROJECT)}`;
 
-describe("GitLab pipeline evidence through crewmate tools and the key made there", () => {
+describe("GitLab pipeline evidence through helper tools and the key made there", () => {
   it("reads the contributed pipeline's job and archive in the saved owned fork after an upstream miss", async () => {
     const { read, download, cwd, seen } = await fixture({ hostedInFork: true });
     const short = (await read.run({ runId: PIPELINE.id })).text;
@@ -328,7 +328,7 @@ describe("GitLab pipeline evidence through crewmate tools and the key made there
     expect(tasks.get("task-1")?.delivery).toEqual(before);
   });
 
-  // INF-18500's approved plan, part logs-once, "the same for GitLab's and Bitbucket's log readers".
+  // An approved plan, part logs-once, "the same for GitLab's and Bitbucket's log readers".
   it("reads a finished job's trace once for every later page", async () => {
     const { forge, read, seen } = await fixture();
     Object.assign(forge, { signInStamp: () => "gitlab.com 42 1766700000000" });

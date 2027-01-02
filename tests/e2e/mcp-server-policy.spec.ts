@@ -154,7 +154,7 @@ test("an MCP allowlist blocks a saved server it leaves out, refuses one as it is
 });
 
 /**
- * Google's row under an allowlist (the captain's answer "block" on this
+ * Google's row under an allowlist (the person's answer "block" on this
  * change's review, "google-row"): a policy allowing none of Google's
  * services shows the signed-in row Blocked by your organization, its sign-in
  * kept, and one allowing a service brings it back. The stand-in Google
@@ -179,13 +179,13 @@ test("an MCP allowlist that leaves out every Google service blocks the Google ro
   // The system browser, replaced by a recorder: the test follows the page itself.
   await app.evaluate(({ shell }) => {
     const opened: string[] = [];
-    (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+    (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
     shell.openExternal = async (url: string) => {
       opened.push(url);
     };
   });
   const opened = () =>
-    app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+    app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
   await runFromSearch(app, page, "settings.integrations");
   const tab = settingsSection(page, "integrations");
   const id = "google";

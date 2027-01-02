@@ -3,7 +3,7 @@ import type { TaskView } from "@shared/tasks";
 
 /**
  * The status pill's tint (audit A1). Its mark is the shared lifecycle reading;
- * the whole pill tints only when the state needs the captain's eye: waiting
+ * the whole pill tints only when the state needs the person's eye: waiting
  * on you in the accent, interrupted or failed in danger. Every other state
  * is the neutral pill.
  */

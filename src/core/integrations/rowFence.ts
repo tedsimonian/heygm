@@ -3,7 +3,7 @@ import { type Fence, fenced } from "@shared/outsideData";
 import { ANSWER_CHANGED, isGoneItem, WATCH_FENCE } from "./answerWatch";
 import type { IntegrationCaller, IntegrationLook } from "./binding";
 import type { IntegrationRow as Row } from "./connectionNames";
-import { FIRSTMATE_READER } from "./outsideReads";
+import { GM_READER } from "./outsideReads";
 import type { IntegrationsServiceOptions } from "./serviceTypes";
 
 /** A fence's random value: 64 bits, which nobody who wrote the fenced words could guess. */
@@ -37,16 +37,16 @@ export function freshFence(
   const at = (options.now ?? Date.now)();
   if (noted) {
     if (reader.kind === "panel") options.panelReads?.(reader.panel.key, label, at);
-    else options.reads?.note(reader.kind === "task" ? reader.taskId : FIRSTMATE_READER, at);
+    else options.reads?.note(reader.kind === "task" ? reader.taskId : GM_READER, at);
   }
   return { label, value: randomBytes(FENCE_VALUE_BYTES).toString("hex"), at };
 }
 
 /**
  * A look's items fenced for their reader (`IntegrationsService.look`). A
- * rule's events reach the first mate; a panel's, that panel; a hold's
+ * rule's events reach the GM; a panel's, that panel; a hold's
  * rule's, its task. A rule's run also keeps a copy in Automation's history,
- * which the first mate's pass cleans, so that is noted too. A watch's lines
+ * which the GM's pass cleans, so that is noted too. A watch's lines
  * are whatever anyone who writes there wrote, fenced from every kind; only
  * its count of lines that went, the app's own words, stays unfenced.
  */
@@ -62,7 +62,7 @@ export function fenceLook(
   if (!label) return look;
   const noted = keptLabelOf(row) !== undefined;
   if (reader.kind === "task" && look.items.length > 0 && noted)
-    options.reads?.note(FIRSTMATE_READER, (options.now ?? Date.now)());
+    options.reads?.note(GM_READER, (options.now ?? Date.now)());
   return {
     ...look,
     items: look.items.map((item) =>

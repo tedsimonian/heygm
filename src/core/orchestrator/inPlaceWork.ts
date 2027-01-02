@@ -21,8 +21,6 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { nearestFolderAbove } from "../workspace/workspaceService";
 import type { CardService } from "./cardService";
-import type { TaskRuntime } from "./crewRuntime";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { fetchFailureWords, statusFailureWords } from "./inPlaceBriefs";
 import {
   FOLDER_REPAIR_TITLE,
@@ -32,6 +30,8 @@ import {
 } from "./intentBrief";
 import type { SettleOwners } from "./settleOwners";
 import { folderMissingText } from "./settleWords";
+import type { TaskRuntime } from "./studioRuntime";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 import { TagWaits } from "./tagWaits";
 
 /** What the in-place work reaches of the supervisor beyond its options. */
@@ -41,23 +41,23 @@ export type InPlaceWorkHost = {
   readonly cards: CardService;
   /** Settling and closing, for the close of an in-place task found done. */
   readonly settling: SettleOwners;
-  /** A task's runtime on this computer, while its crewmate is open here. */
+  /** A task's runtime on this computer, while its helper is open here. */
   runtime(taskId: string): TaskRuntime | undefined;
   /** Steer a task as the host, answering no message or card. */
   steer(taskId: string, message: string): Promise<unknown>;
-  broadcastCrewCounts(): void;
+  broadcastStudioCounts(): void;
   /** Start every queued task whose wait ended (`IdleLadder`'s ready sweep). */
   sweepGates(at: number): Promise<void>;
 };
 
 /**
- * The host's own work in a project's folder (docs/task-record.md, INF-549
- * and INF-572): the task it files to bring a folder up to date or back, or
+ * The host's own work in a project's folder (docs/task-record.md, an earlier task
+ * and an earlier task): the task it files to bring a folder up to date or back, or
  * to close a pull request an abandoned task left open, where such a task
  * starts, the check of every project's folder at the app's start, and the
  * minute's read that closes such a task once what it was for is done. The
- * crew supervisor composes it and its callers reach it as
- * `CrewSupervisor.inPlaceWork`.
+ * studio supervisor composes it and its callers reach it as
+ * `StudioSupervisor.inPlaceWork`.
  */
 export class InPlaceWork {
   /** Folder repairs whose folder is being read now, so one tick reads each once. */
@@ -66,7 +66,7 @@ export class InPlaceWork {
   readonly tagWaits: TagWaits;
 
   constructor(
-    private readonly options: CrewSupervisorOptions,
+    private readonly options: StudioSupervisorOptions,
     private readonly host: InPlaceWorkHost,
   ) {
     this.tagWaits = new TagWaits(options, host);
@@ -74,7 +74,7 @@ export class InPlaceWork {
 
   /**
    * The host's own task for a project folder a merge could not bring up to
-   * date (INF-549, the captain's approved plan): filed under the project and
+   * date (the person's approved plan): filed under the project and
    * started like any queued task whose wait ended, working in place with a
    * brief filled from the facts. One stands per project: a later refusal
    * while it stands updates its facts and files nothing new. Answers the
@@ -118,8 +118,8 @@ export class InPlaceWork {
   }
 
   /**
-   * Work that needs a project's folder found it missing (INF-572, the
-   * captain's approved plan): a task starting on this computer, a branch
+   * Work that needs a project's folder found it missing (the
+   * person's approved plan): a task starting on this computer, a branch
    * coming home, or a merge into the folder. The repair that brings it back
    * is filed, or the standing one named, and the words refusing that work
    * return, naming the folder and the repair.
@@ -135,7 +135,7 @@ export class InPlaceWork {
         said("recordNoteMergeFolderNowMissing", { path: repo.path }),
       );
     } catch (caught) {
-      console.warn("[crew] the folder repair could not be filed:", caught);
+      console.warn("[studio] the folder repair could not be filed:", caught);
     }
     return folderMissingText(
       repo.path,
@@ -146,12 +146,12 @@ export class InPlaceWork {
 
   /**
    * The check at each app start, on the computer that keeps the record
-   * (INF-572, the captain's answers): every project with an address where it
+   * (the person's answers): every project with an address where it
    * lives is read once, in the background. A missing folder waits until work
    * needs it; a folder on another branch or on none is left alone; one that
    * is behind and clean on the branch work goes into is brought up to date, with
    * one Activity line; one behind with edits or its own commits gets the
-   * repair, unless the captain closed one for that same version of where
+   * repair, unless the person closed one for that same version of where
    * the project lives. A read that fails changes nothing.
    */
   async checkFoldersAtStart(): Promise<void> {
@@ -162,7 +162,7 @@ export class InPlaceWork {
         const reading = await this.options.workspace.refreshAtStart(repo.path);
         if (reading.outcome === "refreshed") {
           this.options.broadcastEvent({
-            type: "firstmate_note",
+            type: "gm_note",
             text: `The folder of ${repo.name} was behind where the project lives; HeyGM brought its ${reading.branch} up to date.`,
           });
           continue;
@@ -181,14 +181,14 @@ export class InPlaceWork {
           said("recordNoteMergeFolderBehindAtStart", { why: folderCausePart(refusal.cause) }),
         );
       } catch (caught) {
-        console.warn(`[crew] reading the folder of ${repo.name} at start:`, caught);
+        console.warn(`[studio] reading the folder of ${repo.name} at start:`, caught);
       }
     }
   }
 
   /**
-   * Whether the captain closed this project's latest folder repair while
-   * where the project lives stood at `remote` (INF-572, the captain's answer 4): the
+   * Whether the person closed this project's latest folder repair while
+   * where the project lives stood at `remote` (the person's answer 4): the
    * start check files it again only once that has moved on.
    */
   private repairClosedAt(repoId: string, remote: string | undefined): boolean {
@@ -203,7 +203,7 @@ export class InPlaceWork {
 
   /**
    * Files a project's folder repair, or updates the one standing with the
-   * newer facts and tells its crewmate `update`, in English, while its record
+   * newer facts and tells its helper `update`, in English, while its record
    * saves the fact. A folder found missing again while its repair already
    * knows tells nobody anything new.
    */
@@ -259,7 +259,7 @@ export class InPlaceWork {
       status: "open",
       actor: "host",
     });
-    this.host.broadcastCrewCounts();
+    this.host.broadcastStudioCounts();
     // It starts on this very sweep, the way a when-ready plan does.
     void this.host.sweepGates(this.host.now());
     return { record, filed: true };
@@ -280,10 +280,10 @@ export class InPlaceWork {
   /**
    * Where a task that works in place starts: its project's folder, or, for a
    * folder repair that finds it missing, the folder above it that exists,
-   * kept on the record so a resume opens there again (INF-572). Each start
+   * kept on the record so a resume opens there again. Each start
    * opens a new conversation, so it reads the project's folder as it stands
-   * now: one the captain has since named somewhere else, or one that is back,
-   * is where it starts (INF-757).
+   * now: one the person has since named somewhere else, or one that is back,
+   * is where it starts.
    */
   inPlaceDir(taskId: string, folder: string): string {
     const record = this.options.tasks.get(taskId);
@@ -303,7 +303,7 @@ export class InPlaceWork {
 
   /**
    * The host's own task for a pull request an abandoned task could not
-   * close (INF-549's sibling, the captain's "close the pull request or
+   * close (an earlier task's sibling, the person's "close the pull request or
    * report why not"): filed under the project and started like the folder
    * repair, working in place with a brief filled from the facts. One stands
    * per pull request. Answers the task, and whether it was filed now.
@@ -353,16 +353,16 @@ export class InPlaceWork {
       status: "open",
       actor: "host",
     });
-    this.host.broadcastCrewCounts();
+    this.host.broadcastStudioCounts();
     void this.host.sweepGates(this.host.now());
     return { record, filed: true };
   }
 
   /**
-   * The closing half of a task that works in place (INF-549): it closes as
+   * The closing half of a task that works in place: it closes as
    * settled, with a feed line, once the host reads what it was for done - a
    * folder clean, on the branch work goes into and at or past the merged version,
-   * or a pull request closed where the project lives. A crewmate mid-turn,
+   * or a pull request closed where the project lives. A helper mid-turn,
    * or a card of the task's still up, keeps it open.
    */
   async closeCurrentFolders(): Promise<void> {
@@ -429,7 +429,7 @@ export class InPlaceWork {
     }
     const folder = repo.path;
     // A repair that never read the branch work goes into - the folder was missing,
-    // or named none - reads it from the folder as it stands now (INF-572).
+    // or named none - reads it from the folder as it stands now.
     let branch =
       facts.branch ??
       (typeof this.options.workspace.folderDefaultBranch === "function"

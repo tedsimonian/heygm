@@ -21,13 +21,13 @@ import { draftSlice } from "../personal/draftSlices";
 import { PanelOutsideData } from "../personal/panelOutsideData";
 import { PersonalStore } from "../personal/personalStore";
 import { openDatabase } from "../storage/db";
-import { encodeWake, FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { encodeWake, GM_RECIPIENT } from "../storage/inboxStore";
 import { setAsideWordsOnWork } from "./outsideWordsSetAside";
 import { homeSetAsideWords } from "./outsideWordsSetAsideHome";
 
 /**
- * INF-18477: "Google or X content past its days, or deleted by the person,
- * also goes from the saved data of panels in a first mate's record that a
+ * "Google or X content past its days, or deleted by the person,
+ * also goes from the saved data of panels in a GM's record that a
  * move or join set aside under moved-away." The record is made up, written
  * by the app's own stores over real files.
  */
@@ -61,7 +61,7 @@ const STORES = {
 
 const saved = (slice: string, when: string) => `${slice} kept its ${when} answer`;
 
-/** The record a first mate left: each panel's store with an older and a later entry, and a draft of each. */
+/** The record a GM left: each panel's store with an older and a later entry, and a draft of each. */
 function leaveRecord(aside: string): void {
   const db = openDatabase(aside);
   let now = OLDER_AT;
@@ -74,7 +74,7 @@ function leaveRecord(aside: string): void {
     store.copySlice(slice, draftSlice(slice));
   }
   db.prepare("INSERT INTO inbox (recipient, payload, created_at) VALUES (?, ?, ?)").run(
-    FIRSTMATE_RECIPIENT,
+    GM_RECIPIENT,
     encodeWake(
       fencedAnswer(WORDS, { label: GOOGLE_DATA_FENCE, value: "0123456789abcdef", at: LATER_AT }),
     ),
@@ -102,7 +102,7 @@ function computer(place = "move-1") {
 }
 type Computer = ReturnType<typeof computer>;
 
-/** The pass as each kind of computer runs it: the first mate's own, and one that runs work. */
+/** The pass as each kind of computer runs it: the GM's own, and one that runs work. */
 const RUNS = {
   "the GM's computer": async ({ homeData, terminalFolder }: Computer, due: OutsideDue) => [
     ...(await homeSetAsideWords(
@@ -144,7 +144,7 @@ const MOMENTS = {
 type Moment = keyof typeof MOMENTS;
 
 const databaseFiles = (aside: string) =>
-  readdirSync(aside).filter((name) => name.startsWith("firstmate.db"));
+  readdirSync(aside).filter((name) => name.startsWith("gm.db"));
 
 /**
  * What the panels' stores still hold, by store and entry. Read from a copy:
@@ -154,7 +154,7 @@ const databaseFiles = (aside: string) =>
 function left(aside: string): string[] {
   const copy = scratchDir("heygm-set-aside-read-");
   for (const name of databaseFiles(aside)) copyFileSync(join(aside, name), join(copy, name));
-  const db = new Database(join(copy, "firstmate.db"), { readonly: true });
+  const db = new Database(join(copy, "gm.db"), { readonly: true });
   try {
     return db
       .prepare("SELECT extension_id || ' ' || substr(key, 14) FROM plugin_kv")
@@ -191,7 +191,7 @@ const CASES = (Object.keys(RUNS) as (keyof typeof RUNS)[]).flatMap((on) =>
   ),
 );
 
-describe("what panels saved in a first mate's record set aside", () => {
+describe("what panels saved in a GM's record set aside", () => {
   it.each(CASES)(
     "goes exactly when a kind its panel read is due: on $on, in $place, Google $google, X $x",
     async ({ on, place, google, x }) => {
@@ -219,7 +219,7 @@ describe("what panels saved in a first mate's record set aside", () => {
     },
   );
 
-  it("counts no conversation of the first mate's, as a panel's data in the live app counts none", async () => {
+  it("counts no conversation of the GM's, as a panel's data in the live app counts none", async () => {
     const at = computer();
     expect(await RUNS["a computer that runs work"](at, due(NOTHING, ALL))).toEqual([]);
     expect(left(at.aside)).toEqual(expected("nothing", "all").stays);
@@ -245,7 +245,7 @@ describe("what panels saved in a first mate's record set aside", () => {
       stand(first(whole));
       await RUNS["a computer that runs work"](at, due(ALL, ALL));
       expect(left(at.aside)).toEqual(expected("nothing", "nothing").stays);
-      // The first mate's messages do not wait for the panels.
+      // The GM's messages do not wait for the panels.
       expect(bytes(at.aside)).not.toContain(WORDS);
 
       stand(whole);

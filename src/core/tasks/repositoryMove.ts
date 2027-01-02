@@ -22,7 +22,7 @@ export function repositoryInProject(
   if (!project) throw new Error(`Unknown project "${record.projectId}".`);
   const id = moveTargetRepository(project, writer.projects, record, named);
   const found = writer.projects.repositoriesOf(project.id).find((repo) => repo.id === id);
-  // i18n-exempt: a tool answer served to the first mate, not shown to a person
+  // i18n-exempt: a tool answer served to the GM, not shown to a person
   if (!id || !found) throw new TaskGraphRefusal(`Refused: ${project.name} holds no repository.`);
   return { id: found.id, name: found.name };
 }
@@ -42,7 +42,7 @@ export function repositoryName(
  * project (inside the caller's transaction): it keeps its key, since its
  * project is the same, and its parts that had its repository follow it, as
  * a move to another project takes them. Started work moves through
- * `restartInRepository` instead, once its crewmate has stopped and its
+ * `restartInRepository` instead, once its helper has stopped and its
  * empty working copy is gone. Answers whether anything moved.
  */
 export function moveWithinProject(
@@ -54,13 +54,13 @@ export function moveWithinProject(
 ): boolean {
   const { writer, graph, repos } = context;
   if (record.repoId === target.id) return false;
-  // i18n-exempt: a tool answer served to the first mate, not shown to a person
+  // i18n-exempt: a tool answer served to the GM, not shown to a person
   if (record.status !== "open" || record.worktreeDir || record.placement)
     throw new TaskGraphRefusal(
       `Refused: ${keyOrId(record)} has started, so it moves to the ${target.name} repository only while it has no commits of its own: its helper stops and it starts again there.`,
     );
   const descendants = graph.descendants(record.id);
-  // i18n-exempt: a tool answer served to the first mate, not shown to a person
+  // i18n-exempt: a tool answer served to the GM, not shown to a person
   for (const descendant of descendants)
     if (descendant.status !== "open" || descendant.worktreeDir || descendant.placement)
       throw new TaskGraphRefusal(
@@ -127,7 +127,7 @@ export function refuseRepositoryMove(
     // Its own branch was checked where it started (`checkTaskInto`), not in the repository it moves to.
     const into = row.shape?.into?.trim();
     if (into)
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       throw new TaskGraphRefusal(
         `Refused: ${handle} goes into the branch ${into} of the ${repositoryName(context, row.projectId, row.repoId) ?? projectName} repository, so it cannot move to another repository; clear its into first.`,
       );
@@ -135,23 +135,23 @@ export function refuseRepositoryMove(
       if (reference.kind !== "branch-source") continue;
       const source = writer.resolve(reference.ref);
       if (!source || landing(source) === to) continue;
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       throw new TaskGraphRefusal(
         `Refused: ${handle} branches from ${keyOrId(source)}, which stays in the ${nameOf(source)} repository, so ${handle} cannot move to the ${nameOf(row)} repository; clear its branch_from first.`,
       );
     }
-    // A task that combines others (`merge_from`), a program part or the first mate's own, stays beside each.
+    // A task that combines others (`merge_from`), a program part or the GM's own, stays beside each.
     for (const ref of row.shape?.merge_from ?? []) {
       const source = writer.resolve(ref);
       if (!source || landing(source) === to) continue;
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       throw new TaskGraphRefusal(
         `Refused: ${handle} combines ${keyOrId(source)}'s work, which stays in the ${nameOf(source)} repository, so ${handle} cannot move to the ${nameOf(row)} repository.`,
       );
     }
     for (const follower of writer.store.listOpenCombining(row.id, row.key)) {
       if (landing(follower) === to) continue;
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       throw new TaskGraphRefusal(
         `Refused: ${keyOrId(follower)} combines ${handle}'s work and stays in the ${nameOf(follower)} repository, so ${handle} cannot move to the ${nameOf(row)} repository.`,
       );
@@ -159,7 +159,7 @@ export function refuseRepositoryMove(
     for (const id of writer.references.taskIdsNaming("branch-source", row.id, row.key)) {
       const follower = writer.store.get(id);
       if (follower?.status !== "open" || landing(follower) === to) continue;
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       throw new TaskGraphRefusal(
         `Refused: ${keyOrId(follower)} branches from ${handle} and stays in the ${nameOf(follower)} repository, so ${handle} cannot move to the ${nameOf(row)} repository; clear or move ${keyOrId(follower)}'s branch_from first.`,
       );
@@ -170,12 +170,12 @@ export function refuseRepositoryMove(
 /**
  * Started work with no commits of its own goes to another repository of its
  * project and starts again there (inside the caller's transaction, once its
- * crewmate stopped and its empty working copy was removed): it is open
+ * helper stopped and its empty working copy was removed): it is open
  * and unstarted again, queued if it was running and in the backlog if it
  * waited there (started work there is active with `backlogSince`), with no
  * working copy, conversation or
  * computer, so its next start makes a working copy in `target` and opens a
- * new conversation from the same brief. Its key, record, the captain's
+ * new conversation from the same brief. Its key, record, the person's
  * words and consents, its waits and its parts stay as they are.
  */
 export function restartInRepository(

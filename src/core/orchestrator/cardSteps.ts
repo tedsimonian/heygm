@@ -5,9 +5,9 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 
 /**
- * What a crewmate's card does with the steps only the captain can do that it
- * declares, said to its author (docs/required-actions.md, "A step the captain
- * needs now"): a step is never invisible to the crewmate that wrote it, so
+ * What a helper's card does with the steps only the person can do that it
+ * declares, said to its author (docs/required-actions.md, "A step the person
+ * needs now"): a step is never invisible to the helper that wrote it, so
  * the tool's answer names which steps are filed now, which wait for the
  * plan's approval and which nothing files.
  */
@@ -15,7 +15,7 @@ import { TaskService } from "../tasks/taskService";
 /**
  * Refuses a step marked `now` that could not be filed at once: one on a merge
  * card, whose steps wait for its merge; one with a `when`, which reads the
- * captain's answers only start_plan reads; and one that waits on a part of
+ * person's answers only start_plan reads; and one that waits on a part of
  * the plan, which is filed only at the approval. A step filed now may name an
  * event or a tag: filing holds its card on that wait.
  */
@@ -64,7 +64,7 @@ export function stepsAnswerWords(
   if (merges || !steps.length) return "";
   const byStep = new Map(
     filed.flatMap(({ row, shown }) =>
-      (row.delivery?.captainAction?.requirements ?? []).map(
+      (row.delivery?.personAction?.requirements ?? []).map(
         (requirement) =>
           [
             requirement.action.id,
@@ -77,19 +77,19 @@ export function stepsAnswerWords(
     const one = byStep.get(step.id);
     if (!one) return [];
     if (one.closed)
-      // i18n-exempt: served only to the crewmate that declared the steps
+      // i18n-exempt: served only to the helper that declared the steps
       return [
         ` Step ${step.id} was filed before as ${one.key}, which has closed, so nothing filed it again and the card says it is closed. To ask the user for it again, give the step a new id.`,
       ];
-    // i18n-exempt: served only to the crewmate that declared the steps
+    // i18n-exempt: served only to the helper that declared the steps
     return [
       ` Step ${step.id} is filed now as ${one.key}, on a card of its own that ${one.shown ? "is up now" : "goes up once the work it waits on is done"}, with its command or instructions and where to do it. Its outcome reaches the GM; to wait for it, report with waits_on naming ${one.key}.`,
     ];
   });
   const left = steps.filter((step) => !byStep.has(step.id)).map((step) => step.id);
-  // i18n-exempt: served only to the crewmate that declared the steps
+  // i18n-exempt: served only to the helper that declared the steps
   const named = left.length === 1 ? `Step ${left[0]}` : `Steps ${left.join(", ")}`;
-  // i18n-exempt: served only to the crewmate that declared the steps
+  // i18n-exempt: served only to the helper that declared the steps
   const leftWords = !left.length
     ? ""
     : answer

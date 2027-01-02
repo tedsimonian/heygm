@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { followWindowCommands, sendQuestionKey, type WindowCommandHandlers } from "./keyboard";
 
 /**
- * The send key from a card's question (INF-11167's approved plan, the reply
+ * The send key from a card's question (an approved plan, the reply
  * option: "Only a real press counts: the body's bridge offers an unused
  * ⌘Enter back after its handlers, and the main process honours it once
  * against its own witness of that key in that focused frame, so a card's

@@ -4,15 +4,15 @@
 // styles' same layer plays at; then the whole mix is moved to theirs.
 
 import type { OwnStyle } from "@shared/ambientOwn";
-import { type Bus, type CrewLevel, LAYERS, type Layer } from "./composer";
+import { type Bus, LAYERS, type Layer, type StudioLevel } from "./composer";
 import { loudness } from "./loudness";
 import { type Balance, loudestLevel, ownNeedsBalance, styleFromOwn } from "./own";
 import { AmbientPlayer, type Style } from "./player";
 
 /**
  * Each layer's loudness alone across the ten shipped styles, and their
- * whole mix at each crew level, in LUFS: the medians of renders of every
- * shipped style (INF-5541's measurements), rendered as `measure` renders.
+ * whole mix at each studio level, in LUFS: the medians of renders of every
+ * shipped style (an earlier task's measurements), rendered as `measure` renders.
  */
 export const SHIPPED_LOUDNESS: { layers: Record<Layer, number>; mix: [number, number, number] } = {
   layers: {
@@ -44,7 +44,7 @@ const SEED = 7;
 /** Renders a style silently, faster than it plays, and measures it. */
 export async function measure(
   style: Style,
-  level: CrewLevel,
+  level: StudioLevel,
   solo?: Bus,
 ): Promise<{ lufs: number; peak: number }> {
   const ctx = new OfflineAudioContext(2, Math.ceil(SECONDS * RATE), RATE);
@@ -60,12 +60,12 @@ export async function measure(
 }
 
 /** Each layer's buses a style plays, and where each plays loudest. */
-function layersPlayed(style: Style): [Layer, CrewLevel][] {
+function layersPlayed(style: Style): [Layer, StudioLevel][] {
   const buses = new Set<Bus>(Object.values(style.voices).map((voice) => voice[1]));
   buses.add("pad");
   return LAYERS.flatMap((layer) => {
     const at = buses.has(layer) ? loudestLevel(style, layer) : null;
-    return at === null ? [] : [[layer, at] as [Layer, CrewLevel]];
+    return at === null ? [] : [[layer, at] as [Layer, StudioLevel]];
   });
 }
 

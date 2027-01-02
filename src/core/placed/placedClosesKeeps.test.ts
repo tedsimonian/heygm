@@ -13,14 +13,14 @@ import { PlacedCloses } from "./placedCloses";
 import type { WorkDevices } from "./workDevices";
 
 /**
- * INF-15290 (from INF-15289's assessment): "when a started task moves off a
- * computer that runs work, a job the captain asked to keep running stays
+ * An earlier task (from an earlier task's assessment): "when a started task moves off a
+ * computer that runs work, a job the person asked to keep running stays
  * running and stays listed under Kept running". The rules, as
- * docs/leftover-programs.md ("A job the captain asked to keep") words them:
+ * docs/leftover-programs.md ("A job the person asked to keep") words them:
  *
  * 1. A close order for a task that is still open keeps its jobs running on
  *    that computer and lists them until its own close; for a closed task it
- *    keeps them only after a merge, landing, release, answer, the captain's
+ *    keeps them only after a merge, landing, release, answer, the person's
  *    word or finish, and a record that is gone keeps nothing.
  * 2. A job a task left running on a computer it moved off is decided by that
  *    task's own close as the jobs it holds then: kept by those same closes,
@@ -30,10 +30,10 @@ import type { WorkDevices } from "./workDevices";
  * A bounded check: every task status and close reason the record holds, with
  * no successor, an open one and a closed one, on the real `PlacedCloses`,
  * `LeftoverPrograms`, `KeptRunning` and `KeptJobs` over a real task record.
- * Rule 2 also holds whatever order the events come in, which review INF-16058
+ * Rule 2 also holds whatever order the events come in, which review an earlier task
  * found it did not: a task that closes while that computer answers the close
  * order, another computer's answer while the close removes the jobs it read,
- * a job the captain removed while the close removes the others, and a quit
+ * a job the person removed while the close removes the others, and a quit
  * before the close decided them.
  * The computer's side is its answer: what its close sweep does with the
  * order's `keeps` (the two-computer world in placedMoveKeeps.test.ts runs it).
@@ -56,7 +56,7 @@ const STUDIO = "studio";
 const TASK = "t-backup";
 const NEXT = "t-next";
 
-/** The keep a crewmate recorded there, as `heygm-stops-axi keep` saves it. */
+/** The keep a helper recorded there, as `heygm-stops-axi keep` saves it. */
 const KEEP: Omit<TaskKeep, "cwd" | "at"> = {
   id: "s2",
   label: "the nightly backup",
@@ -66,7 +66,7 @@ const KEEP: Omit<TaskKeep, "cwd" | "at"> = {
   account: "builder",
 };
 
-/** The keep the crewmate recorded on the second computer after the task moved there. */
+/** The keep the helper recorded on the second computer after the task moved there. */
 const STUDIO_KEEP: typeof KEEP = {
   id: "s1",
   label: "the photo sync",
@@ -108,7 +108,7 @@ function world(there: There = {}) {
       const [order] = args as [Record<string, unknown>];
       orders.push({ channel, order });
       // A computer that runs work answers the close with its sweep, and a kept job's remove as run.
-      if (channel === "inf:session:close") {
+      if (channel === "gm:session:close") {
         await there.closing?.(device);
         return {
           ok: true,
@@ -123,8 +123,8 @@ function world(there: There = {}) {
     version: () => ({ changes: ["kept-job-orders"] }),
   } as unknown as WorkDevices;
   const told: string[] = [];
-  const crewmatesDir = join(dir, "crewmates");
-  const { keptRunning, leftovers } = home(tasks, keptJobs, devices, crewmatesDir);
+  const helpersDir = join(dir, "helpers");
+  const { keptRunning, leftovers } = home(tasks, keptJobs, devices, helpersDir);
   const closes = new PlacedCloses({
     tasks,
     devices,
@@ -135,14 +135,14 @@ function world(there: There = {}) {
     log: () => {},
   });
   const removes = () =>
-    orders.filter((entry) => entry.channel === "inf:computer:kept-job").map((entry) => entry.order);
+    orders.filter((entry) => entry.channel === "gm:computer:kept-job").map((entry) => entry.order);
   /** The home started again over the same record, as after a quit. */
-  const restarted = () => home(tasks, new KeptJobs(file, () => 1_000), devices, crewmatesDir);
+  const restarted = () => home(tasks, new KeptJobs(file, () => 1_000), devices, helpersDir);
   return { tasks, keptJobs, orders, told, closes, keptRunning, leftovers, removes, restarted };
 }
 
 /** The home's side of a close: Kept running and the close sweep that removes a job through it. */
-function home(tasks: TaskService, keptJobs: KeptJobs, devices: WorkDevices, crewmatesDir: string) {
+function home(tasks: TaskService, keptJobs: KeptJobs, devices: WorkDevices, helpersDir: string) {
   const keptRunning = new KeptRunning({
     jobs: keptJobs,
     work: devices,
@@ -151,7 +151,7 @@ function home(tasks: TaskService, keptJobs: KeptJobs, devices: WorkDevices, crew
     now: () => 2_000,
   });
   const leftovers = new LeftoverPrograms({
-    crewmatesDir,
+    helpersDir,
     keptJobs,
     removeKept: (job, say) => keptRunning.remove(keptJobId(job), { say }),
     tasks,
@@ -178,7 +178,7 @@ async function leftWhileOpen() {
   return here;
 }
 
-describe("the jobs the captain asked to keep, at a close on a computer that runs work", () => {
+describe("the jobs the person asked to keep, at a close on a computer that runs work", () => {
   it("rule 1: a close order keeps them for an open task and for a keeping close, for every status and reason", async () => {
     const cases: {
       name: string;
@@ -236,7 +236,7 @@ describe("the jobs the captain asked to keep, at a close on a computer that runs
             ]
           : [],
       );
-      // The crewmate of a task that goes on elsewhere hears what the close did there.
+      // The helper of a task that goes on elsewhere hears what the close did there.
       expect(told, scenario.name).toEqual(scenario.open ? [TASK] : []);
     }
   });
@@ -433,7 +433,7 @@ describe("the jobs the captain asked to keep, at a close on a computer that runs
     expect(ran).toBe(20);
   });
 
-  it("rule 2, a job the captain removed meanwhile: the close still removes the task's other jobs", async () => {
+  it("rule 2, a job the person removed meanwhile: the close still removes the task's other jobs", async () => {
     const jobs = ["the nightly backup", "the photo sync", "the log rotation"].map(
       (label, index) => ({
         ...KEEP,
@@ -455,7 +455,7 @@ describe("the jobs the captain asked to keep, at a close on a computer that runs
       key: tasks.get(TASK)?.key ?? TASK,
       untilClose: true,
     });
-    // While the first job's remove runs there, the captain removes the second from Kept running.
+    // While the first job's remove runs there, the person removes the second from Kept running.
     removing = async (order) => {
       if (order.label !== first.label) return;
       const id = keptRunning.list().jobs.find((job) => job.label === second.label)?.id;

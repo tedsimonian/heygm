@@ -5,7 +5,7 @@ import type { TaskBoard, TaskView } from "./tasks";
 import { EMPTY_USAGE_AMOUNT, usageProjectSchema } from "./usage";
 
 /**
- * INF-1649, the captain's "Yes, for what phones and views read": a view
+ * The person's "Yes, for what phones and views read": a view
  * keeps a member of an open list it does not know, as major 12's
  * `operation` reached views that did not know it, instead of losing the
  * whole board push.
@@ -13,7 +13,7 @@ import { EMPTY_USAGE_AMOUNT, usageProjectSchema } from "./usage";
 function row(id: string, kind: string): TaskView {
   return {
     id,
-    key: `INF-${id}`,
+    key: `HGM-${id}`,
     projectId: "heygm",
     parentId: null,
     kind,
@@ -49,7 +49,7 @@ function board(tasks: TaskView[]): TaskBoard {
     projects: [
       {
         id: "heygm",
-        key: "INF",
+        key: "HGM",
         name: "heygm",
         repo: null,
         archived: false,
@@ -62,7 +62,7 @@ function board(tasks: TaskView[]): TaskBoard {
 }
 
 describe("reading a newer home's open lists", () => {
-  const schema = pushContract["inf:tasks"].payload;
+  const schema = pushContract["gm:tasks"].payload;
 
   it("shows a task of a kind this view does not know as a task, and keeps every other row", () => {
     // A newer home's next kind, as `operation` was to a view on major 11.
@@ -71,8 +71,8 @@ describe("reading a newer home's open lists", () => {
     const read = readKeepingUnknown(schema, pushed);
     expect(read.success).toBe(true);
     expect(read.data?.tasks.map((task) => [task.key, task.kind])).toEqual([
-      ["INF-1650", "work"],
-      ["INF-1649", "question"],
+      ["HGM-1650", "work"],
+      ["HGM-1649", "question"],
     ]);
     // What the home sent is left as it came.
     expect(pushed.tasks[0]?.kind).toBe("inquiry");

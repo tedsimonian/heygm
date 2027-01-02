@@ -4,15 +4,15 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   reviewTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { Runbooks } from "../runbooks/runbooks";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -24,7 +24,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // A case on a real working copy starts about 200 git programs, as reviews.version.test.ts's do.
 vi.setConfig({ testTimeout: 15_000 });
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const ROOT = join(process.cwd(), "resources/runbooks");
 const SECTION = readFileSync(join(ROOT, "clean-ui/review.md"), "utf8").trim();
@@ -54,16 +54,16 @@ const service = [
 async function started(
   on: boolean,
   files: string[],
-  crewmates = [fakeCrewmate()],
+  helpers = [fakeHelper()],
   delivery: "direct-pr" | "local-only" = "direct-pr",
 ) {
   const repo = gitRepo();
   commit(repo.dir, files);
-  const builder = fakeCrewmate();
+  const builder = fakeHelper();
   const states = { "clean-ui": on };
   const h = setup(builder, {
     realWorkspace: true,
-    crewmates,
+    helpers,
     runbooks: new Runbooks(ROOT, {
       getRunbookStates: () => states,
       setRunbookStates: () => {},
@@ -73,7 +73,7 @@ async function started(
   h.repos.configure(view.id, { delivery });
   const { taskId, started: start } = await h.supervisor.intake.commission({
     title: "Load the orders",
-    // A plan the first mate skipped makes a local change a small job, and a
+    // A plan the GM skipped makes a local change a small job, and a
     // note of its own keeps it from a plain model.
     ...(delivery === "local-only"
       ? {
@@ -90,7 +90,7 @@ async function started(
   return { ...h, repo, view, builder, taskId, spec, states };
 }
 
-// Intent: INF-17678's approved plan, "Projects without a match are served nothing", and
+// Intent: An approved plan, "Projects without a match are served nothing", and
 // "a later round that first touches a screen gets it too".
 describe("a runbook that names files, through the host's own start and review", () => {
   it("serves a project with no screens the same prompt and skills with Clean UI on and off", async () => {
@@ -111,7 +111,7 @@ describe("a runbook that names files, through the host's own start and review", 
     }
   });
 
-  it("offers a crewmate the skill once its project holds a screen", async () => {
+  it("offers a helper the skill once its project holds a screen", async () => {
     const h = await started(true, [...service, "web/App.tsx"]);
     try {
       expect(h.spec.runbookSkills?.map(({ name }) => name)).toContain("clean-ui");
@@ -133,7 +133,7 @@ describe("a runbook that names files, through the host's own start and review", 
   });
 
   it("hands a review the section in the round that first touches a screen, and not again", async () => {
-    const reviewer = fakeCrewmate();
+    const reviewer = fakeHelper();
     const h = await started(true, [...service, "web/App.tsx"], [reviewer]);
     try {
       const worktree = h.tasks.get(h.taskId)?.worktreeDir;
@@ -162,7 +162,7 @@ describe("a runbook that names files, through the host's own start and review", 
           findings: [{ id: "f", severity: "warning", text: "Fix it.", action: "auto-fix" }],
         });
         commit(worktree, [file], `round ${count}\n`);
-        await h.supervisor.steer.steerCrewmate(reviewId, "Review the newer version.");
+        await h.supervisor.steer.steerHelper(reviewId, "Review the newer version.");
         await vi.waitFor(() => expect(reviewer.promptCalls).toHaveLength(count));
         return reviewer.promptCalls[count - 1] ?? "";
       };

@@ -32,7 +32,7 @@ export const STOOD_IN_NOTIFICATIONS = Symbol.for("heygm.notification-center");
  * The computer's Notification Center, stood in for a development or test run
  * that asks for it (`HEYGM_NOTIFICATIONS_STAND_IN=1`): an isolated run
  * posts nothing to the real one, so a journey that follows a notification's
- * click (tests/e2e/several-first-mates.spec.ts) reads each post from the
+ * click (tests/e2e/several-gms.spec.ts) reads each post from the
  * main process's `globalThis[STOOD_IN_NOTIFICATIONS]` and clicks it there,
  * which runs the same click handler a real click does. A packaged build
  * always posts to the real Notification Center.

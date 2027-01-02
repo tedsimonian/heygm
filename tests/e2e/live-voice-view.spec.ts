@@ -16,18 +16,18 @@ import { cardReply, shownCard } from "./stack";
 import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
- * A call with the first mate from another computer (docs/live-voice.md, "From
+ * A call with the GM from another computer (docs/live-voice.md, "From
  * another computer"), from the approved call plan: the person's other
- * computers "start the same call with the home computer's first mate, using
+ * computers "start the same call with the home computer's GM, using
  * the live voice model picked on the home computer", and "each view sends its
  * own card in front to the same call bridge". Two copies of the app joined
  * over the real paired connection: Call in this window opens the voice from
- * the first mate's computer alone, which hears this window and knows its card,
- * its words reach this window and not the first mate's own, a second call is
+ * the GM's computer alone, which hears this window and knows its card,
+ * its words reach this window and not the GM's own, a second call is
  * refused while one is on, and a connection that drops ends the call at both
  * ends with this window's microphone no longer allowed with dictation off, and its line saying
- * "The call dropped" (the captain's pick when a link drops mid-call: end the
- * call and say so), until a new call starts once the first mate's computer is
+ * "The call dropped" (the person's pick when a link drops mid-call: end the
+ * call and say so), until a new call starts once the GM's computer is
  * back.
  *
  * The voice is the stand-in for xAI's realtime address, and the microphone
@@ -45,7 +45,7 @@ function seedHome(dir: string): void {
       title,
       body: "<p>Two choices fit.</p>",
       actions: [{ id: "ok", label: "Use it", default: true }],
-      author: "firstmate",
+      author: "gm",
       priority: 50 - index,
       meta: "harbour",
       status: "ready",
@@ -151,8 +151,8 @@ test("another computer holds the same call with its own card, and loses it with 
     await listen(pro.page);
     await listen(view);
 
-    // INF-16350: Live voice lists every provider wherever the person picks one.
-    await test.step("Settings here lists every provider the first mate's computer can call through", async () => {
+    // Live voice lists every provider wherever the person picks one.
+    await test.step("Settings here lists every provider the GM's computer can call through", async () => {
       await pressWindowKey(airApp, ",", ["meta"]);
       await openSettingsPlace(view, "subscriptions", { item: "live-voice" });
       const group = view.locator('[data-slot-group="live-voice"]');
@@ -197,7 +197,7 @@ test("another computer holds the same call with its own card, and loses it with 
       await expect
         .poll(() => heard(view))
         .toContainEqual(
-          expect.objectContaining({ kind: "words", who: "first-mate", text: "Two names fit." }),
+          expect.objectContaining({ kind: "words", who: "gm", text: "Two names fit." }),
         );
       await runFromSearch(airApp, view, "cards.next");
       await expect(shownCard(view, CARDS.tide)).toBeVisible();
@@ -207,7 +207,7 @@ test("another computer holds the same call with its own card, and loses it with 
       await view.screenshot({ path: test.info().outputPath("call-from-another-computer.png") });
     });
 
-    await test.step("a second call from the first mate's own window is refused and ends nothing", async () => {
+    await test.step("a second call from the GM's own window is refused and ends nothing", async () => {
       await press(callButton(pro.page));
       await expect(pro.page.locator('[data-call-notice="busy"]')).toContainText(m.shellCallBusy());
       expect(voice.closes).toBe(0);
@@ -231,7 +231,7 @@ test("another computer holds the same call with its own card, and loses it with 
       await freshness(view, "out-of-reach");
     });
 
-    await test.step("the first mate's computer is back, and the next call starts and ends from here", async () => {
+    await test.step("the GM's computer is back, and the next call starts and ends from here", async () => {
       pro = await launchPro();
       await freshness(view, "live");
       await press(callButton(view));
@@ -243,7 +243,7 @@ test("another computer holds the same call with its own card, and loses it with 
       expect(await microphoneOpens(view)).toBe(false);
     });
 
-    // INF-15583: the connection outlives this window, so the first mate never hears it go.
+    // The connection outlives this window, so the GM never hears it go.
     await test.step("a reload of this window ends its call at the voice, and the next call starts", async () => {
       await press(callButton(view));
       await expect(callRow(view)).toHaveAttribute("data-call-row", "live");
@@ -267,14 +267,14 @@ test("another computer holds the same call with its own card, and loses it with 
 });
 
 /**
- * The captain, ending the alpha gate on calls: "make a change to make it
- * available in every build". The call runs on the first mate's computer, so
+ * The person, ending the alpha gate on calls: "make a change to make it
+ * available in every build". The call runs on the GM's computer, so
  * that computer's build decides, never this window's own: one on a stable
  * release gives this window a call, and so does one on an alpha. The emulated
  * installed builds report the version the launcher stamps; no model is picked,
  * so a call gets as far as asking for one and reaches no provider.
  */
-test("a first mate's computer on a stable release gives another computer a call", async () => {
+test("a GM's computer on a stable release gives another computer a call", async () => {
   test.setTimeout(180_000);
   const proDir = scratchDir("heygm-call-stable-home-");
   const provider = await startMockProvider();

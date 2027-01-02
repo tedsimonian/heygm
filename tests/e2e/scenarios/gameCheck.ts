@@ -4,7 +4,7 @@ import { MOCK_GITHUB_STORY, mockStory } from "./changeStory";
 import { mergeShellCall, mergeShellTurn } from "./mergeShell";
 
 /**
- * One small game job (docs/game-map.md): a scripted crewmate makes a moth
+ * One small game job (docs/game-map.md): a scripted helper makes a moth
  * fly higher, first with a change that never reaches the lamp, then with one
  * that does. HeyGM runs the game's own checks on each version: the first
  * never becomes a card. It is a replay of the host's part, not a claim that
@@ -113,16 +113,16 @@ const MOTH_STORY = {
   verification: ["Played the moth game."],
 };
 
-/** What the crewmate was told by each call, for the journey to read. */
+/** What the helper was told by each call, for the journey to read. */
 export const gameCheckAnswers: string[] = [];
 
 export const gameCheck: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(GAME_CHECK_MARKER)) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(GAME_CHECK_MARKER)) return undefined;
     const turn = mergeShellTurn(body, GAME_CHECK_MARKER);
     if (turn.pending) return { text: "" };
-    // A slow computer is still playing when the call answers: the crewmate waits for its wake.
+    // A slow computer is still playing when the call answers: the helper waits for its wake.
     const results = turn.results.filter((answer) => !answer.includes("still checking the game"));
     if (results.length < turn.results.length && !body.includes("HeyGM's check of your game"))
       return { text: "Waiting for the check." };

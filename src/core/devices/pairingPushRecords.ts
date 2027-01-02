@@ -348,7 +348,7 @@ export class PairingPushRecords {
     const kept = this.pushes.get(deviceId);
     if (this.pushesUnreadable || kept?.grant !== grant) return;
     // The key stays in the letter file, so its box is still read and a
-    // letter with a newer grant renews the registration (INF-5275).
+    // letter with a newer grant renews the registration.
     const withdrawals = !this.withdrawalsUnreadable && this.withdrawals.get(deviceId) === kept.at;
     this.setLetters(deviceId, {
       ...this.letters.get(deviceId),

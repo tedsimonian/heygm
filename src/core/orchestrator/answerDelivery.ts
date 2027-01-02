@@ -1,4 +1,4 @@
-import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import { type Card, GM_CARD_META } from "@shared/cards";
 import { cardWordsMark, englishOf, type Said, said, saidMark } from "@shared/i18n/said";
 import { cutText } from "@shared/textCut";
 import { type AppToolWordsMode, appTool } from "../axi/appToolWords";
@@ -6,18 +6,18 @@ import { escapeCardText } from "./cardText";
 
 /**
  * The answer-delivery check (docs/task-capture.md "Answer delivery"): for
- * each captain message, did at least one action take effect after Firstmate
+ * each person message, did at least one action take effect after GM
  * read it? The host judges delivery, never whether an answer is right, and
  * reads only typed facts - the tool that succeeded, not the words it said.
  *
  * This module is the pure part: the saved shapes, the verdict, the tools the
- * output-only retry refuses, and the one notice's card. `FirstmateAgent`
+ * output-only retry refuses, and the one notice's card. `GmAgent`
  * records the facts where actions succeed and calls `judgeDelivery` at the
  * turn's end; `TaskService` is the only writer of the saved state.
  */
 
 /**
- * Where a captain message stands. `pending` waits for the turn that reads it,
+ * Where a person message stands. `pending` waits for the turn that reads it,
  * `held` was read by a turn that failed or paused (it is judged when a turn
  * serves it again), `retrying` has had its one output-only retry queued,
  * `unresolved` still had no action after it and got its one notice, and
@@ -28,8 +28,8 @@ export type AskDelivery = "pending" | "held" | "covered" | "retrying" | "unresol
 export const JUDGEABLE_DELIVERY: readonly AskDelivery[] = ["pending", "held", "retrying"];
 
 /**
- * What kind of action took effect: a card shown or revised, the first
- * mate's words written into a card's replies (its closing words, or a line
+ * What kind of action took effect: a card shown or revised, the
+ * GM's words written into a card's replies (its closing words, or a line
  * alone on someone else's card), work started, steered, stopped or settled,
  * a setting or operation recorded, a card closed, a reaction, or a reply
  * the call bridge handed to a live voice session to speak (docs/live-voice.md,
@@ -45,7 +45,7 @@ export type DeliveryActionKind =
   | "spoken";
 
 /** Why a card was refused, when the refusal is typed. */
-export type DeliveryRefusal = "crewmate-owns" | "card-refused";
+export type DeliveryRefusal = "helper-owns" | "card-refused";
 
 export type DeliveryEntry =
   | { outcome: "action"; kind: DeliveryActionKind; tool: string; ref?: string; at: number }
@@ -75,7 +75,7 @@ const ACTION_KINDS: readonly string[] = [
   "reaction",
   "spoken",
 ];
-const REFUSALS: readonly string[] = ["crewmate-owns", "card-refused"];
+const REFUSALS: readonly string[] = ["helper-owns", "card-refused"];
 
 function entryOf(value: unknown): DeliveryEntry | undefined {
   if (typeof value !== "object" || value === null) return undefined;
@@ -126,8 +126,8 @@ export function parseDeliveryFacts(json: string | null | undefined): DeliveryFac
 /**
  * Whether an action took effect for the message. Lookups and refusals are
  * never actions (they are never recorded as one); a held steer counts, as
- * the captain chose; a reaction after a refused card does not, because
- * Firstmate meant to show something and could not.
+ * the person chose; a reaction after a refused card does not, because
+ * GM meant to show something and could not.
  */
 export function actionTookEffect(entries: readonly DeliveryEntry[]): boolean {
   let cardRefused = false;
@@ -172,9 +172,9 @@ export function refusalOf(entries: readonly DeliveryEntry[]): DeliveryEntry | un
  * answer or say where the work went.
  */
 export const ANSWER_ONLY_REFUSED_TOOLS: ReadonlySet<string> = new Set([
-  "spawn_crewmate",
-  "steer_crewmate",
-  "interrupt_crewmate",
+  "spawn_helper",
+  "steer_helper",
+  "interrupt_helper",
   "settle_task",
   "create_task",
   "update_task",
@@ -194,22 +194,22 @@ export const ANSWER_ONLY_REFUSAL =
   "This turn only shows the user the answer they are missing. Starting, steering, stopping or closing work and changing settings are not available now: show the answer with emit_card and answering true (or answer in the card's thread) or link the task that took the work over with link_tasks.";
 
 /**
- * The crewmate step's one ask (INF-1610, docs/task-capture.md "How a
+ * The helper step's one ask (docs/task-capture.md "How a
  * message ends"), as the finished report's refusal: the task stays open
- * until the crewmate shows the answering card or says why it cannot.
+ * until the helper shows the answering card or says why it cannot.
  */
-export function crewmateAnswerAsk(mode?: AppToolWordsMode): string {
+export function helperAnswerAsk(mode?: AppToolWordsMode): string {
   return `Report refused once: your task is the last work for the user's message and no card of yours answers it. Show the card that answers it with ${appTool("emit_card", mode)} and answering true - or revise your open card under the same id with answering true - then ${appTool("report", mode)}. A note the user closed stays closed: if they closed the note that answers it, or you cannot answer it, ${appTool("report", mode)} finished again saying so, and the GM answers it.`;
 }
 
-export const CREWMATE_ANSWER_ASK = crewmateAnswerAsk("tools");
+export const HELPER_ANSWER_ASK = helperAnswerAsk("tools");
 
 /**
  * The notice's own words as saved facts (docs/i18n.md, "Saved facts"): the
  * card keeps their English and carries the facts (`cardWordsMark`,
  * `saidMark`), so each window and the phone word it in their own language.
  * The title says "may have": the app reads only typed facts, never the
- * captain's words, so an answer they took from a card's thread can escape it.
+ * person's words, so an answer they took from a card's thread can escape it.
  */
 export const NOTICE_SAID = {
   title: said("cardAskNoticeTitle"),
@@ -231,7 +231,7 @@ export function noticeAskId(cardId: string): string | undefined {
   return cardId.slice(NOTICE_CARD_PREFIX.length);
 }
 
-/** How much of the captain's message the notice and the wake quote. */
+/** How much of the person's message the notice and the wake quote. */
 export const EXCERPT_CHARS = 240;
 
 export function excerptOf(text: string): string {
@@ -240,19 +240,19 @@ export function excerptOf(text: string): string {
 }
 
 const REFUSAL_SAID: Record<DeliveryRefusal, Said> = {
-  "crewmate-owns": said("cardAskNoticeCrewmateOwns"),
+  "helper-owns": said("cardAskNoticeHelperOwns"),
   "card-refused": said("cardAskNoticeCardRefused"),
 };
 
 /** What the app saw of the message, beyond its entries, when the notice goes up. */
 export type NoticeSeen = {
-  /** When the captain sent it. */
+  /** When the person sent it. */
   at: number;
   /** The title of the newest card shown for it, when its author closed that card unchosen. */
   withdrawnCard?: string;
 };
 
-/** The newest card the first mate showed for the message, by its entries. */
+/** The newest card the GM showed for the message, by its entries. */
 export function shownCardOf(entries: readonly DeliveryEntry[]): string | undefined {
   return entries.findLast(
     (entry) => entry.outcome === "action" && entry.kind === "card" && entry.ref !== undefined,
@@ -261,7 +261,7 @@ export function shownCardOf(entries: readonly DeliveryEntry[]): string | undefin
 
 /**
  * The one reason line, from typed facts only: a card shown for the message
- * that its author closed before the captain chose, else a typed refusal,
+ * that its author closed before the person chose, else a typed refusal,
  * else no card or reply at all. A message that had cards or replies which
  * none of these name gets no reason line rather than a guess.
  */
@@ -279,7 +279,7 @@ function reasonOf(entries: readonly DeliveryEntry[], seen: NoticeSeen): Said | u
 
 /**
  * The notice for a message that still had no action after its retry: the
- * captain's own words, escaped, in a lit quote with when they sent it, a
+ * person's own words, escaped, in a lit quote with when they sent it, a
  * typed reason when one is known, and the two ways out. It never quotes
  * closing words, refusal text or an error.
  */
@@ -293,14 +293,14 @@ export function noticeCard(
   const label = saidMark(
     said("cardAskNoticeQuoteLabel", { time: { time: seen.at } }),
     "span",
-    'class="inf-quote-k"',
+    'class="gm-quote-k"',
   );
   return {
     id: noticeCardId(askId),
     title: ANSWER_NOTICE_TITLE,
-    meta: FIRSTMATE_CARD_META,
+    meta: GM_CARD_META,
     body: [
-      `<blockquote class="inf-lit">${label}<p>${escapeCardText(excerptOf(text))}</p></blockquote>`,
+      `<blockquote class="gm-lit">${label}<p>${escapeCardText(excerptOf(text))}</p></blockquote>`,
       ...(reason ? [saidMark(reason, "p")] : []),
       saidMark(said("cardAskNoticeClosing"), "p"),
       cardWordsMark([NOTICE_SAID.title, NOTICE_SAID.askAgain, NOTICE_SAID.leaveIt]),

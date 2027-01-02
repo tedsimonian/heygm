@@ -32,7 +32,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * docs/keyboard.md, "A new control is reached with Tab", and docs/android.md, "Keyboard": Tab from a text field of several
- * lines goes on to the next control instead of typing a tab (INF-13771). Compose's own field kept Tab, so a hardware
+ * lines goes on to the next control instead of typing a tab. Compose's own field kept Tab, so a hardware
  * keyboard never got past a card's reply, on its face or its back, to the choices and the pager after it, nor past the
  * message box or the Steer box to their send. Home and the record read a stand-in computer through the real session.
  */
@@ -74,7 +74,7 @@ class FieldTabTest : PhoneScreenFixture() {
     /** The fixture's chart card with one line in its thread, so its face shows the thread cue and it has a back. */
     private fun chartWithThread() {
         val thread = StandInComputer.json(mapOf("cardId" to "c-chart", "messages" to listOf(
-            mapOf("who" to "firstmate", "text" to "Should the chart mark the new buoy at the bar?", "at" to 1_793_000_100_000),
+            mapOf("who" to "gm", "text" to "Should the chart mark the new buoy at the bar?", "at" to 1_793_000_100_000),
         )))
         val computer = StandInComputer(mapOf(PhoneCardRequest.`thread`.raw to thread))
         inReach(computer)
@@ -136,7 +136,7 @@ class FieldTabTest : PhoneScreenFixture() {
         inReach(StandInComputer(mapOf(PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task)))
         compose.onNodeWithTag("tab-tasks").performClick()
         compose.onNodeWithTag("task-${task["id"].text}").performClick()
-        compose.onNodeWithTag("record-tab-crewmate").performClick()
+        compose.onNodeWithTag("record-tab-helper").performClick()
         val typed = "Count the ones by the breakwater first."
         compose.onNodeWithTag("steer-box").performTextInput(typed)
         leaveTouchMode(window)

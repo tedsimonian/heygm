@@ -2,7 +2,7 @@ import Foundation
 import XCTest
 @testable import HeyGMKit
 
-/// INF-1156 accepted option A: disposable real TLS/core, no personal route or account.
+/// Disposable real TLS/core, no personal route or account.
 /// The simulator's own identity and home are owned by phone.yml's rest part.
 @MainActor final class PhoneRoutingTests: XCTestCase {
     private func home(_ command: String, method: String = "POST") async throws -> [String: Any] {
@@ -79,7 +79,7 @@ import XCTest
         restored.start(); defer { restored.stop() }
         try await ready(restored)
         XCTAssertEqual(restored.mac.addresses, localRestoration.addresses)
-        // INF-2157: a reopen dials the saved addresses together, so either restored route may be the one that answers.
+        // A reopen dials the saved addresses together, so either restored route may be the one that answers.
         XCTAssertTrue(localRestoration.addresses.contains(try XCTUnwrap(restored.reachedAddress)), "A restored saved route answered")
         XCTAssertEqual(PhoneIdentity.pin(of: try PhoneIdentity.loadOrCreate().certificate), phonePin)
         restored.stop()

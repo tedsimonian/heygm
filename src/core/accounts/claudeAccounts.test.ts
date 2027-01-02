@@ -276,7 +276,7 @@ describe("Claude accounts in the vault", () => {
 
 /**
  * An account signed in with a subscription before the update finds Claude
- * Code's settings naming access of their own (the captain on the review:
+ * Code's settings naming access of their own (the person on the review:
  * "On update, matching Claude Code, with the account row and release note
  * saying so"). The client signs in with that access from then on, so the
  * row stops naming the subscription's email and says where the access is.
@@ -329,10 +329,10 @@ describe("an existing Claude account when Claude Code's settings set up access",
  * attribute probe fails - a denied or timed-out read - behind the vault's
  * own entry points: Connect (`add`) and the row's Sign in (`signIn`), on a
  * computer that runs work. Every account there signs in into a new folder
- * of its own (INF-8204, the captain's claude-folder answer), so Connect
+ * of its own (the person's claude-folder answer), so Connect
  * never signs in over the terminal's login, read or not. The row's Sign in
  * shows only after Anthropic refused the saved sign-in, so it runs Claude's
- * own login in that folder whether or not its store reads now (INF-2319).
+ * own login in that folder whether or not its store reads now.
  */
 describe("signing in over a login HeyGM cannot read, on a computer that runs work", () => {
   function unreadableVault(options: { clientSignedIn?: boolean } = {}) {
@@ -418,7 +418,7 @@ describe("signing in over a login HeyGM cannot read, on a computer that runs wor
 });
 
 describe("status reads from the current store", () => {
-  it("INF-2320: polling and explicit status refresh read the store without a refreshing client", async () => {
+  it("polling and explicit status refresh read the store without a refreshing client", async () => {
     let calls = 0;
     const paths = appPathsFor(scratchDir("heygm-claude-vault-"));
     const store = terminalFolder();

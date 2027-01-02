@@ -12,8 +12,8 @@ import type { ProviderError, ProviderEvent, Reopened } from "./callTrace";
 
 /**
  * One live voice model's realtime session (docs/live-voice.md): it hears the
- * captain's speech, speaks, and asks for `work` for anything the app or the
- * crew must do, whether the model called a tool or its adapter built the
+ * person's speech, speaks, and asks for `work` for anything the app or the
+ * studio must do, whether the model called a tool or its adapter built the
  * request from a mark. The realtime and Gemini adapters are here and GPT-Live's
  * and Nova Sonic's are beside it; the call service sees only this shape.
  */
@@ -22,16 +22,16 @@ import type { ProviderError, ProviderEvent, Reopened } from "./callTrace";
 export type VoiceEvents = {
   /** A piece of the voice's speech: 24 kHz 16-bit mono. */
   audio(pcm: Buffer): void;
-  /** The captain talked over the voice: whatever still plays stops. */
+  /** The person talked over the voice: whatever still plays stops. */
   cut(): void;
   /**
-   * Words the provider heard the captain say. `item` is the provider's id for
+   * Words the provider heard the person say. `item` is the provider's id for
    * the turn they belong to, as a realtime transcript names the turn `taken`
    * named, so words written out after the voice's reply still go before it.
    */
   heard(text: string, item?: string): void;
   /**
-   * Words the provider is still writing out for the captain's turn `item`:
+   * Words the provider is still writing out for the person's turn `item`:
    * the whole of that turn so far, which a later call or its `heard` may
    * correct. Only a realtime voice whose setup asks for them sends these.
    */
@@ -39,8 +39,8 @@ export type VoiceEvents = {
   /** Words the voice said. */
   said(text: string): void;
   /**
-   * The voice asked for work: one request, in the captain's words.
-   * `finishesLast` says it is the voice's last request with the captain's
+   * The voice asked for work: one request, in the person's words.
+   * `finishesLast` says it is the voice's last request with the person's
    * later words joined to it, so it takes that request's place.
    */
   work(call: { id: string; request: string; finishesLast?: true }): void;
@@ -66,7 +66,7 @@ export type VoiceEvents = {
   resumable?(handle: string): void;
   /** The provider will end the session soon, as Gemini's GoAway says. */
   ending?(): void;
-  /** The provider took the captain's turn into the conversation, as a realtime commit says, naming the turn's `item` id. */
+  /** The provider took the person's turn into the conversation, as a realtime commit says, naming the turn's `item` id. */
   taken?(item?: string): void;
   /**
    * An event from the provider, by its type and the audio times it names, and
@@ -171,7 +171,7 @@ export const RETOLD_BYTES = 8_000;
 export type VoiceUsage = { input?: number; output?: number; reasoning?: number };
 
 export type VoiceSession = {
-  /** A piece of the captain's speech: 16 kHz 16-bit mono. */
+  /** A piece of the person's speech: 16 kHz 16-bit mono. */
   sendAudio(pcm: Buffer): void;
   /**
    * The card in front, or none; it replaces the one before and asks for no
@@ -207,7 +207,7 @@ export type VoicePressArgs = {
 const PRESS_ARGS = ["card", "question", "value", "words", "button", "version"] as const;
 
 /**
- * One tool a voice may call. `work` takes the captain's `request` and the
+ * One tool a voice may call. `work` takes the person's `request` and the
  * `finishes_last` flag; `press` takes a `move` and, for Go to a card, the
  * `card`'s handle, or an act on the card in front and what it names.
  * Each argument is a string, or true or false when it is a `flag`; `options`
@@ -454,7 +454,7 @@ const grokSession = (tools: readonly Record<string, unknown>[], fields: SessionF
   audio: {
     input: {
       format: { type: "audio/pcm", rate: VOICE_INPUT_RATE },
-      // xAI writes the captain's words out while they speak only for this model.
+      // xAI writes the person's words out while they speak only for this model.
       transcription: { model: "grok-transcribe" },
     },
     output: {
@@ -836,7 +836,7 @@ function geminiEvents(message: Record<string, unknown>): string[] {
  */
 export const GEMINI_REFUSED = 1007;
 
-/** The trace type of a call Gemini made again before the captain spoke, which `openGeminiVoice` answers and never runs. */
+/** The trace type of a call Gemini made again before the person spoke, which `openGeminiVoice` answers and never runs. */
 export const GEMINI_REPEATED_CALL = "toolCall.repeated";
 
 /**
@@ -951,11 +951,11 @@ export async function openGeminiVoice(input: {
   const send = (message: unknown) => {
     if (!closed && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
   };
-  // Every call since the captain was last heard, by its tool and arguments,
+  // Every call since the person was last heard, by its tool and arguments,
   // with its id and whether a repeat of it was answered aloud. Google warns
   // that Gemini Live can make the same call twice, and Gemini 4 Live made it
   // again about half a second after its result, with nothing said between:
-  // such a call is answered and never runs again. Hearing the captain clears
+  // such a call is answered and never runs again. Hearing the person clears
   // it, so words asked again run again; the transcript clears it too, since a
   // voice may send no voice activity, as Gemini 2.5 did, and only write the
   // words out before their call.
@@ -1024,7 +1024,7 @@ export async function openGeminiVoice(input: {
       if (first) {
         input.events.provider?.({ type: GEMINI_REPEATED_CALL });
         // Gemini 4 Live made the repeat in place of saying its first result, and
-        // a silent answer left the captain with no word of the move or press it
+        // a silent answer left the person with no word of the move or press it
         // made, so the first repeat of a spoken result is answered aloud. Only
         // once, so a voice calling again on that answer cannot loop on it.
         const aloud = !first.aloud && spokenResults.has(first.id);

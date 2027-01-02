@@ -86,8 +86,8 @@ export function Pager({
   if (total <= PAGE) return null;
   const last = Math.ceil(total / PAGE) - 1;
   return (
-    <div className="fm-kb-pager" data-knowledge-pager={where}>
-      <span className="fm-kb-count">{rangeOf(page, PAGE, shown, total)}</span>
+    <div className="gm-kb-pager" data-knowledge-pager={where}>
+      <span className="gm-kb-count">{rangeOf(page, PAGE, shown, total)}</span>
       <Button variant="secondary" size="sm" disabled={page <= 0} onClick={() => onPage(page - 1)}>
         {m.knowledgePanelPrevious()}
       </Button>
@@ -121,12 +121,12 @@ export function ConceptList({ read, query, selection, onPick, onPage }: ConceptL
     ? m.knowledgePanelConceptMatches({ count: read.total })
     : m.knowledgePanelConceptCount({ count: read.total });
   return (
-    <div className="fm-kb-list" data-knowledge-list="concepts">
-      <div className="fm-kb-pane-head">
-        <span className="fm-kb-count" data-knowledge-count="">
+    <div className="gm-kb-list" data-knowledge-list="concepts">
+      <div className="gm-kb-pane-head">
+        <span className="gm-kb-count" data-knowledge-count="">
           {head}
         </span>
-        <span className="fm-kb-spacer" />
+        <span className="gm-kb-spacer" />
         <Pager
           page={read.page}
           shown={read.rows.length}
@@ -136,7 +136,7 @@ export function ConceptList({ read, query, selection, onPick, onPage }: ConceptL
         />
       </div>
       {read.rows.length === 0 ? (
-        <p className="fm-kb-quiet">
+        <p className="gm-kb-quiet">
           {query.trim()
             ? m.knowledgePanelNoMatch({ query: query.trim() })
             : m.knowledgePanelNoConcepts()}
@@ -144,11 +144,11 @@ export function ConceptList({ read, query, selection, onPick, onPage }: ConceptL
       ) : (
         <div
           ref={listRef}
-          className="fm-kb-rows"
+          className="gm-kb-rows"
           role="listbox"
           aria-label={m.knowledgePanelConceptsLabel()}
         >
-          <div className="fm-kb-columns" aria-hidden="true">
+          <div className="gm-kb-columns" aria-hidden="true">
             <span>{m.knowledgePanelConceptColumn()}</span>
             <span>{m.knowledgePanelFindingsColumn()}</span>
           </div>
@@ -158,16 +158,16 @@ export function ConceptList({ read, query, selection, onPick, onPage }: ConceptL
               role="option"
               aria-selected={row.id === selected}
               tabIndex={row.id === stop ? 0 : -1}
-              className="fm-kb-row fm-kb-row-wide"
+              className="gm-kb-row gm-kb-row-wide"
               data-knowledge-row={row.id}
               onClick={() => onPick({ kind: "concept", id: row.id }, row.id, true, false)}
               onKeyDown={(event) => onKey(event, index)}
             >
-              <span className="fm-kb-row-main">
-                <span className="fm-kb-row-name">{row.title}</span>
-                <span className="fm-kb-row-detail">{row.explanation}</span>
+              <span className="gm-kb-row-main">
+                <span className="gm-kb-row-name">{row.title}</span>
+                <span className="gm-kb-row-detail">{row.explanation}</span>
               </span>
-              <span className="fm-kb-count">
+              <span className="gm-kb-count">
                 {m.knowledgePanelFindingCount({ count: row.findings })}
               </span>
             </div>
@@ -230,16 +230,16 @@ export function FindingList({
         ? m.knowledgePanelNoDifferingFindings()
         : m.knowledgePanelNoFindingsRecorded();
   return (
-    <div className="fm-kb-list" data-knowledge-list="findings">
-      <div className="fm-kb-pane-head">
-        <span className="fm-kb-count" data-knowledge-count="">
+    <div className="gm-kb-list" data-knowledge-list="findings">
+      <div className="gm-kb-pane-head">
+        <span className="gm-kb-count" data-knowledge-count="">
           {m.knowledgePanelFindingCount({ count: read.total })}
         </span>
-        <span className="fm-kb-spacer" />
-        <label className="fm-kb-field">
+        <span className="gm-kb-spacer" />
+        <label className="gm-kb-field">
           <span>{m.knowledgePanelFilterShow()}</span>
           <select
-            className="fm-kb-select"
+            className="gm-kb-select"
             value={filter}
             data-knowledge-filter=""
             onChange={(event) => onFilter(event.target.value as Filter)}
@@ -260,15 +260,15 @@ export function FindingList({
         where="head"
       />
       {read.rows.length === 0 ? (
-        <p className="fm-kb-quiet">{empty}</p>
+        <p className="gm-kb-quiet">{empty}</p>
       ) : (
         <div
           ref={listRef}
-          className="fm-kb-rows"
+          className="gm-kb-rows"
           role="listbox"
           aria-label={m.knowledgePanelFindingsLabel()}
         >
-          <div className="fm-kb-columns" aria-hidden="true">
+          <div className="gm-kb-columns" aria-hidden="true">
             <span>{m.knowledgePanelFindingColumn()}</span>
             <span>{m.knowledgePanelEvidenceColumn()}</span>
           </div>
@@ -278,27 +278,27 @@ export function FindingList({
               role="option"
               aria-selected={row.id === selected}
               tabIndex={row.id === stop ? 0 : -1}
-              className="fm-kb-row fm-kb-row-wide"
+              className="gm-kb-row gm-kb-row-wide"
               data-knowledge-row={row.id}
               data-knowledge-standing={row.standing}
               onClick={() => onPick({ kind: "finding", id: row.id }, nodeOf(row.id), true, false)}
               onKeyDown={(event) => onKey(event, index)}
             >
-              <span className="fm-kb-row-main">
-                <span className="fm-kb-row-name">{row.statement}</span>
-                <span className="fm-kb-row-detail">
+              <span className="gm-kb-row-main">
+                <span className="gm-kb-row-name">{row.statement}</span>
+                <span className="gm-kb-row-detail">
                   {row.conditions || row.about.map((concept) => concept.title).join(", ")}
                 </span>
               </span>
-              <span className="fm-kb-row-side">
+              <span className="gm-kb-row-side">
                 <span
-                  className="fm-kb-chip"
+                  className="gm-kb-chip"
                   data-knowledge-standing={row.standing}
                   data-warn={standingWarns(row.standing) ? "" : undefined}
                 >
                   {STANDING_WORDS[row.standing]}
                 </span>
-                <span className="fm-kb-row-detail">
+                <span className="gm-kb-row-detail">
                   {m.knowledgePanelSourceCount({ count: row.sources })}
                   {row.checks > 0 ? ` · ${m.knowledgePanelCheckCount({ count: row.checks })}` : ""}
                 </span>
@@ -336,11 +336,11 @@ export function DirectionList({
     (id, open, byKey) => onPick({ kind: "direction", id }, null, open, byKey),
   );
   return (
-    <div className="fm-kb-list" data-knowledge-list="directions">
-      <div className="fm-kb-pane-head">
-        <span className="fm-kb-count">{m.knowledgePanelDirectionCount({ count: read.total })}</span>
+    <div className="gm-kb-list" data-knowledge-list="directions">
+      <div className="gm-kb-pane-head">
+        <span className="gm-kb-count">{m.knowledgePanelDirectionCount({ count: read.total })}</span>
       </div>
-      <p className="fm-kb-quiet">{m.knowledgePanelDirectionsNote()}</p>
+      <p className="gm-kb-quiet">{m.knowledgePanelDirectionsNote()}</p>
       <Pager
         page={read.page}
         shown={read.rows.length}
@@ -349,11 +349,11 @@ export function DirectionList({
         where="head"
       />
       {read.rows.length === 0 ? (
-        <p className="fm-kb-quiet">{m.knowledgePanelNoDirections()}</p>
+        <p className="gm-kb-quiet">{m.knowledgePanelNoDirections()}</p>
       ) : (
         <div
           ref={listRef}
-          className="fm-kb-rows"
+          className="gm-kb-rows"
           role="listbox"
           aria-label={m.knowledgePanelDirectionsLabel()}
         >
@@ -363,14 +363,14 @@ export function DirectionList({
               role="option"
               aria-selected={selected === row.id}
               tabIndex={stop === row.id ? 0 : -1}
-              className="fm-kb-row"
+              className="gm-kb-row"
               data-knowledge-row={row.id}
               onClick={() => onPick({ kind: "direction", id: row.id }, null, true, false)}
               onKeyDown={(event) => onKey(event, index)}
             >
-              <span className="fm-kb-row-main">
-                <span className="fm-kb-row-name">{row.text}</span>
-                <span className="fm-kb-row-detail">
+              <span className="gm-kb-row-main">
+                <span className="gm-kb-row-name">{row.text}</span>
+                <span className="gm-kb-row-detail">
                   {directionScopeName(row)} · {directionOrigin(row.origin)} ·{" "}
                   {row.authority === "instruction"
                     ? m.knowledgePanelInstruction()

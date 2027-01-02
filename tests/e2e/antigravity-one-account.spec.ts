@@ -16,7 +16,7 @@ import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * Antigravity on agy's own sign-in, one account per computer, as every build
- * ships it (the captain's words: "our antigravity integration should just
+ * ships it (the person's words: "our antigravity integration should just
  * use whatever sign-in that lives with their agy cli. we should not
  * separately manage sign-ins ... disable the multi-account feature all
  * together"; their answers "Start agy's own sign-in from HeyGM and pass

@@ -3,16 +3,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setup } from "../../../tests/helpers/cardServiceHarness";
 import { seedTask } from "../tasks/seedTask";
 
-// The captain's ask (INF-11095): "within each card priority group we order by
+// The person's ask: "within each card priority group we order by
 // task priority (important first)", as the approved plan writes its rules for
 // the stack the core sends:
 // 1. A card is never ahead of a card with a higher card priority.
 // 2. Inside one card priority group, a card is never ahead of a card about a
 //    more urgent task.
 // 3. Cards with the same card priority and task rank go oldest first.
-// Each case builds a stack on the real card service and task record - crew
+// Each case builds a stack on the real card service and task record - studio
 // notes and questions on tasks, the app's own cards with no task, a card on a
-// task the record does not know, a reviewer's finding card and first mate
+// task the record does not know, a reviewer's finding card and GM
 // decisions naming tasks - then changes task priorities one at a time, and
 // checks the rules on the snapshot and on the last push after every change.
 // Each card's expected task rank is worked out from the case's own tasks,
@@ -63,7 +63,7 @@ function brokenRule(order: readonly Card[], rank: Expected): string | undefined 
   return undefined;
 }
 
-describe("the stack's order by card priority, task rank and age (INF-11095)", () => {
+describe("the stack's order by card priority, task rank and age", () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
@@ -84,7 +84,7 @@ describe("the stack's order by card priority, task rank and age (INF-11095)", ()
         seedTask(tasks, { id, title: `Task ${t}`, status: "running" });
         // A task left at its default is normal.
         const priority = next() < 0.2 ? NORMAL : pick([0, 1, 2, 3]);
-        if (priority !== NORMAL) tasks.updateFields(id, { priority }, "firstmate");
+        if (priority !== NORMAL) tasks.updateFields(id, { priority }, "gm");
         priorities.set(id, priority);
       }
       const taskIds = [...priorities.keys()];
@@ -94,10 +94,10 @@ describe("the stack's order by card priority, task rank and age (INF-11095)", ()
       const cardCount = 2 + Math.floor(next() * 6);
       for (let c = 0; c < cardCount; c++) {
         const title = `Card ${c}`;
-        const kind = pick(["note", "question", "host", "unknown", "review", "firstmate"] as const);
+        const kind = pick(["note", "question", "host", "unknown", "review", "gm"] as const);
         if (kind === "note" || kind === "question") {
           const taskId = pick(taskIds);
-          const id = cards.emitCrewmateCard(
+          const id = cards.emitHelperCard(
             taskId,
             kind === "note" ? note(title) : question(title),
             "m",
@@ -118,8 +118,8 @@ describe("the stack's order by card priority, task rank and age (INF-11095)", ()
           cards.put({
             id,
             taskId: `gone-${c}`,
-            author: "crewmate",
-            meta: "crewmate",
+            author: "helper",
+            meta: "helper",
             title,
             body: `<p>${title}</p>`,
             priority: pick([15, 30]),
@@ -138,11 +138,11 @@ describe("the stack's order by card priority, task rank and age (INF-11095)", ()
             parentId: builder,
             shape: { kind: "review", kind_source: "host:review", basis: "builder" },
           });
-          tasks.updateFields(review, { priority: pick([0, 1, 2, 3]) }, "firstmate");
-          const id = cards.emitCrewmateCard(review, { ...question(title), asking: true }, "m");
+          tasks.updateFields(review, { priority: pick([0, 1, 2, 3]) }, "gm");
+          const id = cards.emitHelperCard(review, { ...question(title), asking: true }, "m");
           rankOf.set(id, () => priorities.get(builder) ?? NORMAL);
         } else {
-          const id = cards.addFirstmateCard(question(title));
+          const id = cards.addGmCard(question(title));
           const named = taskIds.filter(() => next() < 0.4);
           tasks.capture.fileDecision({ id: `d${c}`, title, cardId: id, related: named });
           rankOf.set(id, () =>
@@ -171,7 +171,7 @@ describe("the stack's order by card priority, task rank and age (INF-11095)", ()
       for (let change = 0; change < CHANGES; change++) {
         const taskId = pick(taskIds);
         const priority = pick([0, 1, 2, 3]);
-        tasks.updateFields(taskId, { priority }, "firstmate");
+        tasks.updateFields(taskId, { priority }, "gm");
         priorities.set(taskId, priority);
         vi.runAllTimers();
         check(`after ${taskId} became P${priority}`);

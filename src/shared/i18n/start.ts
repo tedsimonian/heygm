@@ -16,16 +16,16 @@ export function computerLanguage(preferred: readonly string[], override?: string
 }
 
 /**
- * Whether the app speaks the computer's own language while the captain chose
+ * Whether the app speaks the computer's own language while the person chose
  * none (docs/i18n.md, "The default language"). Not yet: English stays the
  * default until every word a person reads is in the catalog, the raw-words
- * ledger empty (`scripts/raw-words.ts`), and only the captain's choice,
- * made in Settings or asked of the first mate, switches the language meanwhile.
+ * ledger empty (`scripts/raw-words.ts`), and only the person's choice,
+ * made in Settings or asked of the GM, switches the language meanwhile.
  */
 export const FOLLOWS_COMPUTER = false;
 
 /**
- * The language the app speaks while the captain chose none: English, or the
+ * The language the app speaks while the person chose none: English, or the
  * computer's own once `FOLLOWS_COMPUTER`; a pseudo-language a development
  * run names is always spoken, since it exists to find raw words.
  */
@@ -35,7 +35,7 @@ export function defaultLanguage(computer: string): string {
 
 /**
  * The language the app speaks (docs/i18n.md, "The language choice"): the
- * one the captain chose, in Settings → Appearance or through the first mate's
+ * one the person chose, in Settings → Appearance or through the GM's
  * `language` action, when the catalog has it,
  * and otherwise the default (`defaultLanguage`). A choice the catalog
  * lacks, such as one a newer build saved, falls back to the default.
@@ -46,10 +46,10 @@ export function chosenLanguage(choice: string | undefined, computer: string): st
 }
 
 /**
- * Speaks the captain's choice (`chosenLanguage`) for the computer's own
+ * Speaks the person's choice (`chosenLanguage`) for the computer's own
  * language, or for the one this process already speaks when it names none.
  * The core calls it as soon as its settings open, before boot recovery and
- * the first mate's inbox word any turn (docs/i18n.md, "The language choice");
+ * the GM's inbox word any turn (docs/i18n.md, "The language choice");
  * the main process follows later changes. Settles once the language's words
  * have loaded and the process speaks it.
  */

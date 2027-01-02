@@ -27,7 +27,7 @@ export function putOffCheckHostOf(
  * Whether a put-off's moment can come true (docs/card-authoring.md "Not
  * until"): a time still to come, an open task other than the card's own, or
  * an event something connected tells. The one check a Not until choice
- * emit_card offers and a put-off by the captain's reply both pass, so
+ * emit_card offers and a put-off by the person's reply both pass, so
  * neither waits on a moment that cannot come. A close of the card's own
  * task is refused (#1000): a put-off is let go when its own task closes, so
  * the card would never come back. `subject` names what carries the moment

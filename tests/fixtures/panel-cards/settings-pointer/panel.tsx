@@ -1,5 +1,5 @@
-import type { PanelProps } from "@firstmate/contracts";
-import { Button, Input } from "@firstmate/ui";
+import type { PanelProps } from "@gm/contracts";
+import { Button, Input } from "@gm/ui";
 import { useState } from "react";
 
 /**

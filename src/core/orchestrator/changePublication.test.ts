@@ -77,7 +77,7 @@ describe("ChangePublication", () => {
     { kind: "github", readiness: "applied", carried: true },
     { kind: "gitlab", readiness: "applied", carried: true },
   ] as const)(
-    "INF-125 / INF-203 N1–N2: $kind prerequisite publication survives a newer head and $readiness readiness (carried code review: $carried)",
+    "HGM-125 / HGM-203 N1–N2: $kind prerequisite publication survives a newer head and $readiness readiness (carried code review: $carried)",
     async ({ kind, readiness, carried }) => {
       const { tasks, repos, service, forge } = setup({ forge: new FakeForge({ kind }) });
       const publication = kind === "git" ? "branch" : "draft";
@@ -105,7 +105,7 @@ describe("ChangePublication", () => {
         title: "fix: validate the isolated fixture",
         body: "The branch has no running product.",
       };
-      // Since INF-1876 the host holds no pull request on live proof: whether
+      // Since an earlier task the host holds no pull request on live proof: whether
       // to open one before the proof is the care guidance's. The prerequisite
       // publication below is still the way a draft opens for the proof.
       expect(forge.drafts).toEqual([]);
@@ -245,8 +245,8 @@ describe("ChangePublication", () => {
         liveValidation: { ...noSurfaceProof(currentHead), permissions: published },
       });
       if (carried) {
-        // INF-148's code clearance carries across this actual empty commit;
-        // INF-125 still requires the new version's proof and its own judgment.
+        // An earlier task's code clearance carries across this actual empty commit;
+        // an earlier task still requires the new version's proof and its own judgment.
         const reading = await readChangeReading(task.repoDir, head);
         const currentReading = await readChangeReading(task.repoDir, currentHead);
         if (!reading || currentReading !== reading)
@@ -263,7 +263,7 @@ describe("ChangePublication", () => {
           seedDelivery(tasks, task.id, { reviewVerdict: "blocked" });
           return markReady(change, beforeSend);
         };
-        expect(await service.checkTool.checkForCrew(task.id)).toContain("Validation changed");
+        expect(await service.checkTool.checkForStudio(task.id)).toContain("Validation changed");
         expect(forge.calls.filter((call) => call.startsWith("markReady"))).toHaveLength(0);
         expect(tasks.get(task.id)?.delivery?.validationReadiness?.state).toBe("not-applied");
         forge.markReady = markReady;
@@ -290,7 +290,7 @@ describe("ChangePublication", () => {
           return markReady(change, () => {});
         });
         forge.markReady = pendingReady;
-        const active = service.checkTool.checkForCrew(task.id);
+        const active = service.checkTool.checkForStudio(task.id);
         await started;
         try {
           expect(await service.checks.readWatched(task.id)).toMatchObject({
@@ -305,10 +305,10 @@ describe("ChangePublication", () => {
       }
       if (kind === "github") {
         forge.failReady = new Error("Readiness response lost");
-        const reading = await service.checkTool.checkForCrew(task.id);
+        const reading = await service.checkTool.checkForStudio(task.id);
         expect(reading).toContain("Readiness response lost");
         expect(reading).toContain("facts: ");
-        expect(reading).not.toContain("crew verdict:");
+        expect(reading).not.toContain("studio verdict:");
         expect(tasks.get(task.id)?.delivery?.validationReadiness?.state).toBe("unknown");
         if (readiness === "not-applied") {
           // N2: failed readiness never wedges any of the three ordinary entry points.
@@ -335,7 +335,7 @@ describe("ChangePublication", () => {
         }
         forge.failReady = undefined;
       }
-      await service.checkTool.checkForCrew(task.id);
+      await service.checkTool.checkForStudio(task.id);
       expect(service.checks.reading(task.id)?.overall).toBe("green");
       expect(forge.calls.filter((call) => call.startsWith("markReady"))).toHaveLength(
         kind === "git" ? 0 : readiness === "not-applied" ? 4 : 1,
@@ -347,12 +347,12 @@ describe("ChangePublication", () => {
         });
       expect(forge.change?.draft).toBe(false);
       if (readiness === "manual-hold") {
-        // INF-203 P2: the captain chose to preserve a person's restored draft at this head.
+        // An earlier task P2: the person chose to preserve a person's restored draft at this head.
         forge.change = { ...forge.change!, draft: true };
         expect(await service.checks.readWatched(task.id)).toMatchObject({
           kind: "finished",
         });
-        await service.checkTool.checkForCrew(task.id);
+        await service.checkTool.checkForStudio(task.id);
         expect(service.checks.reading(task.id)?.overall).toBe("green");
         expect(await service.publication.open(task.id, input)).toContain("already open");
         expect(forge.change.draft).toBe(true);
@@ -378,7 +378,7 @@ describe("ChangePublication", () => {
         const nextHead = await git(task.repoDir, ["rev-parse", task.branch!]);
         expect(nextHead).not.toBe(currentHead);
         forge.change = { ...forge.change, headSha: nextHead };
-        await service.checkTool.checkForCrew(task.id);
+        await service.checkTool.checkForStudio(task.id);
         expect(service.checks.reading(task.id)?.overall).toBe("green");
         expect(forge.change.draft).toBe(true);
         expect(forge.calls.filter((call) => call.startsWith("markReady"))).toHaveLength(1);
@@ -386,7 +386,7 @@ describe("ChangePublication", () => {
           reviewSha: nextHead,
           liveValidation: { ...noSurfaceProof(nextHead), permissions: published },
         });
-        await service.checkTool.checkForCrew(task.id);
+        await service.checkTool.checkForStudio(task.id);
         expect(service.checks.reading(task.id)?.overall).toBe("green");
         expect(forge.change.draft).toBe(false);
         expect(forge.calls.filter((call) => call.startsWith("markReady"))).toEqual([
@@ -394,24 +394,24 @@ describe("ChangePublication", () => {
           `markReady ${nextHead}`,
         ]);
         console.log(
-          "INF-203 P2 restored draft",
+          "HGM-203 P2 restored draft",
           JSON.stringify({ heldHead: currentHead, nextHead, calls: forge.calls }),
         );
       }
       expect((await service.merges.merge(task.id)).ok).toBe(true);
       expect(forge.calls.some((call) => call.startsWith("putIn"))).toBe(true);
       console.log(
-        "INF-203 prerequisite through merge",
+        "HGM-203 prerequisite through merge",
         JSON.stringify({ kind, readiness, publishedHead: head, currentHead, calls: forge.calls }),
       );
     },
   );
 
-  // INF-2184, folded into INF-2490 (the captain's q7): the captain asked to
+  // Folded into an earlier task (the person's q7): the person asked to
   // open the change from a branch someone already pushed. It opens from that
   // branch as it is, never moving its head, and becomes the task's current
   // change beside its own; check_change names either by its id.
-  it("opens a change from an existing branch the crewmate names, at that branch's head, as the task's current change (INF-2184, INF-2490)", async () => {
+  it("opens a change from an existing branch the helper names, at that branch's head, as the task's current change", async () => {
     const forge = new FakeForge();
     forge.change = null;
     const { tasks, repos, service } = setup({ forge });
@@ -439,7 +439,7 @@ describe("ChangePublication", () => {
     );
     // The one write where the project lives is the opening itself, on the named branch.
     expect(forge.calls.filter((call) => call.startsWith("openChange"))).toEqual([
-      "openChange fm/task-ab12cd34 fix: ship it",
+      "openChange heygm/task-ab12cd34 fix: ship it",
       `openChange ${release} chore(main): release 0.1.8`,
     ]);
     expect(tasks.get("ab12cd34")?.delivery?.checkTarget).toMatchObject({
@@ -457,7 +457,7 @@ describe("ChangePublication", () => {
     forge.change = ownChange;
     const own = tasks.changeFor("ab12cd34");
     expect(own?.handle?.number).toBe(42);
-    expect(await service.checkTool.checkForCrew("ab12cd34", { change: own?.id })).toContain(
+    expect(await service.checkTool.checkForStudio("ab12cd34", { change: own?.id })).toContain(
       "facts: ",
     );
     expect(tasks.get("ab12cd34")?.delivery?.checkTarget).toBeUndefined();
@@ -507,14 +507,14 @@ describe("ChangePublication", () => {
       }),
     ).toContain("Opened pull request #57");
     for (let read = 0; read < MERGE_REVIEW_CAP; read += 1)
-      expect(await service.checkTool.checkForCrew("ab12cd34", { pull: 57 })).toContain(
+      expect(await service.checkTool.checkForStudio("ab12cd34", { pull: 57 })).toContain(
         "Merge review mr",
       );
     const reviewed = task();
     expect(reviewed.delivery?.mergeReviews).toHaveLength(MERGE_REVIEW_CAP);
     expect(openedByTask(reviewed, 57)).toBe(true);
 
-    expect(await service.checkTool.checkForCrew("ab12cd34", { pull: 58 })).toContain(
+    expect(await service.checkTool.checkForStudio("ab12cd34", { pull: 58 })).toContain(
       "Merge review mr",
     );
     const other = task();
@@ -523,11 +523,11 @@ describe("ChangePublication", () => {
     expect(openedByTask(other, 57)).toBe(true);
   });
 
-  // INF-2510, the captain's INF-1868 answer 2: a change may open in any
+  // The person's an earlier task answer 2: a change may open in any
   // project the app manages, "for example dotfiles-private while working on
-  // INF". It opens there from the branch pushed there, becomes the task's
+  // HGM". It opens there from the branch pushed there, becomes the task's
   // current change, and every read and the merge go to that project's host.
-  it("opens, reads and merges a change in another project the app manages through that project's host (INF-2510)", async () => {
+  it("opens, reads and merges a change in another project the app manages through that project's host", async () => {
     const own = new FakeForge();
     const dotfiles = new FakeForge();
     const { tasks, repos, service } = setup({
@@ -546,7 +546,7 @@ describe("ChangePublication", () => {
       headSha: "d07f11e5",
       title: "fix: keep the shell aliases",
     };
-    const branch = "fm/dotfiles-aliases";
+    const branch = "heygm/dotfiles-aliases";
     Object.assign(dotfiles, {
       pull: async (number: number) => ({
         number,
@@ -583,7 +583,7 @@ describe("ChangePublication", () => {
     expect(change).toMatchObject({ repoId: other.id, head: { branch } });
 
     own.calls.length = 0;
-    const reading = await service.checkTool.checkForCrew("ab12cd34");
+    const reading = await service.checkTool.checkForStudio("ab12cd34");
     expect(reading).toContain(
       "pull request #7 https://github.com/octo/dotfiles/pull/7 head d07f11e5",
     );
@@ -594,7 +594,7 @@ describe("ChangePublication", () => {
       headRepo: "octo/dotfiles",
     });
 
-    expect(await service.checkTool.checkForCrew("ab12cd34", { pull: 7 })).toContain(
+    expect(await service.checkTool.checkForStudio("ab12cd34", { pull: 7 })).toContain(
       "Merge review mr",
     );
     expect(tasks.get("ab12cd34")?.delivery?.mergeReviews?.[0]).toMatchObject({
@@ -613,7 +613,7 @@ describe("ChangePublication", () => {
     expect(dotfiles.calls.filter((call) => call.startsWith("close"))).toEqual([]);
   });
 
-  it("opens a change in another project only from a branch of its own pushed there, with a description rather than a saved story (INF-2510)", async () => {
+  it("opens a change in another project only from a branch of its own pushed there, with a description rather than a saved story", async () => {
     const own = new FakeForge();
     const plain = new FakeForge({ kind: "git", place: null });
     const dotfiles = new FakeForge();
@@ -635,14 +635,16 @@ describe("ChangePublication", () => {
     expect(await service.publication.open("ab12cd34", ask)).toBe(
       "Name the branch you pushed to dotfiles-private with branch: a change in another project opens from its own pushed branch.",
     );
-    expect(await service.publication.open("ab12cd34", { ...ask, branch: "fm/task-ab12cd34" })).toBe(
-      "Cannot open the change in dotfiles-private from fm/task-ab12cd34: that name is this task's own branch. Push the work there under another branch name, then name it with branch.",
+    expect(
+      await service.publication.open("ab12cd34", { ...ask, branch: "heygm/task-ab12cd34" }),
+    ).toBe(
+      "Cannot open the change in dotfiles-private from heygm/task-ab12cd34: that name is this task's own branch. Push the work there under another branch name, then name it with branch.",
     );
     expect(
       await service.publication.open("ab12cd34", {
         title: ask.title,
         repository: ask.repository,
-        branch: "fm/aliases",
+        branch: "heygm/aliases",
         presentation: 1,
       }),
     ).toBe(
@@ -652,7 +654,7 @@ describe("ChangePublication", () => {
       await service.publication.open("ab12cd34", {
         ...ask,
         repository: "notes",
-        branch: "fm/notes",
+        branch: "heygm/notes",
       }),
     ).toContain("Cannot open the change in notes:");
     expect([...own.calls, ...dotfiles.calls, ...plain.calls]).toEqual([]);
@@ -661,7 +663,7 @@ describe("ChangePublication", () => {
 
 describe("the branch’s incoming history", () => {
   it("ignores merged commits a stale local main lacks, and merge commits that take in newer work", async () => {
-    // FI3-755: the Mac's main sat behind the fetched origin/main, so commits
+    // The Mac's main sat behind the fetched origin/main, so commits
     // already merged where the project lives were judged as the branch's own.
     const forge = new FakeForge();
     forge.change = null;
@@ -683,7 +685,7 @@ describe("the branch’s incoming history", () => {
     // A fetch moves origin/main; the local main stays where it was.
     run("update-ref", "refs/remotes/origin/main", "HEAD");
     run("reset", "--hard", stale);
-    run("checkout", "-b", "fm/task-ab12cd34", "origin/main");
+    run("checkout", "-b", "heygm/task-ab12cd34", "origin/main");
     commit("ask.ts", "feat: highlight and ask");
 
     expect(
@@ -693,11 +695,11 @@ describe("the branch’s incoming history", () => {
     // Taking newer main in with a merge commit is not a commit to name.
     run("checkout", "--detach", "origin/main");
     run("update-ref", "refs/remotes/origin/main", commit("other.ts", "docs: newer main"));
-    run("checkout", "fm/task-ab12cd34");
-    run("merge", "--no-ff", "origin/main", "-m", "Merge branch 'main' into fm/task-ab12cd34");
+    run("checkout", "heygm/task-ab12cd34");
+    run("merge", "--no-ff", "origin/main", "-m", "Merge branch 'main' into heygm/task-ab12cd34");
     forge.change = {
       ...forge.opened,
-      branch: "fm/task-ab12cd34",
+      branch: "heygm/task-ab12cd34",
       headSha: run("rev-parse", "HEAD"),
     };
     await service.checks.checkOverall("ab12cd34");
@@ -707,7 +709,7 @@ describe("the branch’s incoming history", () => {
     // A project can keep an incoming plain commit, too.
     forge.change = {
       ...forge.opened,
-      branch: "fm/task-ab12cd34",
+      branch: "heygm/task-ab12cd34",
       headSha: commit("wip.ts", "wip"),
     };
     await service.checks.checkOverall("ab12cd34");
@@ -717,7 +719,7 @@ describe("the branch’s incoming history", () => {
 });
 
 describe("the measured base of a held batch’s fix", () => {
-  // Intent: the captain's approved plan to stop changes bouncing between batches, piece 3:
+  // Intent: the person's approved plan to stop changes bouncing between batches, piece 3:
   // a fix built on the held batch's version is published and approved as its own commits,
   // never refused for a member's commit it carries; the independent review's finding, a bug
   // being fixed: any other branch built on that version had its commit names skipped too.
@@ -746,7 +748,7 @@ describe("the measured base of a held batch’s fix", () => {
     // The held batch carries a member whose title predates the project's naming rule.
     run("checkout", "-b", "heygm-batch/5e1d", "origin/main");
     const held = commit("report.md", "Generate the report's column page");
-    run("checkout", "-b", "fm/task-ab12cd34", held);
+    run("checkout", "-b", "heygm/task-ab12cd34", held);
     commit("report.md", "fix(docs): list the time zone column");
     const ask = { title: "fix(docs): list the time zone column", body: "b" };
 
@@ -768,7 +770,7 @@ describe("the measured base of a held batch’s fix", () => {
     // whole: a verified base it no longer builds on is not its range, and every commit is named.
     run("checkout", "-b", "elsewhere", "origin/main");
     const elsewhere = commit("other.md", "chore: an unrelated version");
-    run("checkout", "fm/task-ab12cd34");
+    run("checkout", "heygm/task-ab12cd34");
     record = { ...record, fixBases: { ab12cd34: elsewhere } };
     expect(await readBase()).toBe(defaultBase);
     // With its verified version, a call that opens a pull request of its own, as one with a
@@ -818,7 +820,7 @@ describe("the route a held batch's fix is published on", () => {
       // The held batch carries a member whose commit name predates the naming rule.
       run("checkout", "--quiet", "-b", "heygm-batch/5e1d");
       const held = commit("report.md", "Generate the report's column page");
-      run("checkout", "--quiet", "-b", "fm/task-ab12cd34");
+      run("checkout", "--quiet", "-b", "heygm/task-ab12cd34");
       const fix = commit("parser.ts", title);
 
       let record: BatchRecord = {
@@ -890,7 +892,7 @@ describe("the route a held batch's fix is published on", () => {
       run("checkout", "--quiet", "-b", "elsewhere", "main");
       const elsewhere = commit("other.md", "chore: an unrelated version");
       const earlier = commit("parser.ts", "fix(parser): read dates in one zone");
-      run("checkout", "--quiet", "fm/task-ab12cd34");
+      run("checkout", "--quiet", "heygm/task-ab12cd34");
       record = {
         ...record,
         repairSet: {
@@ -928,7 +930,7 @@ describe("the route a held batch's fix is published on", () => {
       // declaration verified elsewhere and with none left.
       const waits = (head: string, heldBase: string): BatchChange => ({
         taskId: "ab12cd34",
-        branch: "fm/task-ab12cd34",
+        branch: "heygm/task-ab12cd34",
         head,
         title,
         body: "",
@@ -955,7 +957,7 @@ describe("the route a held batch's fix is published on", () => {
       ]) {
         record = kept;
         expect(await at.service.publication.open("ab12cd34", { title, presentation: 1 })).toBe(
-          BATCH_OPEN_WORDS.confirmed("fm/task-ab12cd34"),
+          BATCH_OPEN_WORDS.confirmed("heygm/task-ab12cd34"),
         );
       }
       record = {
@@ -969,7 +971,7 @@ describe("the route a held batch's fix is published on", () => {
       };
 
       expect(await at.service.publication.open("ab12cd34", { title, presentation: 1 })).toBe(
-        BATCH_OPEN_WORDS.confirmed("fm/task-ab12cd34"),
+        BATCH_OPEN_WORDS.confirmed("heygm/task-ab12cd34"),
       );
       // Approved, it enters the line with the held version its approval measured it from.
       await at.service.checks.checkOverall("ab12cd34");
@@ -988,10 +990,10 @@ describe("the route a held batch's fix is published on", () => {
 });
 
 /**
- * The crewmate's pair where the project lives and the app's own sign-in
+ * The helper's pair where the project lives and the app's own sign-in
  * (git integration PR 1.2): open_change offers the branch as a proposed
  * change and records it; check_change reads the same checks check_pr_ci
- * does, in the crewmate's words; a missing sign-in is a typed fact every
+ * does, in the helper's words; a missing sign-in is a typed fact every
  * caller turns into its own words, never a raw 401.
  */
 describe("the change delivery and the sign-in where the project lives", () => {
@@ -1014,10 +1016,10 @@ describe("the change delivery and the sign-in where the project lives", () => {
     expect(
       await service.publication.open("ab12cd34", { title: "Fix it", body: "## Intent" }),
     ).toContain("Opened pull request #42");
-    expect(forge.calls).toContain("openChange fm/task-ab12cd34 Fix it");
+    expect(forge.calls).toContain("openChange heygm/task-ab12cd34 Fix it");
   });
 
-  // INF-290 F4: an evidence upload refusal is answered in its own words; the branch is pushed.
+  // An earlier task F4: an evidence upload refusal is answered in its own words; the branch is pushed.
   it.each([
     new AttachmentUploadError("failed", "refused", GITLAB_PRIVATE_MEDIA_REFUSAL),
     new AttachmentUploadError(
@@ -1048,7 +1050,7 @@ describe("the change delivery and the sign-in where the project lives", () => {
     expect(text).toBe(error.message);
   });
 
-  // INF-290 G1: an upload the host refused for permission still asks for write access as a blocker.
+  // An earlier task G1: an upload the host refused for permission still asks for write access as a blocker.
   it("keeps the write-access note and blocker words for an evidence upload refused for permission", async () => {
     const forge = new FakeForge({ kind: "gitlab", place: "GitLab" });
     forge.change = null;
@@ -1093,11 +1095,11 @@ describe("the change delivery and the sign-in where the project lives", () => {
       body: "## Intent",
     });
     expect(text).toBe(
-      "Opened pull request #42 https://github.com/x/y/pull/42 for fm/task-ab12cd34. Read its checks with check_change. If the rest of your work needs this merged first, list it in the story's afterMerge and end this task with the merge card after the checks pass.",
+      "Opened pull request #42 https://github.com/x/y/pull/42 for heygm/task-ab12cd34. Read its checks with check_change. If the rest of your work needs this merged first, list it in the story's afterMerge and end this task with the merge card after the checks pass.",
     );
     expect(forge.calls).toEqual([
-      "changeFor fm/task-ab12cd34",
-      "openChange fm/task-ab12cd34 fix: correct it",
+      "changeFor heygm/task-ab12cd34",
+      "openChange heygm/task-ab12cd34 fix: correct it",
     ]);
     expect(tasks.get("ab12cd34")?.delivery).toMatchObject({
       changeLabel: "#42",
@@ -1115,9 +1117,11 @@ describe("the change delivery and the sign-in where the project lives", () => {
       title: "fix: correct it",
       body: "b",
     });
-    expect(text).toContain("A pull request for fm/task-ab12cd34 is already open: pull request #23");
+    expect(text).toContain(
+      "A pull request for heygm/task-ab12cd34 is already open: pull request #23",
+    );
     expect(text).toContain("list it in the story's afterMerge");
-    expect(forge.calls).not.toContain("openChange fm/task-ab12cd34 fix: correct it");
+    expect(forge.calls).not.toContain("openChange heygm/task-ab12cd34 fix: correct it");
     await service.checks.run("ab12cd34");
     expect(tasks.get("ab12cd34")?.delivery?.checks?.headSha).toBe("feedbeef");
     forge.change = { ...(forge.change as ForgeChange), headSha: "cafe0042", base: "new-base" };
@@ -1132,12 +1136,12 @@ describe("the change delivery and the sign-in where the project lives", () => {
   });
 
   /**
-   * INF-291, from INF-87's PR #39: a corrected body passed to open_change on a
+   * From an earlier task's PR #39: a corrected body passed to open_change on a
    * pull request opened before saved stories was answered "already open"
    * while GitHub kept the stale description. A body now replaces such a
    * description, and the answer says what the host shows when read back.
    */
-  describe("a body on a pull request that is open without a saved story (INF-291)", () => {
+  describe("a body on a pull request that is open without a saved story", () => {
     const STALE = "## Verified\nCurrent head: `46e20da`.";
     const CORRECTED = "## Verified\nCurrent head: `4c771ba`; approved pieces start Queued.";
 
@@ -1156,9 +1160,9 @@ describe("the change delivery and the sign-in where the project lives", () => {
       expect(forge.change?.body).toBe(CORRECTED);
       // One write, made only after reading the change, and read back before answering.
       expect(forge.calls).toEqual([
-        "changeFor fm/task-ab12cd34",
+        "changeFor heygm/task-ab12cd34",
         "updateChangeBody #23",
-        "changeFor fm/task-ab12cd34",
+        "changeFor heygm/task-ab12cd34",
       ]);
 
       const again = await service.publication.open("ab12cd34", {
@@ -1169,7 +1173,7 @@ describe("the change delivery and the sign-in where the project lives", () => {
       expect(forge.calls.filter((call) => call.startsWith("updateChangeBody"))).toHaveLength(1);
     });
 
-    it("refuses to keep a story that is not there when around is passed (INF-497)", async () => {
+    it("refuses to keep a story that is not there when around is passed", async () => {
       const { tasks, repos, service, forge } = setup();
       await insertDirectPrTask(tasks, repos);
       forge.change = { ...(forge.change as ForgeChange), body: STALE };
@@ -1217,7 +1221,7 @@ describe("the change delivery and the sign-in where the project lives", () => {
       expect(text).not.toContain("Replaced its description");
     });
 
-    it("says a refused replacement was not made, without sending the crewmate to push", async () => {
+    it("says a refused replacement was not made, without sending the helper to push", async () => {
       const { tasks, repos, service, forge } = setup();
       await insertDirectPrTask(tasks, repos);
       forge.fail.updateChangeBody = new ForgeWriteError(
@@ -1256,7 +1260,7 @@ describe("the change delivery and the sign-in where the project lives", () => {
 
     it("says a plain Git host keeps no description for the pushed branch", async () => {
       const forge = new FakeForge({ kind: "git", place: "git.example.com" });
-      forge.change = { url: null, branch: "fm/task-ab12cd34", headSha: "feedbeef" };
+      forge.change = { url: null, branch: "heygm/task-ab12cd34", headSha: "feedbeef" };
       const { tasks, repos, service } = setup({ forge });
       await insertDirectPrTask(tasks, repos);
       const text = await service.publication.open("ab12cd34", {
@@ -1270,7 +1274,7 @@ describe("the change delivery and the sign-in where the project lives", () => {
     });
   });
 
-  it("tells the crewmate a missing sign-in is the captain's blocker, never its own", async () => {
+  it("tells the helper a missing sign-in is the person's blocker, never its own", async () => {
     const forge = new FakeForge();
     forge.fail.changeFor = notSignedIn();
     forge.failChangeForTimes = 2;
@@ -1278,7 +1282,7 @@ describe("the change delivery and the sign-in where the project lives", () => {
     await insertDirectPrTask(tasks, repos);
     for (const text of [
       await service.publication.open("ab12cd34", { title: "fix: correct title", body: "b" }),
-      await service.checkTool.checkForCrew("ab12cd34"),
+      await service.checkTool.checkForStudio("ab12cd34"),
     ]) {
       expect(text).toBe(
         "Not signed in to GitHub (github.com). Report this as a blocker: the user signs in to GitHub in the app's Settings. Do not sign in yourself, and do not look for another way in.",
@@ -1320,7 +1324,7 @@ describe("the change delivery and the sign-in where the project lives", () => {
 });
 
 /**
- * INF-148, the captain's words: a passed review should not start over only
+ * The person's words: a passed review should not start over only
  * because main moved. The three gates read a typed carry; these cover
  * open_change and the merge that runs before its boundary.
  */
@@ -1342,7 +1346,7 @@ describe("a passed review covers the same change", () => {
     expect(opened).not.toContain("needs an independent review");
   });
 
-  it("opens a different head the app cannot read, carrying no review to it (INF-1876)", async () => {
+  it("opens a different head the app cannot read, carrying no review to it", async () => {
     const { tasks, repos, service } = setup();
     await insertDirectPrTask(tasks, repos);
     repos.configure(tasks.get("ab12cd34")?.repoId as string, { rigor: "reviewed" });
@@ -1377,7 +1381,7 @@ describe("a passed review covers the same change", () => {
     const lines = Array.from({ length: 20 }, (_, index) => `line ${index + 1}`);
     const base = `${lines.join("\n")}\n`;
     commit("a.txt", base, "chore: base lines");
-    run("checkout", "-b", "fm/task-ab12cd34");
+    run("checkout", "-b", "heygm/task-ab12cd34");
     const reviewed = commit(
       "a.txt",
       `${lines.map((line) => (line === "line 20" ? "line 20 changed" : line)).join("\n")}\n`,
@@ -1392,10 +1396,10 @@ describe("a passed review covers the same change", () => {
     });
     run("checkout", "main");
     commit("a.txt", base.replace("line 1\n", "line 1 main\n"), "chore: main edits a nearby line");
-    run("checkout", "fm/task-ab12cd34");
+    run("checkout", "heygm/task-ab12cd34");
     run("rebase", "main");
     const updated = run("rev-parse", "HEAD");
-    // INF-125: proof still names this version; the code-review assertion below
+    // Proof still names this version; the code-review assertion below
     // independently proves that an unchanged patch keeps its earlier review.
     seedDelivery(tasks, "ab12cd34", {
       liveValidation: noSurfaceProof(
@@ -1418,7 +1422,7 @@ describe("a passed review covers the same change", () => {
 
     forge.change = {
       ...forge.opened,
-      branch: "fm/task-ab12cd34",
+      branch: "heygm/task-ab12cd34",
       headSha: updated,
       title: "feat: change line 20",
     };
@@ -1439,7 +1443,7 @@ describe("a passed review covers the same change", () => {
     );
     forge.change = {
       ...forge.opened,
-      branch: "fm/task-ab12cd34",
+      branch: "heygm/task-ab12cd34",
       headSha: edited,
       title: "feat: change line 20",
     };
@@ -1463,7 +1467,7 @@ describe("a passed review covers the same change", () => {
     expect(forge.calls.filter((call) => call.startsWith("putIn"))).toHaveLength(1);
   });
 
-  // INF-493: a version that moved past the approved one may be any repair,
+  // A version that moved past the approved one may be any repair,
   // such as a reworded commit title, so only a conflict asks for an update.
   it("asks for an update only when the kept merge waits on a conflict, and for the repair's declaration on a moved version", async () => {
     const { tasks, repos, service } = setup();
@@ -1472,7 +1476,7 @@ describe("a passed review covers the same change", () => {
       version: 1,
       id: "auth-1",
       generation: 1,
-      issuer: "captain",
+      issuer: "person",
       at: 1,
       card: { id: "card-1", offerId: "offer-1", actionId: "merge" },
       target: {
@@ -1481,7 +1485,7 @@ describe("a passed review covers the same change", () => {
         owner: "x",
         name: "y",
         prNumber: 23,
-        branch: "fm/task-ab12cd34",
+        branch: "heygm/task-ab12cd34",
         delivery: "direct-pr",
         method: "squash",
       },
@@ -1497,7 +1501,7 @@ describe("a passed review covers the same change", () => {
           ...(on ? { waiting: { on, head: "feedbeef", at: 1 } } : { waiting: undefined }),
         },
       });
-      return service.checkTool.checkForCrew("ab12cd34");
+      return service.checkTool.checkForStudio("ab12cd34");
     };
     expect(await reading("checks")).not.toContain("Declare a repair");
     expect(await reading()).not.toContain("Declare a repair");
@@ -1510,10 +1514,10 @@ describe("a passed review covers the same change", () => {
   });
 });
 
-// INF-8759 piece 2: "the crew's pull request in such a project opens as a
+// "the studio's pull request in such a project opens as a
 // draft", the project's record coming from its rule sets when nothing is
 // recorded yet, and the person's own off kept.
-describe("the crew's pull request in a project whose merges need a review", () => {
+describe("the studio's pull request in a project whose merges need a review", () => {
   class RuledForge extends FakeForge {
     rules: boolean | Error = true;
     ruleReads: string[] = [];
@@ -1582,8 +1586,8 @@ describe("the crew's pull request in a project whose merges need a review", () =
   });
 });
 
-// #2109 part 2: the crew's review draft opened, its story's read-back failed,
-// and the task lost the record that lets the captain's one click mark it
+// #2109 part 2: the studio's review draft opened, its story's read-back failed,
+// and the task lost the record that lets the person's one click mark it
 // ready and merge it. The rule, from docs/forge.md ("A project whose merges
 // need a review" and "Sending an existing draft without approving its
 // merge"): one merge click marks a draft ready and merges it only when the
@@ -1591,7 +1595,7 @@ describe("the crew's pull request in a project whose merges need a review", () =
 // first story write lost; a draft a person opened keeps Send for review only.
 // A bounded check: every loss of the first story write, for either opener,
 // run on the real publication, checks and merge.
-describe("the crew's review draft keeps its record whatever its story's first write lost (bounded)", () => {
+describe("the studio's review draft keeps its record whatever its story's first write lost (bounded)", () => {
   type Loss = "nothing" | "answer" | "read-back";
   const LOSSES: Loss[] = ["nothing", "answer", "read-back"];
   const OPENERS = ["the review rule", "a person"] as const;
@@ -1669,7 +1673,7 @@ describe("the crew's review draft keeps its record whatever its story's first wr
     forge.opened = { ...forge.opened, headSha: head };
     forge.change =
       opener === "a person"
-        ? { ...forge.opened, branch: "fm/task-ab12cd34", body: "", draft: true }
+        ? { ...forge.opened, branch: "heygm/task-ab12cd34", body: "", draft: true }
         : null;
     const { tasks, repos, service, readHead } = setup({ forge });
     await insertDirectPrTask(tasks, repos);
@@ -1685,7 +1689,7 @@ describe("the crew's review draft keeps its record whatever its story's first wr
       service.publication.open("ab12cd34", { title: "fix: ship it", presentation: 1 });
     forge.lose = lose;
     await open();
-    // The crewmate's next open_change reconciles the write whose outcome was lost.
+    // The helper's next open_change reconciles the write whose outcome was lost.
     if (lose !== "nothing") await open();
     forge.states = ["success"];
     await service.checks.run("ab12cd34");
@@ -1718,7 +1722,10 @@ describe("the crew's review draft keeps its record whatever its story's first wr
           expect(seen.opened, where).toEqual([true]);
           expect(seen.delivery?.draftHandoff, where).toBeUndefined();
           expect(seen.click.ok, where).toBe(true);
-          expect(seen.sent, where).toEqual([`markReady ${head}`, `putIn fm/task-ab12cd34 ${head}`]);
+          expect(seen.sent, where).toEqual([
+            `markReady ${head}`,
+            `putIn heygm/task-ab12cd34 ${head}`,
+          ]);
           expect(seen.delivery?.reviewDraft, where).toMatchObject({
             number: 42,
             draft: false,

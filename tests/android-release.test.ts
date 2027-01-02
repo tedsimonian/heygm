@@ -20,7 +20,7 @@ import { jobStarts, loadYamlFile, workflowString } from "./helpers/releaseWorkfl
 
 // Part android-release of the approved Android plan (docs/android.md, "Releases on Google Play"): only a dispatch on
 // main uploads, a rerun never uploads the same version code again, a move needs the build it moves, the bundle Play
-// gets is signed and carries its R8 mapping and Baseline Profile, and a move to testers or people needs the captain's yes.
+// gets is signed and carries its R8 mapping and Baseline Profile, and a move to testers or people needs the person's yes.
 const dispatch = {
   GITHUB_EVENT_NAME: "workflow_dispatch",
   GITHUB_REF: "refs/heads/main",

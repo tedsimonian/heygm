@@ -2,7 +2,7 @@ import HeyGMKit
 import SwiftUI
 
 @main struct HeyGMApp: App {
-    // INF-4794: the delegate owns the model, so iOS's push address, grants and notification taps reach it.
+    // The delegate owns the model, so iOS's push address, grants and notification taps reach it.
     @UIApplicationDelegateAdaptor private var delegate: PhoneAppDelegate
     private var model: PhoneModel { delegate.model }
     @State private var appearance: PhoneAppearance
@@ -43,7 +43,7 @@ import SwiftUI
                     if phase == .active { model.active(true) }
                     else if phase == .background { model.active(false) }
                 }
-                // INF-7417: a widget's tap names a place in the app; any other link proposes a computer to join.
+                // A widget's tap names a place in the app; any other link proposes a computer to join.
                 .onOpenURL { url in
                     if let link = PhoneGlanceLink(url) { model.open(link) } else { model.propose(url.absoluteString) }
                 }
@@ -52,8 +52,8 @@ import SwiftUI
                     if let themes, let pin = model.connection?.mac.pin { appearance.heard(themes, from: pin) }
                 }
                 .onChange(of: model.keptPins) { _, pins in if let pins { appearance.kept(pins) } }
-                // INF-14053: a device that has not chosen its own crew grouping starts from the computer's, once.
-                .onChange(of: model.connection?.crewGrouping, initial: true) { _, grouping in appearance.heardCrewGrouping(grouping) }
+                // A device that has not chosen its own studio grouping starts from the computer's, once.
+                .onChange(of: model.connection?.studioGrouping, initial: true) { _, grouping in appearance.heardStudioGrouping(grouping) }
         }
         .commands {
             CommandGroup(after: .textEditing) {
@@ -77,7 +77,7 @@ struct PhoneView: View {
     @State private var pasting = false
     @State private var addressing = false
     @State private var linkText = ""
-    /// INF-5265: the way in Your computer's Add another computer picked, opened once Settings has closed.
+    /// The way in Your computer's Add another computer picked, opened once Settings has closed.
     @State private var addWay: PhoneAddWay?
     /// Settings while it shows, and where it was last asked to show: a panel's `point.openSettings` names a place,
     /// Settings' own button none, and Command-I and the reach line Your computer (`openSettings`).
@@ -92,7 +92,7 @@ struct PhoneView: View {
         NavigationStack {
             Group {
                 if model.removed {
-                    // INF-589 item 11: Removed takes the first screen's shape, with one Join again, fitted and centered (INF-1312).
+                    // Removed takes the first screen's shape, with one Join again, fitted and centered.
                     firstScreen(PhoneMessages.phoneJoinRemovedTitle(),
                         PhoneMessages.phoneJoinRemovedLine()) {
                         Button(PhoneMessages.phoneJoinAgain()) { model.dismissRemoved() }
@@ -105,14 +105,14 @@ struct PhoneView: View {
                 }
             }
             .background(PhoneTheme.background)
-            // INF-1208's direction C: the one-row bar on a foldable too, in place of iOS 27.1's rail (`PhoneOneRowBar`).
+            // The one-row bar on a foldable too, in place of iOS 27.1's rail (`PhoneOneRowBar`).
             .phoneOneRowBar()
             .navigationTitle("HeyGM")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                // INF-1062, the captain's one-row bar: Settings at the left, the strip in the middle (PhoneWorkspace),
-                // Filter at the right (INF-2820 piece 2). While the keyboard is open, Done takes Settings' place.
-                // INF-1517: the one-icon buttons take the system's own 44-point circle, with no wider frame of ours.
+                // The person's one-row bar: Settings at the left, the strip in the middle (PhoneWorkspace),
+                // Filter at the right. While the keyboard is open, Done takes Settings' place.
+                // The one-icon buttons take the system's own 44-point circle, with no wider frame of ours.
                 if keyboardVisible {
                     ToolbarItem(placement: .topBarLeading) {
                         Button(PhoneMessages.phoneCommonDone(), action: dismissPhoneKeyboard)
@@ -122,7 +122,7 @@ struct PhoneView: View {
                     }
                 } else if model.shown != nil, !model.removed {
                     ToolbarItem(placement: .topBarLeading) {
-                        // INF-2820 piece 2: with the computer button gone, Settings' value gives the computer shown and
+                        // With the computer button gone, Settings' value gives the computer shown and
                         // the reach line's words, which keep the time it went out of reach that the button gave VoiceOver.
                         Button { openSettings() } label: { PhoneSymbol.settings.image }
                             .accessibilityLabel(PhoneMessages.phoneCommonSettings())
@@ -134,7 +134,7 @@ struct PhoneView: View {
                 if model.shown == nil || model.removed {
                     ToolbarItem(placement: .principal) { Text("HeyGM").font(PhoneFont.headline).accessibilityAddTraits(.isHeader) }
                 }
-                // INF-2820 piece 2, the captain's "Filter button": Filter takes the computer button's place, which Your
+                // The person's "Filter button": Filter takes the computer button's place, which Your
                 // computer in Settings replaced (piece 1); with one project or none to pick the slot stays empty.
                 if let session = model.shown, !model.removed, session.projectFilterShown {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -213,7 +213,7 @@ struct PhoneView: View {
                                 .textFieldStyle(.phone)
                                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                                 .privacySensitive().accessibilityIdentifier("join-link")
-                            // INF-1312: one row, Paste at the leading edge and Continue fitted at the trailing edge.
+                            // One row, Paste at the leading edge and Continue fitted at the trailing edge.
                             PhoneChoiceRow {
                                 PasteButton(payloadType: String.self) { strings in linkText = strings.first ?? "" }
                                     .layoutValue(key: PhoneChoiceRow.Leading.self, value: true)
@@ -274,7 +274,7 @@ struct PhoneView: View {
         return (PhoneMessages.phoneJoinConfirmTitleNamed(computer: computer), PhoneMessages.phoneJoinConfirmNamed(computer: computer))
     }
 
-    /// The first screen's shape, as the Mac's first launch: the first mate above a heading and the line under it, then its controls.
+    /// The first screen's shape, as the Mac's first launch: the GM above a heading and the line under it, then its controls.
     private func firstScreen(_ heading: String, _ line: String, @ViewBuilder controls: () -> some View) -> some View {
         ScrollView {
             VStack(spacing: PhoneTheme.space5) {
@@ -289,7 +289,7 @@ struct PhoneView: View {
         }
     }
 
-    // INF-589 item 13: a welcome, in the Mac's first-launch words, rather than a sentence that reads as a fault.
+    // A welcome, in the Mac's first-launch words, rather than a sentence that reads as a fault.
     private var joinScreen: some View {
         firstScreen(PhoneMessages.phoneJoinWelcomeTitle(), PhoneMessages.phoneJoinWelcomeLine()) {
             // Without HeyGM on a computer there is nothing to join, so the screen says so, and where to get it, first.
@@ -302,7 +302,7 @@ struct PhoneView: View {
                 }
             }.font(PhoneFont.caption).multilineTextAlignment(.center)
             if model.busy { ProgressView(PhoneMessages.phoneJoinJoining()).accessibilityIdentifier("joining") }
-            // INF-1312: the three ways in are rows in one list, each with its symbol and one line of guidance.
+            // The three ways in are rows in one list, each with its symbol and one line of guidance.
             PhoneList {
                 Button { scanning = true } label: {
                     PhoneRow(symbol: .scan, title: PhoneMessages.phoneJoinScanTitle(), line: PhoneMessages.phoneJoinScanLine(), chevron: true)
@@ -310,7 +310,7 @@ struct PhoneView: View {
                 Button { pasting = true } label: {
                     PhoneRow(symbol: .link, title: PhoneMessages.phoneJoinPasteTitle(), line: PhoneMessages.phoneJoinPasteLine(), chevron: true)
                 }.accessibilityIdentifier("paste-link")
-                // INF-1183: a computer away from this network, reached by the address its person signs in with.
+                // A computer away from this network, reached by the address its person signs in with.
                 Button { addressing = true } label: {
                     PhoneRow(symbol: .at, title: PhoneMessages.phoneJoinAddressTitle(), line: PhoneMessages.phoneJoinAddressLine(), chevron: true)
                 }.accessibilityIdentifier("join-by-address")
@@ -372,7 +372,7 @@ struct PhoneView: View {
         }
     }
 
-    // INF-589 item 11: out of reach is said once, by the reach line under the bar; no strip repeats it.
+    // Out of reach is said once, by the reach line under the bar; no strip repeats it.
     private func connected(_ session: ReadOnlySession) -> some View {
         PhoneDraws.drew("app")
         // The sample hands no computer this phone's notifications, so every push site reads none for it.
@@ -401,7 +401,7 @@ struct PhoneView: View {
             .background { if !session.isSample { PhoneGlanceWatch(session: session, writer: model.glance) } }
             .environment(\.phoneLeaveSample) { model.leaveSample() }
             .id(session.mac.deviceID)
-            // INF-589 item 12: a soft tap when the computer comes back after it was lost.
+            // A soft tap when the computer comes back after it was lost.
             .sensoryFeedback(.phone, trigger: session.returns)
             .modifier(PhonePushAsk(pushes: pushes, computer: session.mac.name))
             .modifier(PhonePushClear(session: session, pushes: pushes))
@@ -409,7 +409,7 @@ struct PhoneView: View {
 
 }
 
-/// INF-4794: a notification for a card that left the stage goes too, and one for a card seen anywhere. A view of its own,
+/// A notification for a card that left the stage goes too, and one for a card seen anywhere. A view of its own,
 /// so a card's arrival never runs the app's root again, whose fresh environment has every view under it checked again.
 private struct PhonePushClear: ViewModifier {
     let session: ReadOnlySession

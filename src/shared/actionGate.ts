@@ -2,10 +2,10 @@ import { z } from "zod";
 import { FRAME_TEMPLATE_MAX_BYTES } from "./plugins/frameDocument";
 
 /**
- * One crewmate tool call as the action gate reads it (docs/action-gate.md):
+ * One helper tool call as the action gate reads it (docs/action-gate.md):
  * every model's runtime hands the gate the same typed facts before a call
  * runs, and a computer that runs work hands them to its home
- * (`inf:work:action-gate`).
+ * (`gm:work:action-gate`).
  */
 
 /** The runtime that asks: Claude's client, Pi in process, or the Antigravity program. */
@@ -30,7 +30,7 @@ export type GatePass = z.infer<typeof gatePassSchema>;
 export const GATE_INPUT_MAX = 100_000;
 
 /**
- * The longest whole call input the gate carries for the captain's yes, in
+ * The longest whole call input the gate carries for the person's yes, in
  * characters: the window's card frame (`FRAME_TEMPLATE_MAX_BYTES`), since a
  * consent card draws the input whole and a longer one could never open. A
  * stop keeps it on the task's timeline, so this also keeps a task's record,
@@ -60,17 +60,17 @@ export const gateActionSchema = z.object({
   /**
    * Its whole input is longer than `GATE_INPUT_MAX`, so `input` is cut:
    * the reviewer cannot read all of it, and under Automatic review it runs
-   * only on the captain's yes.
+   * only on the person's yes.
    */
   cut: z.literal(true).optional(),
   /**
    * A cut call's whole input, up to `GATE_CALL_MAX`: the reviewer never
-   * reads it, and the captain's consent card shows it whole.
+   * reads it, and the person's consent card shows it whole.
    */
   whole: z.string().max(GATE_CALL_MAX).optional(),
   /**
    * The runtime held this call for a person's yes (Claude's auto mode
-   * escalating, or an `ask` rule of its own): only the captain's yes on a
+   * escalating, or an `ask` rule of its own): only the person's yes on a
    * consent card lets it run.
    */
   held: z.literal(true).optional(),
@@ -83,7 +83,7 @@ export const gateActionSchema = z.object({
   /**
    * A hook the person turned on answered this call on the computer that runs
    * it (docs/hooks.md): `deny` stops it and no yes lifts it, `ask` stops it
-   * until the captain's yes for this exact call, and `fail-result` records an
+   * until the person's yes for this exact call, and `fail-result` records an
    * after-call hook that failed the result of a call that already ran. Sent
    * only to a home that lists `personal-hooks`; the computer holds its own
    * stop whatever the home answers.
@@ -136,7 +136,7 @@ export const gateVerdictSchema = z.object({
   key: z.string().min(1).max(64),
   /** The reviewer's answer, when it was asked. */
   review: reviewVerdictSchema.optional(),
-  /** What the crewmate's tool result says when the call does not run; served to its model. */
+  /** What the helper's tool result says when the call does not run; served to its model. */
   text: z.string().optional(),
 });
 export type GateVerdict = z.infer<typeof gateVerdictSchema>;
@@ -157,12 +157,12 @@ export type GateRecord = {
   /** The call was too long to review, so the reviewer was not asked. */
   cut?: true;
   /**
-   * The stopped call's whole input, kept only on a stop the captain's yes
+   * The stopped call's whole input, kept only on a stop the person's yes
    * can lift, so a consent card naming its key shows the exact call that
    * yes lets run. Absent on a cut call longer than `GATE_CALL_MAX`.
    */
   input?: string;
-  /** A stop the captain's yes could lift, but its input is longer than `GATE_CALL_MAX`, so no card shows it. */
+  /** A stop the person's yes could lift, but its input is longer than `GATE_CALL_MAX`, so no card shows it. */
   uncarried?: true;
   /** The hook that answered, by its name, and how: a stop, an ask, or a failed result after the call. */
   hook?: { name: string; answer: "deny" | "ask" | "fail-result" };

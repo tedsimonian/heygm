@@ -230,7 +230,7 @@ for (const theme of ["dark", "light"] as const) {
       // The studio opens quiet: its message box comes with the GM.
       const talk = page.getByRole("button", { name: "Talk to your GM", exact: true });
       await expect(talk).toBeVisible();
-      await expect(page.locator("[data-crew-place]").first()).toBeVisible();
+      await expect(page.locator("[data-studio-place]").first()).toBeVisible();
       await read("Home");
       await talk.click();
       await expect(page.getByLabel("Task prompt")).toBeVisible();

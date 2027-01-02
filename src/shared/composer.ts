@@ -10,7 +10,7 @@ import type { KeySystem } from "./platform";
 export { COMPOSER_COUNT_FROM, type LimitBand, limitBand } from "./limitBand.ts";
 
 /**
- * Why the composer held on to what the captain typed or pasted instead of
+ * Why the composer held on to what the person typed or pasted instead of
  * sending or taking it ("too long" is past `CONVERSE_TEXT_MAX_CHARS`). One
  * quiet line under the input says so (design skill
  * `components/voice/VoiceInput.prompt.md`, "Under the pill").
@@ -65,11 +65,11 @@ export const COMPOSER_NOTICE_WORDS: Record<ComposerNotice, string> = {
   "file-not-local":
     "That file has no place on this computer, so there is no path to add. Save it first, then drop it.",
   // A file that is neither a picture nor text, given to an app controlling
-  // Firstmate on another Mac (docs/view.md): that Mac cannot open a file on
+  // GM on another Mac (docs/view.md): that Mac cannot open a file on
   // this one. The window names that Mac when it knows it.
   "file-other-mac": `Only pictures and text files can go to the other ${COMPUTER.one}. Other files were not added.`,
   "files-preparing": "A file is still being prepared. Send when it is ready.",
-  // A view reading only from a first mate on another version sends it
+  // A view reading only from a GM on another version sends it
   // plain words alone (docs/view.md, "Read only").
   get "words-only"() {
     return m.composerWordsOnly();
@@ -92,7 +92,7 @@ export const COMPOSER_NOTICE_WORDS: Record<ComposerNotice, string> = {
   get "too-large-for-home"() {
     return m.composerTooLargeForHome();
   },
-  // An app controlling Firstmate on another Mac that is out of reach
+  // An app controlling GM on another Mac that is out of reach
   // (docs/view.md): the window names that Mac when it knows it.
   away: `Not sent. Your words stay here until the other ${COMPUTER.one} is back.`,
 };

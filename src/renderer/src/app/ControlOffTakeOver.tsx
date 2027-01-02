@@ -2,9 +2,9 @@ import { TakeOverSection } from "../settings/TakeOverSection";
 import { useShellStore } from "./store";
 
 /**
- * Take over in a window the first mate's computer cut for Can control being
+ * Take over in a window the GM's computer cut for Can control being
  * off (docs/view.md, "A computer that cannot control"): this computer can
- * still run the first mate, so while its work says that computer is out of
+ * still run the GM, so while its work says that computer is out of
  * reach the window offers Take over beside the note, as Controlling in
  * Settings does where it can control.
  */
@@ -19,7 +19,7 @@ export function ControlOffTakeOver() {
       style={{
         position: "absolute",
         left: "50%",
-        // Under the crew in the middle of the window, never over it.
+        // Under the studio in the middle of the window, never over it.
         bottom: "var(--space-8)",
         transform: "translateX(-50%)",
         width: "min(560px, calc(100% - 48px))",

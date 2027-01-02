@@ -12,7 +12,7 @@ import kotlin.math.sin
 object PhoneSceneCompanions {
     data class Cue(val blocker: String, val index: Int, val count: Int, val circles: Boolean)
 
-    /** `group` is where each crewmate sits (`PhoneSceneRoster.groupID`): a circle joins crew of one group only. */
+    /** `group` is where each helper sits (`PhoneSceneRoster.groupID`): a circle joins studio of one group only. */
     fun cues(tasks: List<SceneTask>, parts: Set<String>, group: (SceneTask) -> String = PhoneSceneRoster::computerID): Map<String, Cue> {
         val byKey = HashMap<String, SceneTask>(); for (task in tasks) byKey[task.key] = task
         val byId = HashMap<String, SceneTask>(); for (task in tasks) byId[task.id] = task
@@ -76,11 +76,11 @@ object PhoneSceneCompanions {
 
     /**
      * The full radius at the computer's share: no bound holds a circle in, so it may pass beyond the scene's edge or over
-     * another computer's crew.
+     * another computer's studio.
      */
     fun radius(share: Double): Double = CharacterCatalog.shared.dependency["radiusPx"]!! * PhoneSceneRoster.ringScale * share
 
-    /** The circling crewmate's offset from its blocker on screen, and toward the viewer. */
+    /** The circling helper's offset from its blocker on screen, and toward the viewer. */
     fun offset(cue: Cue, orbit: SceneOrbit, time: Double, settled: Boolean, radius: Double): Pair<Pt, Double> {
         val tuning = CharacterCatalog.shared.dependency; val a = axes(orbit); val radial = a.radial; val normal = a.normal
         val phase = tuning["phase"]!! + cue.index.toDouble() / max(1, cue.count) * 2 * PI +

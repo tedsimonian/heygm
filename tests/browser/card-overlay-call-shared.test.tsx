@@ -5,7 +5,7 @@ import { openOverlay, TITLES } from "./overlayMessage";
 
 /**
  * A call held in HeyGM's window, drawn in the card overlay's message
- * box (docs/live-voice/in-the-card-overlay.md). INF-15581's approved
+ * box (docs/live-voice/in-the-card-overlay.md). An earlier task's approved
  * plan, items 1 and 4: the overlay shows the call row, the call's turn takes
  * the round's place above the box, Mute and End reach the page holding the
  * call, the voice knows the card the panel shows, and the dictation key
@@ -41,31 +41,31 @@ const LIVE: SharedCall = {
 
 test("a window's call shows in the overlay; Mute, End and the dictation key reach the window, and the voice knows the panel's card", async () => {
   const bridge = await openOverlay(TITLES, null);
-  bridge.answer("inf:call:shown", { shown: true });
-  bridge.answer("inf:settings:dictation:get", { enabled: true, key: "AltRight" });
-  await expect.poll(() => bridge.requests("inf:overlay:ready").length).toBe(1);
+  bridge.answer("gm:call:shown", { shown: true });
+  bridge.answer("gm:settings:dictation:get", { enabled: true, key: "AltRight" });
+  await expect.poll(() => bridge.requests("gm:overlay:ready").length).toBe(1);
 
   // Section: the window's call arrives; the row and the call's words show, and Call does not.
-  bridge.push("inf:call:shared", { ...LIVE, liveSince: Date.now() - 65_000 });
+  bridge.push("gm:call:shared", { ...LIVE, liveSince: Date.now() - 65_000 });
   await expect.poll(() => document.querySelector("[data-call-row]")).not.toBeNull();
   expect(document.querySelector("[data-call-row]")?.getAttribute("data-call-row")).toBe("live");
   expect(document.querySelector("[data-call-start]")).toBeNull();
-  const line = (who: "you" | "firstmate") =>
+  const line = (who: "you" | "gm") =>
     document.querySelector(
       `[data-overlay-turn] [data-last-turn-bubble="${who}"] [data-last-turn-words]`,
     )?.textContent;
   expect(line("you")).toBe("Which card is this");
   // The voice's words as far as the window's speakers got.
-  expect(line("firstmate")).toBe("The login fix waits for you");
+  expect(line("gm")).toBe("The login fix waits for you");
   // The timer counts from the window's own start of the call, a minute and five seconds ago.
   expect(document.querySelector("[data-call-row]")?.textContent).toMatch(/1:0[5-9]/);
 
   // Section: the card this panel shows is named to the window holding the call.
   await expect
-    .poll(() => bridge.requests("inf:call:ask").map(([ask]) => (ask as { kind: string }).kind))
+    .poll(() => bridge.requests("gm:call:ask").map(([ask]) => (ask as { kind: string }).kind))
     .toContain("card");
   const named = bridge
-    .requests("inf:call:ask")
+    .requests("gm:call:ask")
     .map(([ask]) => ask as { kind: string; cardId?: string | null })
     .find((ask) => ask.kind === "card");
   expect(named?.cardId).toEqual(expect.any(String));
@@ -73,7 +73,7 @@ test("a window's call shows in the overlay; Mute, End and the dictation key reac
   // Section: Mute and End go to the window, which holds the call.
   const asked = () =>
     bridge
-      .requests("inf:call:ask")
+      .requests("gm:call:ask")
       .map(([ask]) => (ask as { kind: string }).kind)
       .filter((kind) => kind !== "card");
   await userEvent.click(document.querySelector<HTMLElement>("[data-call-mute]") as HTMLElement);
@@ -87,7 +87,7 @@ test("a window's call shows in the overlay; Mute, End and the dictation key reac
   expect(asked()).toEqual(["mute", "mute", "end"]);
 
   // Section: the window's call ends; the overlay offers Call again.
-  bridge.push("inf:call:shared", null);
+  bridge.push("gm:call:shared", null);
   await expect.poll(() => document.querySelector("[data-call-row]")).toBeNull();
   expect(document.querySelector("[data-call-start]")).not.toBeNull();
 });

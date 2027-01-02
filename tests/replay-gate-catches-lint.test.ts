@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 import { compareToBaseline } from "../scripts/interaction-metrics.ts";
 import { replaySession } from "../scripts/replay/engine.ts";
-import { discoverFixtures, readBaseline } from "../scripts/replay-captain-session.ts";
+import { discoverFixtures, readBaseline } from "../scripts/replay-person-session.ts";
 
 /**
  * The P3 exit check, proven: CI blocks a lint change whose replay regresses a
@@ -14,8 +14,8 @@ import { discoverFixtures, readBaseline } from "../scripts/replay-captain-sessio
  */
 vi.mock("../src/core/pi/cardLint.ts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/core/pi/cardLint.ts")>()),
-  lintFirstmateCard: () => undefined,
-  lintCrewmateCard: () => undefined,
+  lintGmCard: () => undefined,
+  lintHelperCard: () => undefined,
 }));
 
 const FIXTURES = fileURLToPath(new URL("./fixtures/replay/", import.meta.url));

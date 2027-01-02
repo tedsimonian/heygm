@@ -10,8 +10,8 @@ export type BackgroundWaitState = (typeof BACKGROUND_WAIT_STATES)[number];
 
 /**
  * Seeds a task whose wait is background work in one state: `started` (a known start, no check-back),
- * `check-back` (a crewmate's check-back owns the wait and the job began an hour earlier) or `unknown`
- * (running with no known start). A real job or client report needs a running crewmate, so the wait
+ * `check-back` (a helper's check-back owns the wait and the job began an hour earlier) or `unknown`
+ * (running with no known start). A real job or client report needs a running helper, so the wait
  * facts and the job posture of a seeded task are fixture inputs read from here; the real wait
  * projection and board read build the wait from them. The answer names the task, the job's start
  * (absent when unknown) and the wait as the board read gives it.
@@ -47,7 +47,7 @@ export function phoneBackgroundWaits(core: Core) {
           text: "Waiting for the website build.",
           declared: { checkBack: { minutes: 30, waitingFor: "Website build" } },
         });
-      const board = await core.dispatch("inf:tasks:board", []);
+      const board = await core.dispatch("gm:tasks:board", []);
       const wait = board.tasks.find((row) => row.id === id)?.waits?.find((w) => w.kind === "job");
       return {
         taskId: id,

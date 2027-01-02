@@ -22,13 +22,13 @@ extension EnvironmentValues {
     enum Card: Equatable { case current(String), past(String) }
     var card: Card?
     var cardsVisible = true
-    var crewBrowsing = false
+    var studioBrowsing = false
     var taskID: String?
-    /// INF-1517: a card a Tasks row brought back, shown on Home once the computer's stack holds it again.
+    /// A card a Tasks row brought back, shown on Home once the computer's stack holds it again.
     var restoring: String?
-    /// INF-1524: a task key pressed on a card, for Tasks to open its record.
+    /// A task key pressed on a card, for Tasks to open its record.
     var openTask: String?
-    /// INF-2935: a closed card a task record's Cards row read again, for Home to show as a past card.
+    /// A closed card a task record's Cards row read again, for Home to show as a past card.
     var pastCard: String?
     /// A record tab a call's voice asked for, which the task's record shows once Tasks opens it (`openTask`).
     struct RecordTab: Equatable { let task: String; let tab: String }
@@ -65,30 +65,30 @@ extension EnvironmentValues {
             pastCard = id
         }
     }
-    /// INF-3830 piece 3: a task a panel pointed at from the captain's own tap, for Tasks to open as a row's tap opens
+    /// A task a panel pointed at from the person's own tap, for Tasks to open as a row's tap opens
     /// it, or straight to its record.
     struct PointTask: Equatable { let id: String; let record: Bool }
     var pointTask: PointTask?
-    /// INF-3830 piece 3: a card Home brings forward, the computer's or one of a panel's own (`PhonePanelsModel`).
+    /// A card Home brings forward, the computer's or one of a panel's own (`PhonePanelsModel`).
     var showOnHome: String?
-    /// INF-1208's direction C: Tasks shows a record in the panel's place, so the sidebar's picker makes way for its back.
+    /// Tasks shows a record in the panel's place, so the sidebar's picker makes way for its back.
     var recordInPlace = false
-    /// The captain's Maximize card: a side panel shares the window with Home, so the shown card offers its size control.
+    /// The person's Maximize card: a side panel shares the window with Home, so the shown card offers its size control.
     var cardSizeOffered = false
     /// Home shows a card, the computer's or a panel's own, which a maximized card needs; with none the split shows.
     var cardShown = false
     var cardWidth: String?
-    /// INF-10660: a held Swipe to decide throw's reason, which the top bar shows in the tab strip's place.
+    /// A held Swipe to decide throw's reason, which the top bar shows in the tab strip's place.
     var swipeReason: PhoneSwipeReasonShown?
     /// How far that reason's pill has faded in; only the pill and the tab strip's fade read it.
     var swipeReasonOpacity: Double = 0
     var cardFirst = false
     var replyTucked = false
-    /// INF-1524: a card's draft button, or a panel's `point.draft`, for the message box to take its words, unsent.
+    /// A card's draft button, or a panel's `point.draft`, for the message box to take its words, unsent.
     var draft: String?
     /// A panel's `point.openSettings`, for Settings to open there.
     var openSettings: PhoneSettingsPlace?
-    /// Report pressed on a card or chosen on the first mate's reply, for the workspace's one Report sheet.
+    /// Report pressed on a card or chosen on the GM's reply, for the workspace's one Report sheet.
     var report: PhoneReportOpening?
     /// The card whose Share sheet, or From the link sheet, is open (docs/card-links.md, "Sharing from the app").
     var share: PhoneShareOpening?
@@ -97,20 +97,20 @@ extension EnvironmentValues {
     var cardQuote: PhoneCardQuote?
     /// Use in my reply on a past card, for the message box to put after what is typed there.
     var quote: String?
-    /// INF-2568: the software keyboard is up, and a card's reply field, or a text box in its body (INF-3427), holds its
+    /// The software keyboard is up, and a card's reply field, or a text box in its body, holds its
     /// focus; a phone on its side then has no room for the pager (`PhoneCards`).
     var keyboardUp = false
     var replyFocused = false
-    /// INF-13746: of the fields `replyFocused` counts, a text box in the shown card's body, whose keyboard carries WebKit's
+    /// Of the fields `replyFocused` counts, a text box in the shown card's body, whose keyboard carries WebKit's
     /// form bar.
     var bodyTyping = false
-    /// INF-1208's direction C: the message box holds the keyboard's focus.
+    /// The message box holds the keyboard's focus.
     var composerFocused = false
-    /// INF-7417: the widget's message box asked for the message box, ready to type.
+    /// The widget's message box asked for the message box, ready to type.
     var focusComposer = false
-    /// INF-1208's direction C: a panel's own text field holds the keyboard's focus on a foldable's pages.
+    /// A panel's own text field holds the keyboard's focus on a foldable's pages.
     var panelFieldFocused = false
-    /// INF-1208's direction C: a text box in a panel's own card on Home holds the keyboard's focus, which places a
+    /// A text box in a panel's own card on Home holds the keyboard's focus, which places a
     /// foldable's pages as the message box does.
     var panelCardTyping = false
     /// The shown card's bring rows take Tab, the arrows, Space and Return (`PhoneCardBring.swift`), so the open Duo's
@@ -119,12 +119,12 @@ extension EnvironmentValues {
     /// A box's waiting photos hold the ring and take Tab, the arrows, Space and Return (`PhonePhotoChips`), so the open
     /// Duo's panel button and a bring card's rows step aside for them.
     var waitingPhotosTakeKeys = false
-    /// INF-3468, the captain: "hide pager and everything below the card (the main chat input etc) to make more space.
+    /// The person: "hide pager and everything below the card (the main chat input etc) to make more space.
     /// they come back when the keyboard gets collapsed". On every device, upright or on its side, while a text box in the
     /// shown card holds the keyboard, the pager and the message box with its last turn step aside for the card, a
-    /// computer's card or a panel's own card (INF-4350).
+    /// computer's card or a panel's own card.
     var composerAside: Bool { keyboardUp && (replyFocused || panelCardTyping) }
-    /// The captain's full-screen cards: Home on an upright iPhone column shows a card, so the pager stands in a pill
+    /// The person's full-screen cards: Home on an upright iPhone column shows a card, so the pager stands in a pill
     /// before the message box in one bottom row, and reading the card's words steps the chrome aside (`PhoneChrome`).
     var besideRow = false
     /// The chrome's rule, fed every scroll reading; only its outputs below are observed, so a reading that changes
@@ -175,7 +175,7 @@ extension EnvironmentValues {
     /// 8 points the card keeps above the screen's edge.
     var chromeSpan: CGFloat { rowHeight + bottomSafe - PhoneTheme.space2 }
 
-    /// The captain's scope for full-screen reading: a panel on Panels is one long page, so reading it steps the top
+    /// The person's scope for full-screen reading: a panel on Panels is one long page, so reading it steps the top
     /// bar aside by the same rule, with no row or foot of its own.
     @ObservationIgnored private var panelsRule = PhoneChrome()
     private(set) var panelsBarHidden = false
@@ -274,7 +274,7 @@ extension EnvironmentValues {
             if let self, !self.chromeHidden { self.chromeEndRoom = false }
         }
     }
-    /// The captain's Approve and build on comfortable Apple Pencil input: where the Pencil's move rule puts the message
+    /// The person's Approve and build on comfortable Apple Pencil input: where the Pencil's move rule puts the message
     /// box (`PhonePencilPlacement`), and when a touch last came down and whether it was the Pencil, so a field's focus
     /// knows what gave it. Held only while HeyGM runs.
     var pencil = PhonePencilPlacement()
@@ -287,10 +287,10 @@ extension EnvironmentValues {
         guard let lastTouch else { return false }
         return lastTouch.pencil && Date().timeIntervalSince(lastTouch.at) < 1
     }
-    /// INF-2820 piece 2: the project the phone is focused on, which every message and card reply says to the first
-    /// mate as a window's focus does; nil at All projects, which says nothing.
+    /// The project the phone is focused on, which every message and card reply says to the 
+    /// GM as a window's focus does; nil at All projects, which says nothing.
     var projectFocus: String?
-    /// The card a call with the first mate is about: the one the captain looks at now.
+    /// The card a call with the GM is about: the one the person looks at now.
     var cardInFront: String? { fields["visibleCardId"] }
     var fields: [String: String] {
         var fields: [String: String] = projectFocus.map { ["focusedProjectId": $0] } ?? [:]
@@ -305,9 +305,9 @@ extension EnvironmentValues {
     }
 }
 
-/// INF-1062, the captain's one-row bar: the places the strip in the top bar switches between, in its order.
+/// The person's one-row bar: the places the strip in the top bar switches between, in its order.
 /// Home holds the cards and the message box; Tasks, Activity and Panels run to the foot with nothing over them.
-/// INF-3830 piece 2, the captain's entry=tab: Panels is the fourth, shown only while the computer has panels to draw.
+/// The person's entry=tab: Panels is the fourth, shown only while the computer has panels to draw.
 enum PhoneTab: CaseIterable {
     case home, tasks, activity, panels
 
@@ -320,7 +320,7 @@ enum PhoneTab: CaseIterable {
         }
     }
     var identifier: String { "tab-\(self)" }
-    /// INF-1334, the captain's icons: a house for Home, a checklist for the tasks, and a pulse line for Activity,
+    /// The person's icons: a house for Home, a checklist for the tasks, and a pulse line for Activity,
     /// the shape of the app's own activity glyph.
     var symbol: String {
         switch self {
@@ -361,7 +361,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     @Environment(\.phoneTailscaleJoinOffer) private var tailscaleJoinOffer
     @Environment(\.phoneTailscaleJoinRing) private var tailscaleJoinRing
     @State private var selection = PhoneTab.home
-    /// INF-1590: whether the bar and the tab controller show the wide layout, which a rotation reaches once its
+    /// Whether the bar and the tab controller show the wide layout, which a rotation reaches once its
     /// animation has ended, and whether one into the wide layout already shows Home (see `PhoneResizeWatch`).
     @State private var wideBar = false
     @State private var homeAhead = false
@@ -377,9 +377,9 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         _panels = State(initialValue: PhonePanelsModel(session: session, context: context))
     }
 
-    /// INF-1208's direction A: the window's room decides, so an open iPhone Duo gets the iPad's sidebar (`PhoneLayout`).
+    /// The window's room decides, so an open iPhone Duo gets the iPad's sidebar (`PhoneLayout`).
     private var wide: Bool { PhoneLayout.wide(horizontal: horizontalSize, vertical: verticalSize, size: viewport) }
-    /// INF-1208's direction A: on an open iPhone Duo the sidebar reaches the fold (`PhoneLayout.sidebarWidth`).
+    /// On an open iPhone Duo the sidebar reaches the fold (`PhoneLayout.sidebarWidth`).
     private var sidebarWidth: CGFloat { PhoneLayout.sidebarWidth(width: viewport.width, folds: folds) }
     /// The window's division regions in the workspace's space, read from iOS 27.1, that Split at the fold lets the layout
     /// heed; none before iOS 27.1, and none while the switch is off, so an open Duo then lays out as an iPad does.
@@ -392,11 +392,11 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     }
     /// The workspace's size, keyboard left out, from the same reading as its folds so the two never disagree.
     private var viewport: CGSize { window.size }
-    /// INF-1208's direction C: the workspace's size and the folds in its space, every one and the active ones alone, and
+    /// The workspace's size and the folds in its space, every one and the active ones alone, and
     /// Home's own (`phoneReadsRoom`).
     @State private var window = PhoneLayout.Room()
     @State private var room = PhoneLayout.Room()
-    /// INF-1208's direction C: the sidebar beside Home, or a panel above or below a fold that runs across the window.
+    /// The sidebar beside Home, or a panel above or below a fold that runs across the window.
     private var pages: PhoneLayout.Pages {
         PhoneLayout.pages(wide: wide, sidebar: sidebarWidth, horizontal: horizontalSize, vertical: verticalSize,
                           window: heeded(window), home: heeded(room),
@@ -406,11 +406,11 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     }
     /// Whether a panel shows beside Home, so the strip leaves the bar and Home is always shown.
     private var paged: Bool { pages != .column }
-    /// INF-1208's direction C: on a foldable's page a record opens in the panel's place; an iPad keeps its sheet.
+    /// On a foldable's page a record opens in the panel's place; an iPad keeps its sheet.
     private var recordInPlace: Bool { PhoneLayout.recordInPlace(pages, width: viewport.width, folds: folds) }
-    /// The captain's "Yes, move it under the side panel": the message box at the foot of the sidebar's page like a book.
+    /// The person's "Yes, move it under the side panel": the message box at the foot of the sidebar's page like a book.
     private var composerUnderPanel: Bool { PhoneLayout.composerUnderPanel(pages, width: viewport.width, folds: folds) }
-    /// The captain's Maximize card: the shown card takes Home's room while the panel and the message box step aside.
+    /// The person's Maximize card: the shown card takes Home's room while the panel and the message box step aside.
     private var maximized: Bool {
         PhoneLayout.maximized(pages, chosen: appearance?.cardMaximized ?? false, cardShown: messageContext.cardShown)
     }
@@ -438,7 +438,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             && !messageContext.keyboardUp && !composerSeparate
     }
     private var composerSeparate: Bool { composerUnderPanel && !panelsFolded }
-    /// The captain's full-screen cards: a card on Home's one column, an iPhone's upright or on its side or a narrow iPad
+    /// The person's full-screen cards: a card on Home's one column, an iPhone's upright or on its side or a narrow iPad
     /// window's, takes the pager beside the message box and lets reading step the chrome aside. A wide window, a Duo,
     /// the Pencil's message box at the top and a maximized card keep their own layouts.
     private var besideRow: Bool {
@@ -451,14 +451,14 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     private var barStepsAside: Bool {
         (shown == .home && messageContext.chromeBarHidden) || (shown == .panels && messageContext.panelsBarHidden)
     }
-    /// INF-13746, INF-6926: on an iPhone on its side the keyboard and WebKit's form bar above it leave about 23 points
+    /// On an iPhone on its side the keyboard and WebKit's form bar above it leave about 23 points
     /// under the bar; keeping 8 of them under the card left a text box in its body, or in a panel's own card, less room
     /// than the line its words type on, which was cut at the card's foot. A card's reply has no form bar, has about 83
     /// points there and keeps the 8.
     private var cardReachesKeyboard: Bool {
         (messageContext.bodyTyping || messageContext.panelCardTyping) && phoneOnItsSide(verticalSize)
     }
-    /// The captain's Approve and build on comfortable Apple Pencil input: with a Pencil in hand and the switch on, the
+    /// The person's Approve and build on comfortable Apple Pencil input: with a Pencil in hand and the switch on, the
     /// message box stands at the top of Home's column, upright or beside the sidebar. A window with a fold, a Duo's, keeps
     /// today's placement.
     private var composerOnTop: Bool {
@@ -483,7 +483,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         offersPanelToggle && canTakeWorkspaceKeys
     }
     private var takesTailscaleOfferKeys: Bool {
-        tailscaleJoinOffer != nil && canTakeWorkspaceKeys && !(shown == .home && !messageContext.cardShown && messageContext.crewBrowsing)
+        tailscaleJoinOffer != nil && canTakeWorkspaceKeys && !(shown == .home && !messageContext.cardShown && messageContext.studioBrowsing)
     }
     private var takesWorkspaceKeys: Bool {
         takesPanelKeys || takesTailscaleOfferKeys
@@ -510,16 +510,16 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     }
 
     private var workspaceTabs: some View {
-        // INF-1062: the system tab controller holds the tabs with its own bar hidden; the strip in the top bar is the one control.
+        // The system tab controller holds the tabs with its own bar hidden; the strip in the top bar is the one control.
         // With its bar hidden the controller has no press of its own, so it never writes the selection: a write from it
-        // could only repeat the strip or put back the tab it showed before a press (INF-1649 review R9: a Tasks press
+        // could only repeat the strip or put back the tab it showed before a press (an earlier task review R9: a Tasks press
         // right after launch, while Home's card was still loading, stayed on Home), as a second strip could.
         TabView(selection: Binding(get: { shown }, set: { _ in })) {
             tab(.home) { home }
-            // INF-944 item 6: Activity is the last tab.
-            // INF-2764: the Tasks list kept while another tab shows reads nothing until it shows again.
+            // Activity is the last tab.
+            // The Tasks list kept while another tab shows reads nothing until it shows again.
             if let tasks { tab(.tasks) { noticed(tasks.background(PhoneTheme.background)).environment(\.phoneTasksShown, shown == .tasks)
-                // INF-1208's direction C: with records in the panel's place, the sidebar's list opens them.
+                // With records in the panel's place, the sidebar's list opens them.
                 .environment(\.phoneTasksTakesPoints, !recordInPlace) } }
             tab(.activity) { noticed(activity.background(PhoneTheme.background).accessibilityIdentifier("activity-list")) }
             if panels.available { tab(.panels) { noticed(PhonePanelsColumn(model: panels).background(PhoneTheme.background)) } }
@@ -541,7 +541,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                     .accessibilityIdentifier("toggle-phone-panels")
                 }
             }
-            // INF-1062: the strip sits in the bar's middle; the wide layout shows the stage beside its sidebar and needs none.
+            // The strip sits in the bar's middle; the wide layout shows the stage beside its sidebar and needs none.
             if !wideBar {
                 ToolbarItem(placement: .principal) {
                     PhoneTabStrip(tabs: tabs, selection: $selection)
@@ -557,8 +557,8 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             }
         }
         .toolbarVisibility(barStepsAside ? .hidden : .automatic, for: .navigationBar)
-        // The panel toggle runs when a card replaces the crew scene, and on Home with no card the Tailscale offer's
-        // keys step aside while `messageContext.crewBrowsing` holds them, so the two responders never own the keys together.
+        // The panel toggle runs when a card replaces the studio scene, and on Home with no card the Tailscale offer's
+        // keys step aside while `messageContext.studioBrowsing` holds them, so the two responders never own the keys together.
         .background {
             PhoneBrowsingKeys(active: takesWorkspaceKeys, returnOpens: true, keys: [.next, .open, .stop],
                               yieldsToPresentations: true, yieldsToTextInput: true) { key in
@@ -604,7 +604,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         let _ = PhoneDraws.drew("workspace")
         workspaceTabs
         .modifier(PhoneNoticesLeave(session: session, voiceOver: voiceOver))
-        // INF-2095: the isolated phone gate's menu tap probe, in a simulator build with its switch only.
+        // The isolated phone gate's menu tap probe, in a simulator build with its switch only.
         .overlay(alignment: .topLeading) {
             if let probe = PhoneMenuTapProbe.shared { PhoneMenuTapProbeReading(probe: probe).id(probe.redraws) }
         }
@@ -658,7 +658,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             guard point != nil, tasks != nil else { return }
             if paged { rail = .tasks; restoreCard() } else { selection = .tasks }
         }
-        // INF-7417: a widget's tap on a working task, its message box or anywhere else.
+        // A widget's tap on a working task, its message box or anywhere else.
         .onChange(of: glanceOpening, initial: true) { _, opening in
             guard let opening else { return }
             opening.taken()
@@ -668,14 +668,14 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             case .home: selection = .home
             }
         }
-        // INF-4794: a card push's tap opens its card on Home, as the pill's tap does.
+        // A card push's tap opens its card on Home, as the pill's tap does.
         .onChange(of: session.pushOpens) { _, _ in selection = .home }
         .onChange(of: messageContext.pastCard) { _, id in
             guard let id else { return }
             messageContext.pastCard = nil
             selection = .home; session.showCardID = id
         }
-        // INF-1524: a card's task key opens its record on Tasks, or in the sidebar beside the stage.
+        // A card's task key opens its record on Tasks, or in the sidebar beside the stage.
         .onChange(of: messageContext.openTask) { _, key in
             guard key != nil, tasks != nil else { return }
             if paged { rail = .tasks; restoreCard() } else { selection = .tasks }
@@ -706,7 +706,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             if !enabled { messageContext.replyTucked = false }
         }
         .background(alignment: .top) {
-            // INF-1590: Home brought in for a turn into landscape is laid out at the new size while the window is still
+            // Home brought in for a turn into landscape is laid out at the new size while the window is still
             // upright, so this fill reaches past the workspace's foot and the root's system white never shows.
             PhoneTheme.background.frame(height: max(viewport.width, viewport.height)).ignoresSafeArea().allowsHitTesting(false)
         }
@@ -735,7 +735,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         if openDuo && panelsFolded { appearance?.duoPanelsShown = true }
     }
 
-    /// INF-1590: the strip, and a tab other than Home, follow the layout once a rotation has ended, and on the main
+    /// The strip, and a tab other than Home, follow the layout once a rotation has ended, and on the main
     /// queue's next turn when no rotation runs.
     private func settle(_ wide: Bool) {
         if resizing.running > 0 {
@@ -746,7 +746,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     }
 
     /// Each tab keeps its own state while another is shown, so a draft, a scroll position and a search survive a change
-    /// of tab (INF-209), and the tab controller takes a tab that is away out of the view hierarchy, so nothing in it is
+    /// of tab, and the tab controller takes a tab that is away out of the view hierarchy, so nothing in it is
     /// drawn, pressable or read. The reach line sits under the bar on every tab.
     private func tab(_ tab: PhoneTab, @ViewBuilder content: () -> some View) -> some View {
         content()
@@ -755,19 +755,19 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                 if !(barStepsAside && shown == tab) { VStack(spacing: 0) {
                     if session.call.on && callCovered { PhoneCallChip(call: session.call).padding(.bottom, PhoneTheme.space2) }
                     reachLine(tab)
-                    // INF-2820 piece 2: the focused project's row, under the reach line, across the sidebar and the stage.
+                    // The focused project's row, under the reach line, across the sidebar and the stage.
                     PhoneFocusRow(session: session).background(tab == .home ? .clear : PhoneTheme.background)
                 } }
             }
-            // INF-1208's direction C: the tab controller asks the shown tab about the bar, so each tab asks for one row.
+            // The tab controller asks the shown tab about the bar, so each tab asks for one row.
             .phoneOneRowBar()
             .toolbar(.hidden, for: .tabBar)
             .tag(tab)
     }
 
-    /// INF-1062: Home is the stage and, under it in the same column, the last turn and the message box; on a landscape
-    /// iPad the sidebar stands beside both. One place in the tree for either layout keeps one draft (INF-209).
-    /// INF-3462: the crew scene is Home's bottom layer, drawn across the window, with all of this over it.
+    /// Home is the stage and, under it in the same column, the last turn and the message box; on a landscape
+    /// iPad the sidebar stands beside both. One place in the tree for either layout keeps one draft.
+    /// The studio scene is Home's bottom layer, drawn across the window, with all of this over it.
     private var home: some View {
         PhoneCards(session: session, sharedFoot: sharedFoot || besideRow) { stage, pager in
             homePages(stage: stage, pager: pager)
@@ -775,9 +775,9 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     }
 
     private func homePages(stage: some View, pager: some View) -> some View {
-        // INF-1208's direction C: one layout for every pose, so each part keeps its place in the tree as the window
+        // One layout for every pose, so each part keeps its place in the tree as the window
         // turns or folds (`PhonePagesLayout`).
-        // INF-4838: the workspace's one reading of Home's room feeds the layout, which keeps the card and the message box
+        // The workspace's one reading of Home's room feeds the layout, which keeps the card and the message box
         // off the fold by arithmetic as it places them.
         PhonePagesLayout(pages: pages, composerUnderPanel: composerUnderPanel, composerOnTop: composerOnTop, maximized: maximized,
                          folds: heeded(room).folds, panelsFolded: panelsFolded, openDuo: openDuo,
@@ -794,7 +794,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                         .layoutValue(key: PhonePagesRole.self, value: .divider)
                 }
             }
-            // INF-1208's direction A: on an open iPhone Duo the layout keeps the card to one side of its fold, unless it
+            // On an open iPhone Duo the layout keeps the card to one side of its fold, unless it
             // is maximized across both pages.
             noticed(stage.frame(maxWidth: .infinity, maxHeight: .infinity), home: true)
                 // One element, so its waiting leaves the cards beside the shown one out of accessibility (`phoneWaits`).
@@ -811,7 +811,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                     .accessibilityIdentifier(messageContext.composerAside ? "phone-composer-aside" : "phone-composer")
                     .padding(.horizontal, PhoneTheme.space4)
                     .padding(.bottom, PhoneTheme.space2)
-                    // INF-2568 and INF-3468, the captain: "hide pager and everything below the card (the main chat
+                    // The person: "hide pager and everything below the card (the main chat
                     // input etc) to make more space". While a text box in a card holds the keyboard, the message box,
                     // the last turn and its notes step aside, kept in place so the draft stays, and the card keeps
                     // the message box's 8 points above the keyboard, except where a body's box or a panel's card reaches it.
@@ -819,7 +819,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                     .opacity(messageContext.composerAside ? 0 : 1).allowsHitTesting(!messageContext.composerAside)
                     .accessibilityHidden(messageContext.composerAside)
                     .padding(.bottom, messageContext.composerAside && !cardReachesKeyboard ? PhoneTheme.space2 : 0)
-                    // INF-1208's direction A: the layout keeps the message box to the card's side of the fold.
+                    // The layout keeps the message box to the card's side of the fold.
                     // Under a maximized card the message box waits hidden, its draft kept, as the Mac's main message does.
                     .phoneWaits(pages.homeWaits || maximized)
                     // The bottom row's height, which the card's end zone rides over.
@@ -842,14 +842,14 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                 messageContext.homeTopChanged(insets.top, windowTop: phoneWindowTop())
             }
             .phoneSceneBackdrop().background(PhoneTheme.background)
-            // INF-1208's direction C: the crew scene's Open task brings the record to the Tasks panel's place too.
+            // The studio scene's Open task brings the record to the Tasks panel's place too.
             .environment(\.phoneRecordInPlace, recordInPlace)
     }
 
-    /// INF-1062, the captain's pick: the computer's name left the bar, so one line under it on every tab says the reach
-    /// with its time while the computer is not in reach, and nothing while it is. INF-589 item 11: said once.
-    /// INF-3462: on Home the line stands bare over the crew scene, so no band of its own cuts the scene straight.
-    /// INF-2820 piece 1: a press on the line opens Settings at Your computer, so leaving, forgetting or taking over stays
+    /// The person's pick: the computer's name left the bar, so one line under it on every tab says the reach
+    /// with its time while the computer is not in reach, and nothing while it is. Said once.
+    /// On Home the line stands bare over the studio scene, so no band of its own cuts the scene straight.
+    /// A press on the line opens Settings at Your computer, so leaving, forgetting or taking over stays
     /// one press away while it shows. It takes a tap rather than becoming a Button, which would fold its words into one
     /// label; Command-I reaches the same page from a keyboard.
     /// The sample says so on the same line, on every tab, with Leave the sample beside it, so leaving is one press.
@@ -887,10 +887,10 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             .accessibilityIdentifier("leave-sample")
     }
 
-    /// INF-589 item 6, placed by item 16: the pill sits at the top of what it is over, under the bar and beside the sidebar.
+    /// Placed by item 16: the pill sits at the top of what it is over, under the bar and beside the sidebar.
     /// An iPhone on its side gives the card that height, so it shows no pill: a new card's waits until it is upright, and a
     /// change taken back says why on its place's own line instead (`ReadOnlySession.takenBack`), until the pill shows it upright.
-    /// INF-1524, the captain's pick: on Home a new card is counted beside the pager instead, so only a reply's pill shows there.
+    /// The person's pick: on Home a new card is counted beside the pager instead, so only a reply's pill shows there.
     private func noticed(_ content: some View, home: Bool = false) -> some View {
         content.modifier(PhoneNoticed(session: session, messageContext: messageContext, home: home) { selection = .home })
     }
@@ -899,8 +899,8 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         PhoneActivityFeed(session: session, openTask: tasks == nil ? nil : { messageContext.openTask = $0 })
     }
 
-    // INF-589 item 16: Tasks and Activity as a segmented pair at the sidebar's top, each scrolling alone.
-    // INF-944 item 6: in the tabs' order, opening on Tasks.
+    // Tasks and Activity as a segmented pair at the sidebar's top, each scrolling alone.
+    // In the tabs' order, opening on Tasks.
     private var sidebar: some View {
         VStack(spacing: 0) {
             if (tasks != nil || panels.available) && !(rail == .tasks && messageContext.recordInPlace) {
@@ -908,7 +908,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                 PhoneSegmentedControl(name: PhoneMessages.phoneWorkspaceShow(), choices: rails.map(\.title),
                                       selected: rails.firstIndex(of: rail)) { rail = rails[$0] }
                     .padding([.horizontal, .top], PhoneTheme.space4).padding(.bottom, PhoneTheme.space2)
-                    // INF-1208's direction C: a page wider than the reading column keeps the picker over its lists.
+                    // A page wider than the reading column keeps the picker over its lists.
                     .frame(maxWidth: PhoneColumn.width)
                     .accessibilityIdentifier("sidebar-picker")
             }
@@ -936,7 +936,7 @@ private struct PhoneNoticesLeave: ViewModifier {
             if session.notice == notice { session.notice = nil }
         }
         .task(id: session.changeNotice) {
-            // INF-2553: the words about a taken-back change stay long enough to read, then leave on their own.
+            // The words about a taken-back change stay long enough to read, then leave on their own.
             guard let change = session.changeNotice, !voiceOver else { return }
             try? await Task.sleep(for: .seconds(8))
             if session.changeNotice == change { session.changeNotice = nil }
@@ -955,8 +955,8 @@ private struct PhoneNoticed: ViewModifier {
     func body(content: Content) -> some View {
         content.overlay(alignment: .top) {
             ZStack {
-                // INF-2553: a change shown at the tap that the computer refused or could not confirm says why here,
-                // in front of any other notice, since it is about what the captain just did.
+                // A change shown at the tap that the computer refused or could not confirm says why here,
+                // in front of any other notice, since it is about what the person just did.
                 if let change = session.changeNotice, !phoneOnItsSide(verticalSize) {
                     PhoneChangePill(notice: change) { if session.changeNotice == change { session.changeNotice = nil } }
                     .task(id: change.id) { session.noticeShown(change) }
@@ -1026,14 +1026,14 @@ private struct PhoneCardMenus: ViewModifier {
     }
 }
 
-/// INF-1590: how many of the window's size changes, such as rotations, are still animating, and what runs once the
+/// How many of the window's size changes, such as rotations, are still animating, and what runs once the
 /// last has ended. A plain class, so a change draws nothing.
 @MainActor final class PhoneResizing {
     var running = 0
     var ended: () -> Void = {}
 }
 
-/// INF-1590: a rotation lays the window out inside UIKit's animation. Views that left or entered the window while it
+/// A rotation lays the window out inside UIKit's animation. Views that left or entered the window while it
 /// ran, such as the strip and the tab the tab controller left, at times left one of its animations started and never
 /// stopped, so XCTest's wait for the app to settle never ended. Home, put back once a rotation into landscape had ended,
 /// came back short by a keyboard inset it took while out of the window. So this view controller, with no view of its
@@ -1070,15 +1070,15 @@ private struct PhoneResizeWatch: UIViewControllerRepresentable {
     }
 }
 
-/// INF-1062, the captain's one-row bar: Home, Tasks and Activity in the bar's middle. INF-1328: the captain chose
+/// The person's one-row bar: Home, Tasks and Activity in the bar's middle. the person chose
 /// Apple's segmented control, so iOS 26 draws it on glass with the system's own lit tab and no unread dot; the notice
-/// pill and the stage's next chevron still mark an unread card. INF-1334: each tab is an icon, and VoiceOver reads its
+/// pill and the stage's next chevron still mark an unread card. Each tab is an icon, and VoiceOver reads its
 /// name in a tab bar. The icons keep the bar's own size at every type setting, as the system's bars do.
 struct PhoneTabStrip: View {
     let tabs: [PhoneTab]
     @Binding var selection: PhoneTab
 
-    /// INF-1517, the captain's Round: the system's control lights a tab (W - 8) / n - 5.3 points wide and 40 tall in a
+    /// The person's Round: the system's control lights a tab (W - 8) / n - 5.3 points wide and 40 tall in a
     /// strip W wide, measured on an iOS 27 simulator, so this width makes the lit tab a 40-point circle.
     private var roundWidth: CGFloat { CGFloat(tabs.count) * (40 + 16.0 / 3) + 8 }
 
@@ -1139,7 +1139,7 @@ private struct PhoneNoticePill: View {
     }
 }
 
-/// INF-2553: why a change shown at the tap was taken back, in the notice pill's place and surface. A tap or a swipe
+/// Why a change shown at the tap was taken back, in the notice pill's place and surface. A tap or a swipe
 /// dismisses it.
 private struct PhoneChangePill: View {
     let notice: PhoneChangeNotice
@@ -1159,7 +1159,7 @@ private struct PhoneChangePill: View {
     }
 }
 
-/// INF-944 item 4: the pill floats over content under the bar, so on iOS 26 it is glass, as the bar is.
+/// The pill floats over content under the bar, so on iOS 26 it is glass, as the bar is.
 private struct PhoneNoticeSurface: ViewModifier {
     @ViewBuilder func body(content: Content) -> some View {
         if #available(iOS 26, *) { content.glassEffect(.regular.interactive(), in: Capsule()) } else {
@@ -1182,11 +1182,11 @@ struct PhoneActivityFeed: View {
     }
 }
 
-/// INF-1845, the captain's plan B: Activity as the Mac's panel draws it, with the Mac's own words. The newest line is
+/// The person's plan B: Activity as the Mac's panel draws it, with the Mac's own words. The newest line is
 /// at the bottom, and each line is one row: its dot, its key inside the words, the words cut with "…", and its age.
 /// The list opens at its newest line and follows each new one while the reader is at the bottom, as a chat does; once
-/// they scroll up it stays where they read until they come back down. A tap on a line shows the Mac's line summary
-/// (INF-1761); a tap on its key opens the task's record, as a click on a key does on the Mac.
+/// they scroll up it stays where they read until they come back down. A tap on a line shows the Mac's line summary;
+/// a tap on its key opens the task's record, as a click on a key does on the Mac.
 struct PhoneActivity: View {
     let lines: [ActivityLine]
     var board: PhoneBoard?
@@ -1281,13 +1281,13 @@ struct PhoneActivity: View {
         case "ok": PhoneTheme.accent
         case "warn": PhoneTheme.warning
         case "danger": PhoneTheme.danger
-        case "you": PhoneTheme.captain
+        case "you": PhoneTheme.person
         default: PhoneTheme.muted
         }
     }
 }
 
-/// INF-1845: the Mac's Activity line summary (INF-1761) on the phone, for the line a tap chose: its key, dot and exact
+/// The Mac's Activity line summary on the phone, for the line a tap chose: its key, dot and exact
 /// time, its whole words, and the task and project it is about. Recorded words, not a second task summary.
 private struct PhoneActivitySummary: View {
     let line: ActivityLine

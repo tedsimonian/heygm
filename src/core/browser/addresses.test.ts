@@ -81,7 +81,7 @@ describe("public addresses", () => {
     expect(literalAddress(new URL("http://2130706433/").hostname)).toBe("127.0.0.1");
   });
 
-  // INF-3116: a refusal names each answer's kind, so a crewmate on a VPN
+  // A refusal names each answer's kind, so a helper on a VPN
   // reads that its site is on a private network, not on this computer.
   it("names each address's kind: this computer, a private network, or reserved", () => {
     const kinds = (addresses: string[]): string[] => addresses.map(addressKind);
@@ -114,7 +114,7 @@ describe("public addresses", () => {
     ).toEqual(["reserved", "reserved", "reserved", "reserved", "reserved", "reserved"]);
   });
 
-  // INF-9453, part 3: Azure's 168.63.129.16 is on the never-reach list and
+  // Azure's 168.63.129.16 is on the never-reach list and
   // must not be classified public in any form.
   it("refuses Azure's 168.63.129.16 and its IPv4-mapped and NAT64 forms", () => {
     for (const address of [
@@ -130,7 +130,7 @@ describe("public addresses", () => {
     }
   });
 
-  // INF-9453, part 3 (formal verification): no address on the never-reach list
+  // Part 3 (formal verification): no address on the never-reach list
   // is classified public.
   it("never classifies any never-reach address as public across seeded IPv4, mapped, NAT64 and IPv6 cases", () => {
     const seed = 0x5e3d9453;

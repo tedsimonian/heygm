@@ -59,7 +59,7 @@ test("rows on a computer that runs work check there, show what the check found, 
     await userEvent.keyboard("{Escape}");
   }
 
-  bridge.push("inf:keyboard:command", { command: "models.check" });
+  bridge.push("gm:keyboard:command", { command: "models.check" });
   await expect
     .poll(() => sentTo(bridge).slice(3))
     .toEqual([

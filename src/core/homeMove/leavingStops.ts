@@ -1,12 +1,12 @@
 import { mkdir, readdir, rename } from "node:fs/promises";
 import { join } from "node:path";
 import { placedTaskIdSchema } from "@shared/workIdentity";
-import { FolderBusyError, lockFolder } from "../helper/lock";
 import { handOverStops, holdsStops, stopsFile } from "../tasks/taskStops";
+import { FolderBusyError, lockFolder } from "../workMode/lock";
 
 /**
- * The computer a first mate moved away from keeps the stops and keeps its
- * tasks registered there (docs/leftover-programs.md, "A first mate's move"),
+ * The computer a GM moved away from keeps the stops and keeps its
+ * tasks registered there (docs/leftover-programs.md, "A GM's move"),
  * which a move never carries (`crossesInMove`): once the record went aside,
  * each task's file there goes to that task's folder in this computer's work,
  * after any stops that folder holds. The new home finds the folder at its
@@ -23,16 +23,16 @@ export async function takeStopsLeftHere(
   workDir: string,
   log: (line: string) => void,
 ): Promise<string[]> {
-  const crewmates = join(aside, "crewmates");
+  const helpers = join(aside, "helpers");
   let names: string[];
   try {
-    names = await readdir(crewmates);
+    names = await readdir(helpers);
   } catch {
     return [];
   }
   const left: string[] = [];
   for (const name of names)
-    if (placedTaskIdSchema.safeParse(name).success && (await holdsStops(join(crewmates, name))))
+    if (placedTaskIdSchema.safeParse(name).success && (await holdsStops(join(helpers, name))))
       left.push(name);
   if (!left.length) return [];
   let release: () => void;
@@ -49,7 +49,7 @@ export async function takeStopsLeftHere(
   const taken: string[] = [];
   try {
     for (const task of left) {
-      const from = join(crewmates, task);
+      const from = join(helpers, task);
       const to = join(workDir, "tasks", task);
       try {
         if (await holdsStops(to)) handOverStops(from, to);

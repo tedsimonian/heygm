@@ -7,9 +7,9 @@ import { PNG_BYTES_PER_PIXEL, unfilteredRows } from "../pngRows";
 import type { SessionImage } from "../session/session";
 
 /**
- * The files `generate_image` reads and writes on the crewmate's own computer
+ * The files `generate_image` reads and writes on the helper's own computer
  * (docs/image-generation.md): a reference picture is read, and the made
- * picture written, only inside the crewmate's working copy or task folder,
+ * picture written, only inside the helper's working copy or task folder,
  * and the picture never replaces a file.
  */
 
@@ -23,8 +23,8 @@ export function overReferenceBound(bytes: number): boolean {
   return bytes > MAX_REFERENCE_MB * 1024 * 1024;
 }
 
-/** Why a path was refused, in fixed words the crewmate reads. */
-// i18n-exempt: served to a crewmate model
+/** Why a path was refused, in fixed words the helper reads. */
+// i18n-exempt: served to a helper model
 export const PATH_WORDS = {
   outside: "is outside your working copy and task folder",
   exists: "already exists; name a new file",
@@ -62,7 +62,7 @@ async function realRoots(roots: readonly string[]): Promise<string[]> {
   return Promise.all(roots.map((root) => realpath(root).catch(() => resolve(root))));
 }
 
-/** A path the crewmate named, resolved from its working copy, or why it is refused. */
+/** A path the helper named, resolved from its working copy, or why it is refused. */
 export async function placeOf(
   named: string,
   cwd: string,

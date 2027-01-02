@@ -1,6 +1,6 @@
 import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { STOPPED_RUN_WAIT_MS } from "@core/helper/lock";
+import { STOPPED_RUN_WAIT_MS } from "@core/workMode/lock";
 import { settingFrom } from "@shared/envSettings";
 import { app } from "electron";
 import { hostPlatform } from "../core/platform";

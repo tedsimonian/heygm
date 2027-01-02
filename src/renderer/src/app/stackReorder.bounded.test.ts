@@ -5,7 +5,7 @@ import { reconcileStack, shownEntry } from "./stack";
 import { useShellStore } from "./store";
 import { card, DECIDE, LISTS_OPEN, resetShell } from "./storeTestKit";
 
-// The approved plan for the captain's ask (INF-11095): a task priority change
+// The approved plan for the person's ask: a task priority change
 // re-sorts the stack the core sends "without moving the card on screen". The
 // rule: a push that only reorders the stack never changes the shown card.
 // A bounded check: every stack of one to five cards, every card shown, and

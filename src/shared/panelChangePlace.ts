@@ -3,10 +3,10 @@ import { isPanelChange, type PanelChangeName } from "./panelChanges";
 /**
  * Where a setting a panel may be granted lives, the place its catalog line's
  * own change request has in the contract (docs/ui-plugins.md, "Changing
- * settings"): `shared` lives with the first mate and every device may change
+ * settings"): `shared` lives with the GM and every device may change
  * it (the request's `reach: "views"`); `window` is each computer's own
  * window's (`WINDOW_CHANNELS`), changed in the window of the computer the
- * press came from; `home` stays with the first mate's computer, refused from
+ * press came from; `home` stays with the GM's computer, refused from
  * every other device. A name no panel may be granted is `home`, so nothing
  * reaches it from elsewhere.
  */
@@ -36,12 +36,12 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "integration-settings": "shared",
   "integration-check": "shared",
   dictation: "window",
-  "firstmate-model": "shared",
-  "firstmate-account": "shared",
-  "crew-slots": "shared",
-  "crew-speed": "shared",
-  "crew-reasoning": "shared",
-  "crew-slots-reset": "shared",
+  "gm-model": "shared",
+  "gm-account": "shared",
+  "studio-slots": "shared",
+  "studio-speed": "shared",
+  "studio-reasoning": "shared",
+  "studio-slots-reset": "shared",
   "model-pins": "shared",
   "decision-model": "shared",
   "live-voice-style": "shared",
@@ -62,9 +62,9 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "personal-resources": "shared",
   "window-wash": "window",
   "window-size": "window",
-  "crew-model-names": "window",
-  "crew-labels": "window",
-  "crew-grouping": "window",
+  "studio-model-names": "window",
+  "studio-labels": "window",
+  "studio-grouping": "window",
   "side-by-side-views": "window",
   "card-view": "window",
   "ambient-music": "window",

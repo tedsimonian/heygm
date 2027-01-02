@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import com.heygm.kit.PhoneLook as LookChoice
-import com.heygm.kit.PhoneCrewGrouping
+import com.heygm.kit.PhoneStudioGrouping
 import com.heygm.kit.PhoneOwnTheme
 import com.heygm.kit.PhoneOwnThemes
 import com.heygm.kit.PhoneSaved
@@ -17,8 +17,8 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
-/** This phone's own Group crew animation (`PhoneAppearance.crewGrouping`) for the crew stage; null while it has none. */
-val LocalCrewGrouping = staticCompositionLocalOf<String?> { null }
+/** This phone's own Group studio animation (`PhoneAppearance.studioGrouping`) for the studio stage; null while it has none. */
+val LocalStudioGrouping = staticCompositionLocalOf<String?> { null }
 
 /** The app's own preferences file, where the phone keeps what it never sends to the computer. */
 class PreferencesSaved(context: Context) : PhoneSaved {
@@ -49,22 +49,22 @@ class PhoneAppearance(private val saved: PhoneSaved) {
         PhoneSwipeToDecide.save(on, saved)
     }
 
-    private val _crewGrouping = MutableStateFlow(PhoneCrewGrouping.saved(saved))
+    private val _studioGrouping = MutableStateFlow(PhoneStudioGrouping.saved(saved))
     /**
-     * Group crew animation (docs/android.md, "Grouping the crew"), kept on this phone alone; null until this phone
+     * Group studio animation (docs/android.md, "Grouping the studio"), kept on this phone alone; null until this phone
      * chooses or first hears the computer's own choice.
      */
-    val crewGrouping: StateFlow<String?> = _crewGrouping.asStateFlow()
+    val studioGrouping: StateFlow<String?> = _studioGrouping.asStateFlow()
 
-    fun crewGrouping(grouping: String) {
-        if (grouping !in PhoneCrewGrouping.choices) return
-        _crewGrouping.value = grouping
-        PhoneCrewGrouping.save(grouping, saved)
+    fun studioGrouping(grouping: String) {
+        if (grouping !in PhoneStudioGrouping.choices) return
+        _studioGrouping.value = grouping
+        PhoneStudioGrouping.save(grouping, saved)
     }
 
-    /** A computer's own crew grouping was heard: a phone that has not chosen starts from it, once, and keeps it. */
-    fun heardCrewGrouping(grouping: String?) {
-        if (_crewGrouping.value == null) PhoneCrewGrouping.seed(grouping, saved)?.let { _crewGrouping.value = it }
+    /** A computer's own studio grouping was heard: a phone that has not chosen starts from it, once, and keeps it. */
+    fun heardStudioGrouping(grouping: String?) {
+        if (_studioGrouping.value == null) PhoneStudioGrouping.seed(grouping, saved)?.let { _studioGrouping.value = it }
     }
 
     fun choose(look: LookChoice) {

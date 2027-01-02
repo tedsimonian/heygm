@@ -3,7 +3,7 @@ import Foundation
 @_exported import HeyGMGlance
 import Security
 
-/// INF-4794: what the app and its notification part share to open each card push (docs/ios.md, "Card pushes"),
+/// What the app and its notification part share to open each card push (docs/ios.md, "Card pushes"),
 /// kept apart from the rest of the phone's code so the notification part stays small under iOS's memory limit for it.
 
 /// Which of Apple's push services this build's push address belongs to.
@@ -11,7 +11,7 @@ public enum PhonePushEnvironment: String, Codable, Sendable {
     case production, development
 }
 
-/// INF-5265: one kept computer's sealing key, named for the notification part. Each computer seals for this phone
+/// One kept computer's sealing key, named for the notification part. Each computer seals for this phone
 /// under its own key, so the key that opens a push names the computer it came from.
 public struct PhonePushComputer: Codable, Equatable, Sendable {
     /// The computer's pin, which names it in the phone's saved list and on each notification it opens.
@@ -20,14 +20,14 @@ public struct PhonePushComputer: Codable, Equatable, Sendable {
     public var name: String
     /// 32 random bytes in base64url, for AES-256-GCM.
     public var key: String
-    /// INF-5275: the grant the last letter the relay took for this computer carried, so the phone writes one again only
+    /// The grant the last letter the relay took for this computer carried, so the phone writes one again only
     /// once it holds another grant (docs/phone-push.md, "Letters").
     public var lettered: String?
 
     public init(pin: String, name: String, key: String) { self.pin = pin; self.name = name; self.key = key }
 }
 
-/// INF-5275: a stop letter for a forgotten computer, kept until the relay answers it: the box and sealed letter, made
+/// A stop letter for a forgotten computer, kept until the relay answers it: the box and sealed letter, made
 /// while its key was still kept, and the push address, service and grant the relay checks it with.
 public struct PhonePushStop: Codable, Equatable, Sendable {
     public var box: String
@@ -49,10 +49,10 @@ public struct PhonePushHeld: Codable, Equatable, Sendable {
     /// computer. Once it keeps one per computer, this key belongs to no computer, so an older build that reads it hands
     /// a key no computer seals with.
     public var key: String
-    /// INF-5265: each kept computer's own key, or none in a record kept before; the app fills it once it reads its
+    /// Each kept computer's own key, or none in a record kept before; the app fills it once it reads its
     /// saved computers (`PhonePushes.kept`).
     public var computers: [PhonePushComputer]?
-    /// INF-5265: the computer the notifications shown before the phone kept a key per computer came from, which name
+    /// The computer the notifications shown before the phone kept a key per computer came from, which name
     /// none: the one computer kept when the record moved to a key per computer. None once it is forgotten.
     public var untagged: String?
     public var token: String?
@@ -60,9 +60,9 @@ public struct PhonePushHeld: Codable, Equatable, Sendable {
     public var grant: String?
     /// When the phone last asked the relay for a grant: each ask costs one of Apple's few background pushes an hour.
     public var asked: Date?
-    /// INF-5275: stop letters for forgotten computers the relay has not answered yet, written at the next open.
+    /// Stop letters for forgotten computers the relay has not answered yet, written at the next open.
     public var stops: [PhonePushStop]?
-    /// INF-5275: when the newest letter was written, in milliseconds by this phone's clock; each letter is later.
+    /// When the newest letter was written, in milliseconds by this phone's clock; each letter is later.
     public var letterAt: Int64?
 
     public init(key: String, token: String? = nil, environment: PhonePushEnvironment? = nil, grant: String? = nil, asked: Date? = nil,
@@ -89,7 +89,7 @@ public struct PhonePushCard: Decodable, Equatable, Sendable {
     /// This push's own random name: a withdrawal names the pushes it withdraws, so any other push of the same card keeps
     /// its notification. An older computer sends none, and a notification without one is never withdrawn.
     public let push: String?
-    /// INF-7419: what the widget shows of the computer as the push went; nil from an older computer.
+    /// What the widget shows of the computer as the push went; nil from an older computer.
     public let glance: PhoneGlance.Pushed?
 
     private enum Keys: String, CodingKey { case v, kind, cardId, title, body, push, glance }
@@ -114,11 +114,11 @@ public struct PhonePushNotice: Equatable, Sendable {
     public let cardID: String
     /// Which push of the card it is (`PhonePushCard.push`).
     public let push: String?
-    /// INF-5265: the pin of the computer whose key opened it, or none for a record kept before.
+    /// The pin of the computer whose key opened it, or none for a record kept before.
     public let computer: String?
     /// The computer's name, shown under the title while the phone keeps more than one computer.
     public let subtitle: String?
-    /// INF-7419: the widget's push record the push carried, for the computer whose key opened it; nil when the push
+    /// The widget's push record the push carried, for the computer whose key opened it; nil when the push
     /// carried none or the key that opened it names no computer.
     public let glance: PhoneGlance?
 
@@ -136,7 +136,7 @@ public enum PhonePushSeal {
     public static let cardKey = "cardId"
     /// The key `userInfo` names which push of the card a notification shows with (`PhonePushCard.push`).
     public static let pushKey = "push"
-    /// INF-5265: the key `userInfo` names the computer whose card it is, by its pin.
+    /// The key `userInfo` names the computer whose card it is, by its pin.
     public static let computerKey = "computer"
 
     /// What the notification part keeps on a notification it opened: the card it opens, which push of it this is and,
@@ -179,7 +179,7 @@ public enum PhonePushSeal {
         return PhonePushNotice(title: card.title, body: card.body, cardID: card.cardId, push: card.push)
     }
 
-    /// INF-5265: a push opened with each kept computer's key in turn. The key that opens it names its computer, and
+    /// A push opened with each kept computer's key in turn. The key that opens it names its computer, and
     /// while the phone keeps more than one computer that computer's name is the notification's subtitle. Nil when no
     /// key opens it, and the notification keeps the relay's own words.
     public static func notice(_ userInfo: [AnyHashable: Any], held: PhonePushHeld?) -> PhonePushNotice? {
@@ -230,7 +230,7 @@ public enum PhonePushStore {
 
     /// The held record, or nil when none is kept (or the one kept is damaged, which a new one replaces). It throws
     /// when the Keychain cannot answer now, so the app never takes a record it could not read for a missing one and
-    /// writes a new one over the computers' keys (INF-5265's review).
+    /// writes a new one over the computers' keys (a review).
     public static func read() throws -> PhonePushHeld? {
         var item: CFTypeRef?
         var ask = query; ask[kSecReturnData as String] = true
@@ -244,7 +244,7 @@ public enum PhonePushStore {
     public static func load() -> PhonePushHeld? { (try? read()) ?? nil }
 
     /// Writes the record; it throws unless the Keychain confirmed the write, so the app keeps and hands only what the
-    /// notification part will read (INF-5265's review).
+    /// notification part will read (a review).
     public static func save(_ held: PhonePushHeld) throws {
         let data = try JSONEncoder().encode(held)
         let found = SecItemUpdate(query as CFDictionary, [kSecValueData as String: data] as CFDictionary)

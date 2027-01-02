@@ -19,7 +19,7 @@ const LONGEST_WAIT_MS = 24 * HOUR_MS;
  * child and waits for that program's first part, a pass that locks every ref
  * in turn. Stopping that fetch at its time limit stops the pass with it
  * (`gitProcess.ts`), at times between making a lock and noting it for removal,
- * and the empty lock left behind fails every later cleanup (INF-14069). Git
+ * and the empty lock left behind fails every later cleanup. Git
  * also starts a failed cleanup over at each fetch. So a fetch the app makes
  * starts none (`git.ts`), and each one that ends well asks here instead.
  *
@@ -80,7 +80,7 @@ export class GitCleanups {
  * Git's cleanup tasks that can delete a folder under `.git/worktrees`. `git
  * worktree add` makes its folder there before the lock that marks it as being
  * made, and a prune between the two takes the empty folder for a dead copy's,
- * whatever its expiry, and fails the add (INF-17856). `gc` prunes on every git;
+ * whatever its expiry, and fails the add. `gc` prunes on every git;
  * `worktree-prune`, in git 2.54's default strategy, runs whenever one such
  * folder is there. So the app runs the cleanup in two passes: these tasks in
  * the queue every worktree command takes (`withWorktreeFiles` in `git.ts`),
@@ -124,7 +124,7 @@ export async function tooManyLooseObjects(gitFolder: string, limit: number): Pro
  * automatic cleanup packs only what a branch or a history still names, and
  * keeps every other loose object for two weeks. Once those alone pass its
  * limit, each cleanup ends well, changes nothing, and is due again at the
- * next fetch (INF-17710). Git's own day-long wait for this case is noted only
+ * next fetch. Git's own day-long wait for this case is noted only
  * by a cleanup git itself puts in the background, never by one the app or
  * `git maintenance` runs. Packing keeps every object: the second command
  * removes only loose copies a pack holds, and the old ones go when git next

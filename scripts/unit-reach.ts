@@ -6,11 +6,11 @@ import { ledgerReach, listersOfNewFile, type ReadLedger, readLedger } from "./re
 import { CONTRACT_DEPENDENCIES } from "./unit-reach-links.ts";
 
 /**
- * INF-9437's audit, the captain's pick "4. Capped two-hop reach, replacing reactive rows":
+ * An earlier task's audit, the person's pick "4. Capped two-hop reach, replacing reactive rows":
  * also select an unedited test file that imports a module importing a changed file,
  * when at most this many test files import that middle module.
  *
- * Tuned by replay (INF-9787's fix 6): over 197 branch-check heads, middle modules with 26 to 40
+ * Tuned by replay: over 197 branch-check heads, middle modules with 26 to 40
  * test importers added about 4% of the selected tests' measured seconds and no known catch.
  * The widest known catch in that replay went through a module with 20 test importers.
  * A catch whose middle module grows past the cap needs a row in unit-reach-links.ts.
@@ -67,7 +67,7 @@ function projectModules(root: string): string[] {
 
 /**
  * Served text: words the app serves its agents, which a test reads through
- * the module that builds the prompt (INF-2925's audit: the crew prompt's
+ * the module that builds the prompt (an earlier task's audit: the studio prompt's
  * budget test imports piResources.ts, which imports the generated runbook
  * fallback, two edges from the change). A served-text module is carried like
  * data, one step past the test's own imports, and a test naming a folder
@@ -81,16 +81,16 @@ export function servedText(path: string): boolean {
  * Read the compiler aliases, including renderer UI imports; never build a closure.
  *
  * A data file or served text a module imports is part of that module's own text,
- * so every test importing that module directly reads it with no importer cap
- * (INF-2426, INF-2925). Any other changed file also reaches tests two hops away
- * when the middle module has at most `TWO_HOP_IMPORTER_CAP` test importers
- * (INF-9437), so non-hub helpers and barrels are covered without reactive rows.
+ * so every test importing that module directly reads it with no importer cap.
+ * Any other changed file also reaches tests two hops away
+ * when the middle module has at most `TWO_HOP_IMPORTER_CAP` test importers,
+ * so non-hub helpers and barrels are covered without reactive rows.
  *
  * Every other read comes from the read ledger (scripts/read-ledger.ts): a changed file
  * selects each test that read it when main's unit groups last ran, and a module that read
  * it while loading is walked like a changed file. For a test the ledger has no reads for, so is a
  * module that read it when a loading module called it. An owner split out of one module that
- * alone imports it reaches what that module reaches (INF-16544's part reach-from-reads).
+ * alone imports it reaches what that module reaches (an earlier task's part reach-from-reads).
  */
 export function directUnitReach(
   changed: readonly string[],
@@ -279,7 +279,7 @@ type Resolver = {
  * What the chooser reads from the project is kept for the process, keyed by project folder:
  * the files do not change while it runs, and its own check calls it about 30 times. Reading
  * and parsing every test file on each call made tests/unit-reach.test.ts take about 12 minutes
- * on the branch check's runner (INF-14765). A test file keeps only the facts read from it, not
+ * on the branch check's runner. A test file keeps only the facts read from it, not
  * its syntax tree, since all test files' trees together would take gigabytes.
  */
 const resolvers = new Map<string, Resolver>();

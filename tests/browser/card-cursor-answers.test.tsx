@@ -12,16 +12,14 @@ import { bodyDrawn, inCardBody, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-9440 (item 5): answering decisions from the cursor with {/}, Space, Enter, 1-9,
+ * An earlier task (item 5): answering decisions from the cursor with {/}, Space, Enter, 1-9,
  * Something else typing + Esc return, default button past last question, and held-Enter once.
  */
 test("cursor answers decisions with {/}, Space, Enter, 1-9, Something else typing, and held-Enter guard", async () => {
   const bridge = fakeBridge(await seededHome());
   const vim = { saved: presetKeymap("vim"), unreadable: false };
-  bridge.answer("inf:keyboard:keymap", keymapSnapshot(vim, 1));
-  bridge.answer("inf:keyboard:panels", (panels) =>
-    keymapSnapshot(vim, 1, panels as PanelCommand[]),
-  );
+  bridge.answer("gm:keyboard:keymap", keymapSnapshot(vim, 1));
+  bridge.answer("gm:keyboard:panels", (panels) => keymapSnapshot(vim, 1, panels as PanelCommand[]));
   await openSize();
   await openWindow(bridge);
   const frame = await bodyDrawn(CURSOR_ANSWERS_TITLE);
@@ -122,7 +120,7 @@ test("cursor answers decisions with {/}, Space, Enter, 1-9, Something else typin
 
   // Move to the link ("Export docs") and press Enter: opens the external URL.
   const openedLinks: string[] = [];
-  bridge.answer("inf:app:open-external", (url) => {
+  bridge.answer("gm:app:open-external", (url) => {
     openedLinks.push(String(url));
     return { ok: true };
   });
@@ -134,7 +132,7 @@ test("cursor answers decisions with {/}, Space, Enter, 1-9, Something else typin
 
   // Move to "Ping once" button: Enter + held repeat Enter fires the action only once.
   const actionsFired: string[] = [];
-  bridge.answer("inf:cards:act", (_cardId, actionId) => {
+  bridge.answer("gm:cards:act", (_cardId, actionId) => {
     actionsFired.push(String(actionId));
     return {};
   });

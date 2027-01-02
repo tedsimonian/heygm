@@ -28,7 +28,7 @@ import { computerForgesOf, type ServedLists, servedLists, signInsReport } from "
 /**
  * What the home keeps in step with its own accounts, beside the store: the
  * conversations bound to one, its served models, the model slots, routing's
- * pins, the first mate's account and the window's model pickers. A computer
+ * pins, the GM's account and the window's model pickers. A computer
  * that runs work keeps none of these for its own accounts; the home reads
  * its rows back instead.
  */
@@ -40,12 +40,12 @@ export type HomeUpkeep = {
   settings: {
     getRoutingSettings: () => RoutingSettings;
     setRoutingSettings: (settings: RoutingSettings) => void;
-    getFirstmateAccount: () => string | null;
-    setFirstmateAccount: (accountId: string | null) => void;
+    getGmAccount: () => string | null;
+    setGmAccount: (accountId: string | null) => void;
   };
   slots: { forgetProvider: (providerId: string) => void; reconcile: () => void };
   /** These two end the conversations bound to a custom connection before its account goes. */
-  firstmate: {
+  gm: {
     disconnectAccount: (accountId: string) => Promise<unknown>;
     boundAccount: () => string | null | undefined;
     isBusy: () => boolean;
@@ -54,7 +54,7 @@ export type HomeUpkeep = {
     disconnectAccount: (accountId: string) => Promise<unknown>;
     accountHasActiveTurns: (accountId: string) => boolean;
   };
-  emit: (channel: "inf:models:changed", payload: { ok: true }) => void;
+  emit: (channel: "gm:models:changed", payload: { ok: true }) => void;
 };
 
 export type HomeForges = {
@@ -262,8 +262,8 @@ async function saveCustomHere(
   if (
     replacement &&
     (upkeep.sessions.accountHasActiveTurns(replacement) ||
-      ((upkeep.firstmate.boundAccount() ?? upkeep.settings.getFirstmateAccount()) === replacement &&
-        upkeep.firstmate.isBusy()))
+      ((upkeep.gm.boundAccount() ?? upkeep.settings.getGmAccount()) === replacement &&
+        upkeep.gm.isBusy()))
   )
     throw new Error(
       "Matching work is still running. Apply this checked replacement once it is idle.",
@@ -337,7 +337,7 @@ async function removeHere(options: HomeComputerOptions, accountId: string): Prom
   const custom = isCustomApiProvider(removed?.providerId ?? "");
   if (custom) {
     vault.customClose(accountId);
-    await upkeep.firstmate.disconnectAccount(accountId);
+    await upkeep.gm.disconnectAccount(accountId);
     await upkeep.sessions.disconnectAccount(accountId);
   }
   await vault.remove(accountId);
@@ -353,12 +353,11 @@ async function removeHere(options: HomeComputerOptions, accountId: string): Prom
   modelsChanged(upkeep);
   // A removed flagship un-pins; the agent re-derives at the next idle
   // boundary and announces the move.
-  if (!custom && upkeep.settings.getFirstmateAccount() === accountId)
-    upkeep.settings.setFirstmateAccount(null);
+  if (!custom && upkeep.settings.getGmAccount() === accountId) upkeep.settings.setGmAccount(null);
   void options.firstRun().reconcile();
 }
 
 /** Tells the window and the pickers that the models on offer changed. */
 function modelsChanged(upkeep: HomeUpkeep): void {
-  upkeep.emit("inf:models:changed", { ok: true });
+  upkeep.emit("gm:models:changed", { ok: true });
 }

@@ -118,16 +118,16 @@ export default function KnowledgePanel({ reads, cards, rail, asks }: PanelProps)
     if (row) focusWithRing(row);
   };
   return (
-    <div className="fm-knowledge-panel" data-knowledge-panel="">
+    <div className="gm-knowledge-panel" data-knowledge-panel="">
       <style>{styles}</style>
       {unavailable ? (
-        <p className="fm-knowledge-panel-said" data-knowledge-unavailable="">
+        <p className="gm-knowledge-panel-said" data-knowledge-unavailable="">
           {unavailable.reason}
         </p>
       ) : !hasSomething ? (
         <Empty>{m.knowledgePanelEmpty()}</Empty>
       ) : (
-        <div ref={listRef} className="fm-knowledge-panel-list">
+        <div ref={listRef} className="gm-knowledge-panel-list">
           {held.map((row) => (
             <DirectionLine
               key={row.id}
@@ -138,7 +138,7 @@ export default function KnowledgePanel({ reads, cards, rail, asks }: PanelProps)
               onClick={() => open("directions", row.id)}
             />
           ))}
-          <div className="fm-knowledge-panel-links">
+          <div className="gm-knowledge-panel-links">
             {total > 0 ? (
               <button
                 type="button"
@@ -193,7 +193,7 @@ function DirectionLine({
     <button
       {...rest}
       type="button"
-      className="fm-knowledge-panel-row"
+      className="gm-knowledge-panel-row"
       data-knowledge-stop={`direction:${row.id}`}
       data-knowledge-direction={row.id}
       tabIndex={tabIndex}
@@ -212,11 +212,11 @@ function DirectionLine({
       }}
       onClick={onClick}
     >
-      <span ref={fit.ref} className="fm-knowledge-panel-name">
+      <span ref={fit.ref} className="gm-knowledge-panel-name">
         {row.text}
       </span>
       {tagged ? (
-        <span className="fm-knowledge-panel-tag" data-knowledge-direction-scope={row.scope}>
+        <span className="gm-knowledge-panel-tag" data-knowledge-direction-scope={row.scope}>
           {directionScopeName(row)}
         </span>
       ) : null}

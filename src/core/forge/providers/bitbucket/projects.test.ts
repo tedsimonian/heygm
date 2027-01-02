@@ -7,8 +7,8 @@ import { BitbucketClient, bitbucketApiBaseFor } from "./client";
 import { BitbucketProjects } from "./projects";
 import { BITBUCKET_GIT_USER, createBitbucketServer } from "./signIn";
 
-// The task's intent (INF-5192): sign in to Bitbucket Cloud with an API
-// token and list its projects by workspace; INF-5193: git answers
+// The task's intent: sign in to Bitbucket Cloud with an API
+// token and list its projects by workspace; an earlier task: git answers
 // bitbucket.org with the app's sign-in alone. The answers follow Bitbucket's own
 // published shapes for /user, /user/workspaces and /repositories.
 const API = "https://api.bitbucket.org/2.0";
@@ -178,7 +178,7 @@ describe("Bitbucket projects", () => {
 
 describe("Bitbucket sign-in by API token", () => {
   function service(fetcher: typeof fetch) {
-    const store = new ForgeSignInStore(join(scratchDir("fm-bitbucket-key-"), "forges"));
+    const store = new ForgeSignInStore(join(scratchDir("gm-bitbucket-key-"), "forges"));
     const options = {
       store,
       providers: [],
@@ -203,7 +203,7 @@ describe("Bitbucket sign-in by API token", () => {
         : new Response(null, { status }),
     );
     const { store, options, signIns } = service(fetcher);
-    // INF-5193: git answers bitbucket.org with the app's sign-in alone, as the pull requests the app opens there are made with it.
+    // Git answers bitbucket.org with the app's sign-in alone, as the pull requests the app opens there are made with it.
     expect(signIns.gitHosts()).toContain(HOST);
     expect(signIns.view().hosts).toContainEqual(expect.objectContaining({ host: HOST }));
     status = 401;

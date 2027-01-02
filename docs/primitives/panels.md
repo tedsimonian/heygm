@@ -8,14 +8,14 @@ registered through the host's one door.
 
 ## Intended use
 
-Give the captain a lasting view beside the stage:
+Give the person a lasting view beside the stage:
 the app's own Tasks,
 Activity,
 Knowledge and Automation,
 a built-in runbook's panel such as Batches,
-a panel a crewmate builds in the personal workspace,
+a panel a helper builds in the personal workspace,
 or a panel added from elsewhere.
-Every panel is the same plugin shape, and the source decides the privilege: the app's own, the captain's own ("yours"), or installed from elsewhere.
+Every panel is the same plugin shape, and the source decides the privilege: the app's own, the person's own ("yours"), or installed from elsewhere.
 A panel reads app data through declared reads ([live-reads.md](live-reads.md)),
 keeps its own state in its store slice,
 may put up cards on the main stack,
@@ -32,12 +32,12 @@ sidebar or React-only dock for a new view:
 the rails draw registered side panels,
 and the app's own panels are ordinary panel folders under `src/panels/` or in a built-in runbook's folder.
 Do not add a new card kind, settings tab or panel by editing a switch: a contribution is a manifest entry plus a binding through `registerPlugin`.
-Do not give a panel its own fetch of app data, its own poll, or `window.heygm`: declare reads, and use `server.ts` only for the captain's own panel's background work.
+Do not give a panel its own fetch of app data, its own poll, or `window.heygm`: declare reads, and use `server.ts` only for the person's own panel's background work.
 Do not give a panel its own sign-in,
 key or host list for a service outside your projects:
 it names the integrations it uses in its manifest and reaches them through `integrations` ([integrations.md](integrations.md)).
 Do not create a second plugin shape or a second manifest for a new source: one plugin shape, one manifest (`personalManifestSchema`).
-A one-off answer the captain reads once is a card ([cards-and-consent.md](cards-and-consent.md)), not a panel.
+A one-off answer the person reads once is a card ([cards-and-consent.md](cards-and-consent.md)), not a panel.
 
 ## Owner and entry points
 
@@ -45,21 +45,21 @@ A one-off answer the captain reads once is a card ([cards-and-consent.md](cards-
   `PluginHost.registerPlugin(manifest, bindings, options)` in [`../src/renderer/src/plugins/host.ts`](../../src/renderer/src/plugins/host.ts),
   the single door for every card kind,
   settings section and side panel;
-  `placeSidePanels` applies the captain's one saved arrangement of every panel's slot and order,
-  read and written through [`../src/shared/panelArrangement.ts`](../../src/shared/panelArrangement.ts) (INF-2344).
+  `placeSidePanels` applies the person's one saved arrangement of every panel's slot and order,
+  read and written through [`../src/shared/panelArrangement.ts`](../../src/shared/panelArrangement.ts).
 - Panel folders:
-  `PersonalExtensions` in [`../src/core/personal/personalExtensions.ts`](../../src/core/personal/personalExtensions.ts) (its crewmate tools `lint_panel`,
+  `PersonalExtensions` in [`../src/core/personal/personalExtensions.ts`](../../src/core/personal/personalExtensions.ts) (its helper tools `lint_panel`,
   `capture_panel` and `place_panel` are `PanelBuildTools` in [`../src/core/personal/panelBuildTools.ts`](../../src/core/personal/panelBuildTools.ts),
   and its live build loop - holders,
   stamps,
   a turn's commit and the copies built apart - is `PanelLiveBuilds` in [`../src/core/personal/panelLiveBuilds.ts`](../../src/core/personal/panelLiveBuilds.ts)) seeds,
   scans,
   compiles,
-  serves and removes the captain's own panels,
+  serves and removes the person's own panels,
   installed ones and the panels of runbooks that are on (`../docs/runbooks.md`,
   "Panels";
   checked in [`../src/core/personal/framedPanels.ts`](../../src/core/personal/framedPanels.ts)),
-  and pushes one snapshot on `inf:plugins:personal`.
+  and pushes one snapshot on `gm:plugins:personal`.
 - The compiler: `compilePersonalModule` and `PersonalCompileError` in [`../src/core/personal/compiler.ts`](../../src/core/personal/compiler.ts).
 - The contract a panel is written against:
   `PanelProps`,
@@ -105,10 +105,10 @@ header buttons and commands;
 the host draws them as its own chrome and attributes the panel ("yours",
 the maker's name,
 or nothing for the app's own).
-A personal panel lives in `userData/fleet/personal/<id>/` and is built by a crewmate on a personal task that builds in place ([projects-and-working-copies.md](projects-and-working-copies.md));
+A personal panel lives in `userData/fleet/personal/<id>/` and is built by a helper on a personal task that builds in place ([projects-and-working-copies.md](projects-and-working-copies.md));
 the rails keep the last commit while working files run apart as a draft.
 The compiler output is content-addressed, so a new hash is the version, the hot reload (a new frame) and the core's cache bust.
-A captain's own `server.ts` runs in a process of its own,
+A person's own `server.ts` runs in a process of its own,
 owned by the core's `PanelRuntimes` for every source:
 actions are callable by name,
 its store answers asynchronously one ask at a time,
@@ -118,12 +118,12 @@ and a throw is logged with the timer kept.
 A panel whose loop goes silent past `PANEL_SILENCE_MS`,
 whose process does not start within `PANEL_START_MS`,
 or whose process ends,
-is stopped alone and stays stopped until the captain's Retry (`docs/personal-panels.md`,
+is stopped alone and stays stopped until the person's Retry (`docs/personal-panels.md`,
 "Background work runs apart" and "A stopped panel").
 Removing a panel has one owner,
 `removePanel` in [`../src/core/personal/panelRemoval.ts`](../../src/core/personal/panelRemoval.ts),
 behind every door - `personalize remove`,
-a Settings → Panels row and the main window's remove zone or ⌫ on a chevron (`inf:plugins:remove`,
+a Settings → Panels row and the main window's remove zone or ⌫ on a chevron (`gm:plugins:remove`,
 each after a question):
 it takes a panel out in one commit (or uninstalls an installed one),
 forgets its place and says so on the feed,
@@ -138,21 +138,21 @@ Personal panels and plugins (`docs/ui-plugins.md`,
 one plugin shape;
 every panel draws only in the frame realm;
 never relax the compiler's import list at display time;
-the first mate never writes the panels switch.
+the GM never writes the panels switch.
 The trust difference between sources is intentional.
-The captain's own panel draws in a frame of its own like every panel,
+The person's own panel draws in a frame of its own like every panel,
 and may have a `server.ts`,
-trusted like the crewmate that wrote it,
+trusted like the helper that wrote it,
 which runs in its own process;
 a hang in either stops only that panel.
 An installed panel runs only in a sandboxed frame at its own host with a pinned lib,
 is served only the reads,
 views,
-storage and moves the captain consented to on the host's consent card (`card-plugin-<id>`),
+storage and moves the person consented to on the host's consent card (`card-plugin-<id>`),
 and a tree holding `server.ts` mounts nothing.
 A runbook's panel is drawn the same way:
 a personal runbook's is served what its manifest asks,
-an added runbook's only what the captain agreed to on that runbook's add card,
+an added runbook's only what the person agreed to on that runbook's add card,
 and neither runs a `server.ts`;
 it keeps its saved data under its own runbook's name (`runbookPanelSlice`),
 never the id it shows under.
@@ -169,7 +169,7 @@ the JSX runtimes,
 type-only `@heygm/contracts` and its own files;
 a server only `node:*` built-ins and its own files.
 The panels switch is one preference row written only by `ShellPreferencesService.setPersonalPanels` (the Settings control and the safe-mode boot);
-the first mate's `personalize` has no action for it,
+the GM's `personalize` has no action for it,
 because the switch exists for when a panel is what went wrong.
 The words "extension" and "plugin" never reach a user surface.
 
@@ -177,7 +177,7 @@ The words "extension" and "plugin" never reach a user surface.
 
 - Data through declared reads and the `sql` grant over published views ([live-reads.md](live-reads.md)).
 - Cards on the main stack through `PanelProps.cards` ([cards-and-consent.md](cards-and-consent.md)), and pointing at tasks through `point` with `tasks.board`.
-- Task moves (`tasks.run`) on the captain's click or key for a panel whose manifest asks for `moves` ([tasks.md](tasks.md)).
+- Task moves (`tasks.run`) on the person's click or key for a panel whose manifest asks for `moves` ([tasks.md](tasks.md)).
 - Services outside your projects through `context.integrations` and `props.integrations` ([integrations.md](integrations.md)), and their events through the store keys the app writes them to.
 - A PDF,
   video,
@@ -193,7 +193,7 @@ A compile refusal is a `PersonalCompileError` naming `<id>/<file>` and the impor
 A throw or a module that will not import shows the quiet line "This panel stopped drawing." with the chrome staying; the boundary resets on the next version.
 A framed panel that leaves four pings unanswered is torn down and mounted once more; a second stop shows "This panel stopped responding." with a Retry.
 A mounted-again page that then answers four pings in a row has a fresh start, so its own later stop mounts it once more too (`docs/ui-plugins.md`).
-A registration refusal is logged, kept in its own words and reported to the core, so the crewmate and the first mate read why a panel is missing.
+A registration refusal is logged, kept in its own words and reported to the core, so the helper and the GM read why a panel is missing.
 Two launches that never settled turn the switch off with reason `safe-mode`; off disposes every server host, forgets every compiled panel and pushes one empty snapshot.
 The store refuses a write over its cap with the cap named.
 
@@ -217,7 +217,7 @@ The install name check is wider on purpose: every workspace folder name is taken
   such as the Batched pull requests runbook's Batches panel,
   are compiled into the frame lib the same way and shown while their runbook is on ([runbooks](../runbooks.md),
   "Built-in panels").
-- Panels the captain asks for, built by a crewmate in the personal workspace and checked with `lint_panel`, `place_panel` and `capture_panel` (`src/core/pi/panelTools.ts`).
+- Panels the person asks for, built by a helper in the personal workspace and checked with `lint_panel`, `place_panel` and `capture_panel` (`src/core/pi/panelTools.ts`).
 - Panels added from elsewhere by talking (`install_plugin`), contained in the frame realm.
 - The task board is the Tasks panel's card `board` ([task board](../task-board.md)).
 
@@ -250,7 +250,7 @@ The install name check is wider on purpose: every workspace folder name is taken
   "D6:
   the capability posture",
   "The one plugin vehicle (Phase A)",
-  "A panel's cards (FI3-1014)",
+  "A panel's cards",
   "Personal extensions (talk-to-personalize Step 2)".
 - [Writing panels](../personal-panels.md):
   "The library is the panel library",

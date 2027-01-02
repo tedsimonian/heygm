@@ -6,7 +6,7 @@ import { lightPath } from "./pr-paths.ts";
 
 /**
  * Whether a combined batch runs the Windows installer check (docs/windows.md,
- * "The checks"): the captain's pick on INF-4243, "On each combined batch that
+ * "The checks"): the person's pick on an earlier task, "On each combined batch that
  * touches Windows-relevant files, and on every alpha". A path is
  * Windows-relevant when it changes what the Windows installer holds or how
  * it is checked: the desktop app's build, less what only the Mac or Linux

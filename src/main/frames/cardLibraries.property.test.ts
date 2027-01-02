@@ -8,7 +8,7 @@ import { FrameMountRegistry } from "./frameMounts";
 
 /**
  * Formal verification (property test), the rules of a card's own code and
- * binary files (INF-17658's plan, section 3: "WebAssembly only in a card that
+ * binary files (a plan, section 3: "WebAssembly only in a card that
  * names such a file", "only names in the card's own body are answered", "pins
  * its hash as for inline scripts"):
  *

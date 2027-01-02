@@ -1,29 +1,29 @@
 /**
  * The served-input frame (R2 prospective provenance): the one convention by
  * which the host marks what it puts in front of a model, so a reader can
- * tell the host's context block, an operational wake, and the captain's own
- * words apart STRUCTURALLY - never by finding `[fm-op]` or `[user]` inside
+ * tell the host's context block, an operational wake, and the person's own
+ * words apart STRUCTURALLY - never by finding `[gm-op]` or `[user]` inside
  * text that may quote either.
  *
- * It reuses Firstmate's canonical operational-input marker rather than
+ * It reuses GM's canonical operational-input marker rather than
  * inventing a parallel one: U+2063 (INVISIBLE SEPARATOR) followed by
- * `FIRSTMATE_OP: v1 <kind> [<origin>]: `. Context omits the origin; wake and
+ * `GM_OP: v1 <kind> [<origin>]: `. Context omits the origin; wake and
  * user segments serialize it after the kind. Every segment of a served input
  * opens with that header, segments are joined by one blank line, and the mark is
  * removed from every segment body before framing - so the only U+2063
  * characters in a framed input are segment boundaries the host wrote, and
  * pasted or quoted text can never open a segment of its own.
  *
- *   U+2063 FIRSTMATE_OP: v1 context: [fm-op] context (not the user)\n...
+ *   U+2063 GM_OP: v1 context: [gm-op] context (not the user)\n...
  *   \n\n
- *   U+2063 FIRSTMATE_OP: v1 wake crewmate-report: [fm-op] crewmate 1 reported ...
+ *   U+2063 GM_OP: v1 wake helper-report: [gm-op] helper 1 reported ...
  *   \n\n
- *   U+2063 FIRSTMATE_OP: v1 user captain: [user]\n<the captain's words>
+ *   U+2063 GM_OP: v1 user person: [user]\n<the person's words>
  *
- * The captain's words sit between two words marks (`SERVED_WORDS_MARK`),
+ * The person's words sit between two words marks (`SERVED_WORDS_MARK`),
  * which only cut the model's text blocks and are no part of the frame.
  *
- * The bodies keep the labels the prompts already speak of (`[fm-op]`,
+ * The bodies keep the labels the prompts already speak of (`[gm-op]`,
  * `[user]`, `[wake]`, `[context]`); the header is the boundary, the label is
  * only wording. Nothing classifies by a label: who a segment came from is
  * its `ServedOrigin`, a typed field the emitter stamps on the durable inbox
@@ -38,11 +38,11 @@
  * stripping, and the renderer may read it too.
  */
 
-/** U+2063 INVISIBLE SEPARATOR - Firstmate's operational-input mark. */
+/** U+2063 INVISIBLE SEPARATOR - GM's operational-input mark. */
 export const SERVED_FRAME_MARK = String.fromCharCode(0x2063);
 
-/** The landed Firstmate operational prefix, reused verbatim. */
-export const SERVED_FRAME_PREFIX = `${SERVED_FRAME_MARK}FIRSTMATE_OP: `;
+/** The landed GM operational prefix, reused verbatim. */
+export const SERVED_FRAME_PREFIX = `${SERVED_FRAME_MARK}GM_OP: `;
 
 export const SERVED_FRAME_VERSION = "v1";
 
@@ -53,15 +53,15 @@ export const SERVED_SEGMENT_KINDS: readonly ServedSegmentKind[] = ["context", "w
 /**
  * Who a served wake or user segment came from - the frame's finer sub-type
  * (`ServedOrigin`).
- * `captain` is the captain's own words (a `user` segment); every other
- * origin is a `wake`: `crewmate-report` a crewmate's report (the row's ref
+ * `person` is the person's own words (a `user` segment); every other
+ * origin is a `wake`: `helper-report` a helper's report (the row's ref
  * names the task), `scheduled` a schedule firing, `supervision` a fleet
  * event supervision escalated, `agent` any other host operation. Stamped by
  * the host at the emitting call site, never read out of a body.
  */
 export const SERVED_ORIGINS = [
-  "captain",
-  "crewmate-report",
+  "person",
+  "helper-report",
   "scheduled",
   "supervision",
   "agent",
@@ -69,10 +69,10 @@ export const SERVED_ORIGINS = [
 
 export type ServedOrigin = (typeof SERVED_ORIGINS)[number];
 
-export type ServedWakeOrigin = Exclude<ServedOrigin, "captain">;
+export type ServedWakeOrigin = Exclude<ServedOrigin, "person">;
 
 export function segmentKindOf(origin: ServedOrigin): "user" | "wake" {
-  return origin === "captain" ? "user" : "wake";
+  return origin === "person" ? "user" : "wake";
 }
 
 export const SERVED_FRAME_JOIN = "\n\n";
@@ -148,7 +148,7 @@ export function servedTextBlocks(text: string): string[] {
 export type ServedSegmentInput =
   | { kind: "context"; body: string; origin?: never }
   | { kind: "wake"; body: string; origin: ServedWakeOrigin }
-  | { kind: "user"; body: string; origin: "captain" };
+  | { kind: "user"; body: string; origin: "person" };
 
 export type ServedSegment = {
   kind: ServedSegmentKind;

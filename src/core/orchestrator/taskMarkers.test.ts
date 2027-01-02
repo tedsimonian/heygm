@@ -1,7 +1,7 @@
 /**
- * A task's markers (INF-16593's approved plan, part task-markers; docs/task-record.md,
+ * A task's markers (an approved plan, part task-markers; docs/task-record.md,
  * "A task's markers"): a filer gives a task short strings later work finds
- * it by. A crewmate's file_followup and the first mate's create_task and
+ * it by. A helper's file_followup and the GM's create_task and
  * update_task set them; the tasks tool reads them by key and lists the tasks
  * carrying one marker or any marker under a prefix, and a task closed
  * through replaced_by carries its markers on in the task that replaced it.
@@ -11,31 +11,31 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { gmSeat } from "../../../tests/helpers/gmTools";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { firstmateSeat } from "../../../tests/helpers/firstmateTools";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { fileFollowupToolFor } from "../pi/crewmateTaskTools";
+} from "../../../tests/helpers/studioHarness";
+import { fileFollowupToolFor } from "../pi/helperTaskTools";
 import { TASKS_QUERY_TOOL } from "../pi/taskTools";
-import type { CrewMachines } from "../placed/crewMachines";
+import type { StudioMachines } from "../placed/studioMachines";
 import { bindTool } from "../session/tools";
 import { seedProject } from "../workspace/seedProject";
-import type { CrewmateSpec } from "./crewSession";
+import type { HelperSpec } from "./studioSession";
 
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-/** A crewmate on its first turn in "meter", with its follow-up and tasks tools bound. */
-async function crewmate() {
-  const h = setup(fakeCrewmate());
+/** A helper on its first turn in "meter", with its follow-up and tasks tools bound. */
+async function helper() {
+  const h = setup(fakeHelper());
   seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -49,7 +49,7 @@ async function crewmate() {
     repoId: "meter",
   });
   await tick();
-  const spec = h.specs.at(-1) as CrewmateSpec;
+  const spec = h.specs.at(-1) as HelperSpec;
   const followup = bindTool(fileFollowupToolFor(), spec);
   const tasksTool = bindTool(TASKS_QUERY_TOOL, spec);
   return {
@@ -60,8 +60,8 @@ async function crewmate() {
 }
 
 describe("a task's markers", () => {
-  it("files a crewmate's follow-up with its markers and finds it by each marker, by prefix and by key", async () => {
-    const h = await crewmate();
+  it("files a helper's follow-up with its markers and finds it by each marker, by prefix and by key", async () => {
+    const h = await helper();
     const filed = await h.followup.run({
       title: "Count the meter's long presses",
       goal: "A long press counts once.",
@@ -86,7 +86,7 @@ describe("a task's markers", () => {
   });
 
   it("refuses a follow-up whose marker has a space, saying what passes, and files nothing", async () => {
-    const h = await crewmate();
+    const h = await helper();
     const before = h.tasks.list().length;
     await expect(
       h.followup.run({
@@ -101,7 +101,7 @@ describe("a task's markers", () => {
     expect(h.tasks.list().length).toBe(before);
   });
 
-  // INF-16786, the careful review of markers: a reader's words reach agents only between marks
+  // The careful review of markers: a reader's words reach agents only between marks
   // (docs/agents-reach.md), and a marker is served as written, so a reader files none.
   it("refuses an unsafe data reader's follow-up with markers, a plain one or an offer row, and files nothing", async () => {
     // The reader's setup follows intake.test.ts's unsafe data reader case.
@@ -111,12 +111,12 @@ describe("a task's markers", () => {
       nameOf: () => "Mac mini",
       placeOf: () => ({ label: "Mac mini", where: "on the Mac mini" }),
       signInWait: () => undefined,
-    } as unknown as CrewMachines;
+    } as unknown as StudioMachines;
     const personal = {
       enabled: () => true,
       version: () => ({ version: "a".repeat(64), since: 1, files: 1 }),
     };
-    const h = setup(fakeCrewmate(), {
+    const h = setup(fakeHelper(), {
       machines,
       personal,
       webRead: vi.fn(async () => "page part"),
@@ -135,7 +135,7 @@ describe("a task's markers", () => {
       shape: { unsafe_data_reader: true },
     });
     await tick();
-    const spec = h.specs.at(-1) as CrewmateSpec;
+    const spec = h.specs.at(-1) as HelperSpec;
     const before = h.tasks.list().length;
     const refusal =
       "Nothing was filed. An unsafe data reader files follow-ups without markers; file it again without them.";
@@ -154,7 +154,7 @@ describe("a task's markers", () => {
   });
 
   it("sets create_task's markers, replaces them exactly on update_task, and carries them through replaced_by", async () => {
-    const { tools, tasks } = await firstmateSeat();
+    const { tools, tasks } = await gmSeat();
     const tool = (name: string) => {
       const found = tools.find((candidate) => candidate.name === name);
       if (!found) throw new Error(`the GM serves no ${name}`);
@@ -208,7 +208,7 @@ describe("a task's markers", () => {
   });
 
   it("refuses update_task's marker past its room with nothing changed", async () => {
-    const { tools, tasks } = await firstmateSeat();
+    const { tools, tasks } = await gmSeat();
     const tool = tools.find((candidate) => candidate.name === "create_task");
     await tool?.run({
       title: "Count the meter's long presses",

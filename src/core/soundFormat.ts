@@ -16,7 +16,7 @@ import {
  * "Sound clips"). Pure and dependency-free like `./videoFormat`: an M4A
  * holding one AAC track and nothing else, an MP3 that is Layer III frames
  * from its start to its end, or a WAV holding PCM data, with how long it
- * plays - or the one reason it is not, worded for the crewmate who made it.
+ * plays - or the one reason it is not, worded for the helper who made it.
  *
  * Reading the bytes is a check of the file, not of its sound: the host still
  * decodes it at its start, middle and end before it keeps one (`MediaProbe`,

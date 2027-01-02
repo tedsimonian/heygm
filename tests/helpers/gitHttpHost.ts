@@ -49,7 +49,7 @@ export function cleanGitEnv(): NodeJS.ProcessEnv {
 
 /**
  * A stand-in code host on a local port, for the app's git endpoint
- * (`docs/forge.md`, "Crew git through the app"): real `git http-backend`
+ * (`docs/forge.md`, "Studio git through the app"): real `git http-backend`
  * over the bare repositories below its root, behind a sign-in asked for the
  * way GitHub asks, a 401 with a Basic challenge, and a Git LFS server whose
  * batch reply carries the request's own Authorization header as GitLab's

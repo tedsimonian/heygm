@@ -26,17 +26,17 @@ import { cardReply, cardThread, shownCard, shownCardFrame } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * INF-15545, part voice-picks-buttons of INF-15533's approved plan, from the
- * captain's words: "let the first mate directly handle common UI-only
- * operations ... without going through the first mate agent, while keeping
- * all task and persistent state changes going through the first mate." On a
- * desktop call the voice answers the card in front as the captain's hand
+ * Part voice-picks-buttons of an approved plan, from the
+ * person's words: "let the GM directly handle common UI-only
+ * operations ... without going through the GM agent, while keeping
+ * all task and persistent state changes going through the GM." On a
+ * desktop call the voice answers the card in front as the person's hand
  * would: picks and words go into the card's draft, which every window shows;
  * a press goes through the card's choice marked as spoken on a call.
- * INF-15546, part voice-held-presses: a button held for the captain's click
+ * Part voice-held-presses: a button held for the person's click
  * only gets ready (lit in the window) on the voice's first press, and runs
  * only when the voice confirms after reading it back and hearing the
- * captain's yes.
+ * person's yes.
  *
  * The voice is a stand-in for xAI's realtime address (docs/live-voice.md,
  * "Stand-ins") that presses as a real voice would, so this shows what the app
@@ -52,9 +52,9 @@ const SHIP_IT = "Ship it, please.";
 const THREAD_LINE = "Can it wait for the docs?";
 const BODY = `<p>The release is ready. Which day should it go out, and under what name?</p>
 <fieldset><legend>Release day</legend>
-<label><input type="radio" name="day" value="tuesday" data-inf-recommended> Tuesday</label>
+<label><input type="radio" name="day" value="tuesday" data-gm-recommended> Tuesday</label>
 <label><input type="radio" name="day" value="thursday"> Thursday</label>
-<label><input type="radio" name="day" data-inf-write-in> Something else</label></fieldset>
+<label><input type="radio" name="day" data-gm-write-in> Something else</label></fieldset>
 <p><label>Release name <input type="text" name="release_name"></label></p>`;
 
 let launched: LaunchedApp | undefined;
@@ -94,13 +94,13 @@ const spokeAfter = (voice: VoiceStandIn, callId: string) => {
 const versionTold = (voice: VoiceStandIn) =>
   /Version: (\S+)\. /.exec(voice.instructions() ?? "")?.[1] ?? "";
 
-async function keepFirstmateOnStandIn(page: Page): Promise<void> {
+async function keepGmOnStandIn(page: Page): Promise<void> {
   await page.evaluate(() =>
-    window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+    window.heygm.settings.setGmModel({ provider: "gm-mock", id: "mock-1" }),
   );
 }
 
-test("a call's voice picks, types and presses on the card in front, and presses a held button only after the captain's yes", async () => {
+test("a call's voice picks, types and presses on the card in front, and presses a held button only after the person's yes", async () => {
   test.setTimeout(240_000);
   standIn = new VoiceStandIn();
   const voice = standIn;
@@ -116,8 +116,8 @@ test("a call's voice picks, types and presses on the card in front, and presses 
     });
     const release: Card = {
       id: "card-release-day",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 10,
       title: RELEASE,
       body: BODY,
@@ -130,8 +130,8 @@ test("a call's voice picks, types and presses on the card in front, and presses 
     };
     const footer: Card = {
       id: "card-footer",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 5,
       title: FOOTER,
       body: "<p>The footer no longer overlaps the last card on small windows.</p>",
@@ -158,7 +158,7 @@ test("a call's voice picks, types and presses on the card in front, and presses 
     env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const { page } = launched;
-  await keepFirstmateOnStandIn(page);
+  await keepGmOnStandIn(page);
   await voiceSettled(page);
   const box = page.locator("[data-prompt-dock]");
   const call = box.getByRole("button", { name: m.uiCallStart() });
@@ -199,7 +199,7 @@ test("a call's voice picks, types and presses on the card in front, and presses 
       question: "day",
       words: SOMETHING_ELSE,
     });
-    await expect(frame.locator("[data-inf-write-in-field]")).toHaveValue(SOMETHING_ELSE);
+    await expect(frame.locator("[data-gm-write-in-field]")).toHaveValue(SOMETHING_ELSE);
     await expect(frame.getByLabel("Thursday")).not.toBeChecked();
     await expect
       .poll(() => resultOf(voice, other))
@@ -235,7 +235,7 @@ test("a call's voice picks, types and presses on the card in front, and presses 
       version: versionTold(voice),
     });
     await expect(shownCard(page, FOOTER)).toBeVisible();
-    // INF-15922's plan, rule 9: the pressed button's row sits under the bubble that asked for it,
+    // A plan, rule 9: the pressed button's row sits under the bubble that asked for it,
     // as one round, so both stay with the next card up.
     await expect(bubbleWords(yourBubble(page))).toHaveText(SHIP_IT);
     const pressed = page.locator("[data-last-turn] [data-last-turn-press]");
@@ -295,7 +295,7 @@ test("a call's voice picks, types and presses on the card in front, and presses 
     await expect(shownCard(page, FOOTER)).toBeVisible();
   });
 
-  await test.step("a confirm after the read-back but before the captain spoke presses nothing and puts the light out", async () => {
+  await test.step("a confirm after the read-back but before the person spoke presses nothing and puts the light out", async () => {
     const held = voice.press("card.press", undefined, {
       button: "monday",
       version: versionTold(voice),
@@ -336,7 +336,7 @@ test("a call's voice picks, types and presses on the card in front, and presses 
     await expect(shownCard(page, FOOTER)).toBeVisible();
   });
 
-  await test.step("a held button's press only gets it ready, lit in the window; after the read-back and the captain's yes the confirm presses it, marked as spoken on a call", async () => {
+  await test.step("a held button's press only gets it ready, lit in the window; after the read-back and the person's yes the confirm presses it, marked as spoken on a call", async () => {
     const held = voice.press("card.press", undefined, {
       button: "monday",
       version: versionTold(voice),

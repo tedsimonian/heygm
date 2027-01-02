@@ -29,8 +29,8 @@ function factsOf(device: DeviceView): DeviceUpdateNudgeFacts {
   };
 }
 
-// INF-2115 (docs/devices.md, "Updating by itself"): when this Mac cannot
-// update a computer alone, its update card's Update it is the captain's
+// An earlier task (docs/devices.md, "Updating by itself"): when this Mac cannot
+// update a computer alone, its update card's Update it is the person's
 // way to do it. The press opens Settings -> Devices on that computer and
 // asks its update there, as the row's own Update does, and the row reads
 // as updating until the update answers.
@@ -39,7 +39,7 @@ test("the update card's Update it opens Devices and updates that computer there"
   const home = subscribed(await seededHome(facts));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  const listed = home["inf:cards:list"] as Card[];
+  const listed = home["gm:cards:list"] as Card[];
   const card = listed.find((each) => each.id === deviceUpdateCardId(MINI.id));
   const updateIt = card?.actions?.find((action) =>
     action.id.startsWith(`${DEVICE_UPDATE_ACTIONS.update}@`),
@@ -48,17 +48,17 @@ test("the update card's Update it opens Devices and updates that computer there"
   if (!updateIt || opens?.kind !== "open")
     throw new Error("The seeded update card offers no Update it that opens Devices");
   // The core answers an open effect's press with the effect the window carries out.
-  bridge.answer("inf:cards:act", { effect: opens });
-  bridge.answer("inf:devices:list", () => [AIR, MINI, STUDIO]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", (watching) => ({
+  bridge.answer("gm:cards:act", { effect: opens });
+  bridge.answer("gm:devices:list", () => [AIR, MINI, STUDIO]);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", (watching) => ({
     state: watching ? "looking" : "off",
     user: null,
     macs: [],
   }));
   const updated = held<DeviceView>();
-  bridge.answer("inf:devices:update", () => updated.promise);
+  bridge.answer("gm:devices:update", () => updated.promise);
   await openSize();
   await openWindow(bridge);
 
@@ -68,7 +68,7 @@ test("the update card's Update it opens Devices and updates that computer there"
       .getByRole("region", { name: title, exact: true })
       .getByRole("button", { name: updateIt.label, exact: true }),
   );
-  await expect.poll(() => bridge.requests("inf:devices:update")).toEqual([[MINI.id, {}]]);
+  await expect.poll(() => bridge.requests("gm:devices:update")).toEqual([[MINI.id, {}]]);
   await shown('[data-device-row="mini"]');
   await expect.poll(() => row("mini")?.textContent).toContain(remoteLoginWords.updatingRow(MINI));
 
@@ -76,7 +76,7 @@ test("the update card's Update it opens Devices and updates that computer there"
   await expect
     .poll(() => row("mini")?.textContent)
     .not.toContain(remoteLoginWords.updatingRow(MINI));
-  expect(bridge.requests("inf:cards:act").map(([cardId, actionId]) => [cardId, actionId])).toEqual([
+  expect(bridge.requests("gm:cards:act").map(([cardId, actionId]) => [cardId, actionId])).toEqual([
     [deviceUpdateCardId(MINI.id), updateIt.id],
   ]);
   expect(unansweredOf(bridge)).toEqual([]);

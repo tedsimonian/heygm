@@ -1,15 +1,15 @@
 /**
  * One reading of recorded "blocked by" edges for the center stage and the
- * Tasks list (captain's FI3-1680 choice). Both surfaces consume this
+ * Tasks list (person's an earlier task choice). Both surfaces consume this
  * projection. Neither infers a relationship from a title, a parent or prose.
  *
- * Satellites are only an idle dependency wait with one visible crewmate on
+ * Satellites are only an idle dependency wait with one visible helper on
  * the same computer, and at most three of them. Everything else that still
- * has both crewmates keeps its slot and uses a tether. Either way an arrow
- * points at the blocker at all times (INF-304). A missing blocker is not a
- * cue here: the summary names that key, and no crewmate is invented. A
+ * has both helpers keeps its slot and uses a tether. Either way an arrow
+ * points at the blocker at all times. A missing blocker is not a
+ * cue here: the summary names that key, and no helper is invented. A
  * blocker on another computer is not a cue either, so nobody moves; the
- * stage draws that wait as an arrow across to it (`crewedWaits`, INF-556).
+ * stage draws that wait as an arrow across to it (`staffedWaits`).
  */
 
 export const DEPENDENCY_VISUAL = {
@@ -31,8 +31,8 @@ export type CenterNode = {
   deviceId: string | null;
   /** Host-proven idle wait on a dependency, never a cool color alone. */
   idleDependency: boolean;
-  /** An active work crewmate, so the stage has a glyph for it. */
-  crewed: boolean;
+  /** An active work helper, so the stage has a glyph for it. */
+  staffed: boolean;
 };
 
 export type CenterCue = {
@@ -48,19 +48,19 @@ export type CenterCue = {
 /** What the stage may draw. Named and remote waits are absent, on purpose. */
 export function centerCues(nodes: readonly CenterNode[]): CenterCue[] {
   const byKey = new Map(nodes.map((node) => [node.key, node]));
-  // Only a crewed waiter makes a chain: queued work that waits on a waiter
-  // has no glyph to drag along, so it never keeps the waiter in its slot (INF-38).
+  // Only a staffed waiter makes a chain: queued work that waits on a waiter
+  // has no glyph to drag along, so it never keeps the waiter in its slot.
   const blocksSomeone = (key: string) =>
-    nodes.some((node) => node.crewed && node.blockedBy.includes(key));
-  const sameCrew = (waiter: CenterNode, blocker: CenterNode) =>
-    waiter.crewed && blocker.crewed && waiter.deviceId === blocker.deviceId;
+    nodes.some((node) => node.staffed && node.blockedBy.includes(key));
+  const sameStudio = (waiter: CenterNode, blocker: CenterNode) =>
+    waiter.staffed && blocker.staffed && waiter.deviceId === blocker.deviceId;
   const groups = new Map<string, CenterNode[]>();
   const cues: CenterCue[] = [];
   for (const waiter of nodes) {
-    if (!waiter.crewed || waiter.blockedBy.length === 0) continue;
+    if (!waiter.staffed || waiter.blockedBy.length === 0) continue;
     const blockers = waiter.blockedBy.flatMap((key) => {
       const blocker = byKey.get(key);
-      return blocker && sameCrew(waiter, blocker) ? [blocker] : [];
+      return blocker && sameStudio(waiter, blocker) ? [blocker] : [];
     });
     if (blockers.length === 0) continue;
     const only = blockers.length === 1 ? blockers[0] : undefined;
@@ -102,20 +102,20 @@ export function centerCues(nodes: readonly CenterNode[]): CenterCue[] {
   return cues;
 }
 
-export type CrewedWait = { waiterId: string; blockerId: string };
+export type StaffedWait = { waiterId: string; blockerId: string };
 
 /**
- * Every recorded wait whose two ends both have a crewmate, wherever each one
+ * Every recorded wait whose two ends both have a helper, wherever each one
  * runs. The multi-computer stage draws the ones that cross computers; a wait
  * inside one computer is already a cue on that computer's orbit.
  */
-export function crewedWaits(nodes: readonly CenterNode[]): CrewedWait[] {
+export function staffedWaits(nodes: readonly CenterNode[]): StaffedWait[] {
   const byKey = new Map(nodes.map((node) => [node.key, node]));
   return nodes.flatMap((waiter) =>
-    waiter.crewed
+    waiter.staffed
       ? waiter.blockedBy.flatMap((key) => {
           const blocker = byKey.get(key);
-          return blocker?.crewed && blocker.id !== waiter.id
+          return blocker?.staffed && blocker.id !== waiter.id
             ? [{ waiterId: waiter.id, blockerId: blocker.id }]
             : [];
         })

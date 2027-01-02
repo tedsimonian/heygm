@@ -2,7 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { catalog, envelope, open, option, share } from "./helpers";
 
 /**
- * Review INF-14678's coverage at b3d5dc3, from the plan on INF-14427 ("the page says what happened" for every state):
+ * Review an earlier task's coverage at b3d5dc3, from the plan on an earlier task ("the page says what happened" for every state):
  * each refusal the share service sends a vote, each reason it closes the live connection, and a bot check whose script
  * never loads end in the page's own words from the catalog, never in silence. The service's messages come through the
  * page's real live connection, with one message answered or the connection closed on the service's behalf.
@@ -43,7 +43,7 @@ for (const [error, key] of REFUSALS)
     const frame = await open(page, shared.url);
     await (await option(frame, "pace", "monthly")).click();
     await expect(page.locator(".toast")).toHaveText(words(key));
-    await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(0);
+    await expect(frame.locator("[data-gm-vote-mine]")).toHaveCount(0);
   });
 
 // The service's close codes (share service, "Live connection") and whether the page offers to reconnect.
@@ -81,5 +81,5 @@ test("a bot check whose script never loads says so and counts nothing", async ({
   const frame = await open(page, shared.url);
   await (await option(frame, "pace", "monthly")).click();
   await expect(page.locator(".toast")).toHaveText(words("shareVerifyFailed"));
-  await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(0);
+  await expect(frame.locator("[data-gm-vote-mine]")).toHaveCount(0);
 });

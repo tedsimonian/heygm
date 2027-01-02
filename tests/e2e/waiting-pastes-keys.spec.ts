@@ -8,7 +8,7 @@ import { promptInput } from "./prompt";
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-14048 (the plan "see what is attached before sending", its long-paste part), by keys as
+ * An earlier task (the plan "see what is attached before sending", its long-paste part), by keys as
  * docs/keyboard.md asks of every feature: in the real window, Tab reaches a long paste's chip,
  * Enter and Space open its whole text over the window, the reading keys scroll it, Esc gives the
  * focus back to the chip with the paste still waiting, and Remove from message, reached by Tab,

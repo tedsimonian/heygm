@@ -8,7 +8,7 @@ import { DeviceSignIns } from "./deviceSignIns";
 
 /**
  * Every surface that draws a computer out of reach says "connecting" for one
- * whose connection is being made (captain, INF-49); the sign-ins view carries
+ * whose connection is being made (person); the sign-ins view carries
  * it to Subscriptions, Projects' Runs on and the device forge rows.
  */
 
@@ -35,7 +35,7 @@ function view(inReach: boolean, ssh: DeviceSsh | undefined) {
 }
 
 describe("a computer's sign-ins view", () => {
-  // The captain's choice B on the updating plan: the first minute after start
+  // The person's choice B on the updating plan: the first minute after start
   // reads connecting, and once it ends Runs on and the sign-ins say out of
   // reach though the list itself did not move.
   it("pushes again when the reach its view says moves, with the list unchanged", () => {
@@ -52,7 +52,7 @@ describe("a computer's sign-ins view", () => {
         version: () => undefined,
       },
       emit: (channel, payload) => {
-        if (channel === "inf:devices:sign-ins") pushed.push(payload as DeviceSignInsView[]);
+        if (channel === "gm:devices:sign-ins") pushed.push(payload as DeviceSignInsView[]);
       },
       broadcastEvent: () => {},
       reachOf: () => reach,
@@ -91,19 +91,19 @@ describe("a computer's sign-ins view", () => {
       const args = [
         { tokenCommand: { command: "company-token --audience claude", refreshSeconds: 300 } },
       ];
-      await expect(signIns.custom(MINI.id, "inf:sign-ins:custom-connect", args)).rejects.toThrow(
+      await expect(signIns.custom(MINI.id, "gm:sign-ins:custom-connect", args)).rejects.toThrow(
         "before saving a token command",
       );
       expect(ask).not.toHaveBeenCalled();
       changes.push("custom-token-command");
-      await expect(signIns.custom(MINI.id, "inf:sign-ins:custom-connect", args)).resolves.toEqual({
+      await expect(signIns.custom(MINI.id, "gm:sign-ins:custom-connect", args)).resolves.toEqual({
         listed: [],
       });
-      expect(ask).toHaveBeenCalledWith(MINI.id, "inf:sign-ins:custom-connect", args);
+      expect(ask).toHaveBeenCalledWith(MINI.id, "gm:sign-ins:custom-connect", args);
       // A computer on this major has them without listing the name.
       contract = PROTOCOL_VERSION;
       changes.length = 0;
-      await expect(signIns.custom(MINI.id, "inf:sign-ins:custom-connect", args)).resolves.toEqual({
+      await expect(signIns.custom(MINI.id, "gm:sign-ins:custom-connect", args)).resolves.toEqual({
         listed: [],
       });
       expect(ask).toHaveBeenCalledTimes(2);
@@ -111,7 +111,7 @@ describe("a computer's sign-ins view", () => {
       signIns.dispose();
     }
   });
-  // INF-8894's approved plan, part 2: an older computer would drop a custom
+  // An approved plan, part 2: an older computer would drop a custom
   // connection's allowance reader and save the connection without it.
   it("forwards an allowance reader only to a computer listing that change", async () => {
     const changes: string[] = [];
@@ -131,23 +131,23 @@ describe("a computer's sign-ins view", () => {
       const tokenCommand = { command: "company-token --audience claude", refreshSeconds: 300 };
       const withReader = [{ tokenCommand, allowanceReader: "~/bin/hub-allowance" }];
       await expect(
-        signIns.custom(MINI.id, "inf:sign-ins:custom-connect", withReader),
+        signIns.custom(MINI.id, "gm:sign-ins:custom-connect", withReader),
       ).rejects.toThrow("before saving an allowance reader");
       expect(ask).not.toHaveBeenCalled();
       await expect(
-        signIns.custom(MINI.id, "inf:sign-ins:custom-connect", [{ tokenCommand }]),
+        signIns.custom(MINI.id, "gm:sign-ins:custom-connect", [{ tokenCommand }]),
       ).resolves.toEqual({ listed: [] });
       changes.push("custom-allowance-reader");
       await expect(
-        signIns.custom(MINI.id, "inf:sign-ins:custom-connect", withReader),
+        signIns.custom(MINI.id, "gm:sign-ins:custom-connect", withReader),
       ).resolves.toEqual({ listed: [] });
-      expect(ask).toHaveBeenLastCalledWith(MINI.id, "inf:sign-ins:custom-connect", withReader);
+      expect(ask).toHaveBeenLastCalledWith(MINI.id, "gm:sign-ins:custom-connect", withReader);
       expect(ask).toHaveBeenCalledTimes(2);
     } finally {
       signIns.dispose();
     }
   });
-  // INF-8364's plan, part 2: a computer from before refuses a second model check while one
+  // A plan, part 2: a computer from before refuses a second model check while one
   // runs, so the home sends it one at a time; a computer with the change takes them at once.
   it("sends a computer's custom model checks one at a time unless it lists the change", async () => {
     const changes: string[] = [];
@@ -190,7 +190,7 @@ describe("a computer's sign-ins view", () => {
     };
     try {
       const checks = ["alpha", "beta", "gamma"].map((model) =>
-        signIns.custom(MINI.id, "inf:sign-ins:custom-check", ["draft-1", model]),
+        signIns.custom(MINI.id, "gm:sign-ins:custom-check", ["draft-1", model]),
       );
       await settle();
       expect(asked).toEqual(["alpha"]);
@@ -206,7 +206,7 @@ describe("a computer's sign-ins view", () => {
       changes.push("custom-checks-at-once");
       asked.length = 0;
       const atOnce = ["delta", "epsilon"].map((model) =>
-        signIns.custom(MINI.id, "inf:sign-ins:custom-check", ["draft-1", model]),
+        signIns.custom(MINI.id, "gm:sign-ins:custom-check", ["draft-1", model]),
       );
       await settle();
       expect(asked).toEqual(["delta", "epsilon"]);
@@ -216,11 +216,11 @@ describe("a computer's sign-ins view", () => {
       signIns.dispose();
     }
   });
-  // INF-4275: an older computer cannot save Keep going on credits, so the home never sends it.
+  // An older computer cannot save Keep going on credits, so the home never sends it.
   it("sends Keep going on credits only to a computer that lists the change, for an account it has", async () => {
     const changes: string[] = [];
     const ask = vi.fn(async (_deviceId: string, channel: string) =>
-      channel === "inf:sign-ins:list"
+      channel === "gm:sign-ins:list"
         ? {
             providers: [],
             accounts: [
@@ -262,9 +262,9 @@ describe("a computer's sign-ins view", () => {
         "Mac mini has no account with that id.",
       );
       await expect(signIns.keepGoing(MINI.id, "acct-codex", true)).resolves.toEqual({ ok: true });
-      expect(ask.mock.calls.filter(([, channel]) => channel === "inf:sign-ins:keep-going")).toEqual(
-        [[MINI.id, "inf:sign-ins:keep-going", [{ accountId: "acct-codex", on: true }]]],
-      );
+      expect(ask.mock.calls.filter(([, channel]) => channel === "gm:sign-ins:keep-going")).toEqual([
+        [MINI.id, "gm:sign-ins:keep-going", [{ accountId: "acct-codex", on: true }]],
+      ]);
     } finally {
       signIns.dispose();
     }
@@ -276,7 +276,7 @@ describe("a computer's sign-ins view", () => {
   it("sends an allowance reader only to a computer that lists the change, for an account it has", async () => {
     const changes: string[] = [];
     const ask = vi.fn(async (_deviceId: string, channel: string) =>
-      channel === "inf:sign-ins:list"
+      channel === "gm:sign-ins:list"
         ? {
             providers: [],
             accounts: [
@@ -294,7 +294,7 @@ describe("a computer's sign-ins view", () => {
             ],
             quota: null,
           }
-        : channel === "inf:sign-ins:allowance-reader-check"
+        : channel === "gm:sign-ins:allowance-reader-check"
           ? { ok: false, reason: "reader_timeout" }
           : { ok: true },
     );
@@ -310,7 +310,7 @@ describe("a computer's sign-ins view", () => {
       broadcastEvent: () => {},
     });
     const sent = () =>
-      ask.mock.calls.filter(([, channel]) => channel.startsWith("inf:sign-ins:allowance-reader"));
+      ask.mock.calls.filter(([, channel]) => channel.startsWith("gm:sign-ins:allowance-reader"));
     try {
       await signIns.refresh(MINI.id);
       expect(signIns.view()[0]?.allowanceReader).toBe(false);
@@ -339,23 +339,23 @@ describe("a computer's sign-ins view", () => {
       expect(sent()).toEqual([
         [
           MINI.id,
-          "inf:sign-ins:allowance-reader",
+          "gm:sign-ins:allowance-reader",
           [{ accountId: "acct-hub", command: "hub-usage" }],
         ],
-        [MINI.id, "inf:sign-ins:allowance-reader", [{ accountId: "acct-hub", command: null }]],
-        [MINI.id, "inf:sign-ins:allowance-reader-check", [{ command: "hub-usage" }]],
+        [MINI.id, "gm:sign-ins:allowance-reader", [{ accountId: "acct-hub", command: null }]],
+        [MINI.id, "gm:sign-ins:allowance-reader-check", [{ command: "hub-usage" }]],
       ]);
     } finally {
       signIns.dispose();
     }
   });
-  // INF-5478's plan, piece 1: a computer's own Codex account's saved reset is
+  // A plan, piece 1: a computer's own Codex account's saved reset is
   // used there, never by the home, and only on a computer that takes the order.
   it("uses a computer's own saved reset there only when it lists the change, and answers with what it came to", async () => {
     const changes: string[] = [];
     const broadcast = vi.fn();
     const ask = vi.fn(async (_deviceId: string, channel: string, _args: unknown[]) =>
-      channel === "inf:sign-ins:list"
+      channel === "gm:sign-ins:list"
         ? {
             providers: [],
             accounts: [
@@ -396,7 +396,7 @@ describe("a computer's sign-ins view", () => {
         "Update HeyGM on Mac mini to use a saved reset there.",
       );
       expect(ask.mock.calls.map(([, channel]) => channel)).not.toContain(
-        "inf:sign-ins:use-saved-reset",
+        "gm:sign-ins:use-saved-reset",
       );
       // Its reason stays under the account's row, where a card's press lands.
       expect(signIns.view()[0]?.flows).toEqual([
@@ -412,10 +412,10 @@ describe("a computer's sign-ins view", () => {
       expect(signIns.view()[0]?.savedReset).toBe(true);
       const used = signIns.redeemSavedReset(MINI.id, "acct-codex", true);
       await vi.waitFor(() =>
-        expect(ask.mock.calls.some(([, c]) => c === "inf:sign-ins:use-saved-reset")).toBe(true),
+        expect(ask.mock.calls.some(([, c]) => c === "gm:sign-ins:use-saved-reset")).toBe(true),
       );
       const [, , [order]] = ask.mock.calls.find(
-        ([, channel]) => channel === "inf:sign-ins:use-saved-reset",
+        ([, channel]) => channel === "gm:sign-ins:use-saved-reset",
       ) as [string, string, [{ signInId: string; accountId: string; signIn: boolean }]];
       expect(order).toMatchObject({ accountId: "acct-codex", signIn: true });
       // Its sign-in shows under the account's row while it runs, in place of the refusal.
@@ -426,10 +426,8 @@ describe("a computer's sign-ins view", () => {
         m.accountsSavedResetBusy({ account: "Codex · Work" }),
       );
       await signIns.start(MINI.id, "anthropic-claude", "oauth");
-      expect(ask.mock.calls.map(([, channel]) => channel)).not.toContain("inf:sign-ins:cancel");
-      expect(ask.mock.calls.filter(([, c]) => c === "inf:sign-ins:use-saved-reset")).toHaveLength(
-        1,
-      );
+      expect(ask.mock.calls.map(([, channel]) => channel)).not.toContain("gm:sign-ins:cancel");
+      expect(ask.mock.calls.filter(([, c]) => c === "gm:sign-ins:use-saved-reset")).toHaveLength(1);
       signIns.step(MINI.id, {
         signInId: order.signInId,
         step: {
@@ -447,12 +445,12 @@ describe("a computer's sign-ins view", () => {
 
       const failed = signIns.redeemSavedReset(MINI.id, "acct-codex", false);
       await vi.waitFor(() =>
-        expect(ask.mock.calls.filter(([, c]) => c === "inf:sign-ins:use-saved-reset")).toHaveLength(
+        expect(ask.mock.calls.filter(([, c]) => c === "gm:sign-ins:use-saved-reset")).toHaveLength(
           2,
         ),
       );
       const [, , [second]] = ask.mock.calls
-        .filter(([, channel]) => channel === "inf:sign-ins:use-saved-reset")
+        .filter(([, channel]) => channel === "gm:sign-ins:use-saved-reset")
         .at(-1) as [string, string, [{ signInId: string }]];
       signIns.step(MINI.id, {
         signInId: second.signInId,
@@ -462,12 +460,12 @@ describe("a computer's sign-ins view", () => {
 
       // Cancel under the row asks that computer to stop, and the use stays until its own end arrives.
       const orders = () =>
-        ask.mock.calls.filter(([, channel]) => channel === "inf:sign-ins:use-saved-reset");
+        ask.mock.calls.filter(([, channel]) => channel === "gm:sign-ins:use-saved-reset");
       const stopped = signIns.redeemSavedReset(MINI.id, "acct-codex", false);
       await vi.waitFor(() => expect(orders()).toHaveLength(3));
       const [, , [third]] = orders().at(-1) as [string, string, [{ signInId: string }]];
       await signIns.cancel(third.signInId);
-      expect(ask).toHaveBeenCalledWith(MINI.id, "inf:sign-ins:cancel", [
+      expect(ask).toHaveBeenCalledWith(MINI.id, "gm:sign-ins:cancel", [
         { signInId: third.signInId },
       ]);
       expect(signIns.view()[0]?.flows).toContainEqual(
@@ -493,12 +491,12 @@ describe("a computer's sign-ins view", () => {
       signIns.dispose();
     }
   });
-  // INF-5484's review: turning Use saved resets on their own on or off there uses no reset, so it never gets a use's words.
+  // A review: turning Use saved resets on their own on or off there uses no reset, so it never gets a use's words.
   it("turns a computer's switch on as a sign-in, and off with no flow unless it is refused, its reason under the row", async () => {
     let refuseOff = false;
     let inReach = true;
     const ask = vi.fn(async (_deviceId: string, channel: string, args: unknown[]) => {
-      if (channel === "inf:sign-ins:list")
+      if (channel === "gm:sign-ins:list")
         return {
           providers: [],
           accounts: [
@@ -539,7 +537,7 @@ describe("a computer's sign-ins view", () => {
       broadcastEvent: () => {},
     });
     const orders = () =>
-      ask.mock.calls.filter(([, channel]) => channel === "inf:sign-ins:use-saved-resets");
+      ask.mock.calls.filter(([, channel]) => channel === "gm:sign-ins:use-saved-resets");
     try {
       await signIns.refresh(MINI.id);
       // Off: that computer saves it and answers, and no flow shows under the row.
@@ -583,11 +581,11 @@ describe("a computer's sign-ins view", () => {
       signIns.dispose();
     }
   });
-  // INF-4280's audit, fixes 1 and 3: an older computer cannot take the new orders, so the home never sends them.
+  // An earlier task's audit, fixes 1 and 3: an older computer cannot take the new orders, so the home never sends them.
   it("sends account settings and an allowance read only to a computer that lists the change", async () => {
     const changes: string[] = [];
     const ask = vi.fn(async (_deviceId: string, channel: string) =>
-      channel === "inf:sign-ins:list"
+      channel === "gm:sign-ins:list"
         ? {
             providers: [],
             accounts: [
@@ -632,10 +630,10 @@ describe("a computer's sign-ins view", () => {
         "Update HeyGM on Mac mini to change its accounts from here.",
       );
       // An older computer is only asked for its sign-ins again.
-      const listed = sent("inf:sign-ins:list").length;
+      const listed = sent("gm:sign-ins:list").length;
       await signIns.readAllowance();
-      expect(sent("inf:sign-ins:read-allowance")).toEqual([]);
-      expect(sent("inf:sign-ins:list").length).toBe(listed + 1);
+      expect(sent("gm:sign-ins:read-allowance")).toEqual([]);
+      expect(sent("gm:sign-ins:list").length).toBe(listed + 1);
 
       changes.push("computer-account-settings");
       expect(signIns.view()[0]?.accountSettings).toBe(true);
@@ -648,26 +646,26 @@ describe("a computer's sign-ins view", () => {
         providerId: "openai-codex",
         accountId: null,
       });
-      expect(sent("inf:sign-ins:set-enabled")).toEqual([
-        [MINI.id, "inf:sign-ins:set-enabled", [{ accountId: "acct-codex", enabled: false }]],
+      expect(sent("gm:sign-ins:set-enabled")).toEqual([
+        [MINI.id, "gm:sign-ins:set-enabled", [{ accountId: "acct-codex", enabled: false }]],
       ]);
-      expect(sent("inf:sign-ins:pin")).toEqual([
-        [MINI.id, "inf:sign-ins:pin", [{ providerId: "openai-codex", accountId: null }]],
+      expect(sent("gm:sign-ins:pin")).toEqual([
+        [MINI.id, "gm:sign-ins:pin", [{ providerId: "openai-codex", accountId: null }]],
       ]);
       await signIns.readAllowance();
-      expect(sent("inf:sign-ins:read-allowance")).toEqual([
-        [MINI.id, "inf:sign-ins:read-allowance", []],
+      expect(sent("gm:sign-ins:read-allowance")).toEqual([
+        [MINI.id, "gm:sign-ins:read-allowance", []],
       ]);
-      // INF-4280's audit, fix 2: a host it holds no sign-in to is refused before anything is sent.
+      // An earlier task's audit, fix 2: a host it holds no sign-in to is refused before anything is sent.
       await expect(signIns.signOutForge(MINI.id, "gitlab.com")).rejects.toThrow(
         "Mac mini has no sign-in to gitlab.com. Signed in: github.com.",
       );
-      expect(sent("inf:sign-ins:forge-out")).toEqual([]);
+      expect(sent("gm:sign-ins:forge-out")).toEqual([]);
     } finally {
       signIns.dispose();
     }
   });
-  // INF-2186: account posture narrowed the same remote model list for every task row.
+  // Account posture narrowed the same remote model list for every task row.
   it("narrows each computer's sign-ins once per projection and drops the snapshot after a new answer", () => {
     const model = { provider: "openai-codex", id: "gpt-6.1-sol" };
     const older = { provider: model.provider, id: "gpt-6.0-sol" };

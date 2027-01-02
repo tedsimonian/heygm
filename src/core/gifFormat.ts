@@ -4,12 +4,12 @@
  * demo no MP4 could be made of. Pure and dependency-free like
  * `./videoFormat`: a structurally valid GIF within the GIF demo limits that
  * plays once, and what it states about itself, or the one reason it is not,
- * worded for the crewmate who made it.
+ * worded for the helper who made it.
  *
  * A GIF goes through no player probe: this walk is its whole check, so it
  * decodes every frame's picture data (its LZW codes) to the frame's last
  * pixel, and a frame cut short or garbled is refused here rather than met
- * by the captain as a blank. It times each frame as Chromium shows it - a
+ * by the person as a blank. It times each frame as Chromium shows it - a
  * delay of 10 ms or less is shown for 100 ms - and refuses a loop
  * instruction (a NETSCAPE2.0 or ANIMEXTS1.0 block): with none, a GIF plays
  * once and rests on its last frame.

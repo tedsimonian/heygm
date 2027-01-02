@@ -21,9 +21,9 @@ import {
 import { type BrowserNode, frameHost, keysHidden, typedHidden, typedInto } from "./outline";
 
 /**
- * A key a signed-in page shows, moved into Secrets on the captain's press
- * with its crewmate never reading it (docs/secrets.md, "Bringing a key a
- * website shows"). A crewmate names a line its own answer hid a key in;
+ * A key a signed-in page shows, moved into Secrets on the person's press
+ * with its helper never reading it (docs/secrets.md, "Bringing a key a
+ * website shows"). A helper names a line its own answer hid a key in;
  * `bind` keeps, in this process alone, which page, element, words and key
  * that was, and hands the card the words without the key; `read` finds the
  * same place again at the press and gives the key up only while every one of
@@ -69,10 +69,10 @@ type KeyPlace = {
 type Found = Pick<KeyPlace, "shown" | "role"> & { value: string };
 type Refusal = KeyRefusal | "typed" | "open" | "not-hidden" | "gone" | "slow" | "no-site";
 
-// i18n-exempt: served to the asking crewmate, which reads English
+// i18n-exempt: served to the asking helper, which reads English
 const LOOK = `Run ${browserCommand("snapshot")} for the page's refs now`;
 
-// i18n-exempt: served to the asking crewmate, which reads English
+// i18n-exempt: served to the asking helper, which reads English
 const REFUSED: Record<Refusal, string> = {
   none: `Nothing in that line reads ${KEY_HIDDEN}, so nothing was asked. Point at the line whose own words read ${KEY_HIDDEN}: a key only in a link's address, a tooltip or a field's value cannot be moved this way.`,
   several: `That line hides more than one key, so nothing was asked: point at a line that shows one key alone, such as after opening that key's own page. One recovery code written with a space inside reads this way too: when no line shows it alone, ask the user on a card to keep it.`,
@@ -227,9 +227,9 @@ export class HiddenKeys {
     return this.core.serial(task, async () => {
       const browser = this.core.browsers.get(task);
       if (!browser) return { refused: this.core.commands.noBrowser(task).text };
-      if (browser.control !== "crewmate")
+      if (browser.control !== "helper")
         return {
-          // i18n-exempt: served to the asking crewmate, which reads English
+          // i18n-exempt: served to the asking helper, which reads English
           refused:
             "The user has this task's browser or was asked to take it, so nothing was asked. Ask once it is handed back and you have taken a fresh look.",
         };
@@ -264,7 +264,7 @@ export class HiddenKeys {
   }
 
   /**
-   * The key, while the page is as the card showed it. The captain may hold
+   * The key, while the page is as the card showed it. The person may hold
    * the browser as they press, such as to look at the page first: that alone
    * changes nothing here, since it is their press.
    */

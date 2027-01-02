@@ -4,7 +4,7 @@ import type { TypedWake } from "../orchestrator/wakes";
 
 /**
  * How long a running heavy run uses almost no processor, while another run
- * waits in its line, before its crewmate hears it (INF-11418, the captain's
+ * waits in its line, before its helper hears it (the person's
  * "Least-held first and the stuck-run wake").
  */
 export const QUIET_RUN_BOUND_MS = 10 * 60_000;
@@ -12,7 +12,7 @@ const ONCE_PREFIX = "heavy-run-quiet:";
 
 export type QuietRunFacts = {
   kind: "heavy-run-quiet";
-  /** The computer whose line holds the run, as the captain names it. */
+  /** The computer whose line holds the run, as the person names it. */
   label: string;
   hold: string;
   demand: LoadDemand;
@@ -23,9 +23,9 @@ export type QuietRunFacts = {
 };
 
 /**
- * Tells a task's crewmate, once per run, that its running heavy run has used
+ * Tells a task's helper, once per run, that its running heavy run has used
  * almost no processor for `QUIET_RUN_BOUND_MS` while other runs wait. It only
- * informs: the crewmate alone knows whether the run is stuck, and nothing here
+ * informs: the helper alone knows whether the run is stuck, and nothing here
  * stops, pauses or slows it.
  */
 export class QuietRun {
@@ -33,7 +33,7 @@ export class QuietRun {
 
   constructor(
     private readonly options: {
-      /** Whether the task is open or active, so a crewmate can hear it. */
+      /** Whether the task is open or active, so a helper can hear it. */
       open: (taskId: string) => boolean;
       /** Whether the task's lane already took this once-name, across restarts. */
       woken: (taskId: string, once: string) => boolean;

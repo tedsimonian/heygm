@@ -1,9 +1,9 @@
 /**
- * INF-13309's audit, finding 3, which the captain chose to build: approved
+ * An earlier task's audit, finding 3, which the person chose to build: approved
  * work that cannot start says why, starts again by itself once a missing or
- * full subscription has room, and a hold the captain chose behind another
+ * full subscription has room, and a hold the person chose behind another
  * task ends when that task closes. Its card's care list is the rule: only a
- * typed reason retries, a task the captain stopped never starts by itself,
+ * typed reason retries, a task the person stopped never starts by itself,
  * and one retry per change in what it lacked.
  */
 import { describe, expect, it } from "vitest";
@@ -19,7 +19,7 @@ import { REQUESTED_GO_LINES } from "./taskStarts";
 
 const HERE = "local";
 const MINI = "device-mini";
-// The words the app saved for the Play setup's failed start on Dec 8 (INF-10737's timeline).
+// The words the app saved for the Play setup's failed start on Dec 8 (an earlier task's timeline).
 const NO_SUBSCRIPTION =
   "Kun’s Mac mini has no subscription of its own that can take this task now. Sign it in to one in Settings → AI and spending.";
 const OPUS = "anthropic-claude/claude-opus-5-5";
@@ -29,8 +29,8 @@ describe("the retry rule, every case (bounded check)", () => {
   const failedLine = { actor: "host" as const, data: { startNotice: { reason: "x" } } };
   const stopLines = {
     "the failure's own": failedLine,
-    "the user's stop": { actor: "firstmate" as const, data: { captainStop: true } },
-    "the user's queue": { actor: "captain" as const, data: { startPolicy: "when-ready" } },
+    "the user's stop": { actor: "gm" as const, data: { personStop: true } },
+    "the user's queue": { actor: "person" as const, data: { startPolicy: "when-ready" } },
     "the app's retry": { actor: "host" as const, data: { roomRetry: { device: MINI, key: "k" } } },
     none: undefined,
   };
@@ -139,14 +139,14 @@ function fixture() {
   const tick = () => {
     at += 60_000;
   };
-  /** A task the first mate started, whose start failed for want of a subscription on the Mac mini. */
+  /** A task the GM started, whose start failed for want of a subscription on the Mac mini. */
   const failed = (
     id: string,
     room: { device: string; resets?: number } | null = { device: MINI },
   ) => {
     if (!tasks.get(id)) {
       tasks.create({ id, title: id, prompt: "", repoId: null, startPolicy: "on-request" });
-      tasks.starts.recordGo(id, "firstmate", REQUESTED_GO_LINES.firstmate, false);
+      tasks.starts.recordGo(id, "gm", REQUESTED_GO_LINES.gm, false);
     }
     tick();
     tasks.starts.beginStartAttempt(id);
@@ -171,7 +171,7 @@ function fixture() {
 }
 
 describe("a failed start's wait line", () => {
-  it("names the reason in place of the first mate's go, and says it starts again by itself", () => {
+  it("names the reason in place of the GM's go, and says it starts again by itself", () => {
     const f = fixture();
     try {
       f.failed("play");
@@ -194,11 +194,11 @@ describe("a failed start's wait line", () => {
   });
 
   // The plan's care list: "A task you stopped never starts by itself", so its words promise no start either.
-  it("promises no start by itself once the captain stopped it", () => {
+  it("promises no start by itself once the person stopped it", () => {
     const f = fixture();
     try {
       f.failed("stopped");
-      f.tasks.starts.declareCaptainStop("stopped", "firstmate");
+      f.tasks.starts.declarePersonStop("stopped", "gm");
       expect(f.protocol.detail("stopped").queueWait?.line.split(" · ")[0]).toBe(
         `Could not start. ${NO_SUBSCRIPTION}`,
       );
@@ -226,7 +226,7 @@ describe("a failed start starts again once its computer has room", () => {
       // The retry's start fails for the same room: the same reading starts nothing more.
       f.failed("play");
       expect(f.tasks.starts.retryForRoom("play", MINI, OPUS)).toBe(false);
-      // A first mate's start_now that fails the same way keeps what was tried.
+      // A GM's start_now that fails the same way keeps what was tried.
       f.failed("play");
       expect(f.tasks.starts.retryForRoom("play", MINI, OPUS)).toBe(false);
       // Another model with room there is a change in what it lacked.
@@ -250,11 +250,11 @@ describe("a failed start starts again once its computer has room", () => {
     }
   });
 
-  it("never starts a task the captain stopped, one with no go, or one whose failure named no room", () => {
+  it("never starts a task the person stopped, one with no go, or one whose failure named no room", () => {
     const f = fixture();
     try {
       f.failed("stopped");
-      expect(f.tasks.starts.declareCaptainStop("stopped", "firstmate")).toEqual({
+      expect(f.tasks.starts.declarePersonStop("stopped", "gm")).toEqual({
         ok: true,
         changed: true,
       });
@@ -292,13 +292,13 @@ describe("a hold behind another task", () => {
   const held = (f: ReturnType<typeof fixture>) => {
     for (const id of ["gate", "axi"])
       f.tasks.create({ id, title: id, prompt: "", repoId: null, startPolicy: "on-request" });
-    f.tasks.graph.link("gate", "axi", "blocks", "firstmate");
+    f.tasks.graph.link("gate", "axi", "blocks", "gm");
     f.tick();
-    f.tasks.starts.declareCaptainStop("axi", "firstmate");
+    f.tasks.starts.declarePersonStop("axi", "gm");
     f.tick();
   };
 
-  it("ends when the task it waits on closes, and the first mate hears it once", () => {
+  it("ends when the task it waits on closes, and the GM hears it once", () => {
     const f = fixture();
     try {
       held(f);
@@ -309,12 +309,12 @@ describe("a hold behind another task", () => {
       holds.settle(["gate"]);
       expect(wakes).toHaveLength(1);
       expect(wakes[0]?.facts).toEqual({
-        kind: "captain-hold-ended",
+        kind: "person-hold-ended",
         task: { id: "axi", key: f.tasks.get("axi")?.key, title: "axi" },
         behind: [{ id: "gate", key: f.tasks.get("gate")?.key, title: "gate", closed: "merged" }],
       });
       const axi = f.tasks.get("axi");
-      expect(axi && f.tasks.starts.stoppedByCaptain(axi)).toBe(false);
+      expect(axi && f.tasks.starts.stoppedByPerson(axi)).toBe(false);
       expect(axi?.startPolicy).toBe("on-request");
       // Ended once: a later settle, such as the next launch's, tells nothing more.
       holds.settle();
@@ -335,7 +335,7 @@ describe("a hold behind another task", () => {
         repoId: null,
         startPolicy: "on-request",
       });
-      f.tasks.graph.link("rerun", "axi", "blocks", "firstmate");
+      f.tasks.graph.link("rerun", "axi", "blocks", "gm");
       const { wakes, holds } = watched(f);
       f.tasks.close("gate", { status: "done", reason: "merged", actor: "host" });
       holds.settle(["gate"]);
@@ -348,17 +348,17 @@ describe("a hold behind another task", () => {
         repoId: null,
         startPolicy: "on-request",
       });
-      f.tasks.graph.link("rerun", "later", "blocks", "firstmate");
+      f.tasks.graph.link("rerun", "later", "blocks", "gm");
       f.tick();
       f.tasks.close("rerun", { status: "done", reason: "merged", actor: "host" });
       f.tick();
-      f.tasks.starts.declareCaptainStop("later", "firstmate");
+      f.tasks.starts.declarePersonStop("later", "gm");
       holds.settle();
       expect(wakes.map((wake) => (wake.facts as { task: { id: string } }).task.id)).toEqual([
         "axi",
       ]);
       const later = f.tasks.get("later");
-      expect(later && f.tasks.starts.stoppedByCaptain(later)).toBe(true);
+      expect(later && f.tasks.starts.stoppedByPerson(later)).toBe(true);
     } finally {
       f.dispose();
     }

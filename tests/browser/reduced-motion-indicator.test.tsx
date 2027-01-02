@@ -4,7 +4,7 @@ import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
 import { openWindow } from "./window";
 
-test("someone who reduces motion on their Mac sees why Firstmate holds still, and only then", async () => {
+test("someone who reduces motion on their Mac sees why GM holds still, and only then", async () => {
   await commands.emulateReducedMotion("no-preference");
   // Wide enough that the pointer, resting mid-window, is off the open panel,
   // which the window's own buttons at the right move toward the middle.

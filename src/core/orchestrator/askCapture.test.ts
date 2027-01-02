@@ -5,7 +5,7 @@ import { TaskService } from "../tasks/taskService";
 import { AskCapture } from "./askCapture";
 
 /**
- * The capture guarantee (task-system P1, design section 6): every captain
+ * The capture guarantee (task-system P1, design section 6): every person
  * ask lands in a task - by the agent's own tool call when it found the
  * task, by the host at turn end when it did not. These tests drive the
  * policy over the real TaskService and SQLite.
@@ -30,12 +30,12 @@ describe("AskCapture", () => {
     expect(tasks.capture.getAsk(parked.id)).toMatchObject({ turnState: "open", taskId: null });
 
     capture.beginTurn();
-    expect(capture.attach("t1", "steer_crewmate")).toBe(true);
+    expect(capture.attach("t1", "steer_helper")).toBe(true);
     capture.endTurn({ asks: [parked.id], failed: false });
     expect(tasks.capture.getAsk(parked.id)).toMatchObject({
       turnState: "closed",
       taskId: "t1",
-      attachedVia: "tool:steer_crewmate",
+      attachedVia: "tool:steer_helper",
     });
   });
 
@@ -58,9 +58,9 @@ describe("AskCapture", () => {
 
     // The same ask on the same task twice is one event; a second task gets
     // its own event while the ask's first attachment stands.
-    expect(capture.attach("t1", "steer_crewmate")).toBe(false);
+    expect(capture.attach("t1", "steer_helper")).toBe(false);
     seedTask(tasks, { id: "t2", title: "Other work", status: "idle" });
-    expect(capture.attach("t2", "steer_crewmate")).toBe(true);
+    expect(capture.attach("t2", "steer_helper")).toBe(true);
     expect(tasks.capture.getAsk(ask.id)?.taskId).toBe("t1");
     expect(tasks.timeline("t2").some((event) => event.kind === "ask")).toBe(true);
 
@@ -142,7 +142,7 @@ describe("AskCapture", () => {
     capture.attach("t1", "emit_card");
     const second = capture.open({ text: "actually, stop the flaky-test work" });
     expect(capture.current()?.id).toBe(second.id);
-    capture.attach("t2", "interrupt_crewmate");
+    capture.attach("t2", "interrupt_helper");
     expect(capture.endTurn({ asks: [first.id, second.id], failed: false })).toEqual([]);
     expect(tasks.capture.getAsk(first.id)?.taskId).toBe("t1");
     expect(tasks.capture.getAsk(second.id)?.taskId).toBe("t2");
@@ -152,13 +152,13 @@ describe("AskCapture", () => {
   it("attaches nothing on an operational wake, and reconciles asks a dead process left open", () => {
     const { db, tasks, capture } = setup();
     seedTask(tasks, { id: "t1", title: "Add pagination", status: "running" });
-    // A wake with no captain words: nothing to attach.
+    // A wake with no person words: nothing to attach.
     capture.beginTurn();
     expect(capture.current()).toBeUndefined();
-    expect(capture.attach("t1", "steer_crewmate")).toBe(false);
+    expect(capture.attach("t1", "steer_helper")).toBe(false);
     expect(capture.endTurn({ asks: [], failed: false })).toEqual([]);
 
-    // The captain asked, the app quit before the turn ended.
+    // The person asked, the app quit before the turn ended.
     const stranded = capture.open({ text: "what happened overnight?" });
     const rebooted = new AskCapture(new TaskService({ db, strict: true, now: () => 2_000 }));
     const [filed] = rebooted.reconcileStranded([]);
@@ -168,7 +168,7 @@ describe("AskCapture", () => {
     expect(rebooted.reconcileStranded([])).toEqual([]);
   });
 
-  it("files a message a quit cut mid-turn as closed by the app, not an unknown error (FI3-1691)", () => {
+  it("files a message a quit cut mid-turn as closed by the app, not an unknown error", () => {
     const { db, tasks, capture } = setup();
     const stranded = capture.open({ text: "how is the helpers doing?" });
     capture.beginTurn();

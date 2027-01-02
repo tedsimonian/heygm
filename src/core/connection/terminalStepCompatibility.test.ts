@@ -63,33 +63,33 @@ describe("a terminal step as each window reads it", () => {
     ]);
   });
 
-  it("drops a completed step's run from a captain action for a window from before the change", () => {
-    const captainAction = {
+  it("drops a completed step's run from a person action for a window from before the change", () => {
+    const personAction = {
       requirements: [],
       state: "confirmed",
       ran: { runId: "r", computer: "dev-1" },
     };
-    expect(terminalStepFor({ captainAction }, { reads: false, here: [] })).toEqual({
-      captainAction: { requirements: [], state: "confirmed" },
+    expect(terminalStepFor({ personAction }, { reads: false, here: [] })).toEqual({
+      personAction: { requirements: [], state: "confirmed" },
     });
   });
 
-  it("drops a run still out from a captain action for a window from before the change", () => {
-    const captainAction = {
+  it("drops a run still out from a person action for a window from before the change", () => {
+    const personAction = {
       requirements: [],
       state: "deferred",
       opened: { runId: "r", computer: "dev-1" },
     };
-    const frame = JSON.stringify({ captainAction });
+    const frame = JSON.stringify({ personAction });
     expect(carriesTerminalStep(frame)).toBe(true);
     expect(terminalStepFor(JSON.parse(frame), { reads: false, here: [] })).toEqual({
-      captainAction: { requirements: [], state: "deferred" },
+      personAction: { requirements: [], state: "deferred" },
     });
   });
 
   // Review finding F8: a reply with no terminal step is neither copied nor serialized.
   it("hands back a reply with no terminal step as the same object", () => {
-    const board = { tasks: [{ key: "INF-1", title: "Open a terminal window", status: "open" }] };
+    const board = { tasks: [{ key: "HGM-1", title: "Open a terminal window", status: "open" }] };
     expect(terminalStepFor(board, { reads: false, here: [] })).toBe(board);
     expect(terminalStepFor(cards, { reads: true, here: ["dev-1"] })).toBe(cards);
   });
@@ -100,7 +100,7 @@ describe("a terminal step as each window reads it", () => {
   });
 });
 
-// INF-15578's plan, part terminal-once: a pushed frame's terminal steps are
+// A plan, part terminal-once: a pushed frame's terminal steps are
 // rewritten once per set of reads on the payload object, and a frame the
 // rewrite leaves alone goes out as the journal wrote it; what each window
 // reads stays as it was.
@@ -122,7 +122,7 @@ function recorded(
 const board = {
   tasks: [
     {
-      key: "INF-15578",
+      key: "HGM-15578",
       title: "Plan: measure the freeze record's places on a real record copy",
       status: "done",
       delivery: { evidence: `Pressed the card's ${TERMINAL_STEP_OP} action on the paired Mac.` },
@@ -132,19 +132,19 @@ const board = {
 
 describe("a push's terminal steps for each window", () => {
   it("sends a frame the rewrite leaves unchanged as the journal wrote it, without parsing or writing it", () => {
-    const entry = recorded("inf:tasks", board);
+    const entry = recorded("gm:tasks", board);
     expect(carriesTerminalStep(entry.frame)).toBe(true);
     const reads = { reads: true, here: ["dev-1"] };
     const parse = vi.spyOn(JSON, "parse");
     const write = vi.spyOn(JSON, "stringify");
     try {
       const pushed = terminalStepFrames(entry, { payload: board });
-      expect(pushed(entry.frame, "inf", reads)).toBe(entry.frame);
-      expect(pushed(entry.frame, "inf", { reads: true, here: ["dev-1", "this-mac"] })).toBe(
+      expect(pushed(entry.frame, "gm", reads)).toBe(entry.frame);
+      expect(pushed(entry.frame, "gm", { reads: true, here: ["dev-1", "this-mac"] })).toBe(
         entry.frame,
       );
       // A window catching up with reads a pushed window already had is not parsed either.
-      expect(terminalStepFrames(entry)(entry.frame, "inf", reads)).toBe(entry.frame);
+      expect(terminalStepFrames(entry)(entry.frame, "gm", reads)).toBe(entry.frame);
       expect(parse).not.toHaveBeenCalled();
       expect(write).not.toHaveBeenCalledWith(expect.objectContaining({ payload: board }));
       expect(write).not.toHaveBeenCalledWith(expect.objectContaining({ t: "push" }));
@@ -171,7 +171,7 @@ describe("formal verification: every window reads a push as if its frame were re
     [
       "a done step's user action",
       {
-        captainAction: {
+        personAction: {
           requirements: [],
           state: "confirmed",
           ran: { runId: "r", computer: "dev-1" },
@@ -181,7 +181,7 @@ describe("formal verification: every window reads a push as if its frame were re
     [
       "a step still out",
       {
-        captainAction: {
+        personAction: {
           requirements: [],
           state: "deferred",
           opened: { runId: "r", computer: "dev-1" },
@@ -232,7 +232,7 @@ describe("formal verification: every window reads a push as if its frame were re
         for (const run of runs) {
           const expected = (entry: JournalEntry) =>
             run.map((window) => eachWindowAlone(cardText(entry, window), window.reads));
-          const pushThenCatchUp = recorded("inf:cards", payload, stamp);
+          const pushThenCatchUp = recorded("gm:cards", payload, stamp);
           const pushed = terminalStepFrames(pushThenCatchUp, { payload, ...stamp });
           const sent = run.map((window) =>
             pushed(cardText(pushThenCatchUp, window), window.spelling, window.reads),
@@ -244,7 +244,7 @@ describe("formal verification: every window reads a push as if its frame were re
               window.reads,
             ),
           );
-          const catchUpThenPush = recorded("inf:cards", payload, stamp);
+          const catchUpThenPush = recorded("gm:cards", payload, stamp);
           const caughtUpFirst = run.map((window) =>
             terminalStepFrames(catchUpThenPush)(
               cardText(catchUpThenPush, window),

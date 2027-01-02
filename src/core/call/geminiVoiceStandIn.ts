@@ -57,7 +57,7 @@ export class GeminiVoiceStandIn {
   private calls = 0;
 
   /**
-   * The captain asked for something aloud: the newest session calls its
+   * The person asked for something aloud: the newest session calls its
    * tool with these words, `finishesLast` when they finish its last request.
    */
   askForWork(request: string, finishesLast = false): string {

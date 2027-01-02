@@ -10,7 +10,7 @@ import { expect, it } from "vitest";
 import { DevicesTabView } from "./DevicesTab";
 
 /**
- * The bug this holds fixed: Settings, Devices called the first mate's own
+ * The bug this holds fixed: Settings, Devices called the GM's own
  * computer "This computer" in English on its map tile, its row and the
  * sentences that name it, whatever language the window spoke.
  */
@@ -166,10 +166,10 @@ const STATES: [string, TabState][] = [
 
 it("says this computer in French on the tile, the row and each sentence that names it", () => {
   const network = drawn("fr", { place: "network" });
-  expect(network).toMatch(/class="fm-topology-name"[^>]*>Cet ordinateur</);
+  expect(network).toMatch(/class="gm-topology-name"[^>]*>Cet ordinateur</);
   expect(network).toContain("après les adresses de cet ordinateur, qui n’écoute pas");
   const home = drawn("fr", { place: "here" });
-  expect(home).toMatch(/class="fm-devices-name"[^>]*>Cet ordinateur</);
+  expect(home).toMatch(/class="gm-devices-name"[^>]*>Cet ordinateur</);
   expect(home).toContain('aria-label="Cet ordinateur peut prendre du travail"');
   const asked = drawn("fr", {
     selection: "mini",

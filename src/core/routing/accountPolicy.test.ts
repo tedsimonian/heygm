@@ -182,8 +182,8 @@ describe("selectAccount (the per-account selection policy)", () => {
     expect(decision.reasons.join(" ")).toContain("spend priority -0.40");
   });
 
-  it("prefers an account projected to last through its resets over a higher-priority one that runs out (INF-898)", () => {
-    // INF-898's Claude scores: 0.63 with the session running out, against a
+  it("prefers an account projected to last through its resets over a higher-priority one that runs out", () => {
+    // An earlier task's Claude scores: 0.63 with the session running out, against a
     // second sign-in at 0.25 that lasts.
     const decision = selectAccount({
       providerId: "anthropic-claude",
@@ -212,9 +212,9 @@ describe("selectAccount (the per-account selection policy)", () => {
   });
 });
 
-// INF-1714: a crewmate's account is ranked by the same bands as its model;
+// A helper's account is ranked by the same bands as its model;
 // a decision model's call keeps the three spend groups.
-describe("selectAccount - crew allowance bands (INF-1714)", () => {
+describe("selectAccount - studio allowance bands", () => {
   const roomy = candidate({
     accountId: "work",
     effectivePercentRemaining: 20,
@@ -258,7 +258,7 @@ describe("selectAccount - crew allowance bands (INF-1714)", () => {
   });
 });
 
-// The captain's ask: each account is used on All projects or on Selected
+// The person's ask: each account is used on All projects or on Selected
 // projects, never kept apart by its plan's kind (docs/subscriptions-tab.md,
 // "Use on").
 describe("selectAccount keeps to each account's Use on", () => {

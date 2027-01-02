@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// The captain's report on iPhone 0.31.0: "first time i called, i spoke and it didn't hear me. second time i called it kept
+/// The person's report on iPhone 0.31.0: "first time i called, i spoke and it didn't hear me. second time i called it kept
 /// showing "call dropped" after a few seconds, still not able to hear me at all". A call's sound must keep listening
 /// through the changes iOS makes to its audio engine.
 /// Data: iOS's own order of events. Turning voice processing on is a change iOS posts as
@@ -152,7 +152,7 @@ import Testing
         keeper.close()
     }
 
-    // INF-16277's plan, part iphone-call-speaker: "after voice processing turns on and after each route change, move
+    // A plan, part iphone-call-speaker: "after voice processing turns on and after each route change, move
     // output that is on the built-in receiver to the loudspeaker (overrideOutputAudioPort(.speaker)), leaving wired, USB
     // and Bluetooth outputs alone; keep PhoneCallSoundKeeper's single-engine restart intact", and tell the home "their
     // output kind at the call's start and on each change".
@@ -208,7 +208,7 @@ import Testing
         #expect(played.all == [.earpiece])
         keeper.close()
     }
-    // The captain's ask (INF-17105): "Make sure the audio can actually be heard before saying the call has started,
+    // The person's ask: "Make sure the audio can actually be heard before saying the call has started,
     // otherwise the response comes back and the user cannot hear anything."
     @Test func theSoundOpensOnlyOnceThePhonePlayedItsFirstSilenceOut() async throws {
         let center = NotificationCenter(), made = Made(), opened = Flag()

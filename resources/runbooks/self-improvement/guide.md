@@ -1,12 +1,12 @@
 # Self-improvement
 
 Self-improvement keeps the user's setup getting better from their own record: each review reads a past window of their work, finds what cost them time, rework or spend, and proposes changes their setup can take, on one decision card they pick from.
-It brings two automations: Plan Self-improvement, which runs once as soon as the runbook is turned on, and the Weekly crew review, Mondays at 6:00 AM.
+It brings two automations: Plan Self-improvement, which runs once as soon as the runbook is turned on, and the Weekly studio review, Mondays at 6:00 AM.
 Every other review is planned with the user per project and saved as an automation tied to this runbook, so turning the runbook off removes them all.
 
 ## The reviews
 
-- **Crew review** (brought, weekly): how the user and the helper work together across every project: their card choices and the words under cards, their messages to you, tasks redone, failed or dropped, and the directions and runbooks in force. Its skill is `crew-review`.
+- **Studio review** (brought, weekly): how the user and the helper work together across every project: their card choices and the words under cards, their messages to you, tasks redone, failed or dropped, and the directions and runbooks in force. Its skill is `studio-review`.
 - **Development review** (planned per project): what slowed the project's delivery and what it spent: time, rework, token spend and its top spenders, and its pull request and release workflows. Daily for a busy project, weekly otherwise. Its skill is `development-review`.
 - **Architecture review** (planned per project, weekly): the areas of the code that cost the most, and the structural changes whose payback in real tasks outweighs their cost. Its skill is `architecture-review`.
 - **Backlog upkeep** (planned per project, weekly): the project's tasks nothing has touched for 14 days, each to start, drop or keep. Its skill is `backlog-upkeep`.
@@ -14,7 +14,7 @@ Every other review is planned with the user per project and saved as an automati
 ## Default times
 
 Each review runs at 6:00 AM in the user's time zone, on a weekday of its own, so no two reviews land on one morning when it can be helped:
-crew review Monday, backlog upkeep Tuesday, development review Wednesday, architecture review Thursday; a busy project's development review runs daily.
+studio review Monday, backlog upkeep Tuesday, development review Wednesday, architecture review Thursday; a busy project's development review runs daily.
 When several projects take the same review, give each project the next weekday, Monday to Friday, that no other project's run of that review already holds, starting from that review's own day.
 Read the automations in force before you choose, and keep a day the user set by hand.
 

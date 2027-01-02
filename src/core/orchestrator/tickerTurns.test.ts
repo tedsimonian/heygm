@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { TICK_PERIOD_MS, Ticker } from "./ticker";
 
-// INF-1348, accepted “All three”: housekeeping must give input/I/O a turn,
+// Accepted “All three”: housekeeping must give input/I/O a turn,
 // without losing cadence, ordering, failures, or shutdown cancellation.
 describe("housekeeping on separate turns", () => {
   it("services an I/O turn before each pass and measures even a failed pass", async () => {

@@ -71,7 +71,7 @@ const images = [
 // network came back would; it refuses a Docker Hub name as alpha.211's
 // runners were refused. A stand-in sleep notes its pause and returns at once.
 function pull(image: string, env: { SERVED?: string; SERVED_FROM?: string; WAIT: string }) {
-  const root = scratchDir("inf-linux-check-image-");
+  const root = scratchDir("gm-linux-check-image-");
   const calls = join(root, "calls");
   writeFileSync(
     join(root, "docker"),

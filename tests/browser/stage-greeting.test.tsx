@@ -24,23 +24,23 @@ const box = () => part<HTMLTextAreaElement>('[data-game-text="pitch"]');
  */
 test("the first game's start fits the smallest window, asks before it sends, and leaves on the first turn", async () => {
   const home = subscribed(await freshHome());
-  home["inf:app:first-run"] = {
+  home["gm:app:first-run"] = {
     welcomedAt: 1000,
     firstTurnAt: null,
     welcomeState: "consumed",
     greetingState: "stage",
     gateOpen: false,
   };
-  home["inf:game:list"] = [];
+  home["gm:game:list"] = [];
   let pickerCalls = 0;
   const bridge = fakeBridge({
     ...home,
-    "inf:converse": () => ({ ok: true }),
-    "inf:app:choose-folder": () => {
+    "gm:converse": () => ({ ok: true }),
+    "gm:app:choose-folder": () => {
       pickerCalls += 1;
       return "/tmp/my-game";
     },
-    "inf:game:look": () => {
+    "gm:game:look": () => {
       throw new Error("HeyGM could not read that folder.");
     },
   });
@@ -81,7 +81,7 @@ test("the first game's start fits the smallest window, asks before it sends, and
   await shows('[data-game-start-screen="home"]');
 
   // On a view of another computer there is no folder to choose here.
-  bridge.push("inf:devices:this-mac", {
+  bridge.push("gm:devices:this-mac", {
     role: "view",
     name: "Mac mini",
     address: "192.168.1.30",
@@ -102,7 +102,7 @@ test("the first game's start fits the smallest window, asks before it sends, and
   await userEvent.click(part('[data-game-way="idea"]'));
   await shows('[data-game-sure="yes"]');
   await shows("[data-game-cost-limit]");
-  expect(bridge.requests("inf:repos:setup")).toHaveLength(0);
+  expect(bridge.requests("gm:repos:setup")).toHaveLength(0);
   await userEvent.keyboard("{Escape}");
   await shows('[data-game-start-screen="home"]');
   expect(box().value).toBe("A moth that carries letters");
@@ -110,9 +110,9 @@ test("the first game's start fits the smallest window, asks before it sends, and
   await userEvent.fill(box(), "What can you do?");
   await userEvent.keyboard("{Enter}");
   await shows('[data-game-sure="talk"]');
-  expect(bridge.requests("inf:converse")).toHaveLength(0);
+  expect(bridge.requests("gm:converse")).toHaveLength(0);
   await userEvent.click(part('[data-game-sure="talk"]'));
-  await expect.poll(() => bridge.requests("inf:converse").length).toBe(1);
+  await expect.poll(() => bridge.requests("gm:converse").length).toBe(1);
   await expect.poll(() => document.querySelector("[data-game-start-screen]")).toBeNull();
   await expect.poll(messageBox).not.toBeNull();
 });

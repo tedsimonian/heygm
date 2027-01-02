@@ -1,5 +1,5 @@
 import { OPENROUTER_PROVIDER_ID } from "@shared/budgetProviders";
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import {
   GPT_LIVE_MODEL,
   GROK_VOICE_MODEL,
@@ -187,7 +187,7 @@ export type LiveVoiceModelsOptions = {
     taskId: string;
     accountId?: string;
     model: { provider: string; id: string };
-    usage: FmUsage;
+    usage: GmUsage;
   }): void;
   testCallMs?: number;
   silentTryMs?: number;
@@ -206,8 +206,8 @@ export type OpenedVoice = {
   model: { provider: string; id: string };
   accountId?: string;
   /**
-   * The provider names each of the captain's turns as it takes them
-   * (`VoiceEvents.taken`), so a call can tell the captain's yes from late
+   * The provider names each of the person's turns as it takes them
+   * (`VoiceEvents.taken`), so a call can tell the person's yes from late
    * words of an earlier turn. A voice without it leaves buttons held for the
    * click to the click (docs/live-voice.md, "Buttons held for the click").
    */
@@ -474,7 +474,7 @@ export class LiveVoiceModels {
   }
 
   /**
-   * A change to how calls sound, from Settings or the first mate. It writes
+   * A change to how calls sound, from Settings or the GM. It writes
    * only the style row, so the pick, its approvals and the provider a call
    * reaches stay as they were; a call open now moves to it at its next pause.
    * Choosing any setting clears the refusals it touches, so the next session
@@ -491,7 +491,7 @@ export class LiveVoiceModels {
       const key = liveVoiceKey(pick);
       const abilities = liveVoiceStyleAbilities(pick);
       if (speaker !== null && !abilities.speakers.some((row) => row.id === speaker))
-        // i18n-exempt: a refusal the first mate reads; Settings offers only listed speakers
+        // i18n-exempt: a refusal the GM reads; Settings offers only listed speakers
         throw new Error(`${speaker} is not one of ${pick.model}'s voices`);
       if (speaker === null || speaker === abilities.standard) delete next.speakers[key];
       else next.speakers[key] = speaker;

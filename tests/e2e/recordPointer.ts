@@ -20,7 +20,7 @@ export function pointerRecordHome(options: { revisedBrief?: boolean } = {}): str
       tasks.updateFields(
         POINTER_TASK,
         { goal: "Task search opens the matching saved task." },
-        "captain",
+        "person",
       );
     tasks.turns.recordReport(POINTER_TASK, {
       summary: "Task search finds the matching task.",
@@ -54,7 +54,7 @@ export async function mountPointerRecord(page: Page): Promise<TaskDetail> {
   await expectRecordBody(page);
   const frame = recordFrame(page);
   const html = await frame.locator("html").evaluate((node) => node.outerHTML);
-  // INF-2361: buildFrameDocument puts the composed template program in the
+  // buildFrameDocument puts the composed template program in the
   // body. Reuse those exact served bytes, including shared wait functions,
   // under the unchanged CSP; raw record.frame.js is not that program.
   const script = await frame.locator("body > script").textContent();
@@ -66,8 +66,8 @@ export async function mountPointerRecord(page: Page): Promise<TaskDetail> {
     Object.assign(window, {
       pushRecord: (value: unknown) => subscriptions["tasks.detail"]?.(value),
       pushRecordBoard: () => subscriptions["tasks.board"]?.({ tasks: [] }),
-      inf: {
-        // Activity is its own tab (INF-2261); the window names the view.
+      gm: {
+        // Activity is its own tab; the window names the view.
         state: { openSections: [], view: "activity" },
         onState: () => () => {},
         action: async () => {},
@@ -105,7 +105,7 @@ export async function pushPointerRecord(page: Page, detail: TaskDetail): Promise
             id: `session-action:${file}:${index}`,
             taskId: detail.id,
             at: action.at > 0 ? action.at : null,
-            actor: { kind: "crewmate" },
+            actor: { kind: "helper" },
             summary: action.text,
             content: {
               kind: "session-action",
@@ -116,7 +116,7 @@ export async function pushPointerRecord(page: Page, detail: TaskDetail): Promise
             aliases: [],
             quiet: true,
           },
-          actorLabel: timelineActorWords({ kind: "crewmate" }),
+          actorLabel: timelineActorWords({ kind: "helper" }),
           text: action.text,
           activityRowId: row.id,
         };

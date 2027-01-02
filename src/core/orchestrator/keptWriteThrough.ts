@@ -35,7 +35,7 @@ export type KeptWriteHand = {
     reviewed?: ReviewVerdict,
   ) => Promise<{ text: string; refused?: string; asking?: boolean }>;
   /**
-   * The crew's mode on the computer the task runs on, and the action gate's
+   * The studio's mode on the computer the task runs on, and the action gate's
    * reviewer for its write, which the one check reads before a yes in
    * words lets a kept write go (`coverReviewed`).
    */
@@ -61,7 +61,7 @@ function writeCall(route: ApiRoute, body: string | undefined): WriteCall {
  * A kept write as a request to its sign-in's connection write action
  * (`cover`'s `through`): the integrations service answers it with that
  * action's typed yeses and, where none covers it, the connection's approval
- * card with the crewmate's reason, so a held write gets the same answer
+ * card with the helper's reason, so a held write gets the same answer
  * from either tool. Standing words ride only a write a yes in words could
  * pass, on a task whose project would keep them as its direction.
  */
@@ -79,7 +79,7 @@ export async function askThrough(
   const offered = call.standing;
   const standing = offered && keep.soft && tasks.get(taskId)?.repoId ? offered : undefined;
   const unkept = standing === undefined ? undefined : coversRefusal(standing);
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   if (unkept) return `Refused: ${unkept} Nothing was kept or sent.`;
   const answer = await hand.ask(
     taskId,
@@ -90,7 +90,7 @@ export async function askThrough(
     "review" in covered ? covered.review : undefined,
   );
   const lines = [answer.text];
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   if (answer.asking) lines.push(`It asked because ${keep.why}.`);
   if (offered && !standing) lines.push(STANDING_NOT_OFFERED);
   return lines.join("\n");

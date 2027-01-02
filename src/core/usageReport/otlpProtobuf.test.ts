@@ -17,7 +17,7 @@ import {
 } from "./usageReportFormats";
 
 /**
- * INF-10595's approved plan, part 1: a company collector over OTLP/gRPC or
+ * An approved plan, part 1: a company collector over OTLP/gRPC or
  * OTLP/HTTP with protobuf gets the report's bodies as binary Export requests.
  * Rule: decoding an encoded body, with the official opentelemetry-proto files
  * through protobufjs, gives back the body, for every body either format
@@ -46,7 +46,7 @@ const TOKENS = [null, 0, 1, 12, 340, 40_000, 1_048_577, 2 ** 33 + 7];
 const COSTS = [null, 0, 0.0000015, 0.0123, 0.41, 12.5, 1234.5678];
 const EFFORTS = [null, "off", "default", "minimal", "low", "xhigh", "max"] as const;
 const PROVIDER_NAMES = [undefined, "anthropic", "openai", "baseten", "ベンダー"];
-const ROLES: UsageRole[] = ["firstmate", "crewmate", "other"];
+const ROLES: UsageRole[] = ["gm", "helper", "other"];
 const TEXTS = [
   "",
   "Raised the timeout to five seconds.",
@@ -73,7 +73,7 @@ function caseOf(random: () => number) {
       random() < 0.5 ? { traceId: hex(16), spanId: hex(8), since: start + index } : undefined;
     const providerName = pick(PROVIDER_NAMES);
     return {
-      taskId: pick(["task-1", "task-2", "firstmate"]),
+      taskId: pick(["task-1", "task-2", "gm"]),
       accountId: pick(["acct-codex", "acct-claude", null]),
       provider: pick(PROVIDERS),
       model: pick(MODELS),
@@ -127,14 +127,14 @@ function caseOf(random: () => number) {
   const turn: ReportedSpan = {
     traceId: hex(16),
     spanId: hex(8),
-    name: "invoke_agent crewmate",
+    name: "invoke_agent helper",
     kind: "internal",
     start,
     end: start + 60_000,
     failed: random() < 0.3,
     attributes: {
       "gen_ai.operation.name": "invoke_agent",
-      "heygm.role": "crewmate",
+      "heygm.role": "helper",
       ...(words[0] ? wordsAttributes(words[0].words) : {}),
     },
   };
@@ -195,7 +195,7 @@ describe("the report's bodies as OTLP protobuf", () => {
   });
 
   /**
-   * INF-10426's plan, part org-telemetry: a managed collector set to OTLP/gRPC
+   * A plan, part org-telemetry: a managed collector set to OTLP/gRPC
    * or OTLP/HTTP with protobuf gets the app's errors and heartbeat too, so
    * their bodies, the heartbeat's gauges among them, must encode.
    */
@@ -210,9 +210,9 @@ describe("the report's bodies as OTLP protobuf", () => {
             source: "turn",
             kind: "signed_out",
             at: Date.parse("2026-12-07T18:04:05Z"),
-            role: "crewmate",
+            role: "helper",
             workKind: "implement",
-            task: { id: "63de1122", key: "INF-10841" },
+            task: { id: "63de1122", key: "HGM-10841" },
             harness: "claude",
             provider: "anthropic-claude",
             model: "claude-opus-5-5",

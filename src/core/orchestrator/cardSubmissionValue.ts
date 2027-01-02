@@ -15,20 +15,15 @@ import { type ChoiceCarried, cardChromeValueSchema } from "@shared/choiceCarried
 import type { ReviewModelPick } from "@shared/reviewModelPick";
 import { z } from "zod";
 import { type FileReferenceComputer, keepFiles, keepImages } from "../attachments";
-import {
-  type MessageFile,
-  withKeptFiles,
-  withoutFirstmateHint,
-  withPastedFiles,
-} from "../overflow";
-import type { WakeChoice } from "./captainWakes";
+import { type MessageFile, withKeptFiles, withoutGmHint, withPastedFiles } from "../overflow";
+import type { WakeChoice } from "./personWakes";
 
 /**
  * The answers a footer click carries (inline decisions, contract 4.22), read
  * off its value: undefined for a click that carries none, which is every
  * card without a form and every caller from before the form. A value that
  * names answers and does not parse, or weighs more than the value bound,
- * refuses the click rather than dropping the captain's picks unsaid.
+ * refuses the click rather than dropping the person's picks unsaid.
  */
 export function chromeValue(value: unknown): {
   answers?: CardAnswer[];
@@ -61,16 +56,16 @@ export type NotePress = { words: string; carried?: ChoiceCarried };
 
 /**
  * What a choice carried: the record keeps the notes, the files as
- * `withPastedFiles` gives them to the first mate and the message's own copies
+ * `withPastedFiles` gives them to the GM and the message's own copies
  * of the pictures; `images` are the pictures themselves for a live turn.
  * Which reader hears a choice is settled only after its card resolves (an
- * answer-closing choice reaches the first mate's closing notice), so the files
- * are written once in the first mate's copy and `forCrewmate` drops its line.
+ * answer-closing choice reaches the GM's closing notice), so the files
+ * are written once in the GM's copy and `forHelper` drops its line.
  */
 export type KeptCarried = { record: ChoiceCarriedRecord; images?: ChoiceCarried["images"] };
 
 /**
- * A reply's notes, each naming its place in words from the body the captain answered
+ * A reply's notes, each naming its place in words from the body the person answered
  * (docs/card-threads.md, "The author reads a Pointed at block"); refuses notes that do not parse.
  */
 export function placedNotes(shown: NoteWhereBody, notes: readonly CardNote[]): CardNote[] {
@@ -84,13 +79,13 @@ export function keepCarried(
   shown?: NoteWhereBody,
 ): KeptCarried {
   const cut: MessageFile[] = [];
-  let files = carried.files?.length ? withPastedFiles("", carried.files, cut, "firstmate") : "";
+  let files = carried.files?.length ? withPastedFiles("", carried.files, cut, "gm") : "";
   const keptFiles = carried.attachedFiles?.length
     ? keepFiles(randomUUID(), carried.attachedFiles, sourceComputer)
     : undefined;
   if (keptFiles?.length) {
     cut.push(...keptFiles);
-    files = withKeptFiles(files, keptFiles, "firstmate");
+    files = withKeptFiles(files, keptFiles, "gm");
   }
   const sentFiles = sentFilesOf(cut);
   const pictures = carried.images?.length ? keepImages(randomUUID(), carried.images) : undefined;
@@ -130,7 +125,7 @@ export function keepCarried(
   };
 }
 
-/** The pictures and kept files a crewmate's steer carries live, and the lane row's copies of them. */
+/** The pictures and kept files a helper's steer carries live, and the lane row's copies of them. */
 export function keptPictures(kept: KeptCarried | undefined): {
   images?: TurnImage[];
   attachments?: ChoiceCarriedRecord["pictures"];
@@ -144,11 +139,11 @@ export function keptPictures(kept: KeptCarried | undefined): {
   return { ...pics, ...files };
 }
 
-/** A choice as a crewmate hears it: its cut files without the first mate's line. */
-export function forCrewmate(choice: WakeChoice): WakeChoice {
+/** A choice as a helper hears it: its cut files without the GM's line. */
+export function forHelper(choice: WakeChoice): WakeChoice {
   const files = choice.carried?.files;
   return files
-    ? { ...choice, carried: { ...choice.carried, files: withoutFirstmateHint(files) } }
+    ? { ...choice, carried: { ...choice.carried, files: withoutGmHint(files) } }
     : choice;
 }
 

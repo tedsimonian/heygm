@@ -24,16 +24,16 @@ const chevron = (
 );
 
 /**
- * The working row on a card its crewmate answers before anyone wrote under
+ * The working row on a card its helper answers before anyone wrote under
  * it (docs/card-threads.md, "Working before a thread"; the design skill's
  * components/cards/CardThread.prompt.md): with no thread there is no
- * thread's working row, so while the crewmate's turn runs this row sits
+ * thread's working row, so while the helper's turn runs this row sits
  * where a folded thread's latest line would - the list's still ember dot,
- * `working`, and what the crewmate does in this turn. It opens the task's
- * Crewmate tab in front of the card, which Hide returns to.
+ * `working`, and what the helper does in this turn. It opens the task's
+ * Helper tab in front of the card, which Hide returns to.
  *
- * Unlike the thread's status line (INF-7551) it holds no room once the
- * turn ends: the captain asked that the gap close, so the field goes back
+ * Unlike the thread's status line it holds no room once the
+ * turn ends: the person asked that the gap close, so the field goes back
  * under the hairline.
  */
 export function WorkingBeforeThread({
@@ -47,10 +47,10 @@ export function WorkingBeforeThread({
   const taskId = card.taskId;
   if (!working || !taskId) return null;
   const open = (event: MouseEvent) => {
-    // A key's press hands the focus to the Crewmate tab's strip, as a tab
+    // A key's press hands the focus to the Helper tab's strip, as a tab
     // key does (`goToTab`).
     if (event.detail === 0) askTabFocus();
-    useShellStore.getState().openCrewmateView(taskId, { cardId: card.id });
+    useShellStore.getState().openHelperView(taskId, { cardId: card.id });
   };
   return (
     <div data-working-before-thread="" style={{ minWidth: 0 }}>

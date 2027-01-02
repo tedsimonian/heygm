@@ -70,7 +70,7 @@ import { BitbucketWorkflows } from "./workflows";
  * commits by a short id, so every version the app keeps is read back as
  * the full commit id.
  *
- * The crew reaches Bitbucket's REST API through the gateway (`api`, its
+ * The studio reaches Bitbucket's REST API through the gateway (`api`, its
  * policy in `./api.ts`), reads Pipelines through `workflows`, and the
  * comment and main-failure wakes read through `pullComments` and
  * `branchChecks`. A branch with Bitbucket's own merge queue answers a
@@ -158,7 +158,7 @@ export class BitbucketForge implements Forge {
   readonly nestedNamespace = false;
   /** The gateway's raw call under Bitbucket's policy for this repository. */
   readonly api: ForgeApi;
-  /** Bitbucket Pipelines, read for the crewmate's evidence tools. */
+  /** Bitbucket Pipelines, read for the helper's evidence tools. */
   readonly workflows: BitbucketWorkflows;
   private readonly client: BitbucketClient;
   private readonly projects: BitbucketProjects;
@@ -283,7 +283,7 @@ export class BitbucketForge implements Forge {
         close_source_branch: false,
         ...(input.draft ? { draft: true } : {}),
       },
-      // i18n-exempt: names the request in an error served to the crewmate
+      // i18n-exempt: names the request in an error served to the helper
       "opening the pull request",
     );
     return this.changeOf(opened.body as PullRequestJson);
@@ -359,7 +359,7 @@ export class BitbucketForge implements Forge {
       "PUT",
       this.pullRequestPath(id),
       { ...(title !== undefined ? { title } : {}), description: body },
-      // i18n-exempt: names the request in an error served to the crewmate
+      // i18n-exempt: names the request in an error served to the helper
       "replacing the description",
     );
   }
@@ -552,7 +552,7 @@ export class BitbucketForge implements Forge {
       )
         throw caught;
       return unconfirmedMerge(
-        // i18n-exempt: served to the crewmate in the merge answer, stays English
+        // i18n-exempt: served to the helper in the merge answer, stays English
         `${this.place} was asked to merge #${id} and its answer could not be read; nothing is sent again until a read shows how it ended.`,
       );
     }
@@ -567,7 +567,7 @@ export class BitbucketForge implements Forge {
     // is sent again.
     const unknown = (why: string) =>
       unconfirmedMerge(
-        // i18n-exempt: served to the crewmate in the merge answer, stays English
+        // i18n-exempt: served to the helper in the merge answer, stays English
         `${this.place} was asked to merge #${id} and ${why}; nothing is sent again until a read shows how it ended.`,
         task,
       );
@@ -587,13 +587,13 @@ export class BitbucketForge implements Forge {
         mergedHead = await this.fullCommit(merged.source?.commit?.hash);
       }
     } catch {
-      // i18n-exempt: served to the crewmate in the merge answer, stays English
+      // i18n-exempt: served to the helper in the merge answer, stays English
       return unknown("its answer could not be read");
     }
     if (queued) return { queued: true };
-    // i18n-exempt: served to the crewmate in the merge answer, stays English
+    // i18n-exempt: served to the helper in the merge answer, stays English
     if (merged.state !== "MERGED") return unknown("has not finished it");
-    // i18n-exempt: served to the crewmate in the merge answer, stays English
+    // i18n-exempt: served to the helper in the merge answer, stays English
     if (!mergedHead) return unknown("did not name the version it merged");
     return { ...(sha ? { sha } : {}), mergedHead };
   }
@@ -744,7 +744,7 @@ export class BitbucketForge implements Forge {
     const request = await this.pullRequest(number);
     // Only a state Bitbucket names is a reading: an answer with none, or one
     // this app does not know, is unreadable, never closed, so it settles no
-    // merge whose outcome is unknown (INF-5193).
+    // merge whose outcome is unknown.
     if (!request.state || !PULL_REQUEST_STATES.has(request.state))
       throw new ForgeError(
         "transient",
@@ -1004,7 +1004,7 @@ export class BitbucketForge implements Forge {
   private async pullRequest(id: number): Promise<PullRequestJson> {
     const request = await this.read<PullRequestJson | null>(this.pullRequestPath(id));
     // An answer about another pull request is no reading of this one: it
-    // settles no merge and confirms none (INF-5193).
+    // settles no merge and confirms none.
     if (!request || request.id !== id) throw unreadableError(this.place, `pull request #${id}`);
     return request;
   }

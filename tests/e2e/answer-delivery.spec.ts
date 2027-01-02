@@ -1,8 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { ANSWER_NOTICE_TITLE } from "../../src/core/orchestrator/answerDelivery";
-import { ANSWER_MISSING_OPENING } from "../../src/core/orchestrator/captainWakes";
+import { ANSWER_MISSING_OPENING } from "../../src/core/orchestrator/personWakes";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import {
   ANSWER_PROMPT_MARKER,
@@ -16,13 +15,14 @@ import {
 } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { latestServedTurn } from "./providerRequest";
+import { waitForGmIdle } from "./studio";
 
 /**
- * Answer delivery (docs/task-capture.md "Answer delivery"): for each captain
- * message, did an action take effect after Firstmate read it? One output-only
+ * Answer delivery (docs/task-capture.md "Answer delivery"): for each person
+ * message, did an action take effect after GM read it? One output-only
  * retry follows a message nothing took effect after, then one notice. The
- * mock Firstmate answers a message with hidden closing words only when the
- * captain says so (`SILENT_ANSWER_MARKER`); everything else it answers with a
+ * mock GM answers a message with hidden closing words only when the
+ * person says so (`SILENT_ANSWER_MARKER`); everything else it answers with a
  * reaction, a card or work, as a model does. These journeys run the real
  * turn, the real tool layer, the real inbox and the real host card.
  */
@@ -59,7 +59,7 @@ const retriesServed = (app: LaunchedApp) =>
 /** A message the mock answers with a reaction, so every earlier turn has finished first. */
 async function barrier(page: Page, text: string): Promise<void> {
   await say(page, `${REACT_PROMPT_MARKER}: ${text}`);
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
 }
 
 test("a message nothing took effect after gets one retry that shows the answer, with no notice", async () => {
@@ -83,7 +83,7 @@ test("a message nothing took effect after gets one retry that shows the answer, 
   }
 });
 
-test("a retry that shows nothing raises one notice quoting only the captain's words, and Ask again sends the message once more", async () => {
+test("a retry that shows nothing raises one notice quoting only the person's words, and Ask again sends the message once more", async () => {
   const app = await launchApp({ withMockProvider: true });
   try {
     const { page } = app;
@@ -93,7 +93,7 @@ test("a retry that shows nothing raises one notice quoting only the captain's wo
     const [first] = await notices(page);
     expect(first).toMatchObject({ title: ANSWER_NOTICE_TITLE, author: "host" });
     expect(first?.actions.find((action) => action.default)?.label).toBe("Ask again");
-    // The captain's own words, escaped; never the closing words or any markup of the model's.
+    // The person's own words, escaped; never the closing words or any markup of the model's.
     expect(first?.body).toContain("ship &lt;b&gt;it&lt;/b&gt;");
     expect(first?.body).not.toContain("HIDDEN");
     expect(first?.body).not.toContain("<script>");
@@ -105,7 +105,7 @@ test("a retry that shows nothing raises one notice quoting only the captain's wo
     expect((await notices(page)).map((card) => card.id)).toEqual([first?.id]);
     expect(retriesServed(app)).toBe(served);
 
-    // Ask again is a fresh message of the captain's: it runs the same turn, and the
+    // Ask again is a fresh message of the person's: it runs the same turn, and the
     // first notice is gone while the new message has its own.
     await page.getByRole("button", { name: "Ask again", exact: true }).click();
     await expect

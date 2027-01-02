@@ -161,7 +161,7 @@ export function slotPart(slot: Slot): SaidPart {
 }
 
 /**
- * The Activity line of a captain's choice that keeps the model the task
+ * The Activity line of a person's choice that keeps the model the task
  * runs on, naming the switch it ended when one waited.
  */
 export function choiceKeptLine(
@@ -171,7 +171,7 @@ export function choiceKeptLine(
 ): { text: string; said: Said } {
   return saidLine(
     ended
-      ? said("crewmateModelChoiceKeptEndedCaptain", { choice, running, to: ended })
-      : said("crewmateModelChoiceKeptCaptain", { choice, running }),
+      ? said("helperModelChoiceKeptEndedPerson", { choice, running, to: ended })
+      : said("helperModelChoiceKeptPerson", { choice, running }),
   );
 }

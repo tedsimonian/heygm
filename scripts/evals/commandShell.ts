@@ -48,7 +48,7 @@ export type ShellCall = {
 /** A call that reached its tool: what the tool answered, or the refusal it threw. */
 export type ReachedTool = { tool: string; params: Record<string, unknown>; output?: ToolOutput; refusal?: string };
 
-// i18n-exempt: served to the evaluated crew in English
+// i18n-exempt: served to the evaluated studio in English
 const DESCRIPTION =
   "Run a command line in this task's shell. In this evaluation the shell runs only the task commands your instructions name, several on one line joined by ; or && as a shell runs them: it has no pipes, variables or other programs. Its only files are those you write in the folders your instructions name, with mkdir -p and cat > FILE <<'EOF' ... EOF; cat FILE prints one back. Pass other long text inline in quotes, or as \"$(cat <<'EOF' ... EOF)\".";
 
@@ -59,8 +59,8 @@ const PLAIN_INPUT = Type.Object({
 });
 
 /**
- * The input of the Bash tool Claude's own client serves a crewmate (2.1.346), in its words, so a
- * stand-in call costs what a real one does: crew sessions fill in `description` on every call. The
+ * The input of the Bash tool Claude's own client serves a helper (2.1.346), in its words, so a
+ * stand-in call costs what a real one does: studio sessions fill in `description` on every call. The
  * stand-in reads `command` alone.
  */
 const CLAUDE_BASH_INPUT = Type.Object({
@@ -324,7 +324,7 @@ function answer(text: string, shell: ShellCall, reached: ReachedTool[]): ToolOut
   };
 }
 
-/** A refusal of the first mate's command tool with what its line did, which the runner reads before handing it on. */
+/** A refusal of the GM's command tool with what its line did, which the runner reads before handing it on. */
 export class RecordedRefusal extends Error {
   constructor(
     message: string,
@@ -335,8 +335,8 @@ export class RecordedRefusal extends Error {
 }
 
 /**
- * The first mate's own command tool over its typed `tools`, as the app serves it, each answer
- * recorded as the shell stand-in records a crewmate's, so one runner and one scorer read both.
+ * The GM's own command tool over its typed `tools`, as the app serves it, each answer
+ * recorded as the shell stand-in records a helper's, so one runner and one scorer read both.
  */
 export function seatShell(tools: readonly BoundTool[]): BoundTool {
   return {
@@ -372,7 +372,7 @@ export function seatShell(tools: readonly BoundTool[]): BoundTool {
   };
 }
 
-/** What one line of the first mate's commands was, in the stand-in's own terms. */
+/** What one line of the GM's commands was, in the stand-in's own terms. */
 function seatCall(steps: readonly SeatCommandStep[]): ShellCall {
   const calls = steps.map(
     ({ kind, command, verb, tool, params, refused }): ShellCall => ({

@@ -7,7 +7,7 @@ import type { FramedPanelContent } from "./FramedPanelBody";
 
 /**
  * A panel's pinned version, for its cards: present or not, while it is
- * compiled and served. The captain's own carries its background work and
+ * compiled and served. The person's own carries its background work and
  * whether the app stopped it; one he added has none.
  */
 export function framedCodeOf(view: PersonalExtensionView): FramedPanelContent | null {
@@ -28,15 +28,15 @@ export function framedCodeOf(view: PersonalExtensionView): FramedPanelContent | 
     // no background work, or one whose work the app stopped, in its words.
     ...(!installed ? { server: true } : {}),
     ...(!installed && view.stopped ? { stopped: view.stopped.reason } : {}),
-    // Paused for an earlier panel API (INF-2470): not while a task builds it.
+    // Paused for an earlier panel API: not while a task builds it.
     ...(!installed && view.paused && !view.running ? { paused: { asked: view.paused.asked } } : {}),
-    // Its integration calls waiting on the captain or turned down, whatever its source.
+    // Its integration calls waiting on the person or turned down, whatever its source.
     ...(view.integrationAsks?.length ? { integrationAsks: view.integrationAsks } : {}),
     // A project's panel whose newer version asks for more: the mark's Allow puts up its add card.
     ...(view.asksMore && view.project ? { asksMore: { project: view.project.name } } : {}),
-    // Its reads that keep failing: the core counts only the captain's own panels.
+    // Its reads that keep failing: the core counts only the person's own panels.
     ...(!installed && view.failing?.length ? { failing: view.failing } : {}),
-    // The captain has pressed in its page before, so its pages may start sound.
+    // The person has pressed in its page before, so its pages may start sound.
     ...(view.pressed ? { pressed: true as const } : {}),
   };
 }

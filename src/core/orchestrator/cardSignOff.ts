@@ -1,8 +1,8 @@
 import { type Card, mergeEffectOf, settleEffectOf } from "@shared/cards";
 import type { TaskRecord } from "../storage/taskRecords";
-import { cardEmitter, FIRSTMATE_CARD_PREFIX } from "./cardEmit";
+import { cardEmitter, GM_CARD_PREFIX } from "./cardEmit";
 
-/** What the host reads before a crewmate's line may sign an answer off. */
+/** What the host reads before a helper's line may sign an answer off. */
 export type SignOffFacts = {
   taskId: string;
   /** The card the line names, while it is on the stack. */
@@ -10,14 +10,14 @@ export type SignOffFacts = {
   record: TaskRecord | undefined;
   answersMessage: number | undefined;
   interim: boolean;
-  /** The captain's message the card waits on for its author, if any. */
+  /** The person's message the card waits on for its author, if any. */
   waitingOn: number | undefined;
 };
 
 /**
- * Why a crewmate's line may not carry `signs_off`, or undefined when it may.
- * Typed facts only: whether the captain's words say they are done is the
- * crewmate's judgment, never the host's (docs/principles.md, "Put ambiguous
+ * Why a helper's line may not carry `signs_off`, or undefined when it may.
+ * Typed facts only: whether the person's words say they are done is the
+ * helper's judgment, never the host's (docs/principles.md, "Put ambiguous
  * judgments in agent instructions"). A mark never stands in for a merge, a
  * write, a question still asking or work the card continues.
  */
@@ -27,7 +27,7 @@ export function signOffRefusal(facts: SignOffFacts): string | undefined {
     return "signs_off needs answers_message, naming the user's message that says they are done.";
   }
   if (facts.interim) return "signs_off ends the answer, so it is never an interim line.";
-  if (!card || card.taskId !== facts.taskId || cardEmitter(card.id, facts.taskId) !== "crewmate") {
+  if (!card || card.taskId !== facts.taskId || cardEmitter(card.id, facts.taskId) !== "helper") {
     return "signs_off goes only on your own card while it is on the stack.";
   }
   if (record?.status !== "active" || record.kind !== "work") {
@@ -39,7 +39,7 @@ export function signOffRefusal(facts: SignOffFacts): string | undefined {
   return sharedRefusal(card, facts);
 }
 
-/** The refusals a crewmate's mark and the first mate's share, read off the card. */
+/** The refusals a helper's mark and the GM's share, read off the card. */
 function sharedRefusal(
   card: Card,
   facts: Pick<SignOffFacts, "answersMessage" | "waitingOn">,
@@ -54,7 +54,7 @@ function sharedRefusal(
 }
 
 /**
- * Whether only the captain's click can answer the card: an action whose
+ * Whether only the person's click can answer the card: an action whose
  * effect the host runs (a merge, a settle, a kept write, a required action's
  * Confirm and Not now), a browser hand-off, or a consent its task keeps on
  * it (`allows`, `validation_request`). A mark would drop such a card without
@@ -66,7 +66,7 @@ function sendsOnClick(card: Card, consent: boolean): boolean {
       settleEffectOf(action) !== undefined ||
       mergeEffectOf(action) !== undefined ||
       action.effect?.kind === "request_write" ||
-      // A required action's Confirm and Not now (INF-6333 review): a mark
+      // A required action's Confirm and Not now (an earlier task review): a mark
       // would drop the card without completing or deferring the action.
       action.effect?.kind === "host",
   );
@@ -75,7 +75,7 @@ function sendsOnClick(card: Card, consent: boolean): boolean {
   );
 }
 
-/** A mark answers only the captain's message the card waits on. */
+/** A mark answers only the person's message the card waits on. */
 function waitRefusal(
   mark: "signs_off" | "settles",
   facts: Pick<SignOffFacts, "answersMessage" | "waitingOn">,
@@ -91,7 +91,7 @@ function waitRefusal(
 
 /**
  * What the host reads before an author's line may carry `settles` (#454,
- * the captain's pick on INF-11646: "Marked settled by your reply, your
+ * the person's pick on an earlier task: "Marked settled by your reply, your
  * words kept as its answer"): the sign-off's facts, the words the mark
  * gives, and whether the card's task keeps a consent on it.
  */
@@ -99,7 +99,7 @@ export type SettleFacts = Pick<
   SignOffFacts,
   "card" | "answersMessage" | "interim" | "waitingOn"
 > & {
-  /** What the author says the captain's reply decided. */
+  /** What the author says the person's reply decided. */
   reason: string;
   /** The line also carries signs_off. */
   signsOff: boolean;
@@ -110,11 +110,11 @@ export type SettleFacts = Pick<
 /**
  * Why an author's line may not carry `settles`, or undefined when it may.
  * Unlike a sign-off, the mark ends a decision that still asks or continues:
- * the captain answered it in words instead of a choice, and whether their
+ * the person answered it in words instead of a choice, and whether their
  * words decide it is the author's judgment, never the host's
  * (docs/principles.md, "Put ambiguous judgments in agent instructions").
  * The host checks only typed facts, and never lets a mark end a card that
- * only the captain's click can answer.
+ * only the person's click can answer.
  */
 function settleRefusal(facts: SettleFacts): string | undefined {
   // i18n-exempt: a refusal served only to the author's model
@@ -143,14 +143,14 @@ function settleCardRefusal(card: Card, facts: SettleFacts): string | undefined {
   return waitRefusal("settles", facts);
 }
 
-/** Why a crewmate's line may not carry `settles` on a card, or undefined when it may. */
-export function crewmateSettleRefusal(
+/** Why a helper's line may not carry `settles` on a card, or undefined when it may. */
+export function helperSettleRefusal(
   facts: SettleFacts & Pick<SignOffFacts, "taskId" | "record">,
 ): string | undefined {
   const early = settleRefusal(facts);
   if (early) return early;
   const { card, record } = facts;
-  if (!card || card.taskId !== facts.taskId || cardEmitter(card.id, facts.taskId) !== "crewmate") {
+  if (!card || card.taskId !== facts.taskId || cardEmitter(card.id, facts.taskId) !== "helper") {
     // i18n-exempt: a refusal served only to the author's model
     return "settles goes only on your own card while it is on the stack.";
   }
@@ -161,37 +161,37 @@ export function crewmateSettleRefusal(
   return settleCardRefusal(card, facts);
 }
 
-/** Why the first mate's line may not carry `settles` on a card, or undefined when it may. */
-export function firstmateSettleRefusal(facts: SettleFacts): string | undefined {
-  // i18n-exempt: refusals served only to the first mate's model
+/** Why the GM's line may not carry `settles` on a card, or undefined when it may. */
+export function gmSettleRefusal(facts: SettleFacts): string | undefined {
+  // i18n-exempt: refusals served only to the GM's model
   const early = settleRefusal(facts);
   if (early) return early;
   const { card } = facts;
-  if (!card || !card.id.startsWith(FIRSTMATE_CARD_PREFIX)) {
-    // i18n-exempt: a refusal served only to the first mate's model
+  if (!card || !card.id.startsWith(GM_CARD_PREFIX)) {
+    // i18n-exempt: a refusal served only to the GM's model
     return "settles goes only on your own card while it is on the stack.";
   }
   return settleCardRefusal(card, facts);
 }
 
-/** What the host reads before the first mate's line may sign off its own card. */
-export type FirstmateSignOffFacts = Pick<SignOffFacts, "card" | "answersMessage" | "waitingOn">;
+/** What the host reads before the GM's line may sign off its own card. */
+export type GmSignOffFacts = Pick<SignOffFacts, "card" | "answersMessage" | "waitingOn">;
 
 /**
- * Why the first mate's line may not carry `signs_off`, or undefined when it
- * may (INF-6317 part 1). The same typed facts as a crewmate's mark, read for
- * the first mate's own card: it answers the message it was shown for, so it
+ * Why the GM's line may not carry `signs_off`, or undefined when it
+ * may. The same typed facts as a helper's mark, read for
+ * the GM's own card: it answers the message it was shown for, so it
  * has no answer task to check. Without the mark its only way to end the card
  * was close_card, a withdrawal that answers nothing.
  */
-export function firstmateSignOffRefusal(facts: FirstmateSignOffFacts): string | undefined {
+export function gmSignOffRefusal(facts: GmSignOffFacts): string | undefined {
   const { card } = facts;
   if (facts.answersMessage === undefined) {
-    // i18n-exempt: a refusal served only to the first mate's model
+    // i18n-exempt: a refusal served only to the GM's model
     return "signs_off needs answers_message, naming the user's message that says they are done.";
   }
-  if (!card || !card.id.startsWith(FIRSTMATE_CARD_PREFIX)) {
-    // i18n-exempt: a refusal served only to the first mate's model
+  if (!card || !card.id.startsWith(GM_CARD_PREFIX)) {
+    // i18n-exempt: a refusal served only to the GM's model
     return "signs_off goes only on your own card while it is on the stack.";
   }
   return sharedRefusal(card, facts);

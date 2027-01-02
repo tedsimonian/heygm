@@ -6,7 +6,7 @@ import {
 } from "@shared/liveVoice";
 
 /**
- * Whether a call with the first mate is on in a window of this program
+ * Whether a call with the GM is on in a window of this program
  * (docs/live-voice.md, "Audio"), read from the call's own state pushes as
  * they pass on their way to the window: the microphone is allowed while one
  * is on, as it is while dictation is on.
@@ -31,16 +31,16 @@ export const callsHere = new CallsHere();
 /** A window of this program, gone once it closes, loads another page or its page dies. */
 export type CallWindow = { onGone(listener: () => void): void };
 
-/** A call a window started over the connection; `callId` is null until the first mate names it. */
+/** A call a window started over the connection; `callId` is null until the GM names it. */
 type Held = { callId: string | null; gone: boolean };
 
 /**
- * The calls one connection to the first mate carries. The first mate hears
+ * The calls one connection to the GM carries. The GM hears
  * the connection as the call's listener, and the connection outlives the
- * window that holds the call's microphone and speaker, so the first mate's
+ * window that holds the call's microphone and speaker, so the GM's
  * own end for a listener that goes never comes when only that window goes:
  * this side asks for it (`start`). When the connection itself goes, the
- * first mate ends its calls, but its word of that end has no connection left
+ * GM ends its calls, but its word of that end has no connection left
  * to come by, so this side ends them in the window: it stops listening and
  * the microphone is no longer allowed for it.
  */
@@ -50,13 +50,13 @@ export class CallsOverLink {
 
   constructor(
     private readonly toWindow: (live: CallLive) => void,
-    /** Asks the first mate over the connection to end this call. */
+    /** Asks the GM over the connection to end this call. */
     private readonly hangUp: (callId: string) => Promise<unknown>,
   ) {}
 
   /**
    * A window's call start, asked over the connection by `ask`. Once the
-   * window goes, the first mate is asked to end the call: at once when it has
+   * window goes, the GM is asked to end the call: at once when it has
    * its name, else as soon as it gets one.
    */
   async start(ask: () => Promise<unknown>, window: CallWindow | undefined): Promise<unknown> {
@@ -110,9 +110,9 @@ export class CallsOverLink {
   }
 
   /**
-   * A call the first mate started connecting is the call of the one start
+   * A call the GM started connecting is the call of the one start
    * here still waiting for its answer. With two waiting, only their answers
-   * say whose it is: the first mate holds one call at a time and refuses the
+   * say whose it is: the GM holds one call at a time and refuses the
    * other.
    */
   private named(callId: string): void {
@@ -125,11 +125,11 @@ export class CallsOverLink {
     this.letGo(only);
   }
 
-  /** Ends a gone window's call at the first mate, once it has a name. */
+  /** Ends a gone window's call at the GM, once it has a name. */
   private letGo(held: Held): void {
     if (!held.gone || held.callId === null) return;
     this.held.delete(held);
-    // An end the connection could not carry needs no other: the first mate
+    // An end the connection could not carry needs no other: the GM
     // ends every call of a connection that closes.
     void this.hangUp(held.callId).catch(() => {});
   }

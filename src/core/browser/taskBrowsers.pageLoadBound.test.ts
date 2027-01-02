@@ -8,8 +8,8 @@ import { WebSignIns } from "./webSignIns";
  * A page whose load never finishes, on each host step that holds a task's
  * browser queue while it loads (docs/task-browser.md, "Taking control"): the
  * step ends at the command's 30 seconds with the page still loading, so the
- * captain's later moves and the crewmate's commands go on. #1695: a saved
- * sign-in click and a sign-in take waited for good, and the captain's Take
+ * person's later moves and the helper's commands go on. #1695: a saved
+ * sign-in click and a sign-in take waited for good, and the person's Take
  * control after them never came.
  */
 
@@ -64,20 +64,20 @@ function onThisComputer(options: Parameters<typeof harness>[0] = {}) {
 }
 
 async function asked(h: ReturnType<typeof onThisComputer>, signIn: boolean) {
-  const crew = h.browsers.forTask("t1");
-  await crew.navigate({ url: CREDENTIALS });
+  const studio = h.browsers.forTask("t1");
+  await studio.navigate({ url: CREDENTIALS });
   const answer = await h.browsers.requestHelp("t1", {
     ...REQUEST,
     ...(signIn ? { signIn: true as const } : {}),
   });
   if (!answer.ok) throw new Error(answer.text);
-  return { crew, handle: answer.handle };
+  return { studio, handle: answer.handle };
 }
 
 describe("a host step whose page never finishes loading (#1695)", () => {
-  it("gives the captain the browser for a sign-in at the bound, says so once, and takes it back", async () => {
+  it("gives the person the browser for a sign-in at the bound, says so once, and takes it back", async () => {
     const h = onThisComputer();
-    const { crew, handle } = await asked(h, true);
+    const { studio, handle } = await asked(h, true);
     h.stall();
     const take = h.browsers.takeControl("t1", handle);
     expect(await answered(take)).toBe("still waiting");
@@ -90,17 +90,17 @@ describe("a host step whose page never finishes loading (#1695)", () => {
     expect(await answered(h.browsers.returnControl("t1", handle, { site: SITE }))).toMatchObject({
       ok: true,
     });
-    expect(await answered(crew.inspect({}))).not.toBe("still waiting");
+    expect(await answered(studio.inspect({}))).not.toBe("still waiting");
   });
 
-  it("answers a saved sign-in click at the bound, wakes the crewmate, and lets Take control through", async () => {
+  it("answers a saved sign-in click at the bound, wakes the helper, and lets Take control through", async () => {
     const h = onThisComputer();
     h.signIns.record(SITE, { automatic: false });
     const { handle } = await asked(h, false);
     h.stall();
     const grant = h.browsers.grantSavedSignIn("t1", handle, SITE);
     expect(await answered(grant)).toBe("still waiting");
-    // The captain presses Take control in the view the click opened.
+    // The person presses Take control in the view the click opened.
     const take = h.browsers.takeControl("t1", handle);
     expect(await answered(take)).toBe("still waiting");
     expect(h.control()).toBe("taking");
@@ -109,8 +109,8 @@ describe("a host step whose page never finishes loading (#1695)", () => {
     expect(h.notes).toContain(`t1: you let it use your sign-in at ${SITE}`);
     expect(h.returned).toHaveLength(1);
     expect(await answered(take)).toEqual({ ok: true });
-    expect(h.control()).toBe("captain");
-    expect(await h.browsers.captainInput("t1", { kind: "page", page: 1 })).toEqual({ ok: true });
+    expect(h.control()).toBe("person");
+    expect(await h.browsers.personInput("t1", { kind: "page", page: 1 })).toEqual({ ok: true });
   });
 
   it("writes no kept-profile failure when Stop browser cuts a sign-in take short", async () => {
@@ -119,7 +119,7 @@ describe("a host step whose page never finishes loading (#1695)", () => {
     h.stall();
     const take = h.browsers.takeControl("t1", handle);
     expect(await answered(take)).toBe("still waiting");
-    h.browsers.stopByCaptain("t1");
+    h.browsers.stopByPerson("t1");
     expect(await answered(take)).toEqual({
       ok: false,
       text: "This browser stopped before you had control.",
@@ -141,7 +141,7 @@ describe("a host step whose page never finishes loading (#1695)", () => {
       serve: async (folder) => ({ folder, origin: "http://127.0.0.1:4100", close: () => {} }),
     });
     await h.browsers.forTask("t1").navigate({ url: CREDENTIALS });
-    h.browsers.stopByCaptain("t1");
+    h.browsers.stopByPerson("t1");
     h.stall();
     const again = h.browsers.reopen("t1");
     expect(await answered(again)).toBe("still waiting");
@@ -177,16 +177,16 @@ describe("a host step whose page never finishes loading (#1695)", () => {
         stopAll: () => {},
       },
     });
-    const crew = h.browsers.forTask("t1");
-    await crew.navigate({ url: "http://localhost:5173/settings" });
+    const studio = h.browsers.forTask("t1");
+    await studio.navigate({ url: "http://localhost:5173/settings" });
     const page = h.pages[0] as FakePage;
     h.stallPage(page);
     answers = false;
-    // The captain looks at the page: nothing answers there, so its saved start runs and it loads again.
+    // The person looks at the page: nothing answers there, so its saved start runs and it loads again.
     h.browsers.watch("t1", () => {});
     for (let turn = 0; turn < 20; turn += 1) await flush();
     expect(page.effects.filter((one) => one.startsWith("load "))).toHaveLength(2);
-    const read = crew.inspect({});
+    const read = studio.inspect({});
     expect(await answered(read)).toBe("still waiting");
     h.fire(BOUND_MS);
     expect(await answered(read)).toMatchObject({ text: expect.stringContaining("localhost:5173") });

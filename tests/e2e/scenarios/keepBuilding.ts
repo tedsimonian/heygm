@@ -51,7 +51,7 @@ const story = (part: KeepPart) => ({
 
 export const keepBuilding: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
     if (body.includes("You are the second reader of a game")) {
       const breaks = body.includes("globalThis.river");
       return {
@@ -64,7 +64,7 @@ export const keepBuilding: Scenario =
       };
     }
     if (!wantsStream) return undefined;
-    if (isFirstmate) return hasToolResults ? { text: "On it." } : gmMove(body, latestUserTail);
+    if (isGm) return hasToolResults ? { text: "On it." } : gmMove(body, latestUserTail);
     const part = KEEP_PARTS.find(({ goal }) => mergeShellTurn(body, goal).user !== "");
     if (part) return partMove(body, part);
     if (!latestUserTail.includes(KEEP_MARKER)) return undefined;
@@ -105,7 +105,7 @@ function gmMove(body: string, tail: string): ScenarioAnswer | undefined {
     return {
       calls: [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title: "Plan the way to the lamp",
             goal: "A plan of small parts the person can play.",

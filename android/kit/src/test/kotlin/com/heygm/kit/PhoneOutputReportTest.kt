@@ -16,7 +16,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-14415, the captain's choice "Privately to HeyGM contributors, typed facts only, no words" (docs/sharing.md, "A report
+ * The person's choice "Privately to HeyGM contributors, typed facts only, no words" (docs/sharing.md, "A report
  * of a model's words"): the phone asks its computer for a report's preview and sends one report of typed facts, only to
  * a computer that lists `output-report` and lets it change things; Send waits, saying why, while the computer is out of
  * reach, needs an update or cannot send, and works again after a send that did not go through.
@@ -24,7 +24,7 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class PhoneOutputReportTest {
     private val mac = JoinedMac(listOf("192.168.1.20:47623"), "a".repeat(43), "phone-1", "Studio")
-    private val buoys = PhoneOutputReport.Target.Card("c-buoys", "crewmate")
+    private val buoys = PhoneOutputReport.Target.Card("c-buoys", "helper")
 
     @Before fun words() = EnglishWords.use()
 
@@ -49,7 +49,7 @@ class PhoneOutputReportTest {
 
     @Test fun aHomeThatTakesReportsAnswersThePreviewAndTakesOneSendOfTheTargetReasonAndDeviceAlone() = runTest {
         val computer = StandInComputer(mapOf(
-            PhoneRequest.`reportPreview`.raw to json(mapOf("place" to "card", "writer" to "crewmate", "model" to mapOf("kind" to "named", "name" to "Claude"), "sends" to "yes")),
+            PhoneRequest.`reportPreview`.raw to json(mapOf("place" to "card", "writer" to "helper", "model" to mapOf("kind" to "named", "name" to "Claude"), "sends" to "yes")),
             PhoneRequest.`report`.raw to json(mapOf("outcome" to "sent")),
         ))
         val session = session(computer)
@@ -58,7 +58,7 @@ class PhoneOutputReportTest {
 
         val preview = async { session.reportPreview(buoys) }
         runCurrent(); computer.answer(); runCurrent()
-        assertEquals(PhoneOutputReport.Preview("crewmate", PhoneOutputReport.Model.Named("Claude"), "yes"), preview.await())
+        assertEquals(PhoneOutputReport.Preview("helper", PhoneOutputReport.Model.Named("Claude"), "yes"), preview.await())
         assertEquals(PhoneJson.parse("""[{"place":"card","cardId":"c-buoys"}]"""), computer.asked(PhoneRequest.`reportPreview`).single()["args"])
 
         val sent = async { session.report(buoys, PhoneOutputReport.Reason.Violent, PhoneDiagnosticDevice.`android_tablet`) }
@@ -70,7 +70,7 @@ class PhoneOutputReportTest {
         )
     }
 
-    @Test fun theFirstMatesReplyIsReportedByItsPlaceAlone() = runTest {
+    @Test fun theGmsReplyIsReportedByItsPlaceAlone() = runTest {
         val computer = StandInComputer(mapOf(PhoneRequest.`report`.raw to json(mapOf("outcome" to "nowhere"))))
         val session = session(computer)
         reach(computer, session, "full", listOf(PhoneContract.outputReport))
@@ -122,9 +122,9 @@ class PhoneOutputReportTest {
         assertNull(session.reportWaits)
 
         // A request waits for its answer, which arrives only as the scheduler runs on: done at once, neither sent one.
-        val preview = async(start = CoroutineStart.UNDISPATCHED) { session.reportPreview(PhoneOutputReport.Target.Card("sample-swap", "crewmate")) }
+        val preview = async(start = CoroutineStart.UNDISPATCHED) { session.reportPreview(PhoneOutputReport.Target.Card("sample-swap", "helper")) }
         assertTrue("the preview asked the sample", preview.isCompleted)
-        assertEquals(PhoneOutputReport.Preview("crewmate", PhoneOutputReport.Model.Unknown, "yes"), preview.await())
+        assertEquals(PhoneOutputReport.Preview("helper", PhoneOutputReport.Model.Unknown, "yes"), preview.await())
         val report = async(start = CoroutineStart.UNDISPATCHED) {
             session.report(PhoneOutputReport.Target.Reply, PhoneOutputReport.Reason.Other, PhoneDiagnosticDevice.`android_phone`)
         }
@@ -133,7 +133,7 @@ class PhoneOutputReportTest {
     }
 
     @Test fun sendWaitsWithItsReasonAndWorksAgainOnlyAfterAFailedSend() {
-        val yes = PhoneOutputReport.Preview("firstmate", PhoneOutputReport.Model.Custom, "yes")
+        val yes = PhoneOutputReport.Preview("gm", PhoneOutputReport.Model.Custom, "yes")
         val off = yes.copy(sends = "off")
         val reason = PhoneOutputReport.Reason.Offensive
 
@@ -164,7 +164,7 @@ class PhoneOutputReportTest {
             listOf(
                 PhoneMessages.`phoneReportFactReason`(),
                 PhoneMessages.`phoneReportFactReply`(),
-                PhoneMessages.`phoneReportFactFirstmate`(),
+                PhoneMessages.`phoneReportFactGm`(),
                 PhoneMessages.`phoneReportFactModelUnknown`(),
                 PhoneMessages.`phoneReportFactDevice`(`computer` = "Studio"),
             ),
@@ -174,11 +174,11 @@ class PhoneOutputReportTest {
             listOf(
                 PhoneMessages.`phoneReportFactReason`(),
                 PhoneMessages.`phoneReportFactCard`(),
-                PhoneMessages.`phoneReportFactCrewmate`(),
+                PhoneMessages.`phoneReportFactHelper`(),
                 PhoneMessages.`phoneReportFactModel`(`model` = "Claude"),
                 PhoneMessages.`phoneReportFactDevice`(`computer` = "Studio"),
             ),
-            PhoneOutputReport.facts(buoys, PhoneOutputReport.Preview("crewmate", PhoneOutputReport.Model.Named("Claude"), "yes"), "Studio"),
+            PhoneOutputReport.facts(buoys, PhoneOutputReport.Preview("helper", PhoneOutputReport.Model.Named("Claude"), "yes"), "Studio"),
         )
     }
 
@@ -187,8 +187,8 @@ class PhoneOutputReportTest {
             "id" to "c-tide", "title" to "Tide tables for next week", "author" to author, "taskId" to "t-tide",
             "body" to "<p>The tables are in.</p>", "actions" to emptyList<Any>(),
         )))
-        assertTrue(PhoneOutputReport.reportable(card("firstmate")))
-        assertTrue(PhoneOutputReport.reportable(card("crewmate")))
+        assertTrue(PhoneOutputReport.reportable(card("gm")))
+        assertTrue(PhoneOutputReport.reportable(card("helper")))
         assertFalse("the app's own card", PhoneOutputReport.reportable(card("host")))
 
         val reply = PhoneConversationRound.Reply("The buoy count is in.", problem = null, eligibility = null, words = null, withdrawn = null)

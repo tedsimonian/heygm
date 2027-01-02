@@ -45,7 +45,7 @@ import {
  * and the probe reports that this player cannot play its format.
  */
 
-const PARTITION = "fm-media-probe";
+const PARTITION = "gm-media-probe";
 const HOST = "probe";
 
 /** The probe's windows, which are never the app's (`appWindows`). */
@@ -124,7 +124,7 @@ function probeSession(): Session {
 /**
  * Runs in the probe's page: loads the recording, then seeks to its start,
  * middle and end and draws each picture, so a picture that does not decode
- * is a refusal rather than a blank frame the captain would meet.
+ * is a refusal rather than a blank frame the person would meet.
  */
 const PROBE_SCRIPT = `(async () => {
   const video = document.querySelector("video");

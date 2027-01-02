@@ -6,20 +6,20 @@ import { writeMockClaudeClient } from "../../../tests/e2e/mockClaudeClient";
 import { type StubApi, startStubApi } from "../../../tests/helpers/anthropicDialect";
 import { boxedClaudeClientPid } from "../../../tests/helpers/boxedClaudeClient";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { PlacedTasks } from "../helper/placedTasks";
-import { SessionHost } from "../helper/sessionHost";
 import { TICK_PERIOD_MS } from "../orchestrator/ticker";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
+import { PlacedTasks } from "../workMode/placedTasks";
+import { SessionHost } from "../workMode/sessionHost";
 import { CLAUDE_MODEL_PROVIDER } from "./claudeQueryCore";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";
 import { createClaudeSessionFactory } from "./session";
 
 /**
- * A crewmate's Claude client that stops answering - INB-9's, on the computer
+ * A helper's Claude client that stops answering - INB-9's, on the computer
  * that runs work, sent a model request, never got an answer, and then
  * answered nothing for hours: 0% CPU, a SIGTERM ignored, gone only on a
- * person's SIGKILL. The first mate's interrupt waited on it all that time,
- * and the drop the captain asked for waited behind the interrupt.
+ * person's SIGKILL. The GM's interrupt waited on it all that time,
+ * and the drop the person asked for waited behind the interrupt.
  *
  * The real path: the work computer's order handler (`SessionHost`), Claude's
  * rolling session, the SDK and the SDK's own client boxed in a throwaway
@@ -27,7 +27,7 @@ import { createClaudeSessionFactory } from "./session";
  * API that never answers. SIGSTOP stands in for whatever froze INB-9's
  * client: what is under test is only "the client does not answer".
  *
- * Intent (the captain, 2026-10-19: "looks like interrupting a crewmate can
+ * Intent (the person, 2026-10-19: "looks like interrupting a helper can
  * hang forever? this needs a fix by itself"): an interrupt, and a close,
  * end the turn within a tick of the host's clock, whatever the client does.
  */
@@ -129,7 +129,7 @@ function workComputer() {
     tasks: new PlacedTasks(scratchDir("heygm-interrupt-wedge-work-")),
     // The home: takes each event once, in order; every other ask is done.
     ask: async (channel, args) => {
-      if (channel === "inf:work:events") {
+      if (channel === "gm:work:events") {
         const [request] = args as [{ events: PlacedEventRecord[] }];
         for (const record of request.events) {
           if (record.seq === through + 1) {
@@ -162,7 +162,7 @@ function workComputer() {
 /**
  * One minute of the host's clock, once the session has recorded what it was
  * asked since `before` - an order's arrival, not a second of the real clock,
- * which a busy Mac can outlast (INF-857).
+ * which a busy Mac can outlast.
  */
 async function minuteOnceAsked(hand: ReturnType<typeof handClock>, before: number): Promise<void> {
   await expect.poll(() => hand.reads()).toBeGreaterThan(before);
@@ -171,23 +171,23 @@ async function minuteOnceAsked(hand: ReturnType<typeof handClock>, before: numbe
 
 /** INB-9's turn up to the wedge: open, prompt, the model's request left unanswered, a steer delivered. */
 async function inb9UpToTheWedge(at: ReturnType<typeof workComputer>) {
-  await at.order("inf:session:open", { orderId: `open:${TASK}:1`, spec: at.spec });
+  await at.order("gm:session:open", { orderId: `open:${TASK}:1`, spec: at.spec });
   // The model never answers: INB-9's last request, at 1:35 PM, got no byte back.
   api.answer(() => {});
   const asked = api.nextRequest();
   expect(
-    await at.order("inf:session:prompt", { orderId: "rows:20929", text: "Find the folder." }),
+    await at.order("gm:session:prompt", { orderId: "rows:20929", text: "Find the folder." }),
   ).toEqual({ turn: 1 });
   await asked;
   expect(
-    await at.order("inf:session:steer", {
+    await at.order("gm:session:steer", {
       orderId: "rows:20945",
       text: "This is upkeep: skip the pull request and report.",
     }),
   ).toEqual({ delivered: true });
 }
 
-describe("an interrupt, on the computer that runs the crewmate, when its client stops answering", () => {
+describe("an interrupt, on the computer that runs the helper, when its client stops answering", () => {
   it("answers the interrupt and ends the turn within a tick, so the close behind it is not held", async () => {
     const at = workComputer();
     await inb9UpToTheWedge(at);
@@ -198,10 +198,10 @@ describe("an interrupt, on the computer that runs the crewmate, when its client 
 
     const answered: string[] = [];
     void at
-      .order("inf:session:abort", { orderId: "abort:e3219553" })
+      .order("gm:session:abort", { orderId: "abort:e3219553" })
       .then((answer) => answered.push(`abort ${JSON.stringify(answer)}`));
     void at
-      .order("inf:session:close", { orderId: `close:${TASK}` })
+      .order("gm:session:close", { orderId: `close:${TASK}` })
       .then((answer) => answered.push(`close ${JSON.stringify(answer)}`));
     await minuteOnceAsked(at.hand, before);
 
@@ -213,7 +213,7 @@ describe("an interrupt, on the computer that runs the crewmate, when its client 
     await expect
       .poll(() => at.homeEvents)
       .toContainEqual(expect.objectContaining({ type: "turn_ended", turn: 1, outcome: "done" }));
-    const roster = (await at.host.answer("inf:session:roster", [])) as {
+    const roster = (await at.host.answer("gm:session:roster", [])) as {
       tasks: { task: string; running?: unknown; closed: boolean }[];
     };
     expect(roster.tasks.find((entry) => entry.task === TASK)).toMatchObject({ closed: true });
@@ -229,7 +229,7 @@ describe("an interrupt, on the computer that runs the crewmate, when its client 
     const before = at.hand.reads();
 
     let answered = false;
-    void at.order("inf:session:close", { orderId: `close:${TASK}` }).then(() => {
+    void at.order("gm:session:close", { orderId: `close:${TASK}` }).then(() => {
       answered = true;
     });
     await minuteOnceAsked(at.hand, before);
@@ -252,7 +252,7 @@ describe("an interrupt, on the computer that runs the crewmate, when its client 
 
     let answer: unknown;
     void at
-      .order("inf:session:abort", {
+      .order("gm:session:abort", {
         orderId: "abort:bound",
         failure: "Request timed out after 300 seconds",
       })

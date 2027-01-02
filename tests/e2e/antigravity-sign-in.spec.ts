@@ -14,8 +14,8 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * Connecting a Google AI plan through the installed Antigravity (INF-3776,
- * the captain's approved plan; per-account folders in INF-9071 part 2): the
+ * Connecting a Google AI plan through the installed Antigravity (an earlier task,
+ * the person's approved plan; per-account folders in an earlier task): the
  * chip in Settings → Intelligence shows what Google's terms and FAQ say before
  * anything starts, "Not now" starts nothing, and "Sign in with Google" runs
  * `agy acp --login` into the account's own folder (`AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`),
@@ -33,8 +33,8 @@ import { focusOn, pressKey } from "./windowKeys";
  * account's row in the tab, with the stand-in's log holding the one sign-in
  * the person started, the code they pasted, the read of what the new
  * sign-in offers and the one allowance read that follows it, each of whose model groups' weekly limits becomes a meter of the account's allowance,
- * and the first mate's model picker, once loaded, never offering the
- * account's model, since Antigravity runs crewmates only (INF-11256's plan).
+ * and the GM's model picker, once loaded, never offering the
+ * account's model, since Antigravity runs helpers only (a plan).
  */
 
 const CLAUDE_PERSONAL = "acct_claude_antigravity";
@@ -219,8 +219,8 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
       await regionShot(list, picture("antigravity-connected"));
     });
 
-    await test.step("the first mate's model picker never offers the account's model", async () => {
-      const picker = page.locator('[data-setting="firstmate-model"]').getByRole("combobox");
+    await test.step("the GM's model picker never offers the account's model", async () => {
+      const picker = page.locator('[data-setting="gm-model"]').getByRole("combobox");
       const offered = () =>
         picker
           .getByRole("option")

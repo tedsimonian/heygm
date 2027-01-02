@@ -29,7 +29,7 @@ function file(id: string, at: number, options: { parentId?: string; closed?: boo
   clock = at;
   const { closed = false, ...rest } = options;
   tasks.create({ id, title: `Chart ${id}`, prompt: "Chart it", repoId: null, ...rest });
-  if (closed) tasks.close(id, { status: "done", reason: "answered", actor: "captain" });
+  if (closed) tasks.close(id, { status: "done", reason: "answered", actor: "person" });
 }
 
 /** The tasks whose records the database thread has read so far. */
@@ -40,12 +40,12 @@ function readAhead(through: { mock: { calls: unknown[][] } }): string[] {
     .sort();
 }
 
-// INF-17647: with none of the record in the system's file cache, the start's
+// With none of the record in the system's file cache, the start's
 // idle sweep and the board's first read waited for the disk on the main thread.
 it("reads what the sweep needs first, then what the board shows, and nothing on the main thread", async () => {
   file("survey", OLD);
   file("soundings", OLD, { parentId: "survey", closed: true });
-  tasks.close("survey", { status: "done", reason: "answered", actor: "captain" });
+  tasks.close("survey", { status: "done", reason: "answered", actor: "person" });
   file("origin", OLD, { closed: true });
   file("almanac", OLD, { closed: true });
   file("unrelated", OLD, { closed: true });
@@ -53,15 +53,15 @@ it("reads what the sweep needs first, then what the board shows, and nothing on 
   file("regatta", OLD);
   file("tides", NOW, { parentId: "regatta", closed: true });
   clock = OLD;
-  tasks.close("regatta", { status: "done", reason: "answered", actor: "captain" });
+  tasks.close("regatta", { status: "done", reason: "answered", actor: "person" });
   file("harbour", OLD);
   file("gauge", NOW, { parentId: "harbour" });
   // Work closed with a part still planned under it.
   clock = OLD;
-  tasks.close("harbour", { status: "done", reason: "answered", actor: "captain" });
-  tasks.graph.link("survey", "gauge", "blocks", "firstmate");
-  tasks.graph.link("tides", "origin", "discovered-from", "firstmate");
-  tasks.graph.link("almanac", "tides", "related", "firstmate");
+  tasks.close("harbour", { status: "done", reason: "answered", actor: "person" });
+  tasks.graph.link("survey", "gauge", "blocks", "gm");
+  tasks.graph.link("tides", "origin", "discovered-from", "gm");
+  tasks.graph.link("almanac", "tides", "related", "gm");
 
   const through = vi.spyOn(sqliteThread(), "through");
   const onMainThread: string[] = [];

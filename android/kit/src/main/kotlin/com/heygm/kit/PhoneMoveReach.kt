@@ -23,9 +23,9 @@ object PhoneMoveReach {
     }
 
     /** The live frame the home asks a window or phone by (`WINDOW_ASK_LIVE`). */
-    const val ASK_CHANNEL = "inf:view:ask"
-    /** The ask a move's reach check sends (`inf:devices:reach`). */
-    const val REACH_CHANNEL = "inf:devices:reach"
+    const val ASK_CHANNEL = "gm:view:ask"
+    /** The ask a move's reach check sends (`gm:devices:reach`). */
+    const val REACH_CHANNEL = "gm:devices:reach"
     /** Each dial's own limit, the computer's `REACH_DIAL_MS`; the home waits twice as long for the whole answer. */
     const val DIAL_MS = 5_000
     /** The most addresses an ask names (`PAIRING_LINK_ALSO_MAX` + 1). */
@@ -34,7 +34,7 @@ object PhoneMoveReach {
     data class Ask(val id: String, val addresses: List<String>, val pin: String)
 
     /**
-     * The reach check in a live `inf:view:ask` frame's payload meant for this phone; null for any other ask, one for
+     * The reach check in a live `gm:view:ask` frame's payload meant for this phone; null for any other ask, one for
      * another device, or one whose shape the computer's schema would refuse.
      */
     fun ask(payload: JsonElement?, deviceId: String): Ask? {
@@ -54,7 +54,7 @@ object PhoneMoveReach {
         return Ask(id, addresses, pin)
     }
 
-    /** The `inf:view:answer` arguments: every address dialed at once, each with why where that key did not answer. */
+    /** The `gm:view:answer` arguments: every address dialed at once, each with why where that key did not answer. */
     suspend fun answer(ask: Ask, dial: Dial): List<JsonElement> {
         val found = coroutineScope { ask.addresses.map { async { dial.dial(it, ask.pin) } }.awaitAll() }
         val addresses = ask.addresses.zip(found).map { (address, why) ->

@@ -40,7 +40,7 @@ When a single-project proposal carries no `work` (or comes from a dropped folder
   A folder the person dropped says "You dropped **moth-game** on the message box." in its place.
 - The setting rows show open below the facts, and the primary button reads "Add project" ("Add repository" when joining an existing project).
 
-A fact strip follows (`.inf-facts`): "From" with the clone's address in mono and "On this computer" saying "Cloned into your projects folder"; for a new project "From" and "Started in your projects folder"; for a folder, "Folder" with its path in mono, "From" with its remote when it has one, and "Linked where it is" when there is nothing to choose.
+A fact strip follows (`.gm-facts`): "From" with the clone's address in mono and "On this computer" saying "Cloned into your projects folder"; for a new project "From" and "Started in your projects folder"; for a folder, "Folder" with its path in mono, "From" with its remote when it has one, and "Linked where it is" when there is nothing to choose.
 A folder on another computer that runs work shows "Folder" with its path there in mono, "Computer" with that computer's name, "From" with its remote when it has one, and "On this computer" saying "Copied into your projects folder", and offers no fresh clone.
 It adds a short paragraph: for a git folder, that every branch and tag and the files changed since the last commit are copied, that files git ignores stay there, and that the folder there stays as it is and gets none of the helpers' work; for a folder without git, that its files become the copy's first commit.
 An origin that is a folder on that computer adds: "Its origin, {address}, is a folder on {computer}, so the copy keeps it as the remote {remote} and starts with Local merge."

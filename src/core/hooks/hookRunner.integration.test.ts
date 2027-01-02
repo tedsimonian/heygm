@@ -7,7 +7,7 @@ import { belowTaskScore } from "../../../tests/helpers/belowTaskScore";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { configureGitRoute } from "../hostEnv";
 import { TASK_OOM_SCORE_ADJ } from "../taskPrograms";
-import { afterCall, beforeCall, type CrewHooks } from "./hookStep";
+import { afterCall, beforeCall, type StudioHooks } from "./hookStep";
 
 /**
  * docs/hooks.md, "Answers" and "Where it runs": a hook whose program cannot
@@ -20,10 +20,10 @@ import { afterCall, beforeCall, type CrewHooks } from "./hookStep";
  */
 
 const windows = process.platform === "win32";
-const work = scratchDir("inf-hook-runner-");
+const work = scratchDir("gm-hook-runner-");
 const unique = randomUUID().slice(0, 8);
 
-function crew(command: string, event: HookRun["event"], organization: boolean): CrewHooks {
+function studio(command: string, event: HookRun["event"], organization: boolean): StudioHooks {
   const hook: HookRun = {
     id: "hook",
     name: organization ? "Your organization: guard" : "Claude Code user settings: guard",
@@ -44,10 +44,10 @@ function crew(command: string, event: HookRun["event"], organization: boolean): 
 const CALL = { command: "npm test" };
 
 const before = (command: string, organization = false) =>
-  beforeCall(crew(command, "PreToolUse", organization), "claude", work, "Bash", CALL);
+  beforeCall(studio(command, "PreToolUse", organization), "claude", work, "Bash", CALL);
 
 const after = (command: string, organization = false) =>
-  afterCall(crew(command, "PostToolUse", organization), "claude", work, "Bash", CALL, {
+  afterCall(studio(command, "PostToolUse", organization), "claude", work, "Bash", CALL, {
     stdout: "ok",
   });
 
@@ -62,7 +62,7 @@ async function expectStopped(command: string, organization: boolean, words: stri
   expect(post.fail?.words).toContain(words);
 }
 
-/** A hook that ran: its exit lets the call go on, and its words reach the crewmate. */
+/** A hook that ran: its exit lets the call go on, and its words reach the helper. */
 async function expectWent(command: string, words?: string) {
   const pre = await before(command);
   expect(pre.stop).toBeUndefined();
@@ -175,7 +175,7 @@ describe.skipIf(windows)("a hook under sh", () => {
   });
 });
 
-// docs/forge.md, "Crew git through the app": a hook runs for its task, so
+// docs/forge.md, "Studio git through the app": a hook runs for its task, so
 // its git carries that task's key to the app's git endpoint, as the task's
 // shell does, never the key every other child carries.
 describe.runIf(!windows)("a hook's git", () => {

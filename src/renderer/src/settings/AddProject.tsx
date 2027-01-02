@@ -9,7 +9,7 @@ import { mainMessageRefusal } from "../app/composer";
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
-import { useFirstMatePlace } from "../devices/useFirstMatePlace";
+import { useGmPlace } from "../devices/useGmPlace";
 import { isView } from "../devices/viewWords";
 import { AccountChoice, choosableAccounts } from "./AccountChoice";
 import {
@@ -21,11 +21,11 @@ import {
   TASK_KEY_WORDS,
   taskKeyTyped,
 } from "./addProjectWords";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { GM_SELECT_STYLE } from "./GeneralTab";
 import { type ProjectAccountChoice, ProjectAccountChoices } from "./ProjectAccountChoices";
 import type { GroupProject } from "./projectGroups";
 
-/** The add row's mode that takes a folder's path on the first mate's computer. */
+/** The add row's mode that takes a folder's path on the GM's computer. */
 const FOLDER_MODE = "folder";
 
 /** The add row's mode that takes a folder's path on a computer that runs work, by its device id. */
@@ -45,7 +45,7 @@ type FolderComputer = { id: string; name: string; here: boolean };
  * Design skill components/projects/AddProject: the foot of the projects list
  * box, one button that opens the choices and the projects folder's line in
  * place. Setup continues if Settings closes. With `into` it is a project's Add a repository row (design skill
- * components/projects/ProjectRepositories, INF-4220): the same pills, no
+ * components/projects/ProjectRepositories): the same pills, no
  * task key, and what it adds joins that project.
  */
 export function AddProject({
@@ -76,9 +76,9 @@ export function AddProject({
   // Several of these rows can be on the page at once, so each names its own fields.
   const ids = useId();
   const thisMac = useShellStore((s) => s.thisMac);
-  // A view adds a folder on the first mate's computer by its path there.
+  // A view adds a folder on the GM's computer by its path there.
   const there = isView(thisMac) ? thisMac.name : null;
-  const place = useFirstMatePlace();
+  const place = useGmPlace();
   const [forges, setForges] = useState<ForgesView | null>(null);
   const [mode, setMode] = useState<string | null>(null);
   // The choices wait behind Add project, and stand open where there is
@@ -104,7 +104,7 @@ export function AddProject({
   const [taskKey, setTaskKey] = useState("");
   const [accountChoices, setAccountChoices] = useState<ProjectAccountChoice[]>([]);
   const [homeTakesChoices, setHomeTakesChoices] = useState(false);
-  // The first mate's own window always adds a folder on another computer; a view only once its home lists the change.
+  // The GM's own window always adds a folder on another computer; a view only once its home lists the change.
   const [homeBundles, setHomeBundles] = useState(!there);
   const [workers, setWorkers] = useState<readonly DeviceView[]>([]);
   useEffect(() => {
@@ -602,7 +602,7 @@ export function AddProject({
                           value={listed}
                           disabled={!!busy}
                           onChange={(event) => setAccountKey(event.target.value)}
-                          style={FIRSTMATE_SELECT_STYLE}
+                          style={GM_SELECT_STYLE}
                         >
                           {hostAccounts.map((entry) => (
                             <option key={entry.key ?? entry.host} value={entry.key ?? entry.host}>

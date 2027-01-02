@@ -131,7 +131,7 @@ struct PhoneAutomationView: View {
     }
 }
 
-/// One automation: its state, what it is as the computer lists it, the prompt as the first mate gets it, its one
+/// One automation: its state, what it is as the computer lists it, the prompt as the GM gets it, its one
 /// action and what it ran.
 struct PhoneRuleView: View {
     let page: PhoneRulePage
@@ -236,7 +236,7 @@ struct PhoneRuleView: View {
     }
 }
 
-/// The computer's review before a draft turns on: when it runs, where, its next runs and the prompt the first mate
+/// The computer's review before a draft turns on: when it runs, where, its next runs and the prompt the GM
 /// gets, in the review's own words. Turn on saves it through the computer's own action; Back leaves it a draft.
 struct PhoneRuleReviewView: View {
     let page: PhoneRulePage

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { FseventsdOffCards, type OptedIn } from "./fseventsdOffCards";
 
 /**
- * The captain's choice on the review of the automatic restart: when Computer
+ * The person's choice on the review of the automatic restart: when Computer
  * cleanup goes off, remove each opted-in Mac's job too, behind a password
  * prompt on that Mac. The reading is the opted-in Mac the card was built for.
  */

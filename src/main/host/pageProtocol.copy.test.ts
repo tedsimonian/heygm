@@ -10,8 +10,8 @@ import {
 } from "./pageProtocol";
 
 /**
- * The captain's copy from a held task browser through the page protocol
- * (docs/task-browser.md, "Copy"). The captain's words: "currently i can't
+ * The person's copy from a held task browser through the page protocol
+ * (docs/task-browser.md, "Copy"). The person's words: "currently i can't
  * copy some text from within a task browser to my desktop". The review of
  * that fix found a release overtaking the press that waits for its site's
  * grant, inputs waiting on each other's answers, a copy key for a window on
@@ -125,7 +125,7 @@ const COPY_KEY: HostBrowserInput = {
   command: "copy",
 };
 
-describe("the captain's inputs reach the page in the order they came", () => {
+describe("the person's inputs reach the page in the order they came", () => {
   it("sends a release after its press while the press waits for its site's grant", async () => {
     const { commands, dispatched, holdGrant } = page();
     let grant = () => {};
@@ -336,7 +336,7 @@ describe("a site's copy button for a window on another computer", () => {
     expect(answer).toEqual({ copied: "the link it copied" });
   });
 
-  // The captain's own clipboard may not hold the words the page's computer already held.
+  // The person's own clipboard may not hold the words the page's computer already held.
   it("brings back the words its copy command put there again", async () => {
     const answer = await pressButton(({ guard, clipboard }) => {
       guard("copy");

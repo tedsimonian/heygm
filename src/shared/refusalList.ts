@@ -26,32 +26,28 @@ export function formatRefusalList(
 
 /**
  * Refusal when `close` names an unknown card: lists only the caller's own open cards.
- * `crewTasks` names a crewmate's tasks read in its own words, which only
+ * `studioTasks` names a helper's tasks read in its own words, which only
  * src/core knows (`appTool("tasks")`).
  */
 export function unknownCloseCardRefusal(
   id: string,
-  actor: { kind: "firstmate" } | { kind: "crewmate"; taskId: string },
+  actor: { kind: "gm" } | { kind: "helper"; taskId: string },
   openCards: Iterable<{ id: string; taskId?: string | undefined }>,
-  firstmatePrefix: string,
-  crewTasks: string,
+  gmPrefix: string,
+  studioTasks: string,
 ): string {
   const open: string[] = [];
   for (const entry of openCards) {
-    if (
-      actor.kind === "firstmate"
-        ? entry.id.startsWith(firstmatePrefix)
-        : entry.taskId === actor.taskId
-    ) {
+    if (actor.kind === "gm" ? entry.id.startsWith(gmPrefix) : entry.taskId === actor.taskId) {
       open.push(`"${entry.id}"`);
     }
   }
   const readRest =
-    actor.kind === "firstmate"
+    actor.kind === "gm"
       ? // i18n-exempt: refusal text served to an agent, never shown to a person
-        "read open cards with crew_status for the rest"
+        "read open cards with studio_status for the rest"
       : // i18n-exempt: refusal text served to an agent, never shown to a person
-        `read your task with ${crewTasks} for the rest`;
+        `read your task with ${studioTasks} for the rest`;
   const available =
     open.length > 0
       ? // i18n-exempt: refusal text served to an agent, never shown to a person

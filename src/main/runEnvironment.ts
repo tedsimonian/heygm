@@ -1,6 +1,6 @@
 import { userInfo } from "node:os";
 import { join } from "node:path";
-import { RUN_AGENT_ENV } from "@core/helper/background";
+import { RUN_AGENT_ENV } from "@core/workMode/background";
 import { z } from "zod";
 import { hostPlatform } from "../core/platform";
 
@@ -18,7 +18,7 @@ export type RunEnvironment = z.infer<typeof RunEnvironmentSchema>;
  * Takes the mark this app's own agent gave the run out of its environment
  * (`RUN_AGENT_ENV`) and answers it: the run reads it once, as it starts, and
  * no program it starts inherits it, so a run started from inside it, by a
- * crewmate's shell say, never reads as the agent's own.
+ * helper's shell say, never reads as the agent's own.
  */
 export function takeRunAgentMark(env: NodeJS.ProcessEnv): string | undefined {
   const mark = env[RUN_AGENT_ENV];
@@ -68,7 +68,7 @@ export function runEnvironment(options: {
  * This account's own login Keychain, by its path under the home folder its
  * user record names. A run outside the logged-in session, such as a system
  * job, asks macOS for the default Keychain and gets the Mac's System
- * Keychain, unlocked, while the account's own stays locked (INF-1416's check
+ * Keychain, unlocked, while the account's own stays locked (an earlier task's check
  * on a disposable Mac), so the run reads the account's own by its path instead.
  */
 export function accountKeychainPath(homeDir: string = userInfo().homedir): string {

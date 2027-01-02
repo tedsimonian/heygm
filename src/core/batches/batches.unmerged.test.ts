@@ -5,9 +5,9 @@ import type { ForgeReadiness } from "../forge";
 import { BATCH_WORDS } from "./batches";
 import { BATCH_UNMERGED_WAKE_MS } from "./unmerged";
 
-// Intent: outside issue #1941, as INF-15210's diagnosis reproduced it: a batch whose checks all
+// Intent: outside issue #1941, as an earlier task's diagnosis reproduced it: a batch whose checks all
 // passed sat unmerged for hours while GitHub answered each merge with its server error (502),
-// with no log line, no word to the first mate, and the Batches panel reading "checking". Each
+// with no log line, no word to the GM, and the Batches panel reading "checking". Each
 // failed try is logged with the host's words and counted on the batch, its owner hears of it
 // half an hour after its checks passed, and a merge GitHub took whose result could not be read
 // is never sent again. The project and its host are `batchesHarness.ts`.

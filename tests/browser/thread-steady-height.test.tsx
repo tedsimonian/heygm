@@ -7,12 +7,12 @@ import { inShown, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * The card stays still while `working` comes and goes (INF-7551). The
- * captain: "when 'working' shows up, it occupies some height. but after the
+ * The card stays still while `working` comes and goes. The
+ * person: "when 'working' shows up, it occupies some height. but after the
  * agent is done working, the working row hides again, and it shrinks the
  * height. this causes the card to thrash up and down". The card beside its
  * open thread takes the thread's height and the stage keeps it centred, so
- * a row added and removed on every first mate turn moved both its edges.
+ * a row added and removed on every GM turn moved both its edges.
  */
 
 const TITLE = "Two ways to phrase the welcome";
@@ -24,22 +24,22 @@ const later = () => new Promise<void>((resolve) => setTimeout(resolve));
 
 type Box = { top: number; height: number };
 
-test("a first mate card keeps its top and height as working shows and hides", async () => {
+test("a GM card keeps its top and height as working shows and hides", async () => {
   const bridge = fakeBridge(await seededHome({ title: TITLE }));
   const messages: CardMessage[] = [];
   const say = (cardId: string, who: CardMessage["who"], text: string) =>
     messages.push({ id: messages.length + 1, cardId, who, text, at: Date.now() });
-  bridge.answer("inf:cards:reply", (cardId, reply) => {
+  bridge.answer("gm:cards:reply", (cardId, reply) => {
     const text = typeof reply === "string" ? reply : (reply.text ?? "");
-    say(cardId, "captain", text);
+    say(cardId, "person", text);
     void (async () => {
       await later();
-      say(cardId, "firstmate", ANSWER);
-      bridge.push("inf:cards:thread", { cardId, messages: [...messages] } satisfies CardThread);
+      say(cardId, "gm", ANSWER);
+      bridge.push("gm:cards:thread", { cardId, messages: [...messages] } satisfies CardThread);
     })();
     return { cardId, messages: [...messages] } satisfies CardThread;
   });
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await page.viewport(1280, 800);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -49,9 +49,7 @@ test("a first mate card keeps its top and height as working shows and hides", as
   await userEvent.fill(field, "lead with the caption please");
   await userEvent.click(page.getByRole("button", { name: "Chat", exact: true }));
   const list = () => inShown("[data-card-thread] [data-thread-messages]");
-  await expect
-    .poll(() => list().querySelectorAll('[data-thread-message="firstmate"]').length)
-    .toBe(1);
+  await expect.poll(() => list().querySelectorAll('[data-thread-message="gm"]').length).toBe(1);
   // Reading, not typing: the field's focus is no part of what moves the card.
   (document.activeElement as HTMLElement | null)?.blur();
   await stageAtRest();
@@ -64,11 +62,11 @@ test("a first mate card keeps its top and height as working shows and hides", as
   const working = () => list().querySelector("[data-thread-working]");
   const readings: { at: string; box: Box }[] = [];
   for (const turn of [1, 2]) {
-    bridge.push("inf:event", { type: "firstmate_state", busy: true });
+    bridge.push("gm:event", { type: "gm_state", busy: true });
     await expect.poll(working).not.toBeNull();
     await stageAtRest();
     readings.push({ at: `working ${turn}`, box: box() });
-    bridge.push("inf:event", { type: "firstmate_state", busy: false });
+    bridge.push("gm:event", { type: "gm_state", busy: false });
     await expect.poll(working).toBeNull();
     await stageAtRest();
     readings.push({ at: `idle ${turn}`, box: box() });

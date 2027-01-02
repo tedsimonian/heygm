@@ -8,8 +8,8 @@ import { expect, it } from "vitest";
 import { fixture, input, vault } from "./customApiAccountsFixture";
 
 /**
- * INF-6581's plan, piece 3, on the computer that runs work: a connection it
- * approved from one of the first mate's computer's own keeps its own key and
+ * A plan, piece 3, on the computer that runs work: a connection it
+ * approved from one of the GM's computer's own keeps its own key and
  * follows what that computer sends. Names and prices apply at once, a checked
  * field checks that model again here, and a new address, protocol or headers,
  * or the home's connection gone, pause it until it is approved again.
@@ -181,7 +181,7 @@ it("pauses a connection there when the home's connection file moves its address,
   expect(
     there.world.vault
       .availableModels()
-      .filter((model) => model.provider.startsWith("fm-custom-"))
+      .filter((model) => model.provider.startsWith("gm-custom-"))
       .map((model) => model.provider),
   ).toEqual([again.providerId]);
 });

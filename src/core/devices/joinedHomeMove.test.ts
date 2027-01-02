@@ -5,14 +5,14 @@ import { writeHomeNumber } from "./homeNumber";
 import { createKeyIdentity, loadOrCreateHomeIdentity } from "./identity";
 import { JoinedHome } from "./joinedHome";
 
-// docs/helper.md, “Through the home's SSH”: a moved notice changes only the route of the matching destination.
+// docs/work-mode.md, “Through the home's SSH”: a moved notice changes only the route of the matching destination.
 it("keeps the tunnel for every other destination, home key and home number", () => {
   const own = createKeyIdentity("Paired work computer");
   const other = createKeyIdentity("Another home");
   for (const sameHome of [true, false]) {
     for (const to of ["mini", "studio"]) {
       for (const number of [1, 2, 3, 4]) {
-        const home = scratchDir("inf-move-route-");
+        const home = scratchDir("gm-move-route-");
         const devices = join(home, "devices");
         const pin = loadOrCreateHomeIdentity(devices).pin;
         writeHomeNumber(devices, 3);

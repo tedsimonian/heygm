@@ -17,16 +17,16 @@ const KEY = `${SCRATCH_PROJECT_KEY}-1`;
  * the task's record, which the key's summary reads.
  */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", [CARD_ID]],
-  ["inf:tasks:keys", [[KEY]]],
-  ["inf:tasks:detail", [TASK_ID]],
+  ["gm:cards:thread", [CARD_ID]],
+  ["gm:tasks:keys", [[KEY]]],
+  ["gm:tasks:detail", [TASK_ID]],
 ];
 
 /** What the card-key-late-scroll test's story reads back: the card's title. */
 type Input = { title: string };
 
 /**
- * A task waiting for the captain's word to start, and the first mate's card
+ * A task waiting for the person's word to start, and the GM's card
  * naming it by its key at the top of a body too long for the card, with a
  * note to write at the end: the keyboard comes back up from the note to the
  * key, and the body scrolls to bring the key into view.
@@ -44,8 +44,8 @@ export default function seed(userDataDir: string, { title }: Input): void {
     new CardStore(db).upsert({
       id: CARD_ID,
       title,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 20,
       body:
         `<p>The checklist in ${task.key} is ready. Pick when the launch goes out.</p>` +

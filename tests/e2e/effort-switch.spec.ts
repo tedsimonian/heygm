@@ -1,9 +1,9 @@
 /**
  * A started task's change of reasoning effort (docs/task-record.md,
  * "Changing a started task's effort"; outside request #1964, part 2). The
- * captain's picks on its plan: a bare change applies when the current turn
+ * person's picks on its plan: a bare change applies when the current turn
  * ends, reopening the same conversation, and the effort is named through
- * the first mate. The footer shows the waiting change with Change now and
+ * the GM. The footer shows the waiting change with Change now and
  * Keep <level>, and the Activity tab names who changed which effort to which.
  */
 
@@ -11,15 +11,14 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { CONTEXT_CONTINUE_TEXT } from "../../src/core/orchestrator/crewRenewals";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { CONTEXT_CONTINUE_TEXT } from "../../src/core/orchestrator/studioRenewals";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { reasoningWord } from "../../src/shared/reasoning";
 import type { TaskView } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
@@ -30,6 +29,7 @@ import { seedQuotaFixture } from "./quotaFixtures";
 import { expandDock, nowRow, recordCard, recordFrame, recordTab } from "./rails";
 import { HELD_MOVE_TURN_MARKER, heldMoveTurn } from "./scenarios/heldMoveTurn";
 import { starterFor } from "./starters";
+import { waitForGmIdle } from "./studio";
 import { setThemeViaSettings } from "./theme";
 import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
@@ -60,14 +60,14 @@ function project(): string {
 async function launch(): Promise<LaunchedApp> {
   process.env.PI_OFFLINE = "1";
   const dir = scratchDir("heygm-e2e-effort-home-");
-  seedAccountStore(dir, "xai", "acct_crew");
-  seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
+  seedAccountStore(dir, "xai", "acct_studio");
+  seedAccountAuth(dir, "xai", "acct_studio", { xai: { type: "api_key", key: "disposable-key" } });
   seedAccountRegistry(dir, [
     {
-      id: "acct_crew",
+      id: "acct_studio",
       providerId: "xai",
       kind: "api_key",
-      label: "Crew",
+      label: "Studio",
       enabled: true,
       createdAt: 1,
     },
@@ -98,13 +98,13 @@ async function launch(): Promise<LaunchedApp> {
   });
 }
 
-/** The captain's words to the first mate, whose turn makes `calls`. */
+/** The person's words to the GM, whose turn makes `calls`. */
 async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<void> {
   const mock = launched.mockProvider;
   if (!mock) throw new Error("The stand-in provider did not start.");
-  await waitForFirstmateIdle(launched.page);
-  const answer = mock.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(launched.page);
+  const answer = mock.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(launched.page);
@@ -127,7 +127,7 @@ const view = (page: Page, id: string): Promise<TaskView | undefined> =>
 const servedLevel = (page: Page, id: string) =>
   page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id).then((d) => d.reasoning);
 
-/** A task whose crewmate's first step is held open, so its turn is mid-way. */
+/** A task whose helper's first step is held open, so its turn is mid-way. */
 async function heldTask(launched: LaunchedApp) {
   const { page } = launched;
   const mock = launched.mockProvider;
@@ -140,7 +140,7 @@ async function heldTask(launched: LaunchedApp) {
   const words = `Fix the header in website ${HELD_MOVE_TURN_MARKER}.`;
   await ask(launched, words, [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Fix the header",
         goal: `The header is fixed ${HELD_MOVE_TURN_MARKER}.`,
@@ -215,7 +215,7 @@ test("a change of effort asked mid-turn waits on the record's footer, ends with 
   expect((await view(page, task.id))?.effortSwitch).toBeUndefined();
   expect(mock.heldRequests()).toBe(1);
 
-  // Asked again, then Change now: the turn ends as the Crewmate tab's Stop
+  // Asked again, then Change now: the turn ends as the Helper tab's Stop
   // ends it, the same conversation reopens at the new effort, and the work
   // carries on there.
   const requestsBefore = mock.requestBodies().length;
@@ -245,13 +245,11 @@ test("a change of effort asked mid-turn waits on the record's footer, ends with 
   const activity = recordFrame(page).locator('[data-record][data-view="activity"]');
   const toWord = reasoningWord({ level: to });
   const runningWord = reasoningWord({ level: running.level });
-  await expect(activity).toContainText(m.crewmateEffortAskedFirstmate({ to: toWord }));
+  await expect(activity).toContainText(m.helperEffortAskedGm({ to: toWord }));
   await expect(activity).toContainText(
-    m.crewmateEffortKeptCaptain({ running: runningWord, to: toWord }),
+    m.helperEffortKeptPerson({ running: runningWord, to: toWord }),
   );
-  await expect(activity).toContainText(
-    m.crewmateEffortChangedFirstmate({ from: runningWord, to: toWord }),
-  );
+  await expect(activity).toContainText(m.helperEffortChangedGm({ from: runningWord, to: toWord }));
 });
 
 test("a change of effort asked mid-turn reopens the same conversation at the new effort once the turn ends", async () => {
@@ -266,7 +264,7 @@ test("a change of effort asked mid-turn reopens the same conversation at the new
     { name: "update_task", args: { task: task.key, reasoning: to } },
   ]);
   expect((await view(page, task.id))?.effortSwitch).toMatchObject({ to, state: "waiting" });
-  mock.releaseHeldCrew();
+  mock.releaseHeldStudio();
   await expect
     .poll(async () => (await servedLevel(page, task.id))?.level, { timeout: 60_000 })
     .toBe(to);

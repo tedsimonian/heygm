@@ -12,9 +12,9 @@ import { ADD_PANEL_PROMPT_MARKER, installPanel } from "./scenarios/installPanel"
 import { shownCardFrame } from "./stack";
 
 /**
- * A panel changes the settings it was granted the way the first mate does
+ * A panel changes the settings it was granted the way the GM does
  * (docs/ui-plugins.md, "Changing settings"), driven through the look fixture
- * under tests/fixtures/panel-settings/: its change on the captain's click
+ * under tests/fixtures/panel-settings/: its change on the person's click
  * lands and Activity names the panel, its change as it opens with no click
  * of his writes nothing, and a setting its manifest does not name is
  * refused. Once as a panel of his own, once added from elsewhere after its
@@ -22,7 +22,7 @@ import { shownCardFrame } from "./stack";
  */
 
 const PANEL = "look";
-/** Why a change made without the captain's own press wrote nothing (`panelSettings.ts`). */
+/** Why a change made without the person's own press wrote nothing (`panelSettings.ts`). */
 const CHANGE_NOT_ASKED = englishOf(said("panelChangeNotAsked"));
 const FIXTURE = join(process.cwd(), "tests", "fixtures", "panel-settings", PANEL);
 
@@ -43,12 +43,12 @@ async function changesOnlyOnHisClick(page: Page): Promise<void> {
     expect((await appearance(page)).theme).toBe("dark");
   });
 
-  await test.step("a click in it changes the theme as the captain, and Activity names the panel", async () => {
+  await test.step("a click in it changes the theme as the person, and Activity names the panel", async () => {
     // e2e-frame-actions: native -- This journey proves a real pointer grants permission to change a setting.
     await look.locator("[data-look-light]").click();
     await expect(look.locator('[data-look-said="light"]')).toHaveText("changed");
     await expect.poll(async () => (await appearance(page)).theme).toBe("light");
-    const named = englishOf(said("feedCaptainSetInPanel", { text: "", panel: "Look" }));
+    const named = englishOf(said("feedPersonSetInPanel", { text: "", panel: "Look" }));
     await expect
       .poll(async () => (await activityLines(page)).some((line) => line.startsWith(named)))
       .toBe(true);
@@ -64,7 +64,7 @@ async function changesOnlyOnHisClick(page: Page): Promise<void> {
   await test.step("a setting its manifest does not name is refused in the app's words", async () => {
     const before = await appearance(page);
     // Hiding the names must be a real change if it ever gets through.
-    expect(before.showCrewModelNames ?? true).toBe(true);
+    expect(before.showStudioModelNames ?? true).toBe(true);
     // e2e-frame-actions: native -- This journey proves the core refuses a setting the panel was not granted.
     await look.locator("[data-look-unlisted]").click();
     const feedback = look.locator('[data-look-said="unlisted"]');
@@ -72,7 +72,7 @@ async function changesOnlyOnHisClick(page: Page): Promise<void> {
     await expect(feedback).toBeVisible();
     await expect
       .soft(feedback)
-      .toHaveText(englishOf(said("panelChangeNotGranted", { setting: "crew-model-names" })));
+      .toHaveText(englishOf(said("panelChangeNotGranted", { setting: "studio-model-names" })));
     expect(await appearance(page)).toEqual(before);
   });
 
@@ -87,7 +87,7 @@ async function changesOnlyOnHisClick(page: Page): Promise<void> {
   });
 }
 
-test.describe("a panel of the captain's own changes the settings it names", () => {
+test.describe("a panel of the person's own changes the settings it names", () => {
   let launched: LaunchedApp;
 
   test.beforeEach(async () => {
@@ -107,7 +107,7 @@ test.describe("a panel of the captain's own changes the settings it names", () =
   });
 });
 
-test.describe("a panel from elsewhere changes settings only after the captain agrees", () => {
+test.describe("a panel from elsewhere changes settings only after the person agrees", () => {
   let launched: LaunchedApp;
   let source: string;
 

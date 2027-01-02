@@ -11,7 +11,7 @@ import { type ResetAsk, type ResetPlace, resetInApp, restartForReset } from "./i
 import { forgetOwnRunEntries } from "./ownEntries";
 import { resetWatch } from "./ownReset";
 import { clearStartAttempts } from "./startAttempts";
-import { resetWithoutFirstMate } from "./withoutFirstMate";
+import { resetWithoutGm } from "./withoutGm";
 
 /**
  * Every place a window start reaches Reset HeyGM (docs/reset.md, "Where
@@ -19,7 +19,7 @@ import { resetWithoutFirstMate } from "./withoutFirstMate";
  * not start, the screens shown when the folder cannot open, the window's own
  * row, and a computer that controls this one. A run with no window resets
  * as a window does, then ends for good instead of starting again
- * (docs/reset.md, "A first mate with no window").
+ * (docs/reset.md, "A GM with no window").
  */
 export function resetsFor(input: {
   dataDir: string;
@@ -78,9 +78,9 @@ export function resetsFor(input: {
       if (input.countsStarts) clearStartAttempts(input.dataDir);
       input.quit();
     },
-    /** The reset a screen shown when this folder cannot open offers, with no first mate running. */
-    withoutFirstMate: (authentication: FreshAuthentication | undefined) =>
-      resetWithoutFirstMate({ ...spot, authentication, questionConfirms: true, restart }),
+    /** The reset a screen shown when this folder cannot open offers, with no GM running. */
+    withoutGm: (authentication: FreshAuthentication | undefined) =>
+      resetWithoutGm({ ...spot, authentication, questionConfirms: true, restart }),
     /** Whether a reset waits for the next start, other than this program's own under way (./ownReset.ts). */
     resetWaiting: watch.waiting,
     /** A run ending for good: what would start it again goes, the run left going (./ownEntries.ts). */
@@ -93,7 +93,7 @@ export function resetsFor(input: {
     },
     /**
      * A computer that controls this one asked: the answer goes back to it
-     * first, as the reset stops the first mate that answers it.
+     * first, as the reset stops the GM that answers it.
      */
     forController: async (): Promise<void> => {
       const reset = here;

@@ -19,7 +19,7 @@ describe("device pairing", () => {
 
   it("reads a list saved before it recorded users and where devices joined from", () => {
     const { dir } = pairingAt();
-    const device = createKeyIdentity("Firstmate device");
+    const device = createKeyIdentity("GM device");
     const saved = {
       version: 1,
       devices: [{ id: "d1", kind: "view", name: "Air", pairedAt: 1, keyPin: device.pin }],
@@ -112,7 +112,7 @@ describe("device pairing", () => {
 
   it("admits a device by the key it showed when it joined, as the kind the home set", () => {
     const { pairing } = pairingAt();
-    const mini = createKeyIdentity("Firstmate device");
+    const mini = createKeyIdentity("GM device");
     const outcome = claimWith(pairing, pairing.invite({ kind: "work" }).link, "work", "Mini", mini);
     if (!outcome.ok) throw new Error(outcome.reason);
     const { deviceId } = outcome.grant;
@@ -120,7 +120,7 @@ describe("device pairing", () => {
     expect(pairing.admit(shown(mini))).toEqual({ id: deviceId, kind: "work", onThisMac: false });
     expect(pairing.holds(deviceId)).toBe(true);
     expect(pairing.admit(shown(null))).toBeNull();
-    expect(pairing.admit(shown(createKeyIdentity("Firstmate device")))).toBeNull();
+    expect(pairing.admit(shown(createKeyIdentity("GM device")))).toBeNull();
     // One entry per key: the same key cannot join twice, so Remove always cuts it off.
     expect(
       claimWith(pairing, pairing.invite({ kind: "view" }).link, "view", "Mini again", mini),
@@ -129,7 +129,7 @@ describe("device pairing", () => {
 
   it("removes a device and tells its listeners before Remove returns", () => {
     const { pairing } = pairingAt();
-    const device = createKeyIdentity("Firstmate device");
+    const device = createKeyIdentity("GM device");
     const outcome = claimWith(
       pairing,
       pairing.invite({ kind: "view" }).link,
@@ -152,7 +152,7 @@ describe("device pairing", () => {
   it("keeps the list and the key across a restart, private to this macOS user, with no code in it", () => {
     const { pairing, dir } = pairingAt();
     const link = pairing.invite({ kind: "view" }).link;
-    const device = createKeyIdentity("Firstmate device");
+    const device = createKeyIdentity("GM device");
     const outcome = claimWith(pairing, link, "view", "Studio Mac", device);
     if (!outcome.ok) throw new Error(outcome.reason);
     const { pin } = pairing.identity();
@@ -179,9 +179,9 @@ describe("device pairing", () => {
   it("admits nobody and changes nothing when its list cannot be read", () => {
     for (const written of ["{not json", JSON.stringify({ version: 2, devices: [] })]) {
       const { pairing, dir } = pairingAt();
-      // The review of INF-5409: an empty list is no device; the first launch reads it so.
+      // The review of an earlier task: an empty list is no device; the first launch reads it so.
       expect(pairing.mayHoldDevices()).toBe(false);
-      const device = createKeyIdentity("Firstmate device");
+      const device = createKeyIdentity("GM device");
       const outcome = claimWith(
         pairing,
         pairing.invite({ kind: "view" }).link,
@@ -275,7 +275,7 @@ describe("device pairing", () => {
     expect(problems).toEqual([]);
   });
 
-  // INF-9453, part fix-phone-class: whether a device is a phone is fixed by
+  // Part fix-phone-class: whether a device is a phone is fixed by
   // the first system it declares (at pairing, or at its first hello for a
   // pre-systems device), and a later hello cannot flip it into or out of phone.
   it("keeps a paired phone a phone and a computer a computer across every system transition", () => {
@@ -346,7 +346,7 @@ describe("device pairing", () => {
     }
   });
 
-  // INF-4774's plan (captain's Approve and build): a phone's push registration
+  // A plan (person's Approve and build): a phone's push registration
   // is kept beside its device entry, forgotten when the phone is removed,
   // and travels with the list across a restart.
   it("keeps where a phone's cards are pushed beside its entry, only for a phone, and forgets it with the entry", () => {
@@ -647,7 +647,7 @@ describe("device pairing", () => {
     expect(() =>
       pairing.invite({ kind: "view" }, { remoteLogin: "sam@mini.local", via: "ssh" }),
     ).toThrow("Only a computer that runs work");
-    const key = createKeyIdentity("Firstmate device");
+    const key = createKeyIdentity("GM device");
     const joined = claimWith(pairing, invite.link, "work", "Mac mini", key, { from: "127.0.0.1" });
     if (!joined.ok) throw new Error(joined.reason);
     const id = joined.grant.deviceId;
@@ -690,7 +690,7 @@ describe("device pairing", () => {
     expect(unreadable.pairing.list()).toEqual([
       expect.objectContaining({ id, name: "Mac mini", onThisMac: false }),
     ]);
-    // And never written over, so a captain who mends the file finds it all there.
+    // And never written over, so a person who mends the file finds it all there.
     const later = unreadable.pairing.invite({ kind: "work" }, { remoteLogin: "ann@studio.local" });
     expect(claimWith(unreadable.pairing, later.link, "work", "Studio")).toMatchObject({ ok: true });
     unreadable.pairing.remove(id);
@@ -703,7 +703,7 @@ describe("device pairing", () => {
 
   it("keeps where each device last reached this Mac, and says when this Mac's address changed since", () => {
     const { pairing, dir, clock } = pairingAt();
-    const key = createKeyIdentity("Firstmate device");
+    const key = createKeyIdentity("GM device");
     const joined = claimWith(
       pairing,
       pairing.invite({ kind: "work" }).link,
@@ -764,7 +764,7 @@ describe("device pairing", () => {
       to: string,
       from = "192.168.1.30",
       link = pairing.invite({ kind: "work" }).link,
-      key = createKeyIdentity("Firstmate device"),
+      key = createKeyIdentity("GM device"),
     ) => {
       const joined = pairing.claim(
         { code: parsePairingLink(link).code, kind: "work", name: "Mac mini", user: BUILDER },
@@ -791,7 +791,7 @@ describe("device pairing", () => {
     );
     for (const id of [tailnet, thisMac, overSsh])
       expect(pairing.heldOnLocalNetwork(id)).toBe(false);
-    // A Mac that controls this Firstmate runs no work.
+    // A Mac that controls this GM runs no work.
     const view = claimWith(pairing, pairing.invite({ kind: "view" }).link);
     if (!view.ok) throw new Error(view.reason);
     expect(pairing.heldOnLocalNetwork(view.grant.deviceId)).toBe(false);
@@ -814,7 +814,7 @@ describe("device pairing", () => {
 
   it("keeps the address a computer was found again at over Remote Login", () => {
     const { pairing, dir, clock } = pairingAt();
-    const key = createKeyIdentity("Firstmate device");
+    const key = createKeyIdentity("GM device");
     const joined = claimWith(
       pairing,
       pairing.invite({ kind: "work" }).link,
@@ -845,7 +845,7 @@ describe("device pairing", () => {
 
   it("listens for a computer removed while out of reach until it has heard it, three refusals or a month", () => {
     const { pairing, dir, clock } = pairingAt();
-    const key = createKeyIdentity("Firstmate device");
+    const key = createKeyIdentity("GM device");
     const joined = claimWith(
       pairing,
       pairing.invite({ kind: "work" }).link,
@@ -864,7 +864,7 @@ describe("device pairing", () => {
     expect(pairing.admit(shown(key))).toBeNull();
     expect(pairing.any()).toBe(false);
 
-    const second = createKeyIdentity("Firstmate device");
+    const second = createKeyIdentity("GM device");
     const again = claimWith(
       pairing,
       pairing.invite({ kind: "work" }).link,

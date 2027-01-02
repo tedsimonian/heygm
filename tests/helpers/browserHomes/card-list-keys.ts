@@ -11,11 +11,11 @@ const idOf = (index: number) => `list-keys-${index + 1}`;
 
 /** Each note's thread, read when the stage under the list shows or prepares it. */
 export const asked: HomeRead[] = Array.from({ length: COUNT }, (_, i) => [
-  "inf:cards:thread",
+  "gm:cards:thread",
   [idOf(i)],
 ]);
 
-/** Ready notes from the first mate, of one priority, the first on top. */
+/** Ready notes from the GM, of one priority, the first on top. */
 export default function seed(userDataDir: string, { titles }: Input): void {
   if (titles.length !== COUNT) throw new Error(`The seed stacks exactly ${COUNT} notes`);
   const db = openDatabase(userDataDir);
@@ -24,8 +24,8 @@ export default function seed(userDataDir: string, { titles }: Input): void {
     for (const [index, title] of titles.entries())
       cards.upsert({
         id: idOf(index),
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority: 25,
         title,
         body: `<p>${title}.</p>`,

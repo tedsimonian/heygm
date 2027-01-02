@@ -3,7 +3,7 @@ import {
   BROWSER_GONE_OPENING,
   BROWSER_RETURNED_OPENING,
   CARD_CLOSED_STEER_PREFIX,
-} from "../../../src/core/orchestrator/captainWakes";
+} from "../../../src/core/orchestrator/personWakes";
 import { BROWSER_PAY_STEP, BROWSER_SIGN_IN_STEP } from "../../../src/core/pi/cardTool";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import {
@@ -22,18 +22,18 @@ import { providerMessages } from "../providerRequest";
  * submission"; tests/e2e/task-browser-booking.spec.ts). A brief carrying
  * this marker, the invented airline this Mac serves and a passenger ("book
  * the Lisbon flight at http://aurora.localhost:PORT/ for Sam Rivera")
- * books the way the crewmate's instructions say, on Pi and on Claude alike:
+ * books the way the helper's instructions say, on Pi and on Claude alike:
  *
  * 1. It opens the airline's search and asks which fare to prepare, on a
  *    decision whose door reads View search.
  * 2. Told to prepare the 07:40 nonstop, it selects it, meets the airline's
- *    sign-in, and asks the captain to sign in on an ordinary request card.
- *    Told the captain closed that card, it says its browser stays paused.
+ *    sign-in, and asks the person to sign in on an ordinary request card.
+ *    Told the person closed that card, it says its browser stays paused.
  * 3. Woken by Return control, it fills in the passenger details and goes on
  *    to the payment page, where it stops: its review card names the trip,
  *    the passenger, the seller, the total and currency, the baggage, the
  *    fare rules and what is still uncertain, marks a total that changed
- *    since the search, and asks the captain to make the payment himself.
+ *    since the search, and asks the person to make the payment himself.
  * 4. Woken again, it reads the confirmation and leaves a note with the
  *    reference, its door reading View booking.
  *
@@ -89,7 +89,7 @@ export function fareRoseWords(searched: string, total: string): string {
   return `The total rose from ${searched} to ${total} since the search`;
 }
 
-/** A review card for the payment page the crewmate stopped on (docs/task-browser.md, "A final submission"). */
+/** A review card for the payment page the helper stopped on (docs/task-browser.md, "A final submission"). */
 function reviewCard(
   site: string,
   passenger: string,
@@ -311,15 +311,15 @@ const MOCK_BOOKED_PREFIX_TEXT = (reference: string | undefined): string =>
  * final submission"; tests/e2e/task-browser-booking.spec.ts). A brief
  * carrying this marker and the airline's payment page ("pay for the held
  * Lisbon fare at http://aurora.localhost:PORT/pay") opens the page and
- * stops before paying, on a review card that asks the captain to pay.
+ * stops before paying, on a review card that asks the person to pay.
  * Woken by Return control on a page that could not confirm the payment, it
- * tries to reload it - as a careless crewmate would, so the browser's
+ * tries to reload it - as a careless helper would, so the browser's
  * refusal shows - then looks at My bookings and keeps watching it for a
  * confirmation that never comes, its turn running. Woken once more, after
  * the app restarted and redelivered the message that turn served, it finds
- * its browser gone, opens My bookings afresh, and asks the captain to check
+ * its browser gone, opens My bookings afresh, and asks the person to check
  * in the browser, on a decision that says the outcome is unknown and that it
- * did not pay again. Told that the captain chose to check on that card
+ * did not pay again. Told that the person chose to check on that card
  * after the app quit once more, with its browser gone, it opens My bookings
  * again and asks anew on a new card. Every value it reports is read off the
  * tool results.
@@ -372,7 +372,7 @@ function taskBrowserLostStep(body: string): ScriptedCall[] | undefined {
   const site = new URL(home).host;
   const messages = providerMessages(body);
   const report = (text: string): ScriptedCall[] => [{ name: "report", args: { text } }];
-  // The captain chose to check on a card whose browser was gone: it asks anew.
+  // The person chose to check on a card whose browser was gone: it asks anew.
   const told = messages.findLastIndex(
     (message) => message.role === "user" && message.text.includes(BROWSER_GONE_OPENING),
   );
@@ -462,11 +462,11 @@ function taskBrowserLostStep(body: string): ScriptedCall[] | undefined {
 }
 
 /**
- * A payment the captain leaves unpaid (docs/task-browser.md, "A signed-in
+ * A payment the person leaves unpaid (docs/task-browser.md, "A signed-in
  * page"; tests/e2e/task-browser-booking.spec.ts). A brief carrying this
  * marker and the airline's payment page ("prepare the Lisbon payment at
  * http://aurora.localhost:PORT/pay") opens the page and stops before
- * paying, on a review card that asks the captain to pay. Woken by Return
+ * paying, on a review card that asks the person to pay. Woken by Return
  * control on the page with his card details typed and never sent, it takes
  * its fresh look, asks for a picture of the page with a reason, and
  * reports how each card field read and what the picture's answer said.
@@ -476,7 +476,7 @@ export const TASK_BROWSER_UNPAID_MARKER = "prepare the Lisbon payment at ";
 export const MOCK_UNPAID_ASKED_REPORT = "I prepared the payment for the user to make.";
 export const MOCK_UNPAID_REPORT_PREFIX = "The user handed the payment page back unpaid.";
 export const MOCK_UNPAID_PICTURE = "unpaid-payment";
-/** The card fields the crewmate reads after the return, by their labels on the page. */
+/** The card fields the helper reads after the return, by their labels on the page. */
 export const MOCK_UNPAID_FIELDS = ["Card number", "Expiry", "Security code"] as const;
 
 function taskBrowserUnpaidStep(body: string): ScriptedCall[] | undefined {
@@ -546,8 +546,8 @@ const JOURNEYS: ReadonlyArray<
 
 export const taskBrowserBooking: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream) return undefined;
     const journey = JOURNEYS.find(([marker]) => body.includes(marker));
     if (!journey) return undefined;
     const calls = lookingAgain(body, journey[1]);

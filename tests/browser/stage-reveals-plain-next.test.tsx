@@ -5,8 +5,8 @@ import { seededHome, subscribed } from "./freshHome";
 import { answerStack, cardLeave, inFrameTitled } from "./stack";
 import { openSize, openWindow } from "./window";
 
-// FI3-871, from the stage-reveals journey: the next card is prepared while
-// the captain reads, and nothing of its own runs until it is shown. A plain
+// From the stage-reveals journey: the next card is prepared while
+// the person reads, and nothing of its own runs until it is shown. A plain
 // body's animation holds at its start on the prepared page, then plays on
 // the same page once the card is shown.
 
@@ -21,7 +21,7 @@ const HELD_PAINTS = 18;
 
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
-/** The prepared entry's frame, the next card's page the stage draws while the captain reads. */
+/** The prepared entry's frame, the next card's page the stage draws while the person reads. */
 const warmFrame = () =>
   document.querySelector<HTMLIFrameElement>('[data-card-layer] [data-stage-entry="warm"] iframe');
 

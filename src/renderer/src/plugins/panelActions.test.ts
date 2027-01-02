@@ -18,9 +18,9 @@ vi.mock("./frames/frameFocus", async (original) => ({
 }));
 
 /**
- * INF-2205 piece C: every panel, the captain's own included, draws in a
+ * Every panel, the person's own included, draws in a
  * frame. Its page reaches its background work, says how its body fared, and
- * a page drawn for a crewmate's build is bound apart from the captain's.
+ * a page drawn for a helper's build is bound apart from the person's.
  */
 
 const frame = () => null;
@@ -88,7 +88,7 @@ describe("a framed panel page's own actions", () => {
     expect(heard).toEqual([{ state: "drawn" }, { state: "stopped", why: "notes/panel.tsx: boom" }]);
   });
 
-  it("keeps a draft's cards off the captain's stack", async () => {
+  it("keeps a draft's cards off the person's stack", async () => {
     const { onAction } = framePanelActions(page({ draft: { id: "notes.draft" } }));
     await expect(onAction("cards.emit", { id: "n-1", view: "notes" })).resolves.toBe("n-1");
     await expect(onAction("cards.open", undefined)).resolves.toEqual([]);
@@ -98,7 +98,7 @@ describe("a framed panel page's own actions", () => {
 
 /**
  * Outside issue #623's plan, part 2: a panel's page shows a file its
- * `server.ts` kept in the app's own viewer, only on the captain's own click
+ * `server.ts` kept in the app's own viewer, only on the person's own click
  * or key while its frame holds the window's focus, and only a panel with
  * background work of its own, the one kind that keeps a file, may ask.
  */

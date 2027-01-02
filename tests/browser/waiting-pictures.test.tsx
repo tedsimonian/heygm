@@ -16,11 +16,11 @@ import { inShown, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-14048 (the plan "see what is attached before sending", its Mac part): a user forgot which
+ * An earlier task (the plan "see what is attached before sending", its Mac part): a user forgot which
  * screenshot an unsent message held, since every paste reads image.png and showed as a 32 px crop.
  * Each waiting picture's chip shows it at its own shape, peeks larger on a mouse rest or Tab, and
  * opens in the viewer titled Pictures not sent yet, which pages the box's pictures and removes one
- * from the message. The main message box, a card's reply row and the Crewmate tab box draw it.
+ * from the message. The main message box, a card's reply row and the Helper tab box draw it.
  */
 
 /** A real screenshot of the app, re-encoded as PNG as a paste from the clipboard gives it. */
@@ -49,13 +49,13 @@ const removeInViewer = () =>
 
 test("the main message box's waiting pictures show at their shape, peek on rest and Tab, open at 2 / 2, return focus on Esc and leave from the viewer", async () => {
   const home = subscribed(await seededHome());
-  // The Crewmate tab re-reads its transcript each second, naming the revision it holds; this home
+  // The Helper tab re-reads its transcript each second, naming the revision it holds; this home
   // answers that re-read with the whole transcript, as one without held answers does (reads.ts).
-  const transcript = home["inf:tasks:crewmate"] as (taskId: string) => unknown;
-  home["inf:tasks:crewmate"] = ((taskId: string) =>
-    transcript(taskId)) as (typeof home)["inf:tasks:crewmate"];
+  const transcript = home["gm:tasks:helper"] as (taskId: string) => unknown;
+  home["gm:tasks:helper"] = ((taskId: string) =>
+    transcript(taskId)) as (typeof home)["gm:tasks:helper"];
   const bridge = fakeBridge(home);
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => messageBox()?.disabled).toBe(false);
@@ -208,7 +208,7 @@ test("the main message box's waiting pictures show at their shape, peek on rest 
     await userEvent.click(page.getByRole("button", { name: `Remove ${name}`, exact: true }));
     await expect.poll(() => chip.isConnected).toBe(false);
   }
-  expect(bridge.requests("inf:converse")).toEqual([]);
+  expect(bridge.requests("gm:converse")).toEqual([]);
 
   // Section: a card's reply row draws the same chip; its peek sits above the reply, Esc returns
   // focus to the thumbnail, Remove from message is off while the reply sends, and on again after.
@@ -246,39 +246,39 @@ test("the main message box's waiting pictures show at their shape, peek on rest 
   await expect.poll(viewer).toBeNull();
   expect(thumbs(inReply)).toHaveLength(0);
   expect(document.activeElement).toBe(reply().querySelector("textarea"));
-  expect(bridge.requests("inf:cards:reply")).toEqual([]);
+  expect(bridge.requests("gm:cards:reply")).toEqual([]);
 
-  // Section: the Crewmate tab's box draws the same chip, which opens the same viewer.
-  useShellStore.getState().openCrewmateView(TASK_ID);
-  await expect.poll(() => document.querySelector("[data-task-crewmate] textarea")).not.toBeNull();
+  // Section: the Helper tab's box draws the same chip, which opens the same viewer.
+  useShellStore.getState().openHelperView(TASK_ID);
+  await expect.poll(() => document.querySelector("[data-task-helper] textarea")).not.toBeNull();
   await stageAtRest();
   pastePictures(
-    document.querySelector("[data-task-crewmate] textarea") as HTMLElement,
+    document.querySelector("[data-task-helper] textarea") as HTMLElement,
     integrations.png,
     [{ name: "image.png" }],
   );
-  const inCrew = "[data-task-crewmate] [data-card-reply-picture]";
-  await expect.poll(() => thumbs(inCrew).length).toBe(1);
-  const crewThumb = thumbs(inCrew)[0] as HTMLButtonElement;
+  const inStudio = "[data-task-helper] [data-card-reply-picture]";
+  await expect.poll(() => thumbs(inStudio).length).toBe(1);
+  const studioThumb = thumbs(inStudio)[0] as HTMLButtonElement;
   // The transcript following its newest line scrolls without moving the thumbnail, and the peek
   // stays where it was.
-  await expect.poll(() => crewThumb.querySelector("img")?.naturalWidth ?? 0).toBeGreaterThan(0);
-  await userEvent.hover(crewThumb);
+  await expect.poll(() => studioThumb.querySelector("img")?.naturalWidth ?? 0).toBeGreaterThan(0);
+  await userEvent.hover(studioThumb);
   await expect.poll(() => peek()?.getBoundingClientRect().height ?? 0).toBeGreaterThan(0);
-  const crewPeek = peek() as HTMLElement;
-  const crewPlaced = crewPeek.getBoundingClientRect().left;
-  document.querySelector("[data-crew-log]")?.dispatchEvent(new Event("scroll"));
+  const studioPeek = peek() as HTMLElement;
+  const studioPlaced = studioPeek.getBoundingClientRect().left;
+  document.querySelector("[data-studio-log]")?.dispatchEvent(new Event("scroll"));
   await new Promise((done) => requestAnimationFrame(done));
-  expect(peek()).toBe(crewPeek);
-  expect(crewPeek.getBoundingClientRect().left).toBe(crewPlaced);
-  await userEvent.click(crewThumb);
+  expect(peek()).toBe(studioPeek);
+  expect(studioPeek.getBoundingClientRect().left).toBe(studioPlaced);
+  await userEvent.click(studioThumb);
   await expect.poll(viewer).not.toBeNull();
   expect(viewer()?.textContent).toContain(m.composerPicturesNotSent());
   await userEvent.keyboard("{Escape}");
   await expect.poll(viewer).toBeNull();
-  expect(document.activeElement).toBe(crewThumb);
-  expect(thumbs(inCrew)).toHaveLength(1);
-  expect(bridge.requests("inf:task:steer")).toEqual([]);
+  expect(document.activeElement).toBe(studioThumb);
+  expect(thumbs(inStudio)).toHaveLength(1);
+  expect(bridge.requests("gm:task:steer")).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
   // Five times its fastest run on the Linux check, 11.6 s, rounded up to a whole 5 s
   // (docs/test-cohorts.md, "Budgets").

@@ -28,8 +28,8 @@ describe("the task protocol (task-system P3)", () => {
     try {
       for (const id of ["z", "a", "waiting", "free", "dated"])
         f.tasks.create({ id, title: id, prompt: "p", repoId: "r1", startPolicy: "on-request" });
-      for (const id of ["z", "a"]) f.tasks.graph.link(id, "waiting", "blocks", "firstmate");
-      f.tasks.graph.link("z", "dated", "blocks", "firstmate");
+      for (const id of ["z", "a"]) f.tasks.graph.link(id, "waiting", "blocks", "gm");
+      f.tasks.graph.link("z", "dated", "blocks", "gm");
       f.tick(100);
       f.tasks.close("z", { status: "done", reason: "settled", actor: "host" });
       f.tick(100);
@@ -53,7 +53,7 @@ describe("the task protocol (task-system P3)", () => {
       expect(dated?.queueWait?.since).toBe(f.tasks.get("z")?.closedAt);
       expect(row?.flags.blocked).toBe(true);
       expect(row?.queueWait).toEqual(f.protocol.detail("waiting").queueWait);
-      f.tasks.graph.unlink("a", "waiting", "blocks", "firstmate");
+      f.tasks.graph.unlink("a", "waiting", "blocks", "gm");
       const updated = f.protocol.board();
       const ready = updated.tasks.find((task) => task.id === "waiting");
       expect(ready?.flags.blocked).toBe(false);
@@ -66,7 +66,7 @@ describe("the task protocol (task-system P3)", () => {
         wait: row?.queueWait,
         afterUnlink: ready?.queueWait,
       });
-      f.tasks.setPinned("z", true, { actor: "captain" });
+      f.tasks.setPinned("z", true, { actor: "person" });
       expect(f.protocol.board()).toEqual(f.fresh());
     } finally {
       f.protocol.dispose();
@@ -74,10 +74,10 @@ describe("the task protocol (task-system P3)", () => {
     }
   });
 
-  // INF-2255: projects() rebuilt full task views for counts even after a
+  // projects() rebuilt full task views for counts even after a
   // warm board had already derived exactly those counts.
   it("serves project counts through the current board without rebuilding unchanged views", () => {
-    const posture = vi.fn((): WorkPosture => ({ state: "idle", reason: "captain" }));
+    const posture = vi.fn((): WorkPosture => ({ state: "idle", reason: "person" }));
     const f = taskProtocolFixture({ workPosture: posture });
     try {
       f.tasks.create({
@@ -100,7 +100,7 @@ describe("the task protocol (task-system P3)", () => {
     }
   });
 
-  // INF-2186: unchanged board reads must not repeat blockerCleared work.
+  // Unchanged board reads must not repeat blockerCleared work.
   it("does not recheck blocker statuses on unchanged board reads, but sees a blocker finish", () => {
     const f = taskProtocolFixture();
     const cleared = vi.spyOn(holdOwner, "blockerCleared");
@@ -134,7 +134,7 @@ describe("the task protocol (task-system P3)", () => {
       expect(changedChecks).toBeGreaterThan(0);
       console.info(
         JSON.stringify({
-          intent: "INF-2186 blocker status checks",
+          intent: "HGM-2186 blocker status checks",
           coldChecks,
           warmChecks,
           changedChecks,
@@ -146,7 +146,7 @@ describe("the task protocol (task-system P3)", () => {
       f.db.close();
     }
   });
-  // INF-2186 / INF-2192: every shown row walked all board links in waitsSince.
+  // Every shown row walked all board links in waitsSince.
   it("reads each wait edge a bounded number of times when building the board", () => {
     const measure = (waiting: number) => {
       const f = taskProtocolFixture();
@@ -160,7 +160,7 @@ describe("the task protocol (task-system P3)", () => {
         for (let i = 0; i < waiting; i += 1) {
           const id = `waiting-${i}`;
           f.tasks.create({ id, title: "Wait for the check repair", prompt: "", repoId: "r1" });
-          f.tasks.graph.link("baseline", id, "blocks", "firstmate");
+          f.tasks.graph.link("baseline", id, "blocks", "gm");
         }
         const links = f.tasks.graph.linksTouching(f.tasks.listLive().map((row) => row.id));
         let edgeReads = 0;
@@ -188,7 +188,7 @@ describe("the task protocol (task-system P3)", () => {
     const large = measure(40);
     // Doubling the rows and their edges doubles the work, never quadruples it.
     // This allows the row cache's linear edge index, not an all-edge walk per row.
-    console.info(JSON.stringify({ intent: "INF-2186 board wait edges", small, large }));
+    console.info(JSON.stringify({ intent: "HGM-2186 board wait edges", small, large }));
     expect(large.edgeReads).toBe(small.edgeReads * (large.edges / small.edges));
   });
 
@@ -208,7 +208,7 @@ describe("the task protocol (task-system P3)", () => {
     tasks.create({ id: "recent-done", title: "Recent", prompt: "p", repoId: null });
     tick(BOARD_RECENT_MS + 1);
     tasks.close("recent-done", { status: "done", reason: "settled", actor: "host" });
-    tasks.graph.link("old-done", "child", "related", "firstmate");
+    tasks.graph.link("old-done", "child", "related", "gm");
     const board = protocol.board();
     expect(board.tasks.map((task) => task.id).sort()).toEqual([
       "child",
@@ -222,9 +222,9 @@ describe("the task protocol (task-system P3)", () => {
     expect(() => protocol.detail("nope")).toThrow('Unknown task "nope"');
   });
 
-  // INF-703: every crew event pushes the board, and reading the captain's
+  // Every studio event pushes the board, and reading the person's
   // 3,000 closed tasks on each push delayed keys in the message box.
-  it("reads no row closed before the board's window to push it, however long the record (INF-703)", () => {
+  it("reads no row closed before the board's window to push it, however long the record", () => {
     const pushed = (history: number) => {
       const f = taskProtocolFixture();
       // The old work the live rows still name: a parent and a filing's origin.
@@ -287,9 +287,9 @@ describe("the task protocol (task-system P3)", () => {
     expect(long.rows).toBe(short.rows);
   });
 
-  // INF-939: each open of a record's Info read the whole history several
+  // Each open of a record's Info read the whole history several
   // times over, and so did the search for each older key a record names.
-  it("reads a record and searches older keys without reading the rest of the history (INF-939)", async () => {
+  it("reads a record and searches older keys without reading the rest of the history", async () => {
     const read = async (history: number) => {
       const f = taskProtocolFixture();
       // The rows the record names: its parent, its filing's origin, a
@@ -312,12 +312,12 @@ describe("the task protocol (task-system P3)", () => {
         why: "the meter test failed",
         prompt: "p",
       });
-      f.tasks.setParent("subject", "parent", "firstmate");
-      f.tasks.graph.link("blocker", "subject", "blocks", "firstmate");
+      f.tasks.setParent("subject", "parent", "gm");
+      f.tasks.graph.link("blocker", "subject", "blocks", "gm");
       f.tasks.create({ id: "part", title: "Part", prompt: "p", repoId: "r1", parentId: "subject" });
       f.tasks.close("part", { status: "done", reason: "settled", actor: "host" });
       f.tasks.close("origin", { status: "dropped", reason: "cancelled", actor: "host" });
-      // The rest of the history: a chain of closed crew filings, none of them named.
+      // The rest of the history: a chain of closed studio filings, none of them named.
       f.tasks.create({ id: "old-root", title: "Earlier work", prompt: "p", repoId: "r1" });
       let from = "old-root";
       for (let i = 0; i < history; i++) {
@@ -455,10 +455,10 @@ describe("the task protocol (task-system P3)", () => {
     expect(long.rows - short.rows).toBe(added);
   });
 
-  // INF-2070: the board names what replaced each dropped row it shows, and
+  // The board names what replaced each dropped row it shows, and
   // read each one's whole timeline to find a stronger-model move, so opening
-  // it on a record the captain's size held the main thread about 300 ms.
-  it("names what replaced each dropped row without reading its history, however long (INF-2070)", () => {
+  // it on a record the person's size held the main thread about 300 ms.
+  it("names what replaced each dropped row without reading its history, however long", () => {
     const shown = (history: number) => {
       const f = taskProtocolFixture();
       for (const id of ["carrier", "stronger", "carried", "rejected", "dropped"])
@@ -470,7 +470,7 @@ describe("the task protocol (task-system P3)", () => {
       // TaskIntake.applyEscalation writes it; the third is just dropped.
       f.tasks.dropWithChildren("carried", {
         reason: "moved to its carrier",
-        actor: "firstmate",
+        actor: "gm",
         replacedBy: "carrier",
       });
       f.tasks.turns.recordEscalation({
@@ -482,11 +482,11 @@ describe("the task protocol (task-system P3)", () => {
       f.tasks.close("rejected", {
         status: "dropped",
         reason: "superseded",
-        actor: "captain",
+        actor: "person",
         feed: false,
         data: { escalated_to: keyOf("stronger") },
       });
-      f.tasks.dropWithChildren("dropped", { reason: "not needed", actor: "captain" });
+      f.tasks.dropWithChildren("dropped", { reason: "not needed", actor: "person" });
       const rows = rowsRead(f.db, () => f.protocol.board());
       const replacedBy = Object.fromEntries(
         f.protocol
@@ -507,13 +507,13 @@ describe("the task protocol (task-system P3)", () => {
     expect(long.rows).toBe(short.rows);
   });
 
-  // INF-2078: every crew event pushes the board, and building every shown
-  // row from SQLite on each push cost about 175 ms on the captain's record.
+  // Every studio event pushes the board, and building every shown
+  // row from SQLite on each push cost about 175 ms on the person's record.
   // The board now keeps the rows a change did not reach. What it keeps must
   // be what a build from nothing shows, through every shape of write and
   // through the facts that move with no write of the row.
-  it("keeps the rows a change did not reach and equals a board built from nothing, through every shape of write (INF-2078)", () => {
-    let posture: WorkPosture = { state: "idle", reason: "captain" };
+  it("keeps the rows a change did not reach and equals a board built from nothing, through every shape of write", () => {
+    let posture: WorkPosture = { state: "idle", reason: "person" };
     const f = taskProtocolFixture({
       workPosture: (record) =>
         record.status === "active" ? posture : { state: "idle", reason: "inactive" },
@@ -568,7 +568,7 @@ describe("the task protocol (task-system P3)", () => {
     create("carried");
     tasks.dropWithChildren("carried", {
       reason: "moved to its carrier",
-      actor: "firstmate",
+      actor: "gm",
       replacedBy: "carrier",
     });
     create("gated");
@@ -579,7 +579,7 @@ describe("the task protocol (task-system P3)", () => {
     const scratch = tasks.projects.scratch().id;
 
     const steps: [string, () => void][] = [
-      ["a title", () => tasks.updateFields("parent", { title: "Parent renamed" }, "firstmate")],
+      ["a title", () => tasks.updateFields("parent", { title: "Parent renamed" }, "gm")],
       [
         "a part closing: its parent's counts",
         () => tasks.close("part", { status: "done", reason: "settled", actor: "host" }),
@@ -591,23 +591,23 @@ describe("the task protocol (task-system P3)", () => {
           tasks.close("blocker", {
             status: "done",
             reason: "landed",
-            actor: "captain",
+            actor: "person",
             delivery: { landedMode: "fast-forward" },
           }),
       ],
-      ["an edge added", () => tasks.graph.link("owner", "blocked", "blocks", "firstmate")],
-      ["an edge removed", () => tasks.graph.unlink("owner", "blocked", "blocks", "firstmate")],
+      ["an edge added", () => tasks.graph.link("owner", "blocked", "blocks", "gm")],
+      ["an edge removed", () => tasks.graph.unlink("owner", "blocked", "blocks", "gm")],
       [
         "an origin's key moving: the filing found on it",
-        () => tasks.moveToProject("origin", scratch, "firstmate"),
+        () => tasks.moveToProject("origin", scratch, "gm"),
       ],
       [
         "a carrier's key moving: the row it replaced",
-        () => tasks.moveToProject("carrier", scratch, "firstmate"),
+        () => tasks.moveToProject("carrier", scratch, "gm"),
       ],
       [
         "a baseline owner closing: the active row waiting on it",
-        () => tasks.close("owner", { status: "done", reason: "merged", actor: "captain" }),
+        () => tasks.close("owner", { status: "done", reason: "merged", actor: "person" }),
       ],
       ["a baseline wait naming another row", () => baseline("blocked")],
       [
@@ -616,7 +616,7 @@ describe("the task protocol (task-system P3)", () => {
           cards.push({
             id: "card-blocked",
             taskId: "blocked",
-            author: "firstmate",
+            author: "gm",
             priority: 1,
             title: "Which way?",
             meta: "",
@@ -629,10 +629,10 @@ describe("the task protocol (task-system P3)", () => {
       [
         "a gate's card going up, with no write of its row",
         () => {
-          tasks.placement.setGate("gated", { kind: "captain", ref: "card-gate" });
+          tasks.placement.setGate("gated", { kind: "person", ref: "card-gate" });
           cards.push({
             id: "card-gate",
-            author: "firstmate",
+            author: "gm",
             priority: 1,
             title: "Merge it?",
             meta: "",
@@ -669,7 +669,7 @@ describe("the task protocol (task-system P3)", () => {
           cards.push({
             id: "card-old",
             taskId: "blocked",
-            author: "firstmate",
+            author: "gm",
             priority: 1,
             title: "Done",
             meta: "",
@@ -712,16 +712,16 @@ describe("the task protocol (task-system P3)", () => {
     expect(same("after a purge").tasks).toEqual([]);
   });
 
-  it("builds only the rows a change reached and reads the same rows however many the board holds (INF-2078)", () => {
+  it("builds only the rows a change reached and reads the same rows however many the board holds", () => {
     const seeded = (size: number) => {
       const built: string[] = [];
       const f = taskProtocolFixture({
         workPosture: (record) => {
           built.push(record.id);
-          return { state: "idle", reason: "captain" };
+          return { state: "idle", reason: "person" };
         },
       });
-      // The captain's board, scaled: a parent with parts every fifth row,
+      // The person's board, scaled: a parent with parts every fifth row,
       // a blocks edge every tenth, and a filing every seventh.
       for (let i = 0; i < size; i += 1) {
         const id = `t-${i}`;
@@ -752,11 +752,11 @@ describe("the task protocol (task-system P3)", () => {
       };
       const measured = {
         progress: measure(() => f.tasks.noteProgress("t-25", "Checked a part.")),
-        title: measure(() => f.tasks.updateFields("t-20", { title: "Renamed" }, "firstmate")),
+        title: measure(() => f.tasks.updateFields("t-20", { title: "Renamed" }, "gm")),
         close: measure(() =>
-          f.tasks.close("t-22", { status: "done", reason: "landed", actor: "captain" }),
+          f.tasks.close("t-22", { status: "done", reason: "landed", actor: "person" }),
         ),
-        link: measure(() => f.tasks.graph.link("t-30", "t-40", "blocks", "firstmate")),
+        link: measure(() => f.tasks.graph.link("t-30", "t-40", "blocks", "gm")),
       };
       expect(f.protocol.board()).toEqual(f.fresh());
       return measured;
@@ -776,11 +776,11 @@ describe("the task protocol (task-system P3)", () => {
     }
   });
 
-  // The scale check (tests/scale-check.test.ts, INF-2061) adds closed work
+  // The scale check (tests/scale-check.test.ts) adds closed work
   // from before the board's window after the first read and expects the
   // board update to run the same statements: a row its write left closed
   // outside the window, which no shown row holds, is ruled out with no read.
-  it("reads none of the closed history written outside the board's window to bring the board up to date (INF-2061, INF-2078)", () => {
+  it("reads none of the closed history written outside the board's window to bring the board up to date", () => {
     const updated = (history: number) => {
       const f = taskProtocolFixture();
       for (let i = 0; i < 3; i += 1)

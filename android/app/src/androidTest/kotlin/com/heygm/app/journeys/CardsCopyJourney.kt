@@ -13,8 +13,8 @@ import org.junit.runner.RunWith
  * #501, a card held a ready-to-send block of text, and its author expected one press to copy that exact block without
  * selecting it by hand (docs/card-authoring.md, "Text to take out").
  *
- * Data: the home's `copy-card`, a first mate's card on the home's real core whose body holds a terminal's commands in one
- * block marked `data-inf-copy` of several lines, a blank line, an indented line and a tabbed one, beside words outside the
+ * Data: the home's `copy-card`, a GM's card on the home's real core whose body holds a terminal's commands in one
+ * block marked `data-gm-copy` of several lines, a blank line, an indented line and a tabbed one, beside words outside the
  * block. Completion: the block draws Copy, and after one tap on it the device's clipboard holds exactly the fixture's
  * block text. It fails when the phone draws no Copy, its tap puts nothing on the clipboard, or the copy loses a line, a
  * blank line or an indent, takes the Copy word or the words outside the block with it.

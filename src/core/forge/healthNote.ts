@@ -7,10 +7,10 @@ export type ForgeHealthNoteLine = { text: string; said?: Said };
  * The feed line a sign-in's health change writes, or none (docs/forge.md,
  * "The one host card"; issue #613): a fresh or recovered sign-in records that
  * sign-in succeeded so Activity does not end on "sign-in started", and a host
- * going out of reach says so once when a project of the captain's lives there.
+ * going out of reach says so once when a project of the person's lives there.
  * Startup health checks (`unknown -> ok`) and network recoveries
  * (`unavailable -> ok`) stay quiet, and a sign-in no project uses writes no
- * unreachable line (INF-2299 finding 5).
+ * unreachable line.
  */
 export function forgeHealthNoteLine(
   change: ForgeHealthChange,

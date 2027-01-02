@@ -62,9 +62,9 @@ describe("the pairing link", () => {
     expect(parsePairingLink(buildPairingLink(link))).not.toHaveProperty("via");
   });
 
-  it("reads a link in the Firstmate 3000 scheme the same as one in HeyGM's", () => {
+  it("reads a link in the GM 3000 scheme the same as one in HeyGM's", () => {
     const renamed = buildPairingLink(link);
-    const old = renamed.replace("heygm://", "firstmate3000://");
+    const old = renamed.replace("heygm://", "gm3000://");
     expect(parsePairingLink(old)).toEqual(link);
     expect(parsePairingLink(` ${old}\n`)).toEqual(parsePairingLink(renamed));
   });
@@ -99,7 +99,7 @@ describe("the pairing link", () => {
     }
   });
 
-  // INF-1827's accepted plan: a link Join by its address asked for dials first the computer the
+  // An accepted plan: a link Join by its address asked for dials first the computer the
   // person's own SSH reached, at the link's port, then each address the link names.
   it("dials the host SSH reached first, at the link's port, then the link's own addresses", () => {
     const text = buildPairingLink({ ...link, kind: "mac", also: ["100.101.102.103:47623"] });
@@ -226,7 +226,7 @@ describe("the words for a device", () => {
   });
 });
 
-// The captain's choice B on the updating plan: for the first minute after
+// The person's choice B on the updating plan: for the first minute after
 // HeyGM starts on the home, a work computer not back yet reads
 // connecting, so an update round never flashes out of reach.
 describe("a computer's reach in the first minute after the home starts", () => {
@@ -291,21 +291,21 @@ describe("an Android phone (android-system)", () => {
 });
 
 /**
- * docs/i18n.md, "Saved facts": a line the first mate's computer says of itself
+ * docs/i18n.md, "Saved facts": a line the GM's computer says of itself
  * saves this computer as a place, so a computer that controls it names the
- * first mate's computer, in its own language (the joined line of a computer
+ * GM's computer, in its own language (the joined line of a computer
  * added with one switch off, docs/devices.md, "Choosing what it can do").
  */
 describe("the joined line of a computer added with one switch on", () => {
   const fact = deviceJoinedOnlySaid({ name: "Mac mini", can: "control", reachedOn: "local" });
 
-  it("names this computer where the first mate lives", () => {
+  it("names this computer where the GM lives", () => {
     expect(wordSaid(fact)).toBe(
       "Mac mini joined. It can control your GM and takes no work. Your GM's tasks and conversation stay on this computer. It reached this computer on this network.",
     );
   });
 
-  it("names the first mate's computer on a computer that controls it, in that computer's language", () => {
+  it("names the GM's computer on a computer that controls it, in that computer's language", () => {
     expect(wordSaid(placesAs(fact, "MacBook Pro"))).toBe(
       "Mac mini joined. It can control your GM and takes no work. Your GM's tasks and conversation stay on MacBook Pro. It reached MacBook Pro on this network.",
     );

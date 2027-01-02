@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { LastTurn } from "@shared/lastTurn";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { takeCharacterEmote } from "../character/emoteSignal";
@@ -11,44 +11,44 @@ import { card, DECIDE, LISTS_OPEN, resetShell } from "./storeTestKit";
 // These are about cards, so news comes as cards here.
 beforeEach(() => railStore.hydrate(LISTS_OPEN));
 
-describe("the first mate's turn, the card stack and a recording move apart", () => {
+describe("the GM's turn, the card stack and a recording move apart", () => {
   beforeEach(resetShell);
 
-  it("heats only for Firstmate's own turn; cards are layout, not heat", () => {
+  it("heats only for GM's own turn; cards are layout, not heat", () => {
     const state = () => useShellStore.getState();
     state().applyCards([card({ id: "n1", status: "ready", body: "A fact." })]);
     expect(stackOf(state()).map((entry) => entry.id)).toEqual(["n1"]);
-    expect(state()).toMatchObject({ firstmateBusy: false, recording: false });
-    state().applyEvent({ type: "firstmate_state", busy: true });
-    expect(state().firstmateBusy).toBe(true);
+    expect(state()).toMatchObject({ gmBusy: false, recording: false });
+    state().applyEvent({ type: "gm_state", busy: true });
+    expect(state().gmBusy).toBe(true);
     state().applyCards([]);
     expect(stackOf(state())).toHaveLength(0);
-    expect(state().firstmateBusy).toBe(true);
-    state().applyEvent({ type: "firstmate_state", busy: false });
-    expect(state()).toMatchObject({ firstmateBusy: false, recording: false });
+    expect(state().gmBusy).toBe(true);
+    state().applyEvent({ type: "gm_state", busy: false });
+    expect(state()).toMatchObject({ gmBusy: false, recording: false });
     useShellStore.setState({ recording: true });
     state().applyCards([card({ id: "n2", status: "ready", body: "Another fact." })]);
-    state().applyEvent({ type: "firstmate_state", busy: true });
-    expect(state()).toMatchObject({ recording: true, firstmateBusy: true });
+    state().applyEvent({ type: "gm_state", busy: true });
+    expect(state()).toMatchObject({ recording: true, gmBusy: true });
     expect(stackOf(state())).toHaveLength(1);
   });
 });
 
-describe("the first mate shortening its conversation", () => {
+describe("the GM shortening its conversation", () => {
   beforeEach(resetShell);
 
   it("keeps whether a shortening runs, and lets it go with the turn", () => {
     const state = () => useShellStore.getState();
-    state().applyEvent({ type: "firstmate_state", busy: true });
-    expect(state()).toMatchObject({ firstmateFolding: false });
-    state().applyEvent({ type: "firstmate_state", busy: true, folding: true });
-    state().applyEvent({ type: "firstmate_state", busy: true, folding: true });
-    expect(state()).toMatchObject({ firstmateFolding: true });
-    state().applyEvent({ type: "firstmate_state", busy: true, folding: false });
-    expect(state()).toMatchObject({ firstmateFolding: false });
-    state().applyEvent({ type: "firstmate_state", busy: true, folding: true });
-    state().applyEvent({ type: "firstmate_state", busy: false });
-    expect(state()).toMatchObject({ firstmateBusy: false, firstmateFolding: false });
+    state().applyEvent({ type: "gm_state", busy: true });
+    expect(state()).toMatchObject({ gmFolding: false });
+    state().applyEvent({ type: "gm_state", busy: true, folding: true });
+    state().applyEvent({ type: "gm_state", busy: true, folding: true });
+    expect(state()).toMatchObject({ gmFolding: true });
+    state().applyEvent({ type: "gm_state", busy: true, folding: false });
+    expect(state()).toMatchObject({ gmFolding: false });
+    state().applyEvent({ type: "gm_state", busy: true, folding: true });
+    state().applyEvent({ type: "gm_state", busy: false });
+    expect(state()).toMatchObject({ gmBusy: false, gmFolding: false });
   });
 });
 
@@ -61,8 +61,8 @@ describe("emotes on task_changed (task-system P5)", () => {
   afterEach(drain);
 
   const changed = (
-    overrides: Partial<Extract<FmEvent, { type: "task_changed" }>>,
-  ): Extract<FmEvent, { type: "task_changed" }> => ({
+    overrides: Partial<Extract<GmEvent, { type: "task_changed" }>>,
+  ): Extract<GmEvent, { type: "task_changed" }> => ({
     type: "task_changed",
     taskId: "t1",
     key: "NIA-1",
@@ -93,19 +93,19 @@ describe("emotes on task_changed (task-system P5)", () => {
   it("celebrates an answer task delivering, and never a question being answered", () => {
     drain();
     const { applyEvent } = useShellStore.getState();
-    // An answer task closes done/answered when the captain resolves its card
+    // An answer task closes done/answered when the person resolves its card
     // (Task B): that is a delivery, so it celebrates like a landing.
     applyEvent(changed({ closedReason: "answered", from: "active" }));
     expect(drain()).toEqual(["celebrate"]);
-    // The same reason on a question row is the Firstmate answering a
+    // The same reason on a question row is the GM answering a
     // one-off: keyed on the event's kind, it fires nothing.
     applyEvent(changed({ kind: "question", closedReason: "answered", from: "active" }));
     expect(drain()).toEqual([]);
   });
 
-  it("queues an emote requested by the Firstmate tool", () => {
+  it("queues an emote requested by the GM tool", () => {
     drain();
-    useShellStore.getState().applyEvent({ type: "firstmate_emote", emote: "ponder" });
+    useShellStore.getState().applyEvent({ type: "gm_emote", emote: "ponder" });
     expect(drain()).toEqual(["ponder"]);
   });
 
@@ -156,13 +156,13 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
       previous: null,
     });
     expect(state().lastTurnSeq).toBe(1);
-    state().applyEvent({ type: "firstmate_reply", text: "The alpha is cut" });
+    state().applyEvent({ type: "gm_reply", text: "The alpha is cut" });
     expect(state().lastTurn).toEqual({
       you: "How is the alpha coming along?",
       reply: { text: "The alpha is cut" },
       previous: null,
     });
-    // INF-1771, the captain's ask: "allow last two rounds of messages
+    // The person's ask: "allow last two rounds of messages
     // instead of one round". The next message becomes the newest round and
     // the round it follows the older one; its reply is not yet given.
     state().applyEvent({ type: "user_turn", text: "Merge it" });
@@ -172,7 +172,7 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
       previous: { you: "How is the alpha coming along?", reply: { text: "The alpha is cut" } },
     });
     expect(state().lastTurnSeq).toBe(2);
-    state().applyEvent({ type: "firstmate_reply", text: "Something went wrong", problem: true });
+    state().applyEvent({ type: "gm_reply", text: "Something went wrong", problem: true });
     expect(state().lastTurn?.reply).toEqual({ text: "Something went wrong", problem: true });
     state().applyEvent({ type: "user_turn", text: "Try again" });
     expect(state().lastTurn).toEqual({
@@ -182,7 +182,7 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     });
   });
 
-  // INF-6763's approved plan, part 2: the undo turn's line stands on the
+  // An approved plan, part 2: the undo turn's line stands on the
   // message taken back, which a replacement has made the older round.
   it("puts an undo line beside the taken-back message it names, and others beside the newest", () => {
     useShellStore.setState({
@@ -200,7 +200,7 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     });
     const seq = state().lastTurnReplySeq;
     state().applyEvent({
-      type: "firstmate_reply",
+      type: "gm_reply",
       text: "Took it back: dropped its task.",
       askId: "first",
     });
@@ -209,7 +209,7 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
       previous: { askId: "first", reply: { text: "Took it back: dropped its task." } },
     });
     expect(state().lastTurnReplySeq).toBe(seq);
-    state().applyEvent({ type: "firstmate_reply", text: "Renamed it.", askId: "second" });
+    state().applyEvent({ type: "gm_reply", text: "Renamed it.", askId: "second" });
     expect(state().lastTurn?.reply).toEqual({ text: "Renamed it." });
     expect(state().lastTurnReplySeq).toBe(seq + 1);
   });
@@ -238,14 +238,14 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     });
     const before = state().lastTurn;
     state().applyEvent({
-      type: "firstmate_reply",
+      type: "gm_reply",
       text: "Took it back: dropped its task.",
       askId: "older-than-both",
     });
     expect(state().lastTurn).toBe(before);
   });
 
-  // The captain's choice on the review of a call's finished request
+  // The person's choice on the review of a call's finished request
   // (docs/live-voice.md, "The bridge"): words that finish a spoken request
   // replace its message, which the receipt does not name, so only the
   // core's read shows the whole request alone.
@@ -276,10 +276,10 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
   });
 
   it("puts no reply up before any message, and leaves emote words to the reply line", () => {
-    state().applyEvent({ type: "firstmate_reply", text: "Got it" });
+    state().applyEvent({ type: "gm_reply", text: "Got it" });
     expect(state().lastTurn).toBeNull();
     state().applyEvent({ type: "user_turn", text: "Salute me" });
-    state().applyEvent({ type: "firstmate_emote", emote: "salute", text: "On it" });
+    state().applyEvent({ type: "gm_emote", emote: "salute", text: "On it" });
     // The motion still plays; only the core's reply line changes the area.
     expect(drain()).toEqual(["salute"]);
     expect(state().lastTurn).toEqual({ you: "Salute me", reply: null, previous: null });
@@ -301,10 +301,10 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     expect(state().lastTurn).toEqual({ you: "A newer message", reply: null, previous: null });
   });
 
-  // INF-6337's plan, the captain's Approve and build: "clicking would open
+  // A plan, the person's Approve and build: "clicking would open
   // up a full card with something more like a chat UX" - one conversation
   // the window holds, at the round pressed, which a past card opened from it
-  // returns to and Esc's close takes away. INF-10197's approved plan makes it
+  // returns to and Esc's close takes away. An approved plan makes it
   // a view of its own beside the list and the stack: "The conversation
   // leaves the card stack's entries, so the pager counts cards only and
   // paging never lands on it."
@@ -355,7 +355,7 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     expect(state().conversation).toEqual({ view: "cards" });
   });
 
-  // INF-10197's approved plan: "Esc returns the way you came, as `ConversationEntry.opened` does now."
+  // An approved plan: "Esc returns the way you came, as `ConversationEntry.opened` does now."
   it("returns to the conversation from a live card it opened, at the view it kept, and to the list as it stood", () => {
     const cards = ["a", "b", "c"].map((id) => card({ id, status: "ready", actions: DECIDE }));
     useShellStore.setState({
@@ -379,7 +379,7 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     expect(stackOf(state()).map((entry) => entry.id)).toContain("c");
   });
 
-  // INF-10197's approved switch, "lit where you are": the List segment shows the resting list,
+  // An earlier task's approved switch, "lit where you are": the List segment shows the resting list,
   // even over a card opened from it, and leaves the conversation behind.
   it("shows the resting list from the conversation over a card opened from the list, and forgets the tile's card", () => {
     const cards = ["a", "b", "c"].map((id) => card({ id, status: "ready", actions: DECIDE }));
@@ -425,7 +425,7 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     expect(state().unreadCardIds).not.toContain("b");
   });
 
-  // INF-6364's review, the captain's choice: "Come back where you were reading, until you close it".
+  // A review, the person's choice: "Come back where you were reading, until you close it".
   it("keeps the conversation's visit through a card opened from it, until it closes or opens afresh", () => {
     useShellStore.setState({ cards: [], records: [], cardIndex: 0 });
     const visit = {

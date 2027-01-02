@@ -85,7 +85,7 @@
   "remoteLoginNothingChangedThere": "Там ничего не изменилось.",
   "remoteLoginNothingChangedThereAskAgain": "Там ничего не изменилось. Спросите снова.",
   "remoteLoginNothingThere": "На компьютере {device} нечего удалять: там нет ничего от вашего GM.",
-  "remoteLoginOtherFirstMateNext": "Удалите его у того GM, затем спросите снова.",
+  "remoteLoginOtherGmNext": "Удалите его у того GM, затем спросите снова.",
   "remoteLoginOtherSystem": "HeyGM не может работать в системе компьютера по адресу {address}.",
   "remoteLoginOtherSystemNext": "Он выполняет работу на Mac и на компьютерах с Linux с процессором x64 или ARM64. Там ничего не изменилось.",
   "remoteLoginOutOfReach": "{name} вне досягаемости, поэтому {computer} не может обновить его сейчас.",

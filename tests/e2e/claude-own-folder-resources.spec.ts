@@ -1,11 +1,11 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { CLAUDE_CREW_ACCOUNT, launchClaudeCrew } from "./claudeCrew";
+import { CLAUDE_STUDIO_ACCOUNT, launchClaudeStudio } from "./claudeStudio";
 import { claudeCodeResourcesHome } from "./homeFixtures";
 import type { LaunchedApp } from "./launch";
 import { claudeAccountFolder } from "./mockClaudeClient";
-import { CLAUDE_CREWMATE_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { CLAUDE_HELPER_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { reportLine, taskKey } from "./rails";
 
 /**
@@ -14,13 +14,13 @@ import { reportLine, taskKey } from "./rails";
  * Terminal's `~/.claude` (docs/claude-client.md "Each Claude account's own
  * folder", docs/personal-resources.md). The client runs with the account's
  * folder as its config folder, so it would find neither there; the app reads
- * them from the home and serves them to the crewmate itself, and copies
+ * them from the home and serves them to the helper itself, and copies
  * nothing into the account's folder.
  */
 
 const MARKER = "Terminal tone marker: answer in one short paragraph.";
 const SKILL_NAME = "terminal-rivet-count";
-const TITLE = `write a short status note ${CLAUDE_CREWMATE_MARKER}`;
+const TITLE = `write a short status note ${CLAUDE_HELPER_MARKER}`;
 
 let launched: LaunchedApp | undefined;
 
@@ -29,11 +29,11 @@ test.afterEach(async () => {
   launched = undefined;
 });
 
-test("a Claude crewmate on an account's own folder gets the person's ~/.claude instructions and skills", async () => {
-  launched = await launchClaudeCrew({ prepareHome: claudeCodeResourcesHome(MARKER, SKILL_NAME) });
+test("a Claude helper on an account's own folder gets the person's ~/.claude instructions and skills", async () => {
+  launched = await launchClaudeStudio({ prepareHome: claudeCodeResourcesHome(MARKER, SKILL_NAME) });
   const { page, mockProvider, homeDir } = launched;
   await page.evaluate(() => window.heygm.settings.setPersonalResources(true));
-  const crewTurns = () => {
+  const studioTurns = () => {
     const headers = mockProvider?.requestHeaders() ?? [];
     return (mockProvider?.requestBodies() ?? []).filter((_, index) =>
       headers[index]?.["user-agent"]?.startsWith("claude-cli/"),
@@ -47,14 +47,14 @@ test("a Claude crewmate on an account's own folder gets the person's ~/.claude i
   await input.press("Enter");
   await expect(reportLine(page, await taskKey(page, TITLE))).toBeVisible({ timeout: 45_000 });
 
-  // The crewmate's model was told the person's instructions and offered their skill.
-  const turns = crewTurns().filter((body) => body.includes(CLAUDE_CREWMATE_MARKER));
+  // The helper's model was told the person's instructions and offered their skill.
+  const turns = studioTurns().filter((body) => body.includes(CLAUDE_HELPER_MARKER));
   expect(turns.length).toBeGreaterThan(0);
   expect(turns.some((body) => body.includes(MARKER) && body.includes(SKILL_NAME))).toBe(true);
 
   // It ran in the account's own folder, which holds its conversation and
   // none of the person's own files.
-  const folder = claudeAccountFolder(homeDir, CLAUDE_CREW_ACCOUNT);
+  const folder = claudeAccountFolder(homeDir, CLAUDE_STUDIO_ACCOUNT);
   expect(readdirSync(join(folder, "projects")).length).toBeGreaterThan(0);
   expect(existsSync(join(folder, "CLAUDE.md"))).toBe(false);
   expect(existsSync(join(folder, "skills"))).toBe(false);

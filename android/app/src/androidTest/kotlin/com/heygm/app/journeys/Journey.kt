@@ -288,24 +288,24 @@ abstract class Journey {
     protected fun waitForGone(selector: BySelector, timeout: Long = WAIT_MS): Boolean = device.wait(Until.gone(selector), timeout)
 
     /**
-     * INF-14041, the captain's picks: Settings shows one side at a time under a switch, First mate (the computer's rows)
+     * The person's picks: Settings shows one side at a time under a switch, GM (the computer's rows)
      * as it opens and This phone (Notifications, Appearance, Secrets approvals, About), which this shows. A late row moves
      * the switch as it moves a row (`tapSettingsRow`), so the press goes the same way: down once the switch has stood
      * still, lifted only with it still under the finger. The switch stays on screen after the press, so the press counts
-     * once the First mate side's computer row has gone.
+     * once the GM side's computer row has gone.
      */
     protected fun showThisPhoneSide() {
         val side = By.res("settings-side-phone")
-        val firstMate = By.res("settings-computer")
+        val gm = By.res("settings-computer")
         requireVisible(side, "the switch's This phone side")
         val deadline = SystemClock.uptimeMillis() + SETTINGS_ROW_MS
-        while (SystemClock.uptimeMillis() < deadline && exists(firstMate)) {
+        while (SystemClock.uptimeMillis() < deadline && exists(gm)) {
             val place = stillRow(side, deadline) ?: break
             val down = SystemClock.uptimeMillis()
             touch(MotionEvent.ACTION_DOWN, place, down)
             val under = placeOf(side)?.contains(place.centerX(), place.centerY()) == true
             touch(if (under) MotionEvent.ACTION_UP else MotionEvent.ACTION_CANCEL, place, down)
-            if (under) waitForGone(firstMate)
+            if (under) waitForGone(gm)
         }
         settingsReveal(By.res("settings-about"), "This phone's About row")
     }
@@ -403,7 +403,7 @@ abstract class Journey {
      * `timeout` is spent with nothing shown. Compose counts a long press from when the app's main thread reads the down,
      * and an up it reads before then makes the press a tap. UiAutomator's `longClick` lifts one and a half long press
      * timeouts after the down it sent, whatever the app is doing, so a main thread busy as the press went down and until
-     * past that lift read the down and the lift together and took the press for a tap (INF-16624: frames of over 700 ms on
+     * past that lift read the down and the lift together and took the press for a tap (frames of over 700 ms on
      * the tablet's stage).
      */
     protected fun longPressUntil(target: BySelector, why: String, shows: BySelector, showsWhy: String, timeout: Long = WAIT_MS) {

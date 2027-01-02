@@ -1,6 +1,6 @@
 import Foundation
 
-/// Taking back the newest message on the phone (INF-6763's plan, part 3; docs/ios.md, "Talk and tasks";
+/// Taking back the newest message on the phone (a plan, part 3; docs/ios.md, "Talk and tasks";
 /// docs/task-capture.md, "Taking back a message"): which strip round the revert icon and Edit may name, and until when.
 /// The computer checks again and refuses past the minute.
 public enum PhoneTakeBack {

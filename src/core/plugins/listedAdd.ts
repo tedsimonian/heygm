@@ -43,11 +43,11 @@ export function notAsListed(
 ): string | undefined {
   if (item.id === added.id && item.kind === kind && item.version === added.version)
     return undefined;
-  // i18n-exempt: a tool answer the first mate words for the person.
+  // i18n-exempt: a tool answer the GM words for the person.
   return `its files are the ${item.kind} "${item.id}" ${item.version}, not the ${kind} "${added.id}" ${added.version} its listing names.`;
 }
 
-// i18n-exempt: tool answers served to the first mate, a model, which words them for the person.
+// i18n-exempt: tool answers served to the GM, a model, which words them for the person.
 const NOT_LISTED: Record<NotListed, (id: string) => string> = {
   "out-of-reach": () =>
     "the list of shared panels and runbooks could not be read, so nothing from it can be added now. Try again once this computer is online.",

@@ -4,9 +4,9 @@ import { defaultClaudeConfigDir } from "@core/claude/claudeQuota";
 import type { FolderMove } from "@core/folderMove/due";
 import type { MoveDeps } from "@core/folderMove/move";
 import { olderRunAgent, type TakeOverDeps } from "@core/folderMove/takeOver";
-import { pauseInBackground, resumeInBackground } from "@core/helper/background";
-import { handBackgroundOver } from "@core/helper/moveWork";
-import { userUnitsDir } from "@core/helper/serviceLifecycle";
+import { pauseInBackground, resumeInBackground } from "@core/workMode/background";
+import { handBackgroundOver } from "@core/workMode/moveWork";
+import { userUnitsDir } from "@core/workMode/serviceLifecycle";
 import { APP_IDENTITIES } from "@shared/codeNames";
 import { spellingOfUserDataFolder } from "@shared/userDataFolders";
 import { hostPlatform } from "../core/platform";
@@ -15,7 +15,7 @@ import type { WorkContext } from "./workContext";
 
 /** The app a data folder belongs to, by the name a person knows it (`@shared/codeNames`). */
 function appNameOfFolder(dir: string): string {
-  return APP_IDENTITIES[spellingOfUserDataFolder(basename(dir)) ?? "fm"].app.release;
+  return APP_IDENTITIES[spellingOfUserDataFolder(basename(dir)) ?? "gm"].app.release;
 }
 
 export function handOverNames(move: FolderMove): HandOverNames {
@@ -42,7 +42,7 @@ export function handOverReach(
   // The older copy's names follow the folder it moves from, never where
   // this computer's work happens to be (`folderSpelling` names this app's
   // own folder whenever its work is not still in the older one).
-  const olderSpelling = spellingOfUserDataFolder(basename(move.from)) ?? "fm";
+  const olderSpelling = spellingOfUserDataFolder(basename(move.from)) ?? "gm";
   // The start entry a run of the older copy may have, let go before a forced end.
   const olderRun = olderRunAgent({
     spelling: olderSpelling,
@@ -81,7 +81,7 @@ export function handOverReach(
       ? {
           handBackground: async () => {
             const dataDir = join(move.to, "work");
-            const { workLog } = await import("@core/helper/run");
+            const { workLog } = await import("@core/workMode/run");
             return handBackgroundOver(dataDir, {
               spelling: work.place.spelling,
               flavor: work.place.flavor,

@@ -1,9 +1,9 @@
 import { readFile, stat } from "node:fs/promises";
 import { basename } from "node:path";
 import { setImmediate } from "node:timers/promises";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import {
-  FIRSTMATE_SESSION_ID,
+  GM_SESSION_ID,
   NO_SESSION_YET,
   type ObserveCardThread,
   type ObserveLive,
@@ -28,19 +28,19 @@ import { OBSERVE_DISABLED_MESSAGE } from "./gate";
 import { ObserveLiveBuffer } from "./liveBuffer";
 import { emptyParsedSession, type ParsedSession, sessionJsonl, userTurns } from "./transcript";
 import {
-  type CrewmateTranscriptResolver,
-  type CrewmateTranscriptSource,
+  type HelperTranscriptResolver,
+  type HelperTranscriptSource,
   piOnlyTranscriptResolver,
 } from "./transcriptSource";
 
 export type ObserveLiveStatus = {
-  firstmateBusy: boolean;
-  firstmateModel: { provider: string; id: string } | null;
+  gmBusy: boolean;
+  gmModel: { provider: string; id: string } | null;
   /**
-   * The attached Firstmate session's file, whichever seat serves it; absent
+   * The attached GM session's file, whichever seat serves it; absent
    * or null reads the Pi seat's recorded rolling session.
    */
-  firstmateSessionFile?: string | null;
+  gmSessionFile?: string | null;
 };
 
 export type ObserveServiceOptions = {
@@ -50,8 +50,8 @@ export type ObserveServiceOptions = {
   settings: SettingsStore;
   repos: RepoRegistry;
   liveStatus?: () => ObserveLiveStatus;
-  /** Where a crewmate's transcript lives, by the backend that ran it. */
-  crewmateTranscript?: CrewmateTranscriptResolver;
+  /** Where a helper's transcript lives, by the backend that ran it. */
+  helperTranscript?: HelperTranscriptResolver;
   /** Open card threads on a session, for the detail pane (cards-as-threads phase 2). */
   cardThreads?: (sessionId: string) => ObserveCardThread[];
 };
@@ -83,12 +83,12 @@ const BRIEF_FROM_RECORD = "The brief below is from the task record.";
 
 /**
  * Read-only view over existing session JSONL + usage_events. No second
- * store (docs/dev-observe.md): the main Firstmate and each crewmate's
+ * store (docs/dev-observe.md): the main GM and each helper's
  * transcript. Retired files stay on disk for offline evidence, not here.
  */
 type CachedRead = ReadSession & {
   path: string;
-  parser: "pi" | "claude" | "firstmate";
+  parser: "pi" | "claude" | "gm";
   summaryOnly: boolean;
   mtimeMs: number;
   ctimeMs: number;
@@ -97,7 +97,7 @@ type CachedRead = ReadSession & {
 };
 
 export class ObserveService {
-  private readonly crewmateTranscript: CrewmateTranscriptResolver;
+  private readonly helperTranscript: HelperTranscriptResolver;
   private readonly liveBuffer = new ObserveLiveBuffer();
   private readonly usage: UsageStore;
   private readonly decisions: DecisionStore;
@@ -111,7 +111,7 @@ export class ObserveService {
   private readonly pending = new Map<string, Promise<ReadSession>>();
 
   constructor(private readonly options: ObserveServiceOptions) {
-    this.crewmateTranscript = options.crewmateTranscript ?? piOnlyTranscriptResolver;
+    this.helperTranscript = options.helperTranscript ?? piOnlyTranscriptResolver;
     this.usage = new UsageStore(options.db);
     this.decisions = new DecisionStore(options.db);
   }
@@ -125,7 +125,7 @@ export class ObserveService {
    * turn is readable (`live`) without a second event stream. Cheap when
    * disabled: nothing is kept.
    */
-  onEvent(event: FmEvent): void {
+  onEvent(event: GmEvent): void {
     if (this.options.enabled) this.liveBuffer.apply(event);
   }
 
@@ -140,15 +140,15 @@ export class ObserveService {
     const usage = this.usageByTask();
     const routing = this.routingByTask();
     const live = this.liveStatus();
-    const crew: ObserveSessionSummary[] = [];
+    const studio: ObserveSessionSummary[] = [];
     for (const task of this.options.tasks.list().slice().reverse()) {
-      crew.push(
-        (await this.crewmate(task, usage.get(task.id), routing.get(task.id), true)).summary,
+      studio.push(
+        (await this.helper(task, usage.get(task.id), routing.get(task.id), true)).summary,
       );
     }
-    const ids = new Set([FIRSTMATE_SESSION_ID, ...crew.map((row) => row.id)]);
+    const ids = new Set([GM_SESSION_ID, ...studio.map((row) => row.id)]);
     for (const id of this.reads.keys()) if (!ids.has(id)) this.reads.delete(id);
-    return [(await this.firstmate(usage.get(FIRSTMATE_SESSION_ID), live, true)).summary, ...crew];
+    return [(await this.gm(usage.get(GM_SESSION_ID), live, true)).summary, ...studio];
   }
 
   /**
@@ -186,40 +186,35 @@ export class ObserveService {
     usage: TaskUsage | undefined,
     routed: RoutingDecisionRow | undefined,
   ): Promise<Summarized | undefined> {
-    if (sessionId === FIRSTMATE_SESSION_ID) return this.firstmate(usage, this.liveStatus());
+    if (sessionId === GM_SESSION_ID) return this.gm(usage, this.liveStatus());
     const task = this.options.tasks.get(sessionId);
-    return task ? this.crewmate(task, usage, routed) : undefined;
+    return task ? this.helper(task, usage, routed) : undefined;
   }
 
   private liveStatus(): ObserveLiveStatus {
     return (
       this.options.liveStatus?.() ?? {
-        firstmateBusy: false,
-        firstmateModel: this.options.settings.getFirstmateModel(),
+        gmBusy: false,
+        gmModel: this.options.settings.getGmModel(),
       }
     );
   }
 
-  private async firstmate(
+  private async gm(
     usage: TaskUsage | undefined,
     live: ObserveLiveStatus,
     summaryOnly = false,
   ): Promise<Summarized> {
-    const file = live.firstmateSessionFile ?? this.options.settings.getFirstmateSessionFile();
-    const { parsed, readable, backend } = await this.read(
-      FIRSTMATE_SESSION_ID,
-      file,
-      "firstmate",
-      summaryOnly,
-    );
-    const model = modelLabel(live.firstmateModel) ?? parsed.model ?? usage?.model ?? null;
-    const status: ObserveSessionStatus = live.firstmateBusy ? "streaming" : file ? "idle" : "none";
+    const file = live.gmSessionFile ?? this.options.settings.getGmSessionFile();
+    const { parsed, readable, backend } = await this.read(GM_SESSION_ID, file, "gm", summaryOnly);
+    const model = modelLabel(live.gmModel) ?? parsed.model ?? usage?.model ?? null;
+    const status: ObserveSessionStatus = live.gmBusy ? "streaming" : file ? "idle" : "none";
     return {
       summary: {
-        id: FIRSTMATE_SESSION_ID,
+        id: GM_SESSION_ID,
         kind: "orchestrator",
         title: "GM",
-        taskId: FIRSTMATE_SESSION_ID,
+        taskId: GM_SESSION_ID,
         repo: null,
         model,
         status,
@@ -238,15 +233,15 @@ export class ObserveService {
     };
   }
 
-  private async crewmate(
+  private async helper(
     task: TaskRecord,
     usage: TaskUsage | undefined,
     routed?: RoutingDecisionRow,
     summaryOnly = false,
   ): Promise<Summarized> {
-    const source = this.crewmateTranscript(task);
-    const { parsed, readable } = await this.readCrewmate(task.id, source, summaryOnly);
-    const status = crewmateStatus(task);
+    const source = this.helperTranscript(task);
+    const { parsed, readable } = await this.readHelper(task.id, source, summaryOnly);
+    const status = helperStatus(task);
     const repo = task.repoId
       ? (this.options.repos.get(task.repoId)?.name ?? null)
       : "default workspace";
@@ -258,7 +253,7 @@ export class ObserveService {
     return {
       summary: {
         id: task.id,
-        kind: "crewmate",
+        kind: "helper",
         title: task.title,
         taskId: task.id,
         repo,
@@ -272,7 +267,7 @@ export class ObserveService {
         // (never substring-classified from arbitrary error text here).
         authFailure: parsed.authFailure,
         backend: source.backend,
-        transcriptNote: crewmateNote(task, source, readable),
+        transcriptNote: helperNote(task, source, readable),
         routing: this.routingOf(task, routed),
       },
       parsed,
@@ -290,7 +285,7 @@ export class ObserveService {
   }
 
   /**
-   * A crewmate row's routing facts. The builder a review reads is its
+   * A helper row's routing facts. The builder a review reads is its
    * parent - the one stored join - and the review whose verdict the
    * builder carries is read off that same edge.
    */
@@ -310,9 +305,9 @@ export class ObserveService {
     );
   }
 
-  private readCrewmate(
+  private readHelper(
     id: string,
-    source: CrewmateTranscriptSource,
+    source: HelperTranscriptSource,
     summaryOnly: boolean,
   ): Promise<ReadSession> {
     return this.read(
@@ -366,7 +361,7 @@ export class ObserveService {
         return cached;
       this.transcriptParses += 1;
       const raw = await readFile(path, "utf8");
-      const backend = parser === "firstmate" ? (sessionDialectOf(raw) ?? "pi") : parser;
+      const backend = parser === "gm" ? (sessionDialectOf(raw) ?? "pi") : parser;
       const lines =
         backend === "claude" ? claudeTranscript(raw, summaryOnly) : sessionJsonl(raw, summaryOnly);
       let work = 0;
@@ -393,7 +388,7 @@ export class ObserveService {
   /**
    * The newest routing decision per task (S5). One query for the whole list,
    * like the usage rollup beside it: Observe polls every two seconds and
-   * must not pay a query per crewmate. A task that never routed simply has
+   * must not pay a query per helper. A task that never routed simply has
    * no row - never a guessed rule.
    */
   private routingByTask(taskId?: string): Map<string, RoutingDecisionRow> {
@@ -444,9 +439,9 @@ function singletonNote(file: string | null, readable: boolean): string | null {
   return null;
 }
 
-function crewmateNote(
+function helperNote(
   task: TaskRecord,
-  source: CrewmateTranscriptSource,
+  source: HelperTranscriptSource,
   readable: boolean,
 ): string | null {
   if (readable) return null;
@@ -477,7 +472,7 @@ function modelLabel(model: { provider: string; id: string } | null): string | nu
  * (D2), so Observe can still open it.
  */
 /**
- * The routing facts for one crewmate row. Null when the row carries no work
+ * The routing facts for one helper row. Null when the row carries no work
  * shape and no decision was recorded: there is nothing to say, and a header
  * that invented a tier would be worse than one that says nothing. The
  * delivery rigor rides beside them (phase 3): the tier the host derived,
@@ -513,7 +508,7 @@ function routingFacts(
   };
 }
 
-function crewmateStatus(task: TaskRecord): ObserveSessionStatus {
+function helperStatus(task: TaskRecord): ObserveSessionStatus {
   switch (task.status) {
     case "open":
       // A queued row has no session yet; Observe reads it as idle.

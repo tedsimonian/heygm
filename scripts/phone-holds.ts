@@ -84,7 +84,7 @@ try {
     SIMCTL_CHILD_HEYGM_TEST_HOLDS_JOIN: link,
   });
   await until("a card on the joined phone", 90, () => holds().some(({ drawn }) => (drawn.card ?? 0) > 0));
-  // The first list's cards, their neighbours' bodies and the crew's scene settle before anything is read.
+  // The first list's cards, their neighbours' bodies and the studio's scene settle before anything is read.
   await wait(12_000);
   simctl(["io", simulator, "screenshot", join(out, "joined.png")]);
   for (let round = 0; round < 5; round++) {

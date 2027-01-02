@@ -9,7 +9,7 @@ import { stopsWithoutWaiting } from "./stopWithoutWaiting";
  * the packaged app's run-as-node fuse is off, so Node's own `fork` would
  * start the whole app. The entry is the built `axiProcess`
  * (src/core/axi/axiProcess.ts). Its output goes to its parent alone, never
- * to the app's log: a command's arguments may hold what a crewmate types.
+ * to the app's log: a command's arguments may hold what a helper types.
  */
 export function createAxiProcessSpawner(entryPath: string): HostChildSpawner {
   return {

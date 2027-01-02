@@ -9,14 +9,14 @@ import { launchApp } from "./launch";
 import { settingRow, settingsSection } from "./settings";
 import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 
-// The approved plan for the app's languages (INF-3674), as the captain
-// answered its review (INF-3850): English stays the default whatever the
+// The approved plan for the app's languages, as the person
+// answered its review: English stays the default whatever the
 // computer asks for, and only a choice in Settings → Appearance switches the
-// language, live and across a restart, until the captain picks the default
+// language, live and across a restart, until the person picks the default
 // again. A language the keyboard steps to applies on Enter or when the
 // keyboard leaves the picker, not at each step.
 // The computer asks for German here (`HEYGM_LANGUAGE` stands in for it).
-test("Language stays English over the computer's, takes the captain's choice on Enter, on leaving or a pick and across a restart, and returns to English", async () => {
+test("Language stays English over the computer's, takes the person's choice on Enter, on leaving or a pick and across a restart, and returns to English", async () => {
   const computer = { HEYGM_LANGUAGE: "de" };
   // One data folder and HOME across both launches, so the second reads what the first saved.
   const userDataDir = scratchDir("heygm-language-");

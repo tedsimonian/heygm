@@ -11,7 +11,7 @@ import { showCard, shownEntry } from "./stack";
 import { focusOn, frameHoldsWindowFocus, pressWindowKey } from "./windowKeys";
 
 /**
- * Card cursor (Vim-style normal mode, INF-9440 part card-cursor):
+ * Card cursor (Vim-style normal mode, an earlier task part card-cursor):
  * under Vim keys, a move key shows the cursor while focus stays on the card;
  * v and e select words and Enter annotates them; } steps through questions
  * where Space and Enter answer them and advance to the card's default button.
@@ -28,15 +28,15 @@ test("card cursor moves, selects and annotates words, then answers two questions
   try {
     new CardStore(db).upsert({
       id: "card-cursor-journey",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       title: TITLE,
       body:
         `<p>The nightly export now writes one file per project.</p>` +
         `<fieldset><legend>How often should the export run?</legend>` +
         `<label><input type="radio" name="cadence" value="night" required> Every night</label>` +
-        `<label><input type="radio" name="cadence" value="week" required data-inf-recommended> Every week</label>` +
-        `<label><input type="radio" name="cadence" value="other" data-inf-write-in> Something else</label>` +
+        `<label><input type="radio" name="cadence" value="week" required data-gm-recommended> Every week</label>` +
+        `<label><input type="radio" name="cadence" value="other" data-gm-write-in> Something else</label>` +
         `</fieldset>` +
         `<fieldset><legend>What should each file list?</legend>` +
         `<label><input type="checkbox" name="fields" value="titles"> Task titles</label>` +
@@ -64,10 +64,10 @@ test("card cursor moves, selects and annotates words, then answers two questions
     await test.step("move key, v, e and Enter annotate the selected word", async () => {
       await focusOn(shownEntry(page));
       await pressWindowKey(app, "w");
-      await expect(frame.locator("[data-inf-cursor]")).toBeVisible();
+      await expect(frame.locator("[data-gm-cursor]")).toBeVisible();
       await expect(page.locator('[data-visual-keys="cursor"]')).toBeVisible();
       await pressWindowKey(app, "v");
-      await expect(frame.locator("[data-inf-visual-caret]")).toBeVisible();
+      await expect(frame.locator("[data-gm-visual-caret]")).toBeVisible();
       await frameHoldsWindowFocus(frame.locator("body"));
       await page.keyboard.press("e");
       await page.keyboard.press("Enter");
@@ -80,13 +80,13 @@ test("card cursor moves, selects and annotates words, then answers two questions
       await expect(thread).toContainText(COMMENT);
       await expect(thread).toContainText(SELECTED_WORD);
       // After Queue, cursor returns to the end of those words on the card.
-      await expect(frame.locator("[data-inf-cursor]")).toBeVisible();
+      await expect(frame.locator("[data-gm-cursor]")).toBeVisible();
     });
 
     await test.step("answer two questions with }, Space and Enter", async () => {
       await focusOn(shownEntry(page));
       await pressWindowKey(app, "}", ["shift"]);
-      await expect(frame.locator("[data-inf-cursor]")).toBeVisible();
+      await expect(frame.locator("[data-gm-cursor]")).toBeVisible();
       await expect(page.locator('[data-visual-keys="cursor"]')).toContainText(
         m.shellCursorPickNext(),
       );

@@ -9,7 +9,7 @@ import type { TaskService } from "../tasks/taskService";
 
 /**
  * The one check that decides whether an outside write goes without the
- * captain's click (docs/primitives/cards-and-consent.md, "What a yes covers"),
+ * person's click (docs/primitives/cards-and-consent.md, "What a yes covers"),
  * whichever tool sends it. It reads the place facts a kind declares and the
  * yeses kept in today's stores, each through its one writer, and names no
  * kind. What a yes covers is decided here alone; the integrations service
@@ -18,10 +18,10 @@ import type { TaskService } from "../tasks/taskService";
  *
  * It answers in this order:
  * 1. an unsafe data reader's write waits for the click; only a read the
- *    captain Always allowed runs for one;
+ *    person Always allowed runs for one;
  * 2. a shipping task's write to its own project goes;
- * 3. the crew's mode on the task's computer (docs/action-gate.md, "The
- *    order", step 4) decides a crewmate's change or send before any yes:
+ * 3. the studio's mode on the task's computer (docs/action-gate.md, "The
+ *    order", step 4) decides a helper's change or send before any yes:
  *    under Ask first it asks once, for Only this time alone; under
  *    Automatic review the action gate's reviewer reads it first, its block
  *    asks and its `hard-deny` refuses; Full access and every read go on;
@@ -29,10 +29,10 @@ import type { TaskService } from "../tasks/taskService";
  *    otherwise asks, for each call, whatever yes is kept;
  * 5. a typed yes goes: the action's Settings rule, its group's standing
  *    rule for a tool added since the group press, a place that asks the
- *    captain itself, Always allow here, then Allow for this task. A change
+ *    person itself, Always allow here, then Allow for this task. A change
  *    or send from a task that only answers goes on two of them alone: a
- *    place that asks the captain itself, and Allow for this task;
- * 6. a yes of the captain's in words, which the crewmate names, goes where
+ *    place that asks the person itself, and Allow for this task;
+ * 6. a yes of the person's in words, which the helper names, goes where
  *    the write would be kept softly: on the task's own project or through
  *    the github.com sign-in; a yes from the action gate passes none;
  * 7. otherwise it asks, and a task's integration call may still be placed
@@ -42,7 +42,7 @@ import type { TaskService } from "../tasks/taskService";
  * connection its sign-in serves (`ApiWrite.connection`), which this check
  * then answers as an action call, so one write gets the same typed yeses
  * and the same approval card from either tool. A named yes in words is read
- * first, since the crewmate named it, and passes only where step 6 says.
+ * first, since the helper named it, and passes only where step 6 says.
  *
  * The reviewer is asked only when the order reaches it, and at most once:
  * `coverReviewed` asks it then, and `cover` alone, which cannot wait for
@@ -54,7 +54,7 @@ import type { TaskService } from "../tasks/taskService";
  * (`IntegrationCallAudit.approval`), the person's limit for paid jobs
  * (`limit`, which the stream names `none`, since no yes let it go), and the
  * two an API write goes on: its task's own project, and a yes in words the
- * crewmate named.
+ * helper named.
  */
 export type ActionSource =
   | Extract<
@@ -70,7 +70,7 @@ export type CoverSource = ActionSource | ApiSource;
  * call does not read may be left out.
  */
 export type OutsideCaller =
-  | { kind: "firstmate" }
+  | { kind: "gm" }
   | { kind: "panel" }
   | {
       kind: "task";
@@ -78,8 +78,8 @@ export type OutsideCaller =
       /** An unsafe data reader (docs/agents-reach.md, "An unsafe data reader"). */
       reader: boolean;
       /**
-       * The crew's mode on the computer the task runs on, as the action
-       * gate reads it (`crewApprovals`); the first mate and a panel work
+       * The studio's mode on the computer the task runs on, as the action
+       * gate reads it (`studioApprovals`); the GM and a panel work
        * under none.
        */
       mode: ApprovalMode;
@@ -113,7 +113,7 @@ export type ActionWrite = {
      * a tool the place added after the group press, never one marked destructive.
      */
     group: () => boolean;
-    /** The place asks the captain itself and the captain left it so (`placeAsks`). */
+    /** The place asks the person itself and the person left it so (`placeAsks`). */
     placeAsks: () => boolean;
     /** Always allow here covers this place (`IntegrationYeses.placeAllows`). */
     place: () => boolean;
@@ -123,10 +123,10 @@ export type ActionWrite = {
 };
 
 /**
- * A yes the crewmate named, as it still stands on the task: its card, the
- * captain's words, and whether the action gate recorded it (`gate`), which
+ * A yes the helper named, as it still stands on the task: its card, the
+ * person's words, and whether the action gate recorded it (`gate`), which
  * lets only the one call it stopped run, once (docs/action-gate.md, "The
- * captain's yes").
+ * person's yes").
  */
 export type StandingYes = { card: string; words: string; gate?: true };
 
@@ -134,7 +134,7 @@ export type StandingYes = { card: string; words: string; gate?: true };
 export type ApiWrite = {
   kind: "api";
   /**
-   * Whose sign-in sends it: the task project's own, the captain's
+   * Whose sign-in sends it: the task project's own, the person's
    * github.com sign-in (`via: "account"`), or an integration connection's,
    * named as the person names that integration.
    */
@@ -147,9 +147,9 @@ export type ApiWrite = {
    * the route's path.
    */
   runStart: () => boolean;
-  /** The card, direction or `standing` the crewmate named as its yes. */
+  /** The card, direction or `standing` the helper named as its yes. */
   allowance?: string;
-  /** Reads whether the named yes still stands on the task, with the captain's words. */
+  /** Reads whether the named yes still stands on the task, with the person's words. */
   standing: (taskId: string, allowance: string) => StandingYes | undefined;
   /**
    * Reads the name of the connection whose write action a kept write
@@ -158,24 +158,24 @@ export type ApiWrite = {
    * integration stores. Absent, or answering undefined, where none can take it - a release file, a validation effect, an
    * unsafe data reader's write, or a task on a computer that runs work
    * whose build keeps today's ask - and the write is then kept for the
-   * captain's click on the crewmate's own card.
+   * person's click on the helper's own card.
    */
   connection?: () => string | undefined;
 };
 
 export type OutsideWrite = ActionWrite | ApiWrite;
 
-/** Why a write waits on the captain, and whether a named yes may pass it. */
+/** Why a write waits on the person, and whether a named yes may pass it. */
 export type KeepReason = { why: string; soft: boolean };
 
 /**
- * Why the crew's mode keeps a write for the captain (step 3): Ask first,
+ * Why the studio's mode keeps a write for the person (step 3): Ask first,
  * which offers Only this time alone (`once`), or the reviewer's answer
  * under Automatic review that did not allow it.
  */
 export type ModeKeep = { once: true } | { review: Exclude<ReviewVerdict, "allow" | "hard-deny"> };
 
-/** A keep the crew's mode made, or none. */
+/** A keep the studio's mode made, or none. */
 type ModeFields = ModeKeep | { once?: never; review?: never };
 
 /** The reviewer's `hard-deny`, which no yes lifts: nothing is kept or sent. */
@@ -198,7 +198,7 @@ export type ApiCover =
   | ({
       asks: true;
       keep: KeepReason;
-      /** The allowance the crewmate named, which passed nothing on this keep. */
+      /** The allowance the helper named, which passed nothing on this keep. */
       passedNothing?: string;
       /**
        * The connection whose write action the write becomes a request to,
@@ -216,20 +216,20 @@ export type ApiCover =
 
 export type Cover = ActionCover | ApiCover;
 
-/** What the crewmate reads of a write its crew's mode kept or refused (step 3). */
+/** What the helper reads of a write its studio's mode kept or refused (step 3). */
 export const MODE_WORDS = {
   keep: (mode: ModeKeep): string =>
     "once" in mode
-      ? // i18n-exempt: served to the crewmate's model, never shown
+      ? // i18n-exempt: served to the helper's model, never shown
         "Helper actions is Ask first, so every change or send asks the user once, for Only this time, and no lasting yes or yes in words lets it go."
-      : // i18n-exempt: served to the crewmate's model, never shown
+      : // i18n-exempt: served to the helper's model, never shown
         `Helper actions is Automatic review, and ${reviewWhy(mode.review)}, so it asks the user instead of going on a yes.`,
   passedNothing: (allowance: string, mode: ModeKeep): string =>
-    // i18n-exempt: served to the crewmate's model, never shown
+    // i18n-exempt: served to the helper's model, never shown
     `The allowance ${allowance} passed nothing: ${MODE_WORDS.keep(mode)}`,
-  // i18n-exempt: served to the crewmate's model, never shown
+  // i18n-exempt: served to the helper's model, never shown
   refused: `Not run: Helper actions is Automatic review, and ${reviewWhy("hard-deny")}. No yes lets it run. Do not work around it: never get the same effect another way, through another tool, a script, an encoding or smaller steps. Report that it is blocked if the task needs it.`,
-  // i18n-exempt: served to the crewmate's model as a kept ask's outcome
+  // i18n-exempt: served to the helper's model as a kept ask's outcome
   onlyOnce:
     "Helper actions was Ask first when it was asked, so it runs only once, on Only this time; it did not run",
 } as const;
@@ -243,7 +243,7 @@ export function modeKeepOf(answer: object): ModeKeep | undefined {
 }
 
 const READER_KEEP: KeepReason = {
-  // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+  // i18n-exempt: served to the helper as a tool answer or write-answered outcome
   why: "this task reads words strangers can write, so every write it makes, run starts included, waits for the user",
   soft: false,
 };
@@ -255,7 +255,7 @@ type Reviewed = ReviewVerdict | "unasked";
 const NEEDS_REVIEW = Symbol("needs review");
 
 /**
- * The one entry: whether this write goes without the captain's click, and
+ * The one entry: whether this write goes without the person's click, and
  * why not. A write the reviewer would read first asks, since this answer
  * cannot wait for the reviewer; `coverReviewed` asks it. Asking ahead runs
  * nothing, so it reads the unasked reviewer as `allow` (`unreviewed`): the
@@ -322,7 +322,7 @@ function order(
 }
 
 /**
- * Step 3, for a crewmate's change or send that no earlier step decided:
+ * Step 3, for a helper's change or send that no earlier step decided:
  * undefined when the mode lets the order go on to the yeses. Only an
  * unasked reviewer answers `NEEDS_REVIEW`.
  */
@@ -339,12 +339,12 @@ function modeKeeps(
 }
 
 /**
- * An action call: a reader runs only a read the captain Always allowed
+ * An action call: a reader runs only a read the person Always allowed
  * themselves, on a place that does not pass it on; a place that asks
- * itself starts its reads at allow with no choice of the captain's, and
+ * itself starts its reads at allow with no choice of the person's, and
  * that start never runs a reader's read. Every other caller goes on its
  * first typed yes, and a task's Allow for this task covers only its own
- * crewmate. A change or send from a task that only answers skips the yeses
+ * helper. A change or send from a task that only answers skips the yeses
  * kept for any task (the Settings rule, the group rule, Always allow here)
  * and the model screen.
  */
@@ -382,16 +382,16 @@ function coverAction(
 }
 
 /**
- * An API write: why it waits on the captain instead of going at once, or
+ * An API write: why it waits on the person instead of going at once, or
  * that it goes. It waits when it reaches past the task's own project, the
  * task only answers or does an outside action and the write is not a run
- * start or rerun on its own project (INF-729 way D), or it goes through the
- * github.com sign-in. The keep is soft (`kept-write`) where the captain's
+ * start or rerun on its own project (an earlier task way D), or it goes through the
+ * github.com sign-in. The keep is soft (`kept-write`) where the person's
  * yes may stand in for the click: a write on the task's own project, or
  * through the github.com sign-in, from a task that is no unsafe data
  * reader. A reader's writes, an integration connection's and a write to
  * another project through the project's own API keep the click alone
- * (INF-6987's picks: the reader's route A, and each integration action
+ * (an earlier task's picks: the reader's route A, and each integration action
  * keeps its Settings rule). A named yes on a soft keep goes once while it
  * still stands; one that no longer stands is refused, so nothing is kept
  * or sent; on a keep that is not soft it passes nothing.
@@ -429,36 +429,36 @@ function apiKeep(request: ApiWrite, caller: OutsideCaller): KeepReason | undefin
   if (task?.reader) return READER_KEEP;
   if (request.signIn.via === "connection")
     return {
-      // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+      // i18n-exempt: served to the helper as a tool answer or write-answered outcome
       why: `it goes through the ${request.signIn.name} integration, and every change there asks the user`,
       soft: false,
     };
   if (request.signIn.via === "account")
     return {
       why: task?.project
-        ? // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+        ? // i18n-exempt: served to the helper as a tool answer or write-answered outcome
           "this task's project has no API where it lives, so its writes go through the user's github.com sign-in, and each one asks the user"
-        : // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+        : // i18n-exempt: served to the helper as a tool answer or write-answered outcome
           "this task has no project, so its writes go through the user's github.com sign-in, and each one asks the user",
       soft: true,
     };
   if (task?.answers && !request.runStart())
     return {
-      // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+      // i18n-exempt: served to the helper as a tool answer or write-answered outcome
       why: "this task only answers, so every write it makes but a run start or rerun on its own project asks the user",
       soft: request.own,
     };
-  // An outside action's reply or close is the captain's to send (docs/task-graph.md,
+  // An outside action's reply or close is the person's to send (docs/task-graph.md,
   // "A side-effect task"), whatever constraint the task was filed with.
   if (task?.sideEffect && !request.runStart())
     return {
-      // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+      // i18n-exempt: served to the helper as a tool answer or write-answered outcome
       why: "this task does an outside action, so every write it makes but a run start or rerun on its own project asks the user",
       soft: request.own,
     };
   if (!request.own)
     return {
-      // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+      // i18n-exempt: served to the helper as a tool answer or write-answered outcome
       why: "it goes outside this task's own project, so it asks the user",
       soft: false,
     };
@@ -467,8 +467,8 @@ function apiKeep(request: ApiWrite, caller: OutsideCaller): KeepReason | undefin
 
 /**
  * The named yes, when it still stands on the task: its card and the
- * captain's words. The host checks only that the named yes still stands
- * (`keptYeses`); whether its words cover the write is the crewmate's
+ * person's words. The host checks only that the named yes still stands
+ * (`keptYeses`); whether its words cover the write is the helper's
  * judgment, and the host never reads them.
  */
 export function standingYes(

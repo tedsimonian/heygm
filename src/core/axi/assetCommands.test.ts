@@ -18,7 +18,7 @@ import { assetsAxi } from "./assetCommands";
 import { runTaskAxiCli } from "./cli";
 
 /**
- * Intent: docs/game-assets.md - a crewmate keeps a game's art and sound
+ * Intent: docs/game-assets.md - a helper keeps a game's art and sound
  * through one command: a bad file never gets in, every file has a record,
  * and only good ones reach the engine, whichever engine it is.
  */

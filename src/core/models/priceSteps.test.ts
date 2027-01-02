@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { customCatalog } from "../pi/customApiModels";
 import { priceSteps } from "./priceSteps";
 
-// INF-6693, the captain's answer on its plan: a chosen summary point wins over
+// The person's answer on its plan: a chosen summary point wins over
 // a price step, so Settings names the models on the person's accounts that
 // charge more past it. Prices are Pi's bundled catalog's.
 it("names each model on the person's accounts by its first price step, never Copilot's", () => {

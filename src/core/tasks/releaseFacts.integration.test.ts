@@ -11,7 +11,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /**
  * Where merged work stands in a release, for the task board's Your asks
- * (INF-16976's approved plan, part 1: "When the project's history holds the
+ * (an approved plan, part 1: "When the project's history holds the
  * home's running build commit: whether that build holds the merge, the
  * home's version, and each connected computer whose build lacks it.
  * Otherwise: the earliest tag holding the merge, or none. No fact while

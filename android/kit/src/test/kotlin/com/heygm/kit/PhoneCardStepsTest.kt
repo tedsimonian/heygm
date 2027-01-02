@@ -12,8 +12,8 @@ import org.junit.Test
 import java.time.ZoneOffset
 
 /**
- * INF-13695: what Android cards draw around their body, read as the iPhone kit's `CardValuesTests` reads them — the
- * person's steps and the crew's steps after a merge, the asked line — and the settings and browser lines of the
+ * What Android cards draw around their body, read as the iPhone kit's `CardValuesTests` reads them — the
+ * person's steps and the studio's steps after a merge, the asked line — and the settings and browser lines of the
  * iPhone's card parts.
  */
 class PhoneCardStepsTest {
@@ -26,23 +26,23 @@ class PhoneCardStepsTest {
     )
 
     private fun card(vararg fields: Pair<String, JsonElement>) = PhoneCard.read(PhoneJson.obj(
-        "id" to JsonPrimitive("plan"), "title" to JsonPrimitive("Plan: add the Gemini sign-in"), "author" to JsonPrimitive("crewmate"),
+        "id" to JsonPrimitive("plan"), "title" to JsonPrimitive("Plan: add the Gemini sign-in"), "author" to JsonPrimitive("helper"),
         "body" to JsonPrimitive("<p>Three parts.</p>"), "actions" to JsonArray(emptyList()), *fields,
     ))
 
     /** The iPhone's `planStepsDrawnInTheBodyLeaveTheLead`: a plan whose body holds its steps leaves them out of the lead. */
     @Test fun planStepsDrawnInTheBodyLeaveTheLead() {
         val moved = card(
-            "body" to JsonPrimitive("""<p>Three parts.</p><section class="inf-plan-steps" data-inf-plan-steps><p>Steps only you can do</p></section>"""),
+            "body" to JsonPrimitive("""<p>Three parts.</p><section class="gm-plan-steps" data-gm-plan-steps><p>Steps only you can do</p></section>"""),
             "requiredActions" to JsonArray(listOf(step)),
         )
-        assertEquals(emptyList<JsonElement>(), moved.captainSteps(merges = false))
-        assertEquals(listOf(step), moved.captainSteps(merges = true))
+        assertEquals(emptyList<JsonElement>(), moved.personSteps(merges = false))
+        assertEquals(listOf(step), moved.personSteps(merges = true))
         val earlier = card(
-            "body" to JsonPrimitive("""<section class="inf-plan-parts" data-inf-plan-parts><ol></ol></section><p>Three parts.</p>"""),
+            "body" to JsonPrimitive("""<section class="gm-plan-parts" data-gm-plan-parts><ol></ol></section><p>Three parts.</p>"""),
             "requiredActions" to JsonArray(listOf(step)),
         )
-        assertEquals(listOf(step), earlier.captainSteps(merges = false))
+        assertEquals(listOf(step), earlier.personSteps(merges = false))
     }
 
     /** The Mac's `stepsWaitForMerge`: a merge button, a settle that merges, or the risk a merge card keeps once its buttons go. */
@@ -88,8 +88,8 @@ class PhoneCardStepsTest {
         val replied = line("text" to JsonPrimitive("update this"), "kind" to JsonPrimitive("replied"), "card" to JsonPrimitive("Release notes draft is ready"))
         assertTrue(replied.label(now = at, zone = utc).startsWith("You replied on “Release notes draft is ready” · "))
         assertTrue(replied.inBubble)
-        val from = line("text" to JsonPrimitive("Cut tonight's alpha"), "kind" to JsonPrimitive("from"), "key" to JsonPrimitive("INF-2081"))
-        assertEquals("From INF-2081", from.label(now = at, zone = utc))
+        val from = line("text" to JsonPrimitive("Cut tonight's alpha"), "kind" to JsonPrimitive("from"), "key" to JsonPrimitive("HGM-2081"))
+        assertEquals("From HGM-2081", from.label(now = at, zone = utc))
         assertFalse(from.inBubble)
     }
 
@@ -134,14 +134,14 @@ class PhoneCardStepsTest {
             PhoneRecord.browserLine(attachment, detail(browser("state" to JsonPrimitive("stopped"), "stopped" to JsonPrimitive("idle")))),
         )
         assertEquals(
-            PhoneRecord.BrowserLine.Driven("charts.example.org", "captain"),
-            PhoneRecord.browserLine(attachment, detail(browser("state" to JsonPrimitive("open"), "control" to JsonPrimitive("captain")))),
+            PhoneRecord.BrowserLine.Driven("charts.example.org", "person"),
+            PhoneRecord.browserLine(attachment, detail(browser("state" to JsonPrimitive("open"), "control" to JsonPrimitive("person")))),
         )
         val turn = PhoneJson.obj("state" to JsonPrimitive("active"), "reason" to JsonPrimitive("turn"))
-        assertEquals(PhoneRecord.BrowserLine.Driven("charts.example.org", "crewmate"), PhoneRecord.browserLine(attachment, detail(browser(), "workPosture" to turn)))
+        assertEquals(PhoneRecord.BrowserLine.Driven("charts.example.org", "helper"), PhoneRecord.browserLine(attachment, detail(browser(), "workPosture" to turn)))
         val idle = PhoneJson.obj("state" to JsonPrimitive("idle"))
         assertEquals(PhoneRecord.BrowserLine.Driven("charts.example.org", "nobody"), PhoneRecord.browserLine(attachment, detail(browser(), "workPosture" to idle, "activity" to JsonPrimitive("running"))))
-        assertEquals(PhoneRecord.BrowserLine.Driven("charts.example.org", "crewmate"), PhoneRecord.browserLine(attachment, detail(browser(), "activity" to JsonPrimitive("running"))))
+        assertEquals(PhoneRecord.BrowserLine.Driven("charts.example.org", "helper"), PhoneRecord.browserLine(attachment, detail(browser(), "activity" to JsonPrimitive("running"))))
         assertNull(PhoneRecord.browserLine(PhoneJson.obj("kind" to JsonPrimitive("file")), detail(browser())))
     }
 }

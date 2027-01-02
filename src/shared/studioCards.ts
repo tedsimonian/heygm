@@ -10,7 +10,7 @@ export type StudioKind = "ask" | "problem" | "news";
 
 /** The host's own buttons that get stopped work or a stopped GM going again. */
 const RESCUES: ReadonlySet<string> = new Set([
-  "retry-firstmate",
+  "retry-gm",
   "try-again",
   "move-flagship",
   "continue-task",
@@ -48,5 +48,5 @@ export function studioKindOf(card: Facts): StudioKind {
  */
 export function waitsInFinished(card: Facts): boolean {
   if (studioKindOf(card) !== "news" || card.holdsPlace) return false;
-  return !(card.answering && (card.author === "firstmate" || card.quick));
+  return !(card.answering && (card.author === "gm" || card.quick));
 }

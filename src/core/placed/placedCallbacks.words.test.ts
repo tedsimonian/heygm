@@ -4,8 +4,8 @@ import { CardRefusedError } from "../session/tools";
 import { answerCall, type CallbackReach, type CallingTask } from "./placedCallbacks";
 import type { PlacedSession } from "./placedSession";
 
-// Intent: INF-9584's approved plan, part 6 (`switch`), and its review: the
-// home answers a call from a crewmate on a computer that runs work in the
+// Intent: An approved plan, part 6 (`switch`), and its review: the
+// home answers a call from a helper on a computer that runs work in the
 // words its task's conversation names the app's tools in.
 
 async function refusalIn(words: AppToolWordsMode): Promise<unknown> {
@@ -28,10 +28,10 @@ async function refusalIn(words: AppToolWordsMode): Promise<unknown> {
     ledger: { begin: () => {} } as unknown as CallingTask["ledger"],
     live: async () => session,
   };
-  return answerCall(reach, placed, "inf:work:card", { card: { title: "Footer" } });
+  return answerCall(reach, placed, "gm:work:card", { card: { title: "Footer" } });
 }
 
-it("words a card refusal for a crewmate there in its task's words", async () => {
+it("words a card refusal for a helper there in its task's words", async () => {
   expect(await refusalIn("tools")).toMatchObject({
     refused: { message: "Call emit_card again with the same id." },
   });

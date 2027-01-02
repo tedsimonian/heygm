@@ -30,7 +30,7 @@ type Exchange = {
 describeSessionContract({
   name: "Antigravity held on a computer that runs work (approved work-computer plan)",
   backend: "antigravity",
-  roles: ["crewmate"],
+  roles: ["helper"],
   stopsSafely: false,
   advancesSessionClock: false,
   cleanup: placedContractCleanup,

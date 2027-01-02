@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { launchApp } from "../e2e/launch";
 
-// INF-178, the captain: "the automation panel should have docked at the
+// The person: "the automation panel should have docked at the
 // bottom but it got pushed out of the viewport". Two expanded panels in a
 // rail that overflows must share the room so a short panel keeps its whole
 // content and a long one scrolls. Heights are the hermetic app's own

@@ -5,7 +5,7 @@
 import { type BarContext, type Chord, clamp, type Layer } from "../composer";
 import type {
   DrumPreset,
-  FmPreset,
+  GmPreset,
   MalletPreset,
   PluckPreset,
   SusPreset,
@@ -23,7 +23,7 @@ export const PENT_MAJOR = [0, 1, 2, 4, 5];
 export const PENT_MINOR = [0, 2, 3, 4, 6];
 
 export const GLASS: Voice = ["glass", "star", null];
-export const FM_CELESTA: FmPreset = {
+export const FM_CELESTA: GmPreset = {
   ratio: 4,
   idx: 0.45,
   idxEnd: 0.02,
@@ -402,7 +402,7 @@ export const PADS = {
   },
 } satisfies Record<string, PadTimbre>;
 
-/** Each layer's loudness at a crew level, in the order the styles write them. */
+/** Each layer's loudness at a studio level, in the order the styles write them. */
 export const layers = (
   pad: number,
   keys: number,

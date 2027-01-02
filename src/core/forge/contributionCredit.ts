@@ -42,18 +42,18 @@ export async function contributionCredit(
   return { head: at, uncredited, addresses };
 }
 
-/** open_change's words to the crewmate when a contribution's own commits credit nobody. */
+/** open_change's words to the helper when a contribution's own commits credit nobody. */
 export function uncreditedCommitWords(credit: ContributionCredit): string {
   const who = credit.addresses
-    // i18n-exempt: served to the crewmate in open_change's answer, never shown to a person
+    // i18n-exempt: served to the helper in open_change's answer, never shown to a person
     .map((address) => (address ? `<${address}>` : "an empty address"))
     .join(", ");
   const commits =
     credit.uncredited === 1
-      ? // i18n-exempt: served to the crewmate in open_change's answer, never shown to a person
+      ? // i18n-exempt: served to the helper in open_change's answer, never shown to a person
         "1 of this contribution's commits credits"
-      : // i18n-exempt: served to the crewmate in open_change's answer, never shown to a person
+      : // i18n-exempt: served to the helper in open_change's answer, never shown to a person
         `${credit.uncredited} of this contribution's commits credit`;
-  // i18n-exempt: served to the crewmate in open_change's answer, never shown to a person
+  // i18n-exempt: served to the helper in open_change's answer, never shown to a person
   return `${commits} nobody. The author or committer address that links to no person: ${who}. The pull request opened anyway, and its card names the count. Say so in your report: a name and address set in Settings, Games and tools, Commits as credits later commits.`;
 }

@@ -38,15 +38,15 @@ import { markedGroups, markedSource, rememberMarked } from "./markedPictures";
 /**
  * Point at on the Browser tab (docs/task-browser.md, "Pointing at a page"; the
  * design skill's `components/cards/TaskBrowser`): it holds the newest picture
- * of the task's page still, and the captain marks a place on it - a spot, a
+ * of the task's page still, and the person marks a place on it - a spot, a
  * box or a freehand line by pointer, or a thing the page's outline names by
  * the arrow keys. The mark becomes a note written in the same popover a
  * card's note is, queued in the list of the card beside the page or, with no
- * card there, in the crewmate's message box.
+ * card there, in the helper's message box.
  *
- * Nothing leaves the window before the captain sends: the held picture is one
+ * Nothing leaves the window before the person sends: the held picture is one
  * this window already has, and the page's outline is read once, when the
- * picture is held, through the read every view may ask (`inf:browser:places`).
+ * picture is held, through the read every view may ask (`gm:browser:places`).
  */
 
 /** The page's pictures as the view paints them, and the hold Point at puts on them. */
@@ -63,7 +63,7 @@ export type HeldPage = {
   /** In the held picture's own pixels; none until the outline is read, or where it cannot be. */
   places: TaskBrowserPlace[];
   /**
-   * The page's address and title as its crewmate's own reads give them: only the outline's read
+   * The page's address and title as its helper's own reads give them: only the outline's read
    * answers those, so where it cannot the note names the page's site alone.
    */
   page: { url: string; title: string };
@@ -309,7 +309,7 @@ export function PagePointAtLayer({
   /** Whose queue a note joins: the card beside the page, else the page's own (`pageQueue`). */
   owner: string;
   canvas: HTMLCanvasElement | null;
-  /** The captain holds the browser, so the picture shows its crewmate a page it cannot see now. */
+  /** The person holds the browser, so the picture shows its helper a page it cannot see now. */
   shows: boolean;
   /** Opens the column beside the page, where the note is written and waits. */
   openColumn: () => void;
@@ -443,7 +443,7 @@ export function PagePointAtLayer({
       data-browser-pointing={point.tool}
       data-browser-places={places.length}
       data-browser-stepped={entry ? `${entry.role} ${entry.name}`.trim() : undefined}
-      // The held picture takes the arrow keys as its own, as the page does under the captain's control.
+      // The held picture takes the arrow keys as its own, as the page does under the person's control.
       role="application"
       aria-label={m.cardNotePointAt()}
       tabIndex={-1}

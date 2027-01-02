@@ -1,4 +1,4 @@
-import type { FirstMatesView } from "@shared/firstMates";
+import type { GmsView } from "@shared/gms";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { keepReplies, mirrorReplyDrafts, savedReplyDrafts } from "./keptReplies";
 import type { ShellState } from "./store";
@@ -27,11 +27,11 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 const cards = (...ids: string[]) => ids.map((id) => ({ id })) as ShellState["ownedCards"];
-const mates = (count: number) =>
+const gms = (count: number) =>
   ({
     shown: "own",
     rows: Array.from({ length: count }, (_, at) => ({ id: `${at}` })),
-  }) as unknown as FirstMatesView;
+  }) as unknown as GmsView;
 
 /** A window's replies, as the shell follows them. */
 function windowStarts() {
@@ -42,7 +42,7 @@ function windowStarts() {
     replyImages: {},
     ownedCards: [],
     cardsSnapshotLoaded: false,
-    firstMates: null,
+    gms: null,
   } as unknown as ShellState;
   let listener: Listener = () => {};
   const change = (next: Partial<ShellState>) => {
@@ -71,7 +71,7 @@ it("gives a new window each reply's words, and none once they are sent", () => {
   expect(savedReplyDrafts()).toEqual({});
 });
 
-it("leaves words typed in another window to the first mate's computer, which keeps them", () => {
+it("leaves words typed in another window to the GM's computer, which keeps them", () => {
   const { change } = windowStarts();
   change({ replyDrafts: { harbour: "Typed here" } });
   markTaken("harbour", { words: "Typed on the other computer" });
@@ -90,9 +90,9 @@ it("lets a reply go with its card, closed while the window is open or while it w
 
   // The pier's card closed too, before this window opened.
   const second = windowStarts();
-  second.change({ firstMates: mates(2), cardsSnapshotLoaded: true });
-  // Its card may be another first mate's, which this window does not show now.
+  second.change({ gms: gms(2), cardsSnapshotLoaded: true });
+  // Its card may be another GM's, which this window does not show now.
   expect(savedReplyDrafts()).toEqual({ pier: "Two", "page:lamp": "Three" });
-  second.change({ firstMates: mates(1) });
+  second.change({ gms: gms(1) });
   expect(savedReplyDrafts()).toEqual({ "page:lamp": "Three" });
 });

@@ -15,12 +15,12 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import type { TaskDetail } from "@shared/tasks";
 import electronPath from "electron";
-import { joinHome } from "../../src/core/helper/join";
-import { STOPPED_RUN_WAIT_MS } from "../../src/core/helper/lock";
 import { HOST_CARD_PRIORITY } from "../../src/core/orchestrator/hostCards";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { SAVED_DATA_REFUSAL_TITLE } from "../../src/core/storage/savedDataCompatibility";
+import { joinHome } from "../../src/core/workMode/join";
+import { STOPPED_RUN_WAIT_MS } from "../../src/core/workMode/lock";
 import { LET_GO_JOB_ARG, START_HERE_ARG } from "../../src/main/besideRun";
 import { RUN_MARKER, RunMarkerSchema, windowProfileDir } from "../../src/main/runCommand";
 import { TOLD_THE_PERSON } from "../../src/main/runReopen";
@@ -65,7 +65,7 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
  * The window starts the command itself (docs/run.md, "The window starts
- * it" and "Quit and Stop"; INF-1352's plan, piece 7, the captain's answers
+ * it" and "Quit and Stop"; a plan, piece 7, the person's answers
  * quit=window-only and starter=login-agent). Data: a throwaway data folder
  * with one card in its record, the mock provider's model list, and a
  * stand-in for this account's service manager that really runs the job the
@@ -155,7 +155,7 @@ const noticeOver = (page: Page) => page.locator("[data-command-stopped]");
 /**
  * Promised result: opening HeyGM with no command running starts
  * `<app> run` through this account's service manager and opens beside it,
- * showing that first mate's card. Settings → General offers Stop and moves
+ * showing that GM's card. Settings → General offers Stop and moves
  * Start at login to the command. Quit closes only the window: the command
  * keeps running, and the window opened again joins the same one. Stop ends
  * it, and the service manager does not start it again; Start it here
@@ -248,7 +248,7 @@ test("the window starts the command in the background, quits alone, and stops it
       await expect(noticeOver(page)).toHaveAttribute("data-command-stopped", "stopped", {
         timeout: 60_000,
       });
-      // Beside the program this window started, the notice speaks of the person's first mate.
+      // Beside the program this window started, the notice speaks of the person's GM.
       await expect(noticeOver(page).getByRole("alertdialog")).toContainText(
         COMMAND_NOTICE_WORDS.line({ state: "stopped", ending: "quit", byWindow: true }),
       );
@@ -302,14 +302,14 @@ test("the window starts the command in the background, quits alone, and stops it
 });
 
 /**
- * The captain's answer on the review of the window-first launch ("Check the service manager
+ * The person's answer on the review of the window-first launch ("Check the service manager
  * first, then open once there"): where this user's systemd cannot be asked, as in a container
- * with no user manager, a window launch asks no start and runs its own first mate in that one
+ * with no user manager, a window launch asks no start and runs its own GM in that one
  * launch, never opening beside a start that fails and starting the app again (docs/run.md, "The
  * window starts it"). Completion: the stand-in's asks, its runs, the relaunch note and the card
- * the window's own first mate shows.
+ * the window's own GM shows.
  */
-test("a window whose user systemd cannot be asked runs its own first mate in one launch", async () => {
+test("a window whose user systemd cannot be asked runs its own GM in one launch", async () => {
   test.skip(process.platform !== "linux", "only Linux asks systemd whether it can take the start");
   test.setTimeout(120_000);
   const provider = await startMockProvider();
@@ -349,7 +349,7 @@ test("a window whose user systemd cannot be asked runs its own first mate in one
 });
 
 /**
- * The captain, on INF-4622's fix: "can we not give an option that's force
+ * The person, on a fix: "can we not give an option that's force
  * restart the background process?" Promised result: a window opened beside
  * the command it started, which runs and does not answer, offers Restart it
  * on its notice; pressing it ends that command by force (the window lets the
@@ -390,7 +390,7 @@ test("Restart it ends a command that does not answer and the window joins the on
     }
     await freeze(userDataDir, standIn, first);
 
-    // Section: the window opened again says its first mate is not answering, and Restart it restarts it.
+    // Section: the window opened again says its GM is not answering, and Restart it restarts it.
     opened = await openOverFrozen();
     try {
       const { page } = opened;
@@ -420,7 +420,7 @@ test("Restart it ends a command that does not answer and the window joins the on
 });
 
 /**
- * The review of INF-5409: Start it here over a command that does not answer ends it by force and
+ * The review of an earlier task: Start it here over a command that does not answer ends it by force and
  * starts the app again, while the agent's job starts the command again. Promised result: the app
  * started again with Start it here opens beside the command the job started again, as its own,
  * whether that command already noted that it holds the data folder or holds its lock and has not
@@ -687,18 +687,18 @@ function profileHolder(dir: string): number {
 }
 
 /**
- * Promised result (INF-1352's plan, piece 7's checked-by item: a journey
+ * Promised result (a plan, piece 7's checked-by item: a journey
  * that closes the window while a task runs, opens it again and finds the
- * task still running): a crewmate's turn the command runs keeps going while
+ * task still running): a helper's turn the command runs keeps going while
  * the window quits, and the window opened again finds the same task on the
  * same command. The window keeps its own browser profile folder, so the two
  * programs never contend for one. Data: the throwaway data folder above, a
- * crewmate whose first step the mock provider holds open (heldMoveTurn).
+ * helper whose first step the mock provider holds open (heldMoveTurn).
  * Completion: the held step still open after Quit and after the reopen, the
  * task's state, and the report once the step is let go.
  */
-// The review of INF-5409: Start it here lets go of the agent's job only once its window opens its own
-// first mate on the folder. On saved data from a newer version it opens nothing there, so the job
+// The review of an earlier task: Start it here lets go of the agent's job only once its window opens its own
+// GM on the folder. On saved data from a newer version it opens nothing there, so the job
 // its window registered is asked nothing and stays as it was.
 test("Start it here on saved data from a newer version asks the background job nothing", async () => {
   test.setTimeout(240_000);
@@ -749,8 +749,8 @@ test("Start it here on saved data from a newer version asks the background job n
   }
 });
 
-// The review of INF-5409: Start it here lets go of the agent's job only once its window opens its own
-// first mate on the folder. A folder joined to a first mate on another computer opens as a view of
+// The review of an earlier task: Start it here lets go of the agent's job only once its window opens its own
+// GM on the folder. A folder joined to a GM on another computer opens as a view of
 // it and starts nothing here, so Start it here's words on that folder ask the job nothing: the view
 // becomes usable and the service manager is asked to stop nothing. Data: a home window and a
 // joined one, each on a throwaway folder, and a stand-in service manager for the joined one.
@@ -855,8 +855,8 @@ async function logIn(
 }
 
 /**
- * Outside report #1385 and INF-6068's order: with Start at login on, this computer was added to
- * another computer's first mate by its address while the window was closed, as a home's command
+ * Outside report #1385 and an earlier task's order: with Start at login on, this computer was added to
+ * another computer's GM by its address while the window was closed, as a home's command
  * adds it. The run's login entry stayed, and its run, which has nothing to run beside the view,
  * ended with 1 at every login and its service manager started it again every ten seconds. Now the
  * window that opens as that home's view lets the entry go, and a run the entry still starts once
@@ -879,10 +879,10 @@ test("a computer added by its address while closed lets the run's Start at login
       ...standIn.env,
       HEYGM_WINDOW_STARTS_RUN: "1",
       HEYGM_DEVICE_NAME: "Mac mini",
-      HEYGM_HELPER_DATA_DIR: join(userDataDir, "work"),
+      HEYGM_WORK_MODE_DATA_DIR: join(userDataDir, "work"),
     };
 
-    // Section: this computer's own first mate, in the command its window started, starts at login.
+    // Section: this computer's own GM, in the command its window started, starts at login.
     const own = await launchApp({ userDataDir, homeDir, env });
     opened.push(own);
     // General reads Start at login only once, so it opens once the command answers the window.
@@ -948,7 +948,7 @@ test("a computer added by its address while closed lets the run's Start at login
 });
 
 /**
- * The captain's answer on the review of #480's fix (refresh-now): a Linux install whose run systemd
+ * The person's answer on the review of #480's fix (refresh-now): a Linux install whose run systemd
  * keeps starting got the new out-of-memory policy only once its window started the run itself.
  * Now the run its own unit starts brings that unit up to this version and has systemd read it,
  * without a restart. Data: the unit this window writes, with the `OOMPolicy=continue` line taken
@@ -1003,13 +1003,13 @@ test("a run started at login brings an earlier version's unit up to this version
   }
 });
 
-// The review of INF-5409: a launch refused the folder's lock by a window from before windows
+// The review of an earlier task: a launch refused the folder's lock by a window from before windows
 // answered a launch tells it by what it runs as and ends, starting nothing. On a Mac it sends that
 // window nothing, since macOS reaches one process of several only with the person's consent to
 // control the app, so that window hears no reopen; with no window's answer to confirm it, the launch
 // tells the person to click HeyGM in the Dock, in the language a launch speaks at its start: English for a German
 // computer that chose nothing, and a pseudo-language as itself; a check's hidden launch says those words in its output
-// instead of showing them. The older window keeps the folder and its first mate. Only a Mac has a
+// instead of showing them. The older window keeps the folder and its GM. Only a Mac has a
 // Dock to name; elsewhere the launch quits at once, as for any window.
 test("a launch refused by a window that answers no launch ends, telling the person where it is", {
   tag: MAC_ONLY_TAG,
@@ -1096,7 +1096,7 @@ test("a task keeps running while the window quits, and the window opened again f
         return task ? { id: task.id, status: task.status } : null;
       }, title);
 
-    // Section: beside the command, the window keeps its own profile, and a crewmate starts working.
+    // Section: beside the command, the window keeps its own profile, and a helper starts working.
     let opened = await open();
     let command: number;
     let task: { id: string; status: string } | null;
@@ -1116,7 +1116,7 @@ test("a task keeps running while the window quits, and the window opened again f
       task = await taskOn(page);
       expect(task?.status).toBe("active");
     } finally {
-      // Section: Quit closes only the window, while the crewmate's step is still open.
+      // Section: Quit closes only the window, while the helper's step is still open.
       await opened.close();
     }
     expect(alive(command)).toBe(true);
@@ -1130,7 +1130,7 @@ test("a task keeps running while the window quits, and the window opened again f
       expect(await taskOn(page)).toEqual(task);
       expect(standIn.runs(LABEL)).toEqual([command]);
       expect(provider.heldRequests()).toBe(1);
-      provider.releaseHeldCrew();
+      provider.releaseHeldStudio();
       const id = task?.id ?? "";
       const outcome = async () =>
         ((await page.evaluate((each) => window.heygm.tasks.detail(each), id)) as TaskDetail | null)

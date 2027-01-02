@@ -1,11 +1,11 @@
 // The window's ambient music (docs/ambient-music.md): plays while the
-// captain's Ambient music switch is on, in its style and at its volume,
-// following the crew.
+// person's Ambient music switch is on, in its style and at its volume,
+// following the studio.
 // It hushes while voice input listens or a call is on, since the microphone would hear it,
 // and while a card's sound clip or a demo recording with sound plays, then
 // comes back. While nobody is at the computer it stops as turning it off
 // does, closing its audio so the computer may sleep, and starts again once
-// someone is back, unless the captain chose to keep it playing.
+// someone is back, unless the person chose to keep it playing.
 //
 // A person's own style (docs/ambient-music.md, "Your own styles") starts once
 // the app has balanced its loudness, a few seconds the first time a session.
@@ -19,10 +19,10 @@ import { type AmbientStyle, ambientStyleIn, DEFAULT_AMBIENT_STYLE } from "@share
 import { useShellStore } from "../app/store";
 import { anyCallOn, useCallStore, useSharedCall } from "../call/callController";
 import { useCardSound } from "../cards/playingSound";
-import { workingCrew } from "../character/crew/crewSignal";
 import { onCharacterCue } from "../character/emoteSignal";
+import { workingStudio } from "../character/studio/studioSignal";
 import { balanceFor } from "./balance";
-import { crewLevel } from "./composer";
+import { studioLevel } from "./composer";
 import { styleFromOwn } from "./own";
 import { AmbientPlayer, type Style } from "./player";
 import { followPresence, usePresence } from "./presence";
@@ -30,7 +30,7 @@ import { STYLES } from "./styles/catalog";
 
 /** How often the scheduler looks ahead, in ms. */
 const TICK_MS = 250;
-/** How far ahead bars are composed, in seconds: under half a bar, so the crew is heard soon. */
+/** How far ahead bars are composed, in seconds: under half a bar, so the studio is heard soon. */
 const LOOKAHEAD_SECONDS = 1;
 const FADE_OUT_SECONDS = 0.6;
 /**
@@ -80,7 +80,7 @@ function shouldHush(): boolean {
 
 /**
  * Whether it waits for someone to come back: nobody is at the computer and
- * the captain did not choose to keep it playing. This pause is never saved.
+ * the person did not choose to keep it playing. This pause is never saved.
  */
 function waitsForSomeone(): boolean {
   return usePresence.getState().away && !useShellStore.getState().ambientPlaysWhenAway;
@@ -151,7 +151,7 @@ function start(id: string, style: Style): void {
   if (hushed) player.hush(true);
   const tick = () => {
     if (ctx.state !== "running") return;
-    player.scheduleUntil(ctx.currentTime + LOOKAHEAD_SECONDS, crewLevel(workingCrew()));
+    player.scheduleUntil(ctx.currentTime + LOOKAHEAD_SECONDS, studioLevel(workingStudio()));
   };
   playing = {
     ctx,

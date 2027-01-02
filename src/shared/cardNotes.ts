@@ -46,7 +46,7 @@ export type PlacePoint = z.infer<typeof placePointSchema>;
 
 /**
  * The running page a note marks (docs/task-browser.md, "Pointing at a page"): its address and
- * title as the crewmate's own reads give them, and what the page's outline names under the mark.
+ * title as the helper's own reads give them, and what the page's outline names under the mark.
  */
 export const notePageSchema = z.object({
   url: z.string().max(2_048),
@@ -64,7 +64,7 @@ const wherePhrase = z.string().min(1).max(160);
 
 /**
  * Where a note on a card's part sits, in words (docs/card-threads.md, "The author reads a Pointed
- * at block"): the host reads it from the body the captain answered when the note is sent
+ * at block"): the host reads it from the body the person answered when the note is sent
  * (`withNoteWhere`, `cardNoteWhere.ts`), and replaces any a view sent. `line` is the label or
  * line holding the picked words, `question` the legend of the question around them, `heading` the
  * heading above when no question holds them, and `row` the run card row they sit in (docs/automation.md,
@@ -115,7 +115,7 @@ export const STALE_NOTE = m.cardNoteStale();
 export const UNAVAILABLE_NOTE = m.cardNoteUnavailable();
 export const EDIT_UNAVAILABLE = m.cardNoteEditUnavailable();
 export const EMPTY_NOTE = m.cardNoteEmpty();
-/** What a note on a page says when its picture shows the crewmate a page the captain holds. */
+/** What a note on a page says when its picture shows the helper a page the person holds. */
 export const PAGE_NOTE_SHOWS = m.cardNotePageShows();
 
 /**
@@ -157,7 +157,7 @@ export function placeBounds(place: NotePlace): PlaceBox {
   return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y };
 }
 
-/** A place as the crew reads it: English, since the words are served to a model. */
+/** A place as the studio reads it: English, since the words are served to a model. */
 export function placeWords(place: NotePlace, mark: number | undefined): string {
   // i18n-exempt: served to a model
   const which = place.picture === undefined ? "" : `, picture ${place.picture} of its part`;
@@ -237,7 +237,7 @@ function whereWords(where: NoteWhere): string {
 }
 
 /**
- * What follows the notes when any has a place: where the crew sees the marks. A note that
+ * What follows the notes when any has a place: where the studio sees the marks. A note that
  * reached the sending window through the card's draft rides without its picture, so the line
  * also says what to go by then. Served to a model, so English.
  */
@@ -254,7 +254,7 @@ export const NOTE_REMOVE = m.cardNoteRemove();
 export const NOT_SENT = m.cardNoteNotSent();
 export const NOTE_PLACEHOLDER = m.cardNotePlaceholder();
 export const NOTE_DISCARD_HINT = m.cardNoteDiscardHint();
-/** The card's send button while notes wait (INF-3786): the notes and any typed words leave as one reply. */
+/** The card's send button while notes wait: the notes and any typed words leave as one reply. */
 export function sendNotesLabel(count: number): string {
   return m.cardNoteSend({ count });
 }
@@ -273,7 +273,7 @@ export function noteLabel(note: Pick<CardNote, "kind" | "excerpt">, mark?: numbe
       });
 }
 /**
- * A note as the saved reply and the crew read it: always the source language (docs/i18n.md, "What stays
+ * A note as the saved reply and the studio read it: always the source language (docs/i18n.md, "What stays
  * English"). A note with a place says where, so a view that cannot draw the place still reads it.
  */
 export function noteText(note: CardNote, mark?: number): string {

@@ -4,13 +4,13 @@ import type { DropEffects } from "./tasks";
 
 const effects: DropEffects = {
   parts: [
-    { key: "FI3-13", title: "Sound the channel", started: false },
-    { key: "FI3-14", title: "Mark the reef", started: true },
+    { key: "PI3-13", title: "Sound the channel", started: false },
+    { key: "PI3-14", title: "Mark the reef", started: true },
   ],
-  waiting: [{ key: "FI3-20", title: "Light the buoys" }],
+  waiting: [{ key: "PI3-20", title: "Light the buoys" }],
   underway: [
-    { key: "FI3-21", title: "Count the buoys" },
-    { key: "FI3-22", title: "Ring the bell" },
+    { key: "PI3-21", title: "Count the buoys" },
+    { key: "PI3-22", title: "Ring the bell" },
   ],
 };
 const none: DropEffects = { parts: [], waiting: [], underway: [] };
@@ -33,23 +33,23 @@ describe("Drop task's first press on the record", () => {
 
 describe("Drop task's question on the record", () => {
   it("names what happens to the parts, the waiting tasks and the working ones, in that order", () => {
-    expect(dropQuestionOf("FI3-12", "drop-task", effects)).toBe(
-      "Drop FI3-12? It won't start, and there is no unfinished work to keep. Its record stays." +
-        " Its part FI3-13 stays planned. Its part FI3-14 has started and keeps working." +
-        " FI3-20 is still waiting on this work. Dropping this task will not start it." +
-        " 2 tasks are already working (FI3-21, FI3-22) and will not be stopped.",
+    expect(dropQuestionOf("PI3-12", "drop-task", effects)).toBe(
+      "Drop PI3-12? It won't start, and there is no unfinished work to keep. Its record stays." +
+        " Its part PI3-13 stays planned. Its part PI3-14 has started and keeps working." +
+        " PI3-20 is still waiting on this work. Dropping this task will not start it." +
+        " 2 tasks are already working (PI3-21, PI3-22) and will not be stopped.",
     );
   });
 
   it("asks with the lead alone when nothing else is affected", () => {
-    expect(dropQuestionOf("FI3-12", "drop-task", none)).toBe(
-      "Drop FI3-12? It won't start, and there is no unfinished work to keep. Its record stays.",
+    expect(dropQuestionOf("PI3-12", "drop-task", none)).toBe(
+      "Drop PI3-12? It won't start, and there is no unfinished work to keep. Its record stays.",
     );
   });
 
   it("says a copy of unfinished work is kept on started work, and names no effects there", () => {
-    expect(dropQuestionOf("FI3-12", "stop-task", effects)).toBe(
-      "Drop FI3-12? It ends the task and keeps a copy of its unfinished work.",
+    expect(dropQuestionOf("PI3-12", "stop-task", effects)).toBe(
+      "Drop PI3-12? It ends the task and keeps a copy of its unfinished work.",
     );
   });
 });

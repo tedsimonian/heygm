@@ -7,16 +7,16 @@ import type { TaskEvent, TaskEventStore } from "../storage/taskEventStore";
 import { START_AGAIN_KEY } from "./taskGraph";
 
 /**
- * One click of the captain's on a task card's own buttons (`taskCardClicksSince`),
+ * One click of the person's on a task card's own buttons (`taskCardClicksSince`),
  * or on a panel that moved the task, named by its title.
  */
 export type TaskCardClick = {
   taskId: string;
   at: number;
-  /** A lifecycle button, or the record's Close as done (INF-3169's plan, piece 3). */
+  /** A lifecycle button, or the record's Close as done (a plan, piece 3). */
   op: TaskLifecycleOp | "close-done";
   panel?: string;
-  /** The click came from the captain's own command, `heygm-axi` (INF-3898 piece 2). */
+  /** The click came from the person's own command, `heygm-axi`. */
   through?: MarkedThrough;
 };
 
@@ -25,7 +25,7 @@ export type TaskCardClick = {
  * the steer is Continue, the close of started work is Drop task on it (a
  * cancel request recorded before the one drop is too), the drop before
  * start is the footer's own drop, the start is Start, a start policy the
- * captain set is the task board's queue or unqueue, and a close as done is
+ * person set is the task board's queue or unqueue, and a close as done is
  * the record's Close as done.
  */
 function taskCardOp(event: TaskEvent): TaskCardClick["op"] | undefined {
@@ -33,7 +33,7 @@ function taskCardOp(event: TaskEvent): TaskCardClick["op"] | undefined {
   switch (event.kind) {
     case "note":
       if (typeof data[START_AGAIN_KEY] === "string") return "start-again";
-      // A started task's move into the backlog and out of it (INF-2062).
+      // A started task's move into the backlog and out of it.
       if (data.backlog === "entered") return "unqueue-task";
       if (data.backlog === "left") return "start-task";
       return data.startPolicy === QUEUE_POLICY["queue-task"]
@@ -59,14 +59,14 @@ function taskCardOp(event: TaskEvent): TaskCardClick["op"] | undefined {
 }
 
 /**
- * The captain's clicks on task cards' own buttons at or after `since`,
- * newest first (FI3-695), read off the history entries each click wrote
+ * The person's clicks on task cards' own buttons at or after `since`,
+ * newest first, read off the history entries each click wrote
  * with `via: "task-card"`. One click is one entry: a cancel's outcome
  * after its request (`aborted-turn`, `abort-failed`) is not a second one.
  */
 export function taskCardClicksSince(events: TaskEventStore, since: number): TaskCardClick[] {
   return events
-    .listByActorViaSince("captain", TASK_CARD_VIA, since)
+    .listByActorViaSince("person", TASK_CARD_VIA, since)
     .flatMap((event): TaskCardClick[] => {
       const op = taskCardOp(event);
       const panel = typeof event.data?.panel === "string" ? event.data.panel : undefined;

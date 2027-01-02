@@ -17,7 +17,7 @@ vi.mock("node:os", async (actual) => {
 
 /**
  * Which windows start the command (docs/run.md, "The window starts it"). The
- * captain's answer on the review of INF-1352's piece 7: a development run
+ * person's answer on the review of an earlier task: a development run
  * starts the program only with HEYGM_WINDOW_STARTS_RUN=1, as isolated
  * runs already do, so `pnpm dev` never loads a real agent that later windows
  * from any working copy would join. launchctl is a stand-in asked nothing.
@@ -76,11 +76,11 @@ describe("which window starts the command", () => {
   });
 
   // The review of the queue repair: a container started with an arbitrary user id has no user
-  // record, and the window must still open, running its own first mate.
+  // record, and the window must still open, running its own GM.
   it("starts none from an installed app whose account has no user record", () => {
     vi.stubEnv("HEYGM_WINDOW_STARTS_RUN", "");
     vi.stubEnv("CFFIXED_USER_HOME", "");
-    // The account's own home, so only the failed lookup can make the window keep its first mate.
+    // The account's own home, so only the failed lookup can make the window keep its GM.
     vi.stubEnv("HOME", userInfo().homedir);
     account.noRecord = true;
     expect(starterFor({ packaged: true, isolated: false })).toBeNull();
@@ -88,7 +88,7 @@ describe("which window starts the command", () => {
 });
 
 // docs/run.md, "The window starts it": a login item the window had moves to the command the first
-// time the window starts beside it; a window whose start failed runs its own first mate and keeps it.
+// time the window starts beside it; a window whose start failed runs its own GM and keeps it.
 describe("Start at login when the window starts the command", () => {
   const at = () => {
     const state = { window: true, command: false };

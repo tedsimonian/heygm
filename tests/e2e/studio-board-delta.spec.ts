@@ -1,0 +1,213 @@
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type Page, test } from "@playwright/test";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { openDatabase } from "../../src/core/storage/db";
+import { seedTask } from "../../src/core/tasks/seedTask";
+import { TaskService } from "../../src/core/tasks/taskService";
+import type { TaskBoard, TaskBoardDelta, TaskView } from "../../src/shared/tasks";
+import { scratchDir } from "../helpers/scratchDirs";
+import { askGm } from "./lastTurn";
+import { type LaunchedApp, launchApp } from "./launch";
+import { resizeWindow } from "./layout";
+import { regionShot } from "./pictures";
+import { served } from "./providerRequest";
+import { studioOnTable, waitForGmIdle } from "./studio";
+
+/**
+ * After its first push the core pushes what changed instead of the board, at
+ * any size (task-system P5, #356), and the stage's wait arrows still
+ * follow every change (they listened to snapshots alone,
+ * so a board on deltas froze them). A review program is seeded
+ * with two verifiers running beside each other, next to two idle helpers.
+ * The GM links the two helpers by a wait and later unlinks them,
+ * and puts the second verifier behind the first, so an arrow joins
+ * those two; the window records every board push, and
+ * each change must arrive as a delta, never a snapshot, before the stage's
+ * published arrows are read. Completion is the near
+ * layer's published reading; it runs on this Mac alone and shares nothing
+ * with another test.
+ */
+
+const near = (page: Page) => page.locator('canvas[data-studio-layer="near"]');
+const formation = (page: Page) => page.locator("[data-studio-formation]");
+
+type BoardPush =
+  | { channel: "snapshot"; value: TaskBoard }
+  | { channel: "delta"; value: TaskBoardDelta };
+
+declare global {
+  interface Window {
+    __boardPushes?: BoardPush[];
+  }
+}
+
+function boardPushes(page: Page): Promise<BoardPush[]> {
+  return page.evaluate(() => window.__boardPushes ?? []);
+}
+
+/**
+ * The carrier of the first push, from the `since`th on, whose row for `id`
+ * holds; null while none has.
+ */
+async function carrierOf(
+  page: Page,
+  id: string,
+  holds: (task: TaskView) => boolean,
+  since = 0,
+): Promise<BoardPush["channel"] | null> {
+  for (const push of (await boardPushes(page)).slice(since)) {
+    const rows = push.channel === "snapshot" ? push.value.tasks : push.value.upserts;
+    const row = rows.find((task) => task.id === id);
+    if (row && holds(row)) return push.channel;
+  }
+  return null;
+}
+
+/** The person's words, answered by the GM with one `link_tasks` call. */
+async function gmLinks(
+  app: LaunchedApp,
+  words: string,
+  remove: boolean,
+  { from, to }: { from: string; to: string } = { from: "owner", to: "waiter" },
+): Promise<void> {
+  if (!app.mockProvider) throw new Error("This journey scripts the GM's link");
+  const turn = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
+    [
+      {
+        name: "link_tasks",
+        args: { from, to, type: "blocks", ...(remove ? { remove } : {}) },
+      },
+    ],
+  );
+  await askGm(app.page, words);
+  await expect.poll(() => turn.outcome().state).toBe("closed");
+}
+
+test("through board deltas, the stage's wait arrows follow every board change", async () => {
+  const userDataDir = scratchDir("heygm-studio-board-delta-");
+  const db = openDatabase(userDataDir);
+  const tasks = new TaskService({ db });
+  const worktree = (id: string) => {
+    const dir = join(userDataDir, "worktrees", id);
+    mkdirSync(dir, { recursive: true });
+    return dir;
+  };
+  // The program is a container nobody starts; its parts are its children.
+  seedTask(tasks, {
+    id: "review",
+    title: "Review the session parser for lost turns",
+    status: "queued",
+    startPolicy: "on-request",
+    shape: { kind: "unclear", program: { script: 'return task("Find lost turns.");', bound: 3 } },
+  });
+  seedTask(tasks, {
+    id: "find",
+    title: "Find lost turns in the parser",
+    parentId: "review",
+    status: "idle",
+    outcome: "Two places drop a turn on resume.",
+  });
+  tasks.close("find", { status: "done", reason: "answered", actor: "host" });
+  seedTask(tasks, {
+    id: "verify",
+    title: "Verify the lost turns the finder found",
+    parentId: "review",
+    status: "idle",
+    worktreeDir: worktree("verify"),
+    outcome: "Reproduced one of the two.",
+  });
+  tasks.graph.link("find", "verify", "blocks", "host");
+  seedTask(tasks, {
+    id: "check",
+    title: "Check the finder's second lost turn",
+    parentId: "review",
+    status: "idle",
+    worktreeDir: worktree("check"),
+    outcome: "Reading the resume path.",
+  });
+  tasks.graph.link("find", "check", "blocks", "host");
+  seedTask(tasks, {
+    id: "synthesize",
+    title: "Write up the verified lost turns",
+    parentId: "review",
+    status: "queued",
+    startPolicy: "on-request",
+  });
+  tasks.graph.link("verify", "synthesize", "blocks", "host");
+  // Two helpers with no wait between them yet.
+  seedTask(tasks, {
+    id: "owner",
+    title: "Fix the session parser's resume",
+    status: "idle",
+    worktreeDir: worktree("owner"),
+    outcome: "The resume fix is ready for review.",
+  });
+  seedTask(tasks, {
+    id: "waiter",
+    title: "Ship the resume fix to the importer",
+    status: "idle",
+    worktreeDir: worktree("waiter"),
+    outcome: "The importer change is ready.",
+  });
+  const ownerKey = tasks.get("owner")?.key ?? "";
+  const checkKey = tasks.get("check")?.key ?? "";
+  db.pragma("query_only = ON");
+
+  const app = await launchApp({
+    withMockProvider: true,
+    userDataDir,
+  });
+  try {
+    const { page } = app;
+    const out = (name: string) => test.info().outputPath(name);
+    await waitForGmIdle(page);
+    // One settled frame, so each picture is the layout and not a moment of it.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await resizeWindow(app.app, page, { width: 1280, height: 860 });
+    await expect.poll(() => studioOnTable(page)).toBe(4);
+    await expect(near(page)).not.toHaveAttribute("data-studio-arrows", /./);
+    // The core's first push follows the boot's presentation pass, so every
+    // push from here on has a base and is a delta.
+    await page.evaluate(() => {
+      const pushes: BoardPush[] = [];
+      window.__boardPushes = pushes;
+      window.heygm.tasks.onBoard((value) => pushes.push({ channel: "snapshot", value }));
+      window.heygm.tasks.onBoardDelta((value) => pushes.push({ channel: "delta", value }));
+    });
+
+    await gmLinks(app, "Have the importer wait for the parser fix.", false);
+    await expect
+      .poll(() => carrierOf(page, "waiter", (task) => task.blockedBy.includes(ownerKey)))
+      .toBe("delta");
+    await expect(near(page)).toHaveAttribute("data-studio-arrows", "wait:waiter>owner");
+    await regionShot(formation(page), out("delta-wait-drawn.png"));
+
+    await gmLinks(app, "Have the second check wait for the verification.", false, {
+      from: "verify",
+      to: "check",
+    });
+    await expect
+      .poll(() => carrierOf(page, "verify", (task) => task.blocks.includes(checkKey)))
+      .toBe("delta");
+    await expect
+      .poll(async () =>
+        ((await near(page).getAttribute("data-studio-arrows")) ?? "").split(" ").sort(),
+      )
+      .toEqual(["wait:check>verify", "wait:waiter>owner"]);
+    await regionShot(formation(page), out("delta-part-linked.png"));
+
+    const linked = (await boardPushes(page)).length;
+    await gmLinks(app, "The importer no longer needs to wait for the parser fix.", true);
+    await expect
+      .poll(() => carrierOf(page, "waiter", (task) => task.blockedBy.length === 0, linked))
+      .toBe("delta");
+    await expect(near(page)).toHaveAttribute("data-studio-arrows", "wait:check>verify");
+    await regionShot(formation(page), out("delta-wait-cleared.png"));
+
+    expect((await boardPushes(page)).map((push) => push.channel)).not.toContain("snapshot");
+  } finally {
+    await app.close();
+  }
+});

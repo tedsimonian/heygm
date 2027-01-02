@@ -8,9 +8,9 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 
 /**
- * The iPhone's `PhoneShortcutTests` on Android (part android-shortcuts of INF-10381's approved plan; docs/android.md,
+ * The iPhone's `PhoneShortcutTests` on Android (part android-shortcuts of an approved plan; docs/android.md,
  * "App shortcuts"): what Check what's waiting says, read from the widget's record of the board the desktop records for the
- * project filter (`PhoneProjectFocus.generated.json`), what Message your first mate says for each way a send ends, and
+ * project filter (`PhoneProjectFocus.generated.json`), what Message your GM says for each way a send ends, and
  * where Open a waiting card leads. The record's own counts and rows are `PhoneGlanceTest`'s.
  */
 class PhoneShortcutTest {
@@ -29,7 +29,7 @@ class PhoneShortcutTest {
         val now = 1_793_984_400_000.0
         val waiting = home["pills"]["waiting"].whole
         val working = home["pills"]["working"].whole
-        val cards = PhoneFormats.list(listOf("Answer the harbour master", "Relight the lamp", "First mate's note", "Ring the bell", "3 more cards"))
+        val cards = PhoneFormats.list(listOf("Answer the harbour master", "Relight the lamp", "GM's note", "Ring the bell", "3 more cards"))
         assertEquals(
             "$waiting tasks wait on you on Studio. Waiting: $cards. $working tasks are working.",
             PhoneShortcut.said(record(now), live = true, now = now),
@@ -78,7 +78,7 @@ class PhoneShortcutTest {
     // under an id naming its computer, and a record naming no computer, as after Leave, offers none.
     @Test fun theRecordsCardsAreOfferedAsCardShortcuts() {
         val offered = PhoneShortcut.cardShortcuts(record(1.0))
-        assertEquals(listOf("Answer the harbour master", "Relight the lamp", "First mate's note", "Ring the bell"), offered.map { it.title })
+        assertEquals(listOf("Answer the harbour master", "Relight the lamp", "GM's note", "Ring the bell"), offered.map { it.title })
         assertEquals("card:9f2c41d0:card-1", offered.first().id)
         assertEquals(PhoneGlanceLink.Card("card-5", "9f2c41d0"), offered[1].link)
         assertTrue(offered.all { PhoneShortcut.isCardShortcut(it.id) })

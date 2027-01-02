@@ -18,7 +18,7 @@ import type { ChargeFact } from "./placedWork";
  * - Spend priority is the primary measured
  *   axis: the account whose paid allowance is most on track to expire
  *   unused wins, among accounts projected to last through their resets
- *   before those projected to run out (INF-898). Headroom (effective percent remaining, the min across the
+ *   before those projected to run out. Headroom (effective percent remaining, the min across the
  *   account's bounding windows) breaks the remaining cases.
  * - Uncertainty and ineligibility are different findings: an account with
  *   unknown quota STAYS eligible and is never read as zero or as healthy -
@@ -31,7 +31,7 @@ import type { ChargeFact } from "./placedWork";
  *   one whose Use on leaves out the work's project.
  *   `connected: undefined` (not yet checked) keeps the account eligible.
  * - The pinned account always wins while it is healthy.
- * - `protect` implements the one-pool asymmetric rule: the Firstmate
+ * - `protect` implements the one-pool asymmetric rule: the GM
  *   flagship account is deprioritized - chosen only when it is the only
  *   candidate left - and the reasons say so.
  *
@@ -63,7 +63,7 @@ export type AccountCandidate = {
   spendPriority?: number;
   /**
    * Whether the account scope is projected to last through every reset at
-   * its observed burn (INF-898); absent means unknown.
+   * its observed burn; absent means unknown.
    */
   lastsThroughReset?: boolean;
   /** The band of the unadjusted reading, beside a placed-work-adjusted score. */
@@ -71,7 +71,7 @@ export type AccountCandidate = {
   /** Ranked on a held Claude row's last reading (`routingRow`), measured then. */
   heldReadingAt?: number;
   /**
-   * Its allowance is spent and it keeps going on credits (INF-4104 piece
+   * Its allowance is spent and it keeps going on credits (an earlier task piece
    * 2): eligible, but only after every account with included allowance.
    */
   onCredits?: boolean;
@@ -86,10 +86,10 @@ export type AccountSelectionInput = {
   candidates: AccountCandidate[];
   /** The provider-level account pin: always wins while healthy. */
   pinnedAccountId?: string;
-  /** The Firstmate flagship reservation (one pool, one asymmetric rule). */
+  /** The GM flagship reservation (one pool, one asymmetric rule). */
   protect?: { accountId: string; floorPercent: number };
   /**
-   * Rank by the crew allowance bands (INF-1714), as crew routing ranks the
+   * Rank by the studio allowance bands, as studio routing ranks the
    * model; absent, the decision models keep the three spend groups.
    */
   bands?: boolean;
@@ -101,7 +101,7 @@ export type AccountSelectionInput = {
    * Override the provider's catalog account mode. Absent, read from
    * `accountModeForProvider(providerId)`. Only the switch card's
    * `roomElsewhere` passes `"spread"` to find another account to offer the
-   * captain; every real pick uses the catalog mode.
+   * person; every real pick uses the catalog mode.
    */
   accountMode?: AccountMode;
 };
@@ -182,41 +182,41 @@ function choose(input: AccountSelectionInput): Omit<AccountSelectionDecision, "c
       if (candidate.accountId === input.pinnedAccountId) {
         active = candidate;
       } else {
-        // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+        // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
         reasons.push(`skipped ${candidate.label}: not active`);
       }
     }
     if (!input.pinnedAccountId || !active) {
-      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
       reasons.push(`no active ${input.providerId} account`);
       return { reasons };
     }
     if (!active.enabled) {
-      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
       reasons.push(`skipped ${active.label}: disabled`);
       return { reasons };
     }
     if (active.connected === false) {
-      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
       reasons.push(`skipped ${active.label}: needs sign in`);
       return { reasons };
     }
     if (active.withheld) {
-      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
       reasons.push(`skipped ${active.label}: withheld (${active.withheld})`);
       return { reasons };
     }
     if (leftOut(active, input.project)) {
-      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
       reasons.push(`skipped ${active.label}: its Use on leaves out this project`);
       return { reasons };
     }
     if (isExhausted(active)) {
-      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
       reasons.push(`skipped ${active.label}: exhausted`);
       return { reasons };
     }
-    // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+    // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
     reasons.push(`picked ${active.label}: active`);
     return { accountId: active.accountId, reasons, pinned: true };
   }
@@ -235,7 +235,7 @@ function choose(input: AccountSelectionInput): Omit<AccountSelectionDecision, "c
       continue;
     }
     if (leftOut(candidate, input.project)) {
-      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
       reasons.push(`skipped ${candidate.label}: its Use on leaves out this project`);
       continue;
     }
@@ -271,7 +271,7 @@ function choose(input: AccountSelectionInput): Omit<AccountSelectionDecision, "c
     reasons.push(`every ${input.providerId} account is exhausted`);
     return { reasons };
   }
-  // Credits come after every included allowance, the first mate's included.
+  // Credits come after every included allowance, the GM's included.
   const live = usable.filter((candidate) => !candidate.onCredits);
   if (live.length === 0) {
     usable.sort((a, b) => (a.lastSelectedAt ?? 0) - (b.lastSelectedAt ?? 0));
@@ -342,7 +342,7 @@ export function isExhausted(candidate: AccountCandidate): boolean {
 /**
  * Spend priority first (the account whose paid
  * allowance is most on track to expire unused), an account projected to
- * last through its resets before one projected to run out (INF-898); a
+ * last through its resets before one projected to run out; a
  * known signal outranks an unmeasurable one; then headroom beyond the tie
  * delta; then LRU.
  */

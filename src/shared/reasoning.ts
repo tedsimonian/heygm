@@ -5,7 +5,7 @@ import * as m from "./i18n/messages.generated.ts";
 import { type SaidPart, saidPart } from "./i18n/said.ts";
 
 /**
- * The reasoning a crewmate's session opened at (FI3-439), as its backend
+ * The reasoning a helper's session opened at, as its backend
  * served it: the level after the model's offered levels capped it and Quick
  * care stepped it down, `off` for a model that does not reason, and
  * `default` where the app sets none and the model keeps its own (the Claude
@@ -16,7 +16,7 @@ export const reasoningSchema = z.object({
   level: z.enum(["off", "minimal", "low", "medium", "high", "xhigh", "max", "default"]),
   lower: z.enum(["quick", "capped"]).optional(),
   /**
-   * The session runs OpenAI's Persistent level: opened at Max, its crew
+   * The session runs OpenAI's Persistent level: opened at Max, its studio
    * requests sent as Persistent (docs/model-lists.md, "Persistent"). Only
    * with `level` max, so a reader that knows no Persistent names Max.
    */
@@ -26,12 +26,12 @@ export type Reasoning = z.infer<typeof reasoningSchema>;
 
 /**
  * How long a task runs at Persistent from its first Persistent turn, the
- * captain's pick on INF-16722's live check; past it the conversation
+ * person's pick on an earlier task's live check; past it the conversation
  * returns to Max (docs/model-lists.md, "Persistent").
  */
 export const PERSISTENT_BUDGET_MS = 24 * 60 * 60 * 1000;
 
-/** What one crew request went at under Persistent, for the task record. */
+/** What one studio request went at under Persistent, for the task record. */
 export const persistentSelectionSchema = z.object({
   sent: z.enum(["persistent", "max"]),
   /** The time budget's end (epoch ms). */

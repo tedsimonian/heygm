@@ -9,10 +9,10 @@ import { SECRET_APPROVER_FROM_CONTROLLER, type SecretChangeElsewhere } from "./f
 import { ProtectedSecrets } from "./protected";
 import { SecretsSettings } from "./settings";
 
-// Intent: outside request #372 - a first mate on a Linux computer with no
+// Intent: outside request #372 - a GM on a Linux computer with no
 // screen, controlled from a Mac and later a Windows PC, could not set up
 // Secrets' first approving device. The approved plan's part B: while the
-// first mate's computer cannot confirm the person, setting up an approving
+// GM's computer cannot confirm the person, setting up an approving
 // device is confirmed on a paired computer that controls it, with that
 // computer's own system confirmation, as Reset from a controlling computer
 // is; never a phone, a computer that only runs work, a page or the command.
@@ -22,7 +22,7 @@ import { SecretsSettings } from "./settings";
 // the system confirmation is a stand-in that counts each ask; keys are real P-256.
 
 type Raised = Omit<Card, "author" | "priority" | "status" | "createdAt">;
-/** A Mac whose window controls the first mate's computer. */
+/** A Mac whose window controls the GM's computer. */
 const AIR = "paired-macbook-air";
 /** A Windows PC whose window controls it too. */
 const PC = "paired-studio-pc";

@@ -5,7 +5,7 @@ import { type CSSProperties, createElement, type ReactNode } from "react";
  * A footer group's own row (design skill ResponseCard footer rule): its
  * buttons stay on one row while the group fits beside the card's edges, and
  * a group wider than that, such as an approval card's five choices at the
- * usual width (INF-14504), wraps its buttons onto more right-aligned rows
+ * usual width, wraps its buttons onto more right-aligned rows
  * rather than squeezing their labels onto two lines.
  */
 export const FOOTER_GROUP_ROW: CSSProperties = {

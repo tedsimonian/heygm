@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { failed, id, REPO, setup } from "../../../tests/helpers/batchesHarness";
 import type { ForgePull } from "../forge";
 
-// Intent: INF-17141's proposal A, "Batches.revise answers at once, without taking a turn, when
+// Intent: An earlier task's proposal A, "Batches.revise answers at once, without taking a turn, when
 // the batch record names the task nowhere and no write for that task is waiting", with its named
 // risk, "an approval for the same task that is queued at that moment". The rules, in plain words:
 // 1. However approvals, withdrawals and confirmed stories of one task interleave with passes,

@@ -14,10 +14,9 @@ import type { WorkShape } from "@shared/routingPolicy";
 import {
   type BacklogStart,
   backlogActivitySaid,
-  CAPTAIN_STOP_ACTIVITY_SAID,
-  captainStopRefusal,
-  crewStopActivity,
   leftBacklogActivitySaid,
+  PERSON_STOP_ACTIVITY_SAID,
+  personStopRefusal,
   QUEUE_POLICY,
   QUEUED_ACTIVITY_SAID,
   queueClosedRefusal,
@@ -26,14 +25,15 @@ import {
   queueStartedBacklogRefusal,
   queueStartedRefusal,
   startedOnActivity,
+  studioStopActivity,
   UNQUEUED_ACTIVITY_SAID,
 } from "@shared/taskQueue";
 import {
-  CAPTAIN_PART_REF,
-  type CaptainPart,
-  type CrewStop,
-  crewStopSchema,
   isUnstartedWork,
+  PERSON_PART_REF,
+  type PersonPart,
+  type StudioStop,
+  studioStopSchema,
 } from "@shared/tasks";
 import { START_GO_REF, type TaskEventActor } from "../storage/taskEventStore";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
@@ -49,13 +49,13 @@ import { TaskService } from "./taskService";
 import { keyOrId, type TaskWriter } from "./taskWriter";
 
 /** Who gave a task's first start a go that outlasts a wait (`TaskStarts.recordGo`). */
-export type StartGo = "captain" | "firstmate" | "as-is";
-/** The folded line of the captain's queue, whose go waits for the task's waits to end. */
+export type StartGo = "person" | "gm" | "as-is";
+/** The folded line of the person's queue, whose go waits for the task's waits to end. */
 export const QUEUED_GO_LINE = saidLine(said("recordGoQueued"));
 /** The folded line of a requested first start that ended short of its claim, by who asked. */
 export const REQUESTED_GO_LINES = {
-  captain: saidLine(said("recordGoCaptain")),
-  firstmate: saidLine(said("recordGoFirstmate")),
+  person: saidLine(said("recordGoPerson")),
+  gm: saidLine(said("recordGoGm")),
 } as const;
 
 const PROGRAM_STARTED_SAID = said("recordStatusProgramStarted");
@@ -67,7 +67,7 @@ export const UNCONFIRMED_START_RETURNED = "returned to the queue - the start was
 const UNFINISHED_START_RETURNED = "returned to the queue - the start did not finish";
 
 /**
- * How a start that began no crewmate ends (INF-3307's audit, row 4), which
+ * How a start that began no helper ends (an earlier task's audit, row 4), which
  * `TaskStarts.returnStart` writes in one place. Every outcome leaves the
  * task open and never started, so its record offers Drop task:
  * - `retry`: the outcome is unknown, not a failure, and whatever started it
@@ -78,15 +78,15 @@ const UNFINISHED_START_RETURNED = "returned to the queue - the start did not fin
  * - `held`: it waits behind a gate, such as a sign-in, that clears it.
  * - `failed`: Could not start, back in the backlog for your word. With
  *   `feed`, Activity says so with its reason: the queue's own start, which
- *   nobody asked for (the captain kept that line); whoever asked hears it
+ *   nobody asked for (the person kept that line); whoever asked hears it
  *   from the reply instead.
  * - `lost`: the start lost a computer it needed, and this Mac ended it with
- *   no crewmate turn begun, so it goes back in line to start by itself once
- *   that computer is back (INF-5142 part 4), whoever asked for it. A working
+ *   no helper turn begun, so it goes back in line to start by itself once
+ *   that computer is back, whoever asked for it. A working
  *   copy on the computer it runs on stays for that start (`keepWorkspace`);
  *   one here is given up, as a failed start gives it up.
  * - `behind`: the computer it runs on refused the start until it is updated
- *   (`ComputerBehindError`), and this Mac ended it with no crewmate turn
+ *   (`ComputerBehindError`), and this Mac ended it with no helper turn
  *   begun, so it goes back in line, as a lost start does, and starts by
  *   itself once that computer lists what it lacked; the working copy there
  *   stays.
@@ -105,7 +105,7 @@ export type DispatchInput = {
     branch: string;
     /**
      * Its working copy is on the computer that runs work its record names,
-     * with none on this Mac (docs/helper.md, "Its working copies"): present
+     * with none on this Mac (docs/work-mode.md, "Its working copies"): present
      * all the same, until that computer retires it.
      */
     elsewhere?: boolean;
@@ -113,14 +113,14 @@ export type DispatchInput = {
   accountId: string | null;
   assignee: string;
   model?: { provider: string; id: string } | undefined;
-  /** The reasoning the session opened at on that model, when it says (FI3-439). */
+  /** The reasoning the session opened at on that model, when it says. */
   reasoning?: Reasoning | undefined;
   actor?: TaskEventActor;
 };
 
 /**
  * Starting work: leaving the backlog, the start attempts the board reads,
- * claiming a row for dispatch and what its crewmate runs on, and returning a
+ * claiming a row for dispatch and what its helper runs on, and returning a
  * start that did not finish to the queue. Reached as `tasks.starts`.
  */
 export class TaskStarts {
@@ -155,7 +155,7 @@ export class TaskStarts {
     input: {
       id: string;
       shape: WorkShape;
-      actor: "captain" | "firstmate";
+      actor: "person" | "gm";
       via?: typeof TASK_CARD_VIA;
       panel?: string;
     },
@@ -198,8 +198,8 @@ export class TaskStarts {
   }
 
   /**
-   * The captain's drop of never-started work, as the one drop writes it
-   * (`TaskDrop`, INF-3169's piece 4). Refuses a row that has started and a
+   * The person's drop of never-started work, as the one drop writes it
+   * (`TaskDrop`). Refuses a row that has started and a
    * review that no longer matches. Its open parts stay planned: it does not
    * touch descendants, links, or dependents. One transaction.
    */
@@ -210,7 +210,7 @@ export class TaskStarts {
       review: DropTaskReview;
       reason?: string;
       via?: typeof TASK_CARD_VIA;
-      /** The panel the captain dropped it from, by its title. */
+      /** The panel the person dropped it from, by its title. */
       panel?: string;
     },
   ): { ok: true } | { ok: false; text: string } {
@@ -247,14 +247,14 @@ export class TaskStarts {
 
   /**
    * The task board's queue and unqueue (src/shared/taskQueue.ts): never-
-   * started work starts by itself when ready, or waits for the captain's
+   * started work starts by itself when ready, or waits for the person's
    * word again. Work that has started, a parent whose parts do the work, and
    * closed or missing rows are refused as text and nothing is written. The
    * start policy is the one field it writes - blockers, holds, priority,
    * order, project and parent stay - with one timeline entry in the
-   * captain's words. `changed` is false when the row already had it.
+   * person's words. `changed` is false when the row already had it.
    *
-   * Started work goes back to the backlog as well (INF-2062): its running
+   * Started work goes back to the backlog as well: its running
    * work records when (`backlogSince`) and its idle ladder starts over, so
    * nothing the host sends wakes it until Start (`leaveBacklog`). Its
    * working copy, conversation, change and jobs stay. Stopping its turn is
@@ -270,8 +270,8 @@ export class TaskStarts {
       panel?: string;
       /** One sentence on why started work went back to the backlog. */
       reason?: string;
-      /** The crew's own stop on started work, which its line names (`crewStopOf`). */
-      stop?: CrewStop;
+      /** The studio's own stop on started work, which its line names (`studioStopOf`). */
+      stop?: StudioStop;
       /** The host's own line when it moves started work, such as after Not now at its computer. */
       line?: { text: string; said: Said };
     },
@@ -293,13 +293,10 @@ export class TaskStarts {
             updatedAt: at,
           });
           const line = input.stop
-            ? crewStopActivity(input.stop)
+            ? studioStopActivity(input.stop)
             : (input.line ??
               saidLine(
-                backlogActivitySaid(
-                  input.actor === "captain" ? "captain" : "firstmate",
-                  input.reason,
-                ),
+                backlogActivitySaid(input.actor === "person" ? "person" : "gm", input.reason),
               ));
           this.writer.addEvent({
             taskId: id,
@@ -310,7 +307,7 @@ export class TaskStarts {
             data: {
               backlog: "entered",
               ...(input.reason ? { reason: input.reason } : {}),
-              ...(input.stop ? { crewStop: input.stop } : {}),
+              ...(input.stop ? { studioStop: input.stop } : {}),
               said: line.said,
               ...(input.via ? { via: input.via } : {}),
               ...(input.panel ? { panel: input.panel } : {}),
@@ -359,7 +356,7 @@ export class TaskStarts {
   }
 
   /**
-   * Start on a started task in the backlog (INF-2062): it leaves the
+   * Start on a started task in the backlog: it leaves the
    * backlog, its idle clock starts now, and the caller delivers what waited
    * on its lane. False when it was not in the backlog.
    */
@@ -370,7 +367,7 @@ export class TaskStarts {
       via?: typeof TASK_CARD_VIA;
       panel?: string;
       crashHeld?: boolean;
-      /** What the first mate's start rested on, which its line names. */
+      /** What the GM's start rested on, which its line names. */
       basis?: BacklogStart;
     },
   ): boolean {
@@ -379,18 +376,18 @@ export class TaskStarts {
       if (record?.status !== "active" || record.backlogSince == null) return false;
       const at = this.writer.now();
       this.writer.patch(id, { backlogSince: null, idleSince: at, updatedAt: at });
-      const actor = input.actor === "captain" ? "captain" : "firstmate";
-      const basis = input.actor !== "captain" ? input.basis : undefined;
+      const actor = input.actor === "person" ? "person" : "gm";
+      const basis = input.actor !== "person" ? input.basis : undefined;
       // A crash-held turn stays held (docs/inbox.md), so its line says so,
-      // beside the basis a first mate's start rested on.
+      // beside the basis a GM's start rested on.
       const line = basis
         ? startedOnActivity(basis, input.crashHeld)
         : saidLine(
             input.crashHeld
               ? said(
-                  actor === "captain"
+                  actor === "person"
                     ? "taskRecordLeftBacklogHeldYou"
-                    : "taskRecordLeftBacklogHeldFirstmate",
+                    : "taskRecordLeftBacklogHeldGm",
                 )
               : leftBacklogActivitySaid(actor),
           );
@@ -417,15 +414,15 @@ export class TaskStarts {
   }
 
   /**
-   * The first mate's word that the captain asked for this task to wait
-   * (INF-3846 piece 2, `update_task` `captain_stop`): one line on its
-   * timeline, so the next-move check reads it as stopped by the captain
+   * The GM's word that the person asked for this task to wait
+   * (`update_task` `person_stop`): one line on its
+   * timeline, so the next-move check reads it as stopped by the person
    * until it starts again. Only a task that waits for a start takes it -
    * open on request, or started and in the backlog; anything else is
    * refused as text and nothing is written. A task already stopped that
    * way is left as it is.
    */
-  declareCaptainStop(
+  declarePersonStop(
     id: string,
     actor: TaskEventActor,
   ): { ok: true; changed: boolean } | { ok: false; text: string } {
@@ -437,21 +434,21 @@ export class TaskStarts {
           record.kind === "work" &&
           ((record.status === "open" && record.startPolicy === "on-request") ||
             (record.status === "active" && record.backlogSince != null));
-        if (!waits) return { ok: false, text: captainStopRefusal(keyOrId(record)) };
-        if (this.stoppedByCaptain(record)) return { ok: true, changed: false };
+        if (!waits) return { ok: false, text: personStopRefusal(keyOrId(record)) };
+        if (this.stoppedByPerson(record)) return { ok: true, changed: false };
         const at = this.writer.now();
         this.writer.patch(id, {
           startNotice: noticeWithoutRoom(record.startNotice),
           updatedAt: at,
         });
-        const line = saidLine(CAPTAIN_STOP_ACTIVITY_SAID);
+        const line = saidLine(PERSON_STOP_ACTIVITY_SAID);
         this.writer.addEvent({
           taskId: id,
           at,
           actor,
           kind: "note",
           text: line.text,
-          data: { captainStop: true, said: line.said },
+          data: { personStop: true, said: line.said },
           feed: false,
         });
         return { ok: true, changed: true };
@@ -504,17 +501,17 @@ export class TaskStarts {
   }
 
   /**
-   * The captain's stop on a task held behind other work ends once that work
+   * The person's stop on a task held behind other work ends once that work
    * has closed (docs/task-graph.md, "A hold behind another task"): the task
-   * waited on the captain's word (`stoppedByCaptain`), every task it waits on
+   * waited on the person's word (`stoppedByPerson`), every task it waits on
    * is closed, and the last of them closed after the stop, so the stop was
    * made while it still waited on them. One line ends the stop; the caller
-   * tells the first mate, who asks the captain. Undefined when no hold ended.
+   * tells the GM, who asks the person. Undefined when no hold ended.
    */
-  endCaptainHold(id: string): { stopAt: number; behind: TaskRecord[] } | undefined {
+  endPersonHold(id: string): { stopAt: number; behind: TaskRecord[] } | undefined {
     const run = this.writer.write(() => {
       const record = this.writer.store.get(id);
-      if (!record || !this.stoppedByCaptain(record)) return undefined;
+      if (!record || !this.stoppedByPerson(record)) return undefined;
       const behind = this.tasks.graph.blockers(id);
       if (behind.length === 0 || behind.some((task) => !TaskService.isClosed(task)))
         return undefined;
@@ -532,7 +529,7 @@ export class TaskStarts {
         actor: "host",
         kind: "note",
         text: line.text,
-        // The policy it keeps makes this a stop line, which ends the captain's stop.
+        // The policy it keeps makes this a stop line, which ends the person's stop.
         data: {
           said: line.said,
           startPolicy: record.startPolicy,
@@ -547,31 +544,31 @@ export class TaskStarts {
   }
 
   /**
-   * The first mate's captain outcome on standing work (INF-15889's plan,
-   * part owner-first, `update_task` `captain_part`): what only the captain
+   * The GM's person outcome on standing work (a plan,
+   * part owner-first, `update_task` `person_part`): what only the person
    * gives - a choice, consent, a sign-in, money or a device - and the card
-   * that asks it, the first mate's own or the task's crewmate card. One line
-   * on its timeline; the card itself holds the part for the captain while
+   * that asks it, the GM's own or the task's helper card. One line
+   * on its timeline; the card itself holds the part for the person while
    * it is up, and its close restarts the next-move check's count. The caller
    * has read that the card is a decision, up, and about this task.
    */
-  declareCaptainPart(
+  declarePersonPart(
     id: string,
-    part: CaptainPart,
+    part: PersonPart,
     actor: TaskEventActor,
   ): { ok: true } | { ok: false; text: string } {
     const run = this.writer.write((): { ok: true } | { ok: false; text: string } => {
       const record = this.writer.store.get(id);
       if (!record) return { ok: false, text: queueMissingRefusal(id) };
-      const line = saidLine(said("taskCaptainPartActivity"));
+      const line = saidLine(said("taskPersonPartActivity"));
       this.writer.addEvent({
         taskId: id,
         at: this.writer.now(),
         actor,
         kind: "note",
         text: line.text,
-        ref: CAPTAIN_PART_REF,
-        data: { captainPart: part, said: line.said },
+        ref: PERSON_PART_REF,
+        data: { personPart: part, said: line.said },
         feed: false,
       });
       return { ok: true };
@@ -580,18 +577,18 @@ export class TaskStarts {
   }
 
   /**
-   * The crew's stop holding this started task in the backlog (INF-10347's
-   * plan, part crew-stop): its current stay began with its crewmate's or its
+   * The studio's stop holding this started task in the backlog (an earlier task's
+   * plan, part studio-stop): its current stay began with its helper's or its
    * review's stop and no line has moved it since. Undefined for a task the
-   * captain or the first mate parked, and for one not in the backlog.
+   * person or the GM parked, and for one not in the backlog.
    */
-  crewStopOf(record: TaskRecord): CrewStop | undefined {
+  studioStopOf(record: TaskRecord): StudioStop | undefined {
     if (record.kind !== "work" || record.status !== "active" || record.backlogSince == null)
       return undefined;
     const line = this.writer.latestStopLine(record.id);
     if (!line || line.at < record.backlogSince || line.data?.backlog !== "entered")
       return undefined;
-    const stop = crewStopSchema.safeParse(line.data?.crewStop);
+    const stop = studioStopSchema.safeParse(line.data?.studioStop);
     return stop.success ? stop.data : undefined;
   }
 
@@ -601,24 +598,24 @@ export class TaskStarts {
   }
 
   /**
-   * Whether moving this unstarted task is the captain's alone: they stopped
+   * Whether moving this unstarted task is the person's alone: they stopped
    * it, or it is a step only they can do, whose own card asks them and which
-   * no start of the first mate's moves (docs/required-actions.md). The idle
+   * no start of the GM's moves (docs/required-actions.md). The idle
    * ladder and the Heartbeat's standing list read a wait on it as theirs.
    */
-  startIsCaptains(record: TaskRecord): boolean {
-    return this.stoppedByCaptain(record) || record.delivery?.captainAction !== undefined;
+  startIsPeople(record: TaskRecord): boolean {
+    return this.stoppedByPerson(record) || record.delivery?.personAction !== undefined;
   }
 
   /**
-   * Whether the captain stopped this task (INF-3846 piece 2): it waits for a
+   * Whether the person stopped this task: it waits for a
    * start - open on request, or started and in the backlog - and the newest
-   * line that stopped or started it is the captain's own move to the
-   * backlog, or the first mate's declaration that the captain asked for it
-   * (`declareCaptainStop`). A started task's line counts only from its
+   * line that stopped or started it is the person's own move to the
+   * backlog, or the GM's declaration that the person asked for it
+   * (`declarePersonStop`). A started task's line counts only from its
    * current stay in the backlog.
    */
-  stoppedByCaptain(record: TaskRecord): boolean {
+  stoppedByPerson(record: TaskRecord): boolean {
     if (record.kind !== "work") return false;
     const open = record.status === "open" && record.startPolicy === "on-request";
     const parked = record.status === "active" && record.backlogSince != null;
@@ -626,25 +623,23 @@ export class TaskStarts {
     const line = this.writer.latestStopLine(record.id);
     if (!line) return false;
     if (parked && line.at < (record.backlogSince ?? 0)) return false;
-    if (line.data?.captainStop === true) return true;
+    if (line.data?.personStop === true) return true;
     // A later line that sets the start policy, whoever wrote it, ends an
-    // earlier stop: only the captain's own move to on-request is one.
+    // earlier stop: only the person's own move to on-request is one.
     const changes = line.data?.changes as { startPolicy?: unknown } | undefined;
     const policy = line.data?.startPolicy ?? changes?.startPolicy;
-    return (
-      line.actor === "captain" && (line.data?.backlog === "entered" || policy === "on-request")
-    );
+    return line.actor === "person" && (line.data?.backlog === "entered" || policy === "on-request");
   }
 
   /**
-   * A crewmate takes the task: workspace, account, assignee, model. Shared
+   * A helper takes the task: workspace, account, assignee, model. Shared
    * by an immediate commission and the ready sweep's dispatch.
    */
   /**
    * Take an open work row out of the ready query before any await on the
    * start path. Returns false when another caller already claimed it or
    * the row is not open work. `dispatch` later fills workspace facts;
-   * `returnStart` ends a start that began no crewmate.
+   * `returnStart` ends a start that began no helper.
    */
   /**
    * Accepted starts that have not been claimed yet. The board reads this so
@@ -679,8 +674,8 @@ export class TaskStarts {
   }
 
   /**
-   * A start begun behind the first mate's answer on a backlog task queues it
-   * (INF-3060): a quit before the start finishes leaves it for the next
+   * A start begun behind the GM's answer on a backlog task queues it:
+   * a quit before the start finishes leaves it for the next
    * launch's sweep, as it leaves a spawn. A failure puts it back in the
    * backlog (`returnStart`), and a start puts it back
    * on request (`keepOnRequest`).
@@ -710,8 +705,8 @@ export class TaskStarts {
 
   /**
    * The go a task's first start rests on (docs/task-graph.md, "A queued
-   * task's go"): the captain's Start or queue, the first mate's start, or
-   * the start as is that stood in for the first mate. It is one line on the
+   * task's go"): the person's Start or queue, the GM's start, or
+   * the start as is that stood in for the GM. It is one line on the
    * timeline, kept across a quit, so a start that went on to wait for room,
    * a computer, a sign-in or a quota reset never asks for another. Only the
    * first go is written; `news` lines reach Activity, the rest fold.
@@ -767,10 +762,10 @@ export class TaskStarts {
   }
 
   /**
-   * A program began running in the host's runner (INF-799). It stays open,
-   * since no crewmate holds it, and its first run is one event on its
-   * timeline - never startedAt, which says a crewmate started and draws the
-   * Crewmate tab - so a Start on request reads as started and the sweep
+   * A program began running in the host's runner. It stays open,
+   * since no helper holds it, and its first run is one event on its
+   * timeline - never startedAt, which says a helper started and draws the
+   * Helper tab - so a Start on request reads as started and the sweep
    * runs it again after a quit.
    */
   markProgramStarted(id: string): void {
@@ -796,7 +791,7 @@ export class TaskStarts {
   }
 
   /**
-   * A start that began no crewmate goes back to open, never started, as its
+   * A start that began no helper goes back to open, never started, as its
    * outcome says (`StartReturn`); a closed task stays closed. An unknown
    * outcome returns only a claimed row that holds no conversation and, on
    * this Mac, no working copy: anything else began. One that failed or waits
@@ -904,18 +899,18 @@ export class TaskStarts {
   }
 
   /**
-   * A start on a task assigned to the first mate (`WorkShape.doer`;
-   * docs/task-graph.md, "A task assigned to the first mate"): it is handed
-   * to the first mate. As a program's run, the task stays open, since no
-   * crewmate holds it, and its hand-off is one event on its timeline -
-   * never startedAt, which draws the Crewmate tab, nor active, which every
-   * surface draws as a crewmate at work. It goes back on request, so the
+   * A start on a task assigned to the GM (`WorkShape.doer`;
+   * docs/task-graph.md, "A task assigned to the GM"): it is handed
+   * to the GM. As a program's run, the task stays open, since no
+   * helper holds it, and its hand-off is one event on its timeline -
+   * never startedAt, which draws the Helper tab, nor active, which every
+   * surface draws as a helper at work. It goes back on request, so the
    * ready sweep does not hand it again. False when it is no longer open
    * work or was handed already, so a second start hands nothing.
    */
-  handToFirstmate(
+  handToGm(
     id: string,
-    actor: "captain" | "firstmate" | "host",
+    actor: "person" | "gm" | "host",
     from?: typeof TASK_CARD_VIA,
     panel?: string,
   ): boolean {
@@ -923,7 +918,7 @@ export class TaskStarts {
       const record = this.writer.mustGet(id);
       this.startAttempts.delete(id);
       if (record.status !== "open" || record.kind !== "work") return false;
-      if (this.handedToFirstmate(id)) {
+      if (this.handedToGm(id)) {
         // A start that set it to start on its own first, such as a drag to
         // Queued, goes back on request, or every ready sweep would read it
         // as ready and hand nothing.
@@ -932,7 +927,7 @@ export class TaskStarts {
         return false;
       }
       const at = this.writer.now();
-      const line = saidLine(said("feedHandedToFirstmate"));
+      const line = saidLine(said("feedHandedToGm"));
       this.writer.patch(id, {
         startPolicy: "on-request",
         gate: null,
@@ -947,7 +942,7 @@ export class TaskStarts {
         text: line.text,
         data: {
           said: line.said,
-          handedToFirstmate: true,
+          handedToGm: true,
           journal: true,
           ...(from ? { via: from, ...(panel ? { panel } : {}) } : {}),
         },
@@ -957,11 +952,11 @@ export class TaskStarts {
     return run();
   }
 
-  /** Whether this task was handed to the first mate (`handToFirstmate`), by a start or its filing. */
-  handedToFirstmate(id: string): boolean {
+  /** Whether this task was handed to the GM (`handToGm`), by a start or its filing. */
+  handedToGm(id: string): boolean {
     // Every wait chain and standing-list pass asks this (`TaskGraph.awaitsStart`),
     // so it seeks the one event in SQLite rather than decoding the timeline.
-    return this.writer.events.hasEventWith(id, "status", "handedToFirstmate", 1);
+    return this.writer.events.hasEventWith(id, "status", "handedToGm", 1);
   }
 
   claimForDispatch(
@@ -981,14 +976,14 @@ export class TaskStarts {
         startedAt: record.startedAt ?? at,
         updatedAt: at,
       });
-      // A task spawned just now (INF-3060) shows Starting on its tile and
+      // A task spawned just now shows Starting on its tile and
       // records no starting line, as a spawn never has.
       if (options.spawned) return true;
-      // The captain's Start on the task card is his, and says where it came from.
+      // The person's Start on the task card is his, and says where it came from.
       this.writer.addEvent({
         taskId: id,
         at,
-        actor: from ? "captain" : "host",
+        actor: from ? "person" : "host",
         kind: "status",
         text: englishOf(STARTING_SAID),
         ref: START_GO_REF,
@@ -1006,7 +1001,7 @@ export class TaskStarts {
    * same stay. A start calls it once its computer is fixed, before any
    * order of the start reaches that computer, so every order and the
    * home's place in its events carry the stay from the first
-   * (docs/helper.md, "A task's stay"); `dispatch` calls it again, which
+   * (docs/work-mode.md, "A task's stay"); `dispatch` calls it again, which
    * changes nothing then.
    */
   beginStay(id: string, deviceId: string | null): void {
@@ -1064,8 +1059,8 @@ export class TaskStarts {
   }
 
   /**
-   * The model now answering for the task's crewmate, when it is not the one
-   * the record names (`CrewSupervisor`, a session's `model_served`): the
+   * The model now answering for the task's helper, when it is not the one
+   * the record names (`StudioSupervisor`, a session's `model_served`): the
    * record names it from here on, and `line`, when given, is the timeline
    * row and feed line that says what moved it.
    */
@@ -1095,7 +1090,7 @@ export class TaskStarts {
 
   /**
    * A previous process claimed a row and died before `dispatch` wrote a
-   * worktree. Put those rows back on the ready query (no captain gate) so
+   * worktree. Put those rows back on the ready query (no person gate) so
    * the next sweep retries instead of leaving them interrupted and stuck.
    */
   private releaseUnstartedDispatches(): void {

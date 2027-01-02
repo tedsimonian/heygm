@@ -3,14 +3,14 @@ import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { Button } from "../design";
 import { thisDesktop } from "../design/core/desktop";
-import { takeOverWhy } from "../devices/FirstMateSwitcher";
-import { useFirstMateName, useHereAs } from "../devices/useFirstMatePlace";
+import { takeOverWhy } from "../devices/GmSwitcher";
+import { useGmName, useHereAs } from "../devices/useGmPlace";
 import { joinedWhen } from "./devicesWords";
 import { ROW_GAP, SECTION_GAP, SectionLabel } from "./settingRows";
 
 /**
- * Take over, under Controlling on a Mac that keeps a copy while the first
- * mate's computer is out of reach (design skill
+ * Take over, under Controlling on a Mac that keeps a copy while the
+ * GM's computer is out of reach (design skill
  * `components/devices/DevicesTab`, "Taking over"; docs/devices.md, "Taking
  * over"): when this copy is from, whether that computer said goodbye, every
  * other copy with whether it may be newer, and the button, which asks once
@@ -31,12 +31,12 @@ export function TakeOverSection({
 }
 
 /**
- * The question's state and the click that takes over: the shown first
- * mate's, or the kept one `firstMate` names, from its row in Settings ->
+ * The question's state and the click that takes over: the shown
+ * GM's, or the kept one `gm` names, from its row in Settings ->
  * Devices (docs/view.md, "A computer that cannot control"). `asked` opens
  * with the question already asked.
  */
-export function useTakeOver(firstMate?: string, asked = false): TakeOverAsk {
+export function useTakeOver(gm?: string, asked = false): TakeOverAsk {
   const [asking, setAsking] = useState(asked);
   const [taking, setTaking] = useState(false);
   const [said, setSaid] = useState<string | null>(null);
@@ -51,9 +51,9 @@ export function useTakeOver(firstMate?: string, asked = false): TakeOverAsk {
     },
     onTakeOver: () => {
       setTaking(true);
-      // On success the window starts over as this computer's own first mate.
+      // On success the window starts over as this computer's own GM.
       void window.heygm.devices
-        .takeOver(firstMate)
+        .takeOver(gm)
         .then((outcome) => {
           if (!outcome.ok) setSaid(outcome.text);
         })
@@ -85,10 +85,10 @@ export function TakeOverSectionView({ alone = false, ...row }: TakeOverSectionVi
   return (
     <div data-take-over="" style={{ marginTop: alone ? 0 : SECTION_GAP }}>
       <SectionLabel>{m.settingsTakeOverLabel()}</SectionLabel>
-      <div className="fm-devices-say">
+      <div className="gm-devices-say">
         {m.settingsTakeOverSay({ name: row.name, when: joinedWhen(row.offer.copyAt, row.now) })}
       </div>
-      <div className="fm-devices-box">
+      <div className="gm-devices-box">
         <TakeOverRowView {...row} />
       </div>
     </div>
@@ -97,8 +97,8 @@ export function TakeOverSectionView({ alone = false, ...row }: TakeOverSectionVi
 
 /**
  * Take over's row: why it is offered, every other copy, and the button,
- * which asks in place. The section holds it, and so does a kept first
- * mate's row in Settings -> Devices while it asks.
+ * which asks in place. The section holds it, and so does a kept
+ * GM's row in Settings -> Devices while it asks.
  */
 export function TakeOverRowView({
   name,
@@ -109,27 +109,27 @@ export function TakeOverRowView({
   said,
   onAsk,
   onTakeOver,
-  firstMate,
+  gm,
 }: TakeOverAsk & {
   name: string;
   offer: TakeOverOffer;
-  /** Drawn in place of this kept first mate's row (`data-first-mate-row`). */
-  firstMate?: string;
+  /** Drawn in place of this kept GM's row (`data-gm-row`). */
+  gm?: string;
 }) {
   const running = taking || offer.asked?.state === "running";
   const answer = said ?? (offer.asked?.state === "refused" ? offer.asked.text : null);
   return (
-    <div className="fm-devices-row" data-take-over-row="" data-first-mate-row={firstMate}>
-      <span className="fm-devices-dot" data-tone="warn" />
-      <span className="fm-devices-text">
-        <span className="fm-devices-name">{takeOverWhy(name, offer)}</span>
-        {firstMate !== undefined && (
-          <span className="fm-devices-detail" data-take-over-copy-at="">
+    <div className="gm-devices-row" data-take-over-row="" data-gm-row={gm}>
+      <span className="gm-devices-dot" data-tone="warn" />
+      <span className="gm-devices-text">
+        <span className="gm-devices-name">{takeOverWhy(name, offer)}</span>
+        {gm !== undefined && (
+          <span className="gm-devices-detail" data-take-over-copy-at="">
             {m.settingsTakeOverSay({ name, when: joinedWhen(offer.copyAt, now) })}
           </span>
         )}
         {offer.copies.map((copy) => (
-          <span className="fm-devices-detail" data-take-over-copy={copy.name} key={copy.name}>
+          <span className="gm-devices-detail" data-take-over-copy={copy.name} key={copy.name}>
             {copy.copyAt === null
               ? m.settingsTakeOverCopyNone({ name: copy.name })
               : m.settingsTakeOverCopy({
@@ -138,30 +138,30 @@ export function TakeOverRowView({
                   home: name,
                 })}
             {copy.newer && (
-              <span className="fm-devices-version" data-tone="warn" data-newer="">
+              <span className="gm-devices-version" data-tone="warn" data-newer="">
                 {m.settingsTakeOverNewer()}
               </span>
             )}
           </span>
         ))}
         {!offer.ready && (
-          <span className="fm-devices-question">{m.settingsTakeOverNeverTold({ name })}</span>
+          <span className="gm-devices-question">{m.settingsTakeOverNeverTold({ name })}</span>
         )}
         {asking && (
           <>
-            <span className="fm-devices-question">
+            <span className="gm-devices-question">
               {thisDesktop().windows ? m.settingsTakeOverAskWindows() : m.settingsTakeOverAsk()}
             </span>
-            <span className="fm-devices-question">{m.settingsTakeOverAfter({ name })}</span>
+            <span className="gm-devices-question">{m.settingsTakeOverAfter({ name })}</span>
           </>
         )}
         {running && offer.asked?.state === "running" && (
-          <span className="fm-devices-question" role="status">
+          <span className="gm-devices-question" role="status">
             {offer.asked.text}
           </span>
         )}
         {answer && !running && (
-          <span className="fm-devices-question" role="status" data-take-over-said="">
+          <span className="gm-devices-question" role="status" data-take-over-said="">
             {answer}
           </span>
         )}
@@ -204,7 +204,7 @@ export function TakeOverRowView({
 }
 
 /**
- * What a kept first mate's row says of its Take over before it asks (docs/view.md,
+ * What a kept GM's row says of its Take over before it asks (docs/view.md,
  * "A computer that cannot control"): when this computer's copy is from, as
  * the section says, and why it cannot take over while that computer never
  * said what taking over needs.
@@ -220,31 +220,31 @@ export function TakeOverCopyLines({
 }) {
   return (
     <>
-      <span className="fm-devices-detail" data-take-over-copy-at="">
+      <span className="gm-devices-detail" data-take-over-copy-at="">
         {m.settingsTakeOverSay({ name, when: joinedWhen(offer.copyAt, now) })}
       </span>
       {!offer.ready && (
-        <span className="fm-devices-question">{m.settingsTakeOverNeverTold({ name })}</span>
+        <span className="gm-devices-question">{m.settingsTakeOverNeverTold({ name })}</span>
       )}
     </>
   );
 }
 
 /**
- * A second first mate answered with the same home number after another take
+ * A second GM answered with the same home number after another take
  * over (docs/devices.md, "Two homes with one number"): this Mac stays with
  * the one it knew, refuses the other, and says which to quit.
  */
 export function TwoHomesNote({ name, other }: { name: string; other: string | null }) {
   return (
-    <div className="fm-devices-box" data-two-homes="" style={{ marginTop: SECTION_GAP }}>
-      <div className="fm-devices-row">
-        <span className="fm-devices-dot" data-tone="danger" />
-        <span className="fm-devices-text">
-          <span className="fm-devices-name">
+    <div className="gm-devices-box" data-two-homes="" style={{ marginTop: SECTION_GAP }}>
+      <div className="gm-devices-row">
+        <span className="gm-devices-dot" data-tone="danger" />
+        <span className="gm-devices-text">
+          <span className="gm-devices-name">
             {other ? m.settingsTwoHomesNamed({ other }) : m.settingsTwoHomes()}
           </span>
-          <span className="fm-devices-question" role="status">
+          <span className="gm-devices-question" role="status">
             {m.settingsTwoHomesStay({ name })}
           </span>
         </span>
@@ -254,9 +254,9 @@ export function TwoHomesNote({ name, other }: { name: string; other: string | nu
 }
 
 /**
- * Two first mates answer with this one's number (docs/devices.md, "Two homes
+ * Two GMs answer with this one's number (docs/devices.md, "Two homes
  * with one number"), in Devices: merges, pushes and secret uses
- * wait until the captain keeps one. Keep this one gives it the next number,
+ * wait until the person keeps one. Keep this one gives it the next number,
  * so the other steps down once it hears it; Keep the other steps this one
  * down to it.
  */
@@ -267,7 +267,7 @@ export function KeepHomeQuestion({
   other: { deviceId: string; name: string };
   localOnly?: boolean;
 }) {
-  const home = useFirstMateName();
+  const home = useGmName();
   const here = useHereAs();
   const [keeping, setKeeping] = useState<string | null>(null);
   const [said, setSaid] = useState<string | null>(null);
@@ -310,16 +310,16 @@ export function KeepHomeQuestionView({
   return (
     <div data-keep-home="" style={{ marginBottom: 16 }}>
       <SectionLabel>{m.settingsKeepHomeLabel()}</SectionLabel>
-      <div className="fm-devices-box">
-        <div className="fm-devices-row">
-          <span className="fm-devices-dot" data-tone="danger" />
-          <span className="fm-devices-text">
-            <span className="fm-devices-name">
+      <div className="gm-devices-box">
+        <div className="gm-devices-row">
+          <span className="gm-devices-dot" data-tone="danger" />
+          <span className="gm-devices-text">
+            <span className="gm-devices-name">
               {home ? m.settingsKeepHomeBoth({ home, other }) : m.settingsKeepHomeSay({ other })}
             </span>
-            <span className="fm-devices-question">{m.settingsKeepHomeWaits()}</span>
+            <span className="gm-devices-question">{m.settingsKeepHomeWaits()}</span>
             {said && (
-              <span className="fm-devices-question" role="status" data-keep-home-said="">
+              <span className="gm-devices-question" role="status" data-keep-home-said="">
                 {said}
               </span>
             )}
@@ -351,7 +351,7 @@ export function KeepHomeQuestionView({
 }
 
 /**
- * This Mac was the first mate's computer until a computer that kept a copy
+ * This Mac was the GM's computer until a computer that kept a copy
  * took over (docs/devices.md, "An old home that returns"), under Controlling:
  * what it saved after that copy, which never reached it. Its record stays
  * set aside on this Mac.
@@ -360,7 +360,7 @@ export function SteppedDownNote({ steppedDown, now }: { steppedDown: SteppedDown
   return (
     <div data-stepped-down="" style={{ marginTop: SECTION_GAP }}>
       <SectionLabel>{m.settingsSteppedDownLabel()}</SectionLabel>
-      <div className="fm-devices-say">
+      <div className="gm-devices-say">
         {steppedDown.since === null
           ? m.settingsSteppedDownSayNone({ name: steppedDown.from })
           : m.settingsSteppedDownSay({
@@ -368,12 +368,12 @@ export function SteppedDownNote({ steppedDown, now }: { steppedDown: SteppedDown
               when: joinedWhen(steppedDown.since, now),
             })}
       </div>
-      <div className="fm-devices-box">
+      <div className="gm-devices-box">
         {steppedDown.lines.length === 0 ? (
-          <div className="fm-devices-row">
-            <span className="fm-devices-dot" data-tone="ok" />
-            <span className="fm-devices-text">
-              <span className="fm-devices-name">
+          <div className="gm-devices-row">
+            <span className="gm-devices-dot" data-tone="ok" />
+            <span className="gm-devices-text">
+              <span className="gm-devices-name">
                 {m.settingsSteppedDownNothing({ name: steppedDown.from })}
               </span>
             </span>
@@ -381,14 +381,14 @@ export function SteppedDownNote({ steppedDown, now }: { steppedDown: SteppedDown
         ) : (
           steppedDown.lines.map((line) => (
             <div
-              className="fm-devices-row"
+              className="gm-devices-row"
               data-never-sent=""
               key={`${line.at}-${line.task}-${line.text}`}
             >
-              <span className="fm-devices-dot" data-tone="warn" />
-              <span className="fm-devices-text">
-                <span className="fm-devices-name">{line.task}</span>
-                <span className="fm-devices-detail">
+              <span className="gm-devices-dot" data-tone="warn" />
+              <span className="gm-devices-text">
+                <span className="gm-devices-name">{line.task}</span>
+                <span className="gm-devices-detail">
                   {line.text} · {joinedWhen(line.at, now)}
                 </span>
               </span>
@@ -396,7 +396,7 @@ export function SteppedDownNote({ steppedDown, now }: { steppedDown: SteppedDown
           ))
         )}
       </div>
-      <div className="fm-devices-say" style={{ margin: `${ROW_GAP} 0 0` }}>
+      <div className="gm-devices-say" style={{ margin: `${ROW_GAP} 0 0` }}>
         {m.settingsSteppedDownKept()}
       </div>
     </div>

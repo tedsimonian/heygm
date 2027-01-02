@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { openDevicesPage } from "./deviceFixtures";
-import { chooseWhereFirstMateLives } from "./firstLaunch";
-import { askFirstmate } from "./lastTurn";
+import { chooseWhereGmLives } from "./firstLaunch";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { openSettingsPlace } from "./settingsPlaces";
@@ -22,7 +22,7 @@ test("an installed build offers joining at its first launch, Settings -> Devices
   try {
     const { page } = app;
     await expect(page.locator('[data-first-run-gate="open"]')).toBeVisible();
-    await chooseWhereFirstMateLives(page, "running");
+    await chooseWhereGmLives(page, "running");
     await expect(page.getByRole("button", { name: "Paste its link", exact: false })).toBeVisible();
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await openSettingsPlace(page, "devices");
@@ -43,13 +43,13 @@ test("an installed build offers joining at its first launch, Settings -> Devices
   }
 });
 
-test("asking an installed Firstmate to connect a Mac offers its card", async () => {
+test("asking an installed GM to connect a Mac offers its card", async () => {
   const app = await launchApp({ packaged: true, withMockProvider: true });
   try {
     const { page } = app;
-    // The ask ends on the first mate's answer, never on the character looking idle,
+    // The ask ends on the GM's answer, never on the character looking idle,
     // which it does before the turn starts.
-    await askFirstmate(
+    await askGm(
       page,
       APP_CATALOG_PROMPT_MARKER +
         JSON.stringify({ action: "device-invite", value: { name: "MacBook Air" } }),

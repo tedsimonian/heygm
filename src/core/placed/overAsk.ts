@@ -5,8 +5,8 @@ import type { ProcessReading } from "./processResources";
 import { groupCpu, spentSince } from "./quietStretch";
 
 /**
- * How far past its ask a running run goes before its crewmate hears (INF-17878,
- * the captain's "Twice its ask: small overruns too"), and again at each doubling.
+ * How far past its ask a running run goes before its helper hears (an earlier task,
+ * the person's "Twice its ask: small overruns too"), and again at each doubling.
  */
 export const ASK_TIMES = 2;
 /** The levels, as times the first one; `LoadOverAsk` names them so. */

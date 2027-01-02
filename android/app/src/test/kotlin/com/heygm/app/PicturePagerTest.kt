@@ -22,7 +22,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * INF-14142: on a phone 320 dp wide the picture viewer's Next picture read "Next / pict / ure". Its Previous and Next keep
+ * On a phone 320 dp wide the picture viewer's Next picture read "Next / pict / ure". Its Previous and Next keep
  * every word whole there, in each language the catalog has, at the phone's usual text size and at its largest.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)

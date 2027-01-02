@@ -1,6 +1,6 @@
 import { modelChoiceLine, modelChoiceSchema } from "@shared/modelChoice";
 import type { CatalogModelView } from "@shared/quota";
-import { CREW_NEAR_FLOOR_PERCENT } from "@shared/quotaSignals";
+import { STUDIO_NEAR_FLOOR_PERCENT } from "@shared/quotaSignals";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import type { QuotaService } from "../quota/quotaService";
@@ -11,8 +11,8 @@ import { TaskService } from "../tasks/taskService";
 import { modelChoiceOf } from "./modelChoice";
 import { Router } from "./router";
 
-// INF-1714, the captain's ruling: the task record's Why this model shows how
-// its crewmate got its model. The readings are INF-1680's recorded candidates:
+// The person's ruling: the task record's Why this model shows how
+// its helper got its model. The readings are an earlier task's recorded candidates:
 // Claude at 20% scored -1.08, Codex at 4% scored -3.30, both running out.
 const AT = Date.parse("2026-10-27T17:40:00Z");
 const CLAUDE = { provider: "anthropic-claude", id: "claude-opus-5-5" };
@@ -73,8 +73,8 @@ beforeEach(() => {
 });
 afterEach(() => vi.useRealTimers());
 
-describe("modelChoiceOf (INF-1714)", () => {
-  it("explains a crewmate's model from the readings it was decided on", () => {
+describe("modelChoiceOf", () => {
+  it("explains a helper's model from the readings it was decided on", () => {
     const w = world();
     seedTask(w.tasks, { id: "audit-1", title: "Audit the release notes", status: "queued" });
     expect(modelChoiceOf(w.record("audit-1"), new DecisionStore(w.db))).toBeUndefined();
@@ -85,13 +85,13 @@ describe("modelChoiceOf (INF-1714)", () => {
     w.tasks.starts.dispatch("audit-1", {
       workspace: WORKSPACE,
       accountId: null,
-      assignee: "crewmate",
+      assignee: "helper",
       model: routed?.choice,
     });
     const choice = modelChoiceOf(w.record("audit-1"), new DecisionStore(w.db));
     expect(choice).toMatchObject({
       decidedBy: "band",
-      floorPercent: CREW_NEAR_FLOOR_PERCENT,
+      floorPercent: STUDIO_NEAR_FLOOR_PERCENT,
       candidates: [
         {
           model: `${CLAUDE.provider}/${CLAUDE.id}`,
@@ -114,7 +114,7 @@ describe("modelChoiceOf (INF-1714)", () => {
     w.db.close();
   });
 
-  // INF-4104 piece 2, with the captain's ruling that older paired views keep
+  // With the person's ruling that older paired views keep
   // reading the record: a model kept going on credits is published as the
   // near_floor band with its onCredits mark, never a band an older view lacks.
   it("publishes a model on credits as near_floor with its mark", () => {
@@ -134,7 +134,7 @@ describe("modelChoiceOf (INF-1714)", () => {
     w.tasks.starts.dispatch("credits-1", {
       workspace: WORKSPACE,
       accountId: null,
-      assignee: "crewmate",
+      assignee: "helper",
       model: routed?.choice,
     });
     const choice = modelChoiceOf(w.record("credits-1"), new DecisionStore(w.db));
@@ -162,7 +162,7 @@ describe("modelChoiceOf (INF-1714)", () => {
     w.tasks.starts.dispatch("older", {
       workspace: WORKSPACE,
       accountId: null,
-      assignee: "crewmate",
+      assignee: "helper",
       model: CODEX,
     });
     expect(modelChoiceOf(w.record("older"), new DecisionStore(w.db))).toBeUndefined();

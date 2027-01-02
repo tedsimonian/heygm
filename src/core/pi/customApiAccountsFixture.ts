@@ -224,11 +224,11 @@ export async function fixture() {
       res,
       isCheck && !hasResult
         ? (responses ? customResponsesCall : customChatCall)(
-            "firstmate_echo",
-            '{"text":"FIRSTMATE_CUSTOM_API_OK"}',
+            "gm_echo",
+            '{"text":"GM_CUSTOM_API_OK"}',
           )
         : (responses ? customResponsesText : customChatText)(
-            isCheck ? "FIRSTMATE_CUSTOM_API_OK" : answer,
+            isCheck ? "GM_CUSTOM_API_OK" : answer,
             usage,
           ),
     );

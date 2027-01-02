@@ -8,7 +8,7 @@ import type { ScheduleRecord, ScheduleSpec } from "../storage/scheduleStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { closedIn } from "../tasks/taskCloses";
 import type { TaskService } from "../tasks/taskService";
-import { leavesTaskAsItWas } from "./crewFacts";
+import { leavesTaskAsItWas } from "./studioFacts";
 import { lookOnClose, TASK_CLOSED_EVENT, TASK_EVENTS_ID } from "./taskEvents";
 
 /** Lane rows that carry on an earlier turn or conversation rather than start new work. */
@@ -18,7 +18,7 @@ const CARRIES_ON_KINDS: ReadonlySet<string> = new Set([
   "repair-returned",
 ]);
 
-/** The card a captain's choice or thread reply row answers. */
+/** The card a person's choice or thread reply row answers. */
 function rowCardId(row: InboxRow): string | undefined {
   const facts = row.facts;
   return facts?.kind === "card-choice" || facts?.kind === "thread-reply"
@@ -47,7 +47,7 @@ type PutOffsHost = {
   cardStore: CardStore;
   /**
    * Raise the stored card again under its own id (`CardService.put`, which
-   * reopens its row), giving back what the captain left on it as the new
+   * reopens its row), giving back what the person left on it as the new
    * opening's draft.
    */
   raise(card: Card, draft: KeptCardDraft | undefined): void;
@@ -56,7 +56,7 @@ type PutOffsHost = {
 /**
  * The Automation rule a put-off waits through: a time is a one-time rule,
  * a task's close or any event something connected tells is an event rule,
- * and the captain's word is no rule at all. A time that passed between the
+ * and the person's word is no rule at all. A time that passed between the
  * card going up and the click comes at the next moment.
  */
 export function putOffRule(until: PutOffUntil, now: number): ScheduleSpec | undefined {
@@ -86,9 +86,9 @@ export function putOffRule(until: PutOffUntil, now: number): ScheduleSpec | unde
 const ruleWords = (card: Card) => `Show the card "${cutText(card.title, 80)}" again`;
 
 /**
- * The put-offs the host keeps (INF-3846 piece 3, docs/card-authoring.md
- * "Not until"): a choice its author offered with `until`, which the captain
- * clicked, or its author's reply putting it off on the captain's words in
+ * The put-offs the host keeps (docs/card-authoring.md
+ * "Not until"): a choice its author offered with `until`, which the person
+ * clicked, or its author's reply putting it off on the person's words in
  * its thread (`CardThreads.putOff`). The card closes like any choice; the
  * host keeps the put-off on the card's row and makes an Automation rule
  * that raises the same card again when its moment comes, so the moment is
@@ -118,9 +118,9 @@ export class PutOffs {
   }
 
   /**
-   * Keep a put-off, from the captain's click or their words, in the
+   * Keep a put-off, from the person's click or their words, in the
    * transaction that records the choice, with the rule that brings the card
-   * back and what the captain left on the card, which comes back with it.
+   * back and what the person left on the card, which comes back with it.
    */
   keep(card: Card, action: string, until: PutOffUntil, draft?: KeptCardDraft): void {
     const now = this.host.now();
@@ -159,7 +159,7 @@ export class PutOffs {
 
   /**
    * Every put-off that belongs to a task, in one read, as the next-move
-   * check reads them once a pass: which tasks the captain holds this way,
+   * check reads them once a pass: which tasks the person holds this way,
    * and which tasks their close put-offs wait for.
    */
   onTasks(): (KeptPutOff & { task: string })[] {
@@ -169,14 +169,14 @@ export class PutOffs {
   }
 
   /**
-   * The task's put-offs that still hold it as the captain's (outside report
+   * The task's put-offs that still hold it as the person's (outside report
    * #346): each until the task moves on its own after the click or the
-   * reply that put it off. A move of its own is a check-back its crewmate
+   * reply that put it off. A move of its own is a check-back its helper
    * reported, a steer that carried no put-off card's choice or reply (the
-   * first mate's, the captain's on a card not put off, a check-back's time
+   * GM's, the person's on a card not put off, a check-back's time
    * coming, a turn that ended with its job still running), or another lane
    * row that reached the task since (`moved`). The turns that hear the put-off choices themselves move
-   * nothing, so a crewmate that only answers them leaves the put-offs
+   * nothing, so a helper that only answers them leaves the put-offs
    * holding. A put-off that stops holding is still kept: its card comes
    * back at its moment.
    */
@@ -190,7 +190,7 @@ export class PutOffs {
   }
 
   /**
-   * Lane rows go out to the task (`CrewTurns.deliverRows`): any but a put-off
+   * Lane rows go out to the task (`StudioTurns.deliverRows`): any but a put-off
    * card's own choice or a thread reply under one, a standing or priority
    * notice, or a row carrying on an earlier turn or conversation - so a job's end, a
    * batch's or a pull request's news, another's steer - is a move of the
@@ -213,7 +213,7 @@ export class PutOffs {
 
   /**
    * How the put-offs still holding the task wait, as its witness reads it:
-   * `word` when only the captain's word brings each back, `wait` when a rule
+   * `word` when only the person's word brings each back, `wait` when a rule
    * raises one.
    */
   witness(taskId: string): "wait" | "word" | undefined {
@@ -226,7 +226,7 @@ export class PutOffs {
    * What the put-offs still holding the task wait for, as its posture reads
    * them: the one nearest to coming back by itself - another task's close,
    * then a time, then an event something connected tells - and the
-   * captain's word only when every one waits for it (INF-7344's plan,
+   * person's word only when every one waits for it (a plan,
    * "Put-offs by kind").
    */
   postureOf(taskId: string): PutOffWait | undefined {
@@ -272,7 +272,7 @@ export class PutOffs {
   }
 
   /**
-   * The captain's word (the first mate's `update_task raise_put_off` on
+   * The person's word (the GM's `update_task raise_put_off` on
    * their words): raise the task's put-off
    * cards now, whatever they wait for. Returns how many came back.
    */
@@ -309,7 +309,7 @@ export function waitThroughAutomation(
     create(
       spec: ScheduleSpec,
       prompt: string,
-      captainRequested: boolean,
+      personRequested: boolean,
       name: string | undefined,
       projectId: string | undefined,
       options: { card: string },

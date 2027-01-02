@@ -5,7 +5,7 @@ import { afterAll, expect } from "vitest";
 import { type PlannedStatement, planners, planStatement, unexplainedWalks } from "./statementPlans";
 import { ONE_TIME_CALLERS } from "./statementWalks";
 
-// The statement check (INF-2061, direction B's statement check): every SQL
+// The statement check (direction B's statement check): every SQL
 // statement the app's own code prepares while a test file runs is planned
 // against a freshly migrated database once the file ends, and the file fails
 // on a whole-table walk or temporary sort of a growing table that the
@@ -57,7 +57,7 @@ export function recordedStatements(): ReadonlyMap<string, string> {
 /**
  * Runs a fixture's bulk seeding without recording what it prepares. Reading
  * each prepare's caller costs a stack trace, and a fixture that seeds a
- * record of the captain's size through the app's writers prepares hundreds
+ * record of the person's size through the app's writers prepares hundreds
  * of thousands of times; those writers' statements are recorded and planned
  * by the files that test them (`tests/scale-check.test.ts`).
  */
@@ -118,8 +118,8 @@ function frameKind(path: string): "pass" | "app" | "end" {
  * The stack lines `appOrigin` decides by, as the engine holds them before
  * the module runner maps each to its source: up to the first that ends its
  * walk. A migrated record makes thousands of prepares, and mapping each
- * one's stack would cost a database-backed test most of its time
- * (INF-3596). Unmapped lines map the same way each time, so a call path is
+ * one's stack would cost a database-backed test most of its time.
+ * Unmapped lines map the same way each time, so a call path is
  * mapped once.
  */
 function callPath(): string {

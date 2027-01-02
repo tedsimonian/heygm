@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { COALESCE_MS, type ReadApi, ReadExecutor, ReadSubscriptionError } from "./executor";
@@ -9,7 +9,7 @@ import { COALESCE_MS, type ReadApi, ReadExecutor, ReadSubscriptionError } from "
  */
 
 function api() {
-  const eventListeners = new Set<(event: FmEvent) => void>();
+  const eventListeners = new Set<(event: GmEvent) => void>();
   const pushListeners = new Map<string, Set<(payload: unknown) => void>>();
   let value: unknown = "v1";
   const read = vi.fn(async () => value);
@@ -32,7 +32,7 @@ function api() {
     set: (next: unknown) => {
       value = next;
     },
-    emit: (event: FmEvent) => {
+    emit: (event: GmEvent) => {
       for (const listener of eventListeners) listener(event);
     },
     push: (channel: string, payload?: unknown) => {
@@ -74,12 +74,12 @@ describe("ReadExecutor", () => {
     );
     // Any event re-runs it; the same rows, found in a different time, are not news.
     set(rowsOf(1, 7));
-    emit({ type: "firstmate_note", text: "hi" });
+    emit({ type: "gm_note", text: "hi" });
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(read).toHaveBeenCalledTimes(2);
     expect(values).toEqual([rowsOf(1, 3)]);
     set(rowsOf(2, 4));
-    emit({ type: "turn_end", taskId: "firstmate" });
+    emit({ type: "turn_end", taskId: "gm" });
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(values).toEqual([rowsOf(1, 3), rowsOf(2, 4)]);
     // The subscriber never writes the grant: its args are strict.
@@ -97,24 +97,24 @@ describe("ReadExecutor", () => {
     const { fake, read, set, emit } = api();
     const values: unknown[] = [];
     const stop = new ReadExecutor(fake).subscribe(
-      "crew.counts",
+      "studio.counts",
       {},
       { onValue: (v) => values.push(v), onError: () => {} },
     );
     await flush();
     expect(values).toEqual(["v1"]);
     set("v2");
-    emit({ type: "firstmate_note", text: "hi" });
+    emit({ type: "gm_note", text: "hi" });
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(read).toHaveBeenCalledTimes(1);
     for (let i = 0; i < 5; i++) {
-      emit({ type: "crew_counts", working: i, idle: 0, queued: 0 });
+      emit({ type: "studio_counts", working: i, idle: 0, queued: 0 });
     }
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(read).toHaveBeenCalledTimes(2);
     expect(values).toEqual(["v1", "v2"]);
     stop();
-    emit({ type: "crew_counts", working: 9, idle: 0, queued: 0 });
+    emit({ type: "studio_counts", working: 9, idle: 0, queued: 0 });
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(read).toHaveBeenCalledTimes(2);
   });
@@ -140,7 +140,7 @@ describe("ReadExecutor", () => {
     executor.subscribe("observe.sessions", {}, { onValue: () => {}, onError: () => {} });
     await flush();
     expect(read).toHaveBeenCalledTimes(2);
-    push("inf:quota");
+    push("gm:quota");
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(read).toHaveBeenCalledTimes(3);
     await vi.advanceTimersByTimeAsync(2_000 + COALESCE_MS * 2);
@@ -148,7 +148,7 @@ describe("ReadExecutor", () => {
     expect(read).toHaveBeenLastCalledWith("observe.sessions", {}, {});
   });
 
-  // Intent: the captain's choice that the Crewmate tab re-reads its lines only
+  // Intent: the person's choice that the Helper tab re-reads its lines only
   // when the transcript changed, so its per-second read carries none otherwise.
   it("names the transcript it holds on each re-read and keeps it when the answer says it still stands", async () => {
     const { fake, read, set } = api();
@@ -156,26 +156,26 @@ describe("ReadExecutor", () => {
     set(first);
     const values: unknown[] = [];
     new ReadExecutor(fake).subscribe(
-      "tasks.crewmate",
+      "tasks.helper",
       { id: "t1" },
       { onValue: (v) => values.push(v), onError: () => {} },
     );
     await flush();
-    expect(read).toHaveBeenLastCalledWith("tasks.crewmate", { id: "t1" }, {});
+    expect(read).toHaveBeenLastCalledWith("tasks.helper", { id: "t1" }, {});
     set({ taskId: "t1", revision: first.revision, unchanged: true });
     await vi.advanceTimersByTimeAsync(1_000 + COALESCE_MS * 2);
-    expect(read).toHaveBeenLastCalledWith("tasks.crewmate", { id: "t1" }, {}, first.revision);
+    expect(read).toHaveBeenLastCalledWith("tasks.helper", { id: "t1" }, {}, first.revision);
     expect(values).toEqual([first]);
     const moved = { ...first, revision: "a.jsonl:4|s0:0|r0|i0|open" };
     set(moved);
     await vi.advanceTimersByTimeAsync(1_000 + COALESCE_MS * 2);
     expect(values).toEqual([first, moved]);
-    expect(read).toHaveBeenLastCalledWith("tasks.crewmate", { id: "t1" }, {}, first.revision);
+    expect(read).toHaveBeenLastCalledWith("tasks.helper", { id: "t1" }, {}, first.revision);
     await vi.advanceTimersByTimeAsync(1_000 + COALESCE_MS * 2);
-    expect(read).toHaveBeenLastCalledWith("tasks.crewmate", { id: "t1" }, {}, moved.revision);
+    expect(read).toHaveBeenLastCalledWith("tasks.helper", { id: "t1" }, {}, moved.revision);
   });
 
-  // Intent (INF-10325 part transcript-tails, #356): a working crewmate's new line costs a view
+  // Intent (an earlier task part transcript-tails, #356): a working helper's new line costs a view
   // about its own bytes, so the window applies the lines from the first one that moved to the
   // transcript it holds, and reads it whole again when they do not fit.
   it("applies a transcript's tail to the one it holds, and reads it whole when the tail does not fit", async () => {
@@ -187,7 +187,7 @@ describe("ReadExecutor", () => {
     set(first);
     const values: unknown[] = [];
     new ReadExecutor(fake).subscribe(
-      "tasks.crewmate",
+      "tasks.helper",
       { id: "t1" },
       { onValue: (v) => values.push(v), onError: () => {} },
     );
@@ -221,8 +221,8 @@ describe("ReadExecutor", () => {
     });
     await vi.advanceTimersByTimeAsync(1_000 + COALESCE_MS * 3);
     expect(read.mock.calls.slice(-2)).toEqual([
-      ["tasks.crewmate", { id: "t1" }, {}, second.revision],
-      ["tasks.crewmate", { id: "t1" }, {}],
+      ["tasks.helper", { id: "t1" }, {}, second.revision],
+      ["tasks.helper", { id: "t1" }, {}],
     ]);
     expect(values).toEqual([first, second, third]);
   });
@@ -246,18 +246,18 @@ describe("ReadExecutor", () => {
     // delivered at once, and the read's older snapshot is dropped when it
     // finally resolves rather than overwriting the newer board.
     expect(read).toHaveBeenCalledTimes(1);
-    push("inf:tasks", { seq: 2 });
+    push("gm:tasks", { seq: 2 });
     expect(values).toEqual([{ seq: 2 }]);
     resolveRead({ seq: 1 });
     await flush();
     expect(values).toEqual([{ seq: 2 }]);
-    push("inf:tasks", { seq: 3 });
-    push("inf:tasks", { seq: 4 });
+    push("gm:tasks", { seq: 3 });
+    push("gm:tasks", { seq: 4 });
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(values).toEqual([{ seq: 2 }, { seq: 3 }, { seq: 4 }]);
     expect(read).toHaveBeenCalledTimes(1);
     stop();
-    push("inf:tasks", { seq: 5 });
+    push("gm:tasks", { seq: 5 });
     expect(values).toHaveLength(3);
   });
 
@@ -292,7 +292,7 @@ describe("ReadExecutor", () => {
     ]);
     expect(read).toHaveBeenCalledTimes(1);
     // What the core derives from the stack still arrives on its own push.
-    push("inf:tasks", { seq: 2 });
+    push("gm:tasks", { seq: 2 });
     expect(values.slice(-2)).toEqual([
       { seq: 2, shown: "b" },
       { seq: 2, shown: "b" },
@@ -301,7 +301,7 @@ describe("ReadExecutor", () => {
     for (const stop of stops) stop();
   });
 
-  // INF-3750's option B, which the captain chose to start: the window's first
+  // Which the person chose to start: the window's first
   // board read leaves out the week's closed rows, and reads them once a reader
   // that shows them (Done opened, the task board) joins.
   it("reads the board without its closed rows until a reader asks for them, sharing one board", async () => {
@@ -338,14 +338,14 @@ describe("ReadExecutor", () => {
     expect(orbit).toEqual([lesser, whole]);
     expect(tasks.at(-1)).toEqual(whole);
     // A lesser board of the same seq never replaces the whole one held.
-    push("inf:tasks", lesser);
+    push("gm:tasks", lesser);
     expect(orbit.at(-1)).toEqual(whole);
     for (const stop of [stopOrbit, stopKeys, stopDone]) stop();
   });
 
-  // INF-2526: the card stack changed while the first board read was still on
+  // The card stack changed while the first board read was still on
   // its way, that read was dropped, and nothing read the board again, so on a
-  // quiet home pointing at a crewmate never opened its summary.
+  // quiet home pointing at a helper never opened its summary.
   it("delivers a first read that answers after the card stack changed, painted for the new stack", async () => {
     const { fake } = api();
     const presentation = new Set<() => void>();
@@ -379,7 +379,7 @@ describe("ReadExecutor", () => {
     stop();
   });
 
-  // INF-1860: a hover summary that opens on every row, and a Tasks panel
+  // A hover summary that opens on every row, and a Tasks panel
   // remounted on the way back from Settings, each asked the core to rebuild
   // the whole board while the app already held it.
   it("shares one read of the board among its readers and hands a later reader the held value", async () => {
@@ -394,7 +394,7 @@ describe("ReadExecutor", () => {
     );
     await flush();
     expect(held).toEqual([{ seq: 1 }]);
-    push("inf:tasks", { seq: 2 });
+    push("gm:tasks", { seq: 2 });
     // A summary opens and closes on each row the pointer crosses.
     for (let row = 0; row < 5; row++) {
       const seen: unknown[] = [];
@@ -409,12 +409,12 @@ describe("ReadExecutor", () => {
     }
     expect(read).toHaveBeenCalledTimes(1);
     // The one push reaches each reader once, and leaving keeps the rest attached.
-    expect(listeners().pushes.get("inf:tasks")?.size).toBe(1);
-    push("inf:tasks", { seq: 3 });
+    expect(listeners().pushes.get("gm:tasks")?.size).toBe(1);
+    push("gm:tasks", { seq: 3 });
     expect(held).toEqual([{ seq: 1 }, { seq: 2 }, { seq: 3 }]);
     // With no reader left nothing holds the board, so the next reader reads it.
     stopHeld();
-    expect(listeners().pushes.get("inf:tasks")?.size).toBe(0);
+    expect(listeners().pushes.get("gm:tasks")?.size).toBe(0);
     executor.subscribe("tasks.board", {}, { onValue: () => {}, onError: () => {} });
     await flush();
     expect(read).toHaveBeenCalledTimes(2);
@@ -422,16 +422,16 @@ describe("ReadExecutor", () => {
 
   // Intent: a shown record has two readers, its card and its body's frame,
   // and each rebuilt the whole record on the home for every board move and
-  // every crewmate's model response, almost all other tasks'; the freeze
+  // every helper's model response, almost all other tasks'; the freeze
   // recorder caught those rebuilds as most of the main thread's stalls on a
   // busy computer.
   it("shares one read of a shown record and re-reads it only for board moves and model responses that touch it", async () => {
     const { fake, read, set, push, emit, listeners } = api();
     // A board row and a record carry many more fields; these are the ones a board move is weighed by.
-    const part = { id: "p", key: "INF-2", parentId: "r", status: "done" };
+    const part = { id: "p", key: "HGM-2", parentId: "r", status: "done" };
     const record = {
       id: "r",
-      key: "INF-1",
+      key: "HGM-1",
       parentId: null,
       blockedBy: [],
       blocks: [],
@@ -464,19 +464,19 @@ describe("ReadExecutor", () => {
     await flush();
     expect(read).toHaveBeenCalledTimes(1);
     expect(frame).toEqual([{ ...record, parts: [part], title: "One" }]);
-    expect(listeners().pushes.get("inf:tasks:delta")?.size).toBe(1);
+    expect(listeners().pushes.get("gm:tasks:delta")?.size).toBe(1);
     // Another task moves on the board.
-    push("inf:tasks:delta", delta(2, [{ id: "x", key: "INF-9", parentId: null }]));
+    push("gm:tasks:delta", delta(2, [{ id: "x", key: "HGM-9", parentId: null }]));
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(read).toHaveBeenCalledTimes(1);
     // Its part moves.
     set({ ...record, parts: [part], title: "Two" });
-    push("inf:tasks:delta", delta(3, [part]));
+    push("gm:tasks:delta", delta(3, [part]));
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(read).toHaveBeenCalledTimes(2);
     expect(card.at(-1)).toEqual({ ...record, parts: [part], title: "Two" });
     expect(frame).toEqual(card);
-    // Another crewmate's model request ends its turn; nothing under this record is open.
+    // Another helper's model request ends its turn; nothing under this record is open.
     emit({ type: "turn_end", taskId: "x" });
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(read).toHaveBeenCalledTimes(2);
@@ -523,13 +523,13 @@ describe("ReadExecutor", () => {
     );
     const values: unknown[] = [];
     new ReadExecutor({ ...fake, read }).subscribe(
-      "crew.counts",
+      "studio.counts",
       {},
       { onValue: (v) => values.push(v), onError: () => {} },
     );
     expect(read).toHaveBeenCalledTimes(1);
-    emit({ type: "crew_counts", working: 1, idle: 0, queued: 0 });
-    emit({ type: "crew_counts", working: 2, idle: 0, queued: 0 });
+    emit({ type: "studio_counts", working: 1, idle: 0, queued: 0 });
+    emit({ type: "studio_counts", working: 2, idle: 0, queued: 0 });
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(read).toHaveBeenCalledTimes(1);
     resolveRead("first");
@@ -546,13 +546,13 @@ describe("ReadExecutor", () => {
     const errors: unknown[] = [];
     const values: unknown[] = [];
     new ReadExecutor({ ...fake, read }).subscribe(
-      "crew.counts",
+      "studio.counts",
       {},
       { onValue: (v) => values.push(v), onError: (e) => errors.push(e) },
     );
     await flush();
     expect(errors).toEqual([{ code: "read_failed", message: "gate closed" }]);
-    emit({ type: "crew_counts", working: 1, idle: 0, queued: 0 });
+    emit({ type: "studio_counts", working: 1, idle: 0, queued: 0 });
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(values).toEqual(["ok"]);
   });
@@ -575,7 +575,7 @@ describe("ReadExecutor", () => {
     };
     expect(codeOf(() => executor.subscribe("cards.list", {}, listener))).toBe("read_unknown");
     expect(codeOf(() => executor.subscribe("observe.session", {}, listener))).toBe("bad_args");
-    expect(codeOf(() => executor.subscribe("crew.counts", { extra: 1 }, listener))).toBe(
+    expect(codeOf(() => executor.subscribe("studio.counts", { extra: 1 }, listener))).toBe(
       "bad_args",
     );
     expect(read).not.toHaveBeenCalled();
@@ -595,13 +595,13 @@ describe("ReadExecutor", () => {
       { onValue: () => {}, onError: () => {} },
     );
     expect(listeners().events).toBe(1);
-    expect(listeners().pushes.get("inf:quota")?.size).toBe(1);
+    expect(listeners().pushes.get("gm:quota")?.size).toBe(1);
     expect(vi.getTimerCount()).toBeGreaterThan(0);
     stop();
     stopQuota();
     await flush();
     expect(listeners().events).toBe(0);
-    expect(listeners().pushes.get("inf:quota")?.size).toBe(0);
+    expect(listeners().pushes.get("gm:quota")?.size).toBe(0);
     expect(vi.getTimerCount()).toBe(0);
   });
 
@@ -611,13 +611,13 @@ describe("ReadExecutor", () => {
     type Delta = { baseSeq: number; seq: number; add: number };
     const catalog = {
       "tasks.board": {
-        channel: "inf:tasks:board",
+        channel: "gm:tasks:board",
         args: z.strictObject({}),
         toRequest: () => [],
         invalidate: {
-          valueFromPush: "inf:tasks",
+          valueFromPush: "gm:tasks",
           deltaFromPush: {
-            channel: "inf:tasks:delta",
+            channel: "gm:tasks:delta",
             apply: (current: unknown, delta: unknown) => {
               const value = current as Value;
               const change = delta as Delta;
@@ -639,7 +639,7 @@ describe("ReadExecutor", () => {
     );
     // A delta before the first read has landed: nothing to fold onto, so
     // the read is asked for again and the delta is not delivered.
-    push("inf:tasks:delta", { baseSeq: 1, seq: 2, add: 1 });
+    push("gm:tasks:delta", { baseSeq: 1, seq: 2, add: 1 });
     await flush();
     expect(values).toEqual([{ seq: 1, n: 10 }]);
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
@@ -649,26 +649,26 @@ describe("ReadExecutor", () => {
       { seq: 1, n: 10 },
     ]);
     // Contiguous deltas fold on, with no read.
-    push("inf:tasks:delta", { baseSeq: 1, seq: 2, add: 1 });
-    push("inf:tasks:delta", { baseSeq: 2, seq: 3, add: 5 });
+    push("gm:tasks:delta", { baseSeq: 1, seq: 2, add: 1 });
+    push("gm:tasks:delta", { baseSeq: 2, seq: 3, add: 5 });
     expect(values.slice(2)).toEqual([
       { seq: 2, n: 11 },
       { seq: 3, n: 16 },
     ]);
     expect(read).toHaveBeenCalledTimes(2);
     // A stale delta changes nothing and delivers nothing.
-    push("inf:tasks:delta", { baseSeq: 1, seq: 2, add: 100 });
+    push("gm:tasks:delta", { baseSeq: 1, seq: 2, add: 100 });
     expect(values).toHaveLength(4);
     // A gap: one read, and the fresh value replaces the held one.
     set({ seq: 9, n: 99 });
-    push("inf:tasks:delta", { baseSeq: 7, seq: 8, add: 1 });
+    push("gm:tasks:delta", { baseSeq: 7, seq: 8, add: 1 });
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(read).toHaveBeenCalledTimes(3);
     expect(values.at(-1)).toEqual({ seq: 9, n: 99 });
-    push("inf:tasks:delta", { baseSeq: 9, seq: 10, add: 1 });
+    push("gm:tasks:delta", { baseSeq: 9, seq: 10, add: 1 });
     expect(values.at(-1)).toEqual({ seq: 10, n: 100 });
-    push("inf:tasks", { seq: 20, n: 0 });
-    push("inf:tasks:delta", { baseSeq: 20, seq: 21, add: 2 });
+    push("gm:tasks", { seq: 20, n: 0 });
+    push("gm:tasks:delta", { baseSeq: 20, seq: 21, add: 2 });
     expect(values.at(-1)).toEqual({ seq: 21, n: 2 });
     stop();
   });

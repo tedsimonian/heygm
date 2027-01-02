@@ -10,14 +10,14 @@ import java.io.File
 import java.security.MessageDigest
 
 /**
- * The `panels-files` part (scripts/android-test-plan.ts), what the iPhone's `testPanelFiles` checks (INF-9687's plan,
+ * The `panels-files` part (scripts/android-test-plan.ts), what the iPhone's `testPanelFiles` checks (a plan,
  * part panel-files-phone): a panel's `files.show` opens the file its server kept as a card's file opens, read a piece of
  * 1 MB at a time with progress and Cancel, checked against its size and sha256; the copy is kept only while the viewer
  * shows it, and the panel's own card on Home does the same.
  *
  * Data: the test home's real core serves the panel-files fixture (tests/fixtures/panel-files/reports) as a panel of the
- * captain's own, whose server kept a harbour tide report, a PDF of two pieces, through the real `context.files.keep`; the
- * phone reads it through the real core's `inf:plugins:kept-file`.
+ * person's own, whose server kept a harbour tide report, a PDF of two pieces, through the real `context.files.keep`; the
+ * phone reads it through the real core's `gm:plugins:kept-file`.
  * Completion: with the first piece held, the strip shows from the press waiting for the computer with Cancel, and Cancel
  * takes it away and the page hears no; with the second piece held, the strip names the file with how much arrived, a
  * progress bar and Cancel, and Cancel removes the part file while the computer still holds the piece; a piece the
@@ -43,7 +43,7 @@ class PanelFilesJourney : TalkJourney() {
 
         // The computer holds the first piece: from the press the strip waits for it with Cancel, naming no file yet, and
         // Cancel takes the strip away while the piece is still held and the page hears no.
-        home("hold-card-action", body = """{"channel":"inf:plugins:kept-file","from":0}""")
+        home("hold-card-action", body = """{"channel":"gm:plugins:kept-file","from":0}""")
         pressPage("Show later")
         home("card-action-held")
         requireWords(By.res("panel-file-waiting"), "Waiting for Test Mac mini", "The strip waits for the computer", 20_000)
@@ -57,7 +57,7 @@ class PanelFilesJourney : TalkJourney() {
 
         // The computer holds the second piece: the strip shows what arrived, a progress bar and Cancel, and the first
         // piece waits in its part file; Cancel removes it while the piece is still held.
-        home("hold-card-action", body = """{"channel":"inf:plugins:kept-file","from":1048576}""")
+        home("hold-card-action", body = """{"channel":"gm:plugins:kept-file","from":1048576}""")
         pressPage("Show")
         home("card-action-held")
         requireVisible(By.res("panel-file-cancel"), "the strip's Cancel", 20_000)
@@ -73,10 +73,10 @@ class PanelFilesJourney : TalkJourney() {
         // The computer refuses the second piece: the strip keeps the name and size with the computer's words, and nothing
         // opens.
         val refusal = "The app no longer keeps harbour-tides.pdf: the panel's kept files were removed."
-        home("hold-card-action", body = """{"channel":"inf:plugins:kept-file","from":1048576}""")
+        home("hold-card-action", body = """{"channel":"gm:plugins:kept-file","from":1048576}""")
         pressPage("Show")
         home("card-action-held")
-        home("refuse-next-change", body = JSONObject().put("channel", "inf:plugins:kept-file").put("words", refusal).toString())
+        home("refuse-next-change", body = JSONObject().put("channel", "gm:plugins:kept-file").put("words", refusal).toString())
         home("release-card-action")
         requireWords(By.res("panel-file-failure"), refusal, "The strip says the computer's words", 20_000)
         requireWords(By.res("panel-file-line"), "$name · 1.2 MB", "The refused strip keeps the name and size")
@@ -111,7 +111,7 @@ class PanelFilesJourney : TalkJourney() {
         // Android makes the window again for a new appearance, which ends a read in progress, so both are taken first.
         appearances("panel-card-file", By.res("panel-card-phone-reports-shelf"), "the shelf card")
         requireWordsOnPage("Show $name", "The shelf card draws its Show again", 60_000)
-        home("hold-card-action", body = """{"channel":"inf:plugins:kept-file","from":1048576}""")
+        home("hold-card-action", body = """{"channel":"gm:plugins:kept-file","from":1048576}""")
         pressPage("Show $name")
         home("card-action-held")
         requireVisible(By.res("panel-file-cancel"), "the card strip's Cancel", 20_000)

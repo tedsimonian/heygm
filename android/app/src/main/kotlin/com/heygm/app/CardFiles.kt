@@ -117,7 +117,7 @@ internal object CardFileViewer {
 }
 
 /**
- * A card's files for the captain (the iPhone's `PhoneCardFileRows`, the desktop's `CardFiles.tsx` with Open in place of
+ * A card's files for the person (the iPhone's `PhoneCardFileRows`, the desktop's `CardFiles.tsx` with Open in place of
  * Save): Open reads the file from the computer with a progress bar and Cancel, then shows it in the system viewer. Five
  * or more fold to three rows and a counting row with Show all, and no Save all.
  */

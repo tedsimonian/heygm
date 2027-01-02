@@ -1,5 +1,5 @@
 /**
- * INF-16227, part card-facts-wake: an open decision card's author hears once
+ * Part card-facts-wake: an open decision card's author hears once
  * when a task the card names by its exact key changes after the card's latest
  * revision. Fixture: the PR #2043 case, where a card said one task would start
  * only after another merged, the task started a day later, and nothing told
@@ -8,7 +8,7 @@
 import type { Card } from "@shared/cards";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { namedTaskHarness, seedAuthorAndNamed } from "../../../tests/helpers/namedTaskHarness";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { GM_RECIPIENT } from "../storage/inboxStore";
 import { renderWake } from "./wakes";
 
 const CHOICES = [
@@ -29,7 +29,7 @@ describe("NamedTaskWakes", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
-  it("wakes the card's crewmate once when a task it names starts after its last revision", () => {
+  it("wakes the card's helper once when a task it names starts after its last revision", () => {
     const h = namedTaskHarness();
     const { author, named, basis } = seedAuthorAndNamed(h.tasks);
     const id = h.emit(author.id, guidanceCard(named.key, basis.key));
@@ -83,9 +83,9 @@ describe("NamedTaskWakes", () => {
     h.tick();
     h.tasks.starts.claimForDispatch(named.id);
     h.tick();
-    expect(
-      h.cards.replyFromCrewmate(author.id, { cardId: id, text: "Still waiting." }),
-    ).not.toMatch(/refused|Unknown/);
+    expect(h.cards.replyFromHelper(author.id, { cardId: id, text: "Still waiting." })).not.toMatch(
+      /refused|Unknown/,
+    );
     h.look();
     expect(h.heard.map((one) => one.wake.facts)).toMatchObject([{ change: "started" }]);
   });
@@ -102,7 +102,7 @@ describe("NamedTaskWakes", () => {
     expect(h.heard).toEqual([]);
   });
 
-  it("wakes nothing for a note, or for the crewmate's own task", () => {
+  it("wakes nothing for a note, or for the helper's own task", () => {
     const h = namedTaskHarness();
     const { author, named, basis } = seedAuthorAndNamed(h.tasks);
     h.emit(author.id, { ...guidanceCard(named.key, basis.key), id: "note", actions: [] });
@@ -114,7 +114,7 @@ describe("NamedTaskWakes", () => {
     });
     h.tick();
     h.tasks.starts.claimForDispatch(named.id);
-    h.tasks.starts.setQueued(author.id, "unqueue-task", { actor: "captain" });
+    h.tasks.starts.setQueued(author.id, "unqueue-task", { actor: "person" });
     h.look();
     expect(h.heard).toEqual([]);
   });
@@ -124,10 +124,10 @@ describe("NamedTaskWakes", () => {
     const { author, basis } = seedAuthorAndNamed(h.tasks);
     h.emit(author.id, guidanceCard(basis.key, "the layout"));
     h.tick();
-    h.tasks.starts.setQueued(basis.id, "unqueue-task", { actor: "captain" });
+    h.tasks.starts.setQueued(basis.id, "unqueue-task", { actor: "person" });
     h.look([basis.id]);
     h.tick();
-    h.tasks.close(basis.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+    h.tasks.close(basis.id, { status: "dropped", reason: "cancelled", actor: "person" });
     h.look([basis.id]);
     h.look();
     expect(h.heard.map((one) => one.wake.facts)).toMatchObject([
@@ -151,7 +151,7 @@ describe("NamedTaskWakes", () => {
     const { author, basis } = seedAuthorAndNamed(h.tasks);
     const id = h.emit(author.id, guidanceCard(basis.key, "the layout"));
     h.tick();
-    h.tasks.starts.setQueued(basis.id, "unqueue-task", { actor: "captain" });
+    h.tasks.starts.setQueued(basis.id, "unqueue-task", { actor: "person" });
     h.look([basis.id]);
     h.tick();
     h.emit(author.id, {
@@ -160,7 +160,7 @@ describe("NamedTaskWakes", () => {
     });
     h.tick();
     const started = h.now();
-    expect(h.tasks.starts.leaveBacklog(basis.id, { actor: "captain" })).toBe(true);
+    expect(h.tasks.starts.leaveBacklog(basis.id, { actor: "person" })).toBe(true);
     h.look([basis.id]);
     h.look();
     expect(h.heard.map((one) => one.wake.facts)).toMatchObject([
@@ -175,13 +175,13 @@ describe("NamedTaskWakes", () => {
     const id = h.emit(author.id, guidanceCard(named.key, basis.key, "starts by itself once"));
     h.tick();
     const moved = h.now();
-    expect(h.tasks.starts.setQueued(named.id, "unqueue-task", { actor: "captain" })).toEqual({
+    expect(h.tasks.starts.setQueued(named.id, "unqueue-task", { actor: "person" })).toEqual({
       ok: true,
       changed: true,
     });
     h.look([named.id]);
     h.tick();
-    expect(h.tasks.starts.setQueued(named.id, "queue-task", { actor: "captain" })).toEqual({
+    expect(h.tasks.starts.setQueued(named.id, "queue-task", { actor: "person" })).toEqual({
       ok: true,
       changed: true,
     });
@@ -203,13 +203,13 @@ describe("NamedTaskWakes", () => {
     const id = h.emit(author.id, guidanceCard(named.key, basis.key, "starts by itself once"));
     h.tick();
     expect(
-      h.tasks.updateFields(named.id, { priority: 1, startPolicy: "when-ready" }, "firstmate"),
+      h.tasks.updateFields(named.id, { priority: 1, startPolicy: "when-ready" }, "gm"),
     ).toEqual(["priority 1"]);
     h.look([named.id]);
     expect(h.heard).toEqual([]);
     h.tick();
     const moved = h.now();
-    h.tasks.updateFields(named.id, { startPolicy: "on-request" }, "firstmate");
+    h.tasks.updateFields(named.id, { startPolicy: "on-request" }, "gm");
     h.look([named.id]);
     expect(h.heard.map((one) => one.wake.facts)).toMatchObject([
       { change: "unqueued", at: moved, card: { id } },
@@ -219,7 +219,7 @@ describe("NamedTaskWakes", () => {
   it("wakes nothing for a task named only in the follow-up rows the host draws on a merge card", () => {
     const h = namedTaskHarness();
     const { author, named } = seedAuthorAndNamed(h.tasks);
-    h.tasks.graph.link(named.id, author.id, "discovered-from", "crewmate");
+    h.tasks.graph.link(named.id, author.id, "discovered-from", "helper");
     const id = h.emit(author.id, {
       id: "merge-guidance",
       title: "Merge the design guidance?",
@@ -236,25 +236,25 @@ describe("NamedTaskWakes", () => {
     expect(h.heard).toEqual([]);
   });
 
-  it("wakes the first mate once per change of a task its own card names, through the task's close", () => {
+  it("wakes the GM once per change of a task its own card names, through the task's close", () => {
     const h = namedTaskHarness();
     const { named, basis } = seedAuthorAndNamed(h.tasks);
-    const id = h.cards.addFirstmateCard(guidanceCard(named.key, basis.key));
+    const id = h.cards.addGmCard(guidanceCard(named.key, basis.key));
     h.tick();
     h.tasks.starts.claimForDispatch(named.id);
     h.look([named.id]);
     h.tick();
     // The real close purges the task's inbox rows in its own transaction (`TaskClose`).
     h.tasks.together(() => {
-      h.tasks.close(named.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+      h.tasks.close(named.id, { status: "dropped", reason: "cancelled", actor: "person" });
       h.inbox.purgeTask(named.id);
     });
     h.look([named.id]);
     h.look();
     expect(h.heard.map((one) => [one.lane, one.wake.facts])).toMatchObject([
-      [FIRSTMATE_RECIPIENT, { change: "started", card: { id } }],
-      [FIRSTMATE_RECIPIENT, { change: "dropped", card: { id } }],
+      [GM_RECIPIENT, { change: "started", card: { id } }],
+      [GM_RECIPIENT, { change: "dropped", card: { id } }],
     ]);
-    expect(h.inbox.pending(FIRSTMATE_RECIPIENT).length).toBe(2);
+    expect(h.inbox.pending(GM_RECIPIENT).length).toBe(2);
   });
 });

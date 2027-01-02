@@ -28,14 +28,14 @@ import { prepared } from "./statements";
 
 /**
  * The conversation's paged read (docs/composer.md "The conversation"): the
- * captain's messages (`captain_asks`), their own presses of a card's buttons
- * (`card_observations` rows of kind `action` whose actor is the captain; a
+ * person's messages (`person_asks`), their own presses of a card's buttons
+ * (`card_observations` rows of kind `action` whose actor is the person; a
  * body script's choice is the `frame` actor and never counts) and the lines
  * they typed under cards (`card_messages`), merged newest first.
  *
- * A line typed under the first mate's own card is saved twice, as a card
+ * A line typed under the GM's own card is saved twice, as a card
  * line and as a message that names that line (`typed_card_id`,
- * `typed_line`, INF-6115 piece 3): the message draws the round and the
+ * `typed_line`): the message draws the round and the
  * line it names is left out. A message saved before that link existed has
  * none, so it and its line both draw.
  *
@@ -76,46 +76,46 @@ const cardProject = (id: string) =>
 
 // i18n-exempt: SQL, never shown to a person
 const ASKS = `SELECT * FROM (
-  SELECT 'a:' || printf('%019d', rowid) AS key, rowid AS seq, id AS ask_id, at, text, images_json, reply, delivery_facts, through, spoken, call_turn, typed_card_id, typed_line, captain_text,
-    taken_back_at, (SELECT o.text FROM captain_asks AS o WHERE o.id = q.correction_of) AS replaced,
-    (SELECT o.delivery_facts FROM captain_asks AS o WHERE o.id = q.correction_of) AS replaced_facts,
-    (SELECT o.images_json FROM captain_asks AS o WHERE o.id = q.correction_of) AS replaced_files,
+  SELECT 'a:' || printf('%019d', rowid) AS key, rowid AS seq, id AS ask_id, at, text, images_json, reply, delivery_facts, through, spoken, call_turn, typed_card_id, typed_line, person_text,
+    taken_back_at, (SELECT o.text FROM person_asks AS o WHERE o.id = q.correction_of) AS replaced,
+    (SELECT o.delivery_facts FROM person_asks AS o WHERE o.id = q.correction_of) AS replaced_facts,
+    (SELECT o.images_json FROM person_asks AS o WHERE o.id = q.correction_of) AS replaced_files,
     CASE WHEN EXISTS (SELECT 1 FROM cards AS c WHERE c.id = q.typed_card_id) THEN ${cardProject("q.typed_card_id")}
       ELSE (SELECT t.project_id FROM tasks AS t WHERE t.id = q.task_id AND t.kind = 'work') END AS project_id
-  FROM captain_asks AS q WHERE ${shownAsk("q")}) WHERE ${BEFORE} AND ${IN_FOCUS} ORDER BY at DESC, seq DESC LIMIT ?`;
+  FROM person_asks AS q WHERE ${shownAsk("q")}) WHERE ${BEFORE} AND ${IN_FOCUS} ORDER BY at DESC, seq DESC LIMIT ?`;
 
 // i18n-exempt: SQL, never shown to a person
 const ACTIONS = `SELECT * FROM (
   SELECT 'o:' || printf('%019d', o.seq) AS key, o.seq, o.recorded_at AS at, o.card_id, o.payload_json,
     ${cardProject("o.card_id")} AS project_id FROM card_observations AS o
-  WHERE o.kind = 'action' AND o.actor = 'captain') WHERE ${BEFORE} AND ${IN_FOCUS}
+  WHERE o.kind = 'action' AND o.actor = 'person') WHERE ${BEFORE} AND ${IN_FOCUS}
   ORDER BY at DESC, seq DESC LIMIT ?`;
 
 // i18n-exempt: SQL, never shown to a person
 const LINES = `SELECT * FROM (
   SELECT 'm:' || printf('%019d', m.id) AS key, m.id AS line, m.at AS at, m.card_id, m.text, m.attachments_json,
-    m.captain_text, m.files_json, m.through, ${cardProject("m.card_id")} AS project_id FROM card_messages AS m
-  WHERE m.who = 'captain' AND NOT EXISTS (
-    SELECT 1 FROM captain_asks AS a WHERE a.typed_card_id = m.card_id AND a.typed_line = m.id))
+    m.person_text, m.files_json, m.through, ${cardProject("m.card_id")} AS project_id FROM card_messages AS m
+  WHERE m.who = 'person' AND NOT EXISTS (
+    SELECT 1 FROM person_asks AS a WHERE a.typed_card_id = m.card_id AND a.typed_line = m.id))
   WHERE ${BEFORE} AND ${IN_FOCUS} ORDER BY at DESC, line DESC LIMIT ?`;
 
 // i18n-exempt: SQL, never shown to a person
 const TYPED =
-  "SELECT captain_text FROM card_messages WHERE id = ? AND card_id = ? AND who = 'captain'";
+  "SELECT person_text FROM card_messages WHERE id = ? AND card_id = ? AND who = 'person'";
 
 // i18n-exempt: SQL, never shown to a person
 const CARD = `SELECT c.id, c.title, c.author, c.actions_json, c.task_id, t.key AS task_key
   FROM cards AS c LEFT JOIN tasks AS t ON t.id = c.task_id WHERE c.id = ?`;
 
 /**
- * The author's first line after the captain's and before the captain's next
+ * The author's first line after the person's and before the person's next
  * one, which has its own answer; the host's own lines are not an answer.
  */
 // i18n-exempt: SQL, never shown to a person
 const ANSWER = `SELECT who, text, at FROM card_messages AS a
-  WHERE a.card_id = ? AND a.id > ? AND a.who IN ('firstmate', 'crewmate')
+  WHERE a.card_id = ? AND a.id > ? AND a.who IN ('gm', 'helper')
   AND NOT EXISTS (SELECT 1 FROM card_messages AS c
-    WHERE c.card_id = a.card_id AND c.who = 'captain' AND c.id > ? AND c.id < a.id)
+    WHERE c.card_id = a.card_id AND c.who = 'person' AND c.id > ? AND c.id < a.id)
   ORDER BY a.id LIMIT 1`;
 
 const ACTIONS_JSON = z.array(cardActionSchema);
@@ -132,7 +132,7 @@ type AskRow = Keyed & {
   call_turn: string | null;
   typed_card_id: string | null;
   typed_line: number | null;
-  captain_text: string | null;
+  person_text: string | null;
   taken_back_at: number | null;
   /** The words of the message this one replaced, when it did. */
   replaced: string | null;
@@ -145,7 +145,7 @@ type LineRow = Keyed & {
   card_id: string;
   text: string;
   attachments_json: string | null;
-  captain_text: string | null;
+  person_text: string | null;
   files_json: string | null;
   through: string | null;
 };
@@ -284,7 +284,7 @@ function roundOf(
   if (item.source === "line") {
     const row = item.row;
     const sent = sentPicturesOf({ kind: "card-message", id: row.line }, attachmentsOf(row));
-    const files = withFiles(row.captain_text ?? undefined, lineFiles(row.files_json));
+    const files = withFiles(row.person_text ?? undefined, lineFiles(row.files_json));
     return {
       id,
       at,
@@ -296,7 +296,7 @@ function roundOf(
       ...(row.through === THROUGH_THE_VOICE ? { spoken: true as const } : {}),
       ...(sent ? { sent } : {}),
       // A line that sent pictures shows their words without the app's picture line.
-      ...(sent && row.captain_text !== null && !files.words ? { words: row.captain_text } : {}),
+      ...(sent && row.person_text !== null && !files.words ? { words: row.person_text } : {}),
       ...files,
     };
   }
@@ -320,7 +320,7 @@ function roundOf(
 }
 
 /**
- * A round's files beside the captain's own words, which a view shows in
+ * A round's files beside the person's own words, which a view shows in
  * their place; without their words the round keeps its text and draws no row.
  */
 function withFiles(
@@ -333,18 +333,18 @@ function withFiles(
 
 /** A message's own words: the receipt a card reply kept, or what they typed in the message box. */
 function askReceiptWords(row: AskRow): string | undefined {
-  return parseDeliveryFacts(row.delivery_facts).receipt ?? row.captain_text ?? undefined;
+  return parseDeliveryFacts(row.delivery_facts).receipt ?? row.person_text ?? undefined;
 }
 
-/** What the captain typed on the card line a message names. */
+/** What the person typed on the card line a message names. */
 function typedUnder(
   db: AppDatabase,
   cardId: string | null,
   line: number | null,
 ): string | undefined {
   if (cardId === null || line === null) return undefined;
-  const row = prepared(db, TYPED).get(line, cardId) as { captain_text: string | null } | undefined;
-  return row?.captain_text ?? undefined;
+  const row = prepared(db, TYPED).get(line, cardId) as { person_text: string | null } | undefined;
+  return row?.person_text ?? undefined;
 }
 
 /** Whether a call's voice pressed the button (`cardPressInputSchema`'s `voice`). */
@@ -358,7 +358,7 @@ function pressedByVoice(payload: string): boolean {
 }
 
 /**
- * What the captain picked on the card's own questions, then the button's
+ * What the person picked on the card's own questions, then the button's
  * words: a button such as Send my answer names no pick. The button comes from
  * an action the card declared.
  */
@@ -401,7 +401,7 @@ function cardRef(db: AppDatabase, id: string): ConversationCard | null {
   return {
     id: row.id,
     title: row.title,
-    presentation: cardPresentation({ author: author.success ? author.data : "crewmate", actions }),
+    presentation: cardPresentation({ author: author.success ? author.data : "helper", actions }),
     ...(row.task_id ? { taskId: row.task_id } : {}),
     ...(row.task_key ? { taskKey: row.task_key } : {}),
   };

@@ -9,7 +9,7 @@ const within = (directory: string, path: string) => {
   return child !== "" && child !== ".." && !child.startsWith(`..${sep}`) && !isAbsolute(child);
 };
 
-/** INF-1936: the gate already owns this UUID; discover only its recorded log directory. */
+/** The gate already owns this UUID; discover only its recorded log directory. */
 export function phoneSimulatorLogDirectory(simulator: string, listing: string): string {
   const data = JSON.parse(listing) as {
     devices?: Record<string, { udid?: string; logPath?: string }[]>;

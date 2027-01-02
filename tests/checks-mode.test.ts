@@ -14,11 +14,11 @@ import { ciModeRefusal } from "../scripts/checks-mode.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * INF-800, the captain's approval: "Only the heavy checks: journeys, the
+ * The person's approval: "Only the heavy checks: journeys, the
  * phone check and the replay gate". Anyone building HeyGM runs them on
  * their own computer; the git setting heygm.checks = ci sends them
  * through CI, and inside CI they always run (docs/testing.md, "Where the
- * heavy checks run"). INF-2074 added typecheck and lint; INF-2273 leaves
+ * heavy checks run"). An earlier task added typecheck and lint; an earlier task leaves
  * every edited unit file's three total rounds local, outside this setting. Each case runs the real command a person types,
  * with a scratch home whose git settings stand in for the person's own.
  */
@@ -44,7 +44,7 @@ function computer(setting?: string) {
 }
 
 describe("where the heavy checks run", () => {
-  // INF-2259's accepted native exception keeps the global setting and all
+  // An earlier task's accepted native exception keeps the global setting and all
   // unrelated checks unchanged; the real launcher still validates file filters.
   it("allows only admitted, explicitly Mac-tagged selected journeys in CI mode", () => {
     const env = {
@@ -101,7 +101,7 @@ describe("where the heavy checks run", () => {
     }
   });
 
-  // INF-2588 fix 1: check:changed, an optional local run now, still runs on a CI-mode computer.
+  // Check:changed, an optional local run now, still runs on a CI-mode computer.
   it("lints changed files and checks generated files in CI mode instead of refusing", () => {
     const { run } = computer("ci");
     const result = run(scripts["check:changed"] ?? "");
@@ -134,7 +134,7 @@ describe("where the heavy checks run", () => {
     expect(results).toEqual(steps.map((step) => step.label));
   });
 
-  // INF-5001, the bug a compute Mac's Linux guest found: one step per core started
+  // The bug a compute Mac's Linux guest found: one step per core started
   // eleven Vite runners and checks there, and with the three files the integration
   // cohort ran beside this one, the guest ran out of memory and every process
   // stalled past Vite's 60-second module fetch. The guest's own readings, 11
@@ -149,7 +149,7 @@ describe("where the heavy checks run", () => {
     expect(quickCheckLanes({ cores: 14, memoryBytes: 64 * 1024 ** 3 })).toBe(14);
   });
 
-  // INF-3297: the quick check gave Biome only ts, tsx, json and md files, so a
+  // The quick check gave Biome only ts, tsx, json and md files, so a
   // formatting slip in a changed .mjs queue source passed it and failed the
   // pull request's full lint. The project's own files stand in for a branch's
   // changes: one tracked file of each kind in each top folder.
@@ -227,7 +227,7 @@ describe("where the heavy checks run", () => {
   });
 });
 
-// INF-5379's plan, piece 3: as an `&&` chain the full lint stopped at its
+// A plan, piece 3: as an `&&` chain the full lint stopped at its
 // first failure, so a held batch's file-size refusal hid the eighteen lints
 // after it and each repair found only the next failure. Plain Node commands
 // stand in for the lints: two fail, the one between them passes.

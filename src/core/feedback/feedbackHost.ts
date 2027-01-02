@@ -10,8 +10,6 @@ import type { FeedbackAskFacts } from "@shared/writeAsk";
 import type { Computers } from "../devices/computers";
 import { githubApiBaseUrl } from "../forge";
 import type { HomeForges } from "../forge/homeForges";
-import { readMacStart } from "../helper/runAgent";
-import type { MacStartFacts } from "../helper/serviceLifecycle";
 import type { HostCapabilities } from "../host";
 import type { IntegrationsService } from "../integrations/service";
 import type { GithubGatewayService } from "../orchestrator/githubGateway";
@@ -24,6 +22,8 @@ import type { TaskTimeline } from "../tasks/taskTimeline";
 import { readLinuxInstallation } from "../update/linuxInstall";
 import { releaseSource } from "../update/releaseSource";
 import { resolveUpdateChannel } from "../update/updateChannels";
+import { readMacStart } from "../workMode/runAgent";
+import type { MacStartFacts } from "../workMode/serviceLifecycle";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { FeedbackDiagnostics, FeedbackTaskFacts } from "./diagnostics";
 import type { FeedbackHost, SimilarIssue } from "./feedbackCommand";
@@ -32,7 +32,7 @@ import type { HeldIdentifier } from "./guard";
 /**
  * The home's readings behind `heygm-feedback-axi` (docs/feedback.md):
  * each a typed fact or an identifier list read from its owner when asked,
- * and the one effect, keeping a write for the captain's click.
+ * and the one effect, keeping a write for the person's click.
  */
 export type FeedbackHostDeps = {
   repository: string;
@@ -53,7 +53,7 @@ export type FeedbackHostDeps = {
   forgeLogins: () => string[];
   secretLabels: () => Promise<string[]>;
   integrations: () => Array<{ kind: string; name: string; account: string | null }>;
-  /** This computer's background first mate's latest Mac start, as `readMacStart` reads it. */
+  /** This computer's background GM's latest Mac start, as `readMacStart` reads it. */
   macStart: () => MacStartFacts | null;
   task: (key: string) => TaskRecord | undefined;
   /** A task's delivery and care now, read with its project's settings; none for a task that ships nothing. */
@@ -245,13 +245,13 @@ export function startHomeFeedback(parts: {
   computerName: string;
   /** The name the person chose for this computer, when one is saved. */
   chosenName: () => string | undefined;
-  /** Late-bound: the live list is built with the crew; the saved list keeps no version. */
+  /** Late-bound: the live list is built with the studio; the saved list keeps no version. */
   computers: () => Pick<Computers, "list">;
   vault: Pick<AccountVault, "list">;
   repos: Pick<RepoRegistry, "list">;
   forgeSignIns: Pick<HomeForges["signIns"], "view" | "isSignedIn" | "loginOf">;
   accountForge: HomeForges["accountForge"];
-  /** Late-bound: Secrets is built after the crew. */
+  /** Late-bound: Secrets is built after the studio. */
   secrets: () => Pick<SecretsSettings, "view"> | undefined;
   integrations: Pick<IntegrationsService, "view">;
   tasks: Pick<TaskService, "byKey" | "policiesOf">;

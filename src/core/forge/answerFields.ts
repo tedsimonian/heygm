@@ -22,12 +22,12 @@ export type KeptFields = {
 /** Why `fields` cannot be read as dot paths, or `undefined` when every one can. */
 export function fieldsRefusal(fields: readonly string[]): string | undefined {
   if (fields.length === 0)
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     return "fields names at least one field, such as state. Nothing was read.";
   const bad = fields.find((field) => field.split(".").some((part) => part === ""));
   return bad === undefined
     ? undefined
-    : // i18n-exempt: served to the crewmate as a tool answer
+    : // i18n-exempt: served to the helper as a tool answer
       `fields are dot paths such as user.login, and ${JSON.stringify(bad)} has an empty part. Nothing was read.`;
 }
 

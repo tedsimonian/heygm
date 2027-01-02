@@ -1,18 +1,18 @@
 /* The Knowledge panel (./panel.tsx; the design skill's
    components/knowledge/KnowledgeBrowser, "The Knowledge panel"): four direction lines and links to the list and graph. */
 
-.fm-knowledge-panel {
+.gm-knowledge-panel {
   color: var(--fg-2);
   font-size: var(--text-sm);
 }
 
-.fm-knowledge-panel-list {
+.gm-knowledge-panel-list {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.fm-knowledge-panel-row {
+.gm-knowledge-panel-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -31,18 +31,18 @@
   transition: background var(--dur-fast) var(--ease-out);
 }
 
-.fm-knowledge-panel-row:hover {
+.gm-knowledge-panel-row:hover {
   background: var(--bg-3);
 }
 
-.fm-knowledge-panel-name {
+.gm-knowledge-panel-name {
   color: var(--fg-2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.fm-knowledge-panel-tag {
+.gm-knowledge-panel-tag {
   max-width: 96px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -52,13 +52,13 @@
   white-space: nowrap;
 }
 
-/* First mate only is the app's own name for a scope, never a project's: it
+/* GM only is the app's own name for a scope, never a project's: it
    shows whole in every language, where a long project name is cut. */
-.fm-knowledge-panel-tag[data-knowledge-direction-scope="captain"] {
+.gm-knowledge-panel-tag[data-knowledge-direction-scope="person"] {
   max-width: 176px;
 }
 
-.fm-knowledge-panel-links {
+.gm-knowledge-panel-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -68,7 +68,7 @@
   border-top: 1px solid var(--line-1);
 }
 
-.fm-knowledge-panel-links button {
+.gm-knowledge-panel-links button {
   margin: 0;
   padding: var(--space-1);
   border: none;
@@ -79,11 +79,11 @@
   cursor: pointer;
 }
 
-.fm-knowledge-panel-links button:hover {
+.gm-knowledge-panel-links button:hover {
   background: var(--bg-3);
 }
 
-.fm-knowledge-panel-said {
+.gm-knowledge-panel-said {
   margin: 0;
   padding: 5px 6px;
   color: var(--fg-3);

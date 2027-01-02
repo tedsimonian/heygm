@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
 import { plannerWithPlanCard, strip } from "../../../tests/helpers/planCards";
+import { fakeStudioTimersEachTest, tick } from "../../../tests/helpers/studioHarness";
 import { waitsForRound } from "./gameRounds";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const part = (id: string, ...needs: string[]) => ({
   id,

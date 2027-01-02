@@ -18,12 +18,12 @@ import org.junit.runner.RunWith
 import java.util.regex.Pattern
 
 /**
- * The `cards-share` part (scripts/android-test-plan.ts), what the iPhone's `testCardShare` checks. INF-14427, the captain's
+ * The `cards-share` part (scripts/android-test-plan.ts), what the iPhone's `testCardShare` checks. The person's
  * ask to share a card as a link from the phones as from the Mac (docs/card-links.md, "Sharing from the app").
  *
- * Data: the test home's first mate decision with a question, two choices and a file path (`share-card`), shared through
+ * Data: the test home's GM decision with a question, two choices and a file path (`share-card`), shared through
  * the computer to the share service's stand-in, where a person named Ana votes Every week and leaves a note
- * (`share-card-vote`). INF-15953, the captain's answer that a sharer's first week keeps 7 days and lists 14 and 30 days
+ * (`share-card-vote`). The person's answer that a sharer's first week keeps 7 days and lists 14 and 30 days
  * unavailable with when they open: the test home has made no link yet, so its week has not started.
  * Completion: the card menu offers Share; the sheet finds the path among the private details; a word typed in Hide words
  * is listed as hidden; Link lasts lists 14 and 30 days, held off, as opening after the first week; Create link opens

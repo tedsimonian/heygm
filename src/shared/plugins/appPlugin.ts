@@ -3,7 +3,7 @@
  * (src/renderer/src/plugins/builtin/manifest.ts), on the desktop and the
  * phone alike.
  */
-export const BUILTIN_PLUGIN_ID = "firstmate";
+export const BUILTIN_PLUGIN_ID = "gm";
 
 /**
  * The app's own panels that wait on a gate (`AppPanelFolder.gate`): each
@@ -13,11 +13,11 @@ export const BUILTIN_PLUGIN_ID = "firstmate";
  * built-in plugin's own panels keep their place in the order commands take
  * their keys.
  */
-export const GATED_PLUGIN_ID = "firstmate-gated";
+export const GATED_PLUGIN_ID = "gm-gated";
 
 /**
  * Whether a frame's plugin is the app's own: the built-in plugin or one of
- * its gated ones. A panel of the captain's, an added one and a card are not.
+ * its gated ones. A panel of the person's, an added one and a card are not.
  */
 export function isAppPlugin(pluginId: string): boolean {
   return pluginId === BUILTIN_PLUGIN_ID || pluginId.startsWith(`${GATED_PLUGIN_ID}-`);

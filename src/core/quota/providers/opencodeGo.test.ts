@@ -4,7 +4,7 @@ import type { QuotaHttp, QuotaRequest } from "../http";
 import { fetchOpenCodeGoQuota, OPENCODE_GO_USAGE_URL } from "./opencodeGo";
 
 /**
- * The OpenCode Go meter (INF-6873 part 1). The answers are OpenCode's own
+ * The OpenCode Go meter. The answers are OpenCode's own
  * documented examples (opencode.ai/docs/go, "Usage"), copied as written:
  * no live capture with a Go key exists here yet.
  */

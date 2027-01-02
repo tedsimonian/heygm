@@ -7,7 +7,7 @@
  *
  * C4's `supervision.jsonl` carries the supervision DECISION (the outcome row:
  * raw wake payload, verdict, summary) but never the decision's INPUT and
- * TRAJECTORY - the served wake and context, the `crew_status` call and its
+ * TRAJECTORY - the served wake and context, the `studio_status` call and its
  * result, the assistant text - which live only in the supervision session's
  * own Pi JSONL (`userData/supervision/sessions/`). This script joins the two,
  * one record per triage turn, the C5 analogue for the second persona.
@@ -85,7 +85,7 @@ export type SupervisionTurnMissReason =
   | "not-a-wake"
   /** Turns: the model turn failed before it reported. */
   | "turn-failed"
-  /** Turns: a clean turn that never called report_outcome (handed to the Firstmate). */
+  /** Turns: a clean turn that never called report_outcome (handed to the GM). */
   | "unreported"
   /** Turns: report_outcome was called but refused (no row was written). */
   | "report-refused"
@@ -112,7 +112,7 @@ export type SupervisionTurnRecord = {
   miss: { reason: SupervisionTurnMissReason; detail: string } | null;
   outcome_id: number | null;
   task_id: string | null;
-  verdict: "routine" | "captain" | null;
+  verdict: "routine" | "person" | null;
   summary: string | null;
   wake_kind: string | null;
   /** The R2 decision the join rests on; null before R2. */
@@ -155,9 +155,9 @@ export type SupervisionTurnRecord = {
     text: string | null;
     text_sha256: string;
   } | null;
-  crew_status: SupervisionToolCall[];
+  studio_status: SupervisionToolCall[];
   report_outcome: SupervisionToolCall | null;
-  /** Every other call of the turn (steer_crewmate, tasks, extra reports), in order. */
+  /** Every other call of the turn (steer_helper, tasks, extra reports), in order. */
   other_tool_calls: SupervisionToolCall[];
   assistant: string;
   turn_failed: boolean;
@@ -173,7 +173,7 @@ export type SupervisionTurnRecord = {
     prompt_sha: string | null;
     tools_sha: string | null;
   } | null;
-  /** C3's captain-confirmed miss label, verbatim. Null = no label, never a negative. */
+  /** C3's person-confirmed miss label, verbatim. Null = no label, never a negative. */
   label: {
     missed_escalation: boolean | null;
     missed_note: string | null;
@@ -844,7 +844,7 @@ function buildRecord(input: {
       row?.task_id ??
       (report ? reportTaskId(report) : null) ??
       (turn ? servedWake(turn.text).contextTaskId : null),
-    verdict: verdict === "routine" || verdict === "captain" ? verdict : null,
+    verdict: verdict === "routine" || verdict === "person" ? verdict : null,
     summary: row?.summary ?? stringOrNull(report?.args.summary),
     wake_kind: row?.wake_kind ?? null,
     decision: decision
@@ -875,9 +875,9 @@ function buildRecord(input: {
     served: turn
       ? servedOf(turn.text, basis === "text-exact" ? row : undefined, textSha ?? "")
       : null,
-    crew_status: calls.filter((call) => call.name === "crew_status"),
+    studio_status: calls.filter((call) => call.name === "studio_status"),
     report_outcome: report,
-    other_tool_calls: calls.filter((call) => call.name !== "crew_status" && call !== report),
+    other_tool_calls: calls.filter((call) => call.name !== "studio_status" && call !== report),
     assistant: turn?.assistant ?? "",
     turn_failed: turn?.failed ?? false,
     error: turn?.error ?? null,
@@ -1151,14 +1151,14 @@ export function parseArgs(argv: string[]): CliArgs {
   return {
     userData,
     sessionsDir: sessionsDir ?? join(userData, "supervision", "sessions"),
-    dbPath: dbPath ?? join(userData, "firstmate.db"),
+    dbPath: dbPath ?? join(userData, "gm.db"),
     sessionFiles,
     out,
     help,
   };
 }
 
-const USAGE = `Read pre-S7c exports only (G1): archived supervision session JSONL + firstmate.db.
+const USAGE = `Read pre-S7c exports only (G1): archived supervision session JSONL + gm.db.
 The app no longer writes supervision transcripts. Current whose-turn outcomes
 have no model input; they remain in the output, never invented transcripts.
 
@@ -1167,7 +1167,7 @@ have no model input; they remain in the output, never invented transcripts.
   --user-data <dir>             pre-S7c exported userData (default: the platform userData
                                 path, or HEYGM_USER_DATA_DIR, for retained archives)
   --supervision-sessions <dir>  archived transcripts (default: <user-data>/supervision/sessions)
-  --db <path>                   firstmate.db (default: <user-data>/firstmate.db)
+  --db <path>                   gm.db (default: <user-data>/gm.db)
   --session-file <path>         one transcript; repeatable, overrides --supervision-sessions
   --out, -o <path>              write JSONL here (default: stdout)
   --help, -h

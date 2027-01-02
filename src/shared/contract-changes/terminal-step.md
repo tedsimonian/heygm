@@ -2,5 +2,5 @@ A required action can declare `terminal`: the exact command a step runs, the com
 A step's card can carry the run-terminal-step host action, whose argument names the task, the step's generation and those computers.
 A view that does not list this change gets the step in a shape it reads: the command added as its last instruction, no `terminal`, no run-terminal-step action, and for completion `terminal` completion `manual` with the label "I ran it myself", the words of the confirmation button the step's card offers every view, which finishes the step there too.
 A view that lists it gets run-terminal-step only when the window stands in front of a computer the step names.
-A captain action can carry `ran`, the run and computer whose exit status 0 completed it, and `opened`, a run whose result the home still waits for; a view that does not list this change gets it without either.
-The home sends the inf:computer:terminal-step order, which opens the step in that computer's own terminal and answers how it ended, only to a computer that runs work and lists this change.
+A person action can carry `ran`, the run and computer whose exit status 0 completed it, and `opened`, a run whose result the home still waits for; a view that does not list this change gets it without either.
+The home sends the gm:computer:terminal-step order, which opens the step in that computer's own terminal and answers how it ended, only to a computer that runs work and lists this change.

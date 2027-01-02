@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { SessionRecordEntry } from "../storage/sessionRecordStore";
 import { chainTo, PrefixDigest } from "./prefixDigest";
 
-// INF-2408 (the captain: "File a fix for later"): the seat's turn close
+// An earlier task (the person: "File a fix for later"): the seat's turn close
 // re-serialized and hashed its whole recorded chain every turn, and held the
 // main thread 551 ms. The fingerprint must stay the one the decision record
 // kept - sha256 of JSON.stringify(chain) - while each close reads only what
@@ -21,7 +21,7 @@ function recorded(count: number, from: string | null = null, start = 0): Session
       parentUuid,
       isSidechain: false,
       userType: "external",
-      cwd: "/Users/captain/heygm",
+      cwd: "/Users/person/heygm",
       sessionId: SESSION,
       version: "2.1.31",
       gitBranch: "main",
@@ -45,7 +45,9 @@ function recorded(count: number, from: string | null = null, start = 0): Session
                 type: "message",
                 role: "assistant",
                 model: "claude-opus-5-5",
-                content: [{ type: "tool_use", id: `toolu_${at}`, name: "crew_status", input: {} }],
+                content: [
+                  { type: "tool_use", id: `toolu_${at}`, name: "studio_status", input: {} },
+                ],
                 stop_reason: "tool_use",
                 usage: { input_tokens: 12, output_tokens: 40, cache_read_input_tokens: 90_112 },
               },
@@ -59,7 +61,7 @@ function recorded(count: number, from: string | null = null, start = 0): Session
                   {
                     type: "tool_result",
                     tool_use_id: `toolu_${at - 1}`,
-                    content: "helper 9: running INF-2342\ncrewmate 12: idle",
+                    content: "helper 9: running HGM-2342\nhelper 12: idle",
                   },
                 ],
               },
@@ -152,7 +154,7 @@ describe("the seat's prefix fingerprint", () => {
     expect(digest.of(entries)).toEqual(whole(recorded(9)));
   });
 
-  it("holds no entry once let go of, as a session that ended asks (INF-2392)", () => {
+  it("holds no entry once let go of, as a session that ended asks", () => {
     const { entries, times } = counted(recorded(4));
     const digest = new PrefixDigest();
     digest.of(entries);

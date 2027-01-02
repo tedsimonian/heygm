@@ -3,12 +3,12 @@ import { type ConversationRound, stripRounds } from "./conversation";
 import type { LastTurn } from "./lastTurn";
 
 /**
- * Intent: INF-6337's plan, the captain's Approve and build, part 2: a press
+ * Intent: A plan, the person's Approve and build, part 2: a press
  * of a card's button or a line typed under a card shows above the message
  * box with the card's name, among the messages by time, and a press opens
  * the conversation at that round. Fixture: the conversation of the plan's
  * own preview - a question about a backlog panel answered with a card the
- * captain approved, then a reminder. Failure: a card round missing, out of
+ * person approved, then a reminder. Failure: a card round missing, out of
  * order, without its card or id, or a message drawn twice.
  */
 
@@ -16,7 +16,7 @@ const BACKLOG_CARD = {
   id: "card-backlog",
   title: "A panel that charts your backlog",
   presentation: "decision" as const,
-  taskKey: "INF-12",
+  taskKey: "HGM-12",
 };
 
 const asked: ConversationRound = {
@@ -88,7 +88,7 @@ describe("the strip's rounds", () => {
     expect(read[1]).toMatchObject({ id: reminded.id });
   });
 
-  it("draws a line typed under the first mate's own card once, as a message that names the card", () => {
+  it("draws a line typed under the GM's own card once, as a message that names the card", () => {
     const typed: ConversationRound = {
       id: "a:0000000000000000043",
       at: 4_000,
@@ -107,12 +107,12 @@ describe("the strip's rounds", () => {
     expect(shown(strip)).toEqual(["message:m:2:", `message:m:3:${BACKLOG_CARD.title}`]);
   });
 
-  it("draws a line typed under a crewmate's card as a card row with its words", () => {
+  it("draws a line typed under a helper's card as a card row with its words", () => {
     const line: ConversationRound = {
       id: "m:0000000000000000009",
       at: 4_000,
       kind: "reply",
-      card: { id: "card-crew", title: "Weekly usage check", presentation: "note" },
+      card: { id: "card-studio", title: "Weekly usage check", presentation: "note" },
       you: "thanks, looks right",
       answer: null,
     };
@@ -125,7 +125,7 @@ describe("the strip's rounds", () => {
     expect(strip.at(-1)).toMatchObject({ kind: "reply", you: "thanks, looks right", id: line.id });
   });
 
-  // Intent: the captain's ask that a project focus scope the conversation
+  // Intent: the person's ask that a project focus scope the conversation
   // history, the strip above the message box among it (docs/project-focus.md).
   // The page is read for the focused project; the window still holds every
   // message, the newest one about another project's task.
@@ -168,8 +168,8 @@ describe("the strip's rounds", () => {
     });
   });
 
-  // Intent: docs/composer.md, "Files you sent": the strip shows the captain's
-  // own words and a row per text file, never the preview the first mate read.
+  // Intent: docs/composer.md, "Files you sent": the strip shows the person's
+  // own words and a row per text file, never the preview the GM read.
   // A round the strip takes from the window, a card line and a message only
   // the page holds each keep them.
   it("keeps the words and file row of a pasted log, whether the window or only the page holds it", () => {
@@ -189,7 +189,7 @@ describe("the strip's rounds", () => {
       id: "m:0000000000000000010",
       at: 7_000,
       kind: "reply",
-      card: { id: "card-crew", title: "Why is the build slow?", presentation: "decision" },
+      card: { id: "card-studio", title: "Why is the build slow?", presentation: "decision" },
       you: `${words}\n[attached pasted-text.txt]`,
       words,
       files,

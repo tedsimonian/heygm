@@ -65,8 +65,8 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import com.heygm.app.scene.CrewSceneHost
-import com.heygm.app.scene.CrewStage
+import com.heygm.app.scene.StudioSceneHost
+import com.heygm.app.scene.StudioStage
 import com.heygm.app.scene.SceneLevel
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
@@ -94,13 +94,13 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * A person noted the welcome told them their first mate lives on a Mac. Before joining, the phone cannot know what
+     * A person noted the welcome told them their GM lives on a Mac. Before joining, the phone cannot know what
      * kind of computer that is, so the welcome names none; joining by an address reaches Macs and Linux alone, so its
      * row names those two.
      */
     @Test fun joiningNamesNoKindOfComputerThePhoneCannotKnow() {
         compose.setContent { PhoneLook(dark = false) { JoinScreen(PhoneHome(context, scope, "1.0.0")) } }
-        compose.onNodeWithText("Your first mate lives on your computer. Join it to read your cards and Activity here.").assertIsDisplayed()
+        compose.onNodeWithText("Your GM lives on your computer. Join it to read your cards and Activity here.").assertIsDisplayed()
         compose.onNodeWithText("A Mac or Linux computer you sign in to over SSH.").assertIsDisplayed()
     }
 
@@ -123,7 +123,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-15145: each way in ends in an arrow pointing the way a line reads, as the iPhone's row chevron does: right in
+     * Each way in ends in an arrow pointing the way a line reads, as the iPhone's row chevron does: right in
      * English, and in Arabic left, toward the side the row opens. Add another computer shows the same ways in.
      */
     private fun waysInPoint(way: Pointing, name: String? = null) {
@@ -141,7 +141,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     @Test @Config(qualifiers = "+ar") fun waysInPointLeftInArabic() = waysInPoint(Pointing.Left, "join-ways-arabic")
 
 
-    // INF-10377's ask: Tasks with search and the task record, Activity, the project filter, the message box with its
+    // An earlier task's ask: Tasks with search and the task record, Activity, the project filter, the message box with its
     // last two rounds and the conversation sheet, and Settings, each read from the iPhone kit's recorded desktop readings.
 
     private val taskList by lazy { StandInComputer.recorded("PhoneTaskList.generated.json") }
@@ -177,7 +177,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-11893: Ctrl+Shift+F opens the search again after Close search or Escape closed it, as Find a task does on the
+     * Ctrl+Shift+F opens the search again after Close search or Escape closed it, as Find a task does on the
      * iPhone and the Mac (docs/android.md, "Keyboard"). The search's field held the focus, and once it left Compose
      * handed the keys to no one.
      */
@@ -222,7 +222,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-15150: Tasks, the way back from a record to the list, starts with an arrow pointing toward the side it goes back
+     * Tasks, the way back from a record to the list, starts with an arrow pointing toward the side it goes back
      * to, as an arrow that means back does in a right-to-left language (docs/i18n.md): left in English, and in Arabic right.
      */
     private fun recordBackPoints(way: Pointing, name: String) {
@@ -259,7 +259,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         )) compose.onNodeWithTag("task-record-$tag").assertTextEquals(words)
     }
 
-    // The iPhone's priority mark on Android (INF-10606's mark, ported after INF-10377 merged): an urgent, high or low open
+    // The iPhone's priority mark on Android (an earlier task's mark, ported after an earlier task merged): an urgent, high or low open
     // or active task draws the Mac's chevron between its status mark and its key, on its row and at the top of its record.
 
     private fun priorityWord(level: String) = when (level) {
@@ -366,18 +366,18 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * docs/android.md's keyboard table, "Ctrl+C in the Crewmate tab | Stop": after a row opens a working task's record and
-     * a press picks the Crewmate tab, Ctrl+C asks the computer to stop that task, with no field focused by hand.
+     * docs/android.md's keyboard table, "Ctrl+C in the Helper tab | Stop": after a row opens a working task's record and
+     * a press picks the Helper tab, Ctrl+C asks the computer to stop that task, with no field focused by hand.
      */
     @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
-    @Test fun ctrlCInTheCrewmateTabStopsTheWorkingTask() {
+    @Test fun ctrlCInTheHelperTabStopsTheWorkingTask() {
         val board = reading("several projects")["board"]!!
         val task = board["tasks"].list.first { it["activity"].text == "running" && it["waitingCardId"].text == null }
         val computer = StandInComputer(mapOf(PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task))
         inReach(computer)
         compose.onNodeWithTag("tab-tasks").performClick()
         compose.onNodeWithTag("task-${task["id"].text}").performClick()
-        compose.onNodeWithTag("record-tab-crewmate").performClick()
+        compose.onNodeWithTag("record-tab-helper").performClick()
         compose.waitForIdle()
         compose.onRoot().performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.C) } }
         until { computer.answer(); computer.invokes.any { it["channel"].text == PhoneRequest.`interrupt`.raw } }
@@ -395,15 +395,15 @@ class PhoneScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("tab-tasks").performClick()
         compose.onNodeWithTag("task-${task["id"].text}").performClick()
         compose.waitForIdle()
-        val crewmate = compose.onNodeWithTag("record-tab-crewmate")
-        fun focused() = crewmate.fetchSemanticsNode().config.getOrNull(SemanticsProperties.Focused) == true
+        val helper = compose.onNodeWithTag("record-tab-helper")
+        fun focused() = helper.fetchSemanticsNode().config.getOrNull(SemanticsProperties.Focused) == true
         val window = (compose as androidx.compose.ui.test.junit4.AndroidComposeTestRule<*, *>).activity.window.decorView
         leaveTouchMode(window)
         repeat(40) { if (!focused()) press(window, android.view.KeyEvent.KEYCODE_TAB) }
-        crewmate.assertIsFocused()
+        helper.assertIsFocused()
         press(window, android.view.KeyEvent.KEYCODE_ENTER)
         compose.waitForIdle()
-        compose.onNodeWithTag("record-tab-crewmate").assertIsSelected().assertIsFocused()
+        compose.onNodeWithTag("record-tab-helper").assertIsSelected().assertIsFocused()
     }
 
     /**
@@ -489,7 +489,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-11894's ask: Backlog opened on Tasks is still open, where it was, once a record one of its rows opened closes,
+     * An earlier task's ask: Backlog opened on Tasks is still open, where it was, once a record one of its rows opened closes,
      * as on the iPhone, whose record covers the list rather than taking its place.
      */
     @Test fun aRecordLeavesBacklogOpen() = backlogAfterARecord("compact")
@@ -517,7 +517,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-11894's ask, for the search: its words and the rows they find are still there once a record a found row opened
+     * An earlier task's ask, for the search: its words and the rows they find are still there once a record a found row opened
      * closes, and a search closed before a record stays closed, though the find key opened it.
      */
     @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
@@ -574,7 +574,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * The stop-steer-continue scenario's adverse case: while the computer is out of reach the Crewmate tab's controls are
+     * The stop-steer-continue scenario's adverse case: while the computer is out of reach the Helper tab's controls are
      * off, the steer box's photo button among them, though nothing else on the record changed.
      */
     @Test fun leavingReachTurnsTheSteerBoxOff() {
@@ -584,7 +584,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         val session = inReach(computer)
         compose.onNodeWithTag("tab-tasks").performClick()
         compose.onNodeWithTag("task-${task["id"].text}").performClick()
-        compose.onNodeWithTag("record-tab-crewmate").performClick()
+        compose.onNodeWithTag("record-tab-helper").performClick()
         compose.onNodeWithTag("steer-photos").assertIsEnabled()
         computer.cancel(1001)
         // Changes stop at once; the reach words wait out the session's patience before saying so.
@@ -593,10 +593,10 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-11932, the iPhone's INF-2553 on Android: a steer the computer still holds shows at the end of the Crewmate tab's
+     * The iPhone's an earlier task on Android: a steer the computer still holds shows at the end of the Helper tab's
      * transcript at the tap, marked Sending…, in sight below a transcript longer than the record's view; once the
      * computer takes it and its transcript carries the line, that line shows once and no longer reads Sending…. The
-     * window is the emulator journeys' phone, where TalkTasksJourney's steer missed (INF-11720's run of Dec 11).
+     * window is the emulator journeys' phone, where TalkTasksJourney's steer missed (an earlier task's run of Dec 11).
      */
     @Test @Config(qualifiers = "w320dp-h640dp-xhdpi") fun aHeldSteerShowsAtTheEndOfTheTranscriptAtTheTap() {
         val board = reading("several projects")["board"]!!
@@ -604,36 +604,36 @@ class PhoneScreensTest : PhoneScreenFixture() {
         val id = task["id"].text!!
         val steer = "Count the ones by the breakwater first."
         val served = mutableMapOf(
-            PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task, PhoneRequest.`crew`.raw to crewmateSession(id, emptyList()),
+            PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task, PhoneRequest.`studio`.raw to helperSession(id, emptyList()),
         )
         val computer = StandInComputer(served)
         inReach(computer)
         compose.onNodeWithTag("tab-tasks").performClick()
         compose.onNodeWithTag("tasks-list").performScrollToNode(hasTestTag("task-$id"))
         compose.onNodeWithTag("task-$id").performClick()
-        compose.onNodeWithTag("record-tab-crewmate").performClick()
-        until { computer.answer(); compose.onAllNodesWithTag("crew-line-said").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("record-tab-helper").performClick()
+        until { computer.answer(); compose.onAllNodesWithTag("studio-line-said").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("steer-box").performTextInput(steer)
         compose.onNodeWithTag("steer-task").performClick()
         // From the tap on, the computer answers nothing: it holds the steer, as TalkTasksJourney's test home does.
-        until { compose.onAllNodesWithTag("crew-sending").fetchSemanticsNodes().isNotEmpty() }
+        until { compose.onAllNodesWithTag("studio-sending").fetchSemanticsNodes().isNotEmpty() }
         compose.waitForIdle()
-        picture("crewmate-steer-sending")
-        val inTranscript = hasText(steer) and hasAnyAncestor(hasTestTag("crew-transcript"))
-        compose.onNodeWithTag("crew-sending").assertIsDisplayed()
+        picture("helper-steer-sending")
+        val inTranscript = hasText(steer) and hasAnyAncestor(hasTestTag("studio-transcript"))
+        compose.onNodeWithTag("studio-sending").assertIsDisplayed()
         compose.onNode(inTranscript).assertIsDisplayed()
 
-        served[PhoneRequest.`crew`.raw] = crewmateSession(id, listOf(steer))
-        until { computer.answer(); compose.onAllNodesWithTag("crew-sending").fetchSemanticsNodes().isEmpty() }
+        served[PhoneRequest.`studio`.raw] = helperSession(id, listOf(steer))
+        until { computer.answer(); compose.onAllNodesWithTag("studio-sending").fetchSemanticsNodes().isEmpty() }
         compose.onAllNodes(inTranscript).assertCountEquals(1)
     }
 
     /**
-     * A crewmate's session on `task` as the computer's transcript read answers it (`inf:tasks:crewmate`, in the lines of
-     * `src/shared/crewTranscript.ts`): its brief, words and tool calls, longer than a phone's record shows at once, then
-     * the captain's `steers`.
+     * A helper's session on `task` as the computer's transcript read answers it (`gm:tasks:helper`, in the lines of
+     * `src/shared/studioTranscript.ts`): its brief, words and tool calls, longer than a phone's record shows at once, then
+     * the person's `steers`.
      */
-    private fun crewmateSession(task: String, steers: List<String>): JsonElement {
+    private fun helperSession(task: String, steers: List<String>): JsonElement {
         val start = 1_793_982_000_000L
         fun said(n: Int, text: String) = mapOf("id" to "s1:$n", "kind" to "said", "at" to start + n * 20_000, "text" to text)
         fun tool(n: Int, name: String, target: String, reading: String) =
@@ -648,7 +648,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
             tool(6, "Bash", "./gradlew :kit:test", "Running the kit's tests"),
             said(7, "The kit's tests pass with Backlog after Working."),
         ) + steers.mapIndexed { at, words ->
-            mapOf("id" to "s1:${8 + at}", "kind" to "sent", "at" to start + (8 + at) * 20_000, "from" to "captain", "text" to words, "queued" to false, "via" to "crewmate-tab")
+            mapOf("id" to "s1:${8 + at}", "kind" to "sent", "at" to start + (8 + at) * 20_000, "from" to "person", "text" to words, "queued" to false, "via" to "helper-tab")
         }
         return StandInComputer.json(mapOf("taskId" to task, "earlier" to 0, "revision" to "s1.jsonl:${lines.size}|s0:0|r0|i0|open", "lines" to lines))
     }
@@ -690,14 +690,14 @@ class PhoneScreensTest : PhoneScreenFixture() {
 
     /** Activity keeps only the focused project's lines, as the kit's recorded `kept` reading names them. */
     @Test fun theProjectFilterNarrowsActivityToItsLines() {
-        val focused = projectFocus["kept"].list.single { it["focus"].text == "p-inf" }
+        val focused = projectFocus["kept"].list.single { it["focus"].text == "p-gm" }
         val dropped = projectFocus["kept"].list.single { it["focus"].text == null }["lines"].list.map { it.text!! } -
             focused["lines"].list.map { it.text!! }.toSet()
         inReach(StandInComputer(mapOf(PhoneRequest.`board`.raw to projectFocus["board"]!!, PhoneContract.feed to projectFocus["lines"]!!)))
         compose.onNodeWithTag("tab-activity").performClick()
         compose.onNodeWithText(dropped.first()).assertIsDisplayed()
         compose.onNodeWithTag("project-filter").performClick()
-        compose.onNodeWithTag("filter-p-inf").performClick()
+        compose.onNodeWithTag("filter-p-gm").performClick()
         until { compose.onAllNodesWithTag("focus-row").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText(focused["lines"].list.first().text!!).assertIsDisplayed()
         compose.onNodeWithText(dropped.first()).assertDoesNotExist()
@@ -705,23 +705,23 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-11856, the iPhone's new-card notice: a card that arrives while Tasks is shown is named by the pill under the bar,
+     * The iPhone's new-card notice: a card that arrives while Tasks is shown is named by the pill under the bar,
      * a card the project focus holds back included, and the pill's tap opens Home on that card with the focus kept. The
-     * card stays only until the focus changes (docs/project-focus.md, "A card the captain points at"), so All projects
+     * card stays only until the focus changes (docs/project-focus.md, "A card the person points at"), so All projects
      * and back holds it again, as the iPhone's project-filter-cards part checks.
      */
     @Test fun aNewCardsNoticeOnTasksOpensItOnHomeUntilTheFocusChanges() {
-        val read = projectFocus["cards"].list.filter { it["id"].text == "card-1" || it["id"].text == "card-fm" }
+        val read = projectFocus["cards"].list.filter { it["id"].text == "card-1" || it["id"].text == "card-gm" }
         val held = projectFocus["cards"].list.single { it["id"].text == "card-5" }
         val computer = StandInComputer(mapOf(PhoneRequest.`board`.raw to projectFocus["board"]!!, PhoneRequest.`notifications`.raw to JsonPrimitive(true)))
         inReach(computer, cards = JsonArray(read))
         compose.onNodeWithTag("project-filter").performClick()
-        compose.onNodeWithTag("filter-p-inf").performClick()
+        compose.onNodeWithTag("filter-p-gm").performClick()
         until { compose.onAllNodesWithTag("focus-row").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("tab-tasks").performClick()
         compose.onNodeWithTag("phone-notice").assertDoesNotExist()
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(read + held))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(read + held))
         until { computer.answer(); compose.onAllNodesWithTag("phone-notice").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("phone-notice").assertTextContains("NEW CARD").assertTextContains("Relight the lamp")
         val pill = compose.onNodeWithTag("phone-notice").fetchSemanticsNode().boundsInRoot
@@ -738,19 +738,19 @@ class PhoneScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("focus-clear").performClick()
         until { compose.onAllNodesWithTag("focus-row").fetchSemanticsNodes().isEmpty() }
         compose.onNodeWithTag("project-filter").performClick()
-        compose.onNodeWithTag("filter-p-inf").performClick()
+        compose.onNodeWithTag("filter-p-gm").performClick()
         until { compose.onAllNodesWithTag("focus-row").fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodes(hasTestTag("card-title") and hasText("Relight the lamp")).assertCountEquals(0)
     }
 
     /**
-     * INF-13587: a record opened from Tasks takes the list's place with its back chevron in the band where the new-card
+     * A record opened from Tasks takes the list's place with its back chevron in the band where the new-card
      * notice floats, so a card that arrives while the record is open raises no pill over it, as the iPhone's record sheet
      * covers its pill. A tap on the chevron closes the record, and the pill then names the card over Tasks until it is
      * opened. On the emulator's 320 dp window this card's title stretches the pill over the chevron.
      */
     @Test @Config(qualifiers = "w320dp-h640dp-xhdpi") fun aCardThatArrivesOverARecordLeavesItsBackChevronUncovered() {
-        val read = projectFocus["cards"].list.filter { it["id"].text == "card-1" || it["id"].text == "card-fm" }
+        val read = projectFocus["cards"].list.filter { it["id"].text == "card-1" || it["id"].text == "card-gm" }
         val arrived = projectFocus["cards"].list.single { it["id"].text == "card-7" }
         val board = projectFocus["board"]!!
         val task = board["tasks"].list.first { it["waitingCardId"].text == null && it["parentId"].text == null }
@@ -762,7 +762,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("task-${task["id"].text}").performClick()
         compose.onNodeWithTag("task-record").assertIsDisplayed()
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(read + arrived))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(read + arrived))
         until { computer.answer(); session.notice.value?.cardId == "card-7" }
         compose.waitForIdle()
         picture("task-record-new-card")
@@ -782,14 +782,14 @@ class PhoneScreensTest : PhoneScreenFixture() {
 
     /**
      * The scene lights the project in focus and dims the rest, as the iPhone's does (docs/android.md, "The project filter
-     * ... lights that project's crew"); with All projects it lights everyone.
+     * ... lights that project's studio"); with All projects it lights everyone.
      */
     @Test fun theProjectFocusLightsItsProjectInTheScene() {
         val session = PhoneSession(mac, { StandInComputer(emptyMap()) }, scope, "1.0.0")
-        val host = CrewSceneHost(context, session)
-        var focus by mutableStateOf<String?>("p-inf")
-        compose.setContent { PhoneLook(dark = false) { CrewStage(session, host, focus, Modifier.fillMaxSize()) } }
-        until { host.painter.input?.lit == "p-inf" }
+        val host = StudioSceneHost(context, session)
+        var focus by mutableStateOf<String?>("p-gm")
+        compose.setContent { PhoneLook(dark = false) { StudioStage(session, host, focus, Modifier.fillMaxSize()) } }
+        until { host.painter.input?.lit == "p-gm" }
         compose.runOnIdle { focus = null }
         until { host.painter.input != null && host.painter.input?.lit == null }
         compose.runOnIdle { host.release() }
@@ -797,15 +797,15 @@ class PhoneScreensTest : PhoneScreenFixture() {
 
     /**
      * Over an empty Home the scene itself frosts under the top bar's tabs, settings and project filter and under the
-     * message box, while the scene keeps Full or Light and window blur is on (the captain's glass answer: frosted where
+     * message box, while the scene keeps Full or Light and window blur is on (the person's glass answer: frosted where
      * the phone keeps up); at Lean none is frosted and each draws the solid panel.
      */
     @Test @Config(shadows = [BlurOnWindows::class]) fun theSceneFrostsUnderHomesFloatingSurfacesUntilLean() {
-        lateinit var host: CrewSceneHost
+        lateinit var host: StudioSceneHost
         inReach(
             StandInComputer(mapOf(PhoneRequest.`board`.raw to projectFocus["board"]!!)),
             cards = JsonArray(emptyList()),
-            scene = { session -> CrewSceneHost(context, session).also { host = it } },
+            scene = { session -> StudioSceneHost(context, session).also { host = it } },
         )
         compose.runOnIdle { host.kept.value = SceneLevel.FULL }
         until { host.frosting == setOf("settings", "tabs", "project-filter", "message-box") }
@@ -832,7 +832,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
 
     @Test fun theMessageBoxShowsTheLastTwoRoundsAndSendsTheWords() {
         val computer = StandInComputer(mapOf(PhoneRequest.`lastTurn`.raw to conversation["lastTurn"]!!))
-        // An empty stage: over a card only the newest round shows (INF-13077).
+        // An empty stage: over a card only the newest round shows.
         inReach(computer, cards = JsonArray(emptyList()))
         compose.onNodeWithText(conversation["lastTurn"]["you"].text!!).assertIsDisplayed()
         compose.onNodeWithText(conversation["lastTurn"]["previous"]["you"].text!!).assertIsDisplayed()
@@ -856,7 +856,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     @Test fun aLongPressOnTheNewestMessageOffersEditWhoseSendReplacesIt() {
         val words = conversation["lastTurn"]["you"].text!!
         val computer = StandInComputer(mapOf(PhoneRequest.`lastTurn`.raw to freshTurn()))
-        // An empty stage: the replaced message's Reverted mark is the older round, which a card up hides (INF-13077).
+        // An empty stage: the replaced message's Reverted mark is the older round, which a card up hides.
         inReach(computer, cards = JsonArray(emptyList()), changes = listOf(PhoneContract.takeBackMessage))
         until { showing("last-turn-revert") }
         compose.onNodeWithTag("last-turn-revert").assertContentDescriptionEquals(PhoneMessages.`shellLastTurnRevert`())
@@ -948,10 +948,10 @@ class PhoneScreensTest : PhoneScreenFixture() {
     private fun closedChart(): JsonObject {
         val chart = StandInComputer.home.list.first { it["id"].text == "c-chart" }.jsonObject
         return JsonObject(chart - setOf("lifecycleId", "offerId", "currentUpdateId") + mapOf(
-            "meta" to JsonPrimitive("firstmate"),
+            "meta" to JsonPrimitive("gm"),
             "ending" to PhoneJson.obj(
                 "how" to JsonPrimitive("chose"), "at" to JsonPrimitive(1_797_199_000_000), "actionId" to JsonPrimitive("publish"),
-                "label" to JsonPrimitive("Publish the chart"), "by" to JsonPrimitive("captain"),
+                "label" to JsonPrimitive("Publish the chart"), "by" to JsonPrimitive("person"),
             ),
             "answers" to JsonArray(listOf(PhoneJson.obj(
                 "name" to JsonPrimitive(PhoneCardWords.anythingElse), "values" to JsonArray(emptyList()),
@@ -962,9 +962,9 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-11874, as on the iPhone: a closed card the computer opens again stands alone on Home, read-only, with its Past
+     * As on the iPhone: a closed card the computer opens again stands alone on Home, read-only, with its Past
      * mark, how it ended and the words its choice carried, and a message sent beside it names it as `pastCardId`. Hide
-     * gives the stage back, and the next message names no card. Once hidden it stays hidden (INF-13694): neither a window
+     * gives the stage back, and the next message names no card. Once hidden it stays hidden: neither a window
      * made again nor one opened after the last was closed shows it, as the iPhone's `languages` part goes on past it.
      */
     @Test fun aClosedCardOpenedAgainStandsAloneOnHomeAsAPastCard() {
@@ -973,7 +973,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         val window = StateRestorationTester(compose)
         inReach(computer, cards = JsonArray(StandInComputer.home.list.filter { it["id"].text != "c-chart" }), restoration = window, windows = { opened })
         compose.onNodeWithTag("card-c-buoys").assertIsDisplayed()
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:event", "payload" to mapOf("type" to "past_card_shown", "cardId" to "c-chart"))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:event", "payload" to mapOf("type" to "past_card_shown", "cardId" to "c-chart"))
         until { computer.answer(); compose.onAllNodesWithTag("card-c-chart").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("card-c-buoys").assertDoesNotExist()
         compose.onNodeWithTag("card-kind").assertTextEquals("Past")
@@ -999,7 +999,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         val beside = send()
         assertEquals("c-chart", beside["args"].list[0]["pastCardId"].text)
         // A message holds Send until its turn is answered; the computer refuses this one, which puts its words back.
-        computer.frame("t" to "result", "id" to beside["id"].whole, "ok" to false, "error" to "The first mate is restarting")
+        computer.frame("t" to "result", "id" to beside["id"].whole, "ok" to false, "error" to "The GM is restarting")
         until { compose.onNodeWithTag("message-input").fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text == words }
         compose.onNodeWithTag("card-aside").assertContentDescriptionEquals("Hide").performClick()
         until { compose.onAllNodesWithTag("card-c-buoys").fetchSemanticsNodes().isNotEmpty() }
@@ -1016,7 +1016,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-13695, as the iPhone returns to it (`PhoneJourney+CardsMerge.swift`): a past card covers the card being read, and
+     * As the iPhone returns to it (`PhoneJourney+CardsMerge.swift`): a past card covers the card being read, and
      * hiding it turns the row back to that card. The card being read slid into the place of the card put aside before it.
      */
     @Test fun hidingAPastCardTurnsBackToTheCardItCovered() {
@@ -1031,7 +1031,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         until { place() == "2 of 3" }
         compose.onAllNodes(hasTestTag("card-aside") and hasAnyAncestor(hasTestTag("card-c-buoys"))).onFirst().performClick()
         until { compose.onAllNodesWithTag("card-c-buoys").fetchSemanticsNodes().isEmpty() && place() == "2 of 2" }
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:event", "payload" to mapOf("type" to "past_card_shown", "cardId" to "c-chart"))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:event", "payload" to mapOf("type" to "past_card_shown", "cardId" to "c-chart"))
         until { computer.answer(); compose.onAllNodesWithTag("card-c-chart").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("card-aside").assertContentDescriptionEquals("Hide").performClick()
         until { compose.onAllNodesWithTag("card-c-chart").fetchSemanticsNodes().isEmpty() && place() != null }
@@ -1041,7 +1041,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-11895, as the iPhone's talk-compose part takes a paste: a picture copied to the clipboard pastes into the
+     * As the iPhone's talk-compose part takes a paste: a picture copied to the clipboard pastes into the
      * message box as one more photo, the words already typed stay as they are, and the message carries both.
      */
     @Test fun aCopiedPicturePastesIntoTheMessageBoxAsAPhoto() {
@@ -1063,21 +1063,21 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-10381's part 3, a paste as the message box takes one (INF-11895): a picture copied to the clipboard pastes into a
-     * task's steer, on its record's Crewmate tab, as one more photo, and the words already typed stay as they are.
+     * A paste as the message box takes one: a picture copied to the clipboard pastes into a
+     * task's steer, on its record's Helper tab, as one more photo, and the words already typed stay as they are.
      */
     @Test fun aCopiedPicturePastesIntoASteerAsAPhoto() {
         val board = reading("several projects")["board"]!!
         val task = board["tasks"].list.first { it["activity"].text == "running" && it["waitingCardId"].text == null }
         val id = task["id"].text!!
         val computer = StandInComputer(mapOf(
-            PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task, PhoneRequest.`crew`.raw to crewmateSession(id, emptyList()),
+            PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task, PhoneRequest.`studio`.raw to helperSession(id, emptyList()),
         ))
         inReach(computer)
         compose.onNodeWithTag("tab-tasks").performClick()
         compose.onNodeWithTag("tasks-list").performScrollToNode(hasTestTag("task-$id"))
         compose.onNodeWithTag("task-$id").performClick()
-        compose.onNodeWithTag("record-tab-crewmate").performClick()
+        compose.onNodeWithTag("record-tab-helper").performClick()
         until { computer.answer(); compose.onAllNodesWithTag("steer-box").fetchSemanticsNodes().isNotEmpty() }
         copyAScreenshot()
         compose.onNodeWithTag("steer-box").performTextInput("Count these first.")
@@ -1087,7 +1087,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-13079, as the iPhone's record shows a card (`PhoneTaskRecord.show`): a closed card's row on a task's record reads
+     * As the iPhone's record shows a card (`PhoneTaskRecord.show`): a closed card's row on a task's record reads
      * the card again and opens it on Home as a past card, which a message sent beside it names as `pastCardId`. The Files
      * tab's link to that card opens it the same way, as the iPhone's does, once Hide let it go.
      */
@@ -1146,15 +1146,15 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-11857: a card the captain answered stands as a round in the message area, as on the iPhone (INF-6366), drawn as
-     * INF-8555's plan draws a card round: clear of the first mate's 24dp logo column, the answer at the row's end within
+     * A card the person answered stands as a round in the message area, as on the iPhone, drawn as
+     * a plan draws a card round: clear of the GM's 24dp logo column, the answer at the row's end within
      * 55% of the row, 8dp after the card's name.
      */
-    @Test fun aCardTheCaptainAnsweredShowsAsARoundInTheMessageArea() {
+    @Test fun aCardThePersonAnsweredShowsAsARoundInTheMessageArea() {
         val computer = StandInComputer(mapOf(
             PhoneRequest.`lastTurn`.raw to conversation["lastTurn"]!!, PhoneRequest.`conversation`.raw to conversation["pages"].list[0],
         ))
-        // An empty stage: over a card only the newest round shows (INF-13077).
+        // An empty stage: over a card only the newest round shows.
         inReach(computer, cards = JsonArray(emptyList()))
         until { computer.answer(); compose.onAllNodesWithTag("last-turn-older-card", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("last-turn-older").assertTextContains("Usage this week")
@@ -1192,7 +1192,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-13077, the iPhone's rule (`MessageComposer.lastTurn`; docs/ios.md, "Talk and tasks"): while a card is up the
+     * The iPhone's rule (`MessageComposer.lastTurn`; docs/ios.md, "Talk and tasks"): while a card is up the
      * message area shows only the newest round, and once the stage empties the older round shows again. Data: the
      * conversation page whose older round is the answered card Usage this week, Home's fixture cards, then a cards push
      * that empties the stage.
@@ -1208,7 +1208,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("last-turn-you", useUnmergedTree = true).assertTextEquals(conversation["lastTurn"]["you"].text!!)
         compose.onNodeWithTag("last-turn-older").assertDoesNotExist()
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(emptyList()))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(emptyList()))
         until {
             computer.answer(JsonArray(emptyList()))
             compose.onAllNodesWithTag("last-turn-older-card", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
@@ -1237,7 +1237,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-13581, as the iPhone's tile does (`MessageComposer.openCard`; docs/ios.md, "Talk and tasks"): a tile in the
+     * As the iPhone's tile does (`MessageComposer.openCard`; docs/ios.md, "Talk and tasks"): a tile in the
      * Conversation's Cards view opens its card on Home, an answered card read again first so it stands alone as a past
      * card, and once that card leaves Home the Conversation comes back on Cards, the view it was left on. Data: the
      * recorded first conversation page, its answered round naming the fixture's chart card, which the computer keeps as it
@@ -1309,7 +1309,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-11898: a message that sent only a picture reads the same picture words on the strip as in its Conversation
+     * A message that sent only a picture reads the same picture words on the strip as in its Conversation
      * bubble, as on the iPhone (`PhoneJourney+TalkCompose`, `verifyLongReplyReading`). The rounds are the journeys' own
      * reply-reading fixture as the core reads it back; its picture keeps no copy, so the Conversation draws the bubble and
      * no picture row. "A picture" is the catalog's English `phoneComposerPictureOnly`.
@@ -1332,9 +1332,9 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-13078: a card the captain answers while the Conversation is open shows there, as on the iPhone, whose sheet
+     * A card the person answers while the Conversation is open shows there, as on the iPhone, whose sheet
      * reads again each time the message area takes a newest page unlike the one it showed. The computer answers each
-     * read with the recording's own readings on each side of the captain's Got it on a note: the strip's two rounds for
+     * read with the recording's own readings on each side of the person's Got it on a note: the strip's two rounds for
      * the message area's read, the page of 30 for the sheet's.
      */
     @Test fun aCardAnsweredWhileTheConversationIsOpenShowsThere() {
@@ -1366,8 +1366,8 @@ class PhoneScreensTest : PhoneScreenFixture() {
         val press = after["page"]["rounds"].list.first()["id"].text
         compose.onNodeWithTag("conversation-round-$press").assertDoesNotExist()
 
-        // The captain presses Got it on the computer: the note leaves the cards, and the message area reads its page.
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to after["cards"])
+        // The person presses Got it on the computer: the note leaves the cards, and the message area reads its page.
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to after["cards"])
         until { answerReads(after); compose.onAllNodesWithTag("conversation-round-$press").fetchSemanticsNodes().isNotEmpty() }
         val inRound = hasAnyAncestor(hasTestTag("conversation-round-$press"))
         compose.onNode(hasText("Usage this week") and inRound).assertIsDisplayed()
@@ -1394,13 +1394,13 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-11900, docs/android.md's keyboard table: Ctrl+Shift+] shows the next card on Home's stage and Ctrl+Shift+[ the
+     * Docs/android.md's keyboard table: Ctrl+Shift+] shows the next card on Home's stage and Ctrl+Shift+[ the
      * previous one, going round past either end as the desktop's ⇧⌘] and ⇧⌘[ do (docs/keyboard.md); Meta works in place
      * of Ctrl, and a held chord turns one card, as the desktop's never repeat. The chords come through the window, as a
      * hardware keyboard's do.
      */
     @Test fun ctrlShiftBracketsPageHomesStageRoundEitherEnd() {
-        val three = listOf("card-1", "card-5", "card-fm").map { id -> projectFocus["cards"].list.single { it["id"].text == id } }
+        val three = listOf("card-1", "card-5", "card-gm").map { id -> projectFocus["cards"].list.single { it["id"].text == id } }
         inReach(StandInComputer(), cards = JsonArray(three))
         val window = (compose as androidx.compose.ui.test.junit4.AndroidComposeTestRule<*, *>).activity.window.decorView
         val ctrl = android.view.KeyEvent.META_CTRL_ON or android.view.KeyEvent.META_CTRL_LEFT_ON
@@ -1429,7 +1429,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /*
-     * INF-13064: on a wide window, a message sent from Home while a task's record shows in the sidebar names the task the
+     * On a wide window, a message sent from Home while a task's record shows in the sidebar names the task the
      * record shows as `taskId`, and no card, as the iPhone's `testMessageContextFollowsTheShownEntry` reads its message
      * context; once the record closes, the card on Home is named again. Each test sends once: the box holds its next
      * message until the computer's last turn moves past the first.
@@ -1481,7 +1481,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /*
-     * The approved plan's pictures (INF-10335): each new screen in dark, Arabic, 200% text and a wide tablet beside the
+     * The approved plan's pictures: each new screen in dark, Arabic, 200% text and a wide tablet beside the
      * light compact pictures above. Each walk asserts the view it pictures is on screen, so a look that loses the view,
      * such as a wide window without the sidebar's tabs, fails rather than picturing something else.
      */
@@ -1515,11 +1515,11 @@ class PhoneScreensTest : PhoneScreenFixture() {
 
     /** Activity narrowed to one project by the filter. */
     private fun pictureActivity(look: String, dark: Boolean = false) {
-        val focused = projectFocus["kept"].list.single { it["focus"].text == "p-inf" }
+        val focused = projectFocus["kept"].list.single { it["focus"].text == "p-gm" }
         inReach(StandInComputer(mapOf(PhoneRequest.`board`.raw to projectFocus["board"]!!, PhoneContract.feed to projectFocus["lines"]!!)), dark = dark)
         openSide("tab-activity")
         compose.onNodeWithTag("project-filter").performClick()
-        compose.onNodeWithTag("filter-p-inf").performClick()
+        compose.onNodeWithTag("filter-p-gm").performClick()
         until { compose.onAllNodesWithTag("focus-row").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText(focused["lines"].list.first().text!!).assertIsDisplayed()
         picture("activity-focused-$look")
@@ -1539,7 +1539,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         until { computer.answer(); session.stripRounds.value.getOrNull(1)?.card != null }
         compose.onNodeWithText(conversation["lastTurn"]["you"].text!!).assertIsDisplayed()
         picture("home-message-box-$look")
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(emptyList()))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(emptyList()))
         until {
             computer.answer(JsonArray(emptyList()))
             compose.onAllNodesWithTag("last-turn-older-card", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()

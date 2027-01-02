@@ -26,7 +26,7 @@ export async function initRepository(
  * make again in `format`; refuses one that holds more. Git fixes a
  * repository's format when it is made and fetches only between
  * repositories of one format, so a repository here in the other format can
- * never take the home's commits it is kept for (docs/helper.md, "Its
+ * never take the home's commits it is kept for (docs/work-mode.md, "Its
  * working copies"). What it holds is every ref, each passed to `own`, every
  * working copy of it beside its own checkout, and an edit in that checkout
  * once it has a commit: before its first commit, a checkout holds only

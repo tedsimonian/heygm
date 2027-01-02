@@ -35,8 +35,8 @@ import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 
 /**
- * The phone's microphone and loudspeaker for a call with the first mate (docs/live-voice.md, "From a phone"), opened as a
- * voice call, so the phone's own echo canceller keeps the first mate's voice on the loudspeaker out of the microphone.
+ * The phone's microphone and loudspeaker for a call with the GM (docs/live-voice.md, "From a phone"), opened as a
+ * voice call, so the phone's own echo canceller keeps the GM's voice on the loudspeaker out of the microphone.
  * Opening and closing take a moment, so both run on one thread off the main one, in the order they were asked.
  */
 class PhoneCallSound(context: Context, private val ask: suspend () -> Boolean) : PhoneCallAudio {
@@ -112,7 +112,7 @@ private class OpenSound(
     @Volatile var level = 0.0; private set
     @Volatile private var over = false
     private val queue = LinkedBlockingQueue<ByteArray>()
-    /** Counts the cuts, so a piece half played when the captain talks over it stops there. */
+    /** Counts the cuts, so a piece half played when the person talks over it stops there. */
     @Volatile private var cuts = 0
     /** Both are made on the opening thread, and a hang-up may stop them from the main one before they are open. */
     @Volatile private var record: AudioRecord? = null
@@ -251,7 +251,7 @@ private class OpenSound(
     }
 
     /**
-     * The captain's headset while one is connected, else the loudspeaker: a call with the first mate is held at arm's length.
+     * The person's headset while one is connected, else the loudspeaker: a call with the GM is held at arm's length.
      * Says where the voice plays then, on the main thread.
      */
     @Synchronized private fun route() {

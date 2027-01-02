@@ -4,7 +4,7 @@ import { STANDBY_TAKE_OVER_CHANGE, streamIdSchema } from "./standby";
 
 /**
  * Copies that reach each other (docs/devices.md, "Copies that reach each
- * other"): every computer that keeps a copy of the first mate's record
+ * other"): every computer that keeps a copy of the GM's record
  * listens on its own key for the other copies, and dials them at the
  * addresses each told the home, which the record carries. Two copies keep
  * one link, opened by whichever side can dial, that asks both ways and
@@ -50,24 +50,24 @@ export const copyLinkFrameSchema = z.discriminatedUnion("t", [
 ]);
 export type CopyLinkFrame = z.infer<typeof copyLinkFrameSchema>;
 
-export const COPY_WHERE_ORDER = "inf:copy:where";
-export const COPY_FILES_ORDER = "inf:copy:files";
-export const COPY_PIECE_ORDER = "inf:copy:piece";
+export const COPY_WHERE_ORDER = "gm:copy:where";
+export const COPY_FILES_ORDER = "gm:copy:files";
+export const COPY_PIECE_ORDER = "gm:copy:piece";
 
 /** The orders that bring in a newer copy, which a copy offers when its link hello lists this change. */
 export const COPY_GATHER_CHANGE = STANDBY_TAKE_OVER_CHANGE;
 
-/** How many files one page of `inf:copy:files` names: each line is under 1,200 characters, within a frame. */
+/** How many files one page of `gm:copy:files` names: each line is under 1,200 characters, within a frame. */
 export const COPY_FILES_PAGE = 40;
 
-/** The most one `inf:copy:piece` carries: as base64, well within a frame. */
+/** The most one `gm:copy:piece` carries: as base64, well within a frame. */
 export const COPY_PIECE_BYTES = 36 * 1024;
 
 /** The orders one copy asks another over their link. */
 export const copyOrders = {
   /**
-   * Where its copy stands, as `inf:standby:hello` says it, and the home
-   * number it heard last (docs/devices.md, "Moving the first mate"), so a
+   * Where its copy stands, as `gm:standby:hello` says it, and the home
+   * number it heard last (docs/devices.md, "Moving the GM"), so a
    * computer about to take over can tell the newest copy and a home that
    * moved since.
    */
@@ -135,7 +135,7 @@ export const copyPeerSchema = z.object({
 });
 export type CopyPeer = z.infer<typeof copyPeerSchema>;
 
-export const STANDBY_PEERS_ORDER = "inf:standby:peers";
+export const STANDBY_PEERS_ORDER = "gm:standby:peers";
 
 /** What a home asks a computer that keeps a copy about the other copies (`standby-peers`). */
 export const standbyPeersOrders = {

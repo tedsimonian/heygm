@@ -28,22 +28,22 @@ export function aroundSlot(worded: string): [string, string] {
   return at < 0 ? [worded, ""] : [worded.slice(0, at), worded.slice(at + SLOT.length)];
 }
 
-/** A collection's name: the project's, or Private for the captain's own. */
+/** A collection's name: the project's, or Private for the person's own. */
 export function collectionName(collection: Pick<PanelKnowledgeCollection, "name" | "private">) {
   return collection.private ? m.knowledgePanelPrivateCollection() : collection.name;
 }
 
 /**
- * The captain scope's name, First mate only (INF-1217): it applies in every
- * project, and only the first mate reads it, never a crewmate. The first
- * mate's own list names it the same in English (`CAPTAIN_SCOPE_NAME`).
+ * The person scope's name, GM only: it applies in every
+ * project, and only the GM reads it, never a helper. The
+ * GM's own list names it the same in English (`PERSON_SCOPE_NAME`).
  */
 export function directionsEverywhere(): string {
   return m.knowledgePanelDirectionsEverywhere();
 }
 
 /**
- * The scope every crewmate in every project reads, Everywhere (#395); the
+ * The scope every helper in every project reads, Everywhere (#395); the
  * core keeps it as `everywhere` (`EVERYWHERE_SCOPE`) and names it the same in
  * English (`EVERYWHERE_SCOPE_NAME`).
  */
@@ -52,11 +52,11 @@ export const EVERYWHERE = "everywhere";
 /**
  * Who a direction is for, in the window's language: a reserved scope from
  * the catalog, since the core's `scopeName` for it is the English name the
- * first mate reads, and a project's own name otherwise.
+ * GM reads, and a project's own name otherwise.
  */
 export function directionScopeName(row: { scope: string; scopeName: string }): string {
   if (row.scope === EVERYWHERE) return m.knowledgePanelScopeEverywhere();
-  return row.scope === "captain" ? directionsEverywhere() : row.scopeName;
+  return row.scope === "person" ? directionsEverywhere() : row.scopeName;
 }
 
 /** The collapsed panel’s source words for the journey. */
@@ -94,23 +94,23 @@ export function collectionSize(counts: {
 }
 
 export function directionOrigin(origin: string): string {
-  if (origin === "captain-turn") return m.knowledgePanelOriginYourWords();
-  if (origin.startsWith("crewmate-report:"))
-    return m.knowledgePanelOriginCrewmateReport({ key: origin.slice("crewmate-report:".length) });
+  if (origin === "person-turn") return m.knowledgePanelOriginYourWords();
+  if (origin.startsWith("helper-report:"))
+    return m.knowledgePanelOriginHelperReport({ key: origin.slice("helper-report:".length) });
   return m.knowledgePanelOriginAgent();
 }
 
 /**
- * Where the captain's own words for a direction's revision were heard, or
+ * Where the person's own words for a direction's revision were heard, or
  * that they were not, so the revision approves nothing on its own
- * (docs/knowledge.md, "Heard from the captain").
+ * (docs/knowledge.md, "Heard from the person").
  */
 export function directionHeard(heard: PanelKnowledgeDirectionHeard | undefined): string {
   if (!heard) return m.knowledgePanelNotHeard();
   if (heard.from === "turn") return m.knowledgePanelHeardTurn();
   if (heard.from === "card")
     return m.knowledgePanelHeardCard({ title: heard.title ?? heard.card ?? "" });
-  if (heard.from === "crewmate-tab") return m.knowledgePanelHeardTab({ task: heard.task ?? "" });
+  if (heard.from === "helper-tab") return m.knowledgePanelHeardTab({ task: heard.task ?? "" });
   if (heard.from === "standing") return m.knowledgePanelHeardStanding({ task: heard.task ?? "" });
   return m.knowledgePanelHeardWindow();
 }
@@ -136,7 +136,7 @@ export const STANDING_WORDS: Readonly<Record<PanelKnowledgeStanding, string>> = 
   },
 };
 
-/** A standing that asks the captain to look again: drawn in the warn color. */
+/** A standing that asks the person to look again: drawn in the warn color. */
 export function standingWarns(standing: PanelKnowledgeStanding): boolean {
   return standing === "recheck" || standing === "differing";
 }
@@ -260,7 +260,7 @@ export function relationLine(relation: {
     : m.knowledgePanelRelationDuplicatedBy();
 }
 
-/** A date and time in the captain's own words and time zone, in the locale the frame's document names. */
+/** A date and time in the person's own words and time zone, in the locale the frame's document names. */
 export function whenOf(at: number): string {
   return new Date(at).toLocaleString(frameLocale(), {
     month: "short",
@@ -293,9 +293,9 @@ function quoted(text: string): string {
 }
 
 /**
- * The question Ask about this starts the captain's next message with
+ * The question Ask about this starts the person's next message with
  * (docs/knowledge.md, "Ask about this"): what the selection is, its words,
- * and the id and revision Firstmate reads it by, so the message is about
+ * and the id and revision GM reads it by, so the message is about
  * exactly that record. He finishes or changes it, and only sending it asks.
  */
 export function askWords(

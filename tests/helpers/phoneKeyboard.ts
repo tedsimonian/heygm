@@ -14,7 +14,7 @@ type Registration = { pid: number; token: string; keys: Set<string>; timestamp: 
 export type PhoneKeyWitness = Omit<Registration, "keys"> & PhoneChord;
 const signature = (chord: PhoneChord) => `${[...chord.modifiers].sort().join("|")}:${chord.key}`;
 
-/** INF-355: an app-side keyCommands array is not the event router's acknowledgement. */
+/** An app-side keyCommands array is not the event router's acknowledgement. */
 export class PhoneKeyRegistrations {
   private registrations = new Map<string, Registration>();
   private listeners = new Set<() => void>();
@@ -172,10 +172,10 @@ export function phoneKeyOutcome(
 type KeyRecord = { processImagePath?: string; eventMessage?: string; timestamp?: string };
 
 /**
- * INF-5183's key witness reads the owned subscription as well as the kept log. In phone run 44860960513 the
+ * An earlier task's key witness reads the owned subscription as well as the kept log. In phone run 44860960513 the
  * subscription held backboardd's line for the open Duo's Escape 5 ms after the press, while the simulator started a
  * dozen wallpaper extensions and ten seconds of kept-log reads passed without it, so the key read as unknown. A live
- * subscription can drop a line its simulator kept (INF-1799), so the kept log is still read inside the press's own
+ * subscription can drop a line its simulator kept, so the kept log is still read inside the press's own
  * window, and the first source that names a key for the press answers. The two are never added together, since one
  * line read from both would count as two presses.
  */
@@ -229,7 +229,7 @@ export class PhoneKeyEvents {
 }
 
 /**
- * INF-6074: a phone text field's caret taken back by the system's keyboard. UIKit logs its keyboard scene line as a text
+ * A phone text field's caret taken back by the system's keyboard. UIKit logs its keyboard scene line as a text
  * field becomes the responder and asks for the keyboard; the keyboard arbiter's client in the app logs a failed
  * connection, then its order to resign that responder. In phone run 44991488174 the iPhone's task search took the caret
  * 1.6 seconds after Find a task, its keyboard took six seconds to come up on a starved simulator, and the arbiter's
@@ -298,8 +298,8 @@ export function phoneCaretOutcome(
 }
 
 /**
- * INF-6074: the caret witness reads the owned subscription first and the kept log only when the subscription holds
- * no proof, since a live subscription can drop a line its simulator kept (INF-1799). The journey asks only after its
+ * The caret witness reads the owned subscription first and the kept log only when the subscription holds
+ * no proof, since a live subscription can drop a line its simulator kept. The journey asks only after its
  * check missed the field, so every line it needs was logged before the question.
  */
 export class PhoneCaretChanges {
@@ -338,7 +338,7 @@ export class PhoneCaretChanges {
 }
 
 /**
- * INF-1477 (the captain's choice "Allow a proven second tap"): XCTest gives each synthesized tap a virtual
+ * An earlier task (the person's choice "Allow a proven second tap"): XCTest gives each synthesized tap a virtual
  * touch screen of its own. When a starved simulator's backboardd cannot read that screen's properties in
  * time, it attaches the screen as an accessory, or as a bad usage pair when it read no usage page, and
  * ignores its touches, and XCTest confirms the tap after five seconds with no error. backboardd's own lines
@@ -347,7 +347,7 @@ export class PhoneCaretChanges {
  * ignoring its touches. Anything else, an accessory screen or a bad usage pair alone included, is not
  * proof and reads as unknown. iOS 27.0 reads every XCTest screen as an accessory and still delivers its
  * touches, naming the screen on each contact line, as the Mac mini's iPad join part showed on Xcode 27.1.
- * INF-1109 / INF-1801: duplicate registration can instead lose a tap's lift. Its initial screen is then
+ * Duplicate registration can instead lose a tap's lift. Its initial screen is then
  * insufficient: only that sender's disappearance with a still-touching contact proves the tap unfinished.
  * Registration warnings suspend a delivery verdict, but never by themselves permit another tap.
  */
@@ -485,7 +485,7 @@ export class PhoneTouchOutcomes {
       const wall = setTimeout(unknown, Math.max(0, until - Date.now()));
       this.listeners.add(check);
       check();
-      // INF-1109 / INF-1917: a live subscription can omit a screen its simulator kept. Read once
+      // A live subscription can omit a screen its simulator kept. Read once
       // inside the original outcome wait, alongside the live listener; a known verdict needs no read.
       const recover = this.recover;
       if (recover)
@@ -523,7 +523,7 @@ export type PhonePickerPreview =
   | { previewed: false; reason: string };
 
 /**
- * INF-1477 (the captain's choice "Allow one more photo tap"): a photo tap the iPhone delivered can still reach
+ * An earlier task (the person's choice "Allow one more photo tap"): a photo tap the iPhone delivered can still reach
  * the photo picker as a press-and-hold. In phone run 40486884004 the lift reached the picker 1.65 seconds after
  * it left the screen, so the picker opened the photo's preview and chose nothing. The picker's own context
  * menu line, logged as it handles that lift, is the proof; the runner taps the photo once more only on it.
@@ -550,8 +550,8 @@ export class PhonePickerPreviews {
     const message = record.eventMessage ?? "";
     let line = firstLine(message);
     if (!message.startsWith(PICKER_PREVIEW_LINE)) {
-      // INF-2444: in main run 41627462640's iPhone rest the narrow stream dropped this press's response, and the
-      // virtual Mac's kept log held it only as this placeholder, as it did in every other run INF-2305 traced.
+      // In main run 41627462640's iPhone rest the narrow stream dropped this press's response, and the
+      // virtual Mac's kept log held it only as this placeholder, as it did in every other run an earlier task traced.
       // The context menu category logs only while a menu animates, and no menu is open as a press begins, so its
       // first unreadable record after the press is that response. A readable record must still be the line itself.
       if (
@@ -568,7 +568,7 @@ export class PhonePickerPreviews {
     for (const notify of this.listeners) notify();
   }
 
-  /** INF-2305: the owned broad stream can retain a Photos line the narrow stream dropped.
+  /** The owned broad stream can retain a Photos line the narrow stream dropped.
    * Compact log times use the runner's local zone, as the other consumers of observePhoneLog do.
    * Decode its header only; receive remains the owner of the process, message and timestamp checks. */
   receiveLine(line: string) {
@@ -623,7 +623,7 @@ export class PhonePickerPreviews {
       );
       this.listeners.add(check);
       check();
-      // INF-2305: Photos logged the rest part's real preview, but the narrow live stream missed it.
+      // Photos logged the rest part's real preview, but the narrow live stream missed it.
       // As for touch witnesses, read the owned simulator's kept log once inside the original wait.
       // Only the same Photos line after this press can answer; no extra touch or longer wait.
       void Promise.resolve().then(async () => {
@@ -666,17 +666,17 @@ type DisplayReading = { value: string; at: number; timestamp: string; line: stri
 const ARBITER_STYLES: Record<string, "light" | "dark"> = { "1": "light", "2": "dark" };
 /**
  * The journey's display requests' budget, `displayBudget` in PhoneJourney.swift; its wall cap is waitCap's formula.
- * INF-1786: as long as that cap, so the request's load clock never ends it before the appearance witness answers.
+ * As long as that cap, so the request's load clock never ends it before the appearance witness answers.
  */
 export const PHONE_DISPLAY_REQUEST_BUDGET_MS = 600_000;
 /**
- * INF-1799: the longest the runner reads the simulator's kept log for a witness line its live stream dropped. The
+ * The longest the runner reads the simulator's kept log for a witness line its live stream dropped. The
  * read covers the minutes since one display change and takes seconds; past a minute the host is too starved to answer.
  */
 const PHONE_DISPLAY_RECOVERY_CAP_MS = 60_000;
 
 /**
- * INF-1799: when every witness of a display control that began at `start` stops waiting. Both deadlines used to cap
+ * When every witness of a display control that began at `start` stops waiting. Both deadlines used to cap
  * at 10 minutes, so on a starved host the journey's request, sent first, ended before the runner's non-fatal unknown.
  * One recovery read's worth is left for the kept log, and one for the request's way to the runner and back.
  */
@@ -688,7 +688,7 @@ export function phoneDisplayDeadline(start = Date.now()): number {
 export const PHONE_TOUCH_REQUEST_BUDGET_MS = 40_000;
 
 /**
- * INF-2076: when the witness of a tap whose outcome the runner asked for at `start` stops waiting. The witness's
+ * When the witness of a tap whose outcome the runner asked for at `start` stops waiting. The witness's
  * 30-second load budget and the runner's request both capped at 10 minutes, so on a starved host the runner's
  * request, sent first, ended before the home's unknown reached it, and the tap failed with no answer. The kept-log
  * read runs inside the wait, so only one minute is left, as for a display request, for the request's way there and back.
@@ -698,14 +698,14 @@ export function phoneTouchDeadline(start = Date.now()): number {
 }
 
 /**
- * INF-1785 (the captain's choice "Confirm each change from the simulator's log, and set it once more only when the
+ * An earlier task (the person's choice "Confirm each change from the simulator's log, and set it once more only when the
  * log proves the phone missed it"): on a starved simulator a display change the runner asks for can miss the app.
  * In phone run 40788049243 the simulator saved the largest text size and the iPhone's app read the old size a
  * millisecond later and never again; in run 40792658138 SpringBoard applied light about 250 seconds after the runner
  * asked, past the journey's wait. Each change is confirmed by its consumer's own line: SpringBoard's appearance
  * arbiter changing to the asked style, or the app reading the asked text size. The app reading another size after the
  * simulator logged the save is the proof of a miss. An appearance miss leaves no line at all, so it is never proven.
- * INF-1799: a live stream can drop a line the simulator's kept log holds, so before a witness answers unknown it
+ * A live stream can drop a line the simulator's kept log holds, so before a witness answers unknown it
  * reads `recover`, the kept log since the change.
  */
 export class PhoneDisplayChanges {
@@ -745,7 +745,7 @@ export class PhoneDisplayChanges {
 
   /**
    * Whether SpringBoard applied the appearance the runner asked for at `since`, on its own clock in milliseconds.
-   * INF-1786 (the captain's choice "Wait for SpringBoard's own line, up to the request's 8-minute limit"): in run
+   * An earlier task (the person's choice "Wait for SpringBoard's own line, up to the request's 8-minute limit"): in run
    * 40792658138 SpringBoard applied light 250 seconds after the request, so this waits until `until` alone.
    */
   appearance(
@@ -841,9 +841,9 @@ export class PhoneDisplayChanges {
 }
 
 /**
- * INF-1785: sets the text size, and once more only when the app's own read proves it missed the first save; the
+ * Sets the text size, and once more only when the app's own read proves it missed the first save; the
  * simulator posts a save to the app again even when the size is unchanged. Two proven misses fail the part.
- * INF-2052: a size the part already asked for (`asked`) is set again and answered unchanged with no witness, since
+ * A size the part already asked for (`asked`) is set again and answered unchanged with no witness, since
  * nothing changes for the app to read: on a freshly started iPad no line of such a save reached the runner, and its
  * witness waited nine minutes of the part for one.
  */
@@ -940,10 +940,10 @@ const PICKER_PREVIEW_CATEGORY = "UICMILifecycle";
  */
 const UNREADABLE_SHARED_MESSAGE = "<compose failure [shared UUID]>";
 
-/** Registration subset of INF-355's observe.sh, limited to the runner's own simulator,
- * INF-1477's touch screen attachments, touching contacts that name their screen and ignored touches,
- * INF-1109's registration warnings and unfinished-contact snapshots from the same backboardd,
- * the photo picker's press-and-hold, INF-1785's display changes, and INF-6074's caret taken back. */
+/** Registration subset of an earlier task's observe.sh, limited to the runner's own simulator,
+ * An earlier task's touch screen attachments, touching contacts that name their screen and ignored touches,
+ * an earlier task's registration warnings and unfinished-contact snapshots from the same backboardd,
+ * the photo picker's press-and-hold, an earlier task's display changes, and an earlier task's caret taken back. */
 const PHONE_KEYBOARD_LOG_PREDICATE =
   '(process == "backboardd" AND (composedMessage BEGINSWITH "new key command registrations for pid:"' +
   ` OR composedMessage BEGINSWITH "${KEY_EVENT_PREFIX}"` +
@@ -974,7 +974,7 @@ export async function observePhoneKeyboard(options: PhoneKeyboardOptions) {
   let stream = await openPhoneKeyboardStream(options, false);
   let generation = 1;
   return {
-    // INF-82's live subscription stopped supplying records across a relaunch.
+    // An earlier task's live subscription stopped supplying records across a relaunch.
     // Renew before launching, never after a timeout or an attempted chord.
     async beforeLaunch() {
       await stream.close();
@@ -996,7 +996,7 @@ export async function observePhoneKeyboard(options: PhoneKeyboardOptions) {
   };
 }
 
-/** INF-1799: the simulator's kept log of the witness lines since `since`, which holds lines a live stream dropped. */
+/** The simulator's kept log of the witness lines since `since`, which holds lines a live stream dropped. */
 function keptPhoneLog(
   options: PhoneKeyboardOptions,
   since: number,
@@ -1167,11 +1167,11 @@ async function openPhoneKeyboardStream(options: PhoneKeyboardOptions, append: bo
   return {
     wait: (pid: number, chord: PhoneChord) => registrations.wait(pid, chord),
     touch: (since: number) => touches.outcome(since),
-    // INF-5183: a key's outcome is read from this subscription and the kept log, and the kept log's read ends when
+    // A key's outcome is read from this subscription and the kept log, and the kept log's read ends when
     // the press's own window does, `deadline`, never at the kept log's own minute (`PhoneKeyEvents`).
     keyOutcome: (pid: number, since: number, until: number, deadline: number) =>
       keys.outcome(pid, since, until, deadline),
-    // INF-6074: whether the system's keyboard took back the caret a text field took since `since`.
+    // Whether the system's keyboard took back the caret a text field took since `since`.
     caret: (pid: number, since: number, deadline: number) => carets.outcome(pid, since, deadline),
     preview: (since: number) => previews.preview(since),
     previewLine: (line: string) => previews.receiveLine(line),

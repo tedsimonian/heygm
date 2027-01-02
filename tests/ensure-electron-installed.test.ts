@@ -303,7 +303,7 @@ describe(".github/actions/electron-download", () => {
     }
   });
 
-  // INF-1109's phone run 42469734595 failed on an iPad before any test ran:
+  // An earlier task's phone run 42469734595 failed on an iPad before any test ran:
   // the install's other download from GitHub's release server, dugite-native's
   // macOS git (scripts/ensure-bundled-git.ts), took a 504. These run the app's
   // own script against a stand-in for that server, and carry to the next

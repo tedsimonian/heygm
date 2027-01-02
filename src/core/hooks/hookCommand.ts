@@ -15,7 +15,7 @@ import { hostPlatform } from "../platform";
  * documented form `"$CLAUDE_PROJECT_DIR"/.claude/hooks/x.sh` too), or a
  * relative path, which Claude Code runs from the project's folder. A word
  * that names a file from the project's folder and is not kept so marks the
- * hook `unkept`, since it would run what the crewmate's working copy holds:
+ * hook `unkept`, since it would run what the helper's working copy holds:
  * one under `$CLAUDE_PROJECT_DIR`, `./` or `../` anywhere in the line, or a
  * relative path where the line names a program to run or the script a shell
  * or interpreter runs (`.claude/hooks/guard.sh`, `bash scripts/check.sh`),
@@ -46,8 +46,8 @@ function unquoted(word: string): string {
 }
 
 /**
- * A word that names a file from the project's folder, which a crewmate's
- * hook would read from its working copy, where the crewmate writes, unless
+ * A word that names a file from the project's folder, which a helper's
+ * hook would read from its working copy, where the helper writes, unless
  * a kept copy runs in its place.
  */
 function fromProject(word: string, runs: boolean): boolean {
@@ -188,7 +188,7 @@ export function hookCommandFiles(
  * when it can (docs/hooks.md, "An organization's hooks"): each program the
  * line runs, and each script a shell or interpreter it names runs, must be
  * an absolute path the administrator installed, and no word may name a
- * file from the project's folder, since the crewmate's working copy would
+ * file from the project's folder, since the helper's working copy would
  * decide what runs.
  */
 export function organizationCommandProblem(

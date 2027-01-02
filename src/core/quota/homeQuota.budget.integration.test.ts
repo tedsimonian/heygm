@@ -11,7 +11,7 @@ import { startHomeQuota } from "./homeQuota";
 
 /**
  * A spending budget on a custom connection (docs/quota.md, "A spending
- * budget"; INF-9941's plan, part 2): the home turns the period's priced
+ * budget"; a plan, part 2): the home turns the period's priced
  * spend in its usage ledger into a reading, so the connection's model joins
  * the catalog as measured and a spent budget holds the account until the
  * period ends. Missing spend is never zero.
@@ -178,7 +178,7 @@ describe("a spending budget on a custom connection", () => {
 });
 
 /**
- * The captain's answer on this change's review (INF-10023): OpenRouter and
+ * The person's answer on this change's review: OpenRouter and
  * Amazon Bedrock list each model once for all of a provider's accounts, so
  * the home measures them by budget only while every enabled account has
  * one, and a second account without a budget keeps ranking as today.

@@ -6,7 +6,7 @@ import { openInMemoryDatabase } from "../storage/db";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { Scheduler } from "./scheduler";
 
-// Outside report (issue #224, reproduced by INF-8509): an hourly rule turned
+// Outside report (issue #224, reproduced by an earlier task): an hourly rule turned
 // on at 12:00 and opened in Settings at 12:45 with When untouched showed
 // 13:00 as its next run in the header but 13:45, 14:45, 15:45 in Setup's
 // When caption and Preview. Setup asks the preview with the untouched

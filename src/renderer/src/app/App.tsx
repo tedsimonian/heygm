@@ -29,7 +29,7 @@ import { cardReadyForCommands, cardStage } from "./cardStage";
 import { followDictationKey } from "./dictationKey";
 import { focusLanding } from "./focusLanding";
 import { guardLostFocus } from "./focusRecovery";
-import { HomeMate } from "./HomeMate";
+import { HomeGm } from "./HomeGm";
 import { HomePrompt } from "./HomePrompt";
 import { HomeScreen } from "./HomeScreen";
 import { guardHeldPresses } from "./heldKeys";
@@ -88,8 +88,8 @@ export function App() {
   // Under the notice of a command that stopped, nothing in the window is reached.
   const stopped = useShellStore((s) => s.thisMac?.role === "home" && Boolean(s.thisMac.command));
   const backButtonRef = useRef<HTMLButtonElement>(null);
-  // The captain's layout (hidden panels, moved panels) is applied here,
-  // over every registered panel, so a change the Firstmate writes lands on
+  // The person's layout (hidden panels, moved panels) is applied here,
+  // over every registered panel, so a change the GM writes lands on
   // the rails the moment the core pushes it (talk-to-personalize Step 1).
   const contributed = useContributions(pluginHost.sidePanels);
   const layout = useRailLayout();
@@ -294,7 +294,7 @@ export function App() {
   useEffect(() => {
     if (ready) void readGames();
   }, [ready]);
-  // A window whose Can control is off shows none of the first mate's
+  // A window whose Can control is off shows none of the GM's
   // board, cached cards included, only the note saying why
   // (docs/view.md, "A computer that cannot control").
   const controlOff = useShellStore(
@@ -319,7 +319,7 @@ export function App() {
   // show on Home only; Settings keeps its own centred composition, with the
   // rails folded away out of reach and their pages kept (`away`). The
   // activity feed is a panel on the left rail (phase 2, the built-in
-  // plugin) - FYI lives in the feed (captain refinement 4a),
+  // plugin) - FYI lives in the feed (person refinement 4a),
   // and the feed shows whenever it has lines, so an answered turn with zero
   // cards still leaves its trace there.
   return (
@@ -344,7 +344,7 @@ export function App() {
       <SharePanelHost />
       <LinkInputPanelHost />
       <Words />
-      {home && start === "no" && <HomeMate />}
+      {home && start === "no" && <HomeGm />}
       <div
         data-rail-row=""
         style={{
@@ -366,7 +366,7 @@ export function App() {
             flex: 1,
             minWidth: 0,
             // Stage-relative sizes (cqw) for anything that must not assume
-            // the stage is the window. Clicks pass through to the mate
+            // the stage is the window. Clicks pass through to the gm
             // behind; cards and Settings opt back in.
             containerType: "inline-size",
             pointerEvents: home ? "none" : "auto",
@@ -386,13 +386,13 @@ export function App() {
           <SidePlace panels={everyPanel(contributed, layout)} theme={theme} away={away} />
         )}
       </div>
-      {/* The panels crewmates are building, out of sight (docs/personal-panels.md, "Built apart"). */}
+      {/* The panels helpers are building, out of sight (docs/personal-panels.md, "Built apart"). */}
       {!controlOff && <PanelDrafts />}
       {board && start === "no" && <HomePrompt focusHandled={focusHandled} />}
       {board && <PanelRemoveBar />}
       {/* Above the rails, the cards and the input: a Tasks row's summary, or a
           task key's - in Settings too, where its keys rest the same way. */}
-      {/* Crewmate summaries use this level only when the rails leave no clear place. */}
+      {/* Helper summaries use this level only when the rails leave no clear place. */}
       <div data-summary-overlay-root="" />
       <PeekSummary />
       {/* Why changes are off on the Mac this one controls (docs/view.md). */}
@@ -403,7 +403,7 @@ export function App() {
       <KeyReminder />
       {/* The keys that may finish a two-key shortcut, home or Settings, under search. */}
       <NextKeysHint />
-      {/* A file a panel's server kept, over the window on the captain's press in that panel. */}
+      {/* A file a panel's server kept, over the window on the person's press in that panel. */}
       {!controlOff && <PanelFileViewer />}
       {/* Over everything, home or Settings: the window's commands by name. */}
       <CommandSearch />

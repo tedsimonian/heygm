@@ -1,5 +1,5 @@
 /**
- * Coverage of named files (INF-2625's plan; docs/testing.md, "Measuring
+ * Coverage of named files (a plan; docs/testing.md, "Measuring
  * coverage"). Before a piece of the restructure moves a file, it measures
  * which of the file's lines and branches the tests reach, on untouched main,
  * so its guardrail tests cover what the tests do not. This runs Vitest with

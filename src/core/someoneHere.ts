@@ -1,12 +1,12 @@
 import type { BrowserViewer } from "./browser/browserViews";
 
-/** What one window in a program of its own last said (`inf:window:front`, `inf:window:someone-here`). */
+/** What one window in a program of its own last said (`gm:window:front`, `gm:window:someone-here`). */
 type Word = { front?: boolean; here?: boolean };
 
 /**
- * Whether someone is at a computer that shows this first mate
+ * Whether someone is at a computer that shows this GM
  * (docs/phone-push.md, "When the computer sends"): a window in a program of
- * its own says so on its own connection, the first mate's own program says
+ * its own says so on its own connection, the GM's own program says
  * so where it runs a window, and a window from before the change says only
  * that it is in front, which counts while it says it. Each connection's word
  * is kept until it drops, so a window closed or ended never holds the phone.
@@ -19,17 +19,17 @@ export class SomeoneHere {
   private was = false;
   private readonly leaving = new Set<() => void>();
 
-  /** An older window's `inf:window:front`. */
+  /** An older window's `gm:window:front`. */
   front(window: BrowserViewer, inFront: boolean): void {
     this.say(window, { front: inFront });
   }
 
-  /** A window's `inf:window:someone-here`, which outranks its front from then on. */
+  /** A window's `gm:window:someone-here`, which outranks its front from then on. */
   here(window: BrowserViewer, here: boolean): void {
     this.say(window, { here });
   }
 
-  /** The first mate's own program read its computer (src/main/attendance.ts). */
+  /** The GM's own program read its computer (src/main/attendance.ts). */
   own(here: boolean): void {
     this.ownWord = here;
     this.changed();

@@ -24,7 +24,7 @@ export function writeRules(
   if (Object.keys(actions).length) all[ref] = actions;
   else delete all[ref];
   store.writeApprovals(all);
-  // Any change of the rule or the switch ends Allow for the rest of this task (INF-2993).
+  // Any change of the rule or the switch ends Allow for the rest of this task.
   const marks = store.ruleMarks();
   marks[ref] = { ...(marks[ref] ?? {}) };
   for (const spec of specs) marks[ref][spec.name] = randomUUID();

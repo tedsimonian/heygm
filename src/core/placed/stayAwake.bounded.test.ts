@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 import { AwakeHold, type AwakePort } from "./stayAwake";
 
 /**
- * Formal verification, bounded check (INF-14680, from INF-14670's approved
+ * Formal verification, bounded check (from an earlier task's approved
  * plan): the hold is on exactly while allowed work runs on the computer.
  * Allowed means the computer offers a way to hold, the app has not quit, and
  * the rule keeps it awake on the power it reads now: keep says yes, sleep
- * says no, and usual says yes only plugged in (the captain's chosen default).
+ * says no, and usual says yes only plugged in (the person's chosen default).
  *
  * Every sequence of up to 5 events, from the list below, runs on the real
  * `AwakeHold` with a stand-in system, after every step comparing the number of

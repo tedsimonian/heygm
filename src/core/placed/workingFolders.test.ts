@@ -5,7 +5,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { folderOwners, under, workingFoldersFromLsof } from "./workingFolders";
 
 /**
- * INF-4072 finding 3: a program counts against the task whose folders it works in.
+ * A program counts against the task whose folders it works in.
  * The listing's shape is this Mac's `lsof -a -d cwd -u <uid> -F pn`.
  */
 describe("a program's working folder names its task", () => {
@@ -46,7 +46,7 @@ describe("a program's working folder names its task", () => {
 
 describe("a Windows folder holds a path", () => {
   it("whatever case Windows names either in, and never a neighbour that only starts the same", () => {
-    // Windows names one folder in more than one case (INF-4253): a program's
+    // Windows names one folder in more than one case: a program's
     // working folder reads as the shell wrote it, the task's as the app did.
     const task = ["C:\\Users\\kun\\AppData\\Roaming\\heygm\\work\\worktrees\\858b7095"];
     expect(

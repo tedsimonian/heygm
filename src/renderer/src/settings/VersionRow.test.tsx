@@ -39,7 +39,7 @@ const SHOWN: ReleaseNotesView = {
 };
 
 describe("the Version row", () => {
-  // INF-3808: the row said "Reading the version…" for as long as the notes read went
+  // The row said "Reading the version…" for as long as the notes read went
   // unanswered; the update status already carries the version running.
   it("names the version running from the update status while the notes are unread", () => {
     const reading = text(renderToStaticMarkup(<VersionRowView releaseNotes={null} />));

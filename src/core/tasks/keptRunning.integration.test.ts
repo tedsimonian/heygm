@@ -11,8 +11,8 @@ import { KeptRunning, keptRoots, runKeptJobHere } from "./keptRunning";
 vi.setConfig({ testTimeout: 10_000 });
 
 /**
- * Kept running (docs/leftover-programs.md, "Kept running"), the captain's
- * approved plan on INF-4381, piece 2: "Check runs the check; Remove asks
+ * Kept running (docs/leftover-programs.md, "Kept running"), the person's
+ * approved plan on an earlier task: "Check runs the check; Remove asks
  * once, then runs the remove on that computer and keeps a failure." Each
  * case records a job the way a merged close does (`KeptJobs.record`), with
  * a kept folder holding the job's own file, and runs the job's real check
@@ -38,10 +38,10 @@ function keptJob(options: { remove?: string; computer?: string | null; root?: st
         check: `test -f "${marker}"`,
         remove: options.remove ?? `rm "${marker}"`,
         folder,
-        account: "captain",
+        account: "person",
       },
     ],
-    { computer: options.computer ?? null, task: "task-1", key: "INF-7" },
+    { computer: options.computer ?? null, task: "task-1", key: "HGM-7" },
   );
   return { jobs, folder, marker };
 }
@@ -82,9 +82,9 @@ describe("kept running", () => {
         label: LABEL,
         computer: null,
         computerName: "MacBook Pro",
-        account: "captain",
+        account: "person",
         task: "task-1",
-        key: "INF-7",
+        key: "HGM-7",
         at: 1_000,
       },
     ]);
@@ -124,7 +124,7 @@ describe("kept running", () => {
   });
 
   it("forgets a job whose remove did not finish without running anything, keeping its folder", async () => {
-    // The captain's choice on the review: Forget beside a remove that did not finish.
+    // The person's choice on the review: Forget beside a remove that did not finish.
     const { jobs, folder, marker } = keptJob({ remove: "exit 3" });
     const running = here(jobs);
     await running.remove("task-1-s1");
@@ -173,10 +173,10 @@ describe("kept running", () => {
           check: "true",
           remove: "true",
           folder: away,
-          account: "captain",
+          account: "person",
         },
       ],
-      { computer: "mini", task: "task-1", key: "INF-7" },
+      { computer: "mini", task: "task-1", key: "HGM-7" },
     );
     const running = here(jobs, workThere(there));
     expect(running.list().jobs.map((job) => job.id)).toEqual(["task-1-s1", "task-1-s1@mini"]);
@@ -207,10 +207,10 @@ describe("kept running", () => {
     expect(existsSync(outside)).toBe(true);
   });
 
-  // Outside request #2057: a first mate that moved away leaves the jobs it
+  // Outside request #2057: a GM that moved away leaves the jobs it
   // ran itself running in its data folder's kept folder, which its work
-  // answers for until a first mate lives in that data folder again.
-  it("runs a job a first mate left in its own kept folder when it moved away, until one lives there again", async () => {
+  // answers for until a GM lives in that data folder again.
+  it("runs a job a GM left in its own kept folder when it moved away, until one lives there again", async () => {
     const data = scratchDir("heygm-kept-moved-");
     const tasksDir = join(data, "work", "tasks");
     const order = (folder: string) => [
@@ -222,7 +222,7 @@ describe("kept running", () => {
     await expect(runKeptJobHere(await keptRoots(tasksDir), order(left))).resolves.toEqual({
       outcome: "ran",
     });
-    writeFileSync(join(data, "firstmate.db"), "");
+    writeFileSync(join(data, "gm.db"), "");
     await expect(runKeptJobHere(await keptRoots(tasksDir), order(left))).rejects.toThrow(
       /not a kept job's folder/,
     );

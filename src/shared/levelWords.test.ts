@@ -3,7 +3,7 @@ import { inLanguage } from "./i18n/current";
 import { isPseudoLanguage } from "./i18n/languages";
 import { CATALOG_LANGUAGES } from "./i18n/messages.generated";
 import {
-  levelForFirstmate,
+  levelForGm,
   levelList,
   levelModel,
   levelModels,
@@ -14,7 +14,7 @@ import {
 import { SLOTS } from "./modelSlots";
 import { reasoningSchema, reasoningWord } from "./reasoning";
 
-// INF-3961's answer, approved by the captain: people read a level's old
+// An answer, approved by the person: people read a level's old
 // words (High, Medium, Low) as the reasoning, so a level is named by how hard
 // the task is. No level word may be one the reasoning also uses.
 it("names every level with a word the reasoning never uses", () => {
@@ -28,7 +28,7 @@ it("names every level with a word the reasoning never uses", () => {
   }
 });
 
-// The captain's ask to rename the premium level to on demand, with every
+// The person's ask to rename the premium level to on demand, with every
 // translation following. The saved value stays premium; only its words change.
 describe("the level the person asks for", () => {
   const onDemand: Record<string, string> = {
@@ -63,10 +63,10 @@ describe("the level the person asks for", () => {
     expect(inLanguage("en", () => levelWordInSentence("premium"))).toBe("on demand");
   });
 
-  it("reads on demand in English sentences and names its saved value to the first mate", () => {
+  it("reads on demand in English sentences and names its saved value to the GM", () => {
     expect(levelModel("premium")).toBe("an on demand model");
     expect(levelModels("premium")).toBe("on demand models");
     expect(levelList(["premium", "high"])).toBe("on demand and hard tasks");
-    expect(levelForFirstmate("premium")).toBe("premium (On demand)");
+    expect(levelForGm("premium")).toBe("premium (On demand)");
   });
 });

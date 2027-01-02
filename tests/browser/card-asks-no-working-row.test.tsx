@@ -13,12 +13,12 @@ const DOING = "Rendering the preview at 1280 px";
 
 test("a card that asks something shows no working row under its question", async () => {
   const home = subscribed(
-    await seededHome({ title: TITLE, firstmateTitle: "Ship the login fix", doing: DOING }),
+    await seededHome({ title: TITLE, gmTitle: "Ship the login fix", doing: DOING }),
   );
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  const board = home["inf:tasks:board"] as TaskBoard;
-  bridge.answer("inf:tasks:board", {
+  const board = home["gm:tasks:board"] as TaskBoard;
+  bridge.answer("gm:tasks:board", {
     ...board,
     tasks: board.tasks.map((task) =>
       task.id === WORKING_TASK ? { ...task, activity: "running" as const } : task,

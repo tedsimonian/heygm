@@ -4,7 +4,7 @@ import { DECLINE_LABEL, NEW_CHOICES_LABEL } from "./cardLeave";
 import type { Card, CardAction } from "./cards";
 
 const card = (...actions: CardAction[]): Pick<Card, "author" | "actions"> => ({
-  author: "crewmate",
+  author: "helper",
   actions,
 });
 const lamp: CardAction = { id: "lamp", label: "Only the lamp", variant: "primary" };

@@ -6,11 +6,11 @@ import type { HomeRead } from "../browserFreshHome";
 
 const CARD_ID = "card-code-wrap";
 
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 type Words = { title: string; body: string };
 
-/** A crewmate note whose body is the given HTML, drawn in the card frame. */
+/** A helper note whose body is the given HTML, drawn in the card frame. */
 export default function seed(userDataDir: string, { title, body }: Words): void {
   const db = openDatabase(userDataDir);
   try {
@@ -23,8 +23,8 @@ export default function seed(userDataDir: string, { title, body }: Words): void 
     new CardStore(db).upsert({
       id: CARD_ID,
       taskId: task.id,
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       priority: 15,
       title,
       body,

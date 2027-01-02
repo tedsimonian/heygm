@@ -11,7 +11,7 @@ import { prepared } from "./statements";
 
 /**
  * Persistent cron prompts (R3): each row is a schedule whose fires wake the
- * Firstmate agent with its prompt. Five spec shapes only - every N minutes,
+ * GM agent with its prompt. Five spec shapes only - every N minutes,
  * daily at a time, on chosen weekdays at a time, once at a moment, or each
  * time an integration's event arrives - parsed by the agent from natural
  * language; no cron expressions. A daily or
@@ -28,12 +28,12 @@ export type ScheduleRecord = {
   nextFire: number;
   createdAt: number;
   /** Code-stamped authority; absent legacy provenance never grants permission. */
-  captainRequested?: boolean;
+  personRequested?: boolean;
   name?: string;
   /** The project its prompt is about (a project id); absent for none. */
   projectId?: string;
   /**
-   * Only an enabled rule fires; a draft waits for the captain to turn it
+   * Only an enabled rule fires; a draft waits for the person to turn it
    * on, and a completed one-time rule stays until its delivery settles.
    */
   state: RuleState;
@@ -55,22 +55,22 @@ export type ScheduleRecord = {
   /**
    * The card this rule shows again when it runs (a put-off, docs/card-authoring.md
    * "Not until"; docs/automation.md "A rule that shows a card"): its run
-   * raises that card instead of waking the first mate, and the rule
+   * raises that card instead of waking the GM, and the rule
    * finishes after that one run. Absent on every other rule.
    */
   card?: string;
   /**
-   * The started task whose hold this rule ends (INF-5145 part 2,
+   * The started task whose hold this rule ends (an earlier task,
    * docs/automation.md "A rule that ends a hold"): an event rule whose run
-   * ends that hold with the event's summary instead of waking the first
-   * mate, and finishes after that one run. Absent on every other rule.
+   * ends that hold with the event's summary instead of waking the
+   * GM, and finishes after that one run. Absent on every other rule.
    */
   task?: string;
   /**
    * The runbook this rule comes with (docs/automation.md, "Rules a runbook
    * brings"), by the id it serves under: the built-in a copy replaces, or
    * the runbook itself. With `key`, the runbook's folder brings it as that
-   * rule file, and nobody edits or deletes it; without, the first mate tied
+   * rule file, and nobody edits or deletes it; without, the GM tied
    * a rule it made to the runbook. Either way the Scheduler keeps it only
    * while that runbook serves.
    */
@@ -88,8 +88,8 @@ export type ScheduleRecord = {
   source?: RuleSource;
   /**
    * The read a watch was saved or turned on for in Settings, by its hash
-   * (`watchReadKey`, docs/automation.md "Watches"): the captain's yes to a
-   * read that asks. Absent on a rule the first mate saved and on every
+   * (`watchReadKey`, docs/automation.md "Watches"): the person's yes to a
+   * read that asks. Absent on a rule the GM saved and on every
    * other rule.
    */
   readYes?: string;
@@ -101,8 +101,8 @@ export type RuleState = "draft" | "enabled" | "paused" | "completed";
 
 /**
  * One version of a rule's notes (docs/automation.md, "A rule's notes"):
- * what its runs learned, written by a crewmate a run started or by the
- * captain. An empty text is a cleared page. `revision` is the rule's
+ * what its runs learned, written by a helper a run started or by the
+ * person. An empty text is a cleared page. `revision` is the rule's
  * revision when it was saved, so notes older than the prompt can say so.
  */
 export type RuleNotesVersion = {
@@ -110,8 +110,8 @@ export type RuleNotesVersion = {
   text: string;
   at: number;
   revision: number;
-  by: "crewmate" | "captain";
-  /** The task whose report brought it, for a crewmate's. */
+  by: "helper" | "person";
+  /** The task whose report brought it, for a helper's. */
   taskId?: string;
 };
 
@@ -184,7 +184,7 @@ type Row = {
   prompt: string;
   next_fire: number;
   created_at: number;
-  captain_requested: number;
+  person_requested: number;
   name: string | null;
   state: RuleState;
   revision: number;
@@ -391,7 +391,7 @@ function fromRow(row: Row): ScheduleRecord {
     prompt: row.prompt,
     nextFire: row.next_fire,
     createdAt: row.created_at,
-    captainRequested: row.captain_requested === 1,
+    personRequested: row.person_requested === 1,
     ...(row.name ? { name: row.name } : {}),
     ...(row.project_id ? { projectId: row.project_id } : {}),
     state: row.state,
@@ -501,7 +501,7 @@ export class ScheduleStore {
     const runbook = runbookColumns(record);
     this.db
       .prepare(
-        `INSERT INTO schedules (id, spec_kind, interval_minutes, hour, minute, at, days, time_zone, event_integration, event_name, event_filter, event_waits_for, also_at, prompt, next_fire, created_at, captain_requested, name, state, revision, project_id, event_cursor, event_connection, card_id, task_id, standing_starts${source.names}${yes.names}${runbook.names})
+        `INSERT INTO schedules (id, spec_kind, interval_minutes, hour, minute, at, days, time_zone, event_integration, event_name, event_filter, event_waits_for, also_at, prompt, next_fire, created_at, person_requested, name, state, revision, project_id, event_cursor, event_connection, card_id, task_id, standing_starts${source.names}${yes.names}${runbook.names})
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?${source.marks}${yes.marks}${runbook.marks})`,
       )
       .run(
@@ -510,7 +510,7 @@ export class ScheduleStore {
         record.prompt,
         record.nextFire,
         record.createdAt,
-        record.captainRequested === true ? 1 : 0,
+        record.personRequested === true ? 1 : 0,
         record.name ?? null,
         record.state,
         record.revision,
@@ -534,7 +534,7 @@ export class ScheduleStore {
     this.db
       .prepare(
         `UPDATE schedules SET spec_kind = ?, interval_minutes = ?, hour = ?, minute = ?, at = ?, days = ?, time_zone = ?,
-           event_integration = ?, event_name = ?, event_filter = ?, event_waits_for = ?, also_at = ?, prompt = ?, next_fire = ?, captain_requested = ?, name = ?, state = ?,
+           event_integration = ?, event_name = ?, event_filter = ?, event_waits_for = ?, also_at = ?, prompt = ?, next_fire = ?, person_requested = ?, name = ?, state = ?,
            revision = ?, project_id = ?, event_cursor = ?, event_connection = ?, card_id = ?, task_id = ?, standing_starts = ?${source.set}${yes.set}
            WHERE id = ?`,
       )
@@ -542,7 +542,7 @@ export class ScheduleStore {
         ...specColumns(record.spec),
         record.prompt,
         record.nextFire,
-        record.captainRequested === true ? 1 : 0,
+        record.personRequested === true ? 1 : 0,
         record.name ?? null,
         record.state,
         record.revision,
@@ -603,7 +603,7 @@ export class ScheduleStore {
   }
 
   /**
-   * A look whose every new event the event screen kept from the first mate
+   * A look whose every new event the event screen kept from the GM
    * (docs/automation.md, "The event screen"): one settled run listing them,
    * with no delivery, and the rule's new cursor, in one transaction. Its
    * events count as carried, so none is looked at again.
@@ -744,7 +744,7 @@ export class ScheduleStore {
   /**
    * Every run's prompt, event summaries and found words written again
    * through `scrub`, which answers the text with the words from outside it
-   * found due replaced (INF-952; docs/task-retention.md, "Words from
+   * found due replaced (docs/task-retention.md, "Words from
    * outside"). Each event keeps its id, so an event is still delivered once.
    * A delivery still waiting has its own message (`InboxStore.rewritePending`).
    * Answers how many it replaced.
@@ -844,7 +844,7 @@ export class ScheduleStore {
    * The hold rules read this for each task a change names, and a
    * presentation pass names every live task: compiling the statement on
    * each read added about 40 ms to the start's busiest turn on a record
-   * the captain's size (tests/e2e/main-thread-freeze.spec.ts), so both are
+   * the person's size (tests/e2e/main-thread-freeze.spec.ts), so both are
    * compiled once (`prepared`).
    */
   linked(taskId?: string): ScheduleRecord[] {

@@ -35,21 +35,21 @@ function mintKeys(endpointDir: string): string[] {
 // Approved files guard (docs/files.md): only active task and project data and the
 // live record are readable. Even a readable name in a copy stays closed.
 const appReads = [
-  "crewmates/t1/evidence/report.txt",
+  "helpers/t1/evidence/report.txt",
   "worktrees/t1/card.pdf",
   "fleet/project/README.md",
   "default-workspace/report.txt",
-  "kept-files/INF-1/report.txt",
+  "kept-files/HGM-1/report.txt",
   "logs/update-failures.jsonl",
-  "firstmate.db",
-  "firstmate.db-wal",
-  "firstmate.db-shm",
+  "gm.db",
+  "gm.db-wal",
+  "gm.db-shm",
 ];
 const workReads = [
   "tasks/t1/cards/report.txt",
   "worktrees/t1/card.pdf",
   "default-workspace/report.txt",
-  "kept-files/INF-1/report.txt",
+  "kept-files/HGM-1/report.txt",
 ];
 const workClosed = [
   "home.json",
@@ -70,9 +70,9 @@ const workClosed = [
   "standby",
   "home-arriving",
   "tasks/t1/sessions/antigravity/antigravity-cli",
-  // A download kept whole for the captain because it holds a key (INF-4121's plan, the downloads part).
+  // A download kept whole for the person because it holds a key (a plan, the downloads part).
   "tasks/t1/evidence/.held-downloads",
-  "kept-files/INF-1/evidence-2/.held-downloads",
+  "kept-files/HGM-1/evidence-2/.held-downloads",
 ];
 const appClosed = [
   "logs",
@@ -88,10 +88,10 @@ const appClosed = [
   "moved-away",
   "worktrees-old",
   "sign-in",
-  "firstmate.db.old",
-  "crewmates/t1/sessions/antigravity/antigravity-cli",
-  "crewmates/t1/evidence/.held-downloads",
-  "kept-files/INF-1/evidence-2/.held-downloads",
+  "gm.db.old",
+  "helpers/t1/sessions/antigravity/antigravity-cli",
+  "helpers/t1/evidence/.held-downloads",
+  "kept-files/HGM-1/evidence-2/.held-downloads",
   FRESH_PROFILES_FOLDER,
   ...KEPT_PROFILE_FOLDERS,
 ];
@@ -150,7 +150,7 @@ describe("files command: closed app and work roots", () => {
           const name = relative(app, path);
           if (name === join("logs", "update-failures.jsonl")) continue;
           if (
-            !["crewmates", "worktrees", "fleet", "default-workspace", "kept-files"].includes(
+            !["helpers", "worktrees", "fleet", "default-workspace", "kept-files"].includes(
               name.split(sep)[0] ?? "",
             )
           )
@@ -184,7 +184,7 @@ describe("files command: closed app and work roots", () => {
         ...copies.map((c) => join(workDir, c)),
       ];
       for (const root of copyRoots)
-        guardedFiles.push(write(join(root, "crewmates/t1/evidence/report.txt")));
+        guardedFiles.push(write(join(root, "helpers/t1/evidence/report.txt")));
       if (made === "before") await reach.list(home);
       for (const [index, file] of guardedFiles.entries()) {
         const link = join(home, `alias-${index}`);

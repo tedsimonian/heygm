@@ -26,7 +26,7 @@ import {
 import { pressKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
- * The task board's Your asks, driven by keys (INF-16976's approved plan,
+ * The task board's Your asks, driven by keys (an approved plan,
  * part 1: "command board-asks, Show your asks, no default key; lines are one
  * Tab stop", "closed tasks fold into one 'N done' line that Enter opens,
  * except a merged task not yet in effect", "Find also matches its words";
@@ -45,7 +45,7 @@ const ANYWHERE_WORDS =
  * your app, and merged but not in it yet.
  */
 function seed(userDataDir: string): { starter: string } {
-  const dir = join(userDataDir, "fm");
+  const dir = join(userDataDir, "gm");
   mkdirSync(dir, { recursive: true });
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", dir, ...args], { stdio: "pipe" })
@@ -63,11 +63,11 @@ function seed(userDataDir: string): { starter: string } {
   const db = openDatabase(userDataDir);
   const now = Date.now();
   seedProject(db, {
-    id: "repo-fm",
+    id: "repo-gm",
     path: dir,
-    name: "firstmate",
+    name: "gm",
     setupKind: "clone",
-    origin: "https://github.com/o/fm.git",
+    origin: "https://github.com/o/gm.git",
     runsOn: null,
     delivery: "direct-pr",
     addedAt: now,
@@ -78,7 +78,7 @@ function seed(userDataDir: string): { starter: string } {
   const tasks = new TaskService({ db, strict: true, now: () => clock });
   const task = (fields: Parameters<typeof seedTask>[1]) => {
     clock += 60_000;
-    seedTask(tasks, { repoId: "repo-fm", ...fields });
+    seedTask(tasks, { repoId: "repo-gm", ...fields });
   };
   const worktree = (id: string) => {
     const path = join(userDataDir, "worktrees", id);
@@ -87,7 +87,7 @@ function seed(userDataDir: string): { starter: string } {
   };
   const ask = (id: string, text: string, taskIds: string[]) => {
     tasks.capture.openAsk({ id, text, at: clock });
-    for (const taskId of taskIds) tasks.capture.attachAsk(id, taskId, "tool:spawn_crewmate", true);
+    for (const taskId of taskIds) tasks.capture.attachAsk(id, taskId, "tool:spawn_helper", true);
     tasks.capture.closeAsk(id, "closed");
   };
   // FM-1 to FM-3.

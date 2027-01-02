@@ -49,11 +49,11 @@ const olderViewSchema = decisionsViewSchema.omit({ providers: true }).extend({
 
 it("answers an older view on every Decisions channel in the shape it reads strictly", () => {
   for (const channel of [
-    "inf:settings:decisions",
-    "inf:settings:decisions:set",
-    "inf:decisions:key:set",
-    "inf:decisions:key:remove",
-    "inf:decisions:use:set",
+    "gm:settings:decisions",
+    "gm:settings:decisions:set",
+    "gm:decisions:key:set",
+    "gm:decisions:key:remove",
+    "gm:decisions:use:set",
   ]) {
     const older = decisionsFor(channel, go, []) as DecisionsView;
     expect(olderViewSchema.safeParse(older).success).toBe(true);
@@ -62,13 +62,11 @@ it("answers an older view on every Decisions channel in the shape it reads stric
 });
 
 it("answers a current view, and every other channel, unchanged", () => {
-  expect(decisionsFor("inf:settings:decisions", go, [DECISION_PROVIDERS, DECISION_CHECKS])).toBe(
-    go,
-  );
-  expect(decisionsFor("inf:settings:look", go, [])).toBe(go);
+  expect(decisionsFor("gm:settings:decisions", go, [DECISION_PROVIDERS, DECISION_CHECKS])).toBe(go);
+  expect(decisionsFor("gm:settings:look", go, [])).toBe(go);
 });
 
-// Intent: plan part offer-checked (INF-8891) - the set call answering with the
+// Intent: plan part offer-checked - the set call answering with the
 // test question's outcome is a contract change, and a view from before it
 // reads the answer strictly and sees the setting unchanged after a refusal.
 it("answers a view from before decision-checks without the test question's outcome", () => {
@@ -104,7 +102,7 @@ it("answers a view from before decision-checks without the test question's outco
       )
       .optional(),
   });
-  const older = decisionsFor("inf:settings:decisions:set", refused, [
+  const older = decisionsFor("gm:settings:decisions:set", refused, [
     DECISION_PROVIDERS,
   ]) as DecisionsView;
   expect(beforeChecks.safeParse(older).success).toBe(true);
@@ -139,14 +137,14 @@ it("answers a view from before gemini-decision-model with the Gemini pick as aut
     providers: [],
     natives: [native("jev"), native("gemini")],
   };
-  const older = decisionsFor("inf:settings:decisions", picked, [
+  const older = decisionsFor("gm:settings:decisions", picked, [
     DECISION_PROVIDERS,
     DECISION_CHECKS,
   ]) as DecisionsView;
   expect(older.settings.answerer).toEqual({ kind: "adapted", offering: "auto" });
   expect(older.natives.map((row) => row.id)).toEqual(["jev"]);
   expect(
-    decisionsFor("inf:settings:decisions", picked, [
+    decisionsFor("gm:settings:decisions", picked, [
       DECISION_PROVIDERS,
       DECISION_CHECKS,
       DECISION_GEMINI,
@@ -158,7 +156,7 @@ it("answers a view from before gemini-decision-model with the Gemini pick as aut
     natives: [native("jev")],
   };
   expect(
-    decisionsFor("inf:settings:decisions", jevOnly, [DECISION_PROVIDERS, DECISION_CHECKS]),
+    decisionsFor("gm:settings:decisions", jevOnly, [DECISION_PROVIDERS, DECISION_CHECKS]),
   ).toBe(jevOnly);
 });
 
@@ -203,7 +201,7 @@ it("answers a view from before decision-last-use with the last answer it reads",
       },
     ],
   };
-  const older = decisionsFor("inf:settings:decisions", answered, [
+  const older = decisionsFor("gm:settings:decisions", answered, [
     DECISION_PROVIDERS,
     DECISION_CHECKS,
     DECISION_GEMINI,
@@ -212,7 +210,7 @@ it("answers a view from before decision-last-use with the last answer it reads",
   expect(older.natives[0]?.last).toEqual({ value: "fails", tokens: 612, at: last.at });
   expect(older.providers?.[0]?.last).toEqual({ value: "fails", tokens: 612, at: last.at });
   expect(
-    decisionsFor("inf:settings:decisions", answered, [
+    decisionsFor("gm:settings:decisions", answered, [
       DECISION_PROVIDERS,
       DECISION_CHECKS,
       DECISION_GEMINI,
@@ -314,7 +312,7 @@ it("answers every view with each last answer in the shape its hello reads", () =
       if (row.last) held.set(row.last.value, row.last);
     for (const hello of hellos) {
       const current = hello.includes(DECISION_LAST_USE);
-      const sent = decisionsFor("inf:settings:decisions", view, hello) as DecisionsView;
+      const sent = decisionsFor("gm:settings:decisions", view, hello) as DecisionsView;
       if (!current) expect(beforeLastUse.safeParse(sent).success).toBe(true);
       for (const row of [
         ...sent.natives,

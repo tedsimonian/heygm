@@ -23,7 +23,7 @@ const TITLE = "How should your mountain race play?";
 const option = (value: string, words: string, mark = "") =>
   `<label><input type="radio" name="q1" value="${value}"${mark}><svg data-drawing viewBox="0 0 160 90"><rect width="160" height="90" fill="#7ab"/><use href="#car" x="60" y="40" width="40" height="40"/></svg>${words}</label>`;
 const BODY = `<svg width="0" height="0"><defs><symbol id="car" viewBox="0 0 40 40"><rect y="15" width="40" height="15" fill="#c33"/></symbol></defs></svg>
-<fieldset class="inf-picture-options" data-inf-options-only><legend>How does the car take a corner?</legend>${option("grip", "It grips and turns", " data-inf-recommended")}${option("slide", "The tail slides out")}${option("heavy", "Heavy and slow to turn")}<label>How fast is it?<textarea name="q1_words" rows="1"></textarea></label></fieldset>`;
+<fieldset class="gm-picture-options" data-gm-options-only><legend>How does the car take a corner?</legend>${option("grip", "It grips and turns", " data-gm-recommended")}${option("slide", "The tail slides out")}${option("heavy", "Heavy and slow to turn")}<label>How fast is it?<textarea name="q1_words" rows="1"></textarea></label></fieldset>`;
 
 test("a press on a drawing picks its option, and typed words go with it", async () => {
   const userDataDir = scratchDir("heygm-picture-questions-");
@@ -31,9 +31,9 @@ test("a press on a drawing picks its option, and typed words go with it", async 
   new CardStore(db).upsert({
     id: "first-questions",
     title: TITLE,
-    author: "firstmate",
+    author: "gm",
     priority: 50,
-    meta: "firstmate",
+    meta: "gm",
     body: BODY,
     status: "ready",
     createdAt: Date.now(),
@@ -124,10 +124,10 @@ const AFTER = "Next, I build the game from your picks.";
 const eightQuestions = () =>
   `<svg width="0" height="0"><defs><symbol id="moth" viewBox="0 0 40 40"><path d="M20 20 4 6v22zM20 20 36 6v22z" fill="#ffb3a0"/><rect x="18" y="12" width="4" height="20" fill="#222"/></symbol></defs></svg><p>${BEFORE}</p>${EIGHT.map(
     ([question, ...options], q) =>
-      `<fieldset class="inf-picture-options" data-inf-options-only><legend>${question}</legend>${options
+      `<fieldset class="gm-picture-options" data-gm-options-only><legend>${question}</legend>${options
         .map(
           (words, o) =>
-            `<label><input type="radio" name="q${q + 1}" value="${"abc"[o]}"${o === 0 ? " data-inf-recommended" : ""}><svg data-drawing viewBox="0 0 160 90"><rect width="160" height="90" fill="${DRAWN[o]}"/><rect y="${60 + o * 8}" width="160" height="30" fill="#5a9e74"/><use href="#moth" x="${20 + o * 40}" y="${20 + q * 4}" width="40" height="40"/></svg>${words}</label>`,
+            `<label><input type="radio" name="q${q + 1}" value="${"abc"[o]}"${o === 0 ? " data-gm-recommended" : ""}><svg data-drawing viewBox="0 0 160 90"><rect width="160" height="90" fill="${DRAWN[o]}"/><rect y="${60 + o * 8}" width="160" height="30" fill="#5a9e74"/><use href="#moth" x="${20 + o * 40}" y="${20 + q * 4}" width="40" height="40"/></svg>${words}</label>`,
         )
         .join(
           "",
@@ -151,9 +151,9 @@ test("eight questions come one at a time, each with room for the person's own wo
   new CardStore(db).upsert({
     id: "eight-questions",
     title: "Eight questions about your game",
-    author: "firstmate",
+    author: "gm",
     priority: 50,
-    meta: "firstmate",
+    meta: "gm",
     body: eightQuestions(),
     status: "ready",
     createdAt: Date.now(),
@@ -199,7 +199,7 @@ test("eight questions come one at a time, each with room for the person's own wo
       await picture(page, "q-rest");
       await page.locator("[data-card-page-add]").click();
       await expect(field).toBeFocused();
-      await clickInBody(frame.locator("[data-inf-page]").first());
+      await clickInBody(frame.locator("[data-gm-page]").first());
       await onPage(1);
       await expect(field).toHaveCount(0);
     });
@@ -295,7 +295,7 @@ test("eight questions come one at a time, each with room for the person's own wo
       await page.locator("[data-card-page-rest]").click();
       await onPage("all");
       await expect(build).toBeVisible();
-      const list = frame.locator("[data-inf-page]");
+      const list = frame.locator("[data-gm-page]");
       await expect(list).toHaveCount(8);
       await expect(list.nth(1)).toContainText(WIND);
       await expect(tile(EIGHT[3][2])).toBeVisible();
@@ -320,7 +320,7 @@ test("eight questions come one at a time, each with room for the person's own wo
       await page.evaluate(() => window.heygm.settings.setAppearance({ theme: "light" }));
       await resizeWindow(app, page, await minimumWindowSize(app));
       await picture(page, "q-all-small");
-      await clickInBody(frame.locator("[data-inf-page]").first());
+      await clickInBody(frame.locator("[data-gm-page]").first());
       await onPage(1);
       await use.scrollIntoViewIfNeeded();
       await expect(use).toBeInViewport();

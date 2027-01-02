@@ -11,10 +11,10 @@ import {
 } from "node:fs";
 import { basename, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { hostEnv } from "../hostEnv";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { LOCAL_MACHINE_ID, type ModelSession, type SessionEvent } from "../session/session";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
@@ -23,12 +23,12 @@ import { defaultClaudeConfigDir } from "./claudeQuota";
 import { createClaudeSessionFactory } from "./session";
 
 /**
- * A crewmate's Claude client let go while it waits and reattached at its
+ * A helper's Claude client let go while it waits and reattached at its
  * next message, on this machine's own Claude login (docs/claude-client.md,
- * "A waiting client lets go"): the captain asked for live proof that the
+ * "A waiting client lets go"): the person asked for live proof that the
  * reopen disrupts nothing, prompt caching included, before the change is
  * done. It runs the production factory unchanged - the installed client,
- * the default login, the crewmates' model, a crewmate's own prompt and
+ * the default login, the helpers' model, a helper's own prompt and
  * tools with callbacks that only answer - against Anthropic.
  *
  * OPT-IN ONLY (`HEYGM_CLAUDE_REATTACH_LIVE=1`), never in CI: it spends
@@ -132,7 +132,7 @@ function cached({ usage, requests }: { usage: Usage; requests: number }): string
   return `requests ${requests}, input ${usage.input ?? 0}, cache read ${usage.cacheRead ?? 0}, cache write ${usage.cacheWrite ?? 0}, output ${usage.output ?? 0}`;
 }
 
-describe.runIf(LIVE)("a crewmate's Claude client let go while it waits, on this login", () => {
+describe.runIf(LIVE)("a helper's Claude client let go while it waits, on this login", () => {
   it("reattaches with its conversation, cache, files, folder and background work intact", async () => {
     const home = scratchDir("heygm-claude-reattach-live-");
     const folder = join(home, "worktree");
@@ -153,18 +153,18 @@ describe.runIf(LIVE)("a crewmate's Claude client let go while it waits, on this 
       // /tmp/claude-<uid> unless CLAUDE_CODE_TMPDIR names a folder.
       env: () => hostEnv({ CLAUDE_CODE_TMPDIR: join(home, "claude-code-tmp") }),
     });
-    const crewmate = (folder: string) =>
-      crewmateSessionSpec(
+    const helper = (folder: string) =>
+      helperSessionSpec(
         appPathsFor(scratchDir("heygm-claude-reattach-live-app-")),
         {
-          ...crewmateToolDelegate(),
+          ...helperToolDelegate(),
           machineId: LOCAL_MACHINE_ID,
           cwd: folder,
           model: { provider: CLAUDE_MODEL_PROVIDER, id: MODEL },
         },
         { backend: "claude", accountId: "live" },
       );
-    const spec = crewmate(cwd);
+    const spec = helper(cwd);
     /** How many entries the app's copy of the session's record holds. */
     const recorded = (id: string) =>
       stores.reduce((most, store) => Math.max(most, store.entries(id).length), 0);
@@ -283,7 +283,7 @@ describe.runIf(LIVE)("a crewmate's Claude client let go while it waits, on this 
       );
       expect(readFileSync(join(cwd, "notes.txt"), "utf8")).toContain("rivets: 41");
 
-      // The control opens once the reattached client is gone: a crewmate
+      // The control opens once the reattached client is gone: a helper
       // starting over in another working copy, its first message padded
       // with words never sent before to at least the reattached request's
       // size. A request that size which nothing cached writes most of it;
@@ -292,7 +292,7 @@ describe.runIf(LIVE)("a crewmate's Claude client let go while it waits, on this 
       await session.closed();
       const elsewhere = join(home, "elsewhere");
       mkdirSync(elsewhere, { recursive: true });
-      control.session = await factory.open(crewmate(realpathSync(elsewhere)));
+      control.session = await factory.open(helper(realpathSync(elsewhere)));
       const controlEvents: SessionEvent[] = [];
       control.session.subscribe((event) => controlEvents.push(event));
       const fresh = await textTurn(

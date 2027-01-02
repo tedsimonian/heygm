@@ -23,7 +23,7 @@ const window = (destroyed = false) =>
   ({ isDestroyed: () => destroyed }) as unknown as BrowserWindow;
 
 describe("the windows a person uses", () => {
-  // The review of INF-5409: a second launch is answered, and a window brought forward or opened
+  // The review of an earlier task: a second launch is answered, and a window brought forward or opened
   // again, only for a main window. A panel's hidden capture is a window of the app too, but no
   // person can use it, so with only a capture left the app has no window to show.
   it("counts only main windows, never a panel's capture left after the last one closed", () => {
@@ -74,8 +74,8 @@ const pageWindow = () => {
 };
 
 describe("a window starting over", () => {
-  // INF-6938: a paired view's page was read just after it said "in reach" and was gone, since the
-  // page a joining window leaves heard the joined first mate's pushes until its new page committed.
+  // A paired view's page was read just after it said "in reach" and was gone, since the
+  // page a joining window leaves heard the joined GM's pushes until its new page committed.
   it("is left out of pushes from its start-over until its new page commits", () => {
     const joining = pageWindow();
     const other = pageWindow();

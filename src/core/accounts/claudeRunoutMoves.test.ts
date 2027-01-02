@@ -1,5 +1,5 @@
-// Crew work on a Claude account that ran out (INF-8296's approved plan, the
-// captain's answer "First mate and crew" and the words "it should be based
+// Studio work on a Claude account that ran out (an approved plan, the
+// person's answer "GM and studio" and the words "it should be based
 // on an account actually running out"): it moves by itself to the account
 // with the most room that its project may use, by each account's Use on
 // (docs/subscriptions-tab.md, "Use on").
@@ -118,7 +118,7 @@ function world(accounts: Account[], tasks: Task[]) {
     // The move as `TaskMoves.switchAccount` makes it: a task mid-turn is refused.
     switchAccount: async (taskId, to): Promise<{ ok: boolean; said: Said }> => {
       const task = tasks.find((entry) => entry.id === taskId);
-      if (!task || task.busy) return { ok: false, said: { m: "crewmateSwitchBusy" } };
+      if (!task || task.busy) return { ok: false, said: { m: "helperSwitchBusy" } };
       moves.push({
         taskId,
         from: task.accountId,
@@ -126,7 +126,7 @@ function world(accounts: Account[], tasks: Task[]) {
         fromSpent: byId(task.accountId)?.spent ?? false,
       });
       task.accountId = to;
-      return { ok: true, said: { m: "crewmateSwitchDone" } };
+      return { ok: true, said: { m: "helperSwitchDone" } };
     },
     couldNotMove: (_taskId, _from, error) => {
       throw error;
@@ -149,7 +149,7 @@ async function settle(): Promise<void> {
   for (let turn = 0; turn < 5; turn += 1) await Promise.resolve();
 }
 
-describe("crew work on a Claude account that ran out", () => {
+describe("studio work on a Claude account that ran out", () => {
   it("moves each task to the account with the most room its project may use, with no card", async () => {
     const accounts: Account[] = [
       { id: "a", label: "Personal A", percent: 0, spent: true },
@@ -258,7 +258,7 @@ function generator(seed: number) {
 // selector and move trigger: readings, run-outs, resets and busy turns on two
 // to four accounts, each on All projects or limited, with up to four tasks in
 // two projects.
-describe("crew moves by themselves, over generated runs", () => {
+describe("studio moves by themselves, over generated runs", () => {
   const SEED = 8296;
   const RUNS = 300;
   const STEPS = 10;

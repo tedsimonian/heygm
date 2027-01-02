@@ -26,7 +26,7 @@ import type { ShellLayout } from "../shellLayout";
 import { isHeldEntry, type StackEntry } from "../stack";
 
 /**
- * Where the Firstmate and the card are centred: 60px above the stage's
+ * Where the GM and the card are centred: 60px above the stage's
  * middle, lifted by half the composer's growth (`--prompt-rise`, written by
  * HomePrompt), so the air between a tall card and the input never closes.
  * In a window shorter than the shortest one at 100%, the centre follows the
@@ -43,14 +43,14 @@ export type EntryView = {
   replyable: boolean;
   threadOpen: boolean;
   /**
-   * The captain collapsed the thread into the card (FI3-1130): the card
+   * The person collapsed the thread into the card: the card
    * stands alone, and its latest line sits over the reply row.
    */
   collapsed: boolean;
   /**
    * A card with masked fields (an ask to keep a secret) draws no reply row
    * under them: its Chat opens the thread beside the card, with the field
-   * there, before any message (INF-6265's plan, the captain's pick "Chat
+   * there, before any message (a plan, the person's pick "Chat
    * opens the thread").
    */
   chatFirst?: true;
@@ -72,7 +72,7 @@ export type EntryView = {
    * latest line under it.
    */
   request?: { cardId: string; open: boolean };
-  crewColumn?: true;
+  studioColumn?: true;
   /** Advanced information stands in the side column, and any thread is folded meanwhile. */
   advanced?: true;
   /** The card is maximized: its body's document centers in the window (docs/renderer.md, "Maximized cards"). */
@@ -84,7 +84,7 @@ export type ViewFacts = {
   threads: Record<string, CardMessage[]>;
   replyNotes?: Record<string, CardNote[]>;
   closedThreadIds: string[];
-  /** Cards whose thread the captain opened, which a Chat-first card opens before any message. */
+  /** Cards whose thread the person opened, which a Chat-first card opens before any message. */
   openedThreadIds?: string[];
   /** The person keeps Advanced information open (`../advancedOpen`). */
   advancedOpen?: Record<AdvancedPlace, boolean>;
@@ -92,7 +92,7 @@ export type ViewFacts = {
   defaultCardSize: DefaultCardSize;
   /** The stack's cards, where a browser view finds the request it docks. */
   cards?: readonly Card[];
-  /** The captain's open or folded choice for each docked request. */
+  /** The person's open or folded choice for each docked request. */
   requestColumns?: Record<string, "open" | "folded">;
 };
 
@@ -105,7 +105,7 @@ export const hasAdvanced = (entry: StackEntry): boolean =>
 /**
  * An entry's place on the stage, the same arithmetic for the shown entry
  * and the successor the stage prepares: the thread ladder when its thread
- * is open, else the card's own width (the captain's Q5 A: the host's size
+ * is open, else the card's own width (the person's Q5 A: the host's size
  * from the body's facts and the author's hint, the saved minimum, then his drag).
  */
 export function entryView(
@@ -116,7 +116,7 @@ export function entryView(
 ): EntryView {
   const pastCard = past?.state === "ready" ? past.card : undefined;
   const replyable = !isHeldEntry(entry) && cardTakesReplies(entry);
-  // An ended card's thread opens on its app line (INF-3071), which the
+  // An ended card's thread opens on its app line, which the
   // thread draws after its messages, whether or not it was collapsed.
   const ended = !isHeldEntry(entry) && entry.ended !== undefined;
   const count =
@@ -125,7 +125,7 @@ export function entryView(
     (ended ? 1 : 0);
   const chatFirst = replyable && !pastCard && secretKeepFields(entry) !== undefined;
   // A thread is there once it has a message, or on a Chat-first card once
-  // the captain opened it.
+  // the person opened it.
   const there = count > 0 || (chatFirst && (facts.openedThreadIds?.includes(entry.id) ?? false));
   // A past card's thread is always beside it when it has one: read-only, so
   // there is nothing to collapse and no reply row (design skill, "Past card").
@@ -160,7 +160,7 @@ export function entryView(
       card: at.page,
       thread: at.column,
       width: at.page + at.column,
-      ...(request ? { request: { cardId: request.id, open: at.open } } : { crewColumn: true }),
+      ...(request ? { request: { cardId: request.id, open: at.open } } : { studioColumn: true }),
     };
   }
   if (maximized) {
@@ -236,7 +236,7 @@ export function panelsBack(
     // A browser view's docked column folds to its latest line under the
     // page; a card's thread collapses into its foot.
     const shut: ViewFacts =
-      view.request || view.crewColumn
+      view.request || view.studioColumn
         ? {
             ...facts,
             requestColumns: {
@@ -258,8 +258,8 @@ export function panelsBack(
 }
 
 /**
- * Why the stage does not prepare `entry` while the captain reads, or null
- * when it may (FI3-596's approved settings, FI3-871's held preparation): an
+ * Why the stage does not prepare `entry` while the person reads, or null
+ * when it may (an earlier task's approved settings, an earlier task's held preparation): an
  * ordinary card, scripted or not - its page is
  * born held, so none of its own behavior starts until it is shown. Task
  * records and past cards are read when shown, since opening a record marks
@@ -306,7 +306,7 @@ export function movedStripOf(
  * host rewrites the strip as its facts come in - the lines a change adds, a
  * check's age - while that frame has nothing new to draw, so the stage's draw
  * key names this, never the whole body; else the card would wait for a
- * drawing that never comes and its update would never count as seen (INF-3429).
+ * drawing that never comes and its update would never count as seen.
  */
 export function drawnBody(card: Pick<Card, "body" | "actions" | "reviewTaskId" | "risk">): string {
   return factStripOf(card)?.body ?? card.body;

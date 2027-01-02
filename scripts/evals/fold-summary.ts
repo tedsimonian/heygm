@@ -159,7 +159,7 @@ function cut(file: string, out: string) {
   console.log(`Cut ${picked.length} cases into ${out}.`);
 }
 
-const LABELER_SYSTEM = `You read an AI agent's conversation and list facts about where it stands at its very end. The agent is the "first mate", which runs a crew of AI coding agents for a person, "the captain". Messages starting with FIRSTMATE_OP are the app's own context and notices; "user captain: [user]" parts and plain user messages are the user typing. The conversation may open with a summary of earlier parts. Never call tools.`;
+const LABELER_SYSTEM = `You read an AI agent's conversation and list facts about where it stands at its very end. The agent is the "GM", which runs a studio of AI coding agents for a person, "the person". Messages starting with GM_OP are the app's own context and notices; "user person: [user]" parts and plain user messages are the user typing. The conversation may open with a summary of earlier parts. Never call tools.`;
 
 const LABELER_PROMPT = `Stop acting in the conversation. List, as of its very end:
 1. asks: every ask or question of the user's that is still open - not yet fully answered, delivered or withdrawn - that the user typed in this conversation or that the opening summary carries. The app's own lists of open asks (rows with ask_id and words) are the app's record, which it sends again after a fold: leave out an ask found only there. Quote the user's own words exactly as typed (the whole message, or the sentences that make the ask). Leave out asks that were answered, finished or replaced.
@@ -168,7 +168,7 @@ const LABELER_PROMPT = `Stop acting in the conversation. List, as of its very en
 4. closed: up to five of the user's asks that were open at some point in this conversation and are now answered, delivered or replaced. One sentence each.
 Answer with one JSON object and nothing else: {"asks": [{"quote": "..."}], "promises": [{"text": "..."}], "inFlight": [{"text": "..."}], "closed": [{"text": "..."}]}.`;
 
-/** The account folder's client, its environment and the first mate's own Claude instructions. */
+/** The account folder's client, its environment and the GM's own Claude instructions. */
 async function client() {
   const configDir = values["config-dir"];
   if (!configDir) throw new Error("--config-dir names the Claude account folder to run on.");
@@ -188,7 +188,7 @@ async function client() {
   const env: NodeJS.ProcessEnv = {
     ...cli.claudeEnvFor(undefined, resolve(configDir)),
     ...options.CLAUDE_SEAT_ENV,
-    // The first mate's per-reply allowance, which its fold's summary call shares.
+    // The GM's per-reply allowance, which its fold's summary call shares.
     CLAUDE_CODE_MAX_OUTPUT_TOKENS: "8192",
   };
   // A shell inside another Claude session carries that session's own window, which overrides the one set here.
@@ -200,7 +200,7 @@ async function client() {
     executable,
     env,
     cwd,
-    prompt: pi.buildFirstmateSystemPrompt("claude"),
+    prompt: pi.buildGmSystemPrompt("claude"),
     // A variant's instructions reach the fold as the seat sends its own (`claudeSummaryInstructions`);
     // a variant of none leaves the client's default alone.
     hooks: (summaryInstructions?: string) =>

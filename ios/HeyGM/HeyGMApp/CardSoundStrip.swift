@@ -3,10 +3,10 @@ import HeyGMKit
 import SwiftUI
 
 /// A card's sound clip as the phone plays it (docs/card-authoring.md "Sound clips", docs/ios.md "Sound clips"): the one
-/// sound in the whole app, started only by the captain's press on a clip's Listen button. Its bytes come through the
+/// sound in the whole app, started only by the person's press on a clip's Listen button. Its bytes come through the
 /// pinned connection into memory and play from there, so nothing is written to disk. The sound session is set for
 /// playback when a press starts it, so it plays with the silent switch on, and ended when it pauses, ends or stops; it
-/// stops when its card leaves the front, and pauses when the captain leaves the app.
+/// stops when its card leaves the front, and pauses when the person leaves the app.
 @MainActor @Observable final class CardSound: NSObject, AVAudioPlayerDelegate {
     static let shared = CardSound()
 
@@ -182,7 +182,7 @@ import SwiftUI
             }
         }
 
-        /// Playback, not ambient: the captain pressed Listen, so it plays with the silent switch on, as video apps do.
+        /// Playback, not ambient: the person pressed Listen, so it plays with the silent switch on, as video apps do.
         func start() async -> Bool {
             await withCheckedContinuation { done in
                 Self.queue.async {

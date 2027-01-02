@@ -3,13 +3,13 @@ import SwiftUI
 
 /// Settings → Intelligence on the phone: every account the computer's Intelligence lists, in its order and its words,
 /// grouped by the computer it is signed in on, each with its allowance windows and its one verdict. With more than one
-/// computer, a pick above shows one computer's accounts at a time, as the computer's tabs do, the first mate's computer
+/// computer, a pick above shows one computer's accounts at a time, as the computer's tabs do, the GM's computer
 /// first. It only shows: signing in, pausing and removing stay on the computer, and a row that waits for a sign-in
 /// says where.
 struct PhoneIntelligenceView: View {
     let page: PhoneIntelligencePage
     let back: () -> Void
-    /// The computer whose accounts show while the page offers a pick: the first mate's computer until one is chosen.
+    /// The computer whose accounts show while the page offers a pick: the GM's computer until one is chosen.
     @State private var chosen: String?
 
     private static let pickStop = "intelligence-computers"
@@ -97,7 +97,7 @@ struct PhoneIntelligenceView: View {
     }
 }
 
-/// The pick between computers, as the computer's tabs are: one segment a computer, the first mate's computer first, and
+/// The pick between computers, as the computer's tabs are: one segment a computer, the GM's computer first, and
 /// the warn dot on a computer whose accounts wait for a sign-in or that is out of reach, whose segment VoiceOver reads
 /// as its name and why.
 private struct PhoneComputerPick: View {
@@ -130,7 +130,7 @@ private struct PhoneComputerPick: View {
     }
 }
 
-/// A mark beside an account's name: the crew's preferred account in the accent, the first mate's as a small tag.
+/// A mark beside an account's name: the studio's preferred account in the accent, the GM's as a small tag.
 private struct PhoneAccountMark: View {
     let mark: String
     var body: some View {

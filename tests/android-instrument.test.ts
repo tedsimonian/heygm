@@ -8,7 +8,7 @@ import {
 } from "../scripts/android-instrument.ts";
 import { failureLines, runUnfinished } from "../scripts/android-journeys.ts";
 
-// The ask (INF-16480's answer, "let journeys run through a drop"): each class runs on the emulator detached from the adb
+// The ask (an answer, "let journeys run through a drop"): each class runs on the emulator detached from the adb
 // link, and the runner reads its result from `am instrument -r`'s raw output once the run is done. The capture is that
 // output from a hosted runner (tests/fixtures/android-journeys/README.md).
 const sceneTier = "com.heygm.app.journeys.SceneTierJourney";

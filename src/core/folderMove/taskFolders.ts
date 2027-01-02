@@ -38,7 +38,7 @@ function runAll(db: Database.Database, statements: readonly SqliteStatement[]): 
  * A task's project folder and working copy name this Mac, so a folder move
  * rewrites both for every row. Its conversation file names the computer that
  * holds the conversation: this Mac's when `device_id` is null, and the other
- * computer's otherwise, which stays as it is (INF-416 piece C, finding R8).
+ * computer's otherwise, which stays as it is (finding R8).
  */
 function taskFolderRewrites(
   db: Database.Database,
@@ -47,7 +47,7 @@ function taskFolderRewrites(
   fromSep: string = sep,
 ): SqliteStatement[] {
   const rewrite = rewrites(db, froms, to, fromSep);
-  // The resume token is on the task's execution row (INF-1296 piece 3), or
+  // The resume token is on the task's execution row, or
   // on the task row of a database from before it.
   const running = columns(db, "task_execution").has("session_file") ? "task_execution" : "tasks";
   const here = columns(db, running).has("device_id") ? "device_id IS NULL" : "1";
@@ -61,7 +61,7 @@ function taskFolderRewrites(
 /**
  * The whole-path columns of the main database (docs/saved-data-compatibility.md,
  * "The one-time move"): a project's folder, a task's project and working
- * copy and a Pi crewmate's session file. A task held on another computer
+ * copy and a Pi helper's session file. A task held on another computer
  * keeps its conversation file, which names that computer's file. Its project
  * folder and working copy name this Mac's, so they are rewritten with every
  * other task's (`taskFolderRewrites`). A home that already moved is repaired
@@ -80,7 +80,7 @@ export function rewriteRecordPaths(
     // i18n-exempt: SQL
     ...(columns(db, "plugins").has("source") ? rewrite("plugins", "spec", "source = 'path'") : []),
   ]);
-  // Settings hold JSON: the Firstmate's own session file is one.
+  // Settings hold JSON: the GM's own session file is one.
   // i18n-exempt: SQL
   const settings = db.prepare("SELECT key, value FROM settings").all() as {
     key: string;
@@ -141,8 +141,8 @@ export function repairMovedTaskFolders(userDataDir: string, db: Database.Databas
 
 /**
  * Makes the repair on the database thread, for a start: with the record in no
- * cache, reading every task's row held the main thread for about 2 s
- * (INF-17565). Nothing may read a task's folders until it answers. A thread
+ * cache, reading every task's row held the main thread for about 2 s.
+ * Nothing may read a task's folders until it answers. A thread
  * that fails keeps none of it, and the repair is then made here.
  */
 export async function repairMovedTaskFoldersOffThread(

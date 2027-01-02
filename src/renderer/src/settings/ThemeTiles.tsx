@@ -81,7 +81,7 @@ function Swatch({ tokens }: { tokens: Record<string, string> }) {
         <span style={{ flex: 1, height: 3, borderRadius: 2, background: tokens["--fg-1"] }} />
         <span style={dot(tokens["--accent"])} />
         <span style={dot(tokens["--hot"])} />
-        <span style={dot(tokens["--captain"])} />
+        <span style={dot(tokens["--person"])} />
       </span>
     </span>
   );
@@ -89,7 +89,7 @@ function Swatch({ tokens }: { tokens: Record<string, string> }) {
 
 /**
  * Describe your own (docs/themes.md, "Your own themes"): home, with the
- * message box starting the ask to the first mate and the caret after it,
+ * message box starting the ask to the GM and the caret after it,
  * for the person to describe the look. Nothing is sent from here. Refused,
  * as Go to the main message is, while the box is held.
  */
@@ -106,7 +106,7 @@ function describeOwnTheme(): void {
  * under the name they gave it. They are native radios of one name, so the
  * arrow keys move the pick and every pick applies at once. Below them,
  * Remove takes away the own theme the window wears, and Describe your own
- * starts the ask to the first mate.
+ * starts the ask to the GM.
  */
 export function ThemeTiles() {
   const theme = useShellStore((s) => s.theme);

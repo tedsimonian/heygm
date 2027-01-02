@@ -76,7 +76,7 @@ A past card's thread keeps no status line.
 A message is a two-column grid: a mono `--text-xs` who - `you`, the helper by its kind, such as `art guy`, else `helper`, `GM` or `app` - in a column as wide as the longest of them and never under `34px`, then the text at `--text-sm` / `--leading-body` in `--fg-1`, its line breaks kept (`pre-wrap`), with the time trailing in mono `--fg-3` on one line.
 The time takes no selection (`user-select: none`), so words copied from a line, by a drag or a triple-click, never end glued to its time.
 The who column is the same width on every row, so the words start at one edge; the width comes from the words themselves, never a count of characters, so it holds in any font and script.
-The person's who takes `--captain`, the author's `--accent`.
+The person's who takes `--person`, the author's `--accent`.
 A host line - "Changed “Checked”; the question and its choices are unchanged", what the author changed instead of answering - is the whole row in `--fg-3` at one step down, with no accent: it is the app speaking, not a party to the conversation.
 The settings a card sent with a person's reply are never shown as the person's words.
 Under the person's words sits one quiet line, collapsed by default: a mono `--fg-3` button at `--text-xs` with a right-pointing caret and "settings · N values", `--fg-2` on hover, the caret turning down when open.
@@ -100,7 +100,7 @@ The footer's buttons stay pinned and enabled while a thread is open and while a 
 The body is the same one, never rebuilt, and the cut is the move: no tween, as the thread opens.
 Between the hairline and the field sits the **latest line**, one button row that opens the thread again:
 
-- who wrote last in a mono column at least 34px wide that grows to fit its who, in the who's own color (`you` in `--captain`, the helper or `GM` in `--accent`, `app` in `--fg-3`);
+- who wrote last in a mono column at least 34px wide that grows to fit its who, in the who's own color (`you` in `--person`, the helper or `GM` in `--accent`, `app` in `--fg-3`);
 - the newest message on one line at `--text-sm` in `--fg-2`, cut with an ellipsis; a host line, or in its place the waiting line's sentence when it applies or the helper's newest doing while it works on the reply (with no who), is `--fg-3` at `--text-xs`;
 - on the right in mono `--text-xs` `--fg-3`, "N messages", or `working` while the author's turn runs;
 - a 14px icon ending the row whose chevron points RIGHT, toward where the thread opens (`panel-right-close`).

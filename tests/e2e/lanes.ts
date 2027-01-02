@@ -5,7 +5,7 @@
  * shared. New suites default to the serial desktop lane until reviewed here.
  */
 export const RENDERER_SUITES = [
-  "crew-table.spec.ts",
+  "studio-table.spec.ts",
   "activity-updates.spec.ts",
   "last-turn.spec.ts",
   "observe-windowing.spec.ts",
@@ -22,14 +22,14 @@ export const RENDERER_SUITES = [
  * stubs and listening ports. These retain the full app and all assertions;
  * process isolation, not a weaker mock, allows independent scenarios to overlap.
  * A file joins once a review finds it needs nothing one at a time and it passes
- * under the parallel lanes' load in a full Mac and Linux run (INF-741).
+ * under the parallel lanes' load in a full Mac and Linux run.
  * Voice, measured paint budgets, demo recordings and the files that read the
  * host's own load or window focus remain in the desktop lane (docs/testing.md).
  */
 export const APPLICATION_SUITES = [
-  // INF-1258: recent journeys with private fixtures; full Mac/Linux qualification.
+  // Recent journeys with private fixtures; full Mac/Linux qualification.
   "copilot-sign-in.spec.ts",
-  "crew-board-delta.spec.ts",
+  "studio-board-delta.spec.ts",
   "integrations-inbox.spec.ts",
   "macos-privacy.spec.ts",
   "move-task.spec.ts",
@@ -44,7 +44,7 @@ export const APPLICATION_SUITES = [
   "task-browser-form-reload.spec.ts",
   "task-browser-sign-ins.spec.ts",
   "task-browser-user-agent.spec.ts",
-  "waiting-crewmate.spec.ts",
+  "waiting-helper.spec.ts",
 
   "activity-runs.spec.ts",
   "add-project.spec.ts",
@@ -87,8 +87,8 @@ export const APPLICATION_SUITES = [
   "closed-blockers.spec.ts",
   "computer-clusters.spec.ts",
   "create-panel-slot.spec.ts",
-  "crew-hover.spec.ts",
-  "crew-model-labels.spec.ts",
+  "studio-hover.spec.ts",
+  "studio-model-labels.spec.ts",
   "custom-api.spec.ts",
   "custom-context-compaction.spec.ts",
   "custom-usage.spec.ts",
@@ -130,8 +130,8 @@ export const APPLICATION_SUITES = [
   "card-width.spec.ts",
   "check-repair.spec.ts",
   "claude-client-required.spec.ts",
-  "claude-crew-cutoff.spec.ts",
-  "claude-crew-turn.spec.ts",
+  "claude-studio-cutoff.spec.ts",
+  "claude-studio-turn.spec.ts",
   "claude-default-login.spec.ts",
   "claude-seat-cutoff.spec.ts",
   "claude-seat-instructions.spec.ts",
@@ -178,7 +178,7 @@ export const APPLICATION_SUITES = [
   "personal-panels-hardening.spec.ts",
   "personalize.spec.ts",
   "phase0-guardrails.spec.ts",
-  "phase2-crewmate.spec.ts",
+  "phase2-helper.spec.ts",
   "phase3-substrate.spec.ts",
   "phase5-model-catalog.spec.ts",
   "phase5-quota.spec.ts",
@@ -210,7 +210,7 @@ export const APPLICATION_SUITES = [
   "task-browser-booking.spec.ts",
   "task-card-links.spec.ts",
   "task-card-retirement.spec.ts",
-  "task-crewmate.spec.ts",
+  "task-helper.spec.ts",
   "task-policies.spec.ts",
   "task-record-cards.spec.ts",
   "task-record-stack.spec.ts",
@@ -293,7 +293,7 @@ export const PROJECT_MAC_JOURNEYS = [
   "quiet-messages.spec.ts",
 ];
 
-/** Shared by execution and INF-658's measured Mac placement. */
+/** Shared by execution and an earlier task's measured Mac placement. */
 export const E2E_MAX_WORKERS = 10;
 
 export const E2E_PROJECTS = [

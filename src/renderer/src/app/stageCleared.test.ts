@@ -3,7 +3,7 @@ import type { OpenRecord } from "./stack";
 import { clearedByPress, PRESS_COUNTS_MS } from "./stageCleared";
 import { card, DECIDE } from "./storeTestKit";
 
-// The captain's ask: "whenever i close the last card on the screen, we would
+// The person's ask: "whenever i close the last card on the screen, we would
 // play a random fidget". Which emptied stages count is decided here; the
 // plan's answer kept views (a task's record, a past card) out.
 

@@ -32,7 +32,7 @@ function welcomeOf(lists: { changes?: string[]; laterChanges?: string[] }) {
 
 /**
  * One named file per contract change, and a version that moves only on a
- * break (INF-519, the captain's choices: features wait by name, the minor
+ * break (the person's choices: features wait by name, the minor
  * stays as it is until the next major, and a major types its number once,
  * in its file name). Read from the real folder, and from its file list with
  * one change added or a major replaced, as a pull request would.
@@ -56,7 +56,7 @@ describe("the contract's changes by name", () => {
     );
   });
 
-  // INF-8402, the captain's choice "New names go in a second list older builds ignore": the
+  // The person's choice "New names go in a second list older builds ignore": the
   // folder passed the 256 names every older build reads, and one name more refused every connection.
   it("keeps the names every older build reads within its 256, and the rest in the second list", () => {
     expect(new Set(CHANGES_LISTED_FIRST).size).toBe(CHANGES_LISTED_FIRST.length);
@@ -90,7 +90,7 @@ describe("the contract's changes by name", () => {
     expect(homeFrameSchema.safeParse(welcomeOf({ laterChanges: many })).success).toBe(true);
   });
 
-  // INF-1109's conflict-required update: these additions reached main before the
+  // An earlier task's conflict-required update: these additions reached main before the
   // Secrets major, so they belong to that major, not optional advertised features.
   it("absorbs the intervening main capabilities into the Secrets major", () => {
     for (const name of [
@@ -123,7 +123,7 @@ describe("the contract's changes by name", () => {
       "task-resource-observations",
       "work-reply-interim",
       "check-declarations",
-      "check-facts-and-crew-verdict",
+      "check-facts-and-studio-verdict",
       "merge-offer-readiness",
       "forge-github-cli",
       "last-turn-previous",
@@ -149,14 +149,14 @@ describe("the contract's changes by name", () => {
       "task-pull-requests",
       "thread-sign-off",
       "update-checked-at",
-      // INF-3042: these additions also precede the Secrets major.
-      "crewmate-programs",
-      "firstmate-folding",
+      // These additions also precede the Secrets major.
+      "helper-programs",
+      "gm-folding",
       "frame-parts",
       "gitlab-queue-token",
       "integration-task-allow",
       "shipped-queue",
-      // INF-3206: the conflict update must also absorb these additions from main.
+      // The conflict update must also absorb these additions from main.
       "custom-api-address-exception",
       "ended-cards",
       "keep-cards-maximized",
@@ -168,7 +168,7 @@ describe("the contract's changes by name", () => {
       "card-allows",
       "cost-limit",
       "record-close-done",
-      "report-captain-words",
+      "report-person-words",
       "task-browser-private-sites",
       // Major 16 removes the team queue's contract surface and includes every addition since the Secrets major.
       "activity-said-here",
@@ -292,7 +292,7 @@ describe("the contract's changes by name", () => {
     expect(listsChange(null, limits)).toBe(false);
   });
 
-  // INF-1649 (the captain's direction A): a floor for every view, moved only by a major that breaks views.
+  // An earlier task (the person's direction A): a floor for every view, moved only by a major that breaks views.
   it("holds the view floor to what the current major's file says it did to views", () => {
     const text = readFileSync(
       join(contractChangesDir(), `major-${CONTRACT_CHANGES.major}.md`),

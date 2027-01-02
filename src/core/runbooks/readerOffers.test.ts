@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import type { SectionFiles } from "./cardSections";
 import { offerRow, readOffers } from "./readerOffers";
 
-// The approved plan for runbook-declared reader offers (INF-8889, part 2): a
+// The approved plan for runbook-declared reader offers: a
 // runbook words and combines the host's closed set of effects, and an offer
 // the app cannot act on safely makes the runbook invalid instead of reaching a
 // card. Each case starts from the built-in Outside work items runbook's own
@@ -57,7 +57,7 @@ function readChanged(
 }
 
 describe("a runbook's reader offers", () => {
-  it("files a row's brief with the goal and why the captain read", () => {
+  it("files a row's brief with the goal and why the person read", () => {
     const plan = readOffers(filesOf(builtinFiles()), builtinManifest()).find(
       (offer) => offer.declaration.id === "plan",
     );

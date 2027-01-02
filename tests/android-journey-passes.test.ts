@@ -31,7 +31,7 @@ function classFor(part: string): string {
 }
 const classes = [classFor("address"), classFor("join-read"), classFor("weak-link")] as const;
 
-it("keeps only confirmed Android class passes for reruns (INF-13308, fix 1)", () => {
+it("keeps only confirmed Android class passes for reruns", () => {
   const statuses = ["passed", "failed", "unrun"] as const;
   const directory = scratchDir("android-passes-");
   for (const first of statuses)
@@ -52,7 +52,7 @@ it("keeps only confirmed Android class passes for reruns (INF-13308, fix 1)", ()
       }
 });
 
-it("supplies the emulator only classes still needing a pass and boots nothing when done (INF-13308, fix 1)", () => {
+it("supplies the emulator only classes still needing a pass and boots nothing when done", () => {
   const temp = scratchDir("android-rerun-");
   const selection = step("remaining");
   const emulator = step("emulator");
@@ -82,7 +82,7 @@ it("supplies the emulator only classes still needing a pass and boots nothing wh
   select(classes);
 });
 
-it("restores passes only from this run's same checkout, emulator shape, and dealt job (INF-13308, fix 1)", () => {
+it("restores passes only from this run's same checkout, emulator shape, and dealt job", () => {
   const restore = step("earlier-passes");
   const save = step("keep-passes");
   const context = (

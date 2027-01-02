@@ -11,7 +11,6 @@ import { ACTIONS } from "../../src/shared/actions";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { runbookManifestSchema } from "../../src/shared/runbooks";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { cardBody, panelBody } from "./frames";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
@@ -25,17 +24,18 @@ import {
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, shownCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { pressKey } from "./windowKeys";
 
-// Intent: INF-1177 piece 3's accepted install-and-share journey. Real bundle guidance,
-// isolated HOME/userData, scripted first mate, persisted switches and served prompt.
-// Completion: only the captain's keyboard consent installs; one line names the replacement;
+// Intent: An earlier task's accepted install-and-share journey. Real bundle guidance,
+// isolated HOME/userData, scripted GM, persisted switches and served prompt.
+// Completion: only the person's keyboard consent installs; one line names the replacement;
 // the runbook survives restart and removal withdraws its guidance. No external account.
 // The runbook also lists a panel (the real panel-cards fixture): its add card names it, and the
 // same click shows it on the rail under the replaced built-in's id until removal takes it away
-// (the captain's choice that an added runbook's panels are agreed on its own add card).
+// (the person's choice that an added runbook's panels are agreed on its own add card).
 test("add a runbook only on consent, keep its replacement and remove it by talking", async () => {
-  const source = join(scratchDir("inf-runbook-source-"), "studio-workflows");
+  const source = join(scratchDir("gm-runbook-source-"), "studio-workflows");
   mkdirSync(source, { recursive: true });
   const base = join(process.cwd(), "resources/runbooks");
   const workflows = runbookManifestSchema.parse(
@@ -56,11 +56,11 @@ test("add a runbook only on consent, keep its replacement and remove it by talki
     recursive: true,
   });
   writeFileSync(join(source, "runbook.json"), JSON.stringify(manifest));
-  const guide = readFileSync(join(base, "sequences", workflows.firstmate ?? ""), "utf8").replace(
+  const guide = readFileSync(join(base, "sequences", workflows.gm ?? ""), "utf8").replace(
     "# Common workflows",
     "# Studio workflows",
   );
-  writeFileSync(join(source, manifest.firstmate ?? ""), guide);
+  writeFileSync(join(source, manifest.gm ?? ""), guide);
   mkdirSync(join(source, "skills/lessons"), { recursive: true });
   for (const file of ["SKILL.md", "parts"])
     cpSync(join(base, "lessons/skills/lessons", file), join(source, "skills/lessons", file), {
@@ -91,7 +91,7 @@ test("add a runbook only on consent, keep its replacement and remove it by talki
     expect(existsSync(join(userDataDir, "plugins", manifest.id))).toBe(false);
     await pressKey(at.page.getByRole("button", { name: "Don't add", exact: true }), "Enter");
     await expectNoCard(at.page, title);
-    await waitForFirstmateIdle(at.page);
+    await waitForGmIdle(at.page);
     await promptInput(at.page).fill(ADD_RUNBOOK_PROMPT_MARKER + source);
     await promptInput(at.page).press("Enter");
     await expect(shownCard(at.page, title)).toBeVisible();
@@ -99,9 +99,7 @@ test("add a runbook only on consent, keep its replacement and remove it by talki
     const line = runbookAddedLine(manifest.name, manifest.author ?? "", workflows.name);
     await expect(feedLine(at.page, line)).toBeVisible();
     await expectNoCard(at.page, title);
-    expect(existsSync(join(userDataDir, "plugins", manifest.id, manifest.firstmate ?? ""))).toBe(
-      true,
-    );
+    expect(existsSync(join(userDataDir, "plugins", manifest.id, manifest.gm ?? ""))).toBe(true);
     // The click that added the runbook agreed to its panel, which shows under the runbook's name.
     await expect(panelBody(at.page, panelId).locator("[data-fixture]")).toBeVisible();
     expect(
@@ -152,9 +150,9 @@ test("add a runbook only on consent, keep its replacement and remove it by talki
     await expect(
       feedLine(at.page, runbookRemovedLine(manifest.name, manifest.author ?? "")),
     ).toBeVisible();
-    await waitForFirstmateIdle(at.page);
+    await waitForGmIdle(at.page);
     const served = (at.mockProvider?.requestBodies() ?? []).map(servedInstructions);
-    // INF-10098: the instructions name an on runbook's guide by its index line.
+    // The instructions name an on runbook's guide by its index line.
     expect(served.some((text) => text.includes(runbookIndexEntry(manifest)))).toBe(true);
     expect(served.some((text) => text.includes(runbookIndexEntry(workflows)))).toBe(false);
     expect(

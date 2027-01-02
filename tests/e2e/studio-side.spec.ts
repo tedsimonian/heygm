@@ -170,7 +170,7 @@ test("a card and the side place stand beside each other", async () => {
 test("the GM says in a few words what it does, and the words open the chat", async () => {
   test.setTimeout(120_000);
   const { page, close } = await open({ question: false, problem: false }, () => (request) => {
-    if (!request.isFirstmate) return { held: true };
+    if (!request.isGm) return { held: true };
     // The mark counts as the answer, so the app does not ask the GM a second time.
     return { text: `${ANSWER}\n${emoteMark("salute")}`, afterMs: 4_000 };
   });

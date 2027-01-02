@@ -8,17 +8,17 @@ import type { Scenario } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
- * FI3-1571 piece 2: the crewmate prepares the adopted release pull request
+ * The helper prepares the adopted release pull request
  * as a merge past the rules at the version read, then asks on a card; after
  * the click, the same review on a revised card sends nothing again.
  */
-/** How the crewmate's report opens when it hands on the card tool's answer to its second card. */
+/** How the helper's report opens when it hands on the card tool's answer to its second card. */
 export const SKIP_RULES_ASKING_AGAIN = "Asking again:";
 
 export const skipRules: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (isGm || !wantsStream) return undefined;
     if (latestUserTail.includes(SKIP_RULES_MERGE_MARKER)) {
       const { results } = sinceLastUser(body);
       const review = results[0]?.match(/Merge review (mr[0-9a-f]+)/)?.[1];

@@ -1,16 +1,16 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { endTurn, fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import { idleLadderHarness } from "../../../tests/helpers/idleLadderHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { endTurn, fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import { ComputerLoads } from "../placed/computerLoads";
 import { LoadLine } from "../placed/loadLine";
 import { processesFromPs } from "../placed/processResources";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-describe("the heavy-run job bound approved in INF-7916 part 2", () => {
+describe("the heavy-run job bound approved in HGM-7916 part 2", () => {
   const { clock, hostClock, stopped } = idleLadderHarness();
 
   it("keeps an idle task moving only until its fresh line run has waited two hours, and notes it only once it has run two hours", async () => {
@@ -38,10 +38,10 @@ describe("the heavy-run job bound approved in INF-7916 part 2", () => {
     });
     try {
       const readJob = (taskId: string) => loads.oldestLineJob(taskId, computer, hostClock());
-      // The shell job that declared the run wraps it and started first, as a crewmate's
+      // The shell job that declared the run wraps it and started first, as a helper's
       // `heygm-load-axi run` does.
       let wrapperStart: number | undefined;
-      const { taskId, at, ops, crewmate, sorts, idleSince } = await stopped({
+      const { taskId, at, ops, helper, sorts, idleSince } = await stopped({
         hasRunningJobs: (id) => loads.hasTask(id, computer.id),
         oldestLineJob: readJob,
         lineRun: (id) => loads.waitingRun(id, computer.id),
@@ -79,14 +79,14 @@ describe("the heavy-run job bound approved in INF-7916 part 2", () => {
       clock.now++;
       await loads.refresh(computer.id);
       await at(7_200_000);
-      // INF-16813 part quiet-line-wakes: a run still waiting is the line wake's to tell, so the
+      // An earlier task part quiet-line-wakes: a run still waiting is the line wake's to tell, so the
       // bound sends no note for it or its wrapper, and the task still stops counting as moving.
       expect(wakeLines()).toEqual([]);
       expect(sorts.some(({ rule }) => rule === "idle-nudge")).toBe(true);
       expect(line.snapshot().runs).toMatchObject([{ id: hold.id, state: "waiting" }]);
-      await endTurn(crewmate, taskId);
-      // The running wrapper earns its one check-back ask at that end, which the crewmate declines.
-      await endTurn(crewmate, taskId, "Not waiting on it.");
+      await endTurn(helper, taskId);
+      // The running wrapper earns its one check-back ask at that end, which the helper declines.
+      await endTurn(helper, taskId, "Not waiting on it.");
       clock.now += 100;
       line.observe(
         {
@@ -119,7 +119,7 @@ describe("the heavy-run job bound approved in INF-7916 part 2", () => {
       await at(7_200_100 + 7_200_000);
       // The long-run note stays the sign of a run holding the line past the bound.
       expect(wakeLines()).toEqual([
-        `[fm-op] Task ${taskId} "Job": heavy run on Work computer is running after 2h in its line. It no longer counts as the task moving, so the idle ladder now watches the task. Nothing stopped the run.`,
+        `[gm-op] Task ${taskId} "Job": heavy run on Work computer is running after 2h in its line. It no longer counts as the task moving, so the idle ladder now watches the task. Nothing stopped the run.`,
       ]);
       const evidence = process.env.HEYGM_LINE_WAIT_EVIDENCE;
       if (evidence) {

@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { installClaudePlugin, pluginSettings } from "../../../tests/helpers/claudePluginHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { readEnabledClaudePlugins } from "../claude/claudePlugins";
-import { PersonalCopy, type PersonalKeep } from "../helper/personalCopy";
 import { HomePersonalSet } from "../session/homePersonalSet";
+import { PersonalCopy, type PersonalKeep } from "../workMode/personalCopy";
 import { PERSONAL_PLUGINS, PERSONAL_SYNC, PersonalSync } from "./personalSync";
 
 /**

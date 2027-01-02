@@ -31,8 +31,8 @@ const { reviewModel: _pick, ...withoutPick } = draft;
 it("sends a window from before the change each draft without the review model pick, and a current window the pick", async () => {
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:drafts") return [draft];
-      if (channel === "inf:cards:draft") return { draft, passed: { reviewModel: true } };
+      if (channel === "gm:cards:drafts") return [draft];
+      if (channel === "gm:cards:draft") return { draft, passed: { reviewModel: true } };
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -45,24 +45,24 @@ it("sends a window from before the change each draft without the review model pi
   await first.push(() => true);
   const cursor = first.cursor();
 
-  const read = await older.invoke("inf:cards:drafts", []);
+  const read = await older.invoke("gm:cards:drafts", []);
   expect(read).toEqual([withoutPick]);
   expect(olderDraft.array().safeParse(read).success).toBe(true);
-  expect(await current.invoke("inf:cards:drafts", [])).toEqual([draft]);
+  expect(await current.invoke("gm:cards:drafts", [])).toEqual([draft]);
 
   const change = { since: 1, reviewModel: draft.reviewModel ?? null };
-  expect(await older.invoke("inf:cards:draft", ["card-1", change])).toEqual({
+  expect(await older.invoke("gm:cards:draft", ["card-1", change])).toEqual({
     draft: withoutPick,
     passed: {},
   });
-  expect(await current.invoke("inf:cards:draft", ["card-1", change])).toEqual({
+  expect(await current.invoke("gm:cards:draft", ["card-1", change])).toEqual({
     draft,
     passed: { reviewModel: true },
   });
 
-  at.events.emit("inf:cards:draft", draft);
+  at.events.emit("gm:cards:draft", draft);
   changed(at.events);
   for (const view of [older, current]) await view.push((push) => push.seq === cursor.seq + 1);
-  expect(older.lives).toEqual([{ channel: "inf:cards:draft", payload: withoutPick }]);
-  expect(current.lives).toEqual([{ channel: "inf:cards:draft", payload: draft }]);
+  expect(older.lives).toEqual([{ channel: "gm:cards:draft", payload: withoutPick }]);
+  expect(current.lives).toEqual([{ channel: "gm:cards:draft", payload: draft }]);
 });

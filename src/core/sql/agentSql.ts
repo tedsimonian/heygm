@@ -5,7 +5,7 @@ import type { AgentHolds } from "./sqlProtocol";
 import { SqlService } from "./sqlService";
 
 /**
- * The first mate's and crewmates' read-only query over the record's views
+ * The GM's and helpers' read-only query over the record's views
  * (docs/ui-plugins.md, "Agents' queries"): one SELECT, run on the agents'
  * own query process (`SqlService`, form "agents"), reaching every view an
  * agent may read (`SQL_AGENT_VIEWS`) and no other. Which tasks' words the

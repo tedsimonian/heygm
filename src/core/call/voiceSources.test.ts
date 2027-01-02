@@ -29,7 +29,7 @@ import { failureOf, type VoiceEvents } from "./voiceSession";
 import { VoiceStandIn } from "./voiceStandIn";
 
 /**
- * INF-13679, from the captain's words: "we simply list all the models that
+ * From the person's words: "we simply list all the models that
  * are capable of this scenario that are made available through their
  * sign-ins". Each voice runs the real list, test call and adapter against a
  * stand-in for its provider's address, so this shows what the app sends and
@@ -293,7 +293,7 @@ describe("a provider's own terms", () => {
     return models.open(CALL_SETUP, { ...events, usage: silent, closed, provider });
   };
 
-  // INF-16639: the call's trace keeps how a provider closed its session.
+  // The call's trace keeps how a provider closed its session.
   it.each([
     ["openai", GPT_LIVE_MODEL],
     ["openai", "gpt-realtime-2.1"],
@@ -311,7 +311,7 @@ describe("a provider's own terms", () => {
     },
   );
 
-  // INF-16701: the call's trace keeps a provider's error whenever it comes.
+  // The call's trace keeps a provider's error whenever it comes.
   it.each([
     ["openai", GPT_LIVE_MODEL],
     ["openai", "gpt-realtime-2.1"],
@@ -424,14 +424,14 @@ describe("a provider's own terms", () => {
 });
 
 /**
- * INF-15947, from Google's own address in INF-15935's live check: Gemini's
+ * From Google's own address in an earlier task's live check: Gemini's
  * transcribe models close the app's setup with 1007, and its translate
  * models accept the setup, then close with 1007 at the call's first typed
  * note. docs/live-voice.md: a model whose provider refuses the setup's fields
  * is marked as one that cannot call. Google's other closes, such as 1011 for
  * an internal error, still say nothing about the model.
  *
- * INF-16812: Google closes with 1011 too when the key's project has no
+ * Google closes with 1011 too when the key's project has no
  * prepaid credit left or its quota ran out, and the test call and a call read
  * that as a limit, not a network failure, so Settings says the model is
  * limited.
@@ -440,7 +440,7 @@ describe("a Gemini model that closes the test call", () => {
   const TRANSCRIBE = { model: "gemini-3.5-transcribe-live", name: "Gemini 3.5 Transcribe Live" };
   const TRANSLATE = { model: "gemini-4-live-translate", name: "Gemini 4 Live Translate" };
   const LIVE = { model: "gemini-3.8-live", name: "Gemini 3.8 Live" };
-  /** Google's close of a test call's setup on its own address, for a project out of prepaid credit (INF-16810). */
+  /** Google's close of a test call's setup on its own address, for a project out of prepaid credit. */
   const NO_CREDIT =
     "Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project";
   /**
@@ -465,7 +465,7 @@ describe("a Gemini model that closes the test call", () => {
 
   afterEach(() => gemini.stop());
 
-  // INF-16639: the call's trace keeps the code and reason Google closed a call's session with.
+  // The call's trace keeps the code and reason Google closed a call's session with.
   it.each([
     ["provider-closed", 1011, "Internal error encountered."],
     [

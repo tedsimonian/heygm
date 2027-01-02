@@ -13,7 +13,7 @@ import { hostPlatform } from "../platform";
  * the lock in `root` (docs/devices.md, "The post-quantum half").
  * `forge-sign-ins` is the standby lock's store's too: the key a computer that
  * runs work seals its own sign-ins where projects live with
- * (`src/core/forge/signInValues.ts`, docs/helper.md, "Its own sign-ins").
+ * (`src/core/forge/signInValues.ts`, docs/work-mode.md, "Its own sign-ins").
  * `task-uses-head` does for the saved task allowances what `authority-head`
  * does for the rules (`savedTaskUses.ts`); it is absent until the first one.
  */

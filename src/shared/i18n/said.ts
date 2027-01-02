@@ -12,7 +12,7 @@ import { MESSAGE_FILLS, MESSAGES, type MessageName } from "./messages.generated.
  * for a fact a later catalog no longer words.
  *
  * What a fact fills is a string shown as it is (a name, a key, words the
- * captain or the crew wrote), a count, a time of day worded where it is
+ * person or the studio wrote), a count, a time of day worded where it is
  * shown, or another message with its own fills: one level deep, so the
  * shape stays plain data any reader can check. A list of the app's own names
  * fills a blank as such a message too (`saidList`), and so does a tally of
@@ -253,11 +253,11 @@ const unescapeHtml = (text: string) =>
   );
 
 /** The attribute that carries a fact on a run of the app's own words in a card's body. */
-export const SAID_MARK = "data-inf-said";
+export const SAID_MARK = "data-gm-said";
 
 /**
  * A run of the app's own words in a card's body: one element whose only
- * content is the fact's English, with the fact on its `data-inf-said`
+ * content is the fact's English, with the fact on its `data-gm-said`
  * attribute, so whoever draws the card words it in its own language
  * (`wordSaidMarks`) and a reader that does not shows the English.
  */
@@ -277,9 +277,9 @@ type SentencePart = Said | string;
 const sentenceSchema = z.array(z.union([z.string(), saidSchema])).min(1);
 
 /** The attribute that carries a sentence on an element whose only content is its English. */
-export const SAID_SENTENCE_MARK = "data-inf-said-sentence";
+export const SAID_SENTENCE_MARK = "data-gm-said-sentence";
 /** The attribute, right after an element's `title`, that carries the sentence the title was worded from. */
-export const SAID_TITLE_MARK = "data-inf-said-title";
+export const SAID_TITLE_MARK = "data-gm-said-title";
 
 /**
  * A sentence in the process's language, or undefined when this catalog
@@ -304,7 +304,7 @@ function sentenceEnglish(parts: SaidSentence): string {
 
 /**
  * A sentence as an element's whole words: the English, with the sentence on
- * its `data-inf-said-sentence` attribute, so whoever draws the card words it
+ * its `data-gm-said-sentence` attribute, so whoever draws the card words it
  * in its own language (`wordSaidBody`), as it does a `saidMark` run.
  */
 export function saidSentence(parts: SaidSentence, tag = "span", attributes = ""): string {
@@ -314,7 +314,7 @@ export function saidSentence(parts: SaidSentence, tag = "span", attributes = "")
 
 /**
  * A `title` attribute worded from a sentence, for an element's start tag:
- * the English, then the sentence on `data-inf-said-title` right after it,
+ * the English, then the sentence on `data-gm-said-title` right after it,
  * which `wordSaidBody` reads in that order. A run's own element
  * (`saidMark`, `saidSentence`) takes none, since the run is worded whole.
  */
@@ -415,7 +415,7 @@ export function wordSaidBody(saved: string): { body: string; at: (offset: number
 }
 
 /** The attribute on a card body's one empty element that carries the facts its title and buttons were saved from. */
-export const CARD_WORDS_MARK = "data-inf-card-words";
+export const CARD_WORDS_MARK = "data-gm-card-words";
 
 /**
  * The facts a card's title and button labels were saved from, each beside

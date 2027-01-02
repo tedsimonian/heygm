@@ -30,16 +30,16 @@ const UNREACHED: TailscaleStatus = { ...NO_LINK, error: LOGIN_ERROR };
 const MINI_ROW = `[data-device-tailscale="${MINI.id}"] [data-device-way="tailscale"]`;
 
 function summaryOf(row: Element): string {
-  return row.querySelector(".fm-devices-summary")?.textContent ?? "";
+  return row.querySelector(".gm-devices-summary")?.textContent ?? "";
 }
 
 test("a connected computer's row names it when it could not reach Tailscale's sign-in service, and tries again on it", async () => {
   const bridge = fakeBridge(freshHome());
   const listed: DeviceView[] = [MINI];
-  bridge.answer("inf:devices:list", listed);
-  bridge.answer("inf:devices:tailscale:get", DEFAULT_TAILSCALE_STATUS);
-  bridge.answer("inf:devices:tailscale:devices", [{ deviceId: MINI.id, status: NO_LINK }]);
-  bridge.answer("inf:devices:tailscale:set", UNREACHED);
+  bridge.answer("gm:devices:list", listed);
+  bridge.answer("gm:devices:tailscale:get", DEFAULT_TAILSCALE_STATUS);
+  bridge.answer("gm:devices:tailscale:devices", [{ deviceId: MINI.id, status: NO_LINK }]);
+  bridge.answer("gm:devices:tailscale:set", UNREACHED);
   await openSize();
   await openWindow(bridge);
   await openDevices();
@@ -48,16 +48,16 @@ test("a connected computer's row names it when it could not reach Tailscale's si
   const waiting = await shown(`${MINI_ROW}[data-tailscale-sign-in-state="waiting"]`);
   expect(summaryOf(waiting)).toBe("Waiting for Tailscale's sign-in page for Mac mini…");
 
-  bridge.push("inf:devices:tailscale:devices", [{ deviceId: MINI.id, status: UNREACHED }]);
+  bridge.push("gm:devices:tailscale:devices", [{ deviceId: MINI.id, status: UNREACHED }]);
   const unreached = await shown(`${MINI_ROW}[data-tailscale-sign-in-state="unreachable"]`);
   expect(summaryOf(unreached)).toBe("Mac mini could not reach Tailscale's sign-in service.");
   expect(
-    unreached.querySelector("[data-tailscale-login-error] .fm-devices-tailscale-said-words")
+    unreached.querySelector("[data-tailscale-login-error] .gm-devices-tailscale-said-words")
       ?.textContent,
   ).toBe(LOGIN_ERROR);
 
   await userEvent.click(button(unreached, "Try again"));
   await expect
-    .poll(() => bridge.requests("inf:devices:tailscale:set"))
+    .poll(() => bridge.requests("gm:devices:tailscale:set"))
     .toEqual([[{ enabled: true, deviceId: MINI.id }]]);
 });

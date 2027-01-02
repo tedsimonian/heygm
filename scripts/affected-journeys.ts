@@ -56,18 +56,18 @@ import { callsMethod, changedMessages, PRELOAD } from "./window-messages.ts";
  *    (`FREEZE_JOURNEY`).
  * 12. it directly imports a changed product module, even with unchanged names,
  *     or a product module that imports a changed data file, such as a
- *     runbook's JSON, which is part of that module's text (INF-2426). A hub
+ *     runbook's JSON, which is part of that module's text. A hub
  *     module, one more than `JOURNEY_SELECTION_CAP` journeys import directly,
  *     does not select by import alone: its readers still follow rules 3 to 10,
- *     and main's full run catches the rest (INF-2486, cut C);
+ *     and main's full run catches the rest (cut C);
  * 13. it imports a helper declaring `@journey-area src/path/` for a changed area,
- *     other than a unit test there, which no journey runs (INF-2486, cut B).
+ *     other than a unit test there, which no journey runs (cut B).
  *     The journey imports that stand-in directly, not only through the shared launcher.
  * 14. it is one import further than rule 12: it directly imports a product
  *     module, a hub aside, that imports a changed product module, or reaches a
  *     helper that imports one, a helper most journeys or more than
  *     `JOURNEY_SELECTION_CAP` reach aside. An edited module that reaches more
- *     journeys than the cap this way selects none by it (INF-6259).
+ *     journeys than the cap this way selects none by it.
  *
  * A fragment inside a longer quote, a hook name inside a longer token, and a
  * sentence held only by the stand-in do not select every journey that reaches
@@ -76,7 +76,7 @@ import { callsMethod, changedMessages, PRELOAD } from "./window-messages.ts";
  * selection.
  */
 
-/** INF-2394 measure 2: the captain approved 40 as the short-list/sweep split. */
+/** An earlier task measure 2: the person approved 40 as the short-list/sweep split. */
 export const JOURNEY_SELECTION_CAP = 40;
 
 /** Typed coverage declarations on stand-ins; paths are exact files or directory prefixes. */
@@ -129,34 +129,34 @@ const HOST_CARD_PATHS = [
   "src/core/orchestrator/cardThreads.ts",
   "src/core/orchestrator/hostCards.ts",
   "src/core/orchestrator/settleCardFacts.ts",
-  "src/core/orchestrator/crewSupervisor.ts",
-  "src/core/orchestrator/crewSessionPlacement.ts",
+  "src/core/orchestrator/studioSupervisor.ts",
+  "src/core/orchestrator/studioSessionPlacement.ts",
   "src/core/orchestrator/cardActions.ts",
   "src/core/orchestrator/cardDecisionActions.ts",
   "src/core/orchestrator/cardReplies.ts",
   "src/core/orchestrator/mergeCardActions.ts",
   "src/core/orchestrator/cardBrowserClicks.ts",
   "src/core/orchestrator/cardWriteAsks.ts",
-  "src/core/orchestrator/crewmateCards.ts",
-  "src/core/orchestrator/crewmateCardChecks.ts",
+  "src/core/orchestrator/helperCards.ts",
+  "src/core/orchestrator/helperCardChecks.ts",
   "src/renderer/src/design/cards/",
 ];
 export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly string[]; request?: true }[] = [
   {
-    // The Dec 21 audit (INF-16338): faults the swept batch caught in journeys no import
-    // reaches from these files. Outside intake's work items (INF-14355).
+    // The Dec 21 audit: faults the swept batch caught in journeys no import
+    // reaches from these files. Outside intake's work items.
     paths: ["src/core/orchestrator/intake.ts"],
     specs: ["outside-work-items.spec.ts"],
     request: true,
   },
   {
-    // The crew camera journeys read the saved preferences as the app applies them (INF-14939).
+    // The studio camera journeys read the saved preferences as the app applies them.
     paths: ["src/shared/preferences.ts"],
-    specs: ["crew-camera-keys.spec.ts", "crew-camera-cursor.spec.ts"],
+    specs: ["studio-camera-keys.spec.ts", "studio-camera-cursor.spec.ts"],
     request: true,
   },
   {
-    // The terminal step journey runs the copy and press scripts inside a frame (INF-15543).
+    // The terminal step journey runs the copy and press scripts inside a frame.
     paths: ["src/shared/plugins/frameCopyScript.ts", "src/shared/plugins/framePressScript.ts"],
     specs: ["terminal-step.spec.ts"],
     request: true,
@@ -165,7 +165,7 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
   {
     // These journeys answer a secret's or a joined Mac's card in the running
     // app, and no import, hook or word reaches them from the cards' core;
-    // INF-7820's weekly audit found them broken in the swept batch.
+    // an earlier task's weekly audit found them broken in the swept batch.
     paths: HOST_CARD_PATHS,
     specs: [
       "secret-ask.spec.ts",
@@ -177,7 +177,7 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
   },
   {
     // The thread journey reads the last turn, the conversation card and the
-    // prompt only as the app draws them (INF-7820's weekly audit).
+    // prompt only as the app draws them (an earlier task's weekly audit).
     paths: [
       "src/renderer/src/app/LastTurn.tsx",
       "src/renderer/src/app/ConversationCard.tsx",
@@ -189,7 +189,7 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
   {
     // The continued merge republishes a change's story at its repaired
     // version through these modules, which the journey reaches only through
-    // the running app (INF-7820's weekly audit).
+    // the running app (an earlier task's weekly audit).
     paths: [
       "src/core/orchestrator/changePresentations.ts",
       "src/core/orchestrator/changePublication.ts",
@@ -204,7 +204,7 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     paths: [
       "src/renderer/src/cards/",
       "src/renderer/src/app/HomeScreen.tsx",
-      "src/renderer/src/app/HomeMate.tsx",
+      "src/renderer/src/app/HomeGm.tsx",
       "src/renderer/src/app/HomePrompt.tsx",
       "src/renderer/src/app/stage/",
     ],
@@ -224,13 +224,13 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
       "devices-ssh.spec.ts",
       // A joined Mac's work half, set up again and named when it cannot be.
       "devices-work-setup.spec.ts",
-      // The move of the first mate to a computer that runs work.
+      // The move of the GM to a computer that runs work.
       "home-move.spec.ts",
       "home-move-command.spec.ts",
       "home-move-secrets.spec.ts",
-      // Your other devices' check of the computer the first mate moves to.
+      // Your other devices' check of the computer the GM moves to.
       "home-move-devices.spec.ts",
-      // A computer that controls the first mate adds and removes one from its own Devices.
+      // A computer that controls the GM adds and removes one from its own Devices.
       "run-control.spec.ts",
       // The copy each computer keeps, named from Devices and drawn on its row.
       "standby-copy.spec.ts",
@@ -293,7 +293,7 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
   {
     // Both journeys meet the first-run screen or its join step on their way
     // in, and a new step there stopped both on a task branch whose request
-    // ran neither (INF-6224).
+    // ran neither.
     paths: [
       "src/renderer/src/app/FirstRunGate.tsx",
       "src/renderer/src/app/firstRunGateWords.ts",
@@ -303,53 +303,53 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     specs: ["bedrock-provider.spec.ts", "follow-along-owner.spec.ts"],
     request: true,
   },
-  // The rows below answer the weekly audit of Nov 30 to Dec 7 (INF-10224):
+  // The rows below answer the weekly audit of Nov 30 to Dec 7:
   // each journey broke in the swept batch on a change no import rule reaches.
   {
-    // A new automation revision changes what the first mate is told about
-    // automation work, which the reach journey's stand-in answers (INF-7731).
+    // A new automation revision changes what the GM is told about
+    // automation work, which the reach journey's stand-in answers.
     paths: ["src/core/prompts/contract-revisions/automation-*"],
     specs: ["agents-reach.spec.ts"],
     request: true,
   },
   {
     // The quota journey asserts the client and its folders stay unnamed on
-    // the Subscriptions screen; new account or settings words named it (INF-8202).
+    // the Subscriptions screen; new account or settings words named it.
     paths: ["src/shared/i18n/messages/en/accounts.json", "src/shared/i18n/messages/en/settings.json"],
     specs: ["phase5-quota.spec.ts"],
     request: true,
   },
   {
     // These journeys' scenarios read the task rows the model's task tools
-    // write and look up, through lookUpTask in tests/e2e/providerRequest.ts (INF-9174).
+    // write and look up, through lookUpTask in tests/e2e/providerRequest.ts.
     paths: ["src/core/pi/taskTools.ts", "src/core/tasks/taskQuery.ts"],
     specs: ["sequences.spec.ts", "filed-task-model.spec.ts", "sequences-claude.spec.ts"],
     request: true,
   },
   {
     // The account switch journey's stand-in answers only the steer a moved
-    // conversation retries with (INF-9996).
-    paths: ["src/core/orchestrator/heldWords.ts", "src/core/orchestrator/crewSteer.ts"],
+    // conversation retries with.
+    paths: ["src/core/orchestrator/heldWords.ts", "src/core/orchestrator/studioSteer.ts"],
     specs: ["claude-account-switch.spec.ts"],
     request: true,
   },
   {
     // Pi's patches are named by its version, so a Pi upgrade renames them and
     // fires this row without firing on every edit to package.json; these
-    // journeys send real requests through Pi to stand-in providers (INF-8911).
+    // journeys send real requests through Pi to stand-in providers.
     paths: ["patches/@earendil-works__pi-*"],
     specs: ["decision-models.spec.ts", "bedrock-provider.spec.ts"],
     request: true,
   },
   {
-    // The Bedrock journey sends its turns through the running first mate,
-    // which reads source facts before answering (INF-10101).
+    // The Bedrock journey sends its turns through the running GM,
+    // which reads source facts before answering.
     paths: ["src/core/orchestrator/sourceFactsRead.ts"],
     specs: ["bedrock-provider.spec.ts"],
     request: true,
   },
   {
-    // The unsafe reader calls integrations through the running app (INF-10422).
+    // The unsafe reader calls integrations through the running app.
     paths: [
       "src/core/integrations/service.ts",
       "src/core/integrations/readerIntegrations.ts",
@@ -359,32 +359,32 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
   },
   {
     // The Google journey waits on and cancels a sign-in through the running app;
-    // an edit to the service requests it by import, one step short of this file (INF-18626).
+    // an edit to the service requests it by import, one step short of this file.
     paths: ["src/core/integrations/browserSignInWait.ts"],
     specs: ["integrations-google.spec.ts"],
     request: true,
   },
   {
-    // Tool declarations occupy the first mate's context even when the
-    // compaction journey does not call those tools (INF-10419).
-    paths: ["src/core/orchestrator/firstmateTools.ts", "src/core/orchestrator/firstmateTaskTools.ts"],
+    // Tool declarations occupy the GM's context even when the
+    // compaction journey does not call those tools.
+    paths: ["src/core/orchestrator/gmTools.ts", "src/core/orchestrator/gmTaskTools.ts"],
     specs: ["custom-context-compaction.spec.ts"],
     request: true,
   },
   {
-    // The dependency-wait stand-in reads the served prompt, not its builder (INF-10609).
+    // The dependency-wait stand-in reads the served prompt, not its builder.
     paths: ["src/core/orchestrator/promptContext.ts"],
     specs: ["dependency-wait.spec.ts"],
     request: true,
   },
   {
-    // The feedback journey reads task detail across the app's window bridge (INF-11732).
+    // The feedback journey reads task detail across the app's window bridge.
     paths: ["src/core/tasks/taskDetail.ts"],
     specs: ["card-action-feedback.spec.ts"],
     request: true,
   },
   {
-    // The directions journey reads words drawn after the app loads its language (INF-10092).
+    // The directions journey reads words drawn after the app loads its language.
     paths: ["src/renderer/src/app/language.ts", "src/shared/i18n/start.ts", "src/shared/i18n/load.ts"],
     specs: ["knowledge-directions.spec.ts"],
     request: true,
@@ -399,12 +399,12 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
 ];
 
 /**
- * The freeze journey (INF-2061's plan; docs/freeze-recorder.md, "Before a
+ * The freeze journey (a plan; docs/freeze-recorder.md, "Before a
  * change merges"): the recorder and the main process's own start and clock
  * can hold its main thread with no hook, symbol or words changing, so a
  * change to them runs the journey. Any other main-process change runs it
  * through the rules above, and main's full run runs it on every push
- * (INF-2486, cut E). Paths ending in `/` are folders.
+ * (cut E). Paths ending in `/` are folders.
  */
 export const FREEZE_JOURNEY = {
   paths: [
@@ -517,7 +517,7 @@ export function closureOf(
 /**
  * A built-in runbook's panel folder, such as Batches: product code kept beside
  * its runbook's text, which the window mounts in frames like the app's own
- * panels (docs/ui-plugins.md, "A folder that waits on a gate"; INF-16958).
+ * panels (docs/ui-plugins.md, "A folder that waits on a gate").
  */
 const RUNBOOK_PANELS = "resources/runbooks/*/panel/";
 
@@ -525,7 +525,7 @@ const RUNBOOK_PANELS = "resources/runbooks/*/panel/";
  * The folders whose files draw what a journey reads on screen: the window's
  * own code, the app's own panels, which the window mounts in frames though no
  * journey imports them (docs/ui-plugins.md, "The app's own panels are
- * ordinary folders"; INF-16956), and the built-in runbooks' panels. A `*`
+ * ordinary folders"), and the built-in runbooks' panels. A `*`
  * stands for one folder name (`inFolders`).
  */
 export const SCREEN_FOLDERS = ["src/renderer/", "src/panels/", RUNBOOK_PANELS] as const;
@@ -748,7 +748,7 @@ export function symbolsOfDiff(diff: string): Map<string, Set<string>> {
       const into = line.startsWith("+") ? added : removed;
       const code = text.replace(/(["'`])((?:(?!\1)[^\\\n]|\\.)*)\1/g, "").replace(/\/\/.*$/, "");
       // A key at the start of a line or after `{` or `,`. A parameter
-      // (`event: FmEvent`) is not a symbol the change introduced.
+      // (`event: GmEvent`) is not a symbol the change introduced.
       for (const match of code.matchAll(/(?:^|[{,])\s*([A-Za-z_$][\w$]{3,})\s*\??\s*:/g)) {
         if (/[A-Z]/.test(match[1] ?? "") && !NOT_A_SYMBOL.has(match[1] ?? ""))
           into.add(match[1] ?? "");
@@ -925,7 +925,7 @@ export function select({
     directOf.set(spec, direct);
     for (const file of new Set(direct)) readerCount.set(file, (readerCount.get(file) ?? 0) + 1);
   }
-  // INF-2486, cut C: a product module more journeys import than the cap
+  // Cut C: a product module more journeys import than the cap
   // would make a sweep of any edit to it by import alone.
   const hub = (file: string) => (readerCount.get(file) ?? 0) > JOURNEY_SELECTION_CAP;
   // A helper most journeys import is the stand-in class: a phrase or a symbol
@@ -955,7 +955,7 @@ export function select({
     }
     return known;
   };
-  // INF-2486, cut C: a hook more journeys read than the cap, drawn by an
+  // Cut C: a hook more journeys read than the cap, drawn by an
   // edited region, would make a sweep of any edit there.
   const hookReaders = new Map<string, number>();
   for (const hook of new Set([...owned.values()].flatMap((drawn) => [...drawn])))
@@ -1129,16 +1129,16 @@ export function select({
 
 /**
  * The journeys a task branch requests (docs/testing.md, "What a task branch
- * requests"; INF-4500's weekly audit, addition 2, the captain's choice
+ * requests"; an earlier task's weekly audit, addition 2, the person's choice
  * "Journeys that import a changed file"): each journey the change edits, and
  * each one that directly imports a changed product module (rule 12, a hub
  * module aside) or a changed scenario under `tests/e2e/scenarios/`.
- * INF-6259's weekly audit added, with the captain's choice "Wider journey
+ * An earlier task's weekly audit added, with the person's choice "Wider journey
  * selection", each journey one import further (rule 14), each one that
  * imports an edited helper's changed export (rule 2) when no more than
  * `JOURNEY_SELECTION_CAP` journeys do, and each one a fallback row marked
- * `request` names. INF-7820's weekly audit added each journey that imports a
- * stand-in declaring the edited area (rule 13), and INF-9437's audit kept hook
+ * `request` names. An earlier task's weekly audit added each journey that imports a
+ * stand-in declaring the edited area (rule 13), and an earlier task's audit kept hook
  * rules 4 and 6 for every journey, not only `*-keys.spec.ts`: every journey
  * reading a `data-*` hook the change adds or removes (rule 4) or drawn by an
  * edited screen region (rule 6, hub hooks aside). The rest of the selection

@@ -19,11 +19,11 @@ import { ANTIGRAVITY_WORDS } from "./antigravitySession";
 import { readUsageReport, STOP_GRACE_MS } from "./antigravityUsage";
 
 /**
- * Intent: INF-3776's approved plan, its second pull request - "Sign-in
+ * Intent: An approved plan, its second pull request - "Sign-in
  * runs the program's own `agy acp --login`" and the allowance is "agy -p
  * /usage --output-format json --print-timeout 20s, run only when the person
  * opens Subscriptions or presses Recheck allowance ... with automatic
- * updates off" - under the captain's constraint that HeyGM never reads
+ * updates off" - under the person's constraint that HeyGM never reads
  * the program's saved sign-in. The stand-in (`tests/helpers/agyCommandStandIn.ts`)
  * plays the program as a real child process; no Google sign-in is used.
  */
@@ -265,7 +265,7 @@ describe("signing in to Antigravity", () => {
 
     expect(backend.authTypes(ANTIGRAVITY_PROVIDER_ID)).toEqual([]);
     expect(backend.unavailable()?.detail).toBe(antigravityMissingText());
-    // Intent: the captain's ask - the greyed-out chip links Google's install page for agy.
+    // Intent: the person's ask - the greyed-out chip links Google's install page for agy.
     expect(backend.unavailable()?.link?.url).toBe(
       "https://antigravity.google/docs/getting-started/?tab=cli",
     );
@@ -280,7 +280,7 @@ describe("signing in to Antigravity", () => {
   });
 
   it("says Google's Antigravity app is there without the program", async () => {
-    // Intent: the captain's ask - the app or IDE present without agy is named.
+    // Intent: the person's ask - the app or IDE present without agy is named.
     const backend = new AntigravityAuthBackend({ program: () => undefined, appFound: () => true });
 
     expect(backend.unavailable()).toMatchObject({
@@ -368,7 +368,7 @@ describe("refusing an Antigravity too old to sign in", () => {
 });
 
 /**
- * Intent: INF-8539's approved plan, the captain's answer A ("Use it at
+ * Intent: An approved plan, the person's answer A ("Use it at
  * once: no question; switch afterwards from the row"): before `agy acp
  * --login`, the sign-in asks the installed program whether it is signed in
  * already, and only an opened session skips Google's page. Each case plays
@@ -557,7 +557,7 @@ describe("checking Antigravity's sign-in first", () => {
 const REPORT_ARGS = ["-p", "/usage", "--output-format", "json", "--print-timeout", "20s"];
 
 /**
- * A person's own home as INF-10041's lab built it: `.gemini/config/mcp_config.json`
+ * A person's own home as an earlier task's lab built it: `.gemini/config/mcp_config.json`
  * names a tool server of theirs, which records its start in `marks` and runs
  * until it is stopped, ignoring that its input closed.
  */
@@ -721,7 +721,7 @@ describe("reading the Antigravity allowance", () => {
   });
 
   // #1965 (Linux, agy 1.6.0) and #855 (a Mac, agy 1.5.30), reproduced by
-  // INF-15180: agy finds a unified sign-in only through the empty
+  // an earlier task: agy finds a unified sign-in only through the empty
   // `.gemini/antigravity-unified-session` it writes in its home, so a read in
   // a home of the app's own answered "Please sign in" and kept no reading
   // while the program itself was signed in.
@@ -849,7 +849,7 @@ if (args[0] === "-p") process.stdout.write(fs.readFileSync(report, "utf8"));`;
     10_000,
   );
 
-  // #716, reproduced by INF-10041's lab on agy 1.5.25: a background read
+  // #716, reproduced by an earlier task's lab on agy 1.5.25: a background read
   // started the person's own tool servers, left them running after it ended
   // and opened Google's sign-in page. The read starts nothing of theirs.
   describe("starts nothing of the person's", () => {

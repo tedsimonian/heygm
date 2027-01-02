@@ -14,14 +14,14 @@ import type { ModelRuntime } from "./types";
  * The realSession contract test: pins the exact
  * production call shape into Pi's createAgentSession so a Pi minor upgrade
  * that moves the API fails here first, deliberately - not silently in a
- * running crewmate. The crewmate's session is Pi's coding session, opened
+ * running helper. The helper's session is Pi's coding session, opened
  * by Pi's session factory.
  */
 
 const piMocks = vi.hoisted(() => {
   const agentSession = {
-    sessionId: "crewmate-session-1",
-    sessionFile: "/tmp/crewmates/task-1/sessions/session.jsonl",
+    sessionId: "helper-session-1",
+    sessionFile: "/tmp/helpers/task-1/sessions/session.jsonl",
     subscribe: vi.fn(() => () => {}),
     prompt: vi.fn(async () => {}),
     abort: vi.fn(async () => {}),
@@ -49,19 +49,19 @@ vi.mock("@earendil-works/pi-coding-agent", async (importOriginal) => {
   };
 });
 
-const { createPiSessionFactory, PI_CODING_BUILTINS: CREWMATE_TOOLS } = await import("./session");
+const { createPiSessionFactory, PI_CODING_BUILTINS: HELPER_TOOLS } = await import("./session");
 
 const catalogue: ReturnType<ModelRuntime["getModels"]> = [];
 const spec = {
   taskId: "task-1",
   cwd: "/tmp/worktrees/task-1",
-  sessionsDir: "/tmp/crewmates/task-1/sessions",
+  sessionsDir: "/tmp/helpers/task-1/sessions",
   agentDir: "/tmp/pi-agent",
   modelRuntime: { getModels: () => catalogue } as unknown as ModelRuntime,
   systemPrompt: "You are a helper.",
 };
 
-/** The crewmate's coding session on Pi, from the factory, the way its owner opens it. */
+/** The helper's coding session on Pi, from the factory, the way its owner opens it. */
 function openCodingSession(
   input: typeof spec & {
     model?: { provider: string; id: string };
@@ -202,7 +202,7 @@ describe("the Pi coding session's production contract", () => {
         await observed.streamSimple(model, { messages: [] }, { cacheRetention: "none" }).result();
         await new Promise((resolve) => setTimeout(resolve, 0));
       }
-      // As a disposed crewmate hands over: the closing listener subscribes, the old one leaves.
+      // As a disposed helper hands over: the closing listener subscribes, the old one leaves.
       const closing: unknown[] = [];
       session.subscribe((event) => closing.push(event));
       session.subscribe(() => {});
@@ -217,7 +217,7 @@ describe("the Pi coding session's production contract", () => {
       // Pi saved no compaction; the first call's end is kept once for a reopened conversation.
       expect(appendCustomEntry).toHaveBeenCalledTimes(2);
       expect(saved).toEqual([
-        { type: "custom", customType: "fm-request-end", data: { endedAt: expect.any(Number) } },
+        { type: "custom", customType: "gm-request-end", data: { endedAt: expect.any(Number) } },
       ]);
       expect(logged).toHaveBeenCalledTimes(1);
     } finally {
@@ -228,7 +228,7 @@ describe("the Pi coding session's production contract", () => {
   });
 
   it("does not deliver a cut request Pi retries inside the same prompt", async () => {
-    // INF-248: the crewmate session is the path that reaches the supervisor.
+    // The helper session is the path that reaches the supervisor.
     let rawListener: ((event: unknown) => void) | undefined;
     piMocks.agentSession.subscribe.mockImplementation(((listener: (event: unknown) => void) => {
       rawListener = listener;
@@ -302,7 +302,7 @@ describe("the Pi coding session's production contract", () => {
   });
 
   it("keeps an unknown custom count when either recovery drops the attempt", async () => {
-    // INF-253: the empty usage record is the measurement. Retry and overflow
+    // The empty usage record is the measurement. Retry and overflow
     // recovery both keep it, and neither becomes a failed turn.
     let rawListener: ((event: unknown) => void) | undefined;
     piMocks.agentSession.subscribe.mockImplementation(((listener: (event: unknown) => void) => {
@@ -320,7 +320,7 @@ describe("the Pi coding session's production contract", () => {
         role: "assistant",
         stopReason: "error",
         errorMessage,
-        provider: "fm-custom-0123456789abcdef",
+        provider: "gm-custom-0123456789abcdef",
         content: [],
         usage: { input: 0, output: 0 },
       },
@@ -394,8 +394,8 @@ describe("the Pi coding session's production contract", () => {
     }
   });
 
-  it("says a crew session opened with Persistent in force runs at Persistent, and one opened at Max runs at Max", async () => {
-    // Plan part persistent-level, item 7: the session's reasoning, which the task record and crew status read.
+  it("says a studio session opened with Persistent in force runs at Persistent, and one opened at Max runs at Max", async () => {
+    // Plan part persistent-level, item 7: the session's reasoning, which the task record and studio status read.
     const runtime = {
       getModel: () => ({
         reasoning: true,
@@ -459,7 +459,7 @@ describe("the Pi coding session's production contract", () => {
     await openCodingSession({ ...spec, sessionFile: "/tmp/existing.jsonl" });
     expect(piMocks.sessionManagerOpen).toHaveBeenCalledWith(
       "/tmp/existing.jsonl",
-      "/tmp/crewmates/task-1/sessions",
+      "/tmp/helpers/task-1/sessions",
       "/tmp/worktrees/task-1",
     );
   });
@@ -470,11 +470,11 @@ describe("the Pi coding session's production contract", () => {
       string,
       unknown
     >;
-    expect(options.tools).toEqual([...CREWMATE_TOOLS, "emit_card"]);
+    expect(options.tools).toEqual([...HELPER_TOOLS, "emit_card"]);
     expect(customToolNames(options)).toEqual(["emit_card"]);
   });
 
-  // INF-2223: a failed stop is not proof that a backend released its store.
+  // A failed stop is not proof that a backend released its store.
   it("rejects closure instead of releasing Pi when stopping fails", async () => {
     const session = await openCodingSession(spec);
     const failure = new Error("Pi could not finish stopping.");
@@ -485,11 +485,11 @@ describe("the Pi coding session's production contract", () => {
     expect(piMocks.agentSession.dispose.mock.calls).toHaveLength(releases);
   });
 
-  // INF-6358's piece 4: an unsafe data reader's session reads its working copy
+  // An unsafe data reader's session reads its working copy
   // and nothing else - no shell, file change or find, even with a shell to hand.
   it("serves a fenced session only reads, each refusing a path outside its working copy", async () => {
-    const cwd = scratchDir("fm-fenced-");
-    const outside = scratchDir("fm-outside-");
+    const cwd = scratchDir("gm-fenced-");
+    const outside = scratchDir("gm-outside-");
     writeFileSync(join(cwd, "notes.md"), "inside");
     writeFileSync(join(outside, "secret.md"), "outside");
     symlinkSync(join(outside, "secret.md"), join(cwd, "link.md"));
@@ -521,7 +521,7 @@ describe("the Pi coding session's production contract", () => {
     // Pi's blocking builtin bash steps aside; the name appears exactly once,
     // pointing at the custom tool.
     expect(options.tools).toEqual([
-      ...CREWMATE_TOOLS.filter((name) => name !== "bash"),
+      ...HELPER_TOOLS.filter((name) => name !== "bash"),
       "emit_card",
       "bash",
     ]);

@@ -92,7 +92,7 @@ import {
   projectsSummary,
   runsOnWhere,
 } from "./projectsWords";
-import { CREW_PREFERRED_MARK, SUBSCRIPTIONS_WORDS } from "./subscriptionsWords";
+import { STUDIO_PREFERRED_MARK, SUBSCRIPTIONS_WORDS } from "./subscriptionsWords";
 import {
   formatAmount,
   formatRecorded,
@@ -119,7 +119,7 @@ import {
  * with no second copy of a rule or a sentence in Swift.
  *
  * Each function is pure: the raw answers in, one page of display rows out.
- * `home` is the name of the computer the first mate lives on, which every
+ * `home` is the name of the computer the GM lives on, which every
  * sentence that says "this computer" names instead, as a computer that
  * controls it does (docs/view.md, "Settings on a view"). What a page
  * changes goes through the computer's existing actions; signing in, and
@@ -144,8 +144,8 @@ export const PHONE_SETTINGS_WORDS = {
   stoppedThere: (reason: string, home: string) => m.settingsPhoneStoppedThere({ reason, home }),
   /** Why a rule its connection's Use on keeps out reads nothing, then where Use on changes. */
   limitedThere: (home: string) => m.settingsPhoneUseOnThere({ home }),
-  get byFirstMate() {
-    return m.settingsPhoneByFirstMate();
+  get byGm() {
+    return m.settingsPhoneByGm();
   },
   get nextRun() {
     return m.settingsPhoneNextRun();
@@ -164,7 +164,7 @@ export const PHONE_SETTINGS_WORDS = {
   },
 };
 
-type DotTone = "ok" | "ring" | "warn" | "danger" | "idle" | "busy" | "captain";
+type DotTone = "ok" | "ring" | "warn" | "danger" | "idle" | "busy" | "person";
 
 export type PhoneMeter = {
   id: string;
@@ -186,7 +186,7 @@ export type PhoneAccountRow = {
   sub: string;
   dot: DotTone;
   dotLabel: string;
-  /** The marks beside its name, in the computer's order: crew work prefers it, the first mate runs on it, its Use on. */
+  /** The marks beside its name, in the computer's order: studio work prefers it, the GM runs on it, its Use on. */
   marks: string[];
   meters: PhoneMeter[];
   verdict?: { text: string; tone: "ok" | "danger" | "warn" | "neutral" };
@@ -240,9 +240,9 @@ export type IntelligenceInput = {
   accounts: AccountView[];
   snapshot: QuotaSnapshotView | null;
   providers: ProviderView[];
-  /** The computers that run work, or none where the first mate offers no Devices. */
+  /** The computers that run work, or none where the GM offers no Devices. */
   devices: DeviceSignIns[];
-  firstmateAccount: string | null;
+  gmAccount: string | null;
   home: string;
   now: number;
 };
@@ -252,7 +252,7 @@ function accountRow(
   quota: QuotaSnapshotView | null | undefined,
   providerName: (id: string) => string,
   place: { who: string; where: string },
-  firstmate: boolean,
+  gm: boolean,
   now: number,
   /** The home's month for every account (`QuotaSnapshotView.spend`): it books a computer's turns too. */
   spend: readonly AccountSpend[] | undefined,
@@ -279,8 +279,10 @@ function accountRow(
     dotLabel: view.dotLabel,
     marks: [
       // A one-at-a-time provider's account in use shows by its lit stop, in a group.
-      ...(account.pinned && !isOneActiveProvider(account.providerId) ? [CREW_PREFERRED_MARK] : []),
-      ...(firstmate ? [SUBSCRIPTIONS_WORDS.firstmateAccountTag] : []),
+      ...(account.pinned && !isOneActiveProvider(account.providerId)
+        ? [STUDIO_PREFERRED_MARK]
+        : []),
+      ...(gm ? [SUBSCRIPTIONS_WORDS.gmAccountTag] : []),
       // Use on's quiet tag, as the computer's row shows it: absent on All projects.
       ...(account.useOn
         ? [m.settingsSubscriptionsUseOnCount({ count: account.useOn.length })]
@@ -357,7 +359,7 @@ export function intelligencePage(input: IntelligenceInput): PhoneIntelligence {
       snapshot,
       nameIn(providers),
       { who: home, where: m.placeOn({ computer: home }) },
-      input.firstmateAccount === account.id,
+      input.gmAccount === account.id,
       now,
       snapshot?.spend,
       homeSeats.get(account.id),
@@ -438,14 +440,14 @@ export function intelligencePage(input: IntelligenceInput): PhoneIntelligence {
     ...(groups.length > 1 ? { computers: m.settingsSubscriptionsComputers() } : {}),
     groups,
     marks: [
-      ...(every.some((row) => row.marks.includes(CREW_PREFERRED_MARK))
-        ? [{ mark: CREW_PREFERRED_MARK, words: SUBSCRIPTIONS_WORDS.crewPreferredMarkTitle }]
+      ...(every.some((row) => row.marks.includes(STUDIO_PREFERRED_MARK))
+        ? [{ mark: STUDIO_PREFERRED_MARK, words: SUBSCRIPTIONS_WORDS.studioPreferredMarkTitle }]
         : []),
-      ...(every.some((row) => row.marks.includes(SUBSCRIPTIONS_WORDS.firstmateAccountTag))
+      ...(every.some((row) => row.marks.includes(SUBSCRIPTIONS_WORDS.gmAccountTag))
         ? [
             {
-              mark: SUBSCRIPTIONS_WORDS.firstmateAccountTag,
-              words: SUBSCRIPTIONS_WORDS.firstmateAccountTagTitle,
+              mark: SUBSCRIPTIONS_WORDS.gmAccountTag,
+              words: SUBSCRIPTIONS_WORDS.gmAccountTagTitle,
             },
           ]
         : []),
@@ -490,7 +492,7 @@ function runsNext(rule: AutomationRule): boolean {
 }
 
 function ruleAction(rule: AutomationRule): PhoneRuleAction | undefined {
-  // A change to a project file waits for the captain before anything else (docs/project-files.md).
+  // A change to a project file waits for the person before anything else (docs/project-files.md).
   if (rule.pending)
     return { id: "apply", label: m.projectFilesApply(), commit: rule.pending.commit };
   if (rule.state === "enabled") return { id: "pause", label: m.settingsAutomationPause() };
@@ -581,11 +583,11 @@ export type PhoneRule = {
 
 export type RuleInput = {
   rule: AutomationRule;
-  /** The rule's next dates as the computer plans them (`inf:automation:preview`), or null while they are unread. */
+  /** The rule's next dates as the computer plans them (`gm:automation:preview`), or null while they are unread. */
   dates: number[] | null;
   /** Its runs, newest first, or null while they are unread. */
   runs: AutomationRun[] | null;
-  /** The projects a rule can be about, as the computer's Automation lists them (`inf:projects:list`). */
+  /** The projects a rule can be about, as the computer's Automation lists them (`gm:projects:list`). */
   projects: Pick<ProjectView, "id" | "name" | "archived">[];
   integrations: IntegrationsView | null;
   home: string;
@@ -642,7 +644,7 @@ function pendingFacts(rule: AutomationRule): PhoneFact[] {
   ];
 }
 
-/** One rule's page: what it is, the prompt as the first mate gets it, its one action and its runs. */
+/** One rule's page: what it is, the prompt as the GM gets it, its one action and its runs. */
 export function automationRulePage(input: RuleInput): PhoneRule {
   const { rule, home, now } = input;
   const dates = input.dates ?? [];
@@ -675,7 +677,7 @@ export function automationRulePage(input: RuleInput): PhoneRule {
       ...(rule.state === "draft" && !rule.stopped ? [AUTOMATION_SHEET_WORDS.draftNote] : []),
       ...(rule.runbook ? [automationRunbookNote(rule.runbook)] : []),
       // A rule from a repository's files names its file below instead.
-      ...(rule.captainRequested || rule.source ? [] : [PHONE_SETTINGS_WORDS.byFirstMate]),
+      ...(rule.personRequested || rule.source ? [] : [PHONE_SETTINGS_WORDS.byGm]),
       ...fileNotes(rule),
     ],
     facts: [
@@ -703,7 +705,7 @@ export function automationRulePage(input: RuleInput): PhoneRule {
       // The prompt names its scheduled time from the next dates, so it waits for them.
       ...(input.dates === null
         ? []
-        : [{ term: m.settingsAutomationFirstMateGets(), value: prompt, prompt: true as const }]),
+        : [{ term: m.settingsAutomationGmGets(), value: prompt, prompt: true as const }]),
       ...pendingFacts(rule),
     ],
     ...(action ? { action } : {}),
@@ -805,7 +807,7 @@ export function usagePage(input: {
   const where = whereRows(
     summary.where,
     unit,
-    summary.query.scope === "all" || summary.query.scope === "firstmate",
+    summary.query.scope === "all" || summary.query.scope === "gm",
   );
   const first = summary.days[0]?.date;
   const last = summary.days.at(-1)?.date;
@@ -860,12 +862,12 @@ export function usagePage(input: {
       title: m.settingsUsageWhereHeading(),
       legend: m.settingsUsageWhereLegend(),
       rows: [
-        ...(where.firstmate
+        ...(where.gm
           ? [
               {
-                id: "firstmate",
-                name: SCOPE_WORDS.firstmate,
-                value: formatRecorded(where.firstmate, unit),
+                id: "gm",
+                name: SCOPE_WORDS.gm,
+                value: formatRecorded(where.gm, unit),
                 depth: 0 as const,
               },
             ]
@@ -910,7 +912,7 @@ export type PhoneProject = {
   id: string;
   name: string;
   /**
-   * The project of several repositories this row is one of (INF-4220): its
+   * The project of several repositories this row is one of: its
    * id, its name and its line, drawn once above its rows; absent for a
    * project of one.
    */
@@ -929,13 +931,13 @@ export type PhoneProject = {
   };
   asks: { title: string; label: string; description: string; fixed: boolean; asksFirst: boolean };
   /**
-   * Who answers its crewmates' decision cards (docs/fleet.md, "Decision
+   * Who answers its helpers' decision cards (docs/fleet.md, "Decision
    * cards"); absent for the personal workspace, which always asks, and from a home that predates the setting.
    */
   decisionCards?: {
     title: string;
     description: string;
-    /** What always waits for the captain, whatever the value. */
+    /** What always waits for the person, whatever the value. */
     consents: string;
     value: string;
     choices: PhoneChoice[];
@@ -984,18 +986,18 @@ function costOf(limit: CostLimit | null | undefined): PhoneProject["cost"] {
 /** Settings → Projects on the phone: each project and the standing choices its row holds. */
 export function projectsPage(input: {
   repos: RepoView[];
-  /** The projects the repositories belong to (`inf:projects:list`); absent from an older phone. */
+  /** The projects the repositories belong to (`gm:projects:list`); absent from an older phone. */
   projects?: ProjectView[];
   /** The projects folder, or null while it is unread. */
   folder: string | null;
-  /** The computers that run work, or null where the first mate offers no Devices. */
+  /** The computers that run work, or null where the GM offers no Devices. */
   devices: DeviceSignIns[] | null;
   /** This computer's accounts, for the accounts each project may use; absent from an older phone. */
   accounts?: AccountView[];
   home: string;
 }): PhoneProjects {
   const { repos, folder, devices, home } = input;
-  // A project of several repositories is one group, named once above its rows (INF-4220).
+  // A project of several repositories is one group, named once above its rows.
   const entries = projectEntries(repos, input.projects ?? []);
   const groupOf = new Map<string, NonNullable<PhoneProject["group"]>>();
   for (const entry of entries)
@@ -1212,7 +1214,7 @@ export function runbooksPage(input: { books: RunbookView[]; home: string }): Pho
     // The phone's row has one line beside a runbook it cannot switch: the policy's words ride it.
     ...(book.policyOff && !book.error ? { error: m.settingsRunbooksPersonalPolicy() } : {}),
     ...(book.policyBlocked && !book.error ? { error: m.settingsRunbooksBlockedPolicy() } : {}),
-    // The policy is the first mate's computer's, and a phone is never that computer, so it names it.
+    // The policy is the GM's computer's, and a phone is never that computer, so it names it.
     ...(book.policyLocked && !book.error
       ? {
           error: hereAs(

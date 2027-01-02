@@ -7,7 +7,7 @@ import { answerStack } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * The card list's ↓ and ↑ go round past either end (INF-9442: the list on the
+ * The card list's ↓ and ↑ go round past either end (the list on the
  * main stage cycles instead of dead-ending, under the arrows and under any
  * key a person gave Move down or Move up, such as Vim's j and k, which press
  * them): ↑ on the first row lights the last, ↓ on the last lights the first,
@@ -48,10 +48,10 @@ function litInView(): boolean {
 
 test("the card list's ↓ and ↑ go round past either end", async () => {
   const seeded = subscribed(await seededHome({ titles: TITLES }));
-  const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = seeded["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const home = {
     ...seeded,
-    "inf:shell:preferences": {
+    "gm:shell:preferences": {
       ...prefs,
       appearance: { ...prefs.appearance, cardView: "list" as const },
     },

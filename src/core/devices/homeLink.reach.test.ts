@@ -12,7 +12,7 @@ import { createKeyIdentity } from "./identity";
 afterEach(stopHomeLinks);
 
 /**
- * Your devices check the computer the first mate moves to (outside request
+ * Your devices check the computer the GM moves to (outside request
  * #386, the Mac's window empty after a move): the home asks a connected
  * window to dial where that computer listens, and the window answers from
  * its own computer, over the real connection, with a real TLS listener.
@@ -39,7 +39,7 @@ describe("a window's answer to your devices' check before a move", () => {
     const window = { deviceId: grant.deviceId, name: "MacBook Air" };
     const addresses = [`127.0.0.1:${listening}`, `127.0.0.1:${closed}`];
     const answers = async (pin: string) => {
-      const reply = windows.ask(window, "inf:devices:reach", [{ addresses, pin }], undefined, {
+      const reply = windows.ask(window, "gm:devices:reach", [{ addresses, pin }], undefined, {
         change: HOME_MOVE_REACH_DEVICES_CHANGE,
         waitMs: DEVICE_REACH_WAIT_MS,
       });
@@ -50,10 +50,10 @@ describe("a window's answer to your devices' check before a move", () => {
         live?.payload,
         grant.deviceId,
         (asked, args) =>
-          asked === "inf:devices:reach"
+          asked === "gm:devices:reach"
             ? answerReachAsk(args)
             : Promise.reject(new Error(`not asked: ${asked}`)),
-        (id, said) => air.link.invoke("inf:view:answer", [id, said]),
+        (id, said) => air.link.invoke("gm:view:answer", [id, said]),
       );
       return reply;
     };
@@ -66,7 +66,7 @@ describe("a window's answer to your devices' check before a move", () => {
         ],
       },
     });
-    // Another computer's key at that address is not the computer the first mate moves to.
+    // Another computer's key at that address is not the computer the GM moves to.
     expect(await answers(createKeyIdentity("Mac mini").pin)).toEqual({
       result: {
         addresses: [
@@ -84,7 +84,7 @@ describe("a window's answer to your devices' check before a move", () => {
     await expect(
       windows.ask(
         { deviceId: olderGrant.deviceId, name: "Mac Studio" },
-        "inf:devices:reach",
+        "gm:devices:reach",
         [{ addresses, pin: mini.pin }],
         undefined,
         { change: HOME_MOVE_REACH_DEVICES_CHANGE, waitMs: DEVICE_REACH_WAIT_MS },

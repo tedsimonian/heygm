@@ -1,20 +1,22 @@
 /**
- * A Careful change the captain approved for merge, repaired and declared
+ * A Careful change the person approved for merge, repaired and declared
  * through check_change conflictRepair in a project whose check files name
- * no-mistakes' record, as this project's own Careful review check does
- * (INF-11451 finding F5): the declaration holds the repair for a
+ * no-mistakes' record, as this project's own Careful review check does:
+ * the declaration holds the repair for a
  * current-version attestation only when a check asked the change's story
- * for the record, so the captain's choice that approved repairs skip
- * routine review (INF-10745) holds there.
- * Each case drives a real CrewSupervisor and its CheckChangeTool through
- * the crew harness (tests/helpers/crewHarness.ts); the kept merge fixture
- * (tests/helpers/crewHarnessGit.ts) is a real project folder.
+ * for the record, so the person's choice that approved repairs skip
+ * routine review holds there.
+ * Each case drives a real StudioSupervisor and its CheckChangeTool through
+ * the studio harness (tests/helpers/studioHarness.ts); the kept merge fixture
+ * (tests/helpers/studioHarnessGit.ts) is a real project folder.
  */
 
 import { EMPTY_BATCH_RECORD } from "@shared/batches";
 import { describe, expect, it, vi } from "vitest";
 import { run } from "../../../tests/helpers/combineHost";
-import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
+import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
+import { standingApproval } from "../../../tests/helpers/settleHarness";
+import { fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import {
   APPROVED,
   editPolicies,
@@ -23,9 +25,7 @@ import {
   REPAIRED,
   repair,
   repairTurn,
-} from "../../../tests/helpers/crewHarnessGit";
-import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
-import { standingApproval } from "../../../tests/helpers/settleHarness";
+} from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { ForgeChange } from "../forge";
 import { seedTask } from "../tasks/seedTask";
@@ -41,12 +41,12 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /** The refusal line the declaration serves when it holds the repair for attestation. */
 const ATTESTATION = "current-version Careful attestation requires review and accepted proof";
 
-/** The captain's kept approval of a reviewed, proven Careful version, then its repair declared. */
+/** The person's kept approval of a reviewed, proven Careful version, then its repair declared. */
 async function declared(
   story: "names the record" | "asked for the record",
   /** Where the repair sits: the default branch's newest commit, a version of a batch that has ended, or another task's repaired version its approval covers. */
@@ -81,7 +81,7 @@ async function declared(
   // own address, which this computer's git reads from the folder itself.
   const dir = h.repos.get(record.repoId as string)?.path as string;
   run(dir, "config", `url.${dir}.insteadOf`, run(dir, "config", "remote.origin.url"));
-  const author = ["-c", "user.name=Ada Crew", "-c", "user.email=ada@example.com"];
+  const author = ["-c", "user.name=Ada Studio", "-c", "user.email=ada@example.com"];
   const written = ["commit-tree", "main^{tree}", "-p", "main", "-m", "feat: add an export"];
   const theirs = run(dir, ...author, ...written);
   if (sits === "an ended batch")
@@ -156,7 +156,7 @@ describe("an approved Careful repair declared where the checks name the record",
     expect(d.deferred).toBe(false);
   });
 
-  // Intent: INF-17264 reads an approved change from a version of a batch that has ended, and
+  // Intent: An earlier task reads an approved change from a version of a batch that has ended, and
   // leaves where a repair may sit as it was: that version is no longer a branch to merge from.
   it("refuses a repair that sits on a version of a batch that has ended", async () => {
     const d = await declared("names the record", "an ended batch");
@@ -167,9 +167,9 @@ describe("an approved Careful repair declared where the checks name the record",
     expect(d.approval?.repair).toBeUndefined();
   });
 
-  // Intent: INF-18671: a change its crewmate moved onto another task's approved version by itself
-  // declares that version as its repair's base, though no record of the change names it (INF-17660
-  // on INF-17917's repaired version was refused twice, so its approval could not carry).
+  // Intent: A change its helper moved onto another task's approved version by itself
+  // declares that version as its repair's base, though no record of the change names it (an earlier task
+  // on an earlier task's repaired version was refused twice, so its approval could not carry).
   it("covers a repair that sits on another task's approved version no record of the change names", async () => {
     const d = await declared("names the record", "another task's version");
     expect(d.said).toContain("Repair accepted");

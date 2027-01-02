@@ -6,7 +6,7 @@ import { reportSummary } from "@shared/feed";
 import {
   ANSWER_MISSING_ENDED_OPENING,
   ANSWER_MISSING_OPENING,
-} from "../../src/core/orchestrator/captainWakes";
+} from "../../src/core/orchestrator/personWakes";
 import { personalPanelRemovedLine } from "../../src/core/personal/panelLines";
 import { mountLine } from "../../src/core/personal/panelMounts";
 import { MANAGED_FILES } from "../../src/core/personal/workspace";
@@ -18,13 +18,6 @@ import { PROJECT_ROW_WORDS } from "../../src/renderer/src/settings/projectsWords
 import { DEFAULT_PERSONAL_PLACEMENT } from "../../src/shared/personal/manifest";
 import { AUTONOMY_SWITCH_NAME, AUTONOMY_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
-import {
-  MOCK_PANEL_ID,
-  MOCK_PANEL_NOTE_TITLE,
-  MOCK_PANEL_REPORT,
-  MOCK_PANEL_REVISED_REPORT,
-  MOCK_PANEL_TITLE,
-} from "./crewScripts";
 import { panelBody, readFrameNow } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
@@ -45,6 +38,13 @@ import {
 } from "./scenarios/personalPanels";
 import { openSettingsPlace } from "./settingsPlaces";
 import { clickInBody, showCard, shownEntry } from "./stack";
+import {
+  MOCK_PANEL_ID,
+  MOCK_PANEL_NOTE_TITLE,
+  MOCK_PANEL_REPORT,
+  MOCK_PANEL_REVISED_REPORT,
+  MOCK_PANEL_TITLE,
+} from "./studioScripts";
 import { setThemeViaSettings } from "./theme";
 
 /**
@@ -52,10 +52,10 @@ import { setThemeViaSettings } from "./theme";
  * docs/ui-plugins.md "Personal extensions"): the built app boots against a
  * userData whose personal workspace already holds the three fixture
  * extensions under tests/fixtures/personal/, and the spec drives them the
- * way a crewmate and the captain would - through the store, a server
+ * way a helper and the person would - through the store, a server
  * action, and a file saved on disk.
  */
-type Snapshot = Awaited<ReturnType<Window["firstmate"]["plugins"]["personal"]["list"]>>;
+type Snapshot = Awaited<ReturnType<Window["gm"]["plugins"]["personal"]["list"]>>;
 
 /** The line tests/fixtures/personal/shaky/panel.tsx draws, and the one the spec saves over it. */
 const SHAKY_LINE = "steady as she goes";
@@ -96,7 +96,7 @@ test.describe("the personal extension host (Step 2)", () => {
   test("a fixture renders on the rail from the app's own components while its presence source holds data, and disappears when it is empty", async () => {
     const { page } = launched;
     const panel = page.locator('[data-side-panel="open-items"]');
-    // Its body draws in a frame of its own (INF-2205 piece C).
+    // Its body draws in a frame of its own.
     const body = panelBody(page, "open-items");
     await expect(panel).toHaveCount(0);
 
@@ -107,7 +107,7 @@ test.describe("the personal extension host (Step 2)", () => {
 
     await expect(panel).toBeVisible();
     await expect(panel.locator("header")).toContainText("Open items");
-    // The captain, on the panel status mark: remove the "yours" label; their own panel names no maker.
+    // The person, on the panel status mark: remove the "yours" label; their own panel names no maker.
     await expect(panel.locator("[data-side-panel-attribution]")).toHaveCount(0);
     await expect(body.locator("[data-fixture-item]")).toHaveCount(3);
     await expect(body.getByText("3 open")).toBeVisible();
@@ -145,7 +145,7 @@ test.describe("the personal extension host (Step 2)", () => {
     await expect(page.locator('[data-rail="left"] [data-side-panel="shaky"]')).toHaveCount(1);
     await expect(page.locator('[data-rail="left"] [data-side-panel="activity"]')).toHaveCount(1);
 
-    // The crewmate fixes forward: a save is a new version, and the boundary resets.
+    // The helper fixes forward: a save is a new version, and the boundary resets.
     const source = join(workspace, "shaky", "panel.tsx");
     writeFileSync(
       source,
@@ -163,13 +163,13 @@ test.describe("the personal extension host (Step 2)", () => {
 /**
  * The build loop, end to end (talk-to-personalize Step 4, report section 7
  * Step 4 row): through the mock provider, an ask becomes a panel. The mock
- * Firstmate spawns with personal_ui; the mock crewmate writes the
+ * GM spawns with personal_ui; the mock helper writes the
  * extension with Pi's own write tool, lints, captures, and reports; the
  * host stamps the task onto the manifest (the running dot) and commits the
- * workspace with the report as the message. The crewmate's answering note
- * shows the result, and the report reaches the first mate, which closes
- * the task as finished (INF-1677). The build runs apart from the rails
- * (docs/personal-panels.md, "Built apart"): the crewmate's version is drawn
+ * workspace with the report as the message. The helper's answering note
+ * shows the result, and the report reaches the GM, which closes
+ * the task as finished. The build runs apart from the rails
+ * (docs/personal-panels.md, "Built apart"): the helper's version is drawn
  * out of sight, where its capture photographs it, and the rail takes it at
  * the report. The panel persists across a relaunch, a second ask is a
  * second commit on the same directory that the rail takes only at its
@@ -239,10 +239,10 @@ async function awaitTurnCommit(
 }
 
 /**
- * A panel build's ordinary ending (INF-1677): its crewmate's one answering
+ * A panel build's ordinary ending: its helper's one answering
  * note, with no actions, stays after the task closes; putting it away as
  * read acknowledges the already-completed build's message without ending
- * work (INF-1879). No answer retry ever reaches the first mate.
+ * work. No answer retry ever reaches the GM.
  */
 async function acceptNote(page: Page, mockProvider: MockProviderServer): Promise<void> {
   const notes = () =>
@@ -270,7 +270,7 @@ async function acceptNote(page: Page, mockProvider: MockProviderServer): Promise
   expect(answerRetrySent).toBe(false);
   console.log(
     JSON.stringify({
-      intent: "INF-1879 completed workspace answer acknowledgement",
+      intent: "HGM-1879 completed workspace answer acknowledgement",
       readNote: note?.id,
       remainingCards: await notes(),
       answerRetrySent,
@@ -362,7 +362,7 @@ function pngPaint(file: string): { lum: number; contrast: number } {
  * draft out of sight - whether each is drawn, its mock rows, and the
  * running dot - so a journey can say what the rail drew while a build went
  * on, as an order rather than a moment. Each body draws in a frame of its
- * own (INF-2205 piece C), which the window's script cannot read, so the
+ * own, which the window's script cannot read, so the
  * journey reads the rail, the draft and their bodies itself, one state
  * after another, until `buildStates` asks.
  */
@@ -437,15 +437,15 @@ type FlashSample = { theme: string; bg: string; lum: number };
  */
 async function watchPageBackground(page: import("@playwright/test").Page): Promise<void> {
   await page.evaluate(() => {
-    const target = window as Window & { __fmFlash?: FlashSample[] };
-    target.__fmFlash = [];
+    const target = window as Window & { __gmFlash?: FlashSample[] };
+    target.__gmFlash = [];
     const record = () => {
       const theme = document.body?.dataset.theme ?? "";
       const bg = getComputedStyle(document.body).backgroundColor;
       const nums = bg.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0];
       const lum =
         (0.2126 * (nums[0] ?? 0) + 0.7152 * (nums[1] ?? 0) + 0.0722 * (nums[2] ?? 0)) / 255;
-      const samples = target.__fmFlash ?? [];
+      const samples = target.__gmFlash ?? [];
       const last = samples[samples.length - 1];
       if (!last || last.theme !== theme || Math.abs(last.lum - lum) > 0.02) {
         samples.push({ theme, bg, lum });
@@ -468,8 +468,8 @@ async function pageBackgroundSamples(
   page: import("@playwright/test").Page,
 ): Promise<FlashSample[]> {
   return page.evaluate(() => {
-    const target = window as Window & { __fmFlash?: FlashSample[] };
-    return target.__fmFlash ?? [];
+    const target = window as Window & { __gmFlash?: FlashSample[] };
+    return target.__gmFlash ?? [];
   });
 }
 
@@ -483,7 +483,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
   let workspace: string;
 
   const panel = () => live.page.locator(`[data-side-panel="${MOCK_PANEL_ID}"]`);
-  /** The panel's body, drawn in its own frame (INF-2205 piece C). */
+  /** The panel's body, drawn in its own frame. */
   const body = () => panelBody(live.page, MOCK_PANEL_ID);
   const ask = async (text: string) => {
     const input = promptInput(live.page);
@@ -492,7 +492,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
     await input.press("Enter");
   };
   /**
-   * Lets the crewmate's held place go (`scenarios/panelPlaceHeld.ts`) once
+   * Lets the helper's held place go (`scenarios/panelPlaceHeld.ts`) once
    * the recorder has read `drafted`, the draft drawn out of sight beside
    * what the rail had: the draft stays until the place, so the journey reads
    * it as an order and never samples past it.
@@ -529,7 +529,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
     let panelTaskId = "";
     /** The first build's capture, of its regular rows, for the follow-up's to compare with. */
     let regularCaptureHeight = 0;
-    await test.step("an ask builds the panel out of sight, the crewmate places it on the rail and photographs it there, the report commits it, and the task closes done", async () => {
+    await test.step("an ask builds the panel out of sight, the helper places it on the rail and photographs it there, the report commits it, and the task closes done", async () => {
       const { page } = live;
       const before = savePointCount(workspace);
       await watchPageBackground(page);
@@ -553,7 +553,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       await expect(body().locator("[data-mock-rows='regular']")).toHaveCount(1);
       // It was built apart, then placed (docs/personal-panels.md, "Placed on
       // the rail"): drawn out of sight while the rail had nothing of it, then
-      // on the captain's own rail with the running dot before the report, a
+      // on the person's own rail with the running dot before the report, a
       // draft no more.
       const states = await buildStates(page);
       expect(states, states.join("\n")).toContain("rail none | draft rows=regular");
@@ -562,7 +562,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
         states.findIndex((state) => !state.startsWith("rail none")),
         states.join("\n"),
       ).toBeGreaterThan(lastDrafted(states));
-      // The window's answer reached the crewmate: its place_panel heard the
+      // The window's answer reached the helper: its place_panel heard the
       // panel drawn on its rail, in the words the core composes from it.
       const drawn = mountLine({
         id: MOCK_PANEL_ID,
@@ -592,7 +592,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       await expect(statusLine(page, key)).toBeVisible({ timeout: 30_000 });
       await expect(panel().locator("[data-side-panel-running]")).toHaveCount(0);
       await expect(page.locator("[data-panel-draft]")).toHaveCount(0);
-      // The build already ended (INF-1677); its one answering note stays.
+      // The build already ended; its one answering note stays.
       // Reading it acknowledges the message, not a new task ending.
       await acceptNote(page, mockProvider);
 
@@ -631,7 +631,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       for (const theme of ["dark", "light"]) {
         const file = join(
           userDataDir,
-          "crewmates",
+          "helpers",
           task.id,
           "captures",
           `${MOCK_PANEL_ID}-${theme}.png`,
@@ -648,7 +648,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       }
       expect(paints.dark?.lum ?? 1).toBeLessThan(0.35);
       expect(paints.light?.lum ?? 0).toBeGreaterThan(0.6);
-      // The captain's own theme was left alone by the captures, and the
+      // The person's own theme was left alone by the captures, and the
       // window never passed through a light or blank frame while the panel
       // was built. Dark void (#05070d) sits near luminance 0.03; the light
       // theme (#eef1f7) and an unstyled white document sit above 0.5.
@@ -661,7 +661,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       ).toEqual([]);
 
       // Settings -> Projects shows that workspace as what it is: one locked
-      // row that reads "builds in place" (the captain's words, docs/primitives/projects-and-working-copies.md)
+      // row that reads "builds in place" (the person's words, docs/primitives/projects-and-working-copies.md)
       // instead of a delivery posture, an autonomy switch or a rigor tier.
       await page.getByRole("button", { name: "Settings", exact: true }).click();
       await openSettingsPlace(page, "games");
@@ -684,13 +684,13 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
     await test.step("the panel persists across a relaunch, with no running dot", async () => {
       await live.close();
       // A note the follow-up maximizes, folding the rails away while its
-      // crewmate places and photographs the panel (INF-6925's finding 2).
+      // helper places and photographs the panel.
       const db = openDatabase(userDataDir);
       try {
         new CardStore(db).upsert({
           id: WIDE_CARD_ID,
-          author: "firstmate",
-          meta: "firstmate",
+          author: "gm",
+          meta: "gm",
           priority: 30,
           title: WIDE_CARD_TITLE,
           body: "<p>The second plan keeps billing and login in one release.</p>",
@@ -741,14 +741,14 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       // The place and the photo of the placed panel happen with a card
       // maximized, which folds the rails away to no width: the panel keeps
       // its size there, so it is photographed, and the window's word says
-      // the rails are folded away (INF-6925's finding 2).
+      // the rails are folded away.
       const revisingId = () => readTasks(userDataDir).find((task) => task.key === key)?.id ?? "";
       const captureFile = () =>
-        join(userDataDir, "crewmates", revisingId(), "captures", `${MOCK_PANEL_ID}-dark.png`);
+        join(userDataDir, "helpers", revisingId(), "captures", `${MOCK_PANEL_ID}-dark.png`);
       const photoAt = () => (existsSync(captureFile()) ? statSync(captureFile()).mtimeMs : 0);
       let draftPhotoAt = 0;
       await placeOnceDrafted(page, "rail rows=regular running | draft rows=small", async () => {
-        // The draft's photo, before the place (crewScripts.ts), may have
+        // The draft's photo, before the place (studioScripts.ts), may have
         // been taken or refused while the draft still loaded.
         draftPhotoAt = photoAt();
         await showCard(page, WIDE_CARD_TITLE);
@@ -782,7 +782,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       expect(await awaitTurnCommit(userDataDir, key)).toEqual({ commit: expect.any(String) });
       await expect(body().locator("[data-mock-rows='small']")).toHaveCount(1, { timeout: 30_000 });
       // While the change was built the rail kept the panel as it was, with
-      // the running dot, and drew the smaller rows once the crewmate placed
+      // the running dot, and drew the smaller rows once the helper placed
       // them, before the report, a draft no more.
       const states = await buildStates(page);
       expect(states, states.join("\n")).toContain("rail rows=regular running | draft rows=small");
@@ -797,7 +797,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       // Its last capture photographed the version it placed on the rail:
       // smaller rows make a shorter picture than the first build's.
       const changed = pngSize(
-        join(userDataDir, "crewmates", revisedTask.id, "captures", `${MOCK_PANEL_ID}-dark.png`),
+        join(userDataDir, "helpers", revisedTask.id, "captures", `${MOCK_PANEL_ID}-dark.png`),
       );
       expect(changed.height).toBeLessThan(regularCaptureHeight);
       const revised = await oneNewSavePoint(workspace, before);

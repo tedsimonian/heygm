@@ -60,7 +60,7 @@ const programPart = (inProgramTable: boolean) =>
  * note names it, and a program's part with no run note of its own under a
  * program that came from it, at any depth. One statement seeks the run's
  * notes and the parts' parent edges; it never reads a task's timeline or
- * builds a record (INF-8306 part 1).
+ * builds a record.
  */
 export function runTaskIds(
   db: AppDatabase,

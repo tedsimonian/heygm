@@ -9,7 +9,7 @@ import { taskStopsCommand } from "../tasks/taskStops";
 import { crossesInMove, hashFile, listRecord, toRecordPath } from "./record";
 
 /**
- * INF-4260's plan, piece 11: Windows refuses to rename or remove a folder
+ * A plan, piece 11: Windows refuses to rename or remove a folder
  * holding an open file, and a copy is renamed into place, or a record set
  * aside, right after its files are hashed. A hash must not answer while its
  * read still holds the file open.
@@ -32,8 +32,8 @@ describe("a file's hash", () => {
 });
 
 /**
- * Outside issue #623's plan, part 2, and the captain's answer that a panel's
- * kept files move with the first mate as card files do: a panel's store
+ * Outside issue #623's plan, part 2, and the person's answer that a panel's
+ * kept files move with the GM as card files do: a panel's store
  * crosses in the record, so the copies it names cross beside it.
  */
 describe("the record a move carries", () => {
@@ -58,7 +58,7 @@ describe("the record a move carries", () => {
 });
 
 /**
- * Outside request #2057: after a first mate's move, Kept running lists every
+ * Outside request #2057: after a GM's move, Kept running lists every
  * recorded kept job under the computer it runs on, each kept folder stays at
  * its path, and each task's stops and keeps run on the computer that holds
  * them. So the record a move carries holds the home's record of kept jobs,
@@ -69,8 +69,8 @@ describe("the record a move carries", () => {
 describe("the kept jobs and stops in the record", () => {
   function home() {
     const userData = scratchDir("heygm-record-kept-");
-    const crewmates = join(userData, "crewmates");
-    const task = join(crewmates, "task-1");
+    const helpers = join(userData, "helpers");
+    const task = join(helpers, "task-1");
     mkdirSync(join(task, "sessions"), { recursive: true });
     writeFileSync(join(task, "sessions", "one.jsonl"), '{"type":"session"}\n');
     const stops = taskStopsCommand(task, () => 1_700_000_000_000);
@@ -82,7 +82,7 @@ describe("the kept jobs and stops in the record", () => {
     }).kept;
     if (!kept) throw new Error("the keep was refused");
     writeFileSync(join(kept.folder, "backup.log"), "backed up 112 files\n");
-    const jobs = keptJobsFile(crewmates);
+    const jobs = keptJobsFile(helpers);
     writeFileSync(jobs, '{"jobs":[]}\n');
     return {
       userData,
@@ -95,19 +95,19 @@ describe("the kept jobs and stops in the record", () => {
     const { userData, jobs, folder } = home();
     const all = listRecord(userData, null, { kinds: false }).map(({ path }) => path);
     expect(all.sort()).toEqual([
-      "crewmates/task-1/sessions/one.jsonl",
-      "crewmates/task-1/stops.json",
+      "helpers/task-1/sessions/one.jsonl",
+      "helpers/task-1/stops.json",
       jobs,
     ]);
     expect(all.some((path) => path.startsWith(`${folder}/`))).toBe(false);
-    expect(all.filter(crossesInMove).sort()).toEqual(["crewmates/task-1/sessions/one.jsonl", jobs]);
+    expect(all.filter(crossesInMove).sort()).toEqual(["helpers/task-1/sessions/one.jsonl", jobs]);
   });
 
   it("is kept in a copy with each task's stops, but without the record of kept jobs", () => {
     const { userData } = home();
     expect(recordLooksHere(recordPlaces(userData, null)).look([]).sort()).toEqual([
-      "crewmates/task-1/sessions/one.jsonl",
-      "crewmates/task-1/stops.json",
+      "helpers/task-1/sessions/one.jsonl",
+      "helpers/task-1/stops.json",
     ]);
   });
 });

@@ -17,10 +17,10 @@ type Input = {
 };
 
 /** The card's thread, read when it shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 /**
- * The first mate's own card, with the unsent picks and words another window
+ * The GM's own card, with the unsent picks and words another window
  * left in its draft, as the home keeps them across a restart.
  */
 export default function seed(
@@ -32,9 +32,9 @@ export default function seed(
     new CardStore(db).upsert({
       id: CARD_ID,
       title,
-      author: "firstmate",
+      author: "gm",
       priority: 50,
-      meta: "firstmate",
+      meta: "gm",
       body,
       status: "ready",
       createdAt: Date.now(),

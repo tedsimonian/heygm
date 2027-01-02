@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 /**
  * The phone's desk fixture (ios/HeyGM/HeyGMUITests/PhoneJourney+Panels.swift): a panel granted the
  * computer's notifications setting and task moves. As it opens it turns notifications off with no tap of the
- * captain's, and says what it was answered; its button queues the desk's own task (`phone-desk-task`, which the test home
- * seeds waiting for the captain's word) once the board says queuing it is allowed, and says what that answered.
+ * person's, and says what it was answered; its button queues the desk's own task (`phone-desk-task`, which the test home
+ * seeds waiting for the person's word) once the board says queuing it is allowed, and says what that answered.
  */
 type Answer = { ok: true } | { ok: false; text: string };
 const say = (answer: Answer) => (answer.ok ? "done" : answer.text);

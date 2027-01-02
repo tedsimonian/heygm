@@ -12,16 +12,16 @@ import { LEFT_OUT_WORDS } from "./combine";
 import { BATCH_DESCRIPTION_WORDS } from "./description";
 import { builtOnVersions } from "./line";
 
-// Intent: the captain's approved plan for a held batch's declared fix (docs/forge.md, "A held
+// Intent: the person's approved plan for a held batch's declared fix (docs/forge.md, "A held
 // batch"): once the fix's story is confirmed on its own branch, the batch runs its own checks
 // at the held version plus the fix; at the fix's approval, a passed run at that same version
 // merges that exact commit, otherwise the held changes combine with the approved fixes alone
-// (the captain's pick on INF-7598's card); and changes waiting in line then wait for the
-// project's batch gap (the captain's answer). The project and its host are `batchesHarness.ts`.
+// (the person's pick on an earlier task's card); and changes waiting in line then wait for the
+// project's batch gap (the person's answer). The project and its host are `batchesHarness.ts`.
 
 const PARSER: BatchChange = {
   taskId: "t-parser",
-  branch: "fm/task-parser",
+  branch: "heygm/task-parser",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "- Dates with a time zone are read as written.",
@@ -29,7 +29,7 @@ const PARSER: BatchChange = {
 };
 const EXPORT: BatchChange = {
   taskId: "t-export",
-  branch: "fm/task-export",
+  branch: "heygm/task-export",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "feat(export): add a CSV export",
   body: "- A report exports as CSV.",
@@ -37,7 +37,7 @@ const EXPORT: BatchChange = {
 };
 const LEGEND: BatchChange = {
   taskId: "t-legend",
-  branch: "fm/task-legend",
+  branch: "heygm/task-legend",
   head: "0f9e8d7c6b5a49382716f5e4d3c2b1a009182736",
   title: "fix(chart): keep the legend inside the chart",
   body: "- The legend no longer overlaps the bars.",
@@ -46,7 +46,7 @@ const LEGEND: BatchChange = {
 /** The repair's own change, declared the held batch's fix and built on its held version. */
 const FIX: BatchChange = {
   taskId: "t-fix",
-  branch: "fm/task-fix",
+  branch: "heygm/task-fix",
   head: "3c2b1a0918f7e6d5c4b3a2918070f6e5d4c3b2a1",
   title: "fix(export): read dates through the parser's new form",
   body: "- The export reads dates as the parser now writes them.",
@@ -77,7 +77,7 @@ async function heldWithFix() {
   return { home, held };
 }
 
-/** The fix's crewmate confirms its story at its version on its own branch. */
+/** The fix's helper confirms its story at its version on its own branch. */
 async function confirm(home: ReturnType<typeof setup>, change: BatchChange) {
   const { taskId, branch, head, title, body } = change;
   await home.batches.revise(REPO, { taskId, branch, head, title, body });
@@ -123,7 +123,7 @@ describe("a held batch's early run with its declared fix", () => {
     expect(home.heard.pushes).toHaveLength(pushes + 1);
   });
 
-  // Outside issue #355, INF-10303's plan spec 1: the early run reads an empty reading by the
+  // Outside issue #355, a plan spec 1: the early run reads an empty reading by the
   // batch's own rule, so a run where no check ran passes only under the project's record that
   // it runs none, a minute after the run's push.
   it("passes a run where no check ran only under the project's record, a minute after its push", async () => {
@@ -190,7 +190,7 @@ describe("a held batch's early run with its declared fix", () => {
     expect(home.members()).toEqual(["t-legend"]);
   });
 
-  // Intent: the captain's pick on INF-7598's card, "Only the held changes and its fix; waiting changes go next": an approval at the run's version and words while the run still runs
+  // Intent: the person's pick on an earlier task's card, "Only the held changes and its fix; waiting changes go next": an approval at the run's version and words while the run still runs
   // waits for that run, since combining again would check the same content from the start.
   it("waits for the run when the fix is approved while it still runs, and merges it as it is once it passes", async () => {
     const { home, held } = await heldWithFix();
@@ -214,7 +214,7 @@ describe("a held batch's early run with its declared fix", () => {
     expect(home.record().line.map((change) => change.taskId)).toEqual(["t-legend"]);
   });
 
-  // Intent: the captain's pick on INF-7598's card, "Only the held changes and its fix; waiting changes go next".
+  // Intent: the person's pick on an earlier task's card, "Only the held changes and its fix; waiting changes go next".
   it("stays held when the fix is approved while the run still runs and the run then fails", async () => {
     const { home, held } = await heldWithFix();
     await confirm(home, FIX);
@@ -230,7 +230,7 @@ describe("a held batch's early run with its declared fix", () => {
     expect(home.heard.trialFailed).toEqual([{ task: FIX.taskId, failed: ["unit-tests"] }]);
   });
 
-  // Intent: the captain's pick on INF-7598's card, "Only the held changes and its fix; waiting changes go next".
+  // Intent: the person's pick on an earlier task's card, "Only the held changes and its fix; waiting changes go next".
   it("combines the held changes with the fix alone when it is approved at another version than the run's", async () => {
     const { home } = await heldWithFix();
     await confirm(home, FIX);
@@ -250,7 +250,7 @@ describe("a held batch's early run with its declared fix", () => {
     expect(repairTrialOf(home.record())).toBeUndefined();
   });
 
-  // INF-17016: a change approved on the early run's version, rebuilt after the batch was combined
+  // A change approved on the early run's version, rebuilt after the batch was combined
   // again, was read from the default branch, since the record no longer named that version.
   it("keeps naming the held version and the early run as versions a waiting change may sit on once the batch is combined again", async () => {
     const { home, held } = await heldWithFix();
@@ -293,7 +293,7 @@ describe("a held batch's early run with its declared fix", () => {
     expect(builtOnVersions(home.record(), FIX.taskId)).not.toContain(run);
   });
 
-  // The independent review of INF-17016: the version a change was carried in was kept without
+  // The independent review of an earlier task: the version a change was carried in was kept without
   // that change once it left the batch, and then named as the change's own base.
   it("keeps a version with every change it carried once one leaves the batch, and never names it as that change's own base", async () => {
     const home = setup();
@@ -332,7 +332,7 @@ describe("a held batch's early run with its declared fix", () => {
     }
   });
 
-  it("keeps the hold when the run fails, tells the fix's crewmate once, and stays held when that version is approved anyway", async () => {
+  it("keeps the hold when the run fails, tells the fix's helper once, and stays held when that version is approved anyway", async () => {
     const { home, held } = await heldWithFix();
     await confirm(home, FIX);
     home.host.report([passed("build"), failed("unit-tests")]);
@@ -387,7 +387,7 @@ describe("a held batch's early run with its declared fix", () => {
     await home.pass();
 
     expect(home.host.merges).toEqual([]);
-    // Its checks are still read (INF-9564 part 2: "a check still runs" holds only while one
+    // Its checks are still read ("a check still runs" holds only while one
     // does): the run's last check finished after the fix's task closed.
     expect(home.batches.checksReading(REPO)).toMatchObject({
       head: repairTrialOf(home.record())?.head,
@@ -551,7 +551,7 @@ describe("a held batch's early run with its declared fix", () => {
     expect(home.place(FIX)).toMatchObject({ state: "merged" });
   });
 
-  // Intent: the captain's pick on INF-7598's card, "Only the held changes and its fix; waiting changes go next".
+  // Intent: the person's pick on an earlier task's card, "Only the held changes and its fix; waiting changes go next".
   it("combines the held changes with the fix alone when it is approved at a passed run the host reads behind", async () => {
     const { home } = await heldWithFix();
     await confirm(home, FIX);
@@ -591,7 +591,7 @@ describe("a held batch's early run with its declared fix", () => {
     await confirm(home, FIX);
     home.host.report([passed("build"), failed("unit-tests")]);
     await home.pass();
-    // The captain's merge click on the failed version records only the approval, and Try
+    // The person's merge click on the failed version records only the approval, and Try
     // again comes before the next pass.
     home.approvals.set(FIX.taskId, FIX.head);
     expect(home.record().line.map((change) => change.taskId)).toEqual(["t-legend"]);
@@ -609,7 +609,7 @@ describe("a held batch's early run with its declared fix", () => {
     await confirm(home, FIX);
     home.host.report([passed("build"), failed("unit-tests")]);
     await home.pass();
-    // The captain's merge click on the failed version: its merge reads failed and puts nothing
+    // The person's merge click on the failed version: its merge reads failed and puts nothing
     // in line itself (`ChangeMerge.mergeInBatch`), so only the approval is recorded here.
     home.approvals.set(FIX.taskId, FIX.head);
     await home.pass();
@@ -626,7 +626,7 @@ describe("a held batch's early run with its declared fix", () => {
     expect(home.open().hold).toBeUndefined();
   });
 
-  // Intent: INF-9435 approved plan part 2 (absorbs INF-5323): startTrial records the same
+  // Intent: An earlier task (absorbs an earlier task): startTrial records the same
   // refusal instead of returning silently when the confirmed fix cannot be carried.
   it("records a refusal and wakes once instead of returning silently when startTrial cannot carry the fix", async () => {
     const { home, held } = await heldWithFix();
@@ -726,7 +726,7 @@ describe("a held batch's early run with its declared fix", () => {
     expect(home.heard.repairRefused).toHaveLength(1);
   });
 
-  // Intent: INF-9435 approved plan part 3 (absorbs INF-8069): a confirm that would replace a
+  // Intent: An earlier task (absorbs an earlier task): a confirm that would replace a
   // passed early run with the same files says so, while identical words, changed files, or an
   // unpassed run do not.
   it("reports replacedPassedTrial when confirming new words with the same files after an early run passed", async () => {
@@ -823,7 +823,7 @@ describe("a held batch's early run with its declared fix", () => {
   });
 });
 
-// Intent: INF-9970. A held batch whose members include a change built on a task that merged with
+// Intent: A held batch whose members include a change built on a task that merged with
 // an earlier batch starts its early run once the fix's story is confirmed, because the run reads
 // what the batch's own combine reads; and a confirmed fix whose run cannot start hears why.
 describe("a held batch's early run reading what the batch's own combine reads", () => {
@@ -834,12 +834,12 @@ describe("a held batch's early run reading what the batch's own combine reads", 
   /** Built on the earlier task's approved version, then brought up to date once it merged. */
   const PANEL: BatchChange = {
     taskId: "t-panel",
-    branch: "fm/task-panel",
+    branch: "heygm/task-panel",
     head: "6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b",
     title: "feat(export): show the CSV export in the report panel",
     body: "- The report panel offers the CSV export.",
     at: 2_500,
-    base: "fm/task-earlier",
+    base: "heygm/task-earlier",
     after: EARLIER,
   };
 

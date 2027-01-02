@@ -7,10 +7,10 @@ import type { GuardHoldCase, GuardHoldReading } from "./browserProvided";
 /**
  * The task browser's page guard (`pickerGuard`, src/main/host/pageGuard.ts)
  * in a real Chromium page, installed as the host installs it: never held,
- * held, or held and then released as the host does when the captain takes
+ * held, or held and then released as the host does when the person takes
  * and returns the browser (`holdScript`, src/main/host/pageHold.ts), or held
  * by the page itself with any key it could know. Each case clicks a site's
- * copy button, a press with a click behind it as the crewmate's own click is, which runs
+ * copy button, a press with a click behind it as the helper's own click is, which runs
  * the case's copy or cut command or clipboard write through the page's own
  * function, through one from a window the page opened, through one from a
  * window that window opened, or through the browser's own command kept from
@@ -65,7 +65,7 @@ export async function pageGuardHolds(
     const readings: GuardHoldReading[] = [];
     for (const each of cases) {
       await page.goto(`${SITE_ORIGIN}/`);
-      if (each.who === "captain" || each.who === "returned") await hold(true);
+      if (each.who === "person" || each.who === "returned") await hold(true);
       if (each.who === "returned") await hold(false);
       // The page finds the guard's answer function, never named to it, and
       // calls it to hold itself, with every key it could know.

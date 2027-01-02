@@ -5,8 +5,8 @@ import { budgetTimer } from "../helpers/budgets";
 import { inVirtualMac } from "./virtualMac";
 
 /**
- * Whether the fake microphone opens, asked once before the journeys start
- * (INF-391). Chromium's fake device keeps the app from asking for the
+ * Whether the fake microphone opens, asked once before the journeys start.
+ * Chromium's fake device keeps the app from asking for the
  * microphone, but coreaudiod still asks macOS for it on behalf of the
  * responsible process. In a virtual Mac that process is the lane's guest
  * agent: with no grant macOS raises a prompt nobody answers and
@@ -35,7 +35,7 @@ export const MIC_PREFLIGHT = "HEYGM_E2E_MIC_PREFLIGHT";
 
 /**
  * Whether the run checks the microphone: in a virtual Mac or when asked with
- * "1", unless the run turned it off with "0" (INF-726: the run-evidence
+ * "1", unless the run turned it off with "0" (the run-evidence
  * fixture runs booted Electron for it before their first spec).
  */
 export function micPreflightAsked(setting: string | undefined, virtualMac: boolean): boolean {

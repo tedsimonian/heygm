@@ -8,7 +8,7 @@ import {
 } from "./panelRemoveFlow";
 
 /**
- * Formal verification, rule 2 (the captain's report that a panel could not
+ * Formal verification, rule 2 (the person's report that a panel could not
  * be removed by hand, and the approved plan's question before every
  * removal): a panel is removed only after Remove is pressed in its
  * question. Bounded: every sequence of up to six inputs a person and the
@@ -27,7 +27,7 @@ const INPUTS: readonly RemoveInput[] = [
   { kind: "remove" },
   { kind: "close" },
   { kind: "removed" },
-  { kind: "refused", refusal: { kind: "building", taskKey: "INF-12" } },
+  { kind: "refused", refusal: { kind: "building", taskKey: "HGM-12" } },
   { kind: "refused", refusal: { kind: "failed" } },
 ];
 

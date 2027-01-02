@@ -6,7 +6,7 @@ import { PANEL_SETTINGS, PANEL_UNREADABLE } from "./panelSettings";
 import { readCatalog } from "./reads";
 
 /**
- * INF-5326's approved piece 4: every action catalog line has a panel value
+ * Every action catalog line has a panel value
  * or a recorded ground, as the parity test asks of changes, and a panel is
  * served exactly the lines with a value.
  */

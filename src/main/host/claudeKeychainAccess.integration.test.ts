@@ -25,7 +25,7 @@ import { createKeychainRequester, createProcessKeychain } from "./keychainProces
  * reading this one item checks none.
  *
  * The large app is built in the scratch directory, so no Mac needs one
- * installed (INF-650): an ad-hoc signed bundle whose seal covers a sparse
+ * installed: an ad-hoc signed bundle whose seal covers a sparse
  * file of zeros. Checking its signature hashes every byte, and APFS keeps the
  * file without writing them.
  */
@@ -387,7 +387,7 @@ function createItemRequiringPassword(
 describe.runIf(process.platform === "darwin")(
   "Claude's item stays readable after the client saves it again",
   () => {
-    // INF-3081: after Always Allow, the item's decrypt entry listed the app's
+    // After Always Allow, the item's decrypt entry listed the app's
     // helper and Apple's tool. Each of Claude Code's own saves (`security -i`
     // running add-generic-password -U) cut the partition list to apple-tool:
     // and swapped the bytes of the decrypt entry's prompt selector, so its
@@ -451,10 +451,10 @@ describe.runIf(process.platform === "darwin")(
 describe.runIf(process.platform === "darwin")(
   "Claude's item is found whatever account the client keyed it on",
   () => {
-    // INF-1798: on a real Mac the client's item was keyed on "unknown" (the
+    // On a real Mac the client's item was keyed on "unknown" (the
     // client runs on Bun, whose userInfo() names an unset USER that way)
     // while the app ran as USER "kunchen" and asked for that name alone.
-    it("INF-2321: the child finds the service, names its account, and reads that exact item", async () => {
+    it("the child finds the service, names its account, and reads that exact item", async () => {
       const { dir, store, run, env: childEnv } = throwawayKeychain("heygm-claude-account-");
       const login = JSON.stringify(
         {

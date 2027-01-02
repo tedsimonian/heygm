@@ -25,7 +25,7 @@ import {
 import { releaseSource } from "./releaseSource";
 import {
   buildUpdateTarget,
-  FIRSTMATE_TAP,
+  GM_TAP,
   HEYGM_TAP,
   readUpdateChannelMarker,
   targetsUrlOf,
@@ -33,9 +33,9 @@ import {
   upgradeCommandFor,
 } from "./updateChannels";
 import { createInstalledUpdateChecker } from "./updateChecker";
-import { type CrewWorkForUpdate, createUpdateSaving } from "./updateWork";
+import { createUpdateSaving, type StudioWorkForUpdate } from "./updateWork";
 
-// INF-640 accepted plan: consented updates, persistent subscriptions and forward-only logical versions.
+// An earlier task accepted plan: consented updates, persistent subscriptions and forward-only logical versions.
 const offer = (version: string): MacUpdateOffer => ({
   version,
   releaseUrl: releaseSource.releaseUrl(version),
@@ -51,8 +51,8 @@ function deferred<T>() {
 }
 function fixture(
   version = "0.5.0-alpha.9",
-  dataRoot = scratchDir("inf-mac-updates-"),
-  work?: CrewWorkForUpdate,
+  dataRoot = scratchDir("gm-mac-updates-"),
+  work?: StudioWorkForUpdate,
   policy?: ChannelPolicy,
 ) {
   const driver = {
@@ -74,14 +74,14 @@ function fixture(
 }
 
 /**
- * The crew's work as an update asks it (`CrewWorkForUpdate`): the save
+ * The studio's work as an update asks it (`StudioWorkForUpdate`): the save
  * waits on the task the test names until the test finishes it, and the
- * update's Update later withdraws it, as the crew supervisor does.
+ * update's Update later withdraws it, as the studio supervisor does.
  */
-function crewWork(resuming: string[] = []) {
+function studioWork(resuming: string[] = []) {
   const finished = deferred<void>();
   const work = {
-    save: vi.fn<CrewWorkForUpdate["save"]>(({ signal, waiting }) => {
+    save: vi.fn<StudioWorkForUpdate["save"]>(({ signal, waiting }) => {
       waiting(["Release notes"]);
       return new Promise((resolve) => {
         signal.addEventListener("abort", () => resolve("withdrawn"), { once: true });
@@ -91,13 +91,13 @@ function crewWork(resuming: string[] = []) {
         });
       });
     }),
-    release: vi.fn<CrewWorkForUpdate["release"]>(),
-    resuming: vi.fn<CrewWorkForUpdate["resuming"]>(() => resuming),
+    release: vi.fn<StudioWorkForUpdate["release"]>(),
+    resuming: vi.fn<StudioWorkForUpdate["resuming"]>(() => resuming),
   };
   return { work, finish: () => finished.resolve() };
 }
 
-describe("INF-640 Mac update consent and channel ownership", () => {
+describe("HGM-640 Mac update consent and channel ownership", () => {
   it.each([
     ["0.5.0", "stable"],
     ["0.5.0-alpha.9", "alpha"],
@@ -120,7 +120,7 @@ describe("INF-640 Mac update consent and channel ownership", () => {
   );
 
   it("keeps the explicit channel and saved work during the old-cask handover", async () => {
-    const root = scratchDir("inf-mac-old-cask-");
+    const root = scratchDir("gm-mac-old-cask-");
     writeFileSync(
       join(root, UPDATE_CHANNEL_MARKER),
       JSON.stringify({ schemaVersion: 1, channel: "alpha", cameThroughOldCask: true }),
@@ -136,7 +136,7 @@ describe("INF-640 Mac update consent and channel ownership", () => {
   });
 
   it("adopts an explicit older version-bound subscription when an app is copied by hand", async () => {
-    const root = scratchDir("inf-mac-versioned-channel-");
+    const root = scratchDir("gm-mac-versioned-channel-");
     writeFileSync(
       join(root, UPDATE_CHANNEL_MARKER),
       JSON.stringify({ schemaVersion: 1, channel: "alpha", version: "0.4.1" }),
@@ -329,7 +329,7 @@ describe("INF-640 Mac update consent and channel ownership", () => {
     expect(f.driver.install).not.toHaveBeenCalled();
   });
 
-  // The captain's INF-2670 answer: a failure the app cannot fix here withdraws
+  // The person's an earlier task answer: a failure the app cannot fix here withdraws
   // Update and restart for this copy, so the releases page is the way on.
   it("withdraws installing after a problem it cannot fix, through a new check", async () => {
     const f = fixture();
@@ -363,7 +363,7 @@ describe("INF-640 Mac update consent and channel ownership", () => {
   });
 
   it("remembers a manually selected channel across differently named installed builds", async () => {
-    const root = scratchDir("inf-mac-channel-");
+    const root = scratchDir("gm-mac-channel-");
     saveMacUpdateChannel(root, "stable");
     const f = fixture("0.5.0-alpha.9", root);
     f.driver.check.mockResolvedValue(offer("0.5.0"));
@@ -387,62 +387,62 @@ describe("INF-640 Mac update consent and channel ownership", () => {
   });
 });
 
-// INF-2245 (INF-2223's approved stop-and-resume update): the crew's work
+// An earlier task (an earlier task's approved stop-and-resume update): the studio's work
 // stops where nothing is lost before the copy is replaced, and Update later
 // lets the update go while it waits.
-describe("saving the crew's work before a Mac update", () => {
+describe("saving the studio's work before a Mac update", () => {
   it("saves after the download and before native installation, naming the work it waits for", async () => {
-    const crew = crewWork();
-    const f = fixture(undefined, undefined, crew.work);
+    const studio = studioWork();
+    const f = fixture(undefined, undefined, studio.work);
     const installing = f.checker.install();
-    await vi.waitFor(() => expect(crew.work.save).toHaveBeenCalledTimes(1));
+    await vi.waitFor(() => expect(studio.work.save).toHaveBeenCalledTimes(1));
     expect(f.driver.download).toHaveBeenCalledTimes(1);
     expect(f.driver.install).not.toHaveBeenCalled();
     expect(await f.checker.getStatus()).toMatchObject({
       phase: "installing",
       work: { state: "saving", tasks: ["Release notes"] },
     });
-    crew.finish();
+    studio.finish();
     expect(await installing).toEqual({ ok: true });
     expect(f.driver.install).toHaveBeenCalledTimes(1);
     // The copy is being replaced: nothing reads as resuming before the restart.
     expect((await f.checker.getStatus()).work).toBeUndefined();
-    expect(crew.work.release).not.toHaveBeenCalled();
+    expect(studio.work.release).not.toHaveBeenCalled();
   });
 
   it("installs nothing after Update later, and the update can be chosen again", async () => {
-    const crew = crewWork();
-    const f = fixture(undefined, undefined, crew.work);
+    const studio = studioWork();
+    const f = fixture(undefined, undefined, studio.work);
     const installing = f.checker.install();
-    await vi.waitFor(() => expect(crew.work.save).toHaveBeenCalledTimes(1));
-    // Update later answers where the let-go update rests, never the installing it left (INF-4014's review).
+    await vi.waitFor(() => expect(studio.work.save).toHaveBeenCalledTimes(1));
+    // Update later answers where the let-go update rests, never the installing it left (a review).
     expect(await f.checker.later?.()).toMatchObject({ phase: "idle", updateAvailable: true });
     expect((await f.checker.getStatus()).work).toBeUndefined();
     expect(await installing).toEqual({ ok: false, later: true, problem: UPDATE_LATER });
     expect(f.driver.install).not.toHaveBeenCalled();
     expect(await f.checker.getStatus()).toMatchObject({ updateAvailable: true, phase: "idle" });
     const again = f.checker.install();
-    await vi.waitFor(() => expect(crew.work.save).toHaveBeenCalledTimes(2));
-    crew.finish();
+    await vi.waitFor(() => expect(studio.work.save).toHaveBeenCalledTimes(2));
+    studio.finish();
     expect(await again).toEqual({ ok: true });
     expect(f.driver.install).toHaveBeenCalledTimes(1);
   });
 
   it("lets the saved work carry on when native installation fails", async () => {
-    const crew = crewWork();
-    crew.finish();
-    const f = fixture(undefined, undefined, crew.work);
+    const studio = studioWork();
+    studio.finish();
+    const f = fixture(undefined, undefined, studio.work);
     f.driver.install.mockRejectedValueOnce(
       new MacUpdateReadyProblem("The update is ready. Try restarting again."),
     );
     expect((await f.checker.install()).ok).toBe(false);
-    expect(crew.work.release).toHaveBeenCalledTimes(1);
+    expect(studio.work.release).toHaveBeenCalledTimes(1);
     expect((await f.checker.getStatus()).phase).toBe("ready");
   });
 
   it("shows the work an update paused as resuming after the restart", async () => {
-    const crew = crewWork(["Release notes"]);
-    const f = fixture(undefined, undefined, crew.work);
+    const studio = studioWork(["Release notes"]);
+    const f = fixture(undefined, undefined, studio.work);
     expect((await f.checker.getStatus()).work).toEqual({
       state: "resuming",
       tasks: ["Release notes"],
@@ -450,8 +450,8 @@ describe("saving the crew's work before a Mac update", () => {
   });
 });
 
-// Captain's revised INF-643: keep Homebrew installation and updates alongside disk images.
-// INF-2073, the captain's direction A: Check for updates in Settings reads the feed now.
+// Person's revised an earlier task: keep Homebrew installation and updates alongside disk images.
+// The person's direction A: Check for updates in Settings reads the feed now.
 describe("a pressed check on a direct Mac copy", () => {
   it("reads the feed again within four hours and finds the new release", async () => {
     const f = fixture("0.5.0-alpha.10");
@@ -470,7 +470,7 @@ describe("a pressed check on a direct Mac copy", () => {
     expect(f.driver.download).not.toHaveBeenCalled();
   });
 
-  // INF-3405: a failed check keeps the update it already found, beside Check for updates.
+  // A failed check keeps the update it already found, beside Check for updates.
   it("joins a reading check, reports a failure, and leaves a consented update alone", async () => {
     const f = fixture();
     const reading = deferred<MacUpdateOffer | null>();
@@ -504,7 +504,7 @@ describe("a pressed check on a direct Mac copy", () => {
   });
 });
 
-// INF-3405, the captain's words: "we still need to provide the "check for update" button because
+// The person's words: "we still need to provide the "check for update" button because
 // it could be that there's an even newer version". The quiet read keeps a found update without a
 // word, and Update and restart reads first so it installs the newest version.
 describe("an offered update on a direct Mac copy", () => {
@@ -519,7 +519,7 @@ describe("an offered update on a direct Mac copy", () => {
     };
     const checker = createMacUpdateChecker({
       currentVersion: "0.5.0-alpha.9",
-      dataRoot: scratchDir("inf-mac-updates-"),
+      dataRoot: scratchDir("gm-mac-updates-"),
       driver,
       releasesUrl: releaseSource.releasesUrl,
       openExternal: vi.fn(),
@@ -591,7 +591,7 @@ describe("an offered update on a direct Mac copy", () => {
 });
 
 describe("per-copy Mac installation routing", () => {
-  for (const tap of [HEYGM_TAP, FIRSTMATE_TAP]) {
+  for (const tap of [HEYGM_TAP, GM_TAP]) {
     it.each(["stable", "alpha"] as const)(
       `keeps ${tap.tap} %s updates with Homebrew`,
       async (channel) => {
@@ -693,10 +693,10 @@ describe("per-copy Mac installation routing", () => {
   });
 });
 
-// INF-5372's plan, piece 2: an app on another computer gets "the home's version", so a Stable app can get an alpha.
+// A plan, piece 2: an app on another computer gets "the home's version", so a Stable app can get an alpha.
 describe("following the version of the computer this copy controls", () => {
   function following(version: string) {
-    const dataRoot = scratchDir("inf-mac-follow-");
+    const dataRoot = scratchDir("gm-mac-follow-");
     saveMacUpdateChannel(dataRoot, "stable");
     const f = fixture(version, dataRoot);
     const checkVersion = vi.fn<NonNullable<MacUpdateDriver["checkVersion"]>>(async (exact) =>
@@ -747,7 +747,7 @@ describe("following the version of the computer this copy controls", () => {
     expect(f.driver.install).not.toHaveBeenCalled();
   });
 
-  it("stays as it was when someone uses the app by the time the crew's work is saved", async () => {
+  it("stays as it was when someone uses the app by the time the studio's work is saved", async () => {
     const f = following("0.8.3");
     expect(await f.follow("0.8.4")).toEqual({ ok: true });
     expect(await f.installFollowed("0.8.4", stillWanted(false))).toMatchObject({
@@ -826,7 +826,7 @@ describe("following the version of the computer this copy controls", () => {
     expect(f.driver.install).toHaveBeenCalledTimes(2);
   });
 
-  // The captain's "why would it not go through by itself?": the app tries a failed update again,
+  // The person's "why would it not go through by itself?": the app tries a failed update again,
   // and a try after an install that staged nothing must not reinstall an archive that may be gone.
   it("downloads the version again when followed after an install that failed with nothing staged", async () => {
     const f = following("0.8.3");

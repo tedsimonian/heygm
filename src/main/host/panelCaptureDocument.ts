@@ -2,7 +2,7 @@
  * The HTML document a hidden window loads to photograph one docked panel in
  * one token theme. The live window is never in that document: copying the
  * panel's markup and the page CSS here is what keeps a capture from painting
- * the captain's whole UI light (or blank) while `capture_panel` runs.
+ * the person's whole UI light (or blank) while `capture_panel` runs.
  */
 
 import { frameThemeRule } from "@shared/colorThemes";

@@ -32,8 +32,8 @@ import java.io.File
 import java.util.TimeZone
 
 /**
- * INF-10381's part 3 (the captain: "level with the iPhone's ... pictured before and after in light, dark, Arabic and 200%
- * text"): the merge card's head, its steps only the person can take and the crew's steps after the merge, its risk sheet,
+ * An earlier task (the person: "level with the iPhone's ... pictured before and after in light, dark, Arabic and 200%
+ * text"): the merge card's head, its steps only the person can take and the studio's steps after the merge, its risk sheet,
  * browser strip, reply limit, photo menu, pager menu and its back's thread, read from a stand-in computer through the real
  * session, in each of the four looks at a mid-range phone's size. The words are asserted in English, the light look; the
  * other looks assert the parts are there and keep their pictures. Robolectric has no System WebView, so the card's body
@@ -104,24 +104,24 @@ class CardPartsPicturesTest(private val look: Look) : PhoneScreenFixture() {
             assertTrue(wordsOf("card-revised"), wordsOf("card-revised").startsWith("Revised ") && wordsOf("card-revised").endsWith(" · 1 part new"))
             assertTrue(wordsOf("card-asked-label"), wordsOf("card-asked-label").startsWith("You asked · "))
             assertEquals("Keep the north entrance clear on the next chart, at every tide.", wordsOf("card-asked-toggle"))
-            // A browser held by nobody between its crewmate's turns, as its task's record says.
+            // A browser held by nobody between its helper's turns, as its task's record says.
             assertEquals("charts.example.org · nobody is driving", wordsOf("card-browser-line"))
         }
         shot("face")
 
-        // A merge card draws the steps under its body, the person's own first, then the crew's.
+        // A merge card draws the steps under its body, the person's own first, then the studio's.
         inCard("card-after-merge").performScrollTo()
         compose.waitForIdle()
         assertTrue(top("card-required-actions") < top("card-after-merge"))
         if (english) {
             assertEquals(
                 "After merging, you need to…\nPost the new chart at the harbour office · Harbour office\n" +
-                    "Skippers keep reading the old chart until it is posted.\nWhy only you: The crew cannot reach the noticeboard inside the harbour office.",
+                    "Skippers keep reading the old chart until it is posted.\nWhy only you: The studio cannot reach the noticeboard inside the harbour office.",
                 wordsOf("card-required-actions"),
             )
             assertEquals(
-                "After merging, the crew starts\nContinue: Send the new chart to the pilot boats\n" +
-                    "Every pilot boat carries the chart with the north entrance kept clear.\nA crewmate does this in a working copy",
+                "After merging, the studio starts\nContinue: Send the new chart to the pilot boats\n" +
+                    "Every pilot boat carries the chart with the north entrance kept clear.\nA helper does this in a working copy",
                 wordsOf("card-after-merge"),
             )
         }

@@ -3,12 +3,12 @@ import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { signInPlace } from "@shared/signIns";
 import { expect, it } from "vitest";
 import { computerSelectors } from "../../../tests/helpers/accountSelectors";
-import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
+import { fakeHelper, setup } from "../../../tests/helpers/studioHarness";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
 import { listsChange } from "../connection/contractChanges";
-import { rowsForHome } from "../helper/signIns";
-import type { CrewMachines } from "../placed/crewMachines";
 import { PlacedAccounts } from "../placed/placedAccounts";
+import type { StudioMachines } from "../placed/studioMachines";
+import { rowsForHome } from "../workMode/signIns";
 
 it("allows a placed Antigravity binding only with two compatible peers and a serving active local account (approved Antigravity work-computer and one-active plans)", async () => {
   const seed = 0xa672f19d;
@@ -43,8 +43,8 @@ it("allows a placed Antigravity binding only with two compatible peers and a ser
   const machines = {
     listsChange: (_machine, change) => listsChange(there, change),
     served: pool.served.bind(pool),
-  } satisfies Pick<CrewMachines, "listsChange" | "served">;
-  const { supervisor } = setup(fakeCrewmate(), { machines: machines as CrewMachines });
+  } satisfies Pick<StudioMachines, "listsChange" | "served">;
+  const { supervisor } = setup(fakeHelper(), { machines: machines as StudioMachines });
 
   for (let sample = 0; sample < 256; sample++) {
     const homeLists = pick(2) === 1;

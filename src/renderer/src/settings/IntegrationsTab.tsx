@@ -40,7 +40,7 @@ import { choicesForUseOn, UseOnPanel, useUseOnProjects } from "../accounts/UseOn
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { focusWithRing } from "../design/focus";
-import { useFirstMateName } from "../devices/useFirstMatePlace";
+import { useGmName } from "../devices/useGmPlace";
 import { googleUpdateThereWords, isView } from "../devices/viewWords";
 import { AccountRemoval, projectsUsing } from "./AccountRemoval";
 import { CommitsAs } from "./CommitsAs";
@@ -84,42 +84,42 @@ import "./forges.css";
 
 /**
  * Settings -> Integrations (docs/integrations.md; design skill
- * `components/integrations/IntegrationRow`): what the first mate and the
- * crew reach outside the person's projects, one row per connection signed
+ * `components/integrations/IntegrationRow`): what the GM and the
+ * studio reach outside the person's projects, one row per connection signed
  * in as the person. A row's chevron opens its actions, each with what it
  * does and its rule, and a switch that turns it off; its menu checks the
  * sign-in now, pauses it, or signs out and removes it. The chips at the
  * foot connect a kind not yet connected, and add an MCP server: its form
  * takes a name and what the server runs, connects, and opens the new row
- * on the tools the server listed (INF-781, the captain's q7: trust the
+ * on the tools the server listed (the person's q7: trust the
  * server's list and show it after).
  *
  * GitHub is the first kind, and its sign-in is the forge's device flow
  * (`docs/forge.md`): this tab starts it, shows the code, and follows the
- * `inf:forges` push for how it ends, as Settings -> Projects did before the
- * sign-in moved here (INF-775, the captain's q2). Under the connections, each
+ * `gm:forges` push for how it ends, as Settings -> Projects did before the
+ * sign-in moved here (the person's q2). Under the connections, each
  * other computer that runs work has its own GitHub row, for its own clones
  * and pushes, with its Sign in, its code and its Sign out
  * (`DeviceForgeRows.tsx`); Settings -> Projects holds no sign-in. Google signs in in the
  * person's browser (`integrations.signIn`), after its notice: what
  * HeyGM uses from Google and where it goes, which the
- * person accepts before anything is asked of Google (INF-949). While the
+ * person accepts before anything is asked of Google. While the
  * app waits for the browser to come back, an aside says so, opens the page
  * again or cancels, and the new row opens once it is back. The HeyGM
  * Inbox, HeyGM's own integration, has its own box under the
- * connections (the captain's reply on INF-1214, moved by INF-1474): what
+ * connections (the person's reply on an earlier task, moved by an earlier task): what
  * it is and a switch, off until the person turns it on
  * (docs/integrations.md, "The inbox"); on, it shows the line a program
  * runs to send a note, a link for the short name, and whether a rule tells
- * the first mate, which turning the inbox on first adds and turns on (the
- * captain's word on INF-1214). The switch is the inbox's pause, and its
- * delete is in the Data section (INF-1567, the captain's direction C). The
- * Data section at the foot holds the deletes of what the first mate and
- * crew read, Delete Google content whether or not Google is
- * connected, and the inbox's notes while it is kept (the captain:
+ * the GM, which turning the inbox on first adds and turns on (the
+ * person's word on an earlier task). The switch is the inbox's pause, and its
+ * delete is in the Data section (the person's direction C). The
+ * Data section at the foot holds the deletes of what the GM and
+ * studio read, Delete Google content whether or not Google is
+ * connected, and the inbox's notes while it is kept (the person:
  * "maybe all data deletion stuff gets put into another "Data" section at
  * the bottom of the integrations tab"). Every change here goes through the
- * same channels the first mate's `app_change` lines reach.
+ * same channels the GM's `app_change` lines reach.
  */
 
 const EMPTY: IntegrationsView = { integrations: [], addable: [] };
@@ -204,9 +204,9 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
   } | null>(null);
   // The words from outside this build keeps for a while, deleted in the Data section below.
   const [kept, setKept] = useState<readonly KeptOutsideData[]>([]);
-  // The rules on the inbox, so its box says whether one tells the first mate; null until read.
+  // The rules on the inbox, so its box says whether one tells the GM; null until read.
   const [inboxRules, setInboxRules] = useState<AutomationRule[] | null>(null);
-  const firstMateName = useFirstMateName();
+  const gmName = useGmName();
   const ids = useId();
   // Always allow here's places and open tasks' yeses, read again after every change of the
   // connections, since a rule change, Off or a replaced connection ends places.
@@ -325,7 +325,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
     },
     [aimedGoogle],
   );
-  // A kind with a notice shows it first (INF-949): its page opens only on
+  // A kind with a notice shows it first: its page opens only on
   // the notice's accept, and Cancel, or leaving the tab, asks nothing.
   // `fromSetup` keeps the control that opened Google's setup as the one
   // Cancel returns to, since what has the focus by then is the setup's own.
@@ -358,7 +358,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
       ? noticeFrom.current
       : row
         ? (document.querySelector<HTMLElement>(
-            `[data-integration-row="${CSS.escape(row.id)}"] .fm-forges-action button`,
+            `[data-integration-row="${CSS.escape(row.id)}"] .gm-forges-action button`,
           ) ??
           document.querySelector<HTMLElement>(`[data-integration-toggle="${CSS.escape(row.id)}"]`))
         : document.querySelector<HTMLElement>(`[data-forge-chip="${notice}"]`);
@@ -406,7 +406,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
     setError(null);
     // The form it replaces may still wait on its own sign-in, whose page
     // names another server: the new form offers Connect rather than the old
-    // server's wait (INF-8837), and that attempt alone ends, never one
+    // server's wait, and that attempt alone ends, never one
     // another window or a retry started since. An older home names no
     // attempt, so its sign-in goes on until the person ends it. A blank form
     // names no server yet, so the wait goes on until the person picks one.
@@ -529,7 +529,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
     openDiscordSetup();
   }, [part, discordArrival, loaded, openDiscordSetup]);
   // A card's MCP server (`settingsItem` "mcp?name=…&runs=…") opens the form
-  // filled in; connecting stays the captain's press.
+  // filled in; connecting stays the person's press.
   const mcpArrival = useShellStore((s) =>
     s.settingsItem?.section === "integrations" && /^mcp(\?|$)/.test(s.settingsItem.item)
       ? s.settingsItem.item
@@ -676,15 +676,15 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
       githubCli={forges.githubCli === true}
     />
   );
-  // On a computer that controls a first mate, a return this computer could
+  // On a computer that controls a GM, a return this computer could
   // not catch is pasted instead (docs/view.md, "A sign-in that returns to the
-  // first mate's computer").
+  // GM's computer").
   const uncaught =
     isView(thisMac) && thisMac.signInReturn && !thisMac.signInReturn.caught
       ? { mac: thisMac, id: thisMac.signInReturn.id }
       : null;
   const browserAside = browser && (
-    <div className="fm-connect-aside fm-forges-aside" data-integration-signing-in={browser}>
+    <div className="gm-connect-aside gm-forges-aside" data-integration-signing-in={browser}>
       <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
         {INTEGRATIONS_BROWSER_SIGN_IN_WORDS.waiting(INTEGRATION_KIND_NAMES[browser])}
       </div>
@@ -704,7 +704,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
           name={INTEGRATION_KIND_NAMES[browser]}
         />
       )}
-      <div className="fm-forges-aside-actions">
+      <div className="gm-forges-aside-actions">
         <Button variant="secondary" size="sm" onClick={() => signInAgain(browser)}>
           {INTEGRATIONS_BROWSER_SIGN_IN_WORDS.again}
         </Button>
@@ -738,8 +738,8 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
 
   const { codeHosts, connections: reached, inbox } = splitIntegrations(view.integrations);
   const others = reached.filter((row) => isArtConnection(row) === (part === "art"));
-  // The first mate's computer as its group and its rows name it: this computer here, its name on a computer that controls it.
-  const homeName = firstMateName ?? m.placeThisComputer();
+  // The GM's computer as its group and its rows name it: this computer here, its name on a computer that controls it.
+  const homeName = gmName ?? m.placeThisComputer();
   const homeWhere = m.placeOn({ computer: homeName });
   const hostNames = [...new Set(codeHosts.map((integration) => integration.name))];
   const githubAddable = view.addable.find((entry) => entry.kind === "github");
@@ -896,7 +896,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
           <DiscordRowDetail integration={integration} onView={setView} />
         )}
         {integration.outOfCredits && (
-          <p className="fm-integrations-renamed" data-integration-out-of-credits={integration.id}>
+          <p className="gm-integrations-renamed" data-integration-out-of-credits={integration.id}>
             {m.integrationsXOutOfCredits()}{" "}
             <Button
               variant="ghost"
@@ -909,7 +909,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
           </p>
         )}
         {(integration.held || integration.blocked) && (
-          <p className="fm-integrations-renamed" data-integration-held={integration.id}>
+          <p className="gm-integrations-renamed" data-integration-held={integration.id}>
             {!integration.blocked
               ? m.integrationsMcpHeldDetail()
               : integration.kind === "google"
@@ -918,18 +918,18 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
           </p>
         )}
         {integration.renamed && (
-          <p className="fm-integrations-renamed" data-integration-renamed={integration.id}>
+          <p className="gm-integrations-renamed" data-integration-renamed={integration.id}>
             {integrationRenameWords(integration.renamed)}
           </p>
         )}
         {client && (
-          <p className="fm-integrations-renamed" data-integration-client-detail={integration.id}>
+          <p className="gm-integrations-renamed" data-integration-client-detail={integration.id}>
             {(returning ? googleReturn.detail : undefined) ?? client.detail}
           </p>
         )}
         {integration.kind === "google" && (
           <p
-            className="fm-integrations-renamed"
+            className="gm-integrations-renamed"
             role="status"
             aria-live="polite"
             data-integration-client-cleared={integration.id}
@@ -999,9 +999,9 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
           />
         )}
         {open === integration.id && forge?.way === "cli" && (
-          // The app's git keeps its own sign-ins from crewmates; GitHub CLI's stays readable to them.
-          <p className="fm-integrations-runs" data-integration-cli-reach={integration.id}>
-            {m.settingsIntegrationsCliCrewReach()}
+          // The app's git keeps its own sign-ins from helpers; GitHub CLI's stays readable to them.
+          <p className="gm-integrations-runs" data-integration-cli-reach={integration.id}>
+            {m.settingsIntegrationsCliStudioReach()}
           </p>
         )}
         {open === integration.id &&
@@ -1009,7 +1009,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
           integration.runs &&
           editing?.id !== integration.id && (
             // The whole command, which the row's line never draws: it can hold a key's name or a path.
-            <p className="fm-integrations-runs inf-mono" data-integration-runs={integration.id}>
+            <p className="gm-integrations-runs gm-mono" data-integration-runs={integration.id}>
               {integration.runs}
             </p>
           )}
@@ -1028,7 +1028,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
         {notice === integration.kind && googleHere(notice, integration.id) && noticeAside}
         {browser === integration.kind && googleHere(browser, integration.id) && browserAside}
         {mcpWait === integration.id && mcpSignInWait && (
-          <div className="fm-connect-aside fm-forges-aside">{mcpSignInWait}</div>
+          <div className="gm-connect-aside gm-forges-aside">{mcpSignInWait}</div>
         )}
       </div>
     );
@@ -1040,7 +1040,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
     (!github && aside)) && (
     <>
       {(githubAddable || hostSignIn.hasChips) && (
-        <div className="fm-connect-chips" data-connect-chips="foot">
+        <div className="gm-connect-chips" data-connect-chips="foot">
           {githubAddable && (
             <span data-integration-add="github" style={{ display: "contents" }}>
               <HostChip
@@ -1071,7 +1071,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
     <button
       key={tool.id}
       type="button"
-      className="fm-connect-chip"
+      className="gm-connect-chip"
       data-integration-game-tool={tool.id}
       aria-label={m.integrationsMcpAdd({ name: tool.name })}
       onClick={(event) => {
@@ -1126,7 +1126,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
           rules={inboxRules}
           loaded={loaded}
           onTurn={(on) => {
-            // The switch is the inbox's pause once it is kept (INF-1567).
+            // The switch is the inbox's pause once it is kept.
             if (inbox) configure(inbox.id, { paused: !on });
             else if (on) turnOnInbox();
           }}
@@ -1161,20 +1161,20 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
       style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}
     >
       <SettingError error={error} />
-      {/* Each computer's own sign-ins where projects live, the first mate's computer first (docs/forge.md, "A computer's own sign-in"). */}
+      {/* Each computer's own sign-ins where projects live, the GM's computer first (docs/forge.md, "A computer's own sign-in"). */}
       {part === "links" && (
         <section
-          className="fm-forges-box"
+          className="gm-forges-box"
           data-integrations-list=""
           data-forge-places=""
           aria-labelledby={`${ids}-places`}
         >
-          <div className="fm-private-sites-head">
-            <div id={`${ids}-places`} className="fm-integrations-inbox-title">
+          <div className="gm-private-sites-head">
+            <div id={`${ids}-places`} className="gm-integrations-inbox-title">
               {m.settingsIntegrationsPlacesTitle()}
             </div>
             {codeHosts.length > 0 && (
-              <p className="fm-integrations-door-lead">{m.settingsIntegrationsPlacesLead()}</p>
+              <p className="gm-integrations-door-lead">{m.settingsIntegrationsPlacesLead()}</p>
             )}
           </div>
           <ComputerGroup
@@ -1199,25 +1199,25 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
         </section>
       )}
       <section
-        className="fm-forges-box"
+        className="gm-forges-box"
         data-integrations-connections=""
         {...(part === "art"
           ? { "aria-label": m.settingsInnerArt() }
           : { "aria-labelledby": `${ids}-connections` })}
       >
         {part === "links" && (
-          <div className="fm-private-sites-head">
-            <div id={`${ids}-connections`} className="fm-integrations-inbox-title">
+          <div className="gm-private-sites-head">
+            <div id={`${ids}-connections`} className="gm-integrations-inbox-title">
               {m.settingsIntegrationsConnectionsTitle()}
             </div>
             {others.length > 0 && (
-              <p className="fm-integrations-door-lead">{m.settingsIntegrationsConnectionsLead()}</p>
+              <p className="gm-integrations-door-lead">{m.settingsIntegrationsConnectionsLead()}</p>
             )}
           </div>
         )}
         {others.map((integration) => connectionBlock(integration, { where: homeWhere }))}
         {discordRemoved && (
-          <p className="fm-integrations-renamed" role="status" data-integration-discord-removed="">
+          <p className="gm-integrations-renamed" role="status" data-integration-discord-removed="">
             {m.integrationsDiscordRemoved()}{" "}
             <Button
               variant="ghost"
@@ -1230,7 +1230,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
           </p>
         )}
         {xRemoved && (
-          <p className="fm-integrations-renamed" role="status" data-integration-x-removed="">
+          <p className="gm-integrations-renamed" role="status" data-integration-x-removed="">
             {m.integrationsXRemoved()}{" "}
             <Button
               variant="ghost"
@@ -1243,9 +1243,9 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
           </p>
         )}
         {connectionsFootOpen && (
-          <div className="fm-forges-add">
+          <div className="gm-forges-add">
             {(connectionKinds.length > 0 || discordAddable) && (
-              <div className="fm-connect-chips" data-connect-chips="connections">
+              <div className="gm-connect-chips" data-connect-chips="connections">
                 {connectionKinds.map((kind) => (
                   <span
                     key={kind.kind}
@@ -1256,7 +1256,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
                       <button
                         ref={addChip}
                         type="button"
-                        className="fm-connect-chip"
+                        className="gm-connect-chip"
                         aria-label={INTEGRATIONS_MCP_WORDS.title}
                         aria-expanded={
                           adding && slackSetup === null && xSetup === null && discordSetup === null
@@ -1269,7 +1269,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
                     ) : kind.kind === "google" && needsSetup(googleAddClient) ? (
                       <button
                         type="button"
-                        className="fm-connect-chip"
+                        className="gm-connect-chip"
                         data-forge-chip={kind.kind}
                         aria-expanded={setup && googleAt.place === null}
                         disabled={browser === kind.kind}
@@ -1298,7 +1298,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
                     <button
                       key={pick.runs}
                       type="button"
-                      className="fm-connect-chip"
+                      className="gm-connect-chip"
                       data-integration-mcp-pick={pick.name}
                       aria-label={m.integrationsMcpAdd({ name: pick.name })}
                       onClick={() =>
@@ -1320,7 +1320,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
                   <button
                     ref={slackChip}
                     type="button"
-                    className="fm-connect-chip"
+                    className="gm-connect-chip"
                     data-integration-slack=""
                     aria-label={m.integrationsMcpAdd({ name: SLACK_NAME })}
                     aria-expanded={adding && slackSetup !== null}
@@ -1335,7 +1335,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
                   <button
                     ref={xChip}
                     type="button"
-                    className="fm-connect-chip"
+                    className="gm-connect-chip"
                     data-integration-x=""
                     aria-label={m.integrationsMcpAdd({ name: X_NAME })}
                     aria-expanded={adding && xSetup !== null}
@@ -1350,7 +1350,7 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
                   <button
                     ref={discordChip}
                     type="button"
-                    className="fm-connect-chip"
+                    className="gm-connect-chip"
                     data-integration-discord=""
                     aria-label={m.integrationsMcpAdd({ name: DISCORD_NAME })}
                     aria-expanded={adding && discordSetup !== null}
@@ -1363,9 +1363,9 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
               </div>
             )}
             {mcpAddable && (
-              <div className="fm-connect-chips" data-connect-chips="game-tools">
+              <div className="gm-connect-chips" data-connect-chips="game-tools">
                 {part === "links" && (
-                  <span className="fm-connect-chips-name">{m.settingsIntegrationsGameTools()}</span>
+                  <span className="gm-connect-chips-name">{m.settingsIntegrationsGameTools()}</span>
                 )}
                 {GAME_TOOLS.filter(
                   (tool) =>
@@ -1378,13 +1378,13 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
               </div>
             )}
             {mcpAddable && part === "links" && (
-              <div className="fm-connect-chips" data-connect-chips="player-places">
-                <span className="fm-connect-chips-name">{m.settingsPlayerPlacesTitle()}</span>
+              <div className="gm-connect-chips" data-connect-chips="player-places">
+                <span className="gm-connect-chips-name">{m.settingsPlayerPlacesTitle()}</span>
                 {playerChips.map(({ id, name, open }) => (
                   <button
                     key={id}
                     type="button"
-                    className="fm-connect-chip"
+                    className="gm-connect-chip"
                     data-player-place={id}
                     onClick={open}
                   >
@@ -1395,14 +1395,14 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
                 {PLAYER_TOOLS.map(toolChip)}
                 <button
                   type="button"
-                  className="fm-connect-chip"
+                  className="gm-connect-chip"
                   data-player-place="other"
                   onClick={() => openMcpForm(null)}
                 >
                   {plusIcon}
                   <span>{m.settingsPlayerPlacesOther()}</span>
                 </button>
-                <p className="fm-connect-chips-lead">{m.settingsPlayerPlacesLead()}</p>
+                <p className="gm-connect-chips-lead">{m.settingsPlayerPlacesLead()}</p>
               </div>
             )}
             {adding && slackSetup && (

@@ -39,12 +39,12 @@ import {
 import { factsStrip, shownCard } from "./stack";
 
 /**
- * Bitbucket delivery (`docs/forge.md`, "Bitbucket pull requests"), INF-5193
- * for the captain's "adding bitbucket as another forge integration just
- * like github and gitlab, reaching parity as much as possible": a crewmate
+ * Bitbucket delivery (`docs/forge.md`, "Bitbucket pull requests"), an earlier task
+ * for the person's "adding bitbucket as another forge integration just
+ * like github and gitlab, reaching parity as much as possible": a helper
  * pushes its branch and opens a pull request on bitbucket.org with its own
  * tools, the build statuses on its version read as the card's checks, and
- * the captain's click squash-merges the version those checks read - while a
+ * the person's click squash-merges the version those checks read - while a
  * branch that moved, a conflict, a rule wanting an approval, a draft, a
  * failed, running or stopped build each stop the click with nothing merged,
  * a merge Bitbucket has not finished is never sent twice, and a push that
@@ -79,9 +79,9 @@ async function send(page: Page, text: string) {
 }
 
 /**
- * A crewmate's task on bitbucket.org whose pull request is open and whose
+ * A helper's task on bitbucket.org whose pull request is open and whose
  * merge card is up, published by the app once the build statuses passed, so
- * the captain's click carries a kept merge approval: Bitbucket's merge names
+ * the person's click carries a kept merge approval: Bitbucket's merge names
  * no version to hold it to, so only such an approval's merge is sent
  * (`docs/forge.md`, "Bitbucket pull requests").
  */
@@ -180,7 +180,7 @@ async function openedOnBitbucket() {
   }
 }
 
-test("a crewmate opens a pull request on bitbucket.org, its build statuses read as the checks, and the captain's click squash-merges that version", async () => {
+test("a helper opens a pull request on bitbucket.org, its build statuses read as the checks, and the person's click squash-merges that version", async () => {
   const opened = await openedOnBitbucket();
   const { launched, page, bitbucket, bare, card, task, branch } = opened;
   const cardTitle = MOCK_GITHUB_CHANGE_CARD_TITLE;
@@ -213,7 +213,7 @@ test("a crewmate opens a pull request on bitbucket.org, its build statuses read 
     // The description is the story's generated region, in Markdown Bitbucket shows:
     // its folds are plain sections, since Bitbucket shows no HTML.
     const description = bitbucket.descriptions().get(1) ?? "";
-    // INF-7476: with no hidden lines, the description is the story alone.
+    // With no hidden lines, the description is the story alone.
     expect(description.startsWith("## Why")).toBe(true);
     expect(description).not.toContain("<!--");
     expect(description).toContain(presentationMarkdownText(MOCK_GITHUB_STORY.noPicture ?? ""));
@@ -265,14 +265,14 @@ type Repo = { branch: string; push: (subject: string) => void; head: () => strin
  */
 async function seededMerge(
   arrange: (bitbucket: BitbucketStub, repo: Repo) => void,
-  crewVerdict?: "ready" | "red",
+  studioVerdict?: "ready" | "red",
   signedIn = true,
 ) {
   const userDataDir = scratchDir("heygm-bitbucket-merge-");
   const taskId = "notestask";
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = `fm/task-${taskId}`;
+  const branch = `heygm/task-${taskId}`;
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");
   git("-C", repoDir, "config", "user.email", "test@localhost");
@@ -313,9 +313,9 @@ async function seededMerge(
     worktreeDir,
     branch,
   });
-  // This saved crew judgment lets the structural refusers reach their own
+  // This saved studio judgment lets the structural refusers reach their own
   // merge boundary; red and pending cases keep their own readiness facts.
-  if (crewVerdict) {
+  if (studioVerdict) {
     seedDelivery(tasks, taskId, {
       ciRepair: {
         failures: [],
@@ -324,8 +324,8 @@ async function seededMerge(
         declarations: [
           {
             headSha: repo.head(),
-            verdict: crewVerdict,
-            evidence: "The scripted crew judged the arranged build statuses before the click.",
+            verdict: studioVerdict,
+            evidence: "The scripted studio judged the arranged build statuses before the click.",
             at: Date.now(),
           },
         ],
@@ -335,7 +335,7 @@ async function seededMerge(
   new CardStore(db).upsert({
     id: `card-${taskId}-1`,
     taskId,
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: READY_CARD_TITLE,
     meta: "helper 1",
@@ -383,7 +383,7 @@ const REFUSALS: {
   change: string;
   arrange: (bitbucket: BitbucketStub, repo: Repo) => string;
   asksBitbucket: boolean;
-  crewVerdict?: "ready" | "red";
+  studioVerdict?: "ready" | "red";
   stoppedBy: (stop: ReturnType<typeof stopOf>, fact: string) => boolean;
 }[] = [
   {
@@ -399,7 +399,7 @@ const REFUSALS: {
       return repo.branch;
     },
     asksBitbucket: false,
-    crewVerdict: "ready",
+    studioVerdict: "ready",
     stoppedBy: (stop, branch) => stop.problem.includes(branch),
   },
   // Bitbucket's merge would not hold to the branch's rules for an owner's
@@ -412,7 +412,7 @@ const REFUSALS: {
       return "conflict";
     },
     asksBitbucket: false,
-    crewVerdict: "ready",
+    studioVerdict: "ready",
     stoppedBy: (stop, readiness) => stop.notes.includes(` as ${readiness}`),
   },
   {
@@ -425,7 +425,7 @@ const REFUSALS: {
       return "required";
     },
     asksBitbucket: false,
-    crewVerdict: "ready",
+    studioVerdict: "ready",
     stoppedBy: (stop, review) => stop.notes.includes(` for a review (${review})`),
   },
   {
@@ -435,7 +435,7 @@ const REFUSALS: {
       return "draft";
     },
     asksBitbucket: false,
-    crewVerdict: "ready",
+    studioVerdict: "ready",
     stoppedBy: (stop, readiness) => stop.notes.includes(` as ${readiness}`),
   },
   {
@@ -448,7 +448,7 @@ const REFUSALS: {
       return "red";
     },
     asksBitbucket: false,
-    crewVerdict: "red",
+    studioVerdict: "red",
     stoppedBy: (stop, reading) => stop.ci === reading,
   },
   {
@@ -470,7 +470,7 @@ const REFUSALS: {
       return "red";
     },
     asksBitbucket: false,
-    crewVerdict: "red",
+    studioVerdict: "red",
     stoppedBy: (stop, reading) => stop.ci === reading,
   },
 ];
@@ -480,7 +480,7 @@ for (const refusal of REFUSALS) {
     let fact = "";
     const merge = await seededMerge((bitbucket, repo) => {
       fact = refusal.arrange(bitbucket, repo);
-    }, refusal.crewVerdict);
+    }, refusal.studioVerdict);
     try {
       const { page, key, detail, bitbucket } = merge;
       await expect

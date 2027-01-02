@@ -18,7 +18,7 @@ import {
 } from "./githubNames";
 
 /**
- * INF-1141: on a loaded Mac lane, older-profile's GitHub-names journey got
+ * On a loaded Mac lane, older-profile's GitHub-names journey got
  * the report "Both connections answered: Still running as background job
  * 3ccb3f71; ...": the integrations list outlasted the shell's 3-second
  * limit, and the stand-in took its job's receipt for the list. Replay a
@@ -122,7 +122,7 @@ async function bashAnswer(command: string, outcome: BashOutcome) {
 }
 
 /**
- * A read the crewmate runs, what it printed, whether it outlasted the shell,
+ * A read the helper runs, what it printed, whether it outlasted the shell,
  * and whether the host asked when it will look again before the job exited.
  */
 type Read = { command: string; printed: string; slow?: true; nudged?: true };
@@ -163,7 +163,7 @@ const CASES: { slow: string; reads: Read[] }[] = [
     ],
   },
   {
-    // INF-1436, the order older-profile's Mac run captured: GitHub's read was
+    // The order older-profile's Mac run captured: GitHub's read was
     // kept, the command collecting it outlasted the shell, and the host's
     // check-back ask came between its receipt and its exit wake.
     slow: "the command collecting GitHub's kept read, with the host's ask between",
@@ -177,7 +177,7 @@ const CASES: { slow: string; reads: Read[] }[] = [
 ];
 
 for (const { slow, reads } of CASES) {
-  test(`the GitHub-names crewmate waits for ${slow} past the shell's limit`, async () => {
+  test(`the GitHub-names helper waits for ${slow} past the shell's limit`, async () => {
     const answerer = githubNames();
     const messages: { role: string; content: unknown }[] = [
       { role: "user", content: `commission a helper: ${GITHUB_NAMES_PROMPT}` },
@@ -186,7 +186,7 @@ for (const { slow, reads } of CASES) {
       const body = JSON.stringify({ messages });
       return answerer({
         body,
-        isFirstmate: false,
+        isGm: false,
         wantsStream: true,
         latestUserTail: body,
         hasToolResults: messages.length > 1,
@@ -255,13 +255,13 @@ for (const { slow, reads } of CASES) {
               jobExitWake(
                 {
                   jobId,
-                  ownerId: "crewmate",
+                  ownerId: "helper",
                   command: read.command,
                   exitCode: 0,
                   durationMs: SYNC_CAP_MS + 1000,
                   tail: read.printed,
                 },
-                "crewmate",
+                "helper",
               ),
             ),
           },

@@ -9,7 +9,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * INF-16351, the captain: "allow the cards to be more full screen and those persistent elements become more floating and
+ * The person: "allow the cards to be more full screen and those persistent elements become more floating and
  * can disappear when not needed". The approved plan's rule, as the iPhone's `PhoneChromeTests` holds it: 40 dp of
  * unbroken downward travel hides the top bar and the bottom row; 24 dp up, the top or the end shows them; nothing hides
  * for an overflow under 120 dp or while TalkBack, Undo, the reason pill, the swipe menu or a live call holds the chrome; and at the

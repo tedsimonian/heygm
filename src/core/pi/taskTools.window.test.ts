@@ -11,7 +11,7 @@ import { TaskService } from "../tasks/taskService";
 import { createTasksQueryTool } from "./taskTools";
 import { fitsWindowPage, packWindowPage, renderWindowTasks } from "./windowPages";
 
-// INF-16678's approved plan, part review-window-reads: "a window read
+// An approved plan, part review-window-reads: "a window read
 // returns exactly the tasks ... inside it across page boundaries", each
 // page within a size cap. The rule, in one sentence: following `next` from
 // a window's first page to its last shows every task updated inside the
@@ -37,7 +37,7 @@ const MORE = /\nMore: read with next "([^"]*)" for the next page\.$/;
 
 type Page = { heading: string; summary: boolean; keys: string[]; next?: string; text: string };
 
-/** A window page as the crewmate reads it: heading, the first page's summary, rows, More. */
+/** A window page as the helper reads it: heading, the first page's summary, rows, More. */
 function readPage(text: string): Page {
   const more = MORE.exec(text);
   const body = more ? text.slice(0, more.index) : text;
@@ -74,7 +74,7 @@ function world() {
   const db = freshDatabase();
   let clock = SINCE;
   const tasks = new TaskService({ db, strict: true, now: () => clock });
-  tasks.projects.ensureForRepo({ id: "heygm", name: "HeyGM" }, "INF");
+  tasks.projects.ensureForRepo({ id: "heygm", name: "HeyGM" }, "HGM");
   const usage = new UsageStore(db);
   const tool = createTasksQueryTool((input) =>
     queryTasksAsync(tasks, input, undefined, undefined, undefined, {
@@ -241,7 +241,7 @@ describe("a review window's task pages", () => {
       expect([...shown].sort()).toEqual(want.filter((key) => !gone.has(key)));
       expect(newestFirst(shown, updated, keyOf)).toBe(true);
       for (const page of pages) expect(fitsWindowPage(page.text)).toBe(true);
-      // A crewmate on commands reads each page through its shell, whose cut is the smaller band.
+      // A helper on commands reads each page through its shell, whose cut is the smaller band.
       for (const page of pages) {
         const printed = renderAppToolReply(
           TASK_AXI_COMMAND,
@@ -259,7 +259,7 @@ describe("a review window's task pages", () => {
     }
   });
 
-  // INF-17247's goal: a window read "holds the main thread under 50 ms per stretch". Each page
+  // An earlier task's goal: a window read "holds the main thread under 50 ms per stretch". Each page
   // tried prints up to 100 rows for both readers, so two never share a turn of the event loop.
   it("tries each page in a turn of its own", async () => {
     let turn = 0;
@@ -269,7 +269,7 @@ describe("a review window's task pages", () => {
     });
     const drawn: number[] = [];
     try {
-      const rows = Array.from({ length: 100 }, (_, index) => ({ key: `INF-${index}` }));
+      const rows = Array.from({ length: 100 }, (_, index) => ({ key: `HGM-${index}` }));
       const page = await packWindowPage(rows.length, (count) => {
         drawn.push(turn);
         return renderWindowTasks({
@@ -299,7 +299,7 @@ describe("a review window's task pages", () => {
       expect((await tool.run({ until: "1" })).text).toBe(
         "until ends a window that since starts; give since too.",
       );
-      expect((await tool.run({ since: "7", key: "INF-1" })).text).toContain(
+      expect((await tool.run({ since: "7", key: "HGM-1" })).text).toContain(
         "give them without key, field, projects or skip, and continue with next",
       );
       expect((await tool.run({ since: "last week" })).text).toContain(

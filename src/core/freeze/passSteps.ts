@@ -1,6 +1,6 @@
 /**
  * The minute pass's steps, timed for the freeze recorder
- * (docs/freeze-recorder.md, "The minute pass's steps"; INF-4076 found most
+ * (docs/freeze-recorder.md, "The minute pass's steps"; an earlier task found most
  * recorded stalls begin right after the once-a-minute pass and could not tell
  * which step crossed the line).
  *
@@ -18,7 +18,7 @@
  * recorder times nothing.
  *
  * Work outside the pass runs through it too, so a stall in it is named
- * (docs/freeze-recorder.md, "Work outside the pass"; INF-7202 found two
+ * (docs/freeze-recorder.md, "Work outside the pass"; an earlier task found two
  * thirds of the stall time outside every step). Work that runs many times a
  * minute, such as a timer or a message on a connection, is `tally`: its runs
  * are added up per name in the pass instead of listed one by one. Each run

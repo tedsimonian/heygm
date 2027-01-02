@@ -10,7 +10,7 @@ import { encode } from "@toon-format/toon";
 /**
  * What an agent's `sql` call answers (docs/ui-plugins.md, "Agents' queries"):
  * the engine's rows as one TOON table, kept out of the model's context past
- * `SERVED_CHARACTERS`, or, for a crewmate's `--out`, every row the engine
+ * `SERVED_CHARACTERS`, or, for a helper's `--out`, every row the engine
  * answered written to a file as JSON lines. The engine's own caps (2,000
  * rows, 256 KB) come first; these cut only what reaches the model.
  */
@@ -20,13 +20,13 @@ export const SERVED_CHARACTERS = 8_000;
 /** The most characters one cell serves; a longer one names its length. */
 export const CELL_CHARACTERS = 300;
 
-/** Who reads the answer: a crewmate can write a file, the first mate cannot. */
-export type SqlSeat = "crewmate" | "firstmate";
+/** Who reads the answer: a helper can write a file, the GM cannot. */
+export type SqlSeat = "helper" | "gm";
 
 /**
  * A value for each `?`, as the command line gives it: text, except a plain
  * number with no leading zero, which binds as a number, so `closed_at > ?`
- * compares numbers. `0012` and `INF-12` stay text.
+ * compares numbers. `0012` and `HGM-12` stay text.
  */
 const PLAIN_NUMBER = /^-?(0|[1-9][0-9]*)(\.[0-9]+)?$/;
 
@@ -48,7 +48,7 @@ function servedRow(columns: readonly string[], row: Record<string, SqlValue>) {
 function cutHelp(seat: SqlSeat, shown: number, total: number, engineCut: boolean): string[] {
   const help: string[] = [];
   const file =
-    seat === "crewmate"
+    seat === "helper"
       ? // i18n-exempt: served to agents in English
         "or write every row to a file with --out <file>"
       : // i18n-exempt: served to agents in English
@@ -105,7 +105,7 @@ export function servedSqlRows(rows: SqlRows, seat: SqlSeat): string {
   return printed(document(rows, fits, seat));
 }
 
-/** Where a crewmate's `--out` may write: its working copy and its temporary folder. */
+/** Where a helper's `--out` may write: its working copy and its temporary folder. */
 export type SqlOutFolders = { cwd: string; roots: readonly string[] };
 
 function inside(root: string, path: string): boolean {

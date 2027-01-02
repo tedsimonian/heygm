@@ -7,7 +7,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { LoadLine } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// INF-17495: a heavy run that had started and was killed when the app ended gets its earlier place
+// A heavy run that had started and was killed when the app ended gets its earlier place
 // in line back when its task runs the same command again, as a run still waiting does; a run that
 // ended by itself or was cancelled while the app ran keeps none.
 //
@@ -31,7 +31,7 @@ const reading: ResourceObservation = {
     memoryPressure: "normal",
   },
 };
-// Recorded Mac rows: a crewmate's wrapper (parent 4210) leading its run's group.
+// Recorded Mac rows: a helper's wrapper (parent 4210) leading its run's group.
 const leader = (pid: number): ProcessReading[] =>
   processesFromPs(`  ${pid - 1}  4210  4210 0:00.02  2800 Tue Nov  3 21:25:10 2026
 ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026

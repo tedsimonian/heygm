@@ -7,11 +7,11 @@ import org.junit.runner.RunWith
 
 /**
  * The `keyboard-scrolling` part (scripts/android-test-plan.ts), what the iPhone's `testKeyboardOverScrollingCard` checks
- * for INF-2568, the same report as `keyboard-pinned`, and the captain's added ask: "scrolling a card should dismiss the
+ * for an earlier task, the same report as `keyboard-pinned`, and the person's added ask: "scrolling a card should dismiss the
  * keyboard if keyboard is up".
  *
  * Data: the merge card, whose facts and required actions make the whole card scroll with its reply inside, with the
- * first mate's reading note beside it. Completion: a reply growing to three lines stays above the card's lower edge,
+ * GM's reading note beside it. Completion: a reply growing to three lines stays above the card's lower edge,
  * upright and on its side; a flick of the card with the keyboard up, from the reply or the message box, closes the
  * keyboard. Android draws no separate fact strip in the card's foot, so none is waited for.
  */
@@ -46,7 +46,7 @@ class KeyboardScrollingJourney : KeyboardJourney() {
     }
 
     /**
-     * The captain's added ask: "scrolling a card should dismiss the keyboard if keyboard is up". One short flick up from
+     * The person's added ask: "scrolling a card should dismiss the keyboard if keyboard is up". One short flick up from
      * the card's lower part, as a person scrolls to read on, ending above the keyboard; records the flick that leaves the
      * keyboard up, then puts it down with Back so the next situation starts as the iPhone's does.
      *

@@ -1,8 +1,8 @@
 // Writes tests/helpers/shardTimings.json, the measured time of each unit test
-// file that scripts/shard-balance.ts balances the unit groups by (INF-2674),
+// file that scripts/shard-balance.ts balances the unit groups by,
 // and with --reach tests/helpers/reachTimings.json, the measured time of each
 // integration, browser and probe file, which the branch check's reader step weighs
-// its parts by beside the unit record (INF-5493).
+// its parts by beside the unit record.
 //
 //   node scripts/shard-timings.ts <vitest-report.json>...           the unit groups' reports
 //   node scripts/shard-timings.ts --reach <vitest-report.json>...   the integration, browser and probe groups' reports

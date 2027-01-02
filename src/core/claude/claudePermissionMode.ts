@@ -1,5 +1,5 @@
 import type { CanUseTool, Settings } from "@anthropic-ai/claude-agent-sdk";
-import type { ClaudeCrewMode } from "@shared/claudeCrewMode";
+import type { ClaudeStudioMode } from "@shared/claudeStudioMode";
 
 /**
  * The permission mode a Claude session asks its client for, chosen from the
@@ -7,7 +7,7 @@ import type { ClaudeCrewMode } from "@shared/claudeCrewMode";
  * (docs/harness-policies.md, "Claude Code's policy"). HeyGM is the
  * harness and adopts no vendor's policy, but the Claude client enforces its
  * company's managed tier inside every session, so a session asks only for a
- * mode that tier allows and the crew keeps working inside it.
+ * mode that tier allows and the studio keeps working inside it.
  */
 
 /** What the client's managed tier says about the modes it accepts; each key read as the client reads it. */
@@ -28,8 +28,8 @@ export type ClaudeModePolicy = {
    * `sandbox.enabled: true` with `sandbox.allowUnsandboxedCommands: false`:
    * the policy requires every command to run in the client's sandbox with no
    * way out, and the sandbox refuses a command's call to the task channel on
-   * 127.0.0.1, so a crewmate's commands reach the app only through its
-   * command tool (`crewCommandTool`, docs/axi-commands.md, "Under a sandbox
+   * 127.0.0.1, so a helper's commands reach the app only through its
+   * command tool (`studioCommandTool`, docs/axi-commands.md, "Under a sandbox
    * policy"). Where the sandbox cannot start (no bubblewrap on Linux, an
    * unsupported platform) and `sandbox.failIfUnavailable` is unset, its
    * default, the client warns and runs commands unsandboxed: the shell then
@@ -90,11 +90,11 @@ export const OPEN_CLAUDE_MODE_POLICY: ClaudeModePolicy = {
 export type ClaudeRequestedMode = "bypassPermissions" | "auto" | "default";
 
 /**
- * A session with the coding built-ins (a crewmate) runs commands and edits;
- * every other session (the first mate's seat, the question's one-shots)
+ * A session with the coding built-ins (a helper) runs commands and edits;
+ * every other session (the GM's seat, the question's one-shots)
  * calls only the app's own tools.
  */
-export type ClaudeModeRole = "crew" | "app-tools";
+export type ClaudeModeRole = "studio" | "app-tools";
 
 /**
  * The keys from the effective managed tier (`resolveSettings` with no
@@ -123,9 +123,9 @@ export function claudeModePolicy(effective: Settings | undefined): ClaudeModePol
 }
 
 /**
- * Bypass when the policy allows it, whatever the crew's approval mode:
- * HeyGM's own action gate decides each crewmate call in every client
- * mode (docs/action-gate.md, "Claude"). Otherwise a crewmate asks for the
+ * Bypass when the policy allows it, whatever the studio's approval mode:
+ * HeyGM's own action gate decides each helper call in every client
+ * mode (docs/action-gate.md, "Claude"). Otherwise a helper asks for the
  * client's auto mode, where the client's own reviewer decides each action
  * under the company's rules and HeyGM's reviewer stands aside, and
  * ask-first mode only when auto mode is off too; there the gate answers
@@ -140,16 +140,16 @@ export function claudeRequestedMode(
 ): ClaudeRequestedMode {
   if (!policy.bypassOff) return "bypassPermissions";
   if (policy.autoOff) return "default";
-  if (role === "crew") return "auto";
+  if (role === "studio") return "auto";
   return policy.managedRulesOnly ? "auto" : "default";
 }
 
 /**
  * Whether a session whose client reports `reported` still works: one in
- * which its tools run without a yes nobody can give. A crewmate's
+ * which its tools run without a yes nobody can give. A helper's
  * ask-first prompts are answered by the action gate, which a client gets as
  * its prompt answerer only when it was asked for auto or ask-first mode
- * (`claudeSessionOptions.ts`, "permissionOptions"), so a crewmate works
+ * (`claudeSessionOptions.ts`, "permissionOptions"), so a helper works
  * there unless it asked for bypass; a session of the app's own tools works
  * there only when it asked for that mode and the app's allow rule counts.
  */
@@ -161,7 +161,7 @@ export function claudeModeWorks(
 ): boolean {
   if (reported === "bypassPermissions" || reported === "auto") return true;
   if (reported !== "default") return false;
-  if (role === "crew") return requested !== "bypassPermissions";
+  if (role === "studio") return requested !== "bypassPermissions";
   return requested === "default" && !policy.managedRulesOnly;
 }
 
@@ -190,7 +190,7 @@ export function claudeModeVerdict(
 /**
  * What a tool call of a session of the app's own tools is answered with
  * when the client's auto mode holds it for a person's yes: such a session
- * has no card of its own to ask on. A crewmate's held calls go to the
+ * has no card of its own to ask on. A helper's held calls go to the
  * action gate instead (`claudeActionGate`).
  */
 export const CLAUDE_AUTO_ASK_REFUSED_APP_TEXT =
@@ -207,16 +207,16 @@ export function claudeAutoAskRefusal(): CanUseTool {
 }
 
 /**
- * What the policy comes to for the crew and the first mate, as Settings
+ * What the policy comes to for the studio and the GM, as Settings
  * shows it: the mode each asks for, or stopped where that mode lets none of
  * its tools run.
  */
-export function claudeCrewMode(policy: ClaudeModePolicy): ClaudeCrewMode {
-  const crew = claudeRequestedMode(policy, "crew");
+export function claudeStudioMode(policy: ClaudeModePolicy): ClaudeStudioMode {
+  const studio = claudeRequestedMode(policy, "studio");
   const seat = claudeRequestedMode(policy, "app-tools");
   return {
-    crew: crew === "bypassPermissions" ? "bypass" : crew === "auto" ? "auto" : "stopped",
-    firstMate:
+    studio: studio === "bypassPermissions" ? "bypass" : studio === "auto" ? "auto" : "stopped",
+    gm:
       seat === "bypassPermissions"
         ? "bypass"
         : claudeModeWorks(seat, seat, "app-tools", policy)

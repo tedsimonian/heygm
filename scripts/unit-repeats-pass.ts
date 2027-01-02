@@ -6,7 +6,7 @@ import { MAC_UNIT_FILES } from "./mac-unit-tests.ts";
 /**
  * What `pnpm test:repeats` keeps of its last full pass, and what a later run
  * still has to run beside it (docs/testing.md, "This project's rulings on
- * tests", INF-11899's part d).
+ * tests", an earlier task's part d).
  *
  * The record is a file in the working copy's own git folder, so it is never
  * committed and each working copy of one repository keeps its own. It names

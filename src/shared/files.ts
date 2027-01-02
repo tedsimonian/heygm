@@ -2,13 +2,13 @@ import { z } from "zod";
 import { commitSchema } from "./workIdentity";
 
 /**
- * Reading a file on another of the captain's computers (docs/files.md): the
- * command a crewmate runs, the orders the home asks a computer that runs
+ * Reading a file on another of the person's computers (docs/files.md): the
+ * command a helper runs, the orders the home asks a computer that runs
  * work for one of its files, and the answers they carry. It only reads:
  * nothing here writes onto another computer.
  */
 
-/** The command in every crewmate's shell (docs/axi-commands.md, "The files command"). */
+/** The command in every helper's shell (docs/axi-commands.md, "The files command"). */
 export const FILES_COMMAND = "heygm-files-axi";
 
 /** One piece of a file the home reads from another computer, as the other copies read theirs. */
@@ -69,8 +69,8 @@ export const folderFactsSchema = z.object({
 export type FolderFacts = z.infer<typeof folderFactsSchema>;
 
 /**
- * A folder bundled to be read as a set-aside copy (`inf:files:read`,
- * `inf:files:release`): every branch and tag, and the files git does not
+ * A folder bundled to be read as a set-aside copy (`gm:files:read`,
+ * `gm:files:release`): every branch and tag, and the files git does not
  * ignore that differ from its checkout, as one commit on
  * `FOLDER_WORKTREE_REF`. A folder without git is one commit on `branch`.
  */
@@ -105,18 +105,18 @@ export const FOLDER_WORKTREE_REF = "refs/heygm/folder-worktree";
  * name.
  */
 export const fileOrders = {
-  "inf:files:list": {
+  "gm:files:list": {
     effect: "read",
     request: z.tuple([z.object({ path: pathSchema })]),
     response: fileListingSchema,
   },
-  "inf:files:snapshot": {
+  "gm:files:snapshot": {
     effect: "change",
     request: z.tuple([z.object({ path: pathSchema })]),
     response: fileSnapshotSchema,
   },
   /** The copy set aside, from `offset`: at most `FILE_PIECE_BYTES`. */
-  "inf:files:read": {
+  "gm:files:read": {
     effect: "read",
     request: z.tuple([z.object({ id: z.string().uuid(), offset: z.number().int().nonnegative() })]),
     response: z.object({
@@ -126,31 +126,31 @@ export const fileOrders = {
       data: z.string(),
     }),
   },
-  "inf:files:release": {
+  "gm:files:release": {
     effect: "change",
     request: z.tuple([z.object({ id: z.string().uuid() })]),
     response: z.object({ ok: z.literal(true) }),
   },
   /** A folder's facts, read without writing anything into it (`folder-bundle`). */
-  "inf:files:folder": {
+  "gm:files:folder": {
     effect: "read",
     request: z.tuple([z.object({ path: pathSchema })]),
     response: folderFactsSchema,
   },
   /** Bundles a folder as a copy set aside there, writing nothing into it (`folder-bundle`). */
-  "inf:files:bundle": {
+  "gm:files:bundle": {
     effect: "change",
     request: z.tuple([z.object({ path: pathSchema })]),
     response: folderBundleSchema,
   },
   /** The folders there named like `name`, as locate_project finds them (`folder-bundle`). */
-  "inf:files:find": {
+  "gm:files:find": {
     effect: "read",
     request: z.tuple([z.object({ name: z.string().min(1).max(255) })]),
     response: z.object({ folders: z.array(z.string()).max(16) }),
   },
 } as const satisfies Record<
-  `inf:files:${string}`,
+  `gm:files:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 
@@ -176,7 +176,7 @@ export const filesAnswerSchema = z.object({
 export type FilesAnswer = z.infer<typeof filesAnswerSchema>;
 
 /**
- * What a crewmate on a computer that runs work asks its home through the
+ * What a helper on a computer that runs work asks its home through the
  * files command: the computers it may name, or one folder's listing
  * (`computer:folder`).
  */

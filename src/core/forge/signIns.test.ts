@@ -364,7 +364,7 @@ describe("health, through the five rules", () => {
     await signIns.checkHealth();
     expect(signIns.view().signIns[0]?.state).toBe("unknown");
     expect(asked).toBe(0);
-    // The review of INF-5409: the file is there, so a first launch counts it, without reading it.
+    // The review of an earlier task: the file is there, so a first launch counts it, without reading it.
     expect(signIns.present("github.com")).toBe(true);
     expect(signIns.presentHosts()).toEqual(["github.com"]);
     rmSync(join(h.root, "github.com", "sign-in.json"));
@@ -802,7 +802,7 @@ describe("a short-lived sign-in renews itself (the owner's sign-in, dead eight h
 });
 
 // The sign-in the app's git endpoint adds to git's requests, read in the
-// app's own process (docs/forge.md, "Crew git through the app").
+// app's own process (docs/forge.md, "Studio git through the app").
 describe("the sign-in git sends, for the app's git endpoint", () => {
   it("gives a host signed in here GitHub's git user name and the sign-in", async () => {
     const { store, service } = harness(scripted({}));
@@ -1211,7 +1211,7 @@ describe("the account's private commit address", () => {
 });
 
 /**
- * GitHub through GitHub CLI's own sign-in (INF-1775, the captain: "provide an
+ * GitHub through GitHub CLI's own sign-in (the person: "provide an
  * alternative way for them to connect heygm with their github, which is
  * through gh cli which they have already setup on their machine"): the file
  * names the way and the program, never the token; `token` asks GitHub CLI
@@ -1477,7 +1477,7 @@ describe("a sign-in through GitHub CLI", () => {
     });
   });
 
-  // INF-10087's finding on the kept GitHub CLI lookup: a GitHub CLI installed while the app
+  // An earlier task's finding on the kept GitHub CLI lookup: a GitHub CLI installed while the app
   // runs shows its sign-in line on the first visit after the lookup finds it, with no second read.
   it("pushes the view with GitHub CLI's line when the program is found while the app runs", () => {
     let found: string | undefined;

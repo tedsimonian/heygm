@@ -20,10 +20,10 @@ import java.net.Socket
 import java.net.URI
 
 /**
- * The `google` part (scripts/android-test-plan.ts), what the iPhone's `testGoogleSignInAndOut` checks: INF-3454's phone
- * part, the captain's choices where=settings ("A Google row in the phone's Settings, showing who is signed in, with Sign
+ * The `google` part (scripts/android-test-plan.ts), what the iPhone's `testGoogleSignInAndOut` checks: An earlier task's phone
+ * part, the person's choices where=settings ("A Google row in the phone's Settings, showing who is signed in, with Sign
  * in and Sign out") and how=catch ("Catch it in the app, with pasting the address as the fallback, like the computers"),
- * and INF-6342's setup-on-phone ("Bring the client file setup to the phone itself").
+ * and an earlier task's setup-on-phone ("Bring the client file setup to the phone itself").
  *
  * Data: the test home signs in to a stand-in Google (tests/helpers/phoneGoogle.ts), whose page the test approves as the
  * person's browser would. Unlike the iPhone's simulator, the emulator has its own loopback address, so the phone catches
@@ -80,7 +80,7 @@ class GoogleJourney : Journey() {
         assertEquals("Nothing is asked of the computer before Accept", 0, unasked.getInt("pages"))
         assertTrue(unasked.getBoolean("kept"))
         picture("google-notice")
-        // INF-7009, the captain's answer 2a ("Keep Gmail and Calendar; Drive waits for a new sign-in"): this first sign-in
+        // The person's answer 2a ("Keep Gmail and Calendar; Drive waits for a new sign-in"): this first sign-in
         // leaves Drive unticked on Google's page.
         home("google-without-drive")
         press(By.res("google-accept"))
@@ -159,7 +159,7 @@ class GoogleJourney : Journey() {
         assertFalse(googleState().getBoolean("withoutDrive"))
         picture("google-signed-in")
 
-        // INF-7012's piece 1: a row line with a link appears when Google refuses an unmarked client; the row keeps its
+        // A row line with a link appears when Google refuses an unmarked client; the row keeps its
         // sign-in. The phone reads its computer's rows as Settings opens, so Settings opens again after each answer.
         assertEquals("agent", home("google-agent-refused").getString("refused"))
         openIntegrationsAgain()
@@ -168,14 +168,14 @@ class GoogleJourney : Journey() {
         assertTrue(marking, marking.startsWith("Google's Gmail, Calendar and Drive servers only take a client marked"))
         reveal(next.hasDescendant(By.text("Open Google Cloud")).enabled(true), "Google Cloud's page reads nothing on the computer")
         picture("google-agent-refused")
-        // INF-7536's A4 and A6: the row's button opens Google Cloud; once the person marks the client there and comes
+        // An earlier task's A4 and A6: the row's button opens Google Cloud; once the person marks the client there and comes
         // back, the phone asks its computer to check again, and the row says Google takes the client.
         press(next)
         leaveAndComeBack { assertTrue("Google's next answer clears the line", home("google-agent-marked").isNull("refused")) }
         assertEquals("Google now takes your client.", wordsOf(By.res("google-client-cleared"), "The row says Google takes the client", 30_000))
         reveal(next.hasDescendant(By.text("Set up again")), "The client's own line comes back", 20_000)
 
-        // INF-7536's A5 and A6: the return check still finds Calendar off and the row waits; the computer's own
+        // An earlier task's A5 and A6: the return check still finds Calendar off and the row waits; the computer's own
         // follow-up check then sees it on, and the phone's row says so.
         val off = home("google-calendar-off").getJSONArray("off")
         assertEquals(listOf("calendar"), (0 until off.length()).map { off.getString(it) })
@@ -193,7 +193,7 @@ class GoogleJourney : Journey() {
         assertEquals("Calendar is on.", wordsOf(By.res("google-client-cleared"), "The follow-up check clears the line", 60_000))
         picture("google-service-cleared")
 
-        // INF-14501's approved plan, part 2: another Google account is its own row, set up with the client its own person
+        // An approved plan, part 2: another Google account is its own row, set up with the client its own person
         // made; signing it out asks first, saying the other accounts' saved content goes too, and leaves the first row.
         val second = home("google-second-account")
         val secondWho = second.getString("account")
@@ -215,7 +215,7 @@ class GoogleJourney : Journey() {
         assertTrue(secondSays, secondSays.contains(secondWho))
         picture("google-two-accounts")
         press(By.res("google-sign-out").hasAncestor(By.res(secondRow)))
-        reveal(By.text("Removing $secondWho also deletes the Google content your first mate and crew read through your other Google accounts."),
+        reveal(By.text("Removing $secondWho also deletes the Google content your GM and studio read through your other Google accounts."),
                "The confirm says the other accounts' saved content goes too")
         picture("google-remove-others")
         press(By.res("google-sign-out-confirm"))
@@ -237,7 +237,7 @@ class GoogleJourney : Journey() {
     }
 
     /**
-     * INF-4012's direction 1 (docs/android.md, "Updating the computer"), which the iPhone checks inside talk-drafts:
+     * An earlier task (docs/android.md, "Updating the computer"), which the iPhone checks inside talk-drafts:
      * reading only, the phone still brings the older computer up to date. The test home stands in for an updater with a
      * newer version out, and Update checks it, then asks first, counting the running work. A phone that only reads re-reads the update
      * every few seconds, so the line follows each change to the home in place.
@@ -270,10 +270,10 @@ class GoogleJourney : Journey() {
         tap(By.res("home-update-later"))
         requireVisible(update(), "Update later keeps the version, and Update is offered again", 20_000)
         val asks = home("home-update-state", method = "GET").getJSONArray("asks")
-        val sent = (0 until asks.length()).map { asks.getString(it) }.filter { it != "inf:home-update:status" }
+        val sent = (0 until asks.length()).map { asks.getString(it) }.filter { it != "gm:home-update:status" }
         assertEquals(
-            "Update checked the older home's release source first (INF-14651's plan, part 2), then the home took Update, then Update later",
-            listOf("inf:home-update:check", "inf:home-update:install", "inf:home-update:later"),
+            "Update checked the older home's release source first (HGM-14651's plan, part 2), then the home took Update, then Update later",
+            listOf("gm:home-update:check", "gm:home-update:install", "gm:home-update:later"),
             sent,
         )
         home("home-update", body = "")

@@ -9,7 +9,7 @@ import type { PanelKnowledgeConnection, PanelKnowledgeGraphConcept } from "@heyg
  * and a test can hold every sign of the camera.
  *
  * The layout is computed once from what the read gave - deterministic, from
- * the concepts' ids and their connections - and stays put while the captain
+ * the concepts' ids and their connections - and stays put while the person
  * explores: no simulation runs, nothing drifts, and nothing turns by itself.
  */
 
@@ -48,7 +48,7 @@ const clampZoom = (zoom: number) =>
 /**
  * The camera after a drag of `dx`, `dy` pixels from where it was when the
  * press began. It orbits the fixed center as a game camera orbits its
- * character (the captain: "follow how popular video games do it - like WoW
+ * character (the person: "follow how popular video games do it - like WoW
  * camera control"): a drag to the right turns the camera to the right, the
  * opposite of the scene rotation it replaced, so the far side of the graph
  * sweeps left and the near side right; a drag down tilts it down. Either

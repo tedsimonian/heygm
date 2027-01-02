@@ -4,7 +4,7 @@ import type { BrowserFrameSink } from "./taskBrowsers";
 
 /**
  * Whoever watches a task's browser (docs/task-browser.md, "The view"): a
- * window on the first mate's computer, or a connection from a computer that
+ * window on the GM's computer, or a connection from a computer that
  * controls it. Its pictures go to it alone.
  */
 export type BrowserViewer = {
@@ -34,8 +34,8 @@ export type WatchedBrowsers = {
 type Watch = { sink: BrowserFrameSink; unwatch: () => void };
 
 /**
- * The one path every view watches a task's browser by (`inf:browser:watch`,
- * `inf:browser:unwatch`, `inf:browser:size`): each viewer's watches, ended
+ * The one path every view watches a task's browser by (`gm:browser:watch`,
+ * `gm:browser:unwatch`, `gm:browser:size`): each viewer's watches, ended
  * when it unwatches or goes, so a page never sends pictures to nobody. The
  * browsers keep a watched page from its idle stop, and lay it out at the
  * room a watch asks for until that watch ends.

@@ -70,12 +70,11 @@ import {
   ambientStyleSchema,
   ambientVolumeSchema,
   appearanceSchema,
-  crewLabelsOf,
   DEFAULT_AMBIENT_VOLUME,
   DEFAULT_APPEARANCE,
-  DEFAULT_CREW_LABELS,
   DEFAULT_LAYOUT,
   DEFAULT_PERSONAL_PANELS,
+  DEFAULT_STUDIO_LABELS,
   foldAmbientPause,
   joinSize,
   type Layout,
@@ -86,6 +85,7 @@ import {
   panelProjectsSchema,
   personalPanelsSchema,
   splitSize,
+  studioLabelsOf,
   themeSchema,
 } from "@shared/preferences";
 import {
@@ -126,7 +126,7 @@ const dockSchema = z.object({ showInDock: z.boolean() });
 
 const projectsFolderSchema = z.object({ path: z.string().min(1) });
 
-const firstmateMovedFromSchema = z.object({
+const gmMovedFromSchema = z.object({
   providerId: z.string(),
   accountId: z.string(),
   class: z.enum(["signed_out", "no_headroom", "refused", "client", "unavailable"]),
@@ -143,30 +143,30 @@ const savedTagCheckSchema = z.strictObject({
 });
 export type SavedTagCheck = z.infer<typeof savedTagCheckSchema>;
 
-export type FirstmateMovedFrom = z.infer<typeof firstmateMovedFromSchema>;
+export type GmMovedFrom = z.infer<typeof gmMovedFromSchema>;
 
 const reloadTokensSchema = z.number().int().positive();
 
 /**
- * The size the first mate's conversation starts each stretch at
+ * The size the GM's conversation starts each stretch at
  * (`SeatSummaryPoint`, its one writer): `tokens` sets its summary point,
  * `lower` is a newer, smaller reload the point has not taken yet, and
  * `measuring` waits for the next whole context.
  */
-const firstmateReloadSchema = z.object({
+const gmReloadSchema = z.object({
   conversation: z.string().min(1),
   tokens: reloadTokensSchema.optional(),
   lower: reloadTokensSchema.optional(),
   measuring: z.boolean().optional(),
 });
-export type FirstmateReload = z.infer<typeof firstmateReloadSchema>;
+export type GmReload = z.infer<typeof gmReloadSchema>;
 
-const firstmatePausedSchema = z.object({
+const gmPausedSchema = z.object({
   accountId: z.string(),
   class: z.enum(["signed_out", "no_headroom", "refused", "client", "unavailable"]),
   move: z.string().optional(),
 });
-export type FirstmatePaused = z.infer<typeof firstmatePausedSchema>;
+export type GmPaused = z.infer<typeof gmPausedSchema>;
 
 /** What one launch left behind for the next one to read (Step 5). */
 export const launchRecordSchema = z.object({
@@ -186,7 +186,7 @@ const panelArrangementRowSchema = z.strictObject({
 /** The `panel-projects` row: the projects each panel shows in (`src/shared/panelProjects.ts`). */
 const panelProjectsRowSchema = z.strictObject({ panels: panelProjectsSchema });
 
-/** The `pressed-panels` row: the panels the captain has pressed in, by their keys (`PanelPresses`). */
+/** The `pressed-panels` row: the panels the person has pressed in, by their keys (`PanelPresses`). */
 const pressedPanelsRowSchema = z.strictObject({ panels: z.array(z.string().min(1)) });
 
 /** The `card-maximize` row: whether Keep cards maximized is on, and whether cards are maximized now. */
@@ -195,7 +195,7 @@ const cardMaximizeRowSchema = z.strictObject({
   maximized: z.boolean(),
 });
 
-/** The `language` row: the language the captain chose (docs/i18n.md, "The language choice"). */
+/** The `language` row: the language the person chose (docs/i18n.md, "The language choice"). */
 const languageRowSchema = z.strictObject({ language: languageChoiceSchema });
 
 /** The `usage-wrapped` row: the Wrapped view's last options (docs/usage.md, "Wrapped"). */
@@ -206,7 +206,7 @@ const usageWrappedOpenedRowSchema = z.strictObject({
   on: appearanceSchema.shape.usageWrappedOpened.unwrap(),
 });
 
-/** The `fonts` row: the fonts the captain chose (docs/fonts.md). */
+/** The `fonts` row: the fonts the person chose (docs/fonts.md). */
 const fontsRowSchema = z.strictObject({ fonts: fontChoicesSchema });
 
 /** The `ambient-music` row: the ambient music's switch and volume (docs/ambient-music.md). */
@@ -275,23 +275,23 @@ const savedLiveVoiceKeySchema = z.looseObject({ ref: z.string().min(1) });
 const ownColorThemesRowSchema = z.strictObject({ themes: ownColorThemesSchema });
 
 /**
- * The `crew-labels` row's choice, Task key or Short title: Model and Off are
- * the look's `showCrewModelNames`, and anything else in the row reads as none.
+ * The `studio-labels` row's choice, Task key or Short title: Model and Off are
+ * the look's `showStudioModelNames`, and anything else in the row reads as none.
  */
-function crewLabelsRow(saved: unknown): { crewLabels?: "key" | "short" } {
-  return saved === "key" || saved === "short" ? { crewLabels: saved } : {};
+function studioLabelsRow(saved: unknown): { studioLabels?: "key" | "short" } {
+  return saved === "key" || saved === "short" ? { studioLabels: saved } : {};
 }
 
-/** The `crew-grouping` row's choice, by project or none; anything else reads as by computer. */
-function crewGroupingRow(saved: unknown): { crewGrouping?: "project" | "none" } {
-  return saved === "project" || saved === "none" ? { crewGrouping: saved } : {};
+/** The `studio-grouping` row's choice, by project or none; anything else reads as by computer. */
+function studioGroupingRow(saved: unknown): { studioGrouping?: "project" | "none" } {
+  return saved === "project" || saved === "none" ? { studioGrouping: saved } : {};
 }
 
-/** Says the look's crew labels had their one move to Short title (`SettingsStore.getAppearance`). */
-const CREW_LABELS_MOVED = "crew-labels-short-v1";
+/** Says the look's studio labels had their one move to Short title (`SettingsStore.getAppearance`). */
+const STUDIO_LABELS_MOVED = "studio-labels-short-v1";
 
-/** The row naming the first mate's rolling Claude session (`getFirstmateClaudeSession`). */
-export const FIRSTMATE_CLAUDE_SESSION = "firstmate-claude-session";
+/** The row naming the GM's rolling Claude session (`getGmClaudeSession`). */
+export const GM_CLAUDE_SESSION = "gm-claude-session";
 
 export class SettingsStore {
   private projection: Map<string, unknown> | undefined;
@@ -314,7 +314,7 @@ export class SettingsStore {
     return value;
   }
 
-  /** Learned points per listed-price dollar, keyed by login pool and window (INF-443). */
+  /** Learned points per listed-price dollar, keyed by login pool and window. */
   getAllowancePrices(): Record<string, number> {
     const parsed = z
       .record(z.string(), z.number().positive().finite())
@@ -326,7 +326,7 @@ export class SettingsStore {
     this.set("allowance-prices", prices);
   }
 
-  /** The first mate's reader offers by account id (docs/quota.md, "Offering a reader"). */
+  /** The GM's reader offers by account id (docs/quota.md, "Offering a reader"). */
   allowanceReaderOffers(): AllowanceReaderOffers {
     const parsed = allowanceReaderOffersSchema.safeParse(this.get("allowance-reader-offers"));
     return parsed.success ? parsed.data : {};
@@ -660,7 +660,7 @@ export class SettingsStore {
   }
 
   /**
-   * The captain's presentation choices (src/shared/preferences.ts). Held
+   * The person's presentation choices (src/shared/preferences.ts). Held
    * here, not in the window, so they survive a relaunch with a fresh window
    * profile and are readable by anything but the renderer.
    */
@@ -696,17 +696,17 @@ export class SettingsStore {
       }
       this.set("wash-default-forty-v1", true);
     }
-    // Short title is the crew labels' default: a look on Model moves to it
+    // Short title is the studio labels' default: a look on Model moves to it
     // once, whether Model was chosen or never chosen, since an older build
     // saves both alike, and a Model chosen afterwards stays. The move saves
     // Short title in the row an older build reads too, so its later saves keep it.
-    let labels = crewLabelsRow(this.get("crew-labels"));
-    if (!this.has(CREW_LABELS_MOVED)) {
-      if (crewLabelsOf({ ...appearance, ...labels }) === "model") {
-        labels = { crewLabels: DEFAULT_CREW_LABELS };
-        this.set("crew-labels", DEFAULT_CREW_LABELS);
+    let labels = studioLabelsRow(this.get("studio-labels"));
+    if (!this.has(STUDIO_LABELS_MOVED)) {
+      if (studioLabelsOf({ ...appearance, ...labels }) === "model") {
+        labels = { studioLabels: DEFAULT_STUDIO_LABELS };
+        this.set("studio-labels", DEFAULT_STUDIO_LABELS);
       }
-      this.set(CREW_LABELS_MOVED, true);
+      this.set(STUDIO_LABELS_MOVED, true);
     }
     const maximize = cardMaximizeRowSchema.safeParse(this.get("card-maximize"));
     const language = languageRowSchema.safeParse(this.get("language"));
@@ -732,7 +732,7 @@ export class SettingsStore {
         : {}),
       ...(ambient.data?.on && this.get("ambient-paused") === true ? { ambientPaused: true } : {}),
       ...(this.get("ambient-away-plays") === true ? { ambientPlaysWhenAway: true } : {}),
-      ...crewGroupingRow(this.get("crew-grouping")),
+      ...studioGroupingRow(this.get("studio-grouping")),
       ...labels,
       ...(this.get("card-view") === "list" ? { cardView: "list" as const } : {}),
       ...(this.get("side-by-side-views") === false ? { sideBySideViews: false } : {}),
@@ -761,17 +761,17 @@ export class SettingsStore {
    * them keeps the saved ones. The language goes to its own row too
    * (`language`), and a look without it follows the computer again: the
    * window always writes the whole look, so a missing language is the
-   * captain's choice to follow the computer. The fonts go to their own row
+   * person's choice to follow the computer. The fonts go to their own row
    * (`fonts`) the same way, and a look without them takes HeyGM's own.
    * The ambient music's switch and volume go to their own row
    * (`ambient-music`), and a look without them keeps the saved ones; its
    * style goes to `ambient-style` the same way. Keep playing while away is
-   * `ambient-away-plays`, kept only while on, and grouping the crew by
-   * project or not at all is `crew-grouping`, kept only while chosen; an
-   * older build reads anything but project there as by computer. Crew labels showing
-   * a task's key or short title are `crew-labels`, kept only while chosen,
-   * and the look keeps `showCrewModelNames` false for Off and true for every
-   * other choice, which an older build reads (`crewLabelsOf`), as the list view is
+   * `ambient-away-plays`, kept only while on, and grouping the studio by
+   * project or not at all is `studio-grouping`, kept only while chosen; an
+   * older build reads anything but project there as by computer. Studio labels showing
+   * a task's key or short title are `studio-labels`, kept only while chosen,
+   * and the look keeps `showStudioModelNames` false for Off and true for every
+   * other choice, which an older build reads (`studioLabelsOf`), as the list view is
    * `card-view`, side-by-side views are `side-by-side-views`, kept only
    * while off, and personal details drawn in the open are
    * `private-details-shown`, kept only while on. A look saved paused, by this
@@ -808,8 +808,8 @@ export class SettingsStore {
       ambientOwnStyles: _ownStyles,
       colorTheme,
       ownColorThemes: _ownThemes,
-      crewGrouping,
-      crewLabels: _crewLabels,
+      studioGrouping,
+      studioLabels: _studioLabels,
       cardView,
       sideBySideViews,
       privateDetailsShown,
@@ -822,10 +822,10 @@ export class SettingsStore {
       ...appearance,
     });
     const size = splitSize(chosenSize);
-    const labels = crewLabelsOf({ ...was, ...appearance });
+    const labels = studioLabelsOf({ ...was, ...appearance });
     const look = {
       ...rest,
-      showCrewModelNames: labels !== "off",
+      showStudioModelNames: labels !== "off",
       ...(size.look === undefined ? {} : { size: size.look }),
     };
     if (ambientMusic !== undefined || ambientVolume !== undefined)
@@ -840,11 +840,11 @@ export class SettingsStore {
     this.remove("ambient-paused");
     if (ambientPlaysWhenAway) this.set("ambient-away-plays", true);
     else this.remove("ambient-away-plays");
-    if (crewGrouping === "project" || crewGrouping === "none")
-      this.set("crew-grouping", crewGrouping);
-    else this.remove("crew-grouping");
-    if (labels === "key" || labels === "short") this.set("crew-labels", labels);
-    else this.remove("crew-labels");
+    if (studioGrouping === "project" || studioGrouping === "none")
+      this.set("studio-grouping", studioGrouping);
+    else this.remove("studio-grouping");
+    if (labels === "key" || labels === "short") this.set("studio-labels", labels);
+    else this.remove("studio-labels");
     if (cardView === "list") this.set("card-view", "list");
     else this.remove("card-view");
     if (sideBySideViews === false) this.set("side-by-side-views", false);
@@ -940,7 +940,7 @@ export class SettingsStore {
   }
 
   /**
-   * The host-owned switch over the captain's own panels (Step 5). Absent
+   * The host-owned switch over the person's own panels (Step 5). Absent
    * (every install before Step 5) means on, which is what the app did.
    */
   getPersonalPanels(): PersonalPanels {
@@ -952,7 +952,7 @@ export class SettingsStore {
     this.set("panels", panels);
   }
 
-  /** The panels the captain has pressed in (`PanelPresses`); a row that cannot be read holds none. */
+  /** The panels the person has pressed in (`PanelPresses`); a row that cannot be read holds none. */
   getPressedPanels(): string[] {
     const parsed = pressedPanelsRowSchema.safeParse(this.get("pressed-panels"));
     return parsed.success ? parsed.data.panels : [];
@@ -1034,7 +1034,7 @@ export class SettingsStore {
 
   /**
    * The first-launch record (docs/first-launch.md): when the host welcomed
-   * the captain and when their first turn was accepted, plus durable welcome
+   * the person and when their first turn was accepted, plus durable welcome
    * eligibility/identity. New welcomedAt means committed creation; legacy
    * values mean wake scheduling. The gate remains derived from serving facts.
    */
@@ -1080,7 +1080,7 @@ export class SettingsStore {
     this.set("runbooks", runbookStateSchema.parse(states));
   }
 
-  /** Global instructions and skills for new crewmate sessions, off by default. */
+  /** Global instructions and skills for new helper sessions, off by default. */
   getPersonalResourcesEnabled(): boolean {
     return this.get("personal-resources") === true;
   }
@@ -1090,27 +1090,27 @@ export class SettingsStore {
   }
 
   /**
-   * The person's Crew actions pick (Settings → General; docs/managed-policy.md,
+   * The person's Studio actions pick (Settings → General; docs/managed-policy.md,
    * "Approval modes"), Full access until they pick another. A value this
    * build does not offer reads as Full access; the administrator's policy
-   * decides whether the crew runs in it.
+   * decides whether the studio runs in it.
    */
-  getCrewApprovalMode(): ApprovalMode {
-    const parsed = approvalModeSchema.safeParse(this.get("crew-approval-mode"));
+  getStudioApprovalMode(): ApprovalMode {
+    const parsed = approvalModeSchema.safeParse(this.get("studio-approval-mode"));
     return parsed.success ? parsed.data : DEFAULT_APPROVAL_MODE;
   }
 
-  setCrewApprovalMode(mode: ApprovalMode): void {
-    this.set("crew-approval-mode", approvalModeSchema.parse(mode));
+  setStudioApprovalMode(mode: ApprovalMode): void {
+    this.set("studio-approval-mode", approvalModeSchema.parse(mode));
   }
 
   /**
-   * The person's hooks for crew work (docs/hooks.md): off with none approved
+   * The person's hooks for studio work (docs/hooks.md): off with none approved
    * until they turn Hooks on. Each entry is read on its own, so one this
    * build cannot read is left out, and never runs.
    */
   getHooks(): SavedHooks {
-    const parsed = savedHooksSchema.safeParse(this.get("crew-hooks"));
+    const parsed = savedHooksSchema.safeParse(this.get("studio-hooks"));
     if (!parsed.success) return { enabled: false, approved: [], written: [] };
     return {
       enabled: parsed.data.enabled,
@@ -1126,11 +1126,11 @@ export class SettingsStore {
   }
 
   setHooks(hooks: SavedHooks): void {
-    this.set("crew-hooks", hooks);
+    this.set("studio-hooks", hooks);
   }
 
   /**
-   * Where long conversations summarize (Settings → Intelligence; INF-6693),
+   * Where long conversations summarize (Settings → Intelligence),
    * Automatic until the person picks another point. A value this build does
    * not offer reads as Automatic.
    */
@@ -1347,22 +1347,22 @@ export class SettingsStore {
   }
 
   /**
-   * When the last finished pass over earlier versions' crew status report
-   * files began (`CrewReportFiles`): it judged every one written by then.
+   * When the last finished pass over earlier versions' studio status report
+   * files began (`StudioReportFiles`): it judged every one written by then.
    */
-  getCrewReportsJudgedAt(): number | undefined {
-    const parsed = z.number().safeParse(this.get("crew-reports-judged-at"));
+  getStudioReportsJudgedAt(): number | undefined {
+    const parsed = z.number().safeParse(this.get("studio-reports-judged-at"));
     return parsed.success ? parsed.data : undefined;
   }
 
-  setCrewReportsJudgedAt(at: number): void {
-    this.set("crew-reports-judged-at", at);
+  setStudioReportsJudgedAt(at: number): void {
+    this.set("studio-reports-judged-at", at);
   }
 
   /**
    * The purged tasks whose folder a session the purge let go of may still
    * write into (`PurgedFolderHolds`). Each entry is read on its own, and only
-   * a task id that names a folder inside `crewmates/` counts, since a start
+   * a task id that names a folder inside `helpers/` counts, since a start
    * removes each one's folder.
    */
   getPurgedTaskFolders(): string[] {
@@ -1409,7 +1409,7 @@ export class SettingsStore {
   /**
    * The app's own cost limit (docs/usage.md, "The cost limit"): the limit a
    * task follows when neither it nor its project sets one, $50 until the
-   * captain changes it.
+   * person changes it.
    */
   getTaskCostLimit(): CostLimit {
     const parsed = costLimitSchema.safeParse(this.get("task-cost-limit"));
@@ -1518,141 +1518,141 @@ export class SettingsStore {
   }
 
   /**
-   * The fixed model the Firstmate agent runs on (captain decision Q2).
+   * The fixed model the GM agent runs on (person decision Q2).
    * Null means not chosen yet; the agent derives a subscription-based
    * default once and persists it here so behavior never silently changes.
    */
-  getFirstmateModel(): PiModelRefView | null {
-    return this.projected("firstmate-model", () => {
-      const parsed = piModelRefViewSchema.safeParse(this.get("firstmate-model"));
+  getGmModel(): PiModelRefView | null {
+    return this.projected("gm-model", () => {
+      const parsed = piModelRefViewSchema.safeParse(this.get("gm-model"));
       return parsed.success ? parsed.data : null;
     });
   }
 
-  setFirstmateModel(model: PiModelRefView | null): void {
-    this.set("firstmate-model", model);
+  setGmModel(model: PiModelRefView | null): void {
+    this.set("gm-model", model);
   }
 
   /** Persist the model and its provider-compatible account as one attachment choice. */
-  setFirstmateBinding(model: PiModelRefView | null, accountId: string | null): void {
+  setGmBinding(model: PiModelRefView | null, accountId: string | null): void {
     this.db.transaction(() => {
-      this.setFirstmateModel(model);
-      this.setFirstmateAccount(accountId);
+      this.setGmModel(model);
+      this.setGmAccount(accountId);
     })();
   }
 
   /**
-   * The flagship account the Firstmate agent is bound to (broker phase 6):
+   * The flagship account the GM agent is bound to (broker phase 6):
    * a broker-derived default chosen once and persisted, exactly parallel to
-   * the fixed Firstmate model - user-visible, never silently changed except
+   * the fixed GM model - user-visible, never silently changed except
    * by the sibling-rebind ladder, which announces itself.
    */
-  getFirstmateAccount(): string | null {
-    const value = this.get("firstmate-account");
+  getGmAccount(): string | null {
+    const value = this.get("gm-account");
     return typeof value === "string" && value.length > 0 ? value : null;
   }
 
-  setFirstmateAccount(accountId: string | null): void {
-    this.set("firstmate-account", accountId);
+  setGmAccount(accountId: string | null): void {
+    this.set("gm-account", accountId);
   }
 
-  /** The Firstmate agent's rolling session file (captain decision Q4). */
-  getFirstmateSessionFile(): string | null {
-    const value = this.get("firstmate-session-file");
+  /** The GM agent's rolling session file (person decision Q4). */
+  getGmSessionFile(): string | null {
+    const value = this.get("gm-session-file");
     return typeof value === "string" && value.length > 0 ? value : null;
   }
 
-  setFirstmateSessionFile(path: string | null): void {
-    this.set("firstmate-session-file", path);
+  setGmSessionFile(path: string | null): void {
+    this.set("gm-session-file", path);
   }
 
   /**
-   * The Firstmate's rolling session on the Claude seat, by the client's
+   * The GM's rolling session on the Claude seat, by the client's
    * session id: the Claude backend's resume pointer beside the Pi file's.
    */
-  getFirstmateClaudeSession(): string | null {
-    const value = this.get(FIRSTMATE_CLAUDE_SESSION);
+  getGmClaudeSession(): string | null {
+    const value = this.get(GM_CLAUDE_SESSION);
     return typeof value === "string" && value.length > 0 ? value : null;
   }
 
-  setFirstmateClaudeSession(sessionId: string | null): void {
-    this.set(FIRSTMATE_CLAUDE_SESSION, sessionId);
+  setGmClaudeSession(sessionId: string | null): void {
+    this.set(GM_CLAUDE_SESSION, sessionId);
   }
 
   /**
-   * The Firstmate's rolling session on the Antigravity seat, by the
+   * The GM's rolling session on the Antigravity seat, by the
    * program's conversation id, kept in the seat's own folder.
    */
-  getFirstmateAntigravitySession(): string | null {
-    const value = this.get("firstmate-antigravity-session");
+  getGmAntigravitySession(): string | null {
+    const value = this.get("gm-antigravity-session");
     return typeof value === "string" && value.length > 0 ? value : null;
   }
 
-  setFirstmateAntigravitySession(sessionId: string | null): void {
-    this.set("firstmate-antigravity-session", sessionId);
+  setGmAntigravitySession(sessionId: string | null): void {
+    this.set("gm-antigravity-session", sessionId);
   }
 
   /**
-   * Where the Firstmate's seat was when the captain moved it off a paused
+   * Where the GM's seat was when the person moved it off a paused
    * account (W1 S9): the provider and account it left and why, and whether
    * the "move back" card has been offered since that account served again.
-   * Null once the seat is back, or the captain chose another model.
+   * Null once the seat is back, or the person chose another model.
    */
-  getFirstmateMovedFrom(): FirstmateMovedFrom | null {
-    const parsed = firstmateMovedFromSchema.safeParse(this.get("firstmate-moved-from"));
+  getGmMovedFrom(): GmMovedFrom | null {
+    const parsed = gmMovedFromSchema.safeParse(this.get("gm-moved-from"));
     return parsed.success ? parsed.data : null;
   }
 
-  setFirstmateMovedFrom(movedFrom: FirstmateMovedFrom | null): void {
-    this.set("firstmate-moved-from", movedFrom);
+  setGmMovedFrom(movedFrom: GmMovedFrom | null): void {
+    this.set("gm-moved-from", movedFrom);
   }
 
   /**
-   * The pause the Firstmate's seat is in (W1 S9): the account, its class,
+   * The pause the GM's seat is in (W1 S9): the account, its class,
    * and where its card offered to move. Durable, so a restart neither
    * repeats the pause's feed line and ledger row nor leaves its card up
    * once the account serves again. Null while the seat serves.
    */
-  getFirstmatePaused(): FirstmatePaused | null {
-    const parsed = firstmatePausedSchema.safeParse(this.get("firstmate-paused"));
+  getGmPaused(): GmPaused | null {
+    const parsed = gmPausedSchema.safeParse(this.get("gm-paused"));
     return parsed.success ? parsed.data : null;
   }
 
-  setFirstmatePaused(paused: FirstmatePaused | null): void {
-    this.set("firstmate-paused", paused);
+  setGmPaused(paused: GmPaused | null): void {
+    this.set("gm-paused", paused);
   }
 
   /**
-   * The bounded record of the Firstmate's recent turns a seat move carries
+   * The bounded record of the GM's recent turns a seat move carries
    * across (`seatDigest.ts`), oldest first. An unreadable record is empty.
    */
-  getFirstmateSeatDigest(): SeatDigestEntry[] {
-    const parsed = z.array(seatDigestEntrySchema).safeParse(this.get("firstmate-seat-digest"));
+  getGmSeatDigest(): SeatDigestEntry[] {
+    const parsed = z.array(seatDigestEntrySchema).safeParse(this.get("gm-seat-digest"));
     return parsed.success ? parsed.data : [];
   }
 
-  setFirstmateSeatDigest(entries: readonly SeatDigestEntry[]): void {
-    this.set("firstmate-seat-digest", entries);
+  setGmSeatDigest(entries: readonly SeatDigestEntry[]): void {
+    this.set("gm-seat-digest", entries);
   }
 
-  /** The first mate's measured reload; an unreadable record is none. */
-  getFirstmateReload(): FirstmateReload | null {
-    const parsed = firstmateReloadSchema.safeParse(this.get("firstmate-reload"));
+  /** The GM's measured reload; an unreadable record is none. */
+  getGmReload(): GmReload | null {
+    const parsed = gmReloadSchema.safeParse(this.get("gm-reload"));
     return parsed.success ? parsed.data : null;
   }
 
-  setFirstmateReload(reload: FirstmateReload | null): void {
-    this.set("firstmate-reload", reload);
+  setGmReload(reload: GmReload | null): void {
+    this.set("gm-reload", reload);
   }
 
-  /** The first mate's commands still running outside their turn (`commandWaits.ts`), oldest first. */
-  getFirstmateLeftCommands(): LeftCommand[] {
-    const parsed = z.array(leftCommandSchema).safeParse(this.get("firstmate-left-commands"));
+  /** The GM's commands still running outside their turn (`commandWaits.ts`), oldest first. */
+  getGmLeftCommands(): LeftCommand[] {
+    const parsed = z.array(leftCommandSchema).safeParse(this.get("gm-left-commands"));
     return parsed.success ? parsed.data : [];
   }
 
-  setFirstmateLeftCommands(commands: readonly LeftCommand[]): void {
-    this.set("firstmate-left-commands", commands);
+  setGmLeftCommands(commands: readonly LeftCommand[]): void {
+    this.set("gm-left-commands", commands);
   }
 
   /** The supervision session's rolling session file (design B). */
@@ -1666,7 +1666,7 @@ export class SettingsStore {
   }
 
   /**
-   * Declined app-raised offers kept at the home (INF-9313 part 2): offer kind,
+   * Declined app-raised offers kept at the home: offer kind,
    * subject, choices offered and when the no came. An unreadable record is empty.
    */
   getOfferDeclines(): OfferDecline[] {

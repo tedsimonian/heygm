@@ -13,16 +13,16 @@ import { deviceState } from "../../src/renderer/src/settings/devicesWords";
 import { COMPUTER } from "../../src/shared/deviceNames";
 import { scratchDir } from "../helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE, startSshServer } from "../helpers/sshServer";
-import { standInFirstmate } from "../helpers/standInFirstmate";
+import { standInGm } from "../helpers/standInGm";
 import { addDevice, selectDevice } from "./deviceFixtures";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { builtAppDir, type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, typeInto } from "./windowKeys";
 
 /**
- * Captain, INF-318: "my wifi went down for a bit, but now this screen shows a
+ * Person, an earlier task: "my wifi went down for a bit, but now this screen shows a
  * conflicting state". An update refused while a computer did not answer must
  * not stay above that computer's row once the row says it is connected again.
  * The other computer is a throwaway SSH server on loopback; the drop is its
@@ -75,19 +75,19 @@ test("an update refused while a computer did not answer is not still said once i
     remote: {
       HOME: them,
       CFFIXED_USER_HOME: them,
-      HEYGM_HELPER_DATA_DIR: work,
+      HEYGM_WORK_MODE_DATA_DIR: work,
       HEYGM_DEVICE_NAME: "Mac mini",
       ELECTRON_RENDERER_URL: "",
       PI_OFFLINE: "1",
     },
   });
-  const builtApp = join(scratchDir("heygm-e2e-remote-app-"), "firstmate");
+  const builtApp = join(scratchDir("heygm-e2e-remote-app-"), "gm");
   writeFileSync(
     builtApp,
     `#!/bin/sh\nexec ${shellWord(electronPath as unknown as string)} ${shellWord(builtAppDir())} "$@"\n`,
     { mode: 0o755 },
   );
-  const bundle = standInFirstmate(record, BUILDER.uid, {
+  const bundle = standInGm(record, BUILDER.uid, {
     joined: "running",
     updated: "running",
     connect: builtApp,
@@ -96,7 +96,7 @@ test("an update refused while a computer did not answer is not still said once i
     withMockProvider: true,
     env: { HEYGM_SSH: ssh.program, HEYGM_APP_BUNDLE: bundle },
   });
-  const runs: HelperRun[] = [];
+  const runs: WorkModeRun[] = [];
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1280, height: 900 });
@@ -105,7 +105,7 @@ test("an update refused while a computer did not answer is not still said once i
     const label = deviceLabel(device);
 
     // Its run there is on an older HeyGM, as the Mac mini's 0.4.2-alpha.2 is.
-    const started = startHelper({
+    const started = startWorkMode({
       dataDir: work,
       say: () => {},
       retryMs: [50],

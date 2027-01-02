@@ -3,7 +3,7 @@ import { CardStore } from "../../../src/core/storage/cardStore";
 import { openDatabase } from "../../../src/core/storage/db";
 import { seedTask } from "../../../src/core/tasks/seedTask";
 import { TaskService } from "../../../src/core/tasks/taskService";
-import { seedCrewTranscript } from "../../e2e/transcriptFixtures";
+import { seedStudioTranscript } from "../../e2e/transcriptFixtures";
 import {
   WAITING_PICTURES_CARD as CARD_ID,
   WAITING_PICTURES_TASK as TASK_ID,
@@ -15,15 +15,15 @@ const SESSION = "7c1e9a40-2b5d-4f8e-a6c3-1d9b0e4f7a28";
 
 /** The card's thread and the task's record and transcript, read when each shows. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", [CARD_ID]],
-  ["inf:tasks:detail", [TASK_ID]],
-  ["inf:tasks:crewmate", [TASK_ID]],
-  ["inf:tasks:crewmate:live", [TASK_ID]],
+  ["gm:cards:thread", [CARD_ID]],
+  ["gm:tasks:detail", [TASK_ID]],
+  ["gm:tasks:helper", [TASK_ID]],
+  ["gm:tasks:helper:live", [TASK_ID]],
 ];
 
 /**
- * The first mate's decision on which screenshot a guide uses, answered in its reply row, and one
- * idle task whose crewmate has a session, so its Crewmate tab takes a line: the two other boxes a
+ * The GM's decision on which screenshot a guide uses, answered in its reply row, and one
+ * idle task whose helper has a session, so its Helper tab takes a line: the two other boxes a
  * picture waits in before it is sent.
  */
 export default function seed(userDataDir: string): void {
@@ -31,8 +31,8 @@ export default function seed(userDataDir: string): void {
   try {
     new CardStore(db).upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 30,
       title: TITLE,
       body: "<p>The guide's Settings page needs one screenshot. Send the one you want, or pick the default.</p>",
@@ -47,14 +47,14 @@ export default function seed(userDataDir: string): void {
       id: TASK_ID,
       title: "Rewrite the Settings guide",
       status: "idle",
-      worktreeDir: join(userDataDir, "crew", TASK_ID),
+      worktreeDir: join(userDataDir, "studio", TASK_ID),
       sessionFile: `${SESSION}.jsonl`,
     });
   } finally {
     db.close();
   }
   const at = (minutes: number) => new Date(Date.UTC(2026, 11, 15, 17, minutes)).toISOString();
-  seedCrewTranscript(userDataDir, TASK_ID, `${SESSION}.jsonl`, [
+  seedStudioTranscript(userDataDir, TASK_ID, `${SESSION}.jsonl`, [
     {
       type: "user",
       sessionId: SESSION,

@@ -54,12 +54,12 @@ export function WorkScreen() {
     const moved = was.current.open === open && was.current.openIn !== openIn;
     was.current = { open, openIn };
     if (moved && open !== null && document.activeElement === document.body)
-      page.current?.querySelector<HTMLElement>('.fm-work-row[aria-expanded="true"]')?.focus();
+      page.current?.querySelector<HTMLElement>('.gm-work-row[aria-expanded="true"]')?.focus();
   }, [open, openIn]);
   const setArea = (next: JobPlace | null) => useStudio.setState({ area: next });
   return (
-    <div ref={page} className="fm-work" data-work-screen="">
-      <div className="fm-work-page">
+    <div ref={page} className="gm-work" data-work-screen="">
+      <div className="gm-work-page">
         <header>
           <h1>{m.shellWorkTitle()}</h1>
           <select
@@ -82,7 +82,7 @@ export function WorkScreen() {
           </select>
         </header>
         {tasks !== null && shown.length === 0 && (
-          <div className="fm-work-none" data-work-none="">
+          <div className="gm-work-none" data-work-none="">
             <b>
               {area === null
                 ? m.shellWorkEmpty()
@@ -136,7 +136,7 @@ export function WorkScreen() {
                     // The button goes away, so the keyboard goes on at the first new row.
                     const list = event.currentTarget.closest("section");
                     flushSync(() => setWhole((was) => new Set([...was, section])));
-                    list?.querySelectorAll<HTMLElement>(".fm-work-row")[rows.length]?.focus();
+                    list?.querySelectorAll<HTMLElement>(".gm-work-row")[rows.length]?.focus();
                   }}
                 >
                   {m.shellWorkMore({ count: formatNumber(more) })}
@@ -166,7 +166,7 @@ function WorkDetail({ row: { task }, card }: { row: WorkRow; card: string | unde
   ];
   const { focusCard, openRecord } = useShellStore.getState();
   return (
-    <div className="fm-work-detail">
+    <div className="gm-work-detail">
       {task.goal && <p>{task.goal}</p>}
       <NotJoined task={task} />
       {done > 0 && (
@@ -176,7 +176,7 @@ function WorkDetail({ row: { task }, card }: { row: WorkRow; card: string | unde
           ))}
         </ul>
       )}
-      <div className="fm-work-acts">
+      <div className="gm-work-acts">
         {card && (
           <Button variant="primary" onClick={home(() => focusCard(card))}>
             {m.shellWorkAnswer()}
@@ -209,7 +209,7 @@ function Everything({ tasks }: { tasks: readonly TaskView[] }) {
     <footer>
       <details onToggle={(event) => setOpen(event.currentTarget.open)}>
         <summary>{m.shellWorkLog()}</summary>
-        <div className="fm-work-log">
+        <div className="gm-work-log">
           {[...lines].reverse().map((line, at): ReactNode => {
             const date = new Date(line.at).toDateString();
             const first = date !== day;

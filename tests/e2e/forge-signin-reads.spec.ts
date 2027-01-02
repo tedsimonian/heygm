@@ -33,7 +33,7 @@ import {
 import {
   type ArrangeOptions,
   arrangeSignin,
-  askFirstmate as askFirstmateOn,
+  askGm as askGmOn,
   git,
   send,
 } from "./forgeSigninFixtures";
@@ -51,11 +51,11 @@ import { heroShot } from "./pictures";
 import {
   approveBuildRowLater,
   copiesOf,
-  crewmateTurnTools,
   expectBuildRowFiled,
   expectBuildRowNotice,
   expectBuildRowShown,
-  firstmateTurnWith,
+  gmTurnWith,
+  helperTurnTools,
   READER_MARKS,
   READER_RUNTIMES,
   readerMarked,
@@ -76,7 +76,7 @@ import { showCard, shownCard } from "./stack";
 import { pressKey, typeInto } from "./windowKeys";
 
 /**
- * The GitHub sign-in's reads and writes by a crewmate and the first mate
+ * The GitHub sign-in's reads and writes by a helper and the GM
  * (`forge-signin.spec.ts` holds the sign-in itself; docs/forge.md): each test
  * arranges its own app, projects and GitHub stand-in.
  */
@@ -111,8 +111,7 @@ test.afterEach(async () => {
   stop = undefined;
 });
 
-const askFirstmate = (words: string, calls: ScriptedCall[]) =>
-  askFirstmateOn(launched, words, calls);
+const askGm = (words: string, calls: ScriptedCall[]) => askGmOn(launched, words, calls);
 
 /** The gateway's own refusal of a GraphQL read, as its request parser words it. */
 function graphqlRefusal(): string {
@@ -124,7 +123,7 @@ function graphqlRefusal(): string {
   throw new Error("The gateway's request parser took a GraphQL read");
 }
 
-test("a crewmate on a project kept on this computer reads past the old list through the github.com sign-in, page by page, and never GraphQL", async () => {
+test("a helper on a project kept on this computer reads past the old list through the github.com sign-in, page by page, and never GraphQL", async () => {
   await arrange({ signedIn: true, keptHere: true });
   const title = `notebook ${READS_ANYWHERE_MARKER}`;
   await send(launched.page, `${SPAWN_PROMPT_MARKER} ${title}`);
@@ -146,7 +145,7 @@ test("a crewmate on a project kept on this computer reads past the old list thro
     "";
   // The person's notifications, which the old list kept closed, come back as GitHub answered.
   expect(outcome).toContain(STUB_NOTIFICATION_TITLE);
-  // A repository listing's next page by repository id is a path the crewmate reads.
+  // A repository listing's next page by repository id is a path the helper reads.
   const next = `/repositories/${PAGED_REPOSITORY.id}/pulls?per_page=1&page=2`;
   expect(outcome).toContain(`"nextPath": "${next}"`);
   expect(outcome).toContain(STUB_SECOND_PAGE_TITLE);
@@ -167,11 +166,11 @@ test("a crewmate on a project kept on this computer reads past the old list thro
 });
 
 /**
- * A crewmate's write that the task keeps (FI3-1571 piece 4; the one consent
+ * A helper's write that the task keeps (the one consent
  * model's part 3): it asks on the app's approval card for the GitHub
- * sign-in's connection, with the crewmate's reason and the exact call in its
- * fold, nothing reaches GitHub before the captain's key, then the call goes
- * once and the crewmate hears GitHub's answer.
+ * sign-in's connection, with the helper's reason and the exact call in its
+ * fold, nothing reaches GitHub before the person's key, then the call goes
+ * once and the helper hears GitHub's answer.
  */
 async function writeAskJourney(title: string, evidenceName: string): Promise<string> {
   const { page } = launched;
@@ -240,7 +239,7 @@ async function writeAskJourney(title: string, evidenceName: string): Promise<str
   return id;
 }
 
-test("a crewmate's write to another repository waits on the app's approval card and goes once on the captain's key", async () => {
+test("a helper's write to another repository waits on the app's approval card and goes once on the person's key", async () => {
   await arrange({ signedIn: true });
   await writeAskJourney(`meterlab ${WRITE_ASK_MARKER} website issue`, "write-ask-other-repository");
 });
@@ -259,10 +258,10 @@ test("a task that only answers asks before writing even to its own project, and 
 
 /**
  * An unsafe data reader (docs/agents-reach.md, "An unsafe data reader"), on a Pi
- * crewmate and on Claude's own client: its session holds only reads, a file
+ * helper and on Claude's own client: its session holds only reads, a file
  * outside its working copy is refused, GitHub answers come fenced, a read of
  * another project is refused, and both its writes to its own project, an
- * issue and a run start, wait on the app's one approval card. The captain
+ * issue and a run start, wait on the app's one approval card. The person
  * unticks the run start, so only the issue is sent, once, and picks Keep for
  * later on its offer row, so the row's task is filed and waits.
  */
@@ -294,7 +293,7 @@ for (const runtime of READER_RUNTIMES) {
     const cardTitle = cardReaderWritesTitle({ place: "GitHub" });
     const card = shownCard(page, cardTitle);
     await expect(card).toBeVisible({ timeout: 45_000 });
-    const rows = cardBody(page, cardTitle).locator("[data-inf-ask-row]");
+    const rows = cardBody(page, cardTitle).locator("[data-gm-ask-row]");
     await expect(rows).toHaveCount(2, { timeout: 45_000 });
     await expect(rows.nth(0)).toContainText(issue as string);
     await expect(rows.nth(1)).toContainText(dispatch as string);
@@ -323,25 +322,25 @@ for (const runtime of READER_RUNTIMES) {
     // A file outside its working copy is refused; its own project's answer
     // arrives fenced; another project is never read.
     expect(firstReport).toContain(`${UNSAFE_DATA_READER_FILE} is outside this task's working copy`);
-    // The file's own words never reached the crewmate.
+    // The file's own words never reached the helper.
     expect(firstReport).not.toMatch(/localhost/);
     expect(firstReport).toContain("github-data");
     expect(firstReport).toContain("Nothing was read");
     expect(firstReport).toContain("Not filed: kept as row");
-    // Its report is kept between reader-data marks, and reaches the first
-    // mate's own turn that way, its ask of the first mate marked too; the
+    // Its report is kept between reader-data marks, and reaches the
+    // GM's own turn that way, its ask of the GM marked too; the
     // record shows the person its words alone.
     expect(savedReport(launched.userDataDir, id)).toMatch(/\[\[reader-data fence=[0-9a-f]{16} /);
     expect(firstReport).not.toMatch(READER_MARKS);
-    const firstmateRead = (words: string) =>
+    const gmRead = (words: string) =>
       (launched.mockProvider?.requestBodies() ?? []).some(
-        (raw) => raw.includes("spawn_crewmate") && readerMarked(words).test(raw),
+        (raw) => raw.includes("spawn_helper") && readerMarked(words).test(raw),
       );
-    await expect.poll(() => firstmateRead(UNSAFE_DATA_READER_ASK), { timeout: 45_000 }).toBe(true);
+    await expect.poll(() => gmRead(UNSAFE_DATA_READER_ASK), { timeout: 45_000 }).toBe(true);
     expect(
       (launched.mockProvider?.requestBodies() ?? []).some(
         (raw) =>
-          raw.includes("spawn_crewmate") &&
+          raw.includes("spawn_helper") &&
           /\[\[reader-data fence=[0-9a-f]{16} [^\]]*\]\][\s\S]*Nothing was read/.test(raw),
       ),
     ).toBe(true);
@@ -349,16 +348,16 @@ for (const runtime of READER_RUNTIMES) {
     expect(
       (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id))?.outcomeSummary,
     ).toBe(feedUnsafeDataReaderReported());
-    // The follow-up it filed reaches the first mate's turn with its title marked.
+    // The follow-up it filed reaches the GM's turn with its title marked.
     await expect
-      .poll(() => firstmateRead(UNSAFE_DATA_READER_FOLLOWUP.title), { timeout: 45_000 })
+      .poll(() => gmRead(UNSAFE_DATA_READER_FOLLOWUP.title), { timeout: 45_000 })
       .toBe(true);
     expect(github.requests()).toContain("GET /repos/octo/meterlab/pulls");
     expect(github.requests()).not.toContain("GET /repos/octo/website/pulls");
     expect(github.requests()).not.toContain(issue);
     expect(github.dispatches()).toEqual([]);
     // Its session held only reads: no shell, no file changes and no browser; web_read is its one way onto the web.
-    const tools = crewmateTurnTools(
+    const tools = helperTurnTools(
       (launched.mockProvider?.requestBodies() ?? []).filter((raw) =>
         JSON.stringify(JSON.parse(raw).messages).includes(UNSAFE_DATA_READER_MARKER),
       ),
@@ -427,10 +426,10 @@ for (const runtime of READER_RUNTIMES) {
       writeFileSync(join(evidence, `${shot}.txt`), transcript);
     }
     // Its own card, put up once the click answered, says it may carry a
-    // stranger's words, and its title reaches the first mate's next turn marked.
+    // stranger's words, and its title reaches the GM's next turn marked.
     const readerCard = shownCard(page, UNSAFE_DATA_READER_CARD.title);
     await expect(readerCard).toContainText(cardReaderUnsafeData(), { timeout: 45_000 });
-    // Its own reply waits under the card; the captain ticks its option and
+    // Its own reply waits under the card; the person ticks its option and
     // writes their own words under Something else, then sends.
     await expect(page.getByText(UNSAFE_DATA_READER_CARD_WORDS.reply)).toBeVisible({
       timeout: 45_000,
@@ -463,22 +462,22 @@ for (const runtime of READER_RUNTIMES) {
     const readerKey =
       (await page.evaluate(() => window.heygm.tasks.board())).tasks.find((row) => row.id === id)
         ?.key ?? "";
-    await askFirstmate(runtime.claude ? "How is the helpers doing?" : `Start ${followup.key}.`, [
+    await askGm(runtime.claude ? "How is the helpers doing?" : `Start ${followup.key}.`, [
       { name: "tasks", args: { key: readerKey } },
       ...(runtime.claude
         ? []
         : [{ name: "update_task" as const, args: { task: followup.key, start_now: true } }]),
     ]);
-    expect(firstmateRead(UNSAFE_DATA_READER_CARD.title)).toBe(true);
-    // In the first mate's turn after the answer, the reader's card title,
-    // chosen button and option are marked and the captain's own words are not;
+    expect(gmRead(UNSAFE_DATA_READER_CARD.title)).toBe(true);
+    // In the GM's turn after the answer, the reader's card title,
+    // chosen button and option are marked and the person's own words are not;
     // its read of the reader's record marks the card's body the same way.
     const turns = (launched.mockProvider?.requestBodies() ?? []).slice(sent);
-    const answered = firstmateTurnWith(turns, UNSAFE_DATA_READER_WRITTEN);
+    const answered = gmTurnWith(turns, UNSAFE_DATA_READER_WRITTEN);
     if (!answered) throw new Error("The GM's turn did not carry the user's answer");
     // Its read comes back whole in the request after it, where the scripted
     // turn's own outcome holds only its opening.
-    const readerRead = firstmateTurnWith(turns, "matching task") ?? "";
+    const readerRead = gmTurnWith(turns, "matching task") ?? "";
     if (evidence) {
       writeFileSync(join(evidence, `${shot}-answered-request.json`), answered);
       writeFileSync(join(evidence, `${shot}-reader-read-request.json`), readerRead);
@@ -507,11 +506,11 @@ for (const runtime of READER_RUNTIMES) {
     expect(readerRead).not.toMatch(readerMarked(UNSAFE_DATA_READER_WRITTEN));
     if (runtime.claude) return;
     // The follow-up it filed, once started, carries its words marked in its
-    // own crewmate's brief: the one offered the report tool, past the app's
+    // own helper's brief: the one offered the report tool, past the app's
     // tool-less ask that sorts the work's kind.
     const brief = async () =>
       (launched.mockProvider?.requestBodies() ?? []).find(
-        (raw) => raw.includes(FOLLOWUP_PROVENANCE_OPENING) && crewmateTurnTools([raw]).length > 0,
+        (raw) => raw.includes(FOLLOWUP_PROVENANCE_OPENING) && helperTurnTools([raw]).length > 0,
       ) ?? "";
     await expect.poll(brief, { timeout: 60_000 }).not.toBe("");
     const started = await brief();
@@ -536,7 +535,7 @@ for (const runtime of READER_RUNTIMES) {
 }
 
 for (const signedIn of [true, false]) {
-  test(`a crewmate runs project workflow operations with GitHub signed ${signedIn ? "in" : "out"}`, async () => {
+  test(`a helper runs project workflow operations with GitHub signed ${signedIn ? "in" : "out"}`, async () => {
     await arrange({ signedIn });
     const title = `meterlab ${WORKFLOW_DISPATCH_MARKER}`;
     await send(launched.page, `${SPAWN_PROMPT_MARKER} ${title}`);
@@ -555,9 +554,9 @@ for (const signedIn of [true, false]) {
       .toBe("idle");
     const detail = await launched.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
     const outcome = detail?.outcome ?? "";
-    // The account-level write is kept for the captain's click, never sent:
+    // The account-level write is kept for the person's click, never sent:
     // with the sign-in, as an ask on its connection's approval card; without
-    // it, as the crewmate's own write ask.
+    // it, as the helper's own write ask.
     const asks = savedWriteAsks(userDataDir, id);
     expect(asks).toHaveLength(1);
     const kept = asks[0];
@@ -600,7 +599,7 @@ for (const signedIn of [true, false]) {
   });
 }
 
-test("a crewmate reads a failed job and downloads measurement evidence with the app's sign-in", async ({
+test("a helper reads a failed job and downloads measurement evidence with the app's sign-in", async ({
   browserName: _browserName,
 }, testInfo) => {
   await arrange({ signedIn: true });

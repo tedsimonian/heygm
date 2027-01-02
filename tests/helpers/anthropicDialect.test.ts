@@ -10,7 +10,7 @@ afterEach(async () => {
   await Promise.all(apis.splice(0).map((api) => api.close()));
 });
 
-// INF-360 F3: Pi can close while the API has accepted a request but not its body.
+// An earlier task F3: Pi can close while the API has accepted a request but not its body.
 it("closes a Pi API before an incomplete model request finishes arriving", async () => {
   const api = await startStubApi();
   apis.push(api);

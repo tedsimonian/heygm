@@ -86,7 +86,7 @@ describe("parseOption", () => {
 });
 
 // A reasoned question lets the model reason before its option, which stands
-// alone on the last line (INF-14691, the merge question's hillclimb).
+// alone on the last line (the merge question's hillclimb).
 describe("reasonedOption", () => {
   const merge = ["merge:d:d-meter-low", "ask:d:d-meter-low", "none", "unsure"];
 
@@ -121,7 +121,7 @@ describe("reasonedOption", () => {
   });
 });
 // A reasoned reply runs to a few sentences before its option, so a Pi-served
-// model must not get a single word's output allowance (INF-14691's review).
+// model must not get a single word's output allowance (a review).
 describe("a reasoned question on a Pi-served model", () => {
   async function opened(question: DecisionQuestion, reply = "The words name no rating.\nnone") {
     const specs: SessionSpec[] = [];
@@ -187,7 +187,7 @@ describe("a reasoned question on a Pi-served model", () => {
     expect(answer).toMatchObject({ value: "none", outcome: "answered" });
   });
 
-  // INF-15759: a reading question offers unsure as an option of its own, and
+  // A reading question offers unsure as an option of its own, and
   // a reasoning model's unsure is an answer the reading keeps, as a native
   // model's confident choice of it is.
   it("records unsure as an answer when the question offers it as an option", async () => {
@@ -228,7 +228,7 @@ describe("rendering a question the consumer did not pin", () => {
 });
 
 /**
- * INF-14679: the computer question's signals have the model work out the
+ * The computer question's signals have the model work out the
  * hours in lines of its own before answering; the answers read as before.
  */
 describe("a set asked together with working lines first", () => {
@@ -450,7 +450,7 @@ describe("DecisionModels", () => {
     expect(answers.q).toMatchObject({ value: "unsure", outcome: "failed", reason: "error" });
   });
 
-  // INF-15774's side finding (b): the ledger names the question, so a question
+  // An earlier task's side finding (b): the ledger names the question, so a question
   // booked under a task stays apart from that task's own conversation.
   it("spends under the caller's task, or under its purpose when there is no task, naming the question by its purpose", async () => {
     const recordUsage = vi.fn();
@@ -652,7 +652,7 @@ it("does not move an unavailable named custom decision connection to another acc
     selectAccount,
     flagshipAccountId: () => null,
     runtimeFor,
-    offering: () => "fm-custom-0123456789abcdef/operator-model",
+    offering: () => "gm-custom-0123456789abcdef/operator-model",
     sessions: {
       pi: {
         backend: "pi",
@@ -865,7 +865,7 @@ describe("what a pinned offering comes to", () => {
   it("falls back to the walk when nothing serves it, and holds a named custom connection", () => {
     const adapter = adapterServing([{ provider: "xai", id: "grok-cheap" }]);
     expect(adapter.pinState("xai/retired-model")).toBe("fallback");
-    expect(adapter.pinState("fm-custom-0123456789abcdef/operator-model")).toBe("held");
+    expect(adapter.pinState("gm-custom-0123456789abcdef/operator-model")).toBe("held");
     // A string that names no offering is the walk, as it is at the call.
     expect(adapter.pinState("not-an-offering")).toBe("fallback");
   });
@@ -908,7 +908,7 @@ describe("the uses' switches", () => {
   const replyCheck = { purpose: "Reply checks", use: "reply-checks" as const };
   const state = {
     facts: {
-      latest_captain_reply:
+      latest_person_reply:
         "For later work in this project, propose the exact wording before keeping it.",
     },
   };
@@ -922,7 +922,7 @@ describe("the uses' switches", () => {
   };
 
   it("asks no model while reply checks are off, and asks again once they are on", async () => {
-    // Intent: the captain's plan - turning reply checks off stops new checks.
+    // Intent: the person's plan - turning reply checks off stops new checks.
     const adapted = answering("adapted", false, "left");
     const dispatch = vi.spyOn(adapted, "decide");
     const service = serviceWith(adapted);
@@ -941,7 +941,7 @@ describe("the uses' switches", () => {
   });
 
   it("refuses to turn task classification off, and keeps it on an older Jev approval", async () => {
-    // Intent: the captain asked that a mandated use such as task
+    // Intent: the person asked that a mandated use such as task
     // classification cannot be switched off, and that an older approval keeps it working.
     const service = serviceWith(
       answering("adapted", false, "left"),
@@ -960,7 +960,7 @@ describe("the uses' switches", () => {
   });
 
   it("holds reply checks under an older Jev approval, asking no model, until the person allows them once", async () => {
-    // Intent: the captain asked that people who turned Jev on under the old
+    // Intent: the person asked that people who turned Jev on under the old
     // approval screen get reply checks off until they consent, and that the
     // checks never fall back to their own models meanwhile.
     const adapted = answering("adapted", false, "left");
@@ -1028,7 +1028,7 @@ describe("the uses' switches", () => {
   });
 
   it("does not send a new fallback call after reply checks are turned off during the first call", async () => {
-    // Intent: the captain's plan - turning reply checks off stops new checks;
+    // Intent: the person's plan - turning reply checks off stops new checks;
     // a request already sent cannot be unsent.
     const settings = settingsPort(NATIVE_SETTINGS);
     const adapted = answering("adapted", false, "left");
@@ -1108,7 +1108,7 @@ describe("the uses' switches", () => {
   });
 
   it("records a key call or an older view's write as the first approval screen", async () => {
-    // Intent: the captain's version rule - an approval made from an older
+    // Intent: the person's version rule - an approval made from an older
     // computer counts as old.
     const service = serviceWith(
       answering("adapted", false, "left"),
@@ -1123,7 +1123,7 @@ describe("the uses' switches", () => {
   });
 
   it("turns nothing on when the key could not be kept", async () => {
-    // Intent: INF-11679 - the key lives in Secrets; a key Secrets refused
+    // Intent: The key lives in Secrets; a key Secrets refused
     // must not leave a model switched on with no key to send.
     const settings = settingsPort(DEFAULT_DECISIONS);
     const service = new DecisionModels({

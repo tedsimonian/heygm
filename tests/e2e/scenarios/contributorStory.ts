@@ -6,8 +6,8 @@ import { preparedRevision, prepareMockStory } from "./changeStory";
 export const CONTRIBUTOR_STORY_MARKER = "prove the contributor story";
 export const CONTRIBUTOR_STORY_TITLE = "fix: keep the contributed meter reading current";
 
-/** Accepted piece A and the captain's title choice: read, publish a separate
- * story, then let the captain merge the reviewed source at that version.
+/** Accepted piece A and the person's title choice: read, publish a separate
+ * story, then let the person merge the reviewed source at that version.
  * `after` is the merge card's: `continue` unless a journey closes the task at
  * the merge. */
 export function contributorStory(
@@ -15,8 +15,8 @@ export function contributorStory(
   after: "close" | "continue" = "continue",
 ): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream }) => {
-      if (isFirstmate || !wantsStream || !body.includes(CONTRIBUTOR_STORY_MARKER)) return undefined;
+    ({ body, isGm, wantsStream }) => {
+      if (isGm || !wantsStream || !body.includes(CONTRIBUTOR_STORY_MARKER)) return undefined;
       const messages = providerMessages(body);
       if (calledTool(body, "emit_card") || browserShellMessages(messages).pending)
         return { text: "Waiting for the recorded contribution." };

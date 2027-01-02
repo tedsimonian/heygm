@@ -3,7 +3,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-2764, the captain: "after i reopen the app from background, the first 10+ seconds the app was super jittery".
+/// The person: "after i reopen the app from background, the first 10+ seconds the app was super jittery".
 /// The tab controller keeps the Tasks tab while Home shows, and its list re-sorted the whole board on the main thread
 /// for every board update the reopen caught up on. A hidden Tasks list builds nothing until it shows again.
 /// Runs against the disposable real-core home, as `PhoneReopenTests` does.

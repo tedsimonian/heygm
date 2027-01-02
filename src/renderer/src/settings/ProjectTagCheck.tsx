@@ -3,7 +3,7 @@ import type { TagCheckReach, TagCheckView } from "@shared/tagCheck";
 import type { ProjectTagView } from "@shared/tags";
 import { useEffect, useState } from "react";
 import { Button } from "../design";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { GM_SELECT_STYLE } from "./GeneralTab";
 import { SettingError } from "./settingRows";
 
 /**
@@ -147,7 +147,7 @@ export function ProjectTagCheck({
                   data-tag-check-reach
                   aria-label={m.settingsProjectsTagsCheckReach()}
                   onChange={(event) => setReach(event.target.value as TagCheckReach)}
-                  style={FIRSTMATE_SELECT_STYLE}
+                  style={GM_SELECT_STYLE}
                 >
                   {REACHES.map((option) => (
                     <option key={option.reach} value={option.reach}>

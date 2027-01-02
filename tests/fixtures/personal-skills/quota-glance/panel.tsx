@@ -1,5 +1,5 @@
-import type { PanelProps, PanelQuotaProvider, PanelQuotaSnapshot } from "@firstmate/contracts";
-import { Empty, MicroLabel, QuotaMicroMeter } from "@firstmate/ui";
+import type { PanelProps, PanelQuotaProvider, PanelQuotaSnapshot } from "@gm/contracts";
+import { Empty, MicroLabel, QuotaMicroMeter } from "@gm/ui";
 import { useEffect, useState } from "react";
 import { age, rowsOf } from "./quota";
 

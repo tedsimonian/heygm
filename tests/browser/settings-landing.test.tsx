@@ -17,7 +17,13 @@ import { shown } from "./devicesTab";
 // moves on; a row this window does not draw opens its section with one line
 // saying so (the approved plan's part 1, items 3 and 4).
 
-const FILLER = ["start-at-login", "kept-working-files", "crew-actions", "dictation", "your-panels"];
+const FILLER = [
+  "start-at-login",
+  "kept-working-files",
+  "studio-actions",
+  "dictation",
+  "your-panels",
+];
 
 type Drawn = {
   /** The section shown, as Settings' tabs choose it. */

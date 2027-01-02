@@ -7,18 +7,18 @@ import { type HomeConnection, startConnection } from "../../src/core/connection/
 import { DevicePairing } from "../../src/core/devices/pairing";
 import type { CoreDispatch } from "../../src/core/dispatcher";
 import { CoreEventBus } from "../../src/core/events";
-import { joinHome } from "../../src/core/helper/join";
-import { PlacedTasks } from "../../src/core/helper/placedTasks";
-import { type HelperRun, startHelper } from "../../src/core/helper/run";
-import { SessionHost } from "../../src/core/helper/sessionHost";
 import { appPathsFor } from "../../src/core/paths";
 import { PlacedSessions } from "../../src/core/placed/placedSessions";
 import { stayOn } from "../../src/core/placed/stays";
 import { WorkDevices } from "../../src/core/placed/workDevices";
 import type { SessionFactory, SessionSpec } from "../../src/core/session/session";
-import { type CrewmateToolDelegate, crewmateTool } from "../../src/core/session/tools";
+import { type HelperToolDelegate, helperTool } from "../../src/core/session/tools";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { joinHome } from "../../src/core/workMode/join";
+import { PlacedTasks } from "../../src/core/workMode/placedTasks";
+import { startWorkMode, type WorkModeRun } from "../../src/core/workMode/run";
+import { SessionHost } from "../../src/core/workMode/sessionHost";
 import {
   HOME_CAPABILITIES,
   isWorkInvokeChannel,
@@ -33,21 +33,21 @@ import {
   CONTRACT_TOOL,
   CONTRACT_TOOL_RESULT,
   type ContractWorld,
-  CREWMATE_TASK,
+  HELPER_TASK,
 } from "./sessionContract";
 
 /**
- * The session contract's world for a crewmate's conversation held on a
- * computer that runs work (src/core/placed/; docs/helper.md, "Holding a
+ * The session contract's world for a helper's conversation held on a
+ * computer that runs work (src/core/placed/; docs/work-mode.md, "Holding a
  * conversation"): a backend's own world (`inner`) moved onto another
  * computer. The home is `PlacedSessions` behind the real connection and
- * pairing, with a record that places the contract crewmate's task on that
+ * pairing, with a record that places the contract helper's task on that
  * computer; the computer is the helper as the work mode composes it,
  * joined through the real pairing, whose `SessionHost` opens the backend's
  * own factory. Every case opens through the home's factory for that
  * computer, so every order, callback and event crosses the connection.
  *
- * The contract's tool crosses the way a crewmate's tools do: it runs on the
+ * The contract's tool crosses the way a helper's tools do: it runs on the
  * computer, and its one callback asks the home, which runs the case's tool
  * there. The working copy is the computer's task folder.
  */
@@ -56,17 +56,17 @@ const BUILDER = { name: "builder", uid: 502 };
 
 /** What a world started that outlives its case. */
 const started: {
-  runs: HelperRun[];
+  runs: WorkModeRun[];
   connections: HomeConnection[];
   pairings: DevicePairing[];
   closes: (() => void)[];
 } = { runs: [], connections: [], pairings: [], closes: [] };
 
 /**
- * The contract tool on the computer: it asks the home through a crewmate
+ * The contract tool on the computer: it asks the home through a helper
  * callback and answers what the contract tool answers.
  */
-const lookUpThere = crewmateTool({
+const lookUpThere = helperTool({
   name: CONTRACT_TOOL,
   label: "Look up",
   description: "Look the contract answer up.",
@@ -84,9 +84,9 @@ const lookUpThere = crewmateTool({
 /**
  * The home's callbacks for a case's spec: the contract tool runs here when
  * the computer asks, and so does the case's action gate, which the home's
- * crew carries among a crewmate's callbacks (`crewToolHooks.ts`).
+ * studio carries among a helper's callbacks (`studioToolHooks.ts`).
  */
-function callbacksOf(spec: SessionSpec): CrewmateToolDelegate {
+function callbacksOf(spec: SessionSpec): HelperToolDelegate {
   const tool = spec.tools.find((each) => each.name === CONTRACT_TOOL);
   return {
     ...spec.callbacks,
@@ -123,7 +123,7 @@ export async function placedContractWorld<T extends Pick<ContractWorld, "factory
     now?: () => number;
     schedule?: (ms: number, run: () => void) => () => void;
     /** A native work-side case uses the production conversation composition. */
-    conversations?: Parameters<typeof startHelper>[0]["conversations"];
+    conversations?: Parameters<typeof startWorkMode>[0]["conversations"];
     /** The work computer's own administrator policy (`SessionHostOptions.policy`). */
     policy?: () => EffectivePolicy;
   } = {},
@@ -175,7 +175,7 @@ export async function placedContractWorld<T extends Pick<ContractWorld, "factory
     reopened: () => {},
   });
   const dispatch = (async (channel, rawArgs, actor) => {
-    if (channel === "inf:app:healthcheck")
+    if (channel === "gm:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -213,15 +213,15 @@ export async function placedContractWorld<T extends Pick<ContractWorld, "factory
   });
   if (!joined.ok) throw new Error(joined.reason);
   const deviceId = joined.grant.deviceId;
-  const folders = new PlacedTasks(dataDir).ensure(CREWMATE_TASK);
+  const folders = new PlacedTasks(dataDir).ensure(HELPER_TASK);
   seedTask(tasks, {
-    id: CREWMATE_TASK,
+    id: HELPER_TASK,
     title: "The contract helper",
     status: "running",
     deviceId,
     sessionFile: "placed",
   });
-  const run = startHelper({
+  const run = startWorkMode({
     dataDir,
     protocolVersion: options.protocolVersion,
     ...(options.changes ? { changes: options.changes } : {}),
@@ -252,7 +252,7 @@ export async function placedContractWorld<T extends Pick<ContractWorld, "factory
   // Its window holds only on a graded run (`waitWindow.ts`).
   await vi.waitFor(
     () => {
-      if (!placed.ready(deviceId, CREWMATE_TASK))
+      if (!placed.ready(deviceId, HELPER_TASK))
         throw new Error("The computer never came into reach.");
     },
     { timeout: 5_000, interval: 10 },

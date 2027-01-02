@@ -1,5 +1,5 @@
 import { sentFilesOf } from "@shared/attachments";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
@@ -7,18 +7,18 @@ import { frameServedInput } from "@shared/servedFrame";
 import { TAKE_BACK_WINDOW_MS, type TakeBackRefusal, type TakeBackResult } from "@shared/takeBack";
 import { messageThroughNow } from "../askedFromTheCommand";
 import { type AskRecord, askReceipt } from "../storage/askStore";
-import { FIRSTMATE_RECIPIENT, type InboxRow, type InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, type InboxRow, type InboxStore } from "../storage/inboxStore";
 import type { TaskService } from "../tasks/taskService";
 import { excerptOf } from "./answerDelivery";
 import type { AskCapture } from "./askCapture";
-import { takenBackHeldWake, takenBackWake } from "./captainWakes";
 import type { ServedInput } from "./decisionCapture";
+import { takenBackHeldWake, takenBackWake } from "./personWakes";
 import { renderWake, type TypedWake } from "./wakes";
 
 /**
  * Taking back a message (docs/task-capture.md, "Taking back a message"):
- * the typed facts the first mate's agent reads to withdraw, refuse and
- * undo what a message the captain took back would cause. The record write
+ * the typed facts the GM's agent reads to withdraw, refuse and
+ * undo what a message the person took back would cause. The record write
  * is `TaskCapture.takeBack`; the agent owns when each step runs.
  */
 
@@ -26,7 +26,7 @@ import { renderWake, type TypedWake } from "./wakes";
  * The receipt of a message just saved (`user_turn`), sent after its ask
  * opens: its id and time let any window take it back without a reload.
  */
-export function receiptOf(ask: AskRecord): FmEvent {
+export function receiptOf(ask: AskRecord): GmEvent {
   const through = messageThroughNow();
   const words = ask.deliveryFacts.receipt;
   const files = words === undefined ? undefined : sentFilesOf(ask.messageFiles);
@@ -61,12 +61,12 @@ export function takeBackRefusal(
 }
 
 function carries(row: InboxRow, askId: string): boolean {
-  return row.facts?.kind === "captain-turn" && row.facts.askId === askId;
+  return row.facts?.kind === "person-turn" && row.facts.askId === askId;
 }
 
 /** Whether a lane row carrying the message's words was handed to a running turn. */
 export function inFlight(inbox: InboxStore, askId: string): boolean {
-  return inbox.inFlight(FIRSTMATE_RECIPIENT).some((row) => carries(row, askId));
+  return inbox.inFlight(GM_RECIPIENT).some((row) => carries(row, askId));
 }
 
 /**
@@ -74,11 +74,11 @@ export function inFlight(inbox: InboxStore, askId: string): boolean {
  * (`InboxStore.withdraw`). Answers whether any were withdrawn.
  */
 export function withdrawWaiting(inbox: InboxStore, askId: string): boolean {
-  const rows = inbox.allFor(FIRSTMATE_RECIPIENT).filter((row) => carries(row, askId));
+  const rows = inbox.allFor(GM_RECIPIENT).filter((row) => carries(row, askId));
   return inbox.withdraw(rows.map((row) => row.id)).length > 0;
 }
 
-/** The first message the turn read that the captain took back, if any. */
+/** The first message the turn read that the person took back, if any. */
 export function takenBackOf(tasks: TaskService, askIds: Iterable<string>): string | undefined {
   for (const id of askIds) {
     if (tasks.capture.getAsk(id)?.takenBackAt !== undefined) return id;
@@ -86,13 +86,13 @@ export function takenBackOf(tasks: TaskService, askIds: Iterable<string>): strin
   return undefined;
 }
 
-// i18n-exempt: served to the first mate as a refusal, never shown to a person
+// i18n-exempt: served to the GM as a refusal, never shown to a person
 export const TAKEN_BACK_NAMED =
   'ask_id names a message the user took back: nothing more is done for it. Name another message, or set ask_id to "" for unrelated work.';
 
 /** The tool text a call meets when it would be credited to a taken-back message. */
 export function takenBackRefusalText(askId: string): string {
-  // i18n-exempt: served to the first mate as a refusal, never shown to a person
+  // i18n-exempt: served to the GM as a refusal, never shown to a person
   return `The user took back message ${askId}, so this call is refused and nothing happened. Work for another message names that message's ask_id; unrelated work sets ask_id to "". What the message already caused is listed for you to undo once this turn ends.`;
 }
 
@@ -134,7 +134,7 @@ export function heldWake(
 }
 
 /**
- * Queues the one wake asking the first mate to undo what the message
+ * Queues the one wake asking the GM to undo what the message
  * caused, once per message. The replacement is the newer message whose
  * `correction_of` names it. A call's spoken request that finished the
  * message shows in its place (docs/live-voice.md, "The bridge"), so when
@@ -149,10 +149,10 @@ export function queueTakenBackWake(
   const found = facts(tasks, askId, replacement?.text);
   if (!found) return null;
   if (replacement?.spoken && found.caused.length === 0) return null;
-  return inbox.enqueueCaptainOnce(FIRSTMATE_RECIPIENT, takenBackWake(found), TAKEN_BACK_REF);
+  return inbox.enqueuePersonOnce(GM_RECIPIENT, takenBackWake(found), TAKEN_BACK_REF);
 }
 
-/** What the first mate's agent lends the take back: its record, its lane and its running turn. */
+/** What the GM's agent lends the take back: its record, its lane and its running turn. */
 export type TakeBackHost = {
   tasks: TaskService;
   inbox: InboxStore;
@@ -166,15 +166,15 @@ export type TakeBackHost = {
   forget(askId: string): void;
   /** The answer check lets the message go: its retry still waiting and its notice come down. */
   answerEnded(askId: string): void;
-  broadcastEvent(event: FmEvent): void;
+  broadcastEvent(event: GmEvent): void;
   /** Serves a queued wake now if the seat is idle. */
   drain(): void;
 };
 
 /**
- * When each step of a take back runs, for the first mate's agent: withdrawn
+ * When each step of a take back runs, for the GM's agent: withdrawn
  * if no turn read the message, refused every action for it while a turn
- * holds it, and one wake asking the first mate to undo what it caused once
+ * holds it, and one wake asking the GM to undo what it caused once
  * no turn holds it.
  */
 export class TakeBacks {
@@ -191,7 +191,7 @@ export class TakeBacks {
 
   constructor(private readonly host: TakeBackHost) {}
 
-  /** The captain takes back their newest message within the window. */
+  /** The person takes back their newest message within the window. */
   takeBack(askId: string): TakeBackResult {
     const refusal = takeBackRefusal(this.host.tasks, askId, this.host.now());
     if (refusal) return { outcome: "refused", reason: refusal };
@@ -244,7 +244,7 @@ export class TakeBacks {
       const wake = heldWake(tasks, askId, replacement);
       const body = wake && renderWake(wake);
       if (body)
-        this.host.steer({ framed: frameServedInput([{ kind: "user", body, origin: "captain" }]) });
+        this.host.steer({ framed: frameServedInput([{ kind: "user", body, origin: "person" }]) });
       return "stopping";
     }
     this.host.forget(askId);
@@ -267,7 +267,7 @@ export class TakeBacks {
     const text = inLanguage(SOURCE_LANGUAGE, () => m.shellLastTurnRevertedUnread());
     const reply = { text, eligibility: "completed", withdrawn: true } as const;
     this.host.tasks.capture.setAskReply(askId, reply);
-    this.host.broadcastEvent({ type: "firstmate_reply", ...reply, askId });
+    this.host.broadcastEvent({ type: "gm_reply", ...reply, askId });
     return "withdrawn";
   }
 
@@ -284,7 +284,7 @@ export class TakeBacks {
    * back a message"): the newest message when the turn read it, as for any
    * turn; else, for a turn that read no message, each message whose undo
    * it was served, so the line saying what was undone stands beside the
-   * message the captain took back.
+   * message the person took back.
    */
   replyTargets(read: readonly string[]): readonly string[] {
     const latest = this.host.tasks.capture.latestAskId();
@@ -299,7 +299,7 @@ export class TakeBacks {
 
   /**
    * A turn ended, or boot found asks a turn never ended: each taken-back
-   * message it held or read leaves the lane, closes, and the first mate is
+   * message it held or read leaves the lane, closes, and the GM is
    * asked once to undo what it caused.
    */
   ended(read: Iterable<string>): void {

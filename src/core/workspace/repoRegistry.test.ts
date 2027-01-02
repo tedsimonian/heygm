@@ -65,14 +65,14 @@ describe("RepoRegistry.setup initial history", () => {
     vi.unstubAllEnvs();
   });
 
-  // The review of INF-5409: the first launch asks whether a project was added with one row's read.
-  it("says a project was added once the captain adds one", async () => {
+  // The review of an earlier task: the first launch asks whether a project was added with one row's read.
+  it("says a project was added once the person adds one", async () => {
     expect(registry.hasProject()).toBe(false);
     await registry.setup({ kind: "init", name: "observatory" });
     expect(registry.hasProject()).toBe(true);
   });
 
-  it("INF-1117: saves, preserves and clears the captain's project scope", async () => {
+  it("saves, preserves and clears the person's project scope", async () => {
     const { repo } = await registry.setup({ kind: "init", name: "observatory" });
     const scope =
       "Tools and dashboards for our astronomy club.\nPublic website work stays elsewhere.";
@@ -87,18 +87,18 @@ describe("RepoRegistry.setup initial history", () => {
     expect(registry.get(repo.id)?.scope).toBeNull();
   });
 
-  // The captain's ask on the fork-review disclosure: a per-project setting,
+  // The person's ask on the fork-review disclosure: a per-project setting,
   // on by default, that can be turned off or given another line.
-  it("keeps a project's line saying a crewmate wrote it: default, own line, off, default again", async () => {
+  it("keeps a project's line saying a helper wrote it: default, own line, off, default again", async () => {
     const { repo } = await registry.setup({ kind: "init", name: "observatory" });
     const reload = () => new RepoRegistry(db, scratchDir("heygm-reloaded-fleet-")).get(repo.id);
     expect(contributorDisclosureLine(reload())).toBe(
       "_Written by a HeyGM helper, an AI agent working for this project's maintainer._",
     );
-    registry.configure(repo.id, { contributorDisclosure: "Posted by our club's AI crew." });
-    expect(contributorDisclosureLine(reload())).toBe("Posted by our club's AI crew.");
+    registry.configure(repo.id, { contributorDisclosure: "Posted by our club's AI studio." });
+    expect(contributorDisclosureLine(reload())).toBe("Posted by our club's AI studio.");
     registry.configure(repo.id, { autonomy: true });
-    expect(contributorDisclosureLine(reload())).toBe("Posted by our club's AI crew.");
+    expect(contributorDisclosureLine(reload())).toBe("Posted by our club's AI studio.");
     registry.configure(repo.id, { contributorDisclosure: "" });
     expect(contributorDisclosureLine(reload())).toBeUndefined();
     registry.configure(repo.id, { contributorDisclosure: null });
@@ -175,7 +175,7 @@ describe("RepoRegistry.setup initial history", () => {
     expect(readFileSync(join(dir, "notes.txt"), "utf8")).toBe("unstaged notes\n");
   });
 
-  // INF-8428: a task's working copy is the whole repository, so adding a
+  // A task's working copy is the whole repository, so adding a
   // folder below a checkout's top answers the project added at the top, by
   // Settings (setup) and the setup card (check) alike, with or without an
   // origin; with none added there, both refuse it.
@@ -244,7 +244,7 @@ describe("RepoRegistry.ensurePersonal", () => {
     });
     expect(registry.ensurePersonal(workspaceDir)).toEqual(repo);
     expect(registry.list()).toHaveLength(1);
-    // The personal workspace is not a project the captain added (the first launch's `hasPriorActivity`).
+    // The personal workspace is not a project the person added (the first launch's `hasPriorActivity`).
     expect(registry.hasProject()).toBe(false);
     expect(registry.get(repo.id)).toEqual(repo);
     expect(registry.personal()).toEqual(repo);
@@ -287,9 +287,9 @@ describe("RepoRegistry.ensurePersonal", () => {
 });
 
 /**
- * A project's Runs on (docs/helper.md, "Runs on"): a computer that runs work
+ * A project's Runs on (docs/work-mode.md, "Runs on"): a computer that runs work
  * by its id, or null for this Mac, kept with the project; only the personal
- * workspace runs only here (INF-15297's approved plan, part B).
+ * workspace runs only here (an approved plan, part B).
  */
 describe("RepoRegistry.setRunsOn", () => {
   it("keeps where a project runs, with an origin or none, and refuses the personal workspace", async () => {
@@ -357,9 +357,9 @@ describe("RepoRegistry's record of a project's code-host account", () => {
 });
 
 /**
- * Batched pull requests (INF-2430 piece 2; review INF-2549): only a project
+ * Batched pull requests (review an earlier task): only a project
  * on a host where the app can open and merge a batch pull request (GitHub,
- * GitLab and, since INF-5186 piece 5, Bitbucket) takes them, so a new
+ * GitLab and, since an earlier task, Bitbucket) takes them, so a new
  * address is checked against the delivery the project would have, whether
  * the same patch chooses it or it was chosen before.
  */
@@ -399,7 +399,7 @@ describe("RepoRegistry delivery through batched pull requests", () => {
 });
 
 /**
- * Batched pull requests off by default (INF-4754, the captain's ask): while
+ * Batched pull requests off by default (the person's ask): while
  * no runbook that is on offers them, a project cannot newly choose them and
  * its view says so, while a project already on them keeps them and its other
  * settings still change.
@@ -439,7 +439,7 @@ describe("RepoRegistry while Batched pull requests is off", () => {
  * the project parsed its whole saved batch record again and scanned the
  * runbook folders on disk, and the app reads projects many times a minute.
  */
-// INF-8759 piece 2: "a project records that its merges need a review. The
+// an earlier task: "a project records that its merges need a review. The
 // sources are its rule sets or its first pull request read as needing a
 // review", and the fact shows in Settings, Projects, where the person may
 // turn it on or off.
@@ -553,7 +553,7 @@ describe("RepoRegistry reads of a batched project", () => {
 });
 
 /**
- * Require pull request checks (INF-2114): the captain's question under its
+ * Require pull request checks: the person's question under its
  * merge card, "this probably doesn't make sense when the repo chose to
  * deliver through local merges only", answered by refusing the record on a
  * project that, as the patch leaves it, reads no pull request checks.
@@ -628,7 +628,7 @@ describe("RepoRegistry on a host on the person's own server", () => {
 });
 
 /**
- * A project's name, folder and host read alone (INF-15070): the alpha.214
+ * A project's name, folder and host read alone: the alpha.214
  * freeze record caught the window held while standing directions and every
  * git start built each project's whole view only to read these. They answer
  * what the views answer, in the list's order, and build no view.
@@ -945,7 +945,7 @@ describe("RepoRegistry projects folder", () => {
 });
 
 /**
- * A task key chosen when a project is added (FI3-1787, step 4 of the
+ * A task key chosen when a project is added (step 4 of the
  * HeyGM rename): Settings' Add project and the setup card pass it, the
  * project's tasks are numbered with it, and a key that cannot be its is
  * refused in words before anything is cloned, created or linked.
@@ -981,18 +981,18 @@ describe("RepoRegistry chosen task key", () => {
 
     const derived = await registry.setup({ kind: "init", name: "heygm" });
     expect(keyOf(derived.repo.id)).toBe("HEYG");
-    const created = await registry.setup({ kind: "init", name: "heygm-app", key: " inf " });
+    const created = await registry.setup({ kind: "init", name: "heygm-app", key: " gm " });
     const cloned = await registry.setup({ kind: "clone", origin, key: "web" });
     const adopted = await registry.setup({ kind: "adopt", path: folder, key: "N0TE" });
     expect([created, cloned, adopted].map(({ repo }) => keyOf(repo.id))).toEqual([
-      "INF",
+      "HGM",
       "WEB",
       "N0TE",
     ]);
     const project = projects.forRepo(created.repo.id);
     if (!project) throw new Error("No project for the new repo");
-    expect(projects.allocateSeq(project.id).key).toBe("INF-1");
-    expect(projects.allocateSeq(project.id).key).toBe("INF-2");
+    expect(projects.allocateSeq(project.id).key).toBe("HGM-1");
+    expect(projects.allocateSeq(project.id).key).toBe("HGM-2");
 
     const again = await registry.setup({ kind: "adopt", path: folder, key: "ZZ" });
     expect(again).toMatchObject({ created: false, repo: { id: adopted.repo.id } });
@@ -1000,7 +1000,7 @@ describe("RepoRegistry chosen task key", () => {
     expect(projects.byKey("ZZ")).toBeUndefined();
   });
 
-  // INF-4220: Settings' Add a repository and the first mate's setup card name the project by its key.
+  // Settings' Add a repository and the GM's setup card name the project by its key.
   it("adds a repository to an existing project by its key, by every way of adding", async () => {
     const first = await registry.setup({ kind: "init", name: "harbor-ledger", key: "HBL" });
     const origin = scratchDir("heygm-origin-");
@@ -1041,17 +1041,17 @@ describe("RepoRegistry chosen task key", () => {
   });
 
   it("refuses a key a project already has, or one that is no key, before anything is made", async () => {
-    const first = await registry.setup({ kind: "init", name: "first", key: "INF" });
+    const first = await registry.setup({ kind: "init", name: "first", key: "HGM" });
     const origin = scratchDir("heygm-origin-");
     await git(origin, ["init", "-q", "-b", "main"]);
     await git(origin, [...APP_GIT_IDENTITY, "commit", "-q", "--allow-empty", "-m", "chore: init"]);
     const folder = scratchDir("heygm-adopt-");
-    const inUse = "INF is already the task key of first. Choose another.";
+    const inUse = "HGM is already the task key of first. Choose another.";
 
-    await expect(registry.setup({ kind: "init", name: "second", key: "inf" })).rejects.toThrow(
+    await expect(registry.setup({ kind: "init", name: "second", key: "gm" })).rejects.toThrow(
       inUse,
     );
-    await expect(registry.setup({ kind: "clone", origin, key: "INF" })).rejects.toThrow(inUse);
+    await expect(registry.setup({ kind: "clone", origin, key: "HGM" })).rejects.toThrow(inUse);
     await expect(registry.setup({ kind: "adopt", path: folder, key: "Inf" })).rejects.toThrow(
       inUse,
     );
@@ -1059,7 +1059,7 @@ describe("RepoRegistry chosen task key", () => {
     expect(existsSync(join(folder, ".git"))).toBe(false);
     expect(registry.list().map((repo) => repo.name)).toEqual(["first"]);
 
-    await expect(registry.check({ kind: "init", name: "second", key: "INF" })).rejects.toThrow(
+    await expect(registry.check({ kind: "init", name: "second", key: "HGM" })).rejects.toThrow(
       inUse,
     );
     await expect(registry.check({ kind: "clone", origin, key: "dev" })).resolves.toMatchObject({
@@ -1071,8 +1071,8 @@ describe("RepoRegistry chosen task key", () => {
       "SCR is already the task key of Scratch. Choose another.",
     );
     registry.unregister(first.repo.id);
-    await expect(registry.setup({ kind: "init", name: "third", key: "INF" })).rejects.toThrow(
-      "INF is already the task key of first, a project you removed. Choose another.",
+    await expect(registry.setup({ kind: "init", name: "third", key: "HGM" })).rejects.toThrow(
+      "HGM is already the task key of first, a project you removed. Choose another.",
     );
     for (const key of ["I", "INFIN", "IN-F"]) {
       await expect(registry.setup({ kind: "init", name: "third", key })).rejects.toThrow(
@@ -1084,7 +1084,7 @@ describe("RepoRegistry chosen task key", () => {
 });
 
 /**
- * INF-2417's "project row by raw SQL" repair: a journey whose tasks name a
+ * An earlier task's "project row by raw SQL" repair: a journey whose tasks name a
  * fixed project id seeds its project through `seedProject` (journeys reach
  * it through `tests/e2e/projectSeed.ts`), which must save the row and the
  * task project the registry saves when a person adds the same project. Both
@@ -1155,7 +1155,7 @@ describe("seedProject, the journeys' project seed", () => {
   });
 });
 
-// INF-4220 piece 1, the captain's chosen direction: "A project holds several
+// The person's chosen direction: "A project holds several
 // repositories, each task works in one". Nothing joins one yet; the record
 // already keeps it.
 describe("a project of several repositories", () => {

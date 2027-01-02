@@ -8,12 +8,12 @@ import { route } from "./routingEngine";
 
 /**
  * Routing by a spending budget (docs/routing.md, "Models no allowance is
- * read for"; INF-9941's plan, part 2): a budgeted connection is weighed as
+ * read for"; a plan, part 2): a budgeted connection is weighed as
  * measured, so behind an even pace to its budget it ranks ahead of a
  * subscription on pace, ahead of it it yields, and spent it serves nothing.
  */
 
-const PROVIDER = "fm-custom-0123456789abcdef";
+const PROVIDER = "gm-custom-0123456789abcdef";
 const custom = { provider: PROVIDER, id: "operator-model", name: "Operator model" };
 const codex = { provider: "openai-codex", id: "gpt-6-astra", name: "GPT-6 Astra" };
 // Noon local: half of the budget's day has passed.
@@ -91,8 +91,8 @@ describe("a budgeted connection beside a subscription on pace", () => {
 
 /**
  * Two OpenRouter accounts on the home, one with a $10 day budget that has
- * spent $2 by noon, behind an even pace. The captain's answer on this
- * change's review (INF-10023): a provider is measured by budget only while
+ * spent $2 by noon, behind an even pace. The person's answer on this
+ * change's review: a provider is measured by budget only while
  * every enabled account of it has one, so the account without a budget
  * keeps ranking as one no allowance is read for.
  */

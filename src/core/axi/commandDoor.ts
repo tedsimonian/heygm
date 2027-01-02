@@ -16,14 +16,14 @@ import type { CoreEventBus } from "../events";
 import { HEYGM_COMMAND, type Inbox } from "../integrations";
 import { loopbackCaller } from "../placed/loopbackCaller";
 import type { ShellGroup, ShellGroups } from "../placed/shellGroups";
-import { type AxiChannel, CaptainInvalid, type CaptainTool } from "./channel";
-import type { CaptainOpInput } from "./protocol";
+import { type AxiChannel, PersonInvalid, type PersonTool } from "./channel";
+import type { PersonOpInput } from "./protocol";
 
 /**
  * The door `heygm-axi` enters through (docs/axi-commands.md,
- * "HeyGM from your terminal"; INF-1894, from INF-1880's and INF-1893's
+ * "HeyGM from your terminal"; an earlier task, from an earlier task's and an earlier task's
  * agreed plans): a request the connection's local door admitted by its key
- * runs as the captain, the actor the window on this computer has, in a
+ * runs as the person, the actor the window on this computer has, in a
  * command process of its own (`AxiChannel.person`).
  *
  * The inbox's switch in Settings, Integrations, is the command's: off, it
@@ -31,15 +31,15 @@ import type { CaptainOpInput } from "./protocol";
  * view of this computer reaches - not a computer's work, not Secrets, and
  * not what only a window asks (`VIEWER_CHANNELS`), such as a task browser's
  * pictures - and reads and
- * changes as the captain (INF-1895): each request runs as the command's
- * (`asTheCommand`), so what it changes is recorded as the captain's from
+ * changes as the person: each request runs as the command's
+ * (`asTheCommand`), so what it changes is recorded as the person's from
  * the command. Every argument list is checked against the published
  * contract before it is sent.
  *
- * It is never the crew's (docs/axi-commands.md, "Never the crew's"): a
+ * It is never the studio's (docs/axi-commands.md, "Never the studio's"): a
  * request from a program this app started, directly or through programs it
- * started - a crewmate's agent, its shell, a script it ran - is refused
- * whatever that shell carries, and so is one from a program a crewmate
+ * started - a helper's agent, its shell, a script it ran - is refused
+ * whatever that shell carries, and so is one from a program a helper
  * shell the app started left running in its process group, with `&` or
  * nohup, until that shell's task closes. Both are read from the system's
  * process table (`loopbackCaller`). A program that starts a group of its
@@ -53,7 +53,7 @@ import type { CaptainOpInput } from "./protocol";
  * with `reloaded`.
  */
 
-export const CREW_REFUSED = `${HEYGM_COMMAND} is for you, never for the helpers, and a program HeyGM started asked, so nothing was sent.`;
+export const STUDIO_REFUSED = `${HEYGM_COMMAND} is for you, never for the helpers, and a program HeyGM started asked, so nothing was sent.`;
 
 const CALLER_UNREAD = `HeyGM could not tell which program asked, so nothing was sent.`;
 
@@ -78,7 +78,7 @@ export function commandReaches(channel: CoreInvokeChannel): boolean {
 
 /** The pushes `watch` never prints: Secrets stay the window's alone. */
 function watchSees(channel: string): boolean {
-  return !channel.includes("secret") && channel !== "inf:browser:frame";
+  return !channel.includes("secret") && channel !== "gm:browser:frame";
 }
 
 export const COMMAND_CHANNELS: readonly CoreInvokeChannel[] =
@@ -185,11 +185,11 @@ export type CommandDoorOptions = {
   inbox: Pick<Inbox, "on" | "kept" | "door">;
   /**
    * The app's own process: a program it started, directly or not, is the
-   * crew's and refused. This process unless named.
+   * studio's and refused. This process unless named.
    */
   appPid?: number;
-  /** The crewmate shell that started a process group, while its task is open (`ShellGroups`). */
-  crewShell?: (group: number) => ShellGroup | undefined;
+  /** The helper shell that started a process group, while its task is open (`ShellGroups`). */
+  studioShell?: (group: number) => ShellGroup | undefined;
   now?: () => number;
 };
 
@@ -210,7 +210,7 @@ export class CommandDoor {
     this.on = options.inbox.on;
     this.detach = options.events.subscribe((channel, payload) => {
       if (!watchSees(channel)) return;
-      if (channel === "inf:integrations") this.on = options.inbox.on;
+      if (channel === "gm:integrations") this.on = options.inbox.on;
       // Off, a push is numbered and nothing is kept, so a cursor from before reloads.
       const { on } = this;
       this.journal.record(
@@ -225,10 +225,10 @@ export class CommandDoor {
 
   /**
    * One request the local door admitted: refused when a program this app
-   * started asked, else as the captain while the switch is on.
+   * started asked, else as the person while the switch is on.
    */
   readonly serve = (request: IncomingMessage, response: ServerResponse): void => {
-    void this.crewRefusal(request)
+    void this.studioRefusal(request)
       .catch(() => UNREAD)
       .then((refusal) => {
         const { inbox } = this.options;
@@ -237,11 +237,11 @@ export class CommandDoor {
           response,
           refusal ??
             (inbox.on
-              ? { captain: this.tool, inbox: inbox.door }
+              ? { person: this.tool, inbox: inbox.door }
               : {
                   refused: `${HEYGM_COMMAND} is off in Settings → Games and tools.`,
                   // Notes stay only while they are kept: never before the first
-                  // turn-on, nor after Delete in Data (the captain's answer on F17).
+                  // turn-on, nor after Delete in Data (the person's answer on F17).
                   help: inbox.kept
                     ? "Turn it on in Settings → Games and tools; your saved notes stay"
                     : "Turn it on in Settings → Games and tools",
@@ -251,20 +251,24 @@ export class CommandDoor {
   };
 
   /**
-   * The refusal for a request the crew made, whatever its shell carries -
-   * a program this app started, or one left in a crewmate shell's group
+   * The refusal for a request the studio made, whatever its shell carries -
+   * a program this app started, or one left in a helper shell's group
    * while its task is open - or for one whose caller the system could not
    * name. A system the app cannot read callers on leaves the launcher's own
    * check, of a task shell's key, as the only one.
    */
-  private async crewRefusal(request: IncomingMessage): Promise<Refusal | undefined> {
+  private async studioRefusal(request: IncomingMessage): Promise<Refusal | undefined> {
     const { remotePort, localPort } = request.socket;
-    const { crewShell } = this.options;
+    const { studioShell } = this.options;
     const reading = await loopbackCaller(
       { clientPort: Number(remotePort), serverPort: Number(localPort) },
-      { appPid: this.options.appPid ?? process.pid, ...(crewShell ? { shells: crewShell } : {}) },
+      {
+        appPid: this.options.appPid ?? process.pid,
+        ...(studioShell ? { shells: studioShell } : {}),
+      },
     );
-    if (reading.status === "checked") return reading.crew ? { refused: CREW_REFUSED } : undefined;
+    if (reading.status === "checked")
+      return reading.studio ? { refused: STUDIO_REFUSED } : undefined;
     return reading.status === "unreadable" ? UNREAD : undefined;
   }
 
@@ -274,18 +278,16 @@ export class CommandDoor {
     for (const wake of [...this.waiting]) wake();
   }
 
-  private readonly tool: CaptainTool = {
-    "captain.request": (input) => this.request(input),
-    "captain.channels": async (input) => this.channels(input),
-    "captain.watch": (input) => this.watch(input),
+  private readonly tool: PersonTool = {
+    "person.request": (input) => this.request(input),
+    "person.channels": async (input) => this.channels(input),
+    "person.watch": (input) => this.watch(input),
   };
 
-  private async request(
-    input: CaptainOpInput["captain.request"],
-  ): Promise<Record<string, unknown>> {
+  private async request(input: PersonOpInput["person.request"]): Promise<Record<string, unknown>> {
     const channel = String(input.channel ?? "") as CoreInvokeChannel;
     if (!Object.hasOwn(invokeContract, channel) || !CORE_INVOKE_CHANNELS.includes(channel))
-      throw new CaptainInvalid(`${channel || "That"} is not a request of the published contract`);
+      throw new PersonInvalid(`${channel || "That"} is not a request of the published contract`);
     if (!commandReaches(channel))
       throw new Error(
         invokeContract[channel].reach === "work"
@@ -295,18 +297,18 @@ export class CommandDoor {
     const args = Array.isArray(input.args) ? input.args : [];
     const { required, rows } = argumentsOf(channel);
     if (args.length < required || args.length > rows.length)
-      throw new CaptainInvalid(
+      throw new PersonInvalid(
         `${channel} takes ${required === rows.length ? required : `${required} to ${rows.length}`} argument${rows.length === 1 ? "" : "s"}, ${args.length} given`,
       );
     const parsed = invokeContract[channel].request.safeParse(args);
-    if (!parsed.success) throw new CaptainInvalid(refusalOf(parsed.error, channel, args));
+    if (!parsed.success) throw new PersonInvalid(refusalOf(parsed.error, channel, args));
     const value = await asTheCommand(() =>
-      this.options.dispatch(channel, parsed.data, { kind: "captain" }),
+      this.options.dispatch(channel, parsed.data, { kind: "person" }),
     );
     return { value: value as unknown };
   }
 
-  private channels(input: CaptainOpInput["captain.channels"]): Record<string, unknown> {
+  private channels(input: PersonOpInput["person.channels"]): Record<string, unknown> {
     if (input.channel === undefined) {
       return {
         channels: COMMAND_CHANNELS.map((channel) => ({
@@ -318,14 +320,14 @@ export class CommandDoor {
     }
     const channel = input.channel as CoreInvokeChannel;
     if (!COMMAND_CHANNELS.includes(channel))
-      throw new CaptainInvalid(
+      throw new PersonInvalid(
         `${input.channel} is not a request ${HEYGM_COMMAND} reaches; list them with \`${HEYGM_COMMAND} api list\``,
       );
     const { required, rows } = argumentsOf(channel);
     return { channel, effect: invokeContract[channel].effect, required, args: rows };
   }
 
-  private async watch(input: CaptainOpInput["captain.watch"]): Promise<Record<string, unknown>> {
+  private async watch(input: PersonOpInput["person.watch"]): Promise<Record<string, unknown>> {
     const { journal } = this;
     const wanted = input.channels && input.channels.length > 0 ? new Set(input.channels) : null;
     const matches = (entry: JournalEntry) => !wanted || wanted.has(entry.channel);
@@ -423,7 +425,7 @@ export function openCommandDoor(
         dispatch: core.dispatch,
         events: core.events,
         inbox: core.services.integrationInbox,
-        ...(groups ? { crewShell: (group: number) => groups.of(group) } : {}),
+        ...(groups ? { studioShell: (group: number) => groups.of(group) } : {}),
         ...options,
       })
     : undefined;

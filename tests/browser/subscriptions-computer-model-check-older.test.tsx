@@ -15,10 +15,10 @@ test("a computer whose app predates the check shows the item dim, saying to upda
   await expect.element(item).toHaveAttribute("aria-disabled", "true");
   await userEvent.keyboard("{Escape}");
 
-  const read = bridge.requests("inf:devices:sign-ins").length;
-  bridge.push("inf:keyboard:command", { command: "models.check" });
+  const read = bridge.requests("gm:devices:sign-ins").length;
+  bridge.push("gm:keyboard:command", { command: "models.check" });
   // The command reads the computers' rows once and sends any check in the same pass.
-  await expect.poll(() => bridge.requests("inf:devices:sign-ins").length).toBeGreaterThan(read);
+  await expect.poll(() => bridge.requests("gm:devices:sign-ins").length).toBeGreaterThan(read);
   await new Promise((resolve) => setTimeout(resolve, 0));
   expect(sentTo(bridge)).toEqual([]);
 });

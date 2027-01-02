@@ -1,9 +1,9 @@
 import type { Scenario } from "../mockProvider";
 
 /**
- * What changed since the captain looked (the accepted FI3-472 plan): the
- * Firstmate puts one card up and revises it under the same id, one version
- * per captain turn - "show the change marks at version 3". Its cards redraw
+ * What changed since the person looked (the accepted earlier task plan): the
+ * GM puts one card up and revises it under the same id, one version
+ * per person turn - "show the change marks at version 3". Its cards redraw
  * at once, so each turn is one revision on the stage.
  */
 export const CHANGE_MARKS_PROMPT_MARKER = "show the change marks at version ";
@@ -43,7 +43,7 @@ const CHANGE_MARKS_V2 =
 
 const CHANGE_MARKS_QUESTION =
   `<fieldset><legend>${CHANGE_MARKS_SIGNS[3]}</legend>` +
-  '<label><input type="radio" name="route" value="clock" checked> Mock the clock</label><label><input type="radio" name="route" value="queue"> Await the queue</label><label><input type="radio" name="route" value="other" data-inf-write-in> Something else</label></fieldset>';
+  '<label><input type="radio" name="route" value="clock" checked> Mock the clock</label><label><input type="radio" name="route" value="queue"> Await the queue</label><label><input type="radio" name="route" value="other" data-gm-write-in> Something else</label></fieldset>';
 
 const CHANGE_MARKS_PLAYABLE_FIGURE =
   `<figure aria-label="${CHANGE_MARKS_PLAYABLE_NAME}">` +
@@ -100,8 +100,8 @@ export const CHANGE_MARKS_VERSIONS: Record<number, string> = {
 
 export const changeMarkVersions: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream) return undefined;
     if (!hasToolResults && latestUserTail.includes(CHANGE_MARKS_PROMPT_MARKER)) {
       const version = Number(
         latestUserTail.match(new RegExp(`${CHANGE_MARKS_PROMPT_MARKER}(\\d)`))?.[1],

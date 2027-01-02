@@ -2,20 +2,20 @@ import { type BrowserRules, NO_BROWSER_RULES } from "@shared/browserRules";
 import { listsPrivateSite } from "@shared/privateSites";
 import { describe, expect, it } from "vitest";
 import {
-  captainAddress,
-  captainHttp,
   checkOpenable,
   decidePageRequest,
   decideRequest,
   isLoopbackHost,
   originKey,
   pageBlock,
+  personAddress,
+  personHttp,
 } from "./destinations";
 
 /**
- * Where a task browser may go: the crewmate opens public websites over
+ * Where a task browser may go: the helper opens public websites over
  * https and pages a project serves on this Mac, and a page reaches public
- * websites over https and the local pages the crewmate opened.
+ * websites over https and the local pages the helper opened.
  */
 
 function registered(...urls: string[]): Set<string> {
@@ -88,7 +88,7 @@ describe("the task browser's destinations", () => {
     expect(checkOpenable("not an address").ok).toBe(false);
   });
 
-  it("lets a page reach the origins the crewmate opened, live reload included", () => {
+  it("lets a page reach the origins the helper opened, live reload included", () => {
     const origins = registered("http://localhost:5173/");
     expect(decideRequest("http://localhost:5173/src/main.tsx", origins)).toEqual({ allowed: true });
     expect(decideRequest("ws://localhost:5173/?token=1", origins)).toEqual({ allowed: true });
@@ -152,8 +152,8 @@ describe("the task browser's destinations", () => {
       kind: "scheme",
     });
   });
-  // INF-3116, answers 4 and 5: a private site the captain listed opens over
-  // https or http, from the crewmate's own open and from any page.
+  // Answers 4 and 5: a private site the person listed opens over
+  // https or http, from the helper's own open and from any page.
   it("opens a listed private site over https or http, from any page, never by its address", () => {
     const listed = (host: string): boolean => listsPrivateSite([".corp.example"], host);
     expect(checkOpenable("http://wiki.corp.example/start", listed)).toMatchObject({ ok: true });
@@ -179,7 +179,7 @@ describe("the task browser's destinations", () => {
       kind: "private",
     });
   });
-  // INF-5578's finding 2, then the captain's "yeah we should do that" to
+  // Then the person's "yeah we should do that" to
   // letting a page's own move open a local address while a website's hidden
   // requests to the computer stay refused.
   it("lets a sign-in's return reach a program on this Mac, and only that page reach it again", () => {
@@ -231,15 +231,15 @@ describe("the task browser's destinations", () => {
 });
 
 /**
- * What the captain types in the task browser's address field while holding
- * the page (docs/task-browser.md, "Typing an address"). The captain chose a
+ * What the person types in the task browser's address field while holding
+ * the page (docs/task-browser.md, "Typing an address"). The person chose a
  * browser's address bar, "words that are not an address: a line saying to
  * type a web address" with no search, and "like Chrome" for plain http, which
  * this part meets by trying a public http address over https.
  */
-describe("the captain's typed address", () => {
+describe("the person's typed address", () => {
   const opened = (typed: string, listed?: (host: string) => boolean) => {
-    const read = captainAddress(typed, listed);
+    const read = personAddress(typed, listed);
     return read.ok ? read.url.href : read;
   };
 
@@ -251,7 +251,7 @@ describe("the captain's typed address", () => {
     expect(opened("localhost:5173/sign-in")).toBe("http://localhost:5173/sign-in");
     expect(opened("127.0.0.1:8080")).toBe("http://127.0.0.1:8080/");
     expect(opened("[::1]:3000/")).toBe("http://[::1]:3000/");
-    expect(captainAddress("localhost:5173")).toMatchObject({ origin: "http://localhost:5173" });
+    expect(personAddress("localhost:5173")).toMatchObject({ origin: "http://localhost:5173" });
   });
 
   it("keeps a written https address and tries a public http one over https", () => {
@@ -263,7 +263,7 @@ describe("the captain's typed address", () => {
     expect(opened("http://localhost:5173/")).toBe("http://localhost:5173/");
   });
 
-  it("keeps plain http for a private site the captain listed", () => {
+  it("keeps plain http for a private site the person listed", () => {
     const listed = (host: string): boolean => listsPrivateSite([".corp.example", "intranet"], host);
     expect(opened("http://wiki.corp.example/start", listed)).toBe("http://wiki.corp.example/start");
     expect(opened("intranet/home", listed)).toBe("https://intranet/home");
@@ -279,22 +279,22 @@ describe("the captain's typed address", () => {
       "file:///etc/hosts",
       "javascript:alert(1)",
     ]) {
-      expect(captainAddress(typed), typed).toEqual({ ok: false, kind: "words" });
+      expect(personAddress(typed), typed).toEqual({ ok: false, kind: "words" });
     }
   });
 
   it("refuses a private network address or a listener by naming its host alone", () => {
-    expect(captainAddress("192.168.1.5/router")).toEqual({
+    expect(personAddress("192.168.1.5/router")).toEqual({
       ok: false,
       kind: "private",
       host: "192.168.1.5",
     });
-    expect(captainAddress("https://169.254.169.254/latest")).toEqual({
+    expect(personAddress("https://169.254.169.254/latest")).toEqual({
       ok: false,
       kind: "private",
       host: "169.254.169.254",
     });
-    expect(captainAddress("http://0.0.0.0:8000/")).toEqual({
+    expect(personAddress("http://0.0.0.0:8000/")).toEqual({
       ok: false,
       kind: "listener",
       host: "0.0.0.0",
@@ -303,24 +303,24 @@ describe("the captain's typed address", () => {
 });
 
 /**
- * Intent: the captain's approved plan for Open over http (INF-8676, part 2,
+ * Intent: the person's approved plan for Open over http (part 2,
  * "Like Chrome: https first, then your click opens a plain-http site").
  */
 describe('Open over http (docs/task-browser.md, "Open over http")', () => {
   it("marks a public site the reading sent to https, and only that", () => {
-    expect(captainAddress("example.com")).toMatchObject({ ok: true, upgraded: true });
-    expect(captainAddress("http://example.com/verify")).toMatchObject({ ok: true, upgraded: true });
-    expect(captainAddress("93.184.215.14")).toMatchObject({ ok: true, upgraded: true });
+    expect(personAddress("example.com")).toMatchObject({ ok: true, upgraded: true });
+    expect(personAddress("http://example.com/verify")).toMatchObject({ ok: true, upgraded: true });
+    expect(personAddress("93.184.215.14")).toMatchObject({ ok: true, upgraded: true });
     for (const typed of ["https://example.com/", "localhost:5173", "http://127.0.0.1:8080/"]) {
-      expect(captainAddress(typed), typed).not.toHaveProperty("upgraded");
+      expect(personAddress(typed), typed).not.toHaveProperty("upgraded");
     }
     const listed = (host: string): boolean => listsPrivateSite(["intranet"], host);
-    expect(captainAddress("intranet/home", listed)).not.toHaveProperty("upgraded");
+    expect(personAddress("intranet/home", listed)).not.toHaveProperty("upgraded");
   });
 
   it("reads the click's address back to http and names the origin it allows", () => {
     const read = (typed: string, listed?: (host: string) => boolean) => {
-      const http = captainHttp(typed, listed);
+      const http = personHttp(typed, listed);
       return http.ok ? { url: http.url.href, origin: http.origin, reach: http.reach } : http;
     };
     expect(read("neverssl.com/online?x=1")).toEqual({
@@ -353,17 +353,17 @@ describe('Open over http (docs/task-browser.md, "Open over http")', () => {
   });
 
   it("never allows an address on a private network, nor words", () => {
-    expect(captainHttp("http://192.168.1.1/")).toEqual({
+    expect(personHttp("http://192.168.1.1/")).toEqual({
       ok: false,
       kind: "private",
       host: "192.168.1.1",
     });
-    expect(captainHttp("http://169.254.169.254/latest")).toEqual({
+    expect(personHttp("http://169.254.169.254/latest")).toEqual({
       ok: false,
       kind: "private",
       host: "169.254.169.254",
     });
-    expect(captainHttp("my sign in link")).toEqual({ ok: false, kind: "words" });
+    expect(personHttp("my sign in link")).toEqual({ ok: false, kind: "words" });
   });
 
   it("lets a page move to an allowed origin and that page load its own parts, nothing else", () => {
@@ -479,20 +479,20 @@ describe('Open over http (docs/task-browser.md, "Open over http")', () => {
 });
 
 /**
- * Intent: the approved plan's part "browser-native rules" and the captain's
- * answer "pages-only": the organization's lists refuse a crewmate's open, the
- * captain's typed address and a page's or frame's own load, naming the
+ * Intent: the approved plan's part "browser-native rules" and the person's
+ * answer "pages-only": the organization's lists refuse a helper's open, the
+ * person's typed address and a page's or frame's own load, naming the
  * organization; a picture or script a page loads from a blocked address
  * still loads, as Chrome's own URLBlocklist leaves it; a site two header
  * rules give different values is refused for every request; and with Open
- * over http removed, the captain's http address for a public website is
+ * over http removed, the person's http address for a public website is
  * refused.
  */
 describe("an organization's rules (docs/task-browser.md, \"An organization's rules\")", () => {
   const rules = (over: Partial<BrowserRules>): BrowserRules => ({ ...NO_BROWSER_RULES, ...over });
   const blocked = rules({ blocked: ["example.com/admin"] });
 
-  it("refuses a crewmate's open of a blocked address, naming the organization and the key", () => {
+  it("refuses a helper's open of a blocked address, naming the organization and the key", () => {
     const refused = checkOpenable("https://example.com/admin/users", undefined, blocked);
     expect(refused).toMatchObject({ ok: false, kind: "policy" });
     expect(!refused.ok && refused.reason).toContain("Your organization blocks");
@@ -514,8 +514,8 @@ describe("an organization's rules (docs/task-browser.md, \"An organization's rul
     expect(checkOpenable("https://docs.example.com/", undefined, both)).toMatchObject({ ok: true });
   });
 
-  it("refuses the captain's typed address by its host alone", () => {
-    expect(captainAddress("example.com/admin?code=secret", undefined, blocked)).toEqual({
+  it("refuses the person's typed address by its host alone", () => {
+    expect(personAddress("example.com/admin?code=secret", undefined, blocked)).toEqual({
       ok: false,
       kind: "policy",
       host: "example.com",
@@ -578,13 +578,13 @@ describe("an organization's rules (docs/task-browser.md, \"An organization's rul
 
   it("with Open over http removed, refuses a public website over http and nothing else", () => {
     const locked = rules({ httpLocked: true });
-    expect(captainHttp("neverssl.com", undefined, locked)).toEqual({
+    expect(personHttp("neverssl.com", undefined, locked)).toEqual({
       ok: false,
       kind: "http-locked",
       host: "neverssl.com",
     });
-    expect(captainHttp("localhost:5173", undefined, locked)).toMatchObject({ ok: true });
+    expect(personHttp("localhost:5173", undefined, locked)).toMatchObject({ ok: true });
     const listed = (host: string): boolean => listsPrivateSite([".corp.example"], host);
-    expect(captainHttp("wiki.corp.example", listed, locked)).toMatchObject({ ok: true });
+    expect(personHttp("wiki.corp.example", listed, locked)).toMatchObject({ ok: true });
   });
 });

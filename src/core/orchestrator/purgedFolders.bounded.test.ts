@@ -1,18 +1,18 @@
 /**
- * The ask (INF-15303): the retention purge, Settings' Purge task data,
- * finishes every task even while a crewmate's session still writes into
+ * The ask: the retention purge, Settings' Purge task data,
+ * finishes every task even while a helper's session still writes into
  * its task's folder as the purge removes it. A session the purge lets go
- * of writes its record's last copy into `crewmates/<task>/sessions/` as it
+ * of writes its record's last copy into `helpers/<task>/sessions/` as it
  * closes (`ClaudeRollingSession.retire`); a removal under that write failed
  * with ENOTEMPTY and stopped the purge, or the write made the folder again.
  *
- * A bounded check: every way two crewmates' sessions can close against the
+ * A bounded check: every way two helpers' sessions can close against the
  * purge's wait - as the purge lets them go, during its wait, after it, or
- * never, as a Pi run held in a callback - run through a real CrewSupervisor
- * (tests/helpers/crewHarness.ts) whose closing sessions write through the
+ * never, as a Pi run held in a callback - run through a real StudioSupervisor
+ * (tests/helpers/studioHarness.ts) whose closing sessions write through the
  * real record store and copy thread into the real scratch folders.
  *
- * The follow-up ask (INF-15353): a folder such a session wrote into after
+ * The follow-up ask: a folder such a session wrote into after
  * the purge's removal, still closing when the app quit, goes at the next
  * start. The second check runs every one of those ways against each moment
  * the app can quit at, then starts again over the same database and folders.
@@ -21,25 +21,25 @@
 import { appendFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import {
-  type FakeCrewmate,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
-  intentOf,
-  setup,
-  tick,
-} from "../../../tests/helpers/crewHarness";
 import { deferred } from "../../../tests/helpers/deferred";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { stopPoints } from "../../../tests/helpers/stopPoints";
-import { crewmateSessionsDir } from "../paths";
+import {
+  type FakeHelper,
+  fakeHelper,
+  fakeStudioTimersEachTest,
+  intentOf,
+  setup,
+  tick,
+} from "../../../tests/helpers/studioHarness";
+import { helperSessionsDir } from "../paths";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
 import { SettingsStore } from "../storage/settingsStore";
 import { TaskService } from "../tasks/taskService";
-import { PURGE_SETTLE_MS } from "./crewRuntime";
 import { PurgedFolderHolds, removeLeftPurgedFolders } from "./purgedFolders";
+import { PURGE_SETTLE_MS } from "./studioRuntime";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const CLOSES = [
   "as the purge lets it go",
@@ -51,7 +51,7 @@ type Close = (typeof CLOSES)[number];
 
 const line = (entry: object) => `${JSON.stringify(entry)}\n`;
 
-type ClosingCrewmate = FakeCrewmate & {
+type ClosingHelper = FakeHelper & {
   readonly close: Close;
   /** Points the session at its task's record folder and writes the record so far. */
   record: (dir: string) => Promise<void>;
@@ -63,12 +63,12 @@ type ClosingCrewmate = FakeCrewmate & {
 };
 
 /**
- * A crewmate whose session, once let go of, brings its record up to the
+ * A helper whose session, once let go of, brings its record up to the
  * client's transcript - the turn the purge cut added a line - and only then
  * closes, as a Claude session's retirement does.
  */
-function closingCrewmate(close: Close, sessionId: string): ClosingCrewmate {
-  const crewmate = fakeCrewmate({ sessionId });
+function closingHelper(close: Close, sessionId: string): ClosingHelper {
+  const helper = fakeHelper({ sessionId });
   const client = join(scratchDir("heygm-purge-client-"), "projects", "-work");
   mkdirSync(client, { recursive: true });
   const transcript = join(client, `${sessionId}.jsonl`);
@@ -85,7 +85,7 @@ function closingCrewmate(close: Close, sessionId: string): ClosingCrewmate {
     await writeAgain();
     closed.resolve();
   };
-  return Object.assign(crewmate, {
+  return Object.assign(helper, {
     close,
     writeAgain,
     record: async (dir: string) => {
@@ -108,27 +108,27 @@ function closingCrewmate(close: Close, sessionId: string): ClosingCrewmate {
 
 const cases = CLOSES.flatMap((first) => CLOSES.map((second) => [first, second] as const));
 
-describe("the retention purge against crewmates still writing as it runs", () => {
+describe("the retention purge against helpers still writing as it runs", () => {
   it.each(cases)(
     "leaves no task folder when one session closes %s and the other %s",
     async (a, b) => {
-      const first = closingCrewmate(a, "11111111-2222-4333-8444-555555555555");
-      const second = closingCrewmate(b, "66666666-7777-4888-8999-000000000000");
-      const { supervisor, tasks, paths } = setup(first, { crewmates: [second] });
+      const first = closingHelper(a, "11111111-2222-4333-8444-555555555555");
+      const second = closingHelper(b, "66666666-7777-4888-8999-000000000000");
+      const { supervisor, tasks, paths } = setup(first, { helpers: [second] });
       const folders: string[] = [];
-      for (const [crewmate, title] of [
+      for (const [helper, title] of [
         [first, "Count the rivets"],
         [second, "Count the bolts"],
       ] as const) {
         const { taskId } = await supervisor.intake.commission({ title, intent: intentOf(title) });
         await tick();
-        await crewmate.record(crewmateSessionsDir(paths, taskId));
-        folders.push(join(paths.crewmatesDir, taskId));
+        await helper.record(helperSessionsDir(paths, taskId));
+        folders.push(join(paths.helpersDir, taskId));
       }
       expect(folders.every((folder) => existsSync(folder))).toBe(true);
-      const crewmates = [first, second];
-      const late = crewmates.filter(
-        (crewmate) => crewmate.close === "after the purge's wait" || crewmate.close === "never",
+      const helpers = [first, second];
+      const late = helpers.filter(
+        (helper) => helper.close === "after the purge's wait" || helper.close === "never",
       );
 
       let answer: Awaited<ReturnType<typeof supervisor.purgeAllTasks>> | undefined;
@@ -138,10 +138,10 @@ describe("the retention purge against crewmates still writing as it runs", () =>
       // The fake clock stands still until the bound below, which it then
       // measures from the purge's own start.
       await vi.advanceTimersByTimeAsync(0);
-      for (const crewmate of crewmates)
-        if (crewmate.close === "during the purge's wait") await crewmate.lastCopy();
+      for (const helper of helpers)
+        if (helper.close === "during the purge's wait") await helper.lastCopy();
       await Promise.all(
-        crewmates.filter((crewmate) => !late.includes(crewmate)).map((crewmate) => crewmate.gone),
+        helpers.filter((helper) => !late.includes(helper)).map((helper) => helper.gone),
       );
 
       if (late.length > 0) {
@@ -160,8 +160,8 @@ describe("the retention purge against crewmates still writing as it runs", () =>
         expect(left()).toEqual([]);
       });
       // A session still closing writes its last copy after that, making its folder again.
-      for (const crewmate of late)
-        if (crewmate.close === "after the purge's wait") await crewmate.lastCopy();
+      for (const helper of late)
+        if (helper.close === "after the purge's wait") await helper.lastCopy();
       await vi.waitFor(() => {
         expect(left()).toEqual([]);
       });
@@ -198,27 +198,27 @@ describe("the next start after a quit that cut the retention purge's sessions sh
   it.each(restartCases)(
     "leaves no purged task's folder after a quit %s, with one session closing %s and the other %s",
     async (quit: Quit, a, b) => {
-      const first = closingCrewmate(a, "11111111-2222-4333-8444-555555555555");
-      const second = closingCrewmate(b, "66666666-7777-4888-8999-000000000000");
+      const first = closingHelper(a, "11111111-2222-4333-8444-555555555555");
+      const second = closingHelper(b, "66666666-7777-4888-8999-000000000000");
       const { supervisor, paths, db } = setup(first, {
-        crewmates: [second],
+        helpers: [second],
         purgedFolders: (harnessDb) => new PurgedFolderHolds(new SettingsStore(harnessDb)),
       });
-      const crewmates = [first, second];
+      const helpers = [first, second];
       const folders: string[] = [];
-      for (const [crewmate, title] of [
+      for (const [helper, title] of [
         [first, "Count the rivets"],
         [second, "Count the bolts"],
       ] as const) {
         const { taskId } = await supervisor.intake.commission({ title, intent: intentOf(title) });
         await tick();
-        await crewmate.record(crewmateSessionsDir(paths, taskId));
-        folders.push(join(paths.crewmatesDir, taskId));
+        await helper.record(helperSessionsDir(paths, taskId));
+        folders.push(join(paths.helpersDir, taskId));
       }
       const left = () => folders.filter((folder) => existsSync(folder));
       const foldersOf = (wanted: (close: Close) => boolean) =>
-        folders.filter((_, at) => wanted(crewmates[at]?.close ?? "never"));
-      const late = crewmates.filter((crewmate) => isLate(crewmate.close));
+        folders.filter((_, at) => wanted(helpers[at]?.close ?? "never"));
+      const late = helpers.filter((helper) => isLate(helper.close));
 
       let answered = false;
       const purging = supervisor.purgeAllTasks().then(() => {
@@ -231,20 +231,20 @@ describe("the next start after a quit that cut the retention purge's sessions sh
         expect(answered).toBe(false);
         expect(left()).toEqual(folders);
       } else {
-        for (const crewmate of crewmates)
-          if (crewmate.close === "during the purge's wait") await crewmate.lastCopy();
+        for (const helper of helpers)
+          if (helper.close === "during the purge's wait") await helper.lastCopy();
         if (late.length > 0) await vi.advanceTimersByTimeAsync(PURGE_SETTLE_MS);
         await purging;
         await vi.waitFor(() => {
           expect(left()).toEqual([]);
         });
         if (quit === "after a late session writes again") {
-          for (const crewmate of late) await crewmate.writeAgain();
+          for (const helper of late) await helper.writeAgain();
           expect(left()).toEqual(foldersOf(isLate));
         }
         if (quit === "once every closing session has closed") {
-          for (const crewmate of late)
-            await (crewmate.close === "never" ? crewmate.writeAgain() : crewmate.lastCopy());
+          for (const helper of late)
+            await (helper.close === "never" ? helper.writeAgain() : helper.lastCopy());
           // A session that closed has its folder removed again in the run;
           // one that never closes keeps what it wrote.
           await vi.waitFor(() => {
@@ -258,7 +258,7 @@ describe("the next start after a quit that cut the retention purge's sessions sh
       const restarted = new TaskService({ db });
       const holds = new PurgedFolderHolds(new SettingsStore(db));
       await removeLeftPurgedFolders(
-        paths.crewmatesDir,
+        paths.helpersDir,
         holds,
         (taskId) => restarted.get(taskId) !== undefined,
       );

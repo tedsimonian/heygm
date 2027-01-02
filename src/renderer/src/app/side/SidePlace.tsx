@@ -132,7 +132,7 @@ export function SidePlace({
     <button
       key={id}
       type="button"
-      className="fm-side-tab"
+      className="gm-side-tab"
       data-side-tab={id}
       aria-pressed={shown.includes(id)}
       onClick={() => openSide(id)}
@@ -147,7 +147,7 @@ export function SidePlace({
       aria-label={m.shellSidePanels()}
       inert={away || tucked}
     >
-      <div className="fm-side-tabs">
+      <div className="gm-side-tabs">
         {tabButton(CHAT, m.shellSideChat())}
         {main.map((panel) => tabButton(panel.id, panel.title))}
         {extra && tabButton(extra.id, extra.title)}
@@ -197,7 +197,7 @@ export function SidePlace({
             second={panel.id === second}
           />
         ))}
-      <div className="fm-side-foot">
+      <div className="gm-side-foot">
         <Button
           variant="ghost"
           size="sm"
@@ -245,7 +245,7 @@ function PlacedPanel({
         placed={second ? "second" : "first"}
       />
       {shown && empty && (
-        <p className="fm-side-empty" data-second={second ? "" : undefined}>
+        <p className="gm-side-empty" data-second={second ? "" : undefined}>
           {m.shellSideEmpty({ title: panel.title })}
         </p>
       )}
@@ -258,7 +258,7 @@ function SideChat() {
   const entry = useSide((side) => side.entry);
   const tucked = useTucked();
   const answers = useShellStore((s) => s.lastTurnReplySeq);
-  const busy = useShellStore((s) => s.firstmateBusy);
+  const busy = useShellStore((s) => s.gmBusy);
   const writing = useShellStore(
     (s) =>
       s.inputText !== "" ||
@@ -272,7 +272,7 @@ function SideChat() {
   }, [answers, tucked]);
   return (
     <section
-      className="fm-side-chat"
+      className="gm-side-chat"
       data-side-chat=""
       // One of the window's parts F6 moves between (../regions.ts).
       data-window-region="main-message"
@@ -280,7 +280,7 @@ function SideChat() {
     >
       <ConversationCard entry={entry} width="100%" bare />
       {!writing && !busy && (
-        <div className="fm-side-starts">
+        <div className="gm-side-starts">
           {STARTS.map(({ words, draft }) => (
             <Button
               key={words()}
@@ -293,7 +293,7 @@ function SideChat() {
           ))}
         </div>
       )}
-      <div ref={foot} className="fm-side-box" />
+      <div ref={foot} className="gm-side-box" />
     </section>
   );
 }

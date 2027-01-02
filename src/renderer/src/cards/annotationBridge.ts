@@ -132,7 +132,7 @@ export function removeNote(cardId: string, note: CardNote): void {
 }
 
 /**
- * A press outside the open note editor closes it and keeps its words (INF-3786):
+ * A press outside the open note editor closes it and keeps its words:
  * a note with words, or one already queued, is queued; an empty new note is dropped.
  * A comment past its limit, which only dictation writes, stays open to trim
  * and answers false.
@@ -152,7 +152,7 @@ export function settleAnnotation(): boolean {
 let queuedByPress = false;
 
 /**
- * The press that closes an open note editor only queues its note (INF-3786): a card button it
+ * The press that closes an open note editor only queues its note: a card button it
  * lands on asks this and sends nothing, so the note waits in the field with the rest.
  */
 export function pressQueuedNote(): boolean {
@@ -235,7 +235,7 @@ export type OpenMarked = (
   mark: PictureMark,
 ) => boolean;
 
-/** Bind only card bodies, never panels; no captain words are sent down to the frame. */
+/** Bind only card bodies, never panels; no person words are sent down to the frame. */
 export function useAnnotationBridge(
   cardId: string | undefined,
   body: string,
@@ -295,7 +295,7 @@ export function useAnnotationBridge(
         const card = useShellStore.getState().cards.find((each) => each.id === cardId);
         if (start === undefined || (card && !cutsCard(card, latest.current.body))) return false;
         const { html } = cardBodyMarkup(latest.current.body);
-        return cutBody(html)?.rest.includes(`data-inf-target="${start}"`) === true;
+        return cutBody(html)?.rest.includes(`data-gm-target="${start}"`) === true;
       },
       focusWords: () => {
         if (!startCardCursorAtWordsEnd(frame.current)) frame.current?.focus();
@@ -365,7 +365,7 @@ export function useAnnotationBridge(
             const s = useShellStore.getState();
             if (s.annotationPick?.cardId === cardId && sameNote(s.annotationPick.note, note)) {
               document
-                .querySelector<HTMLTextAreaElement>(".inf-annotation-popover textarea")
+                .querySelector<HTMLTextAreaElement>(".gm-annotation-popover textarea")
                 ?.focus();
               return;
             }

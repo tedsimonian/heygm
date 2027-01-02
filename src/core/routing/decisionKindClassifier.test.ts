@@ -1,6 +1,6 @@
 import type { CutOff } from "@shared/authFailure";
 import { DEFAULT_DECISIONS, type DecisionsSettings } from "@shared/decisions";
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import type { ModelsCatalogView } from "@shared/quota";
 import { CLASSIFIABLE_KINDS, KINDS_BY_DELIVERABLE, type WorkKind } from "@shared/routingPolicy";
 import { describe, expect, it, vi } from "vitest";
@@ -62,7 +62,7 @@ function stubSession(
   options: {
     /** Stays open until abort(); `deaf` stays open even then, like a client that stopped answering. */
     hang?: boolean | "deaf";
-    usage?: FmUsage;
+    usage?: GmUsage;
   } = {},
 ): { session: ModelSession; prompts: string[]; disposed: () => number } {
   const prompts: string[] = [];
@@ -90,7 +90,7 @@ function stubSession(
           ? [
               {
                 type: "turn_failed" as const,
-                taskId: "firstmate",
+                taskId: "gm",
                 error: "provider down",
                 ...(reply.cutOff ? { cutOff: reply.cutOff } : {}),
               },
@@ -98,7 +98,7 @@ function stubSession(
           : []),
         {
           type: "turn_end",
-          taskId: "firstmate",
+          taskId: "gm",
           ...(options.usage ? { usage: options.usage } : {}),
         },
         { type: "turn_closed", ...(reply.text ? { text: reply.text } : {}) },
@@ -142,7 +142,7 @@ function classifierWith(
   } = {},
 ): DecisionKindClassifier {
   const adapted = new AdaptedDecisionModel({
-    homeDir: "/tmp/fm-home",
+    homeDir: "/tmp/gm-home",
     availableModels: () => [
       { provider: "xai", id: "grok-strong", slot: "high" },
       { provider: "xai", id: "grok-cheap", slot: "low" },
@@ -189,7 +189,7 @@ describe("the kind question", () => {
     }
     // The eight kinds are the closed option set, split between the two
     // branches with none in both; `unclear` is the abstention and is
-    // deliberately not one of them (INF-1430 piece 1).
+    // deliberately not one of them.
     const answer = Object.keys(KIND_QUESTIONS.answer.criteria);
     const change = Object.keys(KIND_QUESTIONS.change.criteria);
     expect(answer).toEqual([...KINDS_BY_DELIVERABLE.answer]);
@@ -203,7 +203,7 @@ describe("the kind question", () => {
     const work = {
       ...INPUT,
       constraints: "minimal-diff",
-      repoName: "firstmate-3000",
+      repoName: "gm-3000",
       delivery: "direct-pr",
     };
     const state = kindState(work);
@@ -212,7 +212,7 @@ describe("the kind question", () => {
       goal: "Update the linter to the current minor and fix the two new warnings.",
       user_words: "can you bump the linter please",
       how_to_work: "minimal-diff",
-      repository: "firstmate-3000 (direct-pr)",
+      repository: "gm-3000 (direct-pr)",
       basis: null,
     });
     expect(state.adapterText).toBe(buildClassifierPrompt(work));
@@ -224,12 +224,12 @@ describe("buildClassifierPrompt", () => {
     const prompt = buildClassifierPrompt({
       ...INPUT,
       constraints: "minimal-diff",
-      repoName: "firstmate-3000",
+      repoName: "gm-3000",
       delivery: "direct-pr",
     });
     expect(prompt).toContain("Bump the linter");
     expect(prompt).toContain("can you bump the linter please");
-    expect(prompt).toContain("firstmate-3000 (direct-pr)");
+    expect(prompt).toContain("gm-3000 (direct-pr)");
     expect(prompt).toContain("minimal-diff");
     expect(prompt).not.toMatch(/premium|high|medium|low|tier|model/i);
   });
@@ -321,7 +321,7 @@ describe("DecisionKindClassifier over the adapter", () => {
     );
   });
 
-  // INF-1430 piece 1: the classifier picks only within the branch the host
+  // The classifier picks only within the branch the host
   // derived, so an answer never routes as a change kind or the reverse.
   it("offers only the answer branch's kinds for an answer, and never sorts it into a change kind", async () => {
     const offered = stubSession("fix");

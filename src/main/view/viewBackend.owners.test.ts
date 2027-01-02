@@ -112,10 +112,10 @@ const MB = 1024 * 1024;
 
 // docs/view.md, "What this app is": the pictures and project fonts it has shown are kept in
 // memory for the run, up to 64 MB, by their name.
-it("asks the first mate's computer once for a picture and a project font it keeps, and each time for a recording's or a code library's piece", async () => {
+it("asks the GM's computer once for a picture and a project font it keeps, and each time for a recording's or a code library's piece", async () => {
   const bytes = Buffer.from([137, 80, 78, 71]);
   const { view, asked } = windowOfPro((channel) =>
-    channel === "inf:cards:media" || channel === "inf:cards:library"
+    channel === "gm:cards:media" || channel === "gm:cards:library"
       ? { data: bytes.toString("base64"), size: 9_000_000 }
       : { contentType: "image/png", data: bytes.toString("base64") },
   );
@@ -128,12 +128,12 @@ it("asks the first mate's computer once for a picture and a project font it keep
     expect({ ...code, data: Buffer.from(code.data) }).toEqual({ data: bytes, size: 9_000_000 });
   }
   expect(asked).toEqual([
-    { channel: "inf:cards:picture", args: ["report.png"] },
-    { channel: "inf:cards:typeface", args: ["brand.woff2"] },
-    { channel: "inf:cards:media", args: ["demo.mp4", 4_000_000, 4] },
-    { channel: "inf:cards:library", args: ["tracker.js", 1_048_576, 4] },
-    { channel: "inf:cards:media", args: ["demo.mp4", 4_000_000, 4] },
-    { channel: "inf:cards:library", args: ["tracker.js", 1_048_576, 4] },
+    { channel: "gm:cards:picture", args: ["report.png"] },
+    { channel: "gm:cards:typeface", args: ["brand.woff2"] },
+    { channel: "gm:cards:media", args: ["demo.mp4", 4_000_000, 4] },
+    { channel: "gm:cards:library", args: ["tracker.js", 1_048_576, 4] },
+    { channel: "gm:cards:media", args: ["demo.mp4", 4_000_000, 4] },
+    { channel: "gm:cards:library", args: ["tracker.js", 1_048_576, 4] },
   ]);
 });
 
@@ -158,9 +158,9 @@ it("lets the oldest pictures go past 64 MB, and keeps none that is larger", asyn
   expect(await askedAgain("first.png")).toBe(true);
 });
 
-// docs/view.md, "Several first mates": a link going to the background lets go of the pictures it
-// kept, and only the shown first mate's pages open here.
-it("lets its pictures go and opens no page while the window shows another first mate", async () => {
+// docs/view.md, "Several GMs": a link going to the background lets go of the pictures it
+// kept, and only the shown GM's pages open here.
+it("lets its pictures go and opens no page while the window shows another GM", async () => {
   const { view, asked, opened, push, signInReturn } = windowOfPro(() => ({
     contentType: "image/png",
     data: "iVBORw==",
@@ -168,26 +168,26 @@ it("lets its pictures go and opens no page while the window shows another first 
   const port = await claimedPort();
   await view.pictures.picture("report.png");
   view.showing(false);
-  push("inf:app:open-page", { url: "https://auth.openai.com/oauth/authorize?client_id=app" });
-  push("inf:app:sign-in-page", { url: "https://accounts.google.com/o", id: "return-1", port });
+  push("gm:app:open-page", { url: "https://auth.openai.com/oauth/authorize?client_id=app" });
+  push("gm:app:sign-in-page", { url: "https://accounts.google.com/o", id: "return-1", port });
   expect(signInReturn()).toBeUndefined();
   view.showing(true);
   await view.pictures.picture("report.png");
-  expect(asked.filter(({ channel }) => channel === "inf:cards:picture")).toHaveLength(2);
+  expect(asked.filter(({ channel }) => channel === "gm:cards:picture")).toHaveLength(2);
   expect(opened).toEqual([]);
 });
 
-// docs/view.md, "A sign-in that returns to the first mate's computer".
+// docs/view.md, "A sign-in that returns to the GM's computer".
 const GOOGLE = "https://accounts.google.com/o/oauth2/v2/auth?client_id=app";
 
-it("answers a browser whose return the first mate's computer did not take with what to do in Settings", async () => {
+it("answers a browser whose return the GM's computer did not take with what to do in Settings", async () => {
   const pro = windowOfPro((channel) => {
-    if (channel === "inf:integrations:sign-in-return")
+    if (channel === "gm:integrations:sign-in-return")
       throw new Error("MacBook Pro <is> out of reach.");
     return {};
   });
   const port = await claimedPort();
-  pro.push("inf:app:sign-in-page", { url: GOOGLE, id: "return-1", port });
+  pro.push("gm:app:sign-in-page", { url: GOOGLE, id: "return-1", port });
   await vi.waitFor(() => expect(pro.opened).toEqual([GOOGLE]));
   expect(pro.signInReturn()).toEqual({ id: "return-1", caught: true });
 
@@ -202,7 +202,7 @@ it("answers a browser whose return the first mate's computer did not take with w
   expect(page).toContain("copy this page's address and paste it in Settings, Games and tools");
   expect(pro.asked).toEqual([
     {
-      channel: "inf:integrations:sign-in-return",
+      channel: "gm:integrations:sign-in-return",
       args: [{ id: "return-1", address: "/?state=s1&code=a" }],
     },
   ]);
@@ -213,14 +213,14 @@ it("answers a browser whose return the first mate's computer did not take with w
 it("waits for the newest sign-in's return alone, until that one ends", async () => {
   const pro = windowOfPro(() => ({ status: 200, page: "Signed in to Google." }));
   const [first, second] = [await claimedPort(), await claimedPort()];
-  pro.push("inf:app:sign-in-page", { url: `${GOOGLE}&n=1`, id: "return-1", port: first });
+  pro.push("gm:app:sign-in-page", { url: `${GOOGLE}&n=1`, id: "return-1", port: first });
   await vi.waitFor(() => expect(pro.opened).toHaveLength(1));
-  pro.push("inf:app:sign-in-page", { url: `${GOOGLE}&n=2`, id: "return-2", port: second });
+  pro.push("gm:app:sign-in-page", { url: `${GOOGLE}&n=2`, id: "return-2", port: second });
   await vi.waitFor(() => expect(pro.opened).toHaveLength(2));
   await expect(fetch(`http://127.0.0.1:${first}/?code=a`)).rejects.toThrow();
-  pro.push("inf:app:sign-in-ended", { id: "return-1" });
+  pro.push("gm:app:sign-in-ended", { id: "return-1" });
   expect(pro.signInReturn()).toEqual({ id: "return-2", caught: true });
-  pro.push("inf:app:sign-in-ended", { id: "return-2" });
+  pro.push("gm:app:sign-in-ended", { id: "return-2" });
   expect(pro.signInReturn()).toBeUndefined();
   await expect(fetch(`http://127.0.0.1:${second}/?code=a`)).rejects.toThrow();
 });
@@ -229,21 +229,21 @@ it("keeps waiting for a sign-in's return through a replay, and stops at a reconn
   const pro = windowOfPro(() => ({ status: 200, page: "Signed in to Google." }));
   const port = await claimedPort();
   const page = { url: GOOGLE, id: "return-1", port };
-  pro.push("inf:app:sign-in-page", page);
+  pro.push("gm:app:sign-in-page", page);
   await vi.waitFor(() => expect(pro.opened).toHaveLength(1));
   pro.welcome("replay");
   // A page a welcome sends again is old news.
-  pro.push("inf:app:sign-in-page", { ...page, id: "return-0" }, true);
+  pro.push("gm:app:sign-in-page", { ...page, id: "return-0" }, true);
   expect(pro.signInReturn()).toEqual({ id: "return-1", caught: true });
   pro.welcome("reload");
   expect(pro.signInReturn()).toBeUndefined();
   await expect(fetch(`http://127.0.0.1:${port}/?code=a`)).rejects.toThrow();
 
-  pro.push("inf:app:sign-in-page", { ...page, id: "return-2" });
+  pro.push("gm:app:sign-in-page", { ...page, id: "return-2" });
   await vi.waitFor(() => expect(pro.opened).toHaveLength(2));
   pro.view.dispose();
   await expect(fetch(`http://127.0.0.1:${port}/?code=a`)).rejects.toThrow();
-  pro.push("inf:app:sign-in-page", { ...page, id: "return-3" });
+  pro.push("gm:app:sign-in-page", { ...page, id: "return-3" });
   expect(pro.signInReturn()).toBeUndefined();
   expect(pro.opened).toHaveLength(2);
 });
@@ -262,7 +262,7 @@ it.each<{
 }>([
   {
     what: "a link that chooses what a computer can do",
-    channel: "inf:devices:invite",
+    channel: "gm:devices:invite",
     change: "device-add-abilities",
     args: [{ kind: "mac", abilities: { control: true, work: false } }],
     plain: [{ kind: "mac" }],
@@ -270,7 +270,7 @@ it.each<{
   },
   {
     what: "an add over SSH that chooses what a computer can do",
-    channel: "inf:devices:add",
+    channel: "gm:devices:add",
     change: "device-add-abilities",
     args: ["studio", { abilities: { control: false, work: true } }],
     plain: ["studio", {}],
@@ -278,7 +278,7 @@ it.each<{
   },
   {
     what: "a check for new models",
-    channel: "inf:models:check",
+    channel: "gm:models:check",
     change: "model-check",
     args: ["acct-claude"],
     says: "Update HeyGM on MacBook Pro before checking for new models here.",
@@ -286,7 +286,7 @@ it.each<{
   {
     // docs/model-lists.md, "Checking one account now".
     what: "a check for new models naming a computer that runs work",
-    channel: "inf:models:check",
+    channel: "gm:models:check",
     lists: ["model-check"],
     change: "model-check-on-computers",
     args: ["acct-claude", "studio"],
@@ -295,8 +295,8 @@ it.each<{
   },
   {
     what: "a file from the Helper tab",
-    channel: "inf:task:steer",
-    change: "crewmate-tab-files",
+    channel: "gm:task:steer",
+    change: "helper-tab-files",
     args: ["t1", "", { files: [{ name: "notes.md", text: "# Notes" }] }],
     plain: ["t1", "Carry on", {}],
     says: "before pictures or files go from the Helper tab.",
@@ -304,7 +304,7 @@ it.each<{
   {
     // docs/composer.md, "Files": only a home that takes a whole set reads a line longer than one frame.
     what: "a Helper tab line longer than one frame of the link",
-    channel: "inf:task:steer",
+    channel: "gm:task:steer",
     change: "message-picture-sets",
     args: ["t1", "a".repeat(64 * MB), {}],
     plain: ["t1", "Carry on", {}],
@@ -328,7 +328,7 @@ it.each<{
 
 // docs/view.md, "Your own styles and themes": until this computer's own list joined the one there,
 // taking that list's answer would drop what is kept only here, so Remove waits for the join.
-it("removes nothing while its own list cannot join the first mate's, and says that computer is out of reach", async () => {
+it("removes nothing while its own list cannot join the GM's, and says that computer is out of reach", async () => {
   const joined = new JoinedHome(scratchDir("view-owners-look-"));
   const appearance: ShellPreferences["appearance"] = {
     ...DEFAULT_SHELL_PREFERENCES.appearance,
@@ -351,8 +351,8 @@ it("removes nothing while its own list cannot join the first mate's, and says th
     { joined, changes: () => ["shared-own-list"] },
   );
   await expect(
-    view.dispatch("inf:settings:own-list:remove", [{ kind: "style", id: "own-rain" }]),
+    view.dispatch("gm:settings:own-list:remove", [{ kind: "style", id: "own-rain" }]),
   ).rejects.toThrow("MacBook Pro is out of reach. Try again once it is back.");
-  expect(asked.map(({ channel }) => channel)).toEqual(["inf:settings:own-list:join"]);
+  expect(asked.map(({ channel }) => channel)).toEqual(["gm:settings:own-list:join"]);
   expect(view.look.ownList().styles.map(({ id }) => id)).toEqual(["own-rain"]);
 });

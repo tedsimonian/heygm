@@ -3,13 +3,13 @@ import { describe, expect, it } from "vitest";
 import { taskProtocolFixture } from "../../../tests/helpers/taskProtocol";
 
 /**
- * The captain's words (INF-3127): "when a task is pinned, it always show in a
+ * The person's words: "when a task is pinned, it always show in a
  * "pinned" section in the tasks panel at the top, no matter what state it's
  * in". The pin is a fact on the task, written once with its timeline line,
  * and the board keeps a pinned task whatever its state or age, so the panel,
  * the board and the phone all read it.
  */
-describe("pinning a task (INF-3127)", () => {
+describe("pinning a task", () => {
   it("records the pin and its timeline line once, and clears it on unpin", () => {
     const f = taskProtocolFixture();
     try {
@@ -20,18 +20,18 @@ describe("pinning a task (INF-3127)", () => {
         repoId: "r1",
       });
       const pinnedAt = f.tick();
-      expect(f.tasks.setPinned("work", true, { actor: "captain", panel: "now" })).toEqual({
+      expect(f.tasks.setPinned("work", true, { actor: "person", panel: "now" })).toEqual({
         ok: true,
         changed: true,
       });
       expect(f.tasks.get("work")?.pinnedAt).toBe(pinnedAt);
       f.tick();
-      expect(f.tasks.setPinned("work", true, { actor: "captain" })).toEqual({
+      expect(f.tasks.setPinned("work", true, { actor: "person" })).toEqual({
         ok: true,
         changed: false,
       });
       expect(f.tasks.get("work")?.pinnedAt).toBe(pinnedAt);
-      expect(f.tasks.setPinned("work", false, { actor: "captain" })).toEqual({
+      expect(f.tasks.setPinned("work", false, { actor: "person" })).toEqual({
         ok: true,
         changed: true,
       });
@@ -41,8 +41,8 @@ describe("pinning a task (INF-3127)", () => {
         .filter((event) => event.data && "pin" in event.data)
         .map((event) => [event.actor, event.data?.pin, event.data?.panel]);
       expect(pins).toEqual([
-        ["captain", "pinned", "now"],
-        ["captain", "unpinned", undefined],
+        ["person", "pinned", "now"],
+        ["person", "unpinned", undefined],
       ]);
     } finally {
       f.protocol.dispose();
@@ -50,7 +50,7 @@ describe("pinning a task (INF-3127)", () => {
     }
   });
 
-  // The captain's words (INF-3512): a pinned parent's child tasks move with
+  // The person's words: a pinned parent's child tasks move with
   // it into Pinned "only at presentation layer, child tasks aren't really
   // "pinned" in their data". The Tasks panel moves them (src/panels/now/rows.ts).
   it("writes nothing to a pinned task's parts, which the board still holds unpinned", () => {
@@ -66,7 +66,7 @@ describe("pinning a task (INF-3127)", () => {
       });
       const before = f.tasks.get("part");
       const pinnedAt = f.tick();
-      f.tasks.setPinned("parent", true, { actor: "captain", panel: "now" });
+      f.tasks.setPinned("parent", true, { actor: "person", panel: "now" });
       expect(f.tasks.get("parent")?.pinnedAt).toBe(pinnedAt);
       expect(f.tasks.get("part")).toEqual(before);
       expect(f.tasks.timeline("part").filter((event) => event.data && "pin" in event.data)).toEqual(
@@ -88,7 +88,7 @@ describe("pinning a task (INF-3127)", () => {
   it("refuses a task it does not know and writes nothing", () => {
     const f = taskProtocolFixture();
     try {
-      const result = f.tasks.setPinned("missing", true, { actor: "captain" });
+      const result = f.tasks.setPinned("missing", true, { actor: "person" });
       expect(result.ok).toBe(false);
       expect(f.tasks.get("missing")).toBeUndefined();
     } finally {
@@ -107,11 +107,11 @@ describe("pinning a task (INF-3127)", () => {
       expect(listed()).toBeUndefined();
 
       const pinnedAt = f.tick();
-      f.tasks.setPinned("old", true, { actor: "captain" });
+      f.tasks.setPinned("old", true, { actor: "person" });
       expect(listed()?.pinnedAt).toBe(pinnedAt);
       expect(f.fresh().tasks.find((task) => task.id === "old")?.pinnedAt).toBe(pinnedAt);
 
-      f.tasks.setPinned("old", false, { actor: "captain" });
+      f.tasks.setPinned("old", false, { actor: "person" });
       expect(listed()).toBeUndefined();
       expect(f.fresh().tasks.find((task) => task.id === "old")).toBeUndefined();
     } finally {
@@ -138,7 +138,7 @@ describe("pinning a task (INF-3127)", () => {
       f.tasks.close("part", { status: "done", reason: "settled", actor: "host" });
       f.tasks.close("parent", { status: "done", reason: "settled", actor: "host" });
       f.tick(BOARD_RECENT_MS + 1);
-      f.tasks.setPinned("part", true, { actor: "captain" });
+      f.tasks.setPinned("part", true, { actor: "person" });
       expect(ids()).toEqual(["part"]);
       expect(ids(f.fresh())).toEqual(["part"]);
 

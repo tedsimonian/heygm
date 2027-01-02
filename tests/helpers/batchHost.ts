@@ -66,7 +66,7 @@ export class BatchHostForge extends FakeForge {
     this.change = null;
   }
 
-  /** The pushed branch's compare page, as GitHub names it for the project (INF-4196). */
+  /** The pushed branch's compare page, as GitHub names it for the project. */
   async branchPage(branch: string): Promise<string | null> {
     this.calls.push(`branchPage ${branch}`);
     return branchComparePage({
@@ -167,7 +167,7 @@ export class BatchHostForge extends FakeForge {
 }
 
 /**
- * The same host where the change's crewmate also opened a pull request of the change's own
+ * The same host where the change's helper also opened a pull request of the change's own
  * on its pushed branch, as passing open_change a base does: `ownBranch` is the task's
  * branch, `ownNumber` the number GitHub gave that pull request, and its base the branch
  * the opening named, a stacked change's being the branch of the change under it.

@@ -14,7 +14,7 @@ import { openSize, openWindow } from "./window";
 
 test("Escape goes one step back on each page about another computer, and the link box holds the keyboard", async () => {
   await openSize();
-  await openWindow(fakeBridge({ ...freshHome(), "inf:devices:nearby": NEARBY_OFF }));
+  await openWindow(fakeBridge({ ...freshHome(), "gm:devices:nearby": NEARBY_OFF }));
 
   // Section: the list of AIs goes back to the first page.
   await userEvent.click(await shown("[data-gate-another-ai], [data-gate-main='choose']"));
@@ -32,9 +32,9 @@ test("Escape goes one step back on each page about another computer, and the lin
 
   // Section: its two ways in are cards that say what each needs, with no second heading.
   const paste = await shown("[data-join-chip]");
-  expect(paste.className).toBe("fm-gate-choice");
+  expect(paste.className).toBe("gm-gate-choice");
   expect(paste.textContent).toBe(`${m.devicesJoinPasteChip()}${m.devicesJoinPasteSub()}`);
-  expect(document.querySelector(".fm-gate")?.textContent).not.toContain(m.devicesJoinElsewhere());
+  expect(document.querySelector(".gm-gate")?.textContent).not.toContain(m.devicesJoinElsewhere());
   paste.focus();
   await userEvent.keyboard("{Enter}");
   const link = (await shown('[data-join-another-mac="paste"] input')) as HTMLInputElement;

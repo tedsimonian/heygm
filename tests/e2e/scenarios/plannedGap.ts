@@ -1,13 +1,13 @@
-import { crewmateEvidenceNote } from "../../../src/core/pi/piResources";
+import { helperEvidenceNote } from "../../../src/core/pi/piResources";
 import type { LiveValidationInput } from "../../../src/shared/liveValidation";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import type { Scenario } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
- * INF-11899 part F: a Careful plan names what observes each scenario, and a
- * scenario no check reaches goes to the captain with the plan, before any
- * run. The crewmate here plans a screen check its journey observes and a
+ * A Careful plan names what observes each scenario, and a
+ * scenario no check reaches goes to the person with the plan, before any
+ * run. The helper here plans a screen check its journey observes and a
  * device check nothing it can run reaches, asks the device gap at once,
  * records a run that leaves the screen check unobserved with no gap (held
  * from the proof read), a run that observes the screen check with kept
@@ -22,7 +22,7 @@ export const RECEIPT_LEAD = "The first run's receipt:";
 export const SCREEN = "screen-check";
 export const DEVICE = "device-input";
 export const SCREEN_EVIDENCE = "The screen's response";
-const [evidenceLead = "", evidenceTail = ""] = crewmateEvidenceNote("\u0000").split("\u0000");
+const [evidenceLead = "", evidenceTail = ""] = helperEvidenceNote("\u0000").split("\u0000");
 const pattern = (words: string) => words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const EVIDENCE = new RegExp(
   `${pattern(evidenceLead)}(\\/[^\\n"\\\\]+?)${pattern(evidenceTail.slice(0, 15))}`,
@@ -152,8 +152,8 @@ function steps(head: string, evidence: string): ScriptedCall[] {
 
 export const plannedGap: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, body }) => {
-    if (!wantsStream || isFirstmate) return undefined;
+  ({ isGm, wantsStream, body }) => {
+    if (!wantsStream || isGm) return undefined;
     const turn = sinceLastUser(body);
     if (!turn.user.includes(PLANNED_GAP_MARKER) || turn.user.includes(PLANNED_GAP_FAIL_MARKER))
       return undefined;
@@ -183,9 +183,9 @@ export const plannedGap: Scenario =
   };
 
 /**
- * INF-17756: the same device gap asked with the plan, then a run that sees
+ * The same device gap asked with the plan, then a run that sees
  * the device check fail while the card still waits. The card shows no run,
- * so the captain's click on it must not accept the gap.
+ * so the person's click on it must not accept the gap.
  */
 export const PLANNED_GAP_FAIL_MARKER = "planned gap then a failure";
 export const PLANNED_GAP_FAIL_TITLE = "The device check may not run on any check I have";
@@ -270,8 +270,8 @@ function failSteps(head: string, evidence: string): ScriptedCall[] {
 
 export const plannedGapFail: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, body }) => {
-    if (!wantsStream || isFirstmate) return undefined;
+  ({ isGm, wantsStream, body }) => {
+    if (!wantsStream || isGm) return undefined;
     const turn = sinceLastUser(body);
     if (!turn.user.includes(PLANNED_GAP_FAIL_MARKER)) return undefined;
     if (!turn.results.length)

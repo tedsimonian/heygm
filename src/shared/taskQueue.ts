@@ -1,19 +1,19 @@
 import { englishOf, type Said, said, saidLine } from "./i18n/said";
-import type { CrewStop, TaskView } from "./tasks";
+import type { StudioStop, TaskView } from "./tasks";
 
 /**
- * The task board's queue and unqueue (FI3-979 piece 3; docs/task-board.md,
- * "Moves"): never-started work changes its start policy on the captain's
- * word, `inf:task:run`'s `queue-task` (when ready: it starts by itself once
- * nothing holds it) and `unqueue-task` (on request: it waits for the captain's word).
- * Started work goes back to the backlog too (INF-2062): its turn stops, its
+ * The task board's queue and unqueue (docs/task-board.md,
+ * "Moves"): never-started work changes its start policy on the person's
+ * word, `gm:task:run`'s `queue-task` (when ready: it starts by itself once
+ * nothing holds it) and `unqueue-task` (on request: it waits for the person's word).
+ * Started work goes back to the backlog too: its turn stops, its
  * work is kept, nothing the host sends wakes it, and Start picks it up in
  * the same conversation. Queue it is refused for started work.
  * The task service is the one guard: a parent whose parts do the work, or
  * closed work, is refused as text and nothing is written. A move changes
  * the start policy or the backlog wait alone - never priority, order,
  * project, parent or dependencies - and its timeline entry says so in the
- * captain's words.
+ * person's words.
  */
 
 export const QUEUE_POLICY: Record<"queue-task" | "unqueue-task", TaskView["startPolicy"]> = {
@@ -21,62 +21,60 @@ export const QUEUE_POLICY: Record<"queue-task" | "unqueue-task", TaskView["start
   "unqueue-task": "on-request",
 };
 
-/** The record's Activity line for each move, the captain's own, as a fact (docs/i18n.md, "Saved facts"). */
+/** The record's Activity line for each move, the person's own, as a fact (docs/i18n.md, "Saved facts"). */
 export const QUEUED_ACTIVITY_SAID = said("recordNoteTaskQueued");
 export const UNQUEUED_ACTIVITY_SAID = said("recordNoteTaskUnqueued");
 export const QUEUED_ACTIVITY = englishOf(QUEUED_ACTIVITY_SAID);
 export const UNQUEUED_ACTIVITY = englishOf(UNQUEUED_ACTIVITY_SAID);
 
 /**
- * The record's Activity line when started work goes back to the backlog
- * (INF-2062): who moved it, that its work stays, and the one sentence why.
+ * The record's Activity line when started work goes back to the backlog:
+ * who moved it, that its work stays, and the one sentence why.
  */
-export function backlogActivity(actor: "captain" | "firstmate", reason?: string): string {
+export function backlogActivity(actor: "person" | "gm", reason?: string): string {
   return englishOf(backlogActivitySaid(actor, reason));
 }
 
 /** `backlogActivity` as a fact, worded in the reader's language. */
-export function backlogActivitySaid(actor: "captain" | "firstmate", reason?: string): Said {
+export function backlogActivitySaid(actor: "person" | "gm", reason?: string): Said {
   const why = reason?.trim() ? reason.trim().replace(/[.!?]*$/, ".") : undefined;
-  if (actor === "captain")
+  if (actor === "person")
     return why ? said("recordNoteTaskBacklogYouWhy", { why }) : said("recordNoteTaskBacklogYou");
-  return why
-    ? said("recordNoteTaskBacklogFirstmateWhy", { why })
-    : said("recordNoteTaskBacklogFirstmate");
+  return why ? said("recordNoteTaskBacklogGmWhy", { why }) : said("recordNoteTaskBacklogGm");
 }
 
-/** The crew's words without the sentence's closing mark, which the line supplies. */
+/** The studio's words without the sentence's closing mark, which the line supplies. */
 function clause(words: string): string {
   return words.trim().replace(/[.!?]+$/, "");
 }
 
-/** The record's Activity line when the crew stops a task: who, why and what it waits until. */
-export function crewStopActivity(stop: CrewStop): { text: string; said: Said } {
+/** The record's Activity line when the studio stops a task: who, why and what it waits until. */
+export function studioStopActivity(stop: StudioStop): { text: string; said: Said } {
   const why = clause(stop.why);
   const until = clause(stop.until);
   return saidLine(
     stop.by === "review"
       ? said("taskBacklogReviewStopped", { review: stop.review ?? "", why, until })
-      : said("taskBacklogCrewStopped", { why, until }),
+      : said("taskBacklogStudioStopped", { why, until }),
   );
 }
 
-/** What a start from the backlog rested on: the captain's words the first mate cited, or the reason that cleared. */
+/** What a start from the backlog rested on: the person's words the GM cited, or the reason that cleared. */
 export type BacklogStart = { words: string } | { reason: string };
 
 /** The record's Activity line when Start picks a started task up from the backlog. */
-export function leftBacklogActivity(actor: "captain" | "firstmate"): string {
+export function leftBacklogActivity(actor: "person" | "gm"): string {
   return englishOf(leftBacklogActivitySaid(actor));
 }
 
 /** `leftBacklogActivity` as a fact, worded in the reader's language. */
-export function leftBacklogActivitySaid(actor: "captain" | "firstmate"): Said {
-  return actor === "captain"
+export function leftBacklogActivitySaid(actor: "person" | "gm"): Said {
+  return actor === "person"
     ? said("recordNoteTaskLeftBacklogYou")
-    : said("recordNoteTaskLeftBacklogFirstmate");
+    : said("recordNoteTaskLeftBacklogGm");
 }
 
-/** The record's Activity line when the first mate starts a task from the backlog on a basis it named. */
+/** The record's Activity line when the GM starts a task from the backlog on a basis it named. */
 export function startedOnActivity(
   basis: BacklogStart,
   crashHeld = false,
@@ -93,13 +91,13 @@ export function startedOnActivity(
 }
 
 /**
- * The record's Activity line when the first mate records that the captain
- * asked for a task to wait (INF-3846 piece 2): until it starts again, the
- * app counts it as stopped by the captain and raises no alarm about it.
+ * The record's Activity line when the GM records that the person
+ * asked for a task to wait: until it starts again, the
+ * app counts it as stopped by the person and raises no alarm about it.
  */
-export const CAPTAIN_STOP_ACTIVITY_SAID = said("recordNoteTaskCaptainStop");
+export const PERSON_STOP_ACTIVITY_SAID = said("recordNoteTaskPersonStop");
 
-export function captainStopRefusal(key: string): string {
+export function personStopRefusal(key: string): string {
   return `Cannot record a stop on ${key}: only work that waits for a start takes one - open work on request, or started work back in the backlog. Pass start_policy on-request with it.`;
 }
 
@@ -115,7 +113,7 @@ export function queueStartedRefusal(key: string): string {
   return `Cannot move ${key}: it has already started.`;
 }
 
-/** Queue it on started work: only Start picks a started task up again (INF-2062). */
+/** Queue it on started work: only Start picks a started task up again. */
 export function queueStartedBacklogRefusal(key: string): string {
   return `Cannot queue ${key}: it has already started. Start picks it up from the backlog.`;
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { headersOnlyRoom, heldByLift, type RailRoomPanel, railRoom } from "./railRoom";
 
-// INF-609's accepted middle-first ladder: real header and four-row body readings.
+// An earlier task's accepted middle-first ladder: real header and four-row body readings.
 const panels: RailRoomPanel[] = [
   "Computers",
   "Subscriptions",
@@ -52,7 +52,7 @@ describe("the accepted rail fold ladder", () => {
   });
 });
 
-it("INF-609 write-move: a More choice returns even when the other panels were expanded explicitly", () => {
+it("HGM-609 write-move: a More choice returns even when the other panels were expanded explicitly", () => {
   const pinned = panels.map((panel) => ({ ...panel, pinned: panel.id !== "Open changes" }));
   const result = railRoom(pinned, 144, 12, 40, "Open changes");
   expect(result.hidden.has("Open changes")).toBe(false);

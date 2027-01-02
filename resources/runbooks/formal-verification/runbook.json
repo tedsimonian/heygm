@@ -2,11 +2,11 @@
   "id": "formal-verification",
   "name": "Formal verification",
   "description": "Check by machine, across many cases, each rule a change makes that must hold in every case. Experimental.",
-  "firstmate": "guide.md",
-  "firstmateWhen": "an ask to prove, formally verify, check every case or find out whether something can ever happen, and a report's Formal verification lines.",
-  "crew": [
+  "gm": "guide.md",
+  "gmWhen": "an ask to prove, formally verify, check every case or find out whether something can ever happen, and a report's Formal verification lines.",
+  "studio": [
     {
-      "file": "crew.md",
+      "file": "studio.md",
       "when": {
         "kind": ["plan", "implement", "fix", "chore"],
         "place": ["project"]

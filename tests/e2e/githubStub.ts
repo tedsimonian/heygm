@@ -1,5 +1,5 @@
 /**
- * INF-2394: fixture ownership follows the product reader.
+ * Fixture ownership follows the product reader.
  * @journey-area src/core/forge/providers/github/
  */
 import { execFileSync } from "node:child_process";
@@ -150,7 +150,7 @@ export async function startGitHubStub(
   const queued: StubPull[] = [];
   /** The pull requests the app opened, in order; a later one may reuse an earlier one's branch. */
   const appOpened: StubPull[] = [];
-  // Issue comments: a crew story for someone else's pull request, and the app's comments that
+  // Issue comments: a studio story for someone else's pull request, and the app's comments that
   // carry a batch's stories past its description.
   const issueComments = new Map<
     number,
@@ -403,7 +403,7 @@ export async function startGitHubStub(
         signedRequests.push({ request: `${method} ${url.pathname}`, token });
         /** The further account this request's sign-in is, if it is one. */
         const account = accounts.get(token);
-        // INF-285 F4: native evidence uses the same local endpoint override as the API.
+        // An earlier task F4: native evidence uses the same local endpoint override as the API.
         if (webHost === "github.com" && method === "POST" && path === "/user-attachments/assets") {
           const projectId = Number(url.searchParams.get("repository_id"));
           const mediaType = url.searchParams.get("content_type") ?? "";
@@ -552,7 +552,7 @@ export async function startGitHubStub(
           });
           return;
         }
-        // The writes a crewmate's ask sends once the captain clicks (FI3-1571 piece 4).
+        // The writes a helper's ask sends once the person clicks.
         if (method === "POST" && path === "/user/repos") {
           const body = JSON.parse(raw || "{}") as { name?: string; private?: boolean };
           send(201, {
@@ -1009,7 +1009,7 @@ export async function startGitHubStub(
             merge_commit_sha: pull.merged ? mergedShaOf(pull) : null,
             draft: pull.draft === true,
             node_id: `PR_${number}`,
-            user: pull.author ?? { login: "octo-crew" },
+            user: pull.author ?? { login: "octo-studio" },
             base: { ref: "main" },
             mergeable: undecided ? null : !conflict,
             mergeable_state: undecided

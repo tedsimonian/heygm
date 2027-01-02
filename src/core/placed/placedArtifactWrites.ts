@@ -63,7 +63,7 @@ export class PlacedArtifactWrites {
     let offset = 0;
     do {
       const piece = bytes.subarray(offset, offset + PLACED_COPY_CHUNK_BYTES);
-      const { outcome } = await this.ask(deviceId, "inf:working-copy:artifact", [
+      const { outcome } = await this.ask(deviceId, "gm:working-copy:artifact", [
         {
           task: taskId,
           runId: artifact.runId,

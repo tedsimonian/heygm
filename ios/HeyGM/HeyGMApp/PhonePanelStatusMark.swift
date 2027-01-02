@@ -6,7 +6,7 @@ enum PhonePanelStatusPress: Equatable {
     case retry
     case update
     case allow
-    case askFirstmate
+    case askGm
     case askAgain(integration: String, action: String)
 
     func key(_ panel: String) -> String {
@@ -14,7 +14,7 @@ enum PhonePanelStatusPress: Equatable {
         case .retry: "\(panel)/retry"
         case .update: "\(panel)/update"
         case .allow: "\(panel)/allow"
-        case .askFirstmate: "\(panel)/ask-firstmate"
+        case .askGm: "\(panel)/ask-gm"
         case .askAgain(let integration, let action): "\(panel)/ask-again/\(integration)/\(action)"
         }
     }
@@ -51,7 +51,7 @@ struct PhonePanelStatusMark: View {
     static func color(_ tone: String) -> Color {
         switch tone {
         case "warn": PhoneTheme.warning
-        case "captain": PhoneTheme.captain
+        case "person": PhoneTheme.person
         default: PhoneTheme.idle
         }
     }
@@ -121,7 +121,7 @@ private struct PhonePanelStatusDetails: View {
                 Button(PhoneMessages.panelFailingAsked()) {}.buttonStyle(PhoneChoiceStyle(.secondary)).disabled(true)
                 Text(PhoneMessages.panelFailingLooking()).font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted)
             } else {
-                button(PhoneMessages.panelFailingAsk(), .askFirstmate)
+                button(PhoneMessages.panelFailingAsk(), .askGm)
             }
         case .asking(let asks), .declined(let asks):
             ForEach(Array(asks.enumerated()), id: \.offset) { _, ask in

@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 
 import { assertInstallerEnvironment } from "./installer-environment.ts";
 
-// INF-816 permits a fresh placement-service VM, never its physical Mac host.
+// An earlier task permits a fresh placement-service VM, never its physical Mac host.
 assertInstallerEnvironment();
 const root = resolve(process.env.RUNNER_TEMP ?? "/invalid");
 const home = resolve(process.env.HOME ?? "/invalid");

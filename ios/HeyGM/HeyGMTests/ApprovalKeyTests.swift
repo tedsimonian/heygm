@@ -3,7 +3,7 @@ import Security
 import XCTest
 @testable import HeyGMKit
 
-/// INF-1109's review of the phone's approval key, repaired by INF-1250, on the disposable simulator's own
+/// A review of the phone's approval key, repaired by an earlier task, on the disposable simulator's own
 /// Keychain: a new key replaces the kept record in place, under the same device name, and the phone reads it back.
 final class ApprovalKeyTests: XCTestCase {
     /// Where the cleanup believes it runs. It can only narrow what the build allows, never widen it.
@@ -40,7 +40,7 @@ final class ApprovalKeyTests: XCTestCase {
         XCTAssertEqual(try ApprovalKey.load(), second)
     }
 
-    /// The captain's ask on INF-1250's test: teardown on a physical iPhone or iPad leaves its approval record alone.
+    /// The person's ask on an earlier task's test: teardown on a physical iPhone or iPad leaves its approval record alone.
     func testTeardownDeletesNothingOutsideTheSimulator() throws {
         let kept = try ApprovalKey.create()
         platform = .device
@@ -49,10 +49,10 @@ final class ApprovalKeyTests: XCTestCase {
         XCTAssertEqual(try ApprovalKey.load(), kept)
     }
 
-    // INF-1109's unsigned device-test build must compile without the simulator-only damage helper.
+    // An earlier task's unsigned device-test build must compile without the simulator-only damage helper.
     // Keep this test and its record reader under the helper's own compilation boundary.
     #if os(iOS) && targetEnvironment(simulator)
-    /// INF-1109's decision on a damaged record, on the disposable simulator's own Keychain: the phone check's
+    /// An earlier task's decision on a damaged record, on the disposable simulator's own Keychain: the phone check's
     /// damaged record is refused by load and create alike and stays as it is, and only its own replacement
     /// writes a new key, under a new device name. A device that cannot keep a key leaves it too.
     func testADamagedRecordIsReplacedOnlyByItsOwnRepair() throws {

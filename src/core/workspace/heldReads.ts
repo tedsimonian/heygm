@@ -3,7 +3,7 @@ import { hostPlatform } from "../platform";
 
 /**
  * Folder reads a session asks for, which macOS may first ask a person to
- * allow (docs/macos-privacy.md, "A folder the first mate asks about").
+ * allow (docs/macos-privacy.md, "A folder the GM asks about").
  *
  * macOS's privacy question holds the open() of a protected folder -
  * Documents, Desktop, Downloads, a removable or network volume - until
@@ -105,7 +105,7 @@ export function textAt(path: string): Promise<string | undefined> {
 }
 
 /**
- * What the first mate is told about folders whose read did not finish in
+ * What the GM is told about folders whose read did not finish in
  * time, served in English like every tool answer.
  */
 export function heldFoldersWords(
@@ -116,16 +116,16 @@ export function heldFoldersWords(
   const named = folders.join(", ");
   const seconds = ms / 1000;
   if (platform !== "darwin")
-    // i18n-exempt: a tool answer served to the first mate, not shown to a person
+    // i18n-exempt: a tool answer served to the GM, not shown to a person
     return `Reading ${named} did not finish within ${seconds} seconds; the disk has not answered.`;
   return [
-    // i18n-exempt: a tool answer served to the first mate, not shown to a person
+    // i18n-exempt: a tool answer served to the GM, not shown to a person
     `Reading ${named} did not finish within ${seconds} seconds.`,
-    // i18n-exempt: a tool answer served to the first mate, not shown to a person
+    // i18n-exempt: a tool answer served to the GM, not shown to a person
     "macOS is most likely asking on this Mac's own screen whether HeyGM may open it, and the read waits until someone answers there.",
-    // i18n-exempt: a tool answer served to the first mate, not shown to a person
+    // i18n-exempt: a tool answer served to the GM, not shown to a person
     "Someone at this Mac, or on Screen Sharing to it, can answer; giving HeyGM Full Disk Access in System Settings, Privacy & Security answers it for every folder.",
-    // i18n-exempt: a tool answer served to the first mate, not shown to a person
+    // i18n-exempt: a tool answer served to the GM, not shown to a person
     "Ask again once it is answered.",
   ].join(" ");
 }

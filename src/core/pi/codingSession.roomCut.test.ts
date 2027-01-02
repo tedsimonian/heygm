@@ -1,21 +1,21 @@
 /**
- * Issue #984: a first mate conversation on a ChatGPT model filled to about
+ * Issue #984: a GM conversation on a ChatGPT model filled to about
  * 1,700 tokens short of its 500,000-token window, and from then on every
  * reply and every summary came back cut off, with no recovery and no error.
  * Pi's output clamp left each request about 16 tokens of room, the service
  * stopped there for length, and the app kept the cut words as the answer.
- * The approved fix (docs/firstmate-runaway-hardening.md, "Conversation
+ * The approved fix (docs/gm-runaway-hardening.md, "Conversation
  * length"): a reply that stops for length on a request Pi's clamp trimmed
  * for room is the context limit, held while Pi summarizes and retries once,
  * dropped if that works, and otherwise a failed turn marked as the context
- * limit that carries none of the cut words; a crewmate's summary trimmed for
+ * limit that carries none of the cut words; a helper's summary trimmed for
  * room that stopped for length is the context limit too. The rest of the
  * #984 plan: a reply that stops for length with its whole allowance fails
  * naming it instead of keeping its cut words (B); a summary that runs out of
  * time or is refused as too large ends the conversation as the context limit,
  * with nothing more sent to the service (D); and a summary is written with
- * the model's own output allowance (E). Real Pi sessions, as the first
- * mate's seat and a crewmate open them, on a loopback stand-in for the Codex
+ * the model's own output allowance (E). Real Pi sessions, as the
+ * GM's seat and a helper open them, on a loopback stand-in for the Codex
  * service.
  */
 import { join } from "node:path";
@@ -31,14 +31,14 @@ import {
   startCodexStandIn,
 } from "../../../tests/helpers/codexDialect";
 import { codingSpec } from "../../../tests/helpers/codingSession";
-import { firstmateTools } from "../../../tests/helpers/firstmateTools";
+import { gmTools } from "../../../tests/helpers/gmTools";
 import { type ManualClock, manualClock } from "../../../tests/helpers/manualClock";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seatSpec } from "../../../tests/helpers/seatSession";
 import {
-  FIRSTMATE_MAX_OUTPUT_TOKENS,
-  FIRSTMATE_REQUEST_TIMEOUT_MS,
-  FIRSTMATE_TURN_TIMEOUT_MS,
+  GM_MAX_OUTPUT_TOKENS,
+  GM_REQUEST_TIMEOUT_MS,
+  GM_TURN_TIMEOUT_MS,
 } from "../orchestrator/seat";
 import { TICK_PERIOD_MS } from "../orchestrator/ticker";
 import { BoundsWatcher } from "../session/bounds";
@@ -50,7 +50,7 @@ import { catalogRefreshesSettled } from "./modelRuntime";
 import { createPiSessionFactory, PAST_WINDOW_TEXT } from "./session";
 import { SUMMARY_FAILED_TEXT } from "./summaryLimit";
 
-const PROVIDER = "fm-codex-standin";
+const PROVIDER = "gm-codex-standin";
 /** The reporter's model family: a 500,000-token window. */
 const MODEL = "gpt-6.1-sol";
 const CATALOG = customCatalog().find(
@@ -81,7 +81,7 @@ function honest(request: CodexRequest): CodexAnswer {
 
 async function open(
   answer: (request: CodexRequest) => CodexAnswer,
-  who: "seat" | "crewmate",
+  who: "seat" | "helper",
   options: {
     summaryPoint?: SummaryPoint;
     summaryTimeoutMs?: number;
@@ -107,7 +107,7 @@ async function open(
           sessionsDir: join(root, "sessions"),
           binding: { backend: "pi", runtime },
           model,
-          tools: await firstmateTools(),
+          tools: await gmTools(),
           compaction,
           requestTimeoutMs: options.watched?.requestTimeoutMs ?? 0,
           turnTimeoutMs: options.watched?.turnTimeoutMs ?? 0,
@@ -138,14 +138,14 @@ const NEAR_FULL = 455_000;
 /** Grow the conversation in operational updates until its last request was about `target` tokens. */
 async function grow(session: ModelSession, target: number): Promise<void> {
   for (let turn = 0; (service?.requests.at(-1)?.inputTokens ?? 0) < target - 88_000; turn++)
-    await session.prompt(`[fm-op] context (not the user)\n${rows(88_000)}\nturn ${turn}`);
+    await session.prompt(`[gm-op] context (not the user)\n${rows(88_000)}\nturn ${turn}`);
   const fill = target - (service?.requests.at(-1)?.inputTokens ?? 0) - 30;
-  if (fill > 1_000) await session.prompt(`[fm-op] context (not the user)\n${rows(fill)}\nfill`);
+  if (fill > 1_000) await session.prompt(`[gm-op] context (not the user)\n${rows(fill)}\nfill`);
 }
 
-/** The reporter's operational update: 65,103 characters of crew status. */
+/** The reporter's operational update: 65,103 characters of studio status. */
 const STATUS =
-  "[fm-op] crew status: task waiting on review, branch pushed, checks green, card up.\n";
+  "[gm-op] studio status: task waiting on review, branch pushed, checks green, card up.\n";
 const UPDATE = STATUS.repeat(Math.ceil(65_103 / STATUS.length)).slice(0, 65_103);
 
 /** What one prompt delivered and sent. */
@@ -176,8 +176,7 @@ it("ends a nearly full seat's turn as the context limit when its reply is cut fo
   const seat = await open((request) => {
     const asked = request.maxOutputTokens ?? 0;
     if (request.summary) return { refused: { status: 400, message: "The summary was rejected." } };
-    if (asked < FIRSTMATE_MAX_OUTPUT_TOKENS)
-      return { text: CUT_WORDS, stop: "length", output: asked };
+    if (asked < GM_MAX_OUTPUT_TOKENS) return { text: CUT_WORDS, stop: "length", output: asked };
     return { text: "Aye.", stop: "complete" };
   }, "seat");
   // Filled short of 483,616 tokens, past which Pi would try its own summary before the message
@@ -189,27 +188,27 @@ it("ends a nearly full seat's turn as the context limit when its reply is cut fo
   // The size check's summary failed and the message went anyway; Pi's clamp trimmed the reply,
   // which the service cut, and Pi's own summary after it was rejected too.
   expect(requests.map((request) => request.summary)).toEqual([true, false, true]);
-  expect(requests[1]?.maxOutputTokens).toBeLessThan(FIRSTMATE_MAX_OUTPUT_TOKENS);
+  expect(requests[1]?.maxOutputTokens).toBeLessThan(GM_MAX_OUTPUT_TOKENS);
   expect(failures(events)).toEqual([
     expect.objectContaining({ type: "turn_failed", contextOverflow: true, error: ROOM_CUT_TEXT }),
   ]);
   expect(closings(events)).toEqual([]);
 });
 
-it("drops a crewmate's reply cut for lack of room when Pi's summary makes room and its retry answers", async () => {
+it("drops a helper's reply cut for lack of room when Pi's summary makes room and its retry answers", async () => {
   const REPORT = "Write the full deploy report.";
   const FULL = "The full deploy report: every check passed.";
   // A long answer: it fills any allowance smaller than the model's whole output.
-  const crewmate = await open((request) => {
+  const helper = await open((request) => {
     if (request.summary) return { text: SUMMARY, stop: "complete" };
     const asked = request.maxOutputTokens ?? 0;
     if (request.raw.includes(REPORT) && asked < (CATALOG?.maxTokens ?? 0))
       return { text: CUT_WORDS, stop: "length", output: asked };
     return { text: request.raw.includes(REPORT) ? FULL : "Aye.", stop: "complete" };
-  }, "crewmate");
+  }, "helper");
   // Large enough that Pi's clamp trims the reply, small enough that a summary still has room.
-  await grow(crewmate.session, 340_000);
-  const { events, requests } = await promptOnce(crewmate, REPORT);
+  await grow(helper.session, 340_000);
+  const { events, requests } = await promptOnce(helper, REPORT);
   const trimmed = requests[0]?.maxOutputTokens ?? 0;
   expect(trimmed).toBeLessThan(CATALOG?.maxTokens ?? 0);
   expect(requests.map((request) => [request.summary, request.maxOutputTokens])).toEqual([
@@ -222,10 +221,10 @@ it("drops a crewmate's reply cut for lack of room when Pi's summary makes room a
   expect(closings(events)).toEqual([FULL]);
 });
 
-it("ends a crewmate's turn as the context limit when its summary is cut for lack of room", async () => {
-  const crewmate = await open(honest, "crewmate");
-  await grow(crewmate.session, 479_700);
-  const { events, requests } = await promptOnce(crewmate, UPDATE);
+it("ends a helper's turn as the context limit when its summary is cut for lack of room", async () => {
+  const helper = await open(honest, "helper");
+  await grow(helper.session, 479_700);
+  const { events, requests } = await promptOnce(helper, UPDATE);
   // The summary before sending was cut; the update itself was never sent.
   expect(requests.map((request) => [request.summary, request.maxOutputTokens])).toEqual([
     [true, 16],
@@ -249,7 +248,7 @@ it("fails a seat's turn naming the allowance when its reply stops for length wit
     "seat",
   );
   const { events, requests } = await promptOnce(seat, "Write the full deploy report.");
-  expect(requests.map((request) => request.maxOutputTokens)).toEqual([FIRSTMATE_MAX_OUTPUT_TOKENS]);
+  expect(requests.map((request) => request.maxOutputTokens)).toEqual([GM_MAX_OUTPUT_TOKENS]);
   expect(failures(events)).toEqual([
     {
       type: "turn_failed",
@@ -263,7 +262,7 @@ it("fails a seat's turn naming the allowance when its reply stops for length wit
 /** Operational updates of about 60,000 tokens until Pi has asked for a summary. */
 async function growUntilSummary(session: ModelSession): Promise<void> {
   for (let turn = 0; turn < 8 && !service?.requests.some((request) => request.summary); turn++)
-    await session.prompt(`[fm-op] context (not the user)\n${rows(60_000)}\nturn ${turn}`);
+    await session.prompt(`[gm-op] context (not the user)\n${rows(60_000)}\nturn ${turn}`);
   expect(service?.requests.some((request) => request.summary)).toBe(true);
 }
 
@@ -273,7 +272,7 @@ it("sends a seat's summary with the model's own output allowance", async () => {
   await growUntilSummary(seat.session);
   const summaries = service?.requests.filter((request) => request.summary) ?? [];
   expect(summaries.map((request) => request.maxOutputTokens)).toEqual([CATALOG?.maxTokens]);
-  expect(CATALOG?.maxTokens).toBeGreaterThan(FIRSTMATE_MAX_OUTPUT_TOKENS);
+  expect(CATALOG?.maxTokens).toBeGreaterThan(GM_MAX_OUTPUT_TOKENS);
 });
 
 // D of the #984 plan, the timeout case from @SpeakableAuto's comment on the issue.
@@ -314,14 +313,14 @@ it.each([
   30_000,
 );
 
-it("ends a crewmate's turn as the context limit when its size-check summary runs out of time", async () => {
-  const crewmate = await open(
+it("ends a helper's turn as the context limit when its size-check summary runs out of time", async () => {
+  const helper = await open(
     (request) => (request.summary ? { silent: true } : { text: "Aye.", stop: "complete" }),
-    "crewmate",
+    "helper",
     { summaryTimeoutMs: 300 },
   );
-  await grow(crewmate.session, 479_700);
-  const { events, requests } = await promptOnce(crewmate, UPDATE);
+  await grow(helper.session, 479_700);
+  const { events, requests } = await promptOnce(helper, UPDATE);
   // Only the summary went out, once with none of Pi's retries; the update itself was never sent.
   expect(requests.map((request) => request.summary)).toEqual([true]);
   expect(failures(events)).toEqual([
@@ -340,7 +339,7 @@ it("ends a crewmate's turn as the context limit when its size-check summary runs
  */
 async function cutSummary(session: ModelSession, clock: ManualClock): Promise<number> {
   for (let turn = 0; turn < 8; turn++) {
-    const prompt = session.prompt(`[fm-op] context (not the user)\n${rows(60_000)}\nturn ${turn}`);
+    const prompt = session.prompt(`[gm-op] context (not the user)\n${rows(60_000)}\nturn ${turn}`);
     let settled = false;
     void prompt.finally(() => {
       settled = true;
@@ -359,7 +358,7 @@ async function cutSummary(session: ModelSession, clock: ManualClock): Promise<nu
   throw new Error("Pi never summarized.");
 }
 
-// Issue #370: the first mate's request bound cutting its summary is that summary out of time (D).
+// Issue #370: the GM's request bound cutting its summary is that summary out of time (D).
 it("ends a seat's conversation as the context limit once its request bound cuts the summary", async () => {
   const clock = manualClock();
   const seat = await open(
@@ -369,8 +368,8 @@ it("ends a seat's conversation as the context limit once its request bound cuts 
       summaryPoint: 150_000,
       watched: {
         clock,
-        requestTimeoutMs: FIRSTMATE_REQUEST_TIMEOUT_MS,
-        turnTimeoutMs: FIRSTMATE_TURN_TIMEOUT_MS,
+        requestTimeoutMs: GM_REQUEST_TIMEOUT_MS,
+        turnTimeoutMs: GM_TURN_TIMEOUT_MS,
       },
     },
   );
@@ -387,7 +386,7 @@ it("ends a seat's conversation as the context limit once its request bound cuts 
   ]);
 });
 
-// The captain's choice when the request bound cuts the summary the size check writes before a
+// The person's choice when the request bound cuts the summary the size check writes before a
 // message that fits without it: cut only that summary, answer the message, and end the
 // conversation at the next one, as a summary failed at the limit there does (D).
 it("answers the message when its request bound cuts the summary written before it, then ends the conversation", async () => {
@@ -398,8 +397,8 @@ it("answers the message when its request bound cuts the summary written before i
     {
       watched: {
         clock,
-        requestTimeoutMs: FIRSTMATE_REQUEST_TIMEOUT_MS,
-        turnTimeoutMs: FIRSTMATE_TURN_TIMEOUT_MS,
+        requestTimeoutMs: GM_REQUEST_TIMEOUT_MS,
+        turnTimeoutMs: GM_TURN_TIMEOUT_MS,
       },
     },
   );
@@ -408,7 +407,7 @@ it("answers the message when its request bound cuts the summary written before i
     const fromEvent = seat.events.length;
     const fromRequest = service?.requests.length ?? 0;
     const prompt = seat.session.prompt(
-      `[fm-op] context (not the user)\n${rows(fillingUpdate(service, NEAR_FULL))}\nturn ${turn}`,
+      `[gm-op] context (not the user)\n${rows(fillingUpdate(service, NEAR_FULL))}\nturn ${turn}`,
     );
     let settled = false;
     void prompt.finally(() => {
@@ -430,7 +429,7 @@ it("answers the message when its request bound cuts the summary written before i
   expect(closings(cut?.events ?? [])).toEqual(["Aye."]);
   // The next message is the context limit at once: its conversation's summary cannot be written.
   // One row, since a message past the window ends on its own size instead.
-  const next = await promptOnce(seat, `[fm-op] context (not the user)\n${ROW}`);
+  const next = await promptOnce(seat, `[gm-op] context (not the user)\n${ROW}`);
   expect(next.requests).toEqual([]);
   expect(failures(next.events)).toEqual([
     expect.objectContaining({

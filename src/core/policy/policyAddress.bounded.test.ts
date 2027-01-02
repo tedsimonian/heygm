@@ -18,7 +18,7 @@ import { signingKeyOf } from "./readPolicy";
 
 /**
  * The rule (docs/managed-policy.md, "A policy address", from the approved
- * policy address plan and the captain's answer "unreadable"): a policy
+ * policy address plan and the person's answer "unreadable"): a policy
  * address only adds to the merge. Whatever it answers or fails to answer,
  * what every key comes to with it is never looser than without it; while it
  * holds a good copy it counts as a source setting that copy's keys, and

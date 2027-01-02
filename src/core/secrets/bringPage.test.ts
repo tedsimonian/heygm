@@ -14,17 +14,17 @@ import { consoleKeys, HEX_DIGITS, madeUpKeys } from "../../../tests/helpers/made
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type FakePage, harness } from "../../../tests/helpers/taskBrowserStandIn";
 import type { BrowserNode } from "../browser/outline";
-import { SecretBringsThere } from "../helper/secretBrings";
-import { SessionHostSecrets } from "../helper/sessionHostSecrets";
 import { hostEnv } from "../hostEnv";
+import { SecretBringsThere } from "../workMode/secretBrings";
+import { SessionHostSecrets } from "../workMode/sessionHostSecrets";
 import { type SecretBringCommand, type SecretBringEnded, SecretBrings } from "./bring";
 import { SECRET_BRING_WORDS } from "./commandWords";
 import { ProtectedSecrets } from "./protected";
 
-// Intent: the captain's words, "the app should NEVER rely on the user to do
+// Intent: the person's words, "the app should NEVER rely on the user to do
 // manual steps like this... the user should only need to grant permissions",
-// and the approved plan's page source for `bring` (INF-17633): a press moves
-// a key a signed-in page shows into Secrets, the crew never reads it, and a
+// and the approved plan's page source for `bring`: a press moves
+// a key a signed-in page shows into Secrets, the studio never reads it, and a
 // typed field never qualifies. The real bring owner, task browsers and
 // protected store run here over the stand-in page
 // (tests/helpers/taskBrowserStandIn.ts); custody is the disposable stand-in.
@@ -98,8 +98,8 @@ async function store() {
   return { owner, saved, sealed };
 }
 
-/** One crewmate on a console's page, and the bring owner its command reaches: here, or at its home. */
-async function crewmate(
+/** One helper on a console's page, and the bring owner its command reaches: here, or at its home. */
+async function helper(
   kept: Awaited<ReturnType<typeof store>>,
   nodes: BrowserNode[],
   options: { signedIn?: boolean; elsewhere?: boolean } = {},
@@ -171,7 +171,7 @@ async function crewmate(
     told.push(JSON.stringify(answer));
     return answer;
   };
-  /** Everything a crewmate, card, event or note was given; the store's own files are read apart. */
+  /** Everything a helper, card, event or note was given; the store's own files are read apart. */
   const said = () => [...told, JSON.stringify(cards), JSON.stringify(heard), ...h.notes].join("\n");
   return {
     ...h,
@@ -448,8 +448,8 @@ const PLACES: {
   },
 ];
 
-type Crew = Awaited<ReturnType<typeof crewmate>>;
-const reworded = (f: Crew, from: string, to: string) => {
+type Studio = Awaited<ReturnType<typeof helper>>;
+const reworded = (f: Studio, from: string, to: string) => {
   f.page.nodeList = f.page.nodeList.map((one) => ({ ...one, name: one.name.replace(from, to) }));
 };
 
@@ -457,7 +457,7 @@ const reworded = (f: Crew, from: string, to: string) => {
 const CHANGES: {
   what: string;
   same: boolean;
-  make: (f: Crew, key: string, label: string) => unknown;
+  make: (f: Studio, key: string, label: string) => unknown;
 }[] = [
   { what: "nothing", same: true, make: () => undefined },
   {
@@ -539,13 +539,13 @@ const CHANGES: {
       };
     },
   },
-  { what: "the browser stops", same: false, make: (f) => f.browsers.stopByCaptain(TASK) },
+  { what: "the browser stops", same: false, make: (f) => f.browsers.stopByPerson(TASK) },
   {
     what: "the browser stops and opens the same page again",
     same: false,
     make: async (f) => {
       const shown = f.page.nodeList;
-      f.browsers.stopByCaptain(TASK);
+      f.browsers.stopByPerson(TASK);
       await f.browsers.forTask(TASK).navigate({ url: "https://console.example/" });
       const again = f.pages.at(-1) as FakePage;
       again.nodeList = shown;
@@ -558,7 +558,7 @@ const CHANGES: {
 describe("bringing a key a website shows", () => {
   it("keeps the key on the press, and names the site, page and words beside it, never the key", async () => {
     const kept = await store();
-    const f = await crewmate(kept, consolePage(alone()));
+    const f = await helper(kept, consolePage(alone()));
     const text = await f.look();
     expect(text).toContain("heygm-secrets-axi bring --from");
     const started = await f.ask(refBy(text, keyLine));
@@ -599,9 +599,9 @@ describe("bringing a key a website shows", () => {
             const name = `${place.where}; ${change.what}; signed in ${signedIn}`;
             const { key = KEY, label = LABEL } = place;
             const page = consolePage(place.spot(key), label);
-            const f = await crewmate(kept, page, { signedIn, elsewhere });
+            const f = await helper(kept, page, { signedIn, elsewhere });
             const text = await f.look();
-            // Every ref the page's answer gave, and the ones a crewmate could guess.
+            // Every ref the page's answer gave, and the ones a helper could guess.
             const refs = new Set([
               ...[...text.matchAll(/\[(g\d+:e\d+)\]/g)].map((found) => found[1] as string),
               ...[1, 2, 3].flatMap((g) => [1, 2, 3].map((e) => `g${g}:e${e}`)),
@@ -627,7 +627,7 @@ describe("bringing a key a website shows", () => {
             // Only the one delivery to the home carries it, and only for a press that keeps it.
             const carried = f.route.filter((one) => leaks(JSON.stringify(one), key));
             expect(carried.length, name).toBe(elsewhere && may && change.same ? 1 : 0);
-            f.browsers.stopByCaptain(TASK);
+            f.browsers.stopByPerson(TASK);
           }
       // 9 places that move under 16 changes, 20 that never do, and all 29 with no sign-in.
       expect(cases).toBe(9 * 16 + 20 + 29);
@@ -642,7 +642,7 @@ describe("bringing a key a website shows", () => {
       ["about:srcdoc", undefined],
       [`data:text/html,<p>${KEY}</p>`, undefined],
     ] as const) {
-      const f = await crewmate(await store(), [
+      const f = await helper(await store(), [
         node("root", "RootWebArea", "Keys", { childIds: ["f"] }),
         node("f", "Iframe", "", { childIds: ["label", "p"], frameUrl }),
         node("label", "paragraph", "", { childIds: ["lt"] }),
@@ -663,7 +663,7 @@ describe("bringing a key a website shows", () => {
     const draw = madeUpKeys(4_133);
     const codes = [1, 2, 3, 4].map(() => `${draw(5, HEX_DIGITS)}-${draw(5, HEX_DIGITS)}`);
     const kept = await store();
-    const f = await crewmate(
+    const f = await helper(
       kept,
       consolePage(
         [
@@ -689,8 +689,8 @@ describe("bringing a key a website shows", () => {
     for (const code of codes) expect(f.said()).not.toContain(code);
   });
 
-  it("sends a crewmate to the captain for a code with a space inside", async () => {
-    const f = await crewmate(await store(), consolePage(alone(SPACED_CODE), "Your recovery codes"));
+  it("sends a helper to the person for a code with a space inside", async () => {
+    const f = await helper(await store(), consolePage(alone(SPACED_CODE), "Your recovery codes"));
     const answer = await f.ask(refBy(await f.look(), keyLine));
     expect(answer).toMatchObject({
       state: "unavailable",
@@ -701,7 +701,7 @@ describe("bringing a key a website shows", () => {
 
   it("tells two keys in cells of their own apart, and moves the one it was pointed at", async () => {
     const kept = await store();
-    const f = await crewmate(
+    const f = await helper(
       kept,
       consolePage([
         node("p", "row", "", { childIds: ["c", "c2"] }),
@@ -719,7 +719,7 @@ describe("bringing a key a website shows", () => {
   });
 
   it("asks nothing for a page with no web address, whose site no card could name", async () => {
-    const f = await crewmate(await store(), consolePage(alone()));
+    const f = await helper(await store(), consolePage(alone()));
     const ref = refBy(await f.look(), keyLine);
     f.page.current = `data:text/html,<p>${KEY}</p>`;
     const answer = await f.ask(ref);
@@ -735,7 +735,7 @@ describe("bringing a key a website shows", () => {
       expectedVersion: 0,
       expectedRevision: null,
     });
-    const f = await crewmate(kept, consolePage(alone(), '<b onclick="x()">API key secret</b>'));
+    const f = await helper(kept, consolePage(alone(), '<b onclick="x()">API key secret</b>'));
     await f.ask(refBy(await f.look(), keyLine), "again", { replace: "console-secret" });
     expect(f.cards.at(-1)?.body).toContain("&lt;b onclick=");
     expect(f.cards.at(-1)?.body).not.toContain("<b onclick");
@@ -746,7 +746,7 @@ describe("bringing a key a website shows", () => {
   });
 
   it("refuses a page source with anything more than a place and one name", async () => {
-    const f = await crewmate(await store(), consolePage(alone()));
+    const f = await helper(await store(), consolePage(alone()));
     const ref = refBy(await f.look(), keyLine);
     const one = { name: "Console secret" };
     for (const from of [
@@ -767,7 +767,7 @@ describe("bringing a key a website shows", () => {
   });
 
   it("asks nothing where this computer keeps no task browser", async () => {
-    const f = await crewmate(await store(), consolePage(alone()));
+    const f = await helper(await store(), consolePage(alone()));
     const bare = new SecretBringsThere({
       environment: () => hostEnv(),
       home: async () => {
@@ -788,7 +788,7 @@ describe("bringing a key a website shows", () => {
 
   it("asks a home from before page brings nothing, and one that lists them for its card", async () => {
     const ref = async () => {
-      const f = await crewmate(await store(), consolePage(alone()));
+      const f = await helper(await store(), consolePage(alone()));
       return { f, ref: refBy(await f.look(), keyLine) };
     };
     for (const lists of [true, false]) {

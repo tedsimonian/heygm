@@ -2,7 +2,7 @@ import type { BatchChange, BatchRecord } from "@shared/batches";
 import { describe, expect, it } from "vitest";
 import { enqueue, withdraw } from "./line";
 
-// Intent: INF-16077's fix for INF-16005, whose version repaired under its kept approval joined
+// Intent: A fix for an earlier task, whose version repaired under its kept approval joined
 // the line hours after that approval, after a batch had formed, and was read as passed over by
 // it. The rule: a version in line keeps when it last joined the line. Putting the same version in
 // line again keeps that time, or keeps it unknown for an entry saved before join times were
@@ -11,23 +11,23 @@ import { enqueue, withdraw } from "./line";
 
 const HOUR = 60 * 60_000;
 const APPROVED = Date.UTC(2026, 11, 20, 5, 33, 11);
-/** INF-16005's version before and after it was rebased onto main. */
+/** An earlier task's version before and after it was rebased onto main. */
 const STACKED = "a42b067e32".padEnd(40, "0");
 const REBASED = "728196a49e".padEnd(40, "0");
 /** The version a held batch carried before the two above. */
 const HELD = "3c9d1f0b27".padEnd(40, "0");
 const MINE: BatchChange = {
-  taskId: "inf-16005",
+  taskId: "hgm-16005",
   branch: "heygm/reopened-check-line-bba7",
   head: STACKED,
   title: "fix(settings): keep the live voice check line after Settings opens again",
   body: "Settings opened again still names the model a failed live voice test call tried.",
   at: APPROVED,
 };
-/** Approved a minute after INF-16005, and in line hours before its version joined. */
+/** Approved a minute after an earlier task, and in line hours before its version joined. */
 const OTHER: BatchChange = {
-  taskId: "inf-15971",
-  branch: "heygm/inf-15971",
+  taskId: "hgm-15971",
+  branch: "heygm/hgm-15971",
   head: "708b175ed4".padEnd(40, "0"),
   title: "fix(batches): another approved change",
   body: "Another approved change.",
@@ -38,7 +38,7 @@ const EMPTY: BatchRecord = { line: [OTHER], receipts: [], leftOut: [] };
 
 type Joined = { head: string; admitted: number | undefined } | undefined;
 
-/** Where each run starts: INF-16005's place, and what the rule says of its join time. */
+/** Where each run starts: An earlier task's place, and what the rule says of its join time. */
 const STARTS: { name: string; record: BatchRecord; mine: Joined }[] = [
   { name: "out of the line", record: EMPTY, mine: undefined },
   {
@@ -109,7 +109,7 @@ function runs(bound: number): Step[][] {
   return all;
 }
 
-describe("when a version joined the line (INF-16005)", () => {
+describe("when a version joined the line", () => {
   it("bounded check: every run of up to 3 puts and withdrawals keeps the join time of a version that never left, and times a new or returning one by its put", () => {
     let cases = 0;
     for (const start of STARTS)

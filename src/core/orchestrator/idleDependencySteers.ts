@@ -54,7 +54,7 @@ export class DependencySteers {
   ) {}
 
   /**
-   * Work a task waited on closed (FI3-250): the task hears it as one steer
+   * Work a task waited on closed: the task hears it as one steer
    * on its own lane, named by that work so the inbox queues it once, even
    * across a restart. Like a timed wait's end it opens a new idle episode,
    * so the turn it starts is the task's own, not a ladder turn.
@@ -78,12 +78,12 @@ export class DependencySteers {
           ended.kind,
           carried,
           ended.task.shape?.program !== undefined &&
-            this.host.tasks.crewFilingOrigin(ended.task.id)?.id === taskId,
+            this.host.tasks.studioFilingOrigin(ended.task.id)?.id === taskId,
         ),
       )
       .catch((caught: unknown) => {
         // No conversation to resume: the ladder reads the task on its own clock.
-        console.warn("[crew] a closed dependency's steer not delivered:", caught);
+        console.warn("[studio] a closed dependency's steer not delivered:", caught);
       });
   }
 
@@ -94,7 +94,7 @@ export class DependencySteers {
    * part's approval ended while it is live, so its own merge waits; the
    * part is approved at a newer version than the recorded base, so it
    * replays its own commits unless its approved batch handles the move; or the part closed without
-   * merging, so it reports to the first mate. Each steer is named so the
+   * merging, so it reports to the GM. Each steer is named so the
    * inbox queues it once, even across a restart. Returns the earlier part
    * when its close was told here, so its wait's own close steer is not sent.
    */
@@ -159,15 +159,15 @@ export class DependencySteers {
     this.host.tasks.turns.endIdle(taskId);
     void this.host.steer(taskId, wake).catch((caught: unknown) => {
       // No conversation to resume: the ladder reads the task on its own clock.
-      console.warn("[crew] a steer about the part under a task not delivered:", caught);
+      console.warn("[studio] a steer about the part under a task not delivered:", caught);
     });
   }
 
   /**
    * The tasks whose wait the task's timeline records moving to `carrierId`:
-   * when a replaced-by link was written (INF-1826, `TaskGraph.moveWaits`), or
+   * when a replaced-by link was written (`TaskGraph.moveWaits`), or
    * when a merge's after-merge step held it for the rest of the work
-   * (INF-3846 piece 4, `TaskGraph.carryWait`).
+   * (`TaskGraph.carryWait`).
    */
   private movedFrom(taskId: string, carrierId: string): TaskRecord[] {
     const tasks = this.host.tasks;
@@ -183,7 +183,7 @@ export class DependencySteers {
 
   /**
    * The live waits that moved to another task after the waiter was told the
-   * old one was dropped (INF-1826): a late replaced-by link. Each names the
+   * old one was dropped: a late replaced-by link. Each names the
    * dropped task and the one carrying its work now.
    */
   movedWaits(record: TaskRecord): { replaced: TaskRecord; carrier: TaskRecord }[] {
@@ -207,8 +207,8 @@ export class DependencySteers {
   }
 
   /**
-   * The captain's kept merge approval waits in the batch line or the
-   * host's merge queue (INF-4497 finding 2), and its crewmate has been idle
+   * The person's kept merge approval waits in the batch line or the
+   * host's merge queue, and its helper has been idle
    * as long as the ladder's nudge waits: it hears once, named
    * by the approval and its line so the inbox queues it once even across a
    * restart, that the quiet is the line's and nothing is needed from it.
@@ -231,11 +231,11 @@ export class DependencySteers {
       .steer(record.id, mergeLineWake(waiting.approval, waiting.line, head, behind))
       .catch((caught: unknown) => {
         // No conversation to resume: the line still holds the ladder quiet.
-        console.warn("[crew] a kept merge's line steer not delivered:", caught);
+        console.warn("[studio] a kept merge's line steer not delivered:", caught);
       });
   }
 
-  /** One steer naming the task that carries the work a dropped wait was on (INF-1826). */
+  /** One steer naming the task that carries the work a dropped wait was on. */
   tellMovedWait(taskId: string, moved: { replaced: TaskRecord; carrier: TaskRecord }): void {
     const once = waitMovedOnce(moved.replaced, moved.carrier);
     const tried = `${taskId}\n${once}`;
@@ -246,7 +246,7 @@ export class DependencySteers {
       .steer(taskId, waitMovedWake(moved.replaced, moved.carrier))
       .catch((caught: unknown) => {
         // No conversation to resume: the ladder reads the task on its own clock.
-        console.warn("[crew] a moved wait's steer not delivered:", caught);
+        console.warn("[studio] a moved wait's steer not delivered:", caught);
       });
   }
 }

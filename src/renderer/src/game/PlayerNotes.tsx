@@ -69,7 +69,7 @@ export function PlayerNotes({
   if (game.players === undefined || (adding === "none" && game.players?.length === 0)) return null;
   if (game.players === null)
     return (
-      <p role="alert" className="fm-game-error">
+      <p role="alert" className="gm-game-error">
         {m.gameNotesUnreadable()}
       </p>
     );
@@ -81,35 +81,35 @@ export function PlayerNotes({
   );
   const asking = rows.filter((row) => !settled.includes(row));
   const list = (some: typeof rows) => (
-    <ul className="fm-game-list">
+    <ul className="gm-game-list">
       {some.map(({ note, standing }) => (
         <NoteRow key={note.id} note={note} standing={standing} onOpen={onOpen} />
       ))}
     </ul>
   );
   return (
-    <section className="fm-game-notes" aria-labelledby={title} data-game-notes="">
-      <h2 id={title} className="fm-game-subtitle">
+    <section className="gm-game-notes" aria-labelledby={title} data-game-notes="">
+      <h2 id={title} className="gm-game-subtitle">
         {m.gameNotesTitle()}
       </h2>
       {gathers && <PlayerMail repoId={game.repoId} notes={game.players} />}
       {list(asking.slice(0, SHOWN))}
       {asking.length > SHOWN && (
-        <details className="fm-game-more" data-game-notes-rest="">
+        <details className="gm-game-more" data-game-notes-rest="">
           <summary>{m.gameNotesRest({ count: formatNumber(asking.length - SHOWN) })}</summary>
           {list(asking.slice(SHOWN))}
         </details>
       )}
       {adding === "open" && <AddNotes />}
       {adding === "folded" && (
-        <details className="fm-game-more" data-game-notes-more="">
+        <details className="gm-game-more" data-game-notes-more="">
           <summary>{m.gameNotesMore()}</summary>
           <AddNotes />
         </details>
       )}
       {children}
       {settled.length > 0 && (
-        <details className="fm-game-more" data-game-notes-settled="">
+        <details className="gm-game-more" data-game-notes-settled="">
           <summary>{m.gameNotesAway({ count: formatNumber(settled.length) })}</summary>
           {list(settled)}
         </details>
@@ -126,8 +126,8 @@ function AddNotes() {
   const [words, setWords] = useTyped(`players:${repoId}`);
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset would draw its own box here.
-    <div role="group" aria-label={m.gameNotesMore()} className="fm-game-form">
-      <label htmlFor={id} className="fm-game-hidden">
+    <div role="group" aria-label={m.gameNotesMore()} className="gm-game-form">
+      <label htmlFor={id} className="gm-game-hidden">
         {m.gameNotesMore()}
       </label>
       <TextBox
@@ -153,7 +153,7 @@ function AddNotes() {
       >
         {m.gameNotesAdd()}
       </Button>
-      <span id={`${id}-hint`} className="fm-game-small">
+      <span id={`${id}-hint`} className="gm-game-small">
         {m.gameNotesHint()}
       </span>
     </div>
@@ -250,13 +250,13 @@ function NoteRow({
     }
   })();
   return (
-    <li className="fm-game-todo" data-tone={tone} data-game-note={standing.is}>
-      <i className="fm-now-badge">
+    <li className="gm-game-todo" data-tone={tone} data-game-note={standing.is}>
+      <i className="gm-now-badge">
         <PixelIcon name={standing.is === "fixed" ? "tick" : "people"} />
       </i>
       <span>
         {note.kind && (
-          <span className="fm-game-note-kind" data-kind={note.kind}>
+          <span className="gm-game-note-kind" data-kind={note.kind}>
             {kindWords(note.kind)} · {m.gameMailPlayers({ count: playersOf(note) })}
           </span>
         )}
@@ -266,7 +266,7 @@ function NoteRow({
         {standing.is === "stopped" && <small>{m.gameNoteStopped()}</small>}
         {standing.is === "nothing" && <small>{m.gameNoteNothing()}</small>}
       </span>
-      <span className="fm-game-todo-end">{end}</span>
+      <span className="gm-game-todo-end">{end}</span>
     </li>
   );
 }
@@ -274,14 +274,14 @@ function NoteRow({
 /** Where players said it and how many there, each with its newest message where the place gives an address. */
 function NotePlaces({ note }: { note: PlayerNote }) {
   return (
-    <small className="fm-game-note-places">
+    <small className="gm-game-note-places">
       {note.from?.map(({ place, name, players, link }) => (
         <span key={place}>
           {name} ({formatNumber(players)}){" "}
           {link && (
             <button
               type="button"
-              className="fm-game-note-link"
+              className="gm-game-note-link"
               aria-label={m.gameNoteOpenAt({ place: name })}
               onClick={() => void window.heygm.app.openExternal(link)}
             >

@@ -12,15 +12,15 @@ type ApprovedAt = { [Key in "record" | "repo" | "forge"]: NonNullable<At[Key]> }
 
 /**
  * Why a repair of an approved change may not sit on `newBase`, in words its
- * crewmate reads, or undefined when it may (docs/delivery-rigor.md,
+ * helper reads, or undefined when it may (docs/delivery-rigor.md,
  * "Repairs"): at any rigor, the work under it goes into the branch the change
  * merges into on an approval of its own. It is a commit of that branch, a
  * batch version whose changes still go in (`batchBaseCarries`), or another
  * task's version that a merge approval puts into that same branch with the
- * work under it (`stackGoesInto`), since a crewmate may move its branch onto
- * one by itself (INF-18671). A repair's paths are read from its new base, so
+ * work under it (`stackGoesInto`), since a helper may move its branch onto
+ * one by itself. A repair's paths are read from its new base, so
  * any other work under it would merge unnamed, under an approval that never
- * covered it (INF-18695).
+ * covered it.
  *
  * `kept` is the merge approval the repair starts from. `target` is where a
  * Careful approval merges the change when no merge approval stands.
@@ -48,10 +48,10 @@ export async function repairBaseRefusal(
       return undefined;
   } catch (caught) {
     const why = caught instanceof Error ? caught.message : String(caught);
-    // i18n-exempt: tool refusal served only to the crewmate
+    // i18n-exempt: tool refusal served only to the helper
     return `the host could not read whether ${newBase} is on ${into ?? "the branch this change merges into"} where the project lives (${why}). Declare it again; report it if the reading keeps failing.`;
   }
-  // i18n-exempt: tool refusal served only to the crewmate
+  // i18n-exempt: tool refusal served only to the helper
   return `the approval cannot move onto ${newBase}, since work under it is not approved to go into ${into} and would merge with this change. newBase must be a commit of ${into}, a batch version this change's record names whose changes are still approved, or a version of another task that its own merge approval covers for ${into}, with all the work under that version approved too. Bring only your own commits onto one of those and declare that push, or wait until that work is approved. If this change should carry that work itself, declare changed-work and put up a new merge card.`;
 }
 

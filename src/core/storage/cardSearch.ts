@@ -4,7 +4,7 @@ import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
 import { registerTaskSearch } from "./taskSelection";
 
-/** One card the first mate's card search found (`searchCards`). */
+/** One card the GM's card search found (`searchCards`). */
 export type CardSearchRow = {
   id: string;
   author: Card["author"];
@@ -49,7 +49,7 @@ const SLICE_SPAN = 2_000;
 
 /**
  * Cards open or closed whose title or task's title holds every word, newest
- * first, as the first mate's card search reads them. A slice answers its own
+ * first, as the GM's card search reads them. A slice answers its own
  * newest `limit` matches, so the newest `limit` of all the slices are the
  * newest of the whole record.
  */

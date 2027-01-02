@@ -104,7 +104,7 @@ runs:
         # let its size through (other-branches.py --size-passed), so a branch
         # answers only for the lines it adds. A held batch's fix skips the
         # headroom, and measured from the batch's version its lines failed
-        # every change started on it (INF-17455). The other steps check the
+        # every change started on it. The other steps check the
         # whole branch, since a skipped check proved none of it. HEAD is never
         # asked about: it is the branch's own newest version, whichever other
         # branch pushed it too. So a pull request asks nothing: its merge

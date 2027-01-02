@@ -11,7 +11,7 @@ const SESSION = "session";
  * empty, and a page open in it as Chrome orders the page's events. For a
  * move within the document it answers with no loader, then tells of the
  * move and its stop in a later read of the pipe: the order a bare Chrome
- * showed in five rounds of five (INF-17783's move-then-open probe).
+ * showed in five rounds of five (an earlier task's move-then-open probe).
  */
 async function chromeWithPage(
   quietMoves = false,

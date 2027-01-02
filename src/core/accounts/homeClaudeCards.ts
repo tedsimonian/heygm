@@ -1,6 +1,6 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { said, saidLine } from "@shared/i18n/said";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { Router } from "../routing/router";
 import type { TaskService } from "../tasks/taskService";
 import { startClaudeAccountCards } from "./claudeAccountCardsHost";
@@ -34,9 +34,9 @@ export function startHomeClaudeCards({
   boundAccount: Deps["boundAccount"];
   waitsToRun: Deps["waitsToRun"];
   router: Pick<Router, "servedChoice">;
-  supervisor: Pick<CrewSupervisor, "moves" | "cards">;
+  supervisor: Pick<StudioSupervisor, "moves" | "cards">;
   ticker: Deps["ticker"];
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   offerAnswers?: Deps["offerAnswers"];
 }) {
   const cards = startClaudeAccountCards({
@@ -51,9 +51,9 @@ export function startHomeClaudeCards({
       supervisor.moves.switchAccount(taskId, accountId, ranOut),
     couldNotMove: (taskId, from, error) =>
       broadcastEvent({
-        type: "firstmate_note",
+        type: "gm_note",
         ...saidLine(
-          said("crewmateClaudeRunOutMoveFailed", {
+          said("helperClaudeRunOutMoveFailed", {
             from,
             detail: error instanceof Error ? error.message : String(error),
           }),

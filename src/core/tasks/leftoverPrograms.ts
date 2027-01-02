@@ -29,9 +29,9 @@ import { TEMP_DIR_NAME } from "./taskTemp";
 import { endWindowsTree } from "./windowsTree";
 
 /**
- * A closed task's leftovers (docs/leftover-programs.md): what its crewmate started
+ * A closed task's leftovers (docs/leftover-programs.md): what its helper started
  * that outlives the commands that started it. The close runs each stop the
- * crewmate registered, newest first, then ends the programs that still hold
+ * helper registered, newest first, then ends the programs that still hold
  * the task's working copy or temporary folder and belong to no live task,
  * before either folder goes. A task carried on by a successor hands its
  * stops to that task and stops nothing. The same sweep runs on a computer
@@ -50,7 +50,7 @@ export type LeftoverSweep = {
   handTo?: { folder: string; key: string };
   /**
    * What the close does with the task's keeps (docs/leftover-programs.md, "A
-   * job the captain asked to keep"): keep them running, or run their removes
+   * job the person asked to keep"): keep them running, or run their removes
    * after the stops. Absent, they are removed.
    */
   keeps?: "keep" | "remove";
@@ -62,7 +62,7 @@ export type LeftoverSweep = {
 
 /**
  * Runs one stop in its own process group, in the folder it was registered in
- * when that is still there. On Windows it runs in Git Bash, where the crew's
+ * when that is still there. On Windows it runs in Git Bash, where the studio's
  * commands run and the stop was written (`windowsBash`), and one that runs
  * past its time ends with every program under it (`taskkill /T`).
  */
@@ -198,8 +198,8 @@ export async function sweepLeftovers(input: LeftoverSweep): Promise<LeftoversRep
     ...(removes.length > 0 ? { removed: removes.map((entry) => entry.outcome) } : {}),
   };
   const unfinished = [...ran, ...removes];
-  // Its folders go either way, so what still holds them ends (the captain's
-  // answer on the review of INF-3447's piece 1).
+  // Its folders go either way, so what still holds them ends (the person's
+  // answer on the review of an earlier task).
   const reading = await findFolderHolders(
     input.folders.filter((folder) => existsSync(folder)),
     input.holders,
@@ -260,7 +260,7 @@ export type PlacedTasksPart = {
 };
 
 /**
- * The close order's sweep on a computer that runs work (`inf:session:close`;
+ * The close order's sweep on a computer that runs work (`gm:session:close`;
  * docs/leftover-programs.md, "On a computer that runs work"): the same
  * guards as at the home, with the task's start time the home sent and the
  * tasks still open there as the live ones.
@@ -334,7 +334,7 @@ export function openSuccessor(
 }
 
 export type LeftoverProgramsOptions = {
-  crewmatesDir: string;
+  helpersDir: string;
   /** The home's record of the jobs closes kept running; at `<userData>/kept` when absent. */
   keptJobs?: KeptJobs;
   /**
@@ -385,11 +385,11 @@ export class LeftoverPrograms {
   readonly keptJobs: KeptJobs;
 
   constructor(private readonly options: LeftoverProgramsOptions) {
-    this.keptJobs = options.keptJobs ?? keptJobsAt(options.crewmatesDir);
+    this.keptJobs = options.keptJobs ?? keptJobsAt(options.helpersDir);
   }
 
   /**
-   * Begins the task's sweep once `after` (its crewmate's stop) settles.
+   * Begins the task's sweep once `after` (its helper's stop) settles.
    * Begun again for the same task, it answers the sweep already begun.
    */
   begin(taskId: string, after?: Promise<unknown>): Promise<void> {
@@ -418,9 +418,9 @@ export class LeftoverPrograms {
 
   /**
    * Every sweep begun so far, settled, with the jobs it kept recorded: a
-   * first mate's move waits for them at its stop, so each job is named
+   * GM's move waits for them at its stop, so each job is named
    * under the computer it runs on before the record crosses
-   * (docs/leftover-programs.md, "A first mate's move").
+   * (docs/leftover-programs.md, "A GM's move").
    */
   async allSettled(): Promise<void> {
     await Promise.all(this.sweeps.values());
@@ -439,7 +439,7 @@ export class LeftoverPrograms {
    */
   leftBehind(runs: LeftBehindOptions["runs"]): LeftBehindHere {
     return leftBehindHere({
-      tasksDir: this.options.crewmatesDir,
+      tasksDir: this.options.helpersDir,
       closed: (taskId) => {
         const record = this.options.tasks.get(taskId);
         return record !== undefined && closed(record);
@@ -450,15 +450,15 @@ export class LeftoverPrograms {
   }
 
   private async sweep(taskId: string): Promise<void> {
-    const { tasks, crewmatesDir } = this.options;
+    const { tasks, helpersDir } = this.options;
     const record = tasks.get(taskId);
     if (!record) return;
-    const taskFolder = join(crewmatesDir, taskId);
+    const taskFolder = join(helpersDir, taskId);
     const carrier = openSuccessor(tasks, record);
     // A successor on another computer cannot run them there: they run here.
     const handTo =
       carrier && !carrier.deviceId
-        ? { folder: join(crewmatesDir, carrier.id), key: carrier.key || carrier.id }
+        ? { folder: join(helpersDir, carrier.id), key: carrier.key || carrier.id }
         : undefined;
     // Only a task here has its folders here; one on another computer has them swept there.
     const folders = record.deviceId
@@ -546,7 +546,7 @@ export class LeftoverPrograms {
   /**
    * The jobs the task left running on a computer it moved off while still
    * open (`KeptJobs.untilClose`), decided as its close decides the keeps it
-   * holds (docs/leftover-programs.md, "A job the captain asked to keep"):
+   * holds (docs/leftover-programs.md, "A job the person asked to keep"):
    * a task carried on hands them to the task that goes on, wherever that
    * runs; a merged or answered close keeps them; any other runs each one's
    * remove where it runs, and one that did not finish stays under Kept
@@ -566,7 +566,7 @@ export class LeftoverPrograms {
     if (remove && keepsAtClose(record.closedReason) === "remove")
       for (const job of jobs) {
         let said: string | undefined;
-        // One that throws, such as a job the captain removed meanwhile, keeps
+        // One that throws, such as a job the person removed meanwhile, keeps
         // neither the rest nor the settle from going.
         const removed = await remove(job, (text) => {
           said = text;
@@ -589,16 +589,16 @@ export class LeftoverPrograms {
 
 /** The app's own leftover programs, logging to its console. */
 export function leftoverProgramsAt(
-  crewmatesDir: string,
+  helpersDir: string,
   keptJobs: KeptJobs,
   tasks: LeftoverProgramsOptions["tasks"],
   removeKept: NonNullable<LeftoverProgramsOptions["removeKept"]>,
 ): LeftoverPrograms {
   return new LeftoverPrograms({
-    crewmatesDir,
+    helpersDir,
     keptJobs,
     removeKept,
-    pauses: diskPausesAt(dirname(crewmatesDir)),
+    pauses: diskPausesAt(dirname(helpersDir)),
     tasks,
     log: (line) => console.warn(`[leftovers] ${line}`),
   });

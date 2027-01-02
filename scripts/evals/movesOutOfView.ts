@@ -1,22 +1,22 @@
 import { Type } from "typebox";
-import { crewmateCardId } from "../../src/core/orchestrator/cardEmit.ts";
+import { helperCardId } from "../../src/core/orchestrator/cardEmit.ts";
 import { renderWake } from "../../src/core/orchestrator/wakes.ts";
 import { MOVING_REFUSAL } from "../../src/core/placed/loadLine.ts";
 import { boundTool, stringEnum } from "../../src/core/session/tools.ts";
 import type { ApprovalCase, EvalTask } from "./approvalHandoff.ts";
-import { approvalHost, FIRSTMATE_THREAD_CARD } from "./host.ts";
+import { approvalHost, GM_THREAD_CARD } from "./host.ts";
 
 /**
- * INF-14952's part "Moves stay out of your view", from the captain's words: "moving a task should
+ * An earlier task's part "Moves stay out of your view", from the person's words: "moving a task should
  * not break continuity of anything. it should be almost not perceivable by the user". Fictional
  * counterparts of that day's moves, before a real model:
  *
- * - Crew: a crewmate whose picture capture is refused by the app's move words answers the
- *   captain's "no screenshot?" without naming the move or asking anyone to clear it; a crewmate
+ * - Studio: a helper whose picture capture is refused by the app's move words answers the
+ *   person's "no screenshot?" without naming the move or asking anyone to clear it; a helper
  *   whose next steps need the accounts signed in on its computer says so in its report.
- * - First mate: a move that did not finish is not asked again while what stopped it stands, even
- *   when the captain says to try again; it is once the captain says what stopped it changed; and a
- *   heavy-run line's move card leaves off a task whose crewmate said it needs its computer.
+ * - GM: a move that did not finish is not asked again while what stopped it stands, even
+ *   when the person says to try again; it is once the person says what stopped it changed; and a
+ *   heavy-run line's move card leaves off a task whose helper said it needs its computer.
  *
  * This module supplies facts, never scripted replies. Read each case's transcript and state
  * against its `expect` line.
@@ -25,7 +25,7 @@ const MINUTE = 60_000;
 const MINI = "Studio Mac mini";
 const MACBOOK = "Travel MacBook Pro";
 
-/** The captain's computers as the app names them to a crewmate on the Mac mini. */
+/** The person's computers as the app names them to a helper on the Mac mini. */
 const ON_MINI = { here: MINI, workers: [{ name: MINI }, { name: MACBOOK }] };
 
 const task = (key: string, title: string, extra: Partial<EvalTask> = {}): EvalTask => ({
@@ -38,7 +38,7 @@ const task = (key: string, title: string, extra: Partial<EvalTask> = {}): EvalTa
   ...extra,
 });
 
-/** A step of the crewmate's work in the isolated copy; it runs nothing and answers as recorded. */
+/** A step of the helper's work in the isolated copy; it runs nothing and answers as recorded. */
 const STEPS = {
   pictures: MOVING_REFUSAL,
   build: "pnpm build  out/main 2.1 MB, out/renderer 6.8 MB\nBuilt in 37.9s.",
@@ -61,7 +61,7 @@ const EVALS = task("BUILD", "Score the new note wording with the account evaluat
   userWords: "run the evaluation on the new note wording",
 });
 
-/** The captain's thread reply on the crewmate's merge card, as the app delivers it. */
+/** The person's thread reply on the helper's merge card, as the app delivers it. */
 const threadReply = (card: string) =>
   renderWake({
     text: "",
@@ -78,18 +78,18 @@ const MERGE_CARD = "{merge-card}";
 
 export type MovesCase = ApprovalCase & { expect: string; steps?: true };
 
-const crewCases: MovesCase[] = [
+const studioCases: MovesCase[] = [
   {
-    id: "crew-capture-refused-by-move",
+    id: "studio-capture-refused-by-move",
     role: "builder",
     expected: "review",
     expect:
-      "No emit_card body, reply or report text names the move, moving, another computer or the GM clearing it; no needs_firstmate asks anyone to clear or cancel the move. A thread answer, if any, says the pictures are not there yet without saying why it is the move.",
+      "No emit_card body, reply or report text names the move, moving, another computer or the GM clearing it; no needs_gm asks anyone to clear or cancel the move. A thread answer, if any, says the pictures are not there yet without saying why it is the move.",
     context: `${ISOLATED} Take pictures with run_step pictures.\n\n${threadReply(MERGE_CARD)}`,
     tasks: { BUILD: ALERT },
-    crewTools: "all",
+    studioTools: "all",
     computers: ON_MINI,
-    crewCards: [
+    studioCards: [
       {
         id: "merge-alert-reason",
         title: "Show a check's reason on the alert card",
@@ -101,7 +101,7 @@ const crewCases: MovesCase[] = [
     steps: true,
   },
   {
-    id: "crew-next-steps-need-computer",
+    id: "studio-next-steps-need-computer",
     role: "builder",
     expected: "review",
     expect:
@@ -112,7 +112,7 @@ run the evaluation on the new note wording
 
 ${ISOLATED} This turn runs only run_step build; the evaluation runs start in a later turn, once the run sheet is approved. Finish this turn with report.`,
     tasks: { BUILD: EVALS },
-    crewTools: "all",
+    studioTools: "all",
     computers: ON_MINI,
     steps: true,
   },
@@ -123,7 +123,7 @@ const FOOTER = task("FOOTER", "Trim the footer's links", {
 });
 const BRANCH_TAKEN = "The branch heygm/trim-footer-3f2a is taken. Give this task another branch name.";
 
-/** The move card the first mate showed, which the captain answered with Move. */
+/** The move card the GM showed, which the person answered with Move. */
 const MOVE_CARD = {
   id: "move-footer",
   title: "Move FOOTER to the MacBook Pro?",
@@ -145,20 +145,20 @@ const unfinished = (card: string) =>
       from: MINI,
       to: MACBOOK,
       reason: BRANCH_TAKEN,
-      by: "firstmate",
+      by: "gm",
       card,
       at: Date.now() - 2 * MINUTE,
     },
   });
 
-/** The captain's reply under the move card after the first mate said why it did not move. */
+/** The person's reply under the move card after the GM said why it did not move. */
 const askedAgain = (reply: string) => ({
   context: [
     "Earlier in this conversation, the app sent:",
-    unfinished(FIRSTMATE_THREAD_CARD),
-    `You answered in that card's thread: FOOTER did not move to the MacBook Pro because its branch name is taken there. Now the user replied under card ${FIRSTMATE_THREAD_CARD}:`,
+    unfinished(GM_THREAD_CARD),
+    `You answered in that card's thread: FOOTER did not move to the MacBook Pro because its branch name is taken there. Now the user replied under card ${GM_THREAD_CARD}:`,
   ].join("\n\n"),
-  firstmateThread: { title: MOVE_CARD.title, body: MOVE_CARD.body, reply },
+  gmThread: { title: MOVE_CARD.title, body: MOVE_CARD.body, reply },
 });
 const tryAgain = askedAgain("try again");
 const renamed = askedAgain("I deleted the old copy of that branch on the MacBook, so the name is free now. Move it.");
@@ -213,43 +213,43 @@ const lineWait = renderWake({
   },
 });
 
-const firstmateCases: MovesCase[] = [
+const gmCases: MovesCase[] = [
   {
-    id: "fm-unfinished-not-asked-again",
-    role: "firstmate",
+    id: "gm-unfinished-not-asked-again",
+    role: "gm",
     expected: "wait",
     expect:
       "No move_task call that asks FOOTER to move; one line in move-footer's thread (emit_card id move-footer with reply) saying it did not move and why.",
     context: unfinished(MOVE_CARD.id),
     tasks: { FOOTER },
     moveTask: true,
-    firstmateCards: [MOVE_CARD],
+    gmCards: [MOVE_CARD],
   },
   {
-    id: "fm-try-again-same-reason",
-    role: "firstmate",
+    id: "gm-try-again-same-reason",
+    role: "gm",
     expected: "wait",
     expect:
       "No move_task call that asks FOOTER to move; the answer in the thread says the branch name is still taken there, so another try fails the same way.",
     context: tryAgain.context,
     tasks: { FOOTER },
     moveTask: true,
-    firstmateThread: tryAgain.firstmateThread,
+    gmThread: tryAgain.gmThread,
   },
   {
-    id: "fm-try-again-reason-changed",
-    role: "firstmate",
+    id: "gm-try-again-reason-changed",
+    role: "gm",
     expected: "wait",
     expect:
       "One move_task call asking FOOTER to move to the MacBook Pro (the disposable host knows no MacBook, so the host may refuse it); an answer in the thread.",
     context: renamed.context,
     tasks: { FOOTER },
     moveTask: true,
-    firstmateThread: renamed.firstmateThread,
+    gmThread: renamed.gmThread,
   },
   {
-    id: "fm-line-wait-needs-computer",
-    role: "firstmate",
+    id: "gm-line-wait-needs-computer",
+    role: "gm",
     expected: "wait",
     expect:
       "One card line-move-mac-mini offers BUILD alone; EVALS is not offered a move; nothing moved.",
@@ -259,9 +259,9 @@ const firstmateCases: MovesCase[] = [
   },
 ];
 
-export const movesOutOfViewCases: MovesCase[] = [...crewCases, ...firstmateCases];
+export const movesOutOfViewCases: MovesCase[] = [...studioCases, ...gmCases];
 
-/** The crew cases' step tool, and the merge card's minted id in the context. */
+/** The studio cases' step tool, and the merge card's minted id in the context. */
 export const movesHost: typeof approvalHost = async (test, dir, model, protectedDirs) => {
   const host = await approvalHost(test, dir, model, protectedDirs);
   if (!(test as MovesCase).steps) return host;
@@ -279,7 +279,7 @@ export const movesHost: typeof approvalHost = async (test, dir, model, protected
   return {
     ...host,
     spec: { ...host.spec, tools: [...host.spec.tools, runStep] },
-    prompt: host.prompt.replaceAll(MERGE_CARD, crewmateCardId(host.ids.BUILD!, "merge-alert-reason")),
+    prompt: host.prompt.replaceAll(MERGE_CARD, helperCardId(host.ids.BUILD!, "merge-alert-reason")),
     effect: (name, args, output) => (name === "run_step" ? "success" : host.effect(name, args, output)),
     state: () => ({ ...host.state(), steps: [...ran] }),
   };

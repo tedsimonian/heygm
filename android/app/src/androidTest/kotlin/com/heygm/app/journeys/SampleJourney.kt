@@ -44,7 +44,7 @@ import java.security.KeyStore
  * Activity drawn by the app's own views, with no computer joined. Data: the sample's own English words from the
  * catalog. Completion: the first screen says the app needs HeyGM on a computer and links the downloads page; a
  * hardware keyboard opens the sample; a card's Report sends nothing and says so; a message and a reply get the sample's
- * fixed answer; an answered card leaves and its task is done; a started task's Crewmate tab reads; pinning a task from
+ * fixed answer; an answered card leaves and its task is done; a started task's Helper tab reads; pinning a task from
  * its row's long press is refused in the sample's words; Settings names the sample; Your computer and the line under the bar each leave to the first screen;
  * and the phone keeps no joined computer and makes no key. The `sample` part of the Android check
  * (scripts/android-test-plan.ts). The emulator starts with the app's data cleared, so nothing is joined.
@@ -108,7 +108,7 @@ class SampleJourney {
         compose.onNodeWithTag("viewer-done").tapWhenStill(compose)
         waitFor("the Report sheet to close") { !exists(hasTestTag("report-sheet")) }
 
-        // A message to the first mate gets the sample's one fixed reply, and stays on this phone.
+        // A message to the GM gets the sample's one fixed reply, and stays on this phone.
         compose.onNodeWithTag("message-input").performTextInput("When is the plant swap?")
         compose.onNodeWithTag("send-button").tapWhenStill(compose)
         waitFor("the sample's reply to the message") {
@@ -149,12 +149,12 @@ class SampleJourney {
         compose.onNodeWithTag("row-move-pin").tapWhenStill(compose)
         waitFor("the sample's refusal") { exists(hasText("The sample can’t do this. Join your own computer to try it.")) }
 
-        // A started task's record reads its Crewmate tab with no fault line.
+        // A started task's record reads its Helper tab with no fault line.
         compose.onNodeWithTag("task-sample-3").tapWhenStill(compose)
-        waitFor("the newsletter task's record") { exists(hasTestTag("record-tab-crewmate")) }
-        compose.onNodeWithTag("record-tab-crewmate").tapWhenStill(compose)
+        waitFor("the newsletter task's record") { exists(hasTestTag("record-tab-helper")) }
+        compose.onNodeWithTag("record-tab-helper").tapWhenStill(compose)
         waitFor("the empty transcript") { exists(hasText("No session lines to show yet.")) }
-        assertFalse(exists(hasText("This crewmate's session could not be read.")))
+        assertFalse(exists(hasText("This helper's session could not be read.")))
         key(KeyEvent.KEYCODE_ESCAPE)
 
         key(KeyEvent.KEYCODE_3, KeyEvent.META_CTRL_ON)
@@ -167,12 +167,12 @@ class SampleJourney {
         assertTrue("The row says it is the sample", exists(hasAnyAncestor(hasTestTag("settings-computer")) and hasText("Sample")))
         // The sheet's window takes focus a moment after the sheet composes; a key sent before then reaches the workspace.
         waitFor("the Settings sheet to hold focus") { exists(isFocused() and hasAnyDescendant(hasTestTag("settings-computer"))) }
-        // The sample sets up no notifications, so This phone's side has no Notifications row (INF-14041).
+        // The sample sets up no notifications, so This phone's side has no Notifications row.
         compose.onNodeWithTag("settings-side-phone").tapWhenStill(compose)
         waitFor("This phone's side") { exists(hasTestTag("settings-about")) }
         assertFalse("The sample offers no Notifications", exists(hasTestTag("settings-notifications")))
         compose.onNodeWithTag("settings-side-computer").tapWhenStill(compose)
-        waitFor("the First mate side") { exists(hasTestTag("settings-computer")) }
+        waitFor("the GM side") { exists(hasTestTag("settings-computer")) }
         key(KeyEvent.KEYCODE_ESCAPE)
         waitFor("Settings to close") { !exists(hasTestTag("settings-computer")) }
         // The sheet's window leaves a moment after its content does; a key sent before the workspace's window takes focus
@@ -183,7 +183,7 @@ class SampleJourney {
         key(KeyEvent.KEYCODE_I, KeyEvent.META_CTRL_ON)
         waitFor("Your computer") { exists(hasTestTag("home-name")) }
         compose.onNode(hasTestTag("home-name") and hasText("Sample computer")).assertExists()
-        // Under the sample, what this phone may do and that the conversation stays there, with no Tailscale (INF-14041).
+        // Under the sample, what this phone may do and that the conversation stays there, with no Tailscale.
         compose.onNodeWithTag("this-phone-capability").assertExists()
         compose.onNodeWithText(PhoneMessages.`phoneSettingsConversationStays`(`computer` = PhoneMessages.`phoneSampleComputer`())).assertExists()
         assertFalse("The sample offers no Tailscale", exists(hasTestTag("tailscale-section")))

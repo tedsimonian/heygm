@@ -35,8 +35,8 @@ const RecordCard = lazy(() =>
 const PanelCardView = lazy(() =>
   import("../../cards/PanelCardView").then((module) => ({ default: module.PanelCardView })),
 );
-const CrewmateView = lazy(() =>
-  import("../../cards/CrewmateView").then((module) => ({ default: module.CrewmateView })),
+const HelperView = lazy(() =>
+  import("../../cards/HelperView").then((module) => ({ default: module.HelperView })),
 );
 const TaskBrowserView = lazy(() =>
   import("../../cards/TaskBrowserView").then((module) => ({ default: module.TaskBrowserView })),
@@ -56,11 +56,11 @@ const PAIR_SURFACE: CSSProperties = {
 
 /**
  * ONE container for a live card, its thread and its reply row (the
- * captain's tweak 1): one surface, one border, one radius, one shadow, and
+ * person's tweak 1): one surface, one border, one radius, one shadow, and
  * a single hairline between the columns - the thread column's own left
  * border. The card, its body and its reply field keep their place in this
  * tree whether the thread is beside the card or not, so opening, closing or
- * moving the thread never rebuilds the body or the field (FI3-596): only
+ * moving the thread never rebuilds the body or the field: only
  * the grid's columns change. The floor is the card's own (ResponseCard's
  * 340 px), held here so the reply row under a lone card counts within it;
  * Advanced information needs more, and its long tabs scroll in it.
@@ -155,7 +155,7 @@ export function EntrySurface({
       : !entry.pastCardId &&
           !entry.conversation &&
           !entry.browserTaskId &&
-          !entry.crewmateTaskId &&
+          !entry.helperTaskId &&
           !entry.restartLock &&
           !entry.panelCard
         ? cardPresentation(entry)
@@ -296,10 +296,10 @@ export function EntrySurface({
       </Suspense>
     );
   }
-  if (entry.crewmateTaskId) {
+  if (entry.helperTaskId) {
     return (
       <Suspense fallback={null}>
-        <CrewmateView taskId={entry.crewmateTaskId} onDrawn={drew} />
+        <HelperView taskId={entry.helperTaskId} onDrawn={drew} />
       </Suspense>
     );
   }
@@ -310,8 +310,8 @@ export function EntrySurface({
           taskId={entry.browserTaskId}
           from={entry.browserFrom}
           onDrawn={drew}
-          crew={
-            view.crewColumn
+          studio={
+            view.studioColumn
               ? {
                   open: !view.collapsed,
                   width: view.thread,
@@ -367,7 +367,7 @@ export function EntrySurface({
   // is 960px, and always in the card overlay's narrow panel.
   const inPlace = view.home === "in-place" && !view.advanced;
   const threadBeside = beside && !view.advanced;
-  // The card's one field (INF-924): above its choices, under one hairline,
+  // The card's one field: above its choices, under one hairline,
   // while no thread is open beside it, and the foot of the thread column
   // once one is. The same draft either way; the focus follows the field.
   const replyable = view.replyable && !prepared;
@@ -375,7 +375,7 @@ export function EntrySurface({
     collectRef.current?.(focusUnpicked) ??
     Promise.resolve(useShellStore.getState().cardAnswers[id]);
   // One place shows that the answerer works: the thread, its folded latest
-  // line, or the row a crewmate's card has before its first message.
+  // line, or the row a helper's card has before its first message.
   const sign = cardWorkingSign(
     entry,
     { replyable, home: view.home, collapsed: view.collapsed, messages: messageCount },

@@ -1,9 +1,9 @@
 {
   "timelineActorApp": "Записано приложением",
-  "timelineActorCaptain": "Записано вами",
   "timelineActorCardScript": "Записано скриптом карточки",
-  "timelineActorCrewmate": "Записано помощником",
-  "timelineActorFirstmate": "Записано GM",
+  "timelineActorGm": "Записано GM",
+  "timelineActorHelper": "Записано помощником",
+  "timelineActorPerson": "Записано вами",
   "timelineActorUnknown": "Автор неизвестен",
   "timelineBriefRevised": "Постановка задачи изменена.",
   "timelineCardChoiceRecommended": "{label} (рекомендуется)",

@@ -14,14 +14,14 @@ import {
 } from "../../../tests/helpers/remoteLoginHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE } from "../../../tests/helpers/sshServer";
-import { standInFirstmate, standInRecord } from "../../../tests/helpers/standInFirstmate";
+import { standInGm, standInRecord } from "../../../tests/helpers/standInGm";
 import { placeLocalityChallenge } from "./locality";
 
 /**
- * Adding by its address a Mac this Firstmate already knows (docs/devices.md,
+ * Adding by its address a Mac this GM already knows (docs/devices.md,
  * "Adding a computer by its address"): one that runs its work found again
  * where this Mac is now, one left as it is, one set up anew, and another
- * Firstmate's, over a real SSH server (`tests/helpers/remoteLoginHome.ts`).
+ * GM's, over a real SSH server (`tests/helpers/remoteLoginHome.ts`).
  */
 
 // Real processes: sshd, ssh, tar, curl and openssl (Mac slowest per-case
@@ -45,7 +45,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     return { sshd, ssh, bundle, record, first, device, grant };
   }
 
-  it("finds a Mac that runs this Firstmate's work again where this Mac is now, as the same computer", async () => {
+  it("finds a Mac that runs this GM's work again where this Mac is now, as the same computer", async () => {
     const dir = join(scratchDir("heygm-remote-home-"), "devices");
     const { sshd, ssh, bundle, record, first, device, grant } = await addedTo(dir);
 
@@ -74,9 +74,9 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     });
   });
 
-  // INF-4835's plan, piece 3: "Add by its address, on a Mac whose window already joined this main
+  // A plan, piece 3: "Add by its address, on a Mac whose window already joined this main
   // Mac as the same user, finishes that same entry."
-  it("finds a Mac whose window joined this Firstmate, and whose work kept no grant, as that same entry", async () => {
+  it("finds a Mac whose window joined this GM, and whose work kept no grant, as that same entry", async () => {
     const sshd = await server();
     const them = otherUser();
     const record = join(scratchDir("heygm-remote-record-"), "started");
@@ -116,7 +116,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     });
   });
 
-  it("leaves a Mac that runs this Firstmate's work as it is while it is in reach, and sends nothing", async () => {
+  it("leaves a Mac that runs this GM's work as it is while it is in reach, and sends nothing", async () => {
     const dir = join(scratchDir("heygm-remote-home-"), "devices");
     const { sshd, ssh, bundle, record, device } = await addedTo(dir);
     const started = () => readFileSync(record, "utf8").match(/^started: /gm)?.length ?? 0;
@@ -135,7 +135,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(started()).toBe(sent);
   });
 
-  it("sets up anew a Mac this Firstmate removed, and asks once about another Firstmate's before sending anything", async () => {
+  it("sets up anew a Mac this GM removed, and asks once about another GM's before sending anything", async () => {
     const dir = join(scratchDir("heygm-remote-home-"), "devices");
     const { sshd, ssh, bundle, record, first, device, grant } = await addedTo(dir);
 
@@ -172,7 +172,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(grant()).toMatchObject({ homeKey: first.pairing.identity().pin });
   });
 
-  it("on the captain's yes, tells the join there to leave another Firstmate, and says so once it joined", async () => {
+  it("on the person's yes, tells the join there to leave another GM, and says so once it joined", async () => {
     const dir = join(scratchDir("heygm-remote-home-"), "devices");
     const { sshd, ssh, bundle, record } = await addedTo(dir);
     const other = await home({ ssh, bundle });
@@ -196,11 +196,11 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     );
   });
 
-  it("leaves another Firstmate that still answers there as it is, even after the captain's yes", async () => {
+  it("leaves another GM that still answers there as it is, even after the person's yes", async () => {
     const sshd = await server();
     const them = otherUser();
     const record = join(scratchDir("heygm-remote-record-"), "started");
-    const bundle = standInFirstmate(record, THEIR_UID, {
+    const bundle = standInGm(record, THEIR_UID, {
       joined: "at-login",
       updated: "running",
       otherAnswers: true,
@@ -225,7 +225,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(readFileSync(join(them.work, "home.json"), "utf8")).toBe(before);
   });
 
-  it("says when the join there could not reach this Mac through its SSH, or is the user Firstmate runs as, and closes the link", async () => {
+  it("says when the join there could not reach this Mac through its SSH, or is the user GM runs as, and closes the link", async () => {
     const sshd = await server();
     const them = otherUser();
     const record = join(scratchDir("heygm-remote-record-"), "started");
@@ -259,7 +259,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(same.pairing.any()).toBe(false);
   });
 
-  it("tells another Mac whose user has Firstmate's own user number from Firstmate's own user on this Mac, by what the look read there", async () => {
+  it("tells another Mac whose user has GM's own user number from GM's own user on this Mac, by what the look read there", async () => {
     const sshd = await server();
     const them = otherUser();
     const record = join(scratchDir("heygm-remote-record-"), "started");
@@ -279,7 +279,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(device).toMatchObject({ user: "sam", onThisMac: false });
     expect(elsewhere.pairing.list()).toEqual([expect.objectContaining({ onThisMac: false })]);
 
-    // INF-472: its update tells the work there it runs on another Mac, so the
+    // Its update tells the work there it runs on another Mac, so the
     // agent there starts as an app while this Mac's connection is held.
     await elsewhere.remote.update(device.id);
     expect(readFileSync(record, "utf8")).toMatch(

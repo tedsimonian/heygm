@@ -12,7 +12,7 @@ import type { WatchedPage } from "../playtest/playtests";
 import { git } from "../workspace/git";
 
 /** What each row proves, as the helper reads it; the card has its own words for the person. */
-// i18n-exempt: served to the crewmate as a tool answer
+// i18n-exempt: served to the helper as a tool answer
 const WHAT: Record<BasicCheckId, string> = {
   opens: "The game opens and stays open",
   answers: "It runs without freezing",
@@ -82,7 +82,7 @@ export function basicRows(report: PlaytestReport): { basic: BasicOutcome; rows: 
   };
   const opened = seen.opens?.result === "passed";
   const missed = (report.outside ?? []).filter((from) => !ONLY_LETTERS.test(from));
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   const proof = report.pictures.length
     ? `The picture and the game's log are in ${RUNS_FOLDER}/${report.id}.`
     : undefined;
@@ -92,7 +92,7 @@ export function basicRows(report: PlaytestReport): { basic: BasicOutcome; rows: 
     if (!check)
       return id === "answers" && opened
         ? row(id, "passed")
-        : // i18n-exempt: served to the crewmate as a tool answer
+        : // i18n-exempt: served to the helper as a tool answer
           row(id, "not-tested", "the game did not get that far");
     if (check.result !== "failed") return row(id, check.result, check.detail);
     const doubt = id === "answers" ? undefined : excuse(id, check, report, missed);
@@ -113,10 +113,10 @@ function excuse(
 ): string | undefined {
   if (id === "opens" && check.id !== "first-picture") return undefined;
   if (missed.length > 0)
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     return `The game asked for ${missed.slice(0, 5).join(", ")}, which this check does not open, and that may be why.`;
   if (report.machine.graphicsCard === false && /webgl/i.test(check.detail))
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     return "This computer drew the game without a graphics card, and that may be why.";
   return undefined;
 }

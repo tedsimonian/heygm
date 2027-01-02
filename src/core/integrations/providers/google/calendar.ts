@@ -10,7 +10,7 @@ import { calendarScope } from "../../scopes";
 import type { GoogleTool } from "./mcp";
 
 /**
- * Calendar on the same Google row and sign-in as Gmail (INF-775 piece 6),
+ * Calendar on the same Google row and sign-in as Gmail,
  * through Google Calendar's MCP server: the binding hands every call
  * through a `GoogleTool`, as Gmail's.
  */

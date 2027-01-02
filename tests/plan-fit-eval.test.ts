@@ -13,7 +13,7 @@ import {
 import { git } from "../src/core/workspace/git";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-7851's approved plan (the captain chose a real planner on three cases): a signed-in
+// An approved plan (the person chose a real planner on three cases): a signed-in
 // evaluation seats planners whose disposable record holds related work the prompt leaves out.
 // This proves each fixture serves the plan-fit rule and keeps its related work findable only in
 // the task record, and that the scorer tells a right card from a wrong one, never a model's

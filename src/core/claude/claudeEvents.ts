@@ -1,14 +1,14 @@
 import { type ClaudeSignal, type CutOff, classifyClaudeSignal } from "@shared/authFailure";
-import type { FmEvent, FmModelUsage, FmUsage } from "@shared/events";
+import type { GmEvent, GmModelUsage, GmUsage } from "@shared/events";
 import { boundsNothing } from "@shared/quotaSignals";
 import type { ToolSpend } from "@shared/toolSpend";
 import type { ClientBackgroundTask } from "../session/session";
 import { answeredSpend, callSpend } from "../session/toolSpend";
 
 /**
- * Normalizes Claude's session messages into the FmEvent union, the same job
+ * Normalizes Claude's session messages into the GmEvent union, the same job
  * piEvents.ts does for Pi and under the same rule: the input is `unknown`,
- * anything unrecognized maps to no events, and only FmEvent ever crosses the
+ * anything unrecognized maps to no events, and only GmEvent ever crosses the
  * placement seam. No Claude vocabulary reaches the orchestrator.
  */
 
@@ -46,7 +46,7 @@ export type ClaudeNormalizerState = {
    * A skill call whose text the client sends in a message of its own right
    * after the call's answer: its end waits for that message, or the next one.
    */
-  skillEnd?: Extract<FmEvent, { type: "tool_end" }>;
+  skillEnd?: Extract<GmEvent, { type: "tool_end" }>;
   /**
    * The typed signals seen since the last result - an assistant message's
    * `error`, the latest pushed rate-limit reading - which that turn's result
@@ -136,7 +136,7 @@ export type ClaudeModelFallback = {
 };
 
 export type ClaudeNormalizeResult = {
-  events: FmEvent[];
+  events: GmEvent[];
   backgroundJobs?: number;
   /**
    * With `backgroundJobs`, the client's background tasks that end with it
@@ -156,7 +156,7 @@ export type ClaudeNormalizeResult = {
 
 const EMPTY: ClaudeNormalizeResult = { events: [] };
 
-export function fmEventsFromClaudeMessage(
+export function gmEventsFromClaudeMessage(
   message: unknown,
   taskId: string,
   state: ClaudeNormalizerState,
@@ -167,7 +167,7 @@ export function fmEventsFromClaudeMessage(
 }
 
 /** The held skill call's end, with the skill's text when this message brings it. */
-function takeSkillEnd(message: unknown, state: ClaudeNormalizerState): FmEvent | undefined {
+function takeSkillEnd(message: unknown, state: ClaudeNormalizerState): GmEvent | undefined {
   const held = state.skillEnd;
   if (!held) return undefined;
   state.skillEnd = undefined;
@@ -343,7 +343,7 @@ function modelRefusalOf(body: unknown): ModelRefusal | undefined {
   return typeof category === "string" && category ? { category } : {};
 }
 
-function deltaEvents(event: unknown, taskId: string): FmEvent[] {
+function deltaEvents(event: unknown, taskId: string): GmEvent[] {
   if (!isRecord(event) || event.type !== "content_block_delta") return [];
   const delta = event.delta;
   if (!isRecord(delta)) return [];
@@ -362,8 +362,8 @@ function toolStartEvents(
   message: unknown,
   taskId: string,
   state: ClaudeNormalizerState,
-): FmEvent[] {
-  const events: FmEvent[] = [];
+): GmEvent[] {
+  const events: GmEvent[] = [];
   for (const block of contentBlocks(message)) {
     if (block.type !== "tool_use") continue;
     const callId = typeof block.id === "string" ? block.id : undefined;
@@ -376,8 +376,8 @@ function toolStartEvents(
 }
 
 /** Tool results come back as user-role blocks answering each tool_use. */
-function toolEndEvents(message: unknown, taskId: string, state: ClaudeNormalizerState): FmEvent[] {
-  const events: FmEvent[] = [];
+function toolEndEvents(message: unknown, taskId: string, state: ClaudeNormalizerState): GmEvent[] {
+  const events: GmEvent[] = [];
   for (const block of contentBlocks(message)) {
     if (block.type !== "tool_result") continue;
     const callId = typeof block.tool_use_id === "string" ? block.tool_use_id : undefined;
@@ -405,9 +405,9 @@ const TOKEN_FIELDS = [
   ["output", "output"],
   ["cacheRead", "cacheRead"],
   ["cacheWrite", "cacheWrite"],
-] as const satisfies readonly (readonly [keyof ClaudeTurnTotals, keyof FmModelUsage])[];
+] as const satisfies readonly (readonly [keyof ClaudeTurnTotals, keyof GmModelUsage])[];
 
-type TurnPart = Omit<FmModelUsage, "model"> & { model: string };
+type TurnPart = Omit<GmModelUsage, "model"> & { model: string };
 
 /**
  * What this turn actually spent, model by model. The client's own statement
@@ -423,7 +423,7 @@ type TurnPart = Omit<FmModelUsage, "model"> & { model: string };
 function turnUsage(
   message: Record<string, unknown>,
   state: ClaudeNormalizerState,
-): FmUsage | undefined {
+): GmUsage | undefined {
   const stated = readModels(message.model_usage_since_last_result);
   const parts: TurnPart[] = [];
   for (const [model, spent] of stated ?? []) {
@@ -449,7 +449,7 @@ function turnUsage(
     if (part) parts.push(part);
   }
   if (parts.length === 0) return undefined;
-  const usage: FmUsage = {};
+  const usage: GmUsage = {};
   for (const part of parts) {
     for (const [, into] of TOKEN_FIELDS) {
       const value = part[into];

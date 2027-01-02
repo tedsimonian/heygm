@@ -13,20 +13,20 @@ export const CALL_TURNS_KEPT = 6;
 
 /**
  * One turn of the call as a page draws it (docs/live-voice/the-words.md):
- * the first mate's computer's own turn, with what only the page holding the
+ * the GM's computer's own turn, with what only the page holding the
  * call knows of it.
  */
 export const drawnTurnSchema = z.strictObject({
   turn: callTurnSchema,
   /**
    * When the newest message or card answer the page knew was recorded as the
-   * turn opened, on the first mate's computer's clock; 0 with none. A record
+   * turn opened, on the GM's computer's clock; 0 with none. A record
    * after it stands below the turn.
    */
   after: z.number().nonnegative(),
   /** When the page first heard of the turn, in milliseconds since the epoch. */
   openedAt: z.number().nonnegative(),
-  /** The captain was heard in it, so its bubble stands before any word is written. */
+  /** The person was heard in it, so its bubble stands before any word is written. */
   heard: z.boolean(),
   /** The voice's words whose sound has played. */
   said: z.string().max(CALL_TURN_TEXT_MAX),
@@ -85,7 +85,7 @@ export type CallAsk = z.infer<typeof callAskSchema>;
  * its own, marked by this argument and attribute as the card overlay's is,
  * which draws the chip alone.
  */
-const CALL_CHIP_ARG = "--inf-call-chip";
+const CALL_CHIP_ARG = "--gm-call-chip";
 export const CALL_CHIP_ATTRIBUTE = "data-call-chip-page";
 
 export function callChipArgument(): string {

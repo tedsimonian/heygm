@@ -69,7 +69,7 @@ const busy = { ...reading, cpu: { ...reading.cpu, idleFraction: 9.5 / 14 } };
 
 describe("the line's order", () => {
   const minute = 60_000;
-  // Recorded Mac rows: a crewmate's wrapper (parent 4210) leading each run's group.
+  // Recorded Mac rows: a helper's wrapper (parent 4210) leading each run's group.
   const leader = (pid: number) =>
     table(`  ${pid - 1}  4210  4210 0:00.02  2800 Tue Nov  3 21:25:10 2026
 ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
@@ -88,7 +88,7 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
       JSON.stringify([
         {
           id: "3f6c1d2e-8a4b-4c5d-9e7f-1a2b3c4d5e6f",
-          taskId: "INF-6381",
+          taskId: "HGM-6381",
           demand,
           pid: group.pid,
           started: group.started,
@@ -105,7 +105,7 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
     expect(f.line.snapshot().runs).toHaveLength(1);
     f.line.observe(busy, rows);
     expect(f.line.snapshot().runs).toEqual([]);
-    await expect(f.line.forTask("INF-6381").claim({ pid: group.pid, demand })).rejects.toThrow(
+    await expect(f.line.forTask("HGM-6381").claim({ pid: group.pid, demand })).rejects.toThrow(
       "Declare at most 22118 MiB",
     );
     expect(await f.journal()).toMatchObject([
@@ -238,7 +238,7 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
     expect(started).toBeLessThanOrEqual(5 + 3);
   });
 
-  // INF-10591, the captain's plan and passing answer: waiting runs start by their task's
+  // The person's plan and passing answer: waiting runs start by their task's
   // priority, then join time, and "only runs of its own priority pass it, for 5 minutes as now".
   it("starts a more urgent run that joined later first, and lets only runs of its priority pass it", async () => {
     let rows = [
@@ -316,7 +316,7 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
     ]);
   });
 
-  // INF-11418, the captain's "Least-held first".
+  // The person's "Least-held first".
   it("starts the run whose task holds the least memory first, and lets only such a run pass the first in line", async () => {
     let rows = [
       ...leader(4302),
@@ -428,7 +428,7 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
     ).toMatchObject({ state: "waiting", reason: "line" });
   });
 
-  // INF-11418, the captain's "P90 of all memory usage reads so far": a run's holding is the
+  // The person's "P90 of all memory usage reads so far": a run's holding is the
   // larger of its declaration and the 90th percentile of its readings, so once a run has
   // ten readings one high reading moves no run in line.
   it("ranks a task by the 90th percentile of its runs' memory readings, not the latest or highest", async () => {
@@ -548,7 +548,7 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
     ]);
   });
 
-  // Formal verification (INF-9271, INF-10591): seeded property check of the line's ordering
+  // Formal verification: seeded property check of the line's ordering
   // rules over generated sequences of arrivals with generated task priorities, completions,
   // clock steps, pressure readings, priority changes and restarts, against the real LoadLine.
   // 1. A run never starts while a more urgent run that joined before that start waits in line.
@@ -863,8 +863,8 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
     );
   });
 
-  // INF-10863, the captain's pick: "the line warns a run whose ask fits only a nearly
-  // empty computer, so its crewmate can ask less". On the 14-processor, 24 GiB reading an
+  // The person's pick: "the line warns a run whose ask fits only a nearly
+  // empty computer, so its helper can ask less". On the 14-processor, 24 GiB reading an
   // empty computer gives one run 11.2 processors and 23,192,823,398 bytes (24 GiB less 10 percent).
   it("names the empty computer's room to a waiting run that asks more than half of it", async () => {
     const rows = [...leader(4302), ...leader(4403), ...leader(4503), ...leader(4603)];
@@ -892,7 +892,7 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
     expect(d).not.toHaveProperty("large");
   });
 
-  it("tells the crewmate what its large ask costs and how to ask less", () => {
+  it("tells the helper what its large ask costs and how to ask less", () => {
     const hold = "3f6c1d2e-8a4b-4c5d-9e7f-1a2b3c4d5e6f";
     expect(loadLargeWords(hold, { cpu: 10, memoryBytes: gib }, { cpu: 11.2 })).toBe(
       "This run asks for 10 of the 11.2 processors this computer gives one run with nothing else running. That is more than half, so it starts only when the line is nearly empty, and once it has been first in line for 5 minutes no run behind it starts. If the program can do its work with less, cancel it with heygm-load-axi cancel 3f6c1d2e-8a4b-4c5d-9e7f-1a2b3c4d5e6f and run it again asking for less; it joins the end of the line.",
@@ -906,7 +906,7 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
     ).toContain("asks for 10 of the 11.2 processors and 12288 of the 22118 MiB of memory this");
   });
 
-  // INF-11418, the captain's "Least-held first": within one priority, a run starts ahead of
+  // The person's "Least-held first": within one priority, a run starts ahead of
   // a run that ranks before it - its task holding less memory, or as little and joined
   // earlier - only as a pass of the first in line, by a run whose task holds no more than
   // the first in line's task.
@@ -927,7 +927,7 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
     const residentKbChoices = [3100, 3100, 3100, 3 * 1024 ** 2] as const;
     const idleChoices = [0.25, 0.5, 0.7, 0.9] as const;
     const deltas = [0, 0, 30_000, 2 * minute, 5 * minute + 1_000] as const;
-    // A group whose leader's resident memory is `kb`, started by a wrapper of the crewmate's shell.
+    // A group whose leader's resident memory is `kb`, started by a wrapper of the helper's shell.
     const group = (pid: number, kb: number) =>
       table(`  ${pid - 1}  4210  4210 0:00.02  2800 Tue Nov  3 21:25:10 2026
 ${pid}  ${pid - 1}  ${pid} 0:00.03  ${kb} Tue Nov  3 21:25:10 2026
@@ -1058,8 +1058,8 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  ${kb} Tue Nov  3 21:25:10 2026
     expect(passesChecked).toBeGreaterThan(0);
   }, 15_000);
 
-  // INF-8949 fix 5, chosen by the captain: "keep a dropped wait's place for 2 minutes".
-  // A crewmate's shell time limit stops a waiting wrapper; the run asked again rejoins.
+  // Chosen by the person: "keep a dropped wait's place for 2 minutes".
+  // A helper's shell time limit stops a waiting wrapper; the run asked again rejoins.
   describe("a dropped wait's place", () => {
     const joinedAt = Date.parse("2026-12-04T11:00:00Z");
     function kept() {

@@ -11,11 +11,11 @@ import {
 } from "./hoursEndTestKit";
 
 /**
- * INF-16603's plan, part 1, item 5: the hours-end sweep reads each
+ * A plan, part 1, item 5: the hours-end sweep reads each
  * computer's own work hours, with no decision model to ask. Work the app
  * placed on the Mac mini moves at its turn's end once the Mac mini's hours
  * end, pauses when no computer may take it, and continues once the hours
- * open again; a task the captain kept there stays. The Mac mini takes work the app sends it every day from 9 PM to
+ * open again; a task the person kept there stays. The Mac mini takes work the app sends it every day from 9 PM to
  * 7 AM in Los Angeles.
  */
 const LEDGER = "Fix the ledger export's rounding";
@@ -25,7 +25,7 @@ const START = Date.UTC(2026, 11, 16, 14, 30);
 const MINUTE = 60_000;
 
 describe("the hours-end sweep and a computer's own work hours", () => {
-  it("moves work off the Mac mini when its hours end, leaving the task the captain kept there", async () => {
+  it("moves work off the Mac mini when its hours end, leaving the task the person kept there", async () => {
     let now = START;
     const { sweep, seen } = hoursHost({
       tasks: [
@@ -85,9 +85,9 @@ describe("the hours-end sweep and a computer's own work hours", () => {
     expect(seen.some((event) => event.kind === "move")).toBe(false);
   });
 
-  // The captain's answer on the review of this change: a task started with
+  // The person's answer on the review of this change: a task started with
   // Start now keeps running until it closes, through hours its computer takes no work.
-  it("leaves a task the captain started with Start now on the Mac mini", async () => {
+  it("leaves a task the person started with Start now on the Mac mini", async () => {
     let now = START;
     const { sweep, seen } = hoursHost({
       tasks: [hoursTask("t-ledger", LEDGER, MINI.computerId, { startNow: true })],
@@ -103,7 +103,7 @@ describe("the hours-end sweep and a computer's own work hours", () => {
 });
 
 describe("a pause a direction's hours made before the setting held them", () => {
-  // Nothing reads a direction's hours any more (INF-16603's plan, part 2), so a task an
+  // Nothing reads a direction's hours any more (a plan, part 2), so a task an
   // earlier version paused for them would otherwise wait for good.
   it("ends at the next look, with no line, letting its messages go", async () => {
     const { sweep, seen } = hoursHost({
@@ -133,9 +133,9 @@ describe("a pause a direction's hours made before the setting held them", () => 
 
 /**
  * Formal verification, a bounded check of the rule from the same plan item
- * and INF-14681's move rules, now read from each computer's own hours: "Work
+ * and an earlier task's move rules, now read from each computer's own hours: "Work
  * the app placed moves or pauses for its computer's hours only at a safe
- * pause, never when the captain kept it there or started it with Start
+ * pause, never when the person kept it there or started it with Start
  * now and never while a move is under way; it moves at most once a quarter hour and only onto a computer
  * inside its hours; and a pause for hours ends only once its computer's hours
  * open." The sweep reaches no decision model, so none can be asked. Every run

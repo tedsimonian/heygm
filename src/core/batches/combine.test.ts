@@ -31,7 +31,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // test took 1.1 s on the Mac, five times that rounded up.
 vi.setConfig({ testTimeout: 10_000 });
 
-// Intent: the captain's approved plan for batches of their own, piece 1: the app combines
+// Intent: the person's approved plan for batches of their own, piece 1: the app combines
 // the whole line at home, in approval order, onto the freshly fetched default branch, one
 // commit per change with the authored squash subject; a change that does
 // not combine is left out and the rest go on; each member's receipt names its own commit.
@@ -42,7 +42,7 @@ const EXPORT = {
   body: "- A report exports as CSV.",
   files: { "src/export.ts": "export const csv = (rows: string[]) => rows.join(',');\n" },
   approvedAt: 2_000,
-  author: "Grace Crew",
+  author: "Grace Studio",
 };
 
 /** The time limit these tests give a call: a local fetch takes a small part of it. */
@@ -103,7 +103,7 @@ describe("combining approved changes at home", () => {
       `APP-42 Correct the parser\n\n${PARSER.body}`,
     );
     expect(run(at.home, "log", "-1", "--format=%s%n%an", second)).toBe(
-      `${EXPORT.title}\nGrace Crew`,
+      `${EXPORT.title}\nGrace Studio`,
     );
     expect(run(at.home, "diff", "--name-only", result.base, first)).toBe("src/parser.ts");
     expect(run(at.home, "diff", "--name-only", first, second)).toBe("src/export.ts");
@@ -165,7 +165,7 @@ describe("combining approved changes at home", () => {
     ]);
   });
 
-  // Intent: INF-4517's plan, piece 2 (the captain's "Approve and build"): the left-out
+  // Intent: A plan, piece 2 (the person's "Approve and build"): the left-out
   // reason says whether the change clashes with the default branch now or only with a
   // change ahead of it in the batch, and names that change.
   it("leaves out a change that does not combine with one ahead of it, names that change, and the rest go on", async () => {
@@ -228,7 +228,7 @@ describe("combining approved changes at home", () => {
   it("leaves out a change whose pushed branch moved past the approved version", async () => {
     const at = host();
     const approved = change(at, PARSER);
-    // The crewmate pushes again after the approval: what was approved is no longer what is pushed.
+    // The helper pushes again after the approval: what was approved is no longer what is pushed.
     change(at, { ...PARSER, files: { "src/parser.ts": "export const parse = Date.parse;\n" } });
 
     const result = await combine({
@@ -281,7 +281,7 @@ describe("combining approved changes at home", () => {
     });
     expect(alone.members).toEqual([]);
     expect(alone.leftOut).toEqual([
-      { change: stacked, reason: LEFT_OUT_WORDS.stacked("fm/task-parser"), stacked: true },
+      { change: stacked, reason: LEFT_OUT_WORDS.stacked("heygm/task-parser"), stacked: true },
     ]);
 
     // Behind the change it builds on, it adds only its own work.
@@ -297,7 +297,7 @@ describe("combining approved changes at home", () => {
   });
 });
 
-// Intent: INF-4517 piece 3, the captain's "a part starts \"When the part before it is approved
+// Intent: The person's "a part starts \"When the part before it is approved
 // to merge\"", and the independent review's findings on it: a part built on its base's approved
 // version combines only on the version of its base the batch carries or merged, and waits in
 // line, with no left-out note, while its base did not combine.
@@ -368,7 +368,7 @@ describe("a change built on another change's approved version", () => {
     ]);
   });
 
-  // INF-5269's plan, part 2: a chain three parts deep, each started at the approval of the
+  // A plan, part 2: a chain three parts deep, each started at the approval of the
   // part under it, merges in order as one commit of each part's own difference, and the parts
   // above a part the batch leaves out do not go in without it.
   it("carries a chain of three in order, each as its own commit, and none above a part left out", async () => {
@@ -402,7 +402,7 @@ describe("a change built on another change's approved version", () => {
     expect(run(at.home, "diff", "--name-only", one, two)).toBe("src/panel.ts");
     expect(run(at.home, "diff", "--name-only", two, three)).toBe("src/legend.ts");
 
-    // The bottom part's crewmate pushes past its approved version: the batch leaves it out.
+    // The bottom part's helper pushes past its approved version: the batch leaves it out.
     change(at, { ...PARSER, files: { "src/parser.ts": "export const parse = Date.parse;\n" } });
     const withoutBase = await combine({ ...input, changes: [first, panel, legend] });
     expect(withoutBase.members).toEqual([]);
@@ -432,8 +432,8 @@ describe("a change built on another change's approved version", () => {
     ]);
   });
 
-  // The captain's choice on the review's question: follow the later part's commits, and tell
-  // its crewmate to rebuild without the earlier part's work when that part closed unmerged.
+  // The person's choice on the review's question: follow the later part's commits, and tell
+  // its helper to rebuild without the earlier part's work when that part closed unmerged.
   it("leaves it out while it carries the work of a base that closed without merging, and carries it rebuilt without it", async () => {
     const at = host();
     const { first, panel } = approvedTwice(at);
@@ -472,7 +472,7 @@ describe("a change built on another change's approved version", () => {
     expect(run(at.home, "diff", "--name-only", own.base, own.head)).toBe("src/panel.ts");
   });
 
-  // INF-5297's review: a kept repair brings the earlier part up to date with the default
+  // A review: a kept repair brings the earlier part up to date with the default
   // branch, so its newer approved version does not hold the one the later part was built on.
   // A later part brought onto that newer version still carries the closed part's work.
   it("leaves it out while it carries the newer approved version of a base that closed without merging", async () => {
@@ -509,7 +509,7 @@ describe("a change built on another change's approved version", () => {
   });
 });
 
-// Intent: INF-6854, the follow-up filed from INF-6758 and built as INF-7706's approved piece A: a
+// Intent: The follow-up filed from an earlier task and built as an earlier task: a
 // change built on another task's approved version reaches a batch after that task merged, even
 // when the default branch holds that work as a rewritten commit later commits changed, and a
 // rebuild the batch asked for never contradicts the base check.
@@ -523,7 +523,7 @@ describe("a change built on another change's version once that change merged", (
         from,
         approvedAt: 3_000,
       }),
-      base: "fm/task-parser",
+      base: "heygm/task-parser",
       after: PARSER.taskId,
     } satisfies BatchChange;
   }
@@ -600,7 +600,7 @@ describe("a change built on another change's version once that change merged", (
       { change: neverBased, reason: LEFT_OUT_WORDS.behindBase(second.head), behind: true },
     ]);
 
-    // Its crewmate replays only its own commit onto the default branch, as a rebuild asks.
+    // Its helper replays only its own commit onto the default branch, as a rebuild asks.
     const onMain = panelOn(at, "origin/main");
     const own = await combine({ ...input, changes: [onMain] });
     expect(own.leftOut).toEqual([]);
@@ -695,7 +695,7 @@ describe("a change built on another change's version once that change merged", (
 });
 
 describe("a change rebuilt on an open batch's version", () => {
-  // Intent: INF-6147's accepted plan, piece 1, from the captain's ask that batches stop paying
+  // Intent: An accepted plan, piece 1, from the person's ask that batches stop paying
   // again and again to bring a large change up to date that never gets in: a change that
   // clashes with the open batch is rebuilt on its version while it runs, then goes right
   // behind that batch's changes, or in the next batch once they merge, as one commit of
@@ -725,7 +725,7 @@ describe("a change rebuilt on an open batch's version", () => {
       at: AT,
     });
     await pushBatch({ repoDir: at.home, branch: BATCH, head: first.head, expected: null });
-    // Its crewmate rebuilds the count change on the batch's version, keeping both rows.
+    // Its helper rebuilds the count change on the batch's version, keeping both rows.
     const rebuilt: BatchChange = {
       ...change(at, {
         ...COUNT,
@@ -748,7 +748,7 @@ describe("a change rebuilt on an open batch's version", () => {
   }
 
   // The independent review's finding: a rebuilt version is known from git's history, so one
-  // whose repair came back to the captain still goes behind the batch it was built on.
+  // whose repair came back to the person still goes behind the batch it was built on.
   it("reads which open batch version a change's branch builds on, fetching a branch this clone does not hold yet", async () => {
     const at = host();
     const { first, rebuilt, count } = await openBatch(at);
@@ -765,7 +765,7 @@ describe("a change rebuilt on an open batch's version", () => {
     expect(await ask({ ...rebuilt, head: "1".repeat(40) })).toBeNull();
   });
 
-  it("uses only unmerged rebuilt-on versions after a batch reaches the default branch (INF-10709)", async () => {
+  it("uses only unmerged rebuilt-on versions after a batch reaches the default branch", async () => {
     const at = host();
     const { first, rebuilt } = await openBatch(at);
     const newer = await combine({
@@ -803,7 +803,7 @@ describe("a change rebuilt on an open batch's version", () => {
     for (const { versions } of candidates) expect(await ask(versions)).toBeUndefined();
   });
 
-  it("carries only the task's edit when a kept mark points to a merged batch (INF-10709)", async () => {
+  it("carries only the task's edit when a kept mark points to a merged batch", async () => {
     const at = host();
     const { first, rows } = await openBatch(at);
     run(at.work, "push", "origin", `${first.head}:refs/heads/main`);
@@ -978,9 +978,9 @@ describe("a change rebuilt on an open batch's version", () => {
     );
   });
 
-  // Intent: INF-10199's fix 1, which the captain picked: a rebuilt change whose batch lost a
+  // Intent: Which the person picked: a rebuilt change whose batch lost a
   // change it carried goes onto the batch's new version by itself when its own difference still
-  // combines, without the work that left, and its crewmate rebuilds only on a real clash.
+  // combines, without the work that left, and its helper rebuilds only on a real clash.
   it("goes alone as its own difference once a change it was built on left the batch, without that change's work", async () => {
     const at = host();
     const rows = change(at, ROWS);
@@ -1029,7 +1029,7 @@ describe("a change rebuilt on an open batch's version", () => {
     );
   });
 
-  // The careful review's finding on INF-10199's fix 1: carrying a change whose batch version lost
+  // The careful review's finding on an earlier task: carrying a change whose batch version lost
   // a change must not carry a later part onto a newer version of the part under it, which
   // docs/forge.md ("Following the part under it") holds to the version it was built on.
   it("holds a part rebuilt on a batch to the version of the part under it that batch carried, once that part moved", async () => {
@@ -1071,7 +1071,7 @@ describe("a change rebuilt on an open batch's version", () => {
     ]);
   });
 
-  // The careful review's finding on INF-10199's fix 1: the waiting-line probe reads a rebuilt
+  // The careful review's finding on an earlier task: the waiting-line probe reads a rebuilt
   // change's own difference from its batch version, as the combine carries it.
   it("reads a rebuilt change's own difference from its batch version against the open batch's new version", async () => {
     const carried = host();
@@ -1308,7 +1308,7 @@ describe("each member's own commit on the default branch after its batch merged"
     );
   });
 
-  // INF-5186 piece 5: Bitbucket's rebase merge (`rebase_merge`) writes the
+  // Bitbucket's rebase merge (`rebase_merge`) writes the
   // batch's commits again on the default branch and then a merge commit over
   // them, so they sit under that commit's second parent.
   it("is the commit a rebase merge wrote for it under the merge commit it ended in", async () => {
@@ -1339,7 +1339,7 @@ describe("each member's own commit on the default branch after its batch merged"
     expect(landed.get("task-parser")).not.toBe(result.members[0]?.commit);
   });
 
-  // The captain's pick on INF-7343's plan, "Keep the batch's commit as written, for every
+  // The person's pick on a plan, "Keep the batch's commit as written, for every
   // one-change batch": a batch of one goes in by a rebase merge whose merge commit carries
   // the change's own title, and the change's receipt still names its rebased commit.
   it("is the rebased commit, never the merge commit that carries the change's own title", async () => {
@@ -1393,7 +1393,7 @@ describe("each member's own commit on the default branch after its batch merged"
   });
 });
 
-// Intent: the captain's pick in the daily velocity review, "Have each batch regenerate the
+// Intent: the person's pick in the daily velocity review, "Have each batch regenerate the
 // phone's generated files itself, as its own commit, before its checks run": the project's
 // own checks push one commit of generated files on the batch, and the app takes it as the
 // batch's version only when it builds on the batch's version and changes nothing but files
@@ -1710,7 +1710,7 @@ describe("a place the project lives that stops answering", () => {
     run(at.work, "push", "origin", "origin/heygm-batch/7c41:refs/heads/main");
     const gaveUp = goesSilent(at, 0);
 
-    // Naming none would record the change as landed nowhere for good (INF-18540): the merge is
+    // Naming none would record the change as landed nowhere for good: the merge is
     // read again instead (batches.deliveredVersion.test.ts).
     await expect(
       landedCommits({

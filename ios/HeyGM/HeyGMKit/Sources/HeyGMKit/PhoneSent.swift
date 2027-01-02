@@ -1,8 +1,8 @@
 import Foundation
 
-/// What the captain sent beside their words (docs/composer.md, "Pictures you sent" and "Files you sent";
+/// What the person sent beside their words (docs/composer.md, "Pictures you sent" and "Files you sent";
 /// `src/shared/attachments.ts`): each picture by the record that sent it and its number from 1, read whole with
-/// `inf:pictures:sent`, and each text file by its name and size, never the preview the first mate read.
+/// `gm:pictures:sent`, and each text file by its name and size, never the preview the GM read.
 public struct PhoneSentPictures: Decodable, Sendable, Equatable {
     public struct Picture: Decodable, Sendable, Equatable {
         public let id: String
@@ -28,7 +28,7 @@ public struct PhoneSentPictures: Decodable, Sendable, Equatable {
 public struct PhoneSentFile: Decodable, Sendable, Equatable {
     public let name: String
     public let bytes: Int
-    /// Pasted into the message box rather than a file of the captain's: its name is the app's, not theirs.
+    /// Pasted into the message box rather than a file of the person's: its name is the app's, not theirs.
     public let pasted: Bool
 
     private enum Keys: String, CodingKey { case name, bytes, pasted }
@@ -61,7 +61,7 @@ public struct PhoneSentPictureRead: Decodable, Sendable, Equatable {
 }
 
 extension ReadOnlySession {
-    /// One picture the captain sent, by its record and number from 1; nil when the read failed, which the row reads again
+    /// One picture the person sent, by its record and number from 1; nil when the read failed, which the row reads again
     /// the next time it appears.
     public func sentPicture(_ sent: PhoneSentPictures, number: Int) async -> PhoneSentPictureRead? {
         guard let owner = try? sent.owner.foundation else { return nil }
@@ -69,11 +69,11 @@ extension ReadOnlySession {
     }
 }
 
-/// A card line's words as the thread shows them: a captain's line that sent pictures or files shows their own words,
-/// its pictures and files drawn apart, never the line naming them or a file's preview the first mate read.
+/// A card line's words as the thread shows them: a person's line that sent pictures or files shows their own words,
+/// its pictures and files drawn apart, never the line naming them or a file's preview the GM read.
 public enum PhoneSentLine {
     public static func words(_ message: PhoneJSON) -> String {
-        guard message["who"].text == "captain", let words = message["words"].text else { return message["text"].text ?? "" }
+        guard message["who"].text == "person", let words = message["words"].text else { return message["text"].text ?? "" }
         return words
     }
 

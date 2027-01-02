@@ -9,7 +9,7 @@ import { openSize, openWindow } from "./window";
  * Card changes, moved from `tests/e2e/card-changes.spec.ts`: each revision
  * in a card's thread keeps the links to the areas it changed, and a link to
  * an area the current card no longer has says so where it is, without
- * moving the current card. One window with the first mate's card, revised
+ * moving the current card. One window with the GM's card, revised
  * three times, the last taking the sign-in area away.
  */
 
@@ -37,7 +37,7 @@ test("an older missing area keeps its link and does not move the current card", 
     subscribed(
       await seededHome({
         first: { title: TITLE, body: FIRST_BODY },
-        captain: "Check the connected account before starting.",
+        person: "Check the connected account before starting.",
         revisions: [ACCOUNT_BODY, CHECKS_BODY, REMOVED_BODY].map((body) => ({
           write: { title: TITLE, body },
           reply: REPLY,
@@ -45,7 +45,7 @@ test("an older missing area keeps its link and does not move the current card", 
       }),
     ),
   );
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => revisionLinks()[0]?.checkVisibility()).toBe(true);

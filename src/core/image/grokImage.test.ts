@@ -8,7 +8,7 @@ import { GROK_IMAGE_MODEL, runGrokImage } from "./grokImage";
 const XAI_KEY = ["xai", "oauth-access"].join("-");
 
 /**
- * The Grok picture request INF-12002's approved plan names: one request to
+ * The Grok picture request an approved plan names: one request to
  * xAI's images endpoint (edits with references) at low quality and 1k, the
  * size as an aspect ratio, a base64 answer, the account's own subscription
  * sign-in, and the cost xAI reports booked. Checked against a stand-in xAI

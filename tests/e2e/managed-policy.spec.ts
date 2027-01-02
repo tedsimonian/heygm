@@ -22,9 +22,9 @@ const SKILL_NAME = "personal-policy-rivets";
 // The approved enterprise controls plan's policy reader (docs/managed-policy.md):
 // an administrator's policy, read from places only an administrator writes,
 // where the strictest value of every source wins, a source that is there but
-// unreadable turns both switches on and is named (the captain's answer
+// unreadable turns both switches on and is named (the person's answer
 // "unreadable"), every change applies at once both ways, and Settings ->
-// General shows read-only rows only on a managed computer (the captain's
+// General shows read-only rows only on a managed computer (the person's
 // answer "person-switch": managed-only).
 
 function writePolicy(folder: string, name: string, value: unknown): void {
@@ -167,7 +167,7 @@ test("Administrator policy: read-only rows on a managed computer, the strictest 
             unreadableSince: expect.any(String),
           },
         ]);
-      // INF-15837's plan, part policy-read-reason (#2124): the row says why.
+      // A plan, part policy-read-reason (#2124): the row says why.
       await expect(settingRow(page, "policy-unreadable")).toContainText(
         m.settingsPolicyUnreadableNotPolicyKey({ key: "disableBrowser" }),
       );
@@ -189,9 +189,9 @@ test("Administrator policy: read-only rows on a managed computer, the strictest 
     });
 
     // The approved plan's part "browser-native rules" (docs/managed-policy.md,
-    // "The crew's browser"): each of the browser's rules gets its read-only
+    // "The studio's browser"): each of the browser's rules gets its read-only
     // row, and a header two sources give different values on one site is named.
-    await test.step("the crew's browser rules each show a row, a header clash named", async () => {
+    await test.step("the studio's browser rules each show a row, a header clash named", async () => {
       const site = "accounts.google.com";
       writePolicy(policyDir, "managed-policy.json", {
         browserBlockedUrls: ["example.com/admin", "*:8080"],
@@ -247,9 +247,9 @@ test("Administrator policy: read-only rows on a managed computer, the strictest 
 // under disablePersonalResources, Settings > Intelligence shows Global
 // instructions and skills off and read-only with the organization's line,
 // Settings > Runbooks says why a personal runbook stopped and serves the
-// built-in its copy replaced, a new crewmate gets none of the person's own
+// built-in its copy replaced, a new helper gets none of the person's own
 // instructions or skills, and the switch is refused until the policy lifts.
-test("Administrator policy: turning off personal resources holds the switch, the runbooks and the crew", async () => {
+test("Administrator policy: turning off personal resources holds the switch, the runbooks and the studio", async () => {
   const policyDir = scratchDir("heygm-policy-personal-");
   const app = await launchApp({
     env: { HEYGM_MANAGED_POLICY_DIR: policyDir },
@@ -258,7 +258,7 @@ test("Administrator policy: turning off personal resources holds the switch, the
   });
   try {
     const { page, userDataDir } = app;
-    const crewRequests = () =>
+    const studioRequests = () =>
       app.mockProvider
         ?.requestBodies()
         .filter((body) => requestToolNames(body).includes("report")) ?? [];
@@ -320,13 +320,13 @@ test("Administrator policy: turning off personal resources holds the switch, the
       await page.keyboard.press("Escape");
     });
 
-    await test.step("a new crewmate gets none of the person's own instructions or skills", async () => {
+    await test.step("a new helper gets none of the person's own instructions or skills", async () => {
       const field = promptInput(page);
-      await field.fill(`${SPAWN_PROMPT_MARKER} Policy crew example`);
+      await field.fill(`${SPAWN_PROMPT_MARKER} Policy studio example`);
       await pressKey(field, "Enter");
-      await expect.poll(() => crewRequests().length).toBeGreaterThan(0);
+      await expect.poll(() => studioRequests().length).toBeGreaterThan(0);
       expect(
-        crewRequests().every(
+        studioRequests().every(
           (body) => !body.includes(PERSONAL_MARKER) && !body.includes(SKILL_NAME),
         ),
       ).toBe(true);

@@ -8,20 +8,20 @@ import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 
 /**
- * Reset HeyGM from a computer that controls the first mate
- * (docs/reset.md, "From a computer that controls the first mate"; the
- * captain's ask that a reset "should make the app go back to the initial
+ * Reset HeyGM from a computer that controls the GM
+ * (docs/reset.md, "From a computer that controls the GM"; the
+ * person's ask that a reset "should make the app go back to the initial
  * installed state no matter what", started from Settings on a computer that
- * controls the first mate). Keep everything or a declined confirmation there
- * changes nothing on either computer, and nor does a first mate's computer
- * that does not answer, which the row names; a confirmed one resets the first
- * mate's computer, then this one, and each next start wipes its folder and
+ * controls the GM). Keep everything or a declined confirmation there
+ * changes nothing on either computer, and nor does a GM's computer
+ * that does not answer, which the row names; a confirmed one resets the
+ * GM's computer, then this one, and each next start wipes its folder and
  * opens on the welcome screen.
  */
 
 const HOME = "Mac mini";
 
-/** A first mate's computer and a computer that controls it, each with disposable Secrets, on the controller's Reset HeyGM row. */
+/** A GM's computer and a computer that controls it, each with disposable Secrets, on the controller's Reset HeyGM row. */
 async function paired(opened: LaunchedApp[]) {
   // Each system confirmation is a stand-in here, never a real prompt.
   const home = await launchSecrets({ env: { HEYGM_DEVICE_NAME: HOME } });
@@ -60,7 +60,7 @@ async function paired(opened: LaunchedApp[]) {
   return { home, studio, marks, row, resetButton, ask, confirm };
 }
 
-test("a computer that controls the first mate resets both computers once the person confirms", async () => {
+test("a computer that controls the GM resets both computers once the person confirms", async () => {
   test.setTimeout(3 * 60_000);
   const opened: LaunchedApp[] = [];
   const marks: string[] = [];
@@ -83,7 +83,7 @@ test("a computer that controls the first mate resets both computers once the per
       for (const mark of marks) expect(existsSync(mark)).toBe(false);
     });
 
-    await test.step("a confirmed reset resets the first mate's computer, then this one", async () => {
+    await test.step("a confirmed reset resets the GM's computer, then this one", async () => {
       const exits = [home, studio].map(
         (app) => new Promise<void>((done) => app.app.process().once("exit", () => done())),
       );
@@ -111,7 +111,7 @@ test("a computer that controls the first mate resets both computers once the per
   }
 });
 
-test("a first mate's computer that does not answer leaves both computers as they were", async () => {
+test("a GM's computer that does not answer leaves both computers as they were", async () => {
   test.setTimeout(3 * 60_000);
   const opened: LaunchedApp[] = [];
   try {

@@ -2,11 +2,11 @@ import { z } from "zod";
 import { CARD_FILE_KINDS } from "./viewableFiles.ts";
 
 /**
- * Files for the captain on a card (docs/card-authoring.md, "Files for the
- * captain"): a crewmate names a file on its card, and the host keeps one
- * copy of it with the task's card copies on the computer the crewmate runs
+ * Files for the person on a card (docs/card-authoring.md, "Files for the
+ * person"): a helper names a file on its card, and the host keeps one
+ * copy of it with the task's card copies on the computer the helper runs
  * on. The card holds only a reference - its name, size, sha256 and where the
- * kept copy is - never the bytes. The bytes move only when the captain
+ * kept copy is - never the bytes. The bytes move only when the person
  * clicks Save, into Downloads on the computer whose window was clicked, or
  * View, into the app's file viewer while it is open, or presses Open on a
  * phone, which shows the file while its viewer is open.
@@ -19,7 +19,7 @@ import { CARD_FILE_KINDS } from "./viewableFiles.ts";
 const CARD_FILE_ID = /^([A-Za-z0-9_-]{1,64})-([0-9a-f]{32})$/;
 
 /**
- * The most of a file one `inf:cards:file` read carries (docs/view.md): a file
+ * The most of a file one `gm:cards:file` read carries (docs/view.md): a file
  * travels to the window or the phone in pieces, never whole in one message.
  */
 export const CARD_FILE_PIECE_BYTES = 1024 * 1024;
@@ -40,13 +40,13 @@ export function cardFileStoredName(id: string): string {
 /**
  * One file on a card, as the card row keeps it: the reference, never the
  * bytes. `computer` names the computer that holds the kept copy by its
- * device id, absent when it is the computer where the first mate lives;
+ * device id, absent when it is the computer where the GM lives;
  * `path` is where the copy is there, which the home reads only for a copy
  * on another computer.
  */
 export const cardFileSchema = z.strictObject({
   id: z.string().regex(CARD_FILE_ID),
-  /** The file's own name, as the captain's Downloads gets it. */
+  /** The file's own name, as the person's Downloads gets it. */
   name: z.string().min(1).max(255),
   bytes: z.number().int().positive(),
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
@@ -70,7 +70,7 @@ export const cardFileSchema = z.strictObject({
 export type CardFile = z.infer<typeof cardFileSchema>;
 export type CardFileOrigin = NonNullable<CardFile["origin"]>;
 
-/** One piece of a card file for a window saving it (`inf:cards:file`). */
+/** One piece of a card file for a window saving it (`gm:cards:file`). */
 export const cardFilePieceSchema = z.object({
   name: z.string(),
   /** The whole file's size and sha256, which the saving window checks. */

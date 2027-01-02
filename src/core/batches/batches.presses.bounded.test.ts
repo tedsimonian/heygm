@@ -2,7 +2,7 @@ import type { BatchChange } from "@shared/batches";
 import { describe, expect, it } from "vitest";
 import { type PushCut, REPO, setup } from "../../../tests/helpers/batchesHarness";
 
-// Intent: the captain's report, "i clicked 'start now' on the batch panel ... i don't see the
+// Intent: the person's report, "i clicked 'start now' on the batch panel ... i don't see the
 // batch actually starting", and the fix it was given. The rules, in plain words:
 // 1. Every press is answered while a pass still runs, whatever that pass waits on.
 // 2. Once nothing runs, every press was carried out, in the order pressed: new batches are paused

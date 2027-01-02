@@ -7,14 +7,14 @@ import { git } from "./git";
 import { WorkspaceService } from "./workspaceService";
 
 /**
- * The rule (INF-16282): a review's copy that its reviewer left detached on
+ * The rule: a review's copy that its reviewer left detached on
  * exactly its branch's commit, with no edit and no git operation waiting to
  * be finished, moves to the next assigned version on its branch, as a copy
  * still on its branch does; a copy with edits, or detached at any other
  * commit, is refused and left exactly as it was. A reviewer's own
  * `git checkout <sha>` of the version it was handed leaves the first kind.
- * Nor does a pass over resting files change the answer (INF-17839, INF-17840,
- * INF-18096): it trades each file for one with the same bytes, which leaves
+ * Nor does a pass over resting files change the answer (an earlier task,
+ * an earlier task): it trades each file for one with the same bytes, which leaves
  * what git saved of the file stale and is no edit.
  * A bounded check: every combination below starts a builder and a review of
  * its version through `WorkspaceService.createTaskWorktree` over real git,
@@ -86,9 +86,9 @@ async function commitAll(dir: string, message: string): Promise<string> {
   await git(dir, ["add", "-A"]);
   await git(dir, [
     "-c",
-    "user.name=Crewmate",
+    "user.name=Helper",
     "-c",
-    "user.email=crew@localhost",
+    "user.email=studio@localhost",
     "commit",
     "-q",
     "-m",

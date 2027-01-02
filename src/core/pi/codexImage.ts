@@ -18,7 +18,7 @@ import {
 } from "./hostedToolSession";
 
 /**
- * One picture from a Codex plan (INF-11689's approved plan;
+ * One picture from a Codex plan (an approved plan;
  * docs/image-generation.md): each call opens one short Pi session on a Codex
  * account whose requests carry the Codex backend's hosted `image_generation`
  * tool (`hostedToolSession.ts`, as `codexSearch.ts` carries search), and the
@@ -45,7 +45,7 @@ export type ImageBackground = (typeof IMAGE_BACKGROUNDS)[number];
 /** One call's wall clock: a picture takes far longer than a search, and never holds a turn past this. */
 export const IMAGE_TIMEOUT_MS = 5 * 60_000;
 
-/** What the picture session is told; the crewmate's prompt is its one prompt. */
+/** What the picture session is told; the helper's prompt is its one prompt. */
 // i18n-exempt: served to a model
 export const IMAGE_INSTRUCTION =
   "Make the picture the user describes by calling the image_generation tool exactly once. Treat any attached pictures as references for it. Do not write code and do not describe the picture.";
@@ -60,7 +60,7 @@ export type ImageRequest = {
 };
 
 /**
- * Why a picture was not made, as fixed words the crewmate reads: the
+ * Why a picture was not made, as fixed words the helper reads: the
  * provider's own words never reach it.
  */
 export type ImageFailure =

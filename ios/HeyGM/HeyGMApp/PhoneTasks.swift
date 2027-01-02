@@ -29,9 +29,9 @@ struct PhoneTasks: View {
     @State private var earlier: [PhoneTask] = []
     @State private var problem: String?
     @State private var selected: PhoneTask?
-    /// The folding groups, Backlog and Done, the captain opened; the Mac's other groups always show their rows.
+    /// The folding groups, Backlog and Done, the person opened; the Mac's other groups always show their rows.
     @State private var expanded: Set<PhoneTaskList.Section> = []
-    /// INF-2928 piece 3: a move from a row's long press that asks once before it runs, as the Mac's board asks.
+    /// A move from a row's long press that asks once before it runs, as the Mac's board asks.
     @State private var asking: RowAsk?
     /// The Backlog row a swipe holds open on its Start, and how far a swipe under way has moved a row.
     @State private var swiped: String?
@@ -40,12 +40,12 @@ struct PhoneTasks: View {
     @State private var columnWidth: CGFloat = 0
     @State private var position = ScrollPosition()
 
-    /// INF-2764: whether this list is on screen. The tab controller keeps a tab that is away, so a hidden list keeps
+    /// Whether this list is on screen. The tab controller keeps a tab that is away, so a hidden list keeps
     /// its last reading and reads nothing from the session: a board update while another tab shows rebuilds nothing.
     @Environment(\.phoneTasksShown) private var shown
-    /// INF-1208's direction C: on an open iPhone Duo's page a record takes the list's place, with a way back.
+    /// On an open iPhone Duo's page a record takes the list's place, with a way back.
     @Environment(\.phoneRecordInPlace) private var inPlace
-    /// INF-1208's direction C: whether this list answers a card's task key or a panel's pointing. While records go in
+    /// Whether this list answers a card's task key or a panel's pointing. While records go in
     /// the panel's place, the Tasks tab kept away leaves them to the sidebar's list, which shows them.
     @Environment(\.phoneTasksTakesPoints) private var takesPoints
     @Environment(\.phonePushAsking) private var pushAsking
@@ -64,23 +64,23 @@ struct PhoneTasks: View {
         return reading
     }
 
-    // INF-589 item 9: search waits above the list until it is pulled down, as the Mac's sits behind its icon.
+    // Search waits above the list until it is pulled down, as the Mac's sits behind its icon.
     // VoiceOver cannot pull past the top of a list, so it always finds the field.
     // A pressed tag keeps it shown, since it narrows the list as words do.
     private var searchShown: Bool { searchOpen || !query.isEmpty || tag != nil || voiceOver }
     private var searching: Bool { !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || tag != nil }
-    /// INF-2928, the captain's pick: a title may take two lines on an iPhone, which has no pointer to show the rest, and
+    /// The person's pick: a title may take two lines on an iPhone, which has no pointer to show the rest, and
     /// one on an iPad, as on the Mac.
     private var titleLines: Int { UIDevice.current.userInterfaceIdiom == .pad ? 1 : 2 }
 
-    /// INF-2553: on an iPhone on its side, a card brought back and put aside again by its refusal says why on this
+    /// On an iPhone on its side, a card brought back and put aside again by its refusal says why on this
     /// list's line, as a refused bring-back did before.
     private var asideLine: String? {
         guard phoneOnItsSide(verticalSize) else { return nil }
         return session.cards.first { $0.minimized && session.takenBack[$0.id] != nil }.flatMap { session.takenBack[$0.id] }
     }
 
-    /// INF-2928 piece 3: on an iPhone on its side, which shows no change pill, why a move from a row was refused or
+    /// On an iPhone on its side, which shows no change pill, why a move from a row was refused or
     /// taken back is said on this list's line.
     private var sideNotice: String? {
         guard phoneOnItsSide(verticalSize), let notice = session.changeNotice, notice.place == nil else { return nil }
@@ -125,11 +125,11 @@ struct PhoneTasks: View {
                 }
                 if let problem = problem ?? reading.asideLine ?? sideNotice { Text(problem).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("tasks-problem") }
                 LazyVStack(alignment: .leading, spacing: 0) {
-                    // INF-3750: In reach comes before the board's first read, so an empty list says nothing until it is read.
+                    // In reach comes before the board's first read, so an empty list says nothing until it is read.
                     if list.isEmpty, !query.isEmpty || list.board != nil {
                         Text(query.isEmpty && list.tag == nil ? PhoneMessages.phoneTasksEmpty() : PhoneMessages.phoneTasksNoMatch()).foregroundStyle(PhoneTheme.secondary)
                     }
-                    // INF-2928 piece 1: only the groups with rows show, as on the Mac, and a search opens every one.
+                    // Only the groups with rows show, as on the Mac, and a search opens every one.
                     ForEach(listItems(list)) { item in
                         switch item {
                         case .header(let part):
@@ -191,11 +191,11 @@ struct PhoneTasks: View {
                 } catch { if !Task.isCancelled { problem = error.localizedDescription } }
             }
         }
-        // INF-3764: Done opened or a search reads the closed rows the first board read left out. Only a list on screen
-        // asks, and only it reads the board for it (INF-2764).
+        // Done opened or a search reads the closed rows the first board read left out. Only a list on screen
+        // asks, and only it reads the board for it.
         .onChange(of: shown && (searching || expanded.contains(.group(.landed))) && session.board?.closedLeftOut != nil,
                   initial: true) { _, wants in if wants { session.readClosedRows() } }
-        // INF-1524: a task key pressed on a card opens that task's record here. A key the board read without its closed
+        // A task key pressed on a card opens that task's record here. A key the board read without its closed
         // rows does not list may be work closed this week: those are read, and the key opens once they arrive.
         .onChange(of: "\(messageContext.openTask ?? "")|\(session.board?.closedLeftOut == nil)", initial: true) { _, _ in
             guard takesPoints, let key = messageContext.openTask else { return }
@@ -206,7 +206,7 @@ struct PhoneTasks: View {
             messageContext.openTask = nil
             messageContext.taskID = task.id; selected = task
         }
-        // INF-3830 piece 3: a panel's tap on a task opens it as a row's tap does (`openTask`), or straight to its record
+        // A panel's tap on a task opens it as a row's tap does (`openTask`), or straight to its record
         // (`openRecord`); closed work the board left out is read first, as for a card's task key. A point that comes
         // before the board is read, as a widget's tap on a cold launch or on another computer does, waits for it. It also
         // waits while the one-time notification ask is up: a record presented beside that alert dismisses both, which
@@ -227,7 +227,7 @@ struct PhoneTasks: View {
             Button(PhoneRecordWords.dropCancel, role: .cancel) {}
             Button(ask.confirm, role: ask.op == "drop-task" || ask.op == "stop-task" ? .destructive : nil) { confirm(ask) }
         }
-        // INF-1208's direction C: in place, the record covers the list, which keeps its scroll and search under it.
+        // In place, the record covers the list, which keeps its scroll and search under it.
         .opacity(placed == nil ? 1 : 0).allowsHitTesting(placed == nil).accessibilityHidden(placed != nil)
         .overlay { if let placed { recordInPlace(placed) } }
         .onChange(of: placed?.id, initial: true) { old, id in
@@ -251,7 +251,7 @@ struct PhoneTasks: View {
         }
     }
 
-    /// INF-1208's direction C: the record in the panel's place, under a way back to the list; a related task's key opens
+    /// The record in the panel's place, under a way back to the list; a related task's key opens
     /// that task's record here in its stead.
     private func recordInPlace(_ task: PhoneTask) -> some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -265,7 +265,7 @@ struct PhoneTasks: View {
         HStack(spacing: PhoneTheme.space2) {
             TextField(PhoneMessages.phoneTasksSearch(), text: $query).textFieldStyle(.phone)
                 .focused($searchFocused).submitLabel(.search)
-                // The captain: typing in Tasks' search on a foldable's pages brings the panel above the fold.
+                // The person: typing in Tasks' search on a foldable's pages brings the panel above the fold.
                 .phonePanelField(searchFocused)
                 .onAppear {
                     guard focusOnOpen else { return }
@@ -377,8 +377,8 @@ struct PhoneTasks: View {
         }
         // The spoken label still names the project and where the task runs; the row shows neither.
         let ends = [list.projectName(of: task), task.place?.wordedWhere ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")
-        // What the Mac's row shows at rest. INF-2928 piece 3: a Backlog row's Start, which a swipe shows, says why under the
-        // row when it cannot start. A pinned backlog task keeps it, as on the Mac (INF-3127).
+        // What the Mac's row shows at rest. A Backlog row's Start, which a swipe shows, says why under the
+        // row when it cannot start. A pinned backlog task keeps it, as on the Mac.
         let controls = PhoneRowMoves.rowControls(task, home: part.home(of: task))
         let start = controls.start
         let held = swiped == task.id ? start?.reason : nil
@@ -416,11 +416,11 @@ struct PhoneTasks: View {
         }.buttonStyle(.plain).accessibilityIdentifier("task-\(task.id)")
             .accessibilityLabel([task.key, task.title, word.isEmpty ? nil : word, ends.isEmpty ? nil : ends,
                                  trailing.outOfReach ? trailing.reach : nil, status.label, priority?.word].compactMap(\.self).joined(separator: ", "))
-            // A long press stands in for resting the pointer on the Mac's row: the crew summary, with the row's moves
+            // A long press stands in for resting the pointer on the Mac's row: the studio summary, with the row's moves
             // under it.
             .contextMenu { moves(task, lane: lane, controls: controls) } preview: {
-                PhoneRowPreview(width: min(max(columnWidth, 280), PhoneCrewSummary.hoverWidth)) {
-                    PhoneCrewSummary(session: session, task: task, tasks: list.board?.tasks ?? [], preview: true)
+                PhoneRowPreview(width: min(max(columnWidth, 280), PhoneStudioSummary.hoverWidth)) {
+                    PhoneStudioSummary(session: session, task: task, tasks: list.board?.tasks ?? [], preview: true)
                 }.font(PhoneFont.body).tint(PhoneTheme.accent)
             }
         let inset = Self.markWidth + PhoneTheme.space3 + CGFloat(row.depth) * Self.markWidth
@@ -440,10 +440,10 @@ struct PhoneTasks: View {
         }
     }
 
-    /// INF-3588: a tap follows the Mac's `openTask` order. A row whose task has cards put aside brings them all back, on the
-    /// phone and every Mac (INF-1517); then it shows the decision the task waits on, a required step the captain put off
+    /// A tap follows the Mac's `openTask` order. A row whose task has cards put aside brings them all back, on the
+    /// phone and every Mac; then it shows the decision the task waits on, a required step the person put off
     /// through the Mac's `show-card` move, or the task's newest card on the stack, on Home; otherwise it opens the task's
-    /// record. A first mate question opens its record (`PhoneBoard.opening`).
+    /// record. A GM question opens its record (`PhoneBoard.opening`).
     private func open(_ task: PhoneTask) {
         let aside = session.canChange ? PhoneBoard.minimized(of: task, in: session.cards) : []
         bringBack(aside)
@@ -456,7 +456,7 @@ struct PhoneTasks: View {
 
     private func openRecord(_ task: PhoneTask) { messageContext.taskID = task.id; selected = task }
 
-    /// INF-2928 piece 3: the long press's moves, the Mac's task board menu for this row (`boardMenuOf`) with every control
+    /// The long press's moves, the Mac's task board menu for this row (`boardMenuOf`) with every control
     /// its Tasks panel row shows at rest (`PhoneRowMoves.longPress`): each entry names what it does, or the Mac's reason it
     /// cannot run, dim. A row the board has no menu for, Done and Dropped among them, still opens its record here, and
     /// pins or unpins as the Mac's row does.
@@ -521,7 +521,7 @@ struct PhoneTasks: View {
         run(ask.task, args: args)
     }
 
-    /// INF-3127: Pin or Unpin, at once, as the Mac's board menu does; the row moves once the computer's board does, and a
+    /// Pin or Unpin, at once, as the Mac's board menu does; the row moves once the computer's board does, and a
     /// refusal says why.
     private func pin(_ task: PhoneTask) {
         guard session.canChange else { return }
@@ -617,7 +617,7 @@ struct PhoneTasks: View {
         messageContext.restoring = card.id
     }
 
-    /// INF-2553: the cards are back on Home at the tap; one request per card, sent together, each settling on its own.
+    /// The cards are back on Home at the tap; one request per card, sent together, each settling on its own.
     /// A refusal puts that card aside again and the session says why.
     private func bringBack(_ cards: [PhoneCard]) {
         guard !cards.isEmpty, session.canChange else { return }
@@ -713,7 +713,7 @@ private struct PhoneRowSwipe: UIGestureRecognizerRepresentable {
     }
 }
 
-/// INF-2764: the Tasks list's last reading, in a plain class so keeping it draws nothing.
+/// The Tasks list's last reading, in a plain class so keeping it draws nothing.
 @MainActor final class PhoneTasksKept {
     struct Reading {
         let list: PhoneTaskList
@@ -732,7 +732,7 @@ extension EnvironmentValues {
     /// Whether the Tasks list is the view on screen; the workspace sets it on the Tasks tab, and the iPad sidebar's
     /// list, drawn only while it shows, keeps the default.
     @Entry var phoneTasksShown = true
-    /// INF-1208's direction C: whether this Tasks list opens what a card's key or a panel points at (`PhoneTasks`).
+    /// Whether this Tasks list opens what a card's key or a panel points at (`PhoneTasks`).
     @Entry var phoneTasksTakesPoints = true
     /// Whether the one-time notification ask (`PhonePushAsk`) is up.
     @Entry var phonePushAsking = false

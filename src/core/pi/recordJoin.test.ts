@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { joinRecord } from "./recordJoin";
 
-// INF-378: a work computer whose earlier version went on writing a
+// A work computer whose earlier version went on writing a
 // conversation's record into the older folder after the one-time move, then
 // resumed from the copy the move left behind, must resume from every turn,
 // in the order they were taken, and keep each one.

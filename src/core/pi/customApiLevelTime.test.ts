@@ -1,5 +1,5 @@
-// Intent: outside issue #352, claim 4, reproduced by INF-9893's lab, and the
-// approved plan part level-check-time (INF-9929). A Claude profile with five
+// Intent: outside issue #352, claim 4, reproduced by an earlier task's lab, and the
+// approved plan part level-check-time. A Claude profile with five
 // reasoning levels sent 11 check requests under one 60-second bound and timed
 // out after 10 on a gateway taking 6 s each; a gateway that sends its end
 // event and keeps the connection open held a check until its bound; and the
@@ -168,7 +168,7 @@ describe("#352 claim 4: a reply ends at its end event when the gateway keeps the
         messages: [{ role: "user", content: "Run the connection check.", timestamp: 0 }],
         tools: [
           {
-            name: "firstmate_echo",
+            name: "gm_echo",
             description: "Echo.",
             parameters: { type: "object", properties: {} } as never,
           },
