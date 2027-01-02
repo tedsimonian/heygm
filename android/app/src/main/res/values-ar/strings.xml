@@ -938,6 +938,18 @@
     <string name="cardAdvanced">معلومات متقدمة</string>
     <string name="cardAdvancedAi">الذكاء الاصطناعي والتكلفة</string>
     <string name="cardAdvancedAsked">ما طلبته</string>
+    <string name="cardAdvancedBranchDrawing">فروع لعبتك، الأحدث حفظًا أولًا</string>
+    <string name="cardAdvancedBranchEmpty">لا شيء محفوظ هنا بعد</string>
+    <string name="cardAdvancedBranchGone">هذه النسخة ليست على حاسوب GM، لذلك لا يمكن رسم فروعها.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="zero">لا حفظات أخرى</item>
+        <item quantity="one">حفظة أخرى (%1$s)</item>
+        <item quantity="two">حفظتان أخريان (%1$s)</item>
+        <item quantity="few">%1$s حفظات أخرى</item>
+        <item quantity="many">%1$s حفظة أخرى</item>
+        <item quantity="other">%1$s حفظة أخرى</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">يبدأ هنا: %1$s</string>
     <string name="cardAdvancedClose">إغلاق</string>
     <string name="cardAdvancedCopy">النسخة</string>
     <string name="cardAdvancedCopyGame">لعبتك</string>

@@ -671,6 +671,10 @@
 "cardAdvanced" = "Informacje zaawansowane";
 "cardAdvancedAi" = "AI i koszt";
 "cardAdvancedAsked" = "Twoja prośba";
+"cardAdvancedBranchDrawing" = "Gałęzie twojej gry, od najnowszego zapisu";
+"cardAdvancedBranchEmpty" = "Nic tu jeszcze nie zapisano";
+"cardAdvancedBranchGone" = "Tej kopii nie ma na komputerze GM, więc nie można narysować jej gałęzi.";
+"cardAdvancedBranchStarts" = "Zaczyna się tutaj: %1$@";
 "cardAdvancedClose" = "Zamknij";
 "cardAdvancedCopy" = "Kopia";
 "cardAdvancedCopyGame" = "Twoja gra";

@@ -872,6 +872,16 @@
     <string name="cardAdvanced">Подробности для опытных</string>
     <string name="cardAdvancedAi">ИИ и цена</string>
     <string name="cardAdvancedAsked">Твоя просьба</string>
+    <string name="cardAdvancedBranchDrawing">Ветки вашей игры, сначала новые сохранения</string>
+    <string name="cardAdvancedBranchEmpty">Здесь пока ничего не сохранено</string>
+    <string name="cardAdvancedBranchGone">Этой копии нет на компьютере GM, поэтому её ветки нельзя нарисовать.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="one">Ещё %1$s сохранение</item>
+        <item quantity="few">Ещё %1$s сохранения</item>
+        <item quantity="many">Ещё %1$s сохранений</item>
+        <item quantity="other">Ещё %1$s сохранения</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">Начинается здесь: %1$s</string>
     <string name="cardAdvancedClose">Закрыть</string>
     <string name="cardAdvancedCopy">Копия</string>
     <string name="cardAdvancedCopyGame">Ваша игра</string>

@@ -839,6 +839,15 @@
     <string name="cardAdvanced">Informations avancées</string>
     <string name="cardAdvancedAi">IA et coût</string>
     <string name="cardAdvancedAsked">Ta demande</string>
+    <string name="cardAdvancedBranchDrawing">Les branches de votre jeu, la dernière sauvegarde en premier</string>
+    <string name="cardAdvancedBranchEmpty">Rien n’est encore enregistré ici</string>
+    <string name="cardAdvancedBranchGone">Cette copie n’est pas sur l’ordinateur du GM, ses branches ne peuvent donc pas être dessinées.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="one">%1$s autre sauvegarde</item>
+        <item quantity="many">%1$s d’autres sauvegardes</item>
+        <item quantity="other">%1$s autres sauvegardes</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">Commence ici : %1$s</string>
     <string name="cardAdvancedClose">Fermer</string>
     <string name="cardAdvancedCopy">Copie</string>
     <string name="cardAdvancedCopyGame">Votre jeu</string>

@@ -663,6 +663,26 @@
       <string>Непройденная проверка прошла при повторном запуске. Пакет сольётся сам, как только завершатся ещё %1$ld проверки. От вас ничего не требуется.</string>
     </dict>
   </dict>
+  <key>cardAdvancedBranchMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ещё %1$ld сохранение</string>
+      <key>few</key>
+      <string>Ещё %1$ld сохранения</string>
+      <key>many</key>
+      <string>Ещё %1$ld сохранений</string>
+      <key>other</key>
+      <string>Ещё %1$ld сохранения</string>
+    </dict>
+  </dict>
   <key>cardAfterMergeWait</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

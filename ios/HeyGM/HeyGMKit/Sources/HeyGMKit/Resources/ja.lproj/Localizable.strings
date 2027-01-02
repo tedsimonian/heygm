@@ -671,6 +671,10 @@
 "cardAdvanced" = "詳細情報";
 "cardAdvancedAi" = "AIと費用";
 "cardAdvancedAsked" = "あなたのお願い";
+"cardAdvancedBranchDrawing" = "ゲームのブランチ(新しい保存が先)";
+"cardAdvancedBranchEmpty" = "まだ何も保存されていません";
+"cardAdvancedBranchGone" = "このコピーはGMのコンピューターにないため、ブランチを描けません。";
+"cardAdvancedBranchStarts" = "ここから開始: %1$@";
 "cardAdvancedClose" = "閉じる";
 "cardAdvancedCopy" = "コピー";
 "cardAdvancedCopyGame" = "あなたのゲーム";

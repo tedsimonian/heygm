@@ -773,6 +773,13 @@
     <string name="cardAdvanced">고급 정보</string>
     <string name="cardAdvancedAi">AI와 비용</string>
     <string name="cardAdvancedAsked">내가 부탁한 것</string>
+    <string name="cardAdvancedBranchDrawing">게임의 분기, 최신 저장부터</string>
+    <string name="cardAdvancedBranchEmpty">아직 저장된 것이 없습니다</string>
+    <string name="cardAdvancedBranchGone">이 사본은 GM의 컴퓨터에 없어 분기를 그릴 수 없습니다.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="other">저장 %1$s개 더</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">여기서 시작: %1$s</string>
     <string name="cardAdvancedClose">닫기</string>
     <string name="cardAdvancedCopy">사본</string>
     <string name="cardAdvancedCopyGame">내 게임</string>
