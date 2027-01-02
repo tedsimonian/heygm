@@ -1210,7 +1210,7 @@
         ["docs/personal-panels.md", "~", 8, 6],
         ["docs/ui-plugins.md", "~", 34, 33],
         ["ios/HeyGM/HeyGMApp/CardAssets/CardHost.generated.js", "~", 6, 6],
-        ["primitives/panels.md", "~", 4, 4],
+        ["docs/primitives/panels.md", "~", 4, 4],
         ["release-notes/changes/your-panels-in-frames.json", "+", 13, 0],
         ["scripts/frame-lib.ts", "~", 0, 1],
         ["src/core/orchestrator/firstmateAgent.test.ts", "~", 2, 2],

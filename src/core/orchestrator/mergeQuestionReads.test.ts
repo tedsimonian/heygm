@@ -211,7 +211,7 @@ describe("a start's kept approvals", () => {
     });
     const ids = ["export-format", "legend-order", "parser-zone"];
     for (const id of ids) {
-      const branch = `inf/${id}`;
+      const branch = `heygm/${id}`;
       seedTask(h.tasks, { id, title: id, status: "idle", repoId: project.id, branch });
       const approval = asksTheQuestion({ id: `approval-${id}`, ...patch });
       seedDelivery(h.tasks, id, {

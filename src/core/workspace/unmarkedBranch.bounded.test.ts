@@ -110,7 +110,7 @@ describe("a start takes an unmarked branch as its task's only when a quit left i
           const taskId = `ub${lane}x${String(n).padStart(3, "0")}`;
           const own = join(paths.worktreesDir, taskId);
           const written = `work/c${lane}-${n}`;
-          const stem = `inf/c${lane}-${n}`;
+          const stem = `heygm/c${lane}-${n}`;
           // What a start with nothing taken names it: the stem and the id's first four characters.
           const chosen = c.request === "written" ? written : `${stem}-${taskId.slice(0, 4)}`;
           const branch =

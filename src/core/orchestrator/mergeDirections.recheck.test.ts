@@ -123,7 +123,7 @@ it("keeps a direction approval through changed facts only on a heard direction's
         title: "ShortcutsJourney's Send tap misses as the keyboard rises",
         status: "running",
         repoId: project.id,
-        branch: `inf/shortcuts-send-${cases}`,
+        branch: `heygm/shortcuts-send-${cases}`,
       });
       h.tasks.delivery.recordChangeEvidence(task.id, { headSha: HEAD });
       const record = () => {

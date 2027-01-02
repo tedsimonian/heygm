@@ -78,7 +78,7 @@ describe("a start after a run that ended without its quit", () => {
       for (const dir of [worktreeDir, sessions]) mkdirSync(dir, { recursive: true });
       const sessionFile = join(sessions, `${id}.jsonl`);
       writeFileSync(sessionFile, "");
-      return { id, worktreeDir, sessionFile, branch: `inf/${id}`, status: "idle" } as const;
+      return { id, worktreeDir, sessionFile, branch: `heygm/${id}`, status: "idle" } as const;
     };
     seedTask(tasks, { ...started("away-task"), title: "Run the checks", deviceId: buildBox });
     seedTask(tasks, { ...started("here-task"), title: "Tidy the docs" });

@@ -384,7 +384,7 @@ describe("finding A: the actual background record reader", () => {
       const tasks = new TaskService({ db, now: () => AT });
       for (const id of ["swept", "steered", "plain"])
         seedTask(tasks, { id, title: "Fix the meter export", status: "idle" });
-      const target = JSON.stringify(["meter", "inf/export"]);
+      const target = JSON.stringify(["meter", "heygm/export"]);
       new DecisionStore(db).recordMerge("swept", target, AT, {
         head: "5d41402abc4b2a76b9719d911017c592ae0b7d21",
         version: "merge1",

@@ -89,7 +89,7 @@ describe("a moving task's own branch where it arrives (the move-in brief: never 
     const outcomes: string[] = [];
     for (const [index, c] of cases.entries()) {
       const taskId = `case${String(index).padStart(4, "0")}`;
-      const branch = `inf/moving-${index}`;
+      const branch = `heygm/moving-${index}`;
       const ref = `refs/heads/${branch}`;
       if (c.remote === "diverged")
         await git(repo, ["update-ref", `refs/remotes/origin/${branch}`, remoteCopy]);

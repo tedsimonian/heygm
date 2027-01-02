@@ -4,7 +4,7 @@ import type { SessionEvent } from "../session/session";
 /**
  * The standing directions a crewmate's conversation holds (INF-2599, the
  * captain: "Send a crewmate its directions once, and again only when they
- * change"; primitives/standing-directions.md). A turn carries its project's
+ * change"; docs/primitives/standing-directions.md). A turn carries its project's
  * directions only when the conversation does not hold the current set: its
  * first turn, a conversation that started over, a fold that may have
  * dropped them, a change to the set, and a copy handed over that its

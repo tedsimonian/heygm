@@ -746,7 +746,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     if (event.type === "past_card_shown") get().openPastCard(event.cardId);
     if (event.type === "open_card_shown") get().focusCard(event.cardId);
     // The first mate's show-task and show-settings point as a panel's
-    // `point.openRecord` and `point.openSettings` do (primitives/app-actions.md).
+    // `point.openRecord` and `point.openSettings` do (docs/primitives/app-actions.md).
     if (event.type === "task_record_shown") {
       beginPointing();
       if (get().view !== "home") get().setView("home");

@@ -71,6 +71,7 @@ export const REQUEST_COPY = {
   "inf:game:first-version": { fallback: m.gameStartFailed(), prefix: "" },
   "inf:game:small-change": { fallback: m.gameStartFailed(), prefix: "" },
   "inf:game:fix-note": { fallback: m.gameStartFailed(), prefix: "" },
+  "inf:game:round-answer": { fallback: m.gameStartFailed(), prefix: "" },
   "inf:game:mail": { fallback: m.gameMailUnreadable(), prefix: "" },
   "inf:game:mail-save": { fallback: m.gameSaveFailed(), prefix: "" },
   "inf:game:mail-gather": { fallback: m.gameMailSortFailed(), prefix: "" },

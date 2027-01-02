@@ -17,7 +17,7 @@ import { workSetupWordsInEnglish } from "./workSetupWords";
 
 /**
  * The acts in Settings that stay the captain's own click, each with the card
- * the first mate offers for it (primitives/app-actions.md, "Hand over"): the
+ * the first mate offers for it (docs/primitives/app-actions.md, "Hand over"): the
  * host writes the card from the line's current value, and its one button
  * opens the exact place in Settings where the captain does it. The lines
  * marked `proposes` are the exception: the captain's press on their card runs

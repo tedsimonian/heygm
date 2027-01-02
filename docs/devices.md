@@ -70,7 +70,7 @@ The first mate can only put up the app's card for it (`device-ability`),
 which says what the switch does and whose press turns it;
 only the captain's press,
 there or in the row,
-turns one (`primitives/app-actions.md`,
+turns one (`docs/primitives/app-actions.md`,
 "A card whose press changes the setting").
 
 ### Can run and Runs your first mate

@@ -110,7 +110,7 @@ async function launchLeftOut() {
       title: LEFT_OUT[id].title,
       repoId: REPO,
       repoDir,
-      branch: `inf/${id}`,
+      branch: `heygm/${id}`,
       status: "idle",
       startPolicy: "on-request",
       // A crewmate that still has its change keeps its working copy; without one the app puts
@@ -155,7 +155,7 @@ async function launchLeftOut() {
         host: "github.com",
         owner: "o",
         name: "meterlab",
-        branch: "inf/rejoins",
+        branch: "heygm/rejoins",
         delivery: "direct-pr",
         method: "squash",
       },

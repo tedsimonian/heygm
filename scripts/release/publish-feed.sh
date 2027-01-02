@@ -15,9 +15,7 @@ else
   git worktree add --quiet --orphan -b update-feed "$feed"
 fi
 
-channel=stable
-if [[ "$VERSION" == *-* ]]; then channel=alpha; fi
-node "$tools/release-feeds.ts" --directory "$feed" --version "$VERSION" --source-commit "$COMMIT" --channel "$channel" \
+node "$tools/release-feeds.ts" --directory "$feed" --version "$VERSION" --source-commit "$COMMIT" --channel stable \
   --zip "$files/HeyGM-$VERSION-universal.zip" --dmg "$files/HeyGM-$VERSION-universal.dmg" \
   --windows "$files/HeyGM-$VERSION-windows-x64-setup.exe" --windows-zip "$files/HeyGM-$VERSION-windows-x64.zip" \
   --linux "$release/linux/manifest.json"

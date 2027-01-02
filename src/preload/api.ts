@@ -275,6 +275,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         ),
       fixNote: (repoId, noteId) =>
         readableRequest("inf:game:fix-note", () => invoke("inf:game:fix-note", repoId, noteId)),
+      rounds: () => invoke("inf:game:rounds"),
+      answerRound: (repoId, round, addCheck) =>
+        readableRequest("inf:game:round-answer", () =>
+          invoke("inf:game:round-answer", repoId, round, addCheck),
+        ),
       mail: (repoId) => readableRequest("inf:game:mail", () => invoke("inf:game:mail", repoId)),
       saveMail: (repoId, setup) =>
         readableRequest("inf:game:mail-save", () => invoke("inf:game:mail-save", repoId, setup)),

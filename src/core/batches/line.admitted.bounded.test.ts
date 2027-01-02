@@ -18,7 +18,7 @@ const REBASED = "728196a49e".padEnd(40, "0");
 const HELD = "3c9d1f0b27".padEnd(40, "0");
 const MINE: BatchChange = {
   taskId: "inf-16005",
-  branch: "inf/reopened-check-line-bba7",
+  branch: "heygm/reopened-check-line-bba7",
   head: STACKED,
   title: "fix(settings): keep the live voice check line after Settings opens again",
   body: "Settings opened again still names the model a failed live voice test call tried.",
@@ -27,7 +27,7 @@ const MINE: BatchChange = {
 /** Approved a minute after INF-16005, and in line hours before its version joined. */
 const OTHER: BatchChange = {
   taskId: "inf-15971",
-  branch: "inf/inf-15971",
+  branch: "heygm/inf-15971",
   head: "708b175ed4".padEnd(40, "0"),
   title: "fix(batches): another approved change",
   body: "Another approved change.",

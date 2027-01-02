@@ -8,8 +8,8 @@ import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { REGISTRY_LISTING } from "../intake-labels.mjs";
-import { dayOf } from "../intake/shadow/day.mjs";
+import { REGISTRY_LISTING } from "./labels.mjs";
+import { dayOf } from "./day.mjs";
 import { fileAt, gitHub } from "./github.mjs";
 import {
   AGREEMENT_STATUS,

@@ -910,7 +910,7 @@ On a GitLab project the same two tools reach GitLab's API (below); they keep the
   `github_read` takes an optional `fields`: dot paths such as `state`, `labels.name` or `user.login`, and a successful answer's body keeps only those (`keepFields`, `src/core/forge/answerFields.ts`).
   A path walks objects by key and maps over every list on its way, so `labels.name` keeps each label's name; one that ends on an object or a list keeps it whole, and a `null` or an empty list on the way stays, since it says nothing is there.
   GitHub's REST API answers an issue, a comment or a run with the words its authors wrote beside its facts, whatever the request asks, so the host asks for the answer as before and keeps the fields before the answer reaches the task, a saved answer file or an unsafe data reader's fence.
-  A task can so read the facts about an item strangers write to without their words ever reaching it, as an outside intake send task does (`docs/outside-intake.md`, "The send task").
+  A task can so read the facts about an item strangers write to without their words ever reaching it.
   A refusal's body stays whole, since it is the host's own words on why; the answer's note names each field nothing matched; and an empty list, or a path with an empty part, is refused before anything is sent.
   An answer that kept fields is served without indentation.
   The first mate's read takes the same `fields`, through the integration's `read` action (`docs/integrations.md`, "GitHub").
@@ -1081,7 +1081,7 @@ Bitbucket's hour and the log).
 
 ### A write that asks
 
-Whether a write is kept, and whether a named yes passes it, is the one check's answer (`primitives/cards-and-consent.md`, "What a yes covers").
+Whether a write is kept, and whether a named yes passes it, is the one check's answer (`docs/primitives/cards-and-consent.md`, "What a yes covers").
 FI3-1571 piece 4, the captain's answers: the crewmate asks, and the app adds the exact call and the button; a task that only answers asks for every write it makes but a run start or rerun on its own project (INF-729 way D), and so does a side-effect task, whose reply or close on an outside item is the captain's to send (`docs/task-graph.md`, "A side-effect task"); GitLab follows the same rule.
 `github_write` keeps, instead of sending, a write outside the task's own project, any other write of a task that only answers - cancelling a run included - and any write through the github.com sign-in.
 The merge guard runs first: a merge or default-branch move on the task's own project is refused with its pointer to the merge card, asked or not, and so is deleting a GitLab project or a GraphQL call.
@@ -1391,7 +1391,13 @@ A batch saved before the app kept its push time (`OpenBatch.pushed`) keeps the t
 The merge card is the one way to ask to merge a pull request (FI3-1543, INF-2744; the captain: "a request is just like calling a tool").
 Its `merge` effect says what follows the merge, `after: close` or `after: continue`, and names a stored review with `review` for any pull request but the task's current change.
 `check_change` with `pull` stores a review of that number in the task's project and returns its id.
-Any open pull request there may be named, whoever opened it: naming it makes it one of the task's changes (INF-2490, [changes](../primitives/changes.md)), never one of its own pull requests, so it never holds the task's close as done (docs/task-record.md, "One close as done").
+Any open pull request there may be named,
+whoever opened it:
+naming it makes it one of the task's changes (INF-2490,
+[changes](primitives/changes.md)),
+never one of its own pull requests,
+so it never holds the task's close as done (docs/task-record.md,
+"One close as done").
 Preparing the review grants no approval and merges nothing.
 The review keeps who opened the pull request,
 by the host's permanent number and handle,

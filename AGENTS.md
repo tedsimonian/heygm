@@ -29,7 +29,7 @@ Vision and interaction: `.claude/skills/heygm-design/readme.md`.
 - **Phone changes edit both apps together**, or the story names which needs no edit and why (`docs/principles.md`).
 - **Change the center animation of the GM and its helpers together on desktop, iOS and Android** (`docs/principles.md`).
 - **Every feature works from the keyboard** (`docs/keyboard.md`, "A new feature").
-- **Reuse the primitives you already have**: read `primitives/README.md` before adding behavior.
+- **Reuse the primitives you already have**: read `docs/primitives/README.md` before adding behavior.
 - **Put ambiguous judgments in agent instructions.** Code is for closed, typed facts and never parses what a person meant.
 - **Build the agent's reach, never its verdicts.** Hard-code only held typed facts, effect consent and physical limits; refusals say what passes (`docs/delivery-rigor.md`, `docs/agents-reach.md`).
 - **A test runs on the Mac only when it needs a Mac.**
@@ -51,14 +51,14 @@ Vision and interaction: `.claude/skills/heygm-design/readme.md`.
 - **Seams.** Every child process gets its environment from `hostEnv()`, every `ModelRuntime` comes from `src/core/pi/modelRuntime.ts` and every model session from a `SessionFactory`. Never spawn a path inside app.asar; never read `~/.pi`.
 - **Saved sessions and failures.** Nothing prunes a session (`docs/task-retention.md`). A provider-failed turn stays a `turn_failed` event, and `src/shared/authFailure.ts` alone classifies sign-in failures (`docs/firstmate-runaway-hardening.md`).
 - **Test rows.** Seed task rows through `seedTask`, never raw SQL (`docs/e2e-contracts.md`); a migration test that reverses a column a published view reads drops the views first (`docs/ui-plugins.md`).
-- **One owner.** Find the store’s sole writer before writing (`primitives/`, `docs/architecture.md`). When fixing one reader to match another, move the rule into one owner every reader calls and check that all readers agree (`docs/principles.md`, line 80).
+- **One owner.** Find the store’s sole writer before writing (`docs/primitives/`, `docs/architecture.md`). When fixing one reader to match another, move the rule into one owner every reader calls and check that all readers agree (`docs/principles.md`, line 80).
 - **Docs.** Describe current behavior in present tense; keep records of work out of commits (`docs/README.md`).
 
 ## Every change
 
 1. Use the tokens and pages of the `heygm-design` skill; when a part changes, change its page with it.
 2. Put every user-facing word in the catalog in all languages, following the voice (`docs/voice.md`) and the vocabulary (`docs/i18n.md`, "Translating"). Text served to a model stays English.
-3. Add a release note for visible work or a reasoned exclusion for internal work in `release-notes/changes/`; follow the docs-site coverage rules (`docs/release-notes.md`, "The ledger").
+3. Add a release note for visible work or a reasoned exclusion for internal work in `release-notes/changes/`; name the website pages it edited (`docs/release-notes.md`, "The docs site declaration").
 4. Use the generator, never hand-edit generated files (`docs/testing.md`).
 5. A push's proof is its branch check's code checks on GitHub (`Branch push · Code checks (Linux)`), never a local run; run `pnpm check:quick` before each push (`docs/testing.md`, "A push's proof").
 6. An edited test file needs three passing runs with no retries: unit files in the branch check (locally only those `pnpm test:repeats` names), journeys and phone parts as `docs/testing.md`, "What a task branch requests", says, once at the final version.
@@ -66,11 +66,10 @@ Vision and interaction: `.claude/skills/heygm-design/readme.md`.
 7. This project merges in batches: a change is a task's pushed branch with no pull request of its own (`docs/testing.md`, "The swept batch").
 8. Commit subjects are `type(scope): summary` (`CONTRIBUTING.md`). Final reports carry Intent, What changed, Verified, Risk, Not done (`docs/delivery-rigor.md`).
 9. Label each piece on plans, merge cards and reports: repo rule (our repositories only) or app change (all users).
-   Lead reports, plans and merge cards for outside issues or pull requests with the outside request (`docs/outside-intake.md`, "The outside request first").
 
 ## Where the ground truth lives
 
-Find subsystem owners in `docs/README.md` and reusable contracts in `primitives/README.md`.
+Find subsystem owners in `docs/README.md` and reusable contracts in `docs/primitives/README.md`.
 
 | Topic | Read first |
 | --- | --- |

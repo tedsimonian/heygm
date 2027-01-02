@@ -322,7 +322,7 @@ function servedAt(rev: string): ServedSet {
       "sh",
       [
         "-c",
-        'git archive "$1" -- . ":!ios" ":!docs-site" ":!store" | tar -x -C "$2"',
+        'git archive "$1" -- . ":!ios" ":!store" | tar -x -C "$2"',
         "sh",
         rev,
         tree,

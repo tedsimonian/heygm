@@ -70,11 +70,9 @@ const MAINTENANCE_BEFORE_THE_RULE: readonly string[] = ["pi-1-0"];
  * checked).
  */
 export const DOCS_SITE_KINDS: readonly EntryKind[] = ["feature", "improvement", "removal"];
-/** Where the docs site's English pages live; a page's name is its file name without the extension. */
-export const DOCS_SITE_DIR = "docs-site/src/content/docs";
-/** Pages a script writes from the app's own data (docs/docs-site.md, "Generated pages"), never named in docsSite. */
-export const GENERATED_DOCS_SITE_PAGES: readonly string[] = ["keyboard", "whats-new"];
-const PAGE = /^[a-z0-9][a-z0-9-]*$/;
+/** Where the docs site's English pages live; a page's name is its path there without the extension. */
+export const DOCS_SITE_DIR = "website/src/content/docs";
+const PAGE = /^[a-z0-9][a-z0-9-]*(\/[a-z0-9][a-z0-9-]*)*$/;
 
 /** Where an entry's hero pictures live in the repository, beside the notes. */
 export const PICTURES_DIR = "release-notes/pictures";
@@ -326,11 +324,7 @@ function parseDocsSite(value: unknown, where: string, problems: string[]): strin
   value.forEach((name, index) => {
     if (typeof name !== "string" || !PAGE.test(name))
       problems.push(
-        `${at}[${index}]: expected a page's file name without its extension, such as "settings"`,
-      );
-    else if (GENERATED_DOCS_SITE_PAGES.includes(name))
-      problems.push(
-        `${at}[${index}]: "${name}" is written by a script from the app's own data, so no change names it`,
+        `${at}[${index}]: expected a page's path without its extension, such as "features/studio"`,
       );
     // i18n-exempt: a release-note check refusal, read by the change author in a terminal or a check log
     else if (value.indexOf(name) !== index) problems.push(`${at}: names "${name}" twice`);

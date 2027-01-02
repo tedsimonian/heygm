@@ -261,7 +261,11 @@ Bring forward on a crewmate's card held for its close-out shows it now, as the f
 No move changes a card's answers, thread, task or whose turn it is; `tests/card-moves.bounded.test.ts` checks every sequence of up to three moves on one card in each state, beside another card on the stack.
 
 The first mate reads the moves beside its open cards (`open_cards_note`), whose card ids its moves take; to bring up a card the captain names in words, it first runs `open_work` search, which lists open and closed cards holding every word in the card's title or its task's title, since an open card that fits does not rule out a closed one that fits too; when two or more fit it asks the captain which, naming the closest titles (the captain's answer on the plan for bringing up a card from loose words).
-The first mate puts a card aside only when the captain asks, an `asked` line whose words say never on its own judgment (the captain's answer on INF-15559's plan); the host cannot read whether the captain asked, so the line's words and the first mate's judgment hold that (`primitives/app-actions.md`, "Authority").
+The first mate puts a card aside only when the captain asks,
+an `asked` line whose words say never on its own judgment (the captain's answer on INF-15559's plan);
+the host cannot read whether the captain asked,
+so the line's words and the first mate's judgment hold that (`docs/primitives/app-actions.md`,
+"Authority").
 It brings every card back by bringing forward each card its `show-card` read lists as `aside`.
 The first mate's move writes one Activity line; the captain's own minus and show write none.
 `heygm-axi` prints the card it moved, a row's automation card, or `nothing`, the place in words, and for a waiting card how it arrives once its wait ends.
@@ -977,7 +981,11 @@ Each note on a card's part also names its place in words, so a reader can tell w
 The host reads that place when the note is sent, from the card's body as the captain saw it and as the card's frame draws it (`cardBodyMarkup` over `cardBodyHtml`, whose part text the frame counts a note's characters in), with the app's own words in English or in the app's language, whichever holds the quoted words, and saves it on the note as `where` (`src/shared/cardNoteWhere.ts`), replacing any a view sent.
 A line longer than `NOTE_WHERE_PHRASE_MAX` characters is cut around the picked words, and every other phrase at its end.
 When the note's part is not in that body, or its characters no longer hold the note's words, the line says the place was not found and why, and names nothing else.
-The first mate is told to give a note only to the task or item that place names, to ask in the card's thread when the place leaves it open, and to read where a note was written before telling a task to drop it, then search the tasks for the note's words and take it out of every task that place does not name (`HANDOFF`, `src/core/prompts/cardContract.ts`); `scripts/evals/notePlace.ts` checks it on a live turn (`docs/account-evaluation.md`, "Note place evaluation").
+The first mate is told to give a note only to the task or item that place names,
+to ask in the card's thread when the place leaves it open,
+and to read where a note was written before telling a task to drop it,
+then search the tasks for the note's words and take it out of every task that place does not name (`HANDOFF`,
+`src/core/prompts/cardContract.ts`).
 The captain's reply receipt uses readable note labels and comments, not the model's positional detail or escaped text.
 The saved receipt stays readable after reload and Ask again, while the original detailed text remains the model's input.
 A task's You asked and You said labels and a fallback question's title use the same readable receipt.

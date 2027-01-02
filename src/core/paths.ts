@@ -60,6 +60,8 @@ export type AppPaths = {
   gameMemoryFile: string;
   /** The games whose plan parts follow each other, on the person's own press (docs/game-path.md). */
   keepBuildingFile: string;
+  /** How each round of a game's building went, counted when it ended (docs/game-path.md). */
+  gameRoundsFile: string;
   /** Where each game's player messages come from, and how far each place was read (docs/game-path.md). */
   playerMailFile: string;
   /**
@@ -240,6 +242,7 @@ export function appPathsFor(userData: string): AppPaths {
     playtestFile: join(userData, "playtest.json"),
     gameMemoryFile: join(userData, "game-memory.json"),
     keepBuildingFile: join(userData, "keep-building.json"),
+    gameRoundsFile: join(userData, "game-rounds.json"),
     playerMailFile: join(userData, "player-messages.json"),
     freezeRecordPath: join(userData, "freezes.jsonl"),
     freezeTallyPath: join(userData, "freeze-tally.json"),

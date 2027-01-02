@@ -228,38 +228,10 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     // write token (docs/testing.md, "The Android check on request").
     "android-cache.yml:discard",
     "android-cache.yml:discard-refill",
-    // The docs site's publish, which holds its publishing key (docs/docs-site.md, "Publishing").
-    "docs-site-publish.yml:publish",
-    // The check-file flag, which holds a write token for an outside pull
-    // request (docs/public-ci.md, "Outside contributors").
-    "check-file-flag.yml:flag",
-    // The Careful review check, which holds a write token for an outside
-    // pull request (docs/public-ci.md, "The Careful review check").
-    "careful-review-check.yml:check",
-    // The feedback labels, which hold a write token on any new issue
-    // (docs/feedback.md, "Triage").
-    "feedback-labels.yml:label",
-    // The triage mark and the waiting-on-author timer, which hold a write
-    // token on any issue or pull request (docs/public-ci.md, "Intake").
-    "triage-mark.yml:mark",
-    "waiting-on-author.yml:tick",
-    // The failed-check note, which holds a write token for an outside pull
-    // request (docs/public-ci.md, "Outside contributors").
-    "failed-checks.yml:note",
     // The daily phone check's reading and the ask for it, which hold an Actions
     // write token (docs/testing/daily-phone-run.md).
     "phone-daily.yml:result",
     "phone-daily-result.yml:read",
-    // Outside intake on GitHub, whose agent jobs hold the intake plan's token
-    // and read strangers' words, so none reaches the project's own machines
-    // (docs/public-ci.md, "Intake").
-    "intake-shadow.yml:list",
-    "intake-shadow.yml:read",
-    "intake-shadow.yml:draft",
-    "intake-shadow.yml:check",
-    "intake-shadow.yml:judge",
-    "intake-shadow.yml:gate",
-    "intake-shadow.yml:keep-cursor",
     // The registry's jobs, which read strangers' submissions, some beside the
     // review's sign-in or a write token (docs/public-ci.md, "The registry").
     "registry.yml:check",
@@ -270,10 +242,6 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "registry-upkeep.yml:appeal",
     "registry-upkeep.yml:sweep",
     "registry-upkeep.yml:gone",
-    "intake-shadow.yml:post",
-    "intake-shadow.yml:hand-off",
-    "intake-handoff.yml:hand-off",
-    "intake-lab.yml:read-lab",
   ];
   // INF-9050 (arm64-build-check): ARM64 Linux package jobs always run on
   // GitHub's free ubuntu-24.04-arm runner, never on x64 LINUX_RUNNER.
@@ -285,8 +253,6 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
   // mini's Linux guests (docs/testing.md, "Each Linux job's kind").
   const queues: Record<string, string[]> = {
     light: [
-      // The docs site's check builds and browses the site, nothing that needs a desktop.
-      "docs-site.yml:build-and-check",
       // INF-7175: a dealt phone check's join of its jobs' part times reads small JSON files with plain Node.
       "phone.yml:part-times",
       // The daily phone check's choice reads run records and git history with plain Node.

@@ -3,35 +3,35 @@ import {
   bumpOf,
   changelogSection,
   nextVersion,
-  type Pre,
   releaseBody,
   sectionOf,
 } from "../scripts/release-version";
 import type { Bump, EntryKind, NoteEntry, NoteFile } from "../src/core/releaseNotes/catalog";
 
-const beta: Pre = { tag: "beta", initialVersion: "0.1.30" };
-const next = (released: string[], bumps: Bump[], pre: Pre | null = beta, current = "0.1.30") =>
-  nextVersion({ released, bumps, current, pre });
+const next = (released: string[], bumps: Bump[], current = "0.1.30") =>
+  nextVersion({ released, bumps, current });
 const entry = (kind: EntryKind, title: string, body?: string) =>
   ({ id: title, kind, title, body }) as NoteEntry;
 
 describe("the next version", () => {
-  it("counts up the betas of the version they lead to", () => {
-    expect(next([], ["minor"])).toBe("0.2.0-beta.1");
-    expect(next(["0.2.0-beta.1"], ["minor", "patch"])).toBe("0.2.0-beta.2");
-    expect(next(["0.2.0-beta.9", "0.2.0-beta.10"], ["minor"])).toBe("0.2.0-beta.11");
+  it("raises the last version by the biggest change since it", () => {
+    expect(next([], ["patch"])).toBe("0.1.31");
+    expect(next(["0.2.0"], ["patch"])).toBe("0.2.1");
+    expect(next(["0.2.0", "0.2.10", "0.2.9"], ["patch"])).toBe("0.2.11");
+    expect(next(["0.2.1"], ["patch", "minor"])).toBe("0.3.0");
   });
 
-  it("starts a bigger version when a bigger change comes in", () => {
-    expect(next(["0.1.31-beta.1", "0.1.31-beta.2"], ["patch", "minor"])).toBe("0.2.0-beta.1");
-    expect(next(["0.2.0-beta.4"], ["minor", "major"])).toBe("1.0.0-beta.1");
+  it("follows the versions with a beta tag with the plain one they led to", () => {
+    const betas = ["0.2.0-beta.9", "0.2.0-beta.22"];
+    expect(next(betas, ["patch"], "0.2.0-beta.9")).toBe("0.2.0");
+    expect(next(betas, ["major"], "0.2.0-beta.9")).toBe("0.2.0");
+    expect(next([...betas, "0.2.0"], ["patch"], "0.2.0-beta.9")).toBe("0.2.1");
   });
 
-  it("drops the tag once the beta is over, then raises the official version", () => {
-    expect(next(["0.2.0-beta.4"], ["minor"], null, "0.2.0-beta.4")).toBe("0.2.0");
-    expect(next(["0.2.0-beta.4", "0.2.0"], ["patch"], null, "0.2.0")).toBe("0.2.1");
-    expect(next(["0.2.0"], ["patch", "minor"], null, "0.2.0")).toBe("0.3.0");
-    expect(next(["0.2.0"], ["major"], null, "0.2.0")).toBe("1.0.0");
+  it("never reaches 1.0 by itself", () => {
+    expect(next(["0.2.3"], ["major"])).toBe("0.3.0");
+    expect(next(["0.99.0"], ["major"])).toBe("0.100.0");
+    expect(next(["1.2.3"], ["major"])).toBe("2.0.0");
   });
 
   it("goes by the kind of change for a file from before files named a size", () => {
@@ -60,28 +60,25 @@ describe("the notes", () => {
     expect(() => sectionOf(changelog, "0.2.0-beta.20")).toThrow("no section");
   });
 
-  it("calls only an early version a beta", () => {
-    const body = (version: string) =>
-      releaseBody({
-        version,
-        downloadBase: "https://x.example/",
-        section: "Words",
-        installers: true,
-      });
-    expect(body("0.2.0-beta.1")).toContain("This is a beta");
-    expect(body("0.2.0")).not.toContain("beta");
-    expect(body("0.2.0")).toContain("(https://x.example/v0.2.0/HeyGM-0.2.0-windows-x64-setup.exe)");
+  it("names the downloads, then what is new", () => {
+    const body = releaseBody({
+      version: "0.2.0",
+      downloadBase: "https://x.example/",
+      section: "Words",
+      installers: true,
+    });
+    expect(body).toMatch(/^## Download\n/);
+    expect(body).toContain("(https://x.example/v0.2.0/HeyGM-0.2.0-windows-x64-setup.exe)");
+    expect(body).toMatch(/\n\n## What's new\n\nWords\n$/);
   });
 
-  it("offers no download when there are no installers", () => {
+  it("holds only what is new when there are no installers", () => {
     const body = releaseBody({
-      version: "0.2.0-beta.1",
+      version: "0.2.0",
       downloadBase: "https://x.example/",
       section: "Words",
       installers: false,
     });
-    expect(body).toContain("## No download yet");
-    expect(body).toContain("## What's new\n\nWords");
-    expect(body).not.toMatch(/x\.example|Update button|Open Anyway/);
+    expect(body).toBe("## What's new\n\nWords\n");
   });
 });

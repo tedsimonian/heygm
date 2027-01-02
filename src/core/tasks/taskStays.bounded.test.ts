@@ -44,7 +44,7 @@ function run(tasks: TaskService, id: string, step: Step): void {
     if (step.kind === "start") {
       tasks.placement.setDevice(id, step.on);
       tasks.starts.dispatch(id, {
-        workspace: { repoDir: "/work/meter", worktreeDir: "", branch: "inf/meter-units" },
+        workspace: { repoDir: "/work/meter", worktreeDir: "", branch: "heygm/meter-units" },
         accountId: null,
         assignee: "crewmate",
       });
@@ -61,7 +61,7 @@ function run(tasks: TaskService, id: string, step: Step): void {
         deviceId: step.to,
         repoDir: "/work/meter",
         worktreeDir: "",
-        branch: "inf/meter-units",
+        branch: "heygm/meter-units",
         move,
         actor: "captain",
         text: "moved",

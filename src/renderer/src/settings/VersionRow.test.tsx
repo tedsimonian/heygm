@@ -17,7 +17,7 @@ const text = (html: string) =>
 
 const STABLE: ShownReleaseNote = {
   version: "0.1.28",
-  name: "stable 0.1.28",
+  name: "0.1.28",
   cardId: "a",
   listed: false,
   shownAt: 3,
@@ -25,7 +25,7 @@ const STABLE: ShownReleaseNote = {
 
 const SHOWN: ReleaseNotesView = {
   version: "0.1.28",
-  name: "stable 0.1.28",
+  name: "0.1.28",
   notes: [
     STABLE,
     {
@@ -54,13 +54,13 @@ describe("the Version row", () => {
     ).toBe("Version 0.2.0-beta.3.");
     expect(
       text(renderToStaticMarkup(<VersionRowView releaseNotes={SHOWN} running="0.1.28" />)),
-    ).toContain("Version Stable 0.1.28. Each release note");
+    ).toContain("Version 0.1.28. Each release note");
   });
 
   it("names the version running now and lists each note, newest first, one Tab stop", () => {
     const html = renderToStaticMarkup(<VersionRowView releaseNotes={SHOWN} />);
     expect(text(html)).toContain(
-      "Version Stable 0.1.28. Each release note you were shown opens again as you saw it.",
+      "Version 0.1.28. Each release note you were shown opens again as you saw it.",
     );
     const rows = [
       ...html.matchAll(/<button[^>]*data-release-note="([^"]+)"[^>]*tabindex="(-?\d)"/g),
@@ -69,7 +69,7 @@ describe("the Version row", () => {
       ["0.1.28", "0"],
       ["0.1.28-alpha.2", "-1"],
     ]);
-    expect(text(html)).toContain("Stable 0.1.28 · no new changes");
+    expect(text(html)).toContain("0.1.28 · no new changes");
     expect(text(html)).toContain("0.1.28-alpha.2");
     expect(text(html)).not.toContain("Alpha");
   });
@@ -102,7 +102,7 @@ describe("the Version row", () => {
 
   it("says so before any note was shown, with no list", () => {
     const html = renderToStaticMarkup(<VersionRowView releaseNotes={{ ...SHOWN, notes: [] }} />);
-    expect(text(html)).toContain("Stable 0.1.28. No release notes yet.");
+    expect(text(html)).toContain("0.1.28. No release notes yet.");
     expect(html).not.toContain("data-release-note");
   });
 

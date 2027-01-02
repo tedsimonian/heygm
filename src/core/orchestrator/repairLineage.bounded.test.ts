@@ -327,7 +327,7 @@ const member = (taskId: string, head: string, commit = head) => ({
   title: taskId,
   body: "",
   at: 2,
-  branch: `inf/${taskId}`,
+  branch: `heygm/${taskId}`,
   head,
   commit,
 });
@@ -573,7 +573,7 @@ function batchRecord(facts: Project, base: Base): BatchRecord {
           title: member.taskId,
           body: "",
           at: 2,
-          branch: `inf/${member.taskId}`,
+          branch: `heygm/${member.taskId}`,
           head: member.head,
           commit: member.head,
         })),
@@ -636,7 +636,7 @@ function authorization(approvedHead: string, task = "own"): MergeAuthorization {
       host: "github.com",
       owner: "example",
       name: "meter",
-      branch: `inf/${task}`,
+      branch: `heygm/${task}`,
       delivery: "direct-pr",
       method: "squash",
     },
@@ -684,7 +684,7 @@ describe.each<[string, readonly Base[]]>([
         status: "completed",
         repoDir: facts.repo,
         repoId: "r1",
-        branch: "inf/part",
+        branch: "heygm/part",
       });
       const own = seedTask(tasks, {
         id: "own",
@@ -692,12 +692,12 @@ describe.each<[string, readonly Base[]]>([
         status: "completed",
         repoDir: facts.repo,
         repoId: "r1",
-        branch: "inf/own",
+        branch: "heygm/own",
         ...(base === "part"
           ? {
               shape: {
                 kind: "implement",
-                built_on: { task: part.key, branch: "inf/part", head: facts.part },
+                built_on: { task: part.key, branch: "heygm/part", head: facts.part },
               },
             }
           : {}),

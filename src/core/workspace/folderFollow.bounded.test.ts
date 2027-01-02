@@ -75,7 +75,7 @@ async function project(links: Links) {
 
 async function copyOf(folder: string, copies: string, name: string) {
   const cwd = join(copies, name);
-  const branch = `inf/${name}`;
+  const branch = `heygm/${name}`;
   await git(folder, ["worktree", "add", "-q", "-b", branch, cwd]);
   await commit(cwd, "meter.txt", `${name}\n`);
   return { cwd, branch };

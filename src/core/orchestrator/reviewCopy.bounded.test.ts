@@ -209,7 +209,7 @@ function recordOf(
       id: task,
       shape: {
         kind: "work",
-        built_on: { task: builder, branch: `inf/${builder}`, head: headSha },
+        built_on: { task: builder, branch: `heygm/${builder}`, head: headSha },
       },
       delivery: {},
       ...where,

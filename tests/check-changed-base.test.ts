@@ -13,7 +13,7 @@ import { batchedProject } from "./helpers/batchedProject";
 describe("the base pnpm check:changed measures from", () => {
   it("keeps where the branch left main when no batch or practice version is under it", () => {
     const { git, own, main } = batchedProject();
-    git("checkout", "-q", "-b", "inf/own", "origin/main");
+    git("checkout", "-q", "-b", "heygm/own", "origin/main");
     own("src/core/own.ts");
     expect(changeBase(git("rev-parse", "--show-toplevel"))).toEqual({ base: main });
   });
@@ -21,7 +21,7 @@ describe("the base pnpm check:changed measures from", () => {
   it("starts a branch rebuilt on a batch branch's version at that version", () => {
     const { git, own, batch } = batchedProject();
     git("fetch", "-q", "origin", "heygm-batch/b1");
-    git("checkout", "-q", "-b", "inf/on-batch", "origin/heygm-batch/b1");
+    git("checkout", "-q", "-b", "heygm/on-batch", "origin/heygm-batch/b1");
     own("src/core/own.ts");
     expect(changeBase(git("rev-parse", "--show-toplevel"))).toEqual({ base: batch, batch });
   });
@@ -30,7 +30,7 @@ describe("the base pnpm check:changed measures from", () => {
     const { git, own, practice } = batchedProject();
     git("fetch", "-q", "origin", "refs/heygm/practice/p1");
     expect(git("for-each-ref", "refs/heygm/")).toBe("");
-    git("checkout", "-q", "-b", "inf/on-practice", "FETCH_HEAD");
+    git("checkout", "-q", "-b", "heygm/on-practice", "FETCH_HEAD");
     own("src/core/own.ts");
     expect(changeBase(git("rev-parse", "--show-toplevel"))).toEqual({
       base: practice,
@@ -41,7 +41,7 @@ describe("the base pnpm check:changed measures from", () => {
   it("falls back to the batch branches the copy holds when origin cannot be listed, and says why", () => {
     const { root, git, own, batch } = batchedProject();
     git("fetch", "-q", "origin", "refs/heygm/practice/p1");
-    git("checkout", "-q", "-b", "inf/on-practice", "FETCH_HEAD");
+    git("checkout", "-q", "-b", "heygm/on-practice", "FETCH_HEAD");
     own("src/core/own.ts");
     git("remote", "set-url", "origin", join(root, "gone.git"));
     const found = changeBase(git("rev-parse", "--show-toplevel"));
@@ -51,7 +51,7 @@ describe("the base pnpm check:changed measures from", () => {
 
   it("asks origin nothing for a branch with no commit of its own", () => {
     const { root, git, main } = batchedProject();
-    git("checkout", "-q", "-b", "inf/fresh", "origin/main");
+    git("checkout", "-q", "-b", "heygm/fresh", "origin/main");
     git("remote", "set-url", "origin", join(root, "gone.git"));
     expect(changeBase(git("rev-parse", "--show-toplevel"))).toEqual({ base: main });
   });

@@ -1,9 +1,9 @@
 import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import integrationsUrl from "../../docs-site/public/pictures/integrations-dark.webp?url";
-import settingsUrl from "../../docs-site/public/pictures/settings-dark.webp?url";
 import { motionToken } from "../../src/renderer/src/design/motion";
+import integrationsUrl from "../fixtures/pictures/integrations-dark.webp?url";
+import settingsUrl from "../fixtures/pictures/settings-dark.webp?url";
 import {
   WAITING_PICTURES_CARD as CARD_ID,
   WAITING_PICTURES_CARD_TITLE as CARD_TITLE,

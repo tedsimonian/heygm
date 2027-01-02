@@ -101,7 +101,6 @@ import {
   DOCS_SITE_DIR,
   docsSiteProblems,
   entryCommits,
-  GENERATED_DOCS_SITE_PAGES,
   heroFiles,
   highlightCandidates,
   isOutsidePullRequestMerge,
@@ -579,15 +578,15 @@ function validate(repo: Repo, loaded: Loaded, extendingArchive = false): string[
   return problems;
 }
 
-/** The docs site's hand-written English pages, each name to its path. */
+/** The docs site's English pages, each name to its path. */
 function docsSitePages(root: string): Map<string, string> {
   const pages = new Map<string, string>();
   const dir = join(root, DOCS_SITE_DIR);
   if (!existsSync(dir)) return pages;
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const match = /^(.+)\.mdx?$/.exec(entry.name);
-    if (!entry.isFile() || !match || GENERATED_DOCS_SITE_PAGES.includes(match[1] as string)) continue;
-    pages.set(match[1] as string, `${DOCS_SITE_DIR}/${entry.name}`);
+  for (const entry of readdirSync(dir, { recursive: true, encoding: "utf8" })) {
+    const path = entry.replaceAll("\\", "/");
+    const match = /^(.+)\.mdx?$/.exec(path);
+    if (match) pages.set(match[1] as string, `${DOCS_SITE_DIR}/${path}`);
   }
   return pages;
 }
@@ -595,7 +594,7 @@ function docsSitePages(root: string): Map<string, string> {
 function docsSiteRefusal(problems: string[], pages: Map<string, string>): Refusal {
   return new Refusal([
     ...problems,
-    `The docs site's hand-written pages: ${[...pages.keys()].sort().join(", ")} (docs/release-notes.md, "The docs site declaration").`,
+    `The docs site's pages: ${[...pages.keys()].sort().join(", ")} (docs/release-notes.md, "The docs site declaration").`,
   ]);
 }
 

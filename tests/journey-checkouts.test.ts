@@ -33,33 +33,33 @@ describe("narrow journey checkouts", () => {
     };
     const main = commit("Base app version");
     git(repo, "tag", "v0.8.19-alpha.182");
-    git(repo, "tag", "inf/stacked-base");
+    git(repo, "tag", "heygm/stacked-base");
     git(repo, "branch", "heygm-batch/1310");
-    git(repo, "switch", "--quiet", "-c", "inf/stacked-base");
+    git(repo, "switch", "--quiet", "-c", "heygm/stacked-base");
     const base = commit("Change ahead in the batch line");
-    git(repo, "switch", "--quiet", "-c", "inf/journey-checkout");
+    git(repo, "switch", "--quiet", "-c", "heygm/journey-checkout");
     const source = commit("Requested journey version");
     git(repo, "update-ref", "refs/pull/1313/merge", source);
     commit("A push after the request starts");
     git(repo, "switch", "--quiet", "main");
-    git(repo, "switch", "--quiet", "-c", "inf/unrelated-change");
+    git(repo, "switch", "--quiet", "-c", "heygm/unrelated-change");
     const unrelated = commit("Unrelated task branch");
 
     const routes = [
       [
         "android.yml",
         "request",
-        { ref: source, base: "origin/inf/stacked-base" },
+        { ref: source, base: "origin/heygm/stacked-base" },
         source,
-        "origin/inf/stacked-base",
+        "origin/heygm/stacked-base",
         base,
       ],
       [
         "android.yml",
         "request",
-        { base: "origin/inf/no-longer-present" },
+        { base: "origin/heygm/no-longer-present" },
         source,
-        "origin/inf/no-longer-present",
+        "origin/heygm/no-longer-present",
         undefined,
       ],
     ] as const;
@@ -117,7 +117,7 @@ describe("narrow journey checkouts", () => {
         route,
       ).not.toBe(0);
       expect(git(checkout, "for-each-ref", "--format=%(refname)"), route).not.toMatch(
-        /unrelated-change|refs\/tags\/inf\/stacked-base|refs\/heygm\/checkout/,
+        /unrelated-change|refs\/tags\/heygm\/stacked-base|refs\/heygm\/checkout/,
       );
       expect(existsSync(join(checkout, ".previous-job")), route).toBe(false);
       expect(git(checkout, "config", "--local", "--list"), route).not.toMatch(

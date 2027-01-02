@@ -2037,6 +2037,24 @@
       <string>%1$ld joueurs</string>
     </dict>
   </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Le juge a vu que %1$ld partie ne respecte pas cette ligne de ta vision. Je peux ajouter une vérification qui le trouve toute seule la prochaine fois.</string>
+      <key>many</key>
+      <string>Le juge a vu que %1$ld de parties ne respectent pas cette ligne de ta vision. Je peux ajouter une vérification qui le trouve toute seule la prochaine fois.</string>
+      <key>other</key>
+      <string>Le juge a vu que %1$ld parties ne respectent pas cette ligne de ta vision. Je peux ajouter une vérification qui le trouve toute seule la prochaine fois.</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

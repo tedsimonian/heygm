@@ -803,7 +803,7 @@ it("words a record's own event lines and an offer's recommended mark in the wind
     intent: { goal: "The practice release passes.", userWords: "check the practice release" },
   });
   tasks.starts.dispatch("events", {
-    workspace: { repoDir: "", worktreeDir: "", branch: "inf/practice-release" },
+    workspace: { repoDir: "", worktreeDir: "", branch: "heygm/practice-release" },
     accountId: null,
     assignee: "helper 12",
     model: { provider: "anthropic", id: "claude-opus-5-5" },

@@ -143,7 +143,7 @@ function row(one: Case): TaskQueryRow {
     project: "INF",
     priority: 1,
     assignee: "crewmate",
-    branch: "inf/rerun-command-gate",
+    branch: "heygm/rerun-command-gate",
     policies: {
       delivery: { value: "queue-pr", source: "project" },
       autonomy: { value: false, source: "project" },
