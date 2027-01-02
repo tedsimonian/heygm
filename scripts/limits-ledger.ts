@@ -238,6 +238,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "an answer past 16 MB is read as a failed request, which the helper reads in fixed words and may ask again",
     },
   },
+  // OpenRouter's answer carries one picture as base64, a few megabytes; the bound keeps a broken answer out of memory.
+  "src/core/image/openRouterImage.ts": {
+    MAX_REPLY_BYTES: physical(
+      "an answer past 32 MB is read as a failed request, which the helper reads in fixed words and may ask again",
+    ),
+  },
   // A call turn's push crosses the connection to the phone in one message; its schema bounds each text field.
   "src/shared/liveVoice.ts": {
     CALL_TURN_TEXT_MAX: physical(

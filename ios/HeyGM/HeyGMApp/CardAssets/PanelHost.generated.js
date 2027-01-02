@@ -280733,6 +280733,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Helpers make pictures with these when their work needs one, such as an icon, a sprite or an illustration.`;
   }
+  function settingsImageGenerationOpenrouterUses() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رصيدك في OpenRouter، تكلّف كل صورة بضعة سنتات`;
+      case "cs":
+        return `Váš kredit OpenRouter, každý obrázek stojí několik centů`;
+      case "de":
+        return `Dein OpenRouter-Guthaben, jedes Bild kostet ein paar Cent`;
+      case "es":
+        return `Tu saldo de OpenRouter, cada imagen cuesta unos centavos`;
+      case "fr":
+        return `Votre solde OpenRouter, chaque image coûte quelques centimes`;
+      case "ja":
+        return `OpenRouter の残高、画像 1 枚につき数セントかかります`;
+      case "ko":
+        return `내 OpenRouter 잔액, 그림 한 장에 몇 센트가 들어요`;
+      case "pl":
+        return `Twoje saldo OpenRouter, każdy obraz kosztuje kilka centów`;
+      case "pt-BR":
+        return `Seu saldo do OpenRouter, cada imagem custa alguns centavos`;
+      case "ru":
+        return `Ваш баланс OpenRouter, каждое изображение стоит несколько центов`;
+      case "vi":
+        return `Số dư OpenRouter của bạn, mỗi hình tốn vài xu Mỹ`;
+      case "zh-Hans":
+        return `你的 OpenRouter 余额，每张图片花费几美分`;
+      case "zh-Hant":
+        return `你的 OpenRouter 餘額，每張圖片花費幾美分`;
+      case "en-XA":
+        return `[Ýöûŕ ÖþéñŔöûţéŕ ƀáļáñçé, éáçĥ þîçţûŕé çöšţš á ƒéŵ çéñţš ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your OpenRouter balance, each picture costs a few cents‬`;
+    }
+    return `Your OpenRouter balance, each picture costs a few cents`;
+  }
+  function settingsImageGenerationOpenrouterWhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تذهب الطلبات والصور إلى OpenRouter وOpenAI، أو إلى Google عندما لا يكون OpenAI متاحًا`;
+      case "cs":
+        return `Prompty a obrázky jdou do OpenRouter a OpenAI, nebo do Googlu, když OpenAI není dostupné`;
+      case "de":
+        return `Prompts und Bilder gehen an OpenRouter und OpenAI, oder an Google, wenn OpenAI nicht verfügbar ist`;
+      case "es":
+        return `Las indicaciones y las imágenes van a OpenRouter y OpenAI, o a Google cuando OpenAI no está disponible`;
+      case "fr":
+        return `Les consignes et les images vont à OpenRouter et OpenAI, ou à Google quand OpenAI n’est pas disponible`;
+      case "ja":
+        return `プロンプトと画像は OpenRouter と OpenAI に送られます。OpenAI が使えないときは Google に送られます`;
+      case "ko":
+        return `프롬프트와 그림은 OpenRouter와 OpenAI로 가요. OpenAI를 쓸 수 없을 때는 Google로 가요`;
+      case "pl":
+        return `Opisy i obrazy trafiają do OpenRouter i OpenAI albo do Google, gdy OpenAI jest niedostępne`;
+      case "pt-BR":
+        return `Os prompts e as imagens vão para o OpenRouter e a OpenAI, ou para o Google quando a OpenAI não está disponível`;
+      case "ru":
+        return `Запросы и изображения уходят в OpenRouter и OpenAI или в Google, когда OpenAI недоступен`;
+      case "vi":
+        return `Câu lệnh và hình ảnh được gửi tới OpenRouter và OpenAI, hoặc Google khi không dùng được OpenAI`;
+      case "zh-Hans":
+        return `提示词和图片发送给 OpenRouter 和 OpenAI，OpenAI 不可用时发送给 Google`;
+      case "zh-Hant":
+        return `提示詞和圖片傳送給 OpenRouter 和 OpenAI，OpenAI 無法使用時傳送給 Google`;
+      case "en-XA":
+        return `[Þŕöɱþţš áñð þîçţûŕéš ĝö ţö ÖþéñŔöûţéŕ áñð ÖþéñÅÎ, öŕ Ĝööĝļé ŵĥéñ ÖþéñÅÎ îš ñöţ áṽáîļáƀļé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Prompts and pictures go to OpenRouter and OpenAI, or Google when OpenAI is not available‬`;
+    }
+    return `Prompts and pictures go to OpenRouter and OpenAI, or Google when OpenAI is not available`;
+  }
   function settingsImageGenerationSaveFailed() {
     switch (currentLanguage()) {
       case "ar":
@@ -303127,37 +303197,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPlaceWordsPaidJobLimit() {
     switch (currentLanguage()) {
       case "ar":
-        return `رسوم, صوت, موسيقى, تعليق صوتي, نموذج ثلاثي الأبعاد, سعر, مدفوع, إنفاق, لعبة`;
+        return `رسوم, صوت, موسيقى, تعليق صوتي, نموذج ثلاثي الأبعاد, سعر, مدفوع, إنفاق, لعبة, صورة, صور`;
       case "cs":
-        return `grafika, zvuk, hudba, hlas, 3D model, cena, placené, výdaje, hra`;
+        return `grafika, zvuk, hudba, hlas, 3D model, cena, placené, výdaje, hra, obrázek, obraz`;
       case "de":
-        return `Grafik, Ton, Musik, Stimme, 3D-Modell, Preis, bezahlt, Ausgaben, Spiel`;
+        return `Grafik, Ton, Musik, Stimme, 3D-Modell, Preis, bezahlt, Ausgaben, Spiel, Bild, Bilder`;
       case "es":
-        return `arte, sonido, música, voz, modelo 3D, precio, de pago, gasto, juego`;
+        return `arte, sonido, música, voz, modelo 3D, precio, de pago, gasto, juego, imagen, ilustración`;
       case "fr":
-        return `graphismes, son, musique, voix, modèle 3D, prix, payant, dépenses, jeu`;
+        return `graphismes, son, musique, voix, modèle 3D, prix, payant, dépenses, jeu, image, illustration`;
       case "ja":
-        return `アート, 音, 音楽, 声, 3Dモデル, 価格, 有料, 支出, ゲーム`;
+        return `アート, 音, 音楽, 声, 3Dモデル, 価格, 有料, 支出, ゲーム, 画像, 絵`;
       case "ko":
-        return `그림, 소리, 음악, 목소리, 3D 모델, 가격, 유료, 지출, 게임`;
+        return `그림, 소리, 음악, 목소리, 3D 모델, 가격, 유료, 지출, 게임, 이미지, 사진`;
       case "pl":
-        return `grafika, dźwięk, muzyka, głos, model 3D, cena, płatne, wydatki, gra`;
+        return `grafika, dźwięk, muzyka, głos, model 3D, cena, płatne, wydatki, gra, obraz, obrazek`;
       case "pt-BR":
-        return `arte, som, música, voz, modelo 3D, preço, pago, gastos, jogo`;
+        return `arte, som, música, voz, modelo 3D, preço, pago, gastos, jogo, imagem, ilustração`;
       case "ru":
-        return `графика, звук, музыка, голос, 3D-модель, цена, платно, расходы, игра`;
+        return `графика, звук, музыка, голос, 3D-модель, цена, платно, расходы, игра, изображение, картинка`;
       case "vi":
-        return `hình ảnh, âm thanh, nhạc, giọng nói, mô hình 3D, giá, trả phí, chi tiêu, trò chơi`;
+        return `hình ảnh, âm thanh, nhạc, giọng nói, mô hình 3D, giá, trả phí, chi tiêu, trò chơi, hình, ảnh`;
       case "zh-Hans":
-        return `美术, 声音, 音乐, 语音, 3D 模型, 价格, 付费, 花费, 游戏`;
+        return `美术, 声音, 音乐, 语音, 3D 模型, 价格, 付费, 花费, 游戏, 图片, 图像`;
       case "zh-Hant":
-        return `美術, 聲音, 音樂, 語音, 3D 模型, 價格, 付費, 花費, 遊戲`;
+        return `美術, 聲音, 音樂, 語音, 3D 模型, 價格, 付費, 花費, 遊戲, 圖片, 圖像`;
       case "en-XA":
-        return `[áŕţ, šöûñð, ɱûšîç, ṽöîçé, 3Ð ɱöðéļ, þŕîçé, þáîð, šþéñðîñĝ, ĝáɱé ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[áŕţ, šöûñð, ɱûšîç, ṽöîçé, 3Ð ɱöðéļ, þŕîçé, þáîð, šþéñðîñĝ, ĝáɱé, þîçţûŕé, îɱáĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮art, sound, music, voice, 3D model, price, paid, spending, game‬`;
+        return `‮art, sound, music, voice, 3D model, price, paid, spending, game, picture, image‬`;
     }
-    return `art, sound, music, voice, 3D model, price, paid, spending, game`;
+    return `art, sound, music, voice, 3D model, price, paid, spending, game, picture, image`;
   }
   function settingsPlaceWordsPrivateDetails() {
     switch (currentLanguage()) {
@@ -433770,6 +433840,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsImageGenerationGrokWhere,
     settingsImageGenerationHeading,
     settingsImageGenerationIntro,
+    settingsImageGenerationOpenrouterUses,
+    settingsImageGenerationOpenrouterWhere,
     settingsImageGenerationSaveFailed,
     settingsInnerAccounts,
     settingsInnerAccountsAbout,
@@ -444795,6 +444867,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsImageGenerationGrokWhere": [],
     "settingsImageGenerationHeading": [],
     "settingsImageGenerationIntro": [],
+    "settingsImageGenerationOpenrouterUses": [],
+    "settingsImageGenerationOpenrouterWhere": [],
     "settingsImageGenerationSaveFailed": [],
     "settingsInnerAccounts": [],
     "settingsInnerAccountsAbout": [],

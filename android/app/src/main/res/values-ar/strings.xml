@@ -10584,6 +10584,8 @@
     <string name="settingsImageGenerationGrokWhere">تذهب الطلبات والصور إلى xAI</string>
     <string name="settingsImageGenerationHeading">إنشاء الصور</string>
     <string name="settingsImageGenerationIntro">يصنع المساعدون الصور بهذه المصادر عندما يحتاج عملهم إلى صورة، مثل أيقونة أو رسم لشخصية أو رسم توضيحي.</string>
+    <string name="settingsImageGenerationOpenrouterUses">رصيدك في OpenRouter، تكلّف كل صورة بضعة سنتات</string>
+    <string name="settingsImageGenerationOpenrouterWhere">تذهب الطلبات والصور إلى OpenRouter وOpenAI، أو إلى Google عندما لا يكون OpenAI متاحًا</string>
     <string name="settingsImageGenerationSaveFailed">تعذّر حفظ قائمة إنشاء الصور. حاول مرة أخرى.</string>
     <string name="settingsInnerAccounts">حسابات الذكاء الاصطناعي</string>
     <string name="settingsInnerAccountsAbout">يستخدم HeyGM اشتراك الذكاء الاصطناعي الذي لديك.</string>
@@ -11259,7 +11261,7 @@
     <string name="settingsPlaceWordsInbox">صندوق الوارد, ملاحظات, سطر الأوامر, الطرفية</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, اختصارات, مفاتيح</string>
     <string name="settingsPlaceWordsNotifications">إشعارات, تنبيهات, لافتات</string>
-    <string name="settingsPlaceWordsPaidJobLimit">رسوم, صوت, موسيقى, تعليق صوتي, نموذج ثلاثي الأبعاد, سعر, مدفوع, إنفاق, لعبة</string>
+    <string name="settingsPlaceWordsPaidJobLimit">رسوم, صوت, موسيقى, تعليق صوتي, نموذج ثلاثي الأبعاد, سعر, مدفوع, إنفاق, لعبة, صورة, صور</string>
     <string name="settingsPlaceWordsPrivateDetails">الخصوصية, بريد إلكتروني, عنوان IP, مفتاح, مشاركة الشاشة, بث, تسجيل, إخفاء</string>
     <string name="settingsPlaceWordsPurge">حذف, مسح, تنظيف, مساحة القرص</string>
     <string name="settingsPlaceWordsReset">البدء من جديد, مسح, ضبط المصنع</string>

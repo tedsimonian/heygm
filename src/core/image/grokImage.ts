@@ -33,11 +33,11 @@ const TICKS_PER_USD = 10_000_000_000;
 const MAX_REPLY_BYTES = 16 * 1024 * 1024;
 
 /**
- * The aspect ratio xAI is asked for, from the size the tool takes: xAI
- * takes no pixel size, and `auto` lets the model pick (or, with reference
+ * The aspect ratio xAI, or OpenRouter, is asked for, from the size the tool
+ * takes: neither takes a pixel size here, and `auto` lets the model pick (or, with reference
  * pictures, follow the first).
  */
-const ASPECT_RATIOS: Record<ImageSize, string | undefined> = {
+export const ASPECT_RATIOS: Record<ImageSize, string | undefined> = {
   auto: undefined,
   "1024x1024": "1:1",
   "1536x1024": "3:2",

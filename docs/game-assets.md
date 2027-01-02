@@ -123,6 +123,7 @@ The $1 is a starting guess.
 
 - A job with no known price always asks.
 - What a task already spent since the person's last yes counts toward the amount, so a large batch cut into small ones still asks.
+- A helper's `generate_image` picture paid from an OpenRouter balance counts toward the same amount, and the host stops it there (`docs/image-generation.md`).
 - One yes covers one batch.
 - Prices are each service's listed ones on the date in `PAID_JOB_PRICES_CHECKED`, at the higher end of a range.
 - `SettingsStore.setPaidJobLimit` is the one writer, and only the person's own click reaches it: a model cannot raise the limit.

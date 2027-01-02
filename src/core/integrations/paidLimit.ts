@@ -1,4 +1,9 @@
-import { type PaidJobLimit, paidJobAsks, paidJobEstimate } from "@shared/paidJobs";
+import {
+  type PaidJobLimit,
+  type PaidJobPart,
+  paidJobAsks,
+  paidJobEstimate,
+} from "@shared/paidJobs";
 import type { IntegrationActionSpec } from "./binding";
 import type { IntegrationSettingsStore } from "./store";
 
@@ -7,7 +12,8 @@ import type { IntegrationSettingsStore } from "./store";
  * (docs/integrations.md, "Paid actions"). `paidJobAsks` decides
  * (`src/shared/paidJobs.ts`); this gives it the call's listed price and what
  * the task already spent since the person's last yes, and is that sum's one
- * writer. Only a helper's call may go under the limit: the GM and a
+ * writer. A `generate_image` picture paid from a balance is held to the same
+ * sum (docs/image-generation.md). Only a helper's call may go under the limit: the GM and a
  * panel have no task whose end would bound the sum, so each of their paid
  * calls asks.
  */
@@ -19,7 +25,10 @@ export class PaidLimit {
 
   /** The call's listed price in dollars when it may go without asking; undefined when it asks. */
   under(taskId: string, spec: IntegrationActionSpec, input: unknown): number | undefined {
-    const job = spec.paidJob?.(input);
+    return this.fits(taskId, spec.paidJob?.(input));
+  }
+
+  private fits(taskId: string, job: PaidJobPart | undefined): number | undefined {
     if (!job || !this.limit) return undefined;
     const usd = paidJobEstimate([job]);
     // A sum that cannot be read could be any amount, so the call asks.
@@ -35,7 +44,12 @@ export class PaidLimit {
    * those that fit together go; undefined when this one must ask after all.
    */
   spend(taskId: string, spec: IntegrationActionSpec, input: unknown): number | undefined {
-    const usd = this.under(taskId, spec, input);
+    return this.spendJob(taskId, spec.paidJob?.(input));
+  }
+
+  /** The same for a job that is no connection's call. */
+  spendJob(taskId: string, job: PaidJobPart | undefined): number | undefined {
+    const usd = this.fits(taskId, job);
     const spent = this.store.paidSpend();
     if (usd === undefined || !spent) return undefined;
     this.store.writePaidSpend({ ...spent, [taskId]: (spent[taskId] ?? 0) + usd });

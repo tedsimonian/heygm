@@ -1042,6 +1042,7 @@ describe("ipc contract", () => {
       "gm:work:github-write",
       "gm:work:handover-file",
       "gm:work:image-choice",
+      "gm:work:image-paid",
       "gm:work:image-usage",
       "gm:work:integrations",
       "gm:work:job-exit",

@@ -9149,6 +9149,8 @@
     <string name="settingsImageGenerationGrokWhere">Câu lệnh và hình ảnh được gửi tới xAI</string>
     <string name="settingsImageGenerationHeading">Tạo hình ảnh</string>
     <string name="settingsImageGenerationIntro">Trợ thủ tạo hình ảnh bằng các nguồn này khi công việc cần, chẳng hạn một biểu tượng, một sprite hay một hình minh họa.</string>
+    <string name="settingsImageGenerationOpenrouterUses">Số dư OpenRouter của bạn, mỗi hình tốn vài xu Mỹ</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Câu lệnh và hình ảnh được gửi tới OpenRouter và OpenAI, hoặc Google khi không dùng được OpenAI</string>
     <string name="settingsImageGenerationSaveFailed">Không lưu được danh sách tạo hình ảnh. Hãy thử lại.</string>
     <string name="settingsInnerAccounts">Tài khoản AI</string>
     <string name="settingsInnerAccountsAbout">HeyGM dùng gói AI bạn đã có sẵn.</string>
@@ -9774,7 +9776,7 @@
     <string name="settingsPlaceWordsInbox">hộp thư đến, ghi chú, dòng lệnh, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, phím tắt, phím</string>
     <string name="settingsPlaceWordsNotifications">thông báo, cảnh báo, biểu ngữ</string>
-    <string name="settingsPlaceWordsPaidJobLimit">hình ảnh, âm thanh, nhạc, giọng nói, mô hình 3D, giá, trả phí, chi tiêu, trò chơi</string>
+    <string name="settingsPlaceWordsPaidJobLimit">hình ảnh, âm thanh, nhạc, giọng nói, mô hình 3D, giá, trả phí, chi tiêu, trò chơi, hình, ảnh</string>
     <string name="settingsPlaceWordsPrivateDetails">quyền riêng tư, email, địa chỉ IP, khóa, chia sẻ màn hình, phát trực tiếp, ghi màn hình, ẩn</string>
     <string name="settingsPlaceWordsPurge">xóa, xóa sạch, dọn dẹp, dung lượng ổ đĩa</string>
     <string name="settingsPlaceWordsReset">bắt đầu lại, xóa, khôi phục gốc</string>

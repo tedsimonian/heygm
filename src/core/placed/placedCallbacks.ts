@@ -190,6 +190,8 @@ async function answerInWords(
     // The switch as it stands; a session served no picture tool here hears it off.
     case "gm:work:image-choice":
       return callbacks?.imageChoice?.() ?? { choice: { codex: false } };
+    case "gm:work:image-paid":
+      return { allowed: callbacks?.imagePaid?.() ?? false };
     case "gm:work:image-usage": {
       const { accountId, model, usage } = request as InvokeRequest<"gm:work:image-usage">[0];
       callbacks?.onImageUsage?.({ accountId, model, usage });

@@ -8285,6 +8285,8 @@
 "settingsImageGenerationGrokWhere" = "Os prompts e as imagens vão para a xAI";
 "settingsImageGenerationHeading" = "Geração de imagens";
 "settingsImageGenerationIntro" = "Os ajudantes criam imagens com estas fontes quando o trabalho precisa de uma, como um ícone, um sprite ou uma ilustração.";
+"settingsImageGenerationOpenrouterUses" = "Seu saldo do OpenRouter, cada imagem custa alguns centavos";
+"settingsImageGenerationOpenrouterWhere" = "Os prompts e as imagens vão para o OpenRouter e a OpenAI, ou para o Google quando a OpenAI não está disponível";
 "settingsImageGenerationSaveFailed" = "Não foi possível salvar a lista de geração de imagens. Tente de novo.";
 "settingsInnerAccounts" = "Contas de IA";
 "settingsInnerAccountsAbout" = "O HeyGM usa o plano de IA que você já tem.";
@@ -8880,7 +8882,7 @@
 "settingsPlaceWordsInbox" = "caixa de entrada, notas, linha de comando, terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, atalhos, teclas";
 "settingsPlaceWordsNotifications" = "notificações, alertas, avisos";
-"settingsPlaceWordsPaidJobLimit" = "arte, som, música, voz, modelo 3D, preço, pago, gastos, jogo";
+"settingsPlaceWordsPaidJobLimit" = "arte, som, música, voz, modelo 3D, preço, pago, gastos, jogo, imagem, ilustração";
 "settingsPlaceWordsPrivateDetails" = "privacidade, e-mail, endereço IP, chave, compartilhar tela, transmissão, gravação, ocultar";
 "settingsPlaceWordsPurge" = "apagar, excluir, limpar, espaço em disco";
 "settingsPlaceWordsReset" = "começar de novo, apagar, fábrica";
