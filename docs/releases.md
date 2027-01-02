@@ -77,6 +77,15 @@ A large feature gets its own branch, such as `feature/studio-screens`.
 
 So a feature makes one release, not one for each piece.
 
+## License texts
+
+Every download carries the license texts of other people's work in its `licenses` folder.
+
+- The build writes `npm-packages-LICENSES.txt`: every npm package the app depends on or bundles, with its text (`scripts/package-licenses.ts`).
+- A package with no text of its own stops the build: put the text from its source in `packaging/license-texts` and name it in `KEPT_TEXTS`.
+- Other work, such as a font, adapted code or a program, gets a line in `NOTICE` and its text under `extraResources` in `electron-builder.yml`.
+- Packing stops when a license file the configuration names is missing (`scripts/check-packed-licenses.mjs`).
+
 ## Updates on each system
 
 | System | What the person does |

@@ -94,6 +94,16 @@ extraResources:
   # Google's A2UI library is bundled into the window the same way.
   - from: node_modules/@a2ui/react/LICENSE
     to: licenses/a2ui-LICENSE.txt
+  # Every other npm package the app ships or bundles: the build writes their
+  # texts to this one file (scripts/package-licenses.ts), since `files` drops
+  # the ones kept as Markdown and a bundled script keeps none.
+  - from: packaging/generated/npm-packages-LICENSES.txt
+    to: licenses/npm-packages-LICENSES.txt
+  # Work HeyGM adapted into its own source (NOTICE).
+  - from: src/shared/story/LICENSE-story-boarder.txt
+    to: licenses/story-boarder-LICENSE.txt
+  - from: resources/runbooks/game-craft/LICENSE.txt
+    to: licenses/gamedev-craft-LICENSE.txt
   - from: vendor/load-bin
     to: load-bin
     filter: [heygm-load-supervisor, heygm-fseventsd-restart, heygm-folder-watch]
@@ -164,6 +174,17 @@ mac:
     - "!**/*.map"
     - "!**/*.md"
     - "!node_modules/onnxruntime-node/bin/napi-v6/{linux,win32}/**"
+  # Added to the shared list above. Only the Mac app carries its own git
+  # (vendor/git), whose license asks for its text beside it, and only here
+  # does electron-builder leave out Electron's and Chromium's license files,
+  # which the Windows and Linux packages keep beside the program.
+  extraResources:
+    - from: packaging/license-texts/git-GPL-2.0.txt
+      to: licenses/git-LICENSE.txt
+    - from: node_modules/electron/dist/LICENSE
+      to: licenses/electron-LICENSE.txt
+    - from: node_modules/electron/dist/LICENSES.chromium.html
+      to: licenses/chromium-LICENSES.html
   # The design skill's app-icon.svg on an inset, rounded body with a
   # transparent margin (scripts/render-app-icon.mjs).
   # electron-builder ships an icns unchanged; its own png conversion stores

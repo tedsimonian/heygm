@@ -34,6 +34,7 @@ https://github.com/desktop/dugite-native/tree/v2.53.0-4. Git is a separate
 program the app runs; it is not linked into Infinitary. The binaries are
 shipped as that release built them, less the Git Credential Manager and
 git-lfs programs it also carries.
+The license text ships with the app as licenses/git-LICENSE.txt.
 
 This product bundles the Silero VAD speech detector model
 (https://github.com/snakers4/silero-vad, silero_vad.onnx from release v5.1.2,
@@ -73,6 +74,8 @@ Copyright Mozilla Foundation, licensed under the Apache License, Version 2.0,
 bundled into the file viewer's scripts. Its license ships with the app as
 licenses/pdfjs-LICENSE.txt.
 Electron and Chromium carry their own bundled license files.
+On the Mac they ship as licenses/electron-LICENSE.txt and
+licenses/chromium-LICENSES.html.
 The Claude Agent SDK is separately licensed under its accompanying terms, which
 ship with the app as licenses/claude-agent-sdk-LICENSE.md.
 
@@ -184,3 +187,10 @@ The app bundles Google's A2UI library (@a2ui/react, @a2ui/web_core and
 @a2ui/markdown-it, https://github.com/google/A2UI), Copyright Google LLC,
 licensed under the Apache License, Version 2.0. Its license text ships beside
 the app as licenses/a2ui-LICENSE.txt.
+
+-------------------------------------------------------------------------------
+
+The app includes npm packages by many authors. Their names, versions, licenses
+and license texts ship with the app as licenses/npm-packages-LICENSES.txt, which
+the build writes (scripts/package-licenses.ts). The license texts of gamedev-craft
+and Story Boarder ship beside it.
