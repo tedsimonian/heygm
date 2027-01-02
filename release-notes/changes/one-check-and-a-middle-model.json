@@ -1,0 +1,30 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "small-changes-cost-less",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "Small changes cost less",
+      "body": "A change like a new color or one line of text now goes to a mid-priced AI instead of the most expensive one.",
+      "noPicture": "Nothing on a screen changes.",
+      "noDocsSite": "No page describes this step in the background.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "one-check-stays-one",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "One check stays one check",
+      "body": "When a second AI has checked a change and said yes, HeyGM no longer pays for another check of the same thing.",
+      "noPicture": "Nothing on a screen changes.",
+      "noDocsSite": "No page describes this step in the background.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

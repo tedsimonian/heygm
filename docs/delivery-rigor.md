@@ -308,6 +308,8 @@ The helper reads which dimensions it rated high, the review's key, and to report
 The review reads the test the helper ran on that version and is the only check:
 the app marks the change as one review and nothing more (`TaskDelivery.reviewOnly`),
 so a pass brings the card up with no second live proof, and after a fix the helper tests only what the fix reaches.
+The reviewer's brief and the handoff of its pass both say so (`onlyCheck`),
+since a report that called the proof missing once made the helper plan one and a second reviewer read it.
 On a real first game, the same rule with a second proof and its rounds cost half of the whole bill.
 A planned scenario, a run or an asked permission still asks for its proof.
 Two calls at once start one review, and a call while a review is open names that review.

@@ -23,7 +23,12 @@ import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import type { StudioMachines } from "../placed/studioMachines";
 import { bindTool } from "../session/tools";
 import { IDLE_NUDGE_TEXT } from "./idleWakes";
-import { REVIEW_NEW_HEAD_NEXT, REVIEWER_IDLE_NEXT, reviewFindingsNext } from "./reportWakes";
+import {
+  ONLY_CHECK_PASSED,
+  REVIEW_NEW_HEAD_NEXT,
+  REVIEWER_IDLE_NEXT,
+  reviewFindingsNext,
+} from "./reportWakes";
 import { renderReviewHistory } from "./reviewHistory";
 import type { HelperSpec } from "./studioSession";
 import { renderWake } from "./wakes";
@@ -169,6 +174,62 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       repo.dispose();
     }
   });
+
+  // A real $0.04 picture: its only check passed but called the proof missing, so the helper
+  // ran one and a second reviewer read it.
+  it.each([true, false])(
+    "rules out a proof after a pass only on an only check (%s)",
+    async (onlyCheck) => {
+      const repo = gitRepo();
+      try {
+        const builder = fakeHelper();
+        const reviewer = fakeHelper();
+        const { supervisor, tasks, repos, workspace, specs } = setup(builder, {
+          routedModel: { provider: "openai-codex", id: "gpt-5.5" },
+          helpers: [reviewer],
+        });
+        const { repo: view } = await repos.setup({
+          kind: "adopt",
+          path: repo.dir,
+          name: repo.name,
+        });
+        vi.mocked(workspace.branchHead).mockResolvedValue(HEAD);
+        const { taskId: builderId } = await supervisor.intake.commission({
+          title: "Draw the fox",
+          intent: intentOf("draw a fox"),
+          repoId: view.id,
+          shape: { rigor_ask: "reviewed" },
+        });
+        await tick();
+        if (onlyCheck) tasks.delivery.recordChangeEvidence(builderId, { reviewOnly: true });
+        await reportTurn(builder, builderId, BUILDER_REPORT);
+        const { taskId: reviewId } = await supervisor.intake.commission({
+          title: "Review",
+          intent: intentOf("draw a fox"),
+          shape: { review_of: builderId },
+        });
+        await tick();
+        const owed = "and none is owed: this review is the whole check";
+        expect(reviewer.promptCalls.join("\n").includes(owed)).toBe(onlyCheck);
+        await reviewTurn(
+          { tasks, specs },
+          reviewer,
+          1,
+          reviewId,
+          "Clear. Live proof: none planned.",
+          {
+            code: "clear",
+            coverage: "missing",
+            verdict: "inconclusive",
+          },
+        );
+        expect(received(builder)).toContain("The review passed. Follow your brief's delivery");
+        expect(received(builder).includes(ONLY_CHECK_PASSED)).toBe(onlyCheck);
+      } finally {
+        repo.dispose();
+      }
+    },
+  );
 
   // The person's direction A: "review the code first, prove once,
   // and the reviewer reads that proof once".

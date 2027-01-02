@@ -141,6 +141,10 @@ Settings → Usage calls the saved kind “Lookups and explanations”, past loo
 ## Declared intelligence and ongoing work
 
 The GM may request `intelligence` on spawn or create, the same typed choice program parts carry.
+Its rule asks for medium on a small change whose words already say exactly what changes, such as a color or a line of text:
+with no such request the declared kind `implement` starts at high.
+On one real game the same color change cost $0.22 at medium and $0.89 at high, and both were right;
+a low model changed the wrong place first on a similar job.
 R11 reads that request before kind, below named models, premium asks and escalation.
 A level a started task was switched to,
 the shape's `level_ask` (`docs/task-record.md`,
