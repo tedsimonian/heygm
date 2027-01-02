@@ -2,10 +2,10 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { gameBody } from "./frames";
+import { gameBody, gameElement } from "./frames";
 import { launchApp } from "./launch";
 import { clickInBody } from "./stack";
-import { focusOn, frameHoldsWindowFocus, pressKey, typeInto } from "./windowKeys";
+import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 /** The person's own game in the big picture's place (docs/game-editors.md, "The running game"). */
 const at = (path: string) => ({ "@path": path });
@@ -94,8 +94,8 @@ test("the game runs in its editor with the numbers on the screen", async () => {
     });
 
     await test.step("it is played in there, and its keys stay its own", async () => {
-      // On Windows the game's page gives up the first focus until it holds the window's.
-      await frameHoldsWindowFocus(game.locator("#play"));
+      // On Windows the game's page can't take the focus itself before the window gave it once.
+      await focusOn(gameElement(page));
       await clickInBody(game.locator("#play"));
       await typeInto(game.locator("#play"), "wasd");
       await expect(game.locator("#keys")).toHaveText("wasd");
