@@ -30,4 +30,4 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: node node_modules/@playwright/test/cli.js install ffmpeg
       - run: pnpm build
-      - run: node node_modules/@playwright/test/cli.js test --no-deps --retries=0 --workers=1 --trace off try-focus main-thread-freeze
+      - run: node node_modules/@playwright/test/cli.js test --no-deps --retries=0 --workers=1 --repeat-each=3 --trace off game-editors-play
